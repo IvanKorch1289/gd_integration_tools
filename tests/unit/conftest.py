@@ -657,15 +657,32 @@ def _restore_task_registry():
 # при enabled=true»). Как и с DI-override'ами, синглтонами и автоматами защиты,
 # изоляция делается после **каждого** теста; сам загрязнитель получает ошибку.
 
-#: Ключи, изменение которых во время теста допустимо и утечкой не считается.
+#: Ключи, изменение которых во время теста допустимо и утечкой не считается
+#: (восстанавливаются наравне с прочими).
 ENV_LEAK_ALLOWLIST: frozenset[str] = frozenset(
     {
         # Служебный ключ pytest (имя текущего теста).
-        "PYTEST_CURRENT_TEST",
-        # Конфигурация аллокатора; выставляется самим аллокатором при импорте
-        # нативной библиотеки, тестом — ненамеренно (tests/unit/tools/
-        # test_unit_test_isolation_guards.py).
+        "PYTEST_CURRENT_TEST"
+    }
+)
+
+#: Ключи, которыми владеют сами нативные и сторонние библиотеки: выставляются
+#: при первом импорте нативного расширения, а не тестом. Утечкой не считаются
+#: и при восстановлении не трогаются — библиотека выставила ключ для себя,
+#: и удалять его из-под неё нельзя. Список снят с полного обычного прогона
+#: (2026-11-30): 32 ложных ошибки до введения категории, все — эти четыре
+#: ключа плюс аллокатор.
+ENV_LIBRARY_OWNED_KEYS: frozenset[str] = frozenset(
+    {
+        # Конфигурация аллокатора (tests/unit/tools/test_unit_test_isolation_guards.py).
         "_RJEM_MALLOC_CONF",
+        # Intel OpenMP / torch: дублирование libgomp, инициализация после fork.
+        "KMP_DUPLICATE_LIB_OK",
+        "KMP_INIT_AT_FORK",
+        # torch: каталог кэша компилятора inductor.
+        "TORCHINDUCTOR_CACHE_DIR",
+        # matplotlib: бэкенд, выбираемый при импорте pyplot.
+        "MPLBACKEND",
     }
 )
 
@@ -678,24 +695,31 @@ def env_leaks(before: dict[str, str], after: dict[str, str]) -> list[str]:
         after: Снимок окружения после теста.
 
     Returns:
-        Отсортированный список ключей вне ``ENV_LEAK_ALLOWLIST``.
+        Отсортированный список ключей вне ``ENV_LEAK_ALLOWLIST`` и
+        ``ENV_LIBRARY_OWNED_KEYS``.
     """
     changed = {
         key for key in before.keys() | after.keys() if before.get(key) != after.get(key)
     }
-    return sorted(changed - ENV_LEAK_ALLOWLIST)
+    return sorted(changed - ENV_LEAK_ALLOWLIST - ENV_LIBRARY_OWNED_KEYS)
 
 
 def restore_environ(before: dict[str, str]) -> None:
-    """Вернуть ``os.environ`` ровно к снимку ``before``.
+    """Вернуть ``os.environ`` к снимку ``before`` (кроме ключей библиотек).
+
+    Ключи из ``ENV_LIBRARY_OWNED_KEYS`` сохраняются как есть.
 
     Args:
         before: Снимок окружения.
     """
-    for key in [key for key in os.environ if key not in before]:
+    for key in [
+        key
+        for key in os.environ
+        if key not in before and key not in ENV_LIBRARY_OWNED_KEYS
+    ]:
         del os.environ[key]
     for key, value in before.items():
-        if os.environ.get(key) != value:
+        if key not in ENV_LIBRARY_OWNED_KEYS and os.environ.get(key) != value:
             os.environ[key] = value
 
 
