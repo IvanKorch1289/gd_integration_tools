@@ -31,14 +31,20 @@
 
 from __future__ import annotations
 
+import dataclasses
+import gc
 import importlib.machinery
 import importlib.util
 import logging
 import os
 import sys
-from collections.abc import Iterator
+import threading
+import tracemalloc
+from collections.abc import Callable, Iterator
 from contextlib import contextmanager
 from pathlib import Path
+from types import FrameType
+from typing import Any
 
 import pytest
 
@@ -745,6 +751,103 @@ def _restore_os_environ(request: _pytest.FixtureRequest):
             + ", ".join(leaked)
             + " — используйте monkeypatch.setenv / delenv (прямая запись "
             "os.environ не восстанавливается)",
+            pytrace=False,
+        )
+
+
+TraceHook = Callable[[FrameType, str, Any], Any]
+"""Тип трассировочного хука (``sys.settrace`` / ``sys.setprofile`` / ``threading.settrace``)."""
+
+
+@dataclasses.dataclass(frozen=True, slots=True)
+class ProcessGlobals:
+    """Снимок process-global состояния, влияющего на скорость и поведение всего процесса.
+
+    Состав отобран по диагностике полного единого прогона ``tests/unit``
+    (2026-11-30, ~25 000 тестов): менялись только ``tracemalloc`` (код
+    репозитория — монитор ресурсов плагинов) и ``gc.callbacks``
+    (одноразовая регистрация библиотекой, в защиту не входит). Остальные
+    параметры не менялись ни разу — на текущем наборе ложных ошибок нет.
+
+    Хуки ``sys.settrace``/``setprofile``/``threading.settrace`` привязаны к
+    потоку: снимок видит только поток теста, утечки из потоков пула — вне
+    поля зрения.
+    """
+
+    tracemalloc: bool
+    gc_enabled: bool
+    gc_threshold: tuple[int, int, int]
+    trace: TraceHook | None
+    profile: TraceHook | None
+    thread_trace: TraceHook | None
+    switch_interval: float
+
+    @classmethod
+    def capture(cls) -> ProcessGlobals:
+        """Снять текущее состояние."""
+        first, second, third = gc.get_threshold()
+        return cls(
+            tracemalloc=tracemalloc.is_tracing(),
+            gc_enabled=gc.isenabled(),
+            gc_threshold=(first, second, third),
+            trace=sys.gettrace(),
+            profile=sys.getprofile(),
+            thread_trace=threading.gettrace(),
+            switch_interval=sys.getswitchinterval(),
+        )
+
+    def leaks(self, other: ProcessGlobals) -> list[str]:
+        """Имена параметров, изменившихся между снимками ``self`` (до) и ``other`` (после)."""
+        return sorted(
+            field.name
+            for field in dataclasses.fields(self)
+            if getattr(self, field.name) != getattr(other, field.name)
+        )
+
+    def restore(self) -> None:
+        """Вернуть состояние к снимку (данные и глубина traceback tracemalloc не восстанавливаются — только режим)."""
+        tracing = tracemalloc.is_tracing()
+        if self.tracemalloc and not tracing:
+            tracemalloc.start(1)
+        elif not self.tracemalloc and tracing:
+            tracemalloc.stop()
+        gc.set_threshold(*self.gc_threshold)
+        if self.gc_enabled:
+            gc.enable()
+        else:
+            gc.disable()
+        sys.settrace(self.trace)
+        sys.setprofile(self.profile)
+        threading.settrace(self.thread_trace)
+        sys.setswitchinterval(self.switch_interval)
+
+
+@_pytest.fixture(autouse=True)
+def _restore_process_globals() -> Iterator[None]:
+    """Process-global состояние восстанавливается после теста; утечка — ошибка теста.
+
+    Диагностика полного единого прогона (2026-11-30): тест, запускающий и
+    останавливающий ``PluginResourceMonitor``, оставлял включённым
+    ``tracemalloc`` — состояние всего процесса. Каждый следующий тест, тяжёлый
+    по аллокациям, шёл до 18x дольше: ``tools/check_layers`` не укладывался в
+    таймаут 300 с, тогда как в обычном и перемешанных прогонах (xdist, файлы
+    распределены по воркерам) не воспроизводился. То же семейство — пороги GC,
+    трассировочные хуки, интервал переключения GIL. Восстановление защищает
+    жертвы; ``fail`` в teardown помечает самого загрязнителя.
+
+    Yields:
+        None — внутри блока состояние не меняется.
+    """
+    before = ProcessGlobals.capture()
+    yield
+    leaked = before.leaks(ProcessGlobals.capture())
+    before.restore()
+    if leaked:
+        _pytest.fail(
+            "тест оставил изменённым process-global состояние: "
+            + ", ".join(leaked)
+            + " — восстановите в fixture (try/finally); tracemalloc/gc/хуки "
+            "трассировки действуют на весь процесс",
             pytrace=False,
         )
 
