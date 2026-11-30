@@ -89,16 +89,27 @@ def test_ttl_constants_default(mock_streamlit: ModuleType) -> None:
 def test_ttl_constants_from_env(
     monkeypatch: pytest.MonkeyPatch, mock_streamlit: ModuleType
 ) -> None:
-    """TTL overridable via env vars."""
+    """TTL overridable via env vars.
+
+    После проверок модуль перезагружается ещё раз — уже с восстановленным
+    окружением: ``importlib.reload`` вычисляет константы модуля при загрузке, и
+    без повторного reload рабочий модуль оставался с TTL «из env» (30/60/120).
+    Тогда ``test_ttl_constants_default``, идущий после (порядок зависит от
+    перемешивания), падал с «30 == 10» (полный перемешанный прогон, seed 202).
+    """
     monkeypatch.setenv("STREAMLIT_CACHE_TTL_METRICS", "30")
     monkeypatch.setenv("STREAMLIT_CACHE_TTL_HEALTH", "60")
     monkeypatch.setenv("STREAMLIT_CACHE_TTL_ORDERS", "120")
 
     cm = _get_cached_module()
     fresh = importlib.reload(cm)
-    assert fresh.TTL_METRICS == 30
-    assert fresh.TTL_HEALTH == 60
-    assert fresh.TTL_ORDERS == 120
+    try:
+        assert fresh.TTL_METRICS == 30
+        assert fresh.TTL_HEALTH == 60
+        assert fresh.TTL_ORDERS == 120
+    finally:
+        monkeypatch.undo()
+        importlib.reload(cm)
 
 
 def test_cached_get_metrics_success(mock_streamlit: ModuleType) -> None:
