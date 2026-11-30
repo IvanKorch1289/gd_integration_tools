@@ -7,6 +7,8 @@ S169 создал ``src/backend/ai/policy/tool_policy.py`` с AgentToolPolicy Py
 
 from __future__ import annotations
 
+from collections.abc import Iterator
+
 import pytest
 from pydantic import ValidationError
 
@@ -144,18 +146,35 @@ class TestAgentToolPolicyIntegration:
     teardown другого тестового модуля) стирает её безвозвратно, поэтому
     fixture пере-регистрирует фабрику — тест не должен зависеть от
     порядка выполнения чужих тестов.
+
+    Реестр svcs — процесс-глобален и в обратную сторону: ``test_re_register_factory``
+    оставлял в нём custom-фабрику для ``AgentToolPolicy``, и при другом порядке
+    ``test_di_factory_returns_default_policy`` получал «custom_agent» (полный
+    перемешанный прогон, seed 101/202; воспроизведение — те же два теста в этом
+    порядке). Фикстура выдаёт default-политику каждому тесту и после теста
+    восстанавливает прежнюю регистрацию.
     """
 
     @pytest.fixture(autouse=True)
-    def _registered_default_policy(self) -> None:
-        from src.backend.core.svcs_registry import get_service, register_factory
+    def _registered_default_policy(self) -> Iterator[None]:
+        from src.backend.core.svcs_registry import (
+            _factories,
+            _singletons,
+            register_factory,
+        )
 
-        try:
-            get_service(AgentToolPolicy)
-        except KeyError:
-            register_factory(
-                AgentToolPolicy, lambda: AgentToolPolicy(agent_id="default")
-            )
+        had_factory = AgentToolPolicy in _factories
+        previous_factory = _factories.get(AgentToolPolicy)
+        previous_singleton = _singletons.pop(AgentToolPolicy, None)
+        register_factory(AgentToolPolicy, lambda: AgentToolPolicy(agent_id="default"))
+        yield
+        if had_factory and previous_factory is not None:
+            register_factory(AgentToolPolicy, previous_factory)
+            if previous_singleton is not None:
+                _singletons[AgentToolPolicy] = previous_singleton
+        else:
+            _factories.pop(AgentToolPolicy, None)
+            _singletons.pop(AgentToolPolicy, None)
 
     def test_di_factory_returns_default_policy(self) -> None:
         from src.backend.core.svcs_registry import get_service
