@@ -76,14 +76,28 @@ class TestADR0286Allowance:
         )
 
     def test_layer_checker_passes_event_log_to_services_io(self) -> None:
-        """`make layers` (or manual run) exits 0 после ADR-0286 update."""
-        import subprocess
+        """Гейт слоёв проходит после ADR-0286 update (то же, что делает `make layers`).
 
+        Вызов напрямую, а не через ``make layers``: тот идёт через ``uv run``,
+        который синхронизирует окружение проекта (editable-установка, lock-файл,
+        сеть при холодном кэше) — побочный эффект unit-теста на окружение
+        разработчика. Инцидент 2026-11-30: из worktree со ссылкой ``.venv`` на
+        общий venv так был переустановлен editable основного окружения. Гейт:
+        ``tests/unit/test_env_sync_gate.py``.
+        """
+        import subprocess
+        import sys
+
+        repo_root = Path(__file__).resolve().parents[4]
         result = subprocess.run(
-            ["make", "layers"], capture_output=True, text=True, timeout=120
+            [sys.executable, str(repo_root / "tools" / "check_layers.py")],
+            capture_output=True,
+            text=True,
+            timeout=120,
+            cwd=repo_root,
         )
         assert result.returncode == 0, (
-            f"`make layers` should pass after ADR-0286 matrix update.\n"
+            f"check_layers.py should pass after ADR-0286 matrix update.\n"
             f"stderr: {result.stderr[-500:]}"
         )
 

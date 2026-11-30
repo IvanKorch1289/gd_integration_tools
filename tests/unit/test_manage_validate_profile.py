@@ -10,6 +10,7 @@ Ponytail/YAGNI:
 from __future__ import annotations
 
 import subprocess
+import sys
 from pathlib import Path
 from unittest.mock import patch
 
@@ -84,10 +85,14 @@ def test_validate_profile_prod_with_debug_true_errors(
 
         mock_path.side_effect = path_side_effect
         # Verify via subprocess (simpler than mocking Path)
+        # Напрямую через sys.executable, без `uv run`: тот синхронизирует
+        # окружение проекта — побочный эффект unit-теста (гейт:
+        # tests/unit/test_env_sync_gate.py).
         result = subprocess.run(
-            ["uv", "run", "python", "manage.py", "validate-profile", "prod"],
+            [sys.executable, "manage.py", "validate-profile", "prod"],
             capture_output=True,
             text=True,
+            timeout=120,
             cwd=Path(__file__).parent.parent.parent,
         )
         # Should detect critical issues (app.debug=true, cors_origins=*)
