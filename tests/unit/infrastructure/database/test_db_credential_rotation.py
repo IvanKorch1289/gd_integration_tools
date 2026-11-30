@@ -248,8 +248,15 @@ def test_external_registry_recreated_on_credential_change() -> None:
 # ── (3) регистратор пула main-БД ────────────────────────────────────────
 
 
-def test_db_pool_registrar_called_after_rotation() -> None:
+def test_db_pool_registrar_called_after_rotation(_restore_main_password: None) -> None:
     """После ротации пул main-БД пере-регистрируется в мониторах.
+
+    Пароль main-БД восстанавливается после теста: без фикстуры тест оставлял в
+    глобальных настройках «rotated-secret», и при другом порядке
+    ``test_engine_recreated_on_dsn_change`` /
+    ``test_apply_db_credential_rotation_awaits_dispose`` не видели смены DSN
+    (полный перемешанный прогон, seed 101; воспроизведение — эти три теста в
+    таком порядке).
 
     Без пере-регистрации мониторы держали бы объект пула **старого** engine'а
     и пинговали бы его по отозванным кредам.
