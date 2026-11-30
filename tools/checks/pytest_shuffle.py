@@ -45,4 +45,6 @@ def pytest_collection_modifyitems(items: list[object]) -> None:
         seed = int(raw_seed)
     except ValueError:
         return
-    random.Random(seed).shuffle(items)  # type: ignore[arg-type]
+    # Не криптография: детерминированная перестановка порядка тестов по seed.
+    rng = random.Random(seed)  # noqa: S311 — псевдослучайный генератор уместен
+    rng.shuffle(items)  # type: ignore[arg-type]
