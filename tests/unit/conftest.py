@@ -461,6 +461,30 @@ def _reset_app_state_singletons():
 
 
 @_pytest.fixture(autouse=True)
+def _reset_circuit_breaker_registry():
+    """Сбрасывать реестр автоматов защиты после каждого теста.
+
+    Именованные breaker'ы (``http_client``, ``llm_call_processor``, …) живут в
+    процесс-глобальном реестре, а порог считается на каждую попытку под
+    ``guard()``. «Отказные» тесты одного модуля набирали порог, и следующий
+    тест на успех падал с ``Circuit … is open`` — в зависимости от порядка
+    (полный перемешанный прогон, seed 101/202/303: ``test_base_client``,
+    ``test_llmcall_processor``). Точечный сброс в одном модуле покрывал лишь
+    одного polluter'а — как и с DI-override'ами и синглтонами выше, сброс
+    делается после **каждого** теста. ``BreakerRegistry.reset()`` предназначен
+    именно для фикстур.
+
+    Yields:
+        None — внутри блока состояние не меняется.
+
+    """
+    yield
+    from src.backend.core.resilience.breaker import get_breaker_registry
+
+    get_breaker_registry().reset()
+
+
+@_pytest.fixture(autouse=True)
 def _reset_correlation_context():
     """Сбрасывать correlation/request/tenant ContextVar'ы после каждого теста.
 

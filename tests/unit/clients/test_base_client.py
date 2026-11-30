@@ -15,6 +15,7 @@
 
 from __future__ import annotations
 
+import contextlib
 from typing import Any
 from unittest.mock import AsyncMock, MagicMock
 
@@ -411,3 +412,39 @@ async def test_http_client_auth_token_sets_authorization(fast_retry: None) -> No
         assert captured.get("authorization") == "Bearer my-token"
     finally:
         await client.close()
+
+
+class TestCircuitBreakerIsolationBetweenTests:
+    """Реестр автоматов защиты чист между тестами (autouse-фикстура conftest).
+
+    ``http_client`` — именованный breaker процесс-глобального реестра. Три
+    «отказных» теста подряд (``exhausts_retries_and_raises`` →
+    ``circuit_breaker_records_failures`` → ``circuit_breaker_opens_after_threshold``)
+    набирали порог, и следующий тест падал с ``Circuit http_client is open``
+    (полный перемешанный прогон, seed 101; воспроизведение — те же четыре
+    теста в этом порядке). Порядок тестов в классе — по определению.
+    """
+
+    async def test_first_opens_the_circuit(self, fast_retry: None) -> None:
+        """Набрать отказы до открытия цепи ``http_client``."""
+        from src.backend.core.resilience.breaker import get_breaker_registry
+
+        handler = _FlakyHandler(fail_first_n=10_000)
+        client = _patched_http_client(httpx.MockTransport(handler))
+        try:
+            for _ in range(25):
+                with contextlib.suppress(Exception):
+                    await client.make_request(method="GET", url="http://x.test/p")
+            assert get_breaker_registry().list_states().get("http_client") == "open"
+        finally:
+            await client.close()
+
+    async def test_then_circuit_is_closed_for_next_test(self, fast_retry: None) -> None:
+        """После предыдущего теста цепь закрыта: успешный запрос проходит."""
+        handler = _FlakyHandler(fail_first_n=0)
+        client = _patched_http_client(httpx.MockTransport(handler))
+        try:
+            result = await client.make_request(method="GET", url="http://x.test/p")
+        finally:
+            await client.close()
+        assert result["status_code"] == 200
