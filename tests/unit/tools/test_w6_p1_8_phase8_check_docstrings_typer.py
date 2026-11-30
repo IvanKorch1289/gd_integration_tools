@@ -20,6 +20,8 @@ from pathlib import Path
 import typer
 from typer.testing import CliRunner
 
+from src.testkit.assertions import strip_ansi
+
 # Workaround для pytest --import-mode=importlib.
 _TOOLS_PATH = Path(__file__).resolve().parents[3] / "tools" / "check_docstrings.py"
 _spec = importlib.util.spec_from_file_location("tools.check_docstrings", _TOOLS_PATH)
@@ -52,12 +54,14 @@ class TestCheckDocstringsTyperMigration:
         """--help возвращает typer-formatted help."""
         result = runner.invoke(app, ["--help"])
         assert result.exit_code == 0
-        assert "docstrings" in result.stdout
-        assert "--summary" in result.stdout
-        assert "--json" in result.stdout
-        assert "--allowlist" in result.stdout
-        assert "--module-level" in result.stdout
-        assert "--max-allowed" in result.stdout
+        # ANSI снимается: в CI rich подсвечивает флаги и разбивает их на спаны.
+        out = strip_ansi(result.stdout)
+        assert "docstrings" in out
+        assert "--summary" in out
+        assert "--json" in out
+        assert "--allowlist" in out
+        assert "--module-level" in out
+        assert "--max-allowed" in out
 
 
 class TestBackwardCompat:

@@ -18,6 +18,8 @@ from pathlib import Path
 import typer
 from typer.testing import CliRunner
 
+from src.testkit.assertions import strip_ansi
+
 # Workaround для pytest --import-mode=importlib.
 _TOOLS_PATH = Path(__file__).resolve().parents[3] / "tools" / "generate_adr_index.py"
 _spec = importlib.util.spec_from_file_location("tools.generate_adr_index", _TOOLS_PATH)
@@ -46,9 +48,11 @@ class TestGenerateAdrIndexTyperMigration:
         """--help возвращает typer-formatted help."""
         result = runner.invoke(app, ["--help"])
         assert result.exit_code == 0
-        assert "INDEX" in result.stdout
-        assert "--check" in result.stdout
-        assert "--dry-run" in result.stdout
+        # ANSI снимается: в CI rich подсвечивает флаги и разбивает их на спаны.
+        out = strip_ansi(result.stdout)
+        assert "INDEX" in out
+        assert "--check" in out
+        assert "--dry-run" in out
 
 
 class TestBackwardCompat:

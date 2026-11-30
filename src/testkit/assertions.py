@@ -29,12 +29,13 @@ Example usage::
 
 from __future__ import annotations
 
+import re
 from typing import Any
 
 from src.backend.core.interfaces.audit import AuditRecord
 from src.backend.infrastructure.observability.memory_metrics import MemoryMetricsBackend
 
-__all__ = ("assert_audit_event", "assert_metric_recorded")
+__all__ = ("assert_audit_event", "assert_metric_recorded", "strip_ansi")
 
 
 class _AssertionError(AssertionError):
@@ -227,3 +228,33 @@ def assert_metric_recorded(
         )
 
     return recorded
+
+
+# CSI-последовательности (ESC [ params intermediates final): SGR-цвет,
+# перемещение курсора, очистка строки. Именно их пишет rich при
+# force_terminal=True.
+_ANSI_CSI_RE = re.compile(r"\x1b\[[0-?]*[ -/]*[@-~]")
+
+
+def strip_ansi(text: str) -> str:
+    """Удалить из текста ANSI-последовательности (CSI/SGR).
+
+    Нужно для проверок вывода CLI: в CI typer включает принудительный
+    терминал (``typer/rich_utils.py``: ``FORCE_TERMINAL=True`` при
+    заданной переменной ``GITHUB_ACTIONS``), и rich-подсветка разбивает
+    имя флага на отдельные styled-спаны (``--update-ratchet`` →
+    ``-``/``-update``/``-ratchet``). Без снятия ANSI литеральной
+    подстроки ``--flag`` в выводе нет, хотя сам флаг в help присутствует.
+
+    Args:
+        text: Исходный текст (вывод CLI).
+
+    Returns:
+        Тот же текст без ANSI-последовательностей.
+
+    Example::
+
+        >>> strip_ansi("\\x1b[1m--update-ratchet\\x1b[0m")
+        '--update-ratchet'
+    """
+    return _ANSI_CSI_RE.sub("", text)

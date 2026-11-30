@@ -18,6 +18,8 @@ from pathlib import Path
 import typer
 from typer.testing import CliRunner
 
+from src.testkit.assertions import strip_ansi
+
 # Workaround для pytest --import-mode=importlib.
 _TOOLS_PATH = Path(__file__).resolve().parents[3] / "tools" / "scaffold.py"
 _spec = importlib.util.spec_from_file_location("tools.scaffold", _TOOLS_PATH)
@@ -54,9 +56,11 @@ class TestScaffoldTyperMigration:
         """processor --help возвращает typer-formatted options."""
         result = runner.invoke(app, ["processor", "--help"])
         assert result.exit_code == 0
-        assert "--name" in result.stdout
-        assert "--module" in result.stdout
-        assert "--dry-run" in result.stdout
+        # ANSI снимается: в CI rich подсвечивает флаги и разбивает их на спаны.
+        out = strip_ansi(result.stdout)
+        assert "--name" in out
+        assert "--module" in out
+        assert "--dry-run" in out
 
 
 class TestBackwardCompat:

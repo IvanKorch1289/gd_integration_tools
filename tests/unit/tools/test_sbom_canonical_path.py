@@ -11,9 +11,115 @@
 
 from __future__ import annotations
 
+import json
+import re
+import shutil
+import subprocess
+import sys
 from pathlib import Path
 
+import pytest
+
 _ROOT = Path(__file__).resolve().parents[3]
+
+# Минимальная версия cryptography, при которой SBOM считается актуальным
+# (lock pin — cryptography>=49.0.0; порог 42 — исторический из D-AUDIT-A11-5).
+_MIN_CRYPTO_MAJOR = 42
+
+
+def _version_tuple(version: str) -> tuple[int, ...]:
+    """Разобрать версию в кортеж чисел для сравнения.
+
+    Args:
+        version: Строка версии (например ``"50.0.1"`` или ``"50.0.1rc1"``).
+
+    Returns:
+        Кортеж целых частей версии; нечисловые хвосты (``rc1``) отбрасываются.
+    """
+    parts: list[int] = []
+    for chunk in version.split("."):
+        digits = re.match(r"\d+", chunk)
+        parts.append(int(digits.group()) if digits else 0)
+    return tuple(parts)
+
+
+def _assert_sbom_is_current(sbom_path: Path) -> None:
+    """Проверить, что SBOM непуст и содержит актуальную версию cryptography.
+
+    Args:
+        sbom_path: Путь к CycloneDX SBOM (JSON).
+
+    Raises:
+        AssertionError: Если файл пуст, не парсится, не содержит компонента
+            ``cryptography`` или содержит только устаревшую версию.
+    """
+    assert sbom_path.stat().st_size, (
+        f"SBOM {sbom_path} пуст — генерация не завершена, проверять нечего"
+    )
+    data = json.loads(sbom_path.read_text(encoding="utf-8"))
+    components = data.get("components", [])
+    versions = [
+        str(c.get("version", ""))
+        for c in components
+        if c.get("name", "").lower() == "cryptography"
+    ]
+    assert versions, "cryptography не найден в SBOM"
+    # В одном SBOM могут лежать версии одного пакета из разных окружений
+    # (например, site-packages другого интерпретатора) — актуальной считается
+    # МАКСИМАЛЬНАЯ версия; полностью устаревший SBOM (только 41.0.7) падает.
+    newest = max(versions, key=_version_tuple)
+    major = _version_tuple(newest)[0]
+    assert major >= _MIN_CRYPTO_MAJOR, (
+        f"cryptography {newest} (SBOM) устарел — lock pin требует ≥49.0.0. "
+        "Это указывает на stale SBOM (D-AUDIT-A11-5 NOT DONE carry-over)."
+    )
+
+
+@pytest.fixture(scope="module")
+def canonical_sbom(tmp_path_factory: pytest.TempPathFactory) -> Path:
+    """Сгенерировать canonical SBOM во временный каталог.
+
+    ``dist/`` — каталог build-артефактов (gitignored), в CI группа
+    ``tests/unit/tools`` его не генерирует, поэтому проверять нечего.
+    SBOM генерируется тестом в ``tmp_path``: рабочее дерево остаётся чистым
+    (иначе манифест готовности считает дерево «грязным» — BLOCKED).
+
+    Returns:
+        Путь к сгенерированному ``sbom.cdx.json``.
+
+    Raises:
+        pytest.skip.Exception: ``cyclonedx-py`` недоступен (extra ``security``
+            не установлен) — проверка помечается NOT_RUN с явной причиной.
+        pytest.fail.Exception: Инструмент есть, но генерация упала. Сломанный
+            генератор — провал, а не «не выполнено»: skip здесь спрятал бы
+            регресс за зелёным прогоном.
+    """
+    if shutil.which("cyclonedx-py") is None:
+        pytest.skip(
+            "cyclonedx-py недоступен (extra 'security' не установлен) — "
+            "SBOM в этом окружении не генерируется, проверка NOT_RUN"
+        )
+    out_dir = tmp_path_factory.mktemp("sbom")
+    result = subprocess.run(
+        [
+            sys.executable,
+            str(_ROOT / "tools" / "checks" / "generate_sbom.py"),
+            "--output-dir",
+            str(out_dir),
+        ],
+        capture_output=True,
+        text=True,
+        timeout=300,
+        check=False,
+        cwd=str(_ROOT),
+    )
+    sbom = out_dir / "sbom.cdx.json"
+    if result.returncode != 0 or not sbom.exists():
+        pytest.fail(
+            f"canonical SBOM не сгенерирован (exit={result.returncode}): "
+            f"{result.stderr.strip()[-300:]}"
+        )
+    return sbom
 
 
 class TestSBOMCanonicalPath:
@@ -87,6 +193,13 @@ class TestSBOMRegeneratedCurrent:
     - Canonical ``dist/sbom/sbom.cdx.json`` сгенерирован через fallback
       (importlib.metadata), pip-audit dry-run блокирован yanked
       presidio-analyzer==2.2.362 (требует отдельного lock-fix).
+
+    Аудит 2026-11-25 (CI run 45599302313): ``dist/`` — каталог build-артефактов
+    (gitignored), группа ``tests/unit/tools`` его не генерирует, поэтому
+    проверка существования артефакта была env-зависимой (в CI падала, локально
+    проходила на устаревшем артефакте). Теперь SBOM генерируется тестом во
+    временный каталог (дерево остаётся чистым), а при отсутствии
+    ``cyclonedx-py`` проверка помечается NOT_RUN с явной причиной.
     """
 
     def test_legacy_sbom_cdx_json_does_not_exist(self) -> None:
@@ -98,42 +211,34 @@ class TestSBOMRegeneratedCurrent:
             "Canonical path — dist/sbom/sbom.cdx.json."
         )
 
-    def test_canonical_sbom_exists(self) -> None:
-        """Canonical ``dist/sbom/sbom.cdx.json`` существует."""
-        canonical = _ROOT / "dist" / "sbom" / "sbom.cdx.json"
-        assert canonical.exists(), (
-            f"Canonical {canonical} не найден. "
-            "Запустите `make sbom` (или fallback через importlib.metadata)."
+    def test_canonical_sbom_exists(self, canonical_sbom: Path) -> None:
+        """Сгенерированный canonical SBOM существует и непуст."""
+        assert canonical_sbom.exists(), f"Canonical SBOM не найден: {canonical_sbom}"
+        assert canonical_sbom.stat().st_size, (
+            f"Canonical SBOM {canonical_sbom} пуст — генерация не завершена"
         )
 
-    def test_canonical_sbom_has_current_cryptography(self) -> None:
+    def test_canonical_sbom_has_current_cryptography(
+        self, canonical_sbom: Path
+    ) -> None:
         """Canonical SBOM содержит cryptography≥49.0.0 (не stale 41.0.7)."""
-        import json
+        _assert_sbom_is_current(canonical_sbom)
 
-        canonical = _ROOT / "dist" / "sbom" / "sbom.cdx.json"
-        if not canonical.exists():
-            import pytest
+    def test_stale_or_empty_sbom_is_rejected(self, tmp_path: Path) -> None:
+        """Проверка актуальности реально падает на устаревшем/пустом SBOM.
 
-            pytest.skip("canonical SBOM not yet generated")
-        if not canonical.stat().st_size:
-            # Пустой артефакт (прерванная генерация) — не SBOM: проверять
-            # нечего, гейт пропускается, как и при отсутствии файла.
-            import pytest
+        Без этого теста проверка была бы «вакуумной»: в CI ``cyclonedx-py``
+        нет, SBOM не генерируется, и ветка «stale» никогда не проверялась бы.
+        """
+        empty = tmp_path / "empty.json"
+        empty.write_text("", encoding="utf-8")
+        with pytest.raises(AssertionError):
+            _assert_sbom_is_current(empty)
 
-            pytest.skip("canonical SBOM пуст (генерация не завершена)")
-
-        data = json.loads(canonical.read_text(encoding="utf-8"))
-        components = data.get("components", [])
-        crypto_versions = [
-            c.get("version")
-            for c in components
-            if c.get("name", "").lower() == "cryptography"
-        ]
-        assert crypto_versions, "cryptography не найден в SBOM"
-        version = crypto_versions[0]
-        # Strip patch suffix for comparison
-        major_minor = ".".join(version.split(".")[:2])
-        assert int(major_minor.split(".")[0]) >= 42, (
-            f"cryptography {version} (SBOM) устарел — lock pin требует ≥49.0.0. "
-            "Это указывает на stale SBOM (D-AUDIT-A11-5 NOT DONE carry-over)."
+        stale = tmp_path / "stale.json"
+        stale.write_text(
+            json.dumps({"components": [{"name": "cryptography", "version": "41.0.7"}]}),
+            encoding="utf-8",
         )
+        with pytest.raises(AssertionError):
+            _assert_sbom_is_current(stale)

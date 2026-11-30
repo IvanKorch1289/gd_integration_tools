@@ -14,6 +14,7 @@ from __future__ import annotations
 
 from typer.testing import CliRunner
 
+from src.testkit.assertions import strip_ansi
 from tools.import_wsdl import app, main
 
 runner = CliRunner()
@@ -32,11 +33,13 @@ class TestImportWsdlTyperMigration:
         """--help выводит typer-formatted таблицу (rich rendering)."""
         result = runner.invoke(app, ["--help"])
         assert result.exit_code == 0
-        assert "WSDL" in result.stdout
-        assert "--url" in result.stdout
-        assert "--connector" in result.stdout
-        assert "--write" in result.stdout
-        assert "--output-dir" in result.stdout
+        # ANSI снимается: в CI rich подсвечивает флаги и разбивает их на спаны.
+        out = strip_ansi(result.stdout)
+        assert "WSDL" in out
+        assert "--url" in out
+        assert "--connector" in out
+        assert "--write" in out
+        assert "--output-dir" in out
 
     def test_missing_required_args_exits_2(self) -> None:
         """Без --url/--connector typer должен exit code 2 + error message."""

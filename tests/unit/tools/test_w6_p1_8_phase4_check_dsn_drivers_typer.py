@@ -19,6 +19,8 @@ from pathlib import Path
 import typer
 from typer.testing import CliRunner
 
+from src.testkit.assertions import strip_ansi
+
 # Workaround для pytest --import-mode=importlib.
 _TOOLS_PATH = Path(__file__).resolve().parents[3] / "tools" / "check_dsn_drivers.py"
 _spec = importlib.util.spec_from_file_location("tools.check_dsn_drivers", _TOOLS_PATH)
@@ -47,8 +49,10 @@ class TestCheckDsnDriversTyperMigration:
         """--help возвращает typer-formatted help."""
         result = runner.invoke(app, ["--help"])
         assert result.exit_code == 0
-        assert "DSN driver availability check" in result.stdout
-        assert "--ci" in result.stdout
+        # ANSI снимается: в CI rich подсвечивает флаги и разбивает их на спаны.
+        out = strip_ansi(result.stdout)
+        assert "DSN driver availability check" in out
+        assert "--ci" in out
 
 
 class TestBackwardCompat:

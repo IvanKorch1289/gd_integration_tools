@@ -26,6 +26,8 @@ from pathlib import Path
 
 import pytest
 
+from src.testkit.assertions import strip_ansi
+
 PROJECT_ROOT = Path(__file__).resolve().parents[3]
 HOOK_PATH = PROJECT_ROOT / "tools" / "git_hooks" / "pre-receive"
 CHECKER_PATH = PROJECT_ROOT / "tools" / "check_docstrings.py"
@@ -264,7 +266,9 @@ def test_cli_unknown_flag_errors() -> None:
         check=False,
     )
     assert proc.returncode == 2
-    assert "--no-such-flag" in proc.stderr or "unrecognized" in proc.stderr.lower()
+    # В CI rich печатает usage-ошибку с ANSI-подсветкой → снимаем ANSI.
+    err = strip_ansi(proc.stderr)
+    assert "--no-such-flag" in err or "unrecognized" in err.lower()
 
 
 # --------------------------------------------------------------------------- #

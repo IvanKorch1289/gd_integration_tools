@@ -9,6 +9,7 @@ from __future__ import annotations
 
 from typer.testing import CliRunner
 
+from src.testkit.assertions import strip_ansi
 from tools.import_postman import app, main
 
 runner = CliRunner()
@@ -27,11 +28,13 @@ class TestImportPostmanTyperMigration:
         """--help выводит typer-formatted таблицу."""
         result = runner.invoke(app, ["--help"])
         assert result.exit_code == 0
-        assert "Postman" in result.stdout
-        assert "--file" in result.stdout
-        assert "--connector" in result.stdout
-        assert "--write" in result.stdout
-        assert "--output-dir" in result.stdout
+        # ANSI снимается: в CI rich подсвечивает флаги и разбивает их на спаны.
+        out = strip_ansi(result.stdout)
+        assert "Postman" in out
+        assert "--file" in out
+        assert "--connector" in out
+        assert "--write" in out
+        assert "--output-dir" in out
 
     def test_no_argparse_import(self) -> None:
         """В import_postman.py НЕ должно быть import argparse."""

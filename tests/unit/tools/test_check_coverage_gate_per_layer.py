@@ -18,6 +18,7 @@ from __future__ import annotations
 
 from pathlib import Path
 
+from src.testkit.assertions import strip_ansi
 from tools.check_coverage_gate import _parse_thresholds_file, check_per_layer_thresholds
 
 
@@ -66,8 +67,10 @@ def test_per_layer_subcommand_registered() -> None:
     assert result.returncode == 0, (
         f"`tools/check_coverage_gate.py per-layer --help` failed: {result.stderr}"
     )
-    assert "per-layer" in result.stdout.lower()
-    assert "--thresholds" in result.stdout
+    # ANSI снимается: в CI rich подсвечивает флаги и разбивает их на спаны.
+    out = strip_ansi(result.stdout)
+    assert "per-layer" in out.lower()
+    assert "--thresholds" in out
 
 
 def test_makefile_uses_python_variant() -> None:

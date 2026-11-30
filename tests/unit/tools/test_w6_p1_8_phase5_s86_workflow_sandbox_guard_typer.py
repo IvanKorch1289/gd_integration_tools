@@ -19,6 +19,8 @@ from pathlib import Path
 import typer
 from typer.testing import CliRunner
 
+from src.testkit.assertions import strip_ansi
+
 # Workaround для pytest --import-mode=importlib.
 _TOOLS_PATH = (
     Path(__file__).resolve().parents[3] / "tools" / "s86_workflow_sandbox_guard.py"
@@ -51,9 +53,11 @@ class TestS86WorkflowSandboxGuardTyperMigration:
         """--help возвращает typer-formatted help."""
         result = runner.invoke(app, ["--help"])
         assert result.exit_code == 0
-        assert "S86" in result.stdout or "Temporal" in result.stdout
-        assert "--path" in result.stdout
-        assert "--verbose" in result.stdout
+        # ANSI снимается: в CI rich подсвечивает флаги и разбивает их на спаны.
+        out = strip_ansi(result.stdout)
+        assert "S86" in out or "Temporal" in out
+        assert "--path" in out
+        assert "--verbose" in out
 
 
 class TestBackwardCompat:

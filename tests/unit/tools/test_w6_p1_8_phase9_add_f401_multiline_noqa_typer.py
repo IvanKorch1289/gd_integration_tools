@@ -21,6 +21,8 @@ from pathlib import Path
 import typer
 from typer.testing import CliRunner
 
+from src.testkit.assertions import strip_ansi
+
 # Workaround для pytest --import-mode=importlib.
 _TOOLS_PATH = (
     Path(__file__).resolve().parents[3] / "tools" / "add_f401_multiline_noqa.py"
@@ -53,10 +55,12 @@ class TestAddF401MultilineNoqaTyperMigration:
         """--help возвращает typer-formatted help."""
         result = runner.invoke(app, ["--help"])
         assert result.exit_code == 0
-        assert "F401" in result.stdout or "imports" in result.stdout
-        assert "--root" in result.stdout
-        assert "--verbose" in result.stdout
-        assert "--apply" in result.stdout
+        # ANSI снимается: в CI rich подсвечивает флаги и разбивает их на спаны.
+        out = strip_ansi(result.stdout)
+        assert "F401" in out or "imports" in out
+        assert "--root" in out
+        assert "--verbose" in out
+        assert "--apply" in out
 
 
 class TestBackwardCompat:
@@ -99,8 +103,9 @@ class TestSafetyDefaults:
         """--apply флаг переключает в write mode."""
         # Проверяем что флаг есть в --help.
         result = runner.invoke(app, ["--help"])
-        assert "--apply" in result.stdout
-        assert "Apply changes" in result.stdout
+        out = strip_ansi(result.stdout)
+        assert "--apply" in out
+        assert "Apply changes" in out
 
 
 class TestImportsWork:

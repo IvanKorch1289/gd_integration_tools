@@ -17,6 +17,8 @@ from pathlib import Path
 
 import pytest
 
+from src.testkit.assertions import strip_ansi
+
 
 @pytest.fixture
 def tmp_baseline(tmp_path: Path) -> Path:
@@ -209,6 +211,7 @@ class TestUpdateRatchetCliIntegration:
             text=True,
             timeout=10,
         )
-        assert "--update-ratchet" in result.stdout, (
+        # ANSI снимается: в CI rich подсвечивает флаги и разбивает их на спаны.
+        assert "--update-ratchet" in strip_ansi(result.stdout), (
             f"ADR-0285 Item 5 flag missing from CLI help. Got: {result.stdout[:500]}"
         )

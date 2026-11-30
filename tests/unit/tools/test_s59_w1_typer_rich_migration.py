@@ -19,6 +19,8 @@ from pathlib import Path
 import pytest
 from typer.testing import CliRunner
 
+from src.testkit.assertions import strip_ansi
+
 # === Shared fixtures ===
 
 runner = CliRunner()  # Click 8.3+: mix_stderr kwarg removed
@@ -62,8 +64,10 @@ def test_check_feature_flags_help() -> None:
 
     result = runner.invoke(app, ["--help"])
     assert result.exit_code == 0
-    assert "--allow-non-off" in result.stdout
-    assert "default-OFF" in result.stdout or "default-OFF policy" in result.stdout
+    # ANSI снимается: в CI rich подсвечивает флаги и разбивает их на спаны.
+    out = strip_ansi(result.stdout)
+    assert "--allow-non-off" in out
+    assert "default-OFF" in out or "default-OFF policy" in out
 
 
 def test_check_feature_flags_runs() -> None:

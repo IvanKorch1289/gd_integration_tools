@@ -15,6 +15,8 @@ import subprocess
 import sys
 from pathlib import Path
 
+from src.testkit.assertions import strip_ansi
+
 BASELINE_PATH = Path("tests/perf/baseline.json")
 PERF_GATE_PATH = Path("tools/perf_gate.py")
 
@@ -56,11 +58,11 @@ def test_perf_gate_module_importable() -> None:
         f"stderr: {result.stderr[:500]}"
     )
     # Проверяем, что help содержит ключевые аргументы (Sprint 6 K2: + --baseline + --strict).
-    assert "--scenario" in result.stdout, (
-        "--scenario должен быть в справке perf_gate.py"
-    )
-    assert "--baseline" in result.stdout, "S6 K2: --baseline должен быть в справке"
-    assert "--strict" in result.stdout, "S6 K2: --strict должен быть в справке"
+    # ANSI снимается: в CI rich подсвечивает флаги и разбивает их на спаны.
+    out = strip_ansi(result.stdout)
+    assert "--scenario" in out, "--scenario должен быть в справке perf_gate.py"
+    assert "--baseline" in out, "S6 K2: --baseline должен быть в справке"
+    assert "--strict" in out, "S6 K2: --strict должен быть в справке"
 
 
 def test_baseline_has_sprint6_blocks() -> None:

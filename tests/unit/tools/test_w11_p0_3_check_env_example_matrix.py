@@ -22,6 +22,7 @@ from pathlib import Path
 import pytest
 from typer.testing import CliRunner
 
+from src.testkit.assertions import strip_ansi
 from tools.config_secret_rules import is_secret_name
 
 _TOOLS_PATH = Path(__file__).resolve().parents[3] / "tools" / "check_env_example.py"
@@ -237,7 +238,9 @@ class TestCliMatrix:
         """--help упоминает --matrix flag."""
         result = runner.invoke(app, ["--help"])
         assert result.exit_code == 0
-        assert "--matrix" in result.stdout
+        # CI (GITHUB_ACTIONS) → rich подсвечивает флаг и разбивает его на
+        # styled-спаны → ANSI снимаем, проверка остаётся по точному тексту.
+        assert "--matrix" in strip_ansi(result.stdout)
 
     def test_default_mode_exits_zero_on_warnings(self) -> None:
         """Default mode: warn (exit 0) даже если missing vars (W11 P0-3 soft-warn)."""
