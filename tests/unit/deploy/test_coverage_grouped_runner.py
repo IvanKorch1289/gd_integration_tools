@@ -48,8 +48,19 @@ FAKE_PYTHON: str = """\
 # Фейковый интерпретатор: `-m pytest` имитирует прогон группы, остальное
 # исполняет настоящий интерпретатор.
 REAL={real}
+# Под внешним pytest-cov (--cov) каждый подпроцесс получает COV_CORE_* и
+# .pth-хук pytest-cov включает в нём свой трассировщик: «прогон» фейка
+# измерялся чужим coverage, часть не записывалась, а combine отвечал
+# «No data to combine» — тест был красным ровно в CI-режиме (--cov + xdist).
+# Перехват снимается: фейк пишет свою часть покрытия сам. COVERAGE_RCFILE —
+# тоже: с ним внутренние coverage-процессы берут конфиг проекта (source = src).
+unset COV_CORE_SOURCE COV_CORE_CONFIG COV_CORE_DATAFILE
+unset COVERAGE_PROCESS_START COVERAGE_PROCESS_CONFIG COVERAGE_RCFILE
 if [[ "${{1:-}}" == "-m" && "${{2:-}}" == "pytest" ]]; then
     echo "$COVERAGE_FILE" >> "$CALLS_LOG"
+    # Старый отчёт о статусе дожил до старта первой группы — раннер обязан
+    # удалить его до запуска.
+    [[ -e "$STATUS_OUT" ]] && touch "$STALE_LOG"
     cat > /dev/null  # имитация теста, читающего унаследованный stdin (fd 0)
     if [[ -z "${{FAKE_SKIP_COVERAGE:-}}" ]]; then
         "$REAL" -c 'import os, coverage; c = coverage.Coverage(data_file=os.environ["COVERAGE_FILE"]); c.start(); import sample_mod; c.stop(); c.save()'
@@ -90,6 +101,7 @@ def repo(tmp_path: Path) -> dict[str, Any]:
             "COVERAGE_DIR": str(tmp_path / "parts"),
             "STATUS_OUT": str(tmp_path / "status" / "coverage-groups.json"),
             "CALLS_LOG": str(calls_log),
+            "STALE_LOG": str(tmp_path / "stale-status-present"),
         },
     }
 
@@ -196,3 +208,27 @@ def test_list_groups_runs_no_pytest(repo: dict[str, Any]) -> None:
         "unit_root_files",
     ]
     assert "excluded\ttests/chaos" in output.splitlines()
+
+
+def test_stale_status_is_removed_before_first_group(repo: dict[str, Any]) -> None:
+    """Отчёт прошлого запуска удаляется до старта первой группы.
+
+    Прерванный прогон (kill, таймаут job'а) не оставляет старый
+    ``coverage-groups.json``, выглядящий свежим: consumer'ы (manifest
+    готовности, загрузка артефакта с ``if: always()``) прочитали бы его как
+    результат текущего запуска. Фейк отмечает, если файл существует на
+    момент запуска группы.
+
+    Args:
+        repo: Временное дерево.
+    """
+    repo["status"].parent.mkdir(parents=True)
+    repo["status"].write_text(
+        '{"summary": {"groups": 1, "failed": 0}}', encoding="utf-8"
+    )
+    code, status, output = _run(repo)
+    assert code == 0, output
+    assert not Path(repo["env"]["STALE_LOG"]).exists(), (
+        "старый отчёт о статусе дожил до запуска первой группы"
+    )
+    assert status is not None and status["summary"]["groups"] == 3
