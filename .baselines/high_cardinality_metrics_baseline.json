@@ -539,7 +539,7 @@
     "file": "src/backend/infrastructure/observability/plugin_resource_monitor.py",
     "full_call": "_CPU_GAUGE.labels(plugin=metrics.plugin)",
     "label": "plugin",
-    "line": 251,
+    "line": 285,
     "reason": "label 'plugin' — verify cardinality. If high (per-tenant, per-user), move to traces/logs.",
     "severity": "WARNING"
   },
@@ -547,7 +547,7 @@
     "file": "src/backend/infrastructure/observability/plugin_resource_monitor.py",
     "full_call": "_RSS_GAUGE.labels(plugin=metrics.plugin)",
     "label": "plugin",
-    "line": 252,
+    "line": 286,
     "reason": "label 'plugin' — verify cardinality. If high (per-tenant, per-user), move to traces/logs.",
     "severity": "WARNING"
   },
@@ -555,7 +555,7 @@
     "file": "src/backend/infrastructure/observability/plugin_resource_monitor.py",
     "full_call": "_RPS_COUNTER.labels(plugin=plugin)",
     "label": "plugin",
-    "line": 117,
+    "line": 120,
     "reason": "label 'plugin' — verify cardinality. If high (per-tenant, per-user), move to traces/logs.",
     "severity": "WARNING"
   },
