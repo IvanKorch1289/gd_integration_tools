@@ -756,6 +756,41 @@ class TestReleaseAuditScannerContract:
         assert data["status"] == "ERROR"
         assert data["scanner_exit_code"] == 2
 
+    def test_scanner_found_vulns_exit_without_findings_is_error(
+        self, tmp_path: Path, scanner: Path, allowlist: Path
+    ) -> None:
+        """Код сканера 1 («есть находки») при пустом отчёте — ERROR, не CLEAN.
+
+        Код 1 терпится только вместе с находками в отчёте: если сканер
+        сигналит о находках, а отчёт их не содержит, результату верить
+        нельзя. Ветка держалась только структурой условия (повторное ревью
+        2026-11-30, INFO-2).
+
+        Args:
+            tmp_path: Временный каталог pytest.
+            scanner: Фальшивый сканер.
+            allowlist: Файл allowlist.
+        """
+        report = _write_report(tmp_path / "src.json", _CLEAN_REPORT)
+        status = tmp_path / "status.json"
+        result = _run_release_gate(
+            [
+                "--report",
+                str(tmp_path / "out.json"),
+                "--status-out",
+                str(status),
+                "--allowlist",
+                str(allowlist),
+                "--scanner",
+                str(scanner),
+            ],
+            env={"FAKE_REPORT": str(report), "FAKE_EXIT": "1"},
+        )
+        assert result.returncode == 2, result.stderr
+        data = _status(status)
+        assert data["status"] == "ERROR"
+        assert data["scanner_exit_code"] == 1
+
 
 class TestReleaseAuditGateMode:
     """Режим гейта: решение по сохранённой классификации."""

@@ -182,7 +182,6 @@ coverage.json
 artifacts/release/attestation.ref
 artifacts/release/coverage-groups.json
 artifacts/release/evidence.json
-artifacts/release/logs/
 artifacts/diagnostics/
 
 # Sprint 8B additions (2026-05-18)

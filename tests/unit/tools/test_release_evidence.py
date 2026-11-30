@@ -686,7 +686,7 @@ class TestAttestationContract:
 
 
 class TestNotRunSuites:
-    """Наборы, которые не выполнялись: видимы, но не блокируют по умолчанию."""
+    """Наборы, которые не выполнялись: видимы всегда; блокируют failed и unknown."""
 
     def _suite_report(self, tmp_path: Path) -> Path:
         """Записать отчёт раннера о выполненных наборах.

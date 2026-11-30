@@ -734,8 +734,9 @@ def collect_manifest(
         else:
             manifest.dependency_audit = audit
 
-    # Наборы тестов, которые НЕ выполнялись: видимы в манифесте всегда,
-    # но блокируют вердикт только при явном требовании (--require-full-suite).
+    # Наборы тестов, которые НЕ выполнялись: видимы в манифесте всегда.
+    # failed и unknown блокируют и без --require-full-suite; not_run и
+    # skipped — только при явном требовании.
     if suite_status:
         manifest.not_run_suites = _load_suite_status(Path(suite_status))
 
