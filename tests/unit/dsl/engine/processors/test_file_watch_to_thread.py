@@ -56,7 +56,6 @@ class TestFileWatchUsesToThread:
             assert len(call_args) >= 2, (
                 f"Expected asyncio.to_thread calls, got {len(call_args)}"
             )
-            # Первый вызов — isdir().
             # isdir должен вызываться через to_thread. Не «первым вызовом»:
             # asyncio.to_thread глобален, и при активном асинхронном sink'е
             # логирования первым может оказаться его ConsoleJsonLogSink._write_bytes

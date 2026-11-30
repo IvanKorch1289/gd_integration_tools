@@ -31,8 +31,10 @@ def _ensure_dev_env(monkeypatch: pytest.MonkeyPatch) -> None:
     Тесты которые тестируют fail-closed (cycle 33) явно patch'ат флаг
     обратно в True внутри test-body.
     """
-    if "GD_INTEGRATION_PRODUCTION" in os.environ:
-        del os.environ["GD_INTEGRATION_PRODUCTION"]
+    # Через monkeypatch: прямая запись ``del os.environ[...]`` не восстанавливается
+    # и защита окружения давала каждому тесту модуля ошибку teardown, если ключ
+    # был выставлен (24 errors при ``GD_INTEGRATION_PRODUCTION=1``).
+    monkeypatch.delenv("GD_INTEGRATION_PRODUCTION", raising=False)
     # Разрешаем in-process для dev-legacy-тестов (DeprecationWarning path).
     try:
         from src.backend.core.config.features import feature_flags
