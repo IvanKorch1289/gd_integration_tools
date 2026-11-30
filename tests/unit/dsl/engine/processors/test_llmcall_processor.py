@@ -52,6 +52,24 @@ _LITELLM_PROBE = (
 )
 
 
+@pytest.fixture(autouse=True)
+def _reset_breaker_registry():
+    """Сбрасывать процесс-глобальный автомат защиты после каждого теста.
+
+    ``llm_call_processor`` — именованный breaker в едином реестре
+    (``failure_threshold=5``), отказы считаются на каждую попытку под
+    ``guard()``. Тесты на отказы набирают порог и открывают цепь; без сброса
+    она на 30 с (``recovery_timeout``) остаётся открытой для всех следующих
+    тестов процесса — order-dependent падения с ``Circuit llm_call_processor
+    is open``. ``BreakerRegistry.reset()`` предназначен именно для фикстур.
+    """
+
+    yield
+    from src.backend.core.resilience.breaker import get_breaker_registry
+
+    get_breaker_registry().reset()
+
+
 class TestCostComputation:
     """Cost contract: litellm pricing wins, local table is the fallback."""
 
@@ -323,3 +341,36 @@ class TestLLMCallProcessor:
         """to_spec returns None when no provider/model set."""
         proc = LLMCallProcessor()
         assert proc.to_spec() == {"call_llm": {}}
+
+    @pytest.mark.asyncio
+    async def test_success_after_failure_tests(self) -> None:
+        """Успешный вызов после тестов на отказы: цепь не остаётся открытой.
+
+        Регрессия (перемешанный прогон, seed 101/303): ``llm_call_processor`` —
+        процесс-глобальный автомат защиты, порог считается на каждую попытку
+        под ``guard()``. ``test_rate_limit_failure`` (3 отказа) и
+        ``test_retry_exhaustion`` (ещё 2) открывали цепь, и она на 30 с
+        оставалась открытой для всех следующих тестов процесса. Тест стоит
+        после тестов на отказы: порядок внутри класса — по определению.
+        """
+        proc = LLMCallProcessor(prompt_property="my_prompt")
+        exchange = _Exchange(body="ignored")
+        exchange.properties["my_prompt"] = "real prompt"
+
+        mock_agent = AsyncMock()
+        mock_agent.chat.return_value = "ok"
+
+        with (
+            patch(
+                "src.backend.core.config.features.feature_flags",
+                _mock_flags(enforce=False),
+            ),
+            patch(
+                "src.backend.services.ai.ai_agent.get_ai_agent_service",
+                return_value=mock_agent,
+            ),
+        ):
+            await proc.process(exchange, _Context())
+
+        messages = mock_agent.chat.await_args.kwargs["messages"]
+        assert messages[0]["content"] == "real prompt"

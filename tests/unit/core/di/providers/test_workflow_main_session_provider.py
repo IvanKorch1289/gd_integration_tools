@@ -38,16 +38,70 @@ class TestWorkflowMainSessionProvider:
     def test_override_still_supported(self) -> None:
         """Явный override провайдера по-прежнему работает."""
         from src.backend.core.di.providers.workflow import (
+            _overrides,
             get_workflow_main_session_provider,
             set_workflow_main_session_provider,
         )
 
+        key = "workflow_main_session"
+        had_override = key in _overrides
+        previous = _overrides.get(key)
         sentinel = object()
-        set_workflow_main_session_provider(sentinel)
         try:
+            set_workflow_main_session_provider(sentinel)
             assert get_workflow_main_session_provider() is sentinel
         finally:
-            set_workflow_main_session_provider(None)
+            # Снять override, а не записать None: set_...(None) — это ВЫЗНАЧЕННОЕ
+            # значение None, с ним провайдер навсегда возвращает None.
+            if had_override:
+                _overrides[key] = previous
+            else:
+                del _overrides[key]
+
+
+class TestOverrideIsolationBetweenTests:
+    """Autouse-фикстура conftest восстанавливает override'ы пакета workflow.
+
+    Регрессия (перемешанный прогон, seed 202): ``_overrides`` пакета —
+    агрегат-прокси (``MutableMapping``, не ``dict``) над dict'ами подмодулей
+    (``_workflow_core``, ``_dlq``, ...). Фикстура проверяла
+    ``isinstance(ov, dict)`` и пропускала пакет целиком — override, выставленный
+    одним тестом, переживал его, и ``get_workflow_main_session_provider()``
+    возвращал ``None`` во всех следующих тестах процесса.
+
+    Порядок тестов внутри класса фиксирован (определение), проверка сквозная:
+    сначала polluter, затем жертва.
+    """
+
+    @pytest.mark.unit
+    def test_first_sets_override(self) -> None:
+        """Polluter: выставляет override и ничего не восстанавливает сам."""
+        from src.backend.core.di.providers.workflow import (
+            get_workflow_main_session_provider,
+            set_workflow_main_session_provider,
+        )
+
+        set_workflow_main_session_provider(None)
+        assert get_workflow_main_session_provider() is None
+
+    @pytest.mark.unit
+    def test_then_override_is_gone(self) -> None:
+        """Жертва: override предыдущего теста не должен дожить до этого теста."""
+        from src.backend.core.di.providers.workflow import (
+            _overrides,
+            get_workflow_main_session_provider,
+        )
+
+        manager = get_workflow_main_session_provider()
+        leaked = "workflow_main_session" in _overrides
+        if leaked:
+            # Не отравлять следующие тесты исходом этой проверки.
+            del _overrides["workflow_main_session"]
+        assert not leaked, (
+            "override workflow_main_session пережил тест, который его выставил: "
+            "autouse-фикстура _restore_di_overrides не покрывает пакет workflow"
+        )
+        assert manager is not None
 
 
 class TestWorkflowStateRowClassProvider:

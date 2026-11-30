@@ -404,6 +404,14 @@ def pytest_collection_modifyitems(items: list[pytest.Item]) -> None:
 # напрямую; без cleanup мок утекает в следующие suite'ы ("MagicMock can't be
 # awaited" в grpc/mcp/eip при combined-прогоне). Snapshot/restore сохраняет
 # и намеренные session-scope override'ы, и изоляцию.
+#
+# 2026-11-30: пакет ``workflow`` фикстура пропускала целиком. Его ``_overrides`` —
+# агрегат-прокси (``MutableMapping``, не ``dict``) над dict'ами подмодулей
+# (``_workflow_core``, ``_dlq``, ...), и проверка ``isinstance(ov, dict)`` его
+# отсекала. Override, выставленный тестом, переживал тест — order-dependent
+# падения (``get_workflow_main_session_provider()`` возвращал ``None``).
+# Снимок делается по каждому доменному dict'у отдельно: восстановление через
+# агрегатную точку записи разнесло бы ключи по чужим доменам.
 import pytest as _pytest
 
 
@@ -413,20 +421,22 @@ def _restore_di_overrides():
     from src.backend.core.di.providers import cache as _cache
     from src.backend.core.di.providers import http as _http
     from src.backend.core.di.providers import storage as _storage
-    from src.backend.core.di.providers import workflow as _workflow
+    from src.backend.core.di.providers.workflow import _overrides_store as _store
 
-    modules = (_cache, _ai, _http, _storage, _workflow)
-    snapshot: dict[int, dict] = {}
-    for m in modules:
+    dicts: list[dict] = []
+    for m in (_cache, _ai, _http, _storage):
         ov = getattr(m, "_overrides", None)
-        if isinstance(ov, dict):
-            snapshot[id(ov)] = dict(ov)
+        if isinstance(ov, dict) and all(ov is not seen for seen in dicts):
+            dicts.append(ov)
+    for domain in getattr(_store, "_domains", ()):
+        if isinstance(domain, dict) and all(domain is not seen for seen in dicts):
+            dicts.append(domain)
+
+    snapshot = [(ov, dict(ov)) for ov in dicts]
     yield
-    for m in modules:
-        ov = getattr(m, "_overrides", None)
-        if isinstance(ov, dict) and id(ov) in snapshot:
-            ov.clear()
-            ov.update(snapshot[id(ov)])
+    for ov, saved in snapshot:
+        ov.clear()
+        ov.update(saved)
 
 
 @_pytest.fixture(autouse=True)
