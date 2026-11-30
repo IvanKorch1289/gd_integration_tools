@@ -106,6 +106,28 @@ def repo(tmp_path: Path) -> dict[str, Any]:
     }
 
 
+def _clean_env() -> dict[str, str]:
+    """Окружение без унаследованных переменных внешнего pytest/coverage-прогона.
+
+    Сам тест выполняется внутри группы внешнего раннера, который задаёт для
+    pytest ``COVERAGE_FILE=<файл данных группы>``; pytest-cov добавляет
+    ``COV_CORE_*`` и ``COVERAGE_RCFILE``. Внутренний раннер наследовал их, и
+    его ``coverage combine`` отвечал «No data to combine» — тест был красным
+    ровно в условиях CI (найдено полным прогоном исправленным раннером;
+    без ``COVERAGE_FILE`` тот же тест под ``--cov`` зелёный). Данные внешней
+    группы при этом не изменялись (проверено мутацией: файл-заглушка по
+    пути ``COVERAGE_FILE`` оставлен как был).
+
+    Returns:
+        Копия окружения процесса без переменных coverage и pytest.
+    """
+    return {
+        key: value
+        for key, value in os.environ.items()
+        if not key.startswith(("COVERAGE_", "COV_CORE_", "PYTEST_"))
+    }
+
+
 def _run(
     repo: dict[str, Any], *extra: str, **env: str
 ) -> tuple[int, dict[str, Any] | None, str]:
@@ -117,7 +139,7 @@ def _run(
     proc = subprocess.run(  # noqa: S603 — фиксированная команда
         ["bash", str(repo["runner"]), "--out", str(repo["xml"]), *extra],
         cwd=repo["root"],
-        env={**os.environ, **repo["env"], **env},
+        env={**_clean_env(), **repo["env"], **env},
         stdin=subprocess.DEVNULL,
         capture_output=True,
         text=True,
