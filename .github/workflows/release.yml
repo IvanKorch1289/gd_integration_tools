@@ -4,6 +4,22 @@ name: release
 # PyPI publish — отложен на R3. Cosign attestation образа — реализована
 # (аудит 2026-11-23, ЭТАП 4): manifest связывается с digest'ом и
 # подписанным свидетельством.
+#
+# Аудит 2026-11-25 (ЭТАП 6) — два дефекта доказательной базы:
+#   * pip-audit запускался с `|| true` → outcome шага всегда «success»,
+#     и manifest получал результат обёртки, а не сканера;
+#   * подписывался только SBOM, а «релизное свидетельство» (manifest)
+#     оставалось неподписанным, хотя документация называла релиз
+#     подписанным.
+# Теперь: аудит классифицируется (CLEAN/VULNERABILITIES/ERROR) и решает
+# отдельный обязательный гейт, а подписываются ОБА артефакта — SBOM
+# (--type cyclonedx) и сам manifest готовности (--type custom) — тем же
+# digest'ом образа.
+#
+# Повторная проверка (2026-11-30): условие READY_RC «7 обязательных workflow
+# зелёные на одном SHA» перенесено в сам release-job (тот же инструмент, что в
+# release-gate.yml), а вердикт manifest'а стал блокирующим (--assert-ready
+# в Release gate).
 
 on:
   push:
@@ -18,10 +34,24 @@ concurrency:
   group: ${{ github.workflow }}-${{ github.ref }}
   cancel-in-progress: false
 
+env:
+  # ЯКОРНЫЙ regex Subject'а сертификата cosign (keyless, GitHub OIDC):
+  #   https://github.com/<owner>/<repo>/.github/workflows/release.yml@<ref>
+  # Владелец в claim'ах GitHub сохраняет исходный регистр
+  # ("IvanKorch1289"), поэтому класс символов допускает оба варианта
+  # написания (как в image.yml). Subject офлайн не проверен (в окружении
+  # нет OIDC/cosign) — см. отчёт аудита: ENV_BLOCKED.
+  COSIGN_IDENTITY_REGEXP: >-
+    ^https://github\.com/[Ii][Vv][Aa][Nn][Kk][Oo][Rr][Cc][Hh]1289/gd_integration_tools/\.github/workflows/release\.yml@refs/(tags/v[^/]+|heads/master)$
+
 jobs:
   release-dry-run:
     runs-on: ubuntu-latest
-    timeout-minutes: 15
+    # Было 15 мин. Состав job'а вырос: pip-audit (~2 мин), ожидание digest'а
+    # образа (до 10 мин), две attestation, проверка обязательных workflow
+    # (до 5 мин). В худшем случае 15 мин не хватало — обрыв по таймауту терял
+    # бы доказательства заблокированного релиза вместе с артефактами.
+    timeout-minutes: 30
 
     permissions:
       contents: read
@@ -30,6 +60,9 @@ jobs:
       # (аудит 2026-11-23, ЭТАП 4).
       id-token: write
       packages: write
+      # Чтение прогонов обязательных workflow (gh api …/actions/workflows/…):
+      # без этого права запрос падает с 403 (тот же повод, что в release-gate.yml).
+      actions: read
 
     steps:
       - name: Checkout
@@ -86,25 +119,67 @@ jobs:
 
       - name: pip-audit dependency vulnerability scan
         id: pip_audit
+        # РЕАЛЬНЫЙ результат сканирования (аудит 2026-11-25): `|| true`
+        # обнулял код возврата (в bash OR-list всегда 0), поэтому outcome
+        # шага в манифесте был ВСЕГДА «success» — отчёт получал результат
+        # обёртки, а не сканера.
+        # Инструмент сам запускает pip-audit, разбирает JSON-отчёт и
+        # классифицирует исход: CLEAN / VULNERABILITIES / ERROR. Коды
+        # возврата различны (0/1/2), отчёт не создан или битый = ERROR,
+        # а не «чисто».
+        # continue-on-error: шаг не роняет job, чтобы манифест всё равно
+        # собрался; решение принимает отдельный обязательный гейт ниже.
         run: |
-          uv run pip-audit --strict --output dist/pip-audit.json \
-            --format json || true
+          uv run python tools/checks/pip_audit_gate.py \
+            --report dist/pip-audit.json \
+            --status-out dist/pip-audit-status.json
         continue-on-error: true
 
       - name: Cosign sign artifacts
         id: cosign
-        # Sprint 9 K1 W5: cosign keyless sign через OIDC
-        # Активируется только если COSIGN_EXPERIMENTAL=1 и Sigstore доступен
+        # Реальный CLI инструмента (аудит 2026-11-25, F8): у
+        # tools/checks/cosign_sign_all.py НЕТ флагов --dist-dir/--keyless,
+        # а --key обязателен. Прежний вызов падал на argparse, а `|| echo`
+        # это маскировал → шаг был всегда «успешен» и ничего не подписывал,
+        # при этом манифест фиксировал sign:cosign=success.
+        # Теперь вызов приведён в соответствие с реальным CLI, а если
+        # подпись объективно невозможна (нет cosign или нет ключа — keyless
+        # режима у инструмента нет) — фиксируется ЯВНЫЙ статус, который
+        # уходит в манифест через --record.
+        # continue-on-error: манифест свидетельства должен быть собран даже
+        # при провале подписи (в нём будет причина), а не отсутствовать.
         env:
           COSIGN_EXPERIMENTAL: "1"
+          COSIGN_KEY: ${{ secrets.COSIGN_KEY }}
         run: |
-          if command -v cosign >/dev/null 2>&1; then
-            uv run python tools/checks/cosign_sign_all.py \
-              --dist-dir dist/ \
-              --keyless || echo "cosign sign skipped (sigstore unavailable)"
-          else
-            echo "cosign not installed; skipping signing"
+          set -uo pipefail
+          if ! command -v cosign >/dev/null 2>&1; then
+            echo "::warning::cosign не установлен — подпись артефактов пропущена"
+            echo "status=skipped: cosign unavailable" >> "$GITHUB_OUTPUT"
+            exit 0
           fi
+          if [ -z "${COSIGN_KEY}" ]; then
+            echo "::warning::COSIGN_KEY не задан — keyless-подпись артефактов инструментом не поддерживается, подпись пропущена"
+            echo "status=skipped: no cosign key" >> "$GITHUB_OUTPUT"
+            exit 0
+          fi
+          # Инструмент ждёт ПУТЬ к PEM-файлу (cosign_sign_all.py:
+          # «ключ не найден: <path>»), а GitHub Secret хранит СОДЕРЖИМОЕ
+          # ключа → пишем содержимое во временный файл с правами 600.
+          key_file="${RUNNER_TEMP}/cosign-key.pem"
+          printf '%s\n' "${COSIGN_KEY}" > "${key_file}"
+          chmod 600 "${key_file}"
+          rc=0
+          uv run python tools/checks/cosign_sign_all.py \
+            --key "${key_file}" \
+            --output-dir dist/cosign-signatures \
+            --skip-image || rc=$?
+          rm -f "${key_file}"
+          if [ "${rc}" -ne 0 ]; then
+            echo "status=failure: cosign_sign_all exit ${rc}" >> "$GITHUB_OUTPUT"
+            exit "${rc}"
+          fi
+          echo "status=success" >> "$GITHUB_OUTPUT"
         continue-on-error: true
 
       - name: Resolve image name
@@ -119,20 +194,30 @@ jobs:
       - name: Install cosign
         uses: sigstore/cosign-installer@v3
 
-      - name: Attest image (in-toto)
-        # continue-on-error: манифест свидетельства должен быть собран даже
-        # при провале подписи (в нём будет причина), а не отсутствовать.
-        # Attestation связывает релизное свидетельство с конкретным образом
-        # по digest. Без него манифест не может считаться подтверждённым
-        # (tools/checks/release_evidence.py → вердикт BLOCKED).
-        id: attest
+      - name: Login to GHCR
+        # cosign keyless записывает attestation в OCI-репозиторий образа —
+        # без аутентификации в registry запись невозможна (401), и релизное
+        # свидетельство осталось бы неподписанным (аудит 2026-11-25).
+        uses: docker/login-action@v3
+        with:
+          registry: ghcr.io
+          username: ${{ github.actor }}
+          password: ${{ secrets.GITHUB_TOKEN }}
+
+      - name: Resolve image digest
+        id: digest
+        # Digest образа резолвится из registry (docker buildx imagetools
+        # inspect): в release-джобе образа локально нет, он уже отправлен в
+        # ghcr.io. Образ публикуется ДРУГИМ workflow'ом (image.yml),
+        # поэтому к моменту старта release тега может ещё не быть: ждём
+        # до 10 минут.
+        # Резолв вынесен отдельным шагом: и SBOM-attestation, и attestation
+        # релизного свидетельства должны ссылаться на ОДИН и тот же digest.
         continue-on-error: true
         env:
           IMAGE_REF: ghcr.io/${{ steps.imagename.outputs.name }}:${{ github.ref_name }}
         run: |
           set -uo pipefail
-          # Образ публикуется ДРУГИМ workflow'ом (image.yml), поэтому к
-          # моменту старта release тега может ещё не быть: ждём до 10 минут.
           digest=""
           for attempt in $(seq 1 20); do
             digest="$(docker buildx imagetools inspect --format '{{json .Manifest}}' "${IMAGE_REF}" 2>/dev/null | python3 -c 'import json,sys; print(json.load(sys.stdin).get("digest",""))' 2>/dev/null || true)"
@@ -146,14 +231,71 @@ jobs:
             echo "::error::digest образа ${IMAGE_REF} не разрешён — attestation невозможна"
             exit 1
           fi
+          echo "digest=${digest}" >> "$GITHUB_OUTPUT"
+          echo "image_ref=${IMAGE_REF}@${digest}" >> "$GITHUB_OUTPUT"
+
+      - name: Attest SBOM (in-toto)
+        # continue-on-error: манифест свидетельства должен быть собран даже
+        # при провале подписи (в нём будет причина), а не отсутствовать.
+        # Attestation связывает релизное свидетельство с конкретным образом
+        # по digest. Без него манифест не может считаться подтверждённым
+        # (tools/checks/release_evidence.py → вердикт BLOCKED).
+        id: attest_sbom
+        continue-on-error: true
+        env:
+          COSIGN_EXPERIMENTAL: "1"
+          IMAGE_REF: ghcr.io/${{ steps.imagename.outputs.name }}:${{ github.ref_name }}
+          DIGEST: ${{ steps.digest.outputs.digest }}
+        run: |
+          set -uo pipefail
+          if [ -z "${DIGEST}" ]; then
+            echo "::error::digest образа не разрешён — SBOM-attestation невозможна"
+            exit 1
+          fi
           cosign attest --yes \
             --predicate dist/sbom/sbom.cdx.json \
             --type cyclonedx \
-            "${IMAGE_REF}@${digest}"
+            "${IMAGE_REF}@${DIGEST}"
           mkdir -p artifacts/release dist/release
-          printf '%s@%s' "${IMAGE_REF}" "${digest}" > artifacts/release/attestation.ref
+          printf '%s@%s' "${IMAGE_REF}" "${DIGEST}" > artifacts/release/attestation.ref
           cp artifacts/release/attestation.ref dist/release/attestation.ref
-          echo "attestation=${IMAGE_REF}@${digest}" >> "$GITHUB_OUTPUT"
+          echo "attestation=${IMAGE_REF}@${DIGEST}" >> "$GITHUB_OUTPUT"
+
+      - name: Required workflows on this SHA
+        # Условие READY_RC «7 обязательных workflow зелёные на одном SHA»
+        # проверял только release-gate.yml (push в master, pull_request,
+        # merge_group) — на тег релиза он не запускается, и release-job мог
+        # подписать READY_RC при красных lint/test/security/image на том же
+        # коммите. Здесь тот же инструмент и тот же перечень, что в
+        # release-gate.yml (совпадение закреплено тестом контракта).
+        # Ожидание — до 5 минут: тег обычно ставится на коммит, чей CI уже
+        # завершён. Если прогоны ещё идут и не успели — релиз блокируется с
+        # явной причиной и выпускается повторно после их завершения.
+        # continue-on-error: исход попадает в manifest (следующий шаг), а не
+        # обрывает job до сборки свидетельства. Блокирует финальный гейт.
+        id: required_workflows
+        continue-on-error: true
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+          REPO: ${{ github.repository }}
+          SHA: ${{ github.sha }}
+        run: |
+          set -euo pipefail
+          REQUIRED=(
+            "lint.yml"
+            "test.yml"
+            "type.yml"
+            "security.yml"
+            "sbom.yml"
+            "stubs-drift.yml"
+            "image.yml"
+          )
+          python3 tools/checks/release_gate_check.py \
+            --repo "${REPO}" \
+            --sha "${SHA}" \
+            --workflows "${REQUIRED[@]}" \
+            --timeout 300 \
+            --interval 30
 
       - name: Release evidence manifest
         # Аудит prod-readiness (2026-11-20), этап 6: машинный manifest о
@@ -161,9 +303,15 @@ jobs:
         # Связывает в одном месте: SHA тега, профиль, образ (digest), состав
         # проверок с кодами возврата, хеши артефактов и внешние блокеры.
         #
-        # Digest образа резолвится из registry (docker buildx imagetools
-        # inspect): в release-джобе образа локально нет, он уже отправлен в
-        # ghcr.io. Если образ недоступен — остаётся явный 'n/a', а не молчание.
+        # Аудит 2026-11-25 (ЭТАП 6): manifest получает ФАКТИЧЕСКИЙ исход
+        # аудита зависимостей (--audit-status → CLEAN/VULNERABILITIES/ERROR),
+        # а не результат обёртки `|| true`, и фиксирует контракт подписи
+        # (--attested): какие артефакты защищены attestation'ом и каким
+        # типом предиката.
+        #
+        # Digest образа берётся из шага Resolve image digest (тот же, что
+        # в attestation'ах). Если образ недоступен — остаётся явный 'n/a',
+        # а не молчание.
         env:
           # Имя репозитория в ghcr.io обязано быть lowercase: иначе
           # «docker buildx imagetools inspect» отвергает ссылку, и digest
@@ -174,6 +322,7 @@ jobs:
           uv run python tools/checks/release_evidence.py \
             --profile release \
             --image "${IMAGE_REF}" \
+            --image-digest "${{ steps.digest.outputs.digest }}" \
             --scope "dist:uv build" \
             --scope "metadata:twine check" \
             --scope "sbom:generate_sbom.py" \
@@ -183,25 +332,109 @@ jobs:
             --record "metadata:twine check=${{ steps.twine_check.outcome }}" \
             --record "sbom:generate_sbom.py=${{ steps.sbom.outcome }}" \
             --record "audit:pip-audit=${{ steps.pip_audit.outcome }}" \
-            --record "sign:cosign=${{ steps.cosign.outcome }}" \
-            --record "attest:cosign_attest=${{ steps.attest.outcome }}" \
+            --record "sign:cosign=${{ steps.cosign.outputs.status || steps.cosign.outcome }}" \
+            --record "attest:cosign_attest_sbom=${{ steps.attest_sbom.outcome }}" \
+            --record "gate:required-workflows=${{ steps.required_workflows.outcome }}" \
             --artifact dist/sbom/sbom.cdx.json \
-            --attestation "${{ steps.attest.outputs.attestation || 'n/a' }}" \
+            --attestation "${{ steps.attest_sbom.outputs.attestation || 'n/a' }}" \
+            --attested "dist/sbom/sbom.cdx.json:cyclonedx" \
+            --attested "dist/release-evidence.json:custom" \
+            --audit-status dist/pip-audit-status.json \
+            --suite-status artifacts/release/coverage-groups.json \
             --artifact dist/pip-audit.json \
+            --artifact dist/pip-audit-status.json \
             --artifact dist/release-notes.md \
             --out dist/release-evidence.json
+
+      - name: Attest release evidence manifest (in-toto)
+        # Контракт подписи (аудит 2026-11-25): подписывается не только
+        # SBOM, но и САМ релизное свидетельство (manifest готовности) —
+        # предикатом является dist/release-evidence.json, тип предиката
+        # custom (cosign: PredicateTypeMap["custom"]). Тем же digest'ом
+        # образа, что и SBOM-attestation.
+        # Шаг идёт ПОСЛЕ сборки manifest'а: предикатом подписывается
+        # ровно тот файл, который уходит в артефакты релиза.
+        id: attest_manifest
+        continue-on-error: true
+        env:
+          COSIGN_EXPERIMENTAL: "1"
+          IMAGE_REF: ghcr.io/${{ steps.imagename.outputs.name }}:${{ github.ref_name }}
+          DIGEST: ${{ steps.digest.outputs.digest }}
+        run: |
+          set -uo pipefail
+          if [ -z "${DIGEST}" ]; then
+            echo "::error::digest образа не разрешён — attestation релизного свидетельства невозможна"
+            exit 1
+          fi
+          if [ ! -s dist/release-evidence.json ]; then
+            echo "::error::manifest релизного свидетельства не создан — подписывать нечего"
+            exit 1
+          fi
+          cosign attest --yes \
+            --predicate dist/release-evidence.json \
+            --type custom \
+            "${IMAGE_REF}@${DIGEST}"
+          echo "attestation=${IMAGE_REF}@${DIGEST}" >> "$GITHUB_OUTPUT"
+
+      - name: Dependency audit gate (pip-audit)
+        # Обязательный гейт по ФАКТИЧЕСКОМУ результату сканирования
+        # (аудит 2026-11-25). Решение принимается по сохранённой
+        # классификации, а не по результату обёртки: 0 — чисто,
+        # 1 — найдены уязвимости, 2 — сканирование не состоялось
+        # (инструмент отсутствует / сеть / отчёт не создан).
+        # continue-on-error отсутствует намеренно: неуспешный аудит —
+        # блокирующий релиз.
+        run: |
+          uv run python tools/checks/pip_audit_gate.py \
+            --gate-status dist/pip-audit-status.json
 
       - name: Release gate (attestation обязательна)
         # Релиз без подтверждённого attestation'а — не релиз: падаем явно,
         # чтобы «зелёный CI» не означал «выпущено без свидетельства».
+        # Гейт проверяет наличие attestation'а ИМЕННО тех артефактов,
+        # которые manifest объявляет защищёнными (--attested):
+        #   * SBOM            → --type cyclonedx
+        #   * релизное свидетельство (manifest) → --type custom
+        env:
+          IMAGE_REF: ghcr.io/${{ steps.imagename.outputs.name }}:${{ github.ref_name }}
+          DIGEST: ${{ steps.digest.outputs.digest }}
         run: |
-          if [ -z "${{ steps.attest.outputs.attestation }}" ]; then
-            echo "::error::attestation образа не создана — релиз заблокирован"
+          set -uo pipefail
+          if [ -z "${{ steps.digest.outputs.digest }}" ]; then
+            echo "::error::digest образа не разрешён — релиз заблокирован"
             exit 1
           fi
-          echo "attestation: ${{ steps.attest.outputs.attestation }}"
+          if [ "${{ steps.attest_sbom.outcome }}" != "success" ]; then
+            echo "::error::SBOM-attestation не создана — релиз заблокирован"
+            exit 1
+          fi
+          if [ "${{ steps.attest_manifest.outcome }}" != "success" ]; then
+            echo "::error::attestation релизного свидетельства (manifest) не создана — релиз заблокирован"
+            exit 1
+          fi
+          cosign verify-attestation \
+            --type cyclonedx \
+            --certificate-identity-regexp "${COSIGN_IDENTITY_REGEXP}" \
+            --certificate-oidc-issuer "https://token.actions.githubusercontent.com" \
+            "${IMAGE_REF}@${DIGEST}"
+          cosign verify-attestation \
+            --type custom \
+            --certificate-identity-regexp "${COSIGN_IDENTITY_REGEXP}" \
+            --certificate-oidc-issuer "https://token.actions.githubusercontent.com" \
+            "${IMAGE_REF}@${DIGEST}"
+          echo "attestation: ${{ steps.attest_sbom.outputs.attestation }}"
+          # Вердикт manifest'а — гейт, а не справка: READY_RC возможен только
+          # при чистом дереве, зелёных 7 обязательных workflow на этом SHA,
+          # подтверждённом digest'е и отсутствии блокеров (включая исход
+          # аудита зависимостей и подписи артефактов); иначе job красный.
+          uv run python tools/checks/release_evidence.py \
+            --assert-ready dist/release-evidence.json
 
       - name: Upload dist artifact
+        # if: always() — артефакты прогона сохраняются и при блокирующем
+        # гейте: доказательная база заблокированного релиза нужна не меньше,
+        # чем зелёного.
+        if: always()
         uses: actions/upload-artifact@v7
         with:
           name: dist-${{ github.ref_name }}
@@ -215,6 +448,9 @@ jobs:
 
       - name: Upload release evidence
         # Манифест релиза: машинно-читаемое доказательство состава прогона.
+        # if: always() — манифест с причиной блокировки должен попасть в
+        # артефакты даже тогда, когда гейт остановил релиз.
+        if: always()
         uses: actions/upload-artifact@v7
         with:
           name: release-evidence-${{ github.ref_name }}
@@ -223,6 +459,7 @@ jobs:
           if-no-files-found: warn
 
       - name: Upload SBOM + signatures
+        if: always()
         uses: actions/upload-artifact@v7
         with:
           name: sbom-and-signatures-${{ github.ref_name }}
@@ -230,6 +467,7 @@ jobs:
             dist/*.cdx.json
             dist/*.sig
             dist/pip-audit.json
+            dist/pip-audit-status.json
           retention-days: 90
           if-no-files-found: warn
 
