@@ -645,5 +645,85 @@ def _restore_task_registry():
     _get_reg().reset_for_tests()
 
 
+# ── Окружение процесса: восстановление после теста + гейт утечек (2026-11-30) ──
+# Диагностический прогон с плагином-пробником (полный перемешанный набор, seed
+# 202) нашёл 12 тестов, оставляющих изменённым ``os.environ`` даже после всех
+# teardown. Типовая схема: фикстура делает ``monkeypatch.delenv`` по
+# ОТСУТСТВУЮЩЕМУ ключу (такая операция не запоминается), а тест пишет в
+# ``os.environ`` напрямую — и первый пишущий тест класса оставляет своё
+# значение на весь процесс. ``test_profile_focused`` оставлял ``APP_PROFILE=prod``:
+# все последующие тесты воркера читали prod-профиль, а подпроцессы гейта
+# pollution-пар падали при коллекции («JupyterHubSettings: api_token обязателен
+# при enabled=true»). Как и с DI-override'ами, синглтонами и автоматами защиты,
+# изоляция делается после **каждого** теста; сам загрязнитель получает ошибку.
+
+#: Ключи, изменение которых во время теста допустимо и утечкой не считается.
+ENV_LEAK_ALLOWLIST: frozenset[str] = frozenset(
+    {
+        # Служебный ключ pytest (имя текущего теста).
+        "PYTEST_CURRENT_TEST",
+        # Конфигурация аллокатора; выставляется самим аллокатором при импорте
+        # нативной библиотеки, тестом — ненамеренно (tests/unit/tools/
+        # test_unit_test_isolation_guards.py).
+        "_RJEM_MALLOC_CONF",
+    }
+)
+
+
+def env_leaks(before: dict[str, str], after: dict[str, str]) -> list[str]:
+    """Ключи, добавленные, удалённые или изменённые за время теста.
+
+    Args:
+        before: Снимок окружения до теста.
+        after: Снимок окружения после теста.
+
+    Returns:
+        Отсортированный список ключей вне ``ENV_LEAK_ALLOWLIST``.
+    """
+    changed = {
+        key for key in before.keys() | after.keys() if before.get(key) != after.get(key)
+    }
+    return sorted(changed - ENV_LEAK_ALLOWLIST)
+
+
+def restore_environ(before: dict[str, str]) -> None:
+    """Вернуть ``os.environ`` ровно к снимку ``before``.
+
+    Args:
+        before: Снимок окружения.
+    """
+    for key in [key for key in os.environ if key not in before]:
+        del os.environ[key]
+    for key, value in before.items():
+        if os.environ.get(key) != value:
+            os.environ[key] = value
+
+
+@_pytest.fixture(autouse=True)
+def _restore_os_environ(request: _pytest.FixtureRequest):
+    """Окружение процесса восстанавливается после теста; утечка — ошибка теста.
+
+    До фикстуры тест мог оставить в ``os.environ`` что угодно (профиль
+    ``APP_PROFILE``, ключи внешних сервисов, пути сокетов): это наследовалось
+    следующими тестами того же воркера И подпроцессами. Восстановление
+    защищает жертвы; ``fail`` в teardown помечает самого загрязнителя.
+
+    Yields:
+        None — внутри блока окружение не меняется.
+    """
+    before = dict(os.environ)
+    yield
+    leaked = env_leaks(before, dict(os.environ))
+    restore_environ(before)
+    if leaked:
+        _pytest.fail(
+            "тест оставил изменённым окружение процесса: "
+            + ", ".join(leaked)
+            + " — используйте monkeypatch.setenv / delenv (прямая запись "
+            "os.environ не восстанавливается)",
+            pytrace=False,
+        )
+
+
 # Кэш полного графа polars — один раз на воркер (см. _preload_polars).
 _preload_polars()
