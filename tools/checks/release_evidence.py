@@ -19,12 +19,31 @@
 * ``commands`` — выполненные проверки: команда, exit code, длительность;
 * ``test_scope`` — что именно проверялось;
 * ``artifacts`` — файлы артефактов с sha256 и размером;
+* ``dependency_audit`` — фактический исход аудита зависимостей
+  (``CLEAN`` / ``VULNERABILITIES`` / ``ERROR``) из status-файла
+  ``tools/checks/pip_audit_gate.py``;
+* ``attestations`` — контракт подписи: какие артефакты защищены
+  attestation'ом и каким типом предиката;
+* ``not_run_suites`` — наборы тестов, которые НЕ выполнялись
+  (исключённые наборы + группы с статусом не ``passed``);
 * ``external_blockers`` — внешние блокеры с указанием причины;
 * ``verdict`` — ``READY_RC`` либо ``BLOCKED`` с причинами.
 
 Вердикт вычисляется строго: ``READY_RC`` возможен только если выполнен
 хотя бы один проверочный command, все команды завершились с кодом 0 и
 внешних блокеров нет. Отсутствие доказательств — это блокер, а не успех.
+
+Аудит зависимостей (опция ``--audit-status``) трактуется так же строго:
+``CLEAN`` — единственный допустимый исход; ``VULNERABILITIES`` и
+``ERROR`` (включая отсутствие status-файла) дают ``BLOCKED`` с явной
+причиной. Молчаливый «успех» обёртки вместо результата сканера больше не
+возможен (аудит 2026-11-25).
+
+Наборы тестов (опция ``--suite-status``) попадают в ``not_run_suites``
+всегда — они видны и в манифесте, и в сводке CLI. Блокирующими они
+сделаны только при явном требовании ``--require-full-suite``: по умолчанию
+наборы, исключённые по решению проекта (``config/test_suites.yml``),
+не делают вердикт ``READY_RC`` недостижимым.
 
 Логи команд пишутся отдельными файлами (``<out_dir>/logs/<label>.log``), а
 в manifest попадает только их sha256: секреты из вывода команд не должны
@@ -42,6 +61,10 @@
 
 Код возврата: 0 — manifest собран (READY_RC или BLOCKED зафиксированы в
 самом manifest'е), 2 — ошибка конфигурации/окружения.
+
+Режим ``--assert-ready <manifest>`` превращает вердикт в гейт: 0 —
+``READY_RC``; 1 — ``BLOCKED`` (вердикт отсутствует — тоже блокер); 2 —
+manifest не читается.
 """
 
 from __future__ import annotations
@@ -77,6 +100,9 @@ class CommandResult:
         duration_s: Длительность, секунды.
         log_path: Путь к файлу лога (если логирование включено).
         log_sha256: Контрольная сумма лога.
+        note: Дополнение к результату (для проверок, выполненных другим
+            шагом CI, — исходный outcome шага, например
+            ``skipped: cosign unavailable``).
     """
 
     label: str
@@ -85,6 +111,7 @@ class CommandResult:
     duration_s: float
     log_path: str | None = None
     log_sha256: str | None = None
+    note: str = ""
 
 
 @dataclass(frozen=True, slots=True)
@@ -116,18 +143,23 @@ class EvidenceManifest:
         image_digest: Digest образа либо ``n/a``.
         attestation: Свидетельство (attestation) образа: путь/URI, sha256
             и размер (пусто — образ не подписан как attestation).
+        attestations: Контракт подписи — список защищённых артефактов
+            (путь + тип предиката).
         profile: Профиль развёртывания.
         python_version: Версия интерпретатора.
         platform: Платформа.
         test_scope: Что проверялось.
         commands: Результаты выполненных проверок.
         artifacts: Артефакты с контрольными суммами.
+        dependency_audit: Фактический исход аудита зависимостей.
+        not_run_suites: Наборы тестов, которые НЕ были выполнены
+            (исключённые наборы + группы с статусом не ``passed``).
         external_blockers: Внешние блокеры.
         verdict: ``READY_RC`` либо ``BLOCKED``.
         verdict_reasons: Почему такой вердикт.
     """
 
-    schema_version: int = 2
+    schema_version: int = 4
     generated_at: str = ""
     sha: str = ""
     sha_short: str = ""
@@ -135,6 +167,7 @@ class EvidenceManifest:
     dirty_files: int = 0
     image_digest: str = "n/a"
     attestation: dict[str, str] = field(default_factory=dict)
+    attestations: list[dict[str, str]] = field(default_factory=list)
     profile: str = "n/a"
     python_version: str = ""
     platform: str = ""
@@ -142,6 +175,8 @@ class EvidenceManifest:
     commands: list[CommandResult] = field(default_factory=list)
     recorded: list[CommandResult] = field(default_factory=list)
     artifacts: list[ArtifactResult] = field(default_factory=list)
+    dependency_audit: dict[str, object] = field(default_factory=dict)
+    not_run_suites: list[dict[str, str]] = field(default_factory=list)
     external_blockers: list[dict[str, str]] = field(default_factory=list)
     verdict: str = VERDICT_BLOCKED
     verdict_reasons: list[str] = field(default_factory=list)
@@ -210,28 +245,31 @@ def _resolve_image_digest(explicit: str | None, image: str | None) -> str:
         Digest либо ``"n/a"``.
     """
     if explicit:
-        return explicit
+        return _digest_from_ref(explicit) or explicit
     env_digest = os.environ.get("IMAGE_DIGEST")
     if env_digest:
-        return env_digest
+        return _digest_from_ref(env_digest) or env_digest
     if not image:
         return "n/a"
-    local = _run_docker(
+    resolved = _run_docker(
         ["docker", "image", "inspect", image, "--format", "{{index .RepoDigests 0}}"]
     )
-    if local:
-        return local
-    return _run_docker(
-        [
-            "docker",
-            "buildx",
-            "imagetools",
-            "inspect",
-            image,
-            "--format",
-            "{{.Manifest.Digest}}",
-        ]
-    )
+    if not resolved:
+        resolved = _run_docker(
+            [
+                "docker",
+                "buildx",
+                "imagetools",
+                "inspect",
+                image,
+                "--format",
+                "{{.Manifest.Digest}}",
+            ]
+        )
+    # `docker image inspect` возвращает ссылку `repo@sha256:…`, а не голый
+    # digest. В manifest попадает именно digest: иначе сверка с attestation
+    # принимала корректное свидетельство за свидетельство «другого образа».
+    return _digest_from_ref(resolved) or resolved
 
 
 def _run_docker(cmd: list[str]) -> str:
@@ -259,7 +297,9 @@ def _outcome_to_exit_code(outcome: str) -> int | None:
 
     Args:
         outcome: ``success`` / ``failure`` / ``skipped`` / ``cancelled`` либо
-            числовой код.
+            числовой код. Значение с префиксом ``skipped`` (например
+            ``skipped: cosign unavailable``) трактуется как пропуск: шаг не
+            выполнялся, но и не провалился — исход сохраняется в ``note``.
 
     Returns:
         Код возврата (0 для success) либо ``None`` для пропущенного шага.
@@ -267,7 +307,7 @@ def _outcome_to_exit_code(outcome: str) -> int | None:
     value = outcome.strip().lower()
     if value in ("success", "0"):
         return 0
-    if value in ("skipped", "cancelled", ""):
+    if value in ("skipped", "cancelled", "") or value.startswith("skipped"):
         return None
     if value in ("failure", "failed", "error"):
         return 1
@@ -340,8 +380,11 @@ def _normalize_command(command: str) -> str:
         Команда с подставленным интерпретатором (при необходимости).
     """
     stripped = command.lstrip()
-    if stripped.startswith(("python ", "python3 ")):
-        return f"{sys.executable} {stripped[len('python') :].lstrip()}"
+    for prefix in ("python ", "python3 "):
+        # Префикс отрезается целиком: раньше срез шёл по длине ``python``
+        # (6 символов), и для ``python3`` остаток начинался с «3».
+        if stripped.startswith(prefix):
+            return f"{sys.executable} {stripped[len(prefix) :].lstrip()}"
     return command
 
 
@@ -436,6 +479,135 @@ def _describe_attestation(attestation: str | None) -> dict[str, str]:
     return {"ref": ref}
 
 
+def _as_int(value: object) -> int | None:
+    """Привести значение к ``int`` (или ``None``, если это невозможно).
+
+    Args:
+        value: Значение из внешнего JSON.
+
+    Returns:
+        Целое число либо ``None``.
+    """
+    if isinstance(value, bool):
+        return int(value)
+    if isinstance(value, int):
+        return value
+    try:
+        return int(str(value))
+    except TypeError, ValueError:
+        return None
+
+
+def _load_audit_status(path: Path) -> dict[str, object] | None:
+    """Прочитать классификацию аудита зависимостей.
+
+    Args:
+        path: Путь к status-файлу ``tools/checks/pip_audit_gate.py``.
+
+    Returns:
+        Словарь с полями классификации либо ``None``, если файл отсутствует
+        или нечитаем (сканирование не состоялось).
+    """
+    try:
+        raw = path.read_text(encoding="utf-8")
+    except OSError, UnicodeDecodeError:
+        return None
+    try:
+        data = json.loads(raw)
+    except json.JSONDecodeError:
+        return None
+    if not isinstance(data, dict):
+        return None
+    return {
+        "status": str(data.get("status", "")),
+        "vulnerabilities": _as_int(data.get("vulnerabilities")),
+        "vulnerabilities_found": _as_int(data.get("vulnerabilities_found")),
+        "packages": _as_int(data.get("packages")),
+        "packages_affected": _as_int(data.get("packages_affected")),
+        "scanner_exit_code": _as_int(data.get("scanner_exit_code")),
+        "report": str(data.get("report", "")),
+        "detail": str(data.get("detail", "")),
+    }
+
+
+def _load_suite_status(path: Path) -> list[dict[str, str]]:
+    """Собрать список наборов, которые НЕ были выполнены.
+
+    Источник — машинно-читаемый отчёт раннера
+    ``tools/run_coverage_grouped.sh`` (``artifacts/release/coverage-groups.json``):
+    ``excluded`` (наборы, исключённые из прогона) + все группы, чей
+    ``status`` отличается от ``passed``.
+
+    Отсутствующий или битый файл — не «всё выполнено»: фиксируется одна
+    запись со статусом ``unknown``, чтобы отсутствие данных не читалось
+    как успех.
+
+    Args:
+        path: Путь к отчёту раннера.
+
+    Returns:
+        Список записей ``{"suite", "status", "reason"}``.
+    """
+    try:
+        raw = path.read_text(encoding="utf-8")
+    except OSError, UnicodeDecodeError:
+        return [
+            {
+                "suite": "n/a",
+                "status": "unknown",
+                "reason": f"отчёт о выполненных наборах отсутствует: {path}",
+            }
+        ]
+    try:
+        data = json.loads(raw)
+    except json.JSONDecodeError:
+        return [
+            {
+                "suite": "n/a",
+                "status": "unknown",
+                "reason": f"отчёт о выполненных наборах нечитаем (битый JSON): {path}",
+            }
+        ]
+    if not isinstance(data, dict):
+        return [
+            {
+                "suite": "n/a",
+                "status": "unknown",
+                "reason": f"отчёт о выполненных наборах имеет неверный формат: {path}",
+            }
+        ]
+
+    entries: list[dict[str, str]] = []
+    for item in data.get("excluded") or []:
+        if not isinstance(item, dict):
+            continue
+        entries.append(
+            {
+                "suite": str(item.get("path", "n/a")),
+                "status": str(item.get("status", "not_run")),
+                "reason": str(item.get("reason", "")),
+            }
+        )
+    for group in data.get("groups") or []:
+        if not isinstance(group, dict):
+            continue
+        status = str(group.get("status", ""))
+        if status == "passed":
+            continue
+        code = group.get("exit_code")
+        reason = f"группа {group.get('name', 'n/a')}: {status or 'unknown'}"
+        if code is not None:
+            reason = f"{reason} (exit_code={code})"
+        entries.append(
+            {
+                "suite": str(group.get("path", "n/a")),
+                "status": status or "unknown",
+                "reason": reason,
+            }
+        )
+    return entries
+
+
 def collect_manifest(
     *,
     root: Path,
@@ -450,6 +622,10 @@ def collect_manifest(
     run_commands: bool = True,
     recorded: list[tuple[str, str]] | None = None,
     attestation: str | None = None,
+    audit_status: str | None = None,
+    attested: list[tuple[str, str]] | None = None,
+    suite_status: str | None = None,
+    require_full_suite: bool = False,
 ) -> EvidenceManifest:
     """Собрать manifest о готовности.
 
@@ -468,6 +644,18 @@ def collect_manifest(
         recorded: Результаты проверок, выполненных другим шагом CI.
         attestation: Attestation образа (путь к файлу-предикату или URI).
             Путь → в manifest попадает sha256 и размер; URI → сам URI.
+        audit_status: Путь к status-файлу аудита зависимостей
+            (``tools/checks/pip_audit_gate.py``). Если задан, вердикт
+            ``READY_RC`` возможен только при статусе ``CLEAN``.
+        attested: Пары ``(артефакт, тип предиката)`` — контракт подписи:
+            какие артефакты защищены attestation'ом.
+        suite_status: Путь к отчёту раннера о выполненных наборах
+            (``artifacts/release/coverage-groups.json``). Наборы, которые
+            не выполнялись, попадают в ``not_run_suites``.
+        require_full_suite: Требовать, чтобы ВСЕ наборы были выполнены.
+            По умолчанию выключено: наборы, исключённые по решению проекта
+            (``config/test_suites.yml``), видимы в манифесте, но не делают
+            вердикт ``READY_RC`` недостижимым.
 
     Returns:
         Готовый manifest.
@@ -489,6 +677,10 @@ def collect_manifest(
 
     manifest.image_digest = _resolve_image_digest(image_digest, image)
     manifest.attestation = _describe_attestation(attestation)
+    manifest.attestations = [
+        {"artifact": artifact, "type": predicate_type}
+        for artifact, predicate_type in (attested or [])
+    ]
     manifest.test_scope = list(scopes)
 
     for path in artifacts:
@@ -503,6 +695,27 @@ def collect_manifest(
         {"name": name, "reason": reason} for name, reason in blockers
     ]
 
+    # Аудит зависимостей: фиксируем ФАКТИЧЕСКИЙ исход сканирования, а не
+    # результат обёртки (аудит 2026-11-25: `|| true` в workflow'е делал
+    # outcome шага всегда «success» — отчёт получал результат обёртки).
+    if audit_status:
+        audit = _load_audit_status(Path(audit_status))
+        if audit is None:
+            manifest.dependency_audit = {
+                "status": "ERROR",
+                "detail": (
+                    "status-файл аудита отсутствует или нечитаем: "
+                    f"{audit_status} — сканирование не состоялось"
+                ),
+            }
+        else:
+            manifest.dependency_audit = audit
+
+    # Наборы тестов, которые НЕ выполнялись: видимы в манифесте всегда,
+    # но блокируют вердикт только при явном требовании (--require-full-suite).
+    if suite_status:
+        manifest.not_run_suites = _load_suite_status(Path(suite_status))
+
     # Проверки, выполненные ДРУГИМ шагом (например, самим workflow'ом):
     # их результат известен, повторно запускать их не нужно.
     for label, outcome in recorded or []:
@@ -513,6 +726,7 @@ def collect_manifest(
                 command="(выполнено другим шагом CI)",
                 exit_code=code if code is not None else -1,
                 duration_s=0.0,
+                note=outcome,
             )
         )
 
@@ -536,6 +750,42 @@ def collect_manifest(
         )
     if not manifest.commands and not manifest.recorded:
         reasons.append("ни одна проверка не выполнена — доказательств нет")
+    if audit_status:
+        audit_state = str(manifest.dependency_audit.get("status", "")) or "UNKNOWN"
+        if audit_state != "CLEAN":
+            detail = str(manifest.dependency_audit.get("detail", ""))
+            reasons.append(
+                f"аудит зависимостей не пройден: {audit_state}"
+                + (f" ({detail})" if detail else "")
+            )
+    if require_full_suite:
+        if not suite_status:
+            reasons.append(
+                "требуется полный прогон наборов, но статус наборов не "
+                "предоставлен (--suite-status)"
+            )
+        elif manifest.not_run_suites:
+            reasons.append(
+                "наборы тестов выполнены не полностью: "
+                + ", ".join(
+                    f"{entry['suite']}={entry['status']}"
+                    for entry in manifest.not_run_suites
+                )
+            )
+    else:
+        # Упавшая группа — это провал РЕАЛЬНО выполненной проверки, а не
+        # конфигурация прогона: такие наборы блокируют вердикт всегда.
+        # Исключённые по решению проекта наборы (config/test_suites.yml)
+        # остаются видимыми, но не блокируют — иначе READY_RC был бы
+        # недостижим ни при каком состоянии кода.
+        failed_groups = [
+            entry for entry in manifest.not_run_suites if entry["status"] == "failed"
+        ]
+        if failed_groups:
+            reasons.append(
+                "наборы тестов провалились: "
+                + ", ".join(entry["suite"] for entry in failed_groups)
+            )
     if not manifest.test_scope:
         reasons.append(
             "не указан test_scope — неясно, что именно проверено, "
@@ -576,6 +826,44 @@ def collect_manifest(
     return manifest
 
 
+def assert_ready(path: Path) -> int:
+    """Заблокировать релиз, если вердикт manifest'а не ``READY_RC``.
+
+    Вердикт должен решать исход релиза, а не быть справкой: до этого
+    блокировали только отдельные шаги-гейты, и job мог остаться зелёным при
+    ``BLOCKED`` в подписанном manifest'е.
+
+    Args:
+        path: Путь к manifest'у.
+
+    Returns:
+        0 — ``READY_RC``; 1 — ``BLOCKED`` либо вердикт отсутствует;
+        2 — manifest не читается.
+    """
+    try:
+        data = json.loads(path.read_text(encoding="utf-8"))
+    except (OSError, UnicodeDecodeError, json.JSONDecodeError) as exc:
+        print(f"ОШИБКА: manifest не читается ({exc}): {path}", file=sys.stderr)
+        return 2
+    if not isinstance(data, dict):
+        print(f"ОШИБКА: manifest имеет неверный формат: {path}", file=sys.stderr)
+        return 2
+    verdict = str(data.get("verdict", ""))
+    if verdict == VERDICT_READY:
+        print(f"Вердикт релизного свидетельства: {verdict}")
+        return 0
+    print(
+        f"::error::вердикт релизного свидетельства — "
+        f"{verdict or 'отсутствует'}: релиз заблокирован",
+        file=sys.stderr,
+    )
+    reasons = data.get("verdict_reasons") or []
+    if isinstance(reasons, list):
+        for reason in reasons:
+            print(f"  - {reason}", file=sys.stderr)
+    return 1
+
+
 def main(argv: list[str] | None = None) -> int:
     """Точка входа CLI.
 
@@ -583,12 +871,22 @@ def main(argv: list[str] | None = None) -> int:
         argv: Аргументы командной строки (по умолчанию ``sys.argv[1:]``).
 
     Returns:
-        0 — manifest собран; 2 — ошибка конфигурации.
+        0 — manifest собран; 2 — ошибка конфигурации. Для ``--assert-ready``:
+        0 — ``READY_RC``; 1 — ``BLOCKED``; 2 — manifest не читается.
     """
     parser = argparse.ArgumentParser(
         description="Машинно-читаемый manifest о готовности к релизу"
     )
     parser.add_argument("--root", default=".", help="Корень репозитория")
+    parser.add_argument(
+        "--assert-ready",
+        default=None,
+        metavar="MANIFEST",
+        help=(
+            "Гейт: прочитать готовый manifest и завершиться нулём только при "
+            "вердикте READY_RC (1 — BLOCKED, 2 — manifest не читается)"
+        ),
+    )
     parser.add_argument(
         "--profile",
         default=os.environ.get("DEPLOYMENT_PROFILE", "n/a"),
@@ -647,6 +945,45 @@ def main(argv: list[str] | None = None) -> int:
         ),
     )
     parser.add_argument(
+        "--audit-status",
+        default=None,
+        help=(
+            "Status-файл аудита зависимостей "
+            "(tools/checks/pip_audit_gate.py → --status-out). При статусе, "
+            "отличном от CLEAN, вердикт — BLOCKED с указанием причины"
+        ),
+    )
+    parser.add_argument(
+        "--attested",
+        action="append",
+        default=[],
+        metavar="АРТЕФАКТ:ТИП",
+        help=(
+            "Контракт подписи: артефакт, защищённый attestation'ом, и тип "
+            "предиката (например 'dist/sbom/sbom.cdx.json:cyclonedx'); "
+            "можно указать несколько раз"
+        ),
+    )
+    parser.add_argument(
+        "--suite-status",
+        default=None,
+        help=(
+            "Отчёт раннера о выполненных наборах "
+            "(tools/run_coverage_grouped.sh → artifacts/release/"
+            "coverage-groups.json). Наборы, которые не выполнялись, "
+            "попадают в not_run_suites"
+        ),
+    )
+    parser.add_argument(
+        "--require-full-suite",
+        action="store_true",
+        help=(
+            "Требовать, чтобы все наборы тестов были выполнены: любой "
+            "невыполненный набор блокирует вердикт. По умолчанию выключено "
+            "(наборы, исключённые по решению проекта, видимы, но не блокируют)"
+        ),
+    )
+    parser.add_argument(
         "--out",
         default=str(DEFAULT_OUT),
         help=f"Путь к manifest'у (по умолчанию {DEFAULT_OUT})",
@@ -663,6 +1000,9 @@ def main(argv: list[str] | None = None) -> int:
     )
     args = parser.parse_args(argv)
 
+    if args.assert_ready:
+        return assert_ready(Path(args.assert_ready))
+
     root = Path(args.root).resolve()
     if not root.is_dir():
         print(f"ОШИБКА: корня репозитория нет: {root}", file=sys.stderr)
@@ -672,6 +1012,7 @@ def main(argv: list[str] | None = None) -> int:
         commands = [_parse_pair(raw, ":", "проверки") for raw in args.command]
         blockers = [_parse_pair(raw, ":", "блокера") for raw in args.blocker]
         recorded = [_parse_record(raw) for raw in args.record]
+        attested = [_parse_pair(raw, ":", "артефакта подписи") for raw in args.attested]
     except ValueError as exc:
         print(f"ОШИБКА: {exc}", file=sys.stderr)
         return 2
@@ -694,6 +1035,10 @@ def main(argv: list[str] | None = None) -> int:
         run_commands=not args.no_run,
         recorded=recorded,
         attestation=args.attestation,
+        audit_status=args.audit_status,
+        attested=attested,
+        suite_status=args.suite_status,
+        require_full_suite=args.require_full_suite,
     )
 
     out_path.parent.mkdir(parents=True, exist_ok=True)
@@ -710,7 +1055,13 @@ def main(argv: list[str] | None = None) -> int:
     print(f"  image_digest:   {manifest.image_digest}")
     print(f"  проверки:       {len(manifest.commands)}")
     print(f"  артефакты:      {len(manifest.artifacts)}")
+    if manifest.dependency_audit:
+        print(f"  аудит зависим.: {manifest.dependency_audit.get('status', 'n/a')}")
     print(f"  блокеры:        {len(manifest.external_blockers)}")
+    if manifest.not_run_suites:
+        print(f"  наборы не выполнены: {len(manifest.not_run_suites)}")
+        for entry in manifest.not_run_suites:
+            print(f"    - {entry['suite']} ({entry['status']}): {entry['reason']}")
     print(f"  вердикт:        {manifest.verdict}")
     for reason in manifest.verdict_reasons:
         print(f"    - {reason}")
