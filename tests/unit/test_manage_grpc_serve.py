@@ -15,6 +15,7 @@ from unittest.mock import MagicMock, patch
 import pytest
 from typer.testing import CliRunner
 
+from src.testkit.assertions import strip_ansi
 from tests.unit.conftest import isolated_action_registry
 
 # ADR-0410: импорт ``manage`` поднимает bootstrap приложения, который
@@ -46,12 +47,19 @@ def mock_settings() -> Any:
 
 
 def test_grpc_serve_help(cli_runner: CliRunner) -> None:
-    """--help показывает usage без exceptions."""
+    """--help показывает usage без exceptions.
+
+    ANSI снимается перед сравнением: в CI (``GITHUB_ACTIONS=true``, ``TERM`` не
+    задан) typer включает принудительный терминал, и rich разбивает имя флага
+    на styled-спаны — та же причина, что у 17 падений группы tools
+    (см. ``tests/unit/tools/test_cli_help_ansi_insensitive.py``).
+    """
     result = cli_runner.invoke(app, ["grpc-serve", "--help"])
     assert result.exit_code == 0
-    assert "grpc-serve" in result.output
-    assert "--socket" in result.output
-    assert "--max-workers" in result.output
+    output = strip_ansi(result.output)
+    assert "grpc-serve" in output
+    assert "--socket" in output
+    assert "--max-workers" in output
 
 
 def test_grpc_serve_default_invokes_serve(
