@@ -1,0 +1,222 @@
+# Карта test-suites → где они реально выполняются.
+#
+# Зачем: основной CI-прогон (.github/workflows/test.yml → job `pytest` →
+# tools/run_coverage_grouped.sh) выполняет НЕ все каталоги tests/<subdir>/.
+# Исключённые наборы в логе CI выглядят как «не запускались», а падение
+# первой упавшей группы прерывало весь прогон — узнать, какие наборы
+# фактически выполнялись, можно было только из артефакта
+# artifacts/release/coverage-groups.json (его пишет тот же раннер).
+#
+# Карта — машинно-читаемый ответ на вопрос «где выполняется этот набор».
+# Проверяется гейтом tools/checks/check_test_suite_map.py:
+#   * каждый каталог tests/<subdir>/ обязан быть описан;
+#   * для status: run — указан существующий workflow/скрипт;
+#   * для status: not_run — указана непустая причина;
+#   * статус сверяется с планом основного раннера (`--list-groups`), поэтому
+#     изменение списка исключений без правки карты ломает гейт.
+#
+# Формат записи:
+#   status: run | not_run
+#   reason: причина (обязательна для not_run; для run — пояснение)
+#   executions: список мест выполнения
+#     - file:      существующий файл (workflow, скрипт или make-файл)
+#     - workflow:  workflow, в котором выполняется (опционально)
+#     - job:       job внутри workflow (опционально)
+#     - command:   команда (опционально)
+#     - group:     имя группы в раннере (опционально)
+#     - evidence:  литерал в `file`, подтверждающий связь с набором
+#                  (опционально)
+#     - note:      пояснение (опционально)
+#
+# Для status: not_run поле executions содержит ТОЛЬКО частичные прогоны
+# (сам набор целиком не выполняется нигде).
+
+version: 1
+
+# Основной прогон CI: группы выполняются tools/run_coverage_grouped.sh,
+# job `pytest` в .github/workflows/test.yml.
+x-main-execution: &main_execution
+  file: tools/run_coverage_grouped.sh
+  workflow: .github/workflows/test.yml
+  job: pytest
+  command: "uv run tools/run_coverage_grouped.sh --out coverage.xml"
+
+suites:
+  tests/auth:
+    status: run
+    executions:
+      - <<: *main_execution
+        group: top_auth
+
+  tests/cache:
+    status: run
+    executions:
+      - <<: *main_execution
+        group: top_cache
+
+  tests/chaos:
+    status: run
+    reason: >-
+      основной прогон исключает каталог (нет pytest-toxiproxy в lock-файле),
+      набор выполняется отдельным workflow с живыми брокерами и toxiproxy
+    executions:
+      - file: .github/workflows/chaos.yml
+        workflow: .github/workflows/chaos.yml
+        job: chaos-suite
+        command: "uv run pytest tests/chaos -q -m chaos --junitxml=chaos-results.xml"
+        evidence: "tests/chaos"
+
+  tests/core:
+    status: run
+    executions:
+      - <<: *main_execution
+        group: top_core
+
+  tests/e2e:
+    status: run
+    executions:
+      - <<: *main_execution
+        group: top_e2e
+
+  tests/factories:
+    status: not_run
+    reason: >-
+      вспомогательный каталог фабрик тестовых данных: собственных test_*.py
+      нет, набором не является и прогоном не выполняется
+
+  tests/fixtures:
+    status: not_run
+    reason: >-
+      вспомогательный каталог фикстур: собственных test_*.py нет, набором не
+      является и прогоном не выполняется
+
+  tests/integration:
+    status: not_run
+    reason: >-
+      требует живых PostgreSQL/Redis/браузеров; основной прогон исключает
+      каталог (ADR-0453). В CI выполняются только отдельные части набора
+    executions:
+      - file: .github/workflows/sentinel-integration.yml
+        workflow: .github/workflows/sentinel-integration.yml
+        job: sentinel-integration
+        command: "uv run pytest tests/integration/redis_sentinel/ -v --tb=short --maxfail=5"
+        evidence: "tests/integration/redis_sentinel/"
+        note: "частичный прогон: только Redis Sentinel"
+      - file: .github/workflows/lint.yml
+        workflow: .github/workflows/lint.yml
+        command: >-
+          uv run python -m pytest -q tests/unit/core/ai tests/unit/infrastructure/ai
+          tests/integration/test_ai_safety_lifecycle.py
+        evidence: "tests/integration/test_ai_safety_lifecycle.py"
+        note: "частичный прогон: только AI safety lifecycle"
+
+  tests/mcp:
+    status: run
+    reason: >-
+      группа top_mcp входит в план основного прогона, но единственный модуль
+      каталога (test_streamlit_via_playwright.py) исключён pytest addopts
+      (--ignore в pyproject.toml): собирается 0 тестов, pytest отвечает кодом 5,
+      и в coverage-groups.json группа фиксируется со статусом skipped. Ни в
+      одном другом workflow набор не запускается
+    executions:
+      - <<: *main_execution
+        group: top_mcp
+
+  tests/observability:
+    status: run
+    executions:
+      - <<: *main_execution
+        group: top_observability
+
+  tests/perf:
+    status: not_run
+    reason: >-
+      pytest-бенчмарки требуют optional pytest-benchmark (extra perf), которого
+      нет в CI-джобе; основной прогон исключает каталог (ADR-0453).
+      Нагрузочные сценарии из этого каталога (k6/locust) выполняются отдельно
+      и pytest-тестов не запускают
+    executions:
+      - file: .github/workflows/perf.yml
+        workflow: .github/workflows/perf.yml
+        command: "k6 run -e BASE_URL=... tests/perf/k6_action_routes.js"
+        evidence: "tests/perf/k6_action_routes.js"
+        note: "нагрузочные сценарии k6/locust, не pytest"
+      - file: .github/workflows/perf-gate.yml
+        workflow: .github/workflows/perf-gate.yml
+        command: >-
+          uv run python tools/perf_gate.py --scenario tests/perf/locust_baseline.py
+          --baseline tests/perf/baseline.json
+        evidence: "tests/perf/locust_baseline.py"
+      - file: make/v11.mk
+        command: "uv run pytest tests/perf/test_plugin_sandbox_overhead.py --benchmark-only ..."
+        evidence: "tests/perf/test_plugin_sandbox_overhead.py"
+        note: "локальная make-цель perf-plugin-sandbox; в CI не вызывается"
+
+  tests/property:
+    status: not_run
+    reason: >-
+      property-тесты (hypothesis) имеют pre-existing падения вне CI-скоупа
+      (ADR-0453, роевой отчёт волны 33); основной прогон исключает каталог
+
+  tests/resilience:
+    status: run
+    executions:
+      - <<: *main_execution
+        group: top_resilience
+
+  tests/rpa:
+    status: run
+    reason: >-
+      выполняется в общем прогоне; перечень hermetic-сьютов в ADR-0453
+      (раздел «Последствия») rpa не упоминает — источник правды по факту
+      выполнения: tools/run_coverage_grouped.sh
+    executions:
+      - <<: *main_execution
+        group: top_rpa
+
+  tests/scheduler:
+    status: run
+    executions:
+      - <<: *main_execution
+        group: top_scheduler
+
+  tests/security:
+    status: not_run
+    reason: >-
+      требует живого PostgreSQL с RLS-ролями и TLS-сертификатов; pre-existing
+      падения вне CI-скоупа (ADR-0453). OWASP ZAP (.github/workflows/zap.yml)
+      сканирует живой API, но pytest-набор этого каталога не выполняет
+
+  tests/smoke:
+    status: not_run
+    reason: >-
+      pre-existing падения вне CI-скоупа (ADR-0453); основной прогон исключает
+      каталог. В CI выполняются одноимённые, но НЕ связанные с этим каталогом
+      проверки tools/checks/http_contract_smoke.py и tools/checks/skb_mock_e2e.py
+      (шаг release evidence) — сам набор tests/smoke не запускается
+
+  tests/tools:
+    status: not_run
+    reason: >-
+      pre-existing падения гейт-тестов вне CI-скоупа (ADR-0453): часть тестов
+      читает allowlist/lock-файл и чувствительна к churn окружения
+
+  tests/unit:
+    status: run
+    reason: >-
+      прогоняется по подкаталогам (tests/unit/*/) и корневым модулям
+      tests/unit/test_*.py; каждый подкаталог — отдельная группа
+    executions:
+      - <<: *main_execution
+
+  tests/webhook:
+    status: run
+    executions:
+      - <<: *main_execution
+        group: top_webhook
+
+  tests/workflow:
+    status: not_run
+    reason: >-
+      pre-existing падения workflow-тестов вне CI-скоупа (ADR-0453); основной
+      прогон исключает каталог

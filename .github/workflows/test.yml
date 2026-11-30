@@ -22,7 +22,11 @@ concurrency:
 jobs:
   pytest:
     runs-on: ubuntu-latest
-    timeout-minutes: 30
+    # Было 30 мин — хватало, пока падение первой группы прерывало прогон.
+    # Теперь падение группы не прерывает остальные (fail-closed на уровне
+    # агрегата), поэтому полный набор групп выполняется всегда → запас на
+    # суммарную длительность всех групп.
+    timeout-minutes: 45
     strategy:
       fail-fast: false
       matrix:
@@ -68,10 +72,23 @@ jobs:
         # installed» (extra лёгкий: только fastmcp).
         run: uv sync --locked --extra sources-cdc --extra db_drivers --extra workflow --extra dsl-extras-2 --extra mcp
 
+      - name: Test suite map gate (карта наборов → workflow)
+        # Честность прогона: каждый каталог tests/<subdir>/ обязан быть описан
+        # в config/test_suites.yml — где он реально выполняется (run) или
+        # почему не выполняется (not_run). Гейт сверяет карту с планом
+        # основного раннера (`--list-groups`), поэтому изменение списка
+        # исключений без правки карты роняет CI до тяжёлого прогона.
+        run: uv run python tools/checks/check_test_suite_map.py
+
       - name: Run pytest with coverage (grouped, ADR-0453)
         # ADR-0453: монолитный `pytest tests --cov=src/backend` на 24k тестов
         # упирается в память (OOM) — покрытие считается по группам, части
         # объединяются через `coverage combine` (цифра сопоставима).
+        #
+        # Падение одной группы больше НЕ прерывает остальные: раннер
+        # выполняет все группы, пишет artifacts/release/coverage-groups.json
+        # (выполненные / упавшие / пропущенные / НЕ выполненные наборы) и
+        # завершается ненулевым кодом по итогу (fail-closed на агрегате).
         run: |
           chmod +x tools/run_coverage_grouped.sh
           uv run tools/run_coverage_grouped.sh --out coverage.xml
@@ -157,6 +174,7 @@ jobs:
             --command "http-contract-smoke:python tools/checks/http_contract_smoke.py" \
             --command "http-contract-smoke-granian:python tools/checks/http_contract_smoke.py --server granian" \
             --command "skb-mock-e2e:python tools/checks/skb_mock_e2e.py" \
+            --suite-status artifacts/release/coverage-groups.json \
             --out artifacts/release/evidence.json
 
       - name: Upload release evidence
@@ -171,6 +189,18 @@ jobs:
         with:
           name: coverage-xml-py${{ matrix.python-version }}
           path: coverage.xml
+          retention-days: 14
+          if-no-files-found: warn
+
+      - name: Upload coverage groups status
+        # Честный статус прогона: какие наборы выполнены, какие упали и какие
+        # НЕ выполнялись (исключены из основного прогона). Шаг с `always()` —
+        # файл нужен именно тогда, когда прогон красный.
+        if: always()
+        uses: actions/upload-artifact@v7
+        with:
+          name: coverage-groups
+          path: artifacts/release/coverage-groups.json
           retention-days: 14
           if-no-files-found: warn
 
