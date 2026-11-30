@@ -13,12 +13,16 @@ import plugin_dev_server as pds
 
 
 def test_main_returns_2_when_plugin_missing(monkeypatch, tmp_path) -> None:
+    # main() пишет PLUGIN_DEV_ALLOWLIST в os.environ: ключ регистрируется в
+    # monkeypatch, чтобы teardown его удалил (утечка найдена пробником).
+    monkeypatch.setenv("PLUGIN_DEV_ALLOWLIST", "placeholder")
     monkeypatch.setattr(pds, "_PROJECT_ROOT", tmp_path)
     rc = pds.main(["--name", "absent", "--port", "9090"])
     assert rc == 2
 
 
 def test_main_sets_env_var(monkeypatch, tmp_path) -> None:
+    monkeypatch.setenv("PLUGIN_DEV_ALLOWLIST", "placeholder")
     (tmp_path / "extensions" / "demo").mkdir(parents=True)
     monkeypatch.setattr(pds, "_PROJECT_ROOT", tmp_path)
 

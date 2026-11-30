@@ -13,8 +13,6 @@
 
 from __future__ import annotations
 
-import os
-
 import pytest
 
 from src.backend.core.config.profile import (
@@ -92,85 +90,93 @@ class TestGetActiveProfile:
         """``APP_PROFILE`` unset → ``DEFAULT_PROFILE``."""
         assert get_active_profile() == DEFAULT_PROFILE
 
-    def test_empty_env_returns_default(self) -> None:
+    def test_empty_env_returns_default(self, monkeypatch: pytest.MonkeyPatch) -> None:
         """``APP_PROFILE=''`` → ``DEFAULT_PROFILE``."""
-        os.environ[APP_PROFILE_ENV] = ""
+        monkeypatch.setenv(APP_PROFILE_ENV, "")
         assert get_active_profile() == DEFAULT_PROFILE
 
-    def test_whitespace_env_returns_default(self) -> None:
+    def test_whitespace_env_returns_default(
+        self, monkeypatch: pytest.MonkeyPatch
+    ) -> None:
         """``APP_PROFILE='   '`` → ``DEFAULT_PROFILE``."""
-        os.environ[APP_PROFILE_ENV] = "   "
+        monkeypatch.setenv(APP_PROFILE_ENV, "   ")
         assert get_active_profile() == DEFAULT_PROFILE
 
-    def test_dev_light(self) -> None:
+    def test_dev_light(self, monkeypatch: pytest.MonkeyPatch) -> None:
         """``APP_PROFILE='dev_light'`` → ``dev_light``."""
-        os.environ[APP_PROFILE_ENV] = "dev_light"
+        monkeypatch.setenv(APP_PROFILE_ENV, "dev_light")
         assert get_active_profile() == AppProfileChoices.dev_light
 
-    def test_dev(self) -> None:
+    def test_dev(self, monkeypatch: pytest.MonkeyPatch) -> None:
         """``APP_PROFILE='dev'`` → ``dev``."""
-        os.environ[APP_PROFILE_ENV] = "dev"
+        monkeypatch.setenv(APP_PROFILE_ENV, "dev")
         assert get_active_profile() == AppProfileChoices.dev
 
-    def test_staging(self) -> None:
+    def test_staging(self, monkeypatch: pytest.MonkeyPatch) -> None:
         """``APP_PROFILE='staging'`` → ``staging``."""
-        os.environ[APP_PROFILE_ENV] = "staging"
+        monkeypatch.setenv(APP_PROFILE_ENV, "staging")
         assert get_active_profile() == AppProfileChoices.staging
 
-    def test_prod(self) -> None:
+    def test_prod(self, monkeypatch: pytest.MonkeyPatch) -> None:
         """``APP_PROFILE='prod'`` → ``prod``."""
-        os.environ[APP_PROFILE_ENV] = "prod"
+        monkeypatch.setenv(APP_PROFILE_ENV, "prod")
         assert get_active_profile() == AppProfileChoices.prod
 
-    def test_uppercase_normalized(self) -> None:
+    def test_uppercase_normalized(self, monkeypatch: pytest.MonkeyPatch) -> None:
         """``APP_PROFILE='PROD'`` (uppercase) → ``prod`` (lowercase)."""
-        os.environ[APP_PROFILE_ENV] = "PROD"
+        monkeypatch.setenv(APP_PROFILE_ENV, "PROD")
         assert get_active_profile() == AppProfileChoices.prod
 
-    def test_mixed_case_normalized(self) -> None:
+    def test_mixed_case_normalized(self, monkeypatch: pytest.MonkeyPatch) -> None:
         """``APP_PROFILE='Dev_Light'`` → ``dev_light``."""
-        os.environ[APP_PROFILE_ENV] = "Dev_Light"
+        monkeypatch.setenv(APP_PROFILE_ENV, "Dev_Light")
         assert get_active_profile() == AppProfileChoices.dev_light
 
-    def test_with_whitespace_stripped(self) -> None:
+    def test_with_whitespace_stripped(self, monkeypatch: pytest.MonkeyPatch) -> None:
         """``APP_PROFILE='  dev  '`` → ``dev`` (stripped)."""
-        os.environ[APP_PROFILE_ENV] = "  dev  "
+        monkeypatch.setenv(APP_PROFILE_ENV, "  dev  ")
         assert get_active_profile() == AppProfileChoices.dev
 
-    def test_invalid_value_raises(self) -> None:
+    def test_invalid_value_raises(self, monkeypatch: pytest.MonkeyPatch) -> None:
         """``APP_PROFILE='unknown'`` → ошибка (fail-closed), а не тихий dev.
 
         ADR-0379: опечатка в профиле молча давала ``dev`` (с
         ``app.debug_mode=True``) — fail-open. Теперь значение отвергается.
         """
-        os.environ[APP_PROFILE_ENV] = "unknown_profile"
+        monkeypatch.setenv(APP_PROFILE_ENV, "unknown_profile")
         with pytest.raises(ValueError, match="APP_PROFILE"):
             get_active_profile()
 
-    def test_partial_invalid_value_raises(self) -> None:
+    def test_partial_invalid_value_raises(
+        self, monkeypatch: pytest.MonkeyPatch
+    ) -> None:
         """``APP_PROFILE='devx'`` (близко, но не совпадает) → ошибка."""
-        os.environ[APP_PROFILE_ENV] = "devx"
+        monkeypatch.setenv(APP_PROFILE_ENV, "devx")
         with pytest.raises(ValueError, match="APP_PROFILE"):
             get_active_profile()
 
-    def test_invalid_value_lists_allowed_profiles(self) -> None:
+    def test_invalid_value_lists_allowed_profiles(
+        self, monkeypatch: pytest.MonkeyPatch
+    ) -> None:
         """В сообщении об ошибке перечислены допустимые профили."""
-        os.environ[APP_PROFILE_ENV] = "prodd"
+        monkeypatch.setenv(APP_PROFILE_ENV, "prodd")
         with pytest.raises(ValueError) as exc_info:
             get_active_profile()
         message = str(exc_info.value)
         for profile in AppProfileChoices:
             assert profile.value in message
 
-    def test_valid_profiles_do_not_raise(self) -> None:
+    def test_valid_profiles_do_not_raise(self, monkeypatch: pytest.MonkeyPatch) -> None:
         """Валидные значения (в т.ч. ``dev`` и ``dev_light``) работают."""
         for profile in AppProfileChoices:
-            os.environ[APP_PROFILE_ENV] = profile.value
+            monkeypatch.setenv(APP_PROFILE_ENV, profile.value)
             assert get_active_profile() == profile
 
-    def test_empty_after_strip_returns_default(self) -> None:
+    def test_empty_after_strip_returns_default(
+        self, monkeypatch: pytest.MonkeyPatch
+    ) -> None:
         """``APP_PROFILE='   '`` (whitespace only) → ``DEFAULT_PROFILE``."""
-        os.environ[APP_PROFILE_ENV] = "   "
+        monkeypatch.setenv(APP_PROFILE_ENV, "   ")
         assert get_active_profile() == DEFAULT_PROFILE
 
 

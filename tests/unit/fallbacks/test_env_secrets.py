@@ -22,7 +22,10 @@ async def test_get_returns_none_for_unknown_key():
 
 @pytest.mark.asyncio
 async def test_set_then_get(monkeypatch):
-    monkeypatch.delenv("GD_NEW_SECRET", raising=False)
+    # Бэкенд пишет ключ в os.environ. Ключ регистрируется в monkeypatch, чтобы
+    # teardown его удалил: delenv по отсутствующему ключу не запоминается, и
+    # «new-value» оставался в окружении на весь процесс.
+    monkeypatch.setenv("GD_NEW_SECRET", "placeholder")
     backend = EnvSecretsBackend()
     await backend.set_secret("GD_NEW_SECRET", "new-value")
     assert await backend.get_secret("GD_NEW_SECRET") == "new-value"
@@ -54,7 +57,10 @@ async def test_list_keys_filters_by_prefix(monkeypatch):
 
 
 @pytest.mark.asyncio
-async def test_persistence_round_trip(tmp_path):
+async def test_persistence_round_trip(tmp_path, monkeypatch):
+    # Ключ регистрируется в monkeypatch, чтобы teardown удалил его из
+    # os.environ (см. test_set_then_get).
+    monkeypatch.setenv("PERSISTED_KEY", "placeholder")
     path = tmp_path / "secrets.json"
     backend1 = EnvSecretsBackend(persistence_path=path)
     await backend1.set_secret("PERSISTED_KEY", "persisted-value")

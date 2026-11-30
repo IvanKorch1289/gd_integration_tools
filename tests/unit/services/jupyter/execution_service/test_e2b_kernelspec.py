@@ -14,29 +14,31 @@ import pytest
 # ============================================================================
 
 
-def test_e2b_backend_uses_env_api_key() -> None:
+def test_e2b_backend_uses_env_api_key(monkeypatch: pytest.MonkeyPatch) -> None:
     """E2BExecutionBackend берёт E2B_API_KEY из env если не передан."""
     from src.backend.services.jupyter.execution_service import E2BExecutionBackend
 
-    os.environ["E2B_API_KEY"] = "e2b_test_aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa"
+    monkeypatch.setenv("E2B_API_KEY", "e2b_test_aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa")
     backend = E2BExecutionBackend()
     assert backend.api_key_configured is True
 
 
-def test_e2b_backend_no_api_key() -> None:
+def test_e2b_backend_no_api_key(monkeypatch: pytest.MonkeyPatch) -> None:
     """Без API key (no env, no arg) → api_key_configured = False."""
     from src.backend.services.jupyter.execution_service import E2BExecutionBackend
 
-    os.environ.pop("E2B_API_KEY", None)
+    monkeypatch.delenv("E2B_API_KEY", raising=False)
     backend = E2BExecutionBackend()
     assert backend.api_key_configured is False
 
 
-def test_e2b_backend_explicit_api_key_overrides_env() -> None:
+def test_e2b_backend_explicit_api_key_overrides_env(
+    monkeypatch: pytest.MonkeyPatch,
+) -> None:
     """Explicit api_key arg приоритетнее env."""
     from src.backend.services.jupyter.execution_service import E2BExecutionBackend
 
-    os.environ["E2B_API_KEY"] = "e2b_env_aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa"
+    monkeypatch.setenv("E2B_API_KEY", "e2b_env_aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa")
     backend = E2BExecutionBackend(
         api_key="e2b_explicit_bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb"
     )
@@ -44,14 +46,16 @@ def test_e2b_backend_explicit_api_key_overrides_env() -> None:
 
 
 @pytest.mark.asyncio
-async def test_e2b_execute_raises_without_api_key() -> None:
+async def test_e2b_execute_raises_without_api_key(
+    monkeypatch: pytest.MonkeyPatch,
+) -> None:
     """execute_with_params без API key → E2BExecutionError (fail-loud)."""
     from src.backend.services.jupyter.execution_service import E2BExecutionBackend
     from src.backend.services.jupyter.execution_service.e2b_backend import (
         E2BExecutionError,
     )
 
-    os.environ.pop("E2B_API_KEY", None)
+    monkeypatch.delenv("E2B_API_KEY", raising=False)
     backend = E2BExecutionBackend()
 
     with tempfile.NamedTemporaryFile(suffix=".ipynb", delete=False) as f:
@@ -100,14 +104,14 @@ async def test_e2b_inject_parameters() -> None:
 # ============================================================================
 
 
-def test_factory_creates_e2b_backend_no_key() -> None:
+def test_factory_creates_e2b_backend_no_key(monkeypatch: pytest.MonkeyPatch) -> None:
     """factory.create('e2b') → E2BExecutionBackend (lazy key validation)."""
     from src.backend.services.jupyter.execution_service import (
         E2BExecutionBackend,
         ExecutionBackendFactory,
     )
 
-    os.environ.pop("E2B_API_KEY", None)
+    monkeypatch.delenv("E2B_API_KEY", raising=False)
     factory = ExecutionBackendFactory()
     backend = factory.create("e2b")
     assert isinstance(backend, E2BExecutionBackend)

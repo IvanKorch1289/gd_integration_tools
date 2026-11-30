@@ -450,9 +450,12 @@ class TestGetOpenfeatureBackend:
             assert isinstance(b, FlagsmithBackend)
             assert b.environment_key is None  # No FLAGSMITH_ENVIRONMENT_KEY
 
-    def test_flagsmith_with_env_key(self) -> None:
-        os.environ["FEATURE_FLAG_BACKEND"] = "flagsmith"
-        os.environ["FLAGSMITH_ENVIRONMENT_KEY"] = "env-key"
+    def test_flagsmith_with_env_key(self, monkeypatch: pytest.MonkeyPatch) -> None:
+        # Через monkeypatch: автогая фикстура модуля восстанавливает только
+        # FEATURE_FLAG_BACKEND, а FLAGSMITH_ENVIRONMENT_KEY оставался в
+        # окружении процесса навсегда (утечка найдена пробником окружения).
+        monkeypatch.setenv("FEATURE_FLAG_BACKEND", "flagsmith")
+        monkeypatch.setenv("FLAGSMITH_ENVIRONMENT_KEY", "env-key")
         mock_flags = MagicMock()
         mock_flags.openfeature_flagsmith_backend = True
         with patch("src.backend.core.config.features.feature_flags", mock_flags):

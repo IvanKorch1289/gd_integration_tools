@@ -75,9 +75,12 @@ def test_grpc_serve_default_invokes_serve(
 
 
 def test_grpc_serve_socket_option_sets_env(
-    cli_runner: CliRunner, mock_serve: MagicMock
+    cli_runner: CliRunner, mock_serve: MagicMock, monkeypatch: pytest.MonkeyPatch
 ) -> None:
     """--socket задаёт GRPC_SOCKET_PATH env var."""
+    # manage.py пишет ключ в os.environ: ключ регистрируется в monkeypatch,
+    # чтобы teardown его удалил (утечка найдена пробником окружения).
+    monkeypatch.setenv("GRPC_SOCKET_PATH", "placeholder")
     with patch("manage.asyncio.run") as mock_run:
         result = cli_runner.invoke(
             app, ["grpc-serve", "--socket", "/tmp/test-grpc.sock"]
