@@ -68,6 +68,34 @@
 | Rulesets репозитория | `[]` — ни одного ruleset | `OWNER_DECISION` (O4) |
 | Required checks | не заданы → «зелёные обязательные workflow» держатся только на соглашении, а не механизмом | `OWNER_DECISION` (O4) |
 
+### Повторная проверка базовой линии (2026-11-27: HEAD новее ожидаемого среза)
+
+HEAD на момент повторного прохода — `68451442dd6b47964db6530848f1e116ae3ff40e`
+(= `origin/master`), на 38 коммитов новее `a9638db26`. Выводы выше не
+переносились вслепую: CI, защита ветки и локальные гейты прочитаны заново.
+
+| Workflow | Итог на `68451442d` | Красный шаг (по данным `gh api …/runs/<id>/jobs`) |
+|---|---|---|
+| `lint.yml` | **failure** | Object authorization matrix (осознанно-красный гейт, долг D-4) |
+| `test.yml` | **failure** | Run pytest with coverage (grouped): 18 падений группы `tests/unit/tools` (B4) |
+| `type.yml` | success | — |
+| `security.yml` | **failure** | uv audit gate; SBOM diff gate |
+| `sbom.yml` | success | — |
+| `stubs-drift.yml` | success | — |
+| `image.yml` | **failure** | Run Trivy image scan (по digest) |
+| `release-gate.yml` | **failure** | Aggregate upstream checks (корректная агрегация красного) |
+
+| Локальный гейт (чистый checkout `68451442d`) | Exit | Результат |
+|---|---|---|
+| `python -m compileall -q src extensions` | 0 | ок |
+| `ruff check src tests` | 0 | All checks passed |
+| `ruff check tools` | 1 | **26** ошибок: 25 как на базе + 1 собственный регресс волны (`tools/checks/pytest_shuffle.py`, S311) → устранён в `3c020f422` |
+| `python tools/check_layers.py` | 0 | 0 новых нарушений (файлов 2599, debt 0, contract 3) |
+| `pytest --collect-only -q` | 0 | **26 076** собрано за 62 с, 0 ошибок коллекции |
+
+Branch protection на `master` — по-прежнему отключена (404), rulesets `[]`
+(`OWNER_DECISION`, O4). «Собрано» ≠ «пройдено»: 26 076 — только коллекция.
+
 ### 3) Изменённые файлы
 
 Нет (этап читающий).
@@ -118,25 +146,25 @@
 | | SHA | Содержание |
 |---|---|---|
 | До | `a9638db26` | исходная схема `build → scan → sign → push` |
-| После | `f34e07a6a` | новая схема: ревью-ветка и ветка публикации |
-| После | `ebca48c88` | правки по итогам независимого ревью |
+| После | `99bef8021` | новая схема: ревью-ветка и ветка публикации |
+| После | `f4e94f85e` | правки по итогам независимого ревью |
 
 ### 2) Находки
 
 | ID | Severity | Что было | Статус |
 |---|---|---|---|
-| F1 | **MAJOR** | identity сверялся по `https://github.com/.*/.*` — принималась подпись **любого** workflow на github.com | `FIXED` (`f34e07a6a`) |
-| F2 | MAJOR | теги (`master`/`latest`/`sha-*`) публиковались **до** скана и подписи: красный verify не мог отозвать уже опубликованный тег | `FIXED` (`f34e07a6a`) |
-| F3 | MAJOR | `push` пересобирал образ через buildx → просканированные байты ≠ опубликованные (TOCTOU) | `FIXED` (`f34e07a6a`) |
-| F4 | MAJOR | `if: github.event_name != 'pull_request'` пропускал `merge_group` в ветку публикации: временный merge-коммит merge queue получал теги в registry | `FIXED` (`f34e07a6a`) |
-| F5 | MINOR | порядок «sign → push» был неисполним: cosign подписывает манифест **в registry** → «no such manifest» | `FIXED` (`f34e07a6a`, порядок push → sign → verify) |
-| F6 | MINOR | job-level `permissions` заменяют workflow-level: `sign`/`verify`/`promote` не имели `packages: write/read` → cosign не смог бы записать подпись | `FIXED` (`f34e07a6a`) |
-| F7 | MINOR | комментарии и заголовок workflow описывали старую схему | `FIXED` (`f34e07a6a`) |
-| F8 | **MAJOR** (ревью-2) | имя образа бралось из `${{ github.repository }}`; владелец `IvanKorch1289` — со смешанным регистром, а docker/distribution требует lowercase («repository name must be lowercase») → ветка публикации упала бы на первом шаге | `FIXED` (`ebca48c88`) |
-| F9 | MINOR (ревью-2) | `imagetools create` со значением по умолчанию для одиночного манифеста создаёт **новый** index → digest тега ≠ подписанного digest'а | `FIXED` (`ebca48c88`, `--prefer-index=false`) |
-| F10 | MINOR (ревью-2) | триггер `v*.*.*` шире identity-регексп'а (`v[0-9]+\.[0-9]+\.[0-9]+`) → релиз `v1.2.3-rc.1` падал бы на verify | `FIXED` (`ebca48c88`) |
-| F11 | MINOR-INFO (ревью-2) | `checkout` был убран из scan-джобов → потеряны fingerprint'ы файлов в SARIF | `FIXED` (`ebca48c88`) |
-| F12 | MINOR (ревью-2) | тесты не фиксировали инварианты: триггеры `on:`, права каждого job'а, `outputs.digest`, нормализацию имени, источник promote, RE2-совместимость регексп'а (7 ложно-зелёных мутаций) | `FIXED` (`ebca48c88`, 67 тестов) |
+| F1 | **MAJOR** | identity сверялся по `https://github.com/.*/.*` — принималась подпись **любого** workflow на github.com | `FIXED` (`99bef8021`) |
+| F2 | MAJOR | теги (`master`/`latest`/`sha-*`) публиковались **до** скана и подписи: красный verify не мог отозвать уже опубликованный тег | `FIXED` (`99bef8021`) |
+| F3 | MAJOR | `push` пересобирал образ через buildx → просканированные байты ≠ опубликованные (TOCTOU) | `FIXED` (`99bef8021`) |
+| F4 | MAJOR | `if: github.event_name != 'pull_request'` пропускал `merge_group` в ветку публикации: временный merge-коммит merge queue получал теги в registry | `FIXED` (`99bef8021`) |
+| F5 | MINOR | порядок «sign → push» был неисполним: cosign подписывает манифест **в registry** → «no such manifest» | `FIXED` (`99bef8021`, порядок push → sign → verify) |
+| F6 | MINOR | job-level `permissions` заменяют workflow-level: `sign`/`verify`/`promote` не имели `packages: write/read` → cosign не смог бы записать подпись | `FIXED` (`99bef8021`) |
+| F7 | MINOR | комментарии и заголовок workflow описывали старую схему | `FIXED` (`99bef8021`) |
+| F8 | **MAJOR** (ревью-2) | имя образа бралось из `${{ github.repository }}`; владелец `IvanKorch1289` — со смешанным регистром, а docker/distribution требует lowercase («repository name must be lowercase») → ветка публикации упала бы на первом шаге | `FIXED` (`f4e94f85e`) |
+| F9 | MINOR (ревью-2) | `imagetools create` со значением по умолчанию для одиночного манифеста создаёт **новый** index → digest тега ≠ подписанного digest'а | `FIXED` (`f4e94f85e`, `--prefer-index=false`) |
+| F10 | MINOR (ревью-2) | триггер `v*.*.*` шире identity-регексп'а (`v[0-9]+\.[0-9]+\.[0-9]+`) → релиз `v1.2.3-rc.1` падал бы на verify | `FIXED` (`f4e94f85e`) |
+| F11 | MINOR-INFO (ревью-2) | `checkout` был убран из scan-джобов → потеряны fingerprint'ы файлов в SARIF | `FIXED` (`f4e94f85e`) |
+| F12 | MINOR (ревью-2) | тесты не фиксировали инварианты: триггеры `on:`, права каждого job'а, `outputs.digest`, нормализацию имени, источник promote, RE2-совместимость регексп'а (7 ложно-зелёных мутаций) | `FIXED` (`f4e94f85e`, 67 тестов) |
 | F13 | — | негативная проверка на чужую подпись | `ENV_BLOCKED` (офлайн нет cosign/OIDC; офлайн-проверка регексп'а реализована) |
 
 ### 3) Изменённые файлы
@@ -190,7 +218,7 @@
 ### 8) План отката
 
 ```bash
-git revert ebca48c88 f34e07a6a   # или
+git revert f4e94f85e 99bef8021   # или
 git checkout a9638db26 -- .github/workflows/image.yml tests/unit/deploy/test_image_workflow.py
 ```
 Откат возвращает прежнюю схему (с её дефектами: не-якорный identity,
@@ -217,7 +245,7 @@ Unicode-цифра (арабские, деванагари, полноширин
 | | |
 |---|---|
 | Код | `src/backend/infrastructure/observability/pii_filter.py:56-79` |
-| SHA | `e67ad951f` (property-тест) |
+| SHA | `a4f2f8816` (property-тест) |
 | Статус | `CONFIRMED` → расхождений нет → оптимизацию **не** откатываем |
 
 Референс «полный прогон»: те же паттерны в том же порядке, но безусловно
@@ -245,7 +273,7 @@ ADR-0401). Property-тест на случайных лог-строках, ст
 | | |
 |---|---|
 | Код | `tools/checks/http_contract_smoke.py`, `tools/checks/http_contract_app.py` |
-| SHA | `5e52b3572` |
+| SHA | `93346b963` |
 | Статус | `CONFIRMED` — расхождений между рантаймами не найдено |
 
 Что сделано: приложение вынесено в отдельный модуль (Granian поднимается
@@ -279,6 +307,12 @@ SSE/gzip под Granian в прод-конфигурации (RSGI-режим, `
 Осталось разобрать: `test_startup_time_gate.py` (4 теста) — падает локально в
 группе из-за измерения RSS под нагрузкой (в CI проходит); `test_base_client.py`
 и `test_tool_policy.py` — загрязнение из других модулей (в изоляции проходят).
+
+> **Закрыто в повторной проверке (2026-11-30, `dafa9ad2a`)**: остаток
+> разобран по фактическим трейсбекам перемешанного прогона — две утечки
+> состояния (O4: DI-override пакета `workflow`, O5: процесс-глобальный автомат
+> `llm_call_processor`). 11 подопытных модулей зелёные в обычном порядке и на
+> трёх seed. Подробности — в разделе «Повторная проверка волны».
 
 ### 2.1. SIGSEGV при едином прогоне — установление причины
 
@@ -400,7 +434,7 @@ Order-dependent только в одном seed'е: `tests/unit/clients/test_bas
 ## ЭТАП 3. Остаточные риски HTTP-слоя
 
 Три пункта закрыты в `src/backend/entrypoints/middlewares/response_cache.py`
-(commit `108302432`), тесты —
+(commit `110569adb`), тесты —
 `tests/unit/entrypoints/middlewares/test_response_cache_tenant_validators.py`
 (13 тестов).
 
@@ -533,7 +567,7 @@ stdlib/сторонние):
 
 | Изменение | Файл | SHA |
 |---|---|---|
-| Manifest получил поле `attestation` (ref + sha256 + размер / URI) и CLI-опцию `--attestation` | `tools/checks/release_evidence.py` | `4eeb50d03` |
+| Manifest получил поле `attestation` (ref + sha256 + размер / URI) и CLI-опцию `--attestation` | `tools/checks/release_evidence.py` | `90b2be661` |
 | Вердикт `READY_RC` теперь требует **подтверждённый digest** и **attestation образа**; плейсхолдер `n/a` = attestation отсутствует | там же | там же |
 | Workflow: права `id-token: write` + `packages: write`, установка cosign, шаг `cosign attest --predicate SBOM --type cyclonedx <image>@<digest>`, ref attestation'а передаётся в манифест | `.github/workflows/release.yml` | там же |
 
@@ -845,9 +879,63 @@ workflow» держатся только на соглашении. Merge queue 
 долг; корневая причина CI-специфичного поведения не установлена».
 Код проекта не менялся.
 
+> **УТОЧНЕНИЕ (2026-11-25, после разбора артефакта `ci-diagnostics`)**: вывод
+> №3 выше («корневая причина не установлена») и утверждение о ширине
+> «110 символов» **ОПРОВЕРГНУТЫ** — см. раздел «Опровержение выводов
+> повторного анализа» ниже. Прежние формулировки сохранены как есть и
+> помечены опровергнутыми.
+
+---
+
+## Опровержение выводов повторного анализа (2026-11-25, разбор CI-артефакта)
+
+Источник (read-only проверка CI): SHA `68451442d`, run `45632521140`, job
+`139269213983`, артефакт `ci-diagnostics` (id `15032859139`).
+
+### Что опровергнуто
+
+| Прежнее утверждение (сохранено как опровергнутое) | Статус | Что установлено на самом деле |
+|---|---|---|
+| «ширина отрисованного вывода в CI — **110 символов**» | `FALSE_POSITIVE` | Фактическая ширина — **80 колонок**: максимальная длина строки после снятия ANSI = **80** во всех четырёх снимках help. Число 110 — это ширина терминала раннера по умолчанию, а не ширина отрисованного вывода |
+| «корневая причина CI-специфичного поведения **не установлена**» (девять гипотез не воспроизвели картину) | `FALSE_POSITIVE` | Корневая причина **установлена**: снимки help содержат **ANSI SGR-последовательности** (58/96/120/196 ESC-байт), и имена флагов **не непрерывны в сырых байтах**: `--update-ratchet`, `--matrix`, `--allow-non-off`, `--strict` отсутствуют как сырые подстроки, но присутствуют после снятия ANSI. Это и есть прямая причина **17 из 18 падений** — все вида `assert '--flag' in result.stdout` |
+| «`TERM` в CI = `dumb`» (сводная таблица окружения) | `FALSE_POSITIVE` (уточнение) | В **дочернем** процессе, чей stdout идёт в pipe, `TERM` **не задан** (`width.txt`: `TERM=None`, `COLUMNS=None`, `size=(80,24)`); `TERM=dumb` задан в **оболочке шага** (`env.txt`) и в дочерний процесс не наследуется в этом виде |
+
+### Установленный механизм
+
+1. typer 0.27.3 (`typer/rich_utils.py:77-84`) включает `FORCE_TERMINAL=True`,
+   когда задан `GITHUB_ACTIONS` → `rich.Console.is_terminal=True`.
+2. «dumb-защита» rich опирается на `TERM` **дочернего** процесса, а в CI он
+   не задан → rich считал вывод терминалом и **писал ANSI в pipe**.
+3. `ReprHighlighter` rich'а разбивал `--flag` на отдельные styled-спаны →
+   имя флага переставало быть непрерывной подстрокой в `result.stdout` →
+   `assert '--flag' in result.stdout` падал, хотя флаг в выводе **есть**.
+
+### Локальное воспроизведение (проверено)
+
+```bash
+GITHUB_ACTIONS=true CI=true env -u TERM .venv/bin/python tools/check_feature_flags.py --help   # ANSI есть
+GITHUB_ACTIONS=true CI=true TERM=dumb      .venv/bin/python tools/check_feature_flags.py --help   # ANSI нет
+```
+
+### Что из этого следует
+
+| Пункт | Статус |
+|---|---|
+| B4 (18 падений группы `tests/unit/tools`) | Корневая причина **установлена** (см. выше) и **устранена** (см. «ЭТАП 7» ниже) |
+| Правки кода проекта | **Внесены** (2026-11-25): проверки CLI-help снимают ANSI перед подстрочными сравнениями (`src/testkit/assertions.py::strip_ansi`), проверка наличия canonical SBOM сделана детерминированной (генерация во временный каталог либо skip с явной причиной), добавлен регресс-тест `tests/unit/tools/test_cli_help_ansi_insensitive.py`, воспроизводящий CI-окружение (`GITHUB_ACTIONS=true`, `TERM` не задан) |
+| Гипотеза «ширина терминала (COLUMNS) — причина» | Оправдана лишь частично: COLUMNS в CI не задан, фактическая ширина 80; причина — ANSI-последовательности, а не сама ширина |
+
 ---
 
 ## Итоговый вердикт цикла
+
+> **Актуальное состояние — в разделе «Повторная проверка волны
+> (2026-11-27 — 2026-11-30)» в конце документа.** Ниже — вердикт первого
+> прохода; статусы B4/B5/B6 и «ЭТАП 6/7» с тех пор изменены: правки
+> закоммичены в ветку `hardening/evidence-first-wave`, найдены и закрыты
+> новые MAJOR (R1–R7, R13, R14, V1). Вердикт остаётся `BLOCKED` — по другим
+> причинам (CI на SHA ветки не существует, живые Sign/Verify/Promote и
+> release.yml не выполнялись, O1–O6).
 
 **Вердикт: `BLOCKED`** (не `READY_RC`).
 
@@ -872,7 +960,7 @@ workflow» держатся только на соглашении. Merge queue 
 | B1 | 14 advisory сверх allowlist | `security.yml` → pip-audit | зависимости | `OWNER_DECISION` (O1) |
 | B2 | SBOM-diff-гейт: `RESULT: FAIL (license violations)` — deny-list ловит **GPL-пакеты базового образа** (bcc → GPL-2.0, cloud-init → GPL-3.0 и др.), а не Python-зависимости | `security.yml` → SBOM diff | политика лицензий | `OWNER_DECISION` (см. O1-расширение ниже) |
 | B3 | HIGH/CRITICAL-уязвимости в образе | `image.yml` → Trivy | образ | `OWNER_DECISION` (класс O1) |
-| B4 | 18 падений в группе `tests/unit/tools` (16 — проверки typer/rich-help, 1 — наличие `dist/sbom/sbom.cdx.json`, 1 — CLI-ошибка) | `test.yml` → tools-группа | тесты | `CONFIRMED` как **предсуществующий долг** (группа ранее не выполнялась: прогон прерывался на первой красной группе); корневая причина CI-специфичного поведения **не установлена** — см. «Повторный анализ» ниже |
+| B4 | 18 падений в группе `tests/unit/tools` (16 — проверки typer/rich-help, 1 — наличие `dist/sbom/sbom.cdx.json`, 1 — CLI-ошибка) | `test.yml` → tools-группа | тесты | `CONFIRMED` как **предсуществующий долг** (группа ранее не выполнялась: прогон прерывался на первой красной группе); корневая причина CI-специфичного поведения **не установлена** — см. «Повторный анализ» ниже; **уточнено 2026-11-25: причина установлена** (ANSI-последовательности в help-снимках) — см. «Опровержение выводов повторного анализа» |
 | B3a | `lint.yml` красный на гейте object authorization (ownership 13.4 % при пороге 50 %; 129 lookup'ов без tenant-фильтра) | `lint.yml` | долг D-4/D-4A/D-4C | `OWNER_DECISION` — в workflow прямо сказано, что красный job честнее зелёного при ❌ |
 | B4a | Уже закрыто в этом цикле: CSV-бэкенд (типы значений), replay-окно webhook (библиотека standardwebhooks), preflight-скрипт (хардкод пути), MCP-тесты (extra mcp), импорт страниц Streamlit (опциональные пакеты → skip), scaffold (хардкод пути), changelog-autogen (shallow clone) | — | — | `FIXED` (коммиты `129e35d23`, `1bcfcbd6d`, `f9ebefcd5`, `2582190c4`, `8ae38ed37`) |
 | B5 | Order-dependent падения unit-тестов: **разобрано частично** — найдено и устранено 3 корневые причины (см. ниже); остаток (startup_time_gate — чувствителен к нагрузке при измерении RSS; base_client, tool_policy — загрязнение из других модулей) в работе | `tests/unit` | тесты | `CONFIRMED` → 3 причины `FIXED` |
@@ -899,3 +987,526 @@ workflow» держатся только на соглашении. Merge queue 
 3. **B4**: сделать два env-зависимых теста независимыми от окружения.
 4. **B6**: воспроизвести SIGSEGV на машине с ~2.6 ГБ свободной RAM со стеком faulthandler (шаги — в ЭТАПЕ 2.1).
 5. **O4**: включить branch protection с 7 обязательными workflow → «зелёные required workflows» станут механическим критерием, а не соглашением.
+
+---
+
+## ЭТАП 6. Целостность release-evidence: pip-audit + контракт attestation (2026-11-25)
+
+### 1) SHA до / после
+
+| | SHA |
+|---|---|
+| До | `68451442dd6b47964db6530848f1e116ae3ff40e` (изменения не закоммичены — push запрещён правилами проекта) |
+| После | закоммичено в повторной проверке: `ab5fd255c` (инструменты), `fa2835894` (workflow), `1b1aefaa4` (по независимому ревью: manifest всегда видел грязное дерево и ещё пять дефектов) |
+
+### 2) Находки
+
+| ID | Severity | Что было | Статус |
+|---|---|---|---|
+| F1 | **MAJOR** | Шаг `pip-audit … \|\| true` обнулял код возврата (в bash OR-list итоговый статус всегда 0) → `steps.pip_audit.outcome` в manifest'е был **всегда** `success`: отчёт о готовности получал результат обёртки, а не сканера | `FIXED` |
+| F2 | **MAJOR** | Три исхода (чисто / найдены уязвимости / сканирование не состоялось) сливались в один «успех»: падение pip-audit, сетевая ошибка и пустой отчёт выглядели как успешное сканирование | `FIXED` |
+| F3 | **MAJOR** | Обязательного policy-гейта не было: аудит ни на что не влиял, релиз собирался при любом исходе сканирования | `FIXED` |
+| F4 | **MAJOR** | Подписывался только SBOM (`cosign attest --type cyclonedx`), а релизное свидетельство (`dist/release-evidence.json`) оставалось неподписанным — при этом документация называла релиз «подписанным» | `FIXED` |
+| F5 | MAJOR | В release-джобе не было `docker login` в GHCR → cosign keyless не может записать attestation в OCI-репозиторий образа (401), т.е. свидетельство не создавалось вовсе | `FIXED` |
+| F6 | MINOR | Резолв digest'а образа находился внутри шага подписи → manifest физически не мог быть предикатом attestation'а (он создавался позже) | `FIXED` |
+| F7 | MINOR | Старый `dist/pip-audit.json` мог быть переиспользован как «свежий» отчёт (тот же pitfall, что закрыт для `sbom-diff-gate` в `make/security.mk`) | `FIXED` |
+| F8 | MINOR | Шаг «Cosign sign artifacts» вызывает `tools/checks/cosign_sign_all.py --dist-dir … --keyless`, а у инструмента таких флагов нет (`--output-dir`, `--key` — обязателен) → шаг всегда «успешен», ничего не подписывает; манифест фиксирует `sign:cosign=success` | `FIXED` (вызов приведён в соответствие с реальным CLI; при невозможности подписи фиксируется явный статус `skipped: …`, а не «success») |
+
+### 3) Изменённые файлы
+
+| Файл | Изменение |
+|---|---|
+| `tools/checks/pip_audit_gate.py` | **новый**: запускает pip-audit, разбирает JSON-отчёт, классифицирует исход (`CLEAN` / `VULNERABILITIES` / `ERROR`), пишет `dist/pip-audit-status.json`, завершается разными кодами (0 / 1 / 2); режим `--gate-status` — обязательный гейт по сохранённой классификации |
+| `.github/workflows/release.yml` | убран `\|\| true`; сканирование идёт через новый инструмент; добавлены шаги «Login to GHCR», «Resolve image digest», «Attest SBOM (in-toto)», «Attest release evidence manifest (in-toto)», «Dependency audit gate (pip-audit)»; «Release gate» проверяет оба attestation'а; manifest получает `--audit-status`, `--attested` и `--suite-status`; шаг подписи артефактов приведён к реальному CLI (F8) |
+| `.github/workflows/test.yml` | шаг «Release evidence» получает `--suite-status artifacts/release/coverage-groups.json` (наборы, которые не выполнялись, видны в манифесте) |
+| `tools/checks/release_evidence.py` | новые поля `dependency_audit`, `attestations`, `not_run_suites` и `note` (исход шага CI); новые опции `--audit-status`, `--attested`, `--suite-status`, `--require-full-suite`; `schema_version` 2 → 4; вердикт `READY_RC` требует `CLEAN` |
+| `tests/unit/tools/test_pip_audit_gate.py` | добавлены тесты release-гейта (15): три исхода → три разных кода возврата, allowlist, битый/пустой отчёт, stale-отчёт, режим гейта |
+| `tests/unit/tools/test_release_evidence.py` | добавлены тесты манифеста (15): `CLEAN` / `VULNERABILITIES` / `ERROR` / отсутствие status-файла, контракт подписи, версия схемы, наборы (не выполнены / исключённые не блокируют / упавшая группа блокирует / `--require-full-suite`), сохранение исхода шага CI |
+| `tests/unit/deploy/test_release_workflow_evidence.py` | **новый**: 14 регресс-тестов на уровне YAML `release.yml` и `test.yml` (нет `\|\| true`, обязательный гейт, manifest фиксирует аудит и наборы, порядок «manifest → подпись», совпадение контракта `--attested` с фактически подписываемыми артефактами, проверка обоих attestation'ов гейтом, реальный CLI подписи и явный статус пропуска) |
+
+### 4) Контракт attestation (выбранный вариант)
+
+Выбран **предпочтительный вариант — подписываются оба артефакта**, а не
+только SBOM:
+
+| Артефакт | Предикат | Тип предиката cosign | Кто проверяет |
+|---|---|---|---|
+| `dist/sbom/sbom.cdx.json` | сам SBOM | `cyclonedx` | шаг «Release gate»: `cosign verify-attestation --type cyclonedx` |
+| `dist/release-evidence.json` (релизное свидетельство) | сам manifest готовности | `custom` | шаг «Release gate»: `cosign verify-attestation --type custom` |
+
+Порядок шагов: **SBOM → manifest → attest SBOM → attest manifest → гейты**.
+Обе attestation'и привязаны к **одному и тому же digest'у** образа (шаг
+«Resolve image digest» вынесен отдельно). Manifest при этом фиксирует
+контракт подписи (`attestations`: путь + тип предиката), а гейт проверяет
+наличие attestation'а именно тех артефактов, которые manifest объявляет
+защищёнными.
+
+Обоснование выбора варианта: `--type custom` поддерживается cosign —
+в `cmd/cosign/cli/options/predicate.go` (v2.4.1 и v3) `PredicateTypeMap`
+содержит `custom → attestation.CosignCustomProvenanceV01`, а сам флаг
+имеет значение по умолчанию `custom` и доступен как в `cosign attest`,
+так и в `cosign verify-attestation`. Типы `custom` и `cyclonedx` указывают
+на разные URI предиката, поэтому `verify-attestation --type custom`
+подтверждает именно подпись релизного свидетельства.
+
+### 5) Политика аудита зависимостей
+
+Политика не выдумана — взята проектная (`make cve-gate` →
+`tools/pip_audit_gate.py`):
+
+* игнорируются только ID из canonical allowlist
+  `.security/pip-audit-allowlist.txt` (тот же файл, что у `make/audit-deps`
+  и `tools/pip_audit_gate.py`);
+* пустой/битый/отсутствующий отчёт — блокер (fail-closed), а не «чисто»;
+* allowlist отсутствует — учитываются все находки (строже, не мягче);
+* `CVE-2025-69872` (diskcache pickle RCE, фикса нет; в коде используется
+  JSONDisk — CVE смягчён, но pip-audit смотрит версию, а не использование)
+  игнорируется **сканером** — тем же способом, что и в
+  `.github/workflows/security.yml` (`pip-audit --ignore-vuln
+  CVE-2025-69872`), чтобы release-гейт и security.yml решали об одном
+  проекте одинаково. Долг: canonical allowlist требует ADR на правку, перенос
+  ID туда — отдельное решение владельца.
+
+### 5a) Статус «не выполненные наборы» (интеграция с картой наборов)
+
+Параллельная задача (карта `config/test_suites.yml`, гейт
+`tools/checks/check_test_suite_map.py`, отчёт раннера
+`artifacts/release/coverage-groups.json`) сделала видимым, какие наборы
+`tests/<subdir>/` фактически выполняются, а какие — нет. Манифест о
+готовности теперь это фиксирует:
+
+* новая опция `--suite-status <path>` → поле `not_run_suites`
+  (список `{suite, status, reason}`): исключённые наборы (`excluded`) +
+  все группы, чей `status != passed`;
+* наборы печатаются в сводке CLI — не только в JSON;
+* `schema_version` 2 → 4 (новые поля `not_run_suites`, `note`).
+
+**Решение: невыполненные наборы НЕ входят в `verdict_reasons` по
+умолчанию.** Обоснование: 8 наборов исключены из основного прогона
+решением проекта (`config/test_suites.yml`, ADR-0453) — это не дефект
+прогона, а его конфигурация. Если бы они блокировали вердикт, `READY_RC`
+стал бы недостижимым ни при каком состоянии кода и потерял смысл
+(такой же случай — «зелёный CI при ❌ в выводе» — в проекте уже
+эксплицитно отвергнут).
+
+Блокировка включается только явно: опция `--require-full-suite`
+(набор, у которого хотя бы одна запись в `not_run_suites` → `BLOCKED`;
+отсутствие отчёта при этом требовании — тоже блокер, fail-closed).
+Семантика «`READY_RC` только если всё зелёное» для **реально выполненных**
+проверок при этом не ослаблена: группа со статусом `failed` — это провал
+реально выполненной проверки, а не конфигурация прогона, поэтому такие
+записи блокируют вердикт **всегда** (независимо от `--require-full-suite`).
+Исключённые (`not_run`) и пропущенные (`skipped`) наборы — видимы, но не
+блокируют.
+
+Отсутствие файла статуса (например, в release-джобе, где раннер
+тестов не запускался) не роняет сборку манифеста, но и не читается как
+«все наборы выполнены»: фиксируется запись со статусом `unknown`.
+
+### 6) Тесты и коды выхода
+
+| Команда | Exit | Результат |
+|---|---|---|
+| `pytest tests/unit/tools/test_release_evidence.py tests/unit/tools/test_pip_audit_gate.py tests/unit/deploy/test_release_workflow_evidence.py -q` | 0 | **72 passed** |
+| `pytest tests/unit/deploy tests/unit/tools/test_ci_workflow_integrity.py tests/unit/tools/test_ci_workflow_failure_modes.py tests/unit/tools/test_ci_fail_stop_semantics.py … -q` | 0 | **273 passed** |
+| `ruff check tools/checks/release_evidence.py tools/checks/pip_audit_gate.py tests/unit/tools/test_release_evidence.py tests/unit/tools/test_pip_audit_gate.py tests/unit/deploy/test_release_workflow_evidence.py` | 0 | All checks passed |
+| `ruff format --check <те же 5 файлов>` | 0 | 5 files already formatted |
+| `python tools/check_docstrings.py` | 0 | 0 missing docstrings |
+| `python -c "import yaml,pathlib; yaml.safe_load(...)"` | 0 | yaml ok |
+
+Мутационная проверка регресс-тестов workflow (6 мутаций: возврат `|| true`,
+удаление `--audit-status`, подмена предиката подписи, рассинхрон контракта,
+возврат несуществующих флагов `--dist-dir/--keyless`, удаление
+`--suite-status`) — **6/6 обнаружены**.
+
+### 7) Влияние на безопасность
+
+- Отчёт о готовности больше не может получить «успешный» аудит, который
+  не состоялся: три исхода различимы и по коду возврата, и по записанной
+  классификации.
+- Релизное свидетельство защищено тем же digest'ом и тем же ключом
+  (keyless OIDC, ЯКОРНЫЙ identity-regexp), что и SBOM; подмена manifest'а
+  после подписи ломает проверку `verify-attestation`.
+- Гейт блокирует релиз при неуспешном аудите и при «сканирование не
+  состоялось» — fail-closed.
+
+### 8) Влияние на производительность
+
+Существенного нет: добавлен один запуск pip-audit (как раньше) и одна
+проверка `cosign verify-attestation` в гейте (сетевой вызов к registry).
+
+### 9) Что не удалось проверить и почему
+
+| Проверка | Статус | Причина |
+|---|---|---|
+| Реальный Subject сертификата cosign для `release.yml` | `ENV_BLOCKED` | нет OIDC-токена и cosign в окружении; офлайн проверены только исходники cosign (тип предиката) |
+| Живое поведение GitHub Actions (запись attestation'а в GHCR, `verify-attestation`) | `ENV_BLOCKED` | коммиты не запушены (push запрещён правилами проекта) |
+| `actionlint` | `NOT_RUN` | бинарь отсутствует, установка запрещена |
+| Реальный исход `pip-audit` по зависимостям проекта | `NOT_RUN` | требует сети (PyPI/OSV); проверены только классификация и гейт на подставных отчётах |
+
+### 10) План отката
+
+```bash
+git checkout 68451442d -- .github/workflows/release.yml tools/checks/release_evidence.py
+rm -f tools/checks/pip_audit_gate.py tests/unit/deploy/test_release_workflow_evidence.py
+```
+
+Откат возвращает прежнюю схему (с `|| true` и подписью только SBOM).
+
+### 11) Осталось на решение владельца
+
+| # | Пункт | Статус |
+|---|---|---|
+| F8 | Вызов подписи приведён к реальному CLI; в CI подпись артефактов (wheels, SBOM-файлы) невозможна — у `cosign_sign_all.py` нет keyless-режима и нужен PEM-ключ (`secrets.COSIGN_KEY` не задан). Статус фиксируется явно (`skipped: no cosign key`), но подписи артефактов по-прежнему нет | `OWNER_DECISION`: либо выдать `COSIGN_KEY`, либо добавить keyless-режим в инструмент (вне моих файлов) |
+| — | Вердикт manifest'а (`READY_RC` / `BLOCKED`) не блокирует job: блокирующими являются только шаги-гейты. Стоит ли добавить в «Release gate» проверку `verdict == READY_RC` | `OWNER_DECISION` |
+| — | Реальный прогон release-workflow (cosign + OIDC + registry + сеть) на запушенном SHA | требует push (запрещён) |
+
+---
+
+## ЭТАП 7. CI-специфичные падения группы `tests/unit/tools`: первопричина установлена и устранена (2026-11-25)
+
+### 1) Что было
+
+18 из 19 падений группы `tests/unit/tools` (прогон CI 45632521140, job
+`139269213983`) были **одного класса**: проверки вида
+`assert '--flag' in result.stdout` падали, хотя флаг в help присутствует.
+Воспроизведено локально и подтверждено по артефакту `ci-diagnostics`
+(id `15032859139`): снимки help содержат ANSI SGR-последовательности
+(58/96/120/196 ESC-байт), а имена флагов **не непрерывны** в сырых байтах.
+
+Механизм: `typer 0.27.3` (`typer/rich_utils.py:77-84`) включает
+`FORCE_TERMINAL=True` при заданной `GITHUB_ACTIONS` → `rich.Console.is_terminal=True`;
+«dumb-защита» rich опирается на `TERM` **дочернего** процесса, а в CI он не
+задан (`width.txt`: `TERM=None`) → rich писал ANSI в pipe, а `ReprHighlighter`
+разбивал `--flag` на отдельные styled-спаны.
+
+Полная картина и опровержение прежних выводов — в разделе «Опровержение
+выводов повторного анализа» выше.
+
+### 2) Что изменено
+
+| Файл | Изменение |
+|---|---|
+| `src/testkit/assertions.py` | новый помощник `strip_ansi()` — снимает CSI/SGR-последовательности; смысл проверок не меняется (флаг по-прежнему должен быть в выводе) |
+| 18 файлов тестов в `tests/unit/tools/` | захваченный stdout/stderr очищается от ANSI **перед** подстрочными сравнениями |
+| `tests/unit/tools/test_sbom_canonical_path.py` | проверки SBOM стали детерминированными: canonical SBOM генерируется во **временный** каталог (`cyclonedx-py` может быть недоступен в CI → `skip` с явной причиной); проверка на устаревший/пустой SBOM сохранена и по-прежнему падает |
+| `tests/unit/tools/test_cli_help_ansi_insensitive.py` | **новый**: регресс-тест воспроизводит CI-окружение (`GITHUB_ACTIONS=true`, `TERM` не задан) и требует, чтобы ANSI действительно присутствовал (иначе тест недействителен) и чтобы точное имя флага находилось после снятия ANSI |
+
+### 3) Приёмка
+
+| Команда | Результат |
+|---|---|
+| `env -u TERM GITHUB_ACTIONS=true CI=true pytest <18 файлов + регресс-тест> -q` | **177 passed** |
+| `pytest tests/unit/tools/ -q` (полная группа, CI-подобное окружение) | повторно 2026-11-30: `GITHUB_ACTIONS=true`, `TERM` не задан, `-n 2 --dist loadfile` → **1496 passed, 1 skipped, 1 xfailed, exit 0** (7:02) |
+| `ruff check` / `ruff format --check` по изменённым файлам | All checks passed / already formatted |
+| `python tools/check_docstrings.py` | 0 missing |
+
+### 4) Что осталось (не этот класс)
+
+`tests/unit/tools/test_startup_time_gate.py` — 4 падения, зависящие от
+нагрузки машины при измерении RSS/timing; воспроизводятся локально и вне
+CI-специфичного класса ANSI (долг B5, разбирается отдельно).
+
+---
+
+## Повторная проверка волны (2026-11-27 — 2026-11-30)
+
+Второй проход по той же волне. Исходное состояние: HEAD на 38 коммитов новее
+исследованного среза (`68451442d` вместо `a9638db26`); правки «ЭТАПА 6/7»
+лежали незакоммиченными — без SHA и с оборванной записью приёмки. Работа
+шла в отдельном worktree, ветка `hardening/evidence-first-wave` от
+`68451442d`; основное дерево не изменялось. Принцип прежний: доказательство →
+правка → повторное доказательство; каждая правка начинается с красного теста.
+
+Попутно исправлены ссылки этого журнала: SHA `99bef8021`, `f4e94f85e`,
+`a4f2f8816`, `93346b963`, `110569adb`, `90b2be661` были записаны как
+доперезаписные коммиты, которых нет в истории `master` (сверка пар по
+`git patch-id`: патчи идентичны; в чистом клоне `git show` по старым SHA
+ничего не нашёл бы).
+
+### 1) SHA до / после
+
+| | SHA |
+|---|---|
+| До | `68451442dd6b47964db6530848f1e116ae3ff40e` (= `origin/master`) |
+| Ветка | 14 атомарных коммитов, HEAD `bb366c4b1` |
+
+| Коммит | Содержание |
+|---|---|
+| `ab5fd255c` | инструменты release-свидетельства: классификация pip-audit, вердикт как гейт, две ошибки `release_evidence.py` |
+| `beb8a8833` | честный групповой раннер, карта наборов, `test.yml` |
+| `fa2835894` | `release.yml`: 7 обязательных workflow на SHA, блокирующий вердикт |
+| `a28c8e774` | проверки CLI-help без зависимости от ANSI-разметки |
+| `3c020f422` | lint-регресс волны (`S311`) |
+| `dafa9ad2a` | две утечки состояния между тестами (B5) |
+| `22367efc7` | окружение шага release-evidence в `test.yml` |
+| `730348e59` | unit-тесты не синхронизируют окружение + гейт |
+| `8686dea6a` | `coverage.xml` собирается: замеры старта без трассировки coverage |
+| `eb95d7350` | ANSI в проверке help `grpc-serve` |
+| `55a04317b` | раннер удаляет старый отчёт о статусе; тест раннера под coverage |
+| `1b1aefaa4` | по независимому ревью (MAJOR-1, MINOR-1…4) |
+| `a8046d8a1` | тест раннера изолирован от переменных внешнего coverage-прогона |
+| `bb366c4b1` | по повторному ревью (INFO) |
+
+### 2) Находки этого прохода
+
+| ID | Severity | Что было | Доказательство (ожидание → факт) | Регресс-тест | Статус |
+|---|---|---|---|---|---|
+| R1 | **MAJOR** | `tools/checks/pip_audit_gate.py` запускал `pip-audit --strict`. На editable-установке проекта pip-audit падает ДО записи отчёта (проекта нет на PyPI) → `ERROR` при любом состоянии зависимостей: гейт блокировал бы каждый релиз по инструментальной причине. Прошлый проход пометил реальный прогон `NOT_RUN` | реальный прогон: «отчёт и классификация» → `ERROR — отчёт не создан`, exit 2; отдельно: `--strict` → exit 1 без отчёта, без `--strict` → отчёт 91 КБ | `TestReleaseAuditScannerContract` (до правки все красные) | `FIXED` (`ab5fd255c`) |
+| R2 | **MAJOR** | записи отчёта с `skip_reason` (сканер НЕ проверил зависимость) считались проверенными и чистыми — fail-open, проявился бы сразу после снятия `--strict` | отчёт с `ru-core-news-lg` + `skip_reason`: ERROR → exit 0 / CLEAN | тот же класс | `FIXED` (`ab5fd255c`) |
+| R3 | **MAJOR** | условие READY_RC «7 обязательных workflow зелёные на одном SHA» не входило в вердикт manifest'а: его проверял только `release-gate.yml`, а он на тег релиза не запускается | в `release.yml` нет вызова `release_gate_check.py`; тест красный → зелёный | `test_required_workflows_are_checked_on_release_sha`, `test_required_list_matches_release_gate_workflow`, `test_manifest_records_required_workflows_outcome` | `FIXED` (`fa2835894`) |
+| R4 | **MAJOR** | вердикт manifest'а ни на что не влиял: блокировали только отдельные шаги-гейты, job мог остаться зелёным при `BLOCKED` в подписанном manifest'е | CLI: manifest с BLOCKED → `--assert-ready` exit 1 с причинами | `test_release_gate_asserts_ready_verdict`, `TestAssertReady` (5) | `FIXED` (`fa2835894`). Прошлый проход оставлял это владельцу; здесь сделано блокирующим. Откат — убрать две строки в «Release gate» |
+| R5 | **MAJOR** | `tools/run_coverage_grouped.sh`: pytest в цикле `while read … < <(plan_groups)` наследовал stdin-канал плана; pytest, читающий fd 0, съедает план — группы молча выпадали из отчёта (даже не как `skipped`). Внесено незакоммиченной правкой | фейковый интерпретатор: 48 групп → **2** | `test_report_is_complete_when_pytest_reads_stdin` | `FIXED` (`beb8a8833`) |
+| R6 | **MAJOR** | шаг «Release evidence» в `test.yml` запускает HTTP-контракт (uvicorn, Granian) и сценарий СКБ без окружения, которое pytest получает из `tests/conftest.py`; команды импортируют настройки с обязательными полями. Шаг ни разу не выполнялся — его всегда пропускал красный шаг pytest | в дереве без `.env` все три команды: `ValidationError` (`DatabaseConnectionSettings` → `DadataAPISettings` → `MongoConnectionSettings`); с окружением conftest — 10/10 ×3 | `test_ci_release_evidence_step_env_matches_conftest` | `FIXED` (`22367efc7`) |
+| R7 | **MAJOR** (процесс) | два unit-теста синхронизировали окружение проекта: `make layers` (→ `uv run`) и `uv run python manage.py …` | инцидент (п. 8) | `tests/unit/test_env_sync_gate.py`: гейт по AST + самопроверка; до правок указывал ровно на эти два места | `FIXED` (`730348e59`) |
+| R13 | **MAJOR** | после озеленения pytest-шаг падал бы на `coverage xml`: `No source for code: '/tmp/startup-baseline-…/tree/src/backend/__init__.py'`. `tools/checks/startup_time.py` измеряет импорт baseline-дерева в подпроцессе; под `pytest --cov` тот наследует `COV_CORE_*`/`COVERAGE_RCFILE`, и трассировщик pytest-cov записывает код временного дерева, которого к отчёту уже нет. Попутно сами замеры времени импорта и RSS шли под трассировщиком, то есть искажались | один тест-файл под `--cov`: 7002 файла в данных coverage, **4664** из временного дерева, `coverage xml` → exit 1; после правки — 2338 и **0**, отчёт записан | `test_measurement_subprocess_runs_without_coverage_tracing` (до правки красный) | `FIXED` (`8686dea6a`). Сквозное подтверждение — полный прогон №2: `coverage.xml` собран |
+| R14 | **MAJOR** | `tests/unit/test_manage_grpc_serve.py::test_grpc_serve_help` падает в окружении CI на ANSI-разметке help (тот же класс, что ЭТАП 7; файл вне `tests/unit/tools`). Группа `unit_root_files` в CI не выполнялась ни разу. С ним падали три пары `test_order_dependent_pollution_gate.py` | окружение CI: `assert '--socket' in …` на раскрашенном выводе; после правки оба файла — 30 passed | тот же тест (сравнение после `strip_ansi`) | `FIXED` (`eb95d7350`) |
+| V1 | **MAJOR** (ревью) | шаг «Attest SBOM» выполняется до сборки manifest'а и пишет `artifacts/release/attestation.ref`; путь не был в `.gitignore` → `git status --porcelain` давал неотслеживаемый файл → manifest всегда видел «рабочее дерево не чистое». Прежде вердикт ни на что не влиял; с `--assert-ready` это блокировало бы каждый релиз. То же в `test.yml` (`coverage-groups.json`, `artifacts/diagnostics/`) | `git check-ignore` пуст; сквозная проверка на чистом checkout после правки: файлы шагов созданы → `dirty=False`, `READY_RC`, гейт 0 | `test_paths_created_by_workflows_are_gitignored` (до правки перечислял 4 пути) | `FIXED` (`1b1aefaa4`) |
+| O4 | **MAJOR** | `tests/unit/conftest.py::_restore_di_overrides`: `_overrides` пакета `providers.workflow` — агрегат-прокси (`MutableMapping`, не `dict`) над словарями шести подмодулей; `isinstance(ov, dict)` отсекал пакет целиком. Override, выставленный тестом, переживал тест (`set_…(None)` в «сбросе» записывал `None` как значение) | перемешанный прогон, seed 202: `get_workflow_main_session_provider()` → `None` | `TestOverrideIsolationBetweenTests` (детерминирован в обычном порядке) | `FIXED` (`dafa9ad2a`); класс: баг тестовой инфраструктуры |
+| O5 | **MAJOR** | `llm_call_processor`: процесс-глобальный автомат защиты не сбрасывался между тестами. `test_rate_limit_failure` даёт 3 отказа, `test_retry_exhaustion` — ещё 2 (порог 5 — на каждую попытку под `guard()`), цепь открывалась на 30 с; следующие тесты на успех падали | seed 101/303: `Circuit llm_call_processor is open` | `test_success_after_failure_tests` | `FIXED` (`dafa9ad2a`); класс: баг теста |
+| V2 | MINOR (ревью) | «Install cosign» шёл после «Cosign sign artifacts»: шаг подписи проверяет `command -v cosign`, в CI всегда давал `skipped` — правка вызова инструмента не проверялась живьём | порядок шагов по YAML | `test_cosign_is_installed_before_artifact_signing` | `FIXED` (`1b1aefaa4`) |
+| V3 | MINOR (ревью) | pip-audit: код сканера, отличный от 0/1 (и его отсутствие), с хотя бы одной allowlist'ной находкой читался как CLEAN | фейковый сканер exit 2 + allowlist'ная находка: ERROR → CLEAN | `test_scanner_error_code_with_allowlisted_findings_is_error`, `test_scanner_found_vulns_exit_without_findings_is_error` | `FIXED` (`1b1aefaa4`, `bb366c4b1`) |
+| V4 | MINOR (ревью) | явный digest не вида `sha256:<64 hex>` (`garbage`, `N/A`, `sha256:x`) проходил как подтверждённый и с приложенным свидетельством давал `READY_RC` без единой причины | параметризованный тест (6 значений) + ответ docker | `test_malformed_explicit_digest_is_not_confirmed`, `test_malformed_digest_from_docker_is_not_confirmed` | `FIXED` (`1b1aefaa4`) |
+| V5 | MINOR (ревью) | `--suite-status` в release-job ссылался на файл, который там никто не создаёт: manifest всегда нёс `unknown`, и это не блокировало | `verdict=READY_RC reasons=[]` при отсутствующем отчёте | `test_release_manifest_has_no_dead_suite_status_reference`; `test_missing_report_does_not_crash_and_is_visible` теперь требует BLOCKED | `FIXED` (`1b1aefaa4`) |
+| R8 | MINOR | `_normalize_command('python3 …')` → `'<python> 3 …'` (срез по длине `python`) | прямой вызов | `TestNormalizeCommand` (3 тесты) | `FIXED` (`ab5fd255c`) |
+| R9 | MINOR | digest из локального образа попадал в manifest как `repo@sha256:…` → ложный BLOCKED «attestation относится к другому образу» | тест с подменой docker | `test_local_image_digest_is_normalized` | `FIXED` (`ab5fd255c`) |
+| R10 | MINOR | карта наборов: `tests/mcp` описан как «выполняется в общем прогоне», фактически единственный модуль исключён pytest `addopts` — собирается 0 тестов | `pytest --collect-only tests/mcp` → no tests collected; в логе CI «тестов не собрано — пропуск» | гейт карты | `FIXED` (`beb8a8833`) |
+| R11 | MINOR | `test_sbom_canonical_path.py`: при неудачной генерации SBOM — skip, а не fail | мутация: генератор exit 7 → FAIL | тот же файл | `FIXED` (`a28c8e774`) |
+| R12 | MINOR | собственный регресс волны: `ruff check tools` 25 → 26 (`S311` в `tools/checks/pytest_shuffle.py`) | ruff на чистом `68451442d` | — | `FIXED` (`3c020f422`), снова 25 |
+| R15 | MINOR | регресс-тест раннера был зелёным локально и красным в условиях CI, двумя слоями: (`COVERAGE_RCFILE`/`COV_CORE_*` — внутренние coverage-процессы брали конфиг проекта) и (`COVERAGE_FILE` внешнего раннера — `coverage combine` отвечал «No data to combine»). Первое исправлено, второе поймал полный прогон №2 — контроль был неполным | с `COVERAGE_FILE` от внешнего раннера: 2 failed; без: 6 passed | тот же файл; 6 passed в четырёх режимах | `FIXED` (`55a04317b`, `a8046d8a1`) |
+| R16 | MINOR | раннер не удалял старый `STATUS_OUT` на старте: прерванный прогон оставлял отчёт прошлого запуска, выглядящий свежим | фейк отмечает наличие файла на старте первой группы | `test_stale_status_is_removed_before_first_group` | `FIXED` (`55a04317b`) |
+| V6 | INFO (ревью) | «Release gate» полагался на неявный `bash -e` раннера; в CLEAN-пояснении pip-audit писалось «уязвимостей не обнаружено» при allowlist'ных находках; устаревшие формулировки о блокировке наборов | — | `test_release_gate_fails_fast_explicitly` | `FIXED` (`1b1aefaa4`, `bb366c4b1`) |
+
+#### Гипотезы, не подтвердившиеся проверкой (`FALSE_POSITIVE`)
+
+| Гипотеза | Проверка | Результат |
+|---|---|---|
+| SHA в manifest — объект аннотированного тега | `git rev-parse HEAD` на checkout annotated-тега | возвращает коммит; правка откатана, тест снят |
+| Порядок-зависимые падения вызваны затенением пакетов (`tools`/`plugins`/`mcp`/`entrypoints`) одноимёнными тестными каталогами | фактические трейсбеки перемешанного прогона | не подтвердилась для воспроизведённых падений (причины — O4, O5). Структурный риск остаётся, см. «Наблюдения» |
+| Цепь `llm_call_processor` открывается раньше заявленного порога | замер счётчика отказов | порог легитимно достигается на пятой попытке |
+| `pip-audit` не установлен в release-job | `pip-audit` в default-группе `dev` | установлен |
+| `test_startup_time_gate.py` — order-dependent | два полных прогона группы `tests/unit/tools` под xdist | нагрузочно-зависимые замеры; проходили |
+| Внутренний раннер теста портит данные coverage внешней группы | мутация: со старым окружением файл-заглушка по пути `COVERAGE_FILE` | не изменён; верно только «тест красный в условиях CI» |
+| Падение `test_quality_results_aggregator` в полном прогоне №2 — дефект ветки | тот же тест с доступом к пакетам venv | 6 passed; артефакт неполной заглушки `.venv` (без `pyvenv.cfg` интерпретатор не видел site-packages) |
+| Ошибки SBOM-теста в полном прогоне №3 — дефект ветки | тот же генератор с `PYTHONPATH` прогона и без него | exit 1 / exit 0; артефакт `PYTHONPATH` (системный `cyclonedx-py` на Python 3.12 подхватил пакет из venv 3.14). В прогоне №4 и точечной проверке группы — зелёный |
+
+### 3) Изменённые файлы
+
+| Область | Файлы |
+|---|---|
+| Инструменты | `tools/checks/release_evidence.py`, `tools/checks/pip_audit_gate.py` (новый), `tools/checks/startup_time.py`, `tools/run_coverage_grouped.sh`, `tools/checks/check_test_suite_map.py` (новый), `tools/checks/pytest_shuffle.py` |
+| CI и репозиторий | `.github/workflows/release.yml`, `.github/workflows/test.yml`, `config/test_suites.yml` (новый), `.gitignore` |
+| Тесты | `tests/unit/conftest.py`, `tests/unit/test_env_sync_gate.py` (новый), `tests/unit/test_manage_grpc_serve.py`, `tests/unit/deploy/{test_coverage_grouped_runner,test_test_suite_map,test_release_workflow_evidence}.py`, `tests/unit/tools/{test_release_evidence,test_pip_audit_gate,test_startup_time_gate,test_sbom_canonical_path,test_cli_help_ansi_insensitive}.py` и 16 файлов группы tools, `tests/unit/core/di/providers/test_workflow_main_session_provider.py`, `tests/unit/core/observability/test_no_log_indexer_proxy.py`, `tests/unit/dsl/engine/processors/test_llmcall_processor.py`, `tests/unit/test_manage_validate_profile.py` |
+| Код приложения | только `src/testkit/assertions.py` (`strip_ansi`) |
+
+Кода `src/backend` этот проход не касался.
+
+### 4) Тесты и коды выхода
+
+| Что | Команда / условия | Exit | Результат |
+|---|---|---|---|
+| Связанный набор на ветке | deploy + CI-контракты + инструменты + DI-провайдеры + llmcall + startup-time + grpc-serve + env-sync-гейт | 0 | **685 passed** |
+| Группа `unit_deploy` в точных условиях раннера (на `a8046d8a1`) | `COVERAGE_FILE=… pytest tests/unit/deploy --cov … -n 2 --dist loadfile`, затем `coverage combine` | 0 | **211 passed**; combine — `Combined 1 file`; XML записан |
+| Гейт карты наборов | `tools/checks/check_test_suite_map.py` | 0 | PASS: 21 набор, 48 групп, 8 исключено |
+| B5: 11 модулей | обычный порядок и seed 101/202/303 | 0 | 181 passed ×4 (до правок: по 1 падению на seed) |
+| pip-audit, локальное окружение | реальный сканер, 688 пакетов | 2 | `ERROR — сканер не проверил зависимости: ru-core-news-lg`; проверено 686 |
+| pip-audit, CI-эквивалент | реальный сканер по экспорту default-группы `uv.lock` (317 пакетов) | 1 | `VULNERABILITIES` — 17 блокирующих в 2 пакетах |
+| HTTP-контракт | `tools/checks/http_contract_smoke.py` (uvicorn), HEAD ветки | 0 | «Все проверки пройдены: 10» |
+| HTTP-контракт | `… --server granian`, HEAD ветки | 0 | «Все проверки пройдены: 10» |
+| Бизнес-сценарий СКБ (mock) | `tools/checks/skb_mock_e2e.py`, HEAD ветки | 0 | «Workflow пройден полностью: 10 проверок» |
+| Шаг «Release evidence» по YAML | окружение и скрипт прочитаны из `test.yml`, чистый checkout `bb366c4b1` | 0 | все три команды `exit_code=0`; вердикт `BLOCKED` только из-за отсутствия digest (профиль `ci`) |
+| Вердикт на чистом checkout | файлы шагов созданы до manifest'а; позитивный и 4 негативных сценария | 0 / 1 | `READY_RC` → гейт 0; красный обязательный workflow, лишний файл, аудит `VULNERABILITIES`, мусорный digest → `BLOCKED`, гейт 1 |
+| Docstrings / ruff | `tools/check_docstrings.py`; `ruff check src tests`, `ruff check tools` | 0 / 1 | 0 missing; All checks passed; 25 (базовый уровень) |
+
+Функциональные прогоны — на `bb366c4b1`, профиль — приложение контракта
+(`tools/checks/http_contract_app.py`, реальная цепочка middleware проекта),
+окружение `tests/conftest.py`. Артефакты и sha256 — в финальном отчёте
+сеанса (`/tmp/hardening_logs/func_final/`).
+
+### 5) Влияние на безопасность
+
+- Гейт аудита зависимостей стал рабочим и fail-closed: невозможен ни вечный
+  `ERROR` (R1), ни `CLEAN` при непроверенных зависимостях (R2) или при коде
+  сканера, отличном от 0/1 (V3).
+- `READY_RC` недостижим при красных обязательных workflow на SHA (R3), при
+  неподтверждённом digest (V4), вердикт блокирует job (R4).
+- Юнит-тесты больше не синхронизируют окружение проекта (R7).
+- Окружение шага release-evidence — фиктивные значения, те же, что в
+  `tests/conftest.py`; секретов нет.
+- `release.yml`: право `actions: read` добавлено точечно (чтение прогонов).
+
+### 6) Влияние на производительность
+
+- Кода приложения изменения не затрагивают (кроме тестового помощника).
+- Замеры старта (`startup_time.py`) больше не идут под трассировщиком
+  coverage — время импорта и RSS не искажаются (R13).
+- CI: полный набор групп выполняется всегда; полный прогон исправленным
+  раннером на этой машине — 28–33 мин при бюджете ≈38 (`timeout-minutes: 45`).
+
+### 7) Что не удалось проверить и почему
+
+| Проверка | Статус | Причина |
+|---|---|---|
+| CI на SHA ветки (7 обязательных workflow) | `ENV_BLOCKED` | push запрещён правилами; прогона на ветке не существует |
+| Живой `release.yml` (cosign attest, verify-attestation, запись в GHCR) | `ENV_BLOCKED` | workflow не запускался ни разу; релизных тегов `v*.*.*` в репозитории нет |
+| Живые Sign / Verify / Promote конвейера образа; реальный Subject сертификата | `ENV_BLOCKED` | в истории нет ни одного успешного прогона `image.yml`: job'ы подписи и выдачи тегов в CI не выполнялись |
+| Негативные проверки подписи чужого workflow/репозитория | `ENV_BLOCKED` | нет cosign и доступа к registry; офлайн проверен только регексп (тесты контракта) |
+| `actionlint` | `NOT_RUN` | бинаря нет |
+| `/health`, `/ready`, auth-успех, портал, Playwright | `ENV_BLOCKED` | приложение не стартует без MongoDB (обязательная фаза `start_mongo_client`) |
+| Бизнес-E2E на реальном СКБ | `ENV_BLOCKED` | O5 |
+| Единый прогон unit-набора (SIGSEGV, 2.1) | `NOT_REPRODUCED` | остановлен на 23 200 из 26 076 тестов (89 %) через 17,5 мин: RSS 2,66 → 3,0 ГБ, `faulthandler` включён, сбоя не было. Остановлен намеренно — из-за R7. Первопричина по-прежнему не установлена |
+| Отношение времени импорта к baseline `24c264b54` (ЭТАП 5) | `NOT_RUN` | повторный замер требует холостого машинного времени; в этом проходе всё время шёл полный прогон. По текущему профилю 32 прямых подмодуля `core.config.*` (22 из таблицы ЭТАПА 5 + 10 базовых/вспомогательных) |
+
+### 8) Инцидент: основное окружение разработчика (2026-11-30)
+
+**Что произошло.** Для проверок в worktree `.venv` был сделан ссылкой на
+общий venv (на диске не было места на отдельное окружение). Единый прогон
+unit-набора дошёл до
+`tests/unit/core/observability/test_no_log_indexer_proxy.py::test_layer_checker_passes_event_log_to_services_io`,
+тот вызвал `make layers` → `uv run python tools/check_layers.py`, а `uv run`
+синхронизировал окружение проекта: editable-установка **основного** venv
+была пересоздана из `/tmp/wt_hardening`
+(`direct_url.json` → `file:///tmp/wt_hardening`, в 12:06:52). В обычном
+checkout тот же вызов невидим — переустанавливается тот же путь.
+
+**Действия.** Прогон остановлен. Затронутые файлы восстановлены точечно
+(finder, `direct_url.json`, две записи `RECORD`; резервная копия —
+`/tmp/hardening_logs/venv_restore_backup/`), ссылка `.venv` удалена, строка
+`.git/info/exclude` снята. Причина устранена в коде (`730348e59`): оба теста
+вызывают инструмент напрямую через `sys.executable`; гейт
+`tests/unit/test_env_sync_gate.py` не даёт вернуть `make`/`uv run`/`uv sync`
+в unit-тесты. Последующие полные прогоны шли с `UV_NO_SYNC=1 UV_OFFLINE=1`,
+а `.venv` во временном checkout — каталог-заглушка без `pyvenv.cfg` (обёртки,
+исполняющие настоящий интерпретатор venv): uv не принимает его за окружение
+проекта и не может изменить общий venv.
+
+**Проверка восстановления.** Из нейтрального каталога и без всяких заглушек:
+`src`, `tools`, `testkit`, `tools.checks` и `direct_url` → основное дерево;
+ссылок на worktree в `site-packages` нет; `tools/check_layers.py` из основного
+дерева — 0 нарушений; `git status` основного дерева — прежние 31 запись;
+`uv.lock`/`pyproject.toml` не изменялись (mtime 19.11). По всей глубине
+`site-packages` изменены только метаданные самого проекта (пересозданы `uv`
+в 12:06, восстановлены в 12:27); в `.venv/bin` изменений нет.
+
+**Вина.** Корень — решение агента (ссылка `.venv`), а не тест: в основном
+дереве и в CI тот тест безвреден. Правка тестов — устранение класса риска,
+вскрытого инцидентом. Отдельно: в одной из команд этого прохода была
+написана `rm -rf` для ещё не существовавшего каталога — нарушения буквы
+правила без последствий, зафиксировано здесь.
+
+### 9) Наблюдения (не правки)
+
+| # | Наблюдение | Статус |
+|---|---|---|
+| N1 | Тестовые каталоги с `__init__.py` непосредственно под `tests/unit/` импортируются под своими короткими именами. Четыре совпадают с реальными модулями: `tools`, `plugins` (пакеты репозитория), `mcp` (Python SDK), `entrypoints` (сторонний пакет). Если имя свободно, pytest занимает его тестным каталогом (`_pytest/pathlib.py:664-726`). Для воспроизведённых падений причиной не стало, но импорт `mcp.*`/`extensions.*` после такого занятия зависит от порядка | `CONFIRMED` (структурно), последствий не показано → `OWNER_DECISION` |
+| N2 | Тесты `tests/unit/tools` импортируют `tools.*` через editable-файндер: из другого checkout они молча проверяют код **основного** дерева. Любая проверка в worktree без перенаправления импорта недействительна (здесь все прогоны — через `sitecustomize`-заглушку) | `CONFIRMED` |
+| N3 | `test_manage_validate_profile.py::test_validate_profile_prod_with_debug_true_errors` пуст: временный профиль в подпроцесс не попадает, при коде возврата 0 (фактический результат `validate-profile prod`) не проверяет ничего | `CONFIRMED`, не правился (смысл теста требует решения автора) |
+| N4 | В file-режиме attestation (локальный файл-предикат) manifest не сверяет свидетельство с digest'ом образа — сверка есть только для URI. Локальный файл и не является подписью; живая проверка — `cosign verify-attestation` в гейте | `CONFIRMED`, ограничение офлайн-режима |
+| N5 | Первый релиз по тегу с заданным секретом `COSIGN_KEY`: инструмент подписи (`cosign_sign_all.py`) впервые выполнится в CI реально. Если ключ зашифрован парольной фразой (так делает `cosign gen-key` по умолчанию), шагу нужен `COSIGN_PASSWORD`, иначе подпись упадёт и вердикт станет `BLOCKED` (fail-closed, не дыра) | `OWNER_DECISION` (повторное ревью, INFO-3) |
+| N6 | Контрактный тест «пути шагов игнорируются» видит только литеральные `artifacts/…` в `run:`-скриптах; имена без расширения пропускает; вне git-репозитория `git check-ignore` возвращает 128 (в CI не проявляется) | `CONFIRMED`, принято |
+| N7 | Гейт `test_env_sync_gate.py` не видит команды через `args=`, переменные (`cmd = ["uv","run",…]`), `os.popen`, `sh -c "uv run …"`, префиксы и алиасы импорта. Сейчас в `tests/unit` таких нет | `CONFIRMED`, принято |
+| N8 | `security.yml:233` ссылается на `.gitleaks.toml`, которого в корне репозитория нет (вне коммитов этого прохода) | `CONFIRMED` → владелец |
+| N9 | `test_startup_time_gate.py` (`test_ratio_…`, `test_main_reports_ratio_…`) выполняют настоящие `git worktree add/remove` в общем `.git` разработчика. За собой убирают (список worktree после прогонов чист) | `CONFIRMED` |
+| N10 | `test_sbom_canonical_path.py` ищет `cyclonedx-py` в PATH. В CI (`uv run`) это `.venv/bin/cyclonedx-py`; локально может найтись системный (здесь — `~/.local/bin/cyclonedx-py` на Python 3.12), и тогда «canonical SBOM» описывает окружение пользователя, а не venv проекта | `CONFIRMED` → владелецу (запускать из окружения `sys.executable`) |
+
+### 10) Реальные данные по O1 (pip-audit, 2026-11-27/30)
+
+В прошлом проходе реальный прогон помечался `NOT_RUN`. Прогнано.
+
+| Набор | Пакетов | Найдено | В allowlist | Блокирующих |
+|---|---|---|---|---|
+| CI-эквивалент release-job (default-группа `uv.lock`, экспорт `uv export --locked --no-emit-project`) | 317 | 17 | 0 | **17** |
+| Локальное окружение (все extras) | 688 (686 проверено) | 28 | 5 (chromadb) | 23 + 1 непроверенная (`ru-core-news-lg`) |
+
+Все 17 блокирующих CI-эквивалента — две dev-зависимости, у обеих есть фиксы:
+
+| Пакет | Установлена | Advisory | Фикс |
+|---|---|---|---|
+| `virtualenv` | 21.14.5 | 13 × `PYSEC-2026-4372…4384` | 21.14.9 / 21.14.10 |
+| `tornado` | 6.5.10 | 4 × `CVE-2026-115927`, `-116577`, `-116578`, `-126347` | 6.6 / 6.6.1 |
+
+Локально дополнительно: `pyasn1` 0.6.4 (4 CVE → 0.6.5), `langgraph-sdk`
+0.4.4 (→ 0.4.6), `wcmatch` 11.0.1 (→ 11.2).
+
+**Следствие.** Обновление двух пакетов в lock-файле (`uv lock --upgrade-package virtualenv --upgrade-package tornado` + проверка) сделало бы гейт аудита release-job зелёным по этим данным. Lock-файл не менялся — `OWNER_DECISION` (O1).
+
+### 11) Полные прогоны на ветке и независимое ревью
+
+Все прогоны — тем же раннером, что идёт в CI (`tools/run_coverage_grouped.sh`:
+48 групп, `--cov=src/backend`, `-n 2 --dist loadfile`), в окружении CI
+(`GITHUB_ACTIONS=true`, `TERM` не задан), с coverage combine/xml в конце.
+
+| # | Дерево | Время | Групп | coverage.xml | Падения |
+|---|---|---|---|---|---|
+| 1 | worktree, `730348e59` (без `.venv`) | 33 мин | 43 passed / 4 failed / 1 skipped | **не собран** («No source for code») | 13: 1 тест раннера (R15); 8 — нет `.venv/bin/python` (артефакт); 4 — ANSI в `grpc-serve` + pollution-гейт (R14) |
+| 2 | чистый checkout `1b1aefaa4`, `.venv` — заглушка без `pyvenv.cfg` | 28 мин | 45 / 2 / 1 | **собран** (combine exit 0) | 3: 2 теста раннера (второй слой R15 → `a8046d8a1`); 1 — агрегатор (артефакт заглушки, см. FALSE_POSITIVE) |
+| 3 | чистый checkout `bb366c4b1`, `.venv` — заглушка; `PYTHONPATH` включал site-packages venv | 33 мин | 46 / 1 / 1 | **собран** (combine exit 0); 24 949 passed, 2 errors | 2 ошибки SBOM-теста — артефакт `PYTHONPATH`: системный `~/.local/bin/cyclonedx-py` (Python 3.12) подхватывал `cyclonedx_py` из site-packages venv 3.14 и падал. A/B: с этим `PYTHONPATH` генератор exit 1, без него — exit 0 |
+| 4 | чистый checkout `bb366c4b1`, `.venv` — заглушка-обёртка (исполняет настоящий интерпретатор venv, без `pyvenv.cfg`) | 28 мин | **47 passed / 0 failed / 1 skipped** | **собран** (combine exit 0); **24 951 passed, 0 failed, 0 errors**, 159 skipped, 51 xfailed, 49 xpassed | **нет** (runner exit 0; пропущена только `top_mcp` — 0 собранных тестов) |
+
+Точечная проверка самой проблемной группы в окружении прогона №4
+(точные параметры раннера, `tests/unit/tools` на `bb366c4b1`):
+**1506 passed, 1 skipped, 1 xfailed, exit 0** — включая SBOM-тест с реальной
+генерацией и агрегатор гейтов качества.
+
+До этого прохода в CI ни разу не выполнялись группы `unit_utilities`,
+`unit_workflows`, `unit_root_files` (раннер обрывался на первой упавшей
+группе) и ни разу не доходило до `coverage combine`/`coverage xml`. Три
+скрытых падения CI (R13, R14 и `R6` — шаг release-evidence) найдены именно
+полными прогонами исправленным раннером.
+
+**Независимое ревью, раунд 1** (восемь коммитов `ab5fd255c…730348e59`,
+субагент, 74 вызова инструментов, только чтение и целевые тесты):
+**1 MAJOR** (V1), 4 MINOR (V2–V5), 11 INFO. Подтверждено корректным:
+режим `--gate-status` при любом битом вводе; классификация `scan()`; раннер
+в песочнице (rc 5 → skipped, rc 137 → failed, агрегат exit 1); права job'а
+release; якорный `COSIGN_IDENTITY_REGEXP` (отвергает форк, look-alike,
+другой workflow, PR-ref); обращение с `COSIGN_KEY`; 17 файлов группы tools —
+ни одно утверждение не ослаблено.
+
+**Независимое ревью, раунд 2** (четыре коммита по итогам раунда 1,
+субагент, 69 вызовов): **MAJOR — 0**, MINOR — 0, 5 INFO. Каждый пункт
+раунда 1 подтверждён исправленным с воспроизведением (в том числе MAJOR-1 —
+в собственном git-репозитории ревьюера со старым и новым `.gitignore`).
+INFO-1, INFO-2, INFO-5 взяты (`bb366c4b1`); INFO-3 → N5; INFO-4 → N6.
+
+Коммиты `a8046d8a1` (изоляция окружения в тесте раннера) и `bb366c4b1`
+(INFO-правки) независимым ревью не проходили: для них есть мутационные
+проверки и полный прогон №3.
+
+### 12) План отката
+
+Вся волна — 14 коммитов поверх `68451442d`; откат всего:
+`git revert --no-commit bb366c4b1 … ab5fd255c` (в обратном порядке). Точечно:
+
+| Откатить | Вернётся |
+|---|---|
+| `1b1aefaa4` | manifest всегда видит грязное дерево → релиз заблокирован всегда |
+| `fa2835894` | release-job без проверки обязательных workflow и с неблокирующим вердиктом |
+| `ab5fd255c` | вечный `ERROR` аудита и fail-open по `skip_reason` |
+| `22367efc7` | шаг release-evidence в CI падает с `ValidationError` |
+| `8686dea6a` | `coverage.xml` в CI не собирается, замеры старта под трассировщиком |
+| `730348e59` | unit-тесты снова запускают `uv run` |
+
+### 13) Вердикт
+
+**`BLOCKED`** (не `READY_RC`).
+
+| Условие READY_RC | Факт |
+|---|---|
+| Чистое дерево | в ветке — да; в основном дереве остаются незакоммиченные правки прошлого прохода (их содержимое вошло в коммиты ветки) |
+| Этапы 1–4 закрыты, независимое ревью без MAJOR | этапы закрыты по коду и локальным проверкам; раунд 1 нашёл 1 MAJOR — исправлен, раунд 2 — MAJOR 0 |
+| 7 обязательных workflow зелёные на одном SHA | **нет**: на `68451442d` красные `lint`, `test`, `security`, `image`; на ветке CI не существует (push запрещён) |
+| Подтверждённый digest образа | **нет**: Sign/Verify/Promote в CI не выполнялись ни разу |
+| Attestation release-свидетельства | **нет**: `release.yml` не запускался ни разу |
+| Отсутствие блокеров | **нет**: O1 (17 блокирующих в pip-audit CI-эквивалента), O2–O6 |
+
+**Блокеры и владельцы.** O1 — обновление `virtualenv`/`tornado` в lock-файле
+либо allowlist с обоснованием и сроком; `lint.yml` — осознанно-красный гейт
+object authorization (долг D-4); `image.yml` — HIGH/CRITICAL в образе
+(Trivy); O4 — защита `master` отключена; O2, O3, O5, O6 — без изменений;
+N5 — вид секрета `COSIGN_KEY`.
+
+**Следующий шаг.** Запушить ветку и получить CI на её SHA: впервые
+выполнятся группы `unit_utilities`, `unit_workflows`, `unit_root_files`,
+`coverage combine`/`xml`, шаг release-evidence и гейт карты наборов. Без
+этого все выводы о ветке опираются на локальные прогоны.
