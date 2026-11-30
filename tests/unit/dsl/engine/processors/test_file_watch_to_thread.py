@@ -57,9 +57,13 @@ class TestFileWatchUsesToThread:
                 f"Expected asyncio.to_thread calls, got {len(call_args)}"
             )
             # Первый вызов — isdir().
-            first_func = call_args[0][0]
-            assert first_func is os.path.isdir, (
-                f"First to_thread call should wrap isdir, got {first_func}"
+            # isdir должен вызываться через to_thread. Не «первым вызовом»:
+            # asyncio.to_thread глобален, и при активном асинхронном sink'е
+            # логирования первым может оказаться его ConsoleJsonLogSink._write_bytes
+            # (единый прогон всего набора в одном процессе, 2026-11-30).
+            assert any(func is os.path.isdir for func, _args, _kw in call_args), (
+                "isdir should be wrapped in to_thread, got "
+                f"{[getattr(func, '__name__', func) for func, _a, _k in call_args]}"
             )
             # Результат — 1 файл в exchange.
             assert len(exchange.properties["matched_files"]) == 1
