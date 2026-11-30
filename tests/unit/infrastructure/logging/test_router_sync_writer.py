@@ -18,11 +18,14 @@ from __future__ import annotations
 
 import threading
 import time
+from collections.abc import Iterator
 from typing import Any
+from unittest.mock import patch
 
 import pytest
 
 from src.backend.core.interfaces.log_sink import LogSink
+from src.backend.infrastructure.logging import router
 from src.backend.infrastructure.logging.router import (
     configure_router,
     reset_router,
@@ -58,7 +61,7 @@ class _RecordingSink(LogSink):
 
 
 @pytest.fixture
-def recording_sink() -> _RecordingSink:
+def recording_sink() -> Iterator[_RecordingSink]:
     """Настроить router на sink-заглушку."""
     sink = _RecordingSink()
     configure_router([sink])
@@ -109,3 +112,73 @@ class TestSyncDispatchSingleWriter:
         assert {record["event"] for record in recording_sink.records} == {
             f"sync.{index}" for index in range(50)
         }
+
+
+def _enqueue_without_writer(event: str) -> None:
+    """Поставить запись в очередь так, чтобы writer её ещё не разобрал.
+
+    Writer не запускается: ``_ensure_sync_writer`` подменён на весь тест (см.
+    ``setup_method``). Запись лежит в очереди, пока поток не планировался —
+    легитимное состояние гонки, воспроизводимое без ожиданий и sleep'ов.
+    """
+    route_to_sinks(None, "info", {"event": event})
+
+
+def _drain_sync_queue() -> None:
+    """Синхронно разобрать очередь одним прогоном writer-цикла (до sentinel'а)."""
+    router._sync_queue.put_nowait(None)
+    drain = threading.Thread(
+        target=router._sync_writer_loop, name="test-sync-writer-drain", daemon=True
+    )
+    drain.start()
+    drain.join(timeout=DELIVERY_TIMEOUT)
+    assert not drain.is_alive(), "writer-цикл не завершился за отведённое время"
+    assert router._sync_queue.qsize() == 0, "очередь разобрана не полностью"
+
+
+@pytest.mark.unit
+class TestSyncWriterUsesRouterAtEnqueueTime:
+    """Запись доставляется в тот router, при котором она была испущена.
+
+    Дефект (единый прогон всего набора в одном процессе, 2026-11-30): writer-поток
+    разрешал глобальный router в момент РАЗБОРА очереди (``get_router()`` в цикле
+    writer'а). Запись, поставленная до ``reset_router()`` и разобранная после,
+    лениво пересоздавала router и уходила в sink'и следующей конфигурации:
+    ``test_centralized_init`` видел «router configured» сразу после сброса, а
+    capture-sink в ``test_required_fields`` получал чужую запись с другим
+    ``environment``. То же происходило после ``shutdown_log_sinks()``.
+    """
+
+    def setup_method(self) -> None:
+        """Остановить writer ранее выполненных тестов и не дать ему запуститься в тесте."""
+        router._shutdown_sync_writer()
+        self._writer_patch = patch.object(router, "_ensure_sync_writer")
+        self._writer_patch.start()
+
+    def teardown_method(self) -> None:
+        """Вернуть глобальное состояние router'а в исходное."""
+        self._writer_patch.stop()
+        reset_router()
+
+    def test_record_queued_before_reset_does_not_recreate_router(self) -> None:
+        """После ``reset_router()`` разобранная запись не создаёт router заново."""
+        configure_router([_RecordingSink()])
+        _enqueue_without_writer("before-reset")
+        reset_router()
+
+        _drain_sync_queue()
+
+        assert not router.is_router_configured()
+
+    def test_record_queued_before_reset_stays_with_old_router(self) -> None:
+        """Запись уходит в sink'и своего router'а, а не в новый."""
+        old_sink, new_sink = _RecordingSink(), _RecordingSink()
+        configure_router([old_sink])
+        _enqueue_without_writer("before-reset")
+        reset_router()
+        configure_router([new_sink])
+
+        _drain_sync_queue()
+
+        assert [record["event"] for record in old_sink.records] == ["before-reset"]
+        assert new_sink.records == []

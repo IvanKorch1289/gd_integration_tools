@@ -12,11 +12,11 @@ event_dict во все настроенные backend-sinks (console / disk / Gr
       event_dict во все активные sinks параллельно через
       :func:`asyncio.gather`.
 
-Поведение в sync-контексте: structlog вызывает processor синхронно, поэтому
-передача event_dict в sinks делается через :func:`asyncio.run_coroutine_threadsafe`
-к фоновому event loop, либо через ``asyncio.create_task``, если processor
-вызван внутри уже работающего loop. Если loop недоступен — fan-out
-делается синхронно через ``asyncio.run`` в воркер-потоке.
+Поведение в sync-контексте: structlog вызывает processor синхронно. Внутри
+работающего loop запись передаётся задачей через реестр задач; без loop
+(CLI, threadpool, старт приложения) — ставится в очередь, которую разбирает
+ОДИН фоновый writer-поток (ADR-0392), и каждая запись доставляется через
+``asyncio.run`` в отдельном event loop этого потока.
 """
 
 from __future__ import annotations
@@ -78,7 +78,12 @@ _INTERNAL_LOG = logging.getLogger("logging.router")
 # drop со счётчиком (логгер никогда не блокируется).
 SYNC_WRITER_THREAD_NAME = "log-sink-writer"
 _SYNC_QUEUE_MAXSIZE = 10_000
-_sync_queue: queue.Queue[dict[str, Any] | None] = queue.Queue(
+# Элемент очереди — (router, record): router фиксируется В МОМЕНТ постановки
+# записи. Writer не разрешает глобальный router при разборе: иначе запись,
+# поставленная до reset_router() и разобранная после, лениво пересоздавала
+# router и уходила в sink'и следующей конфигурации (гонка test↔writer в едином
+# прогоне набора; то же — после shutdown_log_sinks(), 2026-11-30).
+_sync_queue: queue.Queue[tuple[Any, dict[str, Any]] | None] = queue.Queue(
     maxsize=_SYNC_QUEUE_MAXSIZE
 )
 _sync_writer: threading.Thread | None = None
@@ -94,11 +99,11 @@ def _sync_writer_loop() -> None:
     sentinel остановки writer'а.
     """
     while True:
-        record = _sync_queue.get()
+        item = _sync_queue.get()
         try:
-            if record is None:
+            if item is None:
                 return
-            router = get_router()
+            router, record = item
             asyncio.run(router.dispatch(record))
         except Exception:
             _INTERNAL_LOG.exception("sync log dispatch failed")
@@ -125,17 +130,18 @@ def _ensure_sync_writer() -> threading.Thread:
         return thread
 
 
-def _enqueue_sync_dispatch(record: dict[str, Any]) -> None:
+def _enqueue_sync_dispatch(router: Any, record: dict[str, Any]) -> None:
     """Поставить запись в очередь writer'а (non-blocking).
 
     Args:
+        router: Router, при котором запись испущена (доставляется в его sink'и).
         record: Копия event_dict для доставки в sinks.
 
     """
     global _sync_dropped
     _ensure_sync_writer()
     try:
-        _sync_queue.put_nowait(record)
+        _sync_queue.put_nowait((router, record))
     except queue.Full:
         _sync_dropped += 1
         if _sync_dropped % 1000 == 1:
@@ -396,10 +402,14 @@ def route_to_sinks(
     :func:`configure_router` — processor работает как no-op
     (избегаем ленивого spawn'а sink-ов и dispatch-потоков в pre-init
     и тестовых контекстах).
+
+    Router читается из глобальной переменной ровно один раз: запись
+    доставляется в sink'и того router, при котором она испущена, даже если
+    глобальный router сброшен или заменён, пока запись ждала доставки.
     """
-    if not is_router_configured():
+    router = _router
+    if router is None:
         return event_dict
-    router = get_router()
     snapshot = dict(event_dict)
     try:
         loop = asyncio.get_running_loop()
@@ -414,6 +424,6 @@ def route_to_sinks(
         )
     else:
         # ADR-0392: один writer-поток + очередь вместо потока на вызов.
-        _enqueue_sync_dispatch(snapshot)
+        _enqueue_sync_dispatch(router, snapshot)
 
     return event_dict
