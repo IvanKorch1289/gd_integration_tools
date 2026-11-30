@@ -24,6 +24,7 @@ from __future__ import annotations
 
 import argparse
 import json
+import os
 import shutil
 import statistics
 import subprocess
@@ -97,6 +98,25 @@ def _measure_import_at(module: str, cwd: Path) -> float:
     return _run_measure(module, cwd)
 
 
+def _measure_env() -> dict[str, str]:
+    """Окружение измеряющего подпроцесса — без трассировки coverage.
+
+    Под ``pytest --cov`` подпроцессы наследуют ``COV_CORE_*`` и
+    ``COVERAGE_RCFILE``: .pth-хук pytest-cov включает в них трассировщик.
+    Для замера это двойной вред — время импорта и RSS искажаются, а код
+    baseline-дерева во временном каталоге попадает в данные покрытия и ломает
+    ``coverage xml`` («No source for code»: каталог к отчёту уже удалён).
+
+    Returns:
+        Копия окружения процесса без переменных трассировки coverage.
+    """
+    return {
+        key: value
+        for key, value in os.environ.items()
+        if not key.startswith(("COV_CORE_", "COVERAGE_"))
+    }
+
+
 def _run_measure(module: str, cwd: Path | None) -> float:
     """Общая реализация замера импорта.
 
@@ -129,6 +149,7 @@ def _run_measure(module: str, cwd: Path | None) -> float:
         text=True,
         timeout=30,
         cwd=str(cwd) if cwd is not None else None,
+        env=_measure_env(),
     )
     if proc.returncode != 0:
         sys.stderr.write(f"ERROR importing {module}: {proc.stderr}\n")
@@ -222,6 +243,7 @@ def measure_rss(cwd: Path | None = None) -> float:
             text=True,
             timeout=120,
             cwd=str(cwd) if cwd is not None else None,
+            env=_measure_env(),
         )
     except OSError, subprocess.SubprocessError:
         return float("inf")

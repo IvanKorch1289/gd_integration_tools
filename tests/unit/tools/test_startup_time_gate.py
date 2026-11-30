@@ -406,3 +406,50 @@ def test_baseline_stores_ref(isolated_baseline) -> None:
     info = mod.load_baseline_info()
     assert info["total"] == pytest.approx(2.5)
     assert info["ref"] == "abc1234"
+
+
+def test_measurement_subprocess_runs_without_coverage_tracing(monkeypatch) -> None:
+    """Измеряющий подпроцесс не наследует трассировку coverage (pytest-cov).
+
+    Под ``pytest --cov`` подпроцессы получают ``COV_CORE_*`` и
+    ``COVERAGE_RCFILE``: .pth-хук pytest-cov включает в них трассировщик.
+    Для замера это двойной вред — время импорта и RSS искажаются, а код
+    baseline-дерева во временном каталоге попадает в данные покрытия и ломает
+    ``coverage xml`` («No source for code»: каталог уже удалён).
+
+    Args:
+        monkeypatch: Подмена окружения и subprocess.run.
+    """
+    import subprocess
+
+    coverage_keys = (
+        "COV_CORE_SOURCE",
+        "COV_CORE_CONFIG",
+        "COV_CORE_DATAFILE",
+        "COVERAGE_RCFILE",
+        "COVERAGE_PROCESS_START",
+    )
+    for key in coverage_keys:
+        monkeypatch.setenv(key, "inherited")
+    captured: list[dict[str, str]] = []
+
+    class _Proc:
+        returncode = 0
+        stderr = ""
+        stdout = "STARTUP_TIME_MARKER:0.1000\nSTARTUP_RSS_KB:1024\n"
+
+    def fake_run(cmd, **kwargs):  # noqa: ANN001, ANN202 — заглушка subprocess.run
+        captured.append(dict(kwargs.get("env") or {}))
+        return _Proc()
+
+    monkeypatch.setattr(subprocess, "run", fake_run)
+
+    mod._run_measure("src.backend.core.config.settings", None)
+    mod.measure_rss(None)
+
+    assert len(captured) == 2, "оба замера обязаны задавать env явно"
+    for env in captured:
+        assert not [key for key in env if key.startswith(("COV_CORE_", "COVERAGE_"))], (
+            env.keys()
+        )
+        assert "PATH" in env, "остальное окружение должно наследоваться"
