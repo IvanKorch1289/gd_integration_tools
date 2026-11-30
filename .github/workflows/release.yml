@@ -135,6 +135,14 @@ jobs:
             --status-out dist/pip-audit-status.json
         continue-on-error: true
 
+      - name: Install cosign
+        # До шага подписи артефактов: тот проверяет `command -v cosign`, а на
+        # ubuntu-latest бинар не предустановлен. Пока установка шла позже,
+        # подпись в CI всегда была `skipped: cosign unavailable` — правка
+        # вызова инструмента не проверялась живьём (независимое ревью
+        # 2026-11-30, MINOR-1).
+        uses: sigstore/cosign-installer@v3
+
       - name: Cosign sign artifacts
         id: cosign
         # Реальный CLI инструмента (аудит 2026-11-25, F8): у
@@ -190,9 +198,6 @@ jobs:
           REPO: ${{ github.repository }}
         run: |
           echo "name=$(printf '%s' "$REPO" | tr '[:upper:]' '[:lower:]')" >> "$GITHUB_OUTPUT"
-
-      - name: Install cosign
-        uses: sigstore/cosign-installer@v3
 
       - name: Login to GHCR
         # cosign keyless записывает attestation в OCI-репозиторий образа —
@@ -340,7 +345,6 @@ jobs:
             --attested "dist/sbom/sbom.cdx.json:cyclonedx" \
             --attested "dist/release-evidence.json:custom" \
             --audit-status dist/pip-audit-status.json \
-            --suite-status artifacts/release/coverage-groups.json \
             --artifact dist/pip-audit.json \
             --artifact dist/pip-audit-status.json \
             --artifact dist/release-notes.md \
@@ -399,7 +403,10 @@ jobs:
           IMAGE_REF: ghcr.io/${{ steps.imagename.outputs.name }}:${{ github.ref_name }}
           DIGEST: ${{ steps.digest.outputs.digest }}
         run: |
-          set -uo pipefail
+          # -e явно, а не из неявного `bash -e` раннера: упавшее
+          # `cosign verify-attestation` обязано прервать шаг, иначе последний
+          # `--assert-ready` может вернуть 0 (независимое ревью 2026-11-30).
+          set -euo pipefail
           if [ -z "${{ steps.digest.outputs.digest }}" ]; then
             echo "::error::digest образа не разрешён — релиз заблокирован"
             exit 1

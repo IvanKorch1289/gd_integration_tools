@@ -174,6 +174,17 @@ coverage.xml
 coverage.json
 *.cover
 
+# Release evidence / CI diagnostics: создаются job'ами в рабочем дереве.
+# Manifest готовности считает дерево грязным по `git status --porcelain`:
+# неигнорируемый файл, созданный шагом ДО сборки manifest'а
+# (artifacts/release/attestation.ref), давал вечный BLOCKED «дерево не
+# чистое». Отслеживаемые artifacts/release/<sha>/… не затрагиваются.
+artifacts/release/attestation.ref
+artifacts/release/coverage-groups.json
+artifacts/release/evidence.json
+artifacts/release/logs/
+artifacts/diagnostics/
+
 # Sprint 8B additions (2026-05-18)
 # Sphinx build output — auto-generated (~200MB)
 docs/build/

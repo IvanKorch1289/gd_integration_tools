@@ -411,11 +411,20 @@ def scan(*, report: Path, allowlist: Path, scanner: str) -> AuditStatus:
                 f"в {affected} пакетах (всего найдено {found})"
             ),
         )
-    if found == 0 and exit_code not in (0, None):
-        # Отчёт пригоден, но находок нет, а сканер упал → результату верить
-        # нельзя (fail-closed). Если находки есть (в т.ч. allowlist'ные) —
-        # сканирование состоялось, исход определяется allowlist'ом.
-        reason = f"сканер завершился с кодом {exit_code}, а уязвимостей в отчёте нет"
+    # Коды сканера: 0 — завершён без находок, 1 — завершён с находками (так
+    # сигналят часть версий pip-audit). Всё остальное, включая None (не
+    # запущен / таймаут), — сканирование не состоялось целиком: отчёту верить
+    # нельзя, даже если в нём есть allowlist'ные находки (раньше fail-closed
+    # срабатывал лишь при нулевых находках).
+    scanner_failed = exit_code is None or exit_code not in (0, 1)
+    if scanner_failed or (found == 0 and exit_code != 0):
+        if scanner_failed:
+            how = "без кода возврата" if exit_code is None else f"с кодом {exit_code}"
+            reason = f"сканер завершился {how} — сканирование не состоялось целиком"
+        else:
+            reason = (
+                f"сканер завершился с кодом {exit_code}, а уязвимостей в отчёте нет"
+            )
         if detail:
             reason = f"{reason}: {detail}"
         return AuditStatus(
@@ -428,11 +437,16 @@ def scan(*, report: Path, allowlist: Path, scanner: str) -> AuditStatus:
             skipped=skipped,
             detail=reason,
         )
-    clean_detail = (
-        f"уязвимостей не обнаружено ({packages} пакетов)"
-        if packages
-        else "уязвимостей не обнаружено"
-    )
+    if found:
+        clean_detail = (
+            f"блокирующих уязвимостей нет: {found} в allowlist ({packages} пакетов)"
+        )
+    else:
+        clean_detail = (
+            f"уязвимостей не обнаружено ({packages} пакетов)"
+            if packages
+            else "уязвимостей не обнаружено"
+        )
     if skipped:
         clean_detail += "; без аудита: сам проект"
     return AuditStatus(

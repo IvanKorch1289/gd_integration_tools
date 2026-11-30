@@ -284,6 +284,55 @@ class TestReleaseEvidenceAttestation:
         assert manifest.image_digest == digest
         assert manifest.verdict == evidence.VERDICT_READY, manifest.verdict_reasons
 
+    @pytest.mark.parametrize(
+        "garbage", ["garbage", "N/A", "none", "unknown", "sha256:", "sha256:x"]
+    )
+    def test_malformed_explicit_digest_is_not_confirmed(
+        self, clean_repo: Path, garbage: str
+    ) -> None:
+        """Явный digest не вида ``sha256:<64 hex>`` не считается подтверждённым.
+
+        Проверка вердикта смотрела только на ``""``/``"n/a"``: любое другое
+        значение проходило как «digest подтверждён», и при приложенном
+        свидетельстве вердикт был ``READY_RC`` без единой причины
+        (независимое ревью 2026-11-30, MINOR-3).
+
+        Args:
+            clean_repo: Временный репозиторий.
+            garbage: Некорректное значение digest.
+        """
+        digest = "sha256:" + "b" * 64
+        manifest = _collect(
+            clean_repo,
+            commands=[("ok", f"{evidence.sys.executable} -c pass")],
+            image_digest=garbage,
+            image=None,
+            attestation=f"ghcr.io/example/image@{digest}",
+        )
+        assert manifest.image_digest == "n/a"
+        assert manifest.verdict == evidence.VERDICT_BLOCKED, manifest.verdict_reasons
+        assert any("digest" in reason for reason in manifest.verdict_reasons)
+
+    def test_malformed_digest_from_docker_is_not_confirmed(
+        self, clean_repo: Path, monkeypatch: pytest.MonkeyPatch
+    ) -> None:
+        """Некорректный ответ docker не становится «подтверждённым» digest'ом.
+
+        Args:
+            clean_repo: Временный репозиторий.
+            monkeypatch: Подмена вызова docker.
+        """
+        monkeypatch.setattr(evidence, "_run_docker", lambda cmd: "not-a-digest")
+        manifest = _collect(
+            clean_repo,
+            commands=[("ok", f"{evidence.sys.executable} -c pass")],
+            image_digest=None,
+            image="ghcr.io/example/image:dev",
+            attestation="ghcr.io/example/image@sha256:" + "b" * 64,
+        )
+        assert manifest.image_digest == "n/a"
+        assert manifest.verdict == evidence.VERDICT_BLOCKED
+
 
 class TestCollectManifest:
     """Правила вычисления вердикта."""
@@ -724,6 +773,10 @@ class TestNotRunSuites:
     ) -> None:
         """Отсутствующий отчёт не роняет сборку, но и не читается как «всё ок».
 
+        Отсутствие доказательства — блокер: статус наборов ``unknown`` даёт
+        ``BLOCKED`` (независимое ревью 2026-11-30, MINOR-4: раньше запись была
+        видна, но вердикт оставался ``READY_RC``).
+
         Args:
             clean_repo: Временный репозиторий.
             tmp_path: Временный каталог.
@@ -735,6 +788,8 @@ class TestNotRunSuites:
         )
         assert len(manifest.not_run_suites) == 1
         assert manifest.not_run_suites[0]["status"] == "unknown"
+        assert manifest.verdict == evidence.VERDICT_BLOCKED
+        assert any("неизвестен" in reason for reason in manifest.verdict_reasons)
 
     def test_not_run_suites_do_not_block_by_default(
         self, clean_repo: Path, tmp_path: Path

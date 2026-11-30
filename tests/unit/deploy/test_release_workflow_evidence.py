@@ -20,6 +20,7 @@ from __future__ import annotations
 
 import ast
 import re
+import subprocess
 from pathlib import Path
 from typing import Any
 
@@ -265,14 +266,22 @@ def test_manifest_records_explicit_cosign_status(workflow: dict[str, Any]) -> No
 # ── Статус наборов в манифесте ────────────────────────────────────────────
 
 
-def test_manifest_receives_suite_status(workflow: dict[str, Any]) -> None:
-    """Манифест получает отчёт раннера о выполненных наборах.
+def test_release_manifest_has_no_dead_suite_status_reference(
+    workflow: dict[str, Any],
+) -> None:
+    """Release-job не передаёт ``--suite-status``: отчёта раннера там не создаётся.
+
+    В release-job нет шага, который пишет или скачивает
+    ``artifacts/release/coverage-groups.json``: ссылка была мёртвой, а manifest
+    всегда нёс запись ``unknown``. Статус наборов фиксирует manifest в
+    ``test.yml`` (там отчёт создаёт раннер); для релиза выполнение наборов
+    гарантирует шаг проверки обязательных workflow на этом SHA.
 
     Args:
-        workflow: Разобранный workflow.
+        workflow: Разобранный release.yml.
     """
     run = str(_step(workflow, "Release evidence manifest")["run"])
-    assert "--suite-status artifacts/release/coverage-groups.json" in run
+    assert "--suite-status" not in run
 
 
 def test_ci_workflow_receives_suite_status() -> None:
@@ -453,6 +462,84 @@ def test_manifest_records_required_workflows_outcome(workflow: dict[str, Any]) -
     assert "steps.required_workflows.outcome" in run
     names = [str(step.get("name")) for step in _steps(workflow)]
     assert names.index(_REQUIRED_STEP) < names.index("Release evidence manifest")
+
+
+# ── По итогам независимого ревью 2026-11-30 ───────────────────────────────
+
+
+def test_cosign_is_installed_before_artifact_signing(workflow: dict[str, Any]) -> None:
+    """cosign устанавливается до шага подписи артефактов.
+
+    Шаг подписи проверяет ``command -v cosign``: пока установка шла позже,
+    проверка не находила бинар (на ``ubuntu-latest`` его нет из коробки), и
+    подпись в CI всегда была ``skipped: cosign unavailable`` — правка вызова
+    инструмента не проверялась живьём.
+
+    Args:
+        workflow: Разобранный release.yml.
+    """
+    names = [str(step.get("name")) for step in _steps(workflow)]
+    assert names.index("Install cosign") < names.index("Cosign sign artifacts")
+
+
+def test_release_gate_fails_fast_explicitly(workflow: dict[str, Any]) -> None:
+    """Шаг «Release gate» прерывается на первой упавшей проверке.
+
+    Раньше шаг полагался на неявный ``bash -e`` раннера: без него упавшее
+    ``cosign verify-attestation`` не останавливало скрипт, и последний
+    ``--assert-ready`` мог вернуть 0.
+
+    Args:
+        workflow: Разобранный release.yml.
+    """
+    run = str(_step(workflow, "Release gate (attestation обязательна)")["run"])
+    first_command = next(
+        line
+        for line in run.splitlines()
+        if line.strip() and not line.strip().startswith("#")
+    )
+    assert first_command.strip() == "set -euo pipefail"
+
+
+#: Путь вида ``artifacts/…`` в скрипте шага.
+_ARTIFACT_PATH_RE = re.compile(r"\b(artifacts/[A-Za-z0-9_./-]+)")
+
+
+def test_paths_created_by_workflows_are_gitignored() -> None:
+    """Файлы, которые шаги создают в рабочем дереве, игнорируются git.
+
+    Manifest считает дерево грязным по ``git status --porcelain``. Файл,
+    созданный шагом ДО сборки manifest'а и не попавший в ``.gitignore`` (так
+    было с ``artifacts/release/attestation.ref``), даёт «рабочее дерево не
+    чистое» при любом состоянии кода — а с ``--assert-ready`` это блокирует
+    каждый релиз. Каталоги, которые шаг лишь создаёт (``mkdir -p …``), не
+    проверяются: в ``artifacts/release/<sha>/`` есть отслеживаемые файлы.
+    """
+    created: set[str] = set()
+    for name in ("release.yml", "test.yml"):
+        doc = yaml.safe_load(
+            (PROJECT_ROOT / ".github" / "workflows" / name).read_text(encoding="utf-8")
+        )
+        for job in doc["jobs"].values():
+            for step in job.get("steps", []):
+                run = str(step.get("run", ""))
+                created.update(_ARTIFACT_PATH_RE.findall(run))
+    files = {
+        path for path in created if path.endswith("/") or "." in path.rsplit("/", 1)[-1]
+    }
+    assert files, "в release.yml / test.yml не найдено путей artifacts/…"
+    not_ignored = [
+        path
+        for path in sorted(files)
+        if subprocess.run(  # noqa: S603 — фиксированная команда git
+            ["git", "check-ignore", "-q", "--", path], cwd=PROJECT_ROOT, check=False
+        ).returncode
+        != 0
+    ]
+    assert not_ignored == [], (
+        "шаги создают в рабочем дереве файлы вне .gitignore — manifest "
+        f"готовности всегда увидит грязное дерево: {not_ignored}"
+    )
 
 
 def test_release_gate_asserts_ready_verdict(workflow: dict[str, Any]) -> None:

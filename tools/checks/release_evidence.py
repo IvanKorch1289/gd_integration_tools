@@ -40,10 +40,12 @@
 возможен (аудит 2026-11-25).
 
 Наборы тестов (опция ``--suite-status``) попадают в ``not_run_suites``
-всегда — они видны и в манифесте, и в сводке CLI. Блокирующими они
-сделаны только при явном требовании ``--require-full-suite``: по умолчанию
-наборы, исключённые по решению проекта (``config/test_suites.yml``),
-не делают вердикт ``READY_RC`` недостижимым.
+всегда — они видны и в манифесте, и в сводке CLI. По умолчанию блокируют
+два статуса: ``failed`` (провал реально выполненной проверки) и ``unknown``
+(отчёта нет или он нечитаем — отсутствие доказательства не читается как
+«наборы выполнены»). ``not_run`` и ``skipped`` блокируют только при явном
+требовании ``--require-full-suite``: иначе наборы, исключённые по решению
+проекта (``config/test_suites.yml``), делали бы ``READY_RC`` недостижимым.
 
 Логи команд пишутся отдельными файлами (``<out_dir>/logs/<label>.log``), а
 в manifest попадает только их sha256: секреты из вывода команд не должны
@@ -73,6 +75,7 @@ import argparse
 import hashlib
 import json
 import os
+import re
 import subprocess
 import sys
 import time
@@ -87,6 +90,9 @@ MAX_LOG_TAIL = 200_000
 
 VERDICT_READY = "READY_RC"
 VERDICT_BLOCKED = "BLOCKED"
+
+#: Единственный вид подтверждённого digest'а образа: sha256 + 64 hex-символа.
+_DIGEST_RE = re.compile(r"sha256:[0-9a-f]{64}")
 
 
 @dataclass(frozen=True, slots=True)
@@ -242,13 +248,13 @@ def _resolve_image_digest(explicit: str | None, image: str | None) -> str:
         image: Имя образа (например ``ghcr.io/owner/repo:tag``).
 
     Returns:
-        Digest либо ``"n/a"``.
+        Digest вида ``sha256:<64 hex>`` либо ``"n/a"``.
     """
     if explicit:
-        return _digest_from_ref(explicit) or explicit
+        return _confirmed_digest(explicit)
     env_digest = os.environ.get("IMAGE_DIGEST")
     if env_digest:
-        return _digest_from_ref(env_digest) or env_digest
+        return _confirmed_digest(env_digest)
     if not image:
         return "n/a"
     resolved = _run_docker(
@@ -266,10 +272,27 @@ def _resolve_image_digest(explicit: str | None, image: str | None) -> str:
                 "{{.Manifest.Digest}}",
             ]
         )
-    # `docker image inspect` возвращает ссылку `repo@sha256:…`, а не голый
-    # digest. В manifest попадает именно digest: иначе сверка с attestation
-    # принимала корректное свидетельство за свидетельство «другого образа».
-    return _digest_from_ref(resolved) or resolved
+    return _confirmed_digest(resolved)
+
+
+def _confirmed_digest(value: str) -> str:
+    """Нормализовать и проверить digest образа.
+
+    ``docker image inspect`` возвращает ссылку ``repo@sha256:…``, а не голый
+    digest: в manifest попадает именно digest, иначе сверка с attestation
+    принимала корректное свидетельство за свидетельство «другого образа».
+    Всё, что не сводится к ``sha256:<64 hex>``, — не подтверждённый digest:
+    раньше проверка вердикта смотрела лишь на ``""``/``"n/a"``, и явное
+    значение вроде ``garbage`` проходило как подтверждённое.
+
+    Args:
+        value: Явный digest либо ссылка ``repo@sha256:…``.
+
+    Returns:
+        Digest либо ``"n/a"``.
+    """
+    digest = _digest_from_ref(value) or value.strip()
+    return digest if _DIGEST_RE.fullmatch(digest) else "n/a"
 
 
 def _run_docker(cmd: list[str]) -> str:
@@ -785,6 +808,16 @@ def collect_manifest(
             reasons.append(
                 "наборы тестов провалились: "
                 + ", ".join(entry["suite"] for entry in failed_groups)
+            )
+        # Статус unknown — отчёта нет или он нечитаем: отсутствие
+        # доказательства выполнявшихся наборов не читается как «проведены».
+        unknown_suites = [
+            entry for entry in manifest.not_run_suites if entry["status"] == "unknown"
+        ]
+        if unknown_suites:
+            reasons.append(
+                "статус наборов тестов неизвестен: "
+                + "; ".join(entry["reason"] for entry in unknown_suites)
             )
     if not manifest.test_scope:
         reasons.append(

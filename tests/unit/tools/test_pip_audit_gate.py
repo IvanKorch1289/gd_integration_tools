@@ -721,6 +721,41 @@ class TestReleaseAuditScannerContract:
         assert result.returncode == 2, result.stderr
         assert status["status"] == "ERROR"
 
+    def test_scanner_error_code_with_allowlisted_findings_is_error(
+        self, tmp_path: Path, scanner: Path
+    ) -> None:
+        """Код сканера 2 + только allowlist'ные находки → ERROR, а не CLEAN.
+
+        Fail-closed-ветка срабатывала лишь при нулевых находках: код сканера,
+        отличный от 0/1, вместе с одной allowlist'ной уязвимостью читался как
+        «чисто» (независимое ревью 2026-11-30, MINOR-2).
+
+        Args:
+            tmp_path: Временный каталог pytest.
+            scanner: Фальшивый сканер.
+        """
+        allowlist = tmp_path / "allowlist.txt"
+        allowlist.write_text("GHSA-test-001\n", encoding="utf-8")
+        report = _write_report(tmp_path / "src.json", _VULN_REPORT)
+        status = tmp_path / "status.json"
+        result = _run_release_gate(
+            [
+                "--report",
+                str(tmp_path / "out.json"),
+                "--status-out",
+                str(status),
+                "--allowlist",
+                str(allowlist),
+                "--scanner",
+                str(scanner),
+            ],
+            env={"FAKE_REPORT": str(report), "FAKE_EXIT": "2"},
+        )
+        assert result.returncode == 2, result.stderr
+        data = _status(status)
+        assert data["status"] == "ERROR"
+        assert data["scanner_exit_code"] == 2
+
 
 class TestReleaseAuditGateMode:
     """Режим гейта: решение по сохранённой классификации."""
