@@ -453,3 +453,48 @@ def test_measurement_subprocess_runs_without_coverage_tracing(monkeypatch) -> No
             env.keys()
         )
         assert "PATH" in env, "остальное окружение должно наследоваться"
+
+
+def test_measure_rss_is_independent_of_parent_rss() -> None:
+    """RSS старта — память самого подпроцесса, а не родительского процесса.
+
+    ``resource.getrusage(RUSAGE_SELF).ru_maxrss`` у процесса, порождённого
+    через ``subprocess``, на Linux включает пик RSS РОДИТЕЛЯ на момент exec
+    (ядро переносит hiwater_rss старого образа в ``signal->maxrss``):
+    эксперимент 2026-11-30 — у ребёнка, ничего не выделявшего, ``ru_maxrss``
+    был 1159 МБ при RSS родителя 1160 МБ, а ``VmHWM`` из ``/proc/self/status``
+    — 14 МБ. Поэтому «RSS старта», измеренный из pytest, растёт вместе с
+    процессом-воркером: в едином прогоне 26k тестов он дал 3534 МБ при пороге
+    512 — четыре order/окружение-зависимых падения. Источник — ``VmHWM``.
+
+    Родитель раздувается во внешнем подпроцессе (балласт > порога гейта).
+    """
+    import subprocess
+    import sys
+
+    tool_path = (
+        Path(__file__).resolve().parents[3] / "tools" / "checks" / "startup_time.py"
+    )
+    parent = (
+        "import importlib.util\n"
+        "ballast = bytearray(700_000_000)\n"
+        "for _i in range(0, len(ballast), 4096):\n"
+        "    ballast[_i] = 1\n"
+        f"_spec = importlib.util.spec_from_file_location('_st_rss', {str(tool_path)!r})\n"
+        "_m = importlib.util.module_from_spec(_spec)\n"
+        "_spec.loader.exec_module(_m)\n"
+        "print(_m.measure_rss())\n"
+    )
+    proc = subprocess.run(  # noqa: S603 — фиксированная команда
+        [sys.executable, "-c", parent],
+        capture_output=True,
+        text=True,
+        check=False,
+        timeout=180,
+    )
+    assert proc.returncode == 0, proc.stderr[-800:]
+    rss = float(proc.stdout.strip().splitlines()[-1])
+    assert 0 < rss < mod.MAX_STARTUP_RSS_MB, (
+        f"RSS старта {rss:.0f} МБ при пороге {mod.MAX_STARTUP_RSS_MB:.0f}: "
+        "замер отражает память родителя, а не подпроцесса старта"
+    )

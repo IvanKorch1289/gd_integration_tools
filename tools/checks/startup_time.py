@@ -59,6 +59,30 @@ CRITICAL_MODULES = (
     "src.backend.infrastructure.messaging.dlq",
 )
 
+#: Фрагмент кода подпроцесса: пиковый RSS именно ЭТОГО процесса (КБ).
+#:
+#: ``resource.getrusage(RUSAGE_SELF).ru_maxrss`` для этого не годится: на
+#: Linux у процесса, порождённого через ``subprocess``, он включает пик RSS
+#: РОДИТЕЛЯ на момент exec (ядро переносит hiwater_rss старого образа в
+#: ``signal->maxrss``). Из лёгкого родителя (CLI, шаг CI) это незаметно, а из
+#: «толстого» (pytest с ростом процесса) «RSS старта» растёт сам по себе: в
+#: едином прогоне 26k тестов — 3534 МБ при пороге 512. ``VmHWM`` из
+#: ``/proc/self/status`` относится к текущему образу и от родителя не зависит
+#: (эксперимент 2026-11-30: ребёнок без выделений — ``ru_maxrss`` 1159 МБ при
+#: RSS родителя 1160 МБ, ``VmHWM`` — 14 МБ). Где ``/proc`` нет — fallback.
+_PEAK_RSS_SNIPPET = (
+    "def _peak_rss_kb():\n"
+    "    try:\n"
+    "        with open('/proc/self/status') as _status:\n"
+    "            for _line in _status:\n"
+    "                if _line.startswith('VmHWM:'):\n"
+    "                    return int(_line.split()[1])\n"
+    "    except OSError:\n"
+    "        pass\n"
+    "    import resource as _r\n"
+    "    return _r.getrusage(_r.RUSAGE_SELF).ru_maxrss\n"
+)
+
 
 def measure_import(module: str) -> float:
     """Холодный импорт через subprocess.
@@ -139,8 +163,8 @@ def _run_measure(module: str, cwd: Path | None) -> float:
         # Marker-based output to avoid stdout pollution from structlog/etc.
         "sys.stdout.write(f'STARTUP_TIME_MARKER:{elapsed:.4f}\\n')\n"
         # RSS подпроцесса: интерпретатор + импортированные модули.
-        "import resource as _r\n"
-        "sys.stdout.write(f'STARTUP_RSS_KB:{_r.getrusage(_r.RUSAGE_SELF).ru_maxrss}\\n')\n"
+        f"{_PEAK_RSS_SNIPPET}"
+        "sys.stdout.write(f'STARTUP_RSS_KB:{_peak_rss_kb()}\\n')\n"
         "sys.stdout.flush()\n"
     )
     proc = subprocess.run(  # noqa: S603  # trusted argv (controlled by tool, shell=False default)
@@ -233,7 +257,8 @@ def measure_rss(cwd: Path | None = None) -> float:
         "os.environ.setdefault('SEC_VAULT_ENABLED', 'false')\n"
         "os.environ.setdefault('STRUCTLOG_CONSOLE', 'stderr')\n"
         f"{imports}\n"
-        "sys.stdout.write(f'STARTUP_RSS_KB:{resource.getrusage(resource.RUSAGE_SELF).ru_maxrss}')\n"
+        f"{_PEAK_RSS_SNIPPET}"
+        "sys.stdout.write(f'STARTUP_RSS_KB:{_peak_rss_kb()}')\n"
         "sys.stdout.flush()\n"
     )
     try:
