@@ -151,24 +151,29 @@ class TestAgentToolPolicyIntegration:
     оставлял в нём custom-фабрику для ``AgentToolPolicy``, и при другом порядке
     ``test_di_factory_returns_default_policy`` получал «custom_agent» (полный
     перемешанный прогон, seed 101/202; воспроизведение — те же два теста в этом
-    порядке). Фикстура выдаёт default-политику каждому тесту и после теста
-    восстанавливает прежнюю регистрацию.
+    порядке). Фикстура выдаёт каждому тесту продуктовую фабрику
+    ``_default_tool_policy`` (не заглушку — тест по-прежнему проходит через
+    регистрацию ``src.backend.ai.policy``) и после теста восстанавливает
+    прежнюю регистрацию.
     """
 
     @pytest.fixture(autouse=True)
     def _registered_default_policy(self) -> Iterator[None]:
+        from src.backend.ai.policy import _default_tool_policy
         from src.backend.core.svcs_registry import (
             _factories,
             _singletons,
             register_factory,
         )
 
-        had_factory = AgentToolPolicy in _factories
         previous_factory = _factories.get(AgentToolPolicy)
         previous_singleton = _singletons.pop(AgentToolPolicy, None)
-        register_factory(AgentToolPolicy, lambda: AgentToolPolicy(agent_id="default"))
+        # Подменяется только чужая (custom) регистрация либо её отсутствие после
+        # ``clear_registry()``; здоровая продуктовая регистрация не трогается.
+        if previous_factory is not _default_tool_policy:
+            register_factory(AgentToolPolicy, _default_tool_policy)
         yield
-        if had_factory and previous_factory is not None:
+        if previous_factory is not None:
             register_factory(AgentToolPolicy, previous_factory)
             if previous_singleton is not None:
                 _singletons[AgentToolPolicy] = previous_singleton
