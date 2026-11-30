@@ -3,6 +3,7 @@
 from __future__ import annotations
 
 import asyncio
+import tracemalloc
 
 import pytest
 
@@ -57,6 +58,46 @@ async def test_run_loop_can_be_stopped() -> None:
     monitor.stop()
     await asyncio.wait_for(task, timeout=1.0)
     assert task.done()
+
+
+@pytest.mark.asyncio
+async def test_stop_releases_tracemalloc() -> None:
+    """Остановленный монитор выключает tracemalloc, который включил сам.
+
+    ``tracemalloc`` — состояние всего процесса. До правки трассировщик
+    оставался включённым до конца процесса: в едином прогоне ``tests/unit``
+    каждый последующий тест, тяжёлый по аллокациям, шёл до 18x дольше, и
+    ``tools/check_layers`` не укладывался в таймаут 300 с.
+    """
+    was_tracing = tracemalloc.is_tracing()
+    monitor = PluginResourceMonitor(plugins=("alpha",), interval_seconds=0.01)
+    task = asyncio.create_task(monitor.run())
+    try:
+        await asyncio.sleep(0.05)
+        # Проверяется владение, а не только is_tracing(): при заранее включённой
+        # трассировке (PYTHONTRACEMALLOC) монитор её не включает и тест прошёл бы
+        # впустую.
+        assert monitor._tracemalloc_enabled, "монитор включает tracemalloc для RSS-доли"
+    finally:
+        monitor.stop()
+        await asyncio.wait_for(task, timeout=1.0)
+    assert not monitor._tracemalloc_enabled
+    assert tracemalloc.is_tracing() == was_tracing
+
+
+@pytest.mark.asyncio
+async def test_cancelled_loop_releases_tracemalloc() -> None:
+    """Отмена задачи (shutdown приложения) тоже выключает tracemalloc."""
+    was_tracing = tracemalloc.is_tracing()
+    monitor = PluginResourceMonitor(plugins=("alpha",), interval_seconds=0.01)
+    task = asyncio.create_task(monitor.run())
+    await asyncio.sleep(0.05)
+    assert monitor._tracemalloc_enabled
+    task.cancel()
+    with pytest.raises(asyncio.CancelledError):
+        await task
+    assert not monitor._tracemalloc_enabled
+    assert tracemalloc.is_tracing() == was_tracing
 
 
 @pytest.mark.asyncio

@@ -29,7 +29,10 @@
     monitor.record_action("credit_pipeline")  # инкрементирует RPS
 
 feature_flag: ``plugin_resource_monitor_enabled`` (default-OFF до
-приёмки tracemalloc-overhead на проде).
+приёмки tracemalloc-overhead на проде). Overhead — на весь процесс, а не
+только на монитор: пока монитор работает, трассировщик замедляет каждую
+аллокацию процесса (замер в едином прогоне tests/unit — до 18x на коде,
+тяжёлом по аллокациям). При остановке монитор трассировщик выключает.
 """
 
 from __future__ import annotations
@@ -133,24 +136,38 @@ class PluginResourceMonitor:
         return results
 
     async def run(self, *, interval_seconds: float | None = None) -> None:
-        """Бесконечный loop сэмплирования (под :class:`TaskRegistry`)."""
+        """Бесконечный loop сэмплирования (под :class:`TaskRegistry`).
+
+        ``tracemalloc`` — состояние всего процесса: монитор включает его на
+        время работы loop'а и выключает, когда loop завершается (``stop()`` или
+        отмена задачи), если включил сам. Предполагается один работающий
+        монитор на процесс: у ``tracemalloc`` нет владельцев, и остановка
+        первого выключает трассировку у остальных (их RSS-доля обнуляется).
+
+        Args:
+            interval_seconds: Переопределение периода сэмплирования.
+
+        """
         if not self._plugins:
             return
         if interval_seconds is not None:
             self._interval = interval_seconds
         self._ensure_tracemalloc()
-        while not self._stopped.is_set():
-            try:
-                self.snapshot()
-            except Exception as _:
-                _logger.exception("plugin_resource_monitor: snapshot failed")
-            try:
-                await asyncio.wait_for(self._stopped.wait(), timeout=self._interval)
-            except TimeoutError:
-                continue
+        try:
+            while not self._stopped.is_set():
+                try:
+                    self.snapshot()
+                except Exception as _:
+                    _logger.exception("plugin_resource_monitor: snapshot failed")
+                try:
+                    await asyncio.wait_for(self._stopped.wait(), timeout=self._interval)
+                except TimeoutError:
+                    continue
+        finally:
+            self._release_tracemalloc()
 
     def stop(self) -> None:
-        """Запрос на graceful остановку run-loop'a."""
+        """Запрос на graceful остановку run-loop'a (tracemalloc выключается в ``run``)."""
         self._stopped.set()
 
     # ── internals ──────────────────────────────────────────────────
@@ -160,6 +177,23 @@ class PluginResourceMonitor:
         if not tracemalloc.is_tracing() and not self._tracemalloc_enabled:
             tracemalloc.start(10)  # глубина traceback'а
             self._tracemalloc_enabled = True
+
+    def _release_tracemalloc(self) -> None:
+        """Выключить tracemalloc, если его включил этот монитор.
+
+        Раньше трассировщик оставался включённым до конца процесса: тест,
+        останавливающий монитор, замедлял все последующие тесты того же
+        процесса (``tools/check_layers`` — таймаут 300 с в едином прогоне),
+        а в приложении с включённым флагом замедление получал бы весь процесс.
+
+        Владение отслеживается собственным флагом — API владельцев у
+        ``tracemalloc`` нет: если во время работы монитора трассировку
+        выключит и снова включит другой компонент, при остановке монитор
+        выключит уже его трассировку.
+        """
+        if self._tracemalloc_enabled:
+            tracemalloc.stop()
+            self._tracemalloc_enabled = False
 
     @staticmethod
     def _process_cpu_percent() -> float:
