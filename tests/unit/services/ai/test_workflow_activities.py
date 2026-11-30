@@ -252,8 +252,14 @@ def test_register_llm_activity_no_registration_method(
 
 
 def test_module_level_temporalio_wrap(monkeypatch: pytest.MonkeyPatch) -> None:
-    """При импорте с доступным temporalio модуль оборачивает llm_activity."""
-    import importlib
+    """При импорте с доступным temporalio модуль оборачивает llm_activity.
+
+    Модуль загружается заново из файла под служебным именем. Прежний
+    ``importlib.reload`` рабочего модуля пересоздавал его классы, и
+    ``test_llm_activity_success``, идущий после (порядок зависит от
+    перемешивания), получал «isinstance ложь» для того же по repr класса.
+    """
+    import importlib.util
     import sys
 
     fake_temporalio = MagicMock()
@@ -264,7 +270,13 @@ def test_module_level_temporalio_wrap(monkeypatch: pytest.MonkeyPatch) -> None:
     monkeypatch.setitem(sys.modules, "temporalio.activity", fake_activity)
     import src.backend.services.ai.workflow_activities as wamod
 
-    importlib.reload(wamod)
-    monkeypatch.setattr(wamod, "_resolve_gateway", lambda: _make_gateway())
-    out = asyncio.run(wamod.llm_activity(wamod.LLMActivityInput(prompt="x")))
+    spec = importlib.util.spec_from_file_location(
+        "_wa_temporalio_wrap_probe", wamod.__file__ or ""
+    )
+    assert spec is not None and spec.loader is not None
+    probe = importlib.util.module_from_spec(spec)
+    monkeypatch.setitem(sys.modules, spec.name, probe)
+    spec.loader.exec_module(probe)
+    monkeypatch.setattr(probe, "_resolve_gateway", lambda: _make_gateway())
+    out = asyncio.run(probe.llm_activity(probe.LLMActivityInput(prompt="x")))
     assert out.content == "hello"
