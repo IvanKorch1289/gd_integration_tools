@@ -362,7 +362,11 @@ def test_get_event_store_singleton() -> None:
 
 
 def test_reset_event_store_returns_fresh() -> None:
-    es = get_event_store()
+    # Синглтон процесс-глобален: тесты процессора пишут в него «o-1» через
+    # EventStoreProcessor() без явного store. Начинать из чистого состояния —
+    # иначе append конфликтует по версии с чужим событием (order-dependent
+    # падение при перемешанном порядке).
+    es = reset_event_store()
     es.append(Event(aggregate_id="o-1", event_type="created"))
     fresh = reset_event_store()
     assert fresh is not es
