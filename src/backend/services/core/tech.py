@@ -251,7 +251,9 @@ class TechService:
 
         Returns:
             ``{"sent": n, "failed": m, "results": [...]}`` — по одному элементу
-            ``results`` на получателя.
+            ``results`` на получателя. ``sent`` — только получатели, у которых
+            шлюз принял письмо (``status == "sent"``); hub не бросает исключений,
+            отказ приходит статусом ``error``/``failed``/``dlq``.
 
         Raises:
             ValueError: Получатели не заданы.
@@ -273,14 +275,14 @@ class TechService:
         failed = 0
         for address in recipients:
             try:
-                results.append(
-                    await hub.email(
-                        to=address, subject=subject, message=message, **extras
-                    )
+                result = await hub.email(
+                    to=address, subject=subject, message=message, **extras
                 )
             except Exception as exc:  # noqa: BLE001 — отчёт по каждому получателю
+                result = {"status": "error", "to": address, "message": str(exc)}
+            if result.get("status") != "sent":
                 failed += 1
-                results.append({"to": address, "error": str(exc)})
+            results.append(result)
         return {"sent": len(recipients) - failed, "failed": failed, "results": results}
 
 

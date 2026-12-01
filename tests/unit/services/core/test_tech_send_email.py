@@ -8,16 +8,31 @@
 
 from __future__ import annotations
 
+from typing import Any
 from unittest.mock import AsyncMock, patch
 
 import pytest
 
 from src.backend.core.types.invocation_command import ActionCommandSchema
-from src.backend.dsl.commands.registry import action_handler_registry
+from src.backend.dsl.commands.action_registry import action_handler_registry
 from src.backend.dsl.commands.setup import register_action_handlers
 from src.backend.services.core.tech import TechService
 
 _HUB = "src.backend.services.ops.notification_hub.get_notification_hub"
+
+
+@pytest.fixture
+def registered_actions() -> Any:
+    """Зарегистрировать actions, сохранив глобальное состояние реестра (ADR-0404)."""
+    saved_handlers = dict(action_handler_registry._handlers)
+    saved_metadata = dict(action_handler_registry._metadata)
+    saved_middleware = list(action_handler_registry._middleware)
+    register_action_handlers()
+    yield
+    action_handler_registry.clear()
+    action_handler_registry._handlers.update(saved_handlers)
+    action_handler_registry._metadata.update(saved_metadata)
+    action_handler_registry._middleware.extend(saved_middleware)
 
 
 def _hub() -> AsyncMock:
@@ -45,20 +60,71 @@ async def test_sends_one_email_per_recipient() -> None:
 
 
 @pytest.mark.asyncio
+async def test_gateway_failure_counts_as_failed() -> None:
+    """Шлюз отклонил письмо (status='failed') — получатель не считается отправленным.
+
+    ``NotificationHub.email`` не бросает: отказ приходит статусом
+    (``error``/``failed``/``dlq``). Регрессия: ``failed`` считался только по
+    исключению и был недостижим.
+    """
+    from types import SimpleNamespace
+
+    from src.backend.services.ops.notification_hub import NotificationHub
+
+    class _FailedGateway:
+        async def send(self, **_kwargs: Any) -> Any:
+            return SimpleNamespace(status="failed", request_id="req-1")
+
+    with (
+        patch(
+            "src.backend.infrastructure.notifications.get_gateway",
+            return_value=_FailedGateway(),
+        ),
+        patch(_HUB, return_value=NotificationHub()),
+    ):
+        result = await TechService().send_email(
+            to_emails=["a@b.c"], subject="s", message="m"
+        )
+
+    assert (result["sent"], result["failed"]) == (0, 1)
+    assert result["results"][0]["status"] == "failed"
+
+
+@pytest.mark.asyncio
 async def test_one_failure_does_not_abort_other_recipients() -> None:
-    """Ошибка SMTP для одного адреса не отменяет отправку остальным."""
+    """Отказ для одного адреса не отменяет отправку остальным."""
     hub = _hub()
-    hub.email.side_effect = [RuntimeError("smtp down"), {"status": "sent"}]
+    hub.email.side_effect = [
+        {"status": "error", "message": "smtp down"},
+        {"status": "sent"},
+    ]
 
     with patch(_HUB, return_value=hub):
         result = await TechService().send_email(
             to_emails=["a@b.c", "d@e.f"], subject="s", message="m"
         )
 
+    assert hub.email.await_count == 2
     assert result["sent"] == 1
     assert result["failed"] == 1
-    assert "smtp down" in result["results"][0]["error"]
+    assert result["results"][0]["status"] == "error"
     assert result["results"][1] == {"status": "sent"}
+
+
+@pytest.mark.asyncio
+async def test_hub_exception_counts_as_failed() -> None:
+    """Защита на случай, если hub всё же бросит: исключение тоже не «успех»."""
+    hub = _hub()
+    hub.email.side_effect = RuntimeError("boom")
+
+    with patch(_HUB, return_value=hub):
+        result = await TechService().send_email(
+            to_emails="a@b.c", subject="s", message="m"
+        )
+
+    assert (result["sent"], result["failed"]) == (0, 1)
+    assert result["results"][0]["status"] == "error"
+    assert "boom" in result["results"][0]["message"]
 
 
 @pytest.mark.asyncio
@@ -99,9 +165,10 @@ async def test_no_recipients_is_rejected() -> None:
 
 
 @pytest.mark.asyncio
-async def test_action_dispatch_reaches_notification_hub() -> None:
+async def test_action_dispatch_reaches_notification_hub(
+    registered_actions: Any,
+) -> None:
     """Сквозной путь: ActionHandlerRegistry.dispatch('tech.send_email') → hub.email."""
-    register_action_handlers()
     hub = _hub()
 
     with patch(_HUB, return_value=hub):
