@@ -14,15 +14,21 @@ feature-flag (``V11_PLUGIN_LOADER_ENABLED`` /
 
 from typing import Any
 
-from fastapi import APIRouter, Request
+from fastapi import APIRouter, Depends, Request
+
+from src.backend.core.auth.auth_selector import AuthMethod, require_auth
 
 __all__ = ("plugins_router", "routes_router")
 
+# V7: явный auth-guard на уровне роутера (аутентификация — API_KEY или JWT),
+# а не только глобальный AuthRequiredMiddleware.
+_INVENTORY_GUARD = Depends(require_auth([AuthMethod.API_KEY, AuthMethod.JWT]))
 
-plugins_router: APIRouter = APIRouter()
+
+plugins_router: APIRouter = APIRouter(dependencies=[_INVENTORY_GUARD])
 """Router для ``/plugins/*`` (mount-point настраивается в routers.py)."""
 
-routes_router: APIRouter = APIRouter()
+routes_router: APIRouter = APIRouter(dependencies=[_INVENTORY_GUARD])
 """Router для ``/routes/*`` (mount-point настраивается в routers.py)."""
 
 
