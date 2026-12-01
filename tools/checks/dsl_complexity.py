@@ -7,8 +7,12 @@
 * steps count ≤ ``MAX_STEPS`` (default 50).
 
 Cyclomatic complexity считается как 1 + число decision points:
-``choice/when``, ``try_catch``, ``parallel``, ``saga``, ``policy.*`` —
-каждое разветвление увеличивает счётчик на 1.
+``choice/when``, ``do_try``, ``retry``, ``parallel``/``fork_join``, ``saga``,
+``loop``/``for_each`` — каждое разветвление увеличивает счётчик на 1.
+
+Имена конструкций и параметров с вложенными шагами взяты из сигнатур
+``RouteBuilder`` (``src/backend/dsl/builders/control_flow.py``) — тех же, по
+которым YAML-loader определяет вложенные списки процессоров.
 
 Запуск:
 
@@ -43,24 +47,41 @@ MAX_CYCLOMATIC = 50
 MAX_NESTING = 5
 MAX_STEPS = 50
 
+# Параметры шагов, значением которых идёт список вложенных шагов
+# (``do_try``/``retry``/``loop``/``for_each`` …). Корневой ``steps`` маршрута
+# уровнем вложенности не считается.
+_NESTED_STEP_LIST_KEYS: tuple[str, ...] = (
+    "steps",
+    "processors",
+    "try_processors",
+    "catch_processors",
+    "finally_processors",
+)
 # Шаги/процессоры, открывающие новый branch/scope.
 _BRANCHING_KEYS = frozenset(
-    {"choice", "when", "try_catch", "parallel", "saga", "loop", "for_each"}
-)
-# Шаги, открывающие новый уровень вложенности (nesting).
-_NESTING_KEYS = frozenset(
     {
         "choice",
         "when",
-        "otherwise",
-        "try_catch",
-        "try",
-        "catch",
+        "do_try",
+        "retry",
         "parallel",
+        "fork_join",
         "saga",
         "loop",
         "for_each",
+    }
+)
+# Шаги, открывающие новый уровень вложенности (nesting): разветвления,
+# их контейнеры и списки вложенных шагов.
+_NESTING_KEYS = frozenset(
+    _BRANCHING_KEYS
+    | {
+        "otherwise",
         "branches",
+        "processors",
+        "try_processors",
+        "catch_processors",
+        "finally_processors",
     }
 )
 
@@ -81,19 +102,22 @@ class ComplexityReport:
 
 
 def _count_steps(node: Any) -> int:
-    """Считает общее число `steps`/`processors`-элементов."""
+    """Считает общее число элементов списков вложенных шагов."""
     if isinstance(node, dict):
         total = 0
-        for key in ("steps", "processors"):
-            value = node.get(key)
-            if isinstance(value, list):
-                total += len(value)
-                for item in value:
-                    total += _count_steps(item)
-        # дополнительно сосчитаем nested в branches/when/etc
         for key, value in node.items():
-            if key in _NESTING_KEYS and isinstance(value, (list, dict)):
-                total += _count_steps(value)
+            if key in _NESTED_STEP_LIST_KEYS and isinstance(value, list):
+                total += len(value)
+            # Списки вложенных шагов уже разобраны выше; контейнеры веток
+            # (choice/do_try/retry/parallel, when/otherwise, branches) — здесь.
+            elif key in _NESTING_KEYS and isinstance(value, (list, dict)):
+                if key == "branches" and isinstance(value, dict):
+                    total += sum(
+                        len(branch)
+                        for branch in value.values()
+                        if isinstance(branch, list)
+                    )
+            total += _count_steps(value)
         return total
     if isinstance(node, list):
         return sum(_count_steps(item) for item in node)

@@ -109,3 +109,52 @@ def test_thresholds_constants() -> None:
     assert mod.MAX_CYCLOMATIC == 50
     assert mod.MAX_NESTING == 5
     assert mod.MAX_STEPS == 50
+
+
+def test_do_try_nested_steps_are_counted() -> None:
+    """``do_try`` — реальное имя шага (не ``try_catch``): ветки считаются."""
+    yaml_text = """
+route_id: with_try
+source: {}
+steps:
+  - do_try:
+      try_processors:
+        - call_function: { ref: m:a }
+        - call_function: { ref: m:b }
+      catch_processors:
+        - log: {}
+      finally_processors:
+        - audit: { action: x }
+"""
+    r = mod.analyze_yaml(yaml_text, "try.yaml")
+    # do_try + 2 try + 1 catch + 1 finally = 5
+    assert r.steps == 5
+    # 1 (do_try — decision point) + 1 base = 2
+    assert r.cyclomatic == 2
+    # do_try → try_processors — два уровня вложенности
+    assert r.nesting == 2
+
+
+def test_retry_and_parallel_branches_are_counted() -> None:
+    """``retry`` и ``fork_join``/``parallel`` — разветвления; ветки — шаги."""
+    yaml_text = """
+route_id: with_retry
+source: {}
+steps:
+  - retry:
+      max_attempts: 3
+      processors:
+        - http_call: { url: 'https://api.test' }
+  - parallel:
+      branches:
+        a:
+          - log: {}
+        b:
+          - log: {}
+          - log: {}
+"""
+    r = mod.analyze_yaml(yaml_text, "retry.yaml")
+    # retry + 1 processor + parallel + 3 шага веток = 6
+    assert r.steps == 6
+    # retry + parallel + 1 base = 3
+    assert r.cyclomatic == 3
