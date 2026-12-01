@@ -14,7 +14,10 @@ S163 W33: option (A) bind at handshake — extract ``action_id`` из
 ``pool_size`` через :func:`get_dsl_service().get_route_overrides``.
 
 S172 M1.1 (security GAP fix, ARC-001): явная auth-проверка на handshake.
-Без валидного credential соединение отклоняется с WS close code 1008.
+Без валидного credential соединение отклоняется до ``accept()``: вызывается
+``close(code=1008)``, но клиент получает отказ на handshake (HTTP 403), а не
+close-кадр. ``/ws/invocations`` действует иначе — там accept идёт первым, и
+отказ доставляется close-кадром 1008.
 Auth facade (:func:`ws_auth.extract_credential`) поддерживает три источника:
 
 * Sec-WebSocket-Protocol subprotocol (приоритет 1);
@@ -97,10 +100,11 @@ def _resolve_pool_limit(action_id: str | None) -> int | None:
 async def _authenticate_handshake(websocket: WebSocket) -> bool:
     """Auth на WS handshake (S172 M1.1).
 
-    Закрывает connection с code 1008 при невалидном/missing credential.
+    При невалидном/отсутствующем credential вызывает ``close(code=1008)``;
+    ``accept()`` ещё не был, поэтому клиент видит отказ handshake (HTTP 403).
 
     Returns:
-        ``True`` если аутентификация успешна, ``False`` если закрыт.
+        ``True`` если аутентификация успешна, ``False`` если соединение закрыто.
 
     """
     # Accept уже вызван снаружи? Не вызываем здесь — caller решает accept/reject.
@@ -236,8 +240,8 @@ async def websocket_endpoint(websocket: WebSocket) -> None:
     и текущий count в ws_manager. Reject с code 1008 если переполнен.
 
     S172 M1.1: обязательная auth на handshake (если ``require_auth=True``
-    в :class:`WSSettings`). Закрытие с code 1008 при отсутствии/невалидности
-    credential.
+    в :class:`WSSettings`). Отказ до accept — клиент получает HTTP 403
+    на handshake (``close(1008)`` до accept не доходит как close-кадр).
 
     Протокол сообщений (JSON):
         Запрос: ``{"action": "route_id", "payload": {...}}``

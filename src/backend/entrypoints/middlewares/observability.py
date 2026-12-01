@@ -7,7 +7,9 @@ Architecture (Ponytail, D142): facade-pattern, не breaking change.
 создаёт единый ``observability.event`` payload и emit'ит его
 в каждую из существующих подсистем:
 - OTel: :mod:`opentelemetry.trace` (через Tracer.start_as_current_span)
-- Prometheus: :func:`starlette_exporter.PrometheusMiddleware` metrics
+- Prometheus: канал — no-op; HTTP-метрики собирает единый сборщик
+  :mod:`infrastructure.application.monitoring` (``PrometheusMiddleware`` из
+  ``starlette_exporter`` в стеке больше нет)
 - Audit: :class:`AuditLogMiddleware` ClickHouse client
 
 Usage::
@@ -90,24 +92,23 @@ def _emit_otel(event: dict[str, Any], service_name: str) -> None:
 
 
 def _emit_prometheus(event: dict[str, Any]) -> None:
-    """Emit Prometheus metric (если starlette_exporter установлен)."""
+    """No-op: HTTP-метрики собирает единый сборщик (:mod:`infrastructure.application.monitoring`).
+
+    ``starlette_exporter.PrometheusMiddleware`` удалён из стека (fix 57639c1a6 —
+    второй сборщик инструментировал каждый запрос дважды). Этот канал ничего не
+    пишет: собственный сборчик уже покрывает ``http_requests_total`` и латентности.
+    """
     try:
         metrics = cast(
             _PrometheusMetrics, importlib.import_module("starlette_exporter.metrics")
         )
 
-        # starlette_exporter экспортирует только через PrometheusMiddleware.
-        # Здесь добавляем explicit histogram observation для unified view.
-        # NB: реальный emit делает PrometheusMiddleware (если он в стеке).
-        # Мы дополняем (а не дублируем) — флаг prometheus_enabled=True
-        # подразумевает, что PrometheusMiddleware тоже в стеке.
         labels = {
             metrics._METHOD_LABEL: event["method"],
             metrics._STATUS_LABEL: str(event["status_code"]),
         }
         if all(k in labels for k in metrics._LABELS):
-            # Просто no-op signal — PrometheusMiddleware сделает настоящий emit
-            pass
+            pass  # no-op — см. docstring
     except ImportError:  # noqa: violation-check — prometheus optional, no-op
         pass
 
