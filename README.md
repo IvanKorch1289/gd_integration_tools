@@ -153,7 +153,7 @@ HTTP-транспорт); GraphQL и gRPC — только для CRUD-action 4 
 | **users** (7), **files** (7), **orderkinds** (7) | add, create, create_many, get, list, update, delete |
 | **skb** (5) | get_request_kinds, add_request, get_response_by_order, get_orders_list, get_objects_by_address |
 | **dadata** (1) | get_geolocate |
-| **tech** (5) | check_all_services, check_database, check_redis, check_s3, send_email (через `NotificationHub`, по письму на получателя) |
+| **tech** (5) | check_all_services, check_database, check_redis, check_s3, send_email (через `NotificationHub`, по письму на получателя; **в поставке не доставляет** — у шлюза нет шаблонов и email-канала, A26 в [анализе проекта](docs/analysis/2026-12-01-project-review.md)) |
 | **admin** (7) | get_config, get_cache_value, list_cache_keys, invalidate_cache, invalidate_cache_by_pattern, invalidate_cache_by_tag, invalidate_table |
 | **ai** (4) | search_web, parse_webpage, chat, run_agent |
 | **rag** (5) | ingest, search, augment_prompt, count, delete |

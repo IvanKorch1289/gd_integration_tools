@@ -37,7 +37,8 @@ Python и с 30 из 35 семейств EIP в виде именованных 
 (auth webhook-подписок, гейт сложности DSL) и актуализация корневой
 документации (раздел 8). Остальное — решения владельца (раздел 7).
 Волна 1 (раздел 9) дополнительно закрыла правками с тестами A4, A9, A11, A18,
-A24, A25, документированием A22 и часть A5, A7, A10.
+A24, A25, документированием A22 и часть A5, A7, A10. Повторное ревью нашло A26
+(шлюз уведомлений в поставке ничего не отправляет) и понизило A4 до «частично».
 
 ## 1. Метод и границы
 
@@ -472,7 +473,7 @@ Control Bus.
 | A1 | Загрузчик плагинов выключен во всех профилях: 7 actions (`credit_pipeline.*` ×5, `osint_agent.report`, `jupyter.hub.run`) не регистрируются, маршруты `osint_agent` и `jupyter_hub_run` помечаются `missing_plugins`, capabilities плагинов не объявляются | `config_profiles/base.yml:977`; `lifecycle/plugin_loader.py:47-49`; `services/routes/loader.py:309-320`; риск включения — дублирование регистрации и перезапись `payload_model` (`artifacts/current_audit/CODE_AUDIT_2026-11-18.md:157`) | CONFIRMED |
 | A2 | «17 протоколов»: 12 реальны, 3 каркас, 2 не подключены (сироты — на уровне функций) | раздел 3.3; `test_17_protocols_smoke.py` проверяет только импорт | CONFIRMED |
 | A3 | DB2 и OpenSearch отсутствуют; Memcached, FAISS, SFTP/FTP реализованы без объявленных зависимостей | `core/config/db_drivers.py:109-114`; `pyproject.toml:1064-1077` (только mypy-ignore), `uv.lock` | CONFIRMED |
-| A4 | `tech.send_email` → `AttributeError` в рантайме | `ActionHandlerRegistry.dispatch(ActionCommandSchema(action="tech.send_email"))` | FIXED `dad404966` |
+| A4 | `tech.send_email` → `AttributeError` в рантайме | `ActionHandlerRegistry.dispatch(ActionCommandSchema(action="tech.send_email"))` | частично FIXED `dad404966`, `21990f3d9`: action исполняется и честно отчитывает отказ, но доставки нет в поставляемой конфигурации — A26 |
 | A5 | gRPC-авточасть: `CreateMany` → UNIMPLEMENTED; 2 сервиса без servicer; `rpc CreateMany(UserSchemaIn)` | `grpc/auto_servicer.py:301-312`, `grpc/grpc_server/server.py:118-122`, `grpc/protobuf/auto/users.proto:37` | частично FIXED `1c9b63d03` (имя RPC → snake_case до поиска action; мёртвый `servicer_fallback` удалён; методы без action пропускаются при регистрации). `rpc CreateMany(XSchemaIn)` передаёт один объект вместо списка — контракт proto за владельцем |
 | A6 | GraphQL: `Query`/`Mutation` без декораторов, 4 типа без резолверов | `graphql/schema.py:134,197`, `graphql/types.py` | CONFIRMED |
 | A7 | Три пути диспетчеризации; REST-builder минует `_enforce_permissions`; 12 роутеров — только глобальная аутентификация | `api/generator/actions/__init__.py:270-327`, `_action_bridge.py:31-36` | частично FIXED `6ed2b6acc`, `d9f19b335` (4 «голых» роутера получили guard; гейт видит guard уровня `APIRouter`). Три пути диспетчеризации и REST-builder без `_enforce_permissions` — за владельцем |
@@ -494,6 +495,7 @@ Control Bus.
 | A23 | MCP: в YAML-профилях выключен, в light-compose включён; транспорт — Streamable-HTTP stateless (`stateless_http=True`), без session-id и без SSE; установленный SDK `mcp` 1.30.0 поддерживает ревизию до 2025-11-25 (FastMCP 3.4.11); docstring `http_server.py:3` всё ещё говорит «HTTP/SSE» | `entrypoints/mcp/http_server.py:50-51`, `uv.lock:2404,5454` | CONFIRMED |
 | A24 | 4 роутера (`rag_ingest`, `agent_memory`, `notebooks`, `search`) — «голые» `APIRouter()` без auth-guard: только глобальная аутентификация; нарушает правило V7 (`CLAUDE.md:224`) и контракт `tools/check_auth_coverage.py`, который не видит маршруты, построенные через builder | `entrypoints/api/v1/endpoints/{rag_ingest.py:23,agent_memory.py:166,notebooks.py:180,search.py:278}` | FIXED `6ed2b6acc` (guard), `d9f19b335` (гейт); по ревью — ещё 2 роутера инвентаря (`plugin_inventory.py`), `067c05b9a` |
 | A25 | Гейт сложности DSL (после `4d8ee0f52`) не считает вложенные ключи `switch`/`cases`/`default`, `fallback_processors`, `tap_processors`, `request_info_processors`, `variant_a`/`variant_b`, `branches` как list-of-lists; предсуществующий двойной счёт `choice` в цикломатике | `tools/checks/dsl_complexity.py:129-145`; аннотации — `yaml_loader/build.py:218-237` | FIXED `beaf6ba23` |
+| A26 | Шлюз уведомлений в поставляемой конфигурации ничего не отправляет: реестр шаблонов пуст (0 регистраций в `src`, каталог `resources/templates/notifications` отсутствует), адаптер канала `email` не реализован (только slack/sms/teams/webhook). `NotificationGateway.send` падает на рендеринге ключа `legacy:<channel>:<slug>` → `failed`. Затронуты все потребители `NotificationHub` (8 action `notify.*`, `scheduled_reports`, `anomaly_detector`) и `tech.send_email` | рантайм-проба: `get_template_registry().keys() == []`, `hub.email(...) → {"status": "failed"}`; `infrastructure/notifications/gateway.py:195-204`, `templates.py:155`, `adapters/` | CONFIRMED (найдено повторным ревью Волны 1) |
 
 ## 7. Предложения
 
@@ -602,7 +604,7 @@ lock-файла нет.
 | 1.6 gRPC auto-servicer | `1c9b63d03` | имя RPC переводится в snake_case до поиска action (`CreateMany` → `create_many`); мёртвый параметр `servicer_fallback` удалён; методы без зарегистрированного action пропускаются при регистрации с одним warning на домен вместо UNIMPLEMENTED на каждом вызове; тесты маппинга (7 случаев), диспетчеризации и регистрации; по ревью — round-trip имя action → RPC → action для всех зарегистрированных action (`fa51678b9`) | A5 (частично) |
 | 1.7 Гейт сложности DSL | `beaf6ba23` | считаются `switch/cases/default`, `fallback/tap/request_info_processors`, `variant_a/b`, `branches` (в том числе list-of-lists), `forward`/`compensate`; двойной счёт `choice` в цикломатике устранён; на `routes/` и blueprints — 0 нарушений; по ревью — запись saga не считается шагом, `agent_branch`/`agent_loop`/`feature_flag_branch` — ветвления (`65f64c3c9`) | A12, A25 |
 | 1.1 Auth-guard | `6ed2b6acc`, `d9f19b335` | `require_auth([API_KEY, JWT])` на уровне `APIRouter` для 4 роутеров (по ревью — ещё 2 роутера инвентаря V11, `067c05b9a`); `check_auth_coverage.py` распознаёт guard уровня роутера, в том числе через константу модуля — находки в дереве 103 → 18 | A7 (частично), A24 |
-| 1.2 `tech.send_email` | `dad404966` | `TechService.send_email` через `NotificationHub`: по письму на получателя, ошибка одного адреса не отменяет остальные; REST `/tech/send-email` остался event-only; по ревью — отказ считается по статусу ответа, а не по исключению (`21990f3d9`) | A4 |
+| 1.2 `tech.send_email` | `dad404966` | `TechService.send_email` через `NotificationHub`: по письму на получателя, ошибка одного адреса не отменяет остальные; REST `/tech/send-email` остался event-only; по ревью — отказ считается по статусу ответа, а не по исключению (`21990f3d9`); доставки в поставке нет — A26 | A4 (частично) |
 | 1.3 Blocking I/O | `5ec0a99f9` | сетевые вызовы hvac (`read_secret_version`/`read_secret_metadata`, `is_authenticated`) и `zeep.Client(wsdl)` уходят в `asyncio.to_thread`; чтения `VaultBackend` сериализованы `asyncio.Lock` (форма `vault_secrets.get_secret`) | A9 |
 | 1.4 Таймауты | `e5792b389` | `ConsulCertBackend` — timeout 10 с; `ConsulConfigStore` — 40 с (один на все запросы, больше `wait=30s` long-poll `watch`); asyncpg LISTEN — `command_timeout` 30 с | A10 (частично) |
 | 1.8 Линтер слоёв | `894940de1` | исключения по имени файла удалены; 58 импортов (23 файла) записаны явно в `tools/check_layers_allowlist.txt`; гейт падает и на новый импорт в фасаде, и на stale-запись | A18 |
@@ -638,6 +640,13 @@ lock-файла нет.
    `token` в hvac 2.4.0 сети не трогают.
 8. **`/ws/invocations` — только документирование** (вариант по умолчанию): поведение
    не менялось.
+9. **`tech.send_email` не доставляет почту в поставляемой конфигурации.** План исходил
+   из того, что `NotificationHub.email` отправляет. Повторное ревью проверило путь:
+   шлюз требует зарегистрированный шаблон, в поставке их нет, и адаптера `email` у
+   шлюза нет вовсе — каждая отправка завершается `failed` до транспорта. Метод больше
+   не падает и честно возвращает `sent=0, failed=N`; статус A4 понижен до «частично»,
+   путь доставки — решение владельца (9.3). Новый канал доставки без согласования
+   не строился.
 
 ### 9.3 Что осталось за владельцем
 
@@ -653,12 +662,19 @@ lock-файла нет.
   которого нет в списке имён гейта; `rag.py` `POST /upload`).
 - **A24, слепые зоны гейта.** `check_auth_coverage.py` видит только роутеры с именем
   `router`/`app` и только декораторы `@router.<method>`. Вне поля зрения: `mobile_router`
-  (`api/mobile/router.py`, 7 маршрутов, не смонтирован — сирота; auth/login и auth/refresh
-  публичны by design, остальные проверяют токен внутри обработчика), `storage_router`
+  (`api/mobile/router.py`, 7 маршрутов, не смонтирован — сирота; auth/login, auth/refresh
+  и health публичны, остальные проверяют токен внутри обработчика), `storage_router`
   (`files.py`, смонтирован на `/storage`, каждый маршрут guarded через
   `common_dependencies` — `require_api_key` + rate limiter; проверено вручную), маршруты,
   добавленные через `add_api_route`/`ActionRouterBuilder`. Обобщить гейт (любое имя,
   привязанное к `APIRouter(...)`, алиасы импорта) — вместе с его подключением в CI (Волна 2).
+- **A26 — путь доставки уведомлений.** Варианты: A — `tech.send_email` через SMTP-коннектор
+  `smtp_main` (`get_smtp_client_provider()`, ≈10 строк + тест): работает сразу, но в обход
+  шлюза (ADR-023); B — починить шлюз для всех потребителей: passthrough-шаблоны для
+  `legacy:*` + email-адаптер поверх SMTP-коннектора (закрывает `notify.*`,
+  `scheduled_reports`, `anomaly_detector`); C — оставить как есть (честный `failed`) и
+  объявить уведомления нерабочими. Рекомендация: B — устраняет класс целиком; A — как
+  быстрый шаг, если A4 нужен раньше B.
 - **DSL-шаблоны `tech.send_email`** (`dsl/templates_library.py`) пишут статический
   «Notification sent» независимо от результата; ветвления по `failed` нет.
 - **A8-оговорка:** с `191294f39` держатели только EXPRESS_JWT не имеют доступа к
@@ -696,3 +712,9 @@ Read-only ревью диапазона `96e08b7c6..d3a12bf96` независи�
 `hvac.Client` сети не трогает; у всех новых регресс-тестов есть «зубы»; слои — 0 новых;
 числа в отчёте совпали с кодом (18 находок auth-гейта, 58 записей, 30 файлов DSL без
 нарушений).
+
+Повторное ревью правок (`d3a12bf96..269033fc1`): `MAJOR=0, MINOR=3` — все десять
+находок закрыты; три doc-расхождения (абзацы S163 в docstring `/ws`, module-docstring
+гейта DSL, `GET /health` в `mobile_router` публичен) исправлены в `7951da225` и этом
+разделе. Вне вердикта повторное ревью проверило путь доставки `NotificationHub.email`
+и нашло A26 — код пути доставки не менялся, статус A4 понижен до «частично».
