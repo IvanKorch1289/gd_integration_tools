@@ -2,7 +2,10 @@
 
 from __future__ import annotations
 
+import threading
 from pathlib import Path
+from typing import Any
+from unittest.mock import patch
 
 import pytest
 
@@ -50,3 +53,28 @@ async def test_wsdl_includes_service_in_tags() -> None:
     spec = await WsdlImportGateway().import_spec(src)
     op = spec.endpoints[0]
     assert "HelloService" in op.tags
+
+
+@pytest.mark.asyncio
+async def test_wsdl_client_is_built_off_loop_thread() -> None:
+    """``zeep.Client(wsdl)`` (файловый/сетевой I/O + разбор XML) — вне event loop."""
+    import zeep
+
+    threads: list[int] = []
+    real_client = zeep.Client
+
+    def _spy_client(*args: Any, **kwargs: Any) -> Any:
+        threads.append(threading.get_ident())
+        return real_client(*args, **kwargs)
+
+    src = ImportSource(
+        kind=ImportSourceKind.WSDL,
+        content=(FIXTURES / "simple_service.wsdl").read_bytes(),
+        prefix="hello",
+    )
+    with patch("zeep.Client", side_effect=_spy_client):
+        spec = await WsdlImportGateway().import_spec(src)
+
+    assert len(spec.endpoints) == 1
+    assert len(threads) == 1
+    assert threads[0] != threading.get_ident()

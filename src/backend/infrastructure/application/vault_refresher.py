@@ -128,11 +128,15 @@ class VaultSecretRefresher:
             from hvac import Client
 
             client = Client(url=vault_addr, token=vault_token)
-            if not client.is_authenticated():
+            # hvac синхронный: сетевые вызовы уходят в поток, чтобы латентность
+            # или недоступность Vault не блокировала event loop.
+            if not await asyncio.to_thread(client.is_authenticated):
                 logger.warning("Vault token expired — attempting re-auth")
                 return
 
-            response = client.secrets.kv.v2.read_secret_version(path=vault_path)
+            response = await asyncio.to_thread(
+                client.secrets.kv.v2.read_secret_version, path=vault_path
+            )
             metadata = response.get("data", {}).get("metadata", {})
             current_version = str(metadata.get("version", "0"))
 
@@ -187,13 +191,15 @@ class VaultSecretRefresher:
             return
 
         client = Client(url=vault_addr, token=vault_token)
-        if not client.is_authenticated():
+        if not await asyncio.to_thread(client.is_authenticated):
             logger.warning("Vault token expired for tracked-paths check")
             return
 
         for path, last_v in list(self._tracked_paths.items()):
             try:
-                response = client.secrets.kv.v2.read_secret_version(path=path)
+                response = await asyncio.to_thread(
+                    client.secrets.kv.v2.read_secret_version, path=path
+                )
                 metadata = response.get("data", {}).get("metadata", {})
                 current_version = str(metadata.get("version", "0"))
                 if last_v is not None and current_version != last_v:

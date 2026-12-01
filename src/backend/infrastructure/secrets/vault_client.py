@@ -279,8 +279,13 @@ class VaultClient:
 
         for path, entry in list(self._entries.items()):
             try:
-                response = self._client.secrets.kv.v2.read_secret_version(
-                    path=path, mount_point=self._vault_config.mount_point
+                # hvac синхронный: чтение уходит в поток, чтобы HTTP-запрос к
+                # Vault не блокировал event loop. Читатель один — задача
+                # ротации (``_rotation_loop``), поэтому lock не нужен.
+                response = await asyncio.to_thread(
+                    self._client.secrets.kv.v2.read_secret_version,
+                    path=path,
+                    mount_point=self._vault_config.mount_point,
                 )
                 new_version: int = response["data"]["metadata"]["version"]
                 new_data: dict[str, Any] = response["data"]["data"]

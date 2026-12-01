@@ -14,6 +14,7 @@ from __future__ import annotations
 
 import asyncio
 import os
+from collections.abc import Callable
 from dataclasses import dataclass
 from typing import Any
 
@@ -81,6 +82,15 @@ class VaultBackend:
     def __init__(self, *, config: VaultConfig, client: Any | None = None) -> None:
         self._config = config
         self._client = client
+        # hvac синхронный, а ``requests.Session`` не потокобезопасен: чтения
+        # идут в потоке и сериализуются локом — форма
+        # ``infrastructure/security/vault_secrets.py`` (``get_secret``).
+        self._read_lock = asyncio.Lock()
+
+    async def _read(self, call: Callable[..., Any], /, **kwargs: Any) -> Any:
+        """Выполнить синхронный вызов hvac в потоке, не блокируя event loop."""
+        async with self._read_lock:
+            return await asyncio.to_thread(call, **kwargs)
 
     def _ensure_client(self) -> Any:
         """Lazy-init hvac.Client с выбранным методом auth (blocking-safe).
@@ -168,14 +178,16 @@ class VaultBackend:
         kwargs: dict[str, Any] = {"path": name, "mount_point": self._config.mount_point}
         if version > 0:
             kwargs["version"] = version
-        response = client.secrets.kv.v2.read_secret_version(**kwargs)
+        response = await self._read(client.secrets.kv.v2.read_secret_version, **kwargs)
         return _unpack_kv_v2(name, response)
 
     async def get_metadata(self, name: str) -> dict[str, Any]:
         """Прочитать metadata KV v2 (нужно :class:`RotationScheduler`)."""
         client = await self._ensure_client_async()
-        meta = client.secrets.kv.v2.read_secret_metadata(
-            path=name, mount_point=self._config.mount_point
+        meta = await self._read(
+            client.secrets.kv.v2.read_secret_metadata,
+            path=name,
+            mount_point=self._config.mount_point,
         )
         if isinstance(meta, dict):
             return meta.get("data", {})

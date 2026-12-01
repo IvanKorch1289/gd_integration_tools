@@ -12,6 +12,7 @@ schemas (XSD types) экспортируются как best-effort dict.
 
 from __future__ import annotations
 
+import asyncio
 import hashlib
 import io
 import tempfile
@@ -77,7 +78,9 @@ class WsdlImportGateway:
 
         try:
             try:
-                client = Client(wsdl_path)
+                # zeep.Client(wsdl) — файловый/сетевой I/O + разбор XML:
+                # выполняем в потоке, чтобы не блокировать event loop.
+                client = await asyncio.to_thread(Client, wsdl_path)
             except XMLParseError as exc:
                 raise ImportError(f"WSDL: невалидный XML: {exc}") from exc
             except Exception as exc:
