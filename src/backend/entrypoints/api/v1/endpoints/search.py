@@ -12,9 +12,10 @@ from __future__ import annotations
 from datetime import datetime
 from typing import Any
 
-from fastapi import APIRouter
+from fastapi import APIRouter, Depends
 from pydantic import BaseModel, Field
 
+from src.backend.core.auth.auth_selector import AuthMethod, require_auth
 from src.backend.core.logging import get_logger
 from src.backend.entrypoints.api.generator.actions import (
     ActionRouterBuilder,
@@ -275,7 +276,9 @@ def _get_facade() -> _SearchFacade:
 # --- Router ----------------------------------------------------------------
 
 
-router = APIRouter()
+router = APIRouter(
+    dependencies=[Depends(require_auth([AuthMethod.API_KEY, AuthMethod.JWT]))]
+)
 builder = ActionRouterBuilder(router)
 
 common_tags = ("Search",)

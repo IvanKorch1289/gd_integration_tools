@@ -13,9 +13,10 @@ from __future__ import annotations
 from datetime import datetime
 from typing import Any
 
-from fastapi import APIRouter, HTTPException, status
+from fastapi import APIRouter, Depends, HTTPException, status
 from pydantic import BaseModel, Field
 
+from src.backend.core.auth.auth_selector import AuthMethod, require_auth
 from src.backend.entrypoints.api.generator.actions import (
     ActionRouterBuilder,
     ActionSpec,
@@ -177,7 +178,9 @@ def _restore_handler(result: Notebook | None, kwargs: dict[str, Any]) -> Noteboo
 # --- Router ----------------------------------------------------------------
 
 
-router = APIRouter()
+router = APIRouter(
+    dependencies=[Depends(require_auth([AuthMethod.API_KEY, AuthMethod.JWT]))]
+)
 builder = ActionRouterBuilder(router)
 
 common_tags = ("Notebooks",)

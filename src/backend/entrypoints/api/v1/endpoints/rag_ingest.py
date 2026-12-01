@@ -12,15 +12,18 @@ import uuid
 from datetime import UTC, datetime
 from typing import Any
 
-from fastapi import APIRouter, File, Form, HTTPException, Query, UploadFile
+from fastapi import APIRouter, Depends, File, Form, HTTPException, Query, UploadFile
 from pydantic import BaseModel, Field
 
+from src.backend.core.auth.auth_selector import AuthMethod, require_auth
 from src.backend.core.config.features import feature_flags
 from src.backend.services.ai.rag_ingest_service import get_rag_ingest_service
 
 __all__ = ("router",)
 
-router = APIRouter()
+router = APIRouter(
+    dependencies=[Depends(require_auth([AuthMethod.API_KEY, AuthMethod.JWT]))]
+)
 
 
 @router.post("/ingest/start", summary="Загрузить N файлов в RAG-индекс")

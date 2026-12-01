@@ -21,8 +21,9 @@ from __future__ import annotations
 
 from typing import Any
 
-from fastapi import APIRouter, HTTPException, status
+from fastapi import APIRouter, Depends, HTTPException, status
 
+from src.backend.core.auth.auth_selector import AuthMethod, require_auth
 from src.backend.core.request_context import RequestContext
 from src.backend.core.tenancy import current_tenant
 from src.backend.entrypoints.api.generator.actions import (
@@ -163,7 +164,9 @@ def _get_facade() -> _AgentMemoryFacade:
     return _FACADE
 
 
-router = APIRouter()
+router = APIRouter(
+    dependencies=[Depends(require_auth([AuthMethod.API_KEY, AuthMethod.JWT]))]
+)
 builder = ActionRouterBuilder(router)
 common_tags = ("AgentMemory",)
 builder.add_actions(
