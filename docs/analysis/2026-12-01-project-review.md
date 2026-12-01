@@ -492,7 +492,7 @@ Control Bus.
 | A21 | Документация: статус готовности, пути, счётчики, «LangChain», Sphinx-директивы, 1107 файлов вне nav | раздел 8.2 | часть FIXED (раздел 8) |
 | A22 | `/ws/invocations`: docstring обещает auth до `accept()`, код делает `accept()` → auth → `close(1008)`; `/ws` — отказ до accept (HTTP 403) | `ws_invocations.py:60-77`, `ws_handler.py:255-263` | docstring и комментарий приведены к коду `eefcec2e0`; поведение не менялось (расхождение, не уязвимость) |
 | A23 | MCP: в YAML-профилях выключен, в light-compose включён; транспорт — Streamable-HTTP stateless (`stateless_http=True`), без session-id и без SSE; установленный SDK `mcp` 1.30.0 поддерживает ревизию до 2025-11-25 (FastMCP 3.4.11); docstring `http_server.py:3` всё ещё говорит «HTTP/SSE» | `entrypoints/mcp/http_server.py:50-51`, `uv.lock:2404,5454` | CONFIRMED |
-| A24 | 4 роутера (`rag_ingest`, `agent_memory`, `notebooks`, `search`) — «голые» `APIRouter()` без auth-guard: только глобальная аутентификация; нарушает правило V7 (`CLAUDE.md:224`) и контракт `tools/check_auth_coverage.py`, который не видит маршруты, построенные через builder | `entrypoints/api/v1/endpoints/{rag_ingest.py:23,agent_memory.py:166,notebooks.py:180,search.py:278}` | FIXED `6ed2b6acc` (guard), `d9f19b335` (гейт) |
+| A24 | 4 роутера (`rag_ingest`, `agent_memory`, `notebooks`, `search`) — «голые» `APIRouter()` без auth-guard: только глобальная аутентификация; нарушает правило V7 (`CLAUDE.md:224`) и контракт `tools/check_auth_coverage.py`, который не видит маршруты, построенные через builder | `entrypoints/api/v1/endpoints/{rag_ingest.py:23,agent_memory.py:166,notebooks.py:180,search.py:278}` | FIXED `6ed2b6acc` (guard), `d9f19b335` (гейт); по ревью — ещё 2 роутера инвентаря (`plugin_inventory.py`), `067c05b9a` |
 | A25 | Гейт сложности DSL (после `4d8ee0f52`) не считает вложенные ключи `switch`/`cases`/`default`, `fallback_processors`, `tap_processors`, `request_info_processors`, `variant_a`/`variant_b`, `branches` как list-of-lists; предсуществующий двойной счёт `choice` в цикломатике | `tools/checks/dsl_complexity.py:129-145`; аннотации — `yaml_loader/build.py:218-237` | FIXED `beaf6ba23` |
 
 ## 7. Предложения
@@ -598,11 +598,11 @@ lock-файла нет.
 | Пункт | Коммит | Результат | Находки |
 |---|---|---|---|
 | 1.5 Один сборщик HTTP-метрик | `57639c1a6` | регистрация `starlette_exporter.PrometheusMiddleware` удалена; в стеке ровно один сборщик (`infrastructure/application/monitoring.py`); `tests/unit/infrastructure/application/test_prometheus_single_collector.py` | A11 |
-| 1.9 WebSocket | `eefcec2e0` | docstring `/ws/invocations` и комментарий `/ws` описывают фактический порядок: accept → auth → `close(1008)` против HTTP 403 до accept на `/ws` | A22 |
-| 1.6 gRPC auto-servicer | `1c9b63d03` | имя RPC переводится в snake_case до поиска action (`CreateMany` → `create_many`); мёртвый параметр `servicer_fallback` удалён; методы без зарегистрированного action пропускаются при регистрации с одним warning на домен вместо UNIMPLEMENTED на каждом вызове; 7 тестов `_make_dispatch_behavior` | A5 (частично) |
-| 1.7 Гейт сложности DSL | `beaf6ba23` | считаются `switch/cases/default`, `fallback/tap/request_info_processors`, `variant_a/b`, `branches` (в том числе list-of-lists), `forward`/`compensate`; двойной счёт `choice` в цикломатике устранён; на `routes/` и blueprints — 0 нарушений | A12, A25 |
-| 1.1 Auth-guard | `6ed2b6acc`, `d9f19b335` | `require_auth([API_KEY, JWT])` на уровне `APIRouter` для 4 роутеров; `check_auth_coverage.py` распознаёт guard уровня роутера, в том числе через константу модуля — находки в дереве 103 → 18 | A7 (частично), A24 |
-| 1.2 `tech.send_email` | `dad404966` | `TechService.send_email` через `NotificationHub`: по письму на получателя, ошибка одного адреса не отменяет остальные; REST `/tech/send-email` остался event-only | A4 |
+| 1.9 WebSocket | `eefcec2e0` | docstring `/ws/invocations` и комментарий `/ws` описывают фактический порядок: accept → auth → `close(1008)` против HTTP 403 до accept на `/ws`; по ревью — docstring модуля и обработчика `/ws` приведены к коду (`08cddf012`) | A22 |
+| 1.6 gRPC auto-servicer | `1c9b63d03` | имя RPC переводится в snake_case до поиска action (`CreateMany` → `create_many`); мёртвый параметр `servicer_fallback` удалён; методы без зарегистрированного action пропускаются при регистрации с одним warning на домен вместо UNIMPLEMENTED на каждом вызове; тесты маппинга (7 случаев), диспетчеризации и регистрации; по ревью — round-trip имя action → RPC → action для всех зарегистрированных action (`fa51678b9`) | A5 (частично) |
+| 1.7 Гейт сложности DSL | `beaf6ba23` | считаются `switch/cases/default`, `fallback/tap/request_info_processors`, `variant_a/b`, `branches` (в том числе list-of-lists), `forward`/`compensate`; двойной счёт `choice` в цикломатике устранён; на `routes/` и blueprints — 0 нарушений; по ревью — запись saga не считается шагом, `agent_branch`/`agent_loop`/`feature_flag_branch` — ветвления (`65f64c3c9`) | A12, A25 |
+| 1.1 Auth-guard | `6ed2b6acc`, `d9f19b335` | `require_auth([API_KEY, JWT])` на уровне `APIRouter` для 4 роутеров (по ревью — ещё 2 роутера инвентаря V11, `067c05b9a`); `check_auth_coverage.py` распознаёт guard уровня роутера, в том числе через константу модуля — находки в дереве 103 → 18 | A7 (частично), A24 |
+| 1.2 `tech.send_email` | `dad404966` | `TechService.send_email` через `NotificationHub`: по письму на получателя, ошибка одного адреса не отменяет остальные; REST `/tech/send-email` остался event-only; по ревью — отказ считается по статусу ответа, а не по исключению (`21990f3d9`) | A4 |
 | 1.3 Blocking I/O | `5ec0a99f9` | сетевые вызовы hvac (`read_secret_version`/`read_secret_metadata`, `is_authenticated`) и `zeep.Client(wsdl)` уходят в `asyncio.to_thread`; чтения `VaultBackend` сериализованы `asyncio.Lock` (форма `vault_secrets.get_secret`) | A9 |
 | 1.4 Таймауты | `e5792b389` | `ConsulCertBackend` — timeout 10 с; `ConsulConfigStore` — 40 с (один на все запросы, больше `wait=30s` long-poll `watch`); asyncpg LISTEN — `command_timeout` 30 с | A10 (частично) |
 | 1.8 Линтер слоёв | `894940de1` | исключения по имени файла удалены; 58 импортов (23 файла) записаны явно в `tools/check_layers_allowlist.txt`; гейт падает и на новый импорт в фасаде, и на stale-запись | A18 |
@@ -648,9 +648,19 @@ lock-файла нет.
 - **A5:** `rpc CreateMany(XSchemaIn)` передаёт один объект вместо списка — контракт
   proto; пересборка авто-прото.
 - **A7:** три пути диспетчеризации; REST-builder минует `_enforce_permissions`;
-  остаток `check_auth_coverage.py` — 18 находок (auth/health/asyncapi публичны by design
-  и ждут `--public-prefix`; `hitl.py` использует `require_permission`, которого нет в списке
-  имён гейта; `rag.py` `POST /upload`).
+  остаток `check_auth_coverage.py` — 18 находок в его поле зрения (auth/health/asyncapi
+  публичны by design и ждут `--public-prefix`; `hitl.py` использует `require_permission`,
+  которого нет в списке имён гейта; `rag.py` `POST /upload`).
+- **A24, слепые зоны гейта.** `check_auth_coverage.py` видит только роутеры с именем
+  `router`/`app` и только декораторы `@router.<method>`. Вне поля зрения: `mobile_router`
+  (`api/mobile/router.py`, 7 маршрутов, не смонтирован — сирота; auth/login и auth/refresh
+  публичны by design, остальные проверяют токен внутри обработчика), `storage_router`
+  (`files.py`, смонтирован на `/storage`, каждый маршрут guarded через
+  `common_dependencies` — `require_api_key` + rate limiter; проверено вручную), маршруты,
+  добавленные через `add_api_route`/`ActionRouterBuilder`. Обобщить гейт (любое имя,
+  привязанное к `APIRouter(...)`, алиасы импорта) — вместе с его подключением в CI (Волна 2).
+- **DSL-шаблоны `tech.send_email`** (`dsl/templates_library.py`) пишут статический
+  «Notification sent» независимо от результата; ветвления по `failed` нет.
 - **A8-оговорка:** с `191294f39` держатели только EXPRESS_JWT не имеют доступа к
   подпискам webhook (как SOAP/SSE).
 - **A10, MSSQL:** query timeout (ADR-0418).
@@ -660,3 +670,29 @@ lock-файла нет.
   — 2 теста падают на `master` так же (системный `python3` 3.12 вместо интерпретатора
   проекта; нижняя граница «≥ 100 записей» противоречит закону «allowlist только
   уменьшается», закреплённому в `tests/unit/test_layer_violations_count.py`).
+
+### 9.4 Независимое ревью Волны 1
+
+Read-only ревью диапазона `96e08b7c6..d3a12bf96` независимым агентом:
+`MAJOR=1, MINOR=9`. Все десять находок закрыты отдельными коммитами; условие
+слияния (MAJOR = 0) — после повторного ревью.
+
+| Находка ревью | Уровень | Правка |
+|---|---|---|
+| `tech.send_email`: `NotificationHub.email` не бросает, отказ приходит статусом `error`/`failed`/`dlq` — `failed` был недостижим, тест закреплял несуществующее поведение | MAJOR | `21990f3d9`: отправлен ⟺ `status == "sent"` (конвенция `express_broadcast`); тест с реальным hub и fake-шлюзом (`status="failed"`) |
+| Гейт сложности DSL считал запись saga шагом (`saga_with_compensation`: 11 вместо 8); `agent_branch`/`agent_loop`/`feature_flag_branch` не были ветвлениями | MINOR | `65f64c3c9` |
+| Docstring `/ws` (модуль, `_authenticate_handshake`, обработчик) всё ещё обещал 1008 | MINOR | `08cddf012` |
+| `ObservabilityMiddleware`: комментарии описывали `PrometheusMiddleware` как «в стеке»; `_emit_prometheus` — no-op | MINOR | `08cddf012` |
+| `test_tech_send_email`: `register_action_handlers()` без save/restore глобального реестра | MINOR | `21990f3d9` (fixture по конвенции ADR-0404) |
+| `VaultBackend._read`: при отмене задачи lock отпускается до конца потока | MINOR | `9b7600013` — комментарий `ponytail` с пределом (таймаут hvac 30 с) и путём апгрейда; та же форма у эталона `vault_secrets.get_secret` |
+| Сдвиг строки `vault_client.py` пачкал tracked baseline метрик | MINOR | `c19d7ce31` (337 → 342; N16 — тест переписывает настоящий baseline — остаётся) |
+| `plugins_router`/`routes_router` без guard, гейт их не видит | MINOR | `067c05b9a` (guard) + тест; слепые зоны гейта — раздел 9.3 |
+| `_rpc_to_action_suffix` не гарантированная инверсия `_verb_to_rpc_name` | MINOR | `fa51678b9`: round-trip тест на всех зарегистрированных action (124, 0 необратимых); допущение — в docstring |
+| Отчёт: «7 тестов `_make_dispatch_behavior`» | MINOR | исправлено в 9.1 |
+
+Проверено ревью без замечаний: порядок регистрации action до `register_auto_servicers`;
+`command_timeout` asyncpg не трогает ожидание нотификаций; python-consul передаёт `timeout`
+в `requests`, 40 с > `wait=30s`; deadlock и ре-вход в lock отсутствуют; конструктор
+`hvac.Client` сети не трогает; у всех новых регресс-тестов есть «зубы»; слои — 0 новых;
+числа в отчёте совпали с кодом (18 находок auth-гейта, 58 записей, 30 файлов DSL без
+нарушений).
