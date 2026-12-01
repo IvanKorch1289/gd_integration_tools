@@ -739,7 +739,7 @@
     "file": "src/backend/infrastructure/secrets/vault_client.py",
     "full_call": "_vault_validation_failed_counter.labels(path=path)",
     "label": "path",
-    "line": 337,
+    "line": 342,
     "reason": "label 'path' — verify cardinality. If high (per-tenant, per-user), move to traces/logs.",
     "severity": "WARNING"
   },
