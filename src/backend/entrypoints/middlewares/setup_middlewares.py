@@ -36,7 +36,6 @@ def build_default_registry() -> MiddlewareRegistry:
     Порядок применения совпадает с историческим жёстким списком.
     """
     from fastapi.middleware.trustedhost import TrustedHostMiddleware
-    from starlette_exporter import PrometheusMiddleware
 
     from src.backend.core.config.features import feature_flags
     from src.backend.core.config.settings import settings
@@ -308,12 +307,10 @@ def build_default_registry() -> MiddlewareRegistry:
     )
     # IL-OBS1 (ADR-032): FastAPI OTEL middleware — HTTP-span с tenant/route_id.
     registry.register_builtin("otel", OtelMiddleware, order=820)
-    registry.register_builtin(
-        "prometheus",
-        PrometheusMiddleware,
-        {"group_paths": True, "app_name": settings.app.title},
-        order=840,
-    )
+    # HTTP-метрики Prometheus собирает собственный middleware
+    # (infrastructure/application/monitoring.py, подключается в setup_monitoring):
+    # его метрики используют дашборды и алерты. starlette_exporter здесь не
+    # регистрируется — второй сборщик инструментировал каждый запрос дважды.
     registry.register_builtin("security_headers", SecurityHeadersMiddleware, order=860)
     # Ledger W1 (M5-#2 wire): graceful shutdown gate — outermost (880,
     # LIFO: высокий order = первый на request). Pure-ASGI — BaseHTTPMiddleware

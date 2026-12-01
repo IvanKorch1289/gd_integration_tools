@@ -459,7 +459,7 @@ Caller может явно вызвать `reset_degradation()` для форс�
                               └────────────────────┬────────────────────────┘
                                                    │
 ┌──────────────────────────────────────────────────▼──────────────────────────────┐
-│  L1 Gateway / Middleware  (35 классов ASGI-middleware, 37 в стеке)                                │
+│  L1 Gateway / Middleware  (35 классов ASGI-middleware, 36 в стеке)                                │
 │  ┌─────────────────────────────────────────────────────────────────────────┐    │
 │  │ AuthN/Z │ Idempot │ WAF │ RL │ Audit │ Tenant │ Correlation │ Timeout │  │   │
 │  │ JWT/API │ Redis NX│Out │P0  │CH+DLQ │ ctxvar │ asgi-corrid │ global  │  │   │

@@ -58,20 +58,20 @@ Inline-числа в тексте README могут разойтись с фак
      Проверка актуальности (CI-гейт): `... --check` → exit 1 при расхождении с кодом.
      Правьте код, а не этот блок. -->
 
-**Снимок кода:** `4d8ee0f52421` · сгенерировано 2026-12-01 07:22 UTC
+**Снимок кода:** `96e08b7c6711` · сгенерировано 2026-12-01 15:44 UTC
 
 | Метрика | Значение | Источник |
 |---|---:|---|
-| HEAD | `4d8ee0f52421` | `git rev-parse HEAD` |
+| HEAD | `96e08b7c6711` | `git rev-parse HEAD` |
 | Actions (после create_app) | 132 | `ActionHandlerRegistry.list_actions()` после `create_app()` (без ASGI lifespan — см. `--json`) |
 | DSL-маршрутов (после create_app) | 0 | `RouteRegistry.list_routes()` после `create_app()` (без ASGI lifespan — см. `--json`) |
 | Плагинов загружено | n/a | манифестов в extensions/: 12 |
 | Lifespan | custom (0 startup / 0 shutdown) | `app.router.lifespan_context` / `on_startup` / `on_shutdown` |
 | Route-пакетов (static) | 7 | `routes/<name>/route.toml` на диске |
 | Протоколов | 17 | пакеты entrypoints: api, asyncapi, cdc, email, express, filewatcher, graphql, grpc, http3, mcp, mqtt, scheduler, soap, sse, stream, webhook, websocket |
-| Middleware в стеке | 37 | `len(app.user_middleware)` |
+| Middleware в стеке | 36 | `len(app.user_middleware)` |
 | OpenAPI paths / schemas | 447 / 146 | `app.openapi()` |
-| Тестов собрано | 26197 | `pytest --collect-only -q` |
+| Тестов собрано | 26199 | `pytest --collect-only -q` |
 | Порог покрытия | 70% | `[tool.coverage.report] fail_under` |
 | Layer baseline | Нарушений: 0 новых  (файлов: 2599; debt: 0 legacy; contract: 3) | `tools/check_layers.py` |
 
@@ -448,7 +448,7 @@ gd_integration_tools/
 │   │   ├── mcp/             # FastMCP server
 │   │   ├── cdc/             # Change Data Capture
 │   │   ├── filewatcher/     # FS monitoring → DSL trigger
-│   │   └── middlewares/     # 35 классов ASGI-middleware (37 в стеке)
+│   │   └── middlewares/     # 35 классов ASGI-middleware (36 в стеке)
 │   ├── services/              # Бизнес-логика
 │   │   ├── ai/              # AIAgentService, RAGService, HybridRAGSearch
 │   │   ├── core/            # OrderService, UserService, FileService
