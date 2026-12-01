@@ -90,6 +90,10 @@ class VaultBackend:
     async def _read(self, call: Callable[..., Any], /, **kwargs: Any) -> Any:
         """Выполнить синхронный вызов hvac в потоке, не блокируя event loop."""
         async with self._read_lock:
+            # ponytail: при отмене задачи lock отпускается до конца потока —
+            # следующий _read может идти параллельно на той же Session.
+            # Предел — таймаут hvac (30 с по умолчанию); апгрейд — держать
+            # lock до завершения future (asyncio.shield + дочитывание).
             return await asyncio.to_thread(call, **kwargs)
 
     def _ensure_client(self) -> Any:
