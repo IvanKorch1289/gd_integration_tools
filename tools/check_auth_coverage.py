@@ -6,9 +6,13 @@ S59 W1 (libraries > custom, v22 п.5): мигрирован с ``argparse`` на
 
 Гарантирует, что каждый ``@router.<method>`` в ``entrypoints/api/v1/endpoints/``
 либо:
-1. имеет explicit ``dependencies=[Depends(require_auth(...))]``,
+1. имеет explicit ``dependencies=[Depends(require_auth(...))]`` на декораторе
+   маршрута или на самом ``APIRouter(dependencies=[...])`` (в т.ч. через
+   константу модуля: ``_ADMIN_GUARD = Depends(require_admin(...))``),
 2. либо его путь матчится одному из ``--public-prefix``
    (allowlist публичных путей).
+
+Роутером считаются только объекты с именем ``router`` и ``app``.
 
 V7 defense-in-depth: даже если разработчик забыл require_auth,
 :class:`AuthRequiredMiddleware` блокирует запрос. Этот линтер
@@ -125,11 +129,72 @@ def _path_is_public(path: str, prefixes: tuple[str, ...]) -> bool:
     return False
 
 
+def _assigned_names(node: ast.stmt) -> list[str]:
+    """Имена, которым присваивается значение в module-level ``x = ...`` / ``x: T = ...``."""
+    if isinstance(node, ast.Assign):
+        return [target.id for target in node.targets if isinstance(target, ast.Name)]
+    if isinstance(node, ast.AnnAssign) and isinstance(node.target, ast.Name):
+        return [node.target.id]
+    return []
+
+
+def _is_name_or_attr(expr: ast.expr, names: set[str]) -> bool:
+    """Выражение — это ``name`` или ``obj.name`` из ``names``."""
+    if isinstance(expr, ast.Name):
+        return expr.id in names
+    if isinstance(expr, ast.Attribute):
+        return expr.attr in names
+    return False
+
+
+def _decorator_router_name(dec: ast.Call) -> Optional[str]:
+    """Имя объекта, на котором вызван декоратор: ``@router.get(...)`` → ``router``."""
+    func = dec.func
+    if not isinstance(func, ast.Attribute) or not isinstance(func.value, ast.Name):
+        return None
+    return func.value.id
+
+
+def _router_level_guards(tree: ast.AST) -> set[str]:
+    """Имена роутеров с guard на уровне ``APIRouter(dependencies=[...])``.
+
+    Guard — выражение, упоминающее ``REQUIRE_AUTH_NAMES``, либо константа
+    модуля, которой такое выражение присвоено
+    (``_ADMIN_GUARD = Depends(require_admin(...))``). Guard защищает все
+    маршруты своего роутера и не распространяется на другие роутеры файла.
+    """
+    body = getattr(tree, "body", [])
+    auth_consts: set[str] = set()
+    guarded: set[str] = set()
+    for node in body:
+        value = getattr(node, "value", None)
+        if value is None:
+            continue
+        if _expr_mentions_auth(value):
+            auth_consts.update(_assigned_names(node))
+        if not (
+            isinstance(value, ast.Call) and _is_name_or_attr(value.func, {"APIRouter"})
+        ):
+            continue
+        if any(
+            isinstance(kw.value, (ast.List, ast.Tuple))
+            and any(
+                _expr_mentions_auth(elt) or _is_name_or_attr(elt, auth_consts)
+                for elt in kw.value.elts
+            )
+            for kw in value.keywords
+            if kw.arg == "dependencies"
+        ):
+            guarded.update(_assigned_names(node))
+    return guarded
+
+
 def _scan_file(file: Path, prefixes: tuple[str, ...]) -> list[_Finding]:
     try:
         tree = ast.parse(file.read_text(encoding="utf-8"))
     except SyntaxError:
         return []
+    guarded_routers = _router_level_guards(tree)
     findings: list[_Finding] = []
     for node in ast.walk(tree):
         if not isinstance(node, (ast.FunctionDef, ast.AsyncFunctionDef)):
@@ -144,6 +209,9 @@ def _scan_file(file: Path, prefixes: tuple[str, ...]) -> list[_Finding]:
             if _path_is_public(path, prefixes):
                 continue
             assert isinstance(dec, ast.Call)  # noqa: S101
+            router_name = _decorator_router_name(dec)
+            if router_name in guarded_routers:
+                continue
             if _has_auth_dependency(dec):
                 continue
             findings.append(
