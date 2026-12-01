@@ -73,8 +73,8 @@ _NESTED_STEP_LIST_KEYS: frozenset[str] = frozenset(
 # Параметры, значением которых идёт один вложенный шаг (saga).
 _NESTED_STEP_SINGLE_KEYS: frozenset[str] = frozenset({"forward", "compensate"})
 # Шаг → его параметры-контейнеры веток: ``dict[str, list[BaseProcessor]]``
-# (parallel/fork_join: branches; switch/agent_branch: cases/branches, default)
-# и ``list[list[BaseProcessor]]`` (multicast: branches).
+# (parallel/fork_join: branches; switch: cases, default; agent_branch:
+# branches, default) и ``list[list[BaseProcessor]]`` (multicast: branches).
 _NESTED_STEP_MAP_KEYS: dict[str, tuple[str, ...]] = {
     "parallel": ("branches",),
     "fork_join": ("branches",),
@@ -98,8 +98,14 @@ _BRANCHING_KEYS: frozenset[str] = frozenset(
         "circuit_breaker",
         "timeout",
         "ab_test",
+        "agent_branch",
+        "agent_loop",
+        "feature_flag_branch",
     }
 )
+# Конструкции «одна из веток»: по 1 за каждую ветку сверх первой
+# (``cases`` у switch, ``branches`` у agent_branch).
+_CASE_MAP_KEYS: dict[str, str] = {"switch": "cases", "agent_branch": "branches"}
 # Ключи, открывающие новый уровень вложенности: разветвления, контейнеры веток
 # и списки вложенных шагов. Корневой ``steps`` маршрута уровнем не считается.
 _NESTING_KEYS: frozenset[str] = frozenset(
@@ -130,6 +136,14 @@ def _is_step(value: Any) -> bool:
     return isinstance(value, (str, dict))
 
 
+def _is_saga_entry(value: Any) -> bool:
+    """Запись шага saga ``{name, forward, compensate}`` — контейнер, а не процессор.
+
+    Шагами считаются её ``forward``/``compensate`` (``_NESTED_STEP_SINGLE_KEYS``).
+    """
+    return isinstance(value, dict) and ("forward" in value or "compensate" in value)
+
+
 def _count_branch(value: Any) -> int:
     """Шаги одной ветки: список шагов, список списков либо один шаг."""
     if isinstance(value, list):
@@ -148,7 +162,9 @@ def _count_steps(node: Any) -> int:
         total = 0
         for key, value in node.items():
             if key in _NESTED_STEP_LIST_KEYS and isinstance(value, list):
-                total += sum(1 for step in value if _is_step(step))
+                total += sum(
+                    1 for step in value if _is_step(step) and not _is_saga_entry(step)
+                )
             elif key in _NESTED_STEP_SINGLE_KEYS:
                 total += _count_branch(value)
             elif key in _NESTED_STEP_MAP_KEYS and isinstance(value, dict):
@@ -170,7 +186,8 @@ def _count_cyclomatic(node: Any) -> int:
     """Считает decision points (branching keys).
 
     Многоветочные конструкции дают 1 за саму конструкцию и по 1 за каждую
-    ветку сверх первой: ``choice`` — по ``when``, ``switch`` — по ``cases``.
+    ветку сверх первой: ``choice`` — по ``when``, ``switch`` — по ``cases``,
+    ``agent_branch`` — по ``branches``.
     """
     score = 0
     if isinstance(node, dict):
@@ -181,8 +198,9 @@ def _count_cyclomatic(node: Any) -> int:
                     cases = value.get("when")
                     if isinstance(cases, list):
                         score += max(0, len(cases) - 1)
-                if key == "switch" and isinstance(value, dict):
-                    cases = value.get("cases")
+                cases_key = _CASE_MAP_KEYS.get(key)
+                if cases_key and isinstance(value, dict):
+                    cases = value.get(cases_key)
                     if isinstance(cases, dict):
                         score += max(0, len(cases) - 1)
             score += _count_cyclomatic(value)

@@ -233,10 +233,65 @@ steps:
 """
     r = mod.analyze_yaml(yaml_text, "misc.yaml")
     # circuit_breaker+1+1 = 3; wire_tap+1 = 2; ab_test+2 = 3;
-    # saga+шаг-saga+forward+compensate = 4
-    assert r.steps == 12
+    # saga+forward+compensate = 3 (запись saga — контейнер, а не процессор)
+    assert r.steps == 11
     # base 1 + circuit_breaker 1 + saga 1 + ab_test 1
     assert r.cyclomatic == 4
+
+
+def test_saga_entry_is_a_container_not_a_step() -> None:
+    """Запись ``{forward, compensate}`` сама шагом не считается — только её части.
+
+    До правки гейт завышал число шагов на одну запись saga
+    (``saga_with_compensation``: 8 процессоров → 11).
+    """
+    yaml_text = """
+route_id: saga
+source: {}
+steps:
+  - saga:
+      name: s
+      steps:
+        - name: first
+          forward: { log: {} }
+        - name: second
+          forward: { log: {} }
+          compensate: { log: {} }
+"""
+    r = mod.analyze_yaml(yaml_text, "saga.yaml")
+    assert r.steps == 4  # сам saga + 3 процессора (было 6)
+    assert r.cyclomatic == 2  # base 1 + saga
+
+
+def test_agent_constructs_and_feature_flag_branch_are_decisions() -> None:
+    """agent_branch — как switch; agent_loop, feature_flag_branch — ветвления."""
+    yaml_text = """
+route_id: agents
+source: {}
+steps:
+  - agent_branch:
+      source_property: agent_result.structured.verdict
+      branches:
+        approve:
+          - log: {}
+          - log: {}
+        reject:
+          - log: {}
+      default:
+        - log: {}
+  - agent_loop:
+      processors:
+        - log: {}
+        - log: {}
+  - feature_flag_branch:
+      flag: new_pipeline
+      processors:
+        - log: {}
+"""
+    r = mod.analyze_yaml(yaml_text, "agents.yaml")
+    assert r.steps == 10  # 3 контейнера + 7 процессоров
+    # base 1 + agent_branch (1 + 1 лишняя ветка) + agent_loop + feature_flag_branch
+    assert r.cyclomatic == 5
 
 
 def test_multicast_list_of_lists_branches_are_counted() -> None:
