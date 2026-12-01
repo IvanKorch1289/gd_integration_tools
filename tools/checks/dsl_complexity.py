@@ -7,12 +7,15 @@
 * steps count ≤ ``MAX_STEPS`` (default 50).
 
 Cyclomatic complexity считается как 1 + число decision points:
-``choice/when``, ``do_try``, ``retry``, ``parallel``/``fork_join``, ``saga``,
-``loop``/``for_each`` — каждое разветвление увеличивает счётчик на 1.
+``choice``, ``switch``, ``do_try``, ``retry``, ``parallel``/``fork_join``/
+``multicast``, ``saga``, ``loop``/``for_each``, ``circuit_breaker``/``timeout``,
+``ab_test`` — каждое разветвление даёт 1, многоветочные (``choice``/``switch``)
+ещё по 1 за каждую ветку сверх первой.
 
 Имена конструкций и параметров с вложенными шагами взяты из сигнатур
-``RouteBuilder`` (``src/backend/dsl/builders/control_flow.py``) — тех же, по
-которым YAML-loader определяет вложенные списки процессоров.
+``RouteBuilder`` (аннотации ``list[BaseProcessor]``, ``dict[str, list[...]]``,
+``list[list[...]]``) — тех же, по которым YAML-loader определяет вложенные
+списки процессоров (``src/backend/dsl/yaml_loader/build.py``).
 
 Запуск:
 
@@ -47,42 +50,63 @@ MAX_CYCLOMATIC = 50
 MAX_NESTING = 5
 MAX_STEPS = 50
 
-# Параметры шагов, значением которых идёт список вложенных шагов
-# (``do_try``/``retry``/``loop``/``for_each`` …). Корневой ``steps`` маршрута
-# уровнем вложенности не считается.
-_NESTED_STEP_LIST_KEYS: tuple[str, ...] = (
-    "steps",
-    "processors",
-    "try_processors",
-    "catch_processors",
-    "finally_processors",
-)
-# Шаги/процессоры, открывающие новый branch/scope.
-_BRANCHING_KEYS = frozenset(
+# Параметры шагов, значением которых идёт список вложенных шагов. Имена — из
+# сигнатур RouteBuilder с аннотацией ``list[BaseProcessor]``: тот же источник,
+# по которому YAML-loader находит вложенные списки
+# (``src/backend/dsl/yaml_loader/build.py::_nested_param_kinds``).
+# ``when`` сюда не входит: это список веток (словарей), а не шагов.
+_NESTED_STEP_LIST_KEYS: frozenset[str] = frozenset(
     {
-        "choice",
-        "when",
-        "do_try",
-        "retry",
-        "parallel",
-        "fork_join",
-        "saga",
-        "loop",
-        "for_each",
-    }
-)
-# Шаги, открывающие новый уровень вложенности (nesting): разветвления,
-# их контейнеры и списки вложенных шагов.
-_NESTING_KEYS = frozenset(
-    _BRANCHING_KEYS
-    | {
-        "otherwise",
-        "branches",
+        "steps",
         "processors",
         "try_processors",
         "catch_processors",
         "finally_processors",
+        "fallback_processors",
+        "tap_processors",
+        "request_info_processors",
+        "variant_a",
+        "variant_b",
+        "otherwise",
     }
+)
+# Параметры, значением которых идёт один вложенный шаг (saga).
+_NESTED_STEP_SINGLE_KEYS: frozenset[str] = frozenset({"forward", "compensate"})
+# Шаг → его параметры-контейнеры веток: ``dict[str, list[BaseProcessor]]``
+# (parallel/fork_join: branches; switch/agent_branch: cases/branches, default)
+# и ``list[list[BaseProcessor]]`` (multicast: branches).
+_NESTED_STEP_MAP_KEYS: dict[str, tuple[str, ...]] = {
+    "parallel": ("branches",),
+    "fork_join": ("branches",),
+    "multicast": ("branches",),
+    "switch": ("cases", "default"),
+    "agent_branch": ("branches", "default"),
+}
+# Конструкции, открывающие ветку (decision point).
+_BRANCHING_KEYS: frozenset[str] = frozenset(
+    {
+        "choice",
+        "do_try",
+        "retry",
+        "parallel",
+        "fork_join",
+        "multicast",
+        "saga",
+        "loop",
+        "for_each",
+        "switch",
+        "circuit_breaker",
+        "timeout",
+        "ab_test",
+    }
+)
+# Ключи, открывающие новый уровень вложенности: разветвления, контейнеры веток
+# и списки вложенных шагов. Корневой ``steps`` маршрута уровнем не считается.
+_NESTING_KEYS: frozenset[str] = frozenset(
+    (_NESTED_STEP_LIST_KEYS - {"steps"})
+    | _NESTED_STEP_SINGLE_KEYS
+    | _BRANCHING_KEYS
+    | {"branches", "cases", "when"}
 )
 
 
@@ -101,22 +125,40 @@ class ComplexityReport:
         return not self.violations
 
 
+def _is_step(value: Any) -> bool:
+    """Спецификация шага: имя (str) либо ``{method: params}`` / словарь параметров."""
+    return isinstance(value, (str, dict))
+
+
+def _count_branch(value: Any) -> int:
+    """Шаги одной ветки: список шагов, список списков либо один шаг."""
+    if isinstance(value, list):
+        inner_lists = [item for item in value if isinstance(item, list)]
+        if inner_lists:
+            return sum(
+                sum(1 for step in branch if _is_step(step)) for branch in inner_lists
+            )
+        return sum(1 for step in value if _is_step(step))
+    return 1 if _is_step(value) else 0
+
+
 def _count_steps(node: Any) -> int:
-    """Считает общее число элементов списков вложенных шагов."""
+    """Считает общее число вложенных шагов (спецификаций процессоров)."""
     if isinstance(node, dict):
         total = 0
         for key, value in node.items():
             if key in _NESTED_STEP_LIST_KEYS and isinstance(value, list):
-                total += len(value)
-            # Списки вложенных шагов уже разобраны выше; контейнеры веток
-            # (choice/do_try/retry/parallel, when/otherwise, branches) — здесь.
-            elif key in _NESTING_KEYS and isinstance(value, (list, dict)):
-                if key == "branches" and isinstance(value, dict):
-                    total += sum(
-                        len(branch)
-                        for branch in value.values()
-                        if isinstance(branch, list)
-                    )
+                total += sum(1 for step in value if _is_step(step))
+            elif key in _NESTED_STEP_SINGLE_KEYS:
+                total += _count_branch(value)
+            elif key in _NESTED_STEP_MAP_KEYS and isinstance(value, dict):
+                for container in _NESTED_STEP_MAP_KEYS[key]:
+                    if container in value:
+                        branches = value[container]
+                        if isinstance(branches, dict):
+                            total += sum(_count_branch(b) for b in branches.values())
+                        else:
+                            total += _count_branch(branches)
             total += _count_steps(value)
         return total
     if isinstance(node, list):
@@ -125,19 +167,23 @@ def _count_steps(node: Any) -> int:
 
 
 def _count_cyclomatic(node: Any) -> int:
-    """Считает decision points (branching keys)."""
+    """Считает decision points (branching keys).
+
+    Многоветочные конструкции дают 1 за саму конструкцию и по 1 за каждую
+    ветку сверх первой: ``choice`` — по ``when``, ``switch`` — по ``cases``.
+    """
     score = 0
     if isinstance(node, dict):
         for key, value in node.items():
             if key in _BRANCHING_KEYS:
-                # Each branching construct adds at least 1
                 score += 1
-                # Multi-branch (when[]) добавляет за каждый дополнительный case
-                if key == "when" and isinstance(value, list):
-                    score += max(0, len(value) - 1)
                 if key == "choice" and isinstance(value, dict):
-                    cases = value.get("when") or []
+                    cases = value.get("when")
                     if isinstance(cases, list):
+                        score += max(0, len(cases) - 1)
+                if key == "switch" and isinstance(value, dict):
+                    cases = value.get("cases")
+                    if isinstance(cases, dict):
                         score += max(0, len(cases) - 1)
             score += _count_cyclomatic(value)
     elif isinstance(node, list):

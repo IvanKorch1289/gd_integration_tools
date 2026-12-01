@@ -158,3 +158,116 @@ steps:
     assert r.steps == 6
     # retry + parallel + 1 base = 3
     assert r.cyclomatic == 3
+
+
+def test_choice_cyclomatic_is_exact_not_double_counted() -> None:
+    """choice с 3 ветками: 1 (choice) + 2 (лишние ветки) + 1 base = 4 — без двойного счёта."""
+    yaml_text = """
+route_id: exact
+source: {}
+steps:
+  - choice:
+      when:
+        - condition: a
+          steps: []
+        - condition: b
+          steps: []
+        - condition: c
+          steps: []
+"""
+    r = mod.analyze_yaml(yaml_text, "exact.yaml")
+    assert r.cyclomatic == 4
+
+
+def test_switch_cases_and_default_are_counted() -> None:
+    """switch: cases (dict веток) и default — вложенные шаги; switch — decision point."""
+    yaml_text = """
+route_id: with_switch
+source: {}
+steps:
+  - switch:
+      field: status
+      cases:
+        ok:
+          - log: {}
+        error:
+          - log: {}
+          - audit: { action: x }
+      default:
+        - log: {}
+"""
+    r = mod.analyze_yaml(yaml_text, "switch.yaml")
+    # switch + 4 шага веток = 5
+    assert r.steps == 5
+    # base 1 + switch 1 + (2 cases - 1) = 3 (default отдельным decision не считается)
+    assert r.cyclomatic == 3
+    # switch → cases → шаг
+    assert r.nesting == 2
+
+
+def test_fallback_tap_variants_and_saga_parts_are_counted() -> None:
+    """fallback_processors, tap_processors, variant_a/b, forward/compensate — вложенные шаги."""
+    yaml_text = """
+route_id: misc
+source: {}
+steps:
+  - circuit_breaker:
+      processors:
+        - http_call: { url: 'https://api.test' }
+      fallback_processors:
+        - log: {}
+  - wire_tap:
+      tap_processors:
+        - log: {}
+  - ab_test:
+      variant_a:
+        - log: {}
+      variant_b:
+        - audit: { action: y }
+  - saga:
+      steps:
+        - forward:
+            call_function: { ref: m:a }
+          compensate:
+            call_function: { ref: m:b }
+"""
+    r = mod.analyze_yaml(yaml_text, "misc.yaml")
+    # circuit_breaker+1+1 = 3; wire_tap+1 = 2; ab_test+2 = 3;
+    # saga+шаг-saga+forward+compensate = 4
+    assert r.steps == 12
+    # base 1 + circuit_breaker 1 + saga 1 + ab_test 1
+    assert r.cyclomatic == 4
+
+
+def test_multicast_list_of_lists_branches_are_counted() -> None:
+    """multicast: branches — список списков шагов."""
+    yaml_text = """
+route_id: multi
+source: {}
+steps:
+  - multicast:
+      branches:
+        - - log: {}
+        - - log: {}
+          - log: {}
+"""
+    r = mod.analyze_yaml(yaml_text, "multi.yaml")
+    assert r.steps == 4
+    assert r.cyclomatic == 2
+
+
+def test_scalar_lists_are_not_steps() -> None:
+    """Списки скаляров в параметрах шагов шагами не считаются."""
+    yaml_text = """
+route_id: scalars
+source: {}
+steps:
+  - call_function:
+      ref: m:f
+      tags: [a, b, c]
+      allowed_tools:
+        - search
+        - http
+"""
+    r = mod.analyze_yaml(yaml_text, "scalars.yaml")
+    assert r.steps == 1
