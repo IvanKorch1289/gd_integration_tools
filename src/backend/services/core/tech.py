@@ -229,6 +229,60 @@ class TechService:
 
         return results
 
+    async def send_email(
+        self,
+        to_emails: list[str] | str | None = None,
+        *,
+        subject: str = "",
+        message: str = "",
+        **extras: Any,
+    ) -> dict[str, Any]:
+        """Отправка email через :class:`NotificationHub` (action ``tech.send_email``).
+
+        ``to_emails`` — контракт ``EmailSchema`` (action и DSL-шаблоны): список
+        адресов либо один адрес строкой. Каждый получатель отправляется
+        отдельным вызовом; ошибка одного адреса не отменяет остальные.
+
+        Args:
+            to_emails: Адреса получателей.
+            subject: Тема письма.
+            message: Текст письма.
+            **extras: Дополнительные параметры шлюза уведомлений.
+
+        Returns:
+            ``{"sent": n, "failed": m, "results": [...]}`` — по одному элементу
+            ``results`` на получателя.
+
+        Raises:
+            ValueError: Получатели не заданы.
+
+        """
+        from src.backend.services.ops.notification_hub import get_notification_hub
+
+        raw: list[str] = []
+        if isinstance(to_emails, str):
+            raw.append(to_emails)
+        elif to_emails:
+            raw.extend(str(address) for address in to_emails)
+        recipients = list(dict.fromkeys(address for address in raw if address))
+        if not recipients:
+            raise ValueError("send_email: не задан ни один получатель (to_emails)")
+
+        hub = get_notification_hub()
+        results: list[dict[str, Any]] = []
+        failed = 0
+        for address in recipients:
+            try:
+                results.append(
+                    await hub.email(
+                        to=address, subject=subject, message=message, **extras
+                    )
+                )
+            except Exception as exc:  # noqa: BLE001 — отчёт по каждому получателю
+                failed += 1
+                results.append({"to": address, "error": str(exc)})
+        return {"sent": len(recipients) - failed, "failed": failed, "results": results}
+
 
 @app_state_singleton("tech_service", factory=TechService)
 def get_tech_service() -> TechService:
