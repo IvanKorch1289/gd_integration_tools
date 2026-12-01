@@ -62,8 +62,9 @@ REST, SOAP и MCP, а также DSL-маршруты без дублирова�
 - `infrastructure` реализует контракты из `core/interfaces` и `core/protocols`
 - `core` не импортирует код из остального `src/`
 - Линтер слоёв: `make layers`, `tools/check_layers.py`
-  (allowlist пуст — `tools/check_layers_allowlist.txt`: 0 активных правил, 2026-12-01;
-  исключения по имени файла — см. анализ, A18)
+  (в allowlist 58 явных записей — cross-layer импорты фасадов `core/api/*`,
+  `core/di/providers/*`, `*facade*`; исключений по имени файла нет с 2026-12-01,
+  новая зависимость в фасаде ломает гейт — см. анализ, A18)
 
 ## Основные подсистемы
 
@@ -353,9 +354,10 @@ Rate Limiter построен по canonical 4-layer pattern:
 
 - ruff/mypy ошибки в `src/backend/` — pre-existing baseline
 - 0 ruff-S101 в `tests/` остаётся (Sprint 30 S B: cycle 241 baseline; pyproject.toml `extend-ignore` явно разрешает S101 для tests/)
-- ~37-42 legacy layer-нарушений в allowlist (canonical, `tools/check_layers_allowlist.txt`,
-  42 строки / 37 активных правил; ре-аудит 2026-09-05)
-  (S65 W2: 35 new lazy imports, S65 W4: 119 dsl/workflows; baseline 47; многократные ре-аудиты 2026-08: 136→138→112→текущие 37 после фасадных миграций)
+- 58 записей в allowlist слоёв (`tools/check_layers_allowlist.txt`, 2026-12-01) —
+  осознанные импорты фасадов core и composition root; с этой даты каждая записана
+  явно и ревётся как stale, когда зависимость исчезает. Класс «контракт»
+  (ADR-0348) закреплён только за `services → dsl`, поэтому записи числятся в долге
 - `make type-check` / `make actions` / `make deps-check` — pre-existing failed
 - **MCP HTTP transport отключён в dev_light** (`mcp_settings.http_enabled=False` default);
   для smoke-теста /mcp нужен production profile или `MCP__HTTP_ENABLED=true` env override.

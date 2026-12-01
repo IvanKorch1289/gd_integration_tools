@@ -36,6 +36,8 @@ Python и с 30 из 35 семейств EIP в виде именованных 
 Сделано в этом проходе: две подтверждённые правки кода с регресс-тестами
 (auth webhook-подписок, гейт сложности DSL) и актуализация корневой
 документации (раздел 8). Остальное — решения владельца (раздел 7).
+Волна 1 (раздел 9) дополнительно закрыла правками с тестами A4, A9, A11, A18,
+A24, A25, документированием A22 и часть A5, A7, A10.
 
 ## 1. Метод и границы
 
@@ -108,10 +110,11 @@ Python и с 30 из 35 семейств EIP в виде именованных 
 
 Риски:
 
-- **«0 нарушений слоёв» держится на исключениях по имени файла.** Все 87
-  cross-layer импортов core лежат в `core/api/*`, `/core/di/providers/*` и
-  `*facade*` — их пропускает `_check_file` (`tools/check_layers.py:455-463`).
-  Новый импорт из infrastructure в любой `facade*.py` пройдёт CI молча.
+- **«0 нарушений слоёв» держалось на исключениях по имени файла.** 58
+  cross-layer импортов core (23 файла; поправка к первой редакции — не 87)
+  лежат в `core/api/*`, `/core/di/providers/*` и `*facade*` — их пропускал
+  `_check_file`. Новый импорт из infrastructure в любой `facade*.py` проходил
+  CI молча. FIXED `894940de1`: каждая зависимость записана в allowlist (раздел 9).
 - **Скрытая связь с infrastructure**: `core.logging` (844 импортёра, 35 % backend)
   резолвит `infrastructure.logging.factory` через `importlib` — статически
   невидимо (`core/logging/__init__.py:8-10`).
@@ -146,13 +149,17 @@ Python и с 30 из 35 семейств EIP в виде именованных 
 
 Гигиена клиентов: пулы и таймауты БД заданы для всех СУБД
 (`database/database/initializer.py:195-209`); все прямые `httpx.AsyncClient`
-имеют явный таймаут. **Таймауты**: неограничены у Qdrant (`timeout=None`), Consul (`timeout=None`), Mongo (нет
-`timeoutMS`, хотя `MongoSettings.timeout` существует) и asyncpg LISTEN (connect 60 с, без
-`command_timeout`); библиотечные default у hvac (30 с), NATS (2 с), zeep (300 с); у MSSQL нет
-query timeout (ADR-0418). **Blocking I/O внутри async**: синхронные чтения hvac
-в `async def` (`secrets/vault_backend.py:165-181`, `secrets/vault_client.py:281`,
-`application/vault_refresher.py:135,196`), разбор WSDL через sync `zeep.Client`
-(`import_gateway/wsdl.py:34,80`).
+имеют явный таймаут. **Таймауты**: неограничены были у Consul (`timeout=None` в python-consul — cert-store backend
+и `ConsulConfigStore`) и у команды `LISTEN` в asyncpg (connect ограничен 60 с) — FIXED
+`e5792b389`. Поправка к первой редакции: Qdrant ограничен default qdrant-client 1.19.0 — 5 с
+для REST и gRPC (`timeout=None` включает default, а не снимает его); подключение Mongo
+ограничено default pymongo (connect 20 с, server selection 30 с), неограничены только
+операции (`timeoutMS` не задан; `MongoSettings.timeout` описан как таймаут подключения и
+нигде не передаётся — решение за владельцем, раздел 9.3); библиотечные default у hvac (30 с),
+NATS (2 с), zeep (300 с); у MSSQL нет query timeout (ADR-0418). **Blocking I/O внутри async**:
+синхронные чтения hvac в `async def` (`secrets/vault_backend.py`, `secrets/vault_client.py`,
+`application/vault_refresher.py`), разбор WSDL через sync `zeep.Client` (`import_gateway/wsdl.py`) —
+FIXED `5ec0a99f9`.
 
 Дубли реализаций: два S3-клиента (`storage/s3.py` 696 строк и
 `clients/storage/s3_pool/client.py` 626), три модуля ClickHouse, три цикла
@@ -465,33 +472,36 @@ Control Bus.
 | A1 | Загрузчик плагинов выключен во всех профилях: 7 actions (`credit_pipeline.*` ×5, `osint_agent.report`, `jupyter.hub.run`) не регистрируются, маршруты `osint_agent` и `jupyter_hub_run` помечаются `missing_plugins`, capabilities плагинов не объявляются | `config_profiles/base.yml:977`; `lifecycle/plugin_loader.py:47-49`; `services/routes/loader.py:309-320`; риск включения — дублирование регистрации и перезапись `payload_model` (`artifacts/current_audit/CODE_AUDIT_2026-11-18.md:157`) | CONFIRMED |
 | A2 | «17 протоколов»: 12 реальны, 3 каркас, 2 не подключены (сироты — на уровне функций) | раздел 3.3; `test_17_protocols_smoke.py` проверяет только импорт | CONFIRMED |
 | A3 | DB2 и OpenSearch отсутствуют; Memcached, FAISS, SFTP/FTP реализованы без объявленных зависимостей | `core/config/db_drivers.py:109-114`; `pyproject.toml:1064-1077` (только mypy-ignore), `uv.lock` | CONFIRMED |
-| A4 | `tech.send_email` → `AttributeError` в рантайме | `ActionHandlerRegistry.dispatch(ActionCommandSchema(action="tech.send_email"))` | CONFIRMED |
-| A5 | gRPC-авточасть: `CreateMany` → UNIMPLEMENTED; 2 сервиса без servicer; `rpc CreateMany(UserSchemaIn)` | `grpc/auto_servicer.py:301-312`, `grpc/grpc_server/server.py:118-122`, `grpc/protobuf/auto/users.proto:37` | CONFIRMED |
+| A4 | `tech.send_email` → `AttributeError` в рантайме | `ActionHandlerRegistry.dispatch(ActionCommandSchema(action="tech.send_email"))` | FIXED `dad404966` |
+| A5 | gRPC-авточасть: `CreateMany` → UNIMPLEMENTED; 2 сервиса без servicer; `rpc CreateMany(UserSchemaIn)` | `grpc/auto_servicer.py:301-312`, `grpc/grpc_server/server.py:118-122`, `grpc/protobuf/auto/users.proto:37` | частично FIXED `1c9b63d03` (имя RPC → snake_case до поиска action; мёртвый `servicer_fallback` удалён; методы без action пропускаются при регистрации). `rpc CreateMany(XSchemaIn)` передаёт один объект вместо списка — контракт proto за владельцем |
 | A6 | GraphQL: `Query`/`Mutation` без декораторов, 4 типа без резолверов | `graphql/schema.py:134,197`, `graphql/types.py` | CONFIRMED |
-| A7 | Три пути диспетчеризации; REST-builder минует `_enforce_permissions`; 12 роутеров — только глобальная аутентификация | `api/generator/actions/__init__.py:270-327`, `_action_bridge.py:31-36` | CONFIRMED |
+| A7 | Три пути диспетчеризации; REST-builder минует `_enforce_permissions`; 12 роутеров — только глобальная аутентификация | `api/generator/actions/__init__.py:270-327`, `_action_bridge.py:31-36` | частично FIXED `6ed2b6acc`, `d9f19b335` (4 «голых» роутера получили guard; гейт видит guard уровня `APIRouter`). Три пути диспетчеризации и REST-builder без `_enforce_permissions` — за владельцем |
 | A8 | Route-level auth подписок webhook не выполнялся | `webhook/handler.py:36-40` (до правки): неаутентифицированный POST → 200 | FIXED `191294f39` |
-| A9 | Blocking I/O в async: hvac (`vault_backend.py:165-181`, `vault_client.py:281`, `vault_refresher.py:135,196`), zeep (`import_gateway/wsdl.py:34,80`) | чтение кода | CONFIRMED |
-| A10 | Без таймаутов: `hvac.Client` (4 файла), Qdrant, Consul, NATS, Mongo, asyncpg LISTEN; MSSQL — без query timeout | `clients/storage/qdrant.py:49`, `security/cert_store/backend_consul.py:70-72`, `database/database/initializer.py:425-427` | CONFIRMED |
-| A11 | Два сборщика HTTP-метрик с именем `PrometheusMiddleware` — каждый запрос инструментируется дважды | рантайм: 2 экземпляра в `app.user_middleware`; `monitoring.py:180`, `setup_middlewares.py:310-315` | CONFIRMED |
+| A9 | Blocking I/O в async: hvac (`vault_backend.py:165-181`, `vault_client.py:281`, `vault_refresher.py:135,196`), zeep (`import_gateway/wsdl.py:34,80`) | чтение кода | FIXED `5ec0a99f9` |
+| A10 | Без таймаутов: `hvac.Client` (4 файла), Qdrant, Consul, NATS, Mongo, asyncpg LISTEN; MSSQL — без query timeout | `clients/storage/qdrant.py:49`, `security/cert_store/backend_consul.py:70-72`, `database/database/initializer.py:425-427` | частично FIXED `e5792b389` (Consul — оба клиента, asyncpg LISTEN). Поправка: Qdrant ограничен default qdrant-client 1.19.0 (5 с); подключение Mongo ограничено default pymongo, таймаут операций (`timeoutMS`) — решение о значении за владельцем; hvac (30 с) и NATS (2 с) — библиотечные default |
+| A11 | Два сборщика HTTP-метрик с именем `PrometheusMiddleware` — каждый запрос инструментируется дважды | рантайм: 2 экземпляра в `app.user_middleware`; `monitoring.py:180`, `setup_middlewares.py:310-315` | FIXED `57639c1a6` |
 | A12 | Гейт сложности DSL считал несуществующие `try_catch`/`try`/`catch` | `tools/checks/dsl_complexity.py:51-65` (до правки) | FIXED `4d8ee0f52` |
 | A13 | `FAISSVectorStore.delete` не удаляет векторы из индекса | `clients/storage/faiss.py:98-103` | CONFIRMED |
 | A14 | Образ Docker не содержит `routes/` (маршруты не загружаются); `ruamel-yaml` объявлен только в dev-группе и ставится вручную; HEALTHCHECK — TCP | `ops/compose/Dockerfile:69,71-75,109-113,120`; `pyproject.toml:749`; `uv.lock:9054` | CONFIRMED |
 | A15 | `make test` отсутствует; AGENTS.md предписывает `make lint && make type-check && make test` | `make/pipelines.mk:40-45` (есть только `unit-tests*`) | CONFIRMED |
 | A16 | 80 тестовых файлов вне CI; 9 наборов `not_run` (5 — «pre-existing failures», без даты пересмотра) | `tools/run_coverage_grouped.sh:65-74`, `config/test_suites.yml`, `docs/adr/0453-grouped-coverage-run.md` | CONFIRMED |
 | A17 | 23 standalone check-скрипта не подключены; `ai-pr-review.yml` — два полных прогона с `continue-on-error` и фиксированный комментарий | `.github/workflows/ai-pr-review.yml:46,74-96` | CONFIRMED |
-| A18 | Линтер слоёв пропускает 87 cross-layer импортов core по имени файла | `tools/check_layers.py:455-463` | CONFIRMED |
+| A18 | Линтер слоёв пропускает 87 cross-layer импортов core по имени файла | `tools/check_layers.py:455-463` | FIXED `894940de1`. Поправка: 58 импортов в 23 файлах (не 87); ещё 7 импортов core идут по явному списку `CORE_LAZY_PROXY_EXCEPTIONS` |
 | A19 | 42 пакета core без потребителей (15 434 строки) | AST-подсчёт импортёров | CONFIRMED |
 | A20 | Feature flags: 262, 87 % default=True, 167 описаний противоречат коду; lifecycle-реестр с заглушками владельцев и истёкшими сроками | `core/config/features/*`, `tools/checks/feature_flag_registry.toml` | CONFIRMED |
 | A21 | Документация: статус готовности, пути, счётчики, «LangChain», Sphinx-директивы, 1107 файлов вне nav | раздел 8.2 | часть FIXED (раздел 8) |
-| A22 | `/ws/invocations`: docstring обещает auth до `accept()`, код делает `accept()` → auth → `close(1008)`; `/ws` — отказ до accept (HTTP 403) | `ws_invocations.py:60-77`, `ws_handler.py:255-263` | CONFIRMED (расхождение, не уязвимость) |
+| A22 | `/ws/invocations`: docstring обещает auth до `accept()`, код делает `accept()` → auth → `close(1008)`; `/ws` — отказ до accept (HTTP 403) | `ws_invocations.py:60-77`, `ws_handler.py:255-263` | docstring и комментарий приведены к коду `eefcec2e0`; поведение не менялось (расхождение, не уязвимость) |
 | A23 | MCP: в YAML-профилях выключен, в light-compose включён; транспорт — Streamable-HTTP stateless (`stateless_http=True`), без session-id и без SSE; установленный SDK `mcp` 1.30.0 поддерживает ревизию до 2025-11-25 (FastMCP 3.4.11); docstring `http_server.py:3` всё ещё говорит «HTTP/SSE» | `entrypoints/mcp/http_server.py:50-51`, `uv.lock:2404,5454` | CONFIRMED |
-| A24 | 4 роутера (`rag_ingest`, `agent_memory`, `notebooks`, `search`) — «голые» `APIRouter()` без auth-guard: только глобальная аутентификация; нарушает правило V7 (`CLAUDE.md:224`) и контракт `tools/check_auth_coverage.py`, который не видит маршруты, построенные через builder | `entrypoints/api/v1/endpoints/{rag_ingest.py:23,agent_memory.py:166,notebooks.py:180,search.py:278}` | CONFIRMED |
-| A25 | Гейт сложности DSL (после `4d8ee0f52`) не считает вложенные ключи `switch`/`cases`/`default`, `fallback_processors`, `tap_processors`, `request_info_processors`, `variant_a`/`variant_b`, `branches` как list-of-lists; предсуществующий двойной счёт `choice` в цикломатике | `tools/checks/dsl_complexity.py:129-145`; аннотации — `yaml_loader/build.py:218-237` | CONFIRMED |
+| A24 | 4 роутера (`rag_ingest`, `agent_memory`, `notebooks`, `search`) — «голые» `APIRouter()` без auth-guard: только глобальная аутентификация; нарушает правило V7 (`CLAUDE.md:224`) и контракт `tools/check_auth_coverage.py`, который не видит маршруты, построенные через builder | `entrypoints/api/v1/endpoints/{rag_ingest.py:23,agent_memory.py:166,notebooks.py:180,search.py:278}` | FIXED `6ed2b6acc` (guard), `d9f19b335` (гейт) |
+| A25 | Гейт сложности DSL (после `4d8ee0f52`) не считает вложенные ключи `switch`/`cases`/`default`, `fallback_processors`, `tap_processors`, `request_info_processors`, `variant_a`/`variant_b`, `branches` как list-of-lists; предсуществующий двойной счёт `choice` в цикломатике | `tools/checks/dsl_complexity.py:129-145`; аннотации — `yaml_loader/build.py:218-237` | FIXED `beaf6ba23` |
 
 ## 7. Предложения
 
 Принцип: каждое предложение закрывает подтверждённую находку; «улучшений
 ради улучшений» нет. Оценка размера: S — до дня, M — до недели, L — спринт.
+
+Исполнено в Волне 1 (раздел 9): предложения 6, 8, 12, 24; частично — 4
+(`tech.send_email`), 5 (hvac/zeep, Consul, asyncpg LISTEN), 7 (маппинг RPC → action).
 
 ### P0 — «заявленное = работающее» (истина в интерфейсах)
 
@@ -513,7 +523,7 @@ Control Bus.
 | 9 | Подключить незадействованные гейты в `lint.yml`/`test.yml`: `check_feature_flag_debt`, `check_no_high_cardinality_metrics`, `check_routebuilder_mro`, `check_routes_capability_gate`, `check_dsl_processors_imports`, `coverage_per_layer_gate`, `dsl_complexity`; `pre-prod-check` — в ночной workflow | A17 | S |
 | 10 | Разобрать 80 файлов вне CI: починить или удалить (ADR-0453 называет их «pre-existing failures») — интеграционные и security-тесты не должны быть выключены | A16 | M–L |
 | 11 | `ai-pr-review.yml`: убрать повторный полный прогон тестов и фиксированный комментарий, оставить только ревью-задачу | A17 | S |
-| 12 | Линтер слоёв: заменить исключения по имени файла (`*facade*`, `core/api/*`) на явный список модулей с ratchet на 87 импортов | A18 | S |
+| 12 | Линтер слоёв: заменить исключения по имени файла (`*facade*`, `core/api/*`) на явный список модулей с ratchet на 58 импортов (в первой редакции — 87) | A18 | S |
 | 13 | Feature flags: lifecycle (owner, expiry, sunset), сгруппировать по доменам, исправить 168 описаний; инструмент уже есть | A20 | M |
 | 14 | 42 пакета core без потребителей — архивировать либо подключить (начать с 7-модульных «cockpits» на 1 тест) | A19 | M |
 | 15 | Образ: добавить `routes/` и `ai_policies/` (или убрать их из репозитория), `ruamel-yaml` в `[project].dependencies`, HEALTHCHECK на `/health/live`, Helm tag из `image.yml` | A14 | S |
@@ -561,7 +571,7 @@ Control Bus.
 8. Actions: 124 (статически) и 132 (после `create_app()`).
 9. Middleware: «40 файлов / 30 классов» → 35 классов, 36 в стеке (после удаления дублирующего сборщика метрик).
 10. AI: «LangChain / LangMem» → PydanticAI + LiteLLM.
-11. Allowlist слоёв: «42 строки / 37 правил» → 0 активных.
+11. Allowlist слоёв: «42 строки / 37 правил» → 0 активных на момент фактчека; после Волны 1 — 58 явных записей импортов фасадов (раздел 9).
 12. Streamlit: «36+» / «69/95» → 71 / 97.
 13. Blueprints: «10 patterns» → 19 YAML + 8 макросов; протоколы «14+» → 17 пакетов.
 14. Битые пути: `PLAN.md`, `docs/roadmap/PERF_REPORT_P.md`, `tools/checks/check_layers.py`, `infrastructure/resilience/{breaker,retry}.py`, `core/auth.py`, `dsl/hot_reload.py`, `clients/external/cdc.py`.
@@ -573,4 +583,80 @@ Control Bus.
   это исторические документы.
 - Слои L1–L10 в `ARCHITECTURE.md`: оценки 2026-05-21 оставлены как исторические,
   рядом проставлена ссылка на шкалу этого отчёта.
-- Код: все находки раздела 6, кроме A8 и A12, требуют решения владельца.
+- Код: на момент этого прохода все находки раздела 6, кроме A8 и A12, требовали решения владельца; исполненное позже — раздел 9.
+
+## 9. Ход исполнения (Волны 0–1, 2026-12-01)
+
+Волна 0 — поправки к этому отчёту по итогам фактчека (`96e08b7c6`, `master`).
+Волна 1 — малые правки безопасности и корректности: каждый пункт — отдельный
+атомарный коммит с тестом «красный → зелёный»; ветка `fix/evidence-wave-1` на
+базе `96e08b7c6`. Удалений, переименований, новых зависимостей и правок
+lock-файла нет.
+
+### 9.1 Что сделано
+
+| Пункт | Коммит | Результат | Находки |
+|---|---|---|---|
+| 1.5 Один сборщик HTTP-метрик | `57639c1a6` | регистрация `starlette_exporter.PrometheusMiddleware` удалена; в стеке ровно один сборщик (`infrastructure/application/monitoring.py`); `tests/unit/infrastructure/application/test_prometheus_single_collector.py` | A11 |
+| 1.9 WebSocket | `eefcec2e0` | docstring `/ws/invocations` и комментарий `/ws` описывают фактический порядок: accept → auth → `close(1008)` против HTTP 403 до accept на `/ws` | A22 |
+| 1.6 gRPC auto-servicer | `1c9b63d03` | имя RPC переводится в snake_case до поиска action (`CreateMany` → `create_many`); мёртвый параметр `servicer_fallback` удалён; методы без зарегистрированного action пропускаются при регистрации с одним warning на домен вместо UNIMPLEMENTED на каждом вызове; 7 тестов `_make_dispatch_behavior` | A5 (частично) |
+| 1.7 Гейт сложности DSL | `beaf6ba23` | считаются `switch/cases/default`, `fallback/tap/request_info_processors`, `variant_a/b`, `branches` (в том числе list-of-lists), `forward`/`compensate`; двойной счёт `choice` в цикломатике устранён; на `routes/` и blueprints — 0 нарушений | A12, A25 |
+| 1.1 Auth-guard | `6ed2b6acc`, `d9f19b335` | `require_auth([API_KEY, JWT])` на уровне `APIRouter` для 4 роутеров; `check_auth_coverage.py` распознаёт guard уровня роутера, в том числе через константу модуля — находки в дереве 103 → 18 | A7 (частично), A24 |
+| 1.2 `tech.send_email` | `dad404966` | `TechService.send_email` через `NotificationHub`: по письму на получателя, ошибка одного адреса не отменяет остальные; REST `/tech/send-email` остался event-only | A4 |
+| 1.3 Blocking I/O | `5ec0a99f9` | сетевые вызовы hvac (`read_secret_version`/`read_secret_metadata`, `is_authenticated`) и `zeep.Client(wsdl)` уходят в `asyncio.to_thread`; чтения `VaultBackend` сериализованы `asyncio.Lock` (форма `vault_secrets.get_secret`) | A9 |
+| 1.4 Таймауты | `e5792b389` | `ConsulCertBackend` — timeout 10 с; `ConsulConfigStore` — 40 с (один на все запросы, больше `wait=30s` long-poll `watch`); asyncpg LISTEN — `command_timeout` 30 с | A10 (частично) |
+| 1.8 Линтер слоёв | `894940de1` | исключения по имени файла удалены; 58 импортов (23 файла) записаны явно в `tools/check_layers_allowlist.txt`; гейт падает и на новый импорт в фасаде, и на stale-запись | A18 |
+
+### 9.2 Отклонения от согласованного плана и почему
+
+1. **Qdrant не менялся.** План исходил из «`timeout=None` = неограниченно». По
+   исходникам qdrant-client 1.19.0 `timeout=None` включает default: 5 с для REST
+   (`httpx` без явного timeout) и 5 с для gRPC (`DEFAULT_GRPC_TIMEOUT`).
+2. **Mongo не менялся.** План предлагал `timeoutMS=settings.mongo.timeout`.
+   `MongoSettings.timeout` (`core/config/mongo.py:88`) описан как «время ожидания
+   подключения», а `timeoutMS` в pymongo — таймаут всех операций на клиенте (CSOT):
+   при 5000 мс из `config_profiles/base.yml` он уронил бы легитимно долгие
+   `aggregate`, `insert_many`, `createIndexes`. Подключение и так ограничено default
+   pymongo (connect 20 с, server selection 30 с); неограничены только операции.
+3. **Consul — два клиента вместо одного.** Тот же дефект найден во втором месте —
+   `ConsulConfigStore` (`core/config/consul_config.py`). python-consul применяет один
+   timeout ко всем запросам, поэтому для него значение обязано быть больше `wait`
+   blocking-query, иначе hot-reload обрывался бы `ReadTimeout` каждые N секунд.
+4. **Линтер слоёв — 58 записей, не 86.** Число 86/87 получено другой методикой; на
+   уровне самого гейта исключения по имени файла покрывали 58 импортов в 23 файлах
+   (core → infrastructure 23, dsl 20, services 14, schemas 1). Ещё 7 импортов core
+   идут по явному списку `CORE_LAZY_PROXY_EXCEPTIONS` — их план не затрагивал.
+5. **Записи фасадов лежат в allowlist («долг»), а не в контракте.** ADR-0348
+   закрепляет класс «контракт» за `services → dsl` (проверяется тестом
+   `test_contract_entries_are_layered_facades`). Фасады core и composition root —
+   осознанные зависимости, но отдельного класса для них нет; сводка гейта теперь
+   `debt: 58 legacy; contract: 3`.
+6. **REST `/tech/send-email` остался event-only.** Синхронная отправка плюс событие
+   дублировали бы письмо; action `tech.send_email` и DSL-шаблоны работают через
+   `NotificationHub`.
+7. **hvac: в поток уходят только сетевые вызовы.** Конструктор `hvac.Client` и setter
+   `token` в hvac 2.4.0 сети не трогают.
+8. **`/ws/invocations` — только документирование** (вариант по умолчанию): поведение
+   не менялось.
+
+### 9.3 Что осталось за владельцем
+
+- **A10, Mongo — таймаут операций.** Варианты: A — `connectTimeoutMS=MongoSettings.timeout`
+  (честно к описанию настройки; эффективный connect 20 с → 5 с); B — CSOT `timeoutMS` со
+  значением, согласованным по самым долгим операциям; C — оставить default и убрать
+  мёртвую настройку.
+- **A5:** `rpc CreateMany(XSchemaIn)` передаёт один объект вместо списка — контракт
+  proto; пересборка авто-прото.
+- **A7:** три пути диспетчеризации; REST-builder минует `_enforce_permissions`;
+  остаток `check_auth_coverage.py` — 18 находок (auth/health/asyncapi публичны by design
+  и ждут `--public-prefix`; `hitl.py` использует `require_permission`, которого нет в списке
+  имён гейта; `rag.py` `POST /upload`).
+- **A8-оговорка:** с `191294f39` держатели только EXPRESS_JWT не имеют доступа к
+  подпискам webhook (как SOAP/SSE).
+- **A10, MSSQL:** query timeout (ADR-0418).
+- **A18-классификация:** вынести импорты фасадов из «долга» в отдельный класс
+  (поправка к ADR-0348) либо оставить в allowlist.
+- **Предсуществующие падения:** `tests/unit/cycle_25_batch3_architecture.py::TestLayerCheckAllowlist`
+  — 2 теста падают на `master` так же (системный `python3` 3.12 вместо интерпретатора
+  проекта; нижняя граница «≥ 100 записей» противоречит закону «allowlist только
+  уменьшается», закреплённому в `tests/unit/test_layer_violations_count.py`).
