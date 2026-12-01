@@ -2,14 +2,10 @@
 
 Объясняет **почему**: контекст, trade-offs, мотивация архитектурных решений.
 
-```{toctree}
-:maxdepth: 1
-
-architecture
-architecture_principles
-capability_runtime
-tenancy_model
-```
+- [Архитектура системы](architecture.md)
+- [Архитектурные принципы](architecture_principles.md)
+- [Capability runtime](capability_runtime.md)
+- [Tenancy model](tenancy_model.md)
 
 ## Ключевые концепции
 

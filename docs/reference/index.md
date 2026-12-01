@@ -3,12 +3,8 @@
 Technical reference (Diátaxis reference quadrant) — точные контракты,
 схемы и каталоги, без пошаговых инструкций.
 
-```{toctree}
-:maxdepth: 1
-
-capabilities
-schemas/index
-```
+- [Capability catalog (V11 / ADR-044)](capabilities.md)
+- [JSON-Schema каталог](schemas/index.md)
 
 ## Страницы
 

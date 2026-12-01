@@ -25,7 +25,7 @@
 - RPA, CDC, file-watcher, webhook source/sink;
 - AI/RAG/agents с MCP-сервером (FastMCP) и AI Safety (workspace isolation);
 - multi-tenancy (TenantContext + per-tenant SLO/quotas);
-- developer portal на Streamlit (36+ страниц).
+- developer portal на Streamlit (71 страница).
 
 **Бизнес-логика — только в `extensions/<name>/`**, ядро domain-agnostic. Кредитный конвейер — внешний потребитель; его текущая логика мигрирует в первый плагин (Sprint 7-9).
 
@@ -91,7 +91,7 @@
 
 ```text
 ┌─────────────────────────────────────────────────────────────────────┐
-│  src/frontend/streamlit_app/  (89 pages with subdirs, 74 root)                            │
+│  src/frontend/streamlit_app/  (97 .py with subdirs, 71 root  )                            │
 │                          │                                          │
 │                          ▼  REST/gRPC/WS                            │
 ├─────────────────────────────────────────────────────────────────────┤
@@ -164,7 +164,7 @@
 BasePlugin + PluginLoader	core/plugin_runtime/	Discovery + lifecycle + capability-gate
 RouteLoader	dsl/route/	Сканирует routes/<name>/route.toml
 ServiceDSLRegistry	dsl/service/registry.py	@service_dsl(crud=True) + service.toml
-RouteBuilder (Camel-style)	dsl/route/builder/	Python fluent API; .crud_*, .proxy(), .call_function(), .invoke_workflow(), .get_setting(), .validate_response(), .db_call_procedure()
+RouteBuilder (Camel-style)	dsl/builders/base/	Python fluent API; .crud_*, .proxy(), .call_function(), .invoke_workflow(), .get_setting(), .validate_response(), .db_call_procedure()
 WorkflowBuilder + Workflow DSL	dsl/workflow/	Temporal-шаги декларативно
 ActionDispatcher + ActionHandlerRegistry	core/actions/	Service Activator + 6 invoke modes
 ProcessorRegistry (formal API, R1)	dsl/registry/	@processor декоратор для плагинов

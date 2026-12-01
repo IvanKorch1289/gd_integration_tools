@@ -4,17 +4,12 @@ Universal domain-agnostic integration platform (Python 3.14+, Apache-Camel/Airfl
 
 **Public API**: at subpackage level (`src.backend.core`, `src.backend.services`, `src.backend.dsl`, `src.backend.entrypoints`).
 
-## Diátaxis toctree
+## Documentation
 
-```{toctree}
-:maxdepth: 2
-:caption: Documentation
-:titlesonly:
-tutorials/index
-how-to/index
-reference/index
-explanation/index
-```
+- [Tutorials](tutorials/index.md)
+- [How-To Guides](how-to/index.md)
+- [Reference](reference/index.md)
+- [Explanation](explanation/index.md)
 
 ## Quick Links
 

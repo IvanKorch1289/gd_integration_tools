@@ -1,7 +1,8 @@
 # ARCHITECTURE.md
 
-> Последняя синхронизация: 2026-09-11 (prod-readiness re-verification, FINAL_REPORT v8 + wave 2).
-> См. `CLAUDE.md:612` для версии и `docs/audit/SYNTHESIS_2026-08-13.md` для истории.
+> Последняя синхронизация: 2026-12-01 (анализ проекта — `docs/analysis/2026-12-01-project-review.md`).
+> Актуальный вердикт готовности — `BLOCKED` (`docs/audit/2026-11-23-release-rc-hardening.md`,
+> раздел 14); «ГОТОВ К ПРОДУ С ОГОВОРКАМИ» из FINAL_REPORT v8 — снимок 2026-09-11.
 
 ## Назначение проекта
 
@@ -11,7 +12,8 @@ AI-агентами и developer portal на Streamlit.
 
 Каждый бизнес-метод регистрируется один раз в `ServiceRegistry` /
 `ActionHandlerRegistry` и автоматически становится доступен через
-все 17 протоколов и DSL-маршруты без дублирования кода.
+REST, SOAP и MCP, а также DSL-маршруты без дублирования кода (статусы остальных
+протоколов — в разделе «3. Коннекторы»).
 
 Цель архитектуры:
 - расширять функциональность без переписывания ядра;
@@ -31,14 +33,14 @@ AI-агентами и developer portal на Streamlit.
 ┌─────────────────────────▼────────────────────────────────────────┐
 │  DSL Engine (dsl/)                                               │
 │  RouteBuilder → Pipeline → Processors → Exchange/Message         │
-│  ExecutionContext · BaseProcessor (~318 процессоров по семьям)   │
+│  ExecutionContext · BaseProcessor (381 классов)                  │
 │  Choice · TryCatch · Retry · Parallel · Saga · FeatureFlag · EIP │
 └─────────────────────────┬────────────────────────────────────────┘
                           │
 ┌─────────────────────────▼────────────────────────────────────────┐
 │  ActionHandlerRegistry (dsl/commands/)                           │
-│  124 actions: orders.* · users.* · files.* · orderkinds.* ·     │
-│  skb.* · dadata.* · tech.* · admin.* · ai.* · rag.*             │
+│  132 actions в 23 доменах: orders.* · users.*                   │
+│  files.* · skb.* · notify.* · web.* · ai.* …                    │
 └─────────────────────────┬────────────────────────────────────────┘
                           │
 ┌─────────────────────────▼────────────────────────────────────────┐
@@ -60,7 +62,8 @@ AI-агентами и developer portal на Streamlit.
 - `infrastructure` реализует контракты из `core/interfaces` и `core/protocols`
 - `core` не импортирует код из остального `src/`
 - Линтер слоёв: `make layers`, `tools/check_layers.py`
-  (~37-42 legacy-нарушений в allowlist — canonical `tools/check_layers_allowlist.txt`, 42 строки / 37 активных правил; ре-аудит 2026-09-05)
+  (allowlist пуст — `tools/check_layers_allowlist.txt`: 0 активных правил, 2026-12-01;
+  исключения по имени файла — см. анализ, A18)
 
 ## Основные подсистемы
 
@@ -70,7 +73,7 @@ AI-агентами и developer portal на Streamlit.
 - `src/backend/dsl/engine/exchange.py` — `Exchange`, `Message`, `ExchangeStatus`:
   контейнер данных pipeline (god-node, 1071 ребро в Graphify)
 - `src/backend/dsl/engine/pipeline.py` — `Pipeline` + `feature_flag`
-- `src/backend/dsl/engine/processors/` — ~318 процессоров по семьям:
+- `src/backend/dsl/engine/processors/` — 381 уникальный класс `*Processor` (391 определение в 346 файлах) по семьям:
   - **base/core/control_flow** — фундамент + Choice/TryCatch/Retry/Parallel/Saga
   - **eip/** — Enterprise Integration Patterns: Multicast/Aggregator/Splitter/
     Resequencer/Filter/WindowedCollect/WindowedDedup/Redirect
@@ -81,11 +84,11 @@ AI-агентами и developer portal на Streamlit.
   - **rpa.py / rpa_banking.py** — RPA primitives (W28 — full coverage)
   - **banking.py / business.py / dq_check.py / ml_inference.py** — domain
   - **converters.py / streaming.py / scraping.py / web.py / external.py**
-- `src/backend/dsl/builder.py` — `RouteBuilder` (god-node, 325 рёбер) — fluent API
+- `src/backend/dsl/builders/base/__init__.py` — `RouteBuilder` (77 миксинов, >400 публичных методов; фасад — `dsl/builder.py`) — fluent API
 - `src/backend/dsl/commands/action_registry.py` — `ActionHandlerRegistry`
 - `src/backend/dsl/commands/registry.py` — `RouteRegistry` + feature flags
 - `src/backend/dsl/yaml_store.py` — DSL YAML persistence
-- `src/backend/dsl/hot_reload.py` — горячая перезагрузка DSL-маршрутов
+- `src/backend/dsl/yaml_watcher.py` + `src/backend/services/routes/hot_reloader.py` — горячая перезагрузка DSL-маршрутов
 - `src/backend/dsl/yaml_watcher.py` — Wave B: единый FS-watcher для DSL YAML
   поверх ``watchfiles.awatch`` (см. ADR-041); заменил watchdog-based
   threading-реализацию
@@ -159,6 +162,12 @@ files       │  (debounce=500 ms)     │
 | Files | `filewatcher/` | FS monitoring → DSL trigger |
 | UI | `src/frontend/streamlit_app/` | Dashboards / DSL builder / Wiki |
 
+Статусы пакетов на 2026-12-01: реальны api, soap, sse, websocket, webhook, express,
+filewatcher, stream, cdc, asyncapi (экспорт спецификации), grpc (ручные
+servicer'ы), mcp (выключен по умолчанию); каркас — graphql, mqtt, http3; не
+подключены к запуску — email, scheduler. Доказательства — в
+`docs/analysis/2026-12-01-project-review.md`, раздел 3.3.
+
 Middleware (`src/backend/entrypoints/middlewares/`): Prometheus, TrustedHost,
 IPRestriction, APIKey, BlockedRoutes, GZip, ResponseCache (ETag),
 DataMasking, RequestID, Timeout, AuditLog, InnerRequestLogging,
@@ -171,8 +180,8 @@ CircuitBreaker, ExceptionHandler.
 
 | Backend | Файл | Status | Use-case |
 |---|---|---|---|
-| Polling | `poll_backend.py` | **scaffold** | Кросс-БД (PG/Oracle/MSSQL/MySQL/DB2) через `updated_at`; самый универсальный путь. Реальный SQL — через `sql_executor` callable (Sprint 12 P1-4). |
-| Listen/Notify | `listen_notify_backend.py` | **scaffold** | PG-only, small payload через `LISTEN/NOTIFY` (live-stream only; `replay()` intentionally empty — см. `cdc/listen_notify_backend.py:81`). |
+| Polling | `poll_backend.py` | **implemented** (нужен `sql_executor`) | Кросс-БД (PG/Oracle/MSSQL/MySQL; DB2 не поддерживается — `core/config/db_drivers.py`) через `updated_at`; SQL — через `sql_executor` callable; `replay()` — no-op. |
+| Listen/Notify | `listen_notify_backend.py` | **implemented** | PG-only, small payload через `LISTEN/NOTIFY` (`asyncpg.connect` + `add_listener`, `cdc/listen_notify_backend.py:152-165`); replay не поддержан (`:199-214`). |
 | Debezium | `debezium_events_backend.py` | **implemented** (`debezium_events_backend.py:104`) | Kafka topics через `aiokafka.AIOKafkaConsumer` + `parse_debezium_event`; offset commit через `consumer.commit()`. Round 7 fix: docs ранее говорили "scaffold" — actual implementation (S62 W2) реальна, требует только running Kafka cluster для runtime-теста. |
 
 Включение CDC в runtime — через feature-flag `feature_flags.cdc_enabled`
@@ -207,9 +216,9 @@ CircuitBreaker, ExceptionHandler.
 
 - `src/frontend/streamlit_app/` — dashboard,
   DSL builder, Wiki, S3 browser, Schema Viewer (Wave 8), Notebooks UI
-- `docs/` — Sphinx (W34 в плане), AI_INTEGRATION, DSL_COOKBOOK,
+- `docs/` — mkdocs (канонический инструмент; Sphinx удалён), AI_INTEGRATION, DSL_COOKBOOK,
   PROCESSORS, DEPLOYMENT, RPA_GUIDE, CDC_GUIDE
-- `docs/adr/` — 252 ADR
+- `docs/adr/` — 421 файл (418 с номером; `INDEX.md` — 241 запись)
 
 ## Инфраструктурные зависимости
 
@@ -231,18 +240,17 @@ CircuitBreaker, ExceptionHandler.
 ## Single source of truth (после Wave 0–13 + IL-* доводок)
 
 - ABC: `src/backend/core/interfaces/`
-- Protocol-варианты: `src/backend/core/protocols.py`
-- Circuit Breaker: `infrastructure/resilience/breaker.py`
+- Protocol-варианты: `src/backend/core/protocols.py` (10 Protocol; реализациями не используются — фактические контракты в `core/interfaces/`)
+- Circuit Breaker: `src/backend/core/resilience/breaker.py` (файла `infrastructure/resilience/breaker.py` нет)
 - Retry: `core/resilience/retry.py` (canonical: `with_retry`, `make_async_retry`,
-  `RetryPolicy` — `Retry` alias). `infrastructure/resilience/retry.py` — 
-  thin re-export для backward-compat.
+  `RetryPolicy` — `Retry` alias; 30 импортёров). Файла `infrastructure/resilience/retry.py` нет.
   Сосуществование с `core/orchestration/retry.py`: тот модуль — Pydantic для
   durable workflow-шагов (`compensate`); НЕ объединяется с canonical.
   Retry canonical path: `with_retry()` — единая точка вызова для всех async
   retry-стратегий (exponential backoff, jitter, max_retries из `RetryPolicy`).
-- JSON: `utilities/json_codec.py`
-- Auth: `src/backend/core/auth.py`
-- Layer linter: `tools/checks/check_layers.py`
+- JSON: `src/backend/infrastructure/audit/_json_codec.py` (файла `utilities/json_codec.py` нет)
+- Auth: `src/backend/core/auth/` (пакет; `require_auth` — в `auth/auth_selector.py`)
+- Layer linter: `tools/check_layers.py`
 - ASGI: `settings.app.server` (uvicorn dev / granian prod)
 
 ## DI и точки расширения
@@ -370,7 +378,7 @@ Rate Limiter построен по canonical 4-layer pattern:
 три пункта выше (Memcached, ClamAV, CertStore) были **FALSE CLAIM в предыдущем
 ULTRA_RE_AUDIT_2026-08-19.md** — все три реализованы и не являются stub'ами.
 
-Архитектурная правда — в коде, Graphify и `PLAN.md`.
+Архитектурная правда — в коде и Graphify (`PLAN.md` в корне отсутствует; план — `docs/PROJECT_PLAN.md`).
 Если обзор расходится с кодом — доверять коду и Graphify.
 
 ## GAP Closure — Waves 1–7 (S36 follow-up)
@@ -411,9 +419,9 @@ Caller может явно вызвать `reset_degradation()` для форс�
 
 ### CDC Adapter (Wave 5)
 
-- **Реальность**: `infrastructure/clients/external/cdc.py` содержит
+- **Реальность**: пакет `infrastructure/clients/external/cdc/` содержит
   production-ready `CDCClient` (polling / listen_notify / logminer).
-- **Протокол**: `infrastructure/cdc/*_backend.py` — стабы для `CDCSource` Protocol.
+- **Протокол**: `infrastructure/cdc/*_backend.py` — реализации `CDCSource` Protocol (статусы — в таблице «CDC Status»).
 - **Адаптер**: `infrastructure/cdc/cdc_client_adapter.py` преобразует callback-based
   `CDCClient` в `AsyncIterator[CDCEvent]` через `asyncio.Queue`;
   `__anext__` возвращает `None` при закрытии (контракт для graceful shutdown).
@@ -435,6 +443,9 @@ Caller может явно вызвать `reset_degradation()` для форс�
 
 Платформа аудируется по 10 архитектурным слоям × 4 вектора (читаемость / надёжность / расширяемость / функциональность). Полные findings — `.claude/KNOWN_ISSUES.md` секция «GAP-аудит 2026-05-21».
 
+> Оценки слоёв ниже — исторические (2026-05-21). Актуальная шкала, оценки и
+> доказательства — в `docs/analysis/2026-12-01-project-review.md`, раздел 3.
+
 ### Карта слоёв и Gateway-централизация
 
 ```text
@@ -445,7 +456,7 @@ Caller может явно вызвать `reset_degradation()` для форс�
                               └────────────────────┬────────────────────────┘
                                                    │
 ┌──────────────────────────────────────────────────▼──────────────────────────────┐
-│  L1 Gateway / Middleware  (40 ASGI middleware files, 30 classes, централизация ~80%)              │
+│  L1 Gateway / Middleware  (35 классов ASGI-middleware, 37 в стеке)                                │
 │  ┌─────────────────────────────────────────────────────────────────────────┐    │
 │  │ AuthN/Z │ Idempot │ WAF │ RL │ Audit │ Tenant │ Correlation │ Timeout │  │   │
 │  │ JWT/API │ Redis NX│Out │P0  │CH+DLQ │ ctxvar │ asgi-corrid │ global  │  │   │
@@ -501,7 +512,7 @@ Caller может явно вызвать `reset_degradation()` для форс�
                                                 │  L10 Test Coverage                 │
                                                 │  unit / integration / e2e / chaos │
                                                 │  perf / security / smoke          │
-                                                │  17412 tests; 72% (S20-цель 83%)  │
+                                                │  26 197 тестов; baseline 77,7%    │
                                                 └────────────────────────────────────┘
 ```
 
@@ -509,9 +520,9 @@ Caller может явно вызвать `reset_degradation()` для форс�
 
 | ID | Слой | Модули | Оценка | Главные точки расширения |
 |----|------|--------|--------|--------------------------|
-| **L1** | Gateway / Middleware | `entrypoints/middlewares/` (40 ASGI MW files / 30 classes), `core/auth/`, `core/net/` | **6.0** | `AuthRequiredMiddleware`, `IdempotencyHeaderMiddleware`, `OutboundHttpClient` (WAF), Plugin-registry MW (Sprint 17 NEW) |
+| **L1** | Gateway / Middleware | `entrypoints/middlewares/` (43 файла / 35 классов), `core/auth/`, `core/net/` | **6.0** | `AuthRequiredMiddleware`, `IdempotencyHeaderMiddleware`, `OutboundHttpClient` (WAF), Plugin-registry MW (Sprint 17 NEW) |
 | **L2** | Core Kernel | `core/{actions,di,plugin_runtime,interfaces}/`, `main.py`, `dsl/engine/` | **6.5** | 8 Protocol-ов в `core/protocols.py`; `ActionGatewayDispatcher`; Exchange/Pipeline (Camel-style); ErrorExplainer registry |
-| **L3** | Routes Architecture | `routes/`, `extensions/`, `core/plugin_runtime/`, `dsl/route/builder/` | **6.5** | RouteBuilder (150+ методов) + миксины; V11 `plugin.toml`; Hot-Swap; `@processor` декоратор |
+| **L3** | Routes Architecture | `routes/`, `extensions/`, `core/interfaces/plugin.py`, `services/plugins/loader/`, `dsl/builders/base/` | **6.5** | RouteBuilder (>400 методов, 77 миксинов); V11 `plugin.toml`; Hot-Swap; `@processor` декоратор |
 | **L4** | AI Pipelines | `services/ai/`, `core/ai/`, `entrypoints/mcp/`, `infrastructure/cache/rag/` | **6.5** | `AIWorkspaceManager` + `AIFsFacade`; FastMCP auto-export; RAG 3-tier cache; LangMem; PydanticAI agents |
 | **L5** | RPA Pipelines | `services/rpa/`, `backend/windows_worker/`, `dsl/engine/processors/{rpa,rpa_banking}.py` | **5.0** | `PlaywrightBrowserPool`; Win-worker FastAPI sidecar (COM + desktop); 8 browser-процессоров |
 | **L6** | Data & State | `infrastructure/{database,cache,storage,secrets,clients}/`, `schemas/`, `dsl/contracts/` | **3.0** ⚠️ | `SmartSessionManager` (read replica); `ConnectionReuseManager`; `SecretBroker` (env/vault dispatch); Outbox pattern; multi-backend (PG/Oracle/MSSQL/MySQL/DB2) |

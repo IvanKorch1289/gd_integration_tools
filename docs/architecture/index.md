@@ -1,22 +1,12 @@
 # Architecture
 
-Схема слоёв, канонические карты модулей и аудиты репозитория.
-
-```{toctree}
-:maxdepth: 1
-
-canonical-module-map
-workflow_architecture
-logging
-memory_structure
-repository-navigation-audit
-STREAMLIT_AUDIT_2026-06-06
-```
+Схема слоёв, канонические карты модулей и аудиты репозитория. Оценка
+компонентов на 2026-12-01 — `docs/analysis/2026-12-01-project-review.md`.
 
 ## Страницы
 
 - [Canonical Module Map](canonical-module-map.md) — «ответственность →
-  канонический каталог → публичный вход» (актуально на 2026-09-11).
+  канонический каталог → публичный вход» (актуально на 2026-12-01).
 - [Workflow-архитектура](workflow_architecture.md) — слои workflow-подсистемы:
   `core/workflow` → `dsl/workflow` → `infrastructure/workflow` +
   `services/workflows`.

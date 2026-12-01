@@ -1,8 +1,8 @@
-# Canonical Module Map — 2026-09-11
+# Canonical Module Map — 2026-09-11 (актуализация 2026-12-01)
 
 > Сопутствует `repository-navigation-audit.md` (метод и evidence там).
 > Это карта «ответственность → канонический каталог → публичный вход».
-> Каждый вход проверен на текущем HEAD; не-канонические алиасы помечены.
+> Каждый вход проверен на текущем HEAD (повторно — 2026-12-01); не-канонические алиасы помечены.
 
 ## Ответственность → куда класть код
 
@@ -30,7 +30,7 @@
 ## Порядок чтения кода (onboarding path)
 
 ```text
-src/backend/main.py (1 строка: app = create_app())
+src/backend/main.py (app = create_app(); запуск uvicorn/granian, fallback workflow-раннера)
   → plugins/composition/app_factory.py (регистрация протоколов/middleware)
     → entrypoints/<protocol>/ (dispatch_action → ActionDispatcher)
       → services/execution/ (invoke modes)

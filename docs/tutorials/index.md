@@ -3,27 +3,23 @@
 Step-by-step learning paths (Diátaxis tutorial quadrant): от «простой
 роут» до workflow, RAG и MCP.
 
-```{toctree}
-:maxdepth: 1
-
-00_getting_started
-01_build_first_action
-01_first_route
-02_first_plugin
-03_route_hot_reload
-04_temporal_workflow
-05_hitl_workflow
-06_streamlit_dashboard
-07_rag_pipeline
-08_outbound_http_client
-09_dlq_replay
-10_token_budget
-11_clickhouse_audit
-12_mcp_server
-13_service_dsl
-14_routebuilder_python_api
-15_dependency_injection
-```
+- [Getting Started](00_getting_started.md)
+- [Build first action](01_build_first_action.md)
+- [Создание первого DSL-маршрута](01_first_route.md)
+- [Build first plugin](02_first_plugin.md)
+- [Tutorial 03 — RouteLoader hot-reload](03_route_hot_reload.md)
+- [Tutorial 04 — Temporal workflow с XOR/AND gateways](04_temporal_workflow.md)
+- [Tutorial 05 — HITL workflow с approval signal](05_hitl_workflow.md)
+- [Tutorial 06 — Streamlit custom dashboard](06_streamlit_dashboard.md)
+- [Tutorial 07 — RAG pipeline с Qdrant + reranker + freshness](07_rag_pipeline.md)
+- [Tutorial 08 — OutboundHttpClient + WAF + capability](08_outbound_http_client.md)
+- [Tutorial 09 — DLQ debug + replay](09_dlq_replay.md)
+- [Tutorial 10 — Per-tenant token budget setup](10_token_budget.md)
+- [Tutorial 11 — ClickHouse bulk writer + audit sink](11_clickhouse_audit.md)
+- [MCP-сервер — FastMCP integration](12_mcp_server.md)
+- [ServiceDSL — декларативная регистрация сервисов с авто-созданием endpoints](13_service_dsl.md)
+- [RouteBuilder — Python (Camel-style) fluent API](14_routebuilder_python_api.md)
+- [Dependency Injection (DI) для DSL-роутов](15_dependency_injection.md)
 
 ## Learning path
 

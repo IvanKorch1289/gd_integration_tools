@@ -2,7 +2,7 @@
 
 > Краткое руководство для будущих пользователей-разработчиков проекта.
 > Подробная архитектура — в [ARCHITECTURE.md](ARCHITECTURE.md), план
-> развития — в [PLAN.md](PLAN.md), текущее состояние спринтов — в
+> развития — в [docs/PROJECT_PLAN.md](docs/PROJECT_PLAN.md), текущее состояние спринтов — в
 > [docs/audit/](docs/audit/).
 
 ## Принципы проекта
@@ -154,7 +154,7 @@ git commit -m "docs(audit): cycle YYY — feature report"
 
 - **Архитектура**: [ARCHITECTURE.md](ARCHITECTURE.md) — структура, диаграммы, контракты
 - **Спринты**: [docs/audit/](docs/audit/) — отчёты cycle-200+ (Sprints 30+)
-- **Планы**: [PLAN.md](PLAN.md), [SPRINT_PLAN_9_10.md](SPRINT_PLAN_9_10.md), [PLAN_TO_9_10.md](PLAN_TO_9_10.md)
+- **Планы**: [docs/PROJECT_PLAN.md](docs/PROJECT_PLAN.md); планы отдельных спринтов/волн — датированные файлы в `docs/roadmap/`
 - **Правила проекта**: [AGENTS.md](AGENTS.md), [CLAUDE.md](CLAUDE.md)
 - **Известные issues**: [graphify-out/GRAPH_REPORT.md](graphify-out/GRAPH_REPORT.md) — индекс кода, [docs/audit/SYNTHESIS_2026-08-13.md](docs/audit/SYNTHESIS_2026-08-13.md) — synthesis
 
@@ -191,24 +191,35 @@ git commit -m "docs(audit): cycle YYY — feature report"
 
 ### Q: Как добавить новый DSL processor?
 
-1. Создать класс в `src/backend/dsl/engine/processors/<name>.py`:
+1. Создать класс в `src/backend/dsl/engine/processors/<name>.py` (контракт:
+   `async def process(self, exchange, context) -> None`; результат — в
+   `exchange.out_message`, ошибка — `exchange.fail(...)`):
    ```python
-   from src.backend.dsl.engine.processors.base import BaseProcessor
+   from typing import Any
 
+   from src.backend.core.engine.exchange import Exchange
+   from src.backend.dsl.engine.context import ExecutionContext
+   from src.backend.dsl.engine.processors.base import BaseProcessor
+   from src.backend.dsl.registry.processor import processor
+
+
+   @processor("my_processor", namespace="core")
    class MyProcessor(BaseProcessor):
-       name = "my_processor"
-       def __init__(self, config):
-           self.config = config
-       async def process(self, exchange):
-           ...
-           return exchange
+       """Копирует тело входного сообщения в выходное."""
+
+       def __init__(self) -> None:
+           super().__init__(name="my_processor")
+
+       async def process(self, exchange: Exchange[Any], context: ExecutionContext) -> None:
+           exchange.out_message.body = {"echo": exchange.in_message.body}
    ```
-2. Зарегистрировать в `dsl/engine/registry.py`:
-   ```python
-   from src.backend.dsl.engine.processors.my_processor import MyProcessor
-   PROCESSOR_REGISTRY.register("my_processor", MyProcessor)
-   ```
-3. Использовать в YAML DSL: `processors: - type: my_processor; config: {...}`.
+2. Декоратор `@processor` (шаг 1) регистрирует класс в `ProcessorRegistry`
+   (`src/backend/dsl/registry/processor.py`). Чтобы шаг был адресуем из
+   YAML-маршрута, нужен публичный метод `RouteBuilder`, создающий процессор:
+   `def my_processor(self) -> RouteBuilder: return self._add(MyProcessor())`.
+   Подробный разбор — [docs/how-to/01_add_processor.md](docs/how-to/01_add_processor.md).
+3. Использовать в YAML DSL по имени метода builder'а: `steps: - my_processor: {}`
+   (ключа `type:` у маршрутного DSL нет — он есть только у Workflow DSL).
 
 ### Q: Почему cycle-NNN зависает или падает?
 
@@ -219,4 +230,4 @@ git commit -m "docs(audit): cycle YYY — feature report"
 
 ## Лицензия
 
-Apache 2.0 (см. [LICENSE](LICENSE)).
+Файл `LICENSE` в репозитории отсутствует, лицензия в `pyproject.toml` не объявлена (проект — внутренний продукт; уточняйте у владельца репозитория).

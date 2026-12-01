@@ -1,7 +1,7 @@
 # AGENTS.md — gd_integration_tools (для Kimi Code CLI)
 
 > Краткий summary для Kimi Code. **Полный контекст проекта — в `CLAUDE.md`**
-> (V22, синхронизирован с `PLAN.md` V22 FINAL). Этот файл — точка входа;
+> (V22; план — `docs/PROJECT_PLAN.md`, файла `PLAN.md` в корне нет). Этот файл — точка входа;
 > при неоднозначности читай `CLAUDE.md` через `Read`.
 
 ---
@@ -21,7 +21,7 @@
 - RPA, CDC, file-watcher, webhook source/sink;
 - AI/RAG/agents с MCP-сервером (FastMCP) и AI Safety (workspace isolation);
 - Multi-tenancy (TenantContext + per-tenant SLO/quotas);
-- Developer portal на Streamlit (36+ страниц).
+- Developer portal на Streamlit (71 страница).
 
 **Бизнес-логика — только в `extensions/<name>/`**, ядро domain-agnostic.
 
@@ -32,15 +32,19 @@
 
 ## Текущая фаза
 
-**Prod-readiness re-verification** (2026-09-11): FINAL_REPORT v8 — вердикт
-«ГОТОВ К ПРОДУ С ОГОВОРКАМИ»; открытые позиции и владельцы —
-`docs/roadmap/PROD_READINESS_GAPS.md` (10 позиций). Источник правды по
-roadmap — `docs/roadmap/` (FINAL_REPORT.md + PROD_READINESS_GAPS.md);
-карта модулей — `docs/architecture/canonical-module-map.md`.
+**Release-RC hardening** (2026-12-01): вердикт — `BLOCKED` —
+`docs/audit/2026-11-23-release-rc-hardening.md` (раздел 14: локальная финальная
+серия зелёная, CI на SHA ветки `hardening/evidence-first-wave` не существует,
+Sign/Verify/Promote не выполнялись). Вердикт «ГОТОВ К ПРОДУ С ОГОВОРКАМИ»
+(FINAL_REPORT v8, 2026-09-11) — исторический снимок; открытые позиции —
+`docs/roadmap/PROD_READINESS_GAPS.md` (10 из 14 не закрыты). Оценка компонентов,
+DSL и сравнение с интеграционными платформами —
+`docs/analysis/2026-12-01-project-review.md`. Источник правды по roadmap —
+`docs/roadmap/`; карта модулей — `docs/architecture/canonical-module-map.md`.
 
 Исторические фазы (Sprint 35: SBOM+cosign/OWASP ZAP/chaos/hypothesis/pip-audit;
 Sprint 171+: middleware/RPA/integration audits) — см. git-историю и
-`docs/roadmap/PERF_REPORT_P.md`.
+`docs/perf/PERF_REPORT_P.md`.
 
 **Sprint 171 (S170+): M5 Middleware audit complete (commit 60f96f9).**
 - 30+ ASGI middleware inventoried + centralization: INN validation (3→1),
@@ -65,8 +69,8 @@ Sprint 171+: middleware/RPA/integration audits) — см. git-историю и
 **Sprint 171 (S170+): M6.1 RPA re-review + settings audit (commit 2705bcd).**
 - 5 more DSL: CsvRead, CsvWrite, EmailRead (IMAP), FtpUpload, HttpRequest (httpx)
 - Domain re-review: no duplicates with Camel HTTP / marshal CSV / ScriptRunner
-- Settings: 30+ pydantic-settings модулей + hot-reload (watchfiles) verified
-- YAML profiles: 5 files (base+dev+dev_light+staging+prod) = 1274 lines, 38 keys
+- Settings: 75 модулей pydantic-settings (≈100 классов) + hot-reload (watchfiles) verified
+- YAML profiles: 5 files (base+dev+dev_light+staging+prod) = 2261 lines (base.yml: 68 top-level keys)
 - Constants: `src/backend/core/config/constants.py` (Constants dataclass + 7 re-exports)
 - Consul: ConsulCertBackend + ConsulConfigSettingsSource (opt-in, file fallback)
 - D-rules D155-D159 (config patterns)
@@ -75,14 +79,14 @@ Sprint 171+: middleware/RPA/integration audits) — см. git-историю и
 
 **Sprint 171 (S170+): M7 Integration Layer complete (commits 8038907-0ea7b28).**
 - Unified middleware facades: `src/backend/core/api/__init__.py` (D160)
-  - 17 primitives: auth + timeout + retry + ratelimit + CB + bulkhead
+  - 52 public names (по `__all__`; resilience: Bulkhead, CircuitBreaker, RateLimiter, with_retry)
   - Replaces 40+ unique facade imports
   - 8/8 tests pass
   - (P1-4 cycle 241 → Sprint 18): `core/facades.py` существует как backward-compat shim (4 LOC re-export из `core/api/__init__.py`).
     Рекомендуется использовать `core.api` напрямую.
 - Per-route policies: `policy_mixin.py` (8 types, already exists)
   - cache/CB/rate_limit/timeout/retry/bulkhead/adaptive_timeout/idempotency
-- Multi-protocol: 14+ (REST/SOAP/WSDL/gRPC/GraphQL/AsyncAPI/WS/SSE/MCP/MQTT/HTTP3/CDC/email/filewatcher/scheduler)
+- Multi-protocol: 17 пакетов entrypoints (REST/SOAP/WSDL/gRPC/GraphQL/AsyncAPI/WS/SSE/MCP/MQTT/HTTP3/CDC/email/filewatcher/scheduler); статусы — `docs/analysis/2026-12-01-project-review.md`, 3.3
 - Entity CRUD: 5 methods (entity_create/get/update/list/delete)
 - Call types: 6 (sync/async/deferred/background/distributed/multithreaded)
 - Directory scan DSL: `DirectoryScanProcessor` (D166) — recursive + filters
@@ -135,7 +139,7 @@ src/frontend/streamlit_app/  ─►  src/backend/entrypoints/  ─►  src/backe
                                                                 ▼
                                                  src/backend/dsl/ (route/, workflow/,
                                                          service/, contracts/, engine,
-                                                         blueprints/[10 patterns R2])
+                                                         blueprints/[19 YAML-blueprints + 8 макросов])
 ```
 
 **Бизнес-логика** — `extensions/<name>/` (отдельные плагины с `plugin.toml`).
@@ -150,9 +154,10 @@ src/frontend/streamlit_app/  ─►  src/backend/entrypoints/  ─►  src/backe
 **Лёгкие routes** — `route.toml` + `*.dsl.yaml` (steps[] любых типов).
 
 ### Капитальные элементы V22
-- `BasePlugin + PluginLoader` (core/plugin_runtime/) — discovery + lifecycle
-  + capability-gate;
-- `RouteBuilder` (dsl/route/builder/) — Camel-style fluent:
+- `BasePlugin` (core/interfaces/plugin.py) + `PluginLoader` (services/plugins/loader/)
+  + manifest/semver/compat (core/plugin_runtime/) — discovery + lifecycle
+  + capability-gate (по умолчанию `v11.plugin_loader_enabled: false`);
+- `RouteBuilder` (dsl/builders/base/) — Camel-style fluent:
   `.crud_*`, `.proxy()`, `.call_function()`, `.invoke_workflow()`,
   `.get_setting()`, `.validate_response()`, `.db_call_procedure()`;
 - `WorkflowBuilder + Workflow DSL` — Temporal-шаги декларативно;
@@ -185,7 +190,7 @@ src/frontend/streamlit_app/  ─►  src/backend/entrypoints/  ─►  src/backe
 - Async-first (FastAPI/Temporal). Никаких blocking I/O в async-контексте;
 - Pydantic модели для DTO/схем (`BaseModel`, `ConfigDict`, `Field`);
 - Тесты pytest с markers (`@pytest.mark.unit`, `.integration`, `.asyncio`);
-- `make lint && make type-check && make test` перед коммитом;
+- `make lint && make type-check && make unit-tests` перед коммитом;
 - `make format` (ruff) перед коммитом;
 - Capability-checked фасады для cross-layer доступа;
 - `graphify update .` после структурных изменений;

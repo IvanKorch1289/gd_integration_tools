@@ -2,9 +2,5 @@
 
 Сгенерировано командами `make plugin-schema` и `make route-schema`.
 
-```{toctree}
-:maxdepth: 1
-
-plugin.toml.schema
-route.toml.schema
-```
+- [plugin.toml.schema](plugin.toml.schema.json)
+- [route.toml.schema](route.toml.schema.json)

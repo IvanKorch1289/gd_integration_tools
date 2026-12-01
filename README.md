@@ -58,11 +58,11 @@ Inline-числа в тексте README могут разойтись с фак
      Проверка актуальности (CI-гейт): `... --check` → exit 1 при расхождении с кодом.
      Правьте код, а не этот блок. -->
 
-**Снимок кода:** `0567cc58212b` · сгенерировано 2026-11-24 09:45 UTC
+**Снимок кода:** `4d8ee0f52421` · сгенерировано 2026-12-01 07:22 UTC
 
 | Метрика | Значение | Источник |
 |---|---:|---|
-| HEAD | `0567cc58212b` | `git rev-parse HEAD` |
+| HEAD | `4d8ee0f52421` | `git rev-parse HEAD` |
 | Actions (после create_app) | 132 | `ActionHandlerRegistry.list_actions()` после `create_app()` (без ASGI lifespan — см. `--json`) |
 | DSL-маршрутов (после create_app) | 0 | `RouteRegistry.list_routes()` после `create_app()` (без ASGI lifespan — см. `--json`) |
 | Плагинов загружено | n/a | манифестов в extensions/: 12 |
@@ -71,7 +71,7 @@ Inline-числа в тексте README могут разойтись с фак
 | Протоколов | 17 | пакеты entrypoints: api, asyncapi, cdc, email, express, filewatcher, graphql, grpc, http3, mcp, mqtt, scheduler, soap, sse, stream, webhook, websocket |
 | Middleware в стеке | 37 | `len(app.user_middleware)` |
 | OpenAPI paths / schemas | 447 / 146 | `app.openapi()` |
-| Тестов собрано | 26069 | `pytest --collect-only -q` |
+| Тестов собрано | 26197 | `pytest --collect-only -q` |
 | Порог покрытия | 70% | `[tool.coverage.report] fail_under` |
 | Layer baseline | Нарушений: 0 новых  (файлов: 2599; debt: 0 legacy; contract: 3) | `tools/check_layers.py` |
 
@@ -128,23 +128,45 @@ Inline-числа в тексте README могут разойтись с фак
 | MCP | FastMCP server | Model Context Protocol для LLM-агентов |
 | CDC | `/api/v1/cdc/*` | Change Data Capture подписки |
 | RAG | `/api/v1/rag/*` | Vector ingest / search / augment (Qdrant) |
+| GraphQL | `/graphql` | CRUD-action 4 сущностей |
+| MQTT | `gd/<domain>/<method>` | Каркас: обработчик не запускается |
+| File Watcher | `/api/v1/watchers` | Мониторинг каталогов → DSL-триггер |
+| HTTP/3 | `manage.py http3-serve` | Opt-in extra `http3`, отдельный процесс |
+| Email (IMAP), Scheduler | — | Не подключены к запуску приложения |
+
+Статусы на 2026-12-01: реальны REST, SOAP/WSDL, SSE, WebSocket, Webhook,
+stream (RabbitMQ / Redis Streams), Express, filewatcher, CDC; gRPC — ручные
+servicer'ы (Order, File, Invoker), авто-часть — каркас; MCP выключен по
+умолчанию (`MCP__HTTP_ENABLED=true`); GraphQL, MQTT, HTTP/3 — каркас; email и
+scheduler не подключены. Детали — в [анализе проекта](docs/analysis/2026-12-01-project-review.md), раздел 3.3.
 
 ## Бизнес-actions
 
-Все actions доступны через любой протокол:
+Actions (132 после `create_app()`) доступны через REST (`/api/v1/auto/<action>`,
+`/api/v1/dsl/dispatch`), SOAP (WSDL-операция) и MCP tools (если включён
+HTTP-транспорт); GraphQL и gRPC — только для CRUD-action 4 сущностей. Состав по
+доменам снят из `ActionHandlerRegistry.list_actions()` 2026-12-01:
 
 | Домен | Actions |
 |-------|---------|
-| **orders** | add, get, update, delete, create_skb_order, get_result, get_file_and_json, get_file_from_storage, get_file_base64, get_file_link, send_order_data |
-| **users** | add, get, update, delete, login |
-| **files** | add, get, update, delete |
-| **orderkinds** | add, get, update, delete, sync_from_skb |
-| **skb** | get_request_kinds, add_request, get_response_by_order, get_orders_list, get_objects_by_address |
-| **dadata** | get_geolocate |
-| **tech** | check_all_services, check_database, check_redis, check_s3, send_email |
-| **admin** | get_config, list_cache_keys, get_cache_value, invalidate_cache, list_services, list_actions, list_routes, list_feature_flags, toggle_feature_flag, system_info |
-| **ai** | search_web, parse_webpage, chat (с опц. RAG augmentation), run_agent |
-| **rag** | ingest, search, augment, stats, delete |
+| **orders** (14) | add, create, create_many, get, list, update, delete, create_skb_order, get_result, get_file_and_json, get_file_from_storage, get_file_base64, get_file_link, send_order_data |
+| **users** (7), **files** (7), **orderkinds** (7) | add, create, create_many, get, list, update, delete |
+| **skb** (5) | get_request_kinds, add_request, get_response_by_order, get_orders_list, get_objects_by_address |
+| **dadata** (1) | get_geolocate |
+| **tech** (5) | check_all_services, check_database, check_redis, check_s3; `send_email` объявлен, но падает (`AttributeError`) — используйте `notify.email` |
+| **admin** (7) | get_config, get_cache_value, list_cache_keys, invalidate_cache, invalidate_cache_by_pattern, invalidate_cache_by_tag, invalidate_table |
+| **ai** (4) | search_web, parse_webpage, chat, run_agent |
+| **rag** (5) | ingest, search, augment_prompt, count, delete |
+| **agent_memory** (7) | add_message, clear, get_conversation, get_facts, load, save, set_fact |
+| **notify** (9) | send, email, express, express_broadcast, express_create_chat, express_event, telegram, webhook, broadcast |
+| **web** (9) | navigate, click, fill_form, extract_text, extract_table, parse_page, screenshot, run_scenario, monitor_changes |
+| **webhook** (8) | schedule, cancel, execute, relay, transform, dlq_list, dlq_retry, list_scheduled |
+| **analytics** (5) | insert_event, insert_batch, query, aggregate, count |
+| **search** (5) | index_document, bulk_index, delete_document, query, aggregate |
+| **notebooks** (6) | create, get, list, update_content, delete, restore_version |
+| **replay** (4), **reports** (4) | bulk, list, one, stats; history, list, run_now, schedule |
+| **export** (3), **dq** (3), **anomaly** (3) | to_csv, to_excel, to_pdf; check, schema_infer, stats; observe, list_metrics, stats |
+| **web_search** (2), **connector** (2) | deep_research, query; import, list_imported |
 
 ## DSL Engine
 
@@ -177,7 +199,7 @@ route = (
 | Validate | Валидация через Pydantic |
 | Log | Логирование Exchange |
 | MCPTool | Вызов внешнего MCP tool |
-| AgentGraph | Запуск LangGraph-агента |
+| AgentGraph | Запуск агентного графа |
 | CDC | Подписка на изменения в БД |
 
 #### Control-flow (управление потоком)
@@ -277,10 +299,11 @@ route = (
 
 - **Perplexity Search** — поиск в интернете через WAF-прокси
 - **BeautifulSoup** — парсинг веб-страниц через WAF
-- **LangChain** — чат с LLM
-- **LangGraph** — агентские графы с tools из ActionHandlerRegistry
-- **LangFuse** — observability для LLM-вызовов
-- **FastMCP** — все actions экспортируются как MCP tools для LLM-агентов
+- **PydanticAI** — типизированные агенты (`core/ai/pydantic_ai_*`, `services/ai/agents_pydantic/`)
+- **LiteLLM** — шлюз к LLM-провайдерам (`core/ai/gateway`, `services/ai/ai_providers/`)
+- **LangGraph** — агентские графы (опциональная зависимость, extra `ai`)
+- **LangFuse** — observability для LLM-вызовов (выключен по умолчанию)
+- **FastMCP** — actions экспортируются как MCP tools (HTTP-транспорт выключен по умолчанию: `mcp.http_enabled=False`)
 
 ## Middleware
 
@@ -311,7 +334,7 @@ route = (
 - **gRPC** / GraphQL (Strawberry) / SOAP (Zeep)
 - **Temporal** — workflow orchestration (primary engine)
 - **DSL durable workflows** (LiteTemporalBackend для dev_light)
-- **LangChain** / LangGraph / LangFuse / LangMem — AI
+- **PydanticAI** (агенты) / **LiteLLM** (шлюз) / LangGraph (опция) / LangFuse — AI
 - **FastMCP** — Model Context Protocol
 - **Prometheus** / OpenTelemetry / Grafana — observability
 - **Granian** (prod ASGI) / **uvicorn** (dev) / **uvloop** / **msgspec**
@@ -408,11 +431,11 @@ gd_integration_tools/
 │   │   ├── engine/
 │   │   │   ├── exchange.py    # Exchange, Message, ExchangeStatus
 │   │   │   ├── pipeline.py   # Pipeline + feature_flag
-│   │   │   └── processors/   # 50+ процессоров (control-flow, EIP, AI, RPA...)
-│   │   ├── builder.py        # RouteBuilder — Camel-style fluent API
+│   │   │   └── processors/   # ≈390 классов процессоров в 10 семействах (control-flow, EIP, AI, RPA, коннекторы...)
+│   │   ├── builder.py        # RouteBuilder (фасад) — реализация в builders/base/, 77 миксинов
 │   │   ├── workflow/         # WorkflowBuilder + Temporal DSL
 │   │   ├── commands/          # ActionHandlerRegistry, RouteRegistry
-│   │   ├── blueprints/       # 19 DSL- blueprints
+│   │   ├── blueprints/       # 19 YAML-blueprints + 8 Python-макросов
 │   │   └── contracts/        # DSL data contracts
 │   ├── entrypoints/           # 17 протоколов: REST/gRPC/GraphQL/SOAP/WS/SSE/MQTT/MCP/CDC/filewatcher/http3/asyncapi/email/express/scheduler/stream/webhook
 │   │   ├── api/              # FastAPI REST
@@ -425,7 +448,7 @@ gd_integration_tools/
 │   │   ├── mcp/             # FastMCP server
 │   │   ├── cdc/             # Change Data Capture
 │   │   ├── filewatcher/     # FS monitoring → DSL trigger
-│   │   └── middlewares/     # 40 ASGI middleware (30 classes)
+│   │   └── middlewares/     # 35 классов ASGI-middleware (37 в стеке)
 │   ├── services/              # Бизнес-логика
 │   │   ├── ai/              # AIAgentService, RAGService, HybridRAGSearch
 │   │   ├── core/            # OrderService, UserService, FileService
@@ -456,7 +479,7 @@ gd_integration_tools/
 │   └── <route>/route.toml + *.dsl.yaml
 │
 ├── src/frontend/
-│   └── streamlit_app/        # Streamlit developer portal (69 root .py pages, 95 with subdirectories)
+│   └── streamlit_app/        # Streamlit developer portal (71 страница, 97 .py с подпапками)
 │
 ├── ops/                      # Operations: backup, compose, prometheus
 │   ├── backup/              # Backup scripts
@@ -472,8 +495,8 @@ gd_integration_tools/
 │   ├── runtime.mk           # Dev/prod run targets
 │   └── security.mk          # Security audit
 │
-├── tools/                    # 30+ codegen/migration/check утилит
-├── tests/                    # unit/integration/e2e/chaos (1451 files)
+├── tools/                    # 200+ утилит (75 check-скриптов в tools/checks/)
+├── tests/                    # unit/integration/e2e/chaos/security/smoke (2 350 тестовых файлов)
 ├── testkit/                  # Публичный API для plugin authors
 ├── config_profiles/          # Environment configs (dev, staging, prod)
 ├── config/                   # Vocabularies
@@ -485,13 +508,13 @@ gd_integration_tools/
 
 ## Как добавить новый action (для новых разработчиков)
 
-1. **Создайте метод в сервисе** (`src/backend/services/my_service.py`):
+1. **Создайте метод в сервисе** (`src/backend/services/<domain>/my_service.py`):
    ```python
    async def my_new_method(self, param: str) -> dict:
        return {"result": param}
    ```
 
-2. **Зарегистрируйте action** (`src/backend/dsl/commands/setup.py`):
+2. **Зарегистрируйте action** (`src/backend/dsl/commands/setup/registers_*.py`):
    ```python
    action_handler_registry.register(
        action="myservice.my_new_method",
@@ -501,11 +524,10 @@ gd_integration_tools/
    ```
 
 3. **Готово!** Action автоматически доступен через:
-   - REST (dispatch через `/api/v1/dsl/dispatch`)
-   - GraphQL (`dslExecute(action: "myservice.my_new_method", payload: {...})`)
+   - REST (`/api/v1/auto/myservice.my_new_method`, dispatch через `/api/v1/dsl/dispatch`)
    - SOAP (`<myservice.my_new_method>...</myservice.my_new_method>`)
-   - Redis Streams / RabbitMQ
-   - MCP tools (для LLM-агентов)
+   - MCP tools (для LLM-агентов; HTTP-транспорт включается флагом)
+   - GraphQL и gRPC — автоматически только для CRUD-action; для прочих нужны ручные определения
 
 4. **(Опционально)** Добавьте REST-эндпоинт через ActionSpec:
    ```python
@@ -588,7 +610,7 @@ route = (
 
 | Target | Описание |
 |--------|---------|
-| `make test` | Запуск unit-тестов |
+| `make unit-tests` / `make unit-tests-grouped` | Запуск unit-тестов (целиком / по группам с coverage) |
 | `make audit` | Security + dependency audit |
 | `make bandit-strict` | Bandit high-severity |
 | `make secrets-check` | Скан секретов (detect-secrets) |
@@ -630,7 +652,6 @@ route = (
 | `make actions` | Рендер всех actions |
 | `make plugin-schema` | Plugin schema валидация |
 | `make route-schema` | Route schema валидация |
-| `make service-schema` | Service schema валидация |
 
 > Полный список: `make help`
 
@@ -657,7 +678,18 @@ route = (
 `uv run python tools/generate_current_metrics.py --write` и проверяются гейтом
 `... --check`.
 
-### Актуальная проверка (2026-11-20)
+### Актуальная проверка (2026-12-01)
+
+Вердикт — **`BLOCKED`** (не «готов к проду»): локальная финальная серия на
+ветке `hardening/evidence-first-wave` зелёная (единый прогон и три
+перемешанных seed — по 24 878 passed; CI-раннер — 24 967), но CI на SHA ветки не существует,
+Sign/Verify/Promote и `release.yml` вживую не выполнялись, аудит зависимостей
+блокируется 17 уязвимостями (virtualenv, tornado). Полный журнал —
+[`docs/audit/2026-11-23-release-rc-hardening.md`](docs/audit/2026-11-23-release-rc-hardening.md)
+(раздел 14). Оценка компонентов, DSL и сравнение с интеграционными платформами —
+[`docs/analysis/2026-12-01-project-review.md`](docs/analysis/2026-12-01-project-review.md).
+
+### Проверка 2026-11-20
 
 Срез `bd707471a220` проверен на трёх подтверждённых дефектах HTTP-контракта
 (политика кэширования, буферизация streaming-ответов, release gate) и на

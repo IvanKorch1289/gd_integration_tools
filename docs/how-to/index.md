@@ -4,14 +4,10 @@
 
 ## Содержание
 
-```{toctree}
-:maxdepth: 1
-
-01_add_processor
-run_perf_locally
-run_chaos_locally
-sign_release
-```
+- [Как написать кастомный процессор](01_add_processor.md)
+- [Run perf locally](run_perf_locally.md)
+- [Run chaos locally](run_chaos_locally.md)
+- [Sign release](sign_release.md)
 
 ## Часто решаемые задачи
 
