@@ -423,45 +423,12 @@ def _check_file(path: Path, root: Path) -> list[tuple[str, str, str]]:
             # proxies (avoid circular imports). Полная миграция — Sprint 4+.
             if layer == "core" and module in CORE_LAZY_PROXY_EXCEPTIONS:
                 continue
-            # Sprint 33: core/api/extensions.py — facade re-exports dsl.* symbols.
-            # Проверяем IMPORTING file (rel), не imported module.
-            if rel.endswith("core/api/extensions.py"):
-                continue
-            # Sprint 37: core/api/security.py — facade re-exports infrastructure.security.
-            if rel.endswith("core/api/security.py"):
-                continue
-            # Sprint 38: 4 new facades (messaging, storage, scheduler, resilience)
-            if rel.endswith("core/api/messaging.py"):
-                continue
-            if rel.endswith("core/api/storage.py"):
-                continue
-            if rel.endswith("core/api/scheduler.py"):
-                continue
-            if rel.endswith("core/api/resilience.py"):
-                continue
-
-            if rel.endswith("core/api/cache.py"):
-                continue
-            if rel.endswith("core/api/workflow.py"):
-                continue
-            # Prod-Readiness 2026-09-08: core/api/__init__.py — центральный
-            # фасад (D160), ре-экспортирует dsl/schemas символы для
-            # entrypoints. Тот же паттерн, что перечисленные core/api/*.py.
-            if rel.endswith("core/api/__init__.py"):
-                continue
-            # Prod-Readiness 2026-09-08: core/di/providers/* — COMPOSITION
-            # ROOT (V22): резолв модулей любого слоя через module_registry
-            # — ЕГО назначение (lazy resolve_module, без top-level импорта).
-            if "/core/di/providers/" in rel:
-                continue
-            # Prod-Readiness 2026-09-08: facade-файлы core (audit/facade/,
-            # messaging/eventbus/facade.py, frontend_facade.py) —
-            # capability-checked фасады (V22 facade pattern), тот же
-            # санкционированный мост, что core/api/*.py.
-            if layer == "core" and ("facade" in Path(rel).name):
-                continue
-            if layer == "core" and "/facade/" in rel:
-                continue
+            # Фасады core (core/api/*.py, *facade*.py) и composition root
+            # core/di/providers/ не исключаются по имени файла: каждый их
+            # cross-layer импорт — явная запись в allowlist
+            # (tools/check_layers_allowlist.txt, блок «Фасады core»).
+            # Иначе новый импорт из infrastructure в facade-файле проходил
+            # CI молча.
             violations.append((rel, layer, module))
     return violations
 

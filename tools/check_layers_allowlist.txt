@@ -4,3 +4,67 @@
 # S110 W2: --update-allowlist MERGES (was REPLACE).
 # S112 W1: --prune-allowlist removes stale entries (complement to MERGE).
 
+# Фасады core (58 импортов, 23 файла). Раньше _check_file пропускал их по
+# имени файла (core/api/*.py, /core/di/providers/*, *facade*); теперь каждая
+# зависимость записана явно. Это осознанные ре-экспорты фасадов и
+# composition root, а не долг — но класс «контракт» (ADR-0348) закреплён
+# за services → dsl, поэтому записи лежат здесь. Новая запись = ревью;
+# исчезнувшая зависимость = stale, запись удалить.
+src/backend/core/api/__init__.py	core	src.backend.dsl.helpers.banking
+src/backend/core/api/__init__.py	core	src.backend.schemas.base
+src/backend/core/api/__init__.py	core	src.backend.services.core.base_external_api
+src/backend/core/api/cache.py	core	src.backend.infrastructure.cache
+src/backend/core/api/cache.py	core	src.backend.infrastructure.cache.rag
+src/backend/core/api/extensions.py	core	src.backend.dsl.analysis.parallelism_analyzer
+src/backend/core/api/extensions.py	core	src.backend.dsl.builders.base
+src/backend/core/api/extensions.py	core	src.backend.dsl.commands.action_registry
+src/backend/core/api/extensions.py	core	src.backend.dsl.commands.registry
+src/backend/core/api/extensions.py	core	src.backend.dsl.engine.context
+src/backend/core/api/extensions.py	core	src.backend.dsl.engine.dry_run
+src/backend/core/api/extensions.py	core	src.backend.dsl.engine.exchange
+src/backend/core/api/extensions.py	core	src.backend.dsl.engine.execution_engine
+src/backend/core/api/extensions.py	core	src.backend.dsl.engine.pipeline
+src/backend/core/api/extensions.py	core	src.backend.dsl.engine.tracer
+src/backend/core/api/extensions.py	core	src.backend.dsl.registry.processor
+src/backend/core/api/extensions.py	core	src.backend.dsl.service.facade
+src/backend/core/api/extensions.py	core	src.backend.dsl.workflow.builder
+src/backend/core/api/extensions.py	core	src.backend.dsl.workflow.spec.workflow
+src/backend/core/api/extensions.py	core	src.backend.dsl.workflow.versioning
+src/backend/core/api/extensions.py	core	src.backend.dsl.workflow.yaml_io
+src/backend/core/api/extensions.py	core	src.backend.dsl.yaml_loader.loaders
+src/backend/core/api/extensions.py	core	src.backend.dsl.yaml_store
+src/backend/core/api/extensions.py	core	src.backend.services.ai.pii.presidio_analyzer
+src/backend/core/api/messaging.py	core	src.backend.infrastructure.messaging
+src/backend/core/api/messaging.py	core	src.backend.infrastructure.messaging.kafka_producer
+src/backend/core/api/messaging.py	core	src.backend.infrastructure.messaging.outbox
+src/backend/core/api/messaging.py	core	src.backend.infrastructure.messaging.outbox.stuck_monitor
+src/backend/core/api/resilience.py	core	src.backend.infrastructure.resilience
+src/backend/core/api/scheduler.py	core	src.backend.infrastructure.scheduler
+src/backend/core/api/security.py	core	src.backend.infrastructure.security
+src/backend/core/api/security.py	core	src.backend.infrastructure.security.cert_store
+src/backend/core/api/storage.py	core	src.backend.infrastructure.clients.storage
+src/backend/core/api/workflow.py	core	src.backend.infrastructure
+src/backend/core/api/workflow.py	core	src.backend.infrastructure.workflow
+src/backend/core/audit/facade/__init__.py	core	src.backend.infrastructure.audit.jsonl_audit
+src/backend/core/audit/facade/audit_service.py	core	src.backend.services.audit.clickhouse_audit_service
+src/backend/core/di/providers/ai.py	core	src.backend.services.ai.gateway_adapter
+src/backend/core/di/providers/billing.py	core	src.backend.services.billing
+src/backend/core/di/providers/cache.py	core	src.backend.infrastructure.cache.backends.memory
+src/backend/core/di/providers/guardrails.py	core	src.backend.services.ai.guardrails_metrics
+src/backend/core/di/providers/infrastructure_locator.py	core	src.backend.infrastructure.di_bridge.cdc
+src/backend/core/di/providers/infrastructure_locator.py	core	src.backend.infrastructure.di_bridge.dlq
+src/backend/core/di/providers/infrastructure_locator.py	core	src.backend.infrastructure.di_bridge.health
+src/backend/core/di/providers/infrastructure_locator.py	core	src.backend.infrastructure.di_bridge.observability
+src/backend/core/di/providers/infrastructure_locator.py	core	src.backend.infrastructure.di_bridge.resilience
+src/backend/core/di/providers/infrastructure_locator.py	core	src.backend.infrastructure.di_bridge.search
+src/backend/core/di/providers/infrastructure_locator.py	core	src.backend.services.cache
+src/backend/core/di/providers/jupyter.py	core	src.backend.services.jupyter.execution_service
+src/backend/core/di/providers/jupyter.py	core	src.backend.services.jupyter.hub_run_orchestrator
+src/backend/core/di/providers/prompts.py	core	src.backend.services.ai.prompt_registry
+src/backend/core/di/providers/rpa.py	core	src.backend.services.rpa.browser_pool
+src/backend/core/di/providers/rpa.py	core	src.backend.services.rpa.desktop_rpa_client
+src/backend/core/di/providers/storage.py	core	src.backend.infrastructure.storage.tenant_file_quota
+src/backend/core/di/providers/storage.py	core	src.backend.services.storage.facade
+src/backend/core/di/providers/webhooks.py	core	src.backend.services.ops.webhook_scheduler
+src/backend/core/frontend_facade.py	core	src.backend.dsl.portal
+src/backend/core/messaging/eventbus/facade.py	core	src.backend.infrastructure.clients.messaging.event_bus
