@@ -34,7 +34,7 @@
 
 **Release-RC hardening** (2026-12-01): вердикт — `BLOCKED` —
 `docs/audit/2026-11-23-release-rc-hardening.md` (раздел 14: локальная финальная
-серия зелёная, CI на SHA ветки `hardening/evidence-first-wave` не существует,
+серия зелёная на срезе `e6fe170d3`, теперь влитом в `master`; CI на этом SHA не существует,
 Sign/Verify/Promote не выполнялись). Вердикт «ГОТОВ К ПРОДУ С ОГОВОРКАМИ»
 (FINAL_REPORT v8, 2026-09-11) — исторический снимок; открытые позиции —
 `docs/roadmap/PROD_READINESS_GAPS.md` (10 из 14 не закрыты). Оценка компонентов,
