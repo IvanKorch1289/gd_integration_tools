@@ -19,6 +19,7 @@ from typing import Any
 from fastapi import APIRouter, Depends, HTTPException, Request
 from pydantic import BaseModel, Field
 
+from src.backend.core.auth.auth_selector import AuthMethod
 from src.backend.core.logging import get_logger
 from src.backend.entrypoints._action_bridge import dispatch_action_or_dsl
 from src.backend.entrypoints.webhook.registry import (
@@ -33,11 +34,25 @@ logger = get_logger(__name__)
 webhook_router = APIRouter(prefix="/webhooks", tags=["Webhooks"])
 
 
-def _require_auth_dep():
-    """Lazy import require_auth to avoid circular imports."""
+async def _require_auth_dep(request: Request) -> Any:
+    """Проверка auth для management-эндпоинтов webhook'ов (подписки).
+
+    ``require_auth()`` — фабрика зависимости FastAPI: возвращает async-callable,
+    который нужно вызвать с ``request``. До правки фабрика возвращалась из
+    синхронной обёртки: FastAPI внедрял её в параметр ``auth`` как объект, и
+    проверка на уровне route не выполнялась — эндпоинты защищал только
+    глобальный ``AuthRequiredMiddleware``.
+
+    Args:
+        request: Входящий запрос.
+
+    Returns:
+        ``AuthContext`` аутентифицированного клиента.
+
+    """
     from src.backend.core.auth.auth_selector import require_auth
 
-    return require_auth()
+    return await require_auth([AuthMethod.API_KEY, AuthMethod.JWT])(request)
 
 
 async def _check_rate_limit(
