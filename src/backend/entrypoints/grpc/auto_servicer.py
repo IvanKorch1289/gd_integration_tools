@@ -27,6 +27,7 @@ Servicer-классы НЕ перекрывают существующие hand-
 from __future__ import annotations
 
 import importlib
+import re
 import sys
 from collections.abc import Callable
 from pathlib import Path
@@ -269,20 +270,38 @@ def _build_servicer_class(service: str, base_cls: type, pb2: Any) -> type:
     return type(f"{service.capitalize()}AutoServicer", (base_cls,), namespace)
 
 
+#: CRUD-registry: имена из _CRUD_METHODS (add/get/update/delete/list);
+#: proto-RPC Create → действие add (алиас имен, не новый action).
+_ACTION_ALIASES: dict[str, str] = {"create": "add"}
+
+#: RPC авто-прото, чей запрос не соответствует контракту action (GAPS G5):
+#: ждёт регенерации proto. Такие RPC не регистрируются — клиент получает
+#: стандартный gRPC UNIMPLEMENTED, а не INTERNAL на каждом вызове.
+_UNSUPPORTED_AUTO_RPCS: dict[str, str] = {
+    "create_many": "CreateMany(<X>SchemaIn) передаёт один объект вместо списка"
+}
+
+
+def _rpc_to_action_suffix(rpc_name: str) -> str:
+    """Имя RPC → суффикс action: ``CreateMany`` → ``create_many``, ``Create`` → ``add``.
+
+    До правки имя просто приводилось к нижнему регистру: ``CreateMany`` →
+    ``<svc>.createmany``, хотя в реестре зарегистрирован ``create_many``.
+    """
+    snake = re.sub(r"(?<!^)(?=[A-Z])", "_", rpc_name).lower()
+    return _ACTION_ALIASES.get(snake, snake)
+
+
 def _make_dispatch_behavior(
-    *,
-    bundle: Any,
-    service: str,
-    rpc_name: str,
-    output_type_name: str,
-    servicer_fallback: Any,
+    *, bundle: Any, service: str, rpc_name: str, output_type_name: str
 ) -> Any:
     """Мост RPC → ActionDispatcher (G5, 2026-09-11).
 
     Раньше behavior брали из сгенерированного абстрактного servicer'а —
     каждый вызов падал UNIMPLEMENTED ``NotImplementedError``. Теперь RPC
-    диспетчеризуется в action ``<domain>.<rpc_lower>`` через
-    ``dispatch_action`` (единый путь с REST/SOAP/WS).
+    диспетчеризуется в action ``<domain>.<suffix>`` через
+    ``dispatch_action`` (единый путь с REST/SOAP/WS), где ``suffix`` —
+    имя RPC в snake_case (``CreateMany`` → ``create_many``).
 
     Ограничения контракта (proto-стабы lossy — GAPS G5):
         * запрос → payload через ``MessageToDict``;
@@ -296,10 +315,7 @@ def _make_dispatch_behavior(
 
     from src.backend.entrypoints.base import dispatch_action
 
-    # CRUD-registry: имена из _CRUD_METHODS (add/get/update/delete/list);
-    # proto-RPC Create → действие add (алиас имен, не новый action).
-    _ACTION_ALIASES = {"create": "add"}
-    rpc_lower = _ACTION_ALIASES.get(rpc_name.lower(), rpc_name.lower())
+    rpc_lower = _rpc_to_action_suffix(rpc_name)
     action = f"{service}.{rpc_lower}"
 
     async def behavior(request: Any, context: Any) -> Any:
@@ -336,8 +352,6 @@ def _make_dispatch_behavior(
             )
         return result if isinstance(result, output_type) else output_type()
 
-    if servicer_fallback is None or not callable(servicer_fallback):
-        return behavior
     return behavior
 
 
@@ -374,7 +388,6 @@ def register_auto_servicers(grpc_server: Any) -> int:
     bundles = build_auto_servicers()
     registered = 0
     for bundle in bundles:
-        servicer = bundle.servicer_cls()
         service_cap = bundle.service.capitalize()
         stub_cls = getattr(bundle.pb2_grpc, f"{service_cap}AutoServiceStub", None)
         if stub_cls is None:
@@ -396,18 +409,29 @@ def register_auto_servicers(grpc_server: Any) -> int:
             continue
 
         method_handlers: dict[str, Any] = {}
+        skipped: list[str] = []
         service_full_name = service_desc.full_name
+        from src.backend.core.api.extensions import action_handler_registry
+
         for method_desc in service_desc.methods:
             rpc_name = method_desc.name
+            # Lossy-контракт или action без обработчика выясняются при
+            # регистрации, а не на каждом вызове (UNIMPLEMENTED / INTERNAL).
+            suffix = _rpc_to_action_suffix(rpc_name)
+            reason = _UNSUPPORTED_AUTO_RPCS.get(suffix)
+            if reason is None and not action_handler_registry.is_registered(
+                f"{bundle.service}.{suffix}"
+            ):
+                reason = "action не зарегистрирован"
+            if reason is not None:
+                skipped.append(f"{rpc_name} ({reason})")
+                continue
             behavior = _make_dispatch_behavior(
                 bundle=bundle,
                 service=bundle.service,
                 rpc_name=rpc_name,
                 output_type_name=method_desc.output_type.name,
-                servicer_fallback=getattr(servicer, rpc_name, None),
             )
-            if behavior is None:
-                continue
             request_deserializer = getattr(
                 bundle.pb2, method_desc.input_type.name
             ).FromString
@@ -420,14 +444,18 @@ def register_auto_servicers(grpc_server: Any) -> int:
                 response_serializer=response_serializer,
             )
 
+        if skipped:
+            logger.warning(
+                "gRPC auto-servicer: домен '%s' — RPC не зарегистрированы: %s",
+                bundle.service,
+                "; ".join(skipped),
+            )
         if not method_handlers:
             logger.warning(
                 "gRPC auto-servicer: нет RPC-методов для домена '%s' — пропущен",
                 bundle.service,
             )
             continue
-
-        service_full_name = service_desc.full_name
 
         generic_handler = grpc_lib.method_handlers_generic_handler(
             service_full_name, method_handlers
