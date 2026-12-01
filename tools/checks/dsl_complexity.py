@@ -9,8 +9,10 @@
 Cyclomatic complexity считается как 1 + число decision points:
 ``choice``, ``switch``, ``do_try``, ``retry``, ``parallel``/``fork_join``/
 ``multicast``, ``saga``, ``loop``/``for_each``, ``circuit_breaker``/``timeout``,
-``ab_test`` — каждое разветвление даёт 1, многоветочные (``choice``/``switch``)
-ещё по 1 за каждую ветку сверх первой.
+``ab_test``, ``agent_branch``, ``agent_loop``, ``feature_flag_branch`` — каждое
+разветвление даёт 1, многоветочные (``choice``/``switch``/``agent_branch``)
+ещё по 1 за каждую ветку сверх первой. Запись saga (``{forward, compensate}``)
+— контейнер: шагами считаются её ``forward``/``compensate``.
 
 Имена конструкций и параметров с вложенными шагами взяты из сигнатур
 ``RouteBuilder`` (аннотации ``list[BaseProcessor]``, ``dict[str, list[...]]``,

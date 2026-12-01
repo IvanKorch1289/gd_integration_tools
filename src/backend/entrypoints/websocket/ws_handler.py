@@ -233,11 +233,12 @@ async def websocket_endpoint(websocket: WebSocket) -> None:
     """Основной WebSocket endpoint.
 
     S163 W13: max_connections check через ws_settings.max_connections.
-    Reject нового клиента с code 1008 если pool переполнен.
+    При переполнении — отказ до accept (``close(1008)``; клиент получает
+    HTTP 403 на handshake).
 
     S163 W33: per-action pool enforcement через ``?action_id=xxx`` query
     param. Если action_id передан, проверяется route_overrides["pool_size"]
-    и текущий count в ws_manager. Reject с code 1008 если переполнен.
+    и текущий count в ws_manager. При переполнении — тот же отказ до accept.
 
     S172 M1.1: обязательная auth на handshake (если ``require_auth=True``
     в :class:`WSSettings`). Отказ до accept — клиент получает HTTP 403
