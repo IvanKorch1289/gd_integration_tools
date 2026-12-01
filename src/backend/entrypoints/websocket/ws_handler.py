@@ -256,8 +256,10 @@ async def websocket_endpoint(websocket: WebSocket) -> None:
     # он был ПЕРВЫМ accept, а ``ws_manager.connect`` делал ВТОРОЙ →
     # RuntimeError «got websocket.accept» на каждом WS-соединении.
     # Единственный accept теперь в ws_manager.connect (после auth);
-    # отказы до accept закрываются denial-close 1008 (по образцу
-    # ws_invocations, где auth выполняется ДО accept).
+    # отказ до accept — HTTP 403 на handshake (в Starlette close() до
+    # accept() не доставляет код закрытия клиенту). ws_invocations действует
+    # иначе: там accept выполняется первым, а отказ доставляется close-кадром
+    # 1008.
     require_auth = getattr(ws_settings, "require_auth", True)
     if require_auth:
         if not await _authenticate_handshake(websocket):

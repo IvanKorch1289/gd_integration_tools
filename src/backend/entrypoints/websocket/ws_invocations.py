@@ -55,10 +55,13 @@ async def websocket_invocations(websocket: WebSocket) -> None:
     """WS-эндпоинт для streaming/async-api вызовов через Invoker.
 
     S204 retro-audit C-NEW-4: обязательная auth на handshake (как у ``/ws``)
-    — раньше ``await websocket.accept()`` стоял первым, что позволяло
-    любому неаутентифицированному клиенту вызывать ``Invoker.invoke``
-    и ``llm.stream``. Auth выполняется ДО ``accept()``, чтобы отклонить
-    по code 1008 без чтения тела.
+    — раньше auth не было вовсе, и любой неаутентифицированный клиент мог
+    вызывать ``Invoker.invoke`` и ``llm.stream``. Здесь соединение сначала
+    принимается, затем проверяется credential: отказ доставляется WS-close-кадром
+    с code 1008 (для доставки кода закрытия нужен принятый handshake — в Starlette
+    ``close()`` до ``accept()`` превращается сервером в HTTP 403 без кода).
+    ``/ws`` использует другую схему — отказ до ``accept()`` (HTTP 403 на
+    handshake); тело сообщения не читается ни в одной из них.
 
     DI: ``ReplyChannelRegistry`` и ``Invoker`` берутся из
     ``websocket.app.state`` (composition root в
