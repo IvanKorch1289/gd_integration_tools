@@ -203,22 +203,32 @@ def test_architecture_marks_debezium_as_implemented(
 
 
 def test_architecture_marks_poll_as_scaffold(architecture_cdc_section: str) -> None:
-    """ARCHITECTURE.md CDC table: Polling row → ``**scaffold**`` (pre-existing)."""
-    # Найдём строку с ``poll_backend.py`` и проверим scaffold-маркер.
+    """ARCHITECTURE.md CDC table: Polling row → ``**implemented**`` (ADR-0384).
+
+    Раньше тест прикалывал устаревшую пометку ``**scaffold**`` (pre-existing),
+    хотя модульная docstring этого файла и код говорят обратное: с
+    ``sql_executor`` — рабочий курсор ``(timestamp, PK)``, без него — честный
+    health-status ``not_implemented``, а не заглушка.
+    """
+    # Найдём строку с ``poll_backend.py`` и проверим маркер implemented.
     poll_line = next(
         (ln for ln in architecture_cdc_section.splitlines() if "poll_backend.py" in ln),
         None,
     )
     assert poll_line is not None, "Polling row missing in ARCHITECTURE.md CDC table"
-    assert "**scaffold**" in poll_line, (
-        f"Polling row should be marked scaffold (pre-existing): {poll_line!r}"
+    assert "**implemented**" in poll_line, (
+        f"Polling row should be marked implemented (ADR-0384): {poll_line!r}"
     )
 
 
 def test_architecture_marks_listen_notify_as_scaffold(
     architecture_cdc_section: str,
 ) -> None:
-    """ARCHITECTURE.md CDC table: Listen/Notify row → ``**scaffold**``."""
+    """ARCHITECTURE.md CDC table: Listen/Notify row → ``**implemented**`` (ADR-0384).
+
+    Раньше тест прикалывал устаревшую пометку ``**scaffold**``; реализация —
+    ``asyncpg.connect`` → ``add_listener`` (см. docstring backend'а).
+    """
     ln_line = next(
         (
             ln
@@ -228,8 +238,8 @@ def test_architecture_marks_listen_notify_as_scaffold(
         None,
     )
     assert ln_line is not None, "Listen/Notify row missing in ARCHITECTURE.md CDC table"
-    assert "**scaffold**" in ln_line, (
-        f"Listen/Notify row should be marked scaffold: {ln_line!r}"
+    assert "**implemented**" in ln_line, (
+        f"Listen/Notify row should be marked implemented: {ln_line!r}"
     )
 
 

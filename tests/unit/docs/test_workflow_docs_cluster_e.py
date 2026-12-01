@@ -530,16 +530,24 @@ def test_sla_tracker_is_not_instantiated_in_src() -> None:
 
 
 def test_architecture_index_is_rendered_and_lists_real_docs() -> None:
-    """(11) Нет shell-плейсхолдера; в toctree — реальные файлы каталога."""
+    """(11) Нет shell-плейсхолдера; индекс ссылается на реальные файлы каталога.
+
+    Документация собирается mkdocs (Sphinx удалён): индекс — markdown-список
+    ссылок ``- [Заголовок](файл.md)``. Проверка «toctree» (Sphinx-директива,
+    которую mkdocs рендерит как literal-код) заменена на проверку ссылок.
+    """
     text = _read(_ARCH_INDEX)
     assert "$(basename" not in text, (
         "docs/architecture/index.md содержит неотрендеренный shell-плейсхолдер"
     )
-    assert "toctree" in text, "docs/architecture/index.md без toctree"
+    assert not re.search(r"```\{toctree\}", text), (
+        "docs/architecture/index.md содержит Sphinx-директиву {toctree}: "
+        "mkdocs рендерит её как literal-код, нужен markdown-список"
+    )
 
     arch_dir = _DOCS / "architecture"
     existing = {path.stem for path in arch_dir.glob("*.md")} - {"index"}
-    listed = set(re.findall(r"^\s*([A-Za-z0-9_-]+)\s*$", text, re.MULTILINE))
+    listed = set(re.findall(r"\(([A-Za-z0-9_-]+)\.md\)", text))
     missing = sorted(existing - listed)
     assert not missing, f"docs/architecture/index.md не перечисляет {missing}"
 
@@ -558,9 +566,9 @@ def test_architecture_has_workflow_architecture_page() -> None:
 
 
 def test_reference_index_has_toctree() -> None:
-    """(12) docs/reference/index.md — не заглушка."""
+    """(12) docs/reference/index.md — не заглушка (markdown-список ссылок)."""
     text = _read(_REFERENCE_INDEX)
-    assert "toctree" in text
+    assert re.search(r"^- \[.+\]\(.+\.md\)$", text, re.MULTILINE)
     for page in (_DOCS / "reference").glob("*.md"):
         if page.name == "index.md":
             continue
@@ -568,9 +576,9 @@ def test_reference_index_has_toctree() -> None:
 
 
 def test_tutorials_index_has_toctree() -> None:
-    """(12) docs/tutorials/index.md — не заглушка."""
+    """(12) docs/tutorials/index.md — не заглушка (markdown-список ссылок)."""
     text = _read(_TUTORIALS_INDEX)
-    assert "toctree" in text
+    assert re.search(r"^- \[.+\]\(.+\.md\)$", text, re.MULTILINE)
     for page in (_DOCS / "tutorials").glob("*.md"):
         if page.name == "index.md":
             continue
