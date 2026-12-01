@@ -176,3 +176,39 @@ def test_registration_registers_everything_when_all_actions_exist() -> None:
         "List",
         "Update",
     ]
+
+
+def test_every_registered_action_name_round_trips_to_its_rpc() -> None:
+    """``_rpc_to_action_suffix`` — точная инверсия ``_verb_to_rpc_name`` для всех action.
+
+    Имя с дефисом или заглавной внутри слова не инвертируется
+    (``send-email`` → ``SendEmail`` → ``send_email``): такой RPC молча
+    пропускался бы при регистрации как «action не зарегистрирован».
+    Сегодня таких имён нет — тест это держит.
+    """
+    from src.backend.dsl.commands.action_registry import action_handler_registry
+    from src.backend.dsl.commands.setup import register_action_handlers
+
+    # ADR-0404: реестр — глобальное состояние, восстанавливаем, а не очищаем.
+    saved = (
+        dict(action_handler_registry._handlers),
+        dict(action_handler_registry._metadata),
+        list(action_handler_registry._middleware),
+    )
+    register_action_handlers()
+    try:
+        actions = [a for a in action_handler_registry._handlers if "." in a]
+        assert actions
+        lossy = {}
+        for action in actions:
+            verb = action.split(".", 1)[1]
+            back = _rpc_to_action_suffix(auto_servicer._verb_to_rpc_name(action))
+            if back != auto_servicer._ACTION_ALIASES.get(verb, verb):
+                lossy[action] = back
+        assert lossy == {}, f"имена action, не инвертируемые в RPC: {lossy}"
+    finally:
+        handlers, metadata, middleware = saved
+        action_handler_registry.clear()
+        action_handler_registry._handlers.update(handlers)
+        action_handler_registry._metadata.update(metadata)
+        action_handler_registry._middleware.extend(middleware)

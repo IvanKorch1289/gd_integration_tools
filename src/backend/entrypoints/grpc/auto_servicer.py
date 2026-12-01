@@ -287,6 +287,10 @@ def _rpc_to_action_suffix(rpc_name: str) -> str:
 
     До правки имя просто приводилось к нижнему регистру: ``CreateMany`` →
     ``<svc>.createmany``, хотя в реестре зарегистрирован ``create_many``.
+
+    Точная инверсия :func:`_verb_to_rpc_name` для имён action в snake_case
+    (все зарегистрированные; проверяется тестом round-trip). Имя с дефисом
+    или заглавной внутри слова обратно не восстанавливается.
     """
     snake = re.sub(r"(?<!^)(?=[A-Z])", "_", rpc_name).lower()
     return _ACTION_ALIASES.get(snake, snake)
