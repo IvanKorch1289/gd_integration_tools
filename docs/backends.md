@@ -20,7 +20,7 @@ chaos + perf-gate в CI экономически нецелесообразно.
 | Oracle | A | Banking-critical legacy; chaos + integration. |
 | MSSQL | B | Smoke only; используется редко. |
 | MySQL | B | Smoke only; legacy migrations. |
-| DB2 | B | Smoke only; банковский mainframe integration. |
+| DB2 | — | Не поддерживается: драйвер не объявлен (`core/config/db_drivers.py`), `ibm_db` отсутствует в зависимостях. |
 
 ### Message Queue
 

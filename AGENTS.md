@@ -16,7 +16,7 @@
 - Workflow / orchestration: Temporal (default) + LiteTemporalBackend (dev_light);
 - Multi-protocol auto-registration: один handler → REST + SOAP + XML + gRPC +
   GraphQL + MQ + WS + SSE + MCP + MQTT;
-- Multi-backend gateways: PG↔Oracle↔MSSQL↔MySQL↔DB2; Redis↔KeyDB;
+- Multi-backend gateways: PG↔Oracle↔MSSQL↔MySQL (DB2 не поддерживается); Redis↔KeyDB;
   S3↔MinIO↔LocalFS; Kafka↔RabbitMQ↔Redis Streams↔NATS;
 - RPA, CDC, file-watcher, webhook source/sink;
 - AI/RAG/agents с MCP-сервером (FastMCP) и AI Safety (workspace isolation);

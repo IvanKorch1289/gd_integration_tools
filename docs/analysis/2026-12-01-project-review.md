@@ -23,13 +23,13 @@ Python и с 30 из 35 семейств EIP в виде именованных 
 | # | Главный факт | Доказательство |
 |---|---|---|
 | 1 | Загрузчик плагинов V11 **выключен во всех профилях**: ни один из 12 манифестов не проходит lifecycle | `config_profiles/base.yml:977` (`plugin_loader_enabled: false`), в 4 профилях нет override |
-| 2 | Из «17 протоколов» реальны 12 (MCP выключен по умолчанию), 3 — каркас, 2 — сироты без вызовов | раздел 3.3 |
-| 3 | Заявленные backend'ы без реализации: DB2, OpenSearch, Memcached, FAISS, SFTP/FTP — зависимостей нет в lock-файле | раздел 3.2 |
-| 4 | 80 тестовых файлов никогда не запускаются в CI (все integration, smoke, security) | `tools/run_coverage_grouped.sh:65-74`, `config/test_suites.yml` (9 наборов `not_run`) |
-| 5 | 22 из 75 check-скриптов не подключены ни к CI, ни к Make; `make test` из AGENTS.md не существует | раздел 3.7 |
-| 6 | 262 feature-флага, у 87 % default=True, у 168 описание говорит «default-OFF» | `src/backend/core/config/features/*` |
+| 2 | Из «17 протоколов» реальны 12, 3 — каркас, 2 — не подключены к запуску (функции-сироты; планирование при этом работает через `infrastructure/scheduler/`) | раздел 3.3 |
+| 3 | DB2 и OpenSearch отсутствуют; Memcached, FAISS, SFTP/FTP реализованы, но их зависимости не объявлены в `pyproject`/`uv.lock` | раздел 3.2 |
+| 4 | 80 тестовых файлов никогда не запускаются в основном CI: integration 52, smoke 13, tools 5, security 4, perf 2, property 2, workflow 2 | `tools/run_coverage_grouped.sh:65-74`, `config/test_suites.yml` (9 наборов `not_run`) |
+| 5 | 23 standalone check-скрипта из 75 не подключены ни к CI, ни к Make; таргета `make test` не существует (AGENTS.md исправлен на `make unit-tests`) | раздел 3.7 |
+| 6 | 262 feature-флага, у 87 % default=True, у 167 описание говорит «default-OFF» | `src/backend/core/config/features/*` |
 | 7 | 42 из 89 пакетов core (15,4 тыс. строк) не имеют ни одного потребителя | раздел 3.1 |
-| 8 | Образ Docker не содержит `routes/` и `ai_policies/` | `ops/compose/Dockerfile:71-75,109-113` |
+| 8 | Образ Docker не содержит `routes/` — V11-маршруты в контейнере не загружаются (`ai_policies/` в prod не читается вовсе) | `ops/compose/Dockerfile:71-75,109-113`; `core/di/providers/ai.py:58,412` |
 | 9 | Три inventories DSL расходятся: 391 класс `*Processor`, 94 записи `@processor`, >400 шагов RouteBuilder | раздел 4 |
 | 10 | Документация систематически разошлась с кодом: 15 групп противоречий, 1107 из 1131 файлов вне навигации mkdocs | раздел 3.10 |
 
@@ -132,23 +132,24 @@ Python и с 30 из 35 семейств EIP в виде именованных 
 
 | Возможность | Реально | Каркас / отсутствует |
 |---|---|---|
-| SQL | PostgreSQL, SQLite (dev_light), MySQL, MSSQL, Oracle | **DB2 — отсутствует** (`core/config/db_drivers.py:109-114`: «не поддерживается»; `ibm_db` не установлен) |
-| Cache | Redis, KeyDB (subclass), in-memory, tiered | **Memcached — каркас**: `aiomcache` не объявлен и не установлен |
+| SQL | PostgreSQL, SQLite (dev_light), MySQL, MSSQL, Oracle | **DB2 — отсутствует** (`core/config/db_drivers.py:109-114`: «не поддерживается»; `ibm_db` не объявлен) — при этом рекламируется в `AGENTS.md`, `docs/backends.md`, `ARCHITECTURE.md` |
+| Cache | Redis, KeyDB (subclass), in-memory, tiered | **Memcached — реализован, зависимость `aiomcache` не объявлена** (lazy-import с `RuntimeError` при создании; `cache/backends/memcached.py:45-50`) |
 | Storage | S3, MinIO, LocalFS | — |
 | Messaging | Kafka, RabbitMQ, Redis Streams, NATS | — |
-| Vector | Qdrant, Chroma (CVE-gate) | **FAISS — каркас**: пакет не установлен; `delete` не удаляет векторы (`clients/storage/faiss.py:98-103`) |
+| Vector | Qdrant, Chroma (CVE-gate) | **FAISS — реализован, зависимость `faiss` не объявлена** (`ModuleNotFoundError` при первом обращении, `clients/storage/faiss.py:35`); `delete` не удаляет векторы (`:98-103`, A13) |
 | Secrets | Vault (KV, PKI), env | Consul — только cert-store backend и источник конфига, не secrets-backend |
-| Search | Elasticsearch | **OpenSearch — отсутствует** (одно упоминание в docstring) |
+| Search | Elasticsearch | **OpenSearch — отсутствует** (одно упоминание в docstring `core/interfaces/search.py:17`) |
 | Workflow | Temporal, LiteTemporal, PG runner | PG runner: `replay` → `NotImplementedError` |
 | CDC | Debezium (consumer), polling, LISTEN/NOTIFY, logminer, PG logical | replay у polling/listen-notify — no-op |
 | Notifications | email/SMTP, Telegram, webhook | Slack, SMS, Teams — self-declared scaffolds |
-| Файлы | — | **SFTP/FTP**: `asyncssh`, `aioftp` не объявлены в зависимостях |
+| Файлы | — | **SFTP/FTP**: код есть (`clients/transport/sftp.py`, `ftp.py`), `asyncssh`/`aioftp` не объявлены; `get_sftp_client` без потребителей в `src` |
 
 Гигиена клиентов: пулы и таймауты БД заданы для всех СУБД
 (`database/database/initializer.py:195-209`); все прямые `httpx.AsyncClient`
-имеют явный таймаут. **Без таймаутов**: `hvac.Client` (4 файла), Qdrant,
-Consul, NATS, Mongo (только пул), LISTEN-соединение asyncpg, WSDL zeep; у
-MSSQL нет query timeout. **Blocking I/O внутри async**: синхронные чтения hvac
+имеют явный таймаут. **Таймауты**: неограничены у Qdrant (`timeout=None`), Consul (`timeout=None`), Mongo (нет
+`timeoutMS`, хотя `MongoSettings.timeout` существует) и asyncpg LISTEN (connect 60 с, без
+`command_timeout`); библиотечные default у hvac (30 с), NATS (2 с), zeep (300 с); у MSSQL нет
+query timeout (ADR-0418). **Blocking I/O внутри async**: синхронные чтения hvac
 в `async def` (`secrets/vault_backend.py:165-181`, `secrets/vault_client.py:281`,
 `application/vault_refresher.py:135,196`), разбор WSDL через sync `zeep.Client`
 (`import_gateway/wsdl.py:34,80`).
@@ -164,9 +165,9 @@ MSSQL нет query timeout. **Blocking I/O внутри async**: синхрон�
 
 | Статус | Пакеты | Детали |
 |---|---|---|
-| Реальны (12) | api, soap, sse, websocket, webhook, express, filewatcher, stream, cdc (mgmt API), asyncapi (экспорт спецификации), grpc, mcp | gRPC: 5 ручных servicer'ов реальны, авто-часть — каркас; MCP: `http_enabled=False` по умолчанию |
-| Каркас (3) | graphql, mqtt, http3 | GraphQL: `Query`/`Mutation` без декораторов, 4 типа без резолверов (`graphql/schema.py:134,197`); MQTT: создаётся, но `start()` не вызывается; HTTP/3: opt-in extra |
-| Сироты (2) | email, scheduler | 0 вызовов вне пакета (`ImapMonitor.start()`, `register_scheduled_invocation()`) |
+| Реальны (12) | api, soap, sse, websocket, webhook, express, filewatcher, stream, cdc (mgmt API), asyncapi (экспорт спецификации), grpc, mcp | gRPC: 5 ручных servicer'ов реальны, авто-часть — каркас; MCP: `http_enabled=False` в YAML-профилях (в `docker-compose.light.yml` включён по умолчанию), транспорт — Streamable-HTTP в stateless-режиме |
+| Каркас (3) | graphql, mqtt, http3 | GraphQL: `Query`/`Mutation` не включены в схему (используются только тестами, `graphql/schema.py:134,197`), 4 типа без резолверов; MQTT: создаётся, но `start()` не вызывается; HTTP/3: opt-in extra |
+| Не подключены (2) | email, scheduler | Функции без вызовов в `src` (`ImapMonitor.start()`, `register_scheduled_invocation()` — у последней есть только unit-тесты). Планирование при этом работает через `infrastructure/scheduler/` (`scheduler_manager.py:280-288`); входящая почта доступна только через `EmailSource` в секции `sources:`, которую не задаёт ни один профиль |
 
 Единственный тест заявления «17 протоколов» (`test_17_protocols_smoke.py`)
 проверяет импортируемость. `tests/e2e/test_action_six_protocols.py` вызывает
@@ -256,12 +257,15 @@ capability выделяется до import и отзывается при сб�
   существуют**; тесты запускаются через `unit-tests` / `unit-tests-grouped`;
   `make ci`, `make pr` и `pre-prod-check` («36/36 BLOCKING») не вызываются ни
   одним workflow.
-- Tools: 75 check-скриптов; 27 достигаются из CI, 23 — только Make, 22 — нигде
+- Tools: 75 check-скриптов; 27 достигаются из CI, 23 — только Make, 23 standalone-скрипта — нигде (ещё 3 подключены через `python -m`, `http_contract_app.py` — помощник)
   (среди них `check_feature_flag_debt`, `check_no_high_cardinality_metrics`,
   `check_routebuilder_mro`, `check_routes_capability_gate`,
   `coverage_per_layer_gate`).
-- Тесты: 80 файлов вне CI; 9 наборов `not_run` с причиной «pre-existing
-  failures outside CI scope (ADR-0453)».
+- Тесты: 80 файлов вне CI (integration 52, smoke 13, tools 5, security 4, perf 2,
+  property 2, workflow 2; chaos идёт отдельным workflow). 9 наборов `not_run`: 5 — «pre-existing
+  failures outside CI scope (ADR-0453)» (property, security, smoke, tools, workflow), integration —
+  живые сервисы, perf — pytest-benchmark, factories/fixtures — каталоги-помощники. У ADR-0453 нет
+  даты пересмотра.
 - Типизация: mypy с отключёнными `arg-type`, `assignment`, `union-attr`,
   `call-arg`, `no-untyped-def` (`pyproject.toml:878-889`), бюджет 12 ошибок;
   в `dsl/` 632 `# type: ignore` (420 `attr-defined`). ruff: только `E,F,W,I,S`,
@@ -276,19 +280,26 @@ capability выделяется до import и отзывается при сб�
 
 ### 3.9 Config и feature flags
 
-262 bool-флага в 24 модулях: 228 default=True, 33 False, 1 вычисляемый; у 168
+262 bool-флага в 24 модулях: 228 default=True, 33 False, 1 вычисляемый; у 167
 (64 %) описание говорит «default-OFF», а код — `True`. Флаги сгруппированы по
-спринтам, а не по доменам; lifecycle/expiry нет. `.env.example` — 61 ключ;
+спринтам, а не по доменам. Политика lifecycle описана на бумаге
+(`docs/runbooks/feature-flag-rollout.md`, `tools/checks/feature_flag_registry.toml`), но в
+реестре 125 из 127 владельцев — «TBD@bank.local», 122 срока истекли; гейт
+`check_feature_flag_debt` не подключён; `check_feature_flags.py` (default-OFF) в CI
+снимается только как `--help`-снапшот; цели `make audit-feature-flags` из runbook не существует. `.env.example` — 61 ключ;
 `FEATURE_MULTI_TENANT_RATE_LIMIT_ENABLED` читается кодом, но отсутствует в
 примере; `SENTRY*` нет. Две несовпадающие схемы `feature_flag` в `route.toml`
 (`[route.feature_flag] name=` против `feature_flag = {enabled, gate}`).
 
 ### 3.10 Deploy и observability
 
-Образ: multi-stage, base image и uv по digest, non-root, tini. **Не копируются
-`routes/` и `ai_policies/`** (`ops/compose/Dockerfile:71-75`) — V11-маршруты и
-AI-политики в контейнере отсутствуют. `HEALTHCHECK` — TCP-connect, не HTTP.
-`ruamel-yaml==0.19.1` ставится вне lock-файла (комментарий признаёт это хаком).
+Образ: multi-stage, base image и uv по digest, non-root, tini. **Не копируется
+`routes/`** (`ops/compose/Dockerfile:71-75`) — V11-маршруты в контейнере не загружаются
+(мягкий пропуск с логом info, `services/routes/loader.py:198-203`). `ai_policies/` тоже не
+копируется, но в prod она и не читается: `PolicyResolver` строится с пустыми корнями
+(`core/di/providers/ai.py:58,412`). `HEALTHCHECK` — TCP-connect, не HTTP.
+`ruamel-yaml==0.19.1` ставится вручную: пакет есть в `uv.lock` (0.19.1), но объявлен только
+в dev-группе (`pyproject.toml:749`), хотя импортируется в рантайме (`dsl/workflow/yaml_io.py`).
 Helm: `tag: "1.0.0"` при отсутствии git-tag `v*`; 12 raw-манифестов дублируют
 Helm. Compose: 8 файлов, 47 сервисов.
 
@@ -352,12 +363,12 @@ Control Bus.
 
 | Пробел | Факт | Последствие |
 |---|---|---|
-| Три inventories расходятся | 391 класс `*Processor` (381 имя), 94 `@processor`, >400 шагов builder'а; 10 имён классов продублированы; 151 класс без `to_spec()` | нельзя ответить «сколько процессоров» и сгенерировать полный каталог |
+| Три inventories расходятся | 391 класс `*Processor` (381 имя), 94 `@processor`, >400 шагов builder'а; 10 имён классов продублированы; 153 класса наследуют `to_spec()`, возвращающую `None` (238 переопределяют) | нельзя ответить «сколько процессоров»; round-trip `Pipeline.to_dict/to_yaml` и кодогенерация для 153 процессоров теряют шаг |
 | YAML без схемы | pydantic-модели маршрута нет; параметры проверяются только `TypeError` от `method(**params)` (`build.py:374-380`) | ошибка в параметре видна только при загрузке маршрута |
 | Типизация | 161 метод builder'а возвращает `Any`; 77 миксинов → 420 `type: ignore[attr-defined]` | IDE/типы не помогают |
 | Ошибки | `Exchange.error` — строка; `stop()` без `fail()` финализируется как `completed` | нельзя программно отличить причины |
 | Обнаруживаемость | `click`/`rpa_click`, `print_pdf`/`rpa_pdf`; `AILlMMixin` (опечатка); `dsl/processors/` — shim-дерево рядом с `engine/processors/` | два имени для одного действия |
-| Инструменты | VSCode-расширение нацелено на `.gd`/`.gds`, а не `.dsl.yaml`; LSP без diagnostics; dry-run — имитация задержек (`engine/dry_run.py:3-15`) | визуальная разработка тонкая |
+| Инструменты | VSCode-расширение нацелено на `.gd`/`.gds`, а не `.dsl.yaml`; LSP публикует диагностику, но нет `definition`; dry-run — имитация задержек, не выполнение (`engine/dry_run.py:102-143`) | визуальная разработка тонкая |
 | Гейты не в CI | `dsl_complexity`, `check_routebuilder_mro`, `check_routes_capability_gate`, `check_dsl_processors_imports` | ограничения не действуют |
 | Документация | 33 % методов builder'а упомянуты в docs; `do_try`, `throttle`, `split`, `resequence`, `wire_tap`, `dead_letter` — 0 примеров; `docs/dsl/index.md` называет несуществующие `invoke_llm`, `from_db` | пользователь узнаёт о шагах из исходников |
 | Не используется | `@service_dsl` — 0 применений, 0 `service.toml`; `dsl/contracts/` не существует (реально `core/route_contract/`) | заявленный механизм мёртв |
@@ -420,7 +431,7 @@ Control Bus.
 | Camel | единый каталог компонентов с генерируемой документацией и схемой | `builders/step_catalog.py` → источник правды для `@processor`, схем и docs |
 | Camel Kamelets | готовые шаблоны коннекторов «из коробки» | 19 YAML-blueprints + 7 пакетов `routes/` довести до библиотеки эталонных маршрутов |
 | WSO2 MI / Mule | protocol-level connectors как универсальный слой | довести GraphQL/gRPC авто-часть до реального состояния либо объявить ручной |
-| Airflow 3 | DAG versioning + обязательный набор гейтов | workflow-версионирование есть; гейты — подключить (раздел 7, п. 4) |
+| Airflow 3 | DAG versioning + обязательный набор гейтов | workflow-версионирование есть; гейты — подключить (раздел 7, п. 9) |
 | Temporal | явные лимиты истории и Continue-AsNew | уже реализовано; задокументировать в `docs/workflows/` |
 | n8n / Logic Apps | MCP trigger/client «из коробки», UX дизайнера | включить MCP хотя бы в staging; визуальный редактор — решение владельца |
 
@@ -450,9 +461,9 @@ Control Bus.
 
 | ID | Находка | Доказательство | Статус |
 |---|---|---|---|
-| A1 | Загрузчик плагинов выключен во всех профилях | `config_profiles/base.yml:977`; legacy `get_plugin_loader()` всегда raise и глушится (`services/plugins/loader/__init__.py:343-353`) | CONFIRMED |
-| A2 | «17 протоколов»: 12 реальны, 3 каркас, 2 сироты | раздел 3.3; `test_17_protocols_smoke.py` проверяет только импорт | CONFIRMED |
-| A3 | Не реализованы DB2, OpenSearch, Memcached, FAISS, SFTP/FTP | `core/config/db_drivers.py:109-114`; `pyproject.toml` (только mypy-ignore), `uv.lock` | CONFIRMED |
+| A1 | Загрузчик плагинов выключен во всех профилях: 7 actions (`credit_pipeline.*` ×5, `osint_agent.report`, `jupyter.hub.run`) не регистрируются, маршруты `osint_agent` и `jupyter_hub_run` помечаются `missing_plugins`, capabilities плагинов не объявляются | `config_profiles/base.yml:977`; `lifecycle/plugin_loader.py:47-49`; `services/routes/loader.py:309-320`; риск включения — дублирование регистрации и перезапись `payload_model` (`artifacts/current_audit/CODE_AUDIT_2026-11-18.md:157`) | CONFIRMED |
+| A2 | «17 протоколов»: 12 реальны, 3 каркас, 2 не подключены (сироты — на уровне функций) | раздел 3.3; `test_17_protocols_smoke.py` проверяет только импорт | CONFIRMED |
+| A3 | DB2 и OpenSearch отсутствуют; Memcached, FAISS, SFTP/FTP реализованы без объявленных зависимостей | `core/config/db_drivers.py:109-114`; `pyproject.toml:1064-1077` (только mypy-ignore), `uv.lock` | CONFIRMED |
 | A4 | `tech.send_email` → `AttributeError` в рантайме | `ActionHandlerRegistry.dispatch(ActionCommandSchema(action="tech.send_email"))` | CONFIRMED |
 | A5 | gRPC-авточасть: `CreateMany` → UNIMPLEMENTED; 2 сервиса без servicer; `rpc CreateMany(UserSchemaIn)` | `grpc/auto_servicer.py:301-312`, `grpc/grpc_server/server.py:118-122`, `grpc/protobuf/auto/users.proto:37` | CONFIRMED |
 | A6 | GraphQL: `Query`/`Mutation` без декораторов, 4 типа без резолверов | `graphql/schema.py:134,197`, `graphql/types.py` | CONFIRMED |
@@ -463,16 +474,18 @@ Control Bus.
 | A11 | Два сборщика HTTP-метрик с именем `PrometheusMiddleware` — каждый запрос инструментируется дважды | рантайм: 2 экземпляра в `app.user_middleware`; `monitoring.py:180`, `setup_middlewares.py:310-315` | CONFIRMED |
 | A12 | Гейт сложности DSL считал несуществующие `try_catch`/`try`/`catch` | `tools/checks/dsl_complexity.py:51-65` (до правки) | FIXED `4d8ee0f52` |
 | A13 | `FAISSVectorStore.delete` не удаляет векторы из индекса | `clients/storage/faiss.py:98-103` | CONFIRMED |
-| A14 | Образ Docker не содержит `routes/` и `ai_policies/`; `ruamel-yaml` вне lock; HEALTHCHECK — TCP | `ops/compose/Dockerfile:69,71-75,109-113,120` | CONFIRMED |
+| A14 | Образ Docker не содержит `routes/` (маршруты не загружаются); `ruamel-yaml` объявлен только в dev-группе и ставится вручную; HEALTHCHECK — TCP | `ops/compose/Dockerfile:69,71-75,109-113,120`; `pyproject.toml:749`; `uv.lock:9054` | CONFIRMED |
 | A15 | `make test` отсутствует; AGENTS.md предписывает `make lint && make type-check && make test` | `make/pipelines.mk:40-45` (есть только `unit-tests*`) | CONFIRMED |
-| A16 | 80 тестовых файлов вне CI; 9 наборов `not_run` | `tools/run_coverage_grouped.sh:65-74`, `config/test_suites.yml` | CONFIRMED |
-| A17 | 22 check-скрипта не подключены; `ai-pr-review.yml` — два полных прогона с `continue-on-error` и фиксированный комментарий | `.github/workflows/ai-pr-review.yml:46,74-96` | CONFIRMED |
+| A16 | 80 тестовых файлов вне CI; 9 наборов `not_run` (5 — «pre-existing failures», без даты пересмотра) | `tools/run_coverage_grouped.sh:65-74`, `config/test_suites.yml`, `docs/adr/0453-grouped-coverage-run.md` | CONFIRMED |
+| A17 | 23 standalone check-скрипта не подключены; `ai-pr-review.yml` — два полных прогона с `continue-on-error` и фиксированный комментарий | `.github/workflows/ai-pr-review.yml:46,74-96` | CONFIRMED |
 | A18 | Линтер слоёв пропускает 87 cross-layer импортов core по имени файла | `tools/check_layers.py:455-463` | CONFIRMED |
 | A19 | 42 пакета core без потребителей (15 434 строки) | AST-подсчёт импортёров | CONFIRMED |
-| A20 | Feature flags: 262, 87 % default=True, 168 описаний противоречат коду | `core/config/features/*` | CONFIRMED |
+| A20 | Feature flags: 262, 87 % default=True, 167 описаний противоречат коду; lifecycle-реестр с заглушками владельцев и истёкшими сроками | `core/config/features/*`, `tools/checks/feature_flag_registry.toml` | CONFIRMED |
 | A21 | Документация: статус готовности, пути, счётчики, «LangChain», Sphinx-директивы, 1107 файлов вне nav | раздел 8.2 | часть FIXED (раздел 8) |
 | A22 | `/ws/invocations`: docstring обещает auth до `accept()`, код делает `accept()` → auth → `close(1008)`; `/ws` — отказ до accept (HTTP 403) | `ws_invocations.py:60-77`, `ws_handler.py:255-263` | CONFIRMED (расхождение, не уязвимость) |
-| A23 | MCP: сервер выключен по умолчанию; ревизия протокола 2026-07-28 (stateless, без сессий) — соответствие FastMCP не проверялось | `core/config/ai_stack.py:293` | НЕ ПРОВЕРЕНО |
+| A23 | MCP: в YAML-профилях выключен, в light-compose включён; транспорт — Streamable-HTTP stateless (`stateless_http=True`), без session-id и без SSE; установленный SDK `mcp` 1.30.0 поддерживает ревизию до 2025-11-25 (FastMCP 3.4.11); docstring `http_server.py:3` всё ещё говорит «HTTP/SSE» | `entrypoints/mcp/http_server.py:50-51`, `uv.lock:2404,5454` | CONFIRMED |
+| A24 | 4 роутера (`rag_ingest`, `agent_memory`, `notebooks`, `search`) — «голые» `APIRouter()` без auth-guard: только глобальная аутентификация; нарушает правило V7 (`CLAUDE.md:224`) и контракт `tools/check_auth_coverage.py`, который не видит маршруты, построенные через builder | `entrypoints/api/v1/endpoints/{rag_ingest.py:23,agent_memory.py:166,notebooks.py:180,search.py:278}` | CONFIRMED |
+| A25 | Гейт сложности DSL (после `4d8ee0f52`) не считает вложенные ключи `switch`/`cases`/`default`, `fallback_processors`, `tap_processors`, `request_info_processors`, `variant_a`/`variant_b`, `branches` как list-of-lists; предсуществующий двойной счёт `choice` в цикломатике | `tools/checks/dsl_complexity.py:129-145`; аннотации — `yaml_loader/build.py:218-237` | CONFIRMED |
 
 ## 7. Предложения
 
@@ -485,37 +498,38 @@ Control Bus.
 |---|---|---|---|
 | 1 | Решить судьбу загрузчика плагинов: включить `v11.plugin_loader_enabled` хотя бы в `staging` и прогнать lifecycle 12 манифестов, либо убрать заявление о plugin-системе из README/AGENTS.md | A1: строгий контракт написан, но не работает ни в одном профиле | M |
 | 2 | Привести «17 протоколов» к факту: в README — таблица «реально / каркас / сирота»; сироты email/scheduler либо подключить, либо удалить; MQTT — запускать в lifespan или удалить | A2 | S (документы) / M (код) |
-| 3 | Backend'ы без реализации (DB2, OpenSearch, Memcached, FAISS, SFTP/FTP): объявить зависимости в `pyproject` (решение владельца по lock-файлу) либо пометить «не поддерживается» в коде и docs | A3, A13 | S |
+| 3 | Backend'ы без объявленных зависимостей (DB2, OpenSearch отсутствуют; Memcached, FAISS, SFTP/FTP): объявить extras в `pyproject` (решение владельца по lock-файлу) либо пометить «не поддерживается / нужен extra» в docs и добавить fail-fast по образцу `db_drivers.ensure_driver_available` | A3, A13 | S |
 | 4 | Убрать мёртвые поверхности: `tech.send_email` (перенаправить на `notify.email` либо удалить вместе с `SystemService.send_email` и стабом `/tech/send-email`), `api/mobile/`, `api/versioning.py`, GraphQL-схему без резолверов | A4, A6 | S–M |
 | 5 | Перевести синхронные вызовы hvac/zeep в async-путях на `asyncio.to_thread` (с блокировкой на клиент) и задать таймауты Vault/Qdrant/Consul/NATS/Mongo | A9, A10 — нарушают правило проекта «никаких blocking I/O в async» | M |
 | 6 | Один сборщик HTTP-метрик (дашборды используют собственный: `http_requests_total`) | A11 | S |
 | 7 | gRPC: пересобрать авто-прото (`CreateMany` со списком, `Get` с id), добавить servicer'ы `OrderKindService`/`UserService` — либо объявить gRPC «ручной, 3 сервиса» | A5 | M |
+| 8 | Явный auth-guard (router-level `require_auth([API_KEY, JWT])`) для 4 роутеров без него — требование V7 | A24 | S |
 
 ### P1 — чтобы гарантии проверялись автоматически
 
 | № | Что | Почему | Размер |
 |---|---|---|---|
-| 8 | Подключить незадействованные гейты в `lint.yml`/`test.yml`: `check_feature_flag_debt`, `check_no_high_cardinality_metrics`, `check_routebuilder_mro`, `check_routes_capability_gate`, `check_dsl_processors_imports`, `coverage_per_layer_gate`, `dsl_complexity`; `pre-prod-check` — в ночной workflow | A17 | S |
-| 9 | Разобрать 80 файлов вне CI: починить или удалить (ADR-0453 называет их «pre-existing failures») — интеграционные и security-тесты не должны быть выключены | A16 | M–L |
-| 10 | `ai-pr-review.yml`: убрать повторный полный прогон тестов и фиксированный комментарий, оставить только ревью-задачу | A17 | S |
-| 11 | Линтер слоёв: заменить исключения по имени файла (`*facade*`, `core/api/*`) на явный список модулей с ratchet на 87 импортов | A18 | S |
-| 12 | Feature flags: lifecycle (owner, expiry, sunset), сгруппировать по доменам, исправить 168 описаний; инструмент уже есть | A20 | M |
-| 13 | 42 пакета core без потребителей — архивировать либо подключить (начать с 7-модульных «cockpits» на 1 тест) | A19 | M |
-| 14 | Образ: добавить `routes/` и `ai_policies/` (или убрать их из репозитория), `ruamel-yaml` в `[project].dependencies`, HEALTHCHECK на `/health/live`, Helm tag из `image.yml` | A14 | S |
-| 15 | Единый каталог DSL: `step_catalog.py` как источник правды для `@processor`, JSON-схем (45 на >400 шагов) и документации; `to_spec()` для 151 процессора | раздел 4.3 | M–L |
-| 16 | Pydantic-схема YAML-маршрута вместо проверки `TypeError`'ом | раздел 4.3 | M |
-| 17 | Дособрать доменное разделение: клиенты СКБ/DaData, настройки, enum'ы, доменные роутеры — в `extensions/` (продолжить ADR-0457) | раздел 3.6 | L |
+| 9 | Подключить незадействованные гейты в `lint.yml`/`test.yml`: `check_feature_flag_debt`, `check_no_high_cardinality_metrics`, `check_routebuilder_mro`, `check_routes_capability_gate`, `check_dsl_processors_imports`, `coverage_per_layer_gate`, `dsl_complexity`; `pre-prod-check` — в ночной workflow | A17 | S |
+| 10 | Разобрать 80 файлов вне CI: починить или удалить (ADR-0453 называет их «pre-existing failures») — интеграционные и security-тесты не должны быть выключены | A16 | M–L |
+| 11 | `ai-pr-review.yml`: убрать повторный полный прогон тестов и фиксированный комментарий, оставить только ревью-задачу | A17 | S |
+| 12 | Линтер слоёв: заменить исключения по имени файла (`*facade*`, `core/api/*`) на явный список модулей с ratchet на 87 импортов | A18 | S |
+| 13 | Feature flags: lifecycle (owner, expiry, sunset), сгруппировать по доменам, исправить 168 описаний; инструмент уже есть | A20 | M |
+| 14 | 42 пакета core без потребителей — архивировать либо подключить (начать с 7-модульных «cockpits» на 1 тест) | A19 | M |
+| 15 | Образ: добавить `routes/` и `ai_policies/` (или убрать их из репозитория), `ruamel-yaml` в `[project].dependencies`, HEALTHCHECK на `/health/live`, Helm tag из `image.yml` | A14 | S |
+| 16 | Единый каталог DSL: `step_catalog.py` как источник правды для `@processor`, JSON-схем (45 на >400 шагов) и документации; `to_spec()` для 151 процессора | раздел 4.3 | M–L |
+| 17 | Pydantic-схема YAML-маршрута вместо проверки `TypeError`'ом | раздел 4.3 | M |
+| 18 | Дособрать доменное разделение: клиенты СКБ/DaData, настройки, enum'ы, доменные роутеры — в `extensions/` (продолжить ADR-0457) | раздел 3.6 | L |
 
 ### P2 — долговременная гигиена
 
 | № | Что | Почему | Размер |
 |---|---|---|---|
-| 18 | Навигация mkdocs для 1 107 файлов вне nav (минимум — индексы `roadmap`, `audit`, `retros`, `adr`); перегенерировать `adr/INDEX.md` (241 запись на 418 ADR). Sphinx-директивы `{toctree}` уже заменены (раздел 8.1) | A21 | S |
-| 19 | mypy: включать обратно отключённые коды (`arg-type`, `assignment`, `union-attr`, `call-arg`) по одному пакету с бюджетом; уменьшать 632 `type: ignore` в `dsl/` | раздел 3.7 | L |
-| 20 | Один публичный фасад расширений: `core.api` (64 импортёра) вместо трёх (`sdk`, prelude, `core.api`) | раздел 3.6 | M |
-| 21 | Сверить MCP-транспорт с ревизией 2026-07-28; включить MCP в `staging` | A23 | S |
-| 22 | Наблюдаемость: правила алертов (сейчас 7), scrape-конфиг, дашборды в одном каталоге, `/metrics` за аутентификацией | раздел 3.10 | S |
-| 23 | `/ws/invocations`: привести порядок `accept`/auth к `/ws` либо исправить docstring | A22 | S |
+| 19 | Навигация mkdocs для 1 107 файлов вне nav (минимум — индексы `roadmap`, `audit`, `retros`, `adr`); перегенерировать `adr/INDEX.md` (241 запись на 418 ADR). Sphinx-директивы `{toctree}` уже заменены (раздел 8.1) | A21 | S |
+| 20 | mypy: включать обратно отключённые коды (`arg-type`, `assignment`, `union-attr`, `call-arg`) по одному пакету с бюджетом; уменьшать 632 `type: ignore` в `dsl/` | раздел 3.7 | L |
+| 21 | Один публичный фасад расширений: `core.api` (64 импортёра) вместо трёх (`sdk`, prelude, `core.api`) | раздел 3.6 | M |
+| 22 | MCP: обновить SDK (решение владельца по lock-файлу): установленный `mcp` 1.30.0 поддерживает ревизию протокола до 2025-11-25, спецификация тем временем перешла на 2026-07-28 (stateless-модель уже соблюдается); исправить docstring `http_server.py:3` («HTTP/SSE») | A23 | S |
+| 23 | Наблюдаемость: правила алертов (сейчас 7), scrape-конфиг, дашборды в одном каталоге, `/metrics` за аутентификацией | раздел 3.10 | S |
+| 24 | `/ws/invocations`: привести порядок `accept`/auth к `/ws` либо исправить docstring | A22 | S |
 
 ## 8. Актуализация документации в этом проходе
 

@@ -136,8 +136,8 @@ Inline-числа в тексте README могут разойтись с фак
 
 Статусы на 2026-12-01: реальны REST, SOAP/WSDL, SSE, WebSocket, Webhook,
 stream (RabbitMQ / Redis Streams), Express, filewatcher, CDC; gRPC — ручные
-servicer'ы (Order, File, Invoker), авто-часть — каркас; MCP выключен по
-умолчанию (`MCP__HTTP_ENABLED=true`); GraphQL, MQTT, HTTP/3 — каркас; email и
+servicer'ы (Order, File, Invoker), авто-часть — каркас; MCP выключен в YAML-профилях
+(`MCP__HTTP_ENABLED=true`; в `docker-compose.light.yml` включён); GraphQL, MQTT, HTTP/3 — каркас; email и
 scheduler не подключены. Детали — в [анализе проекта](docs/analysis/2026-12-01-project-review.md), раздел 3.3.
 
 ## Бизнес-actions

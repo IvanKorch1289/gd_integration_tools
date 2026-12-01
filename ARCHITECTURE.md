@@ -164,8 +164,8 @@ files       │  (debounce=500 ms)     │
 
 Статусы пакетов на 2026-12-01: реальны api, soap, sse, websocket, webhook, express,
 filewatcher, stream, cdc, asyncapi (экспорт спецификации), grpc (ручные
-servicer'ы), mcp (выключен по умолчанию); каркас — graphql, mqtt, http3; не
-подключены к запуску — email, scheduler. Доказательства — в
+servicer'ы), mcp (выключен в YAML-профилях, включён в light-compose); каркас — graphql, mqtt, http3; не
+подключены к запуску — email, scheduler (планирование работает через `infrastructure/scheduler/`). Доказательства — в
 `docs/analysis/2026-12-01-project-review.md`, раздел 3.3.
 
 Middleware (`src/backend/entrypoints/middlewares/`): Prometheus, TrustedHost,
@@ -361,7 +361,10 @@ Rate Limiter построен по canonical 4-layer pattern:
   для smoke-теста /mcp нужен production profile или `MCP__HTTP_ENABLED=true` env override.
   D-AUDIT-20810 print() в `_mount_mcp_http` — документированный workaround для granian
   logger filter (см. `app_factory.py:120-124`), НЕ dead code.
-- **Memcached** — РЕАЛЬНЫЙ backend (`infrastructure/cache/backends/memcached.py`, aiomcache).
+- **Memcached** — РЕАЛЬНЫЙ backend (`infrastructure/cache/backends/memcached.py`, aiomcache),
+  но зависимость `aiomcache` не объявлена в `pyproject`/`uv.lock`: без неё создание backend'а
+  падает с `RuntimeError`. DB2 не поддерживается (`core/config/db_drivers.py`); OpenSearch
+  отсутствует; для FAISS и SFTP/FTP зависимости (`faiss`, `asyncssh`, `aioftp`) тоже не объявлены.
   Документация ранее ошибочно помечала как stub.
 - **ClamAV** — РЕАЛЬНЫЙ сервис в `ops/compose/docker-compose.yml:166-191` (`clamav/clamav:stable`)
   + `core/interfaces/antivirus.py::AntivirusBackend`. Документация ранее ошибочно
@@ -525,7 +528,7 @@ Caller может явно вызвать `reset_degradation()` для форс�
 | **L3** | Routes Architecture | `routes/`, `extensions/`, `core/interfaces/plugin.py`, `services/plugins/loader/`, `dsl/builders/base/` | **6.5** | RouteBuilder (>400 методов, 77 миксинов); V11 `plugin.toml`; Hot-Swap; `@processor` декоратор |
 | **L4** | AI Pipelines | `services/ai/`, `core/ai/`, `entrypoints/mcp/`, `infrastructure/cache/rag/` | **6.5** | `AIWorkspaceManager` + `AIFsFacade`; FastMCP auto-export; RAG 3-tier cache; LangMem; PydanticAI agents |
 | **L5** | RPA Pipelines | `services/rpa/`, `backend/windows_worker/`, `dsl/engine/processors/{rpa,rpa_banking}.py` | **5.0** | `PlaywrightBrowserPool`; Win-worker FastAPI sidecar (COM + desktop); 8 browser-процессоров |
-| **L6** | Data & State | `infrastructure/{database,cache,storage,secrets,clients}/`, `schemas/`, `dsl/contracts/` | **3.0** ⚠️ | `SmartSessionManager` (read replica); `ConnectionReuseManager`; `SecretBroker` (env/vault dispatch); Outbox pattern; multi-backend (PG/Oracle/MSSQL/MySQL/DB2) |
+| **L6** | Data & State | `infrastructure/{database,cache,storage,secrets,clients}/`, `schemas/`, `dsl/contracts/` | **3.0** ⚠️ | `SmartSessionManager` (read replica); `ConnectionReuseManager`; `SecretBroker` (env/vault dispatch); Outbox pattern; multi-backend (PG/Oracle/MSSQL/MySQL; DB2 не поддерживается) |
 | **L7** | Observability | `infrastructure/observability/`, `infrastructure/audit/`, `infrastructure/logging/` | **5.0** | OTel SDK + 9 auto-instr.; structlog batching; LogSink ABC (console/disk/Graylog); ClickHouse audit; `TaskRegistry` + Watchdog; 11 Grafana dashboards |
 | **L8** | Security | `core/{security,auth,ai,net}/`, `infrastructure/{secrets,security,policy}/` | **7.0** ✅ | CapabilityGate (LRU + subset); WAF strict + `OutboundHttpClient`; AI Safety workspace; webhook HMAC; immutable audit-log; Casbin/OPA (S17 wiring) |
 | **L9** | DevOps & Deploy | `ops/compose/`, `Makefile`, `manage.py`, `.github/workflows/`, `deploy/` | **5.0** | Multi-stage Dockerfile (nonroot+tini); Blue/Green pattern; health endpoints; Granian RSGI; K8s HPA (Temporal worker); Helm chart (Sprint 18 NEW) |
