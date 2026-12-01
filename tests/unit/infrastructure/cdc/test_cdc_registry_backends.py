@@ -239,7 +239,7 @@ async def test_listen_notify_subscribe_yields_event(
 
     connection = _FakeAsyncpgConnection()
 
-    async def _fake_connect(_dsn: str) -> _FakeAsyncpgConnection:
+    async def _fake_connect(_dsn: str, **_kwargs: Any) -> _FakeAsyncpgConnection:
         return connection
 
     monkeypatch.setattr(asyncpg, "connect", _fake_connect)
@@ -270,6 +270,38 @@ async def test_listen_notify_subscribe_yields_event(
     assert event.timestamp == datetime(2026, 4, 19, 12, 0, tzinfo=UTC)
 
     await backend.close()
+
+
+@pytest.mark.unit
+@pytest.mark.asyncio
+async def test_listen_notify_connect_has_command_timeout(
+    monkeypatch: pytest.MonkeyPatch,
+) -> None:
+    """``LISTEN`` выполняется с ``command_timeout``.
+
+    connect ограничен default asyncpg (60 с), а сама команда ``LISTEN`` — нет:
+    на сервере, принявшем соединение и переставшем отвечать, подписка
+    зависала навсегда без ошибки.
+    """
+    import asyncpg
+
+    connect_kwargs: dict[str, Any] = {}
+
+    async def _fake_connect(_dsn: str, **kwargs: Any) -> _FakeAsyncpgConnection:
+        connect_kwargs.update(kwargs)
+        return _FakeAsyncpgConnection()
+
+    monkeypatch.setattr(asyncpg, "connect", _fake_connect)
+
+    backend = ListenNotifyCDCBackend(dsn="postgresql://test:test@localhost/test")
+    generator = backend.subscribe(tables=["orders"])
+    task = asyncio.create_task(generator.__anext__())
+    await asyncio.sleep(0.05)
+    task.cancel()
+    with pytest.raises(asyncio.CancelledError):
+        await task
+
+    assert connect_kwargs.get("command_timeout") == 30.0
 
 
 @pytest.mark.unit

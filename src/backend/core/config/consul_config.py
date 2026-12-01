@@ -26,6 +26,9 @@ _logger = get_logger("core.config.consul")
 
 __all__ = ("ConsulConfigStore",)
 
+#: Wait blocking-query в :meth:`ConsulConfigStore.watch`, секунд.
+_WATCH_WAIT_S = 30
+
 
 class ConsulConfigStore:
     """Клиент Consul KV с локальным кэшем и blocking-query watch.
@@ -35,6 +38,10 @@ class ConsulConfigStore:
         port: Порт HTTP API (default 8500).
         scheme: ``http`` или ``https``.
         token: ACL-токен (опционально).
+        timeout: Таймаут HTTP-запросов, секунд. python-consul применяет его
+            ко всем запросам, включая long-poll ``watch`` (``wait=30s``),
+            поэтому default больше wait; меньшее значение обрывало бы
+            long-poll ``ReadTimeout``.
 
     """
 
@@ -45,11 +52,13 @@ class ConsulConfigStore:
         *,
         scheme: str = "http",
         token: str | None = None,
+        timeout: float = _WATCH_WAIT_S + 10.0,
     ) -> None:
         self._host = host
         self._port = port
         self._scheme = scheme
         self._token = token
+        self._timeout = timeout
         self._cache: dict[str, Any] = {}
         self._client: Any | None = None
 
@@ -58,8 +67,13 @@ class ConsulConfigStore:
         if self._client is None:
             import consul
 
+            # python-consul не задаёт timeout (requests ждал бы ответ бесконечно).
             self._client = consul.Consul(
-                host=self._host, port=self._port, scheme=self._scheme, token=self._token
+                host=self._host,
+                port=self._port,
+                scheme=self._scheme,
+                token=self._token,
+                timeout=self._timeout,
             )
         return self._client
 
@@ -151,7 +165,7 @@ class ConsulConfigStore:
         index: int | None = None
         while True:
             try:
-                index, data = client.kv.get(key, index=index, wait="30s")
+                index, data = client.kv.get(key, index=index, wait=f"{_WATCH_WAIT_S}s")
             except RuntimeError:
                 raise
             except Exception as exc:

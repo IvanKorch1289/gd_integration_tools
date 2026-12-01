@@ -142,3 +142,25 @@ class TestConsulConfigStore:
     def test_watch_graceful_on_init_error(self, store: ConsulConfigStore) -> None:
         with patch("consul.Consul", side_effect=ImportError("no module")):
             store.watch("key")  # не бросает
+
+
+class TestConsulConfigStoreTimeout:
+    """python-consul: timeout общий для всех запросов, включая blocking long-poll ``watch``.
+
+    ``watch`` держит запрос с ``wait=30s``: таймаут клиента меньше ``wait``
+    обрывал бы long-poll ``ReadTimeout`` каждые N секунд (hot-reload сломан),
+    поэтому таймаут обязан покрывать wait.
+    """
+
+    def test_client_timeout_is_set_and_covers_watch_wait(self) -> None:
+        with patch("consul.Consul") as consul_cls:
+            consul_cls.return_value.kv.get.side_effect = RuntimeError("stop")
+            store = ConsulConfigStore(host="consul.test")
+            with pytest.raises(RuntimeError, match="stop"):
+                store.watch("key")
+
+        wait = consul_cls.return_value.kv.get.call_args.kwargs["wait"]
+        wait_s = int(wait.removesuffix("s"))
+        timeout = consul_cls.call_args.kwargs["timeout"]
+        assert timeout is not None
+        assert timeout > wait_s

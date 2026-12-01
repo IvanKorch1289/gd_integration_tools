@@ -275,3 +275,28 @@ class TestCertStoreFromSettingsDispatch:
         store = CertStore.from_settings(settings)
         assert isinstance(store._backend, ConsulCertBackend)
         assert store._backend._base == "custom/certs"
+
+
+class TestConsulCertBackendTimeout:
+    """python-consul не задаёт timeout: ``requests`` без timeout ждёт ответ бесконечно.
+
+    ``get()`` сертификата идёт через ``asyncio.to_thread`` — при «чёрной дыре»
+    на пути к Consul (соединение установлено, ответа нет) чтение висело
+    вместе с потоком пула навсегда. Явный timeout на клиенте.
+    """
+
+    @pytest.mark.asyncio
+    async def test_client_created_with_default_timeout(self) -> None:
+        client = FakeConsulClient()
+        with patch("consul.Consul", return_value=client, create=True) as consul_cls:
+            await ConsulCertBackend().get("svc")
+
+        assert consul_cls.call_args.kwargs["timeout"] == 10.0
+
+    @pytest.mark.asyncio
+    async def test_custom_timeout_is_passed_to_client(self) -> None:
+        client = FakeConsulClient()
+        with patch("consul.Consul", return_value=client, create=True) as consul_cls:
+            await ConsulCertBackend(timeout=3.5).get("svc")
+
+        assert consul_cls.call_args.kwargs["timeout"] == 3.5

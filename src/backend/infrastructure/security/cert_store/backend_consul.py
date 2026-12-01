@@ -42,6 +42,9 @@ class ConsulCertBackend(CertBackend):
         host: Consul host (default ``"localhost"``).
         port: Consul port (default 8500).
         token: ACL token (опционально).
+        timeout: Таймаут HTTP-запросов к Consul, секунд (default 10).
+            python-consul не задаёт timeout — без него ``requests`` ждёт
+            ответ бесконечно.
 
     """
 
@@ -53,11 +56,13 @@ class ConsulCertBackend(CertBackend):
         host: str = "localhost",
         port: int = 8500,
         token: str | None = None,
+        timeout: float = 10.0,
     ) -> None:
         self._base = base_path.rstrip("/")
         self._host = host
         self._port = port
         self._token = token
+        self._timeout = timeout
         self._client: Any | None = None
 
     def _client_factory(self) -> Callable[[], Any]:
@@ -68,7 +73,10 @@ class ConsulCertBackend(CertBackend):
                 import consul
 
                 self._client = consul.Consul(
-                    host=self._host, port=self._port, token=self._token
+                    host=self._host,
+                    port=self._port,
+                    token=self._token,
+                    timeout=self._timeout,
                 )
             return self._client
 

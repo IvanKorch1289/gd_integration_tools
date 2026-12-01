@@ -40,6 +40,10 @@ _logger = get_logger("cdc.listen_notify_backend")
 
 #: Максимум непрочитанных notify-payload'ов в очереди.
 _QUEUE_MAXSIZE = 1000
+#: Таймаут команд на соединении (``LISTEN``/``UNLISTEN``), секунд. Connect
+#: ограничен default asyncpg (60 с), а без ``command_timeout`` команда на
+#: сервере, который принял соединение и перестал отвечать, висит бесконечно.
+_COMMAND_TIMEOUT_S = 30.0
 
 
 class ListenNotifyCDCBackend(CDCSource):
@@ -162,7 +166,7 @@ class ListenNotifyCDCBackend(CDCSource):
             return
 
         try:
-            conn = await asyncpg.connect(dsn)
+            conn = await asyncpg.connect(dsn, command_timeout=_COMMAND_TIMEOUT_S)
         except Exception as exc:
             _logger.error("CDC listen/notify: connection failed: %s", exc)
             return
