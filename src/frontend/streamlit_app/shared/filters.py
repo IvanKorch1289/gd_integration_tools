@@ -1,7 +1,7 @@
-"""Reusable filter components for Streamlit pages (Sprint 43 W2).
+"""Reusable filter components for Streamlit pages.
 
 TD-008 Group 3 (P2 dup group): filter+search boilerplate pattern repeated
-across 48 / 69 pages (audit S42 W3, 2026-06-09):
+across 48 / 69 pages (audit, 2026-06-09):
 
 - text_search: st.text_input wrapper для search inputs (7 pages).
 - multiselect_filter: st.multiselect wrapper с type-safe defaults (9 pages).

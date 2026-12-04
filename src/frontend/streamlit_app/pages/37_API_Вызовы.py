@@ -70,7 +70,7 @@ if st.button("Отправить", type="primary"):
             try:
                 st.json(resp.json())
             except ValueError, TypeError:
-                # cycle-9/D-AUDIT-1039: narrow exceptions + observability.
+                # D-AUDIT-1039: narrow exceptions + observability.
                 # ValueError для malformed JSON, TypeError для wrong
                 # response type.
                 st.code(resp.text[:10_000])
@@ -86,7 +86,7 @@ if st.button("Отправить", type="primary"):
             )
             st.session_state["api_history"] = st.session_state["api_history"][:20]
         except httpx.HTTPError as exc:
-            # P2-10: network/timeout; ошибки JSON-парса ответа обработаны
+            # network/timeout; ошибки JSON-парса ответа обработаны
             # вложенным except (ValueError, TypeError) выше.
             st.error(str(exc))
 

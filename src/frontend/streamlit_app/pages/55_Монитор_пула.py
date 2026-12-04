@@ -1,4 +1,4 @@
-"""Streamlit-страница Монитор пулов (S7 K5).
+"""Streamlit-страница Монитор пулов.
 
 Назначение
 ----------
@@ -41,7 +41,7 @@ try:
 
     _flag_enabled: bool = bool(getattr(_ff, "pool_monitor_enabled", False))
 except ImportError, AttributeError, RuntimeError:
-    # cycle-9/D-AUDIT-1056: narrow exceptions + observability.
+    # D-AUDIT-1056: narrow exceptions + observability.
     # ImportError — features module missing, AttributeError — API change,
     # RuntimeError — feature_flags unavailable.
     st.error("Не удалось выполнить запрос — проверьте подключение к серверу")
@@ -152,7 +152,7 @@ def _fetch_snapshot() -> tuple[dict[str, Any], bool]:
         TypeError,
         AttributeError,
     ):
-        # cycle-9/D-AUDIT-1057: narrow exceptions + observability (mirror
+        # D-AUDIT-1057: narrow exceptions + observability (mirror
         # D-AUDIT-1054 для resilience/snapshot).
         st.error("Не удалось выполнить запрос — проверьте подключение к серверу")
         return _mock_pools_snapshot(), False

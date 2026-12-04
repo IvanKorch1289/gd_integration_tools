@@ -145,7 +145,7 @@ def list_plugins(status_filter: str = "all") -> list[dict[str, Any]]:
         TypeError,
         httpx.HTTPError,
     ) as plugins_exc:
-        # cycle-9/D-AUDIT-1077: narrow exceptions + observability.
+        # D-AUDIT-1077: narrow exceptions + observability.
         # httpx.HTTPError обязателен: httpx.ConnectError НЕ является
         # подклассом builtin ConnectionError (MRO: ConnectError → NetworkError
         # → TransportError → RequestError → HTTPError → Exception). Без него
@@ -198,7 +198,7 @@ def get_plugin_manifest(name: str) -> dict[str, Any] | None:
         TypeError,
         httpx.HTTPError,
     ) as manifest_exc:
-        # cycle-9/D-AUDIT-1077: см. выше — mirror для get_plugin_manifest
+        # D-AUDIT-1077: см. выше — mirror для get_plugin_manifest
         # (+httpx.HTTPError для HTTP transport).
         import logging
 
@@ -242,7 +242,7 @@ def toggle_plugin(name: str, active: bool) -> bool:
         TypeError,
         httpx.HTTPError,
     ) as toggle_exc:
-        # cycle-9/D-AUDIT-1077: см. выше — mirror для toggle.
+        # D-AUDIT-1077: см. выше — mirror для toggle.
         import logging
 
         logging.getLogger(__name__).debug(

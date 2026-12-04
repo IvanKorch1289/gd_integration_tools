@@ -1,4 +1,4 @@
-"""Sprint 13 K5 W1 — Graceful Degradation panel (S13 K2 W4 finale).
+"""Graceful Degradation panel (finale).
 
 3 tabs:
 

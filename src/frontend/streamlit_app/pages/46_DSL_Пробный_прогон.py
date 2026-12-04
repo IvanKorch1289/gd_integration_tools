@@ -1,4 +1,4 @@
-"""DSL Dry-run UI — YAML → execute (mock) → waterfall (S10 K3 W4)."""
+"""DSL Dry-run UI — YAML → execute (mock) → waterfall."""
 
 from __future__ import annotations
 

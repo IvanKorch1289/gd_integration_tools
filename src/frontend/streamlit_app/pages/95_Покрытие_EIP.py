@@ -1,4 +1,4 @@
-"""Покрытие EIP Dashboard — Sprint 63 W4 (docs/audit).
+"""Покрытие EIP Dashboard — (docs/audit).
 
 Показывает покрытие 10 канонических Apache Camel EIP patterns в проекте.
 Auto-generated из runtime introspection:
@@ -137,7 +137,7 @@ def _render_descriptions() -> None:
 
 
 def _render_s63_audit() -> None:
-    """S63 W2-W3 audit summary."""
+    """summary."""
     st.subheader("Аудит: ClaimCheck + Transactional/ProcessManager")
     st.markdown(
         """

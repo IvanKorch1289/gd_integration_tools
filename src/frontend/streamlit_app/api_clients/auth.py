@@ -1,6 +1,6 @@
 """Auth API client — login + auth methods.
 
-S169: Frontend auth support. Используется LoginClient для вызова
+Frontend auth support. Используется LoginClient для вызова
 ``POST /auth/login`` и ``GET /auth/methods``.
 """
 
@@ -69,7 +69,7 @@ class AuthClient(BaseAPIClient):
         """``POST /auth/login`` — аутентификация по username/password.
 
         Args:
-            method: ``"password"`` или ``"ldap"`` (per S58 W6d).
+            method: ``"password"`` или ``"ldap"`` (per).
             username: Имя пользователя.
             password: Пароль.
 

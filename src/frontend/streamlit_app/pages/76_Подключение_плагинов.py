@@ -1,4 +1,4 @@
-"""Sprint 14 K5 W6 — Plugin Onboarding Wizard.
+"""Plugin Onboarding Wizard.
 
 4-шаговый wizard для создания нового V11 плагина:
 
@@ -23,7 +23,7 @@ from src.frontend.streamlit_app.shared.components import (
     require_auth,
     setup_page,
 )
-from src.frontend.streamlit_app.shared.filters import multiselect_filter  # S45 W2
+from src.frontend.streamlit_app.shared.filters import multiselect_filter
 
 setup_page()
 require_auth(label="admin")

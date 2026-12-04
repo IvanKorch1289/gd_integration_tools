@@ -1,7 +1,7 @@
 # ruff: noqa: S105 — false positive (config field name, not a password)
 """Auth session state — Streamlit session helpers для login/logout.
 
-S169: Управление JWT token в ``st.session_state``. ``BaseAPIClient`` читает
+Управление JWT token в ``st.session_state``. ``BaseAPIClient`` читает
 его при сборке заголовков и передаёт всем доменным клиентам текущей сессии.
 """
 
@@ -102,7 +102,7 @@ def login(
     Args:
         username: Имя пользователя.
         password: Пароль.
-        method: ``"password"`` или ``"ldap"`` (S58 W6d).
+        method: ``"password"`` или ``"ldap"``.
 
     """
     client = _client()

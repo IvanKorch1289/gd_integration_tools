@@ -1,4 +1,4 @@
-"""Pytest fixtures for recorder/replay functionality (K5 S19 W3, S-L10-1).
+"""Pytest fixtures for recorder/replay functionality (S-L10-1).
 
 These fixtures are automatically registered via the
 ``src.testkit.pytest_plugin`` entry-point when the package is installed.

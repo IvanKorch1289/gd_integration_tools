@@ -1,4 +1,4 @@
-"""Drag-drop pipeline canvas renderer (S84 W3 C1 extraction).
+"""Drag-drop pipeline canvas renderer.
 
 Бывший ``_render_drag_drop_pipeline()`` из 31_DSL_Visual_Editor.py.
 """

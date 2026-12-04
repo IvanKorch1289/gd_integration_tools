@@ -1,4 +1,4 @@
-"""Assertion helpers for plugin tests (K5 S19 W3, S-L10-1).
+"""Assertion helpers for plugin tests (S-L10-1).
 
 Provides :func:`assert_audit_event` and :func:`assert_metric_recorded`
 for verifying that code under test emits audit events and metrics

@@ -1,6 +1,6 @@
 """Domain-specific API клиенты.
 
-Sprint 45 W1 (TD-011 closure): APIClient split на 12 specialized domain
+(TD-011 closure): APIClient split на 12 specialized domain
 classes. APIClient (generic.py) — thin facade с __getattr__ делегированием.
 
 Hierarchy:

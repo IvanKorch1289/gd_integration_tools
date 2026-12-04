@@ -236,7 +236,7 @@ with tab_live:
             if isinstance(records, list):
                 return records
         except ConnectionError, TimeoutError, RuntimeError, ValueError, TypeError:
-            # cycle-9/D-AUDIT-1047: narrow exceptions + observability.
+            # D-AUDIT-1047: narrow exceptions + observability.
             # ConnectionError/TimeoutError — server unreachable, RuntimeError
             # — API failure, ValueError — invalid response, TypeError —
             # wrong type.
@@ -248,7 +248,7 @@ with tab_live:
                 if isinstance(records, list):
                     return records
             except ConnectionError, TimeoutError, RuntimeError, ValueError, TypeError:
-                # cycle-9/D-AUDIT-1047: см. выше — тот же narrow для fallback path.
+                # D-AUDIT-1047: см. выше — тот же narrow для fallback path.
                 return []
         return []
 

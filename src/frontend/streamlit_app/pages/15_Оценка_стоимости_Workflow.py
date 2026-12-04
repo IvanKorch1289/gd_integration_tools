@@ -1,4 +1,4 @@
-"""Workflow Cost Estimation — Sprint 12 K3 W3 + K4 W2.
+"""Workflow Cost Estimation.
 
 Pre-run cost estimation для workflow по historical данным workflow_audit
 ClickHouse + LLM breakdown по моделям (K4 W2).
@@ -33,11 +33,11 @@ st.caption(
 client = get_api_client()
 
 try:
-    # Sprint 33 W1 (HTTP-migration close-out): use HTTP client instead
+    # (HTTP-migration close-out): use HTTP client instead
     # of ``get_global_registry().all_workflow_ids()`` direct import.
     all_ids = sorted(client.workflows.list_workflow_versioning_ids())
 except (ConnectionError, TimeoutError, RuntimeError) as reg_exc:
-    # cycle-9/D-AUDIT-1061: narrow exceptions + observability.
+    # D-AUDIT-1061: narrow exceptions + observability.
     # ConnectionError/TimeoutError — server unreachable, RuntimeError —
     # API failure.
     import logging

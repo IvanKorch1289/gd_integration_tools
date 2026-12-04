@@ -1,4 +1,4 @@
-"""Streamlit страница: Workflow Replay — drill-down на event-timeline (Sprint 4 Wave F).
+"""Streamlit страница: Workflow Replay — drill-down на event-timeline (F).
 
 Назначение:
     Replay-визуализация Temporal-workflow events для отладки и audit-трейла.
@@ -28,7 +28,7 @@ import streamlit as st
 
 from src.frontend.streamlit_app.api_clients import get_api_client
 from src.frontend.streamlit_app.hooks.cache import user_scoped_cache_data
-from src.frontend.streamlit_app.shared import (  # Sprint 43 W2 (TD-008 Group 3)
+from src.frontend.streamlit_app.shared import (  # (TD-008 Group 3)
     dataframe_view,
     date_range_filter,
     multiselect_filter,
@@ -91,7 +91,7 @@ def _fetch_events(workflow_id: str, page: int, size: int) -> list[dict[str, Any]
 def _render_event_filters(events: list[dict[str, Any]]) -> list[dict[str, Any]]:
     """Отрендерить фильтры event-type / date и вернуть отфильтрованный список.
 
-    Sprint 43 W2 (TD-008 Group 3): использует `multiselect_filter` +
+    (TD-008 Group 3): использует `multiselect_filter` +
     `date_range_filter` из `shared.filters` вместо inline `st.columns` +
     `st.multiselect` + 2× `st.date_input` boilerplate.
     """
@@ -180,7 +180,7 @@ def main() -> None:
 main()
 
 
-# ──────────────────────── Sprint 12 K3 W6: Saga Compensation ─────────────
+# ────────────────────────: Saga Compensation ─────────────
 st.divider()
 st.subheader("🔄 Saga Compensation")
 st.caption(
@@ -192,7 +192,7 @@ _wf_id_compens = st.text_input("Workflow ID для saga timeline", key="saga_wf_
 
 if _wf_id_compens:
     try:
-        # Sprint 33 W1 (HTTP-migration close-out): use WorkflowsClient
+        # (HTTP-migration close-out): use WorkflowsClient
         # instead of ``get_saga_history`` facade direct import.
         # HTTP endpoint already exists from cycle 207-208.
         _client = get_api_client()

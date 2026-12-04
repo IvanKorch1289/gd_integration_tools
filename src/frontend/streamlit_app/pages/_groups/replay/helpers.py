@@ -1,4 +1,4 @@
-"""DLQ replay helpers — extracted from pages/54_Replay_DLQ.py (S173).
+"""DLQ replay helpers — extracted from pages/54_Replay_DLQ.py.
 
 Содержит: _get_outbox(), _run_async(), _ensure_demo_data() — инфраструктура
 для UI рендеринга DLQ replay.

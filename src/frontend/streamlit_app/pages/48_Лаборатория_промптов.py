@@ -1,7 +1,7 @@
-"""Prompt Lab — A/B prompt versioning (Sprint 9 K4 W4 / GAP-AI-3.2).
+"""Prompt Lab — A/B prompt versioning (GAP-AI-3.2).
 
 Управление версиями prompt'ов, A/B-сравнение, rollback.
-LangFuse 3.x backend — staging rollout S10.
+LangFuse 3.x backend — staging rollout.
 
 Feature-flag: ``feature_flags.prompt_lab_enabled`` (default-OFF).
 """

@@ -1,9 +1,9 @@
-"""Route Debugger — visual trace для DSL route execution (Sprint 42 #4 + S44 W1).
+"""Route Debugger — visual trace для DSL route execution.
 
 Показывает timeline процессоров с timing, status, input/output snapshot
-через ``GET /api/v1/admin/dsl-routes/{route_id}/traces`` (S44 W1).
+через ``GET /api/v1/admin/dsl-routes/{route_id}/traces``.
 
-S44 W1 backend integration:
+backend integration:
 - ``src/backend/dsl/engine/tracer.py::ExecutionTracer.get_recent_traces()``
   возвращает последние N end/error events из in-memory ring buffer
   (maxlen=1000 per route).
@@ -11,13 +11,13 @@ S44 W1 backend integration:
   ``DSLRoutesClient.get_dsl_route_traces()``.
 - Frontend fetches через ``api_clients.get_api_client().get_dsl_route_traces()``.
 
-Fallback: если backend unavailable → demo data (S42 W4 baseline).
+Fallback: если backend unavailable → demo data (baseline).
 
 Refs:
-- ``src/backend/dsl/engine/tracer.py`` (S10/K3/W8, extended S44 W1)
-- ``src/backend/dsl/engine/step_trace.py`` (S10/K3/W8, DSL-1.9)
+- ``src/backend/dsl/engine/tracer.py`` (extended)
+- ``src/backend/dsl/engine/step_trace.py`` (DSL-1.9)
 - ``src/backend/entrypoints/api/v1/endpoints/dsl_routes.py`` (ActionSpec
-  ``get_dsl_route_traces``, S44 W1)
+  ``get_dsl_route_traces``)
 """
 
 from __future__ import annotations
@@ -35,7 +35,7 @@ from src.frontend.streamlit_app.shared.components import (
 )
 
 setup_page(layout="wide", initial_sidebar_state="expanded")
-# Sprint 44 W1: используем DSLRoutesClient напрямую — APIClient generic
+# используем DSLRoutesClient напрямую — APIClient generic
 # wrapper не expose get_dsl_route_traces (lazy domain dispatch).
 client = DSLRoutesClient()  # type: ignore[abstract]
 _ = get_api_client()  # warm-up singleton init (back-compat)

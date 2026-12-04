@@ -1,4 +1,4 @@
-"""Undo/redo history для DSL Visual Editor (S77 W3 split).
+"""Undo/redo history для DSL Visual Editor.
 
 Извлечено из ``31_DSL_Visual_Editor.py``. Pure-функции, зависят
 от ``st.session_state`` (lazy import — модуль можно импортировать
@@ -9,7 +9,7 @@ API backward-compatible со старыми private именами
 Здесь экспортируются как public без underscore (для unit-тестов и
 re-use из main page).
 
-Wave: ``[wave:s77/w3-dsl-editor-split]``.
+Wave: ````.
 """
 
 from __future__ import annotations

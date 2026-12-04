@@ -1,4 +1,4 @@
-"""Schema Registry tab — extracted from pages/62_Админ_схем.py (S173).
+"""Schema Registry tab — extracted from pages/62_Админ_схем.py.
 
 Единый каталог схем проекта: OpenAPI / WSDL / XSD / Protobuf / AsyncAPI / GraphQL SDL.
 Download · Validate · Diff.
@@ -110,7 +110,7 @@ def render_registry_tab() -> None:
 
         _FLAG_ENABLED = _ff.frontend_schema_registry_ui
     except ImportError, AttributeError, RuntimeError:
-        # cycle-9/D-AUDIT-1040: narrow exceptions + observability.
+        # D-AUDIT-1040: narrow exceptions + observability.
         # ImportError — features module missing, AttributeError — API
         # change, RuntimeError — feature_flags unavailable.
         _FLAG_ENABLED = False

@@ -1,4 +1,4 @@
-"""YAML tab — extracted from pages/31_DSL_Визуальный_редактор (S173).
+"""YAML tab — extracted from pages/31_DSL_Визуальный_редактор.
 
 YAML text_area editor + Validate/Diff buttons + JSON spec expander.
 """

@@ -1,4 +1,4 @@
-r"""GD Integration Tools — Streamlit entry point с structured navigation (S173).
+r"""GD Integration Tools — Streamlit entry point с structured navigation.
 
 Заменяет flat auto-discovery из ``pages/`` на явную ``st.navigation()``
 (Streamlit ≥1.30). 9 секций по доменам вместо плоского списка из 70 ссылок.
@@ -10,9 +10,9 @@ Backwards-compat URL: Streamlit выводит URL из filename через rege
 Запуск: ``python manage.py run-frontend`` (manage.py указывает на app.py).
 Запасной legacy entry: ``Главная.py`` (deprecated, оставлен для rollback).
 
-S172 → S173 миграция:
-* S172: entry-point был ``Главная.py`` (filename-stem label).
-* S173: entry-point ``app.py`` + ``st.navigation()`` с sections + явные titles/icons.
+→ миграция:
+*: entry-point был ``Главная.py`` (filename-stem label).
+*: entry-point ``app.py`` + ``st.navigation`` с sections + явные titles/icons.
 """
 
 from __future__ import annotations
@@ -69,7 +69,7 @@ def _render_sidebar_search() -> None:
 
 
 def _emit_page_render_event(*, page_key: str, render_start: float) -> None:
-    """S173 M8.1: emit ``frontend.page.rendered`` audit-event.
+    """emit ``frontend.page.rendered`` audit-event.
 
     Lightweight observability — non-blocking. Lazy-import
     ``emit_audit_safe`` (dev-environments без full DI stack не
@@ -124,7 +124,7 @@ def render_dashboard() -> None:
     Вызывается как ``StreamlitPage`` callback (см. ``_build_navigation``).
     Streamlit передаёт сюда rerun-state автоматически.
 
-    S173 M8.1: render-telemetry — structured audit-event при page render.
+    render-telemetry — structured audit-event при page render.
     Emits ``frontend.page.rendered`` event with metrics snapshot для
     observability. Lazy-import (dev-environments без full DI stack
     не сломаются).
@@ -134,7 +134,7 @@ def render_dashboard() -> None:
     render_start = _time.monotonic()
     _render_dashboard_sidebar()
 
-    # S173 M8.1: page-render audit-event.
+    # page-render audit-event.
     _emit_page_render_event(page_key="00_Вход", render_start=render_start)
 
     # Header с логотипом
@@ -169,7 +169,7 @@ def render_dashboard() -> None:
         ValueError,
         KeyError,
     ) as metrics_exc:
-        # cycle-9/D-AUDIT-1014: narrow exceptions + observability.
+        # D-AUDIT-1014: narrow exceptions + observability.
         # ConnectionError/TimeoutError — backend unreachable, RuntimeError
         # — API failure, ValueError — invalid response, KeyError —
         # missing key.
@@ -202,7 +202,7 @@ def render_dashboard() -> None:
         ValueError,
         KeyError,
     ) as health_exc:
-        # cycle-9/D-AUDIT-1015: narrow exceptions + observability (mirror
+        # D-AUDIT-1015: narrow exceptions + observability (mirror
         # D-AUDIT-1014).
         import logging
 
@@ -352,7 +352,7 @@ def _build_navigation() -> StreamlitPage:
     """Собрать sections dict и вернуть ``st.navigation``.
 
     Missing page-keys логируются в stderr (НЕ крашат boot — fallback to flat).
-    S172 M7.2: structured audit-event emit вместо bare print — observability
+    structured audit-event emit вместо bare print — observability
     через ClickHouse / Redis stream (через ``emit_audit_safe`` facade,
     lazy-import для dev-environments).
     """
@@ -385,7 +385,7 @@ def _build_navigation() -> StreamlitPage:
     if missing:
         import sys
 
-        # S172 M7.2: structured audit-event вместо bare print. Lazy-import
+        # structured audit-event вместо bare print. Lazy-import
         # для dev-environments без full DI stack.
         warning_payload = {
             "missing_count": len(missing),
@@ -409,7 +409,7 @@ def _build_navigation() -> StreamlitPage:
                 file=sys.stderr,
             )
 
-    # S177 M12.3: navigation-built summary event (success path).
+    # navigation-built summary event (success path).
     # Emit on success even if no missing — observability для cold-start
     # duration + section count.
     try:

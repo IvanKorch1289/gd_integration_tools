@@ -11,7 +11,7 @@
 или список — Streamlit-страница рендерит empty-state. Backend failures
 логируются на уровне WARNING (видны в production без DEBUG).
 
-Sprint 47 W4: log level повышен с DEBUG до WARNING — backend failures
+log level повышен с DEBUG до WARNING — backend failures
 должны быть visible by default, не только при DEBUG mode. Также fix
 ``getattr(f, "name", "file")`` edge case для file-like объектов без
 ``name`` атрибута (используем index-based fallback ``file_{i}``).
@@ -98,7 +98,7 @@ class K4APIClient(APIClient):
         """Запустить RAG ingestion (async task_id)."""
         try:
             # Index-based fallback для file-like объектов без .name
-            # (например, BytesIO wrapper, raw bytes). Sprint 47 W4 fix.
+            # (например, BytesIO wrapper, raw bytes). fix.
             file_payload: list[tuple[str, tuple[str, bytes]]] = []
             for i, f in enumerate(files):
                 name = getattr(f, "name", None) or f"file_{i}"
@@ -136,7 +136,7 @@ class K4APIClient(APIClient):
     def bulk_rag_ingest(
         self, *, documents: list[dict[str, Any]], collection: str = "default"
     ) -> dict[str, Any]:
-        """Bulk ingest documents via POST /api/v1/rag/bulk-ingest (S19 K4 W1).
+        """Bulk ingest documents via POST /api/v1/rag/bulk-ingest.
 
         Args:
             documents: List of {"content": str, "metadata": dict} objects.

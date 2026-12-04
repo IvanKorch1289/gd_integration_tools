@@ -20,7 +20,7 @@ class FlagsClient(BaseAPIClient):
         try:
             return self._request("GET", "/api/v1/admin/feature-flags")
         except CLIENT_SAFE_DEFAULT_ERRORS as flags_exc:
-            # cycle-9/D-AUDIT-1070: narrow exceptions + observability.
+            # D-AUDIT-1070: narrow exceptions + observability.
             # ConnectionError/TimeoutError — server unreachable, RuntimeError
             # — API failure, ValueError — invalid response, TypeError —
             # wrong type.
@@ -46,7 +46,7 @@ class FlagsClient(BaseAPIClient):
             )
             return True
         except CLIENT_SAFE_DEFAULT_ERRORS as toggle_exc:
-            # cycle-9/D-AUDIT-1070: см. выше — mirror для toggle.
+            # D-AUDIT-1070: см. выше — mirror для toggle.
             import logging
 
             logging.getLogger(__name__).debug(
@@ -56,7 +56,7 @@ class FlagsClient(BaseAPIClient):
             return False
 
     def list_overrides(self) -> dict[str, Any]:
-        """Sprint 17 K5 W1 (D9): runtime overrides — global + per-tenant.
+        """(D9): runtime overrides — global + per-tenant.
 
         Returns ``{"global": {...}, "per_tenant": {tenant_id: {...}}}``
         или пустой dict при недоступности backend.
@@ -64,7 +64,7 @@ class FlagsClient(BaseAPIClient):
         try:
             return self._request("GET", "/api/v1/admin/feature-flags")
         except CLIENT_SAFE_DEFAULT_ERRORS as list_exc:
-            # cycle-9/D-AUDIT-1070: см. выше — mirror для list_overrides.
+            # D-AUDIT-1070: см. выше — mirror для list_overrides.
             import logging
 
             logging.getLogger(__name__).debug(
@@ -76,7 +76,7 @@ class FlagsClient(BaseAPIClient):
     def set_override(
         self, flag: str, value: Any, tenant_id: str | None = None, actor: str = "ui"
     ) -> dict[str, Any] | None:
-        """Sprint 17 K5 W1 (D9): установить runtime override (опц. per-tenant)."""
+        """(D9): установить runtime override (опц. per-tenant)."""
         try:
             return self._request(
                 "PUT",
@@ -84,7 +84,7 @@ class FlagsClient(BaseAPIClient):
                 json={"value": value, "tenant_id": tenant_id, "actor": actor},
             )
         except CLIENT_SAFE_DEFAULT_ERRORS as set_exc:
-            # cycle-9/D-AUDIT-1070: см. выше — mirror для set_override.
+            # D-AUDIT-1070: см. выше — mirror для set_override.
             import logging
 
             logging.getLogger(__name__).debug(
@@ -96,7 +96,7 @@ class FlagsClient(BaseAPIClient):
     def clear_override(
         self, flag: str, tenant_id: str | None = None, actor: str = "ui"
     ) -> dict[str, Any] | None:
-        """Sprint 17 K5 W1 (D9): снять runtime override (вернуть к static-default)."""
+        """(D9): снять runtime override (вернуть к static-default)."""
         try:
             params: dict[str, Any] = {"actor": actor}
             if tenant_id is not None:
@@ -105,7 +105,7 @@ class FlagsClient(BaseAPIClient):
                 "DELETE", f"/api/v1/admin/feature-flags/{flag}", params=params
             )
         except CLIENT_SAFE_DEFAULT_ERRORS as clear_exc:
-            # cycle-9/D-AUDIT-1070: см. выше — mirror для clear_override.
+            # D-AUDIT-1070: см. выше — mirror для clear_override.
             import logging
 
             logging.getLogger(__name__).debug(

@@ -1,4 +1,4 @@
-"""AI Safety / Guardrails dashboard (Sprint 9 K4 W5 — GAP-AI-3.8).
+"""AI Safety / Guardrails dashboard (GAP-AI-3.8).
 
 Аггрегация метрик guardrail-проверок per-tenant:
 

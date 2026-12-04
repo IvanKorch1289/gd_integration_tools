@@ -1,4 +1,4 @@
-"""Files S3 — Unified Storage Browser (S7 K5 + Sprint 7 Team T4).
+"""Files S3 — Unified Storage Browser (Team T4).
 
 Объединяет mock Object Browser и Unified Storage API.
 """

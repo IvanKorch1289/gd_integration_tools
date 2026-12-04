@@ -1,6 +1,6 @@
-"""Render logic для ``14_Cron_Dashboard`` (S144 W4 extraction).
+"""Render logic для ``14_Cron_Dashboard``.
 
-Cron Schedule Dashboard — Sprint 12 K5 W3.
+Cron Schedule Dashboard.
 
 Сводный dashboard для всех scheduled workflows:
 

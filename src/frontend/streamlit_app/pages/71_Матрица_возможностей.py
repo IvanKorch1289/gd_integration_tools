@@ -4,10 +4,9 @@
 
 * ``GET /api/v1/admin/capabilities`` — vocabulary + DEFAULT_CAPABILITY_CATALOG;
 * ``GET /api/v1/admin/capabilities/audit-events`` — recent denied;
-* ``GET /api/v1/admin/capabilities/graph`` — Sprint 14 K5 W5 граф;
+* ``GET /api/v1/admin/capabilities/graph`` — граф;
 * ``GET /api/v1/plugins/inventory`` — plugin × capability матрица.
 
-Sprint 14 K5 W5 + K1 W4: добавлены вкладки **Capability Graph** (Mermaid)
 и **Audit Log** (grant/deny события).
 """
 
@@ -79,7 +78,7 @@ with tabs[0]:
             "(ожидает Sprint 3 К1 plugin loader v11)."
         )
 
-# ────────────── Tab 2: Capability Graph (Sprint 14 K5 W5) ──────────
+# ────────────── Tab 2: Capability Graph ──────────
 
 with tabs[1]:
     st.subheader("Граф возможностей")
@@ -112,7 +111,7 @@ with tabs[1]:
             )
         st.code("\n".join(diagram), language="mermaid")
 
-# ────────────── Tab 3: Audit Log (Sprint 14 K1 W4) ─────────────────
+# ────────────── Tab 3: Audit Log ─────────────────
 
 with tabs[2]:
     st.subheader("Журнал аудита возможностей")

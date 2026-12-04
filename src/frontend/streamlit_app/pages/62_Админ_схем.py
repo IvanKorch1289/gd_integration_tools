@@ -1,4 +1,4 @@
-"""Schema Admin — тонкий router для 3 tab'ов (S173 refactor).
+"""Schema Admin — тонкий router для 3 tab'ов (refactor).
 
 Содержимое каждого tab'а вынесено в ``_groups/schema/{import,registry,viewer}_tab.py``.
 """

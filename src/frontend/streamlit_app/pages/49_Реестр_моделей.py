@@ -1,4 +1,4 @@
-"""Streamlit page Model Registry UI (Sprint 11 K4 W6).
+"""Streamlit page Model Registry UI.
 
 Подключается к ``/admin/model-registry/*`` REST endpoint'ам.
 Активна только при ``feature_flags.ai_model_registry_ui=True``.

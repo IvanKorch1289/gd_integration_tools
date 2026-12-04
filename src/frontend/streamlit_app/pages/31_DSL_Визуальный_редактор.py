@@ -1,6 +1,6 @@
 """DSL Visual Editor — конструктор маршрутов с round-trip Visual ↔ YAML ↔ Python.
 
-Wave 3.8 (bidirectional YAML ↔ Python). Три синхронизированные вкладки:
+(bidirectional YAML ↔ Python). Три синхронизированные вкладки:
 
     * **Visual** — пошаговый сборщик процессоров (form-based UI).
     * **YAML** — редактируемый YAML-исходник с server-side валидацией.
@@ -16,7 +16,7 @@ Python и preview-spec вычисляются on-demand через локаль�
 (:mod:`src.entrypoints.api.v1.endpoints.dsl_routes`).
 """
 
-# NOTE (S93 W2-C11): PYTHONPATH=$(pwd) устанавливается manage.py run-frontend.
+# NOTE: PYTHONPATH=$(pwd) устанавливается manage.py run-frontend.
 # Прямой запуск `streamlit run` без PYTHONPATH упадёт с ImportError.
 
 from __future__ import annotations
@@ -47,7 +47,7 @@ st.caption(
 # Порядок важен: init_history() читает st.session_state.yaml, поэтому
 # сначала инициализируем yaml, потом — history stack.
 # P0 баг был: history init шло до yaml init → AttributeError на первой
-# загрузке. (S77 W3 followup roe-agent review).
+# загрузке. (followup roe-agent review).
 if "yaml" not in st.session_state:
     st.session_state.yaml = default_yaml()
 
@@ -110,7 +110,7 @@ with tab_python:
 
     render_python_tab()
 
-# ── Sprint 12 K3 W1: Workflow Diff ──
+# ──: Workflow Diff ──
 with tab_diff:
     render_workflow_diff()
 

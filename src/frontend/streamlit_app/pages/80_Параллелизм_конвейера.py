@@ -1,4 +1,4 @@
-"""Sprint 13 K5 W3 — Pipeline Parallelism Analysis (PERF-6.8).
+"""Pipeline Parallelism Analysis (PERF-6.8).
 
 Визуализация DAG-параллелизма с подсветкой:
 
@@ -41,7 +41,7 @@ with tab_route:
         TypeError,
         PermissionError,
     ) as routes_exc:
-        # cycle-9/D-AUDIT-1060: narrow exceptions + observability.
+        # D-AUDIT-1060: narrow exceptions + observability.
         # ConnectionError/TimeoutError — server unreachable, RuntimeError
         # — API failure, ValueError — invalid response, TypeError — wrong,
         # PermissionError — 401 (нет прав).
@@ -113,7 +113,7 @@ with tab_topn:
                     ValueError,
                     TypeError,
                 ) as rep_exc:
-                    # cycle-9/D-AUDIT-1067: narrow exceptions + observability.
+                    # D-AUDIT-1067: narrow exceptions + observability.
                     # ConnectionError/TimeoutError — server unreachable,
                     # RuntimeError — API failure, ValueError — invalid
                     # response, TypeError — wrong type.

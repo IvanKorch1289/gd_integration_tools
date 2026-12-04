@@ -1,4 +1,4 @@
-"""Render logic для ``13_Cron_Builder`` (S144 W3 extraction).
+"""Render logic для ``13_Cron_Builder``.
 
 Visual builder для cron-выражений + live preview ``Next 5 executions``
 + timezone-aware (Europe/Moscow default) + dry-run simulation +
@@ -27,7 +27,7 @@ def _supported_timezones() -> list[str]:
 
         return sorted(available_timezones())
     except (ImportError, AttributeError, RuntimeError, OSError) as tz_exc:
-        # cycle-9/D-AUDIT-1041: narrow exceptions + observability.
+        # D-AUDIT-1041: narrow exceptions + observability.
         # ImportError — zoneinfo missing (Python <3.9), AttributeError
         # — API change, RuntimeError — system tzdata unavailable,
         # OSError — tz file missing.

@@ -1,4 +1,4 @@
-"""W25.2 — DSL Builder: просмотр и сохранение runtime-Pipeline в YAML.
+"""DSL Builder: просмотр и сохранение runtime-Pipeline в YAML.
 
 Минималистичная страница: селектор route_id → preview YAML → diff с
 текущим файлом → кнопка Save (видна только в development).
@@ -30,7 +30,7 @@ st.caption(
 
 
 def _service():
-    # S6 fix: facade через dsl_portal (R3.10d / S36). Возвращаемый
+    # facade через dsl_portal (R3.10d /). Возвращаемый
     # тип — :class:`services.dsl.builder_service.DSLBuilderService` (re-export
     # через dsl_portal, signature-compatible).
     return get_dsl_builder_service()

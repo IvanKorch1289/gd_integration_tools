@@ -1,4 +1,4 @@
-"""Sprint 13 K5 W2 — Resilience Profile Editor (S13 K2 W5).
+"""Resilience Profile Editor.
 
 Per-tenant tune CB/RL/Retry/Bulkhead. Использует
 ``/api/v1/admin/resilience-profiles`` REST API.
@@ -14,7 +14,7 @@ from src.frontend.streamlit_app.shared.components import (
     require_auth,
     setup_page,
 )
-from src.frontend.streamlit_app.shared.filters import slider_filter  # S45 W2 (TD-008)
+from src.frontend.streamlit_app.shared.filters import slider_filter  # (TD-008)
 
 setup_page()
 require_auth(label="write action")

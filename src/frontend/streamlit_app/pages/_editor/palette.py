@@ -1,4 +1,4 @@
-"""Step palette renderer (S84 W3 C1 extraction).
+"""Step palette renderer.
 
 Бывший ``_render_step_palette()`` из 31_DSL_Visual_Editor.py.
 """

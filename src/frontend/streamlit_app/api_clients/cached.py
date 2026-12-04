@@ -1,6 +1,6 @@
 """S3: Cached API helpers — TTL-based memoization для high-traffic endpoints.
 
-S171 optimization: ``@st.cache_data`` wrappers для самых частых GET endpoints.
+optimization: ``@st.cache_data`` wrappers для самых частых GET endpoints.
 TTL configurable per-method. Cache key = path + params (path-only для
 простых cases). Cache invalidation: только по TTL (нет manual invalidation).
 
@@ -12,7 +12,7 @@ Tradeoffs:
 
 Не подходит для: POST/PUT/DELETE, user-specific data (auth-token scoped).
 
-S174: ``st.cache_data`` — процесс-глобальный кэш (записи видны всем
+``st.cache_data`` — процесс-глобальный кэш (записи видны всем
 пользователям портала). Все обёртки ниже используют ``user_scoped_cache_data``
 — scope (JWT-digest) входит в ключ, поэтому ответ, полученный для одного
 пользователя, не отдаётся другому.
@@ -56,7 +56,7 @@ def cached_get_metrics() -> dict[str, Any]:
     try:
         return client._request("GET", "/api/v1/admin/system-info")
     except CLIENT_SAFE_DEFAULT_ERRORS as metrics_exc:
-        # cycle-9/D-AUDIT-1048: narrow exceptions + observability.
+        # D-AUDIT-1048: narrow exceptions + observability.
         # ConnectionError/TimeoutError — server unreachable, RuntimeError
         # — API failure, ValueError — invalid response, TypeError — wrong.
         import logging
@@ -77,7 +77,7 @@ def cached_get_health() -> dict[str, Any]:
     try:
         return client._request("GET", "/api/v1/health/components")
     except CLIENT_SAFE_DEFAULT_ERRORS as health_exc:
-        # cycle-9/D-AUDIT-1049: narrow exceptions + observability (mirror
+        # D-AUDIT-1049: narrow exceptions + observability (mirror
         # D-AUDIT-1048).
         import logging
 
@@ -103,7 +103,7 @@ def cached_get_orders(page: int = 1, size: int = 50) -> Any:
             "GET", "/api/v1/order/all/", params={"page": page, "size": size}
         )
     except CLIENT_SAFE_DEFAULT_ERRORS as orders_exc:
-        # cycle-9/D-AUDIT-1064: narrow exceptions + observability.
+        # D-AUDIT-1064: narrow exceptions + observability.
         # ConnectionError/TimeoutError — server unreachable, RuntimeError
         # — API failure, ValueError — invalid response, TypeError — wrong.
         import logging

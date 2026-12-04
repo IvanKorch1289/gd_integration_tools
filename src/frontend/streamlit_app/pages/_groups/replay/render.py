@@ -1,4 +1,4 @@
-"""DLQ Replay render — extracted from pages/54_Replay_DLQ.py (S173).
+"""DLQ Replay render — extracted from pages/54_Replay_DLQ.py.
 
 Полный UI: filters sidebar → events table → bulk replay → manual edit-replay.
 Использует helpers из ``_groups.replay.helpers``.
@@ -12,7 +12,7 @@ from typing import Any
 
 import streamlit as st
 
-# S170 CL-12-7/9: миграция с core.frontend_facade на core.api (canonical
+# CL-12-7/9: миграция с core.frontend_facade на core.api (canonical
 # layer-compliant путь, FakeOutbox/OutboxBackend/OutboxEvent/OutboxEventStatus
 # re-exported в core.api.__init__ через PEP 562 lazy proxy).
 from src.backend.core.api import (

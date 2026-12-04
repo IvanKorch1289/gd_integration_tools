@@ -1,4 +1,4 @@
-"""Workflow Versioning UI — Sprint 12 K3 W8.
+"""Workflow Versioning UI.
 
 UI для WorkflowVersionRegistry: pin default + rollback + history view.
 
@@ -30,7 +30,7 @@ st.caption(
 client = get_api_client()
 
 try:
-    # Sprint 33 W1 (HTTP-migration close-out): use HTTP client instead
+    # (HTTP-migration close-out): use HTTP client instead
     # of ``get_global_registry()`` direct import.
     all_ids = sorted(client.workflows.list_workflow_versioning_ids())
 except (ConnectionError, TimeoutError, RuntimeError) as reg_exc:

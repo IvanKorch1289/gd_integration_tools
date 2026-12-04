@@ -1,6 +1,6 @@
 """HTTP-клиент для вызова FastAPI backend из Streamlit.
 
-Sprint 45 W1 (TD-011 closure): APIClient — back-compat facade,
+(TD-011 closure): APIClient — back-compat facade,
 делегирует 46 domain methods в 12 специализированных domain classes:
 
 - :class:`MetricsClient`    — get_metrics, get_health

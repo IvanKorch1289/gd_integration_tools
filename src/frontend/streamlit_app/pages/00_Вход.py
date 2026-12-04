@@ -1,4 +1,4 @@
-"""Login page — S169.
+"""Login page.
 
 Auth gate: пользователь видит эту страницу до успешного login.
 После login — редирект на ``00_Вход`` (эту же страницу, либо home).
@@ -197,7 +197,7 @@ def _render_login_form(
         if submit:
             if not username or not password:
                 st.error("Введите логин и пароль.")
-                # S174 M9.4: failed-submission telemetry (security
+                # failed-submission telemetry (security
                 # observability — repeated empty-submits могут указывать
                 # на credential-stuffing).
                 _emit_login_submit_event(outcome="empty", method=method)
@@ -212,14 +212,14 @@ def _render_login_form(
                     "Неверный логин или пароль. Проверьте данные и попробуйте снова."
                 )
                 st.caption(f"Backend: {exc}")
-                # S174 M9.4: auth-failure telemetry (security).
+                # auth-failure telemetry (security).
                 _emit_login_submit_event(outcome="auth_failure", method=method)
             except httpx.HTTPError as exc:
                 st.error(f"Ошибка соединения с сервером: {exc}")
                 _emit_login_submit_event(outcome="connection_error", method=method)
 
 
-# S174 M9.4: login-submit audit-event helper.
+# login-submit audit-event helper.
 def _emit_login_submit_event(*, outcome: str, method: str) -> None:
     """Emit ``frontend.auth.login_submit`` audit-event.
 

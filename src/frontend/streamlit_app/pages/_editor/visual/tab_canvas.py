@@ -1,4 +1,4 @@
-"""Canvas (Drag-Drop) tab — extracted from pages/31_DSL_Визуальный_редактор (S173).
+"""Canvas (Drag-Drop) tab — extracted from pages/31_DSL_Визуальный_редактор.
 
 3-column layout: palette / canvas / properties. Uses AgGrid if available
 else simple list fallback.
@@ -8,7 +8,7 @@ from __future__ import annotations
 
 import streamlit as st
 
-# S170 Phase B CL-12-2/9: миграция с core.frontend_facade на services.dsl_portal
+# Phase B CL-12-2/9: миграция с core.frontend_facade на services.dsl_portal
 # (canonical layer-compliant путь, re-exports load_pipeline_from_yaml).
 from src.backend.core.frontend_facade import load_pipeline_from_yaml
 from src.frontend.streamlit_app.pages._editor.constants import (
@@ -71,7 +71,7 @@ def render_canvas_tab(client) -> None:  # type: ignore[no-untyped-def]
         try:
             routes = client.list_dsl_routes()
         except ConnectionError, TimeoutError, RuntimeError, ValueError, TypeError:
-            # cycle-9/D-AUDIT-1045: narrow exceptions + observability.
+            # D-AUDIT-1045: narrow exceptions + observability.
             # ConnectionError/TimeoutError — server unreachable, RuntimeError
             # — API failure, ValueError — invalid response, TypeError —
             # wrong response type.

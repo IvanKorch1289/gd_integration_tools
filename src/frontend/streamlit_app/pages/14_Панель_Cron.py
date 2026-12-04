@@ -1,4 +1,4 @@
-"""Cron Dashboard UI — Sprint 12 K5 W3 (thin shim, S144 W4 TD-013 regrouping).
+"""Cron Dashboard UI — (thin shim, TD-013 regrouping).
 
 Сводный dashboard для всех scheduled workflows:
 
@@ -8,7 +8,7 @@
 * Top-level metrics: total scheduled / today runs / today failed.
 * Auto-refresh каждые 30 сек.
 
-**S144 W4 refactor**: extracted body to
+**refactor**: extracted body to
 :mod:`src.frontend.streamlit_app.pages._groups.cron.dashboard.render`.
 This file is now a thin shim (Streamlit-discoverable entry-point).
 """

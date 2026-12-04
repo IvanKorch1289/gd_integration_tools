@@ -1,4 +1,4 @@
-"""DLQ Replay — тонкий shim для render_dlq_replay() (S173 refactor).
+"""DLQ Replay — тонкий shim для render_dlq_replay (refactor).
 
 Helpers и UI logic вынесены в ``_groups/replay/``.
 """
@@ -22,7 +22,7 @@ try:
 
     _flag_enabled: bool = bool(getattr(_ff, "dlq_unified_enabled", False))
 except ImportError, AttributeError, RuntimeError:
-    # cycle-9/D-AUDIT-1059: narrow exceptions + observability.
+    # D-AUDIT-1059: narrow exceptions + observability.
     # ImportError — features module missing, AttributeError — API change,
     # RuntimeError — feature_flags unavailable.
     st.error("Не удалось выполнить запрос — проверьте подключение к серверу")

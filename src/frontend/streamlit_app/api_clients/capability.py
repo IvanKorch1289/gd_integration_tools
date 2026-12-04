@@ -1,4 +1,4 @@
-"""Capability catalog: catalog + processors + audit + graphs + scaffold (Sprint 14)."""
+"""Capability catalog: catalog + processors + audit + graphs + scaffold."""
 
 from __future__ import annotations
 
@@ -13,10 +13,10 @@ __all__ = ("CapabilityClient",)
 
 
 class CapabilityClient(BaseAPIClient):
-    """Клиент для capability catalog + plugin ecosystem (Sprint 14)."""
+    """Клиент для capability catalog + plugin ecosystem."""
 
     def get_capability_catalog(self) -> dict[str, Any]:
-        """Sprint 14 K1 W4 / pre-K5 — GET /api/v1/admin/capabilities."""
+        """pre-K5 — GET /api/v1/admin/capabilities."""
         try:
             return self._request("GET", "/api/v1/admin/capabilities")
         except Exception as exc:
@@ -25,7 +25,7 @@ class CapabilityClient(BaseAPIClient):
     def get_processor_catalog(
         self, query: str = "", namespace: str | None = None, limit: int = 25
     ) -> dict[str, Any]:
-        """Sprint 14 K3 W1: GET /api/v1/dsl/processors/search."""
+        """GET /api/v1/dsl/processors/search."""
         params: dict[str, Any] = {"q": query, "limit": limit}
         if namespace:
             params["namespace"] = namespace
@@ -37,7 +37,7 @@ class CapabilityClient(BaseAPIClient):
     def get_audit_events(
         self, plugin: str | None = None, tenant: str | None = None, limit: int = 100
     ) -> list[dict[str, Any]]:
-        """Sprint 14 K1 W4: GET /api/v1/audit/capability.
+        """GET /api/v1/audit/capability.
 
         ADR-0422: путь выровнен с роутером сервера (канон). Лимит
         передаётся query-параметром ``count`` — так его называет сервер.
@@ -53,7 +53,7 @@ class CapabilityClient(BaseAPIClient):
                 return response
             return response.get("events", []) if isinstance(response, dict) else []
         except CLIENT_SAFE_DEFAULT_ERRORS as cap_exc:
-            # cycle-9/D-AUDIT-1072: narrow exceptions + observability.
+            # D-AUDIT-1072: narrow exceptions + observability.
             # ConnectionError/TimeoutError — server unreachable, RuntimeError
             # — API failure, ValueError — invalid response, TypeError —
             # wrong type.
@@ -66,14 +66,14 @@ class CapabilityClient(BaseAPIClient):
             return []
 
     def get_dependency_graph(self) -> dict[str, Any]:
-        """Sprint 14 K5 W3: GET /api/v1/admin/plugins/dependency-graph."""
+        """GET /api/v1/admin/plugins/dependency-graph."""
         try:
             return self._request("GET", "/api/v1/admin/plugins/dependency-graph")
         except Exception as exc:
             return {"nodes": [], "edges": [], "error": str(exc)}
 
     def get_capability_graph(self) -> dict[str, Any]:
-        """Sprint 14 K5 W5: GET /api/v1/admin/capabilities/graph."""
+        """GET /api/v1/admin/capabilities/graph."""
         try:
             return self._request("GET", "/api/v1/admin/capabilities/graph")
         except Exception as exc:
@@ -88,7 +88,7 @@ class CapabilityClient(BaseAPIClient):
         features: list[str] | None = None,
         dry_run: bool = True,
     ) -> dict[str, Any]:
-        """Sprint 14 K5 W6: POST /api/v1/admin/plugins/scaffold."""
+        """POST /api/v1/admin/plugins/scaffold."""
         body = {
             "name": name,
             "description": description,

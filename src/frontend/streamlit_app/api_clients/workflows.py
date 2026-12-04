@@ -37,7 +37,7 @@ class WorkflowsClient(BaseAPIClient):
             result = self._request("GET", "/api/v1/admin/workflows", params=params)
             return result if isinstance(result, list) else []
         except CLIENT_SAFE_DEFAULT_ERRORS as wf_list_exc:
-            # cycle-9/D-AUDIT-1074: narrow exceptions + observability.
+            # D-AUDIT-1074: narrow exceptions + observability.
             # ConnectionError/TimeoutError — server unreachable, RuntimeError
             # — API failure, ValueError — invalid response, TypeError —
             # wrong type.
@@ -54,7 +54,7 @@ class WorkflowsClient(BaseAPIClient):
         try:
             return self._request("GET", f"/api/v1/admin/workflows/{instance_id}")
         except CLIENT_SAFE_DEFAULT_ERRORS as wf_get_exc:
-            # cycle-9/D-AUDIT-1074: см. выше — mirror для get_workflow.
+            # D-AUDIT-1074: см. выше — mirror для get_workflow.
             import logging
 
             logging.getLogger(__name__).debug(
@@ -75,7 +75,7 @@ class WorkflowsClient(BaseAPIClient):
             )
             return result if isinstance(result, list) else []
         except CLIENT_SAFE_DEFAULT_ERRORS as wf_events_exc:
-            # cycle-9/D-AUDIT-1074: см. выше — mirror для events.
+            # D-AUDIT-1074: см. выше — mirror для events.
             import logging
 
             logging.getLogger(__name__).debug(
@@ -90,7 +90,7 @@ class WorkflowsClient(BaseAPIClient):
             self._request("POST", f"/api/v1/admin/workflows/{instance_id}/retry")
             return True
         except CLIENT_SAFE_DEFAULT_ERRORS as wf_retry_exc:
-            # cycle-9/D-AUDIT-1074: см. выше — mirror для retry.
+            # D-AUDIT-1074: см. выше — mirror для retry.
             import logging
 
             logging.getLogger(__name__).debug(
@@ -109,7 +109,7 @@ class WorkflowsClient(BaseAPIClient):
             )
             return True
         except CLIENT_SAFE_DEFAULT_ERRORS as wf_cancel_exc:
-            # cycle-9/D-AUDIT-1074: см. выше — mirror для cancel.
+            # D-AUDIT-1074: см. выше — mirror для cancel.
             import logging
 
             logging.getLogger(__name__).debug(
@@ -124,7 +124,7 @@ class WorkflowsClient(BaseAPIClient):
             self._request("POST", f"/api/v1/admin/workflows/{instance_id}/resume")
             return True
         except CLIENT_SAFE_DEFAULT_ERRORS as wf_resume_exc:
-            # cycle-9/D-AUDIT-1074: см. выше — mirror для resume.
+            # D-AUDIT-1074: см. выше — mirror для resume.
             import logging
 
             logging.getLogger(__name__).debug(
@@ -150,7 +150,7 @@ class WorkflowsClient(BaseAPIClient):
                 params={"wait": str(wait).lower(), "timeout_s": timeout_s},
             )
         except CLIENT_SAFE_DEFAULT_ERRORS as wf_trigger_exc:
-            # cycle-9/D-AUDIT-1075: narrow exceptions + observability.
+            # D-AUDIT-1075: narrow exceptions + observability.
             # ConnectionError/TimeoutError — server unreachable, RuntimeError
             # — API failure, ValueError — invalid response, TypeError —
             # wrong type.
@@ -178,7 +178,7 @@ class WorkflowsClient(BaseAPIClient):
             )
             return result if isinstance(result, list) else []
         except CLIENT_SAFE_DEFAULT_ERRORS as wf_saga_exc:
-            # cycle-9/D-AUDIT-1075: см. выше — mirror для saga_history.
+            # D-AUDIT-1075: см. выше — mirror для saga_history.
             import logging
 
             logging.getLogger(__name__).debug(
@@ -190,7 +190,7 @@ class WorkflowsClient(BaseAPIClient):
     def list_workflow_versioning_ids(self) -> list[str]:
         """GET /api/v1/admin/workflow-versioning — список всех workflow_id.
 
-        Sprint 33 (S33 W1 HTTP-migration close-out): заменяет
+        (HTTP-migration close-out): заменяет
         ``get_global_registry().all_workflow_ids()`` direct import.
         Используется для UI-pickers (Saga compensation viewer, workflow
         versioning viewer, cost estimator).
@@ -210,7 +210,7 @@ class WorkflowsClient(BaseAPIClient):
     def get_workflow_versioning_history(self, workflow_id: str) -> list[dict[str, Any]]:
         """GET /api/v1/admin/workflow-versioning/{id}/history — все версии.
 
-        Sprint 34 W1: public method (replaces ``client._request(...)`` pattern
+        public method (replaces ``client._request(...)`` pattern
         from Sprint 33 W1 commit `6dc77c87` — review-agent S-34.1 warning).
         Парный к ``list_workflow_versioning_ids`` для symmetry.
         """

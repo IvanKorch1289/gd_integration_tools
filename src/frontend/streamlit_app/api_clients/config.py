@@ -20,7 +20,7 @@ class ConfigClient(BaseAPIClient):
         try:
             return self._request("GET", "/api/v1/admin/config")
         except CLIENT_SAFE_DEFAULT_ERRORS as cfg_exc:
-            # cycle-9/D-AUDIT-1069: narrow exceptions + observability.
+            # D-AUDIT-1069: narrow exceptions + observability.
             # ConnectionError/TimeoutError — server unreachable, RuntimeError
             # — API failure, ValueError — invalid response, TypeError —
             # wrong type.
@@ -41,7 +41,7 @@ class ConfigClient(BaseAPIClient):
         try:
             return self._request("GET", "/api/v1/search/logs", params={"limit": limit})
         except CLIENT_SAFE_DEFAULT_ERRORS as trace_exc:
-            # cycle-9/D-AUDIT-1069: см. выше — mirror для trace-logs.
+            # D-AUDIT-1069: см. выше — mirror для trace-logs.
             import logging
 
             logging.getLogger(__name__).debug(

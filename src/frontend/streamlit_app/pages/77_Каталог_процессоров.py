@@ -1,4 +1,4 @@
-"""Sprint 14 K3 W1 — Processor Catalog Search UI.
+"""Processor Catalog Search UI.
 
 Live-поиск по DSL-процессорам через rapidfuzz (latency ≤ 200ms).
 Использует backend endpoint ``GET /api/v1/dsl/processors/search``.
@@ -15,7 +15,7 @@ from src.frontend.streamlit_app.shared.components import (
     related_pages_footer,
     setup_page,
 )
-from src.frontend.streamlit_app.shared.filters import text_search  # S44 W2 (TD-008)
+from src.frontend.streamlit_app.shared.filters import text_search  # (TD-008)
 
 setup_page()
 st.title("🔍 Поиск по каталогу процессоров")

@@ -1,4 +1,4 @@
-"""DSL Visual Editor sidebar — extracted from pages/31_DSL_Визуальный_редактор (S173).
+"""DSL Visual Editor sidebar — extracted from pages/31_DSL_Визуальный_редактор.
 
 Sidebar panel: Undo/Redo + Routes storage + Save/Create/Update/Delete buttons.
 """

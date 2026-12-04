@@ -1,9 +1,9 @@
 """Метаданные процессоров и YAML-шаблон для DSL Visual Editor.
 
-Извлечено из ``31_DSL_Visual_Editor.py`` (S77 W3 refactor). Чистые
+Извлечено из ``31_DSL_Visual_Editor.py`` (refactor). Чистые
 данные + один шаблонный генератор, не зависят от Streamlit API.
 
-Wave: ``[wave:s77/w3-dsl-editor-split]``.
+Wave: ````.
 """
 
 from __future__ import annotations

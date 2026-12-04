@@ -5,7 +5,7 @@
 * ``GET /api/v1/admin/tenants``           — список tenants;
 * ``GET /api/v1/admin/tenants/{id}``      — детали (RLS, billing, quotas).
 
-В отсутствие живого tenant-registry (Sprint 7+) страница работает в
+В отсутствие живого tenant-registry страница работает в
 stub-режиме — отображает пустые секции и подсказку.
 """
 

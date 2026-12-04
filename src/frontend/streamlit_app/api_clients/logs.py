@@ -1,4 +1,4 @@
-"""Workflow step logs: list + drill-down (Sprint 5 K5 W1).
+"""Workflow step logs: list + drill-down.
 
 ADR-0422: клиент выровнен с роутером сервера (канон). Эндпоинта
 ``/api/v1/admin/workflow/step-logs`` не существует — рабочая поверхность:

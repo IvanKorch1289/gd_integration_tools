@@ -76,7 +76,7 @@ def _start_sse_thread() -> None:
             AttributeError,
             ValueError,
         ) as sse_exc:
-            # cycle-9/D-AUDIT-1050: narrow exceptions + observability.
+            # D-AUDIT-1050: narrow exceptions + observability.
             # OSError/ConnectionError — SSE transport failure, RuntimeError
             # — server error, AttributeError — SSE API change, ValueError
             # — invalid event.
@@ -113,7 +113,7 @@ def _render_log_stream() -> None:
 
             batch.append(orjson.loads(q.get_nowait()))
         except (ValueError, TypeError) as json_exc:
-            # cycle-9/D-AUDIT-1051: narrow exceptions + observability.
+            # D-AUDIT-1051: narrow exceptions + observability.
             # ValueError для malformed JSON (orjson.JSONDecodeError isa
             # ValueError), TypeError для wrong payload type.
             st.error("Не удалось выполнить запрос — проверьте подключение к серверу")

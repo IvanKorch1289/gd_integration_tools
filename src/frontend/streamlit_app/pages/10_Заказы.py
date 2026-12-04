@@ -41,7 +41,7 @@ else:
 def _emit_crud_event(
     *, action: str, outcome: str, target: str, extra: dict | None = None
 ) -> None:
-    """S175 M10.2: structured audit-event для CRUD operations.
+    """structured audit-event для CRUD operations.
 
     Lazy-import ``emit_audit_safe`` (dev-envs без DI не сломаются).
     Graceful fallback (warning log).

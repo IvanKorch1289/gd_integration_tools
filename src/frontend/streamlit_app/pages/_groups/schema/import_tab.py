@@ -1,8 +1,8 @@
-"""Import Schema tab — extracted from pages/62_Админ_схем.py (S173).
+"""Import Schema tab — extracted from pages/62_Админ_схем.py.
 
 Загружает OpenAPI / Postman / WSDL через ImportGateway → ConnectorSpec.
 
-NS-3 (cycle 32, production-grade plan): DEEP_AUDIT_R3.10d — frontend ≠
+NS-3: DEEP_AUDIT_R3.10d — frontend ≠
 extension, facade allowed. Этот файл использует ``dsl_portal``
 ``ImportSource``/``ImportSourceKind``/``get_import_service`` — фронтенд-фасад
 для services.dsl_portal остаётся (YAGNI/ponytail решение: 17 dsl_portal-файлов
@@ -51,7 +51,7 @@ def render_import_tab() -> None:
         return "wsdl"
 
     if uploaded and st.button("Импортировать", key="imp_btn"):
-        # S170 cycle 2: миграция с core.frontend_facade на canonical layer-compliant пути.
+        # миграция с core.frontend_facade на canonical layer-compliant пути.
         # ImportSource/Kind живут в core.interfaces (frontend→core ALLOWED per layer policy);
         # get_import_service — в services.dsl_portal (frontend→services ALLOWED).
         # См. ADR-0296 для миграционного паттерна.

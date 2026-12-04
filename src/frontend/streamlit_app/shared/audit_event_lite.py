@@ -1,7 +1,7 @@
-"""Streamlit shared audit-event helper (S176 M11.2 — frontend observability).
+"""Streamlit shared audit-event helper (frontend observability).
 
 Lightweight per-page audit-event helper для observability pattern
-extension. Streamlit-only compliance per S174 user rule.
+extension. Streamlit-only compliance per user rule.
 
 Public API:
     * :func:`emit_admin_error_event` — emit ``frontend.admin.error`` event.

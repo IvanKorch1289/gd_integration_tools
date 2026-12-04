@@ -1,4 +1,4 @@
-"""Streamlit page Adaptive RAG dashboard (Sprint 11 K5 W1).
+"""Streamlit page Adaptive RAG dashboard.
 
 Показывает распределение выбора стратегий ``dense|hybrid|hyde|multi_query``
 по типам запросов. Источник — ``/admin/rag/strategy-stats``.

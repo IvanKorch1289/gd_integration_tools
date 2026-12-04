@@ -36,7 +36,7 @@ try:
 
     _flag_enabled: bool = _ff.frontend_action_bus_ui
 except (ImportError, AttributeError, RuntimeError) as ff_exc:
-    # cycle-9/D-AUDIT-1062: narrow exceptions + observability.
+    # D-AUDIT-1062: narrow exceptions + observability.
     # ImportError — features module missing, AttributeError — API
     # change, RuntimeError — feature_flags unavailable.
     import logging

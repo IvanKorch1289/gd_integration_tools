@@ -1,4 +1,4 @@
-"""Route & Connector Registry Explorer — Wave 2 DX #54 (Sprint 175).
+"""Route & Connector Registry Explorer — DX #54.
 
 Просмотр и поиск routes/connectors/actions через ``RegistryExplorer``
 из ``core.registry_explorer``.

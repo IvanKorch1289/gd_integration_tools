@@ -1,4 +1,4 @@
-"""Onboarding Checklist — 7-шаговый старт для нового разработчика (S10 K5 W5)."""
+"""Onboarding Checklist — 7-шаговый старт для нового разработчика."""
 
 from __future__ import annotations
 

@@ -1,6 +1,6 @@
-"""Workflow diff renderer (S49 W2 TD-009 extraction).
+"""Workflow diff renderer (TD-009 extraction).
 
-Бывший ``with tab_diff:`` блок из 31_DSL_Visual_Editor.py (Sprint 12 K3 W1).
+Бывший ``with tab_diff:`` блок из 31_DSL_Visual_Editor.py.
 Side-by-side Graphviz diff двух версий workflow через WorkflowVersionRegistry.
 """
 

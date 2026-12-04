@@ -1,6 +1,6 @@
 """Page metadata registry — used by setup_page() to auto-resolve icons.
 
-S171 (S2 optimization): Single source of truth for page labels + icons.
+(S2 optimization): Single source of truth for page labels + icons.
 Pages no longer need to pass icon — setup_page() looks it up here.
 """
 

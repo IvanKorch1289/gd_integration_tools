@@ -1,4 +1,4 @@
-"""Streamlit-страница 85 — RAG Bulk Upload (S19 K4 W1).
+"""Streamlit-страница 85 — RAG Bulk Upload.
 
 Поддерживает:
 * Drag-drop файлы (.txt, .md, .json) — каждый файл как отдельный документ.
@@ -44,7 +44,7 @@ def _check_feature_flag() -> bool:
         AttributeError,
         PermissionError,
     ) as ff_exc:
-        # cycle-9/D-AUDIT-1063: narrow exceptions + observability.
+        # D-AUDIT-1063: narrow exceptions + observability.
         # ConnectionError/TimeoutError — server unreachable, RuntimeError
         # — API failure, ValueError — invalid response, TypeError —
         # wrong type, AttributeError — _client API change,

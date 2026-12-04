@@ -1,4 +1,4 @@
-"""Per-tenant Feature Flag overrides (Sprint 17 K5 W1 / D9).
+"""Per-tenant Feature Flag overrides (D9).
 
 UI для multi-replica runtime управления feature-flag overrides:
 
@@ -10,7 +10,7 @@ UI для multi-replica runtime управления feature-flag overrides:
 
 Зависит от:
 * REST endpoints ``GET/PUT/DELETE /api/v1/admin/feature-flags``.
-* Feature-flag ``tenant_feature_flag_ui`` (default-OFF в backbone S17 для
+* Feature-flag ``tenant_feature_flag_ui`` (default-OFF в backbone для
   Redis broadcaster; UI работает в single-replica режиме всегда).
 """
 

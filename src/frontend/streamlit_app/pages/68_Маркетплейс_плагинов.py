@@ -1,4 +1,4 @@
-"""Plugin Marketplace — admin-страница V11-плагинов (Sprint 3).
+"""Plugin Marketplace — admin-страница V11-плагинов.
 
 Источник данных: ``GET /api/v1/plugins/inventory`` (см.
 :mod:`src.backend.entrypoints.api.v1.endpoints.v11_inventory`).
@@ -9,7 +9,7 @@
 * фильтр по status (loaded / failed / skipped);
 * detail-panel с capabilities, provides, requires_core, причиной отказа;
 * link на исходный ``plugin.toml`` (read-only).
-* **Sprint 14 K5 W3**: вкладка ``Dependency Graph`` с Mermaid-рендером
+* ****: вкладка ``Dependency Graph`` с Mermaid-рендером
   графа зависимостей (``compatibility.requires_plugins``).
 """
 
@@ -80,7 +80,7 @@ if not filtered:
     st.stop()
 
 
-# ────────────── Sprint 14 K5 W3: tabs (Inventory / Dependency Graph) ─
+# ──────────────: tabs (Inventory / Dependency Graph) ─
 
 tabs = st.tabs(["Inventory", "Граф зависимостей"])
 

@@ -1,4 +1,4 @@
-"""Visual tab — extracted from pages/31_DSL_Визуальный_редактор (S173).
+"""Visual tab — extracted from pages/31_DSL_Визуальный_редактор.
 
 Drag-drop reorder + metadata + add processor + step list.
 """
@@ -31,7 +31,7 @@ def render_visual_tab() -> None:
                     st.session_state.yaml = build_yaml_from_steps(meta, reordered_steps)
                     push_history()
         except (TypeError, ValueError, KeyError) as reparse_exc:
-            # cycle-9/D-AUDIT-1042: narrow exceptions + observability.
+            # D-AUDIT-1042: narrow exceptions + observability.
             # TypeError — wrong step type, ValueError — invalid YAML,
             # KeyError — missing step key, yaml.YAMLError — YAML parse
             # failure.

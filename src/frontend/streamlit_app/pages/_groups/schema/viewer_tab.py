@@ -1,4 +1,4 @@
-"""API Viewer tab — extracted from pages/62_Админ_схем.py (S173).
+"""API Viewer tab — extracted from pages/62_Админ_схем.py.
 
 Просмотр API-схем: REST (OpenAPI), GraphQL, gRPC (protobuf), AsyncAPI,
 SOAP (WSDL), XML/XSD.

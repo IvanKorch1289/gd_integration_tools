@@ -1,7 +1,7 @@
-"""Helper-модули для DSL Visual Editor (S77 W3 split).
+"""Helper-модули для DSL Visual Editor.
 
 Streamlit page ``31_DSL_Visual_Editor.py`` был 1269 LOC god-file
-(S77 W2 backlog от v28 ro-аудита). Чистая логика вынесена сюда:
+(backlog от v28 ro-аудита). Чистая логика вынесена сюда:
 
 * :mod:`.constants` — STEP_PALETTE, PROCESSOR_ICONS, VISUAL_PROCESSORS
   (метаданные процессоров), ``default_yaml()`` шаблон.

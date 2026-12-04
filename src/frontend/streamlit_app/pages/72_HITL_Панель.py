@@ -1,4 +1,4 @@
-"""HITL Panel — Human-in-the-Loop approval (Sprint 9 K5 W2).
+"""HITL Panel — Human-in-the-Loop approval.
 
 Список pending HITL signals, действия approve/reject/request_info.
 Использует st.fragment для real-time refresh без перезагрузки страницы.
@@ -111,7 +111,7 @@ def _resolve(signal_id: str, action: str, operator: str, comment: str) -> None:
 render_pending_table()
 
 
-# ──────────────────────── Sprint 12 K5 W2: History ─────────────
+# ────────────────────────: History ─────────────
 st.divider()
 st.subheader("📜 HITL History")
 st.caption(

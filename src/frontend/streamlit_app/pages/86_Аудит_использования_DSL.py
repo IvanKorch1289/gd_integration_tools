@@ -1,4 +1,4 @@
-"""DSL Usage Audit — мониторинг использования DSL процессоров (K3 S19 W6).
+"""DSL Usage Audit — мониторинг использования DSL процессоров.
 
 Собирает статистику использования DSL процессоров:
 - top-N steps по частоте использования в маршрутах;
@@ -9,7 +9,7 @@
 с флагом ``feature_flags.dsl_usage_audit_enabled = True``.
 """
 
-# NOTE (S93 W2-C11): PYTHONPATH=$(pwd) устанавливается manage.py run-frontend.
+# NOTE: PYTHONPATH=$(pwd) устанавливается manage.py run-frontend.
 # Прямой запуск `streamlit run` без PYTHONPATH упадёт с ImportError.
 
 from __future__ import annotations
@@ -51,7 +51,7 @@ def run_audit(top: int = 20) -> dict:
     import subprocess  # nosec B404 — argv-only calls (fixed python interpreter invocation)
     from pathlib import Path
 
-    # S93 W2-C11: project_root from PYTHONPATH (manage.py run-frontend sets it).
+    # project_root from PYTHONPATH (manage.py run-frontend sets it).
     project_root = (
         Path.cwd()
         if Path.cwd().name == "gd_integration_tools"

@@ -13,7 +13,7 @@ from src.frontend.streamlit_app.shared.constants import (
     PROCESSOR_ICONS,
     VISUAL_PROCESSORS,
 )
-from src.frontend.streamlit_app.shared.filters import (  # Sprint 43 W2 (TD-008)
+from src.frontend.streamlit_app.shared.filters import (  # (TD-008)
     date_range_filter,
     multiselect_filter,
     selectbox_filter,
@@ -39,7 +39,7 @@ __all__ = [
     "metric_row",
     "dataframe_view",
     "related_pages_footer",
-    # Sprint 43 W2 (TD-008 Group 3)
+    # (TD-008 Group 3)
     "text_search",
     "multiselect_filter",
     "date_range_filter",

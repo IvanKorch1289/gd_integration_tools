@@ -1,4 +1,4 @@
-"""Operational Cost Attribution Dashboard (Wave 4 #75).
+"""Operational Cost Attribution Dashboard.
 
 In-process UI поверх ``core.cost_attribution.CostAttribution``:
 - ``@track_cost`` decorator на любой function → запись в registry.

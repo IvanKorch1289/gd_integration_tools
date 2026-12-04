@@ -1,7 +1,7 @@
 """Workflow Templates tab для 33_DSL_Templates (TD-013 PoC regrouping).
 
-Извлечено из ``33_DSL_Templates.py`` (S142 W1). Содержит render-функцию
-для workflow templates (S12 K3 W5 + K5 W1): semantic search + per-template
+Извлечено из ``33_DSL_Templates.py``. Содержит render-функцию
+для workflow templates: semantic search + per-template
 YAML/Mermaid sub-tabs + Deploy-as-new-workflow flow.
 
 **API**:
@@ -19,7 +19,7 @@ YAML/Mermaid sub-tabs + Deploy-as-new-workflow flow.
 * :class:`WorkflowDeclaration`, :func:`to_mermaid` — импортируются
   module-level (требуются для type checks и contract'а; cycle-safe).
 
-**Wave**: ``[wave:s142/w1-td013-streamlit-pilot]``.
+**Wave**: ````.
 """
 
 from __future__ import annotations
@@ -38,14 +38,14 @@ __all__ = ("render_workflow_templates",)
 
 
 def render_workflow_templates(client: APIClient) -> None:
-    """S12 K3 W5 + K5 W1: workflow templates с Mermaid preview.
+    """workflow templates с Mermaid preview.
 
     Args:
         client: API client (для Deploy POST). Семантика идентична
             оригинальному ``_render_workflow_templates``.
 
     Flow:
-        1. ``get_template_registry().load_all()`` — S12 K3 W5 registry.
+        1. ``get_template_registry.load_all`` — registry.
         2. Опционально — semantic search по query (``registry.search_semantic``).
         3. Per template — expander с ``_render_template_card`` (YAML tab +
            Mermaid tab + Deploy input + Deploy button).
@@ -53,7 +53,7 @@ def render_workflow_templates(client: APIClient) -> None:
     """
     import streamlit as st
 
-    # S170 CL-12-5/9: миграция с core.frontend_facade на services.dsl_portal
+    # CL-12-5/9: миграция с core.frontend_facade на services.dsl_portal
     # (canonical layer-compliant путь, re-exports list_workflow_templates,
     # search_workflow_templates).
     from src.backend.core.frontend_facade import (
@@ -109,7 +109,7 @@ def _render_template_card(tmpl, client: APIClient) -> None:  # type: ignore[no-u
         st.code(yaml_text, language="yaml")
     with tab_graph:
         try:
-            # S170 CL-12-5/9: миграция с core.frontend_facade на services.dsl_portal
+            # CL-12-5/9: миграция с core.frontend_facade на services.dsl_portal
             # (canonical layer-compliant путь, re-exports WorkflowDeclaration,
             # to_mermaid).
             from src.backend.core.frontend_facade import WorkflowDeclaration, to_mermaid

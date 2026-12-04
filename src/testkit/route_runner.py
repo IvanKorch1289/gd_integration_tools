@@ -1,4 +1,4 @@
-"""Isolated DSL-route execution for plugin tests (K5 S19 W3, S-L10-1).
+"""Isolated DSL-route execution for plugin tests (S-L10-1).
 
 :class:`RouteRunner` provides a stable public interface for running DSL routes
 in unit tests without a live ASGI application. It wraps the internal

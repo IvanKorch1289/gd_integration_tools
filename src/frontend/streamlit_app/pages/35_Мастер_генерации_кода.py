@@ -1,4 +1,4 @@
-"""Wave 5.6 — Streamlit-wizard для запуска codegen-tools из UI.
+"""Streamlit-wizard для запуска codegen-tools из UI.
 
 Три раздела (tabs):
 

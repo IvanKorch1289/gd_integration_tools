@@ -81,7 +81,7 @@ async def _stream_invocation(
                 except json.JSONDecodeError:
                     chunks.append({"raw": raw})
     except (websockets.exceptions.WebSocketException, OSError) as exc:
-        # P2-10: handshake/соединение/DNS/SSL; остальное (timeout,
+        # handshake/соединение/DNS/SSL; остальное (timeout,
         # ConnectionClosedOK, JSONDecodeError) обработано выше.
         return chunks, f"{type(exc).__name__}: {exc}"
 
@@ -218,7 +218,7 @@ if submitted:
                 "invocation_history"
             ][:20]
         except (ValueError, TypeError, AttributeError, KeyError) as inv_exc:
-            # cycle-9/D-AUDIT-1068: narrow exceptions + observability.
+            # D-AUDIT-1068: narrow exceptions + observability.
             # ValueError для invalid response, TypeError — wrong type,
             # AttributeError — API change, KeyError — missing key.
             st.code(resp.text[:10_000])
@@ -249,11 +249,11 @@ if st.button("Опросить") and poll_id:
             try:
                 st.json(resp.json())
             except ValueError, TypeError:
-                # cycle-9/D-AUDIT-1055: narrow exceptions + observability.
+                # D-AUDIT-1055: narrow exceptions + observability.
                 # ValueError для malformed JSON, TypeError для wrong type.
                 st.code(resp.text[:10_000])
     except (ConnectionError, TimeoutError, RuntimeError, OSError) as poll_exc:
-        # cycle-9/D-AUDIT-1055: см. выше — narrow для outer HTTP error.
+        # D-AUDIT-1055: см. выше — narrow для outer HTTP error.
         st.error(f"HTTP error: {poll_exc}")
 
 # ── История ──────────────────────────────────────────────────────────────

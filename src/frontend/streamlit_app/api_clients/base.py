@@ -1,7 +1,6 @@
 # ruff: noqa: S311 — false positive (non-cryptographic random: backoff/load balancing/sampling)
 """Базовый HTTP-клиент с retry, timeout и JWT token propagation.
 
-Sprint 45 W2: добавлена реальная retry-логика с exponential backoff.
 Ранее ``max_retries=3`` сохранялось, но НЕ использовалось (W6 fix).
 """
 

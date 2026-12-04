@@ -1,4 +1,4 @@
-"""DSL Routes Store: CRUD + validate + diff (Wave 3.8)."""
+"""DSL Routes Store: CRUD + validate + diff."""
 
 from __future__ import annotations
 
@@ -25,7 +25,7 @@ class DSLRoutesClient(BaseAPIClient):
             result = self._request("GET", "/api/v1/admin/dsl-routes")
             return result if isinstance(result, list) else []
         except CLIENT_SAFE_DEFAULT_ERRORS as list_exc:
-            # cycle-9/D-AUDIT-1066: narrow exceptions + observability.
+            # D-AUDIT-1066: narrow exceptions + observability.
             # ConnectionError/TimeoutError — server unreachable, RuntimeError
             # — API failure, ValueError — invalid response, TypeError —
             # wrong type.
@@ -41,7 +41,7 @@ class DSLRoutesClient(BaseAPIClient):
         try:
             return self._request("GET", f"/api/v1/admin/dsl-routes/{route_id}")
         except CLIENT_SAFE_DEFAULT_ERRORS as get_exc:
-            # cycle-9/D-AUDIT-1066: см. выше — mirror для get.
+            # D-AUDIT-1066: см. выше — mirror для get.
             import logging
 
             logging.getLogger(__name__).debug(
@@ -68,7 +68,7 @@ class DSLRoutesClient(BaseAPIClient):
             self._request("DELETE", f"/api/v1/admin/dsl-routes/{route_id}")
             return True
         except CLIENT_SAFE_DEFAULT_ERRORS as del_exc:
-            # cycle-9/D-AUDIT-1071: narrow exceptions + observability.
+            # D-AUDIT-1071: narrow exceptions + observability.
             # ConnectionError/TimeoutError — server unreachable, RuntimeError
             # — API failure, ValueError — invalid response, TypeError —
             # wrong type.
@@ -98,7 +98,7 @@ class DSLRoutesClient(BaseAPIClient):
                 json={"yaml": yaml_str},
             )
         except CLIENT_SAFE_DEFAULT_ERRORS as diff_exc:
-            # cycle-9/D-AUDIT-1071: см. выше — mirror для diff.
+            # D-AUDIT-1071: см. выше — mirror для diff.
             import logging
 
             logging.getLogger(__name__).debug(
@@ -110,10 +110,10 @@ class DSLRoutesClient(BaseAPIClient):
     def get_dsl_route_traces(
         self, route_id: str, limit: int = 100
     ) -> list[dict[str, Any]]:
-        """S44 W1: GET /admin/dsl-routes/{id}/traces — последние N trace events.
+        """GET /admin/dsl-routes/{id}/traces — последние N trace events.
 
         Возвращает empty list если маршрут ещё не выполнялся или buffer
-        пуст (post-restart). Persistent storage = TD-026 (S45+ D).
+        пуст (post-restart). Persistent storage = TD-026 (D).
         """
         try:
             result = self._request(
@@ -123,7 +123,7 @@ class DSLRoutesClient(BaseAPIClient):
             )
             return result if isinstance(result, list) else []
         except CLIENT_SAFE_DEFAULT_ERRORS as traces_exc:
-            # cycle-9/D-AUDIT-1071: см. выше — mirror для traces.
+            # D-AUDIT-1071: см. выше — mirror для traces.
             import logging
 
             logging.getLogger(__name__).debug(

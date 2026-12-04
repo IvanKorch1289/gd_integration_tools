@@ -1,4 +1,4 @@
-"""Sprint 21 W9 — Tenant Inspection dashboard (read-only).
+"""Tenant Inspection dashboard (read-only).
 
 Источник: PLAN.md V22.2 §4 + W9 DoD-12 (Streamlit page доступна, read-only).
 
@@ -13,7 +13,7 @@
     * ``GET /metrics`` — Prometheus stats (cache hit-rate / RPA pool).
     * ``current_setting('app.tenant_id')`` — RLS-state (W1).
 
-Sprint 21 — номер 83 потому что 81/82 уже заняты Adaptive RAG + AI Feedback.
+номер 83 потому что 81/82 уже заняты Adaptive RAG + AI Feedback.
 """
 
 from __future__ import annotations
@@ -85,7 +85,7 @@ def _safe_metric(name: str, default: str = "—") -> str:
         AttributeError,
         TypeError,
     ):
-        # cycle-9/D-AUDIT-1043: narrow exceptions + observability.
+        # D-AUDIT-1043: narrow exceptions + observability.
         # ConnectionError/TimeoutError — server unreachable, RuntimeError
         # — API failure, ValueError — invalid metrics, AttributeError —
         # API change, TypeError — wrong metrics type.
@@ -167,7 +167,7 @@ try:
     if isinstance(raw, list):
         dlq_entries = raw
 except ConnectionError, TimeoutError, RuntimeError, ValueError, TypeError:
-    # cycle-9/D-AUDIT-1044: narrow exceptions + observability.
+    # D-AUDIT-1044: narrow exceptions + observability.
     # ConnectionError/TimeoutError — server unreachable, RuntimeError —
     # API failure, ValueError — invalid response, TypeError — wrong type.
     st.error("Не удалось выполнить запрос — проверьте подключение к серверу")
@@ -184,7 +184,7 @@ else:
 
 
 # ─────────────────────────────────────────────────────────────────────────
-# Section 5: Browser cookies persistence (S21 W7)
+# Section 5: Browser cookies persistence
 # ─────────────────────────────────────────────────────────────────────────
 st.subheader("5. Сохранение cookies в браузере")
 st.caption(

@@ -1,4 +1,4 @@
-"""RAG Console — UI для управления RAG (Wave 10.1).
+"""RAG Console — UI для управления RAG.
 
 Позволяет:
 * посмотреть `/api/v1/rag/stats` (опционально по namespace);

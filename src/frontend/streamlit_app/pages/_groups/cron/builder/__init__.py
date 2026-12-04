@@ -1,6 +1,6 @@
-"""Per-page sub-package для ``13_Cron_Builder.py`` (S144 W3 TD-013 regrouping).
+"""Per-page sub-package для ``13_Cron_Builder.py`` (TD-013 regrouping).
 
-Streamlit page ``13_Cron_Builder.py`` (149 LOC, S12 K3 W2) — visual builder
+Streamlit page ``13_Cron_Builder.py`` (149 LOC) — visual builder
 для cron-выражений + live preview Next 5 executions + timezone-aware
 (Europe/Moscow default) + dry-run simulation + Save в APScheduler
 через admin_cron REST endpoint.
@@ -13,13 +13,13 @@ Streamlit page ``13_Cron_Builder.py`` (149 LOC, S12 K3 W2) — visual builder
   import + setup_page + render_body (mode radio + expression + preview +
   save + dry-run). Импортируется из thin ``13_Cron_Builder.py``.
 
-(S142 W2 PoC, simpler 1-render-path pattern).
+(PoC, simpler 1-render-path pattern).
 
 **Backward-compatible**: flat ``13_Cron_Builder.py`` остаётся
 Streamlit-discoverable entry-point'ом, теперь thin wrapper, делегирующий
 в :func:`render` ниже.
 
-**Wave**: ``[wave:s144/w3-td013-cron-builder]``.
+**Wave**: ````.
 """
 
 from __future__ import annotations

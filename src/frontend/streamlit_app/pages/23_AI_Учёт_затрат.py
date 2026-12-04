@@ -1,4 +1,4 @@
-"""AI Cost Tracking — финальный дашборд (K4 S6 W3).
+"""AI Cost Tracking — финальный дашборд.
 
 4 секции:
     * Usage by model — bar chart;
@@ -57,7 +57,7 @@ try:
         api_get,  # type: ignore[import-not-found]
     )
 except ImportError, AttributeError, ModuleNotFoundError:
-    # cycle-9/D-AUDIT-1046: narrow exceptions + observability.
+    # D-AUDIT-1046: narrow exceptions + observability.
     # ImportError — api_client module missing, AttributeError — name
     # API change, ModuleNotFoundError — module path broken.
 
@@ -124,7 +124,7 @@ def _fallback_snapshot(window_hours: int) -> dict[str, Any]:
     не подключён (R2 admin facade) или backend недоступен.
     """
     try:
-        # S170 CL-12-8/9: миграция с core.frontend_facade на services.dsl_portal
+        # CL-12-8/9: миграция с core.frontend_facade на services.dsl_portal
         # (canonical layer-compliant путь, re-exports get_ai_cost_snapshot).
         from src.backend.core.frontend_facade import get_ai_cost_snapshot
 
@@ -153,7 +153,7 @@ except (
     KeyError,
     PermissionError,
 ) as fetch_exc:
-    # cycle-9/D-AUDIT-1052: narrow exceptions + observability.
+    # D-AUDIT-1052: narrow exceptions + observability.
     # ConnectionError/TimeoutError — server unreachable, RuntimeError —
     # API failure, ValueError — invalid response, TypeError — wrong type,
     # KeyError — missing key, PermissionError — 401 (нет прав).

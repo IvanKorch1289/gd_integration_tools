@@ -35,7 +35,7 @@ if mode == "Пошаговый Debugger":
     """)
 
     try:
-        # Sprint 33 W1 (HTTP-migration close-out): DSLRoutesClient already
+        # (HTTP-migration close-out): DSLRoutesClient already
         # has list_dsl_routes() from cycle 207-208 (HTTP-equivalent).
         available_routes = DSLRoutesClient().list_dsl_routes()
     except Exception as exc:
@@ -95,7 +95,7 @@ elif mode == "Аудит Replay":
     limit = st.slider("Записей", 10, 500, 50)
     if st.button("🔄 Обновить"):
         try:
-            # Sprint 34 W1: AuditClient.list_records() — S34 Phase C close-out.
+            # AuditClient.list_records — Phase C close-out.
             # Replaces ``list_audit_records`` facade direct import.
             # HTTP endpoint: ``GET /api/v1/admin/audit/capability``.
             records = AuditClient().list_records(count=limit)
@@ -122,7 +122,7 @@ elif mode == "Аудит Replay":
 else:  # Route Trace
     st.markdown("Live-исполнения маршрутов через DSL tracer.")
     try:
-        # Sprint 34 W1: list_recent_trace_events была DEAD CODE (всегда
+        # list_recent_trace_events была DEAD CODE (всегда
         # возвращала [] после S44 W1 + S47 W1 рефакторинга). Заменяем
         # на DSLRoutesClient.get_dsl_route_traces() (real HTTP endpoint,
         # persistent storage per TD-026).

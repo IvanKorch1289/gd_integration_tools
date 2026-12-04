@@ -27,7 +27,7 @@ class RAGClient(BaseAPIClient):
             resp = self.get("/api/v1/rag/stats", params=params)
             return resp if isinstance(resp, dict) else {}
         except CLIENT_SAFE_DEFAULT_ERRORS as stats_exc:
-            # cycle-9/D-AUDIT-1076: narrow exceptions + observability.
+            # D-AUDIT-1076: narrow exceptions + observability.
             # ConnectionError/TimeoutError — server unreachable, RuntimeError
             # — API failure, ValueError — invalid response, TypeError —
             # wrong type.
@@ -48,7 +48,7 @@ class RAGClient(BaseAPIClient):
         try:
             return self.post("/api/v1/rag/search", json=body)
         except CLIENT_SAFE_DEFAULT_ERRORS as search_exc:
-            # cycle-9/D-AUDIT-1076: см. выше — mirror для search.
+            # D-AUDIT-1076: см. выше — mirror для search.
             import logging
 
             logging.getLogger(__name__).debug(
@@ -79,7 +79,7 @@ class RAGClient(BaseAPIClient):
             TypeError,
             OSError,
         ) as upload_exc:
-            # cycle-9/D-AUDIT-1076: см. выше — mirror для upload (добавлен
+            # D-AUDIT-1076: см. выше — mirror для upload (добавлен
             # OSError для multipart I/O).
             import logging
 
@@ -98,7 +98,7 @@ class RAGClient(BaseAPIClient):
         try:
             return self.post("/api/v1/rag/augment", json=body)
         except CLIENT_SAFE_DEFAULT_ERRORS as augment_exc:
-            # cycle-9/D-AUDIT-1076: см. выше — mirror для augment.
+            # D-AUDIT-1076: см. выше — mirror для augment.
             import logging
 
             logging.getLogger(__name__).debug(

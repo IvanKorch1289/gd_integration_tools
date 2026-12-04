@@ -1,6 +1,6 @@
-"""Общие UI components и helpers для Streamlit pages (Sprint 43 W1).
+"""Общие UI components и helpers для Streamlit pages.
 
-Consolidates patterns repeated across 66+ pages (per Sprint 42 W3 audit):
+Consolidates patterns repeated across 66+ pages (per audit):
 - setup_page(): replaces 5-line st.set_page_config boilerplate
 - metric_row(): replaces 3-column st.metric pattern (36 pages)
 - dataframe_view(): replaces st.dataframe with consistent styling
@@ -220,7 +220,7 @@ def setup_page(
 ) -> None:
     """Standard page setup: replaces 5-line st.set_page_config boilerplate.
 
-    S171 (S2 optimization): If title/icon not provided, auto-resolves from
+    (S2 optimization): If title/icon not provided, auto-resolves from
     page_registry.PAGE_METADATA by inspecting caller filename.
 
     Replaces this pattern (used in 66+ pages):

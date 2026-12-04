@@ -1,10 +1,10 @@
-"""Saga Compensation Viewer — Sprint 12 K3 W6.
+"""Saga Compensation Viewer.
 
 Глубокий анализ saga compensation: timeline view + per-saga drill-down +
 aggregated stats.
 
 Источник: ``/api/v1/admin/workflows/{id}/saga-history`` (HTTP client,
-Sprint 33 W1 close-out) для drill-down + ClickHouse ``workflow_audit``
+close-out) для drill-down + ClickHouse ``workflow_audit``
 для aggregated stats (``aggregate_saga_stats``).
 """
 
@@ -42,8 +42,8 @@ _client = get_api_client()
 
 @user_scoped_cache_data(ttl=60)
 def _fetch_stats(tenant: str, days: int) -> dict:
-    # Sprint 33 W1 (HTTP-migration close-out): aggregate_saga_stats
-    # S170 CL-12-9/9: миграция с core.frontend_facade на services.dsl_portal
+    # (HTTP-migration close-out): aggregate_saga_stats
+    # CL-12-9/9: миграция с core.frontend_facade на services.dsl_portal
     # (canonical layer-compliant путь, re-exports get_saga_stats — ClickHouse
     # aggregate, no HTTP endpoint yet).
     from src.backend.core.frontend_facade import get_saga_stats as aggregate_saga_stats
@@ -57,7 +57,7 @@ def _fetch_stats(tenant: str, days: int) -> dict:
 
 @user_scoped_cache_data(ttl=60)
 def _fetch_history(wf_id: str) -> list:
-    # Sprint 33 W1 (HTTP-migration close-out): use WorkflowsClient
+    # (HTTP-migration close-out): use WorkflowsClient
     # instead of ``get_saga_history`` facade direct import. HTTP
     # endpoint already exists from cycle 207-208.
     if not wf_id:

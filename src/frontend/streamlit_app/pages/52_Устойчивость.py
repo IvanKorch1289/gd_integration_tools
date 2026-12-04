@@ -1,4 +1,4 @@
-"""Streamlit-страница Дашборд устойчивости (S7 K5).
+"""Streamlit-страница Дашборд устойчивости.
 
 Назначение
 ----------
@@ -47,7 +47,7 @@ try:
 
     _flag_enabled: bool = bool(getattr(_ff, "resilience_dashboard_enabled", False))
 except ImportError, AttributeError, RuntimeError:
-    # cycle-9/D-AUDIT-1053: narrow exceptions + observability.
+    # D-AUDIT-1053: narrow exceptions + observability.
     # ImportError — features module missing, AttributeError — API change,
     # RuntimeError — feature_flags unavailable.
     st.error("Не удалось выполнить запрос — проверьте подключение к серверу")
@@ -168,7 +168,7 @@ def _fetch_snapshot() -> tuple[dict[str, Any], bool]:
         TypeError,
         AttributeError,
     ):
-        # cycle-9/D-AUDIT-1054: narrow exceptions + observability.
+        # D-AUDIT-1054: narrow exceptions + observability.
         # ConnectionError/TimeoutError — server unreachable, RuntimeError
         # — API failure, ValueError — invalid response, TypeError — wrong
         # type, AttributeError — _client API change.

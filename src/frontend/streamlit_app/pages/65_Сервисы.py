@@ -76,7 +76,7 @@ def _build_services() -> list[ServiceInfo]:
     try:
         client.get_health()  # verify endpoint reachable
     except ConnectionError, TimeoutError, RuntimeError, ValueError, KeyError:
-        # cycle-9/D-AUDIT-1038: narrow exceptions + observability.
+        # D-AUDIT-1038: narrow exceptions + observability.
         # ConnectionError/TimeoutError — server unreachable, RuntimeError —
         # API failure, ValueError — invalid response, KeyError — missing key.
         st.error("Не удалось выполнить запрос — проверьте подключение к серверу")

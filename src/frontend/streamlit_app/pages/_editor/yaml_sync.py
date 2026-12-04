@@ -1,4 +1,4 @@
-"""YAML ↔ steps синхронизация для DSL Visual Editor (S77 W3 split).
+"""YAML ↔ steps синхронизация для DSL Visual Editor.
 
 Извлечено из ``31_DSL_Visual_Editor.py``. Pure-функции ``yaml_to_steps``
 и ``build_yaml_from_steps`` не зависят от Streamlit; ``sync_yaml``
@@ -9,7 +9,7 @@ API backward-compatible: private имена из оригинала
 (``_default_yaml``, ``_sync_yaml``, ``_try_load``, ``_yaml_to_steps``,
 ``_build_yaml_from_steps``) → public без underscore для unit-тестов.
 
-Wave: ``[wave:s77/w3-dsl-editor-split]``.
+Wave: ````.
 """
 
 from __future__ import annotations
@@ -18,7 +18,7 @@ from typing import Any
 
 import yaml as _yaml
 
-# S170 Phase B CL-12-3/9: миграция с core.frontend_facade на services.dsl_portal
+# Phase B CL-12-3/9: миграция с core.frontend_facade на services.dsl_portal
 # (canonical layer-compliant путь, re-exports Pipeline + load_pipeline_from_yaml).
 from src.backend.core.frontend_facade import Pipeline, load_pipeline_from_yaml
 

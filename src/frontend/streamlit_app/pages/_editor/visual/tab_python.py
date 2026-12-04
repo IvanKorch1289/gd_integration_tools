@@ -1,4 +1,4 @@
-"""Python tab — extracted from pages/31_DSL_Визуальный_редактор (S173).
+"""Python tab — extracted from pages/31_DSL_Визуальный_редактор.
 
 Pipeline → Python source code preview (round-trip).
 """

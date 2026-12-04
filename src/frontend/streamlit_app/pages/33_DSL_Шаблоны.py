@@ -1,8 +1,8 @@
 """DSL Templates — каталог шаблонов маршрутов и workflow.
 
-Sprint 12 K5 W1 — расширение для workflow templates:
+расширение для workflow templates:
 
-* toggle: Route blueprints (legacy) / Workflow templates (S12 K3 W5);
+* toggle: Route blueprints / Workflow templates;
 * live YAML preview;
 * Mermaid graph rendering (через ``to_mermaid``);
 * semantic search вход;
@@ -78,8 +78,8 @@ def _render_route_blueprints() -> None:
 
 
 def _render_workflow_templates() -> None:
-    """Sprint 12 K3 W5 + K5 W1 — workflow templates с Mermaid preview."""
-    # S170 CL-12-6/9: миграция с core.frontend_facade на services.dsl_portal
+    """workflow templates с Mermaid preview."""
+    # CL-12-6/9: миграция с core.frontend_facade на services.dsl_portal
     # (canonical layer-compliant путь, re-exports list/search templates).
     from src.backend.core.frontend_facade import (
         list_workflow_templates,

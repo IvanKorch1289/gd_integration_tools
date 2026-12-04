@@ -1,4 +1,4 @@
-"""Properties + Save panel renderer (S49 W2 TD-009 extraction).
+"""Properties + Save panel renderer (TD-009 extraction).
 
 Бывший ``with col_props:`` блок из 31_DSL_Visual_Editor.py (Canvas tab).
 Right-side panel: selected step properties editor, Save/Create/Update
@@ -107,7 +107,7 @@ def render_properties_panel(client: Any) -> None:
     st.divider()
     st.subheader("📋 Спецификация конвейера")
     try:
-        # S170 Phase B CL-12: миграция с core.frontend_facade на services.dsl_portal
+        # Phase B CL-12: миграция с core.frontend_facade на services.dsl_portal
         # (canonical layer-compliant путь, re-exports load_pipeline_from_yaml).
         from src.backend.core.frontend_facade import load_pipeline_from_yaml
 

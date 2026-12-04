@@ -1,11 +1,11 @@
-"""Outbox Stuck-Pending Monitor — Sprint 75 W1 (observability).
+"""Outbox Stuck-Pending Monitor — (observability).
 
 Live dashboard для outbox_stuck_pending_count Prometheus gauge.
 Показывает:
   * Текущее значение stuck-pending count (last sample)
   * Trend за 24h (если Prometheus доступен)
   * Threshold configuration
-  * Alert rules summary (S73 W1)
+  * Alert rules summary
   * Runbook quick reference
 
 Использует:
@@ -112,7 +112,7 @@ else:
     # Production deploy: используйте PROMETHEUS_URL или см. CLI helper ниже.
     in_memory_available = False
     try:
-        # S6 fix: facade import via dsl_portal (R3.10d / S36).
+        # facade import via dsl_portal (R3.10d /).
         from src.backend.core.frontend_facade import get_default_stuck_monitor
 
         monitor = get_default_stuck_monitor()
@@ -156,11 +156,11 @@ systemctl restart gd-integration-tools
 """
     )
 
-# Per-transport breakdown (S81 W4, ND-001 step 9)
+# Per-transport breakdown (ND-001 step 9)
 st.subheader("📊 Per-Transport Breakdown")
 
 if prometheus_url:
-    # Query per-transport gauges (S81 W2: label-based)
+    # Query per-transport gauges (label-based)
     per_transport_query = 'outbox_stuck_pending_count{transport!="_aggregate_"}'
     try:
         with st.spinner("Запрос per-transport метрик к Prometheus..."):

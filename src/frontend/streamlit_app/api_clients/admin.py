@@ -1,6 +1,5 @@
 """Admin API клиент.
 
-Sprint 46 W4: refactor — AdminClient теперь composition facade
 над domain clients (FlagsClient, MetricsClient, ConfigClient) +
 admin-only methods inline. Удалено 8 дублирующихся методов (50% от
 общего объёма AdminClient). Публичный API НЕ изменился — все 16
@@ -106,7 +105,7 @@ class AdminClient(BaseAPIClient):
         try:
             return self.get("/ready")
         except CLIENT_SAFE_DEFAULT_ERRORS as ready_exc:
-            # cycle-9/D-AUDIT-1073: narrow exceptions + observability.
+            # D-AUDIT-1073: narrow exceptions + observability.
             # ConnectionError/TimeoutError — server unreachable, RuntimeError
             # — API failure, ValueError — invalid response, TypeError —
             # wrong type.
@@ -122,7 +121,7 @@ class AdminClient(BaseAPIClient):
         try:
             return self.get("/api/v1/admin/capabilities")
         except CLIENT_SAFE_DEFAULT_ERRORS as exc:
-            # cycle-9/D-AUDIT-1073: см. выше — mirror для capability_catalog.
+            # D-AUDIT-1073: см. выше — mirror для capability_catalog.
             import logging
 
             logging.getLogger(__name__).debug(
@@ -141,7 +140,7 @@ class AdminClient(BaseAPIClient):
         try:
             return self.get("/api/v1/dsl/processors/search", params=params)
         except CLIENT_SAFE_DEFAULT_ERRORS as exc:
-            # cycle-9/D-AUDIT-1073: см. выше — mirror для processor_catalog.
+            # D-AUDIT-1073: см. выше — mirror для processor_catalog.
             import logging
 
             logging.getLogger(__name__).debug(
@@ -172,7 +171,7 @@ class AdminClient(BaseAPIClient):
                 return response
             return response.get("events", []) if isinstance(response, dict) else []
         except CLIENT_SAFE_DEFAULT_ERRORS as audit_exc:
-            # cycle-9/D-AUDIT-1073: см. выше — mirror для audit_events.
+            # D-AUDIT-1073: см. выше — mirror для audit_events.
             import logging
 
             logging.getLogger(__name__).debug(
@@ -251,7 +250,7 @@ class AdminClient(BaseAPIClient):
         try:
             result = self.get("/api/v1/admin/workflow-templates/")
         except CLIENT_SAFE_DEFAULT_ERRORS as exc:
-            # cycle-9/D-AUDIT-1070: narrow exceptions + observability —
+            # D-AUDIT-1070: narrow exceptions + observability
             # тот же контракт, что у остальных методов этого клиента.
             import logging
 
