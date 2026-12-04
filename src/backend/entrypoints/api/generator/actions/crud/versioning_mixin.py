@@ -19,7 +19,7 @@ from src.backend.entrypoints.api.generator.reflection import (
 
 
 class VersioningMixin:
-    """CRUD versioning registrars (latest_version, restore, changes) для CrudMixin. S58 W1 extraction."""
+    """CRUD versioning registrars (latest_version, restore, changes) для CrudMixin. extraction."""
 
     __slots__ = ()
 

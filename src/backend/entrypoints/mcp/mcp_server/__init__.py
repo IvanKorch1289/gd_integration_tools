@@ -1,4 +1,4 @@
-"""MCP server package (S54 W1 decomp from mcp_server.py 706 LOC).
+"""MCP server package.
 
 11 functions split into 7 files:
 - ``helpers.py`` (3): _action_input_schema_json, _check_mcp_tool_authz, _register_single_tool
@@ -88,7 +88,7 @@ def create_mcp_server() -> Any:
     _register_yaml_tools(mcp)
     _register_document_tools(mcp)
 
-    # S32 W3: AI namespace tools
+    # AI namespace tools
     try:
         from src.backend.entrypoints.mcp.namespaces.ai_mcp import register_ai_tools
 

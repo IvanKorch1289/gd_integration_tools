@@ -23,7 +23,7 @@ from src.backend.entrypoints.api.generator.reflection import (
 
 
 class QueryMixin:
-    """CRUD query registrars (filter) для CrudMixin. S58 W1 extraction."""
+    """CRUD query registrars (filter) для CrudMixin. extraction."""
 
     __slots__ = ()
 

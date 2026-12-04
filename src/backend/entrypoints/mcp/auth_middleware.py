@@ -6,8 +6,8 @@
   из :mod:`core.auth.auth_selector` (Track C JWT);
 * либо ``X-API-Key`` через тот же public API.
 
-D-AUDIT-10101 fix (cycle 101, SECURITY-P1-004): заменён импорт
-приватных ``_verify_api_key`` / ``_verify_jwt`` (S93 W3 encapsulation
+D-AUDIT-10101 fix (SECURITY-P1-004): заменён импорт
+приватных ``_verify_api_key`` / ``_verify_jwt`` (encapsulation
 violation) на public ``verify_request``. Создаём Starlette Request
 из ASGI scope и передаём в public API.
 
@@ -35,7 +35,7 @@ __all__ = ("McpAuthMiddleware",)
 async def _verify(scope: dict[str, Any]) -> bool:
     """Возвращает True, если запрос успешно прошёл auth через public API.
 
-    D-AUDIT-10101 fix (cycle 101): использует public ``verify_request``
+    D-AUDIT-10101 fix: использует public ``verify_request``
     (из core.auth.auth_selector) вместо импорта приватных
     ``_verify_api_key`` / ``_verify_jwt``. Public API iterates через
     enabled methods (api_key, jwt, basic, ...) и возвращает первый

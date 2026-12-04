@@ -1,4 +1,4 @@
-"""REST API для notebooks (Wave 9.1, мигрировано на ActionRouterBuilder в W26.5).
+"""REST API для notebooks (мигрировано на ActionRouterBuilder в W26.5).
 
 Эндпоинты ``/api/v1/notebooks/*`` — CRUD + история версий + restore.
 Backend — ``NotebookService`` (Mongo с fallback на in-memory).

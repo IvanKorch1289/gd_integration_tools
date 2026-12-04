@@ -210,7 +210,7 @@ crud_builder.add_crud_resource(
 
 
 # --- Storage API (storage_router) ---
-# Wave 6.5a: instances инфраструктурных сервисов резолвятся через
+# instances инфраструктурных сервисов резолвятся через
 # core.di.providers (lazy importlib), что снимает entrypoints → infra.
 
 
@@ -287,7 +287,7 @@ async def upload_stream_handler(
     content_type: str | None = Header(default=None, alias="content-type"),
     x_filename: str | None = Header(default=None, alias="x-filename"),
 ) -> dict[str, Any]:
-    """Streaming-аплоад больших файлов (S13 K2 W1).
+    """Streaming-аплоад больших файлов.
 
     Принимает raw body как ``AsyncIterator[bytes]`` (``request.stream()``)
     и грузит чанками в S3 через ``put_object_multipart``. RAM-bound:

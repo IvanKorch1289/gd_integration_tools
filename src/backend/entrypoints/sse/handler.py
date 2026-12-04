@@ -154,7 +154,7 @@ async def sse_stream(request: Request) -> StreamingResponse:
             event_bus.unsubscribe(queue)
 
     async def event_generator():
-        """PII-aware генератор SSE-событий (S13 K1 W1).
+        """PII-aware генератор SSE-событий.
 
         Оборачивает raw stream в ``stream_filter`` — applies sliding-window
         PII redaction per-tenant policy. На fail PII pipeline — прокидывает
@@ -171,10 +171,10 @@ async def sse_stream(request: Request) -> StreamingResponse:
             async for chunk in stream_filter(_raw_generator(), policy):
                 yield chunk
         except Exception as exc:
-            # S103 P2-7 fix: log warning при fail-OPEN fallback — раньше
+            # log warning при fail-OPEN fallback — раньше
             # проглатывалось silently, что маскировало баги в PII pipeline.
             #
-            # Локализация волны 36: упомянутый в логе флаг
+            # Локализация: упомянутый в логе флаг
             # FEATURE_PII_STREAMING_FAIL_CLOSED в реестре НЕ существовал —
             # escape-hatch молча ничего не делал. Флаг реализован
             # (core/config/features/security.py); при True сбой редирекции
@@ -210,7 +210,7 @@ async def sse_stream(request: Request) -> StreamingResponse:
 
 
 class _InvokeRequest(BaseModel):
-    """Тело POST /events/invoke (Wave 1.5).
+    """Тело POST /events/invoke.
 
     Минимальный контракт для запуска action через SSE: имя action +
     payload. Заголовки запроса передаются в ``DispatchContext`` (через
@@ -226,7 +226,7 @@ class _InvokeRequest(BaseModel):
 def _extract_auth_from_request(request: Request) -> tuple[str, tuple[str, ...]]:
     """Извлекает principal/permissions из ``request.state.auth``.
 
-    Cycle-6/D-AUDIT-609: parity с GraphQL/SOAP/REST entrypoints — проброс
+    D-AUDIT-609: parity с GraphQL/SOAP/REST entrypoints — проброс
     ``principal`` и ``permissions`` в ``dispatch_action_or_dsl`` →
     ``DslService.dispatch`` для route-wide permission enforcement.
 
@@ -272,11 +272,11 @@ async def sse_invoke(request: Request, body: _InvokeRequest) -> StreamingRespons
        ``event: error\\ndata: {"code": "...", "message": "..."}``
     3. ``event: end\\ndata: {}``
 
-    Это симметрично WS/Webhook/Express и закрывает scope Wave 1.5
+    Это симметрично WS/Webhook/Express и закрывает scope
     для SSE: SSE из чисто push-канала превращается также в
     request-response-канал поверх HTTP.
 
-    Cycle-6/D-AUDIT-609: проброс ``principal`` / ``permissions`` из
+    D-AUDIT-609: проброс ``principal`` / ``permissions`` из
     ``request.state.auth`` в ``dispatch_action_or_dsl`` (parity с
     GraphQL/SOAP/REST) для route-wide permission enforcement.
     """
@@ -286,7 +286,7 @@ async def sse_invoke(request: Request, body: _InvokeRequest) -> StreamingRespons
     idempotency_key = request.headers.get("idempotency-key")
     principal, permissions = _extract_auth_from_request(request)
 
-    # Sprint 1.4 (L5 Security Chain): пробрасываем principal и
+    # (L5 Security Chain): пробрасываем principal и
     # permissions из ``request.state.auth`` (выставленного
     # ``require_auth`` dependency / ``AuthRequiredMiddleware``) в
     # ``dispatch_action_or_dsl`` → DSL-fallback path →

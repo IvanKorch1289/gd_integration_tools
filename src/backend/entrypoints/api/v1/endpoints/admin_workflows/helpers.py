@@ -1,4 +1,4 @@
-"""S56 W4 — helpers.py part of admin_workflows decomp.
+"""helpers.py part of admin_workflows decomp.
 
 Classes: .
 Funcs: _bind_workflow_status, _instance_store, _event_store, _row_to_schema, _list_instances_filtered, _get_facade, _trigger_via_action_or_store, _wait_for_terminal.
@@ -33,12 +33,12 @@ from fastapi import HTTPException
 
 from src.backend.entrypoints.base import dispatch_action
 
-# Wave 6.5a: типы для type-hints импортируются через TYPE_CHECKING, чтобы
+# типы для type-hints импортируются через TYPE_CHECKING, чтобы
 # не нарушать layer policy (entrypoints → infrastructure запрещено).
 # Runtime-доступ к классам — через core.di.providers (lazy importlib).
 from src.backend.schemas.workflow import WorkflowInstanceSchemaOut
 
-# Wave 6.5a: ``WorkflowStatus`` нужен Pydantic'у на этапе построения
+# ``WorkflowStatus`` нужен Pydantic'у на этапе построения
 # схемы ``ListWorkflowsQuery`` (форвард-референс резолвится через
 # модульный namespace), поэтому единожды резолвится через DI provider
 # при импорте этого модуля. Это сохраняет статический check_layers.py
@@ -110,7 +110,7 @@ async def _list_instances_filtered(
     """
     from sqlalchemy import select
 
-    # Wave 6.5a: ORM-класс и session_manager — через DI providers.
+    # ORM-класс и session_manager — через DI providers.
     from src.backend.core.di.providers import (
         get_workflow_instance_model_provider,
         get_workflow_main_session_provider,

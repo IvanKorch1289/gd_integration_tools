@@ -1,4 +1,4 @@
-"""Admin workflow templates endpoints — Sprint 12 K3 W5.
+"""Admin workflow templates endpoints.
 
 Endpoints (mount /api/v1/admin/workflow-templates):
 

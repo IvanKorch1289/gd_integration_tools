@@ -1,4 +1,4 @@
-"""RpaPolicyMiddleware (S171 M6, cycle 40 pure ASGI) — security middleware.
+"""RpaPolicyMiddleware — security middleware.
 
 Deny-by-default policy для ``/api/v1/rpa/*`` endpoints.
 
@@ -12,16 +12,13 @@ Layer 1 (early exit) — блокирует malicious RCE-shaped requests до �
 
 Defense in depth: 2 layers (HTTP role + DSL capability).
 
-Cycle 40: переписано с ``BaseHTTPMiddleware`` на pure ASGI для
-архитектурной консистентности с cycle 33-39 (L1 middlewares).
-
-Cycle 40 retrospective: auth context устанавливается в
+retrospective: auth context устанавливается в
 ``scope['state']['auth']`` UPSTREAM auth middleware (rpa_policy
 идёт ПОСЛЕ auth в middleware chain). Поэтому resolution может
 происходить в ``__call__`` напрямую — не нужен send-wrapper
 pattern (как в cycle 37/38).
 
-Cycle 40 critical: как и cycle 39 (BlockedRoutes), pure ASGI
+critical: как и (BlockedRoutes), pure ASGI
 НЕ МОЖЕТ return JSONResponse из __call__ — exception не
 обрабатывается. Поэтому 403 отправляется напрямую через send.
 """
@@ -40,7 +37,7 @@ _logger = get_logger(__name__)
 
 
 class RpaPolicyMiddleware:
-    """Pure ASGI middleware: deny-by-default для RPA endpoints (S171 M6).
+    """Pure ASGI middleware: deny-by-default для RPA endpoints.
 
     Args:
         app: ASGI app.

@@ -1,6 +1,6 @@
 """Security headers middleware (pure ASGI).
 
-S176 cycle 33 B-07 fix: previous implementation inherited from
+B-07 fix: previous implementation inherited from
 :class:`starlette.middleware.base.BaseHTTPMiddleware`, который запускает
 ``dispatch()`` в отдельной task и буферизует streaming-ответы целиком
 перед отправкой клиенту. Это создаёт race condition между

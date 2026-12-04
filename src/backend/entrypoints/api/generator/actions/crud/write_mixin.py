@@ -21,7 +21,7 @@ from src.backend.entrypoints.api.generator.reflection import (
 
 
 class WriteMixin:
-    """CRUD write registrars (create, create_many, update, delete, all_versions) для CrudMixin. S58 W1 extraction."""
+    """CRUD write registrars (create, create_many, update, delete, all_versions) для CrudMixin. extraction."""
 
     __slots__ = ()
 

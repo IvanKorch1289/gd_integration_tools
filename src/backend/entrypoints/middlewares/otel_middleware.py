@@ -1,4 +1,4 @@
-"""FastAPI OpenTelemetry middleware для auto-tracing HTTP-запросов (cycle 56 pure ASGI).
+"""FastAPI OpenTelemetry middleware для auto-tracing HTTP-запросов.
 
 Создаёт span `http.{METHOD} {path}` на каждый входящий HTTP-запрос,
 насыщает его стандартными HTTP- и app-атрибутами и распространяет
@@ -17,10 +17,7 @@
       чтобы downstream hops (webhook consumers, SSE clients) видели
       единый trace.
 
-Cycle 56: переписано с ``BaseHTTPMiddleware`` на pure ASGI для
-архитектурной консистентности с cycle 33-55 (L1 middlewares).
-
-Cycle 56 design: OTEL tracing wrap через ``start_as_current_span``
+design: OTEL tracing wrap через ``start_as_current_span``
 context manager. Span создаётся при start, response при finish. В
 pure ASGI — НЕ try/finally с response.return (нельзя в pure ASGI),
 а через send-wrapper, который injects traceparent в
@@ -41,7 +38,7 @@ logger = get_logger("infra.otel.middleware")
 
 
 class OtelMiddleware:
-    """Pure ASGI middleware: auto-tracing HTTP-запросов через OpenTelemetry (cycle 56).
+    """Pure ASGI middleware: auto-tracing HTTP-запросов через OpenTelemetry.
 
     Args:
         app: ASGI-приложение.
@@ -75,7 +72,7 @@ class OtelMiddleware:
             ValueError,
             TypeError,
         ) as exc:  # pragma: no cover — defensive
-            # cycle-9/D-AUDIT-1019: narrow exceptions + observability.
+            # D-AUDIT-1019: narrow exceptions + observability.
             # AttributeError — tracer_provider API change, RuntimeError —
             # tracer unavailable, ValueError — invalid config, TypeError —
             # wrong arg type.
@@ -128,7 +125,7 @@ class OtelMiddleware:
             span_name, context=ctx, kind=SpanKind.SERVER, attributes=attributes
         )
 
-        # D-AUDIT-A2-03 fix (cycle 1): scope["state"] для per-request state
+        # D-AUDIT-A2-03 fix: scope["state"] для per-request state
         # вместо instance attribute. Ранее self._cycle56_status сохранялся
         # на middleware instance — shared между всеми concurrent requests
         # → race condition (status code от request A мог попасть в response B).
@@ -167,14 +164,14 @@ class OtelMiddleware:
     async def _process(
         self, scope: Scope, receive: Receive, send: Send, span: Any
     ) -> None:
-        """Выполняет call_next, помечая span при ошибке (cycle 56 helper)."""
+        """Выполняет call_next, помечая span при ошибке (helper)."""
         try:
             await self.app(scope, receive, send)
         except Exception as exc:
             self._mark_error(span, exc)
             raise
         else:
-            # Get status from send_wrapper (D-AUDIT-A2-03 fix cycle 1:
+            # Get status from send_wrapper (D-AUDIT-A2-03 fix:
             # stored on scope['state'] — per-request, не instance attribute).
             try:
                 response_status = scope.get("state", {}).get(
@@ -196,7 +193,7 @@ class OtelMiddleware:
                     pass
 
     def _extract_context(self, scope: Scope) -> Any:
-        """Извлекает W3C trace-context из входящих заголовков (cycle 56 helper)."""
+        """Извлекает W3C trace-context из входящих заголовков (helper)."""
         if self._propagator is None:
             return None
         try:
@@ -213,7 +210,7 @@ class OtelMiddleware:
             RuntimeError,
             TypeError,
         ):  # pragma: no cover
-            # cycle-9/D-AUDIT-1021: narrow exceptions + observability.
+            # D-AUDIT-1021: narrow exceptions + observability.
             # AttributeError — scope.get API change, KeyError — missing
             # header, UnicodeDecodeError — bad header encoding,
             # RuntimeError — propagator unavailable, TypeError — wrong arg.
@@ -222,21 +219,21 @@ class OtelMiddleware:
     def _inject_traceparent_to_headers(
         self, headers: list[tuple[bytes, bytes]]
     ) -> None:
-        """Cycle 56: injects traceparent в список headers (in-place)."""
+        """injects traceparent в список headers (in-place)."""
         if self._propagator is None:
             return
         carrier: dict[str, str] = {}
         try:
             self._propagator.inject(carrier)
         except AttributeError, RuntimeError, TypeError, ValueError:  # pragma: no cover
-            # cycle-9/D-AUDIT-1021: см. выше — narrow для inject path.
+            # D-AUDIT-1021: см. выше — narrow для inject path.
             return
         for key, value in carrier.items():
             headers.append((key.encode("latin-1"), value.encode("latin-1")))
 
     @staticmethod
     def _build_attributes(scope: Scope) -> dict[str, Any]:
-        """Формирует стартовый набор OTEL-атрибутов HTTP-span-а (cycle 56)."""
+        """Формирует стартовый набор OTEL-атрибутов HTTP-span-а."""
         # Извлекаем headers из scope.
         headers_dict: dict[str, str] = {}
         for header_name, header_value in scope.get("headers", []):
@@ -281,7 +278,7 @@ class OtelMiddleware:
                 if ctx is not None:
                     tenant_id = getattr(ctx, "tenant_id", "") or ""
             except (ImportError, AttributeError, RuntimeError) as ten_exc:
-                # cycle-9/D-AUDIT-1003: narrow exceptions + observability.
+                # D-AUDIT-1003: narrow exceptions + observability.
                 # ImportError — tenancy missing, AttributeError — API
                 # change, RuntimeError — context unavailable.
                 import logging
@@ -292,7 +289,7 @@ class OtelMiddleware:
                 )
                 tenant_id = ""
 
-        # Correlation/request id из state (cycle 52 pattern).
+        # Correlation/request id из state (pattern).
         state = scope.get("state", {}) if "state" in scope else {}
         correlation_id = (
             state.get("correlation_id", "") if isinstance(state, dict) else ""
@@ -313,7 +310,7 @@ class OtelMiddleware:
 
     @staticmethod
     def _mark_error(span: Any, exc: BaseException) -> None:
-        """Cycle 56: помечает span как error + records exception."""
+        """помечает span как error + records exception."""
         try:
             from opentelemetry.trace import Status, StatusCode
 
@@ -326,7 +323,7 @@ class OtelMiddleware:
             ValueError,
             TypeError,
         ):  # pragma: no cover  # noqa: violation-check — OTel API surface best-effort
-            # cycle-9/D-AUDIT-1020: narrow exceptions + observability.
+            # D-AUDIT-1020: narrow exceptions + observability.
             # AttributeError — Status/StatusCode API change, RuntimeError
             # — set_status unavailable, ValueError/TypeError — invalid args.
             pass
@@ -338,5 +335,5 @@ class OtelMiddleware:
             ValueError,
             TypeError,
         ):  # pragma: no cover  # noqa: violation-check — OTel API surface best-effort
-            # cycle-9/D-AUDIT-1020: см. выше — тот же narrow для record_exception.
+            # D-AUDIT-1020: см. выше — тот же narrow для record_exception.
             pass

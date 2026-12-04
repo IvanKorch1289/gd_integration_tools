@@ -1,4 +1,4 @@
-"""AI namespace MCP tools (ADR-0070 §1, S32 W3).
+"""AI namespace MCP tools (ADR-0070 §1).
 
 AI namespace содержит все actions с prefix ``ai.``, ``ml.``, ``rag.``, ``embed.``.
 Owner: AI Platform Team.

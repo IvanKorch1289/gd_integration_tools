@@ -1,4 +1,4 @@
-"""Admin REST для управления :class:`ResilienceProfile` (S13 K2 W5).
+"""Admin REST для управления :class:`ResilienceProfile`.
 
 Endpoints:
 

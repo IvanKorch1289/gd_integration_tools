@@ -1,4 +1,4 @@
-"""Webhook Transformer — backward-compat shim (Layer 11 Cycle 3).
+"""Webhook Transformer — backward-compat shim (Layer 11).
 
 Per architecture invariants: services не должны зависеть от entrypoints.
 Класс WebhookRelay перенесён в :mod:`src.backend.services.integrations.webhook_relay`.

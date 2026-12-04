@@ -1,4 +1,4 @@
-"""Canonical GraphQL error formatting (Sprint 3 — audit 2026-09-22 P1).
+"""Canonical GraphQL error formatting (audit 2026-09-22 P1).
 
 Аудит finding: GraphQL errors должны иметь ``extensions.code`` как и другие
 protocols (REST RFC 9457, gRPC Status, SOAP Fault). Это позволяет

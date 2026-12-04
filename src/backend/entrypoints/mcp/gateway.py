@@ -1,4 +1,4 @@
-"""MCP Gateway aggregator (ADR-0070, S27 W4).
+"""MCP Gateway aggregator (ADR-0070).
 
 Единая точка входа для всех MCP namespaces. Поддерживает:
 - 3 domain namespaces: credit, analytics, system

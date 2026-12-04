@@ -34,7 +34,7 @@ def _resolve_http_app(mcp: Any) -> Any:
         if candidate is None:
             continue
         try:
-            # D-AUDIT-20806 fix (cycle 214): use stateless_http=True
+            # D-AUDIT-20806 fix: use stateless_http=True
             # для http_app и streamable_http_app. Без этого FastMCP
             # внутренне создаёт session_manager (через lifespan), но
             # RequestBodyLimitMiddleware(self._handle_request) держит
@@ -42,7 +42,7 @@ def _resolve_http_app(mcp: Any) -> Any:
             # Stateless mode creates new transport per request → task group
             # check bypassed → 404 → 200.
             #
-            # D-AUDIT-20812 fix (cycle 218): use path="/" to fix
+            # D-AUDIT-20812 fix: use path="/" to fix
             # Starlette Mount path mismatch. Starlette Mount re-roots
             # request path to "/" при match. FastMCP inner has route
             # at "/mcp" by default → 404. Pass path="/" so inner route
@@ -71,7 +71,7 @@ def create_mcp_http_app() -> tuple[Any, Any]:
     """Создаёт ASGI-приложение MCP HTTP transport с auth middleware.
 
     При ``mcp_gateway_namespaces_enabled=True`` использует MCPGateway
-    (ADR-0070, S27 W4) — 3 namespace (credit/analytics/system) aggregator.
+    (ADR-0070) — 3 namespace (credit/analytics/system) aggregator.
     При False — legacy монолитный mcp_server.
 
     Returns:
@@ -80,7 +80,7 @@ def create_mcp_http_app() -> tuple[Any, Any]:
           авторизацией. Может быть смонтировано через ``app.mount(prefix, asgi)``.
         - lifespan: функция-lifespan от inner FastMCP Starlette app.
           Нужна для интеграции session_manager.run() в lifespan главного
-          приложения (D-AUDIT-20805, cycle 211 fix).
+          приложения (D-AUDIT-20805).
 
     Raises:
         ImportError: если ``fastmcp`` не установлен.
@@ -100,17 +100,17 @@ def create_mcp_http_app() -> tuple[Any, Any]:
         logger.info("MCP HTTP app: using legacy mcp_server")
 
     inner_app = _resolve_http_app(mcp)
-    # D-AUDIT-20805 fix (cycle 211/213): возвращаем BOTH inner app (для lifespan)
+    # D-AUDIT-20805 fix: возвращаем BOTH inner app (для lifespan)
     # AND wrapped app (с auth middleware). Caller wire'ит inner_app.lifespan_context
     # в основной app lifespan. Без этого request_streaming RuntimeError.
     #
-    # Cycle 213 fix: use `lifespan_context` (not `lifespan`) — `lifespan` is
+    # use `lifespan_context` (not `lifespan`) — `lifespan` is
     # a Starlette `method` object on Router (descriptor, requires router
     # instance binding), `lifespan_context` is the actual context-manager
     # function with signature `(app: Starlette) -> AsyncGenerator[None, None]`.
     #
-    # S49 W1 fix (P0 swarm-48 backlog #19): RESTORE McpAuthMiddleware wrap.
-    # Ранее (cycle 217) REMOVED — standalone test (TestClient) returned 200 OK
+    # (P0 swarm-48 backlog #19): RESTORE McpAuthMiddleware wrap.
+    # Ранее REMOVED — standalone test (TestClient) returned 200 OK
     # while mounted (with auth) returned 404. Defense-in-depth потерян был
     # 1 cycle (~9 месяцев). Восстановлено: defense layer теперь снова на месте.
     # Тесты auth middleware (``tests/unit/entrypoints/mcp/test_mcp_no_dsl_principal_propagation.py``)

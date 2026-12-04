@@ -1,6 +1,6 @@
 """Эндпоинты для импорта схем и массового создания объектов.
 
-W26.5: маршруты регистрируются через ``router.add_api_route`` без
+маршруты регистрируются через ``router.add_api_route`` без
 ``@router``-декораторов. ``ActionSpec`` не используется, так как все
 4 эндпоинта работают с ``multipart/form-data`` (UploadFile + Form),
 несовместимым с генерацией сигнатуры ActionRouterBuilder'а.
@@ -36,7 +36,7 @@ router = APIRouter()
 
 # ──────────────────── Response models ────────────────────
 #
-# Layer 4 Cycle 4: bounded response_model для /bulk-objects. Остальные
+# Layer 4: bounded response_model для /bulk-objects. Остальные
 # endpoints оставлены как dict (multipart/form-data + dynamic shapes).
 
 
@@ -61,7 +61,7 @@ class BulkObjectsResponse(BaseModel):
 class ImportSummaryResponse(BaseModel):
     """Результат /import/openapi и /import/postman (идентичный shape).
 
-    Layer 4 Cycle 5: общий response_model для OpenAPI/Postman импортов.
+    Layer 4: общий response_model для OpenAPI/Postman импортов.
     Раньше возвращали raw dict → нет OpenAPI schema для typed contract.
     """
 
@@ -139,7 +139,7 @@ router.add_api_route(
     ),
     name="import_openapi",
     response_model=ImportSummaryResponse,
-    # S48 M1 W15 swarm audit (A5 Entrypoints #3): inline auth для Tier-0
+    # (A5 Entrypoints #3): inline auth для Tier-0
     # endpoints. Без Depends — только Layer-3 global gate (зависит от
     # middleware order). При custom-config / fallback — потенциальный bypass.
     dependencies=[Depends(require_auth([AuthMethod.API_KEY, AuthMethod.JWT]))],
@@ -315,7 +315,7 @@ async def _import_bulk_objects(
     if dry_run:
         return {"parsed": len(rows), "sample": rows[:3], "dry_run": True}
 
-    # D-AUDIT-11501 fix (cycle 115): canonical path
+    # D-AUDIT-11501 fix: canonical path
     # src.backend.dsl.registry — re-exports route_registry singleton
     # (НЕ src.backend.dsl.engine.pipeline_registry, которого не
     # существует). get_pipeline_registry() → route_registry singleton

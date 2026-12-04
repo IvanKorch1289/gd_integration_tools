@@ -39,7 +39,7 @@ router = APIRouter(prefix="/express", tags=["express"])
 
 
 async def _log_incoming(payload: dict[str, Any], *, sync_id: str) -> None:
-    """Wave 9.2.4: запись входящего сообщения в ExpressDialogStore + ping сессии.
+    """запись входящего сообщения в ExpressDialogStore + ping сессии.
 
     Best-effort — Mongo-сбой не должен срывать обработку команды.
     """
@@ -127,7 +127,7 @@ async def receive_command(request: Request) -> JSONResponse:
         bot_name = str(payload.get("bot_id", "main_bot"))
         recorder(bot_name, command_name)
     except (ImportError, AttributeError, RuntimeError, TypeError) as rec_exc:
-        # cycle-9/D-AUDIT-1008: narrow exceptions + observability.
+        # D-AUDIT-1008: narrow exceptions + observability.
         # ImportError — recorder missing, AttributeError — API change,
         # RuntimeError — metrics unavailable, TypeError — wrong arg type.
         import logging
@@ -136,7 +136,7 @@ async def receive_command(request: Request) -> JSONResponse:
             "express_router.metrics_recorder_failed", extra={"error": str(rec_exc)}
         )
 
-    # Wave 9.2.4: лог входящего сообщения в ExpressDialogStore.
+    # лог входящего сообщения в ExpressDialogStore.
     await _log_incoming(payload, sync_id=sync_id)
 
     route_id = f"express.command.{command_name}"
@@ -163,7 +163,7 @@ async def receive_callback(request: Request) -> JSONResponse:
     sync_id = payload.get("sync_id", "")
     _logger.info("Express callback: sync_id=%s", sync_id)
 
-    # Wave 9.2.4: ping сессии при получении callback'а.
+    # ping сессии при получении callback'а.
     if sync_id:
         try:
             from src.backend.core.di.providers import get_express_session_store_provider
@@ -179,7 +179,7 @@ async def receive_callback(request: Request) -> JSONResponse:
 async def _dispatch_to_route(
     route_id: str, fallback_id: str | None, payload: dict[str, Any], sync_id: str
 ) -> dict[str, Any]:
-    """Маршрутизирует payload в action или DSL-pipeline (Wave 1.5).
+    """Маршрутизирует payload в action или DSL-pipeline.
 
     Сначала пробует :class:`ActionGatewayDispatcher` (если включён
     ``USE_ACTION_DISPATCHER_FOR_EXPRESS`` и action зарегистрирован),

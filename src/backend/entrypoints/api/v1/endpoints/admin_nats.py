@@ -1,4 +1,4 @@
-"""Admin endpoints для мониторинга NATS JetStream consumers (S13 K3 W5).
+"""Admin endpoints для мониторинга NATS JetStream consumers.
 
 Endpoints:
 
@@ -62,7 +62,7 @@ async def list_consumers() -> dict[str, Any]:
     """Список всех зарегистрированных NATS consumers с lag-снапшотами."""
     # Lazy importlib для соблюдения layer policy (entrypoints не зависит
     # от infrastructure статически; metrics-emitter резолвится в runtime).
-    # Layer 11 Cycle 2 follow-up: пробовали добавить facade в
+    # Layer 11 follow-up: пробовали добавить facade в
     # services/observability/facade.py — но AST-level linter всё равно
     # видит import (даже lazy). Оставляем dynamic bypass как
     # задокументированный compromise — правильное решение требует

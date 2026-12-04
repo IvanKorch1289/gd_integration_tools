@@ -1,21 +1,18 @@
-"""Middleware для логирования входящих запросов и исходящих ответов (cycle 53 pure ASGI).
+"""Middleware для логирования входящих запросов и исходящих ответов.
 
 Логирует метод запроса, URL, тело запроса (если включено), статус ответа,
 время обработки и тело ответа (если включено). Поддерживает обработку
 сжатых данных (gzip).
 
-Cycle 53: переписано с ``BaseHTTPMiddleware`` на pure ASGI для
-архитектурной консистентности с cycle 33-52 (L1 middlewares).
-
-Cycle 53 design: logging не нужен headers modification, только
+design: logging не нужен headers modification, только
 консольный output. Pure ASGI:
 - Extract method/path из scope.
-- Read body из scope['state']['body'] (cycle 52 pattern) если
+- Read body из scope['state']['body'] (pattern) если
   RequestBodyCache закешировал.
-- Replay receive для log_response_body (cycle 44/52 pattern).
+- Replay receive для log_response_body (pattern).
 - logger.info/error вызываются как раньше.
 
-ADR-0392 (волна 18, кластер G3 — логирование): middleware переведён на
+ADR-0392 (кластер G3 — логирование): middleware переведён на
 канонический structlog-стек (``src.backend.core.logging.get_logger``).
 
 * Раньше логгер брался через ``get_app_logger_provider()`` → legacy
@@ -41,7 +38,7 @@ __all__ = ("InnerRequestLoggingMiddleware",)
 
 
 class InnerRequestLoggingMiddleware:
-    """Pure ASGI middleware для логирования request/response (cycle 53).
+    """Pure ASGI middleware для логирования request/response.
 
     Поведение:
     - Логирует method/URL до call_next.
@@ -88,13 +85,13 @@ class InnerRequestLoggingMiddleware:
 
         start_time = time()
 
-        # Capture body если нужно (cycle 53: cached body из state).
+        # Capture body если нужно (cached body из state).
         if self.log_body and method == "POST":
             content_type = _get_header_value(scope, b"content-type") or ""
             if "multipart/form-data" not in content_type:
                 await self._get_request_body(scope, receive)
 
-        # Cycle 53 critical: response capture через send_wrapper
+        # critical: response capture через send_wrapper
         # (для log_response_body если log_body=True).
         response_status: dict[str, int] = {"status": 0}
         response_chunks: list[bytes] = []
@@ -106,7 +103,7 @@ class InnerRequestLoggingMiddleware:
             elif message["type"] == "http.response.body":
                 if self.log_body:
                     response_chunks.append(message.get("body", b""))
-                    # Прерываем после первого chunk (cycle 53 invariant:
+                    # Прерываем после первого chunk (invariant:
                     # не accumulate весь stream body — только sample).
                     if not message.get("more_body", False):
                         response_complete[0] = True
@@ -141,7 +138,7 @@ class InnerRequestLoggingMiddleware:
     async def _get_request_body(self, scope: Scope, receive: Receive) -> bytes:
         """Получение и логирование тела запроса с ограничением по размеру.
 
-        Cycle 53: использует cached body из state['body'] (если
+        использует cached body из state['body'] (если
         RequestBodyCacheMiddleware закешировал). Fallback на
         receive() loop.
 
@@ -153,7 +150,7 @@ class InnerRequestLoggingMiddleware:
             Тело запроса в bytes (или placeholder если > max_body_size).
 
         """
-        # Cached body из state (cycle 52 RequestBodyCache pattern).
+        # Cached body из state (RequestBodyCache pattern).
         state = scope.get("state", {}) if "state" in scope else {}
         cached = state.get("body") if isinstance(state, dict) else None
         if isinstance(cached, (bytes, bytearray)):
@@ -191,7 +188,7 @@ class InnerRequestLoggingMiddleware:
         return body
 
     def _log_response_body_chunks(self, chunks: list[bytes], scope: Scope) -> None:
-        """Логирование тела ответа из captured chunks (cycle 53 helper).
+        """Логирование тела ответа из captured chunks (helper).
 
         Args:
             chunks: Captured body chunks from send_wrapper.
@@ -213,7 +210,7 @@ class InnerRequestLoggingMiddleware:
                 with GzipFile(fileobj=BytesIO(body)) as gzip_file:
                     body = gzip_file.read()
             except (OSError, EOFError) as gzip_exc:
-                # cycle-9/D-AUDIT-994: narrow exceptions + observability.
+                # D-AUDIT-994: narrow exceptions + observability.
                 # OSError — gzip read failure, EOFError — truncated stream.
                 # (zlib.error raised internally не экспортирован, OSError
                 #  covers both gzip and underlying zlib errors.)
@@ -250,7 +247,7 @@ def _mask_body(text: str) -> str:
 
 
 def _get_header_value(scope: Scope, name: bytes) -> str:
-    """Извлекает header из ASGI scope по lowercase bytes-имени (cycle 43 helper)."""
+    """Извлекает header из ASGI scope по lowercase bytes-имени (helper)."""
     for header_name, header_value in scope.get("headers", []):
         if header_name == name:
             try:

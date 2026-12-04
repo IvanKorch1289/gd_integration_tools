@@ -1,6 +1,6 @@
 """Настройка цепочки ASGI middleware через :class:`MiddlewareRegistry`.
 
-S17 ADR-NEW-2: built-in middleware регистрируются в реестре с явным
+ADR-NEW-2: built-in middleware регистрируются в реестре с явным
 ``order``, плагины могут расширять цепочку через ``plugin.toml``
 ``[[middleware]]`` или entry-points ``gd_integration_tools.middleware_hooks``.
 
@@ -55,7 +55,7 @@ def build_default_registry() -> MiddlewareRegistry:
     )
     from src.backend.entrypoints.middlewares.circuit_breaker import (
         BreakerPolicy,
-        CircuitBreakerMiddleware,  # S81 W2: restored
+        CircuitBreakerMiddleware,  # restored
     )
     from src.backend.entrypoints.middlewares.correlation import CorrelationIdMiddleware
     from src.backend.entrypoints.middlewares.cors import PreflightCORSMiddleware
@@ -117,8 +117,8 @@ def build_default_registry() -> MiddlewareRegistry:
     registry.register_builtin("api_key", APIKeyMiddleware, order=110)
 
     # Layer 2: request management (250-499) -------------------------------- #
-    # S81 W2: CircuitBreakerMiddleware RESTORED (FINAL_REPORT_V2 P1 #8).
-    # Removed в A2 (ADR-005) — global-state bug. S81 design:
+    # CircuitBreakerMiddleware RESTORED (FINAL_REPORT_V2 P1 #8).
+    # Removed в A2 (ADR-005) — global-state bug. design:
     # per-route state, sliding window, BreakerPolicy config (NO global).
     # Order=250: early enough to reject unhealthy upstreams before
     # processing.
@@ -133,13 +133,13 @@ def build_default_registry() -> MiddlewareRegistry:
         order=250,
     )
     registry.register_builtin("request_id", RequestIDMiddleware, order=260)
-    # Sprint 0 #12: correlation-id propagation (X-Correlation-ID header).
+    # correlation-id propagation (X-Correlation-ID header).
     registry.register_builtin("correlation_id", CorrelationIdMiddleware, order=280)
-    # Sprint 1 V16: tenant_id propagation (X-Tenant-ID → contextvar).
+    # V16: tenant_id propagation (X-Tenant-ID → contextvar).
     registry.register_builtin("tenant", TenantMiddleware, order=300)
-    # S17 ADR-NEW-3: unified RequestContext snapshot (после tenant).
+    # ADR-NEW-3: unified RequestContext snapshot (после tenant).
     registry.register_builtin("request_context", RequestContextMiddleware, order=320)
-    # Sprint 5 (audit 2026-09-22 P0): framework-level ownership check.
+    # (audit 2026-09-22 P0): framework-level ownership check.
     # Без зарегистрированных checker'ов запрос проходит дальше без
     # object-level проверки; эта ветка логируется на уровне warning.
     #
@@ -170,14 +170,14 @@ def build_default_registry() -> MiddlewareRegistry:
     registry.register_builtin(
         "tenant_resource_isolation", TenantResourceIsolationMiddleware, order=330
     )
-    # Sprint 0 #12 + V5: Idempotency-Key для POST/PATCH (Redis backend).
+    # V5: Idempotency-Key для POST/PATCH (Redis backend).
     registry.register_builtin(
         "idempotency",
         IdempotencyHeaderMiddleware,
         {"backend": build_idempotency_backend()},
         order=340,
     )
-    # W26.5: блокирует POST/PUT/PATCH/DELETE при degraded db_main.
+    # блокирует POST/PUT/PATCH/DELETE при degraded db_main.
     registry.register_builtin("degradation", DegradationMiddleware, order=360)
     # IL-OBS1 (ADR-032): кэш body для downstream middleware.
     registry.register_builtin(
@@ -187,13 +187,13 @@ def build_default_registry() -> MiddlewareRegistry:
 
     # Layer 3: body / auth (500-749) --------------------------------------- #
     registry.register_builtin("data_masking", DataMaskingMiddleware, order=580)
-    # Wave 8.1: маркер успешной аутентификации в response.
+    # маркер успешной аутентификации в response.
     registry.register_builtin(
         "auth_method_header", AuthMethodHeaderMiddleware, order=600
     )
     # V7: глобальный defense-in-depth auth-guard.
     registry.register_builtin("auth_required", AuthRequiredMiddleware, order=620)
-    # S184: CSRF protection для cookie-based auth.
+    # CSRF protection для cookie-based auth.
     # ADR-0422: порядок исправлен — CSRF перенесён ВНУТРЬ auth-guard'а
     # (order 590 < 620, при LIFO это означает «выполняется ПОСЛЕ»).
     # Раньше CSRF стоял на 740 (выше auth_required) и отвечал 403
@@ -215,11 +215,11 @@ def build_default_registry() -> MiddlewareRegistry:
                 "/api/v1/webhook/",
                 "/api/v1/auth/login",
                 "/api/v1/auth/step-up-request",
-            ),  # M6-#3: pre-auth issuance
+            ),  # pre-auth issuance
         },
         order=590,
     )
-    # S183: AI tool whitelist enforcement (S-3 fix — Master Prompt §3.3).
+    # AI tool whitelist enforcement (S-3 fix — Master Prompt §3.3).
     # Layer 3 — после auth, до DSL execution.
     from src.backend.entrypoints.middlewares.ai_tool_whitelist import (
         AIToolWhitelistMiddleware,
@@ -237,13 +237,13 @@ def build_default_registry() -> MiddlewareRegistry:
     from src.backend.entrypoints.middlewares.login_step_up import LoginStepUpMiddleware
 
     registry.register_builtin("login_step_up", LoginStepUpMiddleware, order=650)
-    # S183: WebSocket rate limit (registered after auth, Layer 3).
+    # WebSocket rate limit (registered after auth, Layer 3).
     from src.backend.entrypoints.middlewares.ws_rate_limit import (
         WebSocketRateLimitMiddleware,
     )
 
     registry.register_builtin("ws_rate_limit", WebSocketRateLimitMiddleware, order=660)
-    # S183: Webhook signature verification (Layer 3, before auth).
+    # Webhook signature verification (Layer 3, before auth).
     # V9 hotfix (S204 retro-audit C-NEW-3): пробрасываем secrets из settings —
     # раньше регистрация без kwargs оставляла self._secrets={}, что позволяло
     # каждому inbound-webhook проходить без проверки подписи.
@@ -263,7 +263,7 @@ def build_default_registry() -> MiddlewareRegistry:
         },
         order=680,
     )
-    # S183: PII masking in response (Layer 3, after auth).
+    # PII masking in response (Layer 3, after auth).
     from src.backend.entrypoints.middlewares.pii_masking_response import (
         PIIMaskingResponseMiddleware,
     )
@@ -291,7 +291,7 @@ def build_default_registry() -> MiddlewareRegistry:
     registry.register_builtin(
         "response_cache", ResponseCacheMiddleware, {"max_age": 60}, order=710
     )
-    # S183: RPA policy deny-by-default (Layer 3, after auth).
+    # RPA policy deny-by-default (Layer 3, after auth).
     # Per Master Prompt §3.3: обязателен для банковской шины.
     from src.backend.entrypoints.middlewares.rpa_policy import RpaPolicyMiddleware
 
@@ -366,7 +366,7 @@ def build_default_registry() -> MiddlewareRegistry:
     # она обязана быть ВНЕШНЕЙ всех middleware, переписывающих body
     # (маскеры, error-envelope, кэш). Иначе они получают нечитаемые байты.
     if settings.app.compression_brotli:
-        # S10 K2 W2 (PERF-6.6): Brotli. Выше GZIP (920 > 900 → внешний).
+        # (PERF-6.6): Brotli. Выше GZIP (920 > 900 → внешний).
         registry.register_builtin(
             "brotli",
             BrotliCompressionMiddleware,
@@ -376,7 +376,7 @@ def build_default_registry() -> MiddlewareRegistry:
             },
             order=920,
         )
-    # D-AUDIT-17601 fix (cycle 176): use custom GZipCompressionExcluding
+    # D-AUDIT-17601 fix: use custom GZipCompressionExcluding
     # middleware (pure ASGI + path exclusion) instead of FastAPI's
     # default GZipMiddleware (BaseHTTPMiddleware — incompatible с
     # project's pure ASGI chain на /docs, /redoc, /metrics).
@@ -439,7 +439,7 @@ def build_default_registry() -> MiddlewareRegistry:
 def setup_middlewares(app: FastAPI) -> None:
     """Инициализирует и настраивает цепочку middleware для FastAPI.
 
-    Делегирует регистрацию :class:`MiddlewareRegistry` (S17 ADR-NEW-2).
+    Делегирует регистрацию :class:`MiddlewareRegistry` (ADR-NEW-2).
     Built-in 25+ middleware распределены по 4 слоям через ``order``,
     плагины расширяют цепочку через ``plugin.toml`` или entry-points.
 

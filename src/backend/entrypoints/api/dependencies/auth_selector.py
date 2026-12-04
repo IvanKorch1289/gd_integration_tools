@@ -1,13 +1,13 @@
 """DEPRECATED shim — реальная implementation переехала в ``core.auth.auth_selector``.
 
-S96 W1: ``core.auth.auth_selector`` стал каноническим путём. Этот модуль
+``core.auth.auth_selector`` стал каноническим путём. Этот модуль
 оставлен для backward compat (10 файлов импортируют ``require_auth``,
 ``set_default_auth``, ``verify_request``, ``AuthMethod``, ``AuthContext``
 отсюда). Удалится в S99+ — к этому моменту все импорты должны быть
 переведены на ``src.backend.core.auth.gateway`` или
 ``src.backend.core.auth.auth_selector``.
 
-Issue: S96 W1 — downward layer violation ``core/auth/gateway.py →
+Issue: — downward layer violation ``core/auth/gateway.py →
 entrypoints/api/dependencies/auth_selector``. Resolved by relocating
 implementation to core.
 
@@ -21,7 +21,7 @@ implementation to core.
         verify_request,
     )
 
-Ленивый re-export (PEP 562), волна 36
+Ленивый re-export (PEP 562),
 -------------------------------------
 Раньше шим делал eager-``from src.backend.core.auth.auth_selector import ...``,
 из-за чего объект-функция в шиме и в фасаде ``core.auth.gateway`` могли

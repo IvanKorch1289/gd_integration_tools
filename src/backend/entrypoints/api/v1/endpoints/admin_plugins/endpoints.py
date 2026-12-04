@@ -1,4 +1,4 @@
-"""S62 W1 — endpoints.py part of admin_plugins decomp.
+"""endpoints.py part of admin_plugins decomp.
 
 Funcs: list_plugins, get_plugin_manifest, toggle_plugin, list_plugin_versions, diff_plugin_versions, rollback_plugin, get_dependency_graph, scaffold_plugin_endpoint.
 
@@ -26,7 +26,7 @@ from src.backend.entrypoints.api.v1.endpoints.admin_plugins.schemas import (
     PluginToggleRequest,
     PluginToggleResponse,
     PluginVersionsResponse,
-)  # S62 W1: schemas
+)  # schemas
 
 # S206 fix: восстановлен router-level auth guard, потерянный при S62 W1 decomp.
 # Оригинал был в admin_plugins.py:37-41 — _ADMIN_GUARD_OPERATOR.

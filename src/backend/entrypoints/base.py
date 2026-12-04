@@ -56,7 +56,7 @@ async def dispatch_action(
       * добавления `source` (rest/grpc/graphql/soap/rabbit/kafka/workflow),
       * propagation `tenant_id` в Exchange → OTEL baggage,
       * propagation `principal` / `permissions` для Tier-1/2 actions с
-        permission checks (P0 cycle 5, production-grade plan: SOAP path
+        permission checks (P0, production-grade plan: SOAP path
         ранее терял auth context при ActionHandler dispatch),
       * latency-logging для observability.
 
@@ -68,7 +68,7 @@ async def dispatch_action(
     meta: dict[str, Any] = {"source": source, "correlation_id": cid}
     if tenant_id is not None:
         meta["tenant_id"] = tenant_id
-    # P0 (cycle 5): проброс principal/permissions в meta для Tier-1/2
+    # P0: проброс principal/permissions в meta для Tier-1/2
     # actions, проверяющих ``permissions`` внутри handler'а. Backward-compat:
     # default пустые значения сохраняют pre-fix семантику.
     if principal:
@@ -100,7 +100,7 @@ async def dispatch_action(
 
 
 class BaseEntrypoint(ABC):
-    """Абстрактный базовый класс для всех entrypoints (S171 M10 P2, D176).
+    """Абстрактный базовый класс для всех entrypoints (D176).
 
     Унифицирует:
     - dispatch через ActionHandlerRegistry
@@ -108,7 +108,7 @@ class BaseEntrypoint(ABC):
     - metrics collection (latency, success/error count)
     - correlation ID propagation
 
-    .. deprecated:: S171 M10
+    .. deprecated:
         BaseEntrypoint определён, но НЕ наследуется ни одним протоколом.
         Реальная унификация идёт через свободную функцию ``dispatch_action()``.
         Класс сохранён для backward-compat (внешние интеграции могут импортировать).

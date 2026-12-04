@@ -39,7 +39,7 @@ ResponseHandler = Callable[[Any, dict[str, Any]], Any | Awaitable[Any]]
 class ActionSpec:
     """Декларативное описание action-роута.
 
-    Wave 14.1 (post-sprint-2 техдолг #6): расширение полями
+    (post-sprint-2 техдолг #6): расширение полями
     Gateway-метаданных. ``ActionSpec`` остаётся декларативным
     описанием HTTP-роута; адаптер ``core/actions/spec_to_metadata.py``
     переносит расширения в :class:`ActionMetadata` для регистрации
@@ -53,7 +53,7 @@ class ActionSpec:
 
     * ``tier=1`` — CRUD-actions (GET/POST/PUT/DELETE с payload-model);
       будут авторегистрироваться во всех 6 протоколах (REST/gRPC/GraphQL/
-      SOAP/MCP/MQTT) на этапе Wave 1.
+      SOAP/MCP/MQTT) на этапе.
     * ``tier=2`` — custom actions; авто только REST+gRPC+GraphQL.
     * ``tier=3`` — manual через DSL invoke (e.g. RPA-цепочки, человекочные).
 
@@ -90,7 +90,7 @@ class ActionSpec:
     request_argument_name: str | None = None
     invocation: InvocationSpec | None = None
 
-    # Wave 14.1 Gateway-метаданные (опциональные расширения).
+    # Gateway-метаданные (опциональные расширения).
     # ``action_id``: явная связь HTTP-роута с handler в
     # ``action_handler_registry`` (например, HTTP-роут с
     # ``name="healthcheck_database"`` делегирует в handler с

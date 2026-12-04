@@ -115,7 +115,7 @@ async def list_pending(
     return {"items": [s.to_dict() for s in items], "count": len(items)}
 
 
-# ──────────────────────── Sprint 12 K5 W2: History ─────────────
+# ────────────────────────: History ─────────────
 @router.get("/history", summary="HITL decisions history (S12 K5 W2)")
 async def hitl_history(
     request: Request,
@@ -126,7 +126,7 @@ async def hitl_history(
 ) -> dict[str, Any]:
     """Historical decisions текущего tenant из workflow_audit.
 
-    Sprint 12 K5 W2 — page 72 "History" tab.
+    page 72 "History" tab.
     """
     from src.backend.services.workflows.hitl_history import HitlHistoryService
 

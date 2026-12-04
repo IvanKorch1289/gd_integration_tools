@@ -1,4 +1,4 @@
-"""Admin REST для LangGraph checkpoint UI (Sprint 11 K4 W4).
+"""Admin REST для LangGraph checkpoint UI.
 
 * ``GET /admin/langgraph/checkpoints`` — список сессий с last-checkpoint.
 * ``GET /admin/langgraph/checkpoints/{session_id}`` — state по сессии.

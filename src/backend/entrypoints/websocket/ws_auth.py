@@ -1,4 +1,4 @@
-"""WebSocket authentication — facade с тремя механизмами (S172 M1).
+"""WebSocket authentication — facade с тремя механизмами.
 
 Поддерживаемые credential-форматы (по приоритету, см.
 :func:`extract_credential`):
@@ -16,7 +16,7 @@
 существующий код) или напрямую в :class:`src.backend.core.auth.jwt_backend.JwtBackend`.
 
 Backward-compat: ``authenticate(token)`` принимает готовый token как
-API key (S96 lifecycle).
+API key (lifecycle).
 """
 
 from __future__ import annotations
@@ -36,7 +36,7 @@ __all__ = (
 logger = get_logger("entrypoints.ws_auth")
 
 
-# S172 M1: имя cookie для session auth (стандартное).
+# имя cookie для session auth (стандартное).
 WS_AUTH_COOKIE_NAME = "auth_session"
 
 

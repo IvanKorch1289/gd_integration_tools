@@ -1,21 +1,18 @@
-"""Middleware для HTTP-кэширования GET-ответов (cycle 55 pure ASGI).
+"""Middleware для HTTP-кэширования GET-ответов.
 
 Добавляет заголовки ETag и Cache-Control к GET-ответам
 с Content-Type: application/json. Поддерживает условные
 запросы через If-None-Match.
 
-Cycle 55: переписано с ``BaseHTTPMiddleware`` на pure ASGI для
-архитектурной консистентности с cycle 33-54 (L1 middlewares).
-
-Cycle 55 design: response headers modification через send-wrapper.
+design: response headers modification через send-wrapper.
 3 headers: ETag, Cache-Control, и conditional If-None-Match → 304.
 
 В BaseHTTPMiddleware версии middleware использовал
 ``response.body_iterator = async_chunk_iterator([body])`` (магический
 Starlette API) для restore body. В pure ASGI нет body_iterator —
-только suppression + re-send pattern (аналог cycle 54 PII).
+только suppression + re-send pattern (аналог PII).
 
-Однако cycle 55 ОТЛИЧАЕТСЯ: response НЕ модифицируется (только
+Однако ОТЛИЧАЕТСЯ: response НЕ модифицируется (только
 headers добавляются). Можно: добавить headers через send-wrapper
 (start message), и downstream-consumers получат body как есть
 (т.к. body НЕ модифицируется, можно не suppress + re-send).
@@ -29,7 +26,7 @@ order=710 — ВНЕШНЕ обоих маскеров (``data_masking`` 580,
 фикатор не соответствовал контенту. Порядок регистрации зафиксирован
 тестом ``tests/unit/entrypoints/middlewares/test_etag_masking_order.py``.
 
-Волна 2026-11-20 (аудит prod-readiness, находки 3.1 и 3.2)
+(аудит prod-readiness, находки 3.1 и 3.2)
 ------------------------------------------------------------------
 
 1. Политика кэширования. Раньше ``_cache_control()`` жёстко возвращал
@@ -296,7 +293,7 @@ class _ResponseState:
 
 
 class ResponseCacheMiddleware:
-    """Pure ASGI middleware: HTTP-кэширование GET-ответов через ETag (cycle 55).
+    """Pure ASGI middleware: HTTP-кэширование GET-ответов через ETag.
 
     Args:
         app: ASGI-приложение.
@@ -488,7 +485,7 @@ class ResponseCacheMiddleware:
 
         etag = _etag_value(scope, body)
 
-        # Cycle 55: If-None-Match check (RFC 9110 §13.1.2: ``*``, список
+        # If-None-Match check (RFC 9110 §13.1.2: ``*``, список
         # тегов и слабое сравнение — ЭТАП 3.2).
         if_none_match = _get_header_value(scope, b"if-none-match")
         if if_none_match and _if_none_match_matches(if_none_match, etag):
@@ -575,7 +572,7 @@ class ResponseCacheMiddleware:
 
 
 def _get_header_value(scope: Scope, name: bytes) -> str:
-    """Извлекает header из ASGI scope (cycle 43 helper)."""
+    """Извлекает header из ASGI scope (helper)."""
     for header_name, header_value in scope.get("headers", []):
         if header_name == name:
             try:

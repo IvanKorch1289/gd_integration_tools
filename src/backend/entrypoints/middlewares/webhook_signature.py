@@ -1,4 +1,4 @@
-"""V9 HMAC-SHA256 middleware для входящих webhooks (Stripe-style, cycle 44 pure ASGI).
+"""V9 HMAC-SHA256 middleware для входящих webhooks (Stripe-style, pure ASGI).
 
 Wave [s2/k1-4-webhook-sig]: консолидирует верификацию подписи в одном
 месте, дропает inline-код в :mod:`infrastructure.sources.webhook`.
@@ -8,20 +8,17 @@ Wave [s2/k1-4-webhook-sig]: консолидирует верификацию п
 * для каждого пути берётся secret из ``secrets_by_prefix``;
 * считывает ``X-Webhook-Signature`` + ``X-Webhook-Timestamp``;
 * делегирует :func:`signatures.verify_signature` (canonical HMAC-SHA256).
-* при провале отправляет 401 через send (no-raise, cycle 39).
+* при провале отправляет 401 через send (no-raise).
 
 Пути вне prefix-allowlist обрабатываются без проверки.
 
-Cycle 44: переписано с ``BaseHTTPMiddleware`` на pure ASGI для
-архитектурной консистентности с cycle 33-43 (L1 middlewares).
-
-Cycle 44 critical: body buffering. Webhook signature verify требует
+critical: body buffering. Webhook signature verify требует
 ПОЛНОГО body ДО передачи в downstream (HMAC нужен все байты). В
 BaseHTTPMiddleware body уже buffered. В pure ASGI body приходит
 через receive() chunks — middleware буферизует, верифицирует, и
 ``_receive`` re-injects body для downstream handlers.
 
-B-02 fix (cycle 33): fail-closed при отсутствии secret для protected
+B-02 fix: fail-closed при отсутствии secret для protected
 path-prefix. Раньше middleware skip-verify с ``logger.debug`` и
 пропускал downstream — это давало обход подписи в любой среде, где
 оператор забыл сконфигурировать ``secrets_by_prefix``. Теперь
@@ -30,7 +27,7 @@ path-prefix. Раньше middleware skip-verify с ``logger.debug`` и
 Dev escape: passthrough допустим только при ``APP_ENVIRONMENT=dev``
 И ``WEBHOOK_ALLOW_MISSING_SECRET=true`` (явный opt-in).
 
-B-14 fix (cycle 36): webhook_signature 503 → unified error envelope.
+B-14 fix: webhook_signature 503 → unified error envelope.
 503 response теперь формируется через ``build_error_envelope`` из
 :mod:`src.backend.core.errors` для унификации формата с остальными
 middlewares (csrf, rpa, и т.п.). Поля ``code``, ``detail``, ``error_id``,
@@ -69,7 +66,7 @@ _WEBHOOK_ALLOW_ENV = "WEBHOOK_ALLOW_MISSING_SECRET"
 
 
 class WebhookSignatureMiddleware:
-    """V9 Stripe-style HMAC верификация для входящих webhooks (cycle 44 pure ASGI).
+    """V9 Stripe-style HMAC верификация для входящих webhooks.
 
     Args:
         app: ASGI-приложение.
@@ -159,7 +156,7 @@ class WebhookSignatureMiddleware:
                 )
                 await self.app(scope, receive, send)
                 return
-            # B-02 fix (cycle 33): fail-closed. Protected path-prefix без
+            # B-02 fix: fail-closed. Protected path-prefix без
             # сконфигурированного secret раньше skip-verify с debug-логом
             # — это давало обход подписи при drift конфигурации. Теперь
             # 503 + метрика. Dev escape требует явного opt-in через
@@ -205,7 +202,7 @@ class WebhookSignatureMiddleware:
             await self._send_401(send, detail="Invalid timestamp header")
             return
 
-        # Cycle 44 critical: буферизуем body полностью (HMAC нужен все байты).
+        # critical: буферизуем body полностью (HMAC нужен все байты).
         # В pure ASGI body приходит через receive() chunks — собираем их.
         body_chunks: list[bytes] = []
         more_body = True
@@ -251,7 +248,7 @@ class WebhookSignatureMiddleware:
 
     @staticmethod
     async def _send_401(send: Send, *, detail: str) -> None:
-        """Отправляет 401 JSON response через send (cycle 39 lesson)."""
+        """Отправляет 401 JSON response через send."""
         body = json.dumps({"detail": detail})  # orjson.dumps → bytes
         await send(
             {
@@ -267,9 +264,9 @@ class WebhookSignatureMiddleware:
 
     @staticmethod
     async def _send_503(send: Send, *, detail: str, scope: Scope | None = None) -> None:
-        """Отправляет 503 JSON response через send (B-02 fix, cycle 33).
+        """Отправляет 503 JSON response через send (B-02 fix).
 
-        B-14 fix (cycle 36): webhook_signature 503 → unified error envelope.
+        B-14 fix: webhook_signature 503 → unified error envelope.
         Использует ``build_error_envelope`` для унификации формата с
         остальными middlewares (csrf, rpa, и т.п.). Старый формат
         ``{"error","detail"}`` помечен как backward-compat alias в

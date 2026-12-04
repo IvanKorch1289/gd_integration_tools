@@ -1,4 +1,4 @@
-"""Helpers для propagation correlation_id через gRPC metadata (S17 K3 W3 D12).
+"""Helpers для propagation correlation_id через gRPC metadata (D12).
 
 Вынесено из ``grpc_server.py`` в отдельный модуль, чтобы тесты могли
 импортировать helper без подъёма protobuf-stubs (которые требуют

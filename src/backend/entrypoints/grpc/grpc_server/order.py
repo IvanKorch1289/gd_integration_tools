@@ -1,4 +1,4 @@
-"""S65 W3 — order.py part of grpc_server decomp.
+"""order.py part of grpc_server decomp.
 
 Classes: OrderGRPCServicer.
 """
@@ -13,9 +13,7 @@ if TYPE_CHECKING:
 
 from src.backend.core.di.providers import get_grpc_logger_provider
 from src.backend.entrypoints.grpc.grpc_server._safe_error import _safe_error
-from src.backend.entrypoints.grpc.grpc_server.base import (
-    BaseGRPCServicer,  # S65 W3: cross-import
-)
+from src.backend.entrypoints.grpc.grpc_server.base import BaseGRPCServicer
 from src.backend.entrypoints.grpc.protobuf.orders_pb2 import (  # type: ignore
     DeleteResponse as OrderDeleteResponse,
 )
@@ -27,7 +25,7 @@ from src.backend.entrypoints.grpc.protobuf.orders_pb2_grpc import OrderServiceSe
 
 grpc_logger = get_grpc_logger_provider()
 
-# S17 K3 W3 (D12): helper для извлечения correlation_id вынесен в
+# (D12): helper для извлечения correlation_id вынесен в
 # ``grpc/correlation.py`` (имп. наверху), чтобы тесты могли импортировать
 # без protobuf-stubs (top-level ``invoker_pb2`` требует sys.path-magic).
 

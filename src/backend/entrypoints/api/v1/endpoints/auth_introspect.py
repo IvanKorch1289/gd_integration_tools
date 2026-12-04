@@ -1,8 +1,7 @@
-"""JWT Introspection endpoint (RFC 7662) — Sprint 16 DoD-7.
+"""JWT Introspection endpoint (RFC 7662).
 
 POST ``/auth/introspect`` — OAuth2-стиль проверка активности токена.
 
-S165 W2: refactored to use AuthFacade (Rule 1: single entry per
 auth concern). Replaces direct ``get_jwt_backend_provider()`` + ``JwtBackend.decode()``
 with ``AuthFacade.verify_request()``.
 
@@ -49,7 +48,7 @@ async def introspect(
         None, description="Игнорируется (only access_token)"
     ),
 ) -> dict[str, Any]:
-    """RFC 7662 token introspection (S165 W2: AuthFacade-backed)."""
+    """RFC 7662 token introspection (AuthFacade-backed)."""
     del token_type_hint
     auth = get_auth_facade()
     try:
@@ -73,7 +72,7 @@ async def introspect(
                 if value is not None:
                     response[key] = value
         except (AttributeError, TypeError, ValueError, KeyError) as claims_exc:
-            # cycle-9/D-AUDIT-1009: narrow exceptions + observability.
+            # D-AUDIT-1009: narrow exceptions + observability.
             # AttributeError — claims.raw missing, TypeError — wrong claims
             # type, ValueError — invalid claims value, KeyError — missing
             # required key.

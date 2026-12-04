@@ -19,14 +19,14 @@ from src.backend.core.auth.admin_roles import AdminRole, require_admin
 
 __all__ = ("router",)
 
-# P0 (cycle 6, production-grade plan): read-only cost telemetry теперь
+# P0: read-only cost telemetry теперь
 # требует admin role (READ_ONLY — минимум). Ранее любой authenticated
 # principal мог читать cost-данные (sensitive financial).
 router = APIRouter(
     dependencies=[
         Depends(
             require_admin(
-                # REVIEW_2026-08-27 W-3 (cycle 26): cost telemetry — sensitive
+                # REVIEW_2026-08-27 W-3: cost telemetry — sensitive
                 # financial data. READ_ONLY выдаётся dashboards / monitoring
                 # tools, которые НЕ должны видеть billing-level data.
                 # Restrict до OPERATOR+SUPER_ADMIN (write-capable roles).

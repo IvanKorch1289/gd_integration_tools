@@ -1,4 +1,4 @@
-"""BrotliCompressionMiddleware (Sprint 10 K2 W2, PERF-6.6).
+"""BrotliCompressionMiddleware (PERF-6.6).
 
 ASGI-middleware: добавляет Brotli compression для response body, если
 клиент поддерживает (``Accept-Encoding: br`` в request). Цель — снизить

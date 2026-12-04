@@ -1,6 +1,6 @@
 # ruff: noqa: S105 — false positive (config field name, not a password)
 
-"""Unified login endpoint (S58 W6d).
+"""Unified login endpoint.
 
 ``POST /auth/login`` — единый entry point для аутентификации
 (front выбирает method в body):
@@ -29,7 +29,7 @@ Errors:
 * 401 — invalid credentials;
 * 503 — LDAP не сконфигурирован / feature flag OFF (для method=ldap).
 
-Использует :class:`UserService.login_with_method` (S58 W6c).
+Использует :class:`UserService.login_with_method`.
 JWT через :mod:`core.auth.jwt_backend` (уже реализован).
 """
 
@@ -68,7 +68,7 @@ class StepUpTokenResponse(BaseModel):
 
 
 class LoginRequest(BaseModel):
-    """Request body для POST /auth/login (S58 W6d)."""
+    """Request body для POST /auth/login."""
 
     method: AuthMethodLiteral = Field(
         ...,
@@ -117,7 +117,7 @@ async def _get_user_service() -> Any:
 
 
 async def _get_jwt_backend() -> Any:
-    """Lazy import JWT encode (избегаем circular). S67 W2: canonical.
+    """Lazy import JWT encode (избегаем circular).: canonical.
 
     ADR-0411: возвращает выпуск токена, который сам разрешает алгоритм и
     ключ из ``security`` (симметричный — ``secret_key``, асимметричный —
@@ -140,16 +140,16 @@ async def _get_jwt_backend() -> Any:
     dependencies=[Depends(check_ip_rate_limit)],
 )
 async def login(payload: LoginRequest) -> LoginResponse:
-    """Единый login endpoint (S58 W6d).
+    """Единый login endpoint.
 
     Вызывает :meth:`UserService.login_with_method` с dispatch по ``payload.method``.
-    На успехе выпускает JWT через ``jwt_backend.encode`` (canonical, S67 W2).
+    На успехе выпускает JWT через ``jwt_backend.encode`` (canonical).
 
-    Rate limiting (S59 W3):
+    Rate limiting:
     * per-IP (5/min) — анти-brute-force на IP-level (FastAPI dependency);
     * per-username (3/5min) — анти-targeted attacks (вызов в handler).
     """
-    # S59 W3: per-username rate limit (вызываем ПОСЛЕ парсинга body).
+    # per-username rate limit (вызываем ПОСЛЕ парсинга body).
     await check_username_rate_limit(payload.username)
 
     service = await _get_user_service()

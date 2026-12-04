@@ -1,4 +1,4 @@
-"""Admin REST для Scheduler DLQ (Sprint 21 W4, G-09 closure).
+"""Admin REST для Scheduler DLQ (G-09 closure).
 
 Endpoints:
 

@@ -1,4 +1,4 @@
-"""gRPC server package (S65 W3 decomp from grpc_server.py 480 LOC).
+"""gRPC server package.
 
 3 servicers + 1 interceptor + 3 funcs → 5 files (per-concern):
 - ``base.py``: BaseGRPCServicer (abstract base)
@@ -12,14 +12,10 @@ Backward-compat: ``from src.backend.entrypoints.grpc.grpc_server import OrderGRP
 
 from __future__ import annotations
 
-from src.backend.entrypoints.grpc.grpc_server._safe_error import (
-    _safe_error,  # S65 W3: top-level func re-export
-)
-from src.backend.entrypoints.grpc.grpc_server.base import (
-    BaseGRPCServicer,  # S65 W3: re-export
-)
+from src.backend.entrypoints.grpc.grpc_server._safe_error import _safe_error
+from src.backend.entrypoints.grpc.grpc_server.base import BaseGRPCServicer
 
-# D-AUDIT-20823 (cycle 234): импортируем FileStreamGRPCServicer для того
+# D-AUDIT-20823: импортируем FileStreamGRPCServicer для того
 # чтобы patch loop в _patch_rpc_methods (line 183) нашёл класс через
 # globals()["FileStreamGRPCServicer"]. Без этого импорта loop делает
 # KeyError → continue → никогда не patchит subclass methods →
@@ -27,22 +23,13 @@ from src.backend.entrypoints.grpc.grpc_server.base import (
 from src.backend.entrypoints.grpc.grpc_server.file_stream import (
     FileStreamGRPCServicer,  # S128 W3: re-export  # noqa: F401
 )
-from src.backend.entrypoints.grpc.grpc_server.interceptor import (
-    AuthInterceptor,  # S65 W3: re-export
-)
-from src.backend.entrypoints.grpc.grpc_server.invoker import (
-    InvokerGRPCServicer,  # S65 W3: re-export
-)
-from src.backend.entrypoints.grpc.grpc_server.order import (
-    OrderGRPCServicer,  # S65 W3: re-export
-)
-from src.backend.entrypoints.grpc.grpc_server.server import (
-    _load_tls_credentials,  # S65 W3: top-level func re-export
-    serve,  # S65 W3: top-level func re-export
-)
+from src.backend.entrypoints.grpc.grpc_server.interceptor import AuthInterceptor
+from src.backend.entrypoints.grpc.grpc_server.invoker import InvokerGRPCServicer
+from src.backend.entrypoints.grpc.grpc_server.order import OrderGRPCServicer
+from src.backend.entrypoints.grpc.grpc_server.server import _load_tls_credentials, serve
 
 
-# D-AUDIT-18301 fix (cycle 183): gRPC v1.66+ checks
+# D-AUDIT-18301 fix: gRPC v1.66+ checks
 # `method.request_streaming` attribute when registering servicers.
 # Our servicer methods are async (coroutines), not callable with
 # that attribute → server fails with
@@ -93,7 +80,7 @@ def _patch_rpc_methods() -> None:
             "Read",
             "UploadFile",
         ),
-        # D-AUDIT-20201 fix (cycle 202): OrderService 7 RPC methods
+        # D-AUDIT-20201 fix: OrderService 7 RPC methods
         # (CreateOrder, GetOrderResult, GetOrder, DeleteOrder, CreateSKBOrder,
         # GetFileAndJson, SendOrderData) — per orders.proto. Раньше
         # OrderServiceServicer / OrderServiceStub были MISSING из
@@ -129,7 +116,7 @@ def _patch_rpc_methods() -> None:
                 _method.response_streaming = False  # type: ignore[attr-defined]
 
     # NEW-10 fix (2026-08-14): brute-force patch ALL grpc.* callables
-    # that lack ``request_streaming`` attribute. Cycle 188 fix was incomplete —
+    # that lack ``request_streaming`` attribute. fix was incomplete
     # patched only known method names, but gRPC framework internals access
     # ``request_streaming`` on many internal callables. Found 199 missing
     # attributes in grpc.* modules (during RPC handling). This broad patch
@@ -167,7 +154,7 @@ def _patch_rpc_methods() -> None:
                 except AttributeError, TypeError:  # noqa: F401 — stub attribute injection best-effort
                     pass
 
-    # D-AUDIT-18801 fix (cycle 188): wrap Stub.__init__ methods to
+    # D-AUDIT-18801 fix: wrap Stub.__init__ methods to
     # add request_streaming/response_streaming attributes to the
     # Invoke/Read/Write callables AFTER they are assigned.
     # Auto-generated Stub class sets self.Invoke = channel.unary_unary(...)
@@ -181,7 +168,7 @@ def _patch_rpc_methods() -> None:
     _stub_method_map = {
         invoker_pb2_grpc.InvokerServiceStub: ("Invoke",),
         files_pb2_grpc.FileServiceStub: ("Read", "Write", "Open"),
-        # D-AUDIT-20201 fix (cycle 202): OrderServiceStub 7 RPC methods
+        # D-AUDIT-20201 fix: OrderServiceStub 7 RPC methods
         # (mirror of parent_class_method_map for OrderService).
         orders_pb2_grpc.OrderServiceStub: (
             "CreateOrder",
@@ -243,7 +230,7 @@ def _patch_rpc_methods() -> None:
                 if not hasattr(_method, "response_streaming"):
                     _method.response_streaming = False  # type: ignore[attr-defined]
 
-    # D-AUDIT-19401 fix (cycle 194): Cython aio server accesses
+    # D-AUDIT-19401 fix: Cython aio server accesses
     # `request_streaming` on the method in a way that bypasses our
     # direct attribute setting. Use `__getattr__` fallback on each
     # servicer class to return False for `request_streaming` and
@@ -286,7 +273,7 @@ def _patch_rpc_methods() -> None:
         if not hasattr(_cls, "__getattr__"):
             _cls.__getattr__ = _make_getattr_fallback()
 
-    # D-AUDIT-19801 fix (cycle 198): use metaclass with __getattr__
+    # D-AUDIT-19801 fix: use metaclass with __getattr__
     # to intercept ALL attribute lookups (including descriptors).
     # gRPC Cython code does `PyObject_GetAttrString(method, "request_streaming")`
     # which goes through normal attribute lookup. Setting on the class
@@ -324,7 +311,7 @@ def _patch_rpc_methods() -> None:
             "Read",
             "Write",
             "Open",
-            # D-AUDIT-20201 fix (cycle 202): OrderService 7 RPC methods.
+            # D-AUDIT-20201 fix: OrderService 7 RPC methods.
             "CreateOrder",
             "GetOrderResult",
             "GetOrder",
@@ -340,10 +327,10 @@ def _patch_rpc_methods() -> None:
                     _patch_method_with_attr(_m, "response_streaming", False)
 
 
-# D-AUDIT-20201 fix (cycle 202): call _patch_rpc_methods() at MODULE
+# D-AUDIT-20201 fix: call _patch_rpc_methods at MODULE
 # LEVEL (0 indent). Pre-20201 the call was inside the function body
 # (4 spaces indent) → infinite recursion never triggered → patches
-# никогда не применялись на import (cycles 188/194/198 fixes broken).
+# никогда не применялись на import (fixes broken).
 # Ponytail: dedent + 2 blank lines для PEP-8 separation.
 _patch_rpc_methods()
 

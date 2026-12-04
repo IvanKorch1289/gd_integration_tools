@@ -1,4 +1,4 @@
-"""System namespace MCP tools (ADR-0070 §1, S27 W4).
+"""System namespace MCP tools (ADR-0070 §1).
 
 System namespace содержит actions с prefix ``system.``, ``tech.``, ``health.``, ``admin.``.
 Это public namespace по умолчанию (доступен без tenant_id).

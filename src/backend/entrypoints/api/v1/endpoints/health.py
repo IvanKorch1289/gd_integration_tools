@@ -100,7 +100,7 @@ async def readiness_probe(request: Request) -> JSONResponse:
         )
 
     try:
-        # Wave 6.5a: ResilienceCoordinator — через DI provider.
+        # ResilienceCoordinator — через DI provider.
         from src.backend.core.di.providers import get_resilience_coordinator_provider
 
         statuses = get_resilience_coordinator_provider().status()
@@ -220,7 +220,7 @@ async def components_health(mode: str = "fast") -> JSONResponse:
         )
 
     try:
-        # Wave 6.5a: health_aggregator + resilience_components_report —
+        # health_aggregator + resilience_components_report
         # через DI providers (lazy importlib).
         from src.backend.core.di.providers import (
             get_health_aggregator_provider,

@@ -1,4 +1,4 @@
-"""Admin REST для AI Feedback dashboard (Sprint 11 K5 W2).
+"""Admin REST для AI Feedback dashboard.
 
 * ``GET /admin/feedback/training-runs`` — список последних training runs
   DSPy с метаданными.
@@ -51,7 +51,7 @@ async def list_training_runs(limit: int = 10) -> dict[str, Any]:
     В production runs хранятся в LangfusePromptStorage; пока возвращается
     пустой список — отображается заголовок «Нет завершённых runs».
 
-    D-AUDIT-10901 fix (cycle 109, API-P1-009): добавлен explicit
+    D-AUDIT-10901 fix (API-P1-009): добавлен explicit
     stub=True + NOTE в payload. Раньше: 'runs: []' silent → admin UI
     не отличал 'реально пусто' от 'storage не подключён'. Теперь
     stub=True + warn-лог при каждом вызове — UI может показать
@@ -89,7 +89,7 @@ async def list_training_runs(limit: int = 10) -> dict[str, Any]:
 async def labeled_count(tenant_id: str | None = None) -> dict[str, Any]:
     """Кол-во labeled feedback (по tenant'у или глобально).
 
-    D-AUDIT-9901 fix (cycle 99, API-P1-009): bare 'except Exception'
+    D-AUDIT-9901 fix (API-P1-009): bare 'except Exception'
     заменён на narrow + WARNING-лог. Раньше: silent return count=0
     при ЛЮБОМ exception (ImportError AIFeedbackService, AttributeError
     list_labeled mismatch, OSError storage backend) — admin UI

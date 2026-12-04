@@ -14,7 +14,7 @@ Topic/queue имена:
 (по умолчанию ``api`` — polling-канал; для durable обратной связи —
 ``queue`` с ``metadata.queue_topic``).
 
-cycle-5/D-AUDIT-504: B-17 fail-loud DLQ handoff для MQ consumer.
+D-AUDIT-504: B-17 fail-loud DLQ handoff для MQ consumer.
 """
 
 from __future__ import annotations
@@ -72,7 +72,7 @@ async def _dispatch_invocation_message(
     try:
         request = _deserialize_request(body)
     except (KeyError, ValueError, TypeError) as exc:
-        # cycle-5/D-AUDIT-504: невалидный body → enqueue в DLQ для replay/debug
+        # D-AUDIT-504: невалидный body → enqueue в DLQ для replay/debug
         # (B-17 fail-loud pattern). Раньше silently drop'ался.
         await enqueue_mq_poison_message(
             exc=exc,
@@ -104,7 +104,7 @@ async def _dispatch_invocation_message(
     try:
         await invoker.invoke(request)
     except Exception as exc:
-        # cycle-5/D-AUDIT-504: B-17 fail-loud DLQ handoff для MQ consumer.
+        # D-AUDIT-504: B-17 fail-loud DLQ handoff для MQ consumer.
         # Enqueue poison message с tenant_id/correlation_id/invocation_id,
         # затем logger.error. Не raise'им — handler уже в except-блоке,
         # чтобы не маскировать исходную ошибку.
@@ -137,7 +137,7 @@ def _summarize_poison(body: Any, *, max_len: int = 256) -> str:
     try:
         rendered = repr(body)
     except (TypeError, ValueError) as repr_exc:
-        # cycle-9/D-AUDIT-1012: narrow exceptions + observability (mirror
+        # D-AUDIT-1012: narrow exceptions + observability (mirror
         # D-AUDIT-1011).
         # TypeError для unrepresentable type, ValueError для invalid
         # repr value.

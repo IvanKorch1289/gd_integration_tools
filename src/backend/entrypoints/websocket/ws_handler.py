@@ -1,4 +1,4 @@
-"""WebSocket-обработчик с унифицированной диспетчеризацией (Wave 1.5).
+"""WebSocket-обработчик с унифицированной диспетчеризацией.
 
 Каждое входящее WS-сообщение парсится как JSON и диспетчеризуется
 через :func:`dispatch_action_or_dsl`: сначала пробуется
@@ -6,14 +6,13 @@
 ``USE_ACTION_DISPATCHER_FOR_WS`` включён и action зарегистрирован),
 затем fallback на DSL-маршрут (Tier 3).
 
-S163 W13: добавлены max_connections check и per-message timeout
 через :class:`WSSettings`. Раньше WS не имел settings вообще.
 
-S163 W33: option (A) bind at handshake — extract ``action_id`` из
+option (A) bind at handshake — extract ``action_id`` из
 ``?action_id=xxx`` query param при connect, enforce per-route
 ``pool_size`` через :func:`get_dsl_service().get_route_overrides``.
 
-S172 M1.1 (security GAP fix, ARC-001): явная auth-проверка на handshake.
+(security GAP fix, ARC-001): явная auth-проверка на handshake.
 Без валидного credential соединение отклоняется до ``accept()``: вызывается
 ``close(code=1008)``, но клиент получает отказ на handshake (HTTP 403), а не
 close-кадр. ``/ws/invocations`` действует иначе — там accept идёт первым, и
@@ -52,7 +51,7 @@ logger = get_logger(__name__)
 async def _ws_heartbeat_loop(
     websocket: WebSocket, *, client_id: str, interval_s: float
 ) -> None:
-    """S163 W16: периодический ping для keepalive WS connection.
+    """периодический ping для keepalive WS connection.
 
     Отправляет ``{"action": "ping"}`` каждые ``interval_s`` секунд.
     Клиент должен ответить ``{"action": "pong"}`` — main loop
@@ -76,7 +75,7 @@ async def _ws_heartbeat_loop(
 
 
 def _resolve_pool_limit(action_id: str | None) -> int | None:
-    """S163 W33: resolve effective pool limit для action_id.
+    """resolve effective pool limit для action_id.
 
     Returns:
         ``pool_size`` override из ``DslService.get_route_overrides()``
@@ -98,7 +97,7 @@ def _resolve_pool_limit(action_id: str | None) -> int | None:
 
 
 async def _authenticate_handshake(websocket: WebSocket) -> bool:
-    """Auth на WS handshake (S172 M1.1).
+    """Auth на WS handshake.
 
     При невалидном/отсутствующем credential вызывает ``close(code=1008)``;
     ``accept()`` ещё не был, поэтому клиент видит отказ handshake (HTTP 403).
@@ -108,7 +107,7 @@ async def _authenticate_handshake(websocket: WebSocket) -> bool:
 
     """
     # Accept уже вызван снаружи? Не вызываем здесь — caller решает accept/reject.
-    # S48 M1 W14 swarm audit (A5 Entrypoints #2): CSWSH mitigation.
+    # (A5 Entrypoints #2): CSWSH mitigation.
     # WebSocket handshake НЕ валидировал Origin header → атакующий сайт
     # мог инициировать WS к /ws от пользователя (RFC 6455 §1.6).
     # Добавлен Origin check против ws_settings.allowed_origins.
@@ -149,7 +148,7 @@ async def _authenticate_handshake(websocket: WebSocket) -> bool:
     try:
         subprotocol = websocket.headers.get("sec-websocket-protocol")
     except (AttributeError, TypeError, ValueError) as ws_exc:
-        # cycle-9/D-AUDIT-993: narrow exceptions + observability.
+        # D-AUDIT-993: narrow exceptions + observability.
         # AttributeError — websocket missing headers, TypeError — wrong
         # header type, ValueError — invalid header value.
         import logging
@@ -161,7 +160,7 @@ async def _authenticate_handshake(websocket: WebSocket) -> bool:
     try:
         cookies = dict(websocket.cookies) if websocket.cookies else {}
     except (AttributeError, TypeError, ValueError) as cookie_exc:
-        # cycle-9/D-AUDIT-993: см. выше — тот же narrow для cookies.
+        # D-AUDIT-993: см. выше — тот же narrow для cookies.
         import logging
 
         logging.getLogger(__name__).debug(
@@ -171,7 +170,7 @@ async def _authenticate_handshake(websocket: WebSocket) -> bool:
     try:
         query_token = websocket.query_params.get("token")
     except (AttributeError, TypeError, ValueError) as qp_exc:
-        # cycle-9/D-AUDIT-993: см. выше — тот же narrow для query_params.
+        # D-AUDIT-993: см. выше — тот же narrow для query_params.
         import logging
 
         logging.getLogger(__name__).debug(
@@ -232,15 +231,15 @@ ws_router = APIRouter(tags=["WebSocket"])
 async def websocket_endpoint(websocket: WebSocket) -> None:
     """Основной WebSocket endpoint.
 
-    S163 W13: max_connections check через ws_settings.max_connections.
+    max_connections check через ws_settings.max_connections.
     При переполнении — отказ до accept (``close(1008)``; клиент получает
     HTTP 403 на handshake).
 
-    S163 W33: per-action pool enforcement через ``?action_id=xxx`` query
+    per-action pool enforcement через ``?action_id=xxx`` query
     param. Если action_id передан, проверяется route_overrides["pool_size"]
     и текущий count в ws_manager. При переполнении — тот же отказ до accept.
 
-    S172 M1.1: обязательная auth на handshake (если ``require_auth=True``
+    обязательная auth на handshake (если ``require_auth=True``
     в :class:`WSSettings`). Отказ до accept — клиент получает HTTP 403
     на handshake (``close(1008)`` до accept не доходит как close-кадр).
 
@@ -254,7 +253,7 @@ async def websocket_endpoint(websocket: WebSocket) -> None:
         Без action_id — попадает в DEFAULT pool (limited by
         ``ws_settings.max_connections`` только).
     """
-    # S172 M1.1: опциональная auth на handshake. Можно отключить
+    # опциональная auth на handshake. Можно отключить
     # ``WSSettings.require_auth=False`` для dev/test режима.
     #
     # Prod-fix 2026-09-09 (M6-#3): pre-auth ``websocket.accept()`` УДАЛЁН —
@@ -270,10 +269,10 @@ async def websocket_endpoint(websocket: WebSocket) -> None:
         if not await _authenticate_handshake(websocket):
             return
 
-    # S163 W33: extract action_id из query params (option A bind at handshake).
+    # extract action_id из query params (option A bind at handshake).
     action_id_param = websocket.query_params.get("action_id") or None
 
-    # S163 W13: pool-overflow protection (global, R-V15-14 connection pool).
+    # pool-overflow protection (global, R-V15-14 connection pool).
     if ws_manager.active_count >= ws_settings.max_connections:
         await websocket.close(code=1008, reason="WS pool full")
         logger.warning(
@@ -283,7 +282,7 @@ async def websocket_endpoint(websocket: WebSocket) -> None:
         )
         return
 
-    # S163 W33: per-action pool enforcement.
+    # per-action pool enforcement.
     bound_action: str = action_id_param or DEFAULT_ACTION_ID
     pool_limit = _resolve_pool_limit(action_id_param)
     if pool_limit is not None:
@@ -302,7 +301,7 @@ async def websocket_endpoint(websocket: WebSocket) -> None:
     client_id = uuid4().hex
     await ws_manager.connect(websocket, client_id, action_id=action_id_param)
 
-    # S163 W16: heartbeat task (background ping per connection).
+    # heartbeat task (background ping per connection).
     # Отправляет {"action": "ping"} каждые heartbeat_interval_s секунд.
     # Клиент должен ответить {"action": "pong"} в течение message_timeout_s.
     heartbeat_task: asyncio.Task[None] | None = None
@@ -321,7 +320,7 @@ async def websocket_endpoint(websocket: WebSocket) -> None:
 
     try:
         while True:
-            # S163 W13: per-message timeout (защита от slow clients).
+            # per-message timeout (защита от slow clients).
 
             try:
                 data = await asyncio.wait_for(
@@ -356,9 +355,9 @@ async def websocket_endpoint(websocket: WebSocket) -> None:
                 )
                 continue
 
-            # Унифицированная диспетчеризация Wave 1.5.
+            # Унифицированная диспетчеризация.
             try:
-                # Sprint 1.1 (L5 Security Chain): пробрасываем
+                # (L5 Security Chain): пробрасываем
                 # principal и permissions из WSSession (выставленного
                 # _authenticate_handshake) в DSL-fallback path.
                 # Без auth — backward-compat ("anonymous", fail-closed).
@@ -410,6 +409,6 @@ async def websocket_endpoint(websocket: WebSocket) -> None:
         logger.exception("WS ошибка: %s", exc)
         ws_manager.disconnect(client_id, action_id=bound_action)
     finally:
-        # S163 W16: cancel heartbeat task при закрытии connection.
+        # cancel heartbeat task при закрытии connection.
         if heartbeat_task is not None and not heartbeat_task.done():
             heartbeat_task.cancel()

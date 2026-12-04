@@ -1,4 +1,4 @@
-"""Wave 14.1.E: Action Inventory API.
+"""E: Action Inventory API.
 
 Эндпоинт ``GET /api/v1/actions/inventory`` отдаёт JSON-каталог
 всех зарегистрированных :class:`ActionMetadata` для:

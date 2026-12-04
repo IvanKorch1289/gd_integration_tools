@@ -164,7 +164,7 @@ async def _run_scheduled_invocation(spec: ScheduleSpec) -> None:
     job_id = spec.job_id or f"scheduled_invocation_{spec.action}"
 
     if mode in {InvocationMode.SYNC, InvocationMode.BACKGROUND}:
-        # Wave 14.1.D: прямое делегирование в ActionGatewayDispatcher.
+        # D: прямое делегирование в ActionGatewayDispatcher.
         dispatcher = get_action_dispatcher_provider()
         context = make_dispatch_context(
             source="scheduler",

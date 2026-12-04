@@ -1,4 +1,4 @@
-"""Tenant Resource Isolation Middleware (Sprint 5 — audit 2026-09-22 P0).
+"""Tenant Resource Isolation Middleware (audit 2026-09-22 P0).
 
 Аудит finding #3 (object authorization): только 16 из 158 routes имеют
 ownership check. Этот middleware — **framework-level enforcement** вместо
@@ -49,7 +49,7 @@ Usage::
     # tenant_id) -> bool, подкреплённый реальным tenant-scoped стором:
     # middleware.register_ownership_checker("order", my_order_ownership_checker)
 
-    Note (S170): per-route декоратор
+    Note: per-route декоратор
     ``core.security.object_ownership.require_object_ownership`` и этот
     middleware образуют единый контракт ownership; production loader'ы
     ресурсов подключаются при появлении tenant-scoped доменных сторов.

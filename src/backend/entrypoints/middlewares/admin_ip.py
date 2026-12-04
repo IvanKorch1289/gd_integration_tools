@@ -1,14 +1,11 @@
-"""Middleware для проверки IP-адреса пользователя (cycle 41, pure ASGI).
+"""Middleware для проверки IP-адреса пользователя.
 
 Поддерживает:
 * глобальные административные роуты (``secure.admin_ips`` / ``admin_routes``);
 * per-route IP-ограничения из :class:`IPRestrictionStore`;
 * runtime hot-reload через store (без рестарта приложения).
 
-Cycle 41: переписано с ``BaseHTTPMiddleware`` на pure ASGI для
-архитектурной консистентности с cycle 33-40 (L1 middlewares).
-
-Cycle 41: использует no-raise pattern (cycle 39 lesson) — 403
+использует no-raise pattern — 403
 отправляется через send напрямую, не через raise HTTPException.
 """
 
@@ -32,7 +29,7 @@ __all__ = ("IPRestrictionMiddleware",)
 
 
 class IPRestrictionMiddleware:
-    """Pure ASGI middleware: IP-restriction check (cycle 41).
+    """Pure ASGI middleware: IP-restriction check.
 
     Поведение:
     1. Извлекает ``scope['path']`` и ``scope['client']`` (ASGI-аналоги
@@ -76,7 +73,7 @@ class IPRestrictionMiddleware:
         client_ip = client[0] if client else None
 
         if not self._store.is_allowed(path, client_ip):
-            # Cycle 161 audit: 403 для IP-restricted routes должны логироваться
+            # 403 для IP-restricted routes должны логироваться
             # для SIEM / SOC audit trail. НЕ логируем full client_ip в PII
             # contexts (RFC 3041 не PII по умолчанию, но X-Forwarded-For может
             # содержать PII).
@@ -96,7 +93,7 @@ class IPRestrictionMiddleware:
 
     @staticmethod
     async def _send_403(send: Send) -> None:
-        """Отправляет 403 JSON response через send (cycle 39/40 lesson)."""
+        """Отправляет 403 JSON response через send."""
         body_bytes = json.dumps({"detail": "Доступ запрещен для вашего IP-адреса"})
         await send(
             {

@@ -3,7 +3,7 @@
 Предоставляет endpoints для создания, удаления
 и просмотра наблюдателей.
 
-cycle-2/D-AUDIT-07 fix: management endpoints защищены
+D-AUDIT-07 fix: management endpoints защищены
 ``Depends(require_admin((SUPER_ADMIN,)))`` на уровне router.
 Pure ASGI fail-closed: неаутентифицированные запросы → 403.
 """
@@ -21,7 +21,7 @@ from src.backend.entrypoints.filewatcher.watcher_manager import (
 
 __all__ = ("watcher_router",)
 
-# cycle-2/D-AUDIT-07 fix: module-level identity для dependency_overrides.
+# D-AUDIT-07 fix: module-level identity для dependency_overrides.
 _admin_dep = require_admin((AdminRole.SUPER_ADMIN,))
 
 watcher_router = APIRouter(

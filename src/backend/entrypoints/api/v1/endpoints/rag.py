@@ -1,6 +1,6 @@
 """RAG API — публичный CRUD к ``RAGService``.
 
-W26.5: маршруты регистрируются декларативно через ActionSpec.
+маршруты регистрируются декларативно через ActionSpec.
 
 * ``POST /ingest``    — загрузить документ (chunking + embedding + upsert).
 * ``POST /search``    — семантический поиск top-k.
@@ -216,7 +216,7 @@ class _RAGFacade:
     ) -> IngestResponse:
         """Ingest документа в RAG-хранилище с заданным namespace.
 
-        D-A9-01 fix (cycle 1): PII fail-CLOSED contract на single-doc API.
+        D-A9-01 fix: PII fail-CLOSED contract на single-doc API.
         ``_maybe_mask_pii`` применяется перед ingest. При sanitizer
         failure → ``PIIFailClosedError`` → ``HTTPException(503)``.
         Raw PII НЕ пишется в vector store (production safety).
@@ -232,7 +232,7 @@ class _RAGFacade:
 
         _check_enabled()
 
-        # D-A9-01 fix (cycle 1): explicit PII mask с fail-CLOSED contract.
+        # D-A9-01 fix: explicit PII mask с fail-CLOSED contract.
         settings = ai_stack.rag_ingest_settings
         pii_fail_open = bool(getattr(settings, "pii_fail_open", False))
 
@@ -241,7 +241,7 @@ class _RAGFacade:
             metadata_with_pii = {**(metadata or {}), **pii_meta}
         except PIIFailClosedError as exc:
             if pii_fail_open:
-                # D-A9-01 fix (cycle 1, opt-in): dev_light only.
+                # D-A9-01 fix (opt-in): dev_light only.
                 logger.warning(
                     "rag.ingest: pii_fail_open=True, skipping mask (sanitizer: %s)",
                     exc.__cause__ or exc,

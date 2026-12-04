@@ -20,7 +20,7 @@ from src.backend.core.api.extensions import (
     action_handler_registry as action_handler_registry,
 )
 from src.backend.entrypoints.api.generator.actions.crud import (
-    CrudMixin,  # S49 W3: MRO composition per ADR-0107
+    CrudMixin,  # MRO composition per ADR-0107
 )
 from src.backend.entrypoints.api.generator.marshaller import (
     decorate_endpoint,
@@ -47,7 +47,7 @@ __all__ = ("ActionRouterBuilder", "ActionSpec", "CrudSpec")
 def _resolve_action_bus_service():
     """Lazy resolve action-bus сервиса через DI provider.
 
-    Wave 6.5a: вместо прямого импорта ``infrastructure.external_apis.action_bus``
+    вместо прямого импорта ``infrastructure.external_apis.action_bus``
     используется ``core.di.providers.get_action_bus_service_provider`` —
     это сохраняет lazy-семантику (модуль может отсутствовать в
     усечённой dev_light-сборке) и убирает layer violation.
@@ -77,7 +77,7 @@ def _http_dispatcher_enabled() -> bool:
 def _should_use_dispatcher(spec: ActionSpec) -> bool:
     """Решает, использовать ли Gateway-цепочку для конкретного action.
 
-    Wave 14.1 post-sprint-2 техдолг #6: per-action override
+    post-sprint-2 техдолг #6: per-action override
     глобального env-флага через поле ``ActionSpec.use_dispatcher``.
 
     Precedence:

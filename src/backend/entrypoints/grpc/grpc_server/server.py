@@ -8,13 +8,13 @@ if TYPE_CHECKING:
 
 from src.backend.core.config.settings import settings
 from src.backend.core.di.providers import get_grpc_logger_provider
-from src.backend.entrypoints.grpc.grpc_server.file_stream import (  # S131 W2 (TD-026 cont. full wire-up)
+from src.backend.entrypoints.grpc.grpc_server.file_stream import (  # (TD-026 cont. full wire-up)
     FileStreamGRPCServicer,
 )
 from src.backend.entrypoints.grpc.grpc_server.interceptor import AuthInterceptor
 from src.backend.entrypoints.grpc.grpc_server.invoker import InvokerGRPCServicer
 from src.backend.entrypoints.grpc.grpc_server.order import OrderGRPCServicer
-from src.backend.entrypoints.grpc.protobuf.files_pb2_grpc import (  # S131 W2 (TD-026 cont. full wire-up)
+from src.backend.entrypoints.grpc.protobuf.files_pb2_grpc import (  # (TD-026 cont. full wire-up)
     add_FileServiceServicer_to_server,
 )
 from src.backend.entrypoints.grpc.protobuf.invoker_pb2_grpc import (
@@ -26,7 +26,7 @@ from src.backend.entrypoints.grpc.protobuf.orders_pb2_grpc import (
 
 grpc_logger = get_grpc_logger_provider()
 
-# S17 K3 W3 (D12): helper для извлечения correlation_id вынесен в
+# (D12): helper для извлечения correlation_id вынесен в
 # ``grpc/correlation.py`` (имп. наверху), чтобы тесты могли импортировать
 # без protobuf-stubs (top-level ``invoker_pb2`` требует sys.path-magic).
 
@@ -117,11 +117,11 @@ async def serve() -> None:
 
     add_OrderServiceServicer_to_server(OrderGRPCServicer(), grpc_server)
     add_InvokerServiceServicer_to_server(InvokerGRPCServicer(), grpc_server)
-    # S131 W2 (TD-026 cont. full wire-up): FileStreamGRPCServicer registered
-    # для streaming DownloadFile/UploadFile RPCs (S128 W3 + S131 W2).
+    # (TD-026 cont. full wire-up): FileStreamGRPCServicer registered
+    # для streaming DownloadFile/UploadFile RPCs.
     add_FileServiceServicer_to_server(FileStreamGRPCServicer(), grpc_server)
 
-    # M6-#3 prod-fix (2026-09-09): Wave 1.3 auto-servicers (порядка 130
+    # M6-#3 prod-fix (2026-09-09): auto-servicers (порядка 130
     # auto-actions → gRPC) регистрируются через add_generic_rpc_handlers
     # с proper method_handler'ами (bare-функции падали с
     # AttributeError request_streaming при dispatch).
@@ -157,7 +157,7 @@ async def serve() -> None:
         executor.shutdown(wait=True)
 
 
-# D-AUDIT-20801 (cycle 208): entrypoint для ``python -m`` invocation.
+# D-AUDIT-20801: entrypoint для ``python -m`` invocation.
 # Без этого server.py загружается, define'ит ``serve()``, но никогда
 # не вызывает её → unix socket не создаётся → ``healthy: starting``
 # в docker healthcheck (см. cycle 207b follow-up).

@@ -5,7 +5,7 @@
 ``Depends(get_default_rate_limiter())``. Identifier и callback — общие из
 ``core.decorators.limiting_callbacks``.
 
-S168 W11 P1-3: миграция с ``pyrate_limiter.Limiter`` (in-memory, per-process)
+миграция с ``pyrate_limiter.Limiter`` (in-memory, per-process)
 на ``unified_rate_limiter.RedisRateLimiter`` (multi-instance via Redis).
 Ponytail minimum: ``RedisLimiterAdapter`` реализует только ``try_acquire_async``
 для совместимости с ``fastapi_limiter.depends.RateLimiter``. ``get_rate_limiter``
@@ -20,7 +20,7 @@ fail-open при недоступности Redis (как в ``webhook/handler.p
 и работает и для APIRoute, и для _IncludedRouter.
 
 Расположение в ``entrypoints/dependencies/`` отражает суть API:
-это ``Depends``-объект, не ASGI-middleware. Sprint 1 V16 cleanup
+это ``Depends``-объект, не ASGI-middleware. V16 cleanup
 перенёс файл из ``entrypoints/middlewares/``.
 """
 
@@ -209,7 +209,7 @@ class SafeRateLimiter(_UpstreamRateLimiter):
 def get_default_limiter() -> RedisLimiterAdapter:
     """Singleton ``RedisLimiterAdapter`` по конфигу ``secure_settings``.
 
-    S168 W11 P1-3: Redis-backed (multi-instance safe). Pyrate_limiter был
+    Redis-backed (multi-instance safe). Pyrate_limiter был
     in-memory (per-process), что давало N×configured rate limit при N replicas.
     """
     return RedisLimiterAdapter(

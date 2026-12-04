@@ -1,4 +1,4 @@
-"""Request body cache middleware — однократное чтение тела запроса (cycle 52 pure ASGI).
+"""Request body cache middleware — однократное чтение тела запроса.
 
 Назначение:
     FastAPI/Starlette кешируют тело запроса внутри `Request._body` при
@@ -10,7 +10,7 @@
 Решение:
     1. На входе один раз читаем body через receive() chunks (bounded
        `max_body_size`, по умолчанию 10 МБ).
-    2. Кладём bytes в ``scope['state']['body']`` (cycle 52: pure ASGI
+    2. Кладём bytes в ``scope['state']['body']`` (pure ASGI
        compatible — downstream читает через ``state.get('body')``).
     3. Replay receive closure возвращает cached body как single
        ``http.request`` message — прозрачно для всех downstream, которые
@@ -38,7 +38,7 @@ _BODYLESS_METHODS = frozenset({"GET", "HEAD", "OPTIONS", "DELETE", "TRACE"})
 
 
 def cached_body(scope: Scope) -> bytes | None:
-    """Извлекает cached body из ASGI scope state (cycle 52 helper).
+    """Извлекает cached body из ASGI scope state (helper).
 
     Args:
         scope: ASGI scope.
@@ -57,7 +57,7 @@ def cached_body(scope: Scope) -> bytes | None:
 
 
 class RequestBodyCacheMiddleware:
-    """Кеширует тело запроса в scope['state']['body'] ровно один раз (cycle 52).
+    """Кеширует тело запроса в scope['state']['body'] ровно один раз.
 
     Поведение:
         * Для методов без тела (`GET`, `HEAD`, `OPTIONS`, `DELETE`, `TRACE`) —
@@ -119,7 +119,7 @@ class RequestBodyCacheMiddleware:
             await self.app(scope, receive, send)
             return
 
-        # Читаем body chunks (cycle 52: pure ASGI receive() loop).
+        # Читаем body chunks (pure ASGI receive loop).
         try:
             body = await self._read_body(receive)
         except Exception as exc:
@@ -156,7 +156,7 @@ class RequestBodyCacheMiddleware:
 
     @staticmethod
     async def _read_body(receive: Receive) -> bytes:
-        """Читает body chunks через receive() (cycle 52 helper)."""
+        """Читает body chunks через receive (helper)."""
         body_chunks: list[bytes] = []
         more_body = True
         while more_body:
@@ -187,7 +187,7 @@ class RequestBodyCacheMiddleware:
     def _install_replay_receive(
         scope: Scope, original_receive: Receive, body: bytes
     ) -> Receive:
-        """Устанавливает replay receive в scope для downstream (cycle 52).
+        """Устанавливает replay receive в scope для downstream.
 
         First receive() returns http.request with cached body,
         subsequent return http.disconnect (ASGI protocol).

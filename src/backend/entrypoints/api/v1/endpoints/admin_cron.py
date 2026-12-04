@@ -1,4 +1,4 @@
-"""Admin cron endpoints — Sprint 12 K3 W2 + K5 W3.
+"""Admin cron endpoints.
 
 Endpoints (mount /api/v1/admin/cron):
 
@@ -79,7 +79,7 @@ class CronDashboardSummary(BaseModel):
     jobs: list[CronJobSummary] = Field(default_factory=list)
 
 
-#: cycle-6/D-AUDIT-608 — whitelist модулей, из которых разрешено резолвить
+#: D-AUDIT-608 — whitelist модулей, из которых разрешено резолвить
 #: cron-callable. Без него ``_resolve_callable`` импортировал произвольный
 #: модуль (``os:system``, ``builtins:exec``) → RCE от лица OPERATOR-админа.
 ALLOWED_CALLABLE_MODULES = frozenset(
@@ -90,7 +90,7 @@ ALLOWED_CALLABLE_MODULES = frozenset(
 def _resolve_callable(ref: str) -> Any:
     """Резолвит ``module.path:function`` в callable.
 
-    cycle-6/D-AUDIT-608: модуль обязан входить в
+    D-AUDIT-608: модуль обязан входить в
     :data:`ALLOWED_CALLABLE_MODULES` — import выполняется только после
     проверки, поэтому side-effect произвольного модуля недостижим.
     """
@@ -201,7 +201,7 @@ async def resume_cron_job(job_id: str) -> dict[str, Any]:
 
 @router.post("/{job_id}/run-now", status_code=status.HTTP_200_OK)
 async def run_cron_job_now(job_id: str) -> dict[str, Any]:
-    """Sprint 12 K5 W3 — немедленный запуск job (modify next_run_time)."""
+    """немедленный запуск job (modify next_run_time)."""
     from src.backend.core.scheduler import get_scheduler_manager
 
     ok = get_scheduler_manager().run_job_now(job_id)
@@ -215,7 +215,7 @@ async def run_cron_job_now(job_id: str) -> dict[str, Any]:
 @router.post("/validate", response_model=CronValidationResponse)
 async def validate_cron(request: CronValidationRequest) -> CronValidationResponse:
     """Dry-run preview — валидация выражения + Next N executions."""
-    # Sprint 39 W1 (Phase B Item 7, ADR-0282 §3): inline-import от infrastructure
+    # (Phase B Item 7, ADR-0282 §3): inline-import от infrastructure
     # (после core/scheduler __getattr__ block removal). ALLOWED matrix
     # (ADR-0284) делает entrypoints→infrastructure legitimate cross-layer.
     from src.backend.infrastructure.scheduler.cron_validator import (
@@ -238,7 +238,7 @@ async def validate_cron(request: CronValidationRequest) -> CronValidationRespons
 
 @router.get("/dashboard", response_model=CronDashboardSummary)
 async def cron_dashboard() -> CronDashboardSummary:
-    """Sprint 12 K5 W3 — сводка для page 14."""
+    """сводка для page 14."""
     from src.backend.core.scheduler import get_scheduler_manager
 
     jobs_raw = get_scheduler_manager().list_jobs()

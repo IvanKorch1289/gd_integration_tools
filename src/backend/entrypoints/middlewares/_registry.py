@@ -1,4 +1,4 @@
-"""In-flight request registry (S91 M5-#2 helper).
+"""In-flight request registry (helper).
 
 Простой singleton counter для graceful shutdown coordination.
 """

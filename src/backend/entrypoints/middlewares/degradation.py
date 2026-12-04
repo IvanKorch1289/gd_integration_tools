@@ -1,4 +1,4 @@
-"""DegradationMiddleware (W26.5) — блокирует writes при degraded-инфраструктуре (cycle 42 pure ASGI).
+"""DegradationMiddleware (W26.5) — блокирует writes при degraded-инфраструктуре.
 
 Если ``ResilienceCoordinator`` сообщает, что компонент ``db_main``
 переключён на ``sqlite_ro`` (или другой read-only fallback), все
@@ -10,10 +10,7 @@ Service Unavailable** с заголовком ``Retry-After: <seconds>``.
     * write-методы проверяют degradation_mode компонента ``db_main``;
     * 503 содержит JSON-payload ``{status: 'degraded', reason: ..., retry_after: ...}``.
 
-Cycle 42: переписано с ``BaseHTTPMiddleware`` на pure ASGI для
-архитектурной консистентности с cycle 33-41 (L1 middlewares).
-
-Cycle 42 critical: как и cycle 39-41, pure ASGI не может raise
+critical: как и -41, pure ASGI не может raise
 для response. 503 отправляется через send напрямую.
 """
 
@@ -61,7 +58,7 @@ _MAINTENANCE_PATH_PREFIXES: Final[tuple[str, ...]] = (
 def _build_503_json(
     reason: str, retry_after: int, header: str
 ) -> tuple[bytes, list[tuple[bytes, bytes]]]:
-    """Создаёт 503 JSON body + headers (cycle 42 helper).
+    """Создаёт 503 JSON body + headers (helper).
 
     Pure ASGI: возвращает bytes + headers для отправки через send.
     """
@@ -78,11 +75,11 @@ def _build_503_json(
 
 
 class DegradationMiddleware:
-    """Pure ASGI middleware: блокирует writes в degraded-режиме (S13 K2 W4).
+    """Pure ASGI middleware: блокирует writes в degraded-режиме.
 
-    Cycle 42 design:
+    design:
     - Mode check в __call__ (читает scope['path'] и scope['method']).
-    - Restrictive mode → отправляет 503 через send (no-raise, cycle 39).
+    - Restrictive mode → отправляет 503 через send (no-raise).
     - Allowed path → оборачивает send чтобы инжектить X-Degradation-Mode
       header в response (CACHE_ONLY mode).
 
@@ -195,7 +192,7 @@ class DegradationMiddleware:
 
             statuses = get_resilience_coordinator_provider().status()
         except (ImportError, AttributeError, RuntimeError) as di_exc:
-            # cycle-9/D-AUDIT-995: narrow exceptions + observability.
+            # D-AUDIT-995: narrow exceptions + observability.
             # ImportError — providers missing, AttributeError — provider
             # API change, RuntimeError — coordinator unavailable.
             import logging
@@ -218,8 +215,8 @@ class DegradationMiddleware:
     async def _send_503(self, send: Send, *, reason: str, header: str) -> None:
         """503 sender (instance method, использует self._retry_after).
 
-        Cycle 42: instance method (не static) — нужен self._retry_after.
-        Pure ASGI: 503 отправляется через send явно (no-raise, cycle 39).
+        instance method (не static) — нужен self._retry_after.
+        Pure ASGI: 503 отправляется через send явно (no-raise).
         """
         body, headers = _build_503_json(reason, self._retry_after, header)
         await send({"type": "http.response.start", "status": 503, "headers": headers})
@@ -229,8 +226,8 @@ class DegradationMiddleware:
     def _make_mode_header_wrapper(send: Send, mode_value: str) -> Send:
         """Создаёт send-wrapper который инжектит X-Degradation-Mode header.
 
-        Cycle 42 pattern: send-wrapper для добавления response header
-        (как cycle 36 RequestID, cycle 37 AuthMethodHeader).
+        pattern: send-wrapper для добавления response header
+        (как RequestID, AuthMethodHeader).
         """
 
         async def send_wrapper(message: Message) -> None:

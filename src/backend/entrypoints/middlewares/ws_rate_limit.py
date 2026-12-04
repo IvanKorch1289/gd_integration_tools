@@ -49,7 +49,7 @@ class WebSocketRateLimitMiddleware:
             await send({"type": "websocket.close", "code": 1008})
             return
         except Exception as exc:
-            # B-05 fix (cycle 33): fail-mode управляется через
+            # B-05 fix: fail-mode управляется через
             # ``settings.resilience.rate_limit_fail_mode``. ``closed``
             # (default) → закрываем WS 1008 (deny-by-default),
             # ``open`` → pass-through (legacy-режим).
@@ -77,5 +77,5 @@ class WebSocketRateLimitMiddleware:
         await self._app(scope, receive, send)
 
 
-# Backward-compatible name used by the original S164 middleware.
+# Backward-compatible name used by the original middleware.
 WSRateLimitMiddleware = WebSocketRateLimitMiddleware

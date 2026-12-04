@@ -1,4 +1,4 @@
-"""S65 W3 — interceptor.py part of grpc_server decomp.
+"""interceptor.py part of grpc_server decomp.
 
 Classes: AuthInterceptor.
 """
@@ -16,7 +16,7 @@ from src.backend.core.di.providers import get_grpc_logger_provider
 
 grpc_logger = get_grpc_logger_provider()
 
-# S17 K3 W3 (D12): helper для извлечения correlation_id вынесен в
+# (D12): helper для извлечения correlation_id вынесен в
 # ``grpc/correlation.py`` (имп. наверху), чтобы тесты могли импортировать
 # без protobuf-stubs (top-level ``invoker_pb2`` требует sys.path-magic).
 
@@ -27,7 +27,7 @@ class AuthInterceptor(grpc.aio.ServerInterceptor):
     Используется совместно с TLS (ADR-004): TLS обеспечивает канал,
     AuthInterceptor — authn/authz уровня приложения.
 
-    D-AUDIT-18001 fix (cycle 180): inherit from grpc.aio.ServerInterceptor
+    D-AUDIT-18001 fix: inherit from grpc.aio.ServerInterceptor
     (was bare class — gRPC server rejected with 'Interceptor must be
     ServerInterceptor'). gRPC port 50051 was CLOSED due to this bug.
     """

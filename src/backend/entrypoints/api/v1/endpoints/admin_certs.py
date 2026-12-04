@@ -1,4 +1,4 @@
-"""Admin endpoint: GET /admin/certs/expiring (S171 M21, D256).
+"""Admin endpoint: GET /admin/certs/expiring (D256).
 
 Возвращает список сертификатов, истекающих в течение N дней.
 Используется для мониторинга и pre-emptive rotation.

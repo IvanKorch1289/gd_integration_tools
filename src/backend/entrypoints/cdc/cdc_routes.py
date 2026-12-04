@@ -3,7 +3,7 @@
 Предоставляет CRUD-операции для подписок на изменения
 в таблицах внешних баз данных.
 
-cycle-2/D-AUDIT-07 fix: management endpoints защищены
+D-AUDIT-07 fix: management endpoints защищены
 ``Depends(require_admin((SUPER_ADMIN,)))`` на уровне router.
 Pure ASGI fail-closed: неаутентифицированные запросы → 403.
 """
@@ -18,7 +18,7 @@ from src.backend.core.di.providers import get_cdc_client_provider
 
 __all__ = ("cdc_router",)
 
-# cycle-2/D-AUDIT-07 fix: module-level identity для dependency_overrides
+# D-AUDIT-07 fix: module-level identity для dependency_overrides
 # в тестах. Inline require_admin(...) создаёт новую closure при каждом
 # вызове, ломая FastAPI dependency_overrides identity check.
 _admin_dep = require_admin((AdminRole.SUPER_ADMIN,))

@@ -1,4 +1,4 @@
-"""Request timeout middleware с per-route override (S18 W6, cycle 50 pure ASGI).
+"""Request timeout middleware с per-route override.
 
 Поведение:
     * При ``per_route_timeout_enabled=False`` (default) — global timeout
@@ -12,10 +12,7 @@
     DSL ``.policy.timeout(total=...)``. Wiring (RouteLoader →
     TimeoutMiddleware) — отдельная wave; сейчас registry опционален.
 
-Cycle 50: переписано с ``BaseHTTPMiddleware`` на pure ASGI для
-архитектурной консистентности с cycle 33-49 (L1 middlewares).
-
-Cycle 50 design: timeout через ``asyncio.wait_for(call_next(...), timeout=...)``.
+design: timeout через ``asyncio.wait_for(call_next(...), timeout=...)``.
 В BaseHTTPMiddleware версии тот же pattern (wait_for на dispatch).
 Pure ASGI: тот же pattern в ``__call__`` (timeout обёрнут вокруг
 ``await self.app(scope, receive, send)``).
@@ -36,7 +33,7 @@ __all__ = ("TimeoutMiddleware",)
 
 
 class TimeoutMiddleware:
-    """Pure ASGI middleware для ограничения времени обработки запросов (S18 W6).
+    """Pure ASGI middleware для ограничения времени обработки запросов.
 
     Args:
         app: ASGI приложение.
@@ -77,7 +74,7 @@ class TimeoutMiddleware:
         Приоритет (ADR-0305, deadline propagation):
             1. ``RequestContext.deadline_budget.remaining()`` (если уже
                создан middleware выше по цепочке — обычно RequestContextMiddleware).
-            2. Per-route timeout из ``route_timeouts`` registry (legacy S18 W6).
+            2. Per-route timeout из ``route_timeouts`` registry.
             3. ``settings.secure.request_timeout`` (global fallback).
 
         Минимальный из трёх используется: deadline-budget НЕ ДОЛЖЕН превышать
@@ -142,7 +139,7 @@ class TimeoutMiddleware:
             pass
 
         try:
-            # Cycle 50 critical: wait_for обёрнут вокруг downstream.
+            # critical: wait_for обёрнут вокруг downstream.
             # Если downstream не отвечает в timeout — asyncio.TimeoutError.
             await wait_for(self.app(scope, receive, send), timeout=timeout_seconds)
         except TimeoutError:
@@ -199,7 +196,7 @@ class TimeoutMiddleware:
 
             return bool(getattr(feature_flags, "per_route_timeout_enabled", False))
         except (ImportError, AttributeError, RuntimeError) as ff_exc:
-            # cycle-9/D-AUDIT-1004: narrow exceptions + observability.
+            # D-AUDIT-1004: narrow exceptions + observability.
             # ImportError — features module missing, AttributeError —
             # config not initialized, RuntimeError — feature_flags unavailable.
             import logging
@@ -211,7 +208,7 @@ class TimeoutMiddleware:
 
     @staticmethod
     async def _send_408(send: Send) -> None:
-        """Отправляет 408 JSON response через send (cycle 39 no-raise pattern)."""
+        """Отправляет 408 JSON response через send (no-raise pattern)."""
         body = json.dumps({"detail": "Превышено время обработки запроса"}).encode(
             "utf-8"
         )

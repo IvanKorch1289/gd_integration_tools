@@ -1,4 +1,4 @@
-"""P0-2 (cycle 241): URL-алиасы для legacy frontend-контракта.
+"""P0-2: URL-алиасы для legacy frontend-контракта.
 
 Streamlit-клиенты (44+ страниц) вызывают
 ``/api/v1/{resource}/{verb}/`` с REST-конвенцией (``all``, ``create``,
@@ -111,7 +111,7 @@ async def _dispatch_with(
 _ALIASES: list[tuple[str, dict[str, str], list[str]]] = [
     # (path, handler_args, action_name, http_methods)
     # path : /api/v1/{resource}/{verb}[/{item_id}]
-    # ITER 15 (Sprint 19): action names aligned with actual CRUD registration
+    # ITER 15: action names aligned with actual CRUD registration
     # (src/backend/dsl/service_dsl.py _CRUD_METHODS = ("add", "get", "update", "delete")).
     # Was: orders.list / orders.create (404 — not registered). Now: orders.get / orders.add.
     ("/orders/all/", {"action": "orders.get"}, ["GET"]),

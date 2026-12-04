@@ -1,4 +1,4 @@
-"""Глобальный auth-guard middleware (V7 defense-in-depth, cycle 43 pure ASGI).
+"""Глобальный auth-guard middleware (V7 defense-in-depth, pure ASGI).
 
 Wave [s2/k1-3-auth-guard]: гарантирует, что **каждый** non-public endpoint
 проходит хотя бы один auth-метод (API_KEY / JWT / BASIC / MTLS / SAML /
@@ -10,20 +10,17 @@ EXPRESS_JWT). Альтернатива fragile regex-bypass в :class:`APIKeyMid
 * для остальных запросов middleware пробует все настроенные верификаторы
   в порядке приоритета; при успехе записывает ``AuthContext`` в
   ``scope['state']['auth']``;
-* при провале отправляет 401 через send (no-raise, cycle 39 lesson).
+* при провале отправляет 401 через send (no-raise).
 
-Cycle 43: переписано с ``BaseHTTPMiddleware`` на pure ASGI для
-архитектурной консистентности с cycle 33-42 (L1 middlewares).
-
-Cycle 43 design:
+design:
 - Public-path check в __call__ (читает scope['path']).
 - Auth-вызов через ``verify_request`` (read из scope['headers']/method).
 - AuthContext записывается в ``scope['state']['auth']`` (вместо
   ``request.state.auth``) — downstream handlers получают через
   ``request.state.auth`` алиасом.
-- 401 отправляется через send (no-raise pattern, cycle 39).
+- 401 отправляется через send (no-raise pattern).
 
-Cycle 43 critical: scope['state'] модифицируется в __call__
+critical: scope['state'] модифицируется в __call__
 (до downstream) — auth context доступен downstream-обработчикам
 через request.state.auth. Это отличается от cycle 37
 (AuthMethodHeader), где state читал из downstream.
@@ -59,7 +56,7 @@ DEFAULT_PUBLIC_PATH_PREFIXES: tuple[str, ...] = (
     "/openapi.json",
     "/static",
     "/favicon.ico",
-    # B-04 fix (cycle 33): /api/v1/auth/login удалён из public allowlist.
+    # B-04 fix: /api/v1/auth/login удалён из public allowlist.
     # Step-up auth (LoginStepUpMiddleware) требует X-Step-Up-Token header
     # и rate-limits 10 attempts/5min per IP — login НЕ может быть public.
     # /api/v1/auth/methods остаётся public (Login page нужны available
@@ -94,7 +91,7 @@ def is_path_public(path: str, prefixes: Iterable[str]) -> bool:
 
 
 class AuthRequiredMiddleware:
-    """Pure ASGI middleware: auth-guard для non-public endpoints (cycle 43).
+    """Pure ASGI middleware: auth-guard для non-public endpoints.
 
     Поведение:
     1. Извлекает scope['path'] и scope['method'].
@@ -102,7 +99,7 @@ class AuthRequiredMiddleware:
     3. OPTIONS preflight → пробрасывает downstream без auth.
     4. Иначе → вызывает ``verify_request`` для auth.
     5. Успех → записывает ``AuthContext`` в ``scope['state']['auth']``.
-    6. Провал → 401 JSON через send (no-raise, cycle 39).
+    6. Провал → 401 JSON через send (no-raise).
 
     Args:
         app: ASGI-приложение.
@@ -158,7 +155,7 @@ class AuthRequiredMiddleware:
             return
 
         # Authenticate.
-        # S124 W2: если предыдущий middleware (api_key, jwt, etc.) уже
+        # если предыдущий middleware (api_key, jwt, etc.) уже
         # установил scope['state']['auth'], не переписываем — это
         # ломало admin_roles и группы от API-ключа.
         existing_auth = (
@@ -171,7 +168,7 @@ class AuthRequiredMiddleware:
             return
         ctx = await self._authenticate(scope, receive)
         if ctx is None:
-            # 401 через send (no-raise, cycle 39).
+            # 401 через send (no-raise).
             await self._send_401(send)
             return
 
@@ -202,13 +199,13 @@ class AuthRequiredMiddleware:
                 unbind_tenant(tenant_token)
 
     async def _authenticate(self, scope: Scope, receive: Receive) -> AuthContext | None:
-        """Вызывает verify_request для auth (cycle 43 helper).
+        """Вызывает verify_request для auth (helper).
 
-        Cycle 43: verify_request имеет signature ``(Request, methods)``.
+        verify_request имеет signature ``(Request, methods)``.
         Конструируем Starlette Request из scope+receive для совместимости
-        с public API auth_selector (S93 W3 refactor).
+        с public API auth_selector (refactor).
         """
-        # S93 W3: public verify_request вместо private _VERIFIERS access.
+        # public verify_request вместо private _VERIFIERS access.
         from src.backend.core.auth.auth_selector import verify_request
 
         request = Request(scope, receive=receive)
@@ -216,7 +213,7 @@ class AuthRequiredMiddleware:
 
     @staticmethod
     async def _send_401(send: Send) -> None:
-        """Отправляет 401 JSON response через send (cycle 39 lesson)."""
+        """Отправляет 401 JSON response через send."""
         body = json.dumps({"detail": "Authentication required"})
         await send(
             {

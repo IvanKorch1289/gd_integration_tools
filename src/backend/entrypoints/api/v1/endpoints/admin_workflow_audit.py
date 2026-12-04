@@ -1,6 +1,6 @@
 # ruff: noqa: S608 — false positive (controlled pattern)
 
-"""Admin workflow_audit endpoints — Sprint 12 K1 W1.
+"""Admin workflow_audit endpoints.
 
 Endpoints (mount /api/v1/admin/workflow-audit):
 
@@ -33,7 +33,7 @@ __all__ = ("router",)
 
 
 class _ClickHouseClient(Protocol):
-    """Structural type for clickhouse_connect AsyncClient (S176 fix).
+    """Structural type for clickhouse_connect AsyncClient.
 
     ``clickhouse_connect`` exports ``AsyncClient`` whose signatures are
     not exposed in this project's stubs; ``Any``-flavoured Protocol keeps
@@ -100,13 +100,13 @@ class WorkflowAuditInventoryResponse(BaseModel):
 
 
 async def _get_clickhouse_client() -> _ClickHouseClient:
-    """Получает singleton ClickHouse-клиент через DI (S176 fix).
+    """Получает singleton ClickHouse-клиент через DI.
 
-    S176 fix: было inline ``clickhouse_connect.get_async_client()`` на каждый
+    было inline ``clickhouse_connect.get_async_client`` на каждый
     вызов (bypass pool). Теперь singleton через :func:`get_admin_clickhouse_client` —
     переиспользует HTTPX connection pool между requests.
 
-    S45 follow-up: импорт через facade ``services.admin.clickhouse_admin``
+    импорт через facade ``services.admin.clickhouse_admin``
     вместо прямого infrastructure (single-entry per concern).
     """
     from src.backend.services.admin.clickhouse_admin import get_admin_clickhouse_client

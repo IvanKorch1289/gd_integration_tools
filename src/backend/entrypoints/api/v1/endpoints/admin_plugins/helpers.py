@@ -1,4 +1,4 @@
-"""S62 W1 — helpers.py part of admin_plugins decomp.
+"""helpers.py part of admin_plugins decomp.
 
 Funcs: _check_flag_enabled, _get_plugin_registry, _mock_plugins, _mock_manifest, _get_version_service.
 
@@ -43,7 +43,7 @@ def _get_plugin_registry() -> Any:
 
     При недоступности возвращает None — эндпоинты используют mock.
 
-    D-AUDIT-11401 fix (cycle 114): канонический путь
+    D-AUDIT-11401 fix: канонический путь
     src.backend.services.plugins.loader (НЕ src.backend.core.
     plugin_runtime.loader — этого модуля НЕ существует).
     """
@@ -104,7 +104,7 @@ def _get_version_service() -> Any | None:
 
     Lazy-import чтобы не тянуть infrastructure при сборке schema.
 
-    D-AUDIT-9401 fix (cycle 94, API-P1-002): bare 'except Exception' сужен
+    D-AUDIT-9401 fix (API-P1-002): bare 'except Exception' сужен
     до конкретных типов + WARN-лог при любой из них. Раньше: silent
     None-return на ЛЮБОМ exception → ops не видели, почему versioning
     API возвращает None (ImportError модуля, AttributeError signature

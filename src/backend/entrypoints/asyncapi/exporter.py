@@ -45,7 +45,7 @@ def _collect_brokers() -> list[tuple[str, Any]]:
     корректный AsyncAPI без каналов вместо HTTP 500.
     """
     try:
-        # Sprint 36 W1 (Phase B Item 3, ADR-0282 §3): inline-import от
+        # (Phase B Item 3, ADR-0282 §3): inline-import от
         # infrastructure (после stream_facade facade removal). ALLOWED matrix
         # (ADR-0284) делает entrypoints→infra legitimate cross-layer.
         from src.backend.infrastructure.clients.messaging.stream import (

@@ -1,4 +1,4 @@
-"""HTTP/3 + WebTransport entrypoint (Sprint 8 opt-in).
+"""HTTP/3 + WebTransport entrypoint (opt-in).
 
 Опциональный HTTP/3-сервер на базе ``aioquic``. Запускается параллельно
 с основным ASGI-сервером (granian / uvicorn) на отдельном UDP-порту,

@@ -3,7 +3,7 @@
 * ``POST /rag/ingest/start`` — multipart upload N файлов.
 * ``GET /rag/ingest/status/{task_id}`` — текущее состояние задачи (async).
 * ``GET /rag/ingest/recent`` — последние N задач (D.2).
-* ``POST /rag/bulk-ingest`` — bulk ingest списка {content, metadata} документов (S19 K4 W1).
+* ``POST /rag/bulk-ingest`` — bulk ingest списка {content, metadata} документов.
 """
 
 from __future__ import annotations
@@ -58,7 +58,7 @@ async def list_recent_ingests(
     return {"items": items, "count": len(items)}
 
 
-# ─── S19 K4 W1: Bulk RAG ingest ──────────────────────────────────────────────
+# ───: Bulk RAG ingest ──────────────────────────────────────────────
 
 
 class BulkDocument(BaseModel):

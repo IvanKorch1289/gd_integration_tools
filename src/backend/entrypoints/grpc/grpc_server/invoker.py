@@ -1,4 +1,4 @@
-"""S65 W3 — invoker.py part of grpc_server decomp.
+"""invoker.py part of grpc_server decomp.
 
 Classes: InvokerGRPCServicer.
 """
@@ -26,7 +26,7 @@ from src.backend.entrypoints.grpc.protobuf.invoker_pb2_grpc import (
 
 grpc_logger = get_grpc_logger_provider()
 
-# S17 K3 W3 (D12): helper для извлечения correlation_id вынесен в
+# (D12): helper для извлечения correlation_id вынесен в
 # ``grpc/correlation.py`` (имп. наверху), чтобы тесты могли импортировать
 # без protobuf-stubs (top-level ``invoker_pb2`` требует sys.path-magic).
 
@@ -143,7 +143,7 @@ class InvokerGRPCServicer(InvokerServiceServicer):
                 else:
                     result_json = encode_json(response.result).decode("utf-8")
             except (AttributeError, TypeError, ValueError) as json_exc:
-                # cycle-9/D-AUDIT-1010: narrow exceptions + observability.
+                # D-AUDIT-1010: narrow exceptions + observability.
                 # AttributeError — model_dump API change, TypeError —
                 # wrong result type, ValueError — invalid JSON value.
                 import logging

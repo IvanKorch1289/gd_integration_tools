@@ -1,4 +1,4 @@
-"""GraphQL DSL result types (S168 W12 P2-4 partial split).
+"""GraphQL DSL result types (partial split).
 
 Extracted from src/backend/entrypoints/graphql/schema.py per master
 prompt v8 P2-4: "Split by domain: auth_schema.py, workflow_schema.py,
@@ -49,9 +49,7 @@ class ActionResult:
 async def dispatch_action(
     action: str, payload: dict[str, Any] | None = None
 ) -> ActionResult:
-    """S168 W12 P2-4: extracted _dispatch_action → public dispatch_action.
-
-    Диспетчеризует action через общий ``dispatch_action()``.
+    """Диспетчеризует action через общий ``dispatch_action()``.
 
     IL-CRIT1.5: inline ActionCommandSchema-сборка → ``dispatch_action``
     с ``source="graphql"``. Meta и correlation_id — автоматически.

@@ -1,7 +1,7 @@
 """Admin endpoints для management-операций над ConnectorRegistry.
 
 IL1.7 (ADR-022): manual reload клиента без рестарта приложения.
-W26.5: маршруты регистрируются декларативно через ActionSpec; вся
+маршруты регистрируются декларативно через ActionSpec; вся
 логика per-endpoint вынесена в локальный ``_AdminConnectorsFacade``.
 
 Endpoints (под /admin):
@@ -61,7 +61,7 @@ class _AdminConnectorsFacade:
 
     async def list_connectors(self) -> dict[str, Any]:
         """Список всех зарегистрированных коннекторов с health-status."""
-        # Wave 6.5a: registry резолвится через core.di.providers (lazy).
+        # registry резолвится через core.di.providers (lazy).
         try:
             from src.backend.core.di.providers import get_connector_registry_provider
 
@@ -96,7 +96,7 @@ class _AdminConnectorsFacade:
 
     async def reload_connector(self, *, name: str) -> dict[str, Any]:
         """Hot-reload коннектора: переподключение к upstream + health-check."""
-        # Wave 6.5a: registry + error class — через DI providers.
+        # registry + error class — через DI providers.
         try:
             from src.backend.core.di.providers import (
                 get_connector_registry_errors_provider,
@@ -165,7 +165,7 @@ class _AdminConnectorsFacade:
 
         reload_status: dict[str, Any] = {"attempted": False}
         try:
-            # Wave 6.5a: registry + error class — через DI providers.
+            # registry + error class — через DI providers.
             from src.backend.core.di.providers import (
                 get_connector_registry_errors_provider,
                 get_connector_registry_provider,
@@ -200,7 +200,7 @@ class _AdminConnectorsFacade:
 def _resolve_config_store_or_503() -> Any:
     """Lazy резолв ``ConnectorConfigStore`` через DI provider или 503.
 
-    Wave 6.5a: вместо прямого импорта ``infrastructure.repositories...``
+    вместо прямого импорта ``infrastructure.repositories...``
     используется ``core.di.providers.get_connector_config_store_provider``
     (paттерн W6.4 — provider уже существует).
     """

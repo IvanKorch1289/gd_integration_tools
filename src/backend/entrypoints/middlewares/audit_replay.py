@@ -1,6 +1,6 @@
 # ruff: noqa: S311 — false positive (non-cryptographic random: backoff/load balancing/sampling)
 
-"""Audit Replay Middleware — record request/response в Redis stream (cycle 45 pure ASGI).
+"""Audit Replay Middleware — record request/response в Redis stream.
 
 Используется для:
 - Debug production incidents (re-run historical requests)
@@ -12,10 +12,7 @@ Multi-instance safe: все данные пишутся в Redis (centralized st
 Storage: Redis stream "audit:requests" с TTL retention.
 Replay UI: Streamlit page (планируется).
 
-Cycle 45: переписано с ``BaseHTTPMiddleware`` на pure ASGI для
-архитектурной консистентности с cycle 33-44 (L1 middlewares).
-
-Cycle 45 critical: body buffering + body re-injection.
+critical: body buffering + body re-injection.
 Audit middleware должен:
 1. Прочитать body (через receive() chunks в pure ASGI).
 2. Передать downstream (handler может читать body повторно).
@@ -45,7 +42,7 @@ _MAX_BODY_SIZE = 8192  # truncate bodies > 8KB
 
 
 class AuditReplayMiddleware:
-    """Pure ASGI middleware: запись request/response в Redis stream (cycle 45).
+    """Pure ASGI middleware: запись request/response в Redis stream.
 
     Args:
         skip_paths: Paths to exclude from audit (e.g., /health, /metrics).
@@ -126,7 +123,7 @@ class AuditReplayMiddleware:
             # После replay — настоящий receive. Повторять «http.request» по
             # кругу нельзя: Starlette ждёт disconnect в цикле и без реального
             # события крутится без await-точки, блокируя event loop; а
-            # фабрикованный disconnect обрывает поток ответа. Волна 2026-11-20.
+            # фабрикованный disconnect обрывает поток ответа..
             return await receive()
 
         # Capture response для audit record.
@@ -152,7 +149,7 @@ class AuditReplayMiddleware:
 
     @staticmethod
     async def _collect_body(receive: Receive) -> bytes:
-        """Collect body chunks через receive() (cycle 45 helper).
+        """Collect body chunks через receive (helper).
 
         Prod-fix 2026-09-09 (M6-#3): каждый chunk ждём с bounded timeout.
         Если body уже потреблён выше по цепочке (например, промежуточным
@@ -181,7 +178,7 @@ class AuditReplayMiddleware:
     async def _audit(
         self, scope: Scope, request_body: bytes, status_code: int, duration_ms: float
     ) -> None:
-        """Отправляет запись в Redis stream (cycle 45 helper)."""
+        """Отправляет запись в Redis stream (helper)."""
         try:
             from src.backend.core.di.providers import get_redis_stream_client_provider
 

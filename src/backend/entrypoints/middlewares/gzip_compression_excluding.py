@@ -1,6 +1,6 @@
-"""S193 W3: GZip compression middleware с path exclusion.
+"""GZip compression middleware с path exclusion.
 
-D-AUDIT-17601 fix (cycle 176): FastAPI's default GZipMiddleware
+D-AUDIT-17601 fix: FastAPI's default GZipMiddleware
 (BaseHTTPMiddleware pattern) incompatible с проектом's pure
 ASGI middleware chain. На /docs, /redoc, /metrics → 500
 'Internal server error' (start message suppressed, body dropped
@@ -18,7 +18,7 @@ import gzip
 
 from starlette.types import ASGIApp, Message, Receive, Scope, Send
 
-# Paths that are KNOWN to break with compression (cycle 175 root
+# Paths that are KNOWN to break with compression (root
 # cause: GZipMiddleware BaseHTTPMiddleware incompatibility with
 # data_masking, response_cache, etc.). For these, compression is
 # skipped — downstream handlers pass through unchanged.

@@ -1,4 +1,4 @@
-"""Admin workflow cost estimation endpoints — Sprint 12 K3 W3 + K4 W2.
+"""Admin workflow cost estimation endpoints.
 
 Endpoints (mount /api/v1/admin/workflow-cost):
 
@@ -91,7 +91,7 @@ def _serialize_decimal(value: Decimal) -> str:
     },
 )
 async def estimate_workflow_cost(request: CostEstimateRequest) -> CostEstimateResponse:
-    """Sprint 12 K3 W3 — pre-run estimation для workflow."""
+    """pre-run estimation для workflow."""
     from src.backend.services.workflows.cost_estimator import WorkflowCostEstimator
 
     estimator = WorkflowCostEstimator()
@@ -148,8 +148,8 @@ async def get_workflow_cost_history(
     from datetime import datetime, timedelta
 
     try:
-        # S176 fix: singleton ClickHouse client через DI (вместо inline get_async_client)
-        # S45 follow-up: импорт через facade ``services.admin.clickhouse_admin``
+        # singleton ClickHouse client через DI (вместо inline get_async_client)
+        # импорт через facade ``services.admin.clickhouse_admin``
         # вместо прямого infrastructure (single-entry per concern).
         from src.backend.services.admin.clickhouse_admin import (
             get_admin_clickhouse_client,

@@ -1,6 +1,6 @@
-"""Refresh token rotation store (S52 W3).
+"""Refresh token rotation store.
 
-Per ADR-0267 (S52 plan): mobile JWT refresh endpoint should rotate
+Per ADR-0267: mobile JWT refresh endpoint should rotate
 refresh tokens — when issuing a new pair, revoke the old refresh token
 to prevent reuse attacks.
 
@@ -9,7 +9,7 @@ Provides:
 - ``InMemoryRefreshTokenStore`` implementation (test/dev)
 - Integration with existing ``RevocationStore`` from S47 W1
 
-Phase 2c (S51 W2) ships the foundation; Phase 3 (S52 W3) implements rotation.
+Phase 2c ships the foundation; Phase 3 implements rotation.
 
 Why rotation matters (OWASP):
 - Stolen refresh tokens can be reused for full token lifetime
@@ -90,7 +90,7 @@ class InMemoryRefreshTokenStore:
     - ``_tokens: dict[(user_id, device_id, jti), (generation, expiry)]``
     - ``_generations: dict[(user_id, device_id), int]``
 
-    S56 W1: Per-(user, device) generation counter enables family
+    Per-(user, device) generation counter enables family
     revocation — when reuse is detected, bump generation to invalidate
     all current-generation tokens for that pair.
 
@@ -125,7 +125,7 @@ class InMemoryRefreshTokenStore:
     async def issue(
         self, user_id: str, device_id: str, refresh_jti: str, ttl_seconds: int
     ) -> None:
-        """Атомарно выдать refresh-jti (replay-protection, S55 W1)."""
+        """Атомарно выдать refresh-jti (replay-protection)."""
         if not refresh_jti or not isinstance(refresh_jti, str):
             raise ValueError("refresh_jti must be non-empty string")
         if ttl_seconds <= 0:
@@ -247,7 +247,7 @@ _default_store: RefreshTokenStore | None = None
 def get_refresh_token_store() -> RefreshTokenStore:
     """Lazy singleton for refresh token store.
 
-    S55 W2: factory selects Redis-backed impl when ``REDIS_ENABLED=true``
+    factory selects Redis-backed impl when ``REDIS_ENABLED=true``
     in environment, otherwise returns in-memory store (single-pod dev/test).
     Both impls satisfy the same Protocol interface, so callers don't need
     to know which one is in use.

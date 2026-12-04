@@ -1,6 +1,6 @@
-"""Step-up auth middleware для ``POST /api/v1/auth/login`` (B-04, cycle 33 pure ASGI).
+"""Step-up auth middleware для ``POST /api/v1/auth/login`` (B-04, pure ASGI).
 
-B-04 fix (cycle 33): ``/api/v1/auth/login`` УДАЛЁН из
+B-04 fix: ``/api/v1/auth/login`` УДАЛЁН из
 ``DEFAULT_PUBLIC_PATH_PREFIXES`` в :mod:`auth_required`. Этот middleware
 перехватывает запрос на login и требует:
 
@@ -191,7 +191,7 @@ def _get_step_up_token(scope: Scope) -> str:
 class LoginStepUpMiddleware:
     """Pure ASGI middleware: step-up auth для ``POST /api/v1/auth/login``.
 
-    B-04 fix (cycle 33): login endpoint защищён дополнительным
+    B-04 fix: login endpoint защищён дополнительным
     ``X-Step-Up-Token`` header + per-IP rate-limit (10 / 5min).
     Не-auth-guard для остальных routes — только login.
 
@@ -233,7 +233,7 @@ class LoginStepUpMiddleware:
     async def __call__(self, scope: Scope, receive: Receive, send: Send) -> None:
         """Точка входа ASGI-протокола.
 
-        B-04 fix (cycle 33): pure ASGI, no-raise pattern (cycle 39).
+        B-04 fix: pure ASGI, no-raise pattern.
         На ошибках 401/429 — отвечает напрямую через ``send``.
         """
         if scope.get("type") != "http":
@@ -312,7 +312,7 @@ class LoginStepUpMiddleware:
 
 
 async def _send_401(send: Send, *, error: str, detail: str) -> None:
-    """Отправляет 401 JSON через send (no-raise, cycle 39)."""
+    """Отправляет 401 JSON через send (no-raise)."""
     body_bytes = json.dumps({"error": error, "detail": detail}).encode("utf-8")
     await send(
         {
@@ -328,7 +328,7 @@ async def _send_401(send: Send, *, error: str, detail: str) -> None:
 
 
 async def _send_429(send: Send, *, retry_after: int, detail: str) -> None:
-    """Отправляет 429 JSON с ``Retry-After`` (no-raise, cycle 39)."""
+    """Отправляет 429 JSON с ``Retry-After`` (no-raise)."""
     body_bytes = json.dumps(
         {"error": "rate_limit_exceeded", "detail": detail, "retry_after": retry_after}
     ).encode("utf-8")

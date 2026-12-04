@@ -1,6 +1,6 @@
 """Динамическая генерация Strawberry Query/Mutation из ActionMetadata.
 
-Wave 1.4 (Roadmap V10): для каждой :class:`ActionMetadata`
+(Roadmap V10): для каждой :class:`ActionMetadata`
 (``"graphql" in transports``) собираем Strawberry-резолвер.
 
 Маппинг:
@@ -169,7 +169,7 @@ def build_auto_strawberry_schema(metadatas: Any | None = None) -> AutoSchemaResu
 
     @strawberry.type
     class AutoActionResult:
-        """Унифицированный результат auto-action (Wave 1.4)."""
+        """Унифицированный результат auto-action."""
 
         action: str
         success: bool
@@ -266,7 +266,7 @@ def auto_register_strawberry_schema(
         # S204 retro-audit C-NEW-5: см. schema.py — обе GraphQL-точки
         # должны требовать auth, иначе executeAction/dsl_execute доступны
         # любому клиенту.
-        # P0 security (cycle 4, production-grade plan): wire context_getter
+        # P0 security: wire context_getter
         # so resolvers получают info.context["auth"]. Lazy import — top-level
         # был бы circular (schema.py импортирует build_auto_strawberry_schema).
         from importlib import import_module

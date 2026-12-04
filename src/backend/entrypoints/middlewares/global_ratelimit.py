@@ -1,9 +1,9 @@
-"""Global ASGI rate-limit middleware (S18 W7 — per-route + per-tenant extension).
+"""Global ASGI rate-limit middleware (per-route + per-tenant extension).
 
 История:
-    * S16 W2 (``[wave:s16/k5-w2-global-ratelimit-mw]``): scaffold с
+    *: scaffold с
       feature-flag default-OFF + FakeRateLimitChecker.
-    * S18 W7 (``[wave:s18/k5-w1-rate-limit-global-mw]``): расширение —
+    *: расширение
       per-route override (path-prefix dict) + tenant-aware identifier
       (приоритет X-Tenant-ID → fallback client.host) +
       :class:`RedisRateLimitChecker` adapter для fastapi-limiter
@@ -21,14 +21,14 @@
 * На превышении — отвечает 429 ``Too Many Requests`` с заголовками
   ``Retry-After`` и ``X-RateLimit-Remaining``.
 
-Per-route override (S18 W7):
+Per-route override:
     Параметр ``route_limits: dict[str, tuple[int, float]]`` —
     ``{path_prefix: (max_per_window, window_seconds)}``. Longest-prefix
     match на ``scope["path"]``. Miss → global default из ``checker``.
 
-Per-tenant identifier (S18 W7):
+Per-tenant identifier:
     Из заголовков по приоритету: ``X-Tenant-ID`` → ``X-User-ID`` →
-    ``client.host``. Casbin/OPA integration — carryover S19+.
+    ``client.host``. Casbin/OPA integration — carryover.
 """
 
 from __future__ import annotations
@@ -101,7 +101,7 @@ class FakeRateLimitChecker:
 
 
 def tenant_aware_identifier(scope: dict[str, Any]) -> str:
-    """Tenant-aware identifier для rate-limit (S18 W7).
+    """Tenant-aware identifier для rate-limit.
 
     Приоритет:
         1. ``X-Tenant-ID`` (multi-tenant deployments).
@@ -128,7 +128,7 @@ def tenant_aware_identifier(scope: dict[str, Any]) -> str:
 
 
 class RedisRateLimitChecker:
-    """Production RateLimitChecker через ``fastapi-limiter`` Redis backend (S18 W7).
+    """Production RateLimitChecker через ``fastapi-limiter`` Redis backend.
 
     Использует sliding-window-counter pattern на Redis: incr+expire под
     ключом ``ratelimit:{identifier}:{window_bucket}``. Fail-open: при
@@ -255,7 +255,7 @@ class RedisRateLimitChecker:
 class _LazyRedisProxy:
     """Ленивый прокси к redis-клиенту для rate-limit backend.
 
-    Аналогичен ``_LazyRedisProxy`` в idempotency.py (S17 ADR-NEW-2):
+    Аналогичен ``_LazyRedisProxy`` в idempotency.py (ADR-NEW-2):
     резолвит ``redis.asyncio.Redis`` при первом async-вызове,
     чтобы избежать циклической зависимости на старте приложения.
     """
@@ -329,7 +329,7 @@ class GlobalRateLimitMiddleware:
         app: Next ASGI app в цепочке.
         checker: Глобальный :class:`RateLimitChecker` (Redis или Fake).
         feature_enabled: Lambda → bool. None → читать
-            ``feature_flags.multi_tenant_rate_limit_enabled`` (S18 W7
+            ``feature_flags.multi_tenant_rate_limit_enabled`` (
             default-OFF).
         identifier_fn: Callable, извлекающий identifier из ASGI scope.
             По умолчанию — :func:`tenant_aware_identifier`.
@@ -367,7 +367,7 @@ class GlobalRateLimitMiddleware:
         self._feature_enabled = feature_enabled or self._default_feature_enabled
         self._identifier_fn = identifier_fn or tenant_aware_identifier
         # Сортируем route_checkers по убыванию длины prefix для
-        # longest-prefix-match (тот же паттерн что в TimeoutMiddleware S18 W6).
+        # longest-prefix-match (тот же паттерн что в TimeoutMiddleware).
         items = tuple((p, c) for p, c in (route_checkers or {}).items())
         self._route_checkers: tuple[tuple[str, RateLimitChecker], ...] = tuple(
             sorted(items, key=lambda kv: len(kv[0]), reverse=True)
@@ -408,7 +408,7 @@ class GlobalRateLimitMiddleware:
         try:
             allowed, remaining, retry_after = await checker.check(identifier)
         except Exception as exc:
-            # B-05 fix (cycle 33): fail-mode управляется через
+            # B-05 fix: fail-mode управляется через
             # ``settings.resilience.rate_limit_fail_mode``. ``closed``
             # (default) → отвечаем 429 (deny-by-default), ``open`` →
             # pass-through (legacy-режим).

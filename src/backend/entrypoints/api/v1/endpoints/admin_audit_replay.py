@@ -1,4 +1,4 @@
-r"""Admin audit-replay endpoint (S34 W1, Phase C close-out).
+r"""Admin audit-replay endpoint (Phase C close-out).
 
 ``GET /api/v1/admin/audit/capability`` — последние N записей из Redis
 audit stream ``audit:events``. Используется UI page 34 (DSL Отладчик →
@@ -8,7 +8,7 @@ Data source: Redis stream (per :func:`services.audit.replay_query.list_audit_rec
 NOT equivalent to ``/admin/workflow-audit/events`` (ClickHouse audit table,
 different schema).
 
-Sprint 34 W1 (S34): closes Phase C HTTP-migration for ``list_audit_records``
+closes Phase C HTTP-migration for ``list_audit_records``
 facade symbol. Параллельно с commit `b348392b` который closed
 ``list_recent_trace_events`` (dead code).
 """

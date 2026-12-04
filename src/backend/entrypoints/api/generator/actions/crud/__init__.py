@@ -1,4 +1,4 @@
-"""CrudMixin package (S58 W1 decomp from crud.py 669 LOC).
+"""CrudMixin package.
 
 14 methods decomposed в 4 mixin files:
 - ``read_mixin.py`` (4): _register_route, _register_get_all, _register_get_by_id, _register_get_first_or_last
@@ -26,16 +26,16 @@ from src.backend.core.interfaces.action_dispatcher import (
     ActionMetadata as ActionMetadata,
 )
 from src.backend.entrypoints.api.generator.actions.crud.query_mixin import (
-    QueryMixin,  # S58 W1: MRO
+    QueryMixin,  # MRO
 )
 from src.backend.entrypoints.api.generator.actions.crud.read_mixin import (
-    ReadMixin,  # S58 W1: MRO
+    ReadMixin,  # MRO
 )
 from src.backend.entrypoints.api.generator.actions.crud.versioning_mixin import (
-    VersioningMixin,  # S58 W1: MRO
+    VersioningMixin,  # MRO
 )
 from src.backend.entrypoints.api.generator.actions.crud.write_mixin import (
-    WriteMixin,  # S58 W1: MRO
+    WriteMixin,  # MRO
 )
 from src.backend.entrypoints.api.generator.specs import CrudSpec as CrudSpec
 from src.backend.entrypoints.api.generator.specs import HttpMethod as HttpMethod
@@ -50,7 +50,7 @@ class CrudMixin(ReadMixin, WriteMixin, VersioningMixin, QueryMixin):
 
     # Маппинг CRUD-глагол → имя метода на сервисе.
     # Используется в ``_register_crud_action_metadata`` для регистрации
-    # handler в ``action_handler_registry``. S124 W2: восстановлено
+    # handler в ``action_handler_registry``.: восстановлено
     # (потеряно при S65 decomp).
     _CRUD_VERB_TO_SERVICE_METHOD: dict[str, str] = {
         "list": "list",
@@ -75,7 +75,7 @@ class CrudMixin(ReadMixin, WriteMixin, VersioningMixin, QueryMixin):
     ) -> str:
         """Регистрирует Tier 1 action для CRUD-роута: handler + metadata.
 
-        Wave 1.1 (Roadmap V10): каждый CRUD-роут, создаваемый
+        (Roadmap V10): каждый CRUD-роут, создаваемый
         :class:`ActionRouterBuilder`, дополнительно регистрирует
         соответствующий action в ``action_handler_registry`` с
         ``tier=1``-семантикой. Идентификатор формируется по конвенции

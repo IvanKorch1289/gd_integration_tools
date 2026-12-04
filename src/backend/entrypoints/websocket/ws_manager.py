@@ -3,7 +3,7 @@
 Управляет жизненным циклом WS-подключений, поддерживает
 broadcast и отправку сообщений по группам.
 
-S163 W25-A: добавлено per-action tracking (``_connections_by_action``)
+A: добавлено per-action tracking (``_connections_by_action``)
 для option (A) bind at handshake. Каждое WS-соединение может быть
 привязано к конкретному action_id (через query param при connect),
 что позволяет per-route pool enforcement через route_overrides.
@@ -20,7 +20,7 @@ __all__ = ("ConnectionManager", "ws_manager")
 
 logger = get_logger(__name__)
 
-# S163 W25-A: sentinel для default pool (без action_id в query params).
+# A: sentinel для default pool (без action_id в query params).
 # Backward-compat: если клиент НЕ передаёт action_id, попадает в общий
 # pool с лимитом ws_settings.max_connections.
 DEFAULT_ACTION_ID = "__default__"
@@ -34,14 +34,14 @@ class ConnectionManager:
     - Подписку на группы (topic).
     - Broadcast всем или по группе.
     - Отправку сообщения конкретному клиенту.
-    - S163 W25-A: per-action_id tracking для per-route pool enforcement.
+    - A: per-action_id tracking для per-route pool enforcement.
     """
 
     def __init__(self) -> None:
         """Инициализирует middleware."""
         self._connections: dict[str, WebSocket] = {}
         self._groups: dict[str, set[str]] = {}
-        # S163 W25-A: action_id → set of client_ids (для per-route pool).
+        # A: action_id → set of client_ids (для per-route pool).
         self._connections_by_action: dict[str, set[str]] = {}
 
     @property
@@ -50,7 +50,7 @@ class ConnectionManager:
         return len(self._connections)
 
     def action_count(self, action_id: str) -> int:
-        """S163 W25-A: количество активных подключений для action_id.
+        """A: количество активных подключений для action_id.
 
         Args:
             action_id: route_id или ``DEFAULT_ACTION_ID`` для default pool.
@@ -62,7 +62,7 @@ class ConnectionManager:
         return len(self._connections_by_action.get(action_id, set()))
 
     def actions_with_capacity(self) -> dict[str, int]:
-        """S163 W25-A: для diagnostics — все actions и их текущий count.
+        """A: для diagnostics — все actions и их текущий count.
 
         Returns:
             Dict ``{action_id: current_count}``.
@@ -86,7 +86,7 @@ class ConnectionManager:
             websocket: WebSocket-соединение.
             client_id: Уникальный идентификатор клиента.
             groups: Список групп для подписки.
-            action_id: S163 W25-A — route_id, к которому привязано это
+            action_id: -A — route_id, к которому привязано это
                 соединение (из query params ``?action_id=xxx``). ``None``
                 или отсутствие → :data:`DEFAULT_ACTION_ID` pool.
 
@@ -112,14 +112,14 @@ class ConnectionManager:
 
         Args:
             client_id: Идентификатор клиента.
-            action_id: S163 W25-A — action_id, к которому был привязан
+            action_id: -A — action_id, к которому был привязан
                 клиент. ``None`` → попытка удалить из всех pools (safe
                 fallback если caller не помнит action_id).
 
         """
         self._connections.pop(client_id, None)
 
-        # S163 W25-A: cleanup per-action tracking.
+        # A: cleanup per-action tracking.
         if action_id is not None:
             clients = self._connections_by_action.get(action_id)
             if clients is not None:

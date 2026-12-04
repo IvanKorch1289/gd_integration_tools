@@ -1,4 +1,4 @@
-"""Admin REST для RAG strategy stats (Sprint 11 K5 W1).
+"""Admin REST для RAG strategy stats.
 
 * ``GET /admin/rag/strategy-stats`` — счётчики выбора стратегий
   AdaptiveStrategySelector (для Streamlit dashboard).

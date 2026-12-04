@@ -1,6 +1,6 @@
 """Динамическое построение gRPC Servicer'ов для авто-сгенерированных .proto.
 
-Wave 1.3 (Roadmap V10): после ``tools/codegen_proto.py`` в
+(Roadmap V10): после ``tools/codegen_proto.py`` в
 ``src/entrypoints/grpc/protobuf/auto/`` появляются ``<service>_pb2.py``
 + ``<service>_pb2_grpc.py``. Этот модуль:
 

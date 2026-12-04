@@ -1,4 +1,4 @@
-"""S65 W3 — base.py part of grpc_server decomp.
+"""base.py part of grpc_server decomp.
 
 Classes: BaseGRPCServicer.
 """
@@ -20,7 +20,7 @@ from src.backend.entrypoints.grpc.correlation import (
 
 grpc_logger = get_grpc_logger_provider()
 
-# S17 K3 W3 (D12): helper для извлечения correlation_id вынесен в
+# (D12): helper для извлечения correlation_id вынесен в
 # ``grpc/correlation.py`` (имп. наверху), чтобы тесты могли импортировать
 # без protobuf-stubs (top-level ``invoker_pb2`` требует sys.path-magic).
 
@@ -44,7 +44,7 @@ class BaseGRPCServicer:
         IL-CRIT1.5: был дубликат ActionCommandSchema-сборки, теперь — через
         unified `app.entrypoints.base.dispatch_action` с `source="grpc"`.
 
-        S17 K3 W3 (D12): если ``correlation_id`` не передан и доступен
+        (D12): если ``correlation_id`` не передан и доступен
         gRPC ``context`` — пытаемся извлечь ``x-correlation-id`` из incoming
         metadata; перед dispatch значение прокидывается в ContextVar через
         ``set_correlation_context``, чтобы downstream-цепочка

@@ -1,4 +1,4 @@
-"""ADR-NEW-3 (Sprint 17): :class:`RequestContextMiddleware` — pure ASGI.
+"""ADR-NEW-3:class:`RequestContextMiddleware` — pure ASGI.
 
 Назначение:
     Один раз, в начале обработки запроса, собирает поля
@@ -118,7 +118,7 @@ def _resolve_deadline_timeout() -> float | None:
         secure = getattr(settings, "secure", None)
         if secure is None:
             return None
-        # ``request_timeout`` — наиболее вероятное поле (S18 W6 TimeoutMiddleware
+        # ``request_timeout`` — наиболее вероятное поле (TimeoutMiddleware
         # использует то же имя). Fallback для гипотетических альтернатив.
         for attr in ("request_timeout", "default_request_timeout"):
             value = getattr(secure, attr, None)

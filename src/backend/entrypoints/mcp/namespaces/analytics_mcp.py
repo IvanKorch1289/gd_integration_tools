@@ -1,4 +1,4 @@
-"""Analytics namespace MCP tools (ADR-0070 §1, S27 W4).
+"""Analytics namespace MCP tools (ADR-0070 §1).
 
 Analytics namespace содержит все actions с prefix ``analytics.`` и ``metrics.``.
 

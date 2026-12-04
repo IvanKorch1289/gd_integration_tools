@@ -1,4 +1,4 @@
-"""Per-protocol rate-limit helpers (S163 W7, R3 partial).
+"""Per-protocol rate-limit helpers (R3 partial).
 
 Расширение :mod:`global_ratelimit` для не-HTTP протоколов
 (WebSocket, SSE, MQTT, gRPC).

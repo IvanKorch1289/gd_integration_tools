@@ -74,7 +74,7 @@ async def list_capabilities() -> dict[str, Any]:
 async def get_capability_audit_events(limit: int = 100) -> dict[str, Any]:
     """Последние denied capability-checks.
 
-    D-AUDIT-9801 fix (cycle 98, API-P1-008): на ImportError логируется
+    D-AUDIT-9801 fix (API-P1-008): на ImportError логируется
     WARNING (раньше silent return с stub=True). На query failure —
     ERROR (раньше WARNING без structured context). Caller получает
     stub=True (Streamlit page 71 tolerates), но ops увидит degradation
@@ -82,7 +82,7 @@ async def get_capability_audit_events(limit: int = 100) -> dict[str, Any]:
     """
     safe_limit = max(1, min(int(limit), 1000))
     try:
-        # Sprint 37 W1 (Phase B Item 4, ADR-0282 §3): inline-import from
+        # (Phase B Item 4, ADR-0282 §3): inline-import from
         # infrastructure (после core/audit proxy removal). ALLOWED matrix
         # (ADR-0284) делает entrypoints→infra legitimate cross-layer.
         from src.backend.infrastructure.audit.event_log import get_audit_log
@@ -145,7 +145,7 @@ async def get_capability_graph() -> dict[str, Any]:
     except ImportError:
         return {"nodes": [], "edges": []}
 
-    # P2-8 (волна 36): манифесты лежат и во ВЛОЖЕННЫХ расширениях
+    # P2-8: манифесты лежат и во ВЛОЖЕННЫХ расширениях
     # (extensions/core_entities/<domain>/plugin.toml) — прежний обход по
     # верхнему уровню их не видел, и в графе capability отсутствовали
     # декларации вложенных плагинов (core_entities: db.read/db.write,

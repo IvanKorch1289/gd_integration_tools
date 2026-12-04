@@ -1,4 +1,4 @@
-"""ObservabilityMiddleware (S171 M5 proposal #4 — реализация).
+"""ObservabilityMiddleware (proposal #4 — реализация).
 
 Консолидирует OTel + Prometheus + Audit-логирование в один middleware.
 
@@ -147,7 +147,7 @@ def _emit_audit(event: dict[str, Any]) -> None:
             ],
         )
     except (ImportError, AttributeError, RuntimeError, OSError) as ch_exc:
-        # cycle-9/D-AUDIT-1005: narrow exceptions + observability.
+        # D-AUDIT-1005: narrow exceptions + observability.
         # ImportError — ClickHouse client missing, AttributeError — API
         # change, RuntimeError — ClickHouse unavailable, OSError — network.
         # Audit failures не блокируют request — gracefully no-op.
@@ -185,7 +185,7 @@ class ObservabilityMiddleware(BaseHTTPMiddleware):
     ) -> Response:
         """Оборачивает request observability-событием (duration, status, IDs).
 
-        Cycle 33 L1 fix: каждый ``_emit_*`` обёрнут в try/except —
+        каждый ``_emit_*`` обёрнут в try/except
         defense-in-depth на случай если emit-функция raise (например,
         неожиданный тип ClickHouse client). observability-каналы
         НЕ ДОЛЖНЫ ломать request flow — degraded mode лучше чем 5xx
@@ -243,7 +243,6 @@ class ObservabilityMiddleware(BaseHTTPMiddleware):
     ) -> None:
         """Вызывает ``emit_fn`` с defense-in-depth: failure → log, не raise.
 
-        Cycle 33 L1 cycle 2: extracted из 3 одинаковых try/except блоков
         в dispatch. Каждый observability-канал получает независимый
         failure isolation — ClickHouse outage не должен ломать OTel
         и наоборот.

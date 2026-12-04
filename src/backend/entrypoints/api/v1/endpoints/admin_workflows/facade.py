@@ -1,4 +1,4 @@
-"""S56 W4 — facade.py part of admin_workflows decomp.
+"""facade.py part of admin_workflows decomp.
 
 Classes: _AdminWorkflowsFacade.
 Funcs: .
@@ -34,7 +34,7 @@ from fastapi import HTTPException
 from src.backend.core.domain.models.workflow_event import WorkflowEventType
 from src.backend.core.logging import get_logger
 
-# Wave 6.5a: типы для type-hints импортируются через TYPE_CHECKING, чтобы
+# типы для type-hints импортируются через TYPE_CHECKING, чтобы
 # не нарушать layer policy (entrypoints → infrastructure запрещено).
 # Runtime-доступ к классам — через core.di.providers (lazy importlib).
 from src.backend.entrypoints.api.v1.endpoints.admin_workflows import helpers
@@ -55,7 +55,7 @@ _trigger_via_action_or_store = helpers._trigger_via_action_or_store
 _wait_for_terminal = helpers._wait_for_terminal
 _logger = get_logger(__name__)
 
-# Wave 6.5a: ``WorkflowStatus`` нужен Pydantic'у на этапе построения
+# ``WorkflowStatus`` нужен Pydantic'у на этапе построения
 # схемы ``ListWorkflowsQuery`` (форвард-референс резолвится через
 # модульный namespace), поэтому единожды резолвится через DI provider
 # при импорте этого модуля. Это сохраняет статический check_layers.py

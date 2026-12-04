@@ -1,4 +1,4 @@
-"""AI Tool Whitelist Middleware (S183, cycle 46 pure ASGI).
+"""AI Tool Whitelist Middleware.
 
 ADR-NEW-20 + AGENTS.md: skill whitelist enforcement для AI agent tools.
 
@@ -14,10 +14,7 @@ ADR-NEW-20 + AGENTS.md: skill whitelist enforcement для AI agent tools.
 
     app.add_middleware(AIToolWhitelistMiddleware, enabled=True)
 
-Cycle 46: переписано с ``BaseHTTPMiddleware`` на pure ASGI для
-архитектурной консистентности с cycle 33-45 (L1 middlewares).
-
-Spec: см. Master Prompt §3.3 / Plan S-3 (S174 → S183).
+Spec: см. Master Prompt §3.3 / Plan S-3 (→).
 """
 
 import json
@@ -32,7 +29,7 @@ __all__ = ("AIToolWhitelistMiddleware",)
 
 
 class AIToolWhitelistMiddleware:
-    """Pure ASGI middleware: enforce whitelist для AI agent tool invocations (S183, cycle 46).
+    """Pure ASGI middleware: enforce whitelist для AI agent tool invocations.
 
     Ловит все запросы к ``/api/v1/agent/tools/invoke`` и проверяет
     что requested tool находится в whitelist (per-tenant).
@@ -113,7 +110,7 @@ class AIToolWhitelistMiddleware:
                 if isinstance(state, dict)
                 else getattr(getattr(None, "state", None), "auth", None)
             )
-            # S183: tenant_id из auth metadata (sota security — не из header
+            # tenant_id из auth metadata (sota security — не из header
             # для защиты от tenant-spoofing).
             tenant_id = (
                 (ctx.metadata.get("tenant_id") if ctx and ctx.metadata else None)
@@ -136,7 +133,7 @@ class AIToolWhitelistMiddleware:
             KeyError,
             AttributeError,
         ) as parse_exc:
-            # cycle-9/D-AUDIT-1006: narrow exceptions + observability.
+            # D-AUDIT-1006: narrow exceptions + observability.
             # ValueError/JSONDecodeError — malformed JSON, TypeError —
             # wrong body type, KeyError — missing required key, AttributeError
             # — body API change.
@@ -172,7 +169,7 @@ class AIToolWhitelistMiddleware:
 
     @staticmethod
     async def _send_400(send: Send, *, error: str, detail: str) -> None:
-        """Отправляет 400 JSON response через send (no-raise, cycle 39)."""
+        """Отправляет 400 JSON response через send (no-raise)."""
         body_bytes = json.dumps({"error": error, "detail": detail}).encode("utf-8")
         await send(
             {
@@ -188,7 +185,7 @@ class AIToolWhitelistMiddleware:
 
     @staticmethod
     async def _send_403(send: Send, **payload) -> None:  # type: ignore[no-untyped-def]
-        """Отправляет 403 JSON response через send (no-raise, cycle 39)."""
+        """Отправляет 403 JSON response через send (no-raise)."""
         body_bytes = json.dumps(payload).encode("utf-8")
         await send(
             {
@@ -225,7 +222,7 @@ def _default_whitelist_check(tenant_id: str, tool_name: str) -> bool:
         True если tool разрешён для tenant, False иначе.
 
     Note:
-        S183: простая implementation через CapabilityGate.
+        простая implementation через CapabilityGate.
         Production может использовать более сложный policy resolver.
 
     """
@@ -243,7 +240,7 @@ def _default_whitelist_check(tenant_id: str, tool_name: str) -> bool:
         ValueError,
         TypeError,
     ) as gate_exc:
-        # cycle-9/D-AUDIT-1016: narrow exceptions + observability.
+        # D-AUDIT-1016: narrow exceptions + observability.
         # ImportError — gate missing, AttributeError — gate API change,
         # RuntimeError — gate unavailable, ValueError/TypeError — invalid
         # args. Deny-by-default при ошибке (fail-closed).

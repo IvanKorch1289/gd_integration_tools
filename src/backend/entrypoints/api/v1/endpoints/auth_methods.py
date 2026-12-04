@@ -1,6 +1,6 @@
 # ruff: noqa: S105 — false positive (config field name, not a password)
 
-"""Auth methods endpoint (S58 W6e).
+"""Auth methods endpoint.
 
 ``GET /auth/methods`` — endpoint который фронт вызывает для
 rendering login form (выбор method: password / ldap).
@@ -19,8 +19,8 @@ Response::
 
 Source:
 * ``feature_flags.saml_ad_login_enabled`` (sprint6 settings) — controls
-  ``ldap_enabled`` (глобальный toggle per design S58 W6);
-* ``password_enabled`` — всегда True (пока не удалим, per S58 W6
+  ``ldap_enabled`` (глобальный toggle per design);
+* ``password_enabled`` — всегда True (пока не удалим, per
   "не убирай авторизацию по паролю" — kept for backward compat);
 * ``default_method`` — ``"ldap"`` если LDAP available, иначе ``"password"``.
 
@@ -45,7 +45,7 @@ router = APIRouter(prefix="/auth", tags=["auth"])
 
 
 class AuthMethodsResponse(BaseModel):
-    """Response для GET /auth/methods (S58 W6e)."""
+    """Response для GET /auth/methods."""
 
     methods: list[str] = Field(
         ..., description="Список enabled auth methods ('password', 'ldap')."
@@ -78,11 +78,11 @@ class AuthMethodsResponse(BaseModel):
     ),
 )
 async def get_auth_methods() -> AuthMethodsResponse:
-    """Список enabled auth methods (S58 W6e).
+    """Список enabled auth methods.
 
     Читает:
-    * ``feature_flags.saml_ad_login_enabled`` (Sprint 6);
-    * ``ldap_settings.is_configured()`` (S58 W6a).
+    * ``feature_flags.saml_ad_login_enabled``;
+    * ``ldap_settings.is_configured``.
 
     Returns:
         AuthMethodsResponse с актуальным состоянием.
@@ -107,10 +107,10 @@ async def get_auth_methods() -> AuthMethodsResponse:
     methods: list[str] = []
     if ldap_enabled:
         methods.append("ldap")
-    # Password — всегда available per S58 W6 design (kept for backward compat)
+    # Password — всегда available per design (kept for backward compat)
     methods.append("password")
 
-    # Default: ldap if enabled (preferred per S58 W6), else password
+    # Default: ldap if enabled (preferred per), else password
     default_method = "ldap" if ldap_enabled else "password"
 
     deprecations: dict[str, str] = {}

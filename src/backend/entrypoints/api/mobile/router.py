@@ -123,7 +123,7 @@ def _build_mobile_jwt_verifier() -> Any:
 async def _verify_mobile_token(authorization: str | None) -> str:
     """Verify mobile bearer token, return user_id.
 
-    D-AUDIT-9101 fix (cycle 91, API-P0-005): добавлен fail-CLOSED gate
+    D-AUDIT-9101 fix (API-P0-005): добавлен fail-CLOSED gate
     на feature flag ``mobile_demo_auth_enabled``. В production
     (default OFF) ЛЮБОЙ mobile:* токен → 401, потому что demo
     format не валидируется (fail-OPEN vulnerability). В dev_light
@@ -162,7 +162,7 @@ async def _verify_mobile_token(authorization: str | None) -> str:
         demo_auth_enabled = False
 
     if not demo_auth_enabled:
-        # S46 W1 (cycle 261, ADR-0262/0264): real JWT validation path.
+        # (ADR-0262/0264): real JWT validation path.
         # When mobile_jwt_enabled is ON, validate token via MobileJwtVerifier
         # before falling through to demo path. Default OFF keeps current
         # fail-closed 401 behavior for production safety.
@@ -197,7 +197,7 @@ async def _verify_mobile_token(authorization: str | None) -> str:
                 )
 
         # JWT off or unavailable → fail-closed demo path (production safety).
-        # S46 W1 + S55 W1: JWT validation IS implemented for mobile_jwt_enabled=True
+        # JWT validation IS implemented for mobile_jwt_enabled=True
         # path. This 401 only fires if BOTH demo_auth AND mobile_jwt are disabled.
         raise HTTPException(
             status_code=status.HTTP_401_UNAUTHORIZED,
@@ -225,7 +225,7 @@ async def _verify_mobile_token(authorization: str | None) -> str:
 # ── Endpoints ────────────────────────────────────────────────────────
 
 
-# S54 W2 (cycle 290): refresh token TTL — controls how long issued
+# refresh token TTL — controls how long issued
 # refresh tokens remain valid for rotation. Per OWASP, refresh tokens
 # should outlive access tokens (15 min) by enough margin to allow
 # legitimate re-auth but short enough to limit attack window.
@@ -264,7 +264,7 @@ async def login(
     Token format: ``mobile:<user_id>:<token>`` (colon-separated, no
     underscore ambiguity in user_id).
 
-    S54 W2 (cycle 290): refresh token tracked в ``InMemoryRefreshTokenStore``
+    refresh token tracked в ``InMemoryRefreshTokenStore``
     для rotation. Login → ``store.issue(user_id, device_id, jti, ttl)``.
     Refresh endpoint rotates: revoke old + issue new (reuse detection).
     """
@@ -294,8 +294,8 @@ async def refresh_token(
 ) -> MobileTokenResponse:
     """Exchange refresh token for new access + refresh token pair.
 
-    S48 W2 (cycle 271, ADR-0267): refresh token endpoint.
-    S49 W3 (cycle 275): JWT path integration.
+    (ADR-0267): refresh token endpoint.
+    JWT path integration.
 
     Implements OAuth2.0-compatible refresh flow.
 
@@ -323,7 +323,7 @@ async def refresh_token(
         HTTPException 400 if device_id doesn't match refresh token binding.
 
     """
-    # S49 W3 (cycle 275): if JWT path enabled, verify Authorization header first
+    # if JWT path enabled, verify Authorization header first
     try:
         from src.backend.core.config.features import feature_flags
 
@@ -354,14 +354,14 @@ async def refresh_token(
                     status_code=status.HTTP_400_BAD_REQUEST,
                     detail="Device ID does not match JWT binding",
                 )
-            # S55 W1 (cycle 291): JWT refresh token rotation via store.
+            # JWT refresh token rotation via store.
             # JWT jti is FOREIGN (issued by external auth provider), not by us.
             # Use ``issue_if_new()`` for atomic first-use detection — if same
             # JWT jti is presented twice (replay attack), the second call
             # returns False and we reject with 401. This narrows the attack
             # window from "JWT TTL" (~15 min) to "single-use rotation".
             #
-            # S56 W1 (cycle 293): OWASP family revocation. On reuse detected,
+            # OWASP family revocation. On reuse detected,
             # call ``revoke_family`` to invalidate ALL current-generation
             # tokens for this (user, device) pair. User must obtain a new
             # JWT from auth provider to refresh again.
@@ -422,12 +422,12 @@ async def refresh_token(
             detail="Device ID does not match refresh token binding",
         )
 
-    # S54 W2 (cycle 290): refresh token rotation via store.
+    # refresh token rotation via store.
     # Reuse detection: if old refresh token was already revoked (rotated),
     # attacker reusing stolen token → 401. This narrows the attack window
     # from "token lifetime" (30 days) to "rotation interval" (~15 min).
     #
-    # S56 W1 (cycle 293): OWASP family revocation. On reuse detected,
+    # OWASP family revocation. On reuse detected,
     # call ``revoke_family`` to invalidate ALL current-generation tokens
     # for this (user, device) pair. User must re-login completely.
     old_jti = _extract_refresh_jti(refresh_token)
@@ -559,7 +559,7 @@ def reset_mobile_state() -> None:
     _notifications.clear()
     _push_tokens.clear()
     _sync_states.clear()
-    # S54 W2 (cycle 290): also reset refresh token rotation store
+    # also reset refresh token rotation store
     # to avoid test cross-contamination (issue/revoke state).
     from src.backend.entrypoints.api.mobile import refresh_token_store
 

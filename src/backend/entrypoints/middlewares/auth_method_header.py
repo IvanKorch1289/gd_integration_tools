@@ -1,4 +1,4 @@
-"""Middleware, добавляющий header ``X-Auth-Method`` в response (cycle 37).
+"""Middleware, добавляющий header ``X-Auth-Method`` в response.
 
 Полезно клиентам и observability: сразу видно, каким способом
 запрос был аутентифицирован (api_key/jwt/express_jwt/...).
@@ -7,11 +7,10 @@
 ``require_auth`` в ``auth_selector.py``). Если auth-контекст не
 найден — header не добавляется.
 
-Cycle 37: переписано с ``BaseHTTPMiddleware`` на pure ASGI для
-архитектурной консистентности с другими middleware (cycle 33 L1
-SecurityHeaders, cycle 36 RequestIDMiddleware).
+архитектурной консистентности с другими middleware (
+SecurityHeaders, RequestIDMiddleware).
 
-S191 fix: по умолчанию middleware ВЫКЛЮЧЕН — header leaks auth
+по умолчанию middleware ВЫКЛЮЧЕН — header leaks auth
 method (information disclosure для attackers — позволяет probe
 endpoints для определения auth scheme). Включение через явное
 ``enabled=True`` в конструкторе.
@@ -25,7 +24,7 @@ __all__ = ("AuthMethodHeaderMiddleware",)
 
 
 class AuthMethodHeaderMiddleware:
-    """Pure ASGI middleware для X-Auth-Method header (S191 security default).
+    """Pure ASGI middleware для X-Auth-Method header (security default).
 
     Поведение:
     - Если ``enabled=False`` (default): header НЕ emit'ится (security).
@@ -36,7 +35,7 @@ class AuthMethodHeaderMiddleware:
     send-wrapper — гарантирует корректное применение до любого body
     chunk и для streaming/SSE responses.
 
-    Cycle 37 retrospective: auth context устанавливается
+    retrospective: auth context устанавливается
     downstream-приложением (auth middleware пишет в ``scope['state']``
     ПОСЛЕ того, как наш __call__ уже отработал). Поэтому header value
     вычисляется INSIDE send-wrapper (после downstream), а не в __call__.
@@ -79,7 +78,7 @@ class AuthMethodHeaderMiddleware:
 
     @staticmethod
     def _extract_method_value(scope: Scope) -> bytes | None:
-        """Извлекает auth method из scope['state']['auth'] (cycle 37 helper).
+        """Извлекает auth method из scope['state']['auth'] (helper).
 
         Pure ASGI scope['state'] — это dict, модифицируемый
         downstream middleware (auth_selector пишет state['auth']

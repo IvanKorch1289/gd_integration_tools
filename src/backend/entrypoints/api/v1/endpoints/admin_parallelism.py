@@ -1,4 +1,4 @@
-"""Admin endpoint для статического parallelism-анализа маршрута (S13 K5 W3 / K2 W3)."""
+"""Admin endpoint для статического parallelism-анализа маршрута."""
 
 from __future__ import annotations
 
@@ -34,7 +34,7 @@ router = APIRouter(prefix="/admin/routes", tags=["Admin / DSL Parallelism"])
 )
 async def parallelism_report(name: str) -> dict[str, Any]:
     """Возвращает :class:`ParallelismReport` для указанного маршрута."""
-    # S260 re-audit (round 4): previous import was BROKEN (line 37:
+    # S260 re-audit: previous import was BROKEN (line 37:
     # `from ...extensions import # NOTE: ...` — syntax error: import
     # statement with comment-only, no actual names). Sprint D.3-D.4
     # refactor (1bb76b0a) added extensions facade but missed this
@@ -42,7 +42,7 @@ async def parallelism_report(name: str) -> dict[str, Any]:
     from src.backend.core.api.extensions import ParallelismAnalyzer
 
     try:
-        # D-AUDIT-11701 fix (cycle 117): canonical path
+        # D-AUDIT-11701 fix: canonical path
         # src.backend.dsl.registry (НЕ src.backend.dsl.route_loader.registry
         # — модуль НЕ существует, type: ignore suppress'ил lint но
         # runtime всегда падал в ImportError → route_registry=None →

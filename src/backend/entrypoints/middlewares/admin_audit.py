@@ -1,4 +1,4 @@
-"""Admin-audit middleware (S13 K1 W2, cycle 49 pure ASGI).
+"""Admin-audit middleware.
 
 Записывает в audit log каждый admin-action (PATCH/PUT/POST/DELETE на
 ``/api/v1/admin/*``, ``/tech/*``) с:
@@ -13,8 +13,6 @@
 Не дублирует общий ``AuditLogMiddleware``: пишет в отдельный канал
 (``audit_log.admin``) для compliance-фильтрации и долгого retention.
 
-Cycle 49: переписано с ``BaseHTTPMiddleware`` на pure ASGI для
-архитектурной консистентности с cycle 33-48 (L1 middlewares).
 """
 
 from __future__ import annotations
@@ -43,7 +41,7 @@ def _is_admin_action(path: str, method: str) -> bool:
 
 
 class AdminAuditMiddleware:
-    """Pure ASGI middleware: пишет admin-actions в ``audit_log.admin`` (cycle 49).
+    """Pure ASGI middleware: пишет admin-actions в ``audit_log.admin``.
 
     Подключается после TenantMiddleware и AuthMethodHeaderMiddleware,
     чтобы ``request.state.auth_context`` уже был установлен.
@@ -117,7 +115,7 @@ class AdminAuditMiddleware:
 
         duration_ms = (_time.monotonic() - start) * 1000
 
-        # Extract audit data (cycle 49: from ASGI scope, not Request).
+        # Extract audit data (from ASGI scope, not Request).
         auth_ctx = state.get("auth_context") if isinstance(state, dict) else None
         principal = (
             getattr(auth_ctx, "principal", "anonymous") if auth_ctx else "anonymous"

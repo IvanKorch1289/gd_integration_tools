@@ -1,12 +1,11 @@
-"""Tenant middleware — извлекает tenant_id из запроса (cycle 38, pure ASGI).
+"""Tenant middleware — извлекает tenant_id из запроса.
 
-Wave 6.5a: ``set_correlation_context`` резолвится через DI provider
+``set_correlation_context`` резолвится через DI provider
 (``core.di.providers.get_correlation_context_setter_provider``), что
 снимает entrypoints → infrastructure layer-violation.
 
-Cycle 38: переписано с ``BaseHTTPMiddleware`` на pure ASGI для
-архитектурной консистентности с другими middleware (cycle 33 L1
-SecurityHeaders, cycle 36 RequestID, cycle 37 AuthMethodHeader).
+архитектурной консистентности с другими middleware (
+SecurityHeaders, RequestID, AuthMethodHeader).
 
 SECURITY-P0-002 (аудит 2026-10-01, runtime-доказательство
 ``artifacts/current_audit/tenant_spoofing.json``)
@@ -200,7 +199,7 @@ class TenantMiddleware:
         Non-HTTP scope (``websocket`` / ``lifespan``) пробрасывается
         downstream-приложению без модификации state.
 
-        Cycle 38 retrospective: tenant_id resolution делается
+        retrospective: tenant_id resolution делается
         INSIDE send-wrapper, а не в __call__ — потому что inner
         auth middleware может установить ``state['tenant_id']``
         ПОСЛЕ того, как наш __call__ уже отработал (ASGI outer-to-inner
@@ -321,7 +320,7 @@ class TenantMiddleware:
     ) -> str:
         """Резолвит tenant_id с авторитетным приоритетом.
 
-        Вызывается INSIDE send-wrapper (cycle 38 retrospective) —
+        Вызывается INSIDE send-wrapper (retrospective)
         после того, как inner auth middleware установил
         ``state['tenant_id']``.
 
@@ -397,7 +396,7 @@ def _make_send_wrapper(
     Если downstream уже послал X-Tenant-ID — мы перезаписываем
     (наш tenant source of truth).
 
-    Cycle 38: tenant_id резолвится INSIDE wrapper через
+    tenant_id резолвится INSIDE wrapper через
     :meth:`TenantMiddleware._resolve_tenant_id` (после того, как
     inner auth middleware установил state['tenant_id']).
 
@@ -445,7 +444,7 @@ def _make_send_wrapper(
                 TypeError,
                 ValueError,
             ) as corr_exc:
-                # cycle-9/D-AUDIT-1001: narrow exceptions + observability.
+                # D-AUDIT-1001: narrow exceptions + observability.
                 # ImportError — provider missing, AttributeError — API
                 # change, RuntimeError — DI unavailable, TypeError —
                 # wrong tenant_id, ValueError — invalid tenant_id.

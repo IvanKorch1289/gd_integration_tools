@@ -28,7 +28,7 @@ async def handle_universal_redis_action(
 ) -> None:
     """Универсальный обработчик DSL-команд из Redis.
 
-    cycle-5/D-AUDIT-504: при exception в handler'е enqueue poison message
+    D-AUDIT-504: при exception в handler'е enqueue poison message
     в DLQ (B-17 fail-loud pattern). Если DLQ writer не настроен в
     composition root — log warning (silent fallback fail-loud).
     """
@@ -65,7 +65,7 @@ async def handle_universal_redis_action(
 async def handle_universal_rabbit_action(body: dict, msg: RabbitMessage) -> None:
     """Универсальный обработчик DSL-команд из RabbitMQ.
 
-    cycle-5/D-AUDIT-504: при exception в handler'е enqueue poison message
+    D-AUDIT-504: при exception в handler'е enqueue poison message
     в DLQ (B-17 fail-loud pattern). Если DLQ writer не настроен в
     composition root — log warning (silent fallback fail-loud).
     """
@@ -103,7 +103,7 @@ def _summarize_poison(body: Any, *, max_len: int = 256) -> str:
     try:
         rendered = repr(body)
     except (TypeError, ValueError) as repr_exc:
-        # cycle-9/D-AUDIT-1011: narrow exceptions + observability.
+        # D-AUDIT-1011: narrow exceptions + observability.
         # TypeError для unrepresentable type, ValueError для invalid
         # repr value.
         import logging

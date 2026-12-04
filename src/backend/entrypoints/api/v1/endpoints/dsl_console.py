@@ -1,6 +1,6 @@
 """DSL Console — inline pipeline execution для отладки.
 
-W26.5: маршрут регистрируется декларативно через ActionSpec.
+маршрут регистрируется декларативно через ActionSpec.
 
 Позволяет отправить YAML-определение pipeline + payload и получить
 результат с трейсом процессоров.
@@ -23,7 +23,7 @@ _logger = get_logger(__name__)
 
 __all__ = ("router",)
 
-# Cycle-15 swarm: sanitize processor-set exchange.error before returning to
+# sanitize processor-set exchange.error before returning to
 # the public client. Backend exceptions (S3, ML, SMTP, etc.) can leak
 # hostnames, bucket paths, SQL fragments, provider URLs.
 _SANITIZE_RE = re.compile(
@@ -118,7 +118,7 @@ class DryRunResponse(BaseModel):
 class _DSLConsoleFacade:
     """Адаптер для inline-выполнения DSL pipeline."""
 
-    # Cycle 4 swarm (AI-7 hardening): in-process token-bucket rate limit
+    # (AI-7 hardening): in-process token-bucket rate limit
     # for the 3 public DSL console endpoints. No external dep (per D420) —
     # simplest possible token-bucket (refills 10 tokens/min, max 10
     # outstanding). For multi-instance you'd need Redis, but this is
@@ -211,10 +211,10 @@ class _DSLConsoleFacade:
             )
 
         except Exception as exc:
-            # S232/S202 audit fix (Cycle 3 swarm): do not leak raw exception
+            # S232/S202 audit fix (swarm): do not leak raw exception
             # string to public client. Log full trace server-side, return
             # generic message with exception class only.
-            # Cycle 76 L1: use module-level canonical logger.
+            # use module-level canonical logger.
             _logger.exception(
                 "DSL console inline execute failed: route_id=%s", route_id
             )
@@ -255,8 +255,8 @@ class _DSLConsoleFacade:
                 trace=trace,
             )
         except Exception as exc:
-            # Cycle 3 swarm: do not leak raw exception string to public client.
-            # Cycle 76 L1: use module-level canonical logger.
+            # do not leak raw exception string to public client.
+            # use module-level canonical logger.
             _logger.exception(
                 "DSL console execute_registered_route failed: route_id=%s", route_id
             )
@@ -280,8 +280,8 @@ class _DSLConsoleFacade:
                 waterfall=waterfall_lines(result, width=40),
             )
         except Exception as exc:
-            # Cycle 3 swarm: do not leak raw exception string to public client.
-            # Cycle 76 L1: use module-level canonical logger.
+            # do not leak raw exception string to public client.
+            # use module-level canonical logger.
             _logger.exception("DSL console dry_run failed")
             return DryRunResponse(
                 error=f"{type(exc).__name__}: internal error (see server logs)"

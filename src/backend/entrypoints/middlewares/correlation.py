@@ -1,4 +1,4 @@
-"""Correlation-ID middleware (Sprint 0 #12).
+"""Correlation-ID middleware.
 
 Тонкая обёртка над ``asgi_correlation_id.CorrelationIdMiddleware``.
 Прокидывает заголовок ``X-Correlation-ID`` сквозь все слои и логирует

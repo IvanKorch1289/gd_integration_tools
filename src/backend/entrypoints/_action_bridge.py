@@ -1,4 +1,4 @@
-"""Wave 1.5 — единый мост entrypoint → ActionDispatcher (с DSL-fallback Tier 3).
+"""единый мост entrypoint → ActionDispatcher (с DSL-fallback Tier 3).
 
 Назначение: WS / SSE / Webhook / Express теперь сначала пытаются вызвать
 зарегистрированный action через :class:`ActionGatewayDispatcher`
@@ -103,14 +103,14 @@ async def dispatch_action_or_dsl(
         idempotency_key: Ключ идемпотентности (если транспорт его передаёт).
         attributes: Произвольные атрибуты транспорта (sync_id, client_id,
             event_type и т.п.) — попадут в ``DispatchContext.attributes``.
-        principal: Sprint 1.1 — идентификатор текущего principal'а для
+        principal: — идентификатор текущего principal'а для
             DSL-fallback path (``DslService.dispatch`` →
             ``check_route_permission``). Если не задан (по умолчанию
             ``""``) — downstream трактует как ``"anonymous"`` и
             protected routes fail-closed (403). Backward-compat
             preserved: callers, которые не передают principal, получают
             ту же семантику, что до Sprint 1.1.
-        permissions: Sprint 1.1 — кортеж permissions principal'а для
+        permissions: — кортеж permissions principal'а для
             DSL-fallback path. Используется
             ``check_route_permission`` при enforce
             ``route.toml [security] requires_permission``.
@@ -132,7 +132,7 @@ async def dispatch_action_or_dsl(
         if result is not None:
             return result
 
-    # S163 W25: per-action concurrency limit (Option B для G4).
+    # per-action concurrency limit (Option B для G4).
     # Если route имеет override ``pool_size`` — лимитируем in-flight concurrent
     # message dispatches per action_id (НЕ per-connection, т.к. action_id
     # в WS привязан к message, не к connection).
@@ -170,7 +170,7 @@ async def dispatch_action_or_dsl(
             )
 
     try:
-        # S163 W15: per-action timeout via route_overrides (DSL with_message_timeout).
+        # per-action timeout via route_overrides (DSL with_message_timeout).
         if action_timeout_s is None:
             return await _dispatch_dsl(
                 dsl_route_id=dsl_route_id,
@@ -199,13 +199,13 @@ async def dispatch_action_or_dsl(
             error_code="action_timeout",
         )
     finally:
-        # S163 W25: release semaphore после dispatch.
+        # release semaphore после dispatch.
         if semaphore is not None and semaphore.locked() is False:
             semaphore.release()
 
 
 def _get_or_create_route_semaphore(route_id: str, pool_size: int) -> asyncio.Semaphore:
-    """S163 W25: lazy-init semaphore для per-route concurrency limit."""
+    """lazy-init semaphore для per-route concurrency limit."""
     global _route_semaphores
 
     sem = _route_semaphores.get(route_id)
@@ -276,7 +276,7 @@ async def _dispatch_dsl(
     «маршрут не найден» (``via="missing"``), любая другая — как сбой
     выполнения (``via="dsl"``, ``success=False``).
 
-    Sprint 1.1 (L5 Security Chain): ``principal``/``permissions`` пробрасываются
+    (L5 Security Chain): ``principal``/``permissions`` пробрасываются
     в :class:`ExecutionContext` для route-wide permission enforcement
     (``DslService._enforce_route_permission``). ``RoutePermissionDeniedError``
     ловится ``except Exception`` и конвертируется в ``BridgeResult(success=False)``
@@ -297,7 +297,7 @@ async def _dispatch_dsl(
     from src.backend.core.api.extensions import ExecutionContext, get_dsl_service
 
     dsl = get_dsl_service()
-    # Sprint 1.1 (L5 Security Chain): проброс principal/permissions
+    # (L5 Security Chain): проброс principal/permissions
     # через ExecutionContext в DslService.dispatch →
     # check_route_permission → AuthorizationGateway. Если
     # principal пустой — DslService трактует как "anonymous" и

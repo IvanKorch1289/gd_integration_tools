@@ -1,4 +1,4 @@
-"""REST API для специализированных AI-агентов (Wave 8.7).
+"""REST API для специализированных AI-агентов.
 
 Единый dispatch ``POST /api/v1/ai/agents/{name}/invoke``:
 

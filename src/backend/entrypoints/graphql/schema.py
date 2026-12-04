@@ -1,7 +1,7 @@
-"""GraphQL facade — RE_AUDIT_2026-08-27 (round 8).
+"""GraphQL facade — RE_AUDIT_2026-08-27.
 
 RE_AUDIT_2026-08-27: The original 825-LOC god-object has been
-refactored by the parallel process (Sprint 38-39) into:
+refactored by the parallel process into:
 
 * :mod:`auto_schema` (272 LOC) — Strawberry Query/Mutation auto-gen
 * :mod:`dsl_result` (78 LOC) — DSL dispatch helpers
@@ -12,10 +12,10 @@ The actual ``graphql_router`` lives in :mod:`auto_schema`.
 This module exists for backward compat with existing callers
 (``from src.backend.entrypoints.graphql.schema import OrderType``).
 
-Migration history (rounds 1-8):
-  - Round 1-7: claimed 825-LOC god-object in schema.py
-  - Sprint 38-39 (parallel): schema.py reduced to 75 LOC
-  - Round 8 (this): added types.py + clean facade
+Migration history (8):
+  - 7: claimed 825-LOC god-object in schema.py
+  - (parallel): schema.py reduced to 75 LOC
+  - (this): added types.py + clean facade
 
 God-objects refactored: 4/5 done (graphql now).
 """
@@ -44,14 +44,14 @@ from src.backend.entrypoints.graphql.types import (  # noqa: F401
 logger = get_logger(__name__)
 
 
-# P0 security (cycle 4, production-grade plan): move _graphql_context_getter
+# P0 security: move _graphql_context_getter
 # выше ``try``-блока который использует его в GraphQLRouter(...). Это
 # решает ruff F821 (Undefined name) и сохраняет forward-reference в
 # пределах одного модуля (function body resolves at call time).
 # Аннотация Request обязательна: с `Any` FastAPI трактует параметр как
 # query-поле "request" → 422 на каждый POST (регрессия R2.MYPY).
 async def _graphql_context_getter(request: Request) -> dict[str, Any]:
-    """Strawberry ASGI context getter (Round 87 verbatim).
+    """Strawberry ASGI context getter (verbatim).
 
     Build context dict из FastAPI/Starlette ``request``:
     ``{"request": request, "auth": request.state.auth}``. Используется
@@ -67,7 +67,7 @@ async def _graphql_context_getter(request: Request) -> dict[str, Any]:
     return {"request": request, "auth": auth}
 
 
-# S43 W2: graphql_router for app_factory.py:9 broken import (P0).
+# graphql_router for app_factory.py:9 broken import (P0).
 # Was inlined inside 825-LOC god-object before R8 facade refactor;
 # restored as thin wrapper around ``build_auto_strawberry_schema`` +
 # auto_schema helper. Auth propagation (principal_from_info etc.)
@@ -86,7 +86,7 @@ try:
         graphql_router = GraphQLRouter(
             _auto.schema,
             path="/graphql",
-            # P0 security (cycle 4, production-grade plan): wire context_getter
+            # P0 security: wire context_getter
             # so resolvers получают info.context["auth"] (AuthContext из
             # require_auth middleware). Без этого _principal_from_info возвращает
             # "" → fail-closed на protected routes для authorized users.
@@ -122,8 +122,8 @@ __all__ = (
 )
 
 
-# S44 W1 step 2: Query class with dsl_query + dsl_execute resolvers
-# (L5 Security Chain — Round 87 verbatim pattern). Strawberry class
+# Query class with dsl_query + dsl_execute resolvers
+# (L5 Security Chain — verbatim pattern). Strawberry class
 # with auth propagated to DslService.dispatch via ExecutionContext.
 from typing import cast
 
@@ -132,7 +132,7 @@ from strawberry.types import Info
 
 
 class Query:
-    """GraphQL Query root (S44 W1, L5 Security Chain).
+    """GraphQL Query root (Security Chain).
 
     Both ``dsl_query`` and ``dsl_execute`` extract principal + permissions
     from ``info.context["auth"]`` and propagate to
@@ -195,7 +195,7 @@ def _serialize_exchange(exchange: Any) -> dict[str, Any]:
 
 
 class Mutation:
-    """GraphQL Mutation root (S44 W1, L5 Security Chain).
+    """GraphQL Mutation root (Security Chain).
 
     Same auth-propagation pattern as Query, but ``dsl_execute`` is the
     canonical write/mutation surface.
@@ -227,15 +227,15 @@ class Mutation:
         return cast("JSON", _serialize_exchange(exchange))
 
 
-# S44 W1: L5 Security Chain — 4 helpers restored (pre-R8 verbatim port
-# from commit 93a19638, Round 87 implementation). These functions used
+# L5 Security Chain — 4 helpers restored (pre-R8 verbatim port
+# from commit 93a19638, implementation). These functions used
 # to live inside the 825-LOC god-object schema.py before R8 facade
 # refactor (RE_AUDIT_2026-08-27). Tests in test_schema_auth_propagation.py
 # (19 cases) were skipxfail'd in R12; this commit un-blocks them.
 
 
 def _context_getter(info: Any) -> Any:
-    """Unified access к Strawberry ``info.context`` (Round 87 verbatim).
+    """Unified access к Strawberry ``info.context`` (verbatim).
 
     Supports both dict-style (``context['auth']``) и object-style
     (``context.auth``). Strawberry middleware может класть context в

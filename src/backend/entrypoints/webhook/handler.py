@@ -195,7 +195,7 @@ async def receive_webhook(event_type: str, request: Request) -> dict[str, Any]:
         client_ip,
     )
 
-    # Wave 1.5: унифицированный мост ActionDispatcher → DSL fallback.
+    # унифицированный мост ActionDispatcher → DSL fallback.
     bridge = await dispatch_action_or_dsl(
         action_id=f"webhook.{event_type}",
         dsl_route_id=f"webhook.{event_type}",

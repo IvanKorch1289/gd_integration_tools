@@ -1,14 +1,11 @@
-"""Middleware для блокировки отключённых маршрутов (cycle 39, pure ASGI).
+"""Middleware для блокировки отключённых маршрутов.
 
 Проверяет, не совпадает ли запрашиваемый путь с одним из паттернов
 в ``blocked_routes`` (runtime_state). Поддерживает glob-шаблоны
 (``/api/v1/admin/*``, ``/health``). Если совпадение найдено — 403
 JSON-ответ отправляется напрямую через send (без raise).
 
-Cycle 39: переписано с ``BaseHTTPMiddleware`` на pure ASGI для
-архитектурной консистентности с cycle 33-38 (L1 middlewares).
-
-Cycle 39 retrospective: в BaseHTTPMiddleware middleware
+retrospective: в BaseHTTPMiddleware middleware
 ``raise HTTPException(...)`` полагалось на Starlette exception
 handler, который конвертировал exception в JSON response. В pure
 ASGI raise из ``__call__`` не имеет такого handler'а — exception
@@ -78,7 +75,7 @@ class BlockedRoutesMiddleware:
         # Проверяем blocked patterns.
         for pattern in blocked_routes:
             if fnmatch.fnmatch(path, pattern):
-                # Cycle 161 audit: blocked routes (maintenance mode / disabled
+                # blocked routes (maintenance mode / disabled
                 # endpoints) логируются для observability и operational
                 # dashboards (отслеживание сколько запросов пытается попасть
                 # на отключённый endpoint).
@@ -100,7 +97,7 @@ class BlockedRoutesMiddleware:
 
     @staticmethod
     async def _send_403(send: Send, *, detail: str) -> None:
-        """Отправляет 403 JSON response через send (cycle 39 helper)."""
+        """Отправляет 403 JSON response через send (helper)."""
         body = _build_403_body(detail)
         await send(
             {

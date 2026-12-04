@@ -1,4 +1,4 @@
-"""Shared body-hash helper (Sprint 171 M5 — централизация).
+"""Shared body-hash helper (централизация).
 
 Раньше 4 middleware имели свою реализацию:
 - audit_log.py:71

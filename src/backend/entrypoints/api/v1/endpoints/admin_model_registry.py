@@ -1,4 +1,4 @@
-"""Admin REST для AI Model Registry (Sprint 11 K4 W6).
+"""Admin REST для AI Model Registry.
 
 * ``GET /admin/model-registry/models`` — composite list (MLflow + HF Hub).
 * ``GET /admin/model-registry/models/{name}`` — конкретная модель.
@@ -49,7 +49,7 @@ async def _composite() -> Any:
 
         backends["mlflow"] = MlflowModelRegistry()  # type: ignore[call-arg]
     except (ImportError, AttributeError, RuntimeError) as mlflow_exc:
-        # cycle-9/D-AUDIT-1730: narrow exceptions + observability.
+        # D-AUDIT-1730: narrow exceptions + observability.
         # ImportError — mlflow_backend missing, AttributeError — API
         # change, RuntimeError — MLflow unavailable.
         import logging
@@ -65,7 +65,7 @@ async def _composite() -> Any:
 
         backends["huggingface"] = HuggingFaceModelRegistry()
     except (ImportError, AttributeError, RuntimeError) as hf_exc:
-        # cycle-9/D-AUDIT-1731: см. D-AUDIT-1730 — narrow для HF Hub.
+        # D-AUDIT-1731: см. D-AUDIT-1730 — narrow для HF Hub.
         import logging
 
         logging.getLogger(__name__).debug(

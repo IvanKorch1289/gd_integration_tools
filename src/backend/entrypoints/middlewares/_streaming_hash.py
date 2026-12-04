@@ -1,4 +1,4 @@
-"""Streaming body hash (S171 M5 proposal #3 — OOM fix).
+"""Streaming body hash (proposal #3 — OOM fix).
 
 Используется в middleware, которые должны хешировать body (audit_log,
 admin_audit, response_cache, data_masking) без буферизации всего

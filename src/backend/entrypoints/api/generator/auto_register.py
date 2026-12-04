@@ -388,7 +388,7 @@ def auto_register_unrouted_actions(
 
         method = _infer_method_for_action(action)
         endpoint = _build_auto_endpoint(action=action, registry=reg)
-        # Sprint 226 fix: use ``app.add_api_route`` directly (NOT
+        # use ``app.add_api_route`` directly (NOT
         # ``APIRouter.add_api_route`` + ``app.include_router``) — in
         # FastAPI 0.141.1 routes added to separate APIRouter via
         # include_router do NOT appear in ``app.routes`` (bug or

@@ -47,7 +47,7 @@ router = APIRouter(dependencies=[_FEATURE_FLAGS_GUARD])
 async def _maybe_publish(request: Request, change: FeatureFlagChange) -> None:
     """Опубликовать FeatureFlagChange через Redis broadcaster, если активен.
 
-    Sprint 17 K5 W1 (D9). Broadcaster хранится в ``app.state`` после
+    (D9). Broadcaster хранится в ``app.state`` после
     lifespan startup при ``tenant_feature_flag_ui=True``. При отсутствии —
     no-op (single-replica режим).
     """
@@ -135,7 +135,7 @@ async def set_override(
 
     Эмитирует ``feature.toggled`` audit-event через unified
     :class:`AuditService` (см. ``services/audit/audit_service.py``)
-    и публикует change через Redis pub/sub broadcaster (S17 K5 W1 D9),
+    и публикует change через Redis pub/sub broadcaster (D9),
     если ``tenant_feature_flag_ui=True`` и broadcaster активен.
     """
     overrides = get_runtime_overrides()
@@ -163,7 +163,7 @@ async def clear_override(
 ) -> OverrideResponse:
     """Снять runtime override — flag вернётся к static-default.
 
-    Также публикует clear-change через Redis broadcaster (S17 K5 W1 D9)
+    Также публикует clear-change через Redis broadcaster (D9)
     для multi-replica propagation, если broadcaster активен.
     """
     overrides = get_runtime_overrides()

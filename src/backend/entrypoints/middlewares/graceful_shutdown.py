@@ -1,15 +1,14 @@
 """Graceful shutdown middleware (W1+W2, ledger REOPENED M5-#2).
 
-S91 создал BaseHTTPMiddleware-версию с тремя дефектами:
 1. не была зарегистрирована в ``MiddlewareRegistry`` (drain не работал);
 2. in-flight счётчик был инстанс-локальным и не инкрементировался —
    ``get_in_flight_count()`` всегда возвращал 0;
 3. ``drain()`` при 0 in-flight возвращался, не выставив shutdown-флаг —
    новые запросы продолжали приниматься.
 
-W1: pure-ASGI реализация (BaseHTTPMiddleware несовместим с проектным
+pure-ASGI реализация (BaseHTTPMiddleware несовместим с проектным
 chain'ом на /docs, /redoc, /metrics — см. gzip_compression_excluding).
-W2: единый глобальный ``_INFLIGHT_COUNTER`` (инкремент в ``__call__``).
+единый глобальный ``_INFLIGHT_COUNTER`` (инкремент в ``__call__``).
 
 Drain вызывается из ``plugins/composition/lifecycle/shutdown.py``
 (step 0) — in-flight HTTP завершаются, пока подсистемы ещё живы.
@@ -30,7 +29,7 @@ __all__ = ("GracefulShutdownMiddleware", "get_graceful_shutdown", "get_in_flight
 
 _logger = logging.getLogger(__name__)
 
-_DEFAULT_DRAIN_TIMEOUT: Final[float] = 30.0  # M5-#2: 30s graceful drain
+_DEFAULT_DRAIN_TIMEOUT: Final[float] = 30.0  # 30s graceful drain
 
 _DRAIN_503_BODY: Final[dict[str, str]] = {
     "error": "service_draining",
@@ -70,7 +69,7 @@ class GracefulShutdownMiddleware:
             await response(scope, receive, send)
             return
 
-        _INFLIGHT_COUNTER.value += 1  # W2: глобальный счётчик
+        _INFLIGHT_COUNTER.value += 1  # глобальный счётчик
         self._drain_event.clear()
         try:
             await self.app(scope, receive, send)

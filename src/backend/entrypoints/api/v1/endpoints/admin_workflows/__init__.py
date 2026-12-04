@@ -1,4 +1,4 @@
-"""admin_workflows endpoint package (S56 W4 decomp from admin_workflows.py 639 LOC).
+"""admin_workflows endpoint package.
 
 5 schemas + 1 facade + 9 helpers decomposed в 4 files:
 - ``schemas.py``: 6 Pydantic schemas (path/query/body)
@@ -22,30 +22,30 @@ from src.backend.entrypoints.api.generator.actions import (
     ActionSpec,
 )
 from src.backend.entrypoints.api.v1.endpoints.admin_workflows.facade import (
-    _AdminWorkflowsFacade,  # S56 W4: re-export
-    _get_facade,  # S56 W4: re-export
+    _AdminWorkflowsFacade,
+    _get_facade,
 )
 from src.backend.entrypoints.api.v1.endpoints.admin_workflows.helpers import (
-    _bind_workflow_status,  # S56 W4: re-export
-    _event_store,  # S56 W4: re-export
-    _instance_store,  # S56 W4: re-export
-    _list_instances_filtered,  # S56 W4: re-export
-    _row_to_schema,  # S56 W4: re-export
-    _trigger_via_action_or_store,  # S56 W4: re-export
-    _wait_for_terminal,  # S56 W4: re-export
+    _bind_workflow_status,
+    _event_store,
+    _instance_store,
+    _list_instances_filtered,
+    _row_to_schema,
+    _trigger_via_action_or_store,
+    _wait_for_terminal,
 )
 from src.backend.entrypoints.api.v1.endpoints.admin_workflows.input_schema import (
-    input_schema_json,  # S56 W4: re-export
+    input_schema_json,
 )
 from src.backend.entrypoints.api.v1.endpoints.admin_workflows.schemas import (
-    EventsQuery,  # S56 W4: re-export
-    ListWorkflowsQuery,  # S56 W4: re-export
-    SagaHistoryPath,  # S56 W4: re-export
-    SagaHistoryQuery,  # S56 W4: re-export
-    TriggerBody,  # S56 W4: re-export
-    TriggerQuery,  # S56 W4: re-export
-    WorkflowInstanceIdPath,  # S56 W4: re-export
-    WorkflowNamePath,  # S56 W4: re-export
+    EventsQuery,
+    ListWorkflowsQuery,
+    SagaHistoryPath,
+    SagaHistoryQuery,
+    TriggerBody,
+    TriggerQuery,
+    WorkflowInstanceIdPath,
+    WorkflowNamePath,
 )
 from src.backend.schemas.workflow import (
     WorkflowCancelRequest,

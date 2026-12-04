@@ -1,4 +1,4 @@
-"""MCP domain namespaces (ADR-0070, S27 W4).
+"""MCP domain namespaces (ADR-0070).
 
 Каждый namespace — логическая группировка MCP tools по domain:
 - credit: кредитные процессы (credit.* actions)
@@ -66,7 +66,7 @@ SYSTEM_NAMESPACE = MCPNamespace(
     capabilities_required=("mcp.gateway.invoke.system",),
 )
 
-# S32 W3: AI namespace для AI/RAG/ML actions
+# AI namespace для AI/RAG/ML actions
 AI_NAMESPACE = MCPNamespace(
     name="ai",
     description="AI/RAG/ML actions: search, chat, agent, embeddings, model registry.",

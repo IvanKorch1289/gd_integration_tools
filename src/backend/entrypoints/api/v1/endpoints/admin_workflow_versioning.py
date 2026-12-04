@@ -1,4 +1,4 @@
-"""Admin workflow versioning endpoints — Sprint 12 K3 W8.
+"""Admin workflow versioning endpoints.
 
 Endpoints (mount /api/v1/admin/workflow-versioning):
 
@@ -198,14 +198,14 @@ async def rollback_workflow_version(workflow_id: str) -> RollbackResponse:
     },
 )
 async def get_running_count(workflow_id: str) -> RunningCountResponse:
-    """Sprint 12 K3 W8 — count running executions per version.
+    """count running executions per version.
 
     Под капотом обращается к Temporal Client (lazy import; при отсутствии
     SDK или connection возвращает пустой dict).
     """
     counts: dict[str, int] = {}
     try:
-        # Sprint 35 W1 (ADR-0282 Phase B): inline-import от infrastructure.
+        # (ADR-0282 Phase B): inline-import от infrastructure.
         # Раньше шло через core.workflow facade, который был deleted в
         # рамках layer prune (1 entry off allowlist).
         from src.backend.infrastructure.workflow.factory import create_workflow_backend

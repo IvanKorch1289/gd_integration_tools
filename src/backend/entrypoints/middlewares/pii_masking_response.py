@@ -1,11 +1,11 @@
-"""PII masking response middleware (S18 W3, cycle 54 pure ASGI).
+"""PII masking response middleware.
 
 Глобальный wrapper, применяющий :class:`core.security.pii_masker.PIIMasker`
 к JSON-телам ответов на configurable path patterns. В отличие от
 :class:`entrypoints.middlewares.data_masking.DataMaskingMiddleware` (S8A
 legacy, локальные regex), этот middleware использует единый
 :func:`default_masker` из ``core.security.pii_masker``, что соответствует
-плану S22 W1 A-07 «PII Masker Unification».
+плану A-07 «PII Masker Unification».
 
 Поведение:
     * Feature-flag ``pii_response_middleware_enabled`` (default-OFF) —
@@ -15,10 +15,7 @@ legacy, локальные regex), этот middleware использует ед
     * Применяется только к ответам с ``Content-Type: application/json``.
     * Используется :meth:`PIIMasker.mask_dict` (rekursive).
 
-Cycle 54: переписано с ``BaseHTTPMiddleware`` на pure ASGI для
-архитектурной консистентности с cycle 33-53 (L1 middlewares).
-
-Cycle 54 critical: response body modification.
+critical: response body modification.
 В pure ASGI нельзя модифицировать body ПОСЛЕ отправки downstream.
 Нужно: suppress original body messages, send new http.response.start
 (with updated content-length) + http.response.body с masked body.
@@ -41,7 +38,7 @@ _logger = get_logger(__name__)
 
 
 class PIIMaskingResponseMiddleware:
-    """Pure ASGI middleware: маскирует PII в JSON-телах ответов (cycle 54).
+    """Pure ASGI middleware: маскирует PII в JSON-телах ответов.
 
     Args:
         app: ASGI-приложение.
@@ -50,7 +47,7 @@ class PIIMaskingResponseMiddleware:
             путям.
 
     Notes:
-        Feature-flag ``pii_response_middleware_enabled`` (S18 W3 backbone)
+        Feature-flag ``pii_response_middleware_enabled`` (backbone)
         проверяется внутри :meth:`dispatch` lazy-импортом.
 
     """
@@ -105,7 +102,7 @@ class PIIMaskingResponseMiddleware:
             await self.app(scope, receive, send)
             return
 
-        # Cycle 54 critical: collect body chunks через send-wrapper.
+        # critical: collect body chunks через send-wrapper.
         # Pure ASGI: buffer body messages, apply mask, re-send.
         state: dict = {"should_mask": True, "content_type": ""}
         body_chunks: list[bytes] = []
@@ -130,7 +127,7 @@ class PIIMaskingResponseMiddleware:
                         content_type = v.decode("latin-1", errors="replace")
                     elif k.lower() == b"content-encoding":
                         content_encoding = v.decode("latin-1", errors="replace")
-                # D-AUDIT-16601 fix (cycle 166): skip PII masking for:
+                # D-AUDIT-16601 fix: skip PII masking for:
                 # 1. Non-JSON content types (binary endpoints, prometheus)
                 # 2. Gzip-compressed responses (GZipMiddleware compresses
                 #    /metrics and other binary content → UTF-8 decode fails)
@@ -177,7 +174,7 @@ class PIIMaskingResponseMiddleware:
             masked = self._mask_json_bytes(body)
         except Exception as exc:
             # Fail-closed (тот же инвариант, что в DataMaskingMiddleware,
-            # cycle 78 L1): неотмаскированное тело наружу не отдаём.
+            # ): неотмаскированное тело наружу не отдаём.
             # Раньше здесь был ``return`` без ответа — клиент получал
             # 500/обрыв вместо результата, а PII-контур был непрозрачен.
             _logger.warning(
@@ -188,7 +185,7 @@ class PIIMaskingResponseMiddleware:
             )
             masked = self._masking_failed_body()
 
-        # Cycle 54 critical: send new response (start + body) с masked body.
+        # critical: send new response (start + body) с masked body.
         # Update content-length в headers.
         new_headers: list[tuple[bytes, bytes]] = []
         for k, v in original_headers:
@@ -224,7 +221,7 @@ class PIIMaskingResponseMiddleware:
                 getattr(feature_flags, "pii_response_middleware_enabled", False)
             )
         except (ImportError, AttributeError, RuntimeError) as ff_exc:
-            # cycle-9/D-AUDIT-1002: narrow exceptions + observability.
+            # D-AUDIT-1002: narrow exceptions + observability.
             # ImportError — features module missing, AttributeError —
             # config not initialized, RuntimeError — feature_flags unavailable.
             import logging

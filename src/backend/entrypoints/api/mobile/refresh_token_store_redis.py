@@ -1,4 +1,4 @@
-"""Redis-backed refresh token rotation store (S55 W2).
+"""Redis-backed refresh token rotation store.
 
 Multi-pod production implementation. Same Protocol as the in-memory
 store (``refresh_token_store.py``), backed by Redis for cluster-wide
@@ -84,7 +84,7 @@ class RedisRefreshTokenStore:
     async def is_valid(self, user_id: str, device_id: str, refresh_jti: str) -> bool:
         """Check if refresh token is valid (key exists AND current generation).
 
-        S56 W1: family revocation check — token must be at CURRENT
+        family revocation check — token must be at CURRENT
         generation for (user, device). After ``revoke_family`` bumps
         generation, old tokens fail this check even if their keys exist.
 
@@ -277,7 +277,7 @@ class RedisRefreshTokenStore:
     async def revoke_family(self, user_id: str, device_id: str) -> int:
         """Revoke entire token family: bump generation counter.
 
-        S56 W1: OWASP family revocation. Bumps the generation counter
+        OWASP family revocation. Bumps the generation counter
         for (user_id, device_id), invalidating all tokens at the old
         generation. Implementation:
         1. INCR generation counter (atomic Redis op)

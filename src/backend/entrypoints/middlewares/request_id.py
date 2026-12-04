@@ -1,4 +1,4 @@
-"""Middleware для Request ID и Correlation ID (cycle 36 — pure ASGI).
+"""Middleware для Request ID и Correlation ID.
 
 Обеспечивает сквозную трассировку запросов через все
 протоколы и компоненты системы.
@@ -9,7 +9,6 @@
   (пробрасывается между сервисами, генерируется если
   отсутствует).
 
-Cycle 36 fix: переписано с ``BaseHTTPMiddleware`` на pure ASGI.
 Преимущества:
 - O(1) памяти на запрос (не буферизует body).
 - Корректная работа со streaming/chunked/WebSocket-upgrade.

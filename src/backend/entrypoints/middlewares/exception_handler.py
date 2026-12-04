@@ -1,13 +1,10 @@
-"""Глобальный middleware обработки исключений (cycle 51 pure ASGI).
+"""Глобальный middleware обработки исключений.
 
 Перехватывает все необработанные исключения и формирует
 структурированный JSON-ответ с correlation_id для
 сквозной трассировки.
 
-Cycle 51: переписано с ``BaseHTTPMiddleware`` на pure ASGI для
-архитектурной консистентности с cycle 33-50 (L1 middlewares).
-
-Cycle 51 critical: catch + send response (no-raise pattern, cycle 39).
+critical: catch + send response (no-raise pattern).
 В pure ASGI middleware должен:
 1. Поймать exception в try/except (аналог BaseHTTPMiddleware).
 2. Send error response через send (не return JSONResponse).
@@ -33,7 +30,7 @@ logger = get_logger(__name__)
 
 
 class ExceptionHandlerMiddleware:
-    """Pure ASGI middleware для глобальной обработки исключений (cycle 51).
+    """Pure ASGI middleware для глобальной обработки исключений.
 
     Поддерживает единую модель ошибок:
     - ``BaseError`` и наследники — используют ``to_dict()``
@@ -61,7 +58,7 @@ class ExceptionHandlerMiddleware:
 
         """
         if scope["type"] != "http":
-            # Cycle 51 critical: non-HTTP scope (websocket/lifespan) —
+            # critical: non-HTTP scope (websocket/lifespan)
             # НЕ ловим exceptions (ASGI protocol: они пробрасываются
             # для обработки в ASGI server). Только HTTP requests.
             await self.app(scope, receive, send)
@@ -70,7 +67,7 @@ class ExceptionHandlerMiddleware:
         try:
             await self.app(scope, receive, send)
         except Exception as exc:
-            # Cycle 51 critical: extract state (correlation_id, request_id)
+            # critical: extract state (correlation_id, request_id)
             # из ASGI scope (не из request.state).
             state = scope.get("state", {}) if "state" in scope else {}
             correlation_id = (
@@ -87,7 +84,7 @@ class ExceptionHandlerMiddleware:
                 traceback_str = "".join(
                     traceback.format_exception(type(exc), exc, exc.__traceback__)
                 )
-                # B-12 fix (cycle 34): exception envelope error_id + correlation_id + Sentry capture
+                # B-12 fix: exception envelope error_id + correlation_id + Sentry capture
                 error_id = str(uuid.uuid4())
                 logger.error(
                     "Unhandled exception [error_id=%s]: %s\n%s",
@@ -135,13 +132,13 @@ class ExceptionHandlerMiddleware:
                     exc,
                 )
 
-            # Cycle 51 critical: send error response через send (no-raise,
-            # cycle 39 pattern). НЕ return JSONResponse (нельзя в pure ASGI).
+            # critical: send error response через send (no-raise,
+            # pattern). НЕ return JSONResponse (нельзя в pure ASGI).
             await self._send_error(send, status_code=status_code, data=error_data)
 
     @staticmethod
     async def _send_error(send: Send, *, status_code: int, data: dict) -> None:
-        """Отправляет error response через send (cycle 39/40 pattern)."""
+        """Отправляет error response через send (pattern)."""
         body_bytes = json.dumps(data).encode("utf-8")
         await send(
             {

@@ -1,4 +1,4 @@
-"""S56 W4 — schemas.py part of admin_workflows decomp.
+"""schemas.py part of admin_workflows decomp.
 
 Classes: WorkflowInstanceIdPath, WorkflowNamePath, ListWorkflowsQuery, EventsQuery, TriggerQuery, TriggerBody.
 Funcs: .
@@ -33,11 +33,11 @@ from src.backend.entrypoints.api.v1.endpoints.admin_workflows.helpers import (
     WorkflowStatus,
 )
 
-# Wave 6.5a: типы для type-hints импортируются через TYPE_CHECKING, чтобы
+# типы для type-hints импортируются через TYPE_CHECKING, чтобы
 # не нарушать layer policy (entrypoints → infrastructure запрещено).
 # Runtime-доступ к классам — через core.di.providers (lazy importlib).
 
-# Wave 6.5a: ``WorkflowStatus`` нужен Pydantic'у на этапе построения
+# ``WorkflowStatus`` нужен Pydantic'у на этапе построения
 # схемы ``ListWorkflowsQuery`` (форвард-референс резолвится через
 # модульный namespace), поэтому единожды резолвится через DI provider
 # при импорте этого модуля. Это сохраняет статический check_layers.py

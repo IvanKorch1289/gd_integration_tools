@@ -1,4 +1,4 @@
-"""Idempotency-Key middleware (Sprint 0 #12, V5 security constraint).
+"""Idempotency-Key middleware (V5 security constraint).
 
 Тонкая обёртка над ``asgi_idempotency_header.IdempotencyHeaderMiddleware``
 с собственным Redis NX backend для атомарной блокировки pending-ключей.
@@ -10,14 +10,14 @@
   не обработаются одновременно (второй получит 409 Conflict в течение
   ``pending_ttl`` секунд).
 
-D-AUDIT-103 fix (S183 W1.3): при недоступности Redis (``ConnectionError`` /
+D-AUDIT-103 fix: при недоступности Redis (``ConnectionError`` /
 ``TimeoutError`` / ``OSError``) ``_LazyRedisProxy`` возвращает degraded-ответы
 вместо проброса исключения — middleware не возвращает 5xx. ``pending_ttl``
 auto-release (D-LESSON-3) при этом не нарушается: когда Redis возвращается,
 NX-семантика возобновляется с чистого состояния (никакого fallback-стейта
 не персистится внутри proxy).
 
-См. V5 в ``CLAUDE.md`` (Sprint 0 #12, security constraint).
+См. V5 в ``CLAUDE.md`` (security constraint).
 """
 
 from __future__ import annotations
@@ -184,7 +184,7 @@ class _LazyRedisProxy:
     когда ``redis_client`` ещё не инициализирован. На каждом ``__call__``
     обращается к DI-провайдеру (singleton-кеш внутри провайдера).
 
-    D-AUDIT-103 fix (S183 W1.3): при недоступности Redis (ConnectionError /
+    D-AUDIT-103 fix: при недоступности Redis (ConnectionError /
     TimeoutError / OSError) прокси возвращает degraded-ответы вместо
     проброса исключения — middleware отдаёт 200 OK как при первом запросе,
     а не 5xx. ``pending_ttl`` auto-release (D-LESSON-3) при этом

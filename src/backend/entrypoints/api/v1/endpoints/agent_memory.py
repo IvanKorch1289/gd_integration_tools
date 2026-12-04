@@ -1,4 +1,4 @@
-"""REST API для AgentMemory (Wave 8.4).
+"""REST API для AgentMemory.
 
 Три ресурса под одной сессией:
 
@@ -10,7 +10,7 @@
 Регистрируется в ``v1/routers.py`` под префиксом ``/agent_memory``.
 TTL уважается на стороне Mongo (см. ``AgentMemoryService``).
 
-cycle-8/D-AUDIT-807: facade пробрасывает ``tenant_id`` из
+D-AUDIT-807: facade пробрасывает ``tenant_id`` из
 :class:`RequestContext` (``X-Tenant-ID`` header, через
 :class:`RequestContextMiddleware`) в ``AgentMemoryService`` для
 ``add_message``/``get_conversation`` — иначе kw-only ``tenant_id``
@@ -54,7 +54,7 @@ def _require_tenant_id() -> str:
     :class:`RequestContextMiddleware` кладёт в ``RequestContext.tenant_id``,
     либо ContextVar :func:`current_tenant` (fallback). При отсутствии —
     ``HTTPException(403)``, чтобы не сделать silent fallback в "no tenant"
-    (multi-tenant data breach, cycle-8/D-AUDIT-807).
+    (multi-tenant data breach, D-AUDIT-807).
 
     Raises:
         HTTPException: 403 если tenant_id отсутствует.

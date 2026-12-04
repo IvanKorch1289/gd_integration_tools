@@ -1,6 +1,6 @@
-"""CSRF Protection Middleware (S184, cycle 57 pure ASGI).
+"""CSRF Protection Middleware.
 
-B-04 fix (cycle 33): default cookie ужесточен — ``httponly=True``,
+B-04 fix: default cookie ужесточен — ``httponly=True``,
 ``samesite=strict``, ``secure=settings.app.environment == "production"``.
 Ранее httponly=False (cookie readable из JS) и SameSite=lax (разрешал
 GET-initiated cross-site CSRF на state-changing endpoints при наличии
@@ -18,11 +18,8 @@ cross-origin запрос с cookie.
 3. API key auth (Bearer/ApiKey headers) — exempt (не использует cookies)
 4. JWT auth (Authorization: Bearer) — exempt
 
-Cycle 57: переписано с ``BaseHTTPMiddleware`` на pure ASGI для
-архитектурной консистентности с cycle 33-56 (L1 middlewares).
-
-Cycle 57 design: CSRF check в ``__call__`` (no-raise pattern,
-cycle 39). На safe methods auto-issue CSRF cookie через
+design: CSRF check в ``__call__`` (no-raise pattern,
+). На safe methods auto-issue CSRF cookie через
 send-wrapper. На state-changing проверяется cookie vs header token.
 """
 
@@ -46,7 +43,7 @@ _logger = get_logger(__name__)
 
 
 class CSRFMiddleware:
-    """Pure ASGI CSRF protection для cookie-based auth (S184, cycle 57).
+    """Pure ASGI CSRF protection для cookie-based auth.
 
     Использует Double-Submit Cookie pattern:
     - Server sets ``csrf_token`` cookie при первом запросе
@@ -93,7 +90,7 @@ class CSRFMiddleware:
         self._body_field = body_field
 
     async def __call__(self, scope: Scope, receive: Receive, send: Send) -> None:
-        """Обрабатывает request с CSRF check (cycle 57 pure ASGI)."""
+        """Обрабатывает request с CSRF check."""
         if scope["type"] != "http":
             await self.app(scope, receive, send)
             return
@@ -156,8 +153,8 @@ class CSRFMiddleware:
         await self.app(scope, receive, send)
 
     async def _process_safe(self, scope: Scope, receive: Receive, send: Send) -> None:
-        """Обработка safe method (cycle 57 helper)."""
-        # Cycle 57 critical: collect body chunks через send-wrapper
+        """Обработка safe method (helper)."""
+        # critical: collect body chunks через send-wrapper
         # (для правильного downstream body). При auto-issue CSRF cookie
         # добавляем Set-Cookie в response headers через send-wrapper.
         cookie_already_present = self._has_cookie(scope, self._cookie_name)
@@ -169,10 +166,10 @@ class CSRFMiddleware:
             if message["type"] == "http.response.start":
                 response_status["status"] = message.get("status", 200)
                 headers = list(message.get("headers", []))
-                # Auto-issue CSRF cookie (S192) если нет.
+                # Auto-issue CSRF cookie если нет.
                 if not cookie_already_present:
                     token = secrets.token_urlsafe(32)
-                    # B-04 fix (cycle 33): secure от deployment setting
+                    # B-04 fix: secure от deployment setting
                     # + httponly=True (cookie не readable из JS, защита
                     # от XSS-based token theft) + SameSite=strict (НЕ lax —
                     # блокирует cross-origin GET-initiated CSRF).
@@ -203,7 +200,7 @@ class CSRFMiddleware:
                     }
                 )
             elif message["type"] == "http.response.body":
-                # Пропускаем body (cycle 57: только headers модифицируются).
+                # Пропускаем body (только headers модифицируются).
                 await send(message)
             else:
                 await send(message)
@@ -214,7 +211,7 @@ class CSRFMiddleware:
     def _is_token_auth(scope: Scope) -> bool:
         """Check — request uses token-based auth (not cookie).
 
-        S194 fix: case-insensitive prefix check (RFC 7235 allows lowercase).
+        case-insensitive prefix check (RFC 7235 allows lowercase).
         """
         for header_name, header_value in scope.get("headers", []):
             try:
@@ -231,7 +228,7 @@ class CSRFMiddleware:
 
     @staticmethod
     def _get_cookie(scope: Scope, name: str) -> str:
-        """Извлекает cookie value из ASGI scope (cycle 47 helper).
+        """Извлекает cookie value из ASGI scope (helper).
 
         Args:
             scope: ASGI scope.
@@ -264,9 +261,9 @@ class CSRFMiddleware:
     async def _send_403(
         send: Send, *, error: str, detail: str, scope: Scope | None = None
     ) -> None:
-        """Отправляет 403 JSON response через send (no-raise, cycle 39).
+        """Отправляет 403 JSON response через send (no-raise).
 
-        cycle 35 A2: использует build_error_envelope для унификации формата
+        A2: использует build_error_envelope для унификации формата
         с остальными middlewares (csrf_token_missing + correlation_id +
         error_id + request_id). Старый формат {"error","detail"} помечен
         как backward-compat alias в ``body["error"]`` для legacy clients.

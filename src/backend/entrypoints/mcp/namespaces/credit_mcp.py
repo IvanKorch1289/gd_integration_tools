@@ -1,4 +1,4 @@
-"""Credit namespace MCP tools (ADR-0070 §1, S27 W4).
+"""Credit namespace MCP tools (ADR-0070 §1).
 
 Credit namespace содержит все actions с prefix ``credit.``.
 

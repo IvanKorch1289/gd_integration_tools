@@ -4,7 +4,7 @@
 1. Per-client ключи в Redis (с grace period при ротации)
 2. Глобальный ключ из настроек (fallback)
 
-Wave 6.5a: ``APIKeyManager`` резолвится через
+``APIKeyManager`` резолвится через
 ``core.di.providers.get_api_key_manager_provider`` (lazy importlib),
 чтобы entrypoints/ не импортировал ``infrastructure/`` напрямую.
 """

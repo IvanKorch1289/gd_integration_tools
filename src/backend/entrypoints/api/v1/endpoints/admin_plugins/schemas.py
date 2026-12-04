@@ -1,4 +1,4 @@
-"""S62 W1 — schemas.py part of admin_plugins decomp.
+"""schemas.py part of admin_plugins decomp.
 
 11 Pydantic schemas for plugin admin API.
 """

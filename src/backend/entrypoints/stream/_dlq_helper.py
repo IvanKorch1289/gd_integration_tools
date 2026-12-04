@@ -1,4 +1,4 @@
-"""Shared DLQ enqueue helper для MQ subscribers (cycle-5/D-AUDIT-504).
+"""Shared DLQ enqueue helper для MQ subscribers (D-AUDIT-504).
 
 Используется :mod:`subscribers` и :mod:`invoker_subscribers` для
 fail-loud DLQ handoff при exception в handler'е (B-17 pattern).
@@ -23,7 +23,7 @@ def _summarize_body(body: Any, *, max_len: int = 256) -> str:
     try:
         rendered = repr(body)
     except (TypeError, ValueError) as repr_exc:
-        # cycle-9/D-AUDIT-1013: narrow exceptions + observability (mirror
+        # D-AUDIT-1013: narrow exceptions + observability (mirror
         # D-AUDIT-1011/1012 для stream).
         # TypeError для unrepresentable type, ValueError для invalid repr
         # value.
@@ -50,7 +50,7 @@ async def enqueue_mq_poison_message(
 ) -> None:
     """Enqueue poison message в DLQ с poison_message summary.
 
-    cycle-5/D-AUDIT-504: B-17 fail-loud pattern для MQ subscribers.
+    D-AUDIT-504: B-17 fail-loud pattern для MQ subscribers.
     При exception в handler'е → enqueue в DLQWriter + logger.error
     с poison_message, tenant_id, correlation_id.
 

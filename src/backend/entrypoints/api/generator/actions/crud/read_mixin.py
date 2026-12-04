@@ -28,7 +28,7 @@ from src.backend.entrypoints.api.generator.reflection import (
 
 
 class ReadMixin:
-    """CRUD read registrars (route, get_all, get_by_id, get_first_or_last) для CrudMixin. S58 W1 extraction."""
+    """CRUD read registrars (route, get_all, get_by_id, get_first_or_last) для CrudMixin. extraction."""
 
     __slots__ = ()
 

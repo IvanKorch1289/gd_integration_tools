@@ -1,15 +1,14 @@
-"""Middleware для маскировки персональных данных (PII) в ответах (cycle 58 pure ASGI, ФИНАЛЬНАЯ L1).
+"""Middleware для маскировки персональных данных (PII) в ответах (pure ASGI, ФИНАЛЬНАЯ L1).
 
 Маскирует email, телефон, пароль и другие чувствительные поля
 в JSON-ответах перед отправкой клиенту. Применяется только
 к ответам с Content-Type: application/json.
 
-Cycle 58: переписано с ``BaseHTTPMiddleware`` на pure ASGI для
 архитектурной консистентности с cycle 33-57 (L1 middlewares).
 ЭТО ФИНАЛЬНАЯ большая L1 миграция (после cycle 57 CSRF).
 
-Cycle 58 design: response body modification через suppress+resend
-pattern (аналог cycle 54 PIIMaskingResponse, но с body modification).
+design: response body modification через suppress+resend
+pattern (аналог PIIMaskingResponse, но с body modification).
 Middleware:
 1. Collect body chunks через send-wrapper.
 2. Apply mask to body (replace sensitive keys with ***, mask email/phone).
@@ -19,7 +18,7 @@ Middleware:
 В BaseHTTPMiddleware версии middleware использовал
 ``response.body_iterator = AsyncChunkIterator([masked])`` (магический
 Starlette API). В pure ASGI нет body_iterator — нужно
-suppress+resend (аналог cycle 54 PII).
+suppress+resend (аналог PII).
 """
 
 import re
@@ -29,7 +28,7 @@ from starlette.types import ASGIApp, Receive, Scope, Send
 
 from src.backend.core.logging import get_logger
 
-# S219/S221: паттерны PII берутся из канонического single source of truth
+# паттерны PII берутся из канонического single source of truth
 # (core.security.pii_patterns), а не дублируются здесь. Локальные копии
 # разъехались с каноном: приватный ``_PHONE_RE`` матчил ISO-8601 дату, и
 # ``/ready`` отдавал ``"timestamp":"+***0928T15:12:46.355395+00:00"`` —
@@ -99,7 +98,7 @@ MASKING_EXEMPT_PATHS = TOKEN_ISSUER_PATHS | DOCUMENTATION_PATHS
 
 
 class DataMaskingMiddleware:
-    """Pure ASGI middleware: маскирует PII в JSON-ответах (cycle 58)."""
+    """Pure ASGI middleware: маскирует PII в JSON-ответах."""
 
     def __init__(self, app: ASGIApp) -> None:
         """Инициализирует middleware.
@@ -132,7 +131,7 @@ class DataMaskingMiddleware:
             return
 
         # Collect body chunks через send-wrapper.
-        # Cycle 58 critical: pure ASGI send-wrapper pattern для body modification.
+        # critical: pure ASGI send-wrapper pattern для body modification.
         body_chunks: list[bytes] = []
         content_type: dict[str, str] = {"value": ""}
         response_status: dict[str, int] = {"status": 0}
@@ -149,7 +148,7 @@ class DataMaskingMiddleware:
         # ``response_masking_failed`` с исходным заголовком Content-Encoding —
         # клиент получал HTTP 200 с несжатым JSON под меткой gzip.
         # Аналогичная защита уже была в PIIMaskingResponseMiddleware
-        # (D-AUDIT-16601, cycle 166) — здесь её не хватало.
+        # (D-AUDIT-16601) — здесь её не хватало.
         should_mask: bool = True
 
         async def send_wrapper(message) -> None:  # type: ignore[no-untyped-def]
@@ -164,7 +163,7 @@ class DataMaskingMiddleware:
                         content_type["value"] = v.decode("latin-1", errors="replace")
                     elif k.lower() == b"content-encoding":
                         content_encoding = v.decode("latin-1", errors="replace")
-                # D-AUDIT-17201 fix (cycle 172, retry): for non-JSON
+                # D-AUDIT-17201 fix (retry): for non-JSON
                 # responses, pass through original start immediately
                 # (BEFORE body) instead of suppressing. Suppressing
                 # without re-sending caused ASGI protocol error →
@@ -189,7 +188,7 @@ class DataMaskingMiddleware:
         # Пробрасываем downstream (collect body через send_wrapper).
         await self.app(scope, receive, send_wrapper)
 
-        # D-AUDIT-17201 fix (cycle 172) + P0 (2026-10-06): non-JSON и
+        # D-AUDIT-17201 fix + P0 (2026-10-06): non-JSON и
         # уже закодированные ответы передают original start + body через
         # send_wrapper выше. Здесь ничего не делаем.
         if not should_mask:
@@ -217,7 +216,7 @@ class DataMaskingMiddleware:
         try:
             masked = self._mask_bytes(body)
         except Exception as exc:
-            # ponytail: fail-closed на PII (cycle 78 L1 invariant).
+            # ponytail: fail-closed на PII (invariant).
             # При ошибке маскировки возвращаем masked error response
             # вместо unmasked body (security > availability).
             _logger.exception(
@@ -226,7 +225,7 @@ class DataMaskingMiddleware:
             )
             masked = self._mask_bytes_fallback()
 
-        # Cycle 58: send new response с masked body + updated headers.
+        # send new response с masked body + updated headers.
         new_headers: list[tuple[bytes, bytes]] = []
         for k, v in original_headers:
             if k.lower() == b"content-length":

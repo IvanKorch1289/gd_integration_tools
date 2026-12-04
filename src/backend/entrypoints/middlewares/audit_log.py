@@ -1,4 +1,4 @@
-"""Расширенный аудит-лог: WHO / WHAT / WHERE / WHEN (cycle 48 pure ASGI).
+"""Расширенный аудит-лог: WHO / WHAT / WHERE / WHEN.
 
 Записывает в структурированном формате:
 - WHO: client_id (из API key), IP-адрес
@@ -12,11 +12,8 @@
 - ClickHouse ``audit_log`` — для долгосрочной аналитики и compliance.
 - Graylog — для централизованного логирования.
 
-Cycle 48: переписано с ``BaseHTTPMiddleware`` на pure ASGI для
-архитектурной консистентности с cycle 33-47 (L1 middlewares).
-
-Cycle 48 critical: body buffering + body re-injection (аналог
-cycle 44/45 pattern). Audit middleware читает body для
+critical: body buffering + body re-injection (аналог
+pattern). Audit middleware читает body для
 payload_hash, затем re-inject для downstream.
 """
 
@@ -35,7 +32,7 @@ _clickhouse_logger = get_logger("audit_log.clickhouse")
 
 
 class AuditLogMiddleware:
-    """Pure ASGI middleware: расширенный аудит-лог HTTP-запросов (cycle 48)."""
+    """Pure ASGI middleware: расширенный аудит-лог HTTP-запросов."""
 
     def __init__(self, app: ASGIApp) -> None:
         """Инициализирует middleware.
@@ -44,7 +41,7 @@ class AuditLogMiddleware:
             app: ASGI-приложение.
 
         """
-        # Wave 6.5a: app_logger — через DI provider.
+        # app_logger — через DI provider.
         from src.backend.core.di.providers import get_app_logger_provider
 
         self.app = app
@@ -103,7 +100,7 @@ class AuditLogMiddleware:
             # Дальше — настоящий receive. Фабриковать http.disconnect нельзя:
             # Starlette (StreamingResponse.listen_for_disconnect) трактует его
             # как «клиент отвалился» и отменяет поток ответа — SSE/streaming
-            # обрывался после первого чанка. Волна 2026-11-20.
+            # обрывался после первого чанка..
             return await receive()
 
         # Capture response status для audit.
@@ -119,7 +116,7 @@ class AuditLogMiddleware:
 
         duration_ms = (_time.monotonic() - start) * 1000
 
-        # Извлекаем audit event data (cycle 48: из ASGI scope, не из Request).
+        # Извлекаем audit event data (из ASGI scope, не из Request).
         # WHO
         auth = state.get("auth") if isinstance(state, dict) else None
         client_id = getattr(auth, "principal", None) or "anonymous"

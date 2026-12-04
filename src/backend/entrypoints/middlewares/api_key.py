@@ -1,4 +1,4 @@
-"""APIKeyMiddleware — pure ASGI (cycle 47).
+"""APIKeyMiddleware — pure ASGI.
 
 Middleware для проверки API-ключа в заголовках запросов.
 
@@ -7,13 +7,10 @@ Middleware для проверки API-ключа в заголовках зап
 - Исключение определенных маршрутов из проверки
 - Гибкую настройку через конфигурацию приложения
 
-Cycle 47: переписано с ``BaseHTTPMiddleware`` на pure ASGI для
-архитектурной консистентности с cycle 33-46 (L1 middlewares).
-
 M-1 dedup: если AuthRequiredMiddleware уже аутентифицировал запрос
 (state.auth установлен) — пропускаем повторную валидацию.
 
-Cycle 47 critical: dedup с AuthRequiredMiddleware.
+critical: dedup с AuthRequiredMiddleware.
 В BaseHTTPMiddleware версии state.auth читался в dispatch. В pure
 ASGI state.auth живёт в scope['state']['auth'] — нужно читать
 оттуда (для совместимости с FastAPI request.state.auth алиасом).
@@ -40,9 +37,9 @@ __all__ = ("APIKeyMiddleware",)
 
 
 class APIKeyMiddleware:
-    """Pure ASGI middleware для проверки API-ключа (cycle 47).
+    """Pure ASGI middleware для проверки API-ключа.
 
-    M-1 (Sprint 16 Wave 5, deduplication): если AuthRequiredMiddleware
+    M-1 (deduplication): если AuthRequiredMiddleware
     уже аутентифицировал запрос — пропускаем повторную валидацию.
     AuthRequiredMiddleware (V7 defense-in-depth) пробует все 7 методов
     включая API_KEY, поэтому при установленном request.state.auth
@@ -100,7 +97,7 @@ class APIKeyMiddleware:
         # Извлекаем X-API-Key header (case-insensitive).
         api_key = _get_header_value(scope, b"x-api-key")
         if api_key is None:
-            # Cycle 161 audit: логируем failed auth для SOC / SIEM audit.
+            # логируем failed auth для SOC / SIEM audit.
             # Не логируем само значение ключа (даже частично) — PII/PHI risk.
             _logger.warning(
                 "auth.api_key.missing",
@@ -117,7 +114,7 @@ class APIKeyMiddleware:
         import secrets as _secrets
 
         if not _secrets.compare_digest(api_key, secret_value(settings.secure.api_key)):
-            # Cycle 161 audit: invalid API-key попытки должны логироваться для
+            # invalid API-key попытки должны логироваться для
             # brute-force detection. Логируем только первые 8 символов для
             # корреляции + ничего больше.
             _logger.warning(
@@ -132,7 +129,7 @@ class APIKeyMiddleware:
             await self._send_401(send, detail="Неверный API-ключ")
             return
 
-        # B-13 fix (cycle 34): api_key пишет AuthContext в scope['state']
+        # B-13 fix: api_key пишет AuthContext в scope['state']
         # для interop с audit_log/rpa_policy (audit_log читает
         # scope['state']['auth'].principal, rpa_policy — .roles через
         # duck-typed fallback). Без этого audit_log видел anonymous.
@@ -145,15 +142,15 @@ class APIKeyMiddleware:
             metadata={
                 "tenant_id": "default",
                 "groups": ("api_key_consumer",),
-                # P0 (cycle 7): configurable через settings.secure.api_key_admin_roles
+                # P0: configurable через settings.secure.api_key_admin_roles
                 # вместо hardcoded ["operator", "super_admin"]. Default сохранён
                 # для backward-compat.
                 "admin_roles": list(settings.secure.api_key_admin_roles),
             },
         )
         scope.setdefault("state", {})["auth"] = auth_ctx
-        # S124 W3: debug log для trace auth flow.
-        # Cycle 161 audit: используем canonical facade вместо inline stdlib.
+        # debug log для trace auth flow.
+        # используем canonical facade вместо inline stdlib.
         _logger.debug(
             "auth.api_key.set",
             extra={
@@ -180,7 +177,7 @@ class APIKeyMiddleware:
 
     @staticmethod
     async def _send_401(send: Send, *, detail: str) -> None:
-        """Отправляет 401 JSON response через send (no-raise, cycle 39)."""
+        """Отправляет 401 JSON response через send (no-raise)."""
         body = json.dumps({"detail": detail}).encode("utf-8")
         await send(
             {

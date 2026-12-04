@@ -1,4 +1,4 @@
-"""S56 W4 — input_schema.py part of admin_workflows decomp.
+"""input_schema.py part of admin_workflows decomp.
 
 Classes: .
 Funcs: input_schema_json.
@@ -29,11 +29,11 @@ from typing import Any
 
 from pydantic import TypeAdapter
 
-# Wave 6.5a: типы для type-hints импортируются через TYPE_CHECKING, чтобы
+# типы для type-hints импортируются через TYPE_CHECKING, чтобы
 # не нарушать layer policy (entrypoints → infrastructure запрещено).
 # Runtime-доступ к классам — через core.di.providers (lazy importlib).
 
-# Wave 6.5a: ``WorkflowStatus`` нужен Pydantic'у на этапе построения
+# ``WorkflowStatus`` нужен Pydantic'у на этапе построения
 # схемы ``ListWorkflowsQuery`` (форвард-референс резолвится через
 # модульный namespace), поэтому единожды резолвится через DI provider
 # при импорте этого модуля. Это сохраняет статический check_layers.py

@@ -1,4 +1,4 @@
-"""Admin endpoint для ``ServiceSchemaRegistry`` (R1 / Step 6, V15 Sprint 1).
+"""Admin endpoint для ``ServiceSchemaRegistry`` (R1 / Step 6, V15).
 
 Предоставляет:
     * ``GET /admin/schemas`` — сводка ``{kind: count}`` + список kind'ов.

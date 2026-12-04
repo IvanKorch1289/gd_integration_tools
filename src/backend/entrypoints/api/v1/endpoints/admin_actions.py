@@ -106,7 +106,7 @@ def _get_registry() -> Any:
     используют mock-данные (placeholder).
     """
     try:
-        # D-AUDIT-11601 fix (cycle 116): canonical path
+        # D-AUDIT-11601 fix: canonical path
         # src.backend.dsl.commands.action_registry (НЕ
         # src.backend.core.actions.registry — модуль НЕ существует,
         # type-ignore suppress'ил lint но runtime всегда падал
@@ -164,7 +164,7 @@ def _mock_spec(name: str) -> ActionSpec:
 async def list_actions() -> list[ActionSummary]:
     """Возвращает список actions из реестра.
 
-    D-AUDIT-9701 fix (cycle 97, API-P1-005): silent mock-fallback заменён
+    D-AUDIT-9701 fix (API-P1-005): silent mock-fallback заменён
     на fail-LOUD HTTP 503. Раньше: при registry=None ИЛИ registry.list_all()
     exception → silent return _mock_actions() → admin UI получал mock-список
     вместо индикатора сбоя, decisions принимались на недостоверных данных.
@@ -236,7 +236,7 @@ async def invoke_action(body: ActionInvokeRequest) -> ActionInvokeResponse:
 
     registry = _get_registry()
     if registry is None:
-        # S202 re-audit fix (cycle 241, P0-FIX-MOCK):
+        # S202 re-audit fix (FIX-MOCK):
         # Fail-closed — ActionHandlerRegistry недоступен → 503, не silent 200 + mock.
         logger.warning(
             "action_invoke_registry_unavailable action=%s mode=%s", body.name, body.mode
@@ -286,7 +286,7 @@ async def get_action_spec(name: str) -> ActionSpec:
 
     registry = _get_registry()
     if registry is None:
-        # RE_AUDIT_2026-08-22 round 3 fix: silent mock → 503.
+        # RE_AUDIT_2026-08-22: silent mock → 503.
         # Тот же fail-CLOSED pattern что у list_actions (D-AUDIT-9701).
         # Раньше: GET /api/v1/admin/actions/{name} возвращал fabricated
         # _mock_spec(name) при registry=None — admin UI показывал
