@@ -1,6 +1,5 @@
-"""Workflow TypedDict definitions (S168 W12 P2-7 partial).
+"""Workflow TypedDict definitions (partial).
 
-S168 W12 P2-7: moved from src/backend/workflows/dicts.py per master
 prompt v8 P2-7: "Delete src/backend/workflows/; merge into
 infrastructure/workflow/{runner,outbox,registry}/".
 

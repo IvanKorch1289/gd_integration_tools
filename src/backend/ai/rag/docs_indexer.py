@@ -1,4 +1,4 @@
-"""RAG documents indexer stub (S171 M28, D293).
+"""RAG documents indexer stub (D293).
 
 ADR planned (M25 cleanup deleted original).
 """

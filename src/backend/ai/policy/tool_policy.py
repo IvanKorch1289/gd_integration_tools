@@ -1,6 +1,6 @@
 """Agent Tool Policy — per-agent tool permission gate.
 
-S169: Provides whitelist/blacklist-based tool access control for AI agents.
+Provides whitelist/blacklist-based tool access control for AI agents.
 Default-deny: any tool not explicitly allowed is denied.
 
 Security properties:

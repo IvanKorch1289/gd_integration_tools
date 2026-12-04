@@ -1,4 +1,4 @@
-"""Pydantic-схемы AgentMemory REST API (Wave 8.4).
+"""Pydantic-схемы AgentMemory REST API.
 
 Три ресурса под общей сессией ``session_id``:
 

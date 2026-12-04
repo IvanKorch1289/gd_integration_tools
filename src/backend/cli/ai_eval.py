@@ -37,7 +37,7 @@ def ai_eval_nightly(
         help="Каталог для JSON+Markdown отчётов nightly run.",
     ),
 ) -> None:
-    """K4 S6 W1: запуск всех reference Inspect AI suite + report.
+    """запуск всех reference Inspect AI suite + report.
 
     Активируется feature_flag ``inspect_ai_eval_enabled`` (default-OFF).
     При отсутствии ``inspect-ai`` SDK (extra ``ai``) скип gracefully.
@@ -75,7 +75,7 @@ def ai_eval_suite(
         Path("artifacts/inspect-ai"), "--artifacts-dir", help="Каталог для отчётов."
     ),
 ) -> None:
-    """K4 S6 W1: запуск одного suite по имени.
+    """запуск одного suite по имени.
 
     Полезно для локальной отладки добавленного suite.
     """

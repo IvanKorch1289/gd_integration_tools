@@ -1,4 +1,4 @@
-"""События смены overall-статуса health-aggregator (Wave 6.4)."""
+"""События смены overall-статуса health-aggregator."""
 
 from typing import Any
 

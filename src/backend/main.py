@@ -12,9 +12,9 @@ ASGI-сервером. Поддерживаются два бэкенда:
 
 from __future__ import annotations
 
-import uvicorn  # S146 W3: module-level import для test patchability
+import uvicorn  # module-level import для test patchability
 from fastapi import FastAPI
-from granian import Granian  # S146 W3: module-level import для test patchability
+from granian import Granian  # module-level import для test patchability
 from granian.constants import HTTPModes, Interfaces, Loops, RuntimeModes
 from granian.log import LogLevels
 
@@ -63,7 +63,7 @@ _logger = get_logger(__name__)
 _auto_register_workflows_fallback()
 
 
-# D-AUDIT-20807 (cycle 216): MCP HTTP mount MOVED to
+# D-AUDIT-20807: MCP HTTP mount MOVED to
 # src.backend.plugins.composition.app_factory._configure_application_components()
 # (was here in main.py до cycle 216). Module-level call НЕ выполняется потому
 # что granian/uvicorn импортирует ТОЛЬКО атрибут `app` (через
@@ -74,11 +74,11 @@ _auto_register_workflows_fallback()
 def _run_uvicorn() -> None:
     """Запустить приложение через uvicorn (dev по умолчанию).
 
-    Wave 7.5: backlog/keep-alive/loop конфигурируются через
+    backlog/keep-alive/loop конфигурируются через
     ``settings.app`` (listen_backlog, keep_alive_timeout). uvloop —
     активный event-loop для production-pofилей.
 
-    S146 W3: ``import uvicorn`` перенесён в module level для test
+    ``import uvicorn`` перенесён в module level для test
     patchability (``patch("src.backend.main.uvicorn")`` теперь работает
     без ``create=True``).
     """
@@ -101,16 +101,16 @@ def _run_uvicorn() -> None:
     else:
         uvicorn_kwargs["workers"] = settings.app.workers
 
-    uvicorn.run(**uvicorn_kwargs)  # type: ignore[arg-type]  # S170 cycle 16 (ADR-0300): uvicorn_kwargs is properly typed dict[str, object] — runtime args match uvicorn signature.
+    uvicorn.run(**uvicorn_kwargs)  # type: ignore[arg-type]  # (ADR-0300): uvicorn_kwargs is properly typed dict[str, object] — runtime args match uvicorn signature.
 
 
 def _run_granian() -> None:
     """Запустить приложение через granian (production по умолчанию).
 
-    Wave 7.5: ALPN-negotiated HTTP/2, настраиваемый backlog, runtime
+    ALPN-negotiated HTTP/2, настраиваемый backlog, runtime
     mode и threads через ``settings.app``. Loop фиксирован uvloop.
 
-    S146 W3: ``from granian import ...`` перенесён в module level для
+    ``from granian import ...`` перенесён в module level для
     test patchability (``patch("src.backend.main.Granian")`` работает).
     """
     http_mode = {"auto": HTTPModes.auto, "1": HTTPModes.http1, "2": HTTPModes.http2}[
@@ -131,7 +131,7 @@ def _run_granian() -> None:
         # которая нужна для ``start_workflow_runtime`` (auto-load
         # workflow YAML из EXTENSIONS_DIR). ASGINL bypass lifespan —
         # workflow runtime не стартует, workflows не регистрируются.
-        # S121 W1 причина выбора ASGINL: «lifespan errored в light
+        # причина выбора ASGINL: «lifespan errored в light
         # stack» — fix был workaround. С cycle 188+ workflow_setup
         # стабилен, возвращаемся на ASGI.
         "interface": Interfaces.ASGI,
@@ -145,12 +145,12 @@ def _run_granian() -> None:
     }
     if settings.app.granian_blocking_threads is not None:
         kwargs["blocking_threads"] = settings.app.granian_blocking_threads
-    # D-AUDIT-10401 fix (cycle 104, ENVSET-P1-002): проброс
+    # D-AUDIT-10401 fix (ENVSET-P1-002): проброс
     # workers_kill_timeout в Granian constructor. Раньше:
     # Granian(**kwargs).serve() НЕ передавал shutdown timeout →
     # SIGTERM drain window не работал при programmatic server start
     # (tools/granian_runner.py через CLI работал — там build_cli_command
-    # уже эмитил --workers-kill-timeout, cycle 92 fix).
+    # уже эмитил --workers-kill-timeout).
     #
     # Используем settings.app.graceful_shutdown_timeout (uvicorn-side
     # timeout). Если 0 — НЕ передаём (default Granian behavior, без

@@ -1,6 +1,6 @@
 """Тонкий facade для чтения PDF: текст из файла → строка.
 
-Wave ``[wave:s18/w0-goal-driven-sweep-5-pdf-facade]``.
+Wave ````.
 
 Назначение: точечная вспомогательная функция там, где не нужны
 multimodal-чанки PDFIngester'а (см. :mod:`src.backend.services.ai.rag.

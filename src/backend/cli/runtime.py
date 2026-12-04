@@ -13,7 +13,7 @@ CLI contract (preserved 100%):
 - ``python manage.py run [--host] [--port] [--workers] [--server uvicorn|granian]``
   — FastAPI backend через выбранный ASGI-сервер.
 - ``python manage.py http3-serve [--port] [--certfile] [--keyfile]`` —
-  HTTP/3 + WebTransport server (Sprint 8 opt-in).
+  HTTP/3 + WebTransport server (opt-in).
 - ``python manage.py grpc-serve [--socket] [--max-workers]`` —
   gRPC server on Unix socket (D-AUDIT-20801).
 - ``python manage.py run-frontend [--port 8501]`` — Streamlit dashboard.
@@ -92,7 +92,7 @@ def http3_serve(
         None, help="PEM key (override APP_HTTP3_KEYFILE)"
     ),
 ) -> None:
-    """Запуск опционального HTTP/3 + WebTransport сервера (Sprint 8 opt-in).
+    """Запуск опционального HTTP/3 + WebTransport сервера (opt-in).
 
     Требует extra ``http3`` (``uv sync --extra http3``) и валидные
     TLS-сертификаты с ALPN h3/h3-29.
@@ -152,11 +152,10 @@ def grpc_serve(
 def run_frontend(port: int = typer.Option(8501, help="Streamlit port")) -> None:
     """Запуск Streamlit dashboard.
 
-    S93 W2-C11: добавлен PYTHONPATH=$(pwd) для sys.path, чтобы убрать
     хаки sys.path.insert в 3 page-файлах. Запускать из project root.
     """
     project_root = Path.cwd().resolve()
-    # S46 fix: streamlit installed in .venv (uv python 3.14), but
+    # streamlit installed in .venv (uv python 3.14), but
     # manage.py may run under system python (sys.executable != .venv python).
     # Use .venv/bin/python explicitly for streamlit subprocess.
     venv_python = project_root / ".venv" / "bin" / "python"
@@ -202,7 +201,7 @@ def run_all(
             f"Starting backend on :{backend_port} + frontend on :{frontend_port}..."
         )
 
-        # S46 fix: streamlit in .venv, backend in sys.executable
+        # streamlit in .venv, backend in sys.executable
         venv_python = Path(__file__).parent / ".venv" / "bin" / "python"
         if not venv_python.exists():
             typer.echo(

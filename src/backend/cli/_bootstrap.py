@@ -41,7 +41,7 @@ def bootstrap() -> None:
     register_action_handlers()
     register_dsl_routes()
 
-    # Wave 1.1 (Roadmap V10): импорт v1 routers триггерит регистрацию
+    # (Roadmap V10): импорт v1 routers триггерит регистрацию
     # Tier 1 CRUD-actions через ``ActionRouterBuilder`` (в дополнение к
     # ручным action handlers выше). Без этого ``manage.py actions`` не
     # отображал бы CRUD-action_id (``orders.list``/``orders.create`` и т.п.).

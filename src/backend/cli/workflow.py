@@ -18,7 +18,7 @@ CLI contract (preserved 100%):
   — отменить running workflow.
 
 Typer sub-app pattern (consistent с W5 scaffold):
-- ``workflow_app = typer.Typer(help="Workflow DSL management (Sprint 4).")``
+- ``workflow_app = typer.Typer(help="Workflow DSL management .")``
 - ``app.add_typer(workflow_app, name="workflow")`` в manage.py
 - Команды регистрируются через ``@workflow_app.command("name")``
 """
@@ -43,7 +43,7 @@ def workflow_import(
         False, "--show", help="Вывести JSON-представление workflow в stdout."
     ),
 ) -> None:
-    """Импорт workflow из BPMN 2.0 или YAML в WorkflowCompilerRegistry (Sprint 4 Wave B).
+    """Импорт workflow из BPMN 2.0 или YAML в WorkflowCompilerRegistry (B).
 
     Поддерживает форматы:
         * ``bpmn`` — BPMN 2.0 XML через :mod:`dsl.workflow.bpmn_importer`.
@@ -108,7 +108,7 @@ def workflow_dryrun(
         None, "--out", help="Сохранить JSON-отчёт в файл (default — stdout)."
     ),
 ) -> None:
-    """K3 S5 W10 — workflow dryrun: симуляция выполнения без подключения к Temporal.
+    """workflow dryrun: симуляция выполнения без подключения к Temporal.
 
     Возвращает JSON-отчёт со списком activities + signals + timer-fires + state
     transitions. Поддерживает три режима:
@@ -210,7 +210,7 @@ def workflow_version(
         False, "--all", help="Показать все workflow_id в реестре."
     ),
 ) -> None:
-    """Sprint 7 K3 — current + history workflow версий из WorkflowVersionRegistry.
+    """current + history workflow версий из WorkflowVersionRegistry.
 
     Выводит default-версию (current) и полную history по semver. Реестр
     заполняется через декоратор ``@workflow_versioned("X.Y.Z")`` при
@@ -261,7 +261,7 @@ def workflow_cancel(
     reason: str = typer.Option("", "--reason", help="Причина отмены."),
     namespace: str = typer.Option("default", "--namespace", help="Workflow namespace."),
 ) -> None:
-    """Sprint 12 K3 W7 — отменить running workflow по ID.
+    """отменить running workflow по ID.
 
     Использует :class:`WorkflowBackend.cancel_workflow` и эмитит
     audit-event ``workflow.cancel`` через

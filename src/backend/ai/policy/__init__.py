@@ -1,6 +1,6 @@
 """Policy layer for AI agent tool access control.
 
-S169: Agent Tool Policy — per-agent whitelist/blacklist for tool execution.
+Agent Tool Policy — per-agent whitelist/blacklist for tool execution.
 Provides auditable, configurable tool permission gates for LangGraph agents.
 
 Usage::
@@ -22,10 +22,10 @@ Usage::
 from src.backend.ai.policy.tool_policy import AgentToolPolicy, ToolPermission
 
 
-# Round 79: register default AgentToolPolicy в svcs_registry для
+# register default AgentToolPolicy в svcs_registry для
 # canonical `get_service(AgentToolPolicy)` (тест test_di_factory_returns_default_policy
 # требовал эту регистрацию — pre-existing test gap).
-# Default policy: empty allowed_tools = default-deny всё (S169 security).
+# Default policy: empty allowed_tools = default-deny всё (security).
 # Production код может override через register_factory() для custom policy.
 def _default_tool_policy() -> AgentToolPolicy:
     return AgentToolPolicy(agent_id="default")

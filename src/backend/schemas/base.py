@@ -39,7 +39,7 @@ class BaseSchema(BaseModel):
         from_attributes=True,
         use_enum_values=True,
         validate_assignment=True,
-        # S168 W10 P1-13: Pydantic v2 native ``to_camel`` заменяет custom
+        # Pydantic v2 native ``to_camel`` заменяет custom
         # ``to_camelcase`` функцию. 13 LOC reduction + stdlib-backed.
         alias_generator=to_camel,
         populate_by_name=True,

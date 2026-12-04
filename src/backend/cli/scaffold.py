@@ -147,7 +147,7 @@ def scaffold_codegen_service(
     ),
     overwrite: bool = typer.Option(False, "--overwrite", help="разрешить перезапись"),
 ) -> None:
-    """Wave 5.1 — фасад над `tools/codegen_service.py` через Typer."""
+    """фасад над `tools/codegen_service.py` через Typer."""
     from tools.codegen_service import main as _codegen_main
 
     argv: list[str] = ["--name", name, "--domain", domain, "--fields", fields]
@@ -165,7 +165,7 @@ def scaffold_codegen_extract(
     service: str = typer.Option(..., help="путь к service .py"),
     output: str = typer.Option("-", help="путь YAML; '-' (default) — stdout"),
 ) -> None:
-    """Wave 5.5 — фасад над `tools/codegen_extract.py` через Typer."""
+    """фасад над `tools/codegen_extract.py` через Typer."""
     from tools.codegen_extract import main as _extract_main
 
     raise typer.Exit(_extract_main(["--service", service, "--output", output]))

@@ -39,7 +39,7 @@ def diagnose(
         False, "--verbose", "-v", help="Include feature flags and full routes"
     ),
 ) -> None:
-    """Sprint 19 K2 W2 + K5 W4: Aggregate all diagnostics into JSON for CI pipeline.
+    """Aggregate all diagnostics into JSON for CI pipeline.
 
     Wave k2-w2 was delivered as part of k5-w4-quick-wins-pack (d82cfbd6).
     This command collects: health checks, circuit breakers, services, routes count,

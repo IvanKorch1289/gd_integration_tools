@@ -11,7 +11,7 @@
 Extension points:
     - Pipeline / Exchange — DSL engine primitives
     - get_service / register_factory — runtime DI container
-    - register_infra_module — infrastructure-module DI (S172 M3 ARC-006)
+    - register_infra_module — infrastructure-module DI (ARC-006)
     - app_state_singleton — singleton decorator for FastAPI app state
     - BaseError — корневой класс ошибок приложения
     - Clock — монотонные часы для метрик и timeouts
@@ -27,7 +27,7 @@ from src.backend.dsl.engine.exchange import Exchange
 from src.backend.dsl.engine.pipeline import Pipeline
 
 __all__ = [
-    # AI Tool Policy (S170 P0-7)
+    # AI Tool Policy
     "AgentToolPolicy",
     # Errors
     "BaseError",
@@ -52,15 +52,15 @@ __all__ = [
     "BaseAdmin",
     # App State decorator
     "app_state_singleton",
-    # Composition-bound extension API (S172 P1).
+    # Composition-bound extension API.
     "get_scheduler_provider",
     # DI Container (runtime services)
     "get_service",
     "is_extension_path",
     "register_factory",
-    # DI infrastructure-module registry (S172 M3 ARC-006)
+    # DI infrastructure-module registry (ARC-006)
     "register_infra_module",
-    # Jupyter Hub (S170 NEW)
+    # Jupyter Hub (NEW)
     "run_hub_notebook",
     "unregister_infra_module",
 ]
@@ -132,7 +132,7 @@ def __getattr__(name: str):  # type: ignore[no-untyped-def]
         from src.backend.dsl.workflow import spec as _workflow_spec
 
         return getattr(_workflow_spec, name)
-    # S172 M3 ARC-006 — Extension DI infrastructure-module registry.
+    # ARC-006 — Extension DI infrastructure-module registry.
     if name == "register_infra_module":
         from src.backend.core.di.module_registry import register_extension_module
 

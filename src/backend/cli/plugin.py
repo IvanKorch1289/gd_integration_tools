@@ -123,7 +123,7 @@ def plugin_serve(
     port: int = typer.Option(8001, "--port", help="Порт backend dev-сервера"),
     watch: bool = typer.Option(False, "--watch", help="Hot-reload через watchfiles"),
 ) -> None:
-    """Sprint 14 K5 W4: запуск local dev-сервера с одним плагином."""
+    """запуск local dev-сервера с одним плагином."""
     from importlib import util as _util  # noqa: PLC0415
 
     pds_path = Path(__file__).resolve().parent / "tools" / "plugin_dev_server.py"
@@ -154,7 +154,7 @@ def plugin_publish(
     skip_cosign: bool = typer.Option(False, "--skip-cosign"),
     skip_upload: bool = typer.Option(False, "--skip-upload"),
 ) -> None:
-    """Sprint 14 W3: bundle + SBOM + cosign + upload плагина."""
+    """bundle + SBOM + cosign + upload плагина."""
     from tools.publish_plugin import PublishConfig  # noqa: PLC0415
     from tools.publish_plugin import run as publish_run
 
