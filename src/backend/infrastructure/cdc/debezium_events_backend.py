@@ -16,7 +16,7 @@ Schema Debezium-события (упрощённо)::
 
 Backend парсит это в `CDCEvent` и поддерживает Kafka offset-cursor.
 
-S168 W14 P0-1: 322-LOC implementation, не scaffold.
+322-LOC implementation, не scaffold.
 
 Реализация использует ``aiokafka`` (НЕ faststream — faststream wheels
 отсутствуют под Python 3.14). Поддерживает subscribe/ack/replay/close
@@ -63,7 +63,7 @@ def parse_debezium_event(
     :param kafka_offset: смещение message в partition (для cursor).
     :param kafka_partition: номер partition.
     :param topic: полное имя Kafka topic (``<prefix>.<table>``).
-        S178 fix: cursor теперь сохраняет topic для корректного
+        cursor теперь сохраняет topic для корректного
         ``TopicPartition`` в ``ack()``/``replay()``. Раньше использовался
         ``backend="debezium"`` как topic — ломалось для tables с разными prefixes.
     :returns: ``CDCEvent`` или ``None`` если payload не Debezium-формат.
@@ -100,7 +100,7 @@ def parse_debezium_event(
 
 
 class DebeziumEventsCDCBackend(CDCSource):
-    """Kafka-Debezium CDC backend (production-ready S62 W2).
+    """Kafka-Debezium CDC backend (production-ready).
 
     Реализует полный subscribe/ack/replay loop через ``aiokafka``:
     1. ``subscribe()`` стартует ``AIOKafkaConsumer`` с filter на
@@ -157,7 +157,7 @@ class DebeziumEventsCDCBackend(CDCSource):
     async def _ensure_consumer(self, topics: list[str]) -> Any:
         """Lazy-init ``AIOKafkaConsumer`` и подписка на topics.
 
-        S62 W2: создаётся per ``subscribe()`` call, закрывается в
+        создаётся per ``subscribe`` call, закрывается в
         ``close()``. Reuse на несколько subscribe cycles не
         поддерживается (Kafka best practice — 1 consumer = 1 lifetime).
         """
@@ -188,7 +188,7 @@ class DebeziumEventsCDCBackend(CDCSource):
     ) -> AsyncIterator[CDCEvent]:
         """Подписаться на Kafka topics ``<prefix>.<table>``.
 
-        Production flow (S62 W2):
+        Production flow:
           1. ``aiokafka.AIOKafkaConsumer`` с filter на topics.
           2. Если ``start_cursor`` задан — ``consumer.seek()`` к offset.
           3. Per-message: ``orjson.loads`` → ``parse_debezium_event`` → yield.
@@ -246,7 +246,7 @@ class DebeziumEventsCDCBackend(CDCSource):
 
     async def ack(self, cursor: CDCCursor) -> None:
         """Commit Kafka-offset через ``consumer.commit()`` (at-least-once)."""
-        # Always log cursor (S62 W2) — даже если consumer не стартовал
+        # Always log cursor — даже если consumer не стартовал
         # (важно для диагностики pending offsets после restart)
         self._cursor_log.append(cursor)
         if self._consumer is None:
@@ -259,7 +259,7 @@ class DebeziumEventsCDCBackend(CDCSource):
             )
 
             partition_str, offset_str = cursor.value.split(":")
-            # S178 fix: use cursor.topic (actual Kafka topic), not cursor.backend
+            # use cursor.topic (actual Kafka topic), not cursor.backend
             # (which is just "debezium" identifier). Fallback to cursor.backend
             # for backward-compat с cursor'ами до fix.
             topic = cursor.topic or cursor.backend
@@ -279,7 +279,7 @@ class DebeziumEventsCDCBackend(CDCSource):
         Note: требует что consumer ещё активен. Используется для
         recovery после сбоя downstream-обработчика.
 
-        S62 W2: replay reset'ит ``_stopped`` event (иначе после
+        replay reset'ит ``_stopped`` event (иначе после
         ``close()`` main loop сразу выходит). Replay может быть
         вызван только если consumer ещё жив (не closed).
         """
@@ -294,7 +294,7 @@ class DebeziumEventsCDCBackend(CDCSource):
             from aiokafka import TopicPartition  # type: ignore[import-not-found]
 
             partition_str, offset_str = start_cursor.value.split(":")
-            # S178 fix: use cursor.topic (actual Kafka topic), not cursor.backend.
+            # use cursor.topic (actual Kafka topic), not cursor.backend.
             topic = start_cursor.topic or start_cursor.backend
             tp = TopicPartition(topic, int(partition_str))
             self._consumer.seek(tp, int(offset_str))
@@ -335,7 +335,7 @@ class DebeziumEventsCDCBackend(CDCSource):
     async def close(self) -> None:
         """Закрыть Kafka consumer (graceful shutdown).
 
-        S62 W2: оставляем ``self._consumer`` instance для post-mortem
+        оставляем ``self._consumer`` instance для post-mortem
         (verify commits/seeks в tests). Реальный ``consumer.stop()``
         вызывается, но instance не None — caller может проверить
         ``.stopped`` флаг. Для полной reset — explicit
@@ -352,7 +352,7 @@ class DebeziumEventsCDCBackend(CDCSource):
     async def health_check(
         self, *, mode: Literal["fast", "deep"] = "fast"
     ) -> dict[str, Any]:
-        """Health probe для HealthAggregator (Sprint 170 M2 Phase 1)."""
+        """Health probe для HealthAggregator."""
         try:
             import time
 

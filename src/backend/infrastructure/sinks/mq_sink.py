@@ -1,10 +1,10 @@
-"""MqSink — публикация в Kafka / RabbitMQ / Redis-Streams (Wave 3.1).
+"""MqSink — публикация в Kafka / RabbitMQ / Redis-Streams.
 
 Реализован через FastStream-publishers (broker уже в стеке проекта,
 см. ``infrastructure/messaging/``). Lazy-импорт конкретного broker'а
 по полю :attr:`broker`.
 
-Wave 3 поднимает FastStream до ``>=0.6.7`` (см. pyproject.toml) —
+поднимает FastStream до ``>=0.6.7`` (см. pyproject.toml)
 breaking changes в 0.6 затрагивают `RabbitRouter.max_consumers`
 default; здесь используется только `Broker.publish(...)`, который
 стабилен между 0.5/0.6.

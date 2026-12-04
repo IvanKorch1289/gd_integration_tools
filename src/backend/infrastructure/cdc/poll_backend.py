@@ -3,7 +3,7 @@
 # (см. ``clients/external/cdc/_identifiers.py``, ADR-0112/ADR-0384);
 # значения передаются bind-параметрами (``%s``).
 
-"""R2.1 + S93 W4 — `PollCDCBackend`: universal polling-based CDC.
+"""R2.1 + — `PollCDCBackend`: universal polling-based CDC.
 
 Реализация ``CDCSource`` Protocol поверх существующего
 ``infrastructure.clients.external.cdc._PollingStrategy``. Опционально
@@ -18,7 +18,7 @@ Production path: ``ListenNotifyCDCBackend`` (PG) или
 * Не обнаруживает DELETE.
 * Подходит для любой БД с поддержкой timestamp-колонок.
 
-ADR-0384 (волна 16, кластер X5):
+ADR-0384 (кластер X5):
 
 * курсор — составной ``(timestamp, PK)``: строки с одинаковым timestamp
   не теряются на границе батча;
@@ -138,7 +138,7 @@ class PollCDCBackend(CDCSource):
         :param batch_size: максимальное число записей за один poll.
         :param feed: опциональный async iter dict'ов для test/dev mode
             (in-memory event injection без БД).
-        :param sql_executor: Sprint 12 P1-4 — optional callable для polling
+        :param sql_executor: — optional callable для polling
             mode. Принимает ``(sql: str, params: list)`` и возвращает list of
             dicts (rows). Если None — polling mode не реализован (ADR-0384).
         :param table: имя таблицы для polling. Если None — используется
@@ -465,7 +465,7 @@ class PollCDCBackend(CDCSource):
     async def health_check(
         self, *, mode: Literal["fast", "deep"] = "fast"
     ) -> dict[str, Any]:
-        """Health probe для HealthAggregator (Sprint 170 M2 Phase 1).
+        """Health probe для HealthAggregator.
 
         Returns:
             Статус backend'а. ``not_implemented`` — если polling-режим

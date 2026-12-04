@@ -1,4 +1,4 @@
-"""S3 client pool package (S56 W3 decomp from s3_pool.py 591 LOC).
+"""S3 client pool package.
 
 2 classes decomposed в 2 files:
 - ``base.py``: BaseS3Client (15 methods, abstract)
@@ -11,21 +11,15 @@ from __future__ import annotations
 
 from typing import Any as Any
 
-from src.backend.core.config.settings import (
-    settings,  # S71 W1 fix: S56 W3 decomp lost this import
-)
-from src.backend.infrastructure.clients.storage.s3_pool.base import (
-    BaseS3Client,  # S56 W3: re-export
-)
-from src.backend.infrastructure.clients.storage.s3_pool.client import (
-    S3Client,  # S56 W3: re-export
-)
+from src.backend.core.config.settings import settings
+from src.backend.infrastructure.clients.storage.s3_pool.base import BaseS3Client
+from src.backend.infrastructure.clients.storage.s3_pool.client import S3Client
 
 __all__ = ("BaseS3Client", "S3Client", "get_s3_client")
 
 
 def get_s3_client() -> S3Client:
-    """Lazy singleton ``S3Client`` (Wave 6.1).
+    """Lazy singleton ``S3Client``.
 
     aiobotocore — опциональная зависимость; ``S3Client.__init__`` лениво
     обходит её отсутствие. Откладываем инициализацию до первого

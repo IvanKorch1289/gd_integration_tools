@@ -1,4 +1,4 @@
-"""Redis transport для CertStore subscribe_updates (S171 M22, D257).
+"""Redis transport для CertStore subscribe_updates (D257).
 
 Pub/Sub-based multi-instance cert invalidation.
 Pattern (D257, Ponytail): thin wrapper над redis.asyncio.

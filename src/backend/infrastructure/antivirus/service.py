@@ -1,4 +1,4 @@
-"""HTTP-фасад антивирусной проверки (Sprint 0 — antivirus dedup).
+"""HTTP-фасад антивирусной проверки (antivirus dedup).
 
 Сервисный слой над внешним AV API: проверка байтового потока, файла из
 S3, scan+upload pipeline. Используется как самостоятельный
@@ -239,7 +239,7 @@ class AntivirusService:
     async def health_check(
         self, *, mode: Literal["fast", "deep"] = "fast"
     ) -> dict[str, Any]:
-        """S191 fix: real probe через существующий ping/connect метод.
+        """real probe через существующий ping/connect метод.
 
         Returns:
             Dict со status (ok/degraded/down), latency_ms, error.

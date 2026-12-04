@@ -1,4 +1,4 @@
-"""W23 — общие helper'ы жизненного цикла Source.
+"""общие helper'ы жизненного цикла Source.
 
 Выносит повторяющийся код graceful-cancel задачи: при ``stop()`` мы
 отменяем asyncio.Task и игнорируем ``CancelledError``, но любую другую

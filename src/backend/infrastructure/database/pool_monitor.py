@@ -77,7 +77,7 @@ class PoolMonitor:
         try:
             from src.backend.infrastructure.database.database import db_initializer
 
-            # Cycle 172 (MEDIUM-07): атрибут называется ``async_engine``,
+            # (MEDIUM-07): атрибут называется ``async_engine``,
             # а читался ``_async_engine``. ``AttributeError`` глотался
             # ниже, поэтому ``collect_stats()`` **всегда** возвращал
             # ``None`` — мониторинг пула не работал ни разу.

@@ -1,4 +1,4 @@
-"""Cert file watcher + hot-reload (S171 M16).
+"""Cert file watcher + hot-reload.
 
 При изменении/добавлении/удалении .pem/.crt файла в cert_watch_path
 CertStore автоматически обновляется + уведомляет подписчиков через
@@ -66,7 +66,7 @@ class CertFileWatcher:
     async def _on_file_event(self, file_path: Path, event_type: str) -> None:
         """Обработать событие файла (add/modify/delete).
 
-        S176: sync FS read обёрнут в ``asyncio.to_thread`` чтобы не блокировать
+        sync FS read обёрнут в ``asyncio.to_thread`` чтобы не блокировать
         event loop при больших cert-файлах (>10KB).
         """
         if not self._should_handle(file_path):

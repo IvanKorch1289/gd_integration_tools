@@ -1,4 +1,4 @@
-"""E2B Code Interpreter — реализация :class:`CodeSandbox` (Wave 1.7).
+"""E2B Code Interpreter — реализация :class:`CodeSandbox`.
 
 `e2b-code-interpreter` запускает изолированный Python-runtime в облачной
 sandbox-инфраструктуре e2b.dev. Capability ``code.execute`` проверяется

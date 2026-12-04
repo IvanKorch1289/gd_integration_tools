@@ -1,4 +1,4 @@
-"""W23.8 — :class:`WebSocketSource` (reverse client-stream).
+"""class:`WebSocketSource` (reverse client-stream).
 
 Подключается как WebSocket-клиент к удалённому endpoint и эмитит каждое
 полученное сообщение как ``SourceEvent``. Используется для приёма
@@ -94,7 +94,7 @@ class WebSocketSource:
                 "websockets не установлен; добавь его в pyproject.toml."
             ) from exc
 
-        # S172 (Wave S2): capability check на старте WS-сессии.
+        # capability check на старте WS-сессии.
         # Делается один раз — auth на каждое сообщение было бы слишком
         # дорого (WS-сессии могут жить часами).
         if not await check_source_capability(

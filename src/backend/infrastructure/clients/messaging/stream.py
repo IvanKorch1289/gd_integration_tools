@@ -30,7 +30,7 @@ def _safe_repr_message(payload: Any, limit: int = 500) -> str:
 def _inject_correlation_id_headers(headers: dict[str, Any] | None) -> dict[str, Any]:
     """Дополнить FastStream-headers ``correlation_id`` из ContextVar.
 
-    Sprint 17 K3 W3 (D12). Caller-override (явный ключ ``correlation_id``)
+    (D12). Caller-override (явный ключ ``correlation_id``)
     сохраняется. При пустом ContextVar header не добавляется.
     Идентичная семантика с ``OutboxRepository._merge_context_headers``.
     """
@@ -298,8 +298,8 @@ class StreamClient:
     ) -> None:
         """Synchronous publish в RabbitMQ через FastStream router.
 
-        S17 K3 W3 (D12): correlation_id из ContextVar инжектируется в
-        AMQP headers. CB-фасад обеспечивает resilience (Wave 6.2).
+        (D12): correlation_id из ContextVar инжектируется в
+        AMQP headers. CB-фасад обеспечивает resilience.
         """
         cid_headers = _inject_correlation_id_headers(None)
         breaker = breaker_registry.get_or_create("rabbit:publish", BreakerSpec())
@@ -316,7 +316,7 @@ class StreamClient:
     ) -> None:
         """Publish в Redis Streams через FastStream router.
 
-        S17 K3 W3 (D12): correlation_id из ContextVar добавляется в headers,
+        (D12): correlation_id из ContextVar добавляется в headers,
         если caller не передал явное значение.
         """
         merged_headers = _inject_correlation_id_headers(headers)
@@ -382,7 +382,7 @@ class StreamClient:
     ) -> None:
         """Publish в Kafka через FastStream router.
 
-        S17 K3 W3 (D12): correlation_id из ContextVar добавляется в headers
+        (D12): correlation_id из ContextVar добавляется в headers
         перед публикацией.
         """
         if self.kafka_router is None:
@@ -404,7 +404,7 @@ class StreamClient:
     async def health_check(
         self, *, mode: Literal["fast", "deep"] = "fast"
     ) -> dict[str, Any]:
-        """Health probe для HealthAggregator (Sprint 170 M2 Phase 1)."""
+        """Health probe для HealthAggregator."""
         try:
             import time
 

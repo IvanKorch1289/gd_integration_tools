@@ -1,6 +1,6 @@
 """CRUD-миксин репозитория SQLAlchemy.
 
-Cycle 172 (MEDIUM-13): ``SQLAlchemyRepository`` — God-object (491 LOC,
+(MEDIUM-13): ``SQLAlchemyRepository`` — God-object (491 LOC,
 11 публичных методов). Вынесена CRUD-часть; публичное имя класса
 ``SQLAlchemyRepository`` сохранено (см. ``sqlalchemy.py``).
 """
@@ -249,7 +249,7 @@ class CRUDMixin[ConcreteTable: BaseModel](AbstractRepository[ConcreteTable]):
     async def delete(self, session: AsyncSession, key: str, value: Any) -> int | None:
         """Удалить объект из таблицы по ключу и значению.
 
-        S83 W2 (V2 P0 N1): возвращает ID удалённого объекта (или None),
+        (V2 P0 N1): возвращает ID удалённого объекта (или None),
         чтобы caller мог залогировать audit event. Раньше возвращал None
         → audit терял информацию что именно удалено.
 

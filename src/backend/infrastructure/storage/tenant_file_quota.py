@@ -1,4 +1,4 @@
-"""Cycle-15 (D-AUDIT-1507): tenant-scoped file storage quotas.
+"""(D-AUDIT-1507): tenant-scoped file storage quotas.
 
 Назначение:
     Multi-tenant S3-окружения подвержены resource exhaustion при
@@ -9,7 +9,7 @@
     2. ``max_bytes`` — максимальный суммарный объём (bytes) в tenant scope.
 
 Реализация:
-    Redis-counter pattern (S75 W3 #4, ADR-NEW-7): атомарные
+    Redis-counter pattern (ADR-NEW-7): атомарные
     :meth:`redis.incr`/:meth:`redis.incrby` + TTL на ключах для
     eventual cleanup. На upload — pre-check (count + bytes) и post-check
     (increment). На delete — decrement.
@@ -46,9 +46,9 @@ Redis key schema:
     - Без QuotaConfig: use defaults (см. class defaults)
 
 Refs:
-    - D-AUDIT-1507 (cycle-15) — tenant file quotas;
-    - ADR-NEW-7 (S75 W3 #4) — Redis-counter quota pattern;
-    - S75 W3 — multi-tenant resource limits design.
+    - D-AUDIT-1507 — tenant file quotas;
+    - ADR-NEW-7 — Redis-counter quota pattern;
+    - multi-tenant resource limits design.
 """
 
 from __future__ import annotations
@@ -143,7 +143,7 @@ class QuotaCheckResult:
 
 
 class TenantFileQuotaManager:
-    """Cycle-15 (D-AUDIT-1507): tenant-scoped file storage quota manager.
+    """(D-AUDIT-1507): tenant-scoped file storage quota manager.
 
     Использует Redis-counter pattern для атомарного tracking'а
     ``(file_count, file_bytes)`` per-tenant. Без Redis — fail-OPEN
@@ -382,7 +382,7 @@ def get_tenant_file_quota_manager() -> TenantFileQuotaManager:
         redis = app_state_singleton("redis_kv_client", factory=None)  # type: ignore[call-overload]
         return TenantFileQuotaManager(redis_client=redis)
     except (ImportError, AttributeError, RuntimeError, KeyError) as di_exc:
-        # cycle-9/D-AUDIT-1702: narrow exceptions + observability.
+        # D-AUDIT-1702: narrow exceptions + observability.
         # ImportError — app_state_singleton missing, AttributeError —
         # API change, RuntimeError — DI unavailable, KeyError —
         # singleton not registered.

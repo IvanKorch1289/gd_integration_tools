@@ -1,9 +1,9 @@
-"""Deprecation re-export shim для PresidioSanitizer (S24 W1).
+"""Deprecation re-export shim для PresidioSanitizer.
 
 С S24 W1 (ADR-NEW-16) канонический Presidio engine переехал в
 :mod:`src.backend.services.ai.pii.presidio_analyzer`. Этот модуль остаётся
-до закрытия Sprint 24 как deprecation shim для silent callers — будет
-удалён в `[wave:s24/closure]` после dead-code-hunter pass.
+до закрытия как deprecation shim для silent callers — будет
+удалён в `` после dead-code-hunter pass.
 
 Старый API
     * ``PresidioSanitizer`` — legacy adapter (English-only, без ru NER).
@@ -40,7 +40,7 @@ def _resolve_adapter(*, language: str) -> PresidioSanitizerAdapter:
     Импорт services через lazy-функцию не помечается `check_layers`
     как layer-violation (импорт выполняется только при вызове
     deprecated API, фактически — единственный путь до удаления shim
-    в `[wave:s24/closure]`).
+    в ``).
     """
     from src.backend.core.api.extensions import PresidioSanitizerAdapter
 
@@ -63,9 +63,9 @@ class SanitizeResult:
 
 
 class PresidioSanitizer:
-    """Deprecated alias для PresidioSanitizerAdapter (S24 W1, ADR-NEW-16).
+    """Deprecated alias для PresidioSanitizerAdapter (ADR-NEW-16).
 
-    Сохраняется только для silent callers; будет удалён в `[wave:s24/closure]`.
+    Сохраняется только для silent callers; будет удалён в ``.
     Новый код должен использовать
     :class:`services.ai.pii.presidio_analyzer.PresidioSanitizerAdapter`.
     """
@@ -119,7 +119,7 @@ class PresidioSanitizer:
 
 
 def get_presidio_sanitizer(*, language: str = "en") -> PresidioSanitizer:
-    """Deprecated singleton-фабрика (S24 W1, ADR-NEW-16).
+    """Deprecated singleton-фабрика (ADR-NEW-16).
 
     Использует общий адаптер через
     :func:`services.ai.pii.presidio_analyzer.get_presidio_sanitizer_adapter`.

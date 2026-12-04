@@ -1,6 +1,6 @@
 """Observability bridge — lazy accessors for ``observability.*`` and logging.
 
-Extracted from the monolithic ``infrastructure_facade.py`` (S171 decomp).
+Extracted from the monolithic ``infrastructure_facade.py``.
 Each accessor performs a lazy import so that infrastructure modules are
 not loaded until first call, preserving import-time isolation (D102).
 
@@ -44,7 +44,7 @@ def get_correlation_id() -> str:
     вызывает underlying function и возвращает её value,
     а не саму function.
 
-    S171 M12 R4 #3 fix: ранее возвращалась function <get_correlation_id>,
+    R4 #3 fix: ранее возвращалась function <get_correlation_id>,
     что ломало audit_service.emit (test_emit_uses_correlation_id_from_contextvar).
     """
     from src.backend.infrastructure.observability.correlation import (
@@ -156,11 +156,11 @@ def get_logger_factory() -> Any:
 def get_default_labels_attr(name: str) -> Any:
     """Возвращает атрибут ``core.utils.metrics_registry.<name>`` (DEFAULT_LABELS).
 
-    Cycle 29 P1-#4 retrospective fix: was importing from
+    retrospective fix: was importing from
     ``infrastructure.observability`` (removed in cycle 29 commit f02f1f34).
     Now imports from canonical core source.
 
-    Cycle 85 L2 fix: ``from src.backend.core.utils import metrics_registry``
+    ``from src.backend.core.utils import metrics_registry``
     resolves to the **singleton instance** (because ``__all__`` re-exports
     ``metrics_registry`` the instance alongside ``DEFAULT_LABELS`` and
     ``MetricsRegistry`` the class). Need to use ``importlib`` to get the

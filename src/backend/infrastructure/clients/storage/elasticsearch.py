@@ -57,7 +57,7 @@ class ElasticSearchClient:
             "verify_certs": self._verify_certs,
             "request_timeout": self._request_timeout,
             "max_retries": self._max_retries,
-            # Round 61 (Ponytail): httpxasync transport вместо default aiohttp.
+            # (Ponytail): httpxasync transport вместо default aiohttp.
             # Устраняет дублирование HTTP-клиентов: httpx (canonical)
             # + aiohttp (legacy transitive dep). elastic-transport имеет
             # встроенный HttpxAsyncHttpNode (key='httpxasync') с lazy-import
@@ -256,7 +256,7 @@ class ElasticSearchClient:
     async def health_check(
         self, *, mode: Literal["fast", "deep"] = "fast"
     ) -> dict[str, Any]:
-        """Health probe для HealthAggregator (Sprint 170 M2 Phase 1)."""
+        """Health probe для HealthAggregator."""
         try:
             import time
 

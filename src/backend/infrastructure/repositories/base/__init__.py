@@ -1,7 +1,7 @@
-"""Repository base classes (S64 W2 decomp from base.py 491 LOC).
+"""Repository base classes.
 
 Backward-compat: ``from src.backend.infrastructure.repositories.base import AbstractRepository`` works.
-Sprint 36 — ponytail (D111): PEP 562 ``__getattr__`` для разрыва import cycle
+ponytail (D111): PEP 562 ``__getattr__`` для разрыва import cycle
 ``infrastructure.repositories.base.sqlalchemy`` ↔ ``infrastructure.database.session_manager``.
 """
 

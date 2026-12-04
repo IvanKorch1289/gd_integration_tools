@@ -1,4 +1,4 @@
-"""APScheduler EVENT_JOB_ERROR → DLQ writer (Sprint 21 W4, G-09 closure).
+"""APScheduler EVENT_JOB_ERROR → DLQ writer (G-09 closure).
 
 Источник: PLAN.md V22.2 §4 + ADR-NEW-13 (RPACallPolicy) ассоциированно.
 

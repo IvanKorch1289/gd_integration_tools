@@ -1,4 +1,4 @@
-"""S55 W3 — state.py part of pg_runner_internals decomp.
+"""state.py part of pg_runner_internals decomp.
 
 Classes: WorkflowState.
 Funcs: .

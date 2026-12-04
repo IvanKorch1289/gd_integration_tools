@@ -11,7 +11,7 @@ from __future__ import annotations
 from dataclasses import dataclass
 from typing import Any
 
-# NB: порядок импортов критичен (S163 W3 lesson, см. ftp.py).
+# NB: порядок импортов критичен (lesson, см. ftp.py).
 # ``core.config.settings`` грузится ПЕРВЫМ — pre-breaks circular import chain
 # breaker → core.logging → infrastructure.logging → core.interfaces → breaker.
 from src.backend.core.resilience.breaker import BreakerSpec, get_breaker_registry
@@ -19,14 +19,14 @@ from src.backend.core.resilience.breaker import BreakerSpec, get_breaker_registr
 __all__ = ("AsyncSoapClient",)
 
 
-# S163 W4: единый canonical breaker для всех SOAP-вызовов (per endpoint можно
+# единый canonical breaker для всех SOAP-вызовов (per endpoint можно
 # расширить позже через Settings.endpoint). Pattern matching smtp.py:68-75.
 _SOAP_BREAKER = get_breaker_registry().get_or_create(
     "soap_async",
     BreakerSpec(name="soap_async", failure_threshold=5, recovery_timeout=60.0),
 )
 
-# S163 W10: retry для call(). Pattern из smtp.py:233-241 + ftp.py W8.
+# retry для call. Pattern из smtp.py:233-241 + ftp.py W8.
 # Retry при httpx/сетевых ошибках + TimeoutError. 3 попытки, exponential backoff.
 try:
     from src.backend.core.resilience.retry import make_async_retry
@@ -50,7 +50,7 @@ _soap_retry = (
 class AsyncSoapClient:
     """Минимальный async SOAP-клиент.
 
-    S163 W4: обёрнут в ``_SOAP_BREAKER.guard()`` для защиты от каскадных
+    обёрнут в ``_SOAP_BREAKER.guard`` для защиты от каскадных
     failures при недоступности SOAP-эндпоинта.
 
     Attrs:
@@ -68,7 +68,6 @@ class AsyncSoapClient:
     ) -> str:
         """Внутренняя SOAP call с retry-обёрткой.
 
-        S168 W10 P1-7: добавлен ``httpx.Limits`` для connection pool
         (по умолчанию httpx 100/20 — risk of FD exhaustion под burst).
         Per-call client оставлен для backward-compat (custom cert/timeout
         per endpoint), но с явным ``Limits`` чтобы не выходить за
@@ -82,7 +81,7 @@ class AsyncSoapClient:
         }
         if headers:
             hdr.update(headers)
-        # S191 fix: use make_http_client facade (WAF + capability gate)
+        # use make_http_client facade (WAF + capability gate)
         # вместо raw httpx.AsyncClient. Eliminates inline HTTP bypass.
         from src.backend.core.net.migration_helper import make_http_client
 

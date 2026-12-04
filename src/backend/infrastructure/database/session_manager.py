@@ -17,7 +17,7 @@ from src.backend.core.tenancy.sqlalchemy_filter import (
     register_external_engine,
 )
 
-# Cycle 172 (Wave 4.3): ``get_external_db_registry`` импортируется
+# ``get_external_db_registry`` импортируется
 # напрямую, поэтому ``patch("...session_manager.get_external_db_registry")``
 # в тестах бьёт по **другому** объекту модуля, если ``sys.modules`` был
 # перезаполнен (outbox-тесты подменяют session_manager заглушкой, а
@@ -26,7 +26,7 @@ from src.backend.core.tenancy.sqlalchemy_filter import (
 # ``settings.external_databases.profiles`` — который требует
 # EXT_DB_<PROFILE>_USERNAME в env.
 #
-# Решение — тот же module-level lookup, что в ``accessors.py`` (S145 W3):
+# Решение — тот же module-level lookup, что в ``accessors.py``:
 # обращаемся к атрибуту пакета в момент вызова, а не к локальной ссылке.
 # Тест тогда может подменить пакетный экспорт, и он гарантированно
 # подхватится независимо от того, какой объект модуля лежит в sys.modules.
@@ -59,7 +59,7 @@ P = ParamSpec("P")
 R = TypeVar("R")
 
 #: Ошибки, при которых повторное установление соединения осмысленно.
-#: Cycle 172 (MEDIUM-10): ``max_retries`` был объявлен в конфиге, но не
+#: (MEDIUM-10): ``max_retries`` был объявлен в конфиге, но не
 #: читался ни одним читателем в DB-слое — настройка была мёртвой.
 #:
 #: Повтор делается **только** на этапе установления соединения. Тело
@@ -129,7 +129,7 @@ def is_retryable_transaction_error(exc: BaseException) -> bool:
     return state is not None and state in RETRYABLE_PG_CODES
 
 
-#: Ошибки, которые НЕ считаются отказом БД (Wave 16 / X4, ADR-0383).
+#: Ошибки, которые НЕ считаются отказом БД (X4, ADR-0383).
 #:
 #: ``NotFoundError`` — ожидаемый исход поиска, ``IntegrityError`` —
 #: ожидаемый исход записи (дубликат ключа). Раньше они проходили через
@@ -182,8 +182,8 @@ class DatabaseSessionManager:
         self.session_maker = session_maker
         self.db_name = db_name
         self.logger = db_logger
-        # S88 W2 (V2 P0 #6 HIGH): wire up tenant auto-filter (was dead code since
-        # S21 W0). Listeners реєструються на класі ``Session`` (SessionEvents),
+        # (V2 P0 #6 HIGH): wire up tenant auto-filter (was dead code since
+        # ). Listeners реєструються на класі ``Session`` (SessionEvents),
         # тому target аргумент ігнорується. Ідемпотентно через _INSTALLED.
         apply_tenant_filter()
         # ADR-0417: внешние профили БД — отдельный tenant-контур. Tenant-guard
@@ -192,7 +192,7 @@ class DatabaseSessionManager:
         # ``db_query_external`` / ``jdbc_query`` / ``batch_*`` не работают.
         if db_name != "main":
             register_external_engine(session_maker)
-        # Wave 6.2: per-DB circuit breaker. Параметры из settings.database.*.
+        # per-DB circuit breaker. Параметры из settings.database.*.
         self._breaker = breaker_registry.get_or_create(
             f"db:{db_name}",
             BreakerSpec(
@@ -205,7 +205,7 @@ class DatabaseSessionManager:
     async def _acquire_session(self) -> AsyncSession:
         """Открывает сессию, повторяя попытку при недоступности соединения.
 
-        Cycle 172 (MEDIUM-10): ``max_retries`` был объявлен в конфиге, но не
+        (MEDIUM-10): ``max_retries`` был объявлен в конфиге, но не
         читался ни одним читателем в DB-слое — настройка была мёртвой.
 
         Повтор выполняется через единый API ``core.resilience.retry``
@@ -280,7 +280,7 @@ class DatabaseSessionManager:
     async def transaction(self, session: AsyncSession) -> AsyncGenerator[None]:
         """Выполняет commit при успехе и rollback при ошибке.
 
-        ADR-0418 (волна 24) — два изменения относительно прежнего
+        ADR-0418 — два изменения относительно прежнего
         «yield → commit / rollback всего подряд»:
 
         * **BEGIN-этап повторяется при сериализационной ошибке.**
@@ -442,7 +442,7 @@ class DatabaseSessionManager:
 
         Параметр `isolation_level` сохранён для обратной совместимости.
 
-        Cycle 172 (CRITICAL-13): если вызывающий код **передал** сессию
+        (CRITICAL-13): если вызывающий код **передал** сессию
         явно (``method(session=my_session, ...)``), декоратор использует её
         и не управляет её lifecycle — commit/rollback остаются на вызывающем.
 
@@ -464,7 +464,7 @@ class DatabaseSessionManager:
                     kwargs.pop("session")
                     return await method(*args, session=provided_session, **kwargs)  # type: ignore[arg-type]
 
-                # Cycle 172 (HIGH-11): breaker'а оборачивал только
+                # (HIGH-11): breaker'а оборачивал только
                 # ``create_session()``. Все 11 методов ``SQLAlchemyRepository``
                 # идут через этот декоратор, а не через ``create_session()``,
                 # поэтому breaker ``db:main`` на основном CRUD-пути не
@@ -528,7 +528,7 @@ class DatabaseSessionManager:
 
 @lru_cache(maxsize=1)
 def get_main_session_manager() -> DatabaseSessionManager:
-    """Lazy singleton ``DatabaseSessionManager`` для main-БД (Wave 6.1)."""
+    """Lazy singleton ``DatabaseSessionManager`` для main-БД."""
     return DatabaseSessionManager(
         session_maker=get_db_initializer().async_session_maker, db_name="main"
     )
@@ -538,7 +538,7 @@ def get_main_session_manager() -> DatabaseSessionManager:
 def get_external_session_manager(profile_name: str) -> DatabaseSessionManager:
     """Возвращает session manager для внешней БД по profile_name.
 
-    Cycle 172 (LOW-03): менеджер создавался заново на **каждый** вызов, тогда
+    (LOW-03): менеджер создавался заново на **каждый** вызов, тогда
     как основной БД-кэшируется через ``@lru_cache``. Каждый новый экземпляр
     регистрировал собственный breaker ``db:<profile>`` в общем реестре —
     счётчики отказов обнулялись, и breaker не накапливал историю сбоев.
@@ -552,7 +552,7 @@ def get_external_session_manager(profile_name: str) -> DatabaseSessionManager:
 
 
 async def get_smart_read_session() -> AsyncGenerator[AsyncSession]:
-    """FastAPI Depends-совместимый генератор read-only сессии (S11 K2 W2).
+    """FastAPI Depends-совместимый генератор read-only сессии.
 
     Использует :class:`SmartSessionManager`: read-запросы идут на
     replica при доступности, иначе fallback на primary.
@@ -565,7 +565,7 @@ async def get_smart_read_session() -> AsyncGenerator[AsyncSession]:
 
 
 async def get_smart_write_session() -> AsyncGenerator[AsyncSession]:
-    """FastAPI Depends-совместимый генератор write-сессии (S11 K2 W2).
+    """FastAPI Depends-совместимый генератор write-сессии.
 
     Write-сессии всегда идут на primary engine; replica для write
     никогда не используется.
@@ -580,7 +580,7 @@ async def get_smart_write_session() -> AsyncGenerator[AsyncSession]:
 def __getattr__(name: str) -> DatabaseSessionManager:
     """Module-level lazy accessor для backward compat ``main_session_manager``.
 
-    Return type narrowed from ``Any`` to :class:`DatabaseSessionManager` (S3.5):
+    Return type narrowed from ``Any`` to :class:`DatabaseSessionManager`:
     единственный успешный return-path возвращает ``get_main_session_manager()``,
     все прочие имена приводят к ``AttributeError`` и, следовательно, не имеют
     значения для статической типизации.

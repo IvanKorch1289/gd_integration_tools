@@ -133,7 +133,7 @@ class SMSAdapter:
             try:
                 data = response.json()
             except (ValueError, TypeError) as json_exc:
-                # cycle-9/D-AUDIT-928: narrow exceptions + observability.
+                # D-AUDIT-928: narrow exceptions + observability.
                 # ValueError/json.JSONDecodeError для malformed JSON.
                 # Bare `except Exception` маскировал unrelated runtime
                 # errors (KeyError, TypeError).

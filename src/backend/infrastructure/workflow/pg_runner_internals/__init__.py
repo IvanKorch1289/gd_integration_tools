@@ -1,4 +1,4 @@
-"""pg_runner internals package (S55 W3 decomp from pg_runner_internals.py 618 LOC).
+"""pg_runner internals package.
 
 4 classes + 2 helpers decomposed в 4 files:
 - ``rows.py``: WorkflowEventRow, WorkflowInstanceRow (Pydantic-like rows)
@@ -14,20 +14,18 @@ Backward-compat: ``from src.backend.infrastructure.workflow.pg_runner_internals 
 from __future__ import annotations
 
 from src.backend.infrastructure.workflow.pg_runner_internals.event_store import (
-    WorkflowEventStore,  # S55 W3: re-export
-    _advisory_lock_key,  # S55 W3: re-export
-    _find_last_snapshot,  # S55 W3: re-export
+    WorkflowEventStore,
+    _advisory_lock_key,
+    _find_last_snapshot,
 )
 from src.backend.infrastructure.workflow.pg_runner_internals.instance_store import (
-    WorkflowInstanceStore,  # S55 W3: re-export
+    WorkflowInstanceStore,
 )
 from src.backend.infrastructure.workflow.pg_runner_internals.rows import (
-    WorkflowEventRow,  # S55 W3: re-export
-    WorkflowInstanceRow,  # S55 W3: re-export
+    WorkflowEventRow,
+    WorkflowInstanceRow,
 )
-from src.backend.infrastructure.workflow.pg_runner_internals.state import (
-    WorkflowState,  # S55 W3: re-export
-)
+from src.backend.infrastructure.workflow.pg_runner_internals.state import WorkflowState
 from src.backend.infrastructure.workflow.pg_runner_internals.step_audit import (
     AUDIT_CAPABILITY,  # ADR-0414: re-export
     PHASE_CANCELLED,

@@ -1,6 +1,6 @@
 """TokenRegistry — Redis-backed AES-GCM хранилище ``TokenMap`` для ``PIITokenizer``.
 
-Sprint 25 W4 / ADR-NEW-21 / ADR-0068.
+ADR-NEW-21 / ADR-0068.
 
 Назначение
 ----------
@@ -16,7 +16,7 @@ Value: ``orjson(TokenMap)`` — bytes-поля :class:`EncryptedValue` сери�
 в base64. TTL = ``policy.ttl_s`` через ``Redis.set(ex=ttl)``; Redis сам удаляет
 просроченные записи. ``cleanup_expired`` — defensive metric (count живых).
 
-Decisions (S25 W4, advisor 2026-05-25)
+Decisions (advisor 2026-05-25)
 --------------------------------------
 * ``EncryptedValue.ciphertext`` + ``EncryptedValue.tag`` хранятся **раздельно**
   (split ``aesgcm.encrypt(...)[:-16]``) — упрощает диагностику rotation.

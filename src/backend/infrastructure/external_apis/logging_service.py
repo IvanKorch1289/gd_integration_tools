@@ -245,7 +245,7 @@ class LoggerManager:
 
 @lru_cache(maxsize=1)
 def get_log_manager() -> LoggerManager:
-    """Lazy singleton ``LoggerManager`` (Wave 6.1).
+    """Lazy singleton ``LoggerManager``.
 
     Создание handler'ов и QueueListener откладывается до первого
     обращения, чтобы избежать сетевого resolve и привязки к event-loop'у

@@ -1,4 +1,4 @@
-"""Prometheus-метрики для NATS JetStream consumer lag (S13 K3 W5).
+"""Prometheus-метрики для NATS JetStream consumer lag.
 
 Метрики:
 
@@ -44,7 +44,7 @@ try:  # pragma: no cover
         labels=("stream", "consumer"),
     )
 except (ImportError, AttributeError, RuntimeError, ValueError) as metrics_init_exc:
-    # cycle-9/D-AUDIT-921: narrow exceptions + observability.
+    # D-AUDIT-921: narrow exceptions + observability.
     # ImportError — metrics_registry missing, AttributeError — counter
     # API changed, RuntimeError — registry not initialized, ValueError
     # — invalid label tuple. Bare `except Exception` маскировал unrelated
@@ -70,7 +70,7 @@ def record_consumer_info(info: dict[str, Any]) -> None:
             try:
                 consumer_info_errors.labels(stream=stream, consumer=consumer).inc()
             except (AttributeError, TypeError, ValueError) as counter_exc:
-                # cycle-9/D-AUDIT-922: narrow exceptions + observability.
+                # D-AUDIT-922: narrow exceptions + observability.
                 # AttributeError — labels API change, TypeError — invalid
                 # arg type, ValueError — invalid label value. Bare `except
                 # Exception` маскировал unrelated runtime errors (KeyError).
@@ -85,7 +85,7 @@ def record_consumer_info(info: dict[str, Any]) -> None:
         try:
             consumer_pending.labels(stream=stream, consumer=consumer).set(pending)
         except (AttributeError, TypeError, ValueError) as gauge_exc:
-            # cycle-9/D-AUDIT-922: см. выше — тот же narrow для gauge set.
+            # D-AUDIT-922: см. выше — тот же narrow для gauge set.
             import logging
 
             logging.getLogger(__name__).debug(

@@ -120,7 +120,7 @@ def _current_tenant() -> str:
         # Может быть object или str — берём tenant_id.
         return getattr(tenant, "tenant_id", None) or str(tenant) or "_system"
     except (AttributeError, TypeError) as exc:
-        # D-AUDIT-15001 fix (cycle 150): narrow от bare
+        # D-AUDIT-15001 fix: narrow от bare
         # 'except Exception: _' (swallow'ил SystemExit/KeyboardInterrupt
         # + unexpected exceptions) до конкретных типов.
         # _resolve_tenant_id helper может fail с:

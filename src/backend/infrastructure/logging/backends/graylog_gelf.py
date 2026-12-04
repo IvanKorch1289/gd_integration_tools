@@ -5,7 +5,7 @@ r"""``GraylogGelfLogSink`` — отправка логов в Graylog по пр�
 * ``udp`` — стандартный GELF UDP (быстрый, без подтверждений);
 * ``tcp`` — GELF TCP (с делимитером ``\\x00``, надёжнее, но медленнее);
   при ``use_tls=True`` соединение дополнительно оборачивается в TLS
-  (cycle 171, audit CRITICAL-04).
+  (audit CRITICAL-04).
 
 TLS
 ---
@@ -26,7 +26,7 @@ production отправлял логи с tenant-контекстом и PII **�
 не зависеть жёстко от ``pygelf`` / ``graypy``: если опциональный пакет
 не установлен, sink продолжает работать через сырой socket.
 
-Sprint 0 hotfix V16 (unit #9): persistent connection + async queue +
+V16 (unit #9): persistent connection + async queue +
 circuit breaker.
 
 Persistent connection
@@ -96,7 +96,7 @@ else:
 
 # Lazy-import breaker-зависимостей, чтобы разорвать circular import:
 # breaker.py → logging → factory → router → backends → graylog_gelf → breaker.py
-# (Sprint 39, mutmut baseline).
+# (mutmut baseline).
 def _lazy_breaker_imports() -> None:
     global _CircuitOpen, _Breaker, _BreakerSpec, _get_breaker_registry_fn
     if _CircuitOpen is None:
@@ -280,7 +280,7 @@ class GraylogGelfLogSink(LogSink):
     def close_sync(self) -> None:
         """Sync-закрытие сокетов без event loop.
 
-        Sprint 60 W1 — fix S-L7-3 (GELF FD leak ≥10K RPS).
+        S-L7-3 (GELF FD leak ≥10K RPS).
         Вызывается из ``atexit`` / signal-handler / sync-контекста,
         когда ``asyncio.to_thread`` уже не сработает (loop остановлен
         или недоступен). Гарантирует, что persistent UDP/TCP сокеты
@@ -406,7 +406,7 @@ class GraylogGelfLogSink(LogSink):
                 sock.setsockopt(socket.IPPROTO_TCP, socket.TCP_KEEPCNT, 3)
             sock.connect((self._host, self._port))
             if self._use_tls:
-                # Cycle 171 audit (CRITICAL-04): раньше use_tls игнорировался
+                # (CRITICAL-04): раньше use_tls игнорировался
                 # и логи (с tenant-контекстом и PII) уходили открытым текстом.
                 # Ошибка TLS-переговора пробрасывается: молчаливый откат на
                 # plaintext здесь означал бы утечку, поэтому его быть не должно.

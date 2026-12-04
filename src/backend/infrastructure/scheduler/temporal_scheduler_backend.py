@@ -1,8 +1,8 @@
 """TemporalSchedulerBackend — real implementation via temporalio Schedule API.
 
-**S105 W3 (replaces S18 W0 stub).**
+**(replaces stub).**
 
-Replaces the previous stub (S18 W0 scaffold, all methods threw
+Replaces the previous stub (scaffold, all methods threw
 :class:`NotImplementedError`). Uses real ``temporalio.client.Client``:
 
 * ``schedule_cron`` → ``client.create_schedule()`` с
@@ -189,7 +189,7 @@ class TemporalSchedulerBackend:
                 OSError,
                 ConnectionError,
             ) as delete_exc:
-                # cycle-9/D-AUDIT-1022: narrow exceptions + observability.
+                # D-AUDIT-1022: narrow exceptions + observability.
                 # RuntimeError — schedule not found, AttributeError —
                 # handle API change, OSError/ConnectionError — Temporal
                 # cluster unavailable.
@@ -291,7 +291,7 @@ class TemporalSchedulerBackend:
                 await handle.delete()
                 return True
             except (RuntimeError, AttributeError, KeyError) as sched_exc:
-                # cycle-9/D-AUDIT-1023: narrow exceptions + observability.
+                # D-AUDIT-1023: narrow exceptions + observability.
                 # RuntimeError — schedule not found, AttributeError —
                 # handle API change, KeyError — _oneshot_ids missing.
                 # Не schedule — пробуем как workflow.
@@ -306,7 +306,7 @@ class TemporalSchedulerBackend:
                 self._oneshot_ids.pop(job_id, None)
                 return True
         except (RuntimeError, AttributeError, OSError, ConnectionError) as outer_exc:
-            # cycle-9/D-AUDIT-1023: см. выше — outer cancel path.
+            # D-AUDIT-1023: см. выше — outer cancel path.
             import logging
 
             logging.getLogger(__name__).debug(
@@ -346,7 +346,7 @@ class TemporalSchedulerBackend:
                     }
                 )
         except (RuntimeError, AttributeError, OSError, ConnectionError) as list_exc:
-            # cycle-9/D-AUDIT-1024: narrow exceptions + observability.
+            # D-AUDIT-1024: narrow exceptions + observability.
             # RuntimeError — list_schedules not supported (old Temporal),
             # AttributeError — API change, OSError/ConnectionError — cluster
             # unavailable. list_schedules может не существовать в старых версиях.

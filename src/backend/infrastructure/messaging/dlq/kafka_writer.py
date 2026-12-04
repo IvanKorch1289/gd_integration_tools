@@ -1,7 +1,7 @@
-"""KafkaDLQWriter — публикует DLQEnvelope в Kafka topic (Sprint 9 K2 W1).
+"""KafkaDLQWriter — публикует DLQEnvelope в Kafka topic.
 
 Topic-name: ``dlq.{transport}`` (например ``dlq.http``, ``dlq.soap``).
-Сериализация: msgspec JSON (быстрее orjson по бенчмаркам Wave 7).
+Сериализация: msgspec JSON (быстрее orjson по бенчмаркам).
 
 Зависит от ``aiokafka.AIOKafkaProducer`` через lazy-import (избегаем
 import-cost в startup если Kafka не используется).
@@ -13,7 +13,7 @@ from typing import Any
 
 from src.backend.core.logging import get_logger
 
-# S165 W5: Purgatory Circuit Breaker для Kafka DLQ writer (Rule 6).
+# Purgatory Circuit Breaker для Kafka DLQ writer (Rule 6).
 # Per skill: import settings pre-loads core.config.settings, breaking
 # the circular chain breaker -> core.logging -> core.interfaces -> breaker.
 from src.backend.core.resilience.breaker import BreakerSpec, get_breaker_registry
@@ -27,7 +27,7 @@ logger = get_logger(__name__)
 
 
 def _get_kafka_dlq_breaker() -> Any:
-    """S165 W5: Module-level shared CB singleton for Kafka DLQ writer (per-call)."""
+    """Module-level shared CB singleton for Kafka DLQ writer (per-call)."""
     return get_breaker_registry().get_or_create(
         "kafka_dlq_writer",
         BreakerSpec(
@@ -67,7 +67,7 @@ class KafkaDLQWriter:
         Key = ``dlq_id`` (для idempotent-семантики с idempotent producer).
         """
         topic = f"{self._topic_prefix}{envelope.transport}"
-        # S165 W5: wrap Kafka send with Purgatory CB (Rule 6).
+        # wrap Kafka send with Purgatory CB (Rule 6).
         breaker = _get_kafka_dlq_breaker()
         async with breaker.guard():
             try:

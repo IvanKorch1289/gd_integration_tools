@@ -1,4 +1,4 @@
-"""HTTPSink — отправка REST-запроса через ``httpx`` (Wave 3.1)."""
+"""HTTPSink — отправка REST-запроса через ``httpx``."""
 
 from __future__ import annotations
 
@@ -53,7 +53,7 @@ class HttpSink(Sink):
     url: str
     method: str = "POST"
     headers: dict[str, str] = field(default_factory=dict)
-    timeout: float = DEFAULT_SINK_TIMEOUT_S  # Cycle 12: externalized to sinks/_timeouts
+    timeout: float = DEFAULT_SINK_TIMEOUT_S
     kind: SinkKind = field(default=SinkKind.HTTP, init=False)
 
     @with_breaker("http_sink")

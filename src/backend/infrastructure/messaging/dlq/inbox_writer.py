@@ -1,4 +1,4 @@
-"""InboxDLQWriter — пишет DLQEnvelope в Postgres table (Sprint 9 K2 W1).
+"""InboxDLQWriter — пишет DLQEnvelope в Postgres table.
 
 Используется когда messaging не настроен (dev_light) или как fallback при
 недоступности Kafka/RabbitMQ/NATS. Table ``dlq_inbox`` (см. миграции).
@@ -41,13 +41,13 @@ class InboxDLQWriter:
 
     Raises:
         ValueError: Если ``table_name`` — не валидный SQL-идентификатор
-            (S-30, Wave 13 Q18 — fail-fast до первого INSERT).
+            (S-30, Q18 — fail-fast до первого INSERT).
 
     """
 
     def __init__(self, *, session_factory: Any, table_name: str = "dlq_inbox") -> None:
         self._session_factory = session_factory
-        # S-30 (Wave 13, Q18): имя таблицы подставляется в SQL через
+        # S-30 (Q18): имя таблицы подставляется в SQL через
         # f-string — bind-параметры применимы только к значениям.
         self._table = validate_identifier(table_name, context="dlq.inbox_writer.table")
 

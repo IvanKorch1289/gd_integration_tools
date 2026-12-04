@@ -1,4 +1,4 @@
-"""S69 W1 sample refactor: local base64 codec для S3 infrastructure.
+"""sample refactor: local base64 codec для S3 infrastructure.
 
 TD-S65-W4 violation (1 из 122 remaining):
 ``src/backend/infrastructure/external_apis/s3.py:7`` →

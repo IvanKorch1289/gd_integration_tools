@@ -205,7 +205,7 @@ class ExpressBotClient:
 
     Генерирует JWT HS256 для каждого запроса. Методы возвращают ``sync_id`` —
     UUID для отслеживания асинхронных операций. Callback результаты принимает
-    entrypoint ``express/`` (см. Wave 4.2).
+    entrypoint ``express/`` (см.).
 
     Использование::
 

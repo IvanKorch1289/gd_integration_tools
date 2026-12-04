@@ -1,6 +1,6 @@
 """Transactional Outbox Repository — atomic INSERT в одной транзакции с бизнес-данными.
 
-Wave: ``[wave:s16/k2-w2-outbox-tx-atomic]`` — DoD-4 Sprint 16.
+Wave: ```` — DoD-4.
 
 Главный инвариант: запись `outbox_messages` происходит **в той же сессии**,
 что и бизнес-данные. Если процесс падает между INSERT-ами и commit() —
@@ -108,7 +108,7 @@ class OutboxRepository:
 
         Дополнительно: если ``headers`` не содержит ``correlation_id`` /
         ``tenant_id``, значения подтягиваются из ``RequestContext`` для
-        e2e-propagation в downstream consumers (S17 K3 W3).
+        e2e-propagation в downstream consumers.
         """
         merged_headers = self._merge_context_headers(headers)
         message = OutboxMessage(

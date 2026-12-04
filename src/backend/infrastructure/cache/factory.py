@@ -1,5 +1,5 @@
 # ruff: noqa: F401 — false positive (optional-import probe / re-export / availability check)
-"""Фабрика cache-бэкендов (Wave 2.2).
+"""Фабрика cache-бэкендов.
 
 Собирает корректную реализацию :class:`core.interfaces.CacheBackend`
 по :class:`core.config.services.CacheSettings`. Для прод-бэкендов
@@ -42,7 +42,7 @@ logger = get_logger("infrastructure.cache.factory")
 def _redis_client() -> Redis:
     """Достаёт raw redis-клиент (``redis.asyncio.Redis``) из синглтона.
 
-    Wave 18 (ADR-0391), дефект 1 (critical): раньше бралось
+    (ADR-0391), дефект 1 (critical): раньше бралось
     ``getattr(client, "_raw_client", None) or getattr(client, "client", None)``.
     У ``RedisClient`` нет ``_raw_client``, а property ``client`` возвращает
     ``self`` → в ``RedisBackend`` попадала обёртка → ``AttributeError:
@@ -76,7 +76,7 @@ def _redis_client() -> Redis:
 def register_backend_in_invalidator(backend: CacheBackend) -> None:
     """Регистрирует backend в глобальном ``CacheInvalidator``.
 
-    Wave 18 (ADR-0391), дефект 5 (medium): ``CacheInvalidator._backends``
+    (ADR-0391), дефект 5 (medium): ``CacheInvalidator._backends``
     был пуст — ``add_backend()`` не вызывался нигде в ``src/`` → tag- и
     pattern-инвалидация всегда возвращала 0 (no-op).
 
@@ -84,7 +84,7 @@ def register_backend_in_invalidator(backend: CacheBackend) -> None:
 
     ADR-0401: функция сделана публичной, потому что регистрировать
     backend'ы должен не только primary (Redis), но и fallback-уровни
-    L1/L3 — иначе tag-инвалидация очищала только primary-тир, и после
+    иначе tag-инвалидация очищала только primary-тир, и после
     отказа Redis клиент получал stale-значения из fallback'а.
 
     Args:
@@ -187,10 +187,10 @@ def _resolve_cache_settings(settings: CacheSettings | str | None) -> CacheSettin
 def create_cache_backend(settings: CacheSettings | str | None = None) -> CacheBackend:
     """Возвращает CacheBackend в соответствии с :class:`CacheSettings`.
 
-    Cycle 34 B-03 fix: возвращённый backend обёрнут в
+    B-03 fix: возвращённый backend обёрнут в
     :class:`TenantCacheBackend <src.backend.infrastructure.cache.tenant_wrapper.TenantCacheBackend>`
     для автоматического tenant-namespacing всех cache-keys. Это закрывает
-    cache poisoning (S21 K1 W2, B-03) — defense-in-depth поверх PG RLS.
+    cache poisoning (B-03) — defense-in-depth поверх PG RLS.
 
     Поведение wrapper'а контролируется ``feature_flags.tenant_cache_prefix_enabled``:
     - True (default): ключи получают префикс ``tenant:{id}:`` (или
@@ -246,7 +246,7 @@ def create_cache_backend(settings: CacheSettings | str | None = None) -> CacheBa
         feature_flags.tenant_cache_prefix_enabled,
     )
     wrapped = TenantCacheBackend(backend)
-    # Wave 18 (ADR-0391), дефект 5: регистрируем backend в инвалидаторе —
+    # (ADR-0391), дефект 5: регистрируем backend в инвалидаторе
     # иначе tag/pattern-инвалидация остаётся no-op (всегда 0).
     register_backend_in_invalidator(wrapped)
     return wrapped

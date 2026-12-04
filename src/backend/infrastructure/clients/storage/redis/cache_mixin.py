@@ -13,7 +13,7 @@ from src.backend.infrastructure.clients.storage.redis._protocol import (
 redis_logger = get_logger("redis")
 
 
-# S178 fix: batch limit для bulk_get/bulk_set (anti-misuse protection).
+# limit для bulk_get/bulk_set (anti-misuse protection).
 # 1000 keys — достаточно для большинства use-cases, защищает pipeline от
 # blocking при случайном misuse (например, list comprehension с
 # неправильной размерностью).
@@ -27,9 +27,9 @@ async def _unlink_each(conn: Redis, keys: list[Any]) -> int:
     """UNLINK по одному ключу за вызов — cluster-safe.
 
     Multi-key ``UNLINK`` (``conn.unlink(*keys)``) в RedisCluster бросает
-    ``CROSSSLOT``: ключи попадают в разные hash-слоты. Волна 13 починила
+    ``CROSSSLOT``: ключи попадают в разные hash-слоты. починила
     только ``RedisBackend.delete`` — mixin оставался непочиненным
-    (wave 18, ADR-0391).
+    (ADR-0391).
 
     ponytail: потолок решения — до N round-trip'ов (по одному на ключ)
     вместо одного multi-key UNLINK; это осознанный компромисс в пользу
@@ -53,7 +53,7 @@ async def _unlink_each(conn: Redis, keys: list[Any]) -> int:
 
 
 class CacheMixin(_RedisClientProtocol):
-    """cache ops (decode + simple + bulk + pattern delete) для RedisClient. S59 W3 extraction."""
+    """cache ops (decode + simple + bulk + pattern delete) для RedisClient. extraction."""
 
     __slots__ = ()
 
@@ -72,7 +72,7 @@ class CacheMixin(_RedisClientProtocol):
         ``getattr(client, "_raw_client", None) or getattr(client, "client", None)``
         — у ``RedisClient`` нет ``_raw_client``, а property ``client``
         возвращает ``self`` → в бэкенд попадала обёртка → ``AttributeError``
-        → Redis не использовался вообще (wave 18, ADR-0391).
+        → Redis не использовался вообще (ADR-0391).
 
         Returns:
             Экземпляр ``redis.asyncio.Redis`` (или ``RedisCluster``).
@@ -168,13 +168,12 @@ class CacheMixin(_RedisClientProtocol):
         )
 
     async def bulk_get(self, keys: list[str]) -> list[bytes | None]:
-        """Batch-чтение через non-transactional pipeline (Sprint 0).
+        """Batch-чтение через non-transactional pipeline.
 
         Один RTT на батч вместо ``len(keys)`` отдельных GET'ов. Совместимо
         с cluster-режимом (pipeline разносит команды по нодам). Для
         пустого ``keys`` возвращает пустой список без обращения к Redis.
 
-        S178 fix: добавлен batch limit (default 1000) для защиты от
         случайного misuse — слишком большой батч блокирует pipeline
         и может вызвать timeout у других Redis-клиентов.
 
@@ -209,13 +208,11 @@ class CacheMixin(_RedisClientProtocol):
     async def bulk_set(
         self, items: dict[str, bytes | str], expire: int | None = None
     ) -> None:
-        """Batch-запись через non-transactional pipeline (Sprint 0).
+        """Batch-запись через non-transactional pipeline.
 
         Используется ``SET`` (а не ``MSET``), чтобы поддержать опциональный
         ``expire`` единым вызовом и быть совместимым с cluster-режимом
         (``MSET`` требует общего hash-tag для всех ключей).
-
-        S178 fix: добавлен batch limit (default 1000) — см. ``bulk_get``.
 
         Args:
             items: словарь ``{key: value}``.

@@ -13,7 +13,7 @@ from src.backend.infrastructure.clients.transport.http._protocol import (
 
 
 class SessionMixin(_HttpClientProtocol):
-    """session lifecycle (ensure, create, purger, close, connection purger) для HttpClient. S61 W4 extraction."""
+    """session lifecycle (ensure, create, purger, close, connection purger) для HttpClient. extraction."""
 
     __slots__ = ()
 

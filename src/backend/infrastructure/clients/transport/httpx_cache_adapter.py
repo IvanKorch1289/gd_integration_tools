@@ -1,7 +1,7 @@
 # ruff: noqa: F401 — false positive (optional-import probe / re-export / availability check)
 """Адаптер кэширования для httpx через Hishel (RFC 7234).
 
-K2 Sprint 7 — httpx unified transport stack. Реализует ленивый импорт
+httpx unified transport stack. Реализует ленивый импорт
 ``hishel`` (cache transport over httpx); при отсутствии пакета возвращает
 ``None`` — caller должен gracefully fallback на чистый httpx.
 
@@ -13,7 +13,7 @@ K2 Sprint 7 — httpx unified transport stack. Реализует ленивый
   не должно ломать существующий HttpxClient.
 
 См. также:
-* ADR S7-K2 (Unified httpx transport stack).
+* ADR (Unified httpx transport stack).
 * feature_flag ``httpx_unified_transport`` (default-OFF).
 """
 

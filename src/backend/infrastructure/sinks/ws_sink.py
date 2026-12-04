@@ -1,4 +1,4 @@
-"""WSSink — outbound WebSocket publish (Wave 3.1).
+"""WSSink — outbound WebSocket publish.
 
 Этот sink работает как **клиент** WebSocket: подключается к
 внешнему серверу по URL и публикует payload. Полностью отдельный
@@ -43,7 +43,7 @@ class WsSink(Sink):
 
     sink_id: str
     url: str
-    timeout: float = DEFAULT_SINK_TIMEOUT_S  # Cycle 12: externalized to sinks/_timeouts
+    timeout: float = DEFAULT_SINK_TIMEOUT_S
     extra_headers: dict[str, str] = field(default_factory=dict)
     kind: SinkKind = field(default=SinkKind.WS, init=False)
 

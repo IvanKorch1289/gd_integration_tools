@@ -1,6 +1,5 @@
 """Event Bus через FastStream — async pub/sub поверх Redis.
 
-S13 K3 W3: добавлен опциональный schema-validation hook через
 :class:`ServiceSchemaRegistry`. Если зарегистрирована схема для канала —
 publish() валидирует payload через ``jsonschema``; на fail — поднимает
 :class:`EventSchemaValidationError`.
@@ -44,7 +43,7 @@ logger = get_logger(__name__)
 
 
 class EventSchemaValidationError(BaseError):
-    """Payload не соответствует зарегистрированной для канала JSON-Schema (S13 K3 W3)."""
+    """Payload не соответствует зарегистрированной для канала JSON-Schema."""
 
     def __init__(self, channel: str, event_type: str, reason: str) -> None:
         # ponytail: BaseError.__init__ expects message as kw-arg, not positional.
@@ -95,7 +94,7 @@ class RouteEvent(BaseModel):
 
 
 class GenericEvent(BaseModel):
-    """Generic event payload for DSL EventBus publish (S133 W4).
+    """Generic event payload for DSL EventBus publish.
 
     ponytail: minimal Pydantic model; avoids per-topic event classes
     for route-level pub/sub.
@@ -124,11 +123,11 @@ class EventBus:
         self._broker: Any = None
         self._started = False
         self._schema_registry = schema_registry
-        # S182: QuotaTracker для rate limiting (per-channel)
+        # QuotaTracker для rate limiting (per-channel)
         self._quota = QuotaTracker(prefix="eventbus")
 
     def attach_schema_registry(self, registry: Any) -> None:
-        """Прикрепить :class:`ServiceSchemaRegistry` для validation-hook (S13 K3 W3)."""
+        """Прикрепить :class:`ServiceSchemaRegistry` для validation-hook."""
         self._schema_registry = registry
 
     async def start(self, redis_url: str = "redis://localhost:6379") -> None:
@@ -170,7 +169,7 @@ class EventBus:
             logger.info("EventBus stopped")
 
     def _validate_event(self, channel: str, event: BaseModel) -> None:
-        """Проверяет payload против зарегистрированной схемы (S13 K3 W3).
+        """Проверяет payload против зарегистрированной схемы.
 
         No-op если registry отсутствует или схема не зарегистрирована —
         backward-compatible поведение.
@@ -207,10 +206,10 @@ class EventBus:
 
         Raises:
             EventSchemaValidationError: If schema validation fails.
-            QuotaExceeded: S182 — если rate limit exceeded (1000 msg/min per channel).
+            QuotaExceeded: — если rate limit exceeded (1000 msg/min per channel).
 
         """
-        # S182: rate limit check
+        # rate limit check
         quota_result = await self._quota.consume(
             tenant_id=channel,
             resource="publish",
@@ -227,7 +226,7 @@ class EventBus:
         self._validate_event(channel, event)
 
         if not self._broker or not self._started:
-            # M2: fail loudly instead of silently dropping the event.
+            # fail loudly instead of silently dropping the event.
             # Callers must invoke ``start()`` during application lifespan
             # (see ``plugins/composition/lifespan.py``).
             raise EventBusNotStartedError(
@@ -301,7 +300,7 @@ class EventBus:
         )
 
     async def subscribe(self, channel: str, handler: Any) -> Any:
-        """Sprint 12 K3 W4 — generic subscribe для reactive triggers.
+        """generic subscribe для reactive triggers.
 
         Args:
             channel: pattern / точный channel.
@@ -332,7 +331,7 @@ class EventBus:
         timeout: float = 30.0,
         correlation_id: str | None = None,
     ) -> dict[str, Any]:
-        """Request-Reply поверх EventBus (Wave 3.3).
+        """Request-Reply поверх EventBus.
 
         Публикует ``payload`` в ``channel`` и ждёт ответа
         в ``events.replies.<correlation_id>`` не дольше ``timeout``
@@ -355,7 +354,7 @@ class EventBus:
     async def health_check(
         self, *, mode: Literal["fast", "deep"] = "fast"
     ) -> dict[str, Any]:
-        """Health probe для HealthAggregator (Sprint 170 M2 Phase 1)."""
+        """Health probe для HealthAggregator."""
         try:
             import time
 

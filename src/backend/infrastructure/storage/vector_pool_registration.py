@@ -48,7 +48,7 @@ def _async_ping(backend: str) -> Awaitable[bool]:
             ConnectionError,
             AttributeError,
         ) as probe_exc:
-            # cycle-9/D-AUDIT-926: narrow exceptions + observability.
+            # D-AUDIT-926: narrow exceptions + observability.
             # ImportError — vector store missing, RuntimeError —
             # backend unavailable, OSError/ConnectionError — network,
             # AttributeError — API mismatch.
@@ -98,7 +98,7 @@ def register_vector_pool_if_available(
         )
         return True
     except (ImportError, RuntimeError, AttributeError, ValueError) as reg_exc:
-        # cycle-9/D-AUDIT-926: narrow exceptions + observability.
+        # D-AUDIT-926: narrow exceptions + observability.
         # ImportError — manager missing, RuntimeError — already registered,
         # AttributeError — manager API change, ValueError — invalid args.
         import logging

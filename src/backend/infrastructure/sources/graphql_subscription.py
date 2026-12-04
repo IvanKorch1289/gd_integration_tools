@@ -1,4 +1,4 @@
-"""K3 W5 — :class:`GraphQLSubscriptionSource` — источник данных GraphQL subscriptions.
+"""class:`GraphQLSubscriptionSource` — источник данных GraphQL subscriptions.
 
 Подключается к GraphQL endpoint по WebSocket (``graphql-ws`` протокол) и эмитит
 каждое событие подписки как :class:`GraphQLEvent`. Использует библиотеку
@@ -122,7 +122,7 @@ class GraphQLSubscriptionSource:
                 "gql не установлен; добавь 'gql[websockets]' в pyproject.toml."
             ) from exc
 
-        # S172 (Wave S2): capability check на старте stream-сессии.
+        # capability check на старте stream-сессии.
         if not await check_source_capability(
             "graphql.read",
             action="read",

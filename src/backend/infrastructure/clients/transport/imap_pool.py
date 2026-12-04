@@ -225,7 +225,7 @@ class ImapConnectionPool(ClientMetricsMixin, InfrastructureClient):
             await asyncio.wait_for(conn.noop(), timeout=1.5)
             return True
         except (ConnectionError, TimeoutError, OSError) as exc:
-            # D-AUDIT-15501 fix (cycle 155): narrow от bare
+            # D-AUDIT-15501 fix: narrow от bare
             # 'except Exception: _' (swallow'ил SystemExit/KeyboardInterrupt
             # + unexpected exceptions) до конкретных network-related
             # типов. IMAP NOOP probe может fail с:

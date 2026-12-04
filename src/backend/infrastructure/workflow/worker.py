@@ -25,7 +25,7 @@ CLI (Typer), стиль совпадает с ``manage.py``::
   реализации печатает hint как drain-ить работающий pod через K8s (SIGTERM
   handler включает drain автоматически).
 
-Wave 3.2 / IL-WF1.3: runner выполняет шаги через :class:`DSLStepExecutor`,
+IL-WF1.3: runner выполняет шаги через :class:`DSLStepExecutor`,
 который загружает :class:`WorkflowSpec` из :data:`workflow_registry` по
 ``instance.route_id``. Hot-reload spec работает «из коробки» —
 ``spec_loader`` пересматривает реестр на каждом шаге.

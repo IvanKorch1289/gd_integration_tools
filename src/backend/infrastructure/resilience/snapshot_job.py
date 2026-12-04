@@ -1,4 +1,4 @@
-"""PG → SQLite snapshot job (Wave 26.8).
+"""PG → SQLite snapshot job.
 
 Background-задача периодически реплицирует read-only critical таблицы
 из PostgreSQL в локальный SQLite-файл, который используется
@@ -604,7 +604,7 @@ def _resolve_target_tables(tables: list[str]) -> list[Table]:
     ``metadata.tables`` — иначе ``metadata.create_all`` создаст пустую
     структуру.
 
-    Cycle-15 (D-AUDIT-1502): вместо неявных side-effect импортов через
+    (D-AUDIT-1502): вместо неявных side-effect импортов через
     ``core/domain/models/__init__.py`` (которые и создавали слой
     core→extensions в гейте) идём через
     :func:`load_plugin_manifests_for_migrations`, читая ``models_module``
@@ -936,7 +936,7 @@ def register_snapshot_job(scheduler: Any, tenant_id: str | None = None) -> None:
 
 
 # ──────────────────────────────────────────────────────────────────────
-# S168 W11 P2-5: SnapshotJob class wrapper (minimal class-ification).
+# SnapshotJob class wrapper (minimal class-ification).
 # ──────────────────────────────────────────────────────────────────────
 #
 # Per master prompt v8 P2-5: "wrap in SnapshotJob class with private
@@ -950,10 +950,10 @@ import threading
 
 
 class SnapshotJob:
-    """S168 W11 P2-5: thin class wrapper around module-level state.
+    """thin class wrapper around module-level state.
 
     Per Ponytail minimum, current implementation:
-    - module-level state (per S168) maintained для backward-compat
+    - module-level state (per) maintained для backward-compat
     - class holds reference to global state via read-only properties
     - ``run_once()`` метод delegates to module-level ``run_snapshot_now()``
 
@@ -1003,7 +1003,7 @@ _snapshot_job_singleton: SnapshotJob | None = None
 
 
 def get_snapshot_job() -> SnapshotJob:
-    """Singleton accessor для SnapshotJob instance (S168 W11 P2-5).
+    """Singleton accessor для SnapshotJob instance.
 
     Returns:
         module-level singleton (lazy-initialized).

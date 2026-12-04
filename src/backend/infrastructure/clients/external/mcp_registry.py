@@ -1,4 +1,4 @@
-"""MCPClientRegistry — trusted external MCP servers (ADR-0070 §2, S27 W4).
+"""MCPClientRegistry — trusted external MCP servers (ADR-0070 §2).
 
 Реестр external MCP-серверов (3rd-party SaaS, партнёрские endpoints).
 Все запросы проходят через OutboundHttpClient + WAF capability gate.

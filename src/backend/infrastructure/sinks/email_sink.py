@@ -1,4 +1,4 @@
-"""EmailSink — отправка email через ``aiosmtplib`` (Wave 3.1).
+"""EmailSink — отправка email через ``aiosmtplib``.
 
 Lazy-импорт ``aiosmtplib`` (extra ``email``). При отсутствии
 библиотеки ``send`` возвращает ``SinkResult(ok=False)``.

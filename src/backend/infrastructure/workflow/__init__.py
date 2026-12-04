@@ -1,6 +1,6 @@
 """Durable workflow engine (event-sourcing поверх Postgres).
 
-Sprint 4 К3-B §3: legacy-файлы ``state.py``/``state_store.py``/
+К3-B §3: legacy-файлы ``state.py``/``state_store.py``/
 ``event_store.py``/``state_projector.py`` удалены. API объединён в
 :mod:`pg_runner_internals` (узкий внутренний модуль), новый стек
 ориентирован на Temporal native (см. :mod:`temporal_backend`).

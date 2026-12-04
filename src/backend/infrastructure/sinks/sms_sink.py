@@ -1,4 +1,4 @@
-"""SmsSink — отправка SMS через российских провайдеров (S203 W5).
+"""SmsSink — отправка SMS через российских провайдеров.
 
 Реализует :class:`Sink` для ``SinkKind.SMS``. Поддерживает провайдеров
 ``smsru``, ``mts``, ``megafon`` через единый API на базе ``httpx``.
@@ -95,7 +95,7 @@ class SmsSink(Sink):
     async def send(  # type: ignore[override]  # R2.MYPY: Sink.send signature mismatch,
         self, payload: Any
     ) -> SinkResult:
-        """S203 W5: отправить SMS через httpx POST.
+        """отправить SMS через httpx POST.
 
         Поддерживает payload dict ``{"to": ..., "body": ..., "from": ...}``
         либо строку (→ отправляется на ``default_to``).
@@ -110,10 +110,10 @@ class SmsSink(Sink):
             return SinkResult(ok=False, details={"error": "missing to/body"})
 
         try:
-            # D-AUDIT-A2-01 fix (cycle 1): использовать OutboundHttpClient с WAF pre-hook
+            # D-AUDIT-A2-01 fix: использовать OutboundHttpClient с WAF pre-hook
             # вместо прямого httpx.AsyncClient. Ранее sms_sink обходил WAF-coverage,
             # tools/check_waf_coverage.py exit 1 с этими violations.
-            # S44 W18: OutboundHttpClient теперь импортируется на module level
+            # OutboundHttpClient теперь импортируется на module level
             # (см. выше) — это позволяет test patch делать
             # ``patch("src.backend.infrastructure.sinks.sms_sink.OutboundHttpClient")``
             # без AttributeError.
@@ -145,7 +145,7 @@ class SmsSink(Sink):
                         if sms_id is not None:
                             details["external_id"] = str(sms_id)
                 except (ValueError, TypeError) as json_exc:
-                    # cycle-9/D-AUDIT-929: narrow exceptions + observability.
+                    # D-AUDIT-929: narrow exceptions + observability.
                     # ValueError для malformed JSON, TypeError для invalid
                     # response type. Bare `except Exception` маскировал
                     # unrelated runtime errors (KeyError).
@@ -177,11 +177,11 @@ class SmsSink(Sink):
     async def health(self, mode: Literal["fast", "deep"] = "fast") -> HealthResult:
         """HEAD на endpoint провайдера (cheap probe).
 
-        D-AUDIT-A2-01 fix (cycle 1): использует OutboundHttpClient для HEAD probe.
+        D-AUDIT-A2-01 fix: использует OutboundHttpClient для HEAD probe.
         """
         try:
-            # D-AUDIT-A2-01 fix (cycle 1): OutboundHttpClient вместо прямого httpx.
-            # S44 W18: OutboundHttpClient импортируется на module level
+            # D-AUDIT-A2-01 fix: OutboundHttpClient вместо прямого httpx.
+            # OutboundHttpClient импортируется на module level
             # (см. выше), убираем lazy import.
             start = time.perf_counter()
             async with OutboundHttpClient(

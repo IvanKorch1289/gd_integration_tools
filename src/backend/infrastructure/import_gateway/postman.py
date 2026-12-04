@@ -1,4 +1,4 @@
-"""W24 — Postman Collection v2.1 → ``ConnectorSpec``.
+"""Postman Collection v2.1 → ``ConnectorSpec``.
 
 Заменяет legacy ``src/dsl/importers/postman_parser.py`` и
 ``src/tools/schema_importer/postman_parser.py`` (унификация).

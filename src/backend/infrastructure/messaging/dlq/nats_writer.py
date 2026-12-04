@@ -1,7 +1,7 @@
-"""NATSDLQWriter — публикует DLQEnvelope в NATS subject (Sprint 9 K2 W1).
+"""NATSDLQWriter — публикует DLQEnvelope в NATS subject.
 
 Subject: ``dlq.{transport}``. JetStream persistence через ``js.publish``.
-Сериализация: msgspec JSON (быстрее orjson по бенчмаркам Wave 7).
+Сериализация: msgspec JSON (быстрее orjson по бенчмаркам).
 """
 
 from __future__ import annotations

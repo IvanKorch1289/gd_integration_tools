@@ -1,13 +1,13 @@
-"""Unified DLQ envelope schema (Sprint 8 K2 W3 scaffold).
+"""Unified DLQ envelope schema.
 
 Цель: единый ``DLQEnvelope`` для всех 4 транспортов (HTTP/SOAP/gRPC/Webhook)
 и общий ``DLQWriter`` protocol. Реальная интеграция с транспортами и
-DLQ-таблицей — Sprint 9 carryover (K2 W3).
+DLQ-таблицей — carryover (K2 W3).
 
 V15 R-V15-1: универсальный envelope сохраняет trace_id + payload + error
 для корреляции с outbox/audit + ручного re-publish из admin-панели.
 
-DoD scaffold (Sprint 8):
+DoD scaffold:
 * :class:`DLQEnvelope` — Pydantic-модель с обязательными полями.
 * :class:`DLQWriter` — Protocol для backend-агностичной записи.
 * :class:`DLQReason` — Enum для классификации причин.

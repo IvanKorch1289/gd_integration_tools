@@ -1,4 +1,4 @@
-"""W23.2 — :class:`CDCSource` (PostgreSQL logical replication).
+"""class:`CDCSource` (PostgreSQL logical replication).
 
 Подключается к PG через psycopg3 в режиме ``replication=True``,
 запускает чтение logical-replication-slot (плагин ``pgoutput`` или
@@ -132,7 +132,7 @@ class CDCSource:
                 async for msg in cursor:
                     if self._stop_event.is_set():
                         break
-                    # Cycle 22 P0-2: only send_feedback AFTER _emit
+                    # only send_feedback AFTER _emit
                     # succeeds. If on_event fails (now raises), we skip
                     # feedback — PG will redeliver on next reconnect.
                     await self._emit(on_event, msg)
@@ -168,7 +168,7 @@ class CDCSource:
             )
             await on_event(event)
         except Exception as exc:
-            # Cycle 22 P0-2 fix: re-raise so outer loop does NOT call
+            # re-raise so outer loop does NOT call
             # send_feedback(flush_lsn=...) on failed dispatch. Without
             # this, PG advances the LSN even though consumer failed —
             # silent at-most-once instead of at-least-once.

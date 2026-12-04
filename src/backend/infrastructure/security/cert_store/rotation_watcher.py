@@ -1,4 +1,4 @@
-"""CertRotationWatcher (S171 M23, D260).
+"""CertRotationWatcher (D260).
 
 Periodic check expiring certs + auto-rotation.
 - start()/stop() — background task lifecycle

@@ -80,7 +80,7 @@ class DatabaseInitializer:
             bind=self.async_engine, autoflush=False, expire_on_commit=False
         )
 
-        # S11 K2 W2: опциональная read-replica. ``replica_dsn`` определён
+        # опциональная read-replica. ``replica_dsn`` определён
         # в :class:`DatabaseConnectionSettings`; для external БД поля нет
         # → ``getattr`` отдаёт ``None`` и replica-роутинг выключен.
         # ADR-0381: DSN реплики — секрет (SecretStr); движок получает
@@ -98,7 +98,7 @@ class DatabaseInitializer:
                 bind=self.replica_engine, autoflush=False, expire_on_commit=False
             )
 
-        # K3 W1: OTel asyncpg auto-instrumentation под default-OFF feature-flag.
+        # OTel asyncpg auto-instrumentation под default-OFF feature-flag.
         # Однократный вызов — внутренний guard _ASYNCPG_INSTRUMENTED защищает от
         # повторного instrument() при создании нескольких DatabaseInitializer.
         try:
@@ -114,7 +114,7 @@ class DatabaseInitializer:
         # (psycopg/oracledb/pysqlite) не установлен, не валим старт; вместо
         # этого пишем warning и оставляем None. Потребители (APScheduler
         # SQLAlchemyJobStore) обязаны иметь fallback.
-        # Wave 13 Q9: DatabaseDriverError — драйвер не объявлен в проекте
+        # Q9: DatabaseDriverError — драйвер не объявлен в проекте
         # либо не установлен (core/config/db_drivers.py); тот же контракт
         # graceful-degradation, но с понятным сообщением.
         self.sync_engine: Engine | None
@@ -141,7 +141,7 @@ class DatabaseInitializer:
             slow_query_threshold=self.settings.slow_query_threshold,
         )
 
-        # S21 W1: RLS SET LOCAL app.tenant_id listener (default-OFF).
+        # RLS SET LOCAL app.tenant_id listener (default-OFF).
         # Активируется get_feature_flag_service().is_enabled("rls_postgres_enforce") + dialect=postgresql.
         try:
             from src.backend.infrastructure.database.rls_listener import (
@@ -199,7 +199,7 @@ class DatabaseInitializer:
                     "max_overflow": self.settings.max_overflow,
                     "pool_recycle": self.settings.pool_recycle,
                     "pool_timeout": self.settings.pool_timeout,
-                    # Cycle 172 (HIGH-12): значение было захардкожено
+                    # (HIGH-12): значение было захардкожено
                     # (``True``), поле ``pool_pre_ping`` в конфиге и в
                     # ``config_profiles/prod.yml`` не читалось — настройка
                     # была мёртвой. Теперь берётся из настроек.
@@ -330,7 +330,7 @@ class DatabaseInitializer:
                         f"-c statement_timeout={int(self.settings.command_timeout) * 1000}"
                     )
 
-            # Cycle 172 (CRITICAL-09): TLS определялся **исключительно** по
+            # (CRITICAL-09): TLS определялся **исключительно** по
             # ``ca_bundle``, поэтому ``ssl_mode: "require"`` в prod.yml при
             # ``ca_bundle: null`` не давал шифрования — соединение с
             # production-БД уходило открытым. Теперь ``ssl_mode`` honoured:

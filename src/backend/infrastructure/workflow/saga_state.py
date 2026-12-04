@@ -1,4 +1,4 @@
-"""Workflow saga state persistence (Sprint 21 W8, B-05 closure + S17 K-OPS-1 carryover).
+"""Workflow saga state persistence (B-05 closure + K-OPS-1 carryover).
 
 Источник: PLAN.md V22.2 §4 + ADR-NEW-14 + B-05 closure (in-flight workflows lost).
 
@@ -12,7 +12,7 @@ Use cases:
     * Save compensating action в saga rollback.
     * list_compensating() — fetch incomplete sagas для compensation worker.
 
-Совместим с RLS (S21 W1) — содержит ``tenant_id`` колонку. Композиционный
+Совместим с RLS — содержит ``tenant_id`` колонку. Композиционный
 ключ ``(workflow_id, run_id)`` обеспечивает уникальность instance × execution.
 
 См. также:

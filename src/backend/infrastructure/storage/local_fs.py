@@ -1,4 +1,4 @@
-"""LocalFS бэкенд объектного хранилища для dev-стенда (Wave 2.3).
+"""LocalFS бэкенд объектного хранилища для dev-стенда.
 
 Реализует :class:`core.interfaces.ObjectStorage` поверх локальной
 директории. Активируется при ``FS_PROVIDER=local``.
@@ -45,7 +45,7 @@ from src.backend.infrastructure.clients.base_connector import HealthResult
 
 
 def _is_safe_tenant_segment(tenant_id: str) -> bool:
-    """Cycle-16 (D-AUDIT-1601): slug regex для tenant_id в FS-layout.
+    """(D-AUDIT-1601): slug regex для tenant_id в FS-layout.
 
     Разрешены alphanumeric + underscore + dash, max 64 chars. Не
     разрешены: ``..`` (path traversal), ``/`` (path separator),
@@ -62,7 +62,7 @@ __all__ = ("LocalFSStorage",)
 class LocalFSStorage(ObjectStorage):
     """LocalFS-реализация ``ObjectStorage`` для dev-окружения.
 
-    Cycle-16 (D-AUDIT-1601): добавлен :meth:`tenant_root` — multi-tenant
+    (D-AUDIT-1601): добавлен :meth:`tenant_root` — multi-tenant
     safe-path layout. Используется в app_factory для auto-prefixing
     ключей (``<tenant_id>/<key>``) — это позволяет LocalFS-режиму
     изолировать файлы по tenant'ам без изменения ObjectStorage.Protocol.
@@ -93,7 +93,7 @@ class LocalFSStorage(ObjectStorage):
             Path к корню tenant'а (создаётся при первом обращении).
 
         """
-        # Cycle-16 (D-AUDIT-1601): slug validation через shared helper.
+        # (D-AUDIT-1601): slug validation через shared helper.
         if tenant_id is not None and not _is_safe_tenant_segment(tenant_id):
             raise ValueError(
                 f"Небезопасный tenant_id для LocalFSStorage: {tenant_id!r}"

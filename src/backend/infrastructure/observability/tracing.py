@@ -7,12 +7,10 @@ from __future__ import annotations
 
 from typing import TYPE_CHECKING, Any
 
-from src.backend.core.interfaces.middleware import (
-    ProcessorMiddleware,  # Sprint 18 P1-14
-)
+from src.backend.core.interfaces.middleware import ProcessorMiddleware
 from src.backend.infrastructure.observability.correlation import get_correlation_id
 
-# Sprint 18 P1-14: ProcessorMiddleware импортируется из core/interfaces/
+# ProcessorMiddleware импортируется из core/interfaces/
 # (Protocol, не ABC) — устраняет infrastructure → dsl layer violation.
 if TYPE_CHECKING:
     from src.backend.dsl.engine.context import ExecutionContext

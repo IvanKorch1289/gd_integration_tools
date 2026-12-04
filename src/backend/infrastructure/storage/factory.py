@@ -1,12 +1,12 @@
-"""Factory + S3→LocalFS fallback chain для :class:`ObjectStorage` (S61 W1, S131 W1).
+"""Factory + S3→LocalFS fallback chain для :class:`ObjectStorage`.
 
 Унифицированный способ получить ``ObjectStorage`` instance:
 
 * :func:`get_object_storage` — primary backend по
   ``settings.storage.provider``: ``"local"`` → LocalFS, любой другой
   (``"s3"`` / ``"minio"`` / ``"aws"``) → :class:`S3ObjectStorage` поверх
-  aioboto3 (Wave 2.4 закрыт, S61 W1), wrapped в
-  :class:`FallbackObjectStorage` (S130 W3, S131 W1) с LocalFS-secondary
+  aioboto3 (закрыт), wrapped в
+  :class:`FallbackObjectStorage` с LocalFS-secondary
   для runtime try-S3-then-fallback. ``config_profiles/base.yml`` уже
   содержит ``resilience.fallbacks.minio: {chain: ["local_fs"], mode: auto}``
   (W26) — runtime chain теперь согласован с config. При недоступности
@@ -14,7 +14,7 @@
 * :func:`get_local_fs_storage` — singleton LocalFS-backend
   (``var/storage`` по умолчанию или ``settings.storage.local_storage_path``).
 
-**Composition root fail-stop (Sprint 3.2)**: factory.py — единственная
+**Composition root fail-stop **: factory.py — единственная
 точка входа storage из lifespan'а (``composition.service_setup.register_all_services``).
 При ``settings.app.environment == "production"`` и попытке инстанциировать
 LocalFS **как фактический backend** поднимается
@@ -24,7 +24,7 @@ LocalFS **как фактический backend** поднимается
 пропустить warning, а сам warning срабатывал при первом instantiate,
 а не при старте приложения.
 
-**ADR-0390 (волна 18)**: guard срабатывает ТОЛЬКО когда LocalFS — фактический
+**ADR-0390 **: guard срабатывает ТОЛЬКО когда LocalFS — фактический
 backend (``provider=local`` или fallback после отказа S3). LocalFS в роли
 *secondary* (цепочка ``S3→LocalFS``) guard'ом не блокируется: это не рабочий
 backend, а буфер для runtime-fallback. Раньше guard вызывался безусловно
@@ -171,7 +171,7 @@ def get_object_storage() -> ObjectStorage:
       и для local — иначе квоты тенанта обходились bare-ключом).
     * любой другой (``"s3"`` / ``"minio"`` / ``"aws"``) →
       :class:`S3ObjectStorage` поверх aiobotocore, **wrapped в
-      :class:`FallbackObjectStorage` с LocalFS secondary** (S131 W1).
+      :class:`FallbackObjectStorage` с LocalFS secondary**.
       Runtime try-S3-then-fallback per
       ``resilience.fallbacks.minio: {chain: ["local_fs"]}`` (W26).
       При отсутствии aiobotocore или ошибке инициализации — fallback
@@ -207,7 +207,7 @@ def get_object_storage() -> ObjectStorage:
 
         primary = S3ObjectStorage(fs_settings)
 
-        # Cycle 271 (audit HIGH-04): credential'ы приходят из env и не имеют
+        # (audit HIGH-04): credential'ы приходят из env и не имеют
         # собственной валидации. Опечатка в FS_ACCESS_KEY тихо превращала
         # клиент в anonymous. Не роняем старт (dev/test fixtures полагаются
         # на anonymous), но делаем это видимым — в production на уровне ERROR.
@@ -237,7 +237,7 @@ def get_object_storage() -> ObjectStorage:
         )
         return TenantObjectStorage(get_local_fs_storage())
 
-    # S131 W1: wrap S3 → FallbackObjectStorage с LocalFS secondary.
+    # wrap S3 → FallbackObjectStorage с LocalFS secondary.
     # Runtime try-S3-then-fallback согласован с
     # resilience.fallbacks.minio: {chain: ["local_fs"]} (W26).
     # ADR-0390: LocalFS здесь — secondary (буфер runtime-fallback), а не
@@ -254,7 +254,7 @@ def get_object_storage() -> ObjectStorage:
         secondary=_local_fs_instance(),
         name=f"storage.{provider}→local_fs",
     )
-    # Cycle 271 (CRITICAL-03): tenant-изоляция ключей. Раньше S3ObjectStorage
+    # (CRITICAL-03): tenant-изоляция ключей. Раньше S3ObjectStorage
     # применял один глобальный key_prefix ко всем тенантам, а параметр
     # key_prefix в конструкторе (s3.py:109, «для tenant-изоляции») сюда не
     # передавался. Wrapper добавляет tenants/{tenant_id}/ ко всем ключам.

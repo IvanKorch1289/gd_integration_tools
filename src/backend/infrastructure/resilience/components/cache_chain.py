@@ -6,7 +6,7 @@
 Write-операции в fallback-режиме отдельно — write-through идёт только
 в primary; в fallback'е write пропускается (cache best-effort).
 
-Исправление (wave 34, infra-аудит): backend'ы создаются **один раз**
+Исправление (infra-аудит): backend'ы создаются **один раз**
 (module-level singleton), а не на каждый вызов. Раньше
 ``create_cache_backend("redis")`` вызывался на каждый cache-read, что:
 

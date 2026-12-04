@@ -5,7 +5,7 @@
     metadata_cache — кэш метаданных S3 (expire=300, memory only).
     existence_cache — кэш проверки существования S3 (expire=60).
 
-Wave 6.1: instances создаются лениво (через ``functools.lru_cache``).
+instances создаются лениво (через ``functools.lru_cache``).
 Module-level ``__getattr__`` возвращает их по имени для backward
 совместимости — `from infrastructure.decorators.caching import
 response_cache` остаётся рабочим.
@@ -41,7 +41,7 @@ UNSCOPED_TENANT_SEGMENT = "_unscoped_"
 def _tenant_segment() -> str:
     """Возвращает tenant-сегмент для cache-ключа.
 
-    Wave 18 (ADR-0391), дефект 3 (high): tenant-контекст обязателен в
+    (ADR-0391), дефект 3 (high): tenant-контекст обязателен в
     ключе — иначе два tenant'а делят один ключ кэша (cross-tenant
     коллизия), тогда как БД фильтруется по ContextVar-tenant'у.
 
@@ -64,7 +64,7 @@ def response_cache_key(
 ) -> str:
     """Строит ключ response-cache: ``cache:{tenant}:{owner}:{func}:{sha256(args|kwargs)}``.
 
-    Wave 18 (ADR-0391): добавлен tenant-сегмент — без него ключи
+    (ADR-0391): добавлен tenant-сегмент — без него ключи
     разных tenant'ов совпадали (cross-tenant коллизия кэша).
     """
     owner = (
@@ -81,7 +81,7 @@ def metadata_cache_key(
 ) -> str:
     """Строит ключ S3 metadata-cache на основе ``key`` из kwargs/args.
 
-    Wave 18 (ADR-0391): добавлен tenant-сегмент (tenant-изоляция кэша).
+    (ADR-0391): добавлен tenant-сегмент (tenant-изоляция кэша).
     """
     key = kwargs.get("key")
     if key is None and len(args) > 1:
@@ -94,7 +94,7 @@ def existence_cache_key(
 ) -> str:
     """Строит ключ S3 existence-cache на основе ``key`` из kwargs/args.
 
-    Wave 18 (ADR-0391): добавлен tenant-сегмент (tenant-изоляция кэша).
+    (ADR-0391): добавлен tenant-сегмент (tenant-изоляция кэша).
     """
     key = kwargs.get("key")
     if key is None and len(args) > 1:

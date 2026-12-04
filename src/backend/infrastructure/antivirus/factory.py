@@ -1,4 +1,4 @@
-"""Фабрика AntivirusBackend (Wave 2.4).
+"""Фабрика AntivirusBackend.
 
 Собирает backend по конфигу + опционально оборачивает hash-кэшем.
 Если активный backend недоступен (``is_available() == False``), фабрика

@@ -20,10 +20,10 @@ from src.backend.core.config.external_databases import (
 from src.backend.core.config.settings import settings
 from src.backend.core.logging import get_logger
 from src.backend.infrastructure.database.database.initializer import (
-    DatabaseInitializer,  # S67 W3: fix NameError (TD-pre-existing)
+    DatabaseInitializer,  # NameError (TD-pre-existing)
 )
 from src.backend.infrastructure.database.database.registry import (
-    ExternalDatabaseRegistry,  # S67 W3: fix NameError (TD-pre-existing)
+    ExternalDatabaseRegistry,  # NameError (TD-pre-existing)
 )
 
 if TYPE_CHECKING:
@@ -348,7 +348,7 @@ def _build_external_db_registry() -> ExternalDatabaseRegistry:
 
 
 def get_db_initializer() -> DatabaseInitializer:
-    """Lazy singleton ``DatabaseInitializer`` для main-БД (Wave 6.1).
+    """Lazy singleton ``DatabaseInitializer`` для main-БД.
 
     ADR-0420: синглтон **ротируется** при смене DSN. Если креды в
     настройках изменились (Vault/``.env`` → ``settings.reload()``), старый
@@ -377,20 +377,20 @@ def get_db_initializer() -> DatabaseInitializer:
 
 @lru_cache(maxsize=1)
 def get_smart_session_manager() -> Any:
-    """Lazy singleton :class:`SmartSessionManager` для main-БД (S11 K2 W2).
+    """Lazy singleton :class:`SmartSessionManager` для main-БД.
 
     Если ``settings.database.replica_dsn`` не задан — manager создаётся
     без replica и работает в single-primary режиме, что эквивалентно
     прежнему поведению ``get_main_session_manager``.
 
-    S145 W3: используем module-level lookup для ``get_db_initializer`` —
+    используем module-level lookup для ``get_db_initializer``
     иначе ``monkeypatch.setattr`` в tests/ не сможет подменить функцию
     (импорт binds name в accessors.__dict__, не в database.__dict__).
 
     ADR-0420: кэш менеджера сбрасывается при ротации кредов — иначе он
     держал бы ``async_sessionmaker`` закрытого engine'а.
     """
-    # S145 W3: use module-level lookup для monkeypatch-friendly access.
+    # use module-level lookup для monkeypatch-friendly access.
     # ``from .initializer import get_db_initializer`` binds the name в
     # accessors.__dict__ — ``monkeypatch.setattr(database, ...)`` patches
     # database.__dict__, а не accessors.__dict__. Module-level lookup
@@ -408,7 +408,7 @@ def get_smart_session_manager() -> Any:
 
 
 def get_external_db_registry() -> ExternalDatabaseRegistry:
-    """Lazy singleton реестра внешних БД (Wave 6.1).
+    """Lazy singleton реестра внешних БД.
 
     ADR-0420: реестр пересоздаётся при смене кредов (или состава)
     профилей внешних БД — старые engine'ы закрываются, новые создаются с
@@ -436,7 +436,7 @@ def get_external_db_registry() -> ExternalDatabaseRegistry:
 def get_db_manager() -> DatabaseInitializer:
     """DB-менеджер main-БД — тот же singleton, что и :func:`get_db_initializer`.
 
-    Cycle 172 (CRITICAL-07): функция **не существовала**, хотя на неё ссылались
+    (CRITICAL-07): функция **не существовала**, хотя на неё ссылались
     ``core/di/providers/db.py::get_db_manager_provider`` и
     ``DatabaseQueryProcessor``. Итог был такой: ``module.get_db_manager``
     бросал ``AttributeError``, поэтому **каждый** DSL-шаг
@@ -460,7 +460,7 @@ def get_db_manager() -> DatabaseInitializer:
 async def get_db_session() -> AsyncIterator[AsyncSession]:
     """Async context manager, отдающий сессию main-БД.
 
-    Cycle 172 (CRITICAL-10): функции **не существовало**, хотя из неё
+    (CRITICAL-10): функции **не существовало**, хотя из неё
     импортировали три resilience-цепочки отказоустойчивости:
 
     * ``resilience/components/database_chain.py`` — PG → SQLite read-only
@@ -566,7 +566,7 @@ get_external_db_registry.cache_clear = _reset_external_registry_cache  # type: i
 
 
 def __getattr__(name: str) -> Any:
-    """Module-level lazy accessor для backward compat импортов (Wave 6.1)."""
+    """Module-level lazy accessor для backward compat импортов."""
     if name == "db_initializer":
         return get_db_initializer()
     if name == "external_db_registry":

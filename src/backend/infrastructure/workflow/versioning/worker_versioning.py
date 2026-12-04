@@ -1,4 +1,4 @@
-"""Worker Versioning helper (S171 M10 P0).
+"""Worker Versioning helper.
 
 Per https://docs.temporal.io/production-deployment/worker-deployments/worker-versioning:
 Temporal Worker Versioning — mechanism для безопасного rollout workflow-кода.

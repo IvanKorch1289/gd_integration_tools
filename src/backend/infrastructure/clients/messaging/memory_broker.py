@@ -1,4 +1,4 @@
-"""``InMemoryMessageBroker`` — fallback на ``asyncio.Queue`` (Wave 21.3c).
+"""``InMemoryMessageBroker`` — fallback на ``asyncio.Queue``.
 
 Реализация :class:`src.core.interfaces.MessageBroker`. Используется в
 dev_light, где Kafka/RabbitMQ/Redis Streams недоступны. Подходит также

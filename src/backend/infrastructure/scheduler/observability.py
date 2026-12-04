@@ -1,13 +1,13 @@
-"""Prometheus observability для APScheduler (Sprint 16 Wave 5 + S17 K2 W4).
+"""Prometheus observability для APScheduler.
 
 Регистрирует listeners на APScheduler-события и эмитирует метрики:
 
 * ``scheduler_job_executions_total{job_id, status="success|missed|error"}`` —
   каждое выполнение job увеличивает соответствующий counter;
 * ``scheduler_jobs_started_total{job_id}`` — отдельный счётчик стартов
-  (S17 K2 W4) для расчёта в-flight = started − executed_success − error;
+   для расчёта в-flight = started − executed_success − error;
 * ``scheduler_jobs_duration_seconds{job_id}`` — гистограмма длительности
-  job от submit до executed/error (S17 K2 W4);
+  job от submit до executed/error;
 * ``scheduler_jobstore_type{type="memory|sqlalchemy"}`` — gauge,
   показывает текущий backend default-jobstore'а; в production-окружении
   ``type="memory"`` логируется как CRITICAL (потеря durable-state).

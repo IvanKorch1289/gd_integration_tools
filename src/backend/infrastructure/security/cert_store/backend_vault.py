@@ -1,4 +1,4 @@
-"""S55 W1 — backend_vault.py part of cert_store decomp.
+"""backend_vault.py part of cert_store decomp.
 
 Classes: VaultCertBackend.
 """

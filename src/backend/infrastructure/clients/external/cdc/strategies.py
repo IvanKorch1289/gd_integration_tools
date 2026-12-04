@@ -3,13 +3,13 @@
 # (см. ``_identifiers.py``, ADR-0112); значения передаются
 # bind-параметрами (``:last_ts``, ``:last_pk``, ``:limit``).
 
-"""S60 W2 — strategies.py part of cdc decomp.
+"""strategies.py part of cdc decomp.
 
 Classes: _CDCStrategy, _PollingStrategy, _ListenNotifyStrategy, _LogMinerStrategy.
 
 4 strategies: base _CDCStrategy + 3 concrete (Polling/ListenNotify/LogMiner).
 
-ADR-0384 (волна 16, кластер X5):
+ADR-0384 (кластер X5):
 
 * polling — составной курсор ``(timestamp, PK)``: строки с одинаковым
   timestamp не теряются на границе батча;
@@ -43,8 +43,8 @@ from src.backend.infrastructure.clients.external.cdc._identifiers import (
     validate_subscription_identifiers,
 )
 from src.backend.infrastructure.clients.external.cdc.events import (
-    CDCEvent,  # S60 W2: cross-import
-    CDCSubscription,  # S60 W2: cross-import
+    CDCEvent,
+    CDCSubscription,
 )
 from src.backend.infrastructure.database.database.initializer import DatabaseInitializer
 from src.backend.infrastructure.database.database.registry import (

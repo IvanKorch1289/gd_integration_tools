@@ -1,4 +1,4 @@
-"""Request/Reply-channel поверх EventBus (Wave 3.3).
+"""Request/Reply-channel поверх EventBus.
 
 Реализует паттерн Request-Reply для асинхронных ответов через pub/sub:
 

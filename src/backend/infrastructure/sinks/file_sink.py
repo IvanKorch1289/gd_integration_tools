@@ -1,4 +1,4 @@
-"""FileSink — append/write на local FS (Wave 3.1).
+"""FileSink — append/write на local FS.
 
 Полезен для DSL-сценариев экспорта (audit-trail, archive,
 debug-dump). Атомарность достигается через write-temp + rename

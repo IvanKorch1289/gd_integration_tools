@@ -1,6 +1,6 @@
 """Versioning-миксин репозитория SQLAlchemy.
 
-Cycle 172 (MEDIUM-13): ``SQLAlchemyRepository`` — God-object (491 LOC,
+(MEDIUM-13): ``SQLAlchemyRepository`` — God-object (491 LOC,
 11 публичных методов). Вынесена versioning-часть; публичное имя класса
 ``SQLAlchemyRepository`` сохранено (см. ``sqlalchemy.py``).
 """

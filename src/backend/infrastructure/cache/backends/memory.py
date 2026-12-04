@@ -1,9 +1,9 @@
-"""In-process MemoryBackend с per-key TTL через entry wrapper (cycle 168).
+"""In-process MemoryBackend с per-key TTL через entry wrapper.
 
 Реализует :class:`core.interfaces.CacheBackend` через ``cachetools.LRUCache``
 с обёрткой ``_CacheEntry(value, expires_at)``.
 
-Cycle 168 (PROD_READINESS_LOGGING_CACHE_2026-10-20 §1.3): per-key TTL.
+(PROD_READINESS_LOGGING_CACHE_2026-10-20 §1.3): per-key TTL.
 Раньше ``set()`` игнорировал ``ttl`` параметр (использовал global
 ``TTLCache.ttl``), что нарушало cache stampede protection
 (ADR-0051) и ABC contract.
@@ -52,7 +52,7 @@ class _CacheEntry:
 class MemoryBackend(CacheBackend):
     """Реализация ``CacheBackend`` поверх ``cachetools.LRUCache``.
 
-    Cycle 168: TTL контролируется per-key через ``_CacheEntry.expires_at``;
+    TTL контролируется per-key через ``_CacheEntry.expires_at``;
     глобальная TTL-логика cachetools.TTLCache заменена на manual expiry
     check в ``get()`` (lazy expiration).
 
@@ -92,7 +92,7 @@ class MemoryBackend(CacheBackend):
     async def get(self, key: str) -> bytes | None:
         """Get value from in-memory cache.
 
-        Cycle 168: проверяет ``expires_at``; возвращает ``None`` и удаляет
+        проверяет ``expires_at``; возвращает ``None`` и удаляет
         entry при истечении TTL.
 
         Args:
@@ -114,7 +114,7 @@ class MemoryBackend(CacheBackend):
     async def set(self, key: str, value: bytes, ttl: int | None = None) -> None:
         """Set value in in-memory cache с per-key TTL.
 
-        Cycle 168: ``ttl`` honored — entry получает ``expires_at`` (монотонное
+        ``ttl`` honored — entry получает ``expires_at`` (монотонное
         время). ``ttl=None`` → ``now + default_ttl`` (backward-compat).
 
         Args:
@@ -216,7 +216,7 @@ class MemoryBackend(CacheBackend):
     async def exists(self, key: str) -> bool:
         """Check if key exists in cache (не expired).
 
-        Cycle 168: учитывает TTL — expired entry → ``False``.
+        учитывает TTL — expired entry → ``False``.
 
         Args:
             key: Cache key.

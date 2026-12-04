@@ -1,4 +1,4 @@
-"""SmartSessionManager — автороутинг read/write SQL-сессий (S11 K2 W2).
+"""SmartSessionManager — автороутинг read/write SQL-сессий.
 
 Назначение:
     Направляет read-only запросы на read-replica, а write-запросы — на
@@ -18,7 +18,7 @@
       circuit-breaker: после N подряд failures режим replica
       деактивируется на ``cooldown_seconds``.
 
-K2 S19 W1: При ``feature_flags.multi_replica_failover=True`` активируется
+При ``feature_flags.multi_replica_failover=True`` активируется
 pg_stat_replication lag monitoring + lag-budget routing:
     * Периодический опрос ``pg_stat_replication`` (replay lag в байтах).
     * Если lag превышает ``lag_budget_bytes`` — replica игнорируется
@@ -73,10 +73,10 @@ class SmartSessionManager:
         cooldown_seconds: длительность «open» состояния breaker'а
             в секундах (default 30.0).
         lag_budget_bytes: макс. допустимый replication lag в байтах
-            (K2 S19 W1, default 10 MB). При превышении replica
+            (default 10 MB). При превышении replica
             игнорируется до снижения lag ниже budget.
         lag_check_interval_seconds: интервал проверки lag в секундах
-            (K2 S19 W1, default 5.0).
+            (default 5.0).
 
     """
 
@@ -100,7 +100,7 @@ class SmartSessionManager:
             cooldown_seconds: Длительность open-state.
             lag_budget_bytes: Макс. допустимый replication lag в байтах.
             lag_check_interval_seconds: Интервал проверки lag.
-            use_breaker_facade: S173 — если True, использовать
+            use_breaker_facade: — если True, использовать
                 :class:`ReplicaFailoverBreaker` из unified facade.
                 Если False — legacy manual counter (backward-compat).
 
@@ -112,13 +112,13 @@ class SmartSessionManager:
         # Состояние circuit-breaker для replica.
         self._consecutive_failures = 0
         self._breaker_open_until: float = 0.0
-        # K2 S19 W1: lag-budget routing.
+        # lag-budget routing.
         self._lag_budget_bytes = lag_budget_bytes
         self._lag_check_interval = lag_check_interval_seconds
         self._last_lag_check: float = 0.0
         self._current_replay_lag_bytes: int = 0
         self._lag_exceeded: bool = False
-        # S173 M2.4: ReplicaFailoverBreaker facade (lazy init)
+        # ReplicaFailoverBreaker facade (lazy init)
         self._use_breaker_facade = use_breaker_facade
         if use_breaker_facade:
             # FW6.1: перешли с CircuitBreakerSpec (DEPRECATED shim) на
@@ -150,17 +150,17 @@ class SmartSessionManager:
 
     @property
     def replica_lag_bytes(self) -> int:
-        """Текущий replay lag replica в байтах (K2 S19 W1)."""
+        """Текущий replay lag replica в байтах."""
         return self._current_replay_lag_bytes
 
     @property
     def lag_budget_bytes(self) -> int:
-        """Порог lag budget в байтах (K2 S19 W1)."""
+        """Порог lag budget в байтах."""
         return self._lag_budget_bytes
 
     @property
     def lag_exceeded(self) -> bool:
-        """Возвращает ``True`` если lag превышает budget (K2 S19 W1)."""
+        """Возвращает ``True`` если lag превышает budget."""
         return self._lag_exceeded
 
     @asynccontextmanager
@@ -208,7 +208,7 @@ class SmartSessionManager:
         if self.replica_breaker_open:
             _logger.debug("smart_session.replica_breaker_open: fallback to primary")
             return self._primary, False
-        # K2 S19 W1: lag-budget routing — проверяем lag при multi_replica_failover.
+        # lag-budget routing — проверяем lag при multi_replica_failover.
         if await self._should_check_lag():
             await self._update_lag_status()
         if self._lag_exceeded:
@@ -223,7 +223,7 @@ class SmartSessionManager:
         return self._replica, True
 
     async def _should_check_lag(self) -> bool:
-        """Проверяет, пора ли обновить статус lag (K2 S19 W1).
+        """Проверяет, пора ли обновить статус lag.
 
         Returns:
             True если ``multi_replica_failover`` активен и интервал
@@ -236,7 +236,7 @@ class SmartSessionManager:
             if not feature_flags.multi_replica_failover:
                 return False
         except (ImportError, AttributeError, RuntimeError) as ff_exc:
-            # cycle-9/D-AUDIT-957: narrow exceptions + observability.
+            # D-AUDIT-957: narrow exceptions + observability.
             # ImportError — feature_flags missing, AttributeError — config
             # not initialized, RuntimeError — flags unavailable. Bare `except
             # Exception` маскировал unrelated runtime errors.
@@ -250,7 +250,7 @@ class SmartSessionManager:
         return (time.monotonic() - self._last_lag_check) >= self._lag_check_interval
 
     async def _update_lag_status(self) -> None:
-        """Опрашивает pg_stat_replication и обновляет lag-статус (K2 S19 W1).
+        """Опрашивает pg_stat_replication и обновляет lag-статус.
 
         Выполняется на primary: ``pg_stat_replication`` доступен только
         на primary. Получает ``replay_lag_bytes`` — максимальный lag среди

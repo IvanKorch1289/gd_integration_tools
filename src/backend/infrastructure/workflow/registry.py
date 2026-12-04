@@ -80,7 +80,7 @@ class WorkflowRegistry:
     def __init__(self) -> None:
         self._descriptors: dict[str, WorkflowDescriptor] = {}
         self._route_ids: dict[str, str] = {}
-        # IL-WF1.3 (Wave 3.2): route_id → WorkflowSpec для DSLStepExecutor.
+        # IL-WF1.3: route_id → WorkflowSpec для DSLStepExecutor.
         # Позволяет runner'у hot-reload spec без перезапуска worker-а.
         self._specs: dict[str, WorkflowSpec] = {}
         self._lock = threading.Lock()

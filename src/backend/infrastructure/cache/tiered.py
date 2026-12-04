@@ -1,4 +1,4 @@
-"""Tiered cache backend: L1 in-process + L2 remote (S168 W10 P1-9).
+"""Tiered cache backend: L1 in-process + L2 remote.
 
 Wraps a local L1 (typically :class:`MemoryBackend`) and a remote
 L2 (typically :class:`RedisBackend`). Read-through pattern:
@@ -26,11 +26,11 @@ logger = get_logger("infrastructure.cache.tiered")
 
 
 class TieredCacheBackend(CacheBackend):
-    """L1 + L2 cache (S168 W10 P1-9, per Task 22 master prompt).
+    """L1 + L2 cache (master prompt).
 
     Args:
-        l1: local CacheBackend (e.g. MemoryBackend).
-        l2: remote CacheBackend (e.g. RedisBackend).
+        local CacheBackend (e.g. MemoryBackend).
+        remote CacheBackend (e.g. RedisBackend).
         promote_ttl: TTL при promote из L2 в L1 (default 60s).
 
     """

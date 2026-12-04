@@ -1,4 +1,4 @@
-"""File-based cert backend (S171 M18, D248).
+"""File-based cert backend (D248).
 
 Cert store backend, читающий .pem/.crt файлы из директории.
 Используется как fallback при недоступности Vault (per user directive:

@@ -73,11 +73,11 @@ class SchedulerManager:
     async def start(self):
         """Запускает планировщик при старте приложения.
 
-        Sprint 16 Wave 5 (M-9/CP-22): подключает Prometheus-listeners для
+        (M-9/CP-22): подключает Prometheus-listeners для
         ``scheduler_job_executions_total`` + регистрирует тип jobstore
         (CRITICAL alert при ``MemoryJobStore`` в production).
 
-        S180 P0-3 (S36 multi-agent audit): подключает scheduler DLQ listener
+        (multi-agent audit): подключает scheduler DLQ listener
         для записи EVENT_JOB_ERROR failures в store + admin endpoint.
         Без этого admin endpoint /admin/scheduler/dlq всегда возвращает
         503 (default_store is None).
@@ -98,7 +98,7 @@ class SchedulerManager:
         except Exception as exc:
             self.logger.warning("Scheduler observability bootstrap skipped: %s", exc)
 
-        # S180 P0-3: wire DLQ listener — without this, /admin/scheduler/dlq
+        # wire DLQ listener — without this, /admin/scheduler/dlq
         # is unreachable (default store stays None).
         try:
             from src.backend.infrastructure.scheduler.dlq import attach_scheduler_dlq
@@ -174,7 +174,7 @@ class SchedulerManager:
                 except Exception as exc:
                     self.logger.error(f"Ошибка при удалении задачи '{job.id}': {exc!s}")
 
-    # ── Sprint 12 K3 W2: cron API для UI / admin REST ──
+    # ──: cron API для UI / admin REST ──
 
     def schedule_cron(
         self,
@@ -273,7 +273,7 @@ class SchedulerManager:
 
 @lru_cache(maxsize=1)
 def get_scheduler_manager() -> SchedulerManager:
-    """Lazy singleton ``SchedulerManager`` (Wave 6.1).
+    """Lazy singleton ``SchedulerManager``.
 
     На первое обращение:
     - регистрирует job-cleanup ``resume_*`` (см. ``register_job_cleanup``);
@@ -295,7 +295,7 @@ def get_scheduler_manager() -> SchedulerManager:
         executor="async",
     )
 
-    # S19 K4 W4b: LangMem consolidation — register only when cron expr is set
+    # LangMem consolidation — register only when cron expr is set
     try:
         from src.backend.core.config.ai_stack import langmem_settings
 

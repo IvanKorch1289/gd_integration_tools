@@ -1,4 +1,4 @@
-"""OPA-policy package (S18 W3, ADR-NEW-1 chain step).
+"""OPA-policy package (ADR-NEW-1 chain step).
 
 Re-exports:
     :class:`OPAClient` и :class:`PolicyDecision` из :mod:`client` —

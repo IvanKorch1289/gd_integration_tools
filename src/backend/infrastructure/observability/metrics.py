@@ -1,6 +1,6 @@
 """Prometheus metrics для DSL engine и инфраструктуры.
 
-D11 (S17 K2-W2 sweep):
+D11 (sweep):
     Все 17 ранее inline-метрик (``Counter(...)`` / ``Histogram(...)`` /
     ``Gauge(...)``) переведены на единый :data:`metrics_registry`
     (см. :mod:`core.utils.metrics_registry`).
@@ -29,12 +29,10 @@ from __future__ import annotations
 
 from typing import TYPE_CHECKING, Any
 
-from src.backend.core.interfaces.middleware import (
-    ProcessorMiddleware,  # Sprint 18 P1-14
-)
+from src.backend.core.interfaces.middleware import ProcessorMiddleware
 from src.backend.core.utils.metrics_registry import metrics_registry
 
-# Sprint 18 P1-14: ProcessorMiddleware теперь импортируется из core/interfaces/
+# ProcessorMiddleware теперь импортируется из core/interfaces/
 # (Protocol, не ABC) — устраняет infrastructure → dsl layer violation.
 # DSL-типы Exchange/ExecutionContext — type hints через TYPE_CHECKING.
 if TYPE_CHECKING:
@@ -94,7 +92,7 @@ _cache_hits_counter = metrics_registry.counter(
 _cache_misses_counter = metrics_registry.counter(
     "cache_misses_total", "Cache misses", labels=("backend", "key_prefix")
 )
-# Cache stampede protection (Sprint 12 — audit 2026-09-22 P1).
+# Cache stampede protection (audit 2026-09-22 P1).
 # ``coalesced`` — concurrent requests на тот же key подождали lock вместо
 # параллельного исполнения underlying-функции (singleflight pattern).
 # ``stale_served`` — отдан stale value при ошибке refresh (stale-while-revalidate).
@@ -115,7 +113,7 @@ _cache_lock_timeout_counter = metrics_registry.counter(
     labels=("backend",),
 )
 
-# ── Deadline propagation (ADR-0305, Sprint 12) ──────────────────────────
+# ── Deadline propagation (ADR-0305) ──────────────────────────
 # Histogram: сколько секунд оставалось в DeadlineBudget при входе в TimeoutMiddleware.
 # Низкие значения → admission control срабатывает (хорошо для overload).
 # Высокие значения → deadline почти не используется (можно сузить default timeout).
@@ -185,7 +183,7 @@ _queue_dlq_gauge = metrics_registry.gauge(
     "queue_dlq_depth", "Dead letter queue depth", labels=("queue",)
 )
 
-# ── ObjectStorage fallback (cycle 171 audit) ─────────────────────────────
+# ── ObjectStorage fallback (audit) ─────────────────────────────
 # FallbackObjectStorage отдаёт данные с secondary (LocalFS), когда primary
 # (S3/MinIO) недоступен. Для write-операций это означает, что объект ушёл в
 # pod-local диск и будет потерян при eviction — раньше это было видно только
@@ -212,7 +210,7 @@ def record_storage_fallback(chain: str, operation: str, *, is_write: bool) -> No
     ).inc()
 
 
-# ── ObjectStorage quota (cycle 271 audit) ────────────────────────────────
+# ── ObjectStorage quota (audit) ────────────────────────────────
 # tenant_file_quota был реализован, но не вызывался — ни один upload не
 # проверялся. Пока enforcement выключен (alert-only), этот счётчик —
 # единственный сигнал о фактическом распределении размеров.

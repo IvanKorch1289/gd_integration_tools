@@ -1,4 +1,4 @@
-"""MqttSink — публикация в MQTT-брокер (Sprint 3 V16.1 P1).
+"""MqttSink — публикация в MQTT-брокер (V16.1 P1).
 
 Закрывает ассиметрию: MQTT-подписка живёт в
 ``entrypoints/mqtt/mqtt_handler.py``, исходящий канал поднимается
@@ -77,7 +77,7 @@ class MqttSink(Sink):
     ca_cert_path: str = ""
     client_cert_path: str = ""
     client_key_path: str = ""
-    timeout: float = DEFAULT_SINK_TIMEOUT_S  # Cycle 12: externalized to sinks/_timeouts
+    timeout: float = DEFAULT_SINK_TIMEOUT_S
     kind: SinkKind = field(default=SinkKind.MQTT, init=False)
 
     def _build_tls_context(self) -> ssl.SSLContext | None:

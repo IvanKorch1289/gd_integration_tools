@@ -1,6 +1,6 @@
 """``VaultSecretsBackend`` — реализация :class:`SecretsBackend` поверх HashiCorp Vault (KV v2).
 
-Wave 1.2 (S3): убирает stub ``NotImplementedError`` в
+(S3): убирает stub ``NotImplementedError`` в
 ``plugins.composition.service_setup`` для ``SECRETS_BACKEND=vault``.
 
 Свойства:
@@ -86,7 +86,7 @@ class VaultSecretsBackend(SecretsBackend):
         self._cache_ttl = cache_ttl_s
         self._client_factory = client_factory
         self._client: hvac.Client | None = None
-        # Ponytail (Layer 2 Cycle 2): ручной dict + tuple(now, value) +
+        # Ponytail (Layer 2): ручной dict + tuple(now, value) +
         # time.time() expiry-check → TTLCache(maxsize, ttl).
         self._cache: TTLCache[str, str | None] = TTLCache(
             maxsize=10_000, ttl=cache_ttl_s

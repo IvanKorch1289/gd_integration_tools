@@ -1,4 +1,4 @@
-"""Declarative health-check profiles (Wave 4).
+"""Declarative health-check profiles.
 
 YAML-конфиг для настройки health-check параметров коннекторов::
 

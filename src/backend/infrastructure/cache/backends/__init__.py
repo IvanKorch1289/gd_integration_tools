@@ -1,11 +1,11 @@
-"""Cache backends (Wave 2.2).
+"""Cache backends.
 
 Поддерживаемые бэкенды реализуют ABC :class:`core.interfaces.CacheBackend`:
 
 * :class:`MemoryBackend` — in-process ``cachetools.TTLCache`` (тесты, dev);
 * :class:`RedisBackend` — стандартный Redis client (asyncio);
 * :class:`KeyDBBackend` — drop-in для Redis (тот же RESP, multi-threaded);
-* :class:`MemcachedBackend` — опциональный, требует ``aiomcache`` (Wave 2.2+).
+* :class:`MemcachedBackend` — опциональный, требует ``aiomcache``.
 
 Сборка через :func:`create_cache_backend` (см. ``factory.py``).
 """

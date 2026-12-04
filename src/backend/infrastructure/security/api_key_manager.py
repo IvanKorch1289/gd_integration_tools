@@ -8,7 +8,7 @@
 2. Совпадает с предыдущим ключом в grace period, ИЛИ
 3. Совпадает с глобальным ключом из настроек (fallback).
 
-S172 M2 (ARC-004): новые ключи хранятся через :class:`APIKeyAuth`
+(ARC-004): новые ключи хранятся через :class:`APIKeyAuth`
 (Argon2id PHC). Старые SHA-256 хеши продолжают верифицироваться через
 :meth:`APIKeyAuth.verify` (dual-verify path) для backward-compat.
 Миграция SHA → Argon2 для существующих ключей — через
@@ -48,7 +48,7 @@ class APIKeyInfo:
 class APIKeyManager:
     """Менеджер ротации API-ключей.
 
-    Хранит ключи в Redis (хешированные Argon2id — S172 M2).
+    Хранит ключи в Redis (хешированные Argon2id —).
     Backward-compat: legacy SHA-256 hashes принимаются через
     :class:`APIKeyAuth.verify` (grace period ~2 спринта).
     Grace period: старый ключ валиден N секунд после ротации.
@@ -116,8 +116,8 @@ class APIKeyManager:
             APIKeyInfo если ключ валиден, None если нет.
 
         Notes:
-            Pre-S172: SHA-256 hash сравнивается с stored SHA.
-            S172 M2: stored hash — Argon2 PHC (новый) или SHA-256 hex
+            Pre-: SHA-256 hash сравнивается с stored SHA.
+            stored hash — Argon2 PHC (новый) или SHA-256 hex
             (legacy). Verify делегирует :class:`APIKeyAuth.verify`.
 
         """
@@ -227,9 +227,9 @@ class APIKeyManager:
             Сгенерированный raw API-ключ (показывается клиенту ОДИН раз).
 
         Notes:
-            S172 M2: stored hash = Argon2id PHC string (с per-key salt).
+            stored hash = Argon2id PHC string (с per-key salt).
             Verify path остаётся backward-compat с legacy SHA-256.
-            S175 M10.3: pre-creation strength gate — generated random
+            pre-creation strength gate — generated random
             key (~258 bits entropy) → обязательно pass validate_strength
             (defensive: в случае secrets.token_urlsafe change-of-behavior,
             system НЕ создаст weak key).
@@ -239,7 +239,7 @@ class APIKeyManager:
 
         # 1. Generate key.
         raw_key = f"gd_{secrets.token_urlsafe(32)}"
-        # 2. S175 M10.3: pre-creation strength gate (defensive).
+        # 2.: pre-creation strength gate (defensive).
         strength: StrengthReport = APIKeyAuth.validate_strength(raw_key)
         if not strength.is_acceptable:
             # Should NEVER happen (secrets.token_urlsafe = 32 random bytes).
@@ -294,7 +294,7 @@ class APIKeyManager:
                 f"{_KEY_PREFIX}{client_id}", orjson.dumps(key_data)
             )
         except Exception as exc:
-            # S48 W4 swarm audit (A2 Infra #1): раньше return raw_key был ВНЕ try,
+            # (A2 Infra #1): раньше return raw_key был ВНЕ try,
             # что означало data-loss при ошибке Redis store — клиент получал ключ,
             # но ключ не был сохранён. Теперь raise: caller увидит ошибку и
             # сгенерирует заново.
@@ -317,7 +317,7 @@ class APIKeyManager:
             Новый raw API-ключ или None если клиент не найден.
 
         Notes:
-            S172 M2: новый hash — Argon2id. Старый (даже если был Argon2)
+            новый hash — Argon2id. Старый (даже если был Argon2)
             остаётся в ``prev_key_hash`` для grace period.
 
         """
@@ -336,7 +336,7 @@ class APIKeyManager:
             old_hash = key_data["key_hash"]
 
             new_raw = f"gd_{secrets.token_urlsafe(32)}"
-            # S175 M10.3: pre-creation strength gate (defensive — same
+            # pre-creation strength gate (defensive — same
             # gate as create_client_key).
             from src.backend.core.auth.api_key_backend import APIKeyAuth, StrengthReport
 

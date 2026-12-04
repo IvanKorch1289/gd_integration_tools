@@ -1,4 +1,4 @@
-"""CertBackend registry (S171 M22, D258).
+"""CertBackend registry (D258).
 
 Pattern (D258, Ponytail): extensions могут регистрировать
 свои CertBackend implementations (HSM, cloud-KMS, custom) без

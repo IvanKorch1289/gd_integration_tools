@@ -1,4 +1,4 @@
-"""Temporal Worker Versioning (S171 M10 P0, BuildID-based pinning).
+"""Temporal Worker Versioning (BuildID-based pinning).
 
 Per https://docs.temporal.io/production-deployment/worker-deployments/worker-versioning
 each Workflow Execution is pinned to the worker BuildID where it started —

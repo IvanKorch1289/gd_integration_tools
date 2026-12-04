@@ -1,4 +1,4 @@
-"""Cron expression валидатор + preview — Sprint 12 K3 W2.
+"""Cron expression валидатор + preview.
 
 Public API:
 

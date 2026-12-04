@@ -1,4 +1,4 @@
-"""S97 W4 — Telegram Bot webhook source для DSL.
+"""Telegram Bot webhook source для DSL.
 
 Telegram updates через Bot API webhook (HTTPS endpoint).
 
@@ -21,7 +21,7 @@ Telegram updates через Bot API webhook (HTTPS endpoint).
         # Process update.message.text, etc.
 
 DSL wrapper в :mod:`dsl.builders.sources_mixin.telegram_sources_mixin`
-(S97 W4 добавлен) — ``RouteBuilder.from_telegram(bot_id)``.
+(добавлен) — ``RouteBuilder.from_telegram(bot_id)``.
 """
 
 from __future__ import annotations

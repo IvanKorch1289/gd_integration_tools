@@ -64,7 +64,7 @@ class CachingDecorator:
         redis_cooldown_seconds: int = 10,
     ) -> None:
         self.expire = expire or settings.cache.cache_expire_seconds
-        # Cycle 164 (ADR-0352): cache_expire_seconds мигрировал из RedisSettings
+        # (ADR-0352): cache_expire_seconds мигрировал из RedisSettings
         # в CacheSettings. Property на RedisSettings сохранён для backward-compat
         # (deprecated), но новый код должен читать settings.cache.cache_expire_seconds.
         # TTL jitter: ±10% от expire (cache stampede prevention, P1).

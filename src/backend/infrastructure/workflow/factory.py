@@ -100,7 +100,7 @@ async def create_workflow_backend(
     resolved = kind
     if resolved == "auto":
         if active_profile == "dev_light":
-            # Sprint 7 P0-3: dev_light → lite_temporal (was pg_runner DEPRECATED since Sprint 217).
+            # dev_light → lite_temporal (was pg_runner DEPRECATED).
             # CLAUDE.md V22 уже говорит "Lite в dev_light" — это была фактическая фиксация
             # задокументированной семантики. lite_temporal требует extras "workflow" (temporalio SDK);
             # при ImportError fallback to pg_runner ниже (см. lite_temporal branch).

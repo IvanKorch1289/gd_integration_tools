@@ -1,4 +1,4 @@
-"""W3C TraceContext propagation для Kafka/RabbitMQ headers (S18 W7, S-L7-6).
+"""W3C TraceContext propagation для Kafka/RabbitMQ headers (S-L7-6).
 
 Назначение:
     OpenTelemetry TextMapPropagator-обёртка для MQ-сообщений. Inject
@@ -38,7 +38,7 @@ properties.headers — str). Если OTel не установлен — фун�
         with tracer.start_as_current_span("handle_msg", context=ctx):
             ...
 
-Wiring в Kafka/RabbitMQ producer/consumer — carryover S19+ (требует
+Wiring в Kafka/RabbitMQ producer/consumer — carryover (требует
 изменения 4+ файлов в infrastructure/messaging/).
 """
 
@@ -62,7 +62,7 @@ def _bytes_to_str(value: Any) -> str:
 
 
 def inject_into_headers(headers: dict[str, str]) -> None:
-    """Inject W3C TraceContext в outgoing MQ headers (S18 W7, S-L7-6).
+    """Inject W3C TraceContext в outgoing MQ headers (S-L7-6).
 
     Args:
         headers: Mutable dict, в который добавляются ``traceparent``
@@ -87,7 +87,7 @@ def inject_into_headers(headers: dict[str, str]) -> None:
 
 
 def extract_from_headers(headers: Mapping[str, Any]) -> Any:
-    """Extract W3C TraceContext из incoming MQ headers (S18 W7, S-L7-6).
+    """Extract W3C TraceContext из incoming MQ headers (S-L7-6).
 
     Args:
         headers: Headers (Kafka — bytes-values; RabbitMQ — str-values).

@@ -1,9 +1,9 @@
-"""RabbitDLQWriter — публикует DLQEnvelope в RabbitMQ queue (Sprint 9 K2 W1).
+"""RabbitDLQWriter — публикует DLQEnvelope в RabbitMQ queue.
 
 Queue-name: ``dlq.{transport}``. Persistent сообщения (``delivery_mode=2``).
 Использует aio-pika.
 
-Сериализация: msgspec JSON (быстрее orjson по бенчмаркам Wave 7).
+Сериализация: msgspec JSON (быстрее orjson по бенчмаркам).
 """
 
 from __future__ import annotations

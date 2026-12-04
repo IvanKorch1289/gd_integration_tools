@@ -61,7 +61,7 @@ class NatsConnectionPool:
         self._nc: Any | None = None
         self._started: bool = False
         self._lock = asyncio.Lock()
-        # S182: QuotaTracker для rate limiting per client
+        # QuotaTracker для rate limiting per client
         self._quota = QuotaTracker(prefix="nats")
 
     @property
@@ -130,9 +130,9 @@ class NatsConnectionPool:
     ) -> Any:
         """Publish to NATS JetStream via pooled connection.
 
-        S182: rate-limited через QuotaTracker (2000 msg/min per client).
+        rate-limited через QuotaTracker (2000 msg/min per client).
         """
-        # S182: rate limit check
+        # rate limit check
         quota_result = await self._quota.consume(
             tenant_id=self._name,
             resource="publish",

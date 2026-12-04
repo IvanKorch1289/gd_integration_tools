@@ -4,16 +4,16 @@
 (app_logger, db_logger и др.) продолжают работать без изменений.
 Используется по умолчанию, если structlog не установлен.
 
-Sprint 38: get_logger больше не делегирует в logging_service — это
+get_logger больше не делегирует в logging_service — это
 устраняет import-time regression из-за загрузки settings/Vault при
 первом вызове get_logger() в холодном процессе.
 
-Sprint 42 Item 0 (gap-agent critical): Python 3.14 evaluates class-body
+(gap-agent critical): Python 3.14 evaluates class-body
 annotations eagerly. Without ``from __future__ import annotations``
 в начале файла, ``def bind(self) -> StdlibLogger:`` raises NameError.
 """
 
-# Sprint 42 Item 0: MUST be первым import (Python requirement)
+# MUST be первым import (Python requirement)
 from __future__ import annotations
 
 import logging
@@ -27,7 +27,6 @@ __all__ = ("StdlibLoggingBackend",)
 class StdlibLogger(LoggerProtocol):
     """Обёртка stdlib logging.Logger под LoggerProtocol.
 
-    Sprint 60 W2 — добавлен ``.name`` property для обратной совместимости
     с callers, которые обращаются к ``logger.name`` напрямую (ожидая
     stdlib ``logging.Logger.name``). Также добавлены ``.level``/``.handlers``
     /``.parent``/propagation controls — минимальный API surface для
@@ -178,7 +177,7 @@ class StdlibLoggingBackend(BaseLoggerBackend):
     Используется как fallback, если structlog недоступен или не
     сконфигурирован явно. Не тянет legacy :mod:`logging_service`
     при получении логгера — это критично для ``import time``
-    (Sprint 38 startup-time regression fix).
+    (startup-time regression fix).
     """
 
     def __init__(self) -> None:

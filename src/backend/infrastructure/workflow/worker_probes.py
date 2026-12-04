@@ -1,6 +1,5 @@
 """Мини-HTTP сервер K8s-probes для standalone workflow worker-а (IL-WF1.4).
 
-S168 W13 P2-7: moved from src/backend/workflows/worker_probes.py to
 src/backend/infrastructure/workflow/worker_probes.py per master
 prompt v8 P2-7: "Delete src/backend/workflows/; merge into
 infrastructure/workflow/{runner,outbox,registry}/".
@@ -77,7 +76,7 @@ class WorkerProbesServer:
         runner: Any,
         worker_id: str,
         port: int = 9100,
-        host: str = "127.0.0.1",  # bound to localhost by default (S40-W6 audit)
+        host: str = "127.0.0.1",  # bound to localhost by default (audit)
         readiness_check: ReadinessFn | None = None,
     ) -> None:
         self._runner = runner

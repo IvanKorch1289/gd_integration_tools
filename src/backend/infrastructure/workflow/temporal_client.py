@@ -1,4 +1,4 @@
-"""TemporalClientFactory + WorkerPool + ActivityHeartbeatMonitor (Sprint 9 K3 W9).
+"""TemporalClientFactory + WorkerPool + ActivityHeartbeatMonitor.
 
 GAP-WF-4.1: единый source-of-truth для Temporal client/worker lifecycle.
 
@@ -78,9 +78,9 @@ class TemporalClientFactory:
             tls: dict с TLS config или None.
             recycle_seconds: TTL client'а.
             pki_backend/pki_role/pki_common_name/pki_ttl: PKI параметры.
-            deployment_name: S180 P0-4 — имя deployment для Worker Versioning.
-            build_id: S180 P0-4 — Build ID этой версии worker.
-            use_versioning: S180 P0-4 — включить Worker Versioning
+            deployment_name: — имя deployment для Worker Versioning.
+            build_id: — Build ID этой версии worker.
+            use_versioning: — включить Worker Versioning
                 (см. core.config.features.temporal_worker_versioning_enabled).
                 Default False — backward-compat; опт-ин через explicit
                 factory-args или settings.
@@ -93,7 +93,7 @@ class TemporalClientFactory:
         self._pki_role = pki_role
         self._pki_common_name = pki_common_name
         self._pki_ttl = pki_ttl
-        # S180 P0-4: Worker Versioning fields — propagated to
+        # Worker Versioning fields — propagated to
         # WorkerVersioningHelper on each register_worker() call.
         self.deployment_name = deployment_name
         self.build_id = build_id
@@ -182,7 +182,7 @@ class TemporalClientFactory:
         return None
 
     async def _load_certs_from_vault(self) -> dict[str, str] | None:
-        """Sprint 12 K1 W2 — issue/refresh cert через Vault PKI engine."""
+        """issue/refresh cert через Vault PKI engine."""
         try:
             from src.backend.infrastructure.secrets.vault_pki import VaultPkiClient
 
@@ -256,9 +256,9 @@ class TemporalWorkerPool:
             # OpenTelemetryTracingInterceptor`` (НЕ существует в SDK 1.33).
             interceptors = build_temporal_interceptors()
 
-            # Worker Versioning (S171 M10 P0, D172): kwargs из helper.
+            # Worker Versioning (D172): kwargs из helper.
             # При use_versioning=False (default) — backward-compat: kwargs пустые.
-            # S180 P0-4: use_versioning теперь пробрасывается из factory.
+            # use_versioning теперь пробрасывается из factory.
             from src.backend.infrastructure.workflow.versioning.worker_versioning import (
                 WorkerVersioningHelper,
             )

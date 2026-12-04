@@ -1,4 +1,4 @@
-"""S94 W4 — :class:`SSESource`: Server-Sent Events consumer.
+"""class:`SSESource`: Server-Sent Events consumer.
 
 Подключается к SSE endpoint (``text/event-stream``) и эмитит каждое
 событие как :class:`SSEEvent``. Поддерживает:
@@ -78,7 +78,7 @@ class SSESource:
         reconnect_initial_delay_s: Initial backoff (exponential: x2).
         parse_json: Если True — пытается JSON-decode data в dict.
         outbound_client: :class:`OutboundHttpClient` для WAF-aware
-            streaming (S36-W7 R-V15-5). Если ``None`` — создаётся
+            streaming (R-V15-5). Если ``None`` — создаётся
             default-инстанс через :func:`make_http_client` lazy-import
             (для backward compat с тестами и dev-сценариями без DI).
 
@@ -127,7 +127,7 @@ class SSESource:
             PermissionError: Если ``sse.read`` capability denied.
 
         """
-        # S172 (Wave S2): capability check на старте stream-сессии.
+        # capability check на старте stream-сессии.
         # Делается один раз — auth на каждое событие было бы слишком
         # дорого (HTTP keep-alive stream может жить часами).
         if not await check_source_capability(
@@ -161,7 +161,7 @@ class SSESource:
                 RuntimeError,
                 ValueError,
             ) as sse_exc:
-                # cycle-9/D-AUDIT-1025: narrow exceptions + observability.
+                # D-AUDIT-1025: narrow exceptions + observability.
                 # OSError/ConnectionError/TimeoutError — network/SSE transport,
                 # RuntimeError — server error, ValueError — malformed event.
                 if self._stopped.is_set():
@@ -205,7 +205,7 @@ class SSESource:
             connect=10.0, read=self._heartbeat_timeout_s, write=10.0, pool=10.0
         )
 
-        # S36-W7 (R-V15-5): SSE consumer обязан идти через
+        # (R-V15-5): SSE consumer обязан идти через
         # OutboundHttpClient.stream() — WAF pre-hook + correlation-id
         # injection. Lazy-импортируем factory, чтобы избежать circular
         # import (sse.py ← core.net ← ...). Если caller передал

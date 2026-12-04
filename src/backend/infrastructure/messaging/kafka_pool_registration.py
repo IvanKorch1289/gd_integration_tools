@@ -3,7 +3,7 @@
 Предоставляет :func:`register_kafka_pool_if_available` для интеграции
 Kafka producer в :class:`UnifiedPoolManager`.
 
-ADR-0172 (S90 W3): Kafka producer — per-component dependency, не singleton.
+ADR-0172: Kafka producer — per-component dependency, не singleton.
 Однако для observability (PoolHealthMonitor) полезно зарегистрировать
 producer pool в UnifiedPoolManager как LOGICAL pool с custom ping_fn.
 
@@ -29,7 +29,7 @@ if TYPE_CHECKING:
 async def kafka_ping_fn() -> bool:
     """Default Kafka liveness check (best-effort, non-blocking).
 
-    S189 fix: теперь async для соответствия
+    теперь async для соответствия
     ``ping_fn: Callable[[], Awaitable[Any]]`` в UnifiedPoolManager.
 
     Returns:
@@ -72,7 +72,7 @@ def register_kafka_pool_if_available(
         # Kafka SDK not available (purgatory/faststream missing)
         return False
     except (RuntimeError, AttributeError, ValueError) as reg_exc:
-        # cycle-9/D-AUDIT-933: narrow exceptions + observability.
+        # D-AUDIT-933: narrow exceptions + observability.
         # RuntimeError — manager.register failed, AttributeError — manager
         # API change, ValueError — invalid args. Bare `except Exception`
         # маскировал unrelated runtime errors (KeyError, TypeError).

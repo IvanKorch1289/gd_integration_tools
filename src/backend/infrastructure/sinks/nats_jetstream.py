@@ -1,8 +1,8 @@
-"""K3 W2 — NATSJetStreamSink: публикация в NATS JetStream.
+"""NATSJetStreamSink: публикация в NATS JetStream.
 
 Реализует исходящий Sink для публикации сообщений в NATS JetStream.
 Lazy-import ``nats`` — библиотека добавляется в pyproject.toml в S3
-cutover (Wave 3). Без установленной библиотеки ``publish`` возвращает
+cutover. Без установленной библиотеки ``publish`` возвращает
 ``SinkResult(ok=False)`` — graceful как остальные Sink-ы.
 
 Под feature-flag ``nats_jetstream_dsl`` (default-OFF).
@@ -51,7 +51,7 @@ class NATSJetStreamSink(Sink):
     sink_id: str
     nats_url: str = "nats://localhost:4222"
     default_subject: str = ""
-    timeout: float = DEFAULT_SINK_TIMEOUT_S  # Cycle 12: externalized to sinks/_timeouts
+    timeout: float = DEFAULT_SINK_TIMEOUT_S
     kind: SinkKind = field(default=SinkKind.NATS_JS, init=False)
 
     @with_breaker("nats_js_sink")

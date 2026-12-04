@@ -25,7 +25,7 @@ from src.backend.infrastructure.clients.transport.http._protocol import (
 
 
 class RequestMixin(_HttpClientProtocol):
-    """request execution (make_request BIG 118 LOC, retry check, final error handler) для HttpClient. S61 W4 extraction."""
+    """request execution (make_request BIG 118 LOC, retry check, final error handler) для HttpClient. extraction."""
 
     __slots__ = ()
 

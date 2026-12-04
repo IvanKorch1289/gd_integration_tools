@@ -1,4 +1,4 @@
-"""Connector rotation bridge (Security Wave S5).
+"""Connector rotation bridge (Security).
 
 Когда Vault ротирует секрет, подписанные на этот path коннекторы
 автоматически перезагружаются с новыми credentials.

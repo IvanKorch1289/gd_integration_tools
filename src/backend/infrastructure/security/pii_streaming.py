@@ -142,7 +142,7 @@ async def _safe_sanitize(
 ) -> str:
     """Вызывает sanitizer и проглатывает исключения (best-effort).
 
-    D-AUDIT-8701 fix (cycle 87): при ошибке sanitizer-а логируем ERROR
+    D-AUDIT-8701 fix: при ошибке sanitizer-а логируем ERROR
     со структурным контекстом (entity_whitelist, chunk_length, exc_type,
     exc_msg) вместо silent swallow. Раньше: bare `except Exception: _`
     → PII leak невидим в observability.

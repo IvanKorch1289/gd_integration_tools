@@ -155,7 +155,7 @@ def _scrub_with_presidio(event: dict[str, Any]) -> None:
                 ValueError,
                 RuntimeError,
             ) as sanitize_exc:
-                # cycle-9/D-AUDIT-919: narrow exceptions + observability.
+                # D-AUDIT-919: narrow exceptions + observability.
                 # AttributeError — sanitizer API change, TypeError — invalid
                 # message type, ValueError — sanitize failure, RuntimeError —
                 # backend unavailable. Bare `except Exception` маскировал

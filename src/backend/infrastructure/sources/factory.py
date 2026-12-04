@@ -1,4 +1,4 @@
-"""W23 — Фабрика :class:`Source` по :class:`SourceSpec`.
+"""Фабрика :class:`Source` по :class:`SourceSpec`.
 
 Match по ``SourceKind`` → конкретный backend из
 ``infrastructure/sources/<kind>/``. Импорт backend'а ленивый, чтобы

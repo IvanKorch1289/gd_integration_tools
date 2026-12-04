@@ -1,4 +1,4 @@
-"""Prometheus exporter для Temporal task queue metrics — Sprint 12 K2 W2.
+"""Prometheus exporter для Temporal task queue metrics.
 
 Metrics:
 

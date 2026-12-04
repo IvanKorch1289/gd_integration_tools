@@ -1,4 +1,4 @@
-"""Region health checker (S168 W11 P2-6).
+"""Region health checker.
 
 Extracted from region_routing.py per master prompt v8 P2-6:
 "split region_router.py into region_router.py + region_health.py +
@@ -27,9 +27,7 @@ logger = get_logger(__name__)
 
 
 class RegionHealthChecker:
-    """S168 W11 P2-6: extracted from region_routing.py.
-
-    Monitors region health via synthetic requests (default: TCP connect
+    """Monitors region health via synthetic requests (default: TCP connect
     to region.primary_url).
 
     Usage::
@@ -79,7 +77,7 @@ class RegionHealthChecker:
                 await writer.wait_closed()
                 return True
         except (OSError, ConnectionError, TimeoutError, AttributeError) as probe_exc:
-            # cycle-9/D-AUDIT-924: narrow exceptions + observability.
+            # D-AUDIT-924: narrow exceptions + observability.
             # OSError/ConnectionError/TimeoutError для network probe,
             # AttributeError для protocol mismatch. Bare `except Exception`
             # маскировал unrelated runtime errors (KeyError, TypeError).

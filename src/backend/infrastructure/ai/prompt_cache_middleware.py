@@ -1,10 +1,10 @@
-"""S127 W4 + S128 W3 — Prompt Caching для Anthropic и OpenAI (TD-022).
+"""Prompt Caching для Anthropic и OpenAI (TD-022).
 
 Anthropic prompt caching экономит 50-90% input tokens на повторных
 вызовах с идентичным system prompt / tools. Активируется через
 ``cache_control: {"type": "ephemeral"}`` блок в messages.
 
-OpenAI prompt caching (S128 W3, GPT-4o/o1/o3 серии) — отдельный
+OpenAI prompt caching (GPT-4o/o1/o3 серии) — отдельный
 механизм: ``prompt_cache_key`` parameter + automatic caching при
 повторных вызовах с тем же prefix. Не использует ``cache_control``.
 

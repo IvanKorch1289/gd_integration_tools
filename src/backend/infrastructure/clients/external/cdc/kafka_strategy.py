@@ -1,4 +1,4 @@
-"""S166 W1: Kafka CDC strategy (Rule 14).
+"""Kafka CDC strategy (Rule 14).
 
 Per skill: VERIFY > TRUST. Previous audit said "Debezium scaffold
 without Kafka consumer". Actual code has 3 strategies:
@@ -13,7 +13,7 @@ the gap (per audit recommendation).
 Uses aiokafka.AIOKafkaConsumer for real Kafka consumption with
 offset management.
 
-ADR-0384 (волна 16, кластер X5):
+ADR-0384 (кластер X5):
 
 * bootstrap-серверы берутся из настроек очереди (``queue.host/port``),
   а не из hardcoded ``localhost:9092``;
@@ -42,7 +42,7 @@ from src.backend.infrastructure.clients.external.cdc.events import (
     CDCSubscription,
 )
 from src.backend.infrastructure.clients.external.cdc.strategies import (
-    _CDCStrategy,  # S167 W1.1: enforce Protocol contract (ABC base)
+    _CDCStrategy,  # enforce Protocol contract (ABC base)
 )
 
 logger = get_logger("infrastructure.clients.cdc.kafka")
@@ -84,7 +84,7 @@ def resolve_bootstrap_servers() -> str:
 
 
 class _KafkaDebeziumStrategy(_CDCStrategy):
-    """S166 W1: Kafka consumer для Debezium CDC topics (Rule 14).
+    """Kafka consumer для Debezium CDC topics (Rule 14).
 
     Per audit recommendation: aiokafka consumer с offset management.
     Debezium emits ChangeEvent JSON to Kafka topic; this strategy
@@ -116,7 +116,7 @@ class _KafkaDebeziumStrategy(_CDCStrategy):
         self._max_poll_records = max_poll_records
         self._poison_handler = poison_handler
         self._consumer: Any = None
-        # S168 W2: Circuit Breaker per ПРАВИЛО 6 (Rule 6 stability).
+        # Circuit Breaker per ПРАВИЛО 6 (Rule 6 stability).
         self._breaker = get_breaker_registry().get_or_create(
             "cdc-kafka-debezium",
             BreakerSpec(
@@ -133,7 +133,7 @@ class _KafkaDebeziumStrategy(_CDCStrategy):
         except ImportError:
             logger.error("CDC Kafka: aiokafka not installed")
             raise
-        # S168 W2: CB guards consumer.start() — if Kafka unreachable
+        # CB guards consumer.start — if Kafka unreachable
         # too many times, open circuit, fail fast instead of hanging.
         async with self._breaker.guard():
             consumer = AIOKafkaConsumer(
@@ -218,7 +218,7 @@ class _KafkaDebeziumStrategy(_CDCStrategy):
     ) -> None:
         """Consume Kafka topic и dispatch CDCEvent.
 
-        S166 W1: per audit recommendation, real aiokafka consumer.
+        per audit recommendation, real aiokafka consumer.
         Offset committed after successful dispatch (at-least-once).
         ADR-0384: poison-сообщение уходит в DLQ и только после этого
         коммитится (иначе — бесконечный retry на одном offset).
@@ -259,7 +259,7 @@ class _KafkaDebeziumStrategy(_CDCStrategy):
                     last_successful_offset: int | None = None
                     for msg in messages:
                         try:
-                            # S-L7-5 (cycle 264): extract W3C TraceContext
+                            # S-L7-5: extract W3C TraceContext
                             # from message headers for end-to-end distributed
                             # tracing (producer → broker → consumer).
                             # Set as current OTel context if available;

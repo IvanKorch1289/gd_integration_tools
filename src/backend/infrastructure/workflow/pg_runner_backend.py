@@ -44,7 +44,7 @@ messaging-DLQ (ADR-0408):
   инстанса (очередью недоставленных сообщений он не является).
 
 Оговорка про messaging-DLQ (``docs/runbooks/dlq-replay.md``:
-Kafka/RabbitMQ/NATS/Inbox, admin-API ``/api/v1/admin/dlq/*``) волны 20
+Kafka/RabbitMQ/NATS/Inbox, admin-API ``/api/v1/admin/dlq/*``)
 не откатывается — она корректна для своего scope; workflow-шаги теперь
 попадают в тот же DLQ под transport'ом ``workflow``.
 
@@ -54,7 +54,7 @@ Kafka/RabbitMQ/NATS/Inbox, admin-API ``/api/v1/admin/dlq/*``) волны 20
 заново. Это ответ на вопрос ADR-0403 §Открытое «что переигровывается»:
 то, что ушло в DLQ (transport ``workflow``). Temporal-совместимый
 replay history pg-runner по-прежнему не поддерживает (backend
-deprecated, см. ``MULTI_SPRINT_2026-08-17.md`` Sprint 7).
+deprecated, см. ``MULTI_SPRINT_2026-08-17.md``).
 """
 
 from __future__ import annotations
@@ -115,7 +115,7 @@ class PgRunnerWorkflowBackend(WorkflowBackend):
         Dev/test/CI может продолжать использовать этот backend,
         но :meth:`replay` всегда raise ``NotImplementedError``.
 
-        Removal: Sprint 220+ (после полной миграции callers).
+        Removal: (после полной миграции callers).
     """
 
     def __init__(
@@ -239,10 +239,10 @@ class PgRunnerWorkflowBackend(WorkflowBackend):
         ``poll_max_interval_s``. При истечении timeout возвращается
         ``status="timed_out"`` с failure-payload и текущим snapshot.
 
-        .. deprecated:: S171 / P2-D cycle 10
+        .. deprecated: -D
             pg_runner backend deprecated в Sprint 217; production callers
             должны мигрировать на ``TemporalWorkflowBackend``. Этот метод
-            эмитит ``DeprecationWarning`` на каждом вызове (cycle 10 fix).
+            эмитит ``DeprecationWarning`` на каждом вызове.
         """
         warnings.warn(
             "PgRunnerBackend.await_completion deprecated since Sprint 217; "
@@ -390,7 +390,7 @@ class PgRunnerWorkflowBackend(WorkflowBackend):
         signal_name: str,
         timeout: timedelta | None = None,
     ) -> dict[str, Any]:
-        """Round 5 Sprint 5.2: polling-реализация для pg-runner backend.
+        """polling-реализация для pg-runner backend.
 
         ADR-031 pg-runner не имеет LISTEN/NOTIFY wait-queue (carryover, см.
         ADR-NEW-21). Реализация через polling ``workflow_events`` table:
@@ -399,10 +399,10 @@ class PgRunnerWorkflowBackend(WorkflowBackend):
         При таймауте возвращаем ``{"timed_out": True}`` (semantics совпадает
         с :class:`FakeWorkflowBackend.await_external_signal`).
 
-        .. deprecated:: S171 / P2-D cycle 10
+        .. deprecated: -D
             pg_runner backend deprecated в Sprint 217; production callers
             должны мигрировать на ``TemporalWorkflowBackend``. Этот метод
-            эмитит ``DeprecationWarning`` на каждом вызове (cycle 10 fix).
+            эмитит ``DeprecationWarning`` на каждом вызове.
 
         Args:
             handle: Дескриптор ожидающего workflow.
@@ -466,7 +466,7 @@ class PgRunnerWorkflowBackend(WorkflowBackend):
         task_queue: str,
         execution_timeout: timedelta | None = None,
     ) -> WorkflowHandle:
-        """Round 5 Sprint 5.2: запуск child workflow для pg-runner.
+        """запуск child workflow для pg-runner.
 
         Pg-runner не имеет parent-child cascade через Temporal API.
         Используем тот же ``state_store.create`` path, но помечаем

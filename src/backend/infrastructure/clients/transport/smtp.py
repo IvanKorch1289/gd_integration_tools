@@ -169,7 +169,7 @@ class SmtpClient(BaseSmtpClient):
     async def get_connection(self) -> AsyncGenerator[SMTP]:  # type: ignore[override]
         """Контекстный менеджер для получения SMTP-соединения с поддержкой отказоустойчивости.
 
-        Использует canonical ``Breaker.guard()`` (S130 W2) — ранее
+        Использует canonical ``Breaker.guard`` — ранее
         ``core.utils.circuit_breaker.check_state`` + ``record_success/failure``.
         При open breaker purgatory бросает ``CircuitOpen``; мы re-raise как
         ``ConnectionError`` для сохранения back-compat контракта.
@@ -218,7 +218,7 @@ class SmtpClient(BaseSmtpClient):
     async def _acquire_connection(self) -> SMTP:
         """Получает SMTP-соединение из пула с повторными попытками через tenacity.
 
-        K3 W1: замена custom retry-loop (range(3) + sleep) на make_async_retry.
+        замена custom retry-loop (range(3) + sleep) на make_async_retry.
         Retry выполняется при SMTPException / TimeoutError / ConnectionError / OSError
         с линейным backoff 1s → 2s → 3s (3 попытки суммарно).
 
@@ -351,7 +351,7 @@ class SmtpClient(BaseSmtpClient):
 
 @lru_cache(maxsize=1)
 def get_smtp_client() -> SmtpClient:
-    """Lazy singleton ``SmtpClient`` (Wave 6.1).
+    """Lazy singleton ``SmtpClient``.
 
     ``__init__`` создаёт ``asyncio.Queue`` — отложено до первого
     обращения, чтобы избежать привязки к event-loop'у времён импорта.

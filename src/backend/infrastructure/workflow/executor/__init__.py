@@ -1,4 +1,4 @@
-"""DSLStepExecutor package (S61 W3 decomp from executor.py 514 LOC).
+"""DSLStepExecutor package.
 
 4 classes decomposed в 4 mixin files + state.py:
 - ``sequential_mixin.py`` (1): _exec_sequential
@@ -56,23 +56,21 @@ from src.backend.infrastructure.workflow.executor.compensating import (
     execute_compensation_step,
 )
 from src.backend.infrastructure.workflow.executor.control_flow_mixin import (
-    ControlFlowMixin,  # S61 W3: MRO
+    ControlFlowMixin,  # MRO
 )
-from src.backend.infrastructure.workflow.executor.eval_mixin import (
-    EvalMixin,  # S61 W3: MRO
-)
+from src.backend.infrastructure.workflow.executor.eval_mixin import EvalMixin  # MRO
 from src.backend.infrastructure.workflow.executor.sequential_mixin import (
-    SequentialMixin,  # S61 W3: MRO
+    SequentialMixin,  # MRO
 )
 from src.backend.infrastructure.workflow.executor.state import (
-    DurableWorkflowProcessor,  # S61 W3: re-export
+    DurableWorkflowProcessor,
     StepDescriptor,  # ADR-0394: pre-step описание шага
-    WorkflowSpec,  # S61 W3: re-export
-    WorkflowStep,  # S61 W3: re-export
+    WorkflowSpec,
+    WorkflowStep,
     next_attempt,  # ADR-0394: retry-бюджет
 )
 from src.backend.infrastructure.workflow.executor.sub_flow_mixin import (
-    SubFlowMixin,  # S61 W3: MRO
+    SubFlowMixin,  # MRO
 )
 
 SpecLoader = Callable[[str], WorkflowSpec]

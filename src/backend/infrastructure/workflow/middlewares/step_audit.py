@@ -1,6 +1,6 @@
-"""K3 S5 W11 — :class:`StepAuditMiddleware` → ClickHouse workflow_step_log.
+"""class:`StepAuditMiddleware` → ClickHouse workflow_step_log.
 
-Wave ``[wave:s5/k3-w11-step-log-clickhouse]``.
+Wave ````.
 
 Middleware для оборачивания выполнения workflow-шагов:
 * записывает event (workflow_id, step_id, step_name, correlation_id, tenant_id,
@@ -219,7 +219,7 @@ class StepAuditMiddleware:
     ) -> AsyncIterator[_StepContext]:
         """Контекстный менеджер для отслеживания одного шага.
 
-        S17 K3 W3 (D12): если ``correlation_id`` / ``tenant_id`` не переданы,
+        (D12): если ``correlation_id`` / ``tenant_id`` не переданы,
         они подбираются из ContextVar'ов ``correlation_id_var`` /
         ``tenant_id_var``. Это обеспечивает propagation через workflow-
         runner без явного протаскивания id через каждый шаг.

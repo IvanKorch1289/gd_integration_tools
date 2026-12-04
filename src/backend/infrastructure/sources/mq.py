@@ -1,4 +1,4 @@
-"""W23.4 — :class:`MQSource` на базе FastStream.
+"""class:`MQSource` на базе FastStream.
 
 Один класс — четыре transport: ``redis_streams`` (dev_light-friendly),
 ``kafka``, ``rabbitmq``, ``nats``. Все backend'ы идут через единый API
@@ -192,7 +192,7 @@ class MQSource:
         # Faststream передаёт декодированный body как первый аргумент;
         # мета-информация — в msg.raw_message и msg.headers (если доступно).
         try:
-            # S172 (Wave S2): capability check на каждое сообщение.
+            # capability check на каждое сообщение.
             # Здесь per-event (не на start), потому что MQ consumer
             # долгоживущий и сообщения могут приходить от разных
             # producers с разными tenant. Auth — лёгкий (in-memory check).

@@ -1,20 +1,20 @@
-"""RedisBackend — реализация CacheBackend поверх ``redis.asyncio`` (Wave 2.2).
+"""RedisBackend — реализация CacheBackend поверх ``redis.asyncio``.
 
 Тонкая обёртка над ``redis.asyncio.Redis``: get/set/delete плюс KEYS-based
 ``delete_pattern``. По возможности использует SCAN вместо KEYS для больших
 keyspace'ов. Хранит ``bytes`` (без сериализации) — за сериализацию отвечает
 вышестоящий слой (CachingDecorator).
 
-Sprint 0 (Redis cluster + pipelining): добавлены ``mget_pipelined`` /
+(Redis cluster + pipelining): добавлены ``mget_pipelined`` /
 ``mset_pipelined`` — тонкие обёртки над ``client.pipeline(transaction=False)``
 для batch-операций. Совместимы и с обычным ``redis.asyncio.Redis``, и с
 ``redis.asyncio.cluster.RedisCluster`` (последний поддерживает pipeline()).
 
-Tag-index (Wave 2.3): добавлены ``bind_key_to_tag`` и ``delete_by_tag`` —
+Tag-index: добавлены ``bind_key_to_tag`` и ``delete_by_tag``
 для tag-based инвалидации используется Redis SET-индекс:
 ``__cache_tag:{tag}`` хранит множество ключей с этим тегом.
 
-Circuit breaker (wave 18, ADR-0391, дефект 6): backend работает с raw
+Circuit breaker (ADR-0391, дефект 6): backend работает с raw
 ``redis.asyncio.Redis`` и идёт мимо ``RedisClient.execute()`` — там CB есть,
 а тут был только socket-таймаут. Теперь каждая операция обёрнута в
 :class:`ClientCircuitBreaker`: после N подряд отказов breaker открывается и
@@ -224,7 +224,7 @@ class RedisBackend(CacheBackend):
                 f"mget_pipelined: {len(keys)} keys exceeds batch limit "
                 f"{self._MAX_PIPELINE_BATCH}. Split into smaller chunks."
             )
-        # wave 34 (infra-аудит): batch-операции тоже идут под CB — раньше
+        # (infra-аудит): batch-операции тоже идут под CB — раньше
         # они обходили breaker и при упавшем Redis висели до socket-таймаута
         # вместо быстрого ``CircuitOpen`` (деградация в memory/disk).
         async with self._breaker.guard():
@@ -259,7 +259,7 @@ class RedisBackend(CacheBackend):
                 f"mset_pipelined: {len(items)} items exceeds batch limit "
                 f"{self._MAX_PIPELINE_BATCH}. Split into smaller chunks."
             )
-        # wave 34 (infra-аудит): CB-покрытие — см. ``mget_pipelined``.
+        # (infra-аудит): CB-покрытие — см. ``mget_pipelined``.
         async with self._breaker.guard():
             async with self._client.pipeline(transaction=False) as pipe:
                 for key, value in items.items():

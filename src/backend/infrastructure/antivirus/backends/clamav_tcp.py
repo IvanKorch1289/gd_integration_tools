@@ -1,4 +1,4 @@
-"""ClamAV INSTREAM через TCP (Wave 2.4).
+"""ClamAV INSTREAM через TCP.
 
 Используется, когда unix socket недоступен (например, кросс-нодовая
 кластеризация). Протокол идентичен unix-версии.
@@ -60,7 +60,7 @@ class ClamAVTcpBackend(AntivirusBackend):
             try:
                 await writer.wait_closed()
             except (OSError, ConnectionError) as wait_closed_exc:
-                # cycle-9/D-AUDIT-913: narrow exceptions + observability.
+                # D-AUDIT-913: narrow exceptions + observability.
                 # OSError/ConnectionError для network cleanup. Bare
                 # `except Exception` маскировал unrelated runtime errors
                 # (KeyError, TypeError). wait_closed() best-effort.
@@ -114,7 +114,7 @@ class ClamAVTcpBackend(AntivirusBackend):
             try:
                 await writer.wait_closed()
             except (OSError, ConnectionError) as wait_closed_exc:
-                # cycle-9/D-AUDIT-913: см. выше — тот же narrow для scan_bytes.
+                # D-AUDIT-913: см. выше — тот же narrow для scan_bytes.
                 import logging
 
                 logging.getLogger(__name__).debug(

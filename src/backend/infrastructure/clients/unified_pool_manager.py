@@ -1,6 +1,6 @@
 """UnifiedPoolManager — центральный реестр и оркестратор всех connection pools.
 
-Назначение (S37.2):
+Назначение:
     Агрегирует существующие пулы (DB, Redis, Kafka, ClickHouse, NATS, HTTPX,
     SMTP, IMAP) в единой точке.  Предоставляет:
 
@@ -75,7 +75,7 @@ class UnifiedPoolManager:
 
     @property
     def is_started(self) -> bool:
-        """S181: public read-only accessor для ``start_monitors()`` lifecycle.
+        """public read-only accessor для ``start_monitors`` lifecycle.
 
         Используется в ``lifecycle.py:_start_pool_monitors()`` для guard
         от повторного запуска мониторов. Раньше код ссылался на этот
@@ -180,7 +180,7 @@ class UnifiedPoolManager:
                         try:
                             metrics[attr] = getattr(pool, attr)
                         except (AttributeError, TypeError, ValueError) as attr_exc:
-                            # cycle-9/D-AUDIT-956: narrow exceptions + observability.
+                            # D-AUDIT-956: narrow exceptions + observability.
                             # AttributeError для property raised on access,
                             # TypeError для wrong return type, ValueError
                             # для invalid value. Bare `except Exception`

@@ -59,7 +59,7 @@ class OPAClient:
     def _ensure_client(self) -> httpx.AsyncClient:
         """Lazy-init singleton клиента через make_http_client (WAF фасад).
 
-        S11 carryover: при ``waf_outbound_via_facade`` запрос идёт через
+        carryover: при ``waf_outbound_via_facade`` запрос идёт через
         OutboundHttpClient (capability ``net.outbound.opa:internal``).
         """
         if self._client is None:

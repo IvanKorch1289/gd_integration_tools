@@ -1,4 +1,4 @@
-"""Wave 3.3 — фабрика Sink из декларативной spec (YAML/dict).
+"""фабрика Sink из декларативной spec (YAML/dict).
 
 Симметрична :mod:`services.sources.factory` (build_source). Принимает
 spec вида ``{"sink_id": "...", "kind": "http", ...}`` и возвращает

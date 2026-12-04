@@ -1,17 +1,17 @@
-"""S106 W4 — ``MongoSource``: MongoDB change-streams source (real runtime).
+"""``MongoSource``: MongoDB change-streams source (real runtime).
 
 CDC-style event-streaming через MongoDB change streams: insert /
 update / delete / replace на указанной коллекции. Требует MongoDB
 replica set (change streams не работают на standalone).
 
-S107 W5: real runtime — ``stream()`` async-iterator с ``motor.watch()``
+real runtime — ``stream`` async-iterator с ``motor.watch``
 + resume-token state + reconnect-loop. ``start()`` callback-обёртка
 для Source-контракта. Resume token сохраняется между reconnect'ами
 — при следующем ``watch(resume_after=...)`` клиент продолжает с
 последнего обработанного event'а (exactly-once для single-consumer).
 
 DSL entry-point ``RouteBuilder.from_mongo(...)`` создаёт экземпляр
-для smoke-валидации (S50 W2 pattern, как ``from_webdav``).
+для smoke-валидации (pattern, как ``from_webdav``).
 """
 
 from __future__ import annotations
@@ -143,7 +143,7 @@ class MongoSource:
     async def stream(self) -> AsyncIterator[MongoChangeEvent]:
         """Async-iterator по Mongo change-stream events с reconnect-loop.
 
-        Алгоритм (S107 W5):
+        Алгоритм:
 
         1. Lazy import ``motor`` (raise ImportError если не установлен);
         2. ``AsyncIOMotorClient(connection_url)`` (reusable client);

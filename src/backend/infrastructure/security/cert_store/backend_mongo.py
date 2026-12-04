@@ -1,4 +1,4 @@
-"""S55 W1 — backend_mongo.py part of cert_store decomp.
+"""backend_mongo.py part of cert_store decomp.
 
 Classes: MongoCertBackend.
 """

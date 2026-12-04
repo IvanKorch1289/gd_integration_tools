@@ -1,4 +1,4 @@
-"""WebhookSink — POST на URL с опциональной HMAC-подписью (Wave 3.1).
+"""WebhookSink — POST на URL с опциональной HMAC-подписью.
 
 Отличается от HTTPSink тем, что:
 
@@ -46,7 +46,7 @@ class WebhookSink(Sink):
     url: str
     event: str
     secret: str | None = None
-    timeout: float = DEFAULT_SINK_TIMEOUT_S  # Cycle 12: externalized to sinks/_timeouts
+    timeout: float = DEFAULT_SINK_TIMEOUT_S
     extra_headers: dict[str, str] = field(default_factory=dict)
     kind: SinkKind = field(default=SinkKind.WEBHOOK, init=False)
 
@@ -56,7 +56,7 @@ class WebhookSink(Sink):
     async def send(self, payload: Any) -> SinkResult:  # type: ignore[override]
         """Подписывает и отправляет ``payload`` на ``url``.
 
-        S21 W5: при включённом ``webhook_resilience_policy_enabled`` и
+        при включённом ``webhook_resilience_policy_enabled`` и
         наличии глобальной :class:`RPACallPolicy` — POST оборачивается через
         ``policy.call(...)`` (retry + CB + DLQ). При выключении/отсутствии
         policy поведение остаётся прежним (legacy ad-hoc try/except).

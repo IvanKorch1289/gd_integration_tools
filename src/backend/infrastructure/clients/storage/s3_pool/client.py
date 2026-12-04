@@ -1,4 +1,4 @@
-"""S56 W3 — client.py part of s3_pool decomp.
+"""client.py part of s3_pool decomp.
 
 Classes: S3Client.
 """
@@ -54,7 +54,7 @@ except ImportError:  # botocore — опциональная зависимос�
 from src.backend.core.config.settings import FileStorageSettings
 from src.backend.core.errors import ServiceError
 
-# S165 W3: Purgatory Circuit Breaker для S3 (Rule 6).
+# Purgatory Circuit Breaker для S3 (Rule 6).
 # Per skill: import _settings pre-loads core.config.settings, breaking
 # the circular chain breaker -> core.logging -> core.interfaces -> breaker.
 # Module-level shared CB (per-call, not per-instance) per skill pattern.
@@ -62,7 +62,7 @@ from src.backend.core.resilience.breaker import BreakerSpec, get_breaker_registr
 
 
 def _get_s3_breaker() -> Any:
-    """S165 W3: Module-level shared CB singleton for S3Client (per-call pattern).
+    """Module-level shared CB singleton for S3Client (per-call pattern).
 
     Per skill: per-call clients need module-level shared CB to fire.
     Per-instance CB → NEW breaker every call → never opens.
@@ -100,7 +100,7 @@ class S3Client(BaseS3Client):
         ):
             return
 
-        # S11 carryover: aiobotocore — optional dependency. На dev-light
+        # carryover: aiobotocore — optional dependency. На dev-light
         # без extras `[sources-cdc,...]` модуль отсутствует — graceful
         # skip без crash (тесты unrelated до S3 продолжают собираться).
         try:
@@ -273,7 +273,7 @@ class S3Client(BaseS3Client):
     async def put_object(
         self, key: str, body: Any, metadata: dict[str, Any]
     ) -> dict[str, Any]:
-        """Загружает объект в S3 (S165 W3: with CB)."""
+        """Загружает объект в S3 (with CB)."""
         breaker = _get_s3_breaker()
         async with breaker.guard(), self.client_context() as client:
             try:
@@ -286,7 +286,7 @@ class S3Client(BaseS3Client):
                 self.logger.error(
                     f"Ошибка при загрузке объекта: {exc!s}", exc_info=True
                 )
-                # S49 M1-#9 swarm audit (A2 Infra #9): silent error return
+                # (A2 Infra #9): silent error return
                 # {"status": "error"} вместо raise → callers могут проигнорировать
                 # → потерянные данные / потерянные удаления. Audit-event для
                 # observability (consistent с W7 pattern). Proper fix — raise
@@ -297,7 +297,7 @@ class S3Client(BaseS3Client):
 
     @ensure_connected
     async def get_object(self, key: str) -> tuple[Any, dict[str, Any]] | None:
-        """Получает объект из S3 (S165 W3: with CB)."""
+        """Получает объект из S3 (with CB)."""
         breaker = _get_s3_breaker()
         async with breaker.guard():
             async with self.client_context() as client:
@@ -323,7 +323,7 @@ class S3Client(BaseS3Client):
         content_type: str | None = None,
         metadata: dict[str, Any] | None = None,
     ) -> str:
-        """Загружает объект через multipart upload из async-итератора (S13 K2 W1).
+        """Загружает объект через multipart upload из async-итератора.
 
         Чанки накапливаются до ``part_size`` (минимум 5MB по S3 API),
         затем отправляются как ``upload_part``. При ошибке выполняется
@@ -402,7 +402,7 @@ class S3Client(BaseS3Client):
                 )
                 return str(complete_resp.get("ETag", ""))
             except Exception as exc:
-                # S48 W5+ swarm audit (A2 Infra #4): раньше outer except
+                # (A2 Infra #4): раньше outer except
                 # имел bare 'as _' без логирования → silent loss при multipart
                 # upload failure. Теперь logger.exception на top level перед
                 # attempt abort_multipart_upload.
@@ -439,7 +439,7 @@ class S3Client(BaseS3Client):
                 self.logger.error(
                     f"Ошибка при копировании объекта: {exc!s}", exc_info=True
                 )
-                # S50 M1-#9 Sprint C2: silent error audit (consistent with
+                # C2: silent error audit (consistent with
                 # put_object/delete_object/delete_objects — same pattern).
                 self._emit_s3_silent_error_audit("copy_object", exc)
                 return {"status": "error", "message": str(exc)}
@@ -485,7 +485,7 @@ class S3Client(BaseS3Client):
                 self.logger.error(
                     f"Ошибка при массовом удалении: {exc!s}", exc_info=True
                 )
-                # S49 M1-#9: silent error audit.
+                # silent error audit.
                 self._emit_s3_silent_error_audit("delete_objects", exc)
                 return {"status": "error", "message": str(exc)}
 
@@ -503,7 +503,7 @@ class S3Client(BaseS3Client):
                 self.logger.error(
                     f"Ошибка при удалении объекта: {exc!s}", exc_info=True
                 )
-                # S49 M1-#9: silent error audit.
+                # silent error audit.
                 self._emit_s3_silent_error_audit("delete_object", exc)
                 return {"status": "error", "message": str(exc)}
 
@@ -563,9 +563,9 @@ class S3Client(BaseS3Client):
     async def health_check(
         self, *, mode: Literal["fast", "deep"] = "fast"
     ) -> dict[str, Any]:
-        """Health probe для HealthAggregator (Sprint 170 M2 Phase 1).
+        """Health probe для HealthAggregator.
 
-        S48 W7 swarm audit (A2 Infra #2): до фикса возвращал статичный 'ok'
+        (A2 Infra #2): до фикса возвращал статичный 'ok'
         без реальной проверки S3 → K8s liveness probe не отражал реальное
         состояние MinIO/S3, pod не перезапускался при отказе.
 
@@ -593,7 +593,7 @@ class S3Client(BaseS3Client):
             return {"status": "down", "error": str(exc), "latency_ms": None}
 
     def _emit_s3_silent_error_audit(self, operation: str, exc: BaseException) -> None:
-        """Helper: emit audit-event для S3 silent errors (S49 M1-#9).
+        """Helper: emit audit-event для S3 silent errors.
 
         put_object/copy_object/delete_objects/delete_object раньше
         возвращали {'status': 'error', ...} без observability → callers

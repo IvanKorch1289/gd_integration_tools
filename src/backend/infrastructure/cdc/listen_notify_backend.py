@@ -14,7 +14,7 @@ asyncpg ``add_listener`` на канал `pg_notify`, отправляемый �
 * Payload ограничен 8KB (PG hard limit) — для больших записей
   использовать polling или Debezium.
 
-ADR-0384 (волна 16, кластер X5): backend реализован (asyncpg
+ADR-0384 (кластер X5): backend реализован (asyncpg
 ``add_listener`` + разбор JSON-payload), а не заглушка ``wait()``.
 """
 
@@ -224,7 +224,7 @@ class ListenNotifyCDCBackend(CDCSource):
     async def health_check(
         self, *, mode: Literal["fast", "deep"] = "fast"
     ) -> dict[str, Any]:
-        """Health probe для HealthAggregator (Sprint 170 M2 Phase 1).
+        """Health probe для HealthAggregator.
 
         Returns:
             Статус backend'а: ``not_implemented``, если ``asyncpg`` не

@@ -1,6 +1,6 @@
 """Workflow middlewares — наблюдаемость и аудит для workflow-шагов.
 
-Wave ``[wave:s5/k3-w11-step-log-clickhouse]``.
+Wave ````.
 
 Содержит middleware'ы, которые оборачивают выполнение workflow-шагов:
 * StepAuditMiddleware → ClickHouse workflow_step_log (R-V15-14);

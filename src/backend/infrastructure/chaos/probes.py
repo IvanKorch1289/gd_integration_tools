@@ -1,6 +1,6 @@
 # ruff: noqa: S311 — false positive (non-cryptographic random: backoff/load balancing/sampling)
 
-"""Chaos engineering probes — controlled fault injection (S37.4).
+"""Chaos engineering probes — controlled fault injection.
 
 Назначение:
     Инструменты для намеренного внесения сбоев в dev/staging средах
@@ -16,7 +16,7 @@
     * ``PoolExhaustionProbe`` — временное снижение max_size пула до 0.
     * ``PartitionProbe`` — временное отключение health-check для пула.
 
-S168 W11 P2-1 DECISION (per master prompt v8):
+DECISION (per master prompt v8):
     KEEP custom probes. Decision rationale:
     - 4 probe types integrated with project-specific concerns
       (pool exhaustion, partition simulation)
@@ -220,7 +220,7 @@ class ChaosEngineering:
                         pool_target = target
                         break
                     except (AttributeError, TypeError) as attr_probe_exc:
-                        # cycle-9/D-AUDIT-917: narrow exceptions + observability.
+                        # D-AUDIT-917: narrow exceptions + observability.
                         # AttributeError — descriptor/protocol mismatch,
                         # TypeError — property raised on access. Bare
                         # `except Exception` маскировал unrelated runtime errors.
@@ -316,7 +316,7 @@ def is_chaos_enabled() -> bool:
     try:
         return get_feature_flag_service().is_enabled("chaos_engineering_enabled")
     except (ImportError, AttributeError, RuntimeError) as ff_exc:
-        # cycle-9/D-AUDIT-918: narrow exceptions + observability.
+        # D-AUDIT-918: narrow exceptions + observability.
         # ImportError — feature_flag service missing, AttributeError —
         # service not initialized, RuntimeError — backend unavailable.
         # Bare `except Exception` маскировал unrelated runtime errors.

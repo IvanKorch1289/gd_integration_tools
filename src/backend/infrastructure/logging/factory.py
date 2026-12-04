@@ -65,7 +65,7 @@ def configure_logging(backend: str = "structlog", **settings: Any) -> BaseLogger
         Настроенный бэкенд.
 
     Notes:
-        Sprint 60 W1 — default изменён на ``"structlog"``: structlog теперь
+        default изменён на ``"structlog"``: structlog теперь
         primary backend (Graylog + console + disk + correlation/trace/tenant
         binding). Stdlib остаётся fallback если structlog не установлен.
         Compat shim в :class:`StructlogLogger` обеспечивает обратную
@@ -106,7 +106,7 @@ def get_logger(name: str) -> LoggerProtocol:
     global _backend
 
     if _backend is None:
-        # W5 P1-7 (cycle 152, MINIMAX plan): fallback использует auto
+        # fallback использует auto
         # detection вместо явного stdlib — если structlog установлен
         # (он есть в deps per ADR-0084), prefer structlog. Stdlib fallback
         # остаётся только если structlog import fails. См. ADR-0312.
@@ -119,8 +119,8 @@ def get_logger(name: str) -> LoggerProtocol:
 def _detect_available_backend() -> str:
     """Return available backend name (structlog if installed, stdlib otherwise).
 
-    Sprint 60 W1 legacy default: stdlib.
-    W5 P1-7 (cycle 152) — switch to auto-detect: prefer structlog if available.
+    legacy default: stdlib.
+    switch to auto-detect: prefer structlog if available.
     """
     try:
         import structlog  # noqa: F401 — availability check
@@ -141,7 +141,7 @@ def shutdown_logging() -> None:
 def init_log_sinks(profile: AppProfileChoices | None = None, **kwargs: Any) -> None:
     """Инициализировать профильный :class:`SinkRouter`.
 
-    Wave 2.5: должен вызываться один раз на старте приложения (lifespan
+    должен вызываться один раз на старте приложения (lifespan
     startup). После инициализации structlog-processor :func:`route_to_sinks`
     начнёт пересылать event_dict во все настроенные sink-и (``ConsoleJson``,
     ``DiskRotating``, ``GraylogGelf``).
@@ -250,12 +250,11 @@ def init_application_logging(
         :func:`init_log_sinks` — низкоуровневая инициализация sinks.
 
     Notes:
-        Cycle 161 audit: до этого коммита централизованная инициализация
+        до этого коммита централизованная инициализация
         отсутствовала — приложение стартовало с lazy default structlog
         backend, но без :class:`SinkRouter` (event_dict не доходили до
         ConsoleJson / DiskRotating / GraylogGelf). См. ADR-0351 § Phase 2.
 
-        Cycle 162 fix: добавлен ``use_settings=True`` mode — все
         None-параметры читаются из settings (LogStorageSettings,
         AppBaseSettings, profile.get_active_profile()). Это устраняет
         gap "centralized config but caller must duplicate settings reads".
@@ -269,7 +268,7 @@ def init_application_logging(
     """
     global _backend
 
-    # Cycle 162 fix: если use_settings=True и параметр None — читаем из settings.
+    # если use_settings=True и параметр None — читаем из settings.
     if use_settings:
         try:
             from src.backend.core.config.profile import get_active_profile
@@ -348,7 +347,7 @@ def init_application_logging(
         sinks_kwargs["graylog_port"] = graylog_port
     if graylog_protocol is not None:
         sinks_kwargs["graylog_protocol"] = graylog_protocol
-    # Cycle 171 (audit CRITICAL-04): use_tls раньше влиял только на выбор
+    # (audit CRITICAL-04): use_tls раньше влиял только на выбор
     # tcp/udp; теперь он доходит до sink'а и действительно включает TLS.
     if graylog_use_tls:
         sinks_kwargs["graylog_use_tls"] = True

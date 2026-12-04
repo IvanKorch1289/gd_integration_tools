@@ -1,4 +1,4 @@
-"""DLQ writers — per-transport реализации (Sprint 9 K2 W1).
+"""DLQ writers — per-transport реализации.
 
 Composition root выбирает writer по конфигурации.
 Все реализации совместимы с :class:`DLQWriter` Protocol.
@@ -16,7 +16,7 @@ backwards-compat для S8 importers.
 * :class:`InboxDLQWriter` — Postgres dlq_inbox table.
 * :class:`FanoutDLQWriter` — публикует в несколько writers (для replay).
 
-Lazy loading (cycle 158+ Option A из STARTUP_BOTTLENECK_INVESTIGATION):
+Lazy loading (Option A из STARTUP_BOTTLENECK_INVESTIGATION):
 original design eagerly импортировал 6 writer-классов + dlq_base.
 Полное время cold-import = ~9.5s (per DLQ_REGRESSION_2026-09-24
 investigation). Удалён eager pattern в пользу lazy ``__getattr__`` proxy:

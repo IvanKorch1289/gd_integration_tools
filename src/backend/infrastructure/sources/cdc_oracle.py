@@ -1,6 +1,6 @@
 # ruff: noqa: S608 — false positive (controlled pattern)
 
-"""Oracle CDC source без Kafka (S171 M18.2, D249).
+"""Oracle CDC source без Kafka (D249).
 
 Polling-based CDC для Oracle через oracledb (async).
 Использует watermark (SCN или timestamp) для tracking изменений.

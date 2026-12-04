@@ -14,7 +14,7 @@ from src.backend.core.codec.json import json_dumps
 
 
 class PrepMixin:
-    """request prep (build headers, build kwargs, build response object) для HttpClient. S61 W4 extraction."""
+    """request prep (build headers, build kwargs, build response object) для HttpClient. extraction."""
 
     __slots__ = ()
 

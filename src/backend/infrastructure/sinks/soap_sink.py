@@ -1,4 +1,4 @@
-"""SoapSink — outbound SOAP/WSDL call через ``zeep`` (Wave 3.1).
+"""SoapSink — outbound SOAP/WSDL call через ``zeep``.
 
 ``zeep`` — sync-only клиент; обёртка через ``asyncio.to_thread``.
 Lazy-импорт. WSDL загружается лениво при первом вызове, кэшируется
@@ -47,7 +47,7 @@ class SoapSink(Sink):
     operation: str
     service_name: str | None = None
     port_name: str | None = None
-    timeout: float = SOAP_SINK_TIMEOUT_S  # Cycle 12: externalized to sinks/_timeouts
+    timeout: float = SOAP_SINK_TIMEOUT_S
     kind: SinkKind = field(default=SinkKind.SOAP, init=False)
     _client: Any = field(default=None, init=False, repr=False)
     _lock: threading.Lock = field(
@@ -77,7 +77,7 @@ class SoapSink(Sink):
         try:
             result = await asyncio.to_thread(self._invoke_sync, client, kwargs)
         except Exception:
-            # Cycle 22 P1-6: re-raise transport exception so
+            # re-raise transport exception so
             # @with_retry / @with_breaker decorators can see it.
             raise
 
@@ -99,7 +99,7 @@ class SoapSink(Sink):
             except ImportError:
                 return None
             transport = Transport(timeout=self.timeout)
-            # Cycle 20 P0-7: WSDL SSRF surface. Allow only http(s) URLs;
+            # WSDL SSRF surface. Allow only http(s) URLs;
             # file:// and other schemes are denied to prevent reading
             # local files or reaching internal-network endpoints.
             from urllib.parse import urlparse

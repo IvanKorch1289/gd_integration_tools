@@ -1,6 +1,6 @@
 """Реализации :class:`~src.core.interfaces.log_sink.LogSink`.
 
-Wave 2.5 (Roadmap V10):
+(Roadmap V10):
 
 * :class:`ConsoleJsonLogSink` — stdout JSON через ``orjson`` (dev_light).
 * :class:`DiskRotatingLogSink` — ротируемый файл через

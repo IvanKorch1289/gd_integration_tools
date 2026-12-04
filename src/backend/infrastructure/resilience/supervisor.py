@@ -1,4 +1,4 @@
-"""Supervisor — auto-restart долгоживущих coroutine с jittered backoff (Wave 6.5).
+"""Supervisor — auto-restart долгоживущих coroutine с jittered backoff.
 
 Применение: оборачивает фабрику coroutine'ы и перезапускает её при падении
 с экспоненциальным backoff'ом + jitter. Уважает graceful shutdown:

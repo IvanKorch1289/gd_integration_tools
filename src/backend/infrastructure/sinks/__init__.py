@@ -1,6 +1,6 @@
-"""Wave 3 — реализации :class:`~src.core.interfaces.sink.Sink` (Roadmap V10).
+"""реализации :class:`~src.core.interfaces.sink.Sink` (Roadmap V10).
 
-Симметрия Source ↔ Sink (Sprint 3 W1 K3 — 10 типов с S3):
+Симметрия Source ↔ Sink (10 типов с S3):
 
 * :class:`~src.infrastructure.sinks.http_sink.HttpSink` — REST POST/PUT через httpx.
 * :class:`~src.infrastructure.sinks.grpc_sink.GrpcSink` — unary RPC.
@@ -16,9 +16,9 @@
 * :class:`~src.infrastructure.sinks.email_sink.EmailSink` — SMTP через aiosmtplib.
 * :class:`~src.infrastructure.sinks.mqtt_sink.MqttSink` — публикация в MQTT-брокер.
 * :class:`~src.infrastructure.sinks.s3_sink.S3Sink` — выгрузка в S3/MinIO
-  (Sprint 3 W1 K3 — GAP-03 symmetry).
+  (GAP-03 symmetry).
 * :class:`~src.infrastructure.sinks.sms_sink.SmsSink` — HTTP-based SMS
-  для российских провайдеров (smsru/mts/megafon) через httpx (S203 W5).
+  для российских провайдеров (smsru/mts/megafon) через httpx.
 
 Тяжёлые backend-зависимости (``grpcio``, ``zeep``, ``faststream``, ``aiosmtplib``, ``httpx``)
 импортируются лениво в ``send()``/``health()`` — модуль ``infrastructure.sinks``

@@ -1,4 +1,4 @@
-"""MongoDB-имплементация ``ExpressDialogStore`` (Wave 9.2.4).
+"""MongoDB-имплементация ``ExpressDialogStore``.
 
 Коллекция ``express_dialogs``. Документ — `ExpressDialog`, ``_id == session_id``.
 TTL-индекс по полю ``ttl`` (`expireAfterSeconds=0` — удаление при достижении).

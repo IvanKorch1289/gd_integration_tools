@@ -1,6 +1,6 @@
 """Async ClickHouse client — batch insert, query, aggregations.
 
-Wave Sprint 0 (V16, ClickHouse pool hotfix):
+Wave (V16, ClickHouse pool hotfix):
 
 * Один singleton ``ClickHouseClient`` на процесс через ``app_state_singleton``.
 * Persistent HTTP connection pool на базе ``httpx.AsyncClient`` +
@@ -145,7 +145,7 @@ class ClickHouseClient:
             write=float(self._send_receive_timeout),
             pool=float(self._connect_timeout),
         )
-        # S11 carryover: WAF-coverage gate. make_http_client при flag-ON
+        # carryover: WAF-coverage gate. make_http_client при flag-ON
         # уходит в OutboundHttpClient (capability net.outbound.clickhouse:internal);
         # при OFF — обычный httpx.AsyncClient с теми же параметрами.
         return make_http_client(
@@ -265,11 +265,11 @@ class ClickHouseClient:
 
         Raises:
             ValueError: Если ``table`` — не валидный SQL-идентификатор
-                (S-30, Wave 13 Q18), превышен ``MAX_INSERT_ROWS`` или
+                (S-30, Q18), превышен ``MAX_INSERT_ROWS`` или
                 ``batch_size <= 0``.
 
         """
-        # S-30 (Wave 13, Q18): имя таблицы подставляется в SQL через
+        # S-30 (Q18): имя таблицы подставляется в SQL через
         # f-string — bind-параметры применимы только к значениям.
         # Allowlist-валидация выполняется ДО похода в БД (fail-fast).
         validate_identifier(table, context="clickhouse.insert.table")
@@ -355,7 +355,7 @@ class ClickHouseClient:
                 Файл может содержать одно или несколько DDL-statement'ов
                 разделённых ``;``.
 
-        S176: sync ``Path.read_text`` обёрнут в ``asyncio.to_thread`` чтобы не
+        sync ``Path.read_text`` обёрнут в ``asyncio.to_thread`` чтобы не
         блокировать event loop при больших DDL-файлах (>100KB).
 
         """
@@ -384,7 +384,7 @@ class ClickHouseClient:
     async def health_check(
         self, *, mode: Literal["fast", "deep"] = "fast"
     ) -> dict[str, Any]:
-        """Health probe для HealthAggregator (Sprint 170 M2 Phase 1)."""
+        """Health probe для HealthAggregator."""
         try:
             import time
 

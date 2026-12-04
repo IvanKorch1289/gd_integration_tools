@@ -1,11 +1,11 @@
-"""S3/MinIO/AWS реализация :class:`ObjectStorage` (S61 W3 refactor).
+"""S3/MinIO/AWS реализация :class:`ObjectStorage` (refactor).
 
 Закрывает stub из :mod:`src.backend.infrastructure.storage.factory`,
 который при ``provider != "local"`` падал в LocalFS-fallback.
 
 Реализована поверх :mod:`aiobotocore` — асинхронного слоя над botocore.
 
-**Почему не ``aioboto3``** (цикл 172, аудит CRITICAL-06):
+**Почему не ``aioboto3``** (аудит CRITICAL-06):
 весь опубликованный ``aioboto3`` (12.x–15.x) жёстко пинит
 ``aiobotocore[boto3]==2.x``, а тот — ``botocore<1.40.62``, что несовместимо с
 зафиксированным в ``uv.lock`` ``botocore 1.43.75``. ``aiobotocore 3.9.1``
@@ -13,7 +13,7 @@
 совместим, и предоставляет ``get_session().create_client(...)`` — прямой
 drop-in для ``aioboto3.Session().client(...)``.
 
-**Долгоживущий клиент** (цикл 172, аудит HIGH-01): раньше клиент создавался и
+**Долгоживущий клиент** (аудит HIGH-01): раньше клиент создавался и
 закрывался на каждую операцию, поэтому ``max_pool_connections`` применялся к
 пулу, который умирал сразу, и каждое обращение платило полный TCP+TLS
 handshake. Теперь клиент один на инстанс, переиспользуется между операциями и
@@ -56,7 +56,7 @@ __all__ = ("S3ObjectStorage",)
 def _import_aiobotocore() -> Any:
     """Lazy-import aiobotocore; raises ImportError с инструкцией по установке.
 
-    Цикл 172 (CRITICAL-06): раньше здесь импортировался ``aioboto3``, который
+    (CRITICAL-06): раньше здесь импортировался ``aioboto3``, который
     не был объявлен ни в ``pyproject.toml``, ни в ``uv.lock``, ни в окружении —
     S3-бэкенд не поднимался вовсе, а его тесты пропускались на 100%.
     ``aiobotocore`` — та же асинхронная обёртка над botocore без конфликта
@@ -136,7 +136,7 @@ class S3ObjectStorage(ObjectStorage):
             ``None`` → ``settings.key_prefix``.
 
     Используется как singleton (через :func:`get_object_storage` фабрику).
-    Клиент долгоживущий (цикл 172, HIGH-01): создаётся лениво при первой
+    Клиент долгоживущий (HIGH-01): создаётся лениво при первой
     операции, переиспользуется между операциями — иначе
     ``max_pool_connections`` не даёт эффекта и каждое обращение платит полный
     TCP+TLS handshake — и закрывается явно через :meth:`aclose` на shutdown.
@@ -153,7 +153,7 @@ class S3ObjectStorage(ObjectStorage):
         self._session = _import_aiobotocore()()
         self._bucket_ready: bool = False
         self.logger = get_logger(__name__)
-        # Долгоживущий клиент (цикл 172, HIGH-01). Создаётся лениво при
+        # Долгоживущий клиент (HIGH-01). Создаётся лениво при
         # первой операции и закрывается явно через aclose().
         self._client: Any = None
         self._client_cm: Any = None
@@ -274,7 +274,7 @@ class S3ObjectStorage(ObjectStorage):
     async def _ensure_bucket(self, s3: Any) -> None:
         """Lazy-инициализация bucket (idempotent, один раз на инстанс).
 
-        Cycle 271 (audit MEDIUM-01): ловились только ``ClientError``. Но
+        (audit MEDIUM-01): ловились только ``ClientError``. Но
         ``_ensure_bucket`` вызывается из ``_S3Session.__aenter__``, то есть
         **вне** try/except каждой операции, поэтому ``BotoCoreError``
         (connection refused, DNS, таймаут) вылетал наружу не обёрнутым и
@@ -315,7 +315,7 @@ class S3ObjectStorage(ObjectStorage):
             raise ServiceError(f"S3 head_bucket unreachable: {exc}") from exc
         self._bucket_ready = True
 
-    # NOTE (cycle 271, audit MEDIUM-04): прежний ``_wrap_boto`` удалён —
+    # NOTE (audit MEDIUM-04): прежний ``_wrap_boto`` удалён
     # вызывающих не было, а тело строилось через ``ServiceError(...).__class__(...)``,
     # что не даёт никакой пользы поверх прямого ``ServiceError(f"...")``.
 
@@ -339,7 +339,7 @@ class S3ObjectStorage(ObjectStorage):
         params: dict[str, Any] = {"Bucket": self._bucket, "Key": full_key, "Body": data}
         if content_type:
             params["ContentType"] = content_type
-        # Cycle 271 (audit MEDIUM-02): SSE по умолчанию. Раньше настройки
+        # (audit MEDIUM-02): SSE по умолчанию. Раньше настройки
         # не существовало вовсе, и объекты ложились с настройками бакета по
         # умолчанию — то есть шифрование зависело от конфигурации окружения.
         sse = (self._settings.server_side_encryption or "").strip()
@@ -363,7 +363,7 @@ class S3ObjectStorage(ObjectStorage):
         *,
         metadata: dict[str, Any] | None = None,
     ) -> str:
-        """Multipart streaming upload из async-итератора чанков (S13 K2 W1).
+        """Multipart streaming upload из async-итератора чанков.
 
         Чанки накапливаются до ``part_size`` (минимум 5MB по S3 API),
         затем отправляются как ``upload_part``. При ошибке выполняется
@@ -438,13 +438,13 @@ class S3ObjectStorage(ObjectStorage):
                     MultipartUpload={"Parts": parts},
                 )
                 return full_key
-            # D-AUDIT-#14 fix (S183 W2 #1, 2026-08-05):
+            # D-AUDIT-#14 fix (2026-08-05):
             # CancelledError/MemoryError bypass the narrow tuple below and would
             # leak an in-flight multipart upload. Catch them BEFORE the OSError
             # branch (BaseException is parent), attempt abort, then re-raise
             # unchanged so the runtime/loop sees the original cancel signal.
             #
-            # wave 34 (infra-аудит): в tuple добавлены ``BotoCoreError`` и
+            # (infra-аудит): в tuple добавлены ``BotoCoreError`` и
             # ``ClientError`` — транспортный отказ (connection refused, 500
             # от S3) НЕ попадал в этот branch, из-за чего multipart-upload
             # не abort'ился (orphaned parts в бакете + оплата storage) и
@@ -624,7 +624,7 @@ class S3ObjectStorage(ObjectStorage):
     async def presigned_url(self, key: str, expires_in: int = 3600) -> str:
         """Generate presigned URL for S3 object.
 
-        Cycle 271 (audit MEDIUM-02): ``expires_in`` теперь ограничен
+        (audit MEDIUM-02): ``expires_in`` теперь ограничен
         ``presign_ttl_max_seconds``. Раньше потолка не существовало, поэтому
         ``expires_in=10**9`` выдавал ссылку, практически неотличимую от
         постоянного доступа. Превышение не отвергается молча — оно логируется

@@ -1,4 +1,4 @@
-"""S56 W3 — base.py part of s3_pool decomp.
+"""base.py part of s3_pool decomp.
 
 Classes: BaseS3Client.
 """

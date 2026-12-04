@@ -1,4 +1,4 @@
-"""K7 W4 — :class:`FileWatcherSource` поверх ``watchfiles.awatch``.
+"""class:`FileWatcherSource` поверх ``watchfiles.awatch``.
 
 Лёгкий async-generator wrapper для отслеживания изменений файловой системы.
 Эмитит :class:`FileEvent` на каждое FS-событие (``added`` / ``modified`` /

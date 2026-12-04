@@ -1,4 +1,4 @@
-"""Semantic cache + 3-tier router для AI-ответов (Sprint 3 W1 К4).
+"""Semantic cache + 3-tier router для AI-ответов (К4).
 
 Модуль покрывает два связанных сценария:
 
@@ -157,12 +157,12 @@ class TierRouter:
     """3-tier cache router с write-through promotion.
 
     Args:
-        l1: In-process LRU кэш (обязателен). По умолчанию — пустой
+        In-process LRU кэш (обязателен). По умолчанию — пустой
             :class:`LruMemoryCache` с дефолтным TTL/max_size.
-        l2: Redis-кэш (произвольный объект с async ``get``/``set``);
+        Redis-кэш (произвольный объект с async ``get``/``set``);
             обычно :class:`SemanticCache` или wrapper над redis_client.
             ``None`` → tier выключен.
-        l3: Semantic кэш (тот же тип, что и L2, либо специализированный
+        Semantic кэш (тот же тип, что и L2, либо специализированный
             backend). Пишется только при наличии ``semantic_key`` в
             :meth:`set`. ``None`` → tier выключен.
 

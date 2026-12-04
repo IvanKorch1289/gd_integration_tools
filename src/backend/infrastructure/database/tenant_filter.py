@@ -1,11 +1,11 @@
-"""S107 W1 — shim: ``infrastructure.database.tenant_filter`` → ``core.tenancy.sqlalchemy_filter``.
+"""shim: ``infrastructure.database.tenant_filter`` → ``core.tenancy.sqlalchemy_filter``.
 
-DEPRECATED (S107 W1, TD-002 residual): canonical path —
+DEPRECATED (TD-002 residual): canonical path
 :mod:`src.backend.core.tenancy.sqlalchemy_filter`. Этот shim остаётся
 для backward compat с extensions / pre-S107 кодом; new code ДОЛЖЕН
 использовать canonical import:
 
-    # canonical (S107+):
+    # canonical:
     from src.backend.core.tenancy.sqlalchemy_filter import TenantMixin, apply_tenant_filter
 
     # legacy (deprecated, will be removed в S109+):
@@ -38,7 +38,7 @@ __all__ = (
     "get_tenant_id",
 )
 
-# Cycle 37: emit DeprecationWarning ONCE per process instead of on every
+# emit DeprecationWarning ONCE per process instead of on every
 # import. Without one-shot, every test that imports tenant_filter (even
 # transitively via SqlAlchemy session) emits the warning, polluting logs.
 # Use module-level flag + warning_once pattern.

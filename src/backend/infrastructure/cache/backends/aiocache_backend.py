@@ -1,6 +1,6 @@
 """AiocacheBackend — ``CacheBackend`` ABC реализация поверх ``aiocache``.
 
-W4 P1-6 (cycle 152, MINIMAX plan):): opt-in backend для тех, кто хочет
+): opt-in backend для тех, кто хочет
 использовать ``aiocache`` API напрямую (memory backend с TTL + декоратор
 ``@cached``/``@cached_stampede``).
 
@@ -28,7 +28,7 @@ Note:
     * Для простых in-memory + Redis сценариев — alternative path
       (``MemoryBackend`` уже использует ``cachetools.TTLCache``).
 
-Refs: ADR-0311 (W4 P1-6 aiocache evaluation + hybrid decision).
+Refs: ADR-0311 (aiocache evaluation + hybrid decision).
 """
 
 from __future__ import annotations

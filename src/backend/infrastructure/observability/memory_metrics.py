@@ -1,4 +1,4 @@
-"""``MemoryMetricsBackend`` — in-memory fallback метрик (Wave 21.3c).
+"""``MemoryMetricsBackend`` — in-memory fallback метрик.
 
 Используется в dev_light / тестах, где Prometheus не нужен. Метрики
 хранятся как ``dict[str, float]`` для counter/gauge и

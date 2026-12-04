@@ -1,4 +1,4 @@
-"""S60 W2 — events.py part of cdc decomp.
+"""events.py part of cdc decomp.
 
 Classes: CDCEvent, CDCSubscription.
 

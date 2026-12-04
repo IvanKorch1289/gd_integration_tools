@@ -1,4 +1,4 @@
-"""MongoDB-имплементация ``FeedbackRepository`` для AI-feedback (Wave 9.2).
+"""MongoDB-имплементация ``FeedbackRepository`` для AI-feedback.
 
 Drop-in замена ``InMemoryFeedbackRepository``: тот же Protocol, тот же
 ``app_state_singleton`` для получения singleton через ``app.state``.

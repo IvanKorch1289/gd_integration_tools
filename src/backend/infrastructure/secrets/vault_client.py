@@ -1,6 +1,6 @@
 """Zero-downtime Vault secret client with graceful reconnect and drift-toleration.
 
-K1 S19 W1: Implements zero-downtime secret rotation supporting:
+Implements zero-downtime secret rotation supporting:
     - graceful reconnect with exponential backoff on connection failures
     - old secret kept N minutes drift-toleration window before activation
     - validate new credentials BEFORE activation (fail-safe)
@@ -420,7 +420,7 @@ class VaultClient:
                 "VAULT_ROLE_ID + VAULT_SECRET_ID"
             )
 
-        # Cycle 38: schedule token renewal if TTL is short.
+        # schedule token renewal if TTL is short.
         # AppRole tokens typically have 32-day max TTL. Without auto-renewal,
         # the system silently fails after expiry (32 days for AppRole).
         await self._maybe_renew_token(client)
@@ -430,7 +430,7 @@ class VaultClient:
     async def _maybe_renew_token(
         self, client: Any, *, threshold_seconds: int = 86400 * 7
     ) -> None:
-        """Cycle 38: auto-renew Vault token if TTL below threshold.
+        """auto-renew Vault token if TTL below threshold.
 
         Threshold default: 7 days. If token has less than 7 days of life
         remaining, call ``auth.token.renew_self()`` to extend it.
@@ -480,7 +480,7 @@ class VaultClient:
                         severity="info",
                     )
                 except (ImportError, AttributeError, RuntimeError) as audit_exc:
-                    # cycle-9/D-AUDIT-925: narrow exceptions + observability.
+                    # D-AUDIT-925: narrow exceptions + observability.
                     # ImportError — audit facade missing, AttributeError
                     # — schema change, RuntimeError — backend unavailable.
                     # Bare `except Exception` маскировал unrelated runtime

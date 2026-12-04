@@ -1,4 +1,4 @@
-"""S55 W1 — models.py part of cert_store decomp.
+"""models.py part of cert_store decomp.
 
 Classes: CertEntry.
 """

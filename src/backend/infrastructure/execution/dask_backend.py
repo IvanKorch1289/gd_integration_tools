@@ -1,4 +1,4 @@
-"""Wave 7.1 — Dask backend для тяжёлых аналитических вычислений.
+"""Dask backend для тяжёлых аналитических вычислений.
 
 Назначение: вынести CPU-bound аналитические job'ы из event loop в
 distributed-pool. Используется DSL-процессором ``DaskComputeProcessor``

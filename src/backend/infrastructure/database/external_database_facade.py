@@ -1,6 +1,6 @@
 """ExternalDatabaseFacade — capability-checked facade для внешних БД.
 
-P1 S133 W4: единый вход для extensions/DSL-процессоров к Oracle/MSSQL/
+единый вход для extensions/DSL-процессоров к Oracle/MSSQL/
 PostgreSQL/MySQL/DB2 через ``DatabaseSessionManager``.
 
 Контракт capability (ADR-044):
@@ -218,7 +218,7 @@ class ExternalDatabaseTransactionContext:
         try:
             return [dict(row) for row in result.mappings().all()]
         except (TypeError, ValueError, KeyError, AttributeError) as mapping_exc:
-            # cycle-9/D-AUDIT-1028: narrow exceptions + observability.
+            # D-AUDIT-1028: narrow exceptions + observability.
             # TypeError для wrong row type, ValueError для invalid value,
             # KeyError для missing key, AttributeError для mappings API
             # change.
@@ -271,7 +271,7 @@ class ExternalDatabaseFacade:
     def _resolve_procedure_dialect(profile: str) -> str:
         """Определяет диалект вызова процедуры по типу СУБД профиля.
 
-        Cycle 172 (HIGH-14): ``dialect`` по умолчанию был ``"postgres"`` для
+        (HIGH-14): ``dialect`` по умолчанию был ``"postgres"`` для
         **любого** профиля. Oracle-профиль получал ``CALL schema.proc(...)`` —
         невалидный для Oracle SQL (нужен ``BEGIN ... END;``), MSSQL — тоже
         ``CALL`` вместо ``EXEC``. Профиль знает свой тип СУБД, поэтому
@@ -380,7 +380,7 @@ class ExternalDatabaseFacade:
                 try:
                     return [dict(row) for row in result.mappings().all()]
                 except (TypeError, ValueError, KeyError, AttributeError) as mapping_exc:
-                    # cycle-9/D-AUDIT-1029: см. D-AUDIT-1028 — mirror для
+                    # D-AUDIT-1029: см. D-AUDIT-1028 — mirror для
                     # async path (call_procedure).
                     import logging
 

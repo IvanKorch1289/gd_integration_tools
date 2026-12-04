@@ -1,4 +1,4 @@
-"""Long-running secret rotator для Temporal-activity (Sprint 4 Wave E).
+"""Long-running secret rotator для Temporal-activity (E).
 
 Назначение:
     Облегчает работу с Vault-секретами внутри **долгоживущих**

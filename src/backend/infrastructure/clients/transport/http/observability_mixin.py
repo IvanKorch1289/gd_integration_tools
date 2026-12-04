@@ -16,7 +16,7 @@ from src.backend.infrastructure.clients.transport.http._protocol import (
 
 
 class ObservabilityMixin(_HttpClientProtocol):
-    """observability (log request/response, update metrics, process response) для HttpClient. S61 W4 extraction."""
+    """observability (log request/response, update metrics, process response) для HttpClient. extraction."""
 
     __slots__ = ()
 

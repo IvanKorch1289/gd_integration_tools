@@ -11,7 +11,7 @@ module is the batch/bulk-write path used by
 :mod:`services.audit.workflow_audit_sink`. Per-event emit goes via
 :func:`core.audit.facade.audit_service.emit` instead.
 
-B-25 fix (cycle 1): при сбое ClickHouse client'а failed-events
+B-25 fix: при сбое ClickHouse client'а failed-events
 роутятся в DLQ через ``DLQWriter`` Protocol (аналогично
 :class:`~src.backend.infrastructure.clients.external.cdc.client.CDCClient`).
 Без writer'а в production поднимается ``RuntimeError`` (fail-loud,
@@ -31,7 +31,7 @@ from src.backend.infrastructure.observability.correlation import (
     get_tenant_id,
 )
 
-# S44 W5: facade import через core.observability (was string-bypass
+# facade import через core.observability (was string-bypass
 # dynamic import 'src.backend.services.io.indexers.log_indexer' чтобы
 # обойти static AST layer linter). Теперь прямой static import.
 
@@ -63,7 +63,7 @@ class AuditEvent:
 class AuditEventLog:
     """Записывает audit events в ClickHouse через batch insert.
 
-    B-25 fix (cycle 1): DLQ wiring.
+    B-25 fix: DLQ wiring.
 
     При сбое ``client.insert()`` в ``_flush_to_clickhouse`` failed-events
     сериализуются в :class:`DLQEnvelope` и пишутся через настроенный
@@ -88,11 +88,11 @@ class AuditEventLog:
             table: имя таблицы ClickHouse (allowlist: ``audit_events`` /
                 ``audit_log`` enforced только в ``query``).
             batch_size: размер батча для AsyncBatcher.
-            dlq_writer: [B-25 fix (cycle 1)] ``DLQWriter`` для
+            dlq_writer: [B-25 fix ] ``DLQWriter`` для
                 failed-events при сбое ClickHouse. Устанавливается
                 post-init через :meth:`set_dlq_writer` из composition
                 root (для singleton-friendly pattern, см. CDCClient).
-            dlq_required: [B-25 fix (cycle 1)] production-guard.
+            dlq_required: [B-25 fix ] production-guard.
                 Если ``True`` (default) и writer не сконфигурирован —
                 ``_send_to_dlq`` поднимет ``RuntimeError`` (fail-loud).
                 В dev_light / unit-tests выставляется ``False`` через
@@ -100,7 +100,7 @@ class AuditEventLog:
 
         """
         self._table = table
-        # B-25 fix (cycle 1): DLQ handoff на сбое ClickHouse client.
+        # B-25 fix: DLQ handoff на сбое ClickHouse client.
         self._dlq_writer: DLQWriter | None = dlq_writer
         self._dlq_required: bool = dlq_required
         self._batcher = AsyncBatcher(
@@ -112,7 +112,7 @@ class AuditEventLog:
     def set_dlq_writer(self, writer: DLQWriter | None) -> None:
         """Установить/сбросить DLQ-writer (для composition root wiring).
 
-        B-25 fix (cycle 1): singleton :func:`get_audit_log` не имеет
+        B-25 fix: singleton :func:`get_audit_log` не имеет
         доступа к ``__init__``-аргументам; этот setter позволяет
         composition root подключить InboxDLQWriter/KafkaDLQWriter/etc.
         пост-фактум (тот же паттерн, что
@@ -123,7 +123,7 @@ class AuditEventLog:
     def set_dlq_required(self, required: bool) -> None:
         """Override ``dlq_required`` (для dev_light / tests).
 
-        B-25 fix (cycle 1): production default ``True`` (fail-loud);
+        B-25 fix: production default ``True`` (fail-loud);
         ``DLQSettings``/profile в dev_light выставляет ``False``.
         """
         self._dlq_required = required
@@ -180,19 +180,19 @@ class AuditEventLog:
             await client.insert(self._table, rows)
             logger.debug("Flushed %d audit events to ClickHouse", len(rows))
         except Exception as exc:
-            # B-25 fix (cycle 1): silent-loss был P0 — failed-events
+            # B-25 fix: silent-loss был P0 — failed-events
             # теперь роутятся в DLQ через _send_to_dlq (production
             # fail-loud при отсутствии writer'а). Лог сохранён для
             # обратной совместимости с существующими дашбордами.
             logger.error("Audit flush to ClickHouse failed: %s", exc)
             await self._send_to_dlq(events, exc)
 
-        # Wave 9.3.1: secondary indexing в Elasticsearch (best-effort).
-        # S44 W5: facade import через core.observability (was string-bypass).
-        # B-25 fix (cycle 1) scope: только ClickHouse-failure path; ES —
+        # secondary indexing в Elasticsearch (best-effort).
+        # facade import через core.observability (was string-bypass).
+        # B-25 fix scope: только ClickHouse-failure path; ES
         # secondary best-effort, оставляем log+drop (известное поведение).
         try:
-            # Sprint 38 W2 (Phase B Item 6, ADR-0282 §3 + ADR-0286):
+            # (Phase B Item 6, ADR-0282 §3 + ADR-0286):
             # inline-import from canonical home. Narrow allowance
             # infrastructure→services.io per ADR-0286 §1.
             from src.backend.services.io.indexers.log_indexer import get_log_indexer
@@ -203,10 +203,10 @@ class AuditEventLog:
             logger.warning("LogIndexer.index_batch failed: %s", es_exc)
 
     async def _send_to_dlq(self, events: list[AuditEvent], exc: BaseException) -> None:
-        """Отправить failed-events в DLQ (B-25 fix (cycle 1)).
+        """Отправить failed-events в DLQ (B-25 fix).
 
-        Зеркалит :meth:`CDCClient._send_to_dlq` (S176 cycle 33 B-02 +
-        S180 cycle 37 B-17 fail-loud guard):
+        Зеркалит :meth:`CDCClient._send_to_dlq` (B-02 +
+        B-17 fail-loud guard):
 
         1. ``writer is None`` + ``_dlq_required=True`` → ``RuntimeError``
            (production fail-loud, аналог ``mark_cdc_dlq_writer_wired``).
@@ -227,7 +227,7 @@ class AuditEventLog:
         """
         if self._dlq_writer is None:
             if self._dlq_required:
-                # B-25 fix (cycle 1): production fail-loud (analog CDCClient).
+                # B-25 fix: production fail-loud (analog CDCClient).
                 msg = (
                     f"Audit events dropped: DLQ writer not wired "
                     f"[count={len(events)}, table={self._table}, "
@@ -235,7 +235,7 @@ class AuditEventLog:
                 )
                 logger.error(msg)
                 raise RuntimeError(msg)
-            # B-25 fix (cycle 1): dev_light / unit-tests — log+drop.
+            # B-25 fix: dev_light / unit-tests — log+drop.
             logger.warning(
                 "Audit no DLQ writer configured; dropping events silently "
                 "(dev_light) [count=%d, error=%s]",
@@ -244,12 +244,12 @@ class AuditEventLog:
             )
             return
 
-        # B-25 fix (cycle 1): build DLQ envelopes.
+        # B-25 fix: build DLQ envelopes.
         envelopes = self._build_dlq_envelopes(events, exc)
         if not envelopes:
             return
 
-        # B-25 fix (cycle 1): write каскадно, fail-each отдельно,
+        # B-25 fix: write каскадно, fail-each отдельно,
         # чтобы падение одного envelope не теряло остальные.
         for env in envelopes:
             try:
@@ -278,7 +278,7 @@ class AuditEventLog:
     ) -> list[Any]:
         """Строит :class:`DLQEnvelope` список для batch'а.
 
-        B-25 fix (cycle 1): lazy import ``DLQEnvelope`` / ``DLQReason``
+        B-25 fix: lazy import ``DLQEnvelope`` / ``DLQReason``
         чтобы избежать циклической зависимости с messaging-слоем на
         import-time (mirror CDCClient._send_to_dlq).
 
@@ -346,7 +346,7 @@ class AuditEventLog:
     ) -> list[dict[str, Any]]:
         """SELECT с фильтрами для audit_events / audit_log.
 
-        ponytail: S61 W4 defense-in-depth был заменён на полноценные
+        ponytail: defense-in-depth был заменён на полноценные
         bound parameters через ClickHouse {name} syntax вместо _escape().
         ClickHouse HTTP API поддерживает {name} placeholders, которые
         корректно экранируются на уровне протокола.

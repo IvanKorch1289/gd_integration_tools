@@ -1,6 +1,6 @@
-"""K3 S5 W5 — :class:`CdcPostgresLogicalSource`: расширенный CDC-источник.
+"""class:`CdcPostgresLogicalSource`: расширенный CDC-источник.
 
-Wave ``[wave:s5/k3-w5-cdc-postgres]``.
+Wave ````.
 
 Дополнение к существующему :class:`src.backend.infrastructure.sources.cdc.CDCSource`:
 
@@ -199,7 +199,7 @@ class CdcPostgresLogicalSource:
                 )
                 return
         except (ImportError, AttributeError, RuntimeError) as ff_exc:
-            # cycle-9/D-AUDIT-1712: narrow exceptions + observability.
+            # D-AUDIT-1712: narrow exceptions + observability.
             # ImportError — features module missing, AttributeError —
             # config not initialized, RuntimeError — feature_flags unavailable.
             import logging
@@ -251,13 +251,13 @@ class CdcPostgresLogicalSource:
     async def _emit_snapshot_marker(self, on_event: EventCallback) -> None:
         """В режиме ``full`` эмитим первое событие-маркер начала snapshot.
 
-        P4-D (cycle 17, production-grade plan): **mode='full' = marker-only**.
+        P4-D: **mode='full' = marker-only**.
         Реальный row dump (``SELECT * FROM table`` + emit per row + e2e test)
         НЕ реализован — потребитель должен сам прочитать pre-existing rows
         через standalone query до запуска CDC tail.
 
         Реальный dump deferred в Sprint 180+ (требует SELECT + emit logic
-        + integration test против live postgres, см. Cycle 14 scaffold).
+        + integration test против live postgres, см. scaffold).
         """
         await on_event(
             SourceEvent(

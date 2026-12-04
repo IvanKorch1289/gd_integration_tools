@@ -1,4 +1,4 @@
-"""Audit log integrity — hash chain ledger (W11 P2-1, ADR-0340).
+"""Audit log integrity — hash chain ledger (ADR-0340).
 
 Стратегический анализ 2026-09-22 (timestamp 1790089356160) выявил gap:
 
@@ -62,7 +62,7 @@ Design:
 ADR-0340: audit log hash chain pattern.
 
 Не покрыто в этом модуле (out of scope):
-- External immutable sink (W11 P2-1 backlog: Kafka append-only topic).
+- External immutable sink (backlog: Kafka append-only topic).
 - Signed checkpoints (placeholder hook в ``signed_checkpoint()``).
 - Separation of duties (governance layer).
 - Retention lock (DB-level; см. ``infrastructure/audit/migrations/``).
@@ -71,7 +71,7 @@ Integration: ``src/backend/services/audit/workflow_audit_sink.py`` может
 использовать ``HashChainLedger`` для добавления integrity layer поверх
 ClickHouse storage. Production deployment: каждая критическая операция
 (``plugin install``, ``route change``, ``impersonation``, ``secret rotation``,
-``feature flag toggle``, ``DLQ replay`` per W11 P1-2) должна писать в
+``feature flag toggle``, ``DLQ replay`` per) должна писать в
 hash chain ledger.
 """
 

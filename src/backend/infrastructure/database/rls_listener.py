@@ -1,4 +1,4 @@
-"""RLS tenant SET LOCAL listener для AsyncSession (Sprint 21 W1).
+"""RLS tenant SET LOCAL listener для AsyncSession.
 
 Назначение:
     На каждое begin-transaction вызывает ``SET LOCAL app.tenant_id`` из
@@ -14,7 +14,7 @@
       параметризация защищает от SQL injection через tenant_id.
 
 Условия активации:
-    * Feature-flag ``feature_flags.rls_postgres_enforce`` (Sprint 21 W0).
+    * Feature-flag ``feature_flags.rls_postgres_enforce``.
     * Dialect — только PostgreSQL.
 
 См. также:

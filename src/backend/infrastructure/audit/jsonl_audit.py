@@ -1,4 +1,4 @@
-"""``JsonlAuditBackend`` — append-only JSONL fallback (Wave 21.3c).
+"""``JsonlAuditBackend`` — append-only JSONL fallback.
 
 Используется в dev_light, где ClickHouse недоступен. Каждая запись —
 отдельная строка JSON. Чтение для ``query`` идёт хвостом файла (читается
@@ -18,7 +18,7 @@ import orjson
 
 from src.backend.core.interfaces.audit import AuditBackend, AuditRecord
 
-# S68 W3: local JSON codec (replaces dsl.codec import — TD-S65-W4).
+# local JSON codec (replaces dsl.codec import — TD-S65-W4).
 from src.backend.infrastructure.audit._json_codec import dumps_str
 
 __all__ = ("JsonlAuditBackend",)

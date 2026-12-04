@@ -1,4 +1,4 @@
-"""Periodic DLQ cleanup job — удаляет старые записи по policy (S13 K3 W4).
+"""Periodic DLQ cleanup job — удаляет старые записи по policy.
 
 Запускается через APScheduler / TaskRegistry: scan DLQ ClickHouse table,
 delete где ``created_at + retention_days < now()`` per ``dlq_class``.
@@ -73,7 +73,7 @@ class DLQCleanupJob:
 
     Raises:
         ValueError: Если ``table_name`` — не валидный SQL-идентификатор
-            (S-30, Wave 13 Q18 — fail-fast на старте).
+            (S-30, Q18 — fail-fast на старте).
 
     """
 
@@ -87,7 +87,7 @@ class DLQCleanupJob:
     ) -> None:
         self._client = ch_client
         self._registry = registry
-        # S-30 (Wave 13, Q18): имя таблицы подставляется в SQL
+        # S-30 (Q18): имя таблицы подставляется в SQL
         # (ALTER TABLE ... DROP PARTITION / SELECT count() FROM ...) через
         # f-string — bind-параметры применимы только к значениям.
         self._table = validate_identifier(table_name, context="dlq.cleanup_job.table")
@@ -96,7 +96,7 @@ class DLQCleanupJob:
     async def run(self) -> DLQCleanupStats:
         """Выполнить cleanup один раз; вернуть статистику.
 
-        D-AUDIT-FIX-184-4 (S184 W4 #4, 2026-08-05): заменён DELETE
+        D-AUDIT-FIX-184-4 (2026-08-05): заменён DELETE
         на PARTITION DETACH ... DROP PARTITION (per b69d6b49
         migration). ClickHouse PARTITION pruning O(n*log(n)) эффективнее
         full-table DELETE (O(n)) и не вызывает heavy-merge.
@@ -121,7 +121,7 @@ class DLQCleanupJob:
                             deleted
                         )
                     except (AttributeError, TypeError, ValueError) as counter_exc:
-                        # cycle-9/D-AUDIT-931: narrow exceptions + observability.
+                        # D-AUDIT-931: narrow exceptions + observability.
                         # AttributeError — counter API change, TypeError —
                         # invalid arg, ValueError — invalid label value.
                         import logging
@@ -156,7 +156,7 @@ class DLQCleanupJob:
             if rows and isinstance(rows[0], (list, tuple)):
                 return int(rows[0][0])
         except (RuntimeError, ConnectionError, OSError, AttributeError) as count_exc:
-            # cycle-9/D-AUDIT-932: narrow exceptions + observability.
+            # D-AUDIT-932: narrow exceptions + observability.
             # RuntimeError — ClickHouse unavailable, ConnectionError —
             # network, OSError — protocol, AttributeError — client API
             # change. Bare `except Exception` маскировал unrelated runtime

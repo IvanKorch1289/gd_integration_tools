@@ -1,4 +1,4 @@
-"""MongoDB-реализация ``NotebookRepository`` (Wave 9.1).
+"""MongoDB-реализация ``NotebookRepository``.
 
 Коллекция ``notebooks`` — append-only история версий.
 Документ соответствует ``Notebook`` model_dump (с ``_id == id``).

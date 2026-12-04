@@ -1,6 +1,5 @@
 """FAISS in-memory vector store (RE_AUDIT_2026-08-25 split).
 
-Wave 6: extracted from vector_store.py (god-object refactor 1/5).
 In-memory FAISS — for dev/tests, no external dependencies.
 Production should use QdrantVectorStore.
 
@@ -126,7 +125,7 @@ class FAISSVectorStore(BaseVectorStore):
     async def health_check(
         self, *, mode: Literal["fast", "deep"] = "fast"
     ) -> dict[str, Any]:
-        """Health probe для HealthAggregator (Sprint 170 M2 Phase 1)."""
+        """Health probe для HealthAggregator."""
         try:
             import time
 

@@ -65,7 +65,7 @@ def _resolve_default_environment() -> str:
 class StructlogLogger(LoggerProtocol):
     """Обёртка structlog.BoundLogger под LoggerProtocol.
 
-    Sprint 60 W1 — compat shim: поддерживает **и** kwargs-only API structlog
+    compat shim: поддерживает **и** kwargs-only API structlog
     (``logger.info("msg", key=val)``), **и** stdlib-style позиционные args
     (``logger.info("msg %s", arg)``). При наличии ``*args`` — выполняется
     ``msg % args`` форматирование (как в stdlib ``logging``), результат
@@ -79,7 +79,7 @@ class StructlogLogger(LoggerProtocol):
 
     @property
     def name(self) -> str:
-        """Sprint 60 W2 — обратная совместимость: ``logger.name`` → structlog logger name."""
+        """обратная совместимость: ``logger.name`` → structlog logger name."""
         # Приоритет — собственный ``.name`` объекта. Раньше первой шла проверка
         # ``_logger``, но у ``structlog.BoundLoggerLazyProxy`` этот атрибут
         # существует и равен ``None`` до биндинга, поэтому
@@ -338,10 +338,10 @@ class StructlogGraylogBackend(BaseLoggerBackend):
                 handlers.append(file_handler)
 
         # Configure stdlib root logger.
-        # Cycle 271 (audit HIGH-09): раньше здесь стоял
+        # (audit HIGH-09): раньше здесь стоял
         # ``logging.basicConfig(..., force=True)``, что запрещено V15-доктриной
         # и опасно: ``force=True`` сносит обработчики, установленные
-        # централизованным ``init_application_logging()`` (cycle 168), а
+        # централизованным ``init_application_logging``, а
         # результат зависит от порядка импортов. Ниже — эквивалентная ручная
         # настройка root-логгера без побочных эффектов на чужие handler'ы.
         log_level = getattr(logging, level.upper(), logging.INFO)
@@ -387,7 +387,7 @@ class StructlogGraylogBackend(BaseLoggerBackend):
 
         # Structlog pipeline.
         #
-        # Wave 2.5 (Roadmap V10): после всех обогащающих processor'ов и
+        # (Roadmap V10): после всех обогащающих processor'ов и
         # ДО ``wrap_for_formatter`` подключаем :func:`route_to_sinks`.
         # Sinks получают финальный обогащённый event_dict (с timestamp,
         # log_level, correlation_id, …) и сами решают, как сериализовать
@@ -395,7 +395,7 @@ class StructlogGraylogBackend(BaseLoggerBackend):
         # ещё не инициализирован, ``route_to_sinks`` работает как no-op
         # (см. :func:`is_router_configured`).
         #
-        # W5 P1-7 (cycle 152, MINIMAX plan): import обёрнут в функцию
+        # import обёрнут в функцию
         # ``_route_to_sinks_lazy`` для устранения circular import при
         # cold-start (см. ADR-0312). ``route_to_sinks`` импортирует
         # ``core.interfaces.log_sink`` → triggers ``get_logger(__name__)``
@@ -414,7 +414,7 @@ class StructlogGraylogBackend(BaseLoggerBackend):
 
             return mask_pii(logger, method_name, event_dict)
 
-        # Wave 13 Q2 — required_fields: каждый log-event обязан содержать все
+        # Q2 — required_fields: каждый log-event обязан содержать все
         # поля, объявленные в конфиге (``log.required_fields``). Отсутствующие
         # дозаполняются ``"unknown"`` — та же семантика, что и в legacy-пути
         # (``external_apis/logging_service.SafeFormatter``).
@@ -512,7 +512,7 @@ class StructlogGraylogBackend(BaseLoggerBackend):
     def shutdown(self) -> None:
         """Завершает работу — flush всех handler'ов + sync-close GELF sink'ов.
 
-        Sprint 60 W1 — fix S-L7-3 (GELF FD leak): вызывает
+        S-L7-3 (GELF FD leak): вызывает
         :meth:`GraylogGelfLogSink.close_sync` для всех активных sink'ов,
         зарегистрированных в :class:`SinkRouter` (без event loop, sync
         path). Это гарантирует закрытие persistent UDP/TCP сокетов
@@ -533,7 +533,7 @@ class StructlogGraylogBackend(BaseLoggerBackend):
                         try:
                             sink.close_sync()
                         except (OSError, RuntimeError, AttributeError) as sink_exc:
-                            # cycle-9/D-AUDIT-1027: narrow exceptions + observability.
+                            # D-AUDIT-1027: narrow exceptions + observability.
                             # OSError — sink close failure, RuntimeError —
                             # sink unavailable, AttributeError — API change.
                             import logging as _stdlogging
@@ -543,7 +543,7 @@ class StructlogGraylogBackend(BaseLoggerBackend):
                                 extra={"error": str(sink_exc)},
                             )
         except (ImportError, AttributeError, RuntimeError) as router_exc:
-            # cycle-9/D-AUDIT-1027: см. выше — outer для router access.
+            # D-AUDIT-1027: см. выше — outer для router access.
             # ImportError — router module missing, AttributeError —
             # API change, RuntimeError — router unavailable.
             # router может быть ещё не инициализирован — no-op
@@ -560,7 +560,7 @@ class StructlogGraylogBackend(BaseLoggerBackend):
                 handler.flush()
                 handler.close()
             except (OSError, RuntimeError, AttributeError, TypeError) as handler_exc:
-                # cycle-9/D-AUDIT-1026: narrow exceptions + observability.
+                # D-AUDIT-1026: narrow exceptions + observability.
                 # OSError — handler flush failure, RuntimeError —
                 # handler unavailable, AttributeError — handler API
                 # change, TypeError — wrong arg type.

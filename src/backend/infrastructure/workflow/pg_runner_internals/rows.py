@@ -1,4 +1,4 @@
-"""S55 W3 — rows.py part of pg_runner_internals decomp.
+"""rows.py part of pg_runner_internals decomp.
 
 Classes: WorkflowEventRow, WorkflowInstanceRow.
 Funcs: .

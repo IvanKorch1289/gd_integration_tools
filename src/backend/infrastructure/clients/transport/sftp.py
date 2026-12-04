@@ -3,11 +3,10 @@
 Асинхронная обёртка для операций upload/download/list
 через SFTP (asyncssh) и FTP (aioftp).
 
-Sprint 17 W1 (b2 partial closure): SFTP-вызовы используют
+(b2 partial closure): SFTP-вызовы используют
 :func:`_resolve_known_hosts` — strict-mode для production (требуется путь
 до ``known_hosts``), skip только в ``dev_light`` (V1 security constraint).
 
-S163 W6: добавлен per-instance Circuit Breaker (canonical pattern из smtp.py).
 Каждая network-операция (upload/download/list_dir/download_bytes) обёрнута в
 ``async with self._breaker.guard():``.
 """
@@ -19,7 +18,7 @@ from typing import Any
 
 from src.backend.core.config.profile import AppProfileChoices, get_active_profile
 
-# NB: порядок импортов критичен (S163 W3 lesson, см. ftp.py).
+# NB: порядок импортов критичен (lesson, см. ftp.py).
 # ``core.config.settings`` грузится ПЕРВЫМ — pre-breaks circular import chain
 # breaker → core.logging → infrastructure.logging → core.interfaces → breaker.
 # ``core.config.profile`` загружается ПОСЛЕ settings, иначе profile не pre-loads core.interfaces.
@@ -30,7 +29,7 @@ __all__ = ("BaseSftpClient", "SftpClient", "_resolve_known_hosts", "get_sftp_cli
 
 logger = get_logger(__name__)
 
-# S163 W11: retry helper для data-transfer operations (см. ftp.py W8).
+# retry helper для data-transfer operations (см. ftp.py W8).
 # Module-level decorator (pattern W10).
 try:
     from src.backend.core.resilience.retry import make_async_retry
@@ -103,7 +102,7 @@ class BaseSftpClient(ABC):
 class SftpClient(BaseSftpClient):
     """Асинхронный SFTP-клиент.
 
-    S163 W6: per-instance Circuit Breaker через ``get_breaker_registry()``.
+    per-instance Circuit Breaker через ``get_breaker_registry``.
     Дефолт: failure_threshold=5, recovery_timeout=60s.
 
     Attrs:
@@ -120,7 +119,7 @@ class SftpClient(BaseSftpClient):
         self.port = port
         self.username = username
         self.password = password
-        # S163 W6: per-instance Circuit Breaker (canonical pattern из smtp.py).
+        # per-instance Circuit Breaker (canonical pattern из smtp.py).
         self._breaker = get_breaker_registry().get_or_create(
             "sftp", BreakerSpec(name="sftp", failure_threshold=5, recovery_timeout=60.0)
         )

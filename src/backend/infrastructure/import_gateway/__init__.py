@@ -1,4 +1,4 @@
-"""W24 — Backends для ImportGateway.
+"""Backends для ImportGateway.
 
 Конкретные реализации Protocol :class:`ImportGateway`:
 

@@ -19,7 +19,7 @@
 * structlog-совместимый logger ``infrastructure.messaging.outbox``.
 * default-OFF через :class:`OutboxSettings.enabled`.
 
-Wave: ``[wave:s8/k2-w2-outbox-dispatcher-impl]``.
+Wave: ````.
 """
 
 from __future__ import annotations

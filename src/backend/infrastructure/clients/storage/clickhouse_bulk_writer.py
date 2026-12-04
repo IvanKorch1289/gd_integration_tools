@@ -1,4 +1,4 @@
-"""ClickHouseBulkWriter — async bulk insert с buffer+flush (Sprint 9 K2 W2).
+"""ClickHouseBulkWriter — async bulk insert с buffer+flush.
 
 Цель: ≥10x throughput для audit/metrics writes по сравнению с
 :meth:`ClickHouseClient.insert` per-row.
@@ -61,7 +61,7 @@ class BulkWriterStats:
         self.rows_flushed = 0
         self.flush_count = 0
         self.flush_failures = 0
-        # M5.3: track permanently-failed rows separately from
+        # track permanently-failed rows separately from
         # ``flush_failures`` (which counts ATTEMPTS, not rows).
         self.rows_lost = 0
         self.last_flush_at: float | None = None
@@ -80,7 +80,7 @@ class ClickHouseBulkWriter:
 
     Raises:
         ValueError: Если ``table`` — не валидный SQL-идентификатор
-            (S-30, Wave 13 Q18 — fail-fast до старта фонового flusher'а).
+            (S-30, Q18 — fail-fast до старта фонового flusher'а).
 
     """
 
@@ -95,7 +95,7 @@ class ClickHouseBulkWriter:
         on_failure: Any = None,
     ) -> None:
         self._client = client
-        # S-30 (Wave 13, Q18): имя таблицы уходит в ``client.insert(table)``
+        # S-30 (Q18): имя таблицы уходит в ``client.insert(table)``
         # → в SQL через f-string. Allowlist-валидация — fail-fast.
         self._table = validate_identifier(table, context="clickhouse_bulk_writer.table")
         self._max_buffer_size = max_buffer_size
@@ -182,7 +182,7 @@ class ClickHouseBulkWriter:
                 try:
                     await self._on_failure(batch, exc)
                 except Exception as cb_exc:
-                    # Cycle 20 P1-2: requeue batch on callback failure to
+                    # requeue batch on callback failure to
                     # avoid data loss. If requeue also fails (queue full),
                     # data is lost — ERROR log with batch contents count.
                     logger.exception(
@@ -194,7 +194,7 @@ class ClickHouseBulkWriter:
                         for row in batch:
                             await self._queue.put(row)
                     except Exception as requeue_exc:
-                        # M5.3: track permanently-failed rows in metrics.
+                        # track permanently-failed rows in metrics.
                         # Pre-M5: только ERROR-лог (трудно алёртить).
                         # Post-M5: ``self.stats.rows_lost`` мониторим через
                         # Prometheus; >0 → алёрт в Grafana.

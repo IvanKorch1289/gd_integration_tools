@@ -1,4 +1,4 @@
-"""S55 W1 — store.py part of cert_store decomp.
+"""store.py part of cert_store decomp.
 
 Classes: CertStore.
 """
@@ -101,7 +101,7 @@ class CertStore:
             case _:
                 backend = PostgresCertBackend()
         return cls(backend=backend, settings=settings)
-        # S171 M16 (D245): auto-start file watcher при watch_enabled=True.
+        # (D245): auto-start file watcher при watch_enabled=True.
         # Прописан lazy — чтобы не запускать в unit-тестах.
         # Production: register в lifespan startup.
 

@@ -76,7 +76,7 @@ class ConnectorRegistry:
     """
 
     _instance: ConnectorRegistry | None = None
-    # D-AUDIT-8401 fix (cycle 84): thread-safe singleton.
+    # D-AUDIT-8401 fix: thread-safe singleton.
     # PONYTAIL: double-checked locking — fast-path без lock для hot read,
     # затем lock + re-check для cold create. Lock на уровне classmethod
     # (а не asyncio.Lock) потому что instance() вызывается из sync startup

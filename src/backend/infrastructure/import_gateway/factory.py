@@ -1,4 +1,4 @@
-"""W24 — Factory для ImportGateway-backends.
+"""Factory для ImportGateway-backends.
 
 ``build_import_gateway(kind)`` — single dispatch по
 :class:`ImportSourceKind`. Lazy import тяжёлых зависимостей (zeep,

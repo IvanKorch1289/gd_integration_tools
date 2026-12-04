@@ -1,4 +1,4 @@
-"""S55 W1 — backend_base.py part of cert_store decomp.
+"""backend_base.py part of cert_store decomp.
 
 Classes: CertBackend.
 """

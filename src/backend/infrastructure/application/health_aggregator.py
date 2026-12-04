@@ -69,7 +69,7 @@ class HealthAggregator:
         #: Legacy-timeout. Для режимных probes используется `_TIMEOUT_BY_MODE`.
         self._timeout = timeout_seconds
         self._include_registry: bool = False
-        #: Wave 6.4: предыдущий overall-статус для детекции переходов.
+        #: предыдущий overall-статус для детекции переходов.
         self._last_overall: str | None = None
 
     def register(self, name: str, health_fn: HealthCheckFn) -> None:
@@ -178,7 +178,7 @@ class HealthAggregator:
     async def check_all(self, *, mode: HealthMode = "fast") -> dict[str, Any]:
         """Параллельный опрос всех зарегистрированных компонентов.
 
-        Sprint 8A K3 W10: TaskGroup вместо asyncio.gather для structured
+        A K3 W10: TaskGroup вместо asyncio.gather для structured
         concurrency. ``_safe_check`` и ``_collect_registry_components``
         самостоятельно ловят exceptions — TaskGroup безопасно их собирает.
         """
@@ -217,7 +217,7 @@ class HealthAggregator:
             elif status in ("degraded", "unknown") and overall == "ok":
                 overall = "degraded"
 
-        # Wave 6.4: публикация перехода overall-статуса в EventBus.
+        # публикация перехода overall-статуса в EventBus.
         await self._maybe_publish_transition(overall, components)
 
         return {
@@ -263,7 +263,7 @@ class HealthAggregator:
 
                 client = ConnectorRegistry.instance().get(name)
             except Exception as exc:
-                # D-AUDIT-15301 fix (cycle 153): broad 'except Exception'
+                # D-AUDIT-15301 fix: broad 'except Exception'
                 # (test mock 'Exception' expected) + structured debug log.
                 # ConnectorRegistry.instance().get может raise любой
                 # exception (KeyError, AttributeError, custom registry

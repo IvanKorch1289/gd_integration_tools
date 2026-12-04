@@ -1,4 +1,4 @@
-"""Production wiring ClamAV scanner для WAF (Sprint 16 Wave 7, B-3 finale).
+"""Production wiring ClamAV scanner для WAF (B-3 finale).
 
 Фабрика для построения :class:`ClamAVPayloadScanner` из текущих
 ``waf_settings``. Выделена в отдельный модуль для исключения

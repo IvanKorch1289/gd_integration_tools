@@ -1,4 +1,4 @@
-"""Fallback cert backend (S171 M18, D248).
+"""Fallback cert backend (D248).
 
 Цепочка fallback: primary → secondary → terminal.
 Используется в production: vault primary, file secondary, env_inline terminal.
@@ -99,7 +99,7 @@ class FallbackCertBackend(CertBackend):
             try:
                 results.append(await backend.delete(service_id))
             except (OSError, ConnectionError, RuntimeError, ValueError) as delete_exc:
-                # cycle-9/D-AUDIT-935: narrow exceptions + observability.
+                # D-AUDIT-935: narrow exceptions + observability.
                 # OSError/ConnectionError для vault backend, RuntimeError
                 # для not-initialized, ValueError для invalid args. Bare
                 # `except Exception` маскировал unrelated runtime errors.

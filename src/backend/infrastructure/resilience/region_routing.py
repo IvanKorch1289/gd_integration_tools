@@ -1,4 +1,4 @@
-"""Multi-region routing infrastructure (S36 w3).
+"""Multi-region routing infrastructure.
 
 Provides:
 - ``Region`` — dataclass defining a region/datacenter
@@ -224,6 +224,6 @@ if TYPE_CHECKING:
     pass
 
 
-# S168 W11 P2-6: RegionHealthChecker extracted to region_health.py
+# RegionHealthChecker extracted to region_health.py
 # (per master prompt v8 P2-6 — Strategy pattern split). Re-export
 # здесь для backward-compat.

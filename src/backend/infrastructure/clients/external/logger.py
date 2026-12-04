@@ -100,7 +100,7 @@ class GraylogHandler:
 
 @lru_cache(maxsize=1)
 def get_graylog_handler() -> GraylogHandler:
-    """Lazy singleton ``GraylogHandler`` (Wave 6.1).
+    """Lazy singleton ``GraylogHandler``.
 
     Создание handler'а отложено до первого обращения, чтобы избежать
     сетевого resolve в момент import (включая ``LogStorageSettings``

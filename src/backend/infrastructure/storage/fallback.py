@@ -1,6 +1,6 @@
 """``FallbackObjectStorage`` — runtime S3→LocalFS (или произвольный chain) fallback.
 
-Закрывает FB-1 gap (S130 W3): ``config_profiles/base.yml`` уже содержит
+Закрывает FB-1 gap: ``config_profiles/base.yml`` уже содержит
 ``resilience.fallbacks.minio: {chain: ["local_fs"]}`` (W26), но runtime
 try-primary-then-fallback logic в ``factory.py`` отсутствует — там только
 init-time fallback (при отсутствии aioboto3).
@@ -102,7 +102,7 @@ class FallbackObjectStorage(ObjectStorage):
         fallback_exceptions: Какие exceptions от primary триггерят fallback.
             Default — ``DEFAULT_FALLBACK_EXCEPTIONS`` (``ServiceError`` +
             ``OSError``), то есть **только отказ инфраструктуры**. До
-            cycle 171 дефолтом был ``(Exception,)``, из-за чего баг
+            дефолтом был ``(Exception)``, из-за чего баг
             вызывающего кода (``ValueError``/``TypeError``) маскировался
             под успешную запись в secondary. Расширить дефолт осознанно:
             ``fallback_exceptions=DEFAULT_FALLBACK_EXCEPTIONS + (MyErr,)``.
@@ -390,7 +390,7 @@ class FallbackObjectStorage(ObjectStorage):
                 async for chunk in stream:
                     buffer.extend(chunk)
             except (OSError, ConnectionError, RuntimeError) as stream_exc:
-                # cycle-9/D-AUDIT-934: narrow exceptions + observability.
+                # D-AUDIT-934: narrow exceptions + observability.
                 # OSError/ConnectionError для stream, RuntimeError для
                 # backend failure. Bare `except Exception` маскировал
                 # unrelated runtime errors (KeyError, TypeError).
@@ -411,7 +411,7 @@ class FallbackObjectStorage(ObjectStorage):
         return self._primary.supports_presigned()
 
     async def aclose(self) -> None:
-        """Закрыть долгоживущие клиенты primary и secondary (cycle 172, HIGH-01).
+        """Закрыть долгоживущие клиенты primary и secondary (HIGH-01).
 
         Оба бэкенда могут держать пул соединений (S3 — долгоживущий клиент),
         поэтому закрываются оба; ошибка одного не должна мешать закрытию

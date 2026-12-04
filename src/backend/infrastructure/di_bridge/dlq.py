@@ -1,6 +1,6 @@
 """DLQ (Dead-Letter Queue) bridge — lazy accessors for ``messaging.dlq_base``.
 
-Extracted from the monolithic ``infrastructure_facade.py`` (S171 decomp).
+Extracted from the monolithic ``infrastructure_facade.py``.
 Each accessor performs a lazy import so that infrastructure modules are
 not loaded until first call, preserving import-time isolation (D102).
 

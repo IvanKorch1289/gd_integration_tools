@@ -1,6 +1,6 @@
 """Пакет infrastructure.logging — backends + router + factory.
 
-Wave 2.5: вводит ``LogSink``-стек поверх structlog.
+вводит ``LogSink``-стек поверх structlog.
 Совместимость со старыми точками входа (``get_logger``, ``configure_logging``,
 ``logging.getLogger``) сохранена.
 """

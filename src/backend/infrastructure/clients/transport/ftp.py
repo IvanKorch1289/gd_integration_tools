@@ -1,6 +1,6 @@
 """Async FTP/FTPS client — upload, download, list, delete.
 
-S163 W3 (R2): добавлен Circuit Breaker (canonical pattern из smtp.py).
+(R2): добавлен Circuit Breaker (canonical pattern из smtp.py).
 - Breaker регистрируется через ``get_breaker_registry().get_or_create('ftp', ...)``
 - Каждая сетевая операция обёрнута в ``async with self._breaker.guard():``
 - ``ping()`` корректно обрабатывает ``CircuitOpen`` → возвращает ``False``
@@ -14,7 +14,7 @@ import ssl
 from pathlib import PurePosixPath
 from typing import Any
 
-# NB: порядок импортов критичен (S163 W3 lesson).
+# NB: порядок импортов критичен.
 # ``core.config.settings`` грузится ПЕРВЫМ — это pre-loads ``core.interfaces``,
 # который импортирует ``core.resilience.breaker``. Без этого ftp.py trigger-ит
 # circular import через chain:
@@ -31,7 +31,7 @@ __all__ = ("FTPClient", "get_ftp_client")
 
 logger = get_logger(__name__)
 
-# S163 W8: retry для data-transfer operations (upload/download). Pattern из
+# retry для data-transfer operations (upload/download). Pattern из
 # smtp.py:233-241. list_dir/delete/rename/exists/ping — без retry (control
 # operations, retry может маскировать реальные ошибки).
 # Exceptions: aioftp использует OSError для connection issues, asyncio
@@ -68,7 +68,7 @@ class FTPClient:
     - Directory listing
     - Delete/rename
 
-    S163 W3: Circuit Breaker через ``get_breaker_registry()`` — canonical pattern.
+    Circuit Breaker через ``get_breaker_registry`` — canonical pattern.
     Дефолтные параметры: failure_threshold=5, recovery_timeout=60s.
     """
 

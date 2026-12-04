@@ -23,7 +23,7 @@ NotificationCallable = Callable[[dict[str, Any]], Awaitable[None]]
 
 async def _express_send(payload: dict[str, Any]) -> None:
     """Primary: BotX через ``ExpressBotClient``."""
-    # D-AUDIT-11801 fix (cycle 118): canonical path
+    # D-AUDIT-11801 fix: canonical path
     # src.backend.infrastructure.clients.external.express (НЕ
     # src.backend.infrastructure.clients.transport.express — модуль
     # НЕ существует, type: ignore suppress'ил lint но runtime всегда
@@ -53,7 +53,7 @@ async def _smtp_send(payload: dict[str, Any]) -> None:
 async def _slack_send(payload: dict[str, Any]) -> None:
     """Fallback 2: Slack incoming-webhook (last resort).
 
-    S11 carryover: HTTP-вызов через make_http_client (WAF фасад
+    carryover: HTTP-вызов через make_http_client (WAF фасад
     при ``waf_outbound_via_facade``; capability
     ``net.outbound.hooks.slack.com:external``).
     """

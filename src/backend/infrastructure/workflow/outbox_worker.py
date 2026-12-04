@@ -1,5 +1,4 @@
-"""S168 W13 P2-7: moved from src/backend/workflows/outbox_worker.py to
-src/backend/infrastructure/workflow/outbox_worker.py per master prompt v8 P2-7.
+"""src/backend/infrastructure/workflow/outbox_worker.py per master prompt v8 P2-7.
 
 Outbox worker — периодический publisher для transactional messaging.
 
@@ -28,7 +27,7 @@ __all__ = (
     "run_once",
     "start_outbox_worker",
     "stop_outbox_worker",
-    "sweep_stuck_once",  # S72 W3, TD-S64-W1 sweeper
+    "sweep_stuck_once",  # , TD-S64-W1 sweeper
 )
 
 logger = get_logger("workflows.outbox")
@@ -125,10 +124,10 @@ def start_outbox_worker(*, interval_seconds: int = 5, batch_size: int = 100) -> 
         max_instances=1,  # защита от перекрытий при зависшем запуске
         coalesce=True,
     )
-    # S72 W3 (TD-S64-W1) — sweeper job для reset stuck 'processing' rows.
+    # (TD-S64-W1) — sweeper job для reset stuck 'processing' rows.
     # Runs каждые 60s, threshold=lease_seconds (300s) — rows с expired
     # claimed_until reset'аются обратно в pending. Multi-leader
-    # protection на стороне caller'а (S71 W3 leader election).
+    # protection на стороне caller'а (leader election).
     _scheduler.add_job(
         sweep_stuck_once,
         trigger="interval",
@@ -157,7 +156,7 @@ async def stop_outbox_worker() -> None:
 
 
 async def sweep_stuck_once(*, threshold_seconds: int = 300, limit: int = 1000) -> int:
-    """S72 W3 (TD-S64-W1) — одна итерация sweeper job'а.
+    """(TD-S64-W1) — одна итерация sweeper job'а.
 
     Wraps :func:`outbox_repo.reset_stuck_processing` для periodic
     invocation из APScheduler. Возвращает count reset rows (для

@@ -10,7 +10,7 @@
 * :func:`count_stuck_pending` — быстрый подсчёт stuck-сообщений для
   Prometheus gauge.
 * :func:`count_stuck_pending_by_transport` — per-transport breakdown
-  для per-transport Grafana panels (S80 W3, ND-001 step 3).
+  для per-transport Grafana panels (ND-001 step 3).
 * :func:`mark_sent` / :func:`mark_failed` — обновление статуса после
   попытки публикации.
 """
@@ -43,13 +43,13 @@ __all__ = (
     "fetch_stuck_pending",
     "mark_failed",
     "mark_sent",
-    "reset_stuck_processing",  # S72 W3, TD-S64-W1 sweeper
+    "reset_stuck_processing",  # , TD-S64-W1 sweeper
     "validate_transport",
     "write",
     "write_within_session",
 )
 
-#: S81 W2 (ND-001 step 4). Allowed values для ``OutboxMessage.transport``.
+#: (ND-001 step 4). Allowed values для ``OutboxMessage.transport``.
 #: "other" — fallback для existing rows (pre-migration) и unknown transports.
 #: Adding a new transport: extend this set + add OutboxBackend writer для него.
 ALLOWED_TRANSPORTS: frozenset[str] = frozenset(
@@ -58,7 +58,7 @@ ALLOWED_TRANSPORTS: frozenset[str] = frozenset(
 
 
 def validate_transport(transport: str) -> str:
-    """Валидирует значение transport field (S81 W2, ND-001 step 4).
+    """Валидирует значение transport field (ND-001 step 4).
 
     Args:
         transport: имя транспорта для проверки.
@@ -104,7 +104,7 @@ async def write_within_session(
         payload: сериализуемый payload (dict).
         headers: optional headers (trace, auth, etc.).
         transport: имя транспорта для per-transport breakdown
-            (S81 W2, ND-001 step 4). Default='other' для backwards compat.
+            (ND-001 step 4). Default='other' для backwards compat.
 
     Returns:
         ID созданной записи.
@@ -153,7 +153,7 @@ async def fetch_pending(limit: int = 100) -> list[OutboxMessage]:
        прочтут один и тот же набор строк → дубль публикаций. Для
        multi-instance используй :func:`claim_pending`.
 
-    See :func:`claim_pending` для production path (S64 W1).
+    See :func:`claim_pending` для production path.
     """
     now = datetime.now(UTC)
     async with main_session_manager.create_session() as session:
@@ -186,13 +186,13 @@ async def claim_pending(
     """Multi-instance safe атомарный claim batch pending outbox-сообщений.
 
     История:
-    * S64 W1 — per-call advisory lock + SELECT-FOR-UPDATE-SKIP-LOCKED +
+    * per-call advisory lock + SELECT-FOR-UPDATE-SKIP-LOCKED +
       ``retry_count++`` (batch-level coordination).
-    * **S72 W2** (TD-S64-W1, ADR-0087) — per-row claim с
+    * **** (TD-S64-W1, ADR-0087) — per-row claim с
       ``status='processing'`` + ``claimed_by``/``claimed_at``/
       ``claimed_until`` (row-level coordination).
 
-    Алгоритм (S72 W2):
+    Алгоритм:
 
     1. ``pg_try_advisory_xact_lock(hash(worker_id))`` — non-blocking
        try-lock per-worker (coarse coordination, позволяет 1 worker
@@ -214,7 +214,7 @@ async def claim_pending(
             используется как advisory lock key + записывается в
             ``claimed_by``.
         lease_seconds: lease TTL для ``claimed_until`` (default 300s).
-            Sweeper job (S72 W3) reset'нёт rows с expired
+            Sweeper job reset'нёт rows с expired
             ``claimed_until`` обратно в ``pending``.
 
     Returns:
@@ -236,7 +236,7 @@ async def claim_pending(
     * **Advisory lock НЕ auto-extends** (TD-S64-W2 был для scheduler,
       outbox не критичен). Если worker держит lock > lease → другой
       worker попробует на следующем tick.
-    * **Backward compat**: existing rows (pre-S72 migration) имеют
+    * **Backward compat**: existing rows (pre- migration) имеют
       ``claimed_by=NULL`` и ``status='pending'`` — claim SQL filter
       ``WHERE status='pending'`` остаётся валидным.
 
@@ -249,7 +249,7 @@ async def claim_pending(
     async with main_session_manager.create_session() as session:
         async with main_session_manager.transaction(session):
             # 1. Try acquire per-worker advisory lock (coarse batch-level)
-            # D-AUDIT-15801 fix (cycle 158): detect DB backend через
+            # D-AUDIT-15801 fix: detect DB backend через
             # session.get_bind().dialect.name. PostgreSQL использует
             # pg_try_advisory_xact_lock (native), SQLite использует
             # work-table fallback (since aiosqlite не имеет advisory locks).
@@ -278,9 +278,9 @@ async def claim_pending(
             if not got_lock:
                 return []
 
-            # 2. S72 W2: per-row claim с status='processing' + claimed_by +
+            # 2.: per-row claim с status='processing' + claimed_by +
             # claimed_at + claimed_until.
-            # D-AUDIT-16001 fix (cycle 160): detect DB backend и use
+            # D-AUDIT-16001 fix: detect DB backend и use
             # appropriate lock syntax. PostgreSQL: FOR UPDATE SKIP
             # LOCKED (native). SQLite: simple ORDER BY + LIMIT
             # (transaction IS the lock через BEGIN IMMEDIATE).
@@ -359,7 +359,7 @@ async def claim_pending(
 async def reset_stuck_processing(
     *, threshold_seconds: int = 300, limit: int = 1000
 ) -> int:
-    """S72 W3 — TD-S64-W1 closure, sweeper job (ADR-0087).
+    """TD-S64-W1 closure, sweeper job (ADR-0087).
 
     Reset'ит "застрявшие" ``status='processing'`` rows обратно в
     ``status='pending'`` если их ``claimed_until`` истёк
@@ -399,7 +399,7 @@ async def reset_stuck_processing(
     * **Worker_id не сохраняется** (reset clears ``claimed_by``) —
       новый worker может быть другим инстансом. Audit trail в
       ``retry_count++`` + ``last_error`` от предыдущей попытки.
-    * **Backward compat**: existing rows (pre-S72 migration) с
+    * **Backward compat**: existing rows (pre- migration) с
       ``claimed_until=NULL`` НЕ затрагиваются (filter requires
       ``status='processing'``, pre-migration rows имеют ``status='pending'``).
 
@@ -498,7 +498,7 @@ async def count_stuck_pending(*, threshold_seconds: int) -> int:
 
 
 async def count_stuck_pending_by_transport(*, threshold_seconds: int) -> dict[str, int]:
-    """Per-transport breakdown stuck-pending counts (S80 W3, ND-001 step 3).
+    """Per-transport breakdown stuck-pending counts (ND-001 step 3).
 
     Returns:
         dict {transport: stuck_count} для всех transports с non-zero stuck.
@@ -529,7 +529,7 @@ async def count_stuck_pending_by_transport(*, threshold_seconds: int) -> dict[st
 async def mark_sent(message_id: int) -> None:
     """Помечает сообщение как успешно опубликованное.
 
-    S72 W2: дополнительно clears ``claimed_by``/``claimed_at``/
+    дополнительно clears ``claimed_by``/``claimed_at``/
     ``claimed_until`` (release lease) — row теперь в финальном
     ``status='sent'``, claim metadata не нужен.
     """
@@ -572,7 +572,7 @@ async def mark_failed(
 
             msg.retry_count += 1
             msg.last_error = error[:1024]
-            # S72 W2: release claim lease (row освобождается для sweeper/retry).
+            # release claim lease (row освобождается для sweeper/retry).
             msg.claimed_by = None
             msg.claimed_at = None
             msg.claimed_until = None

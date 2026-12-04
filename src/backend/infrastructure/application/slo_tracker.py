@@ -178,7 +178,7 @@ class SLOTracker:
                 route_id=route_id, status="error" if is_error else "success"
             )
         except (ImportError, AttributeError) as exc:
-            # Sprint 19 (analyst swarm iteration 5) F-1: log instead of silent pass.
+            # (analyst swarm iteration 5) F-1: log instead of silent pass.
             _logger.debug("slo_tracker.record_pipeline_slo.skipped: %s", exc)
 
     def get_report(self) -> dict[str, Any]:

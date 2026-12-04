@@ -1,4 +1,4 @@
-"""Email parsing utilities (S27 refactoring).
+"""Email parsing utilities (refactoring).
 
 Вынесено из ``entrypoints.email.imap_monitor._parse_email`` для устранения
 arch layer violation (infrastructure → entrypoints). EmailSource и ImapMonitor

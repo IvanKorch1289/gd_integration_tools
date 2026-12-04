@@ -1,4 +1,4 @@
-"""KeyDBBackend — drop-in для Redis на том же RESP-протоколе (Wave 2.2).
+"""KeyDBBackend — drop-in для Redis на том же RESP-протоколе.
 
 KeyDB полностью совместим с Redis на уровне протокола, поэтому
 ``redis.asyncio`` отлично работает против KeyDB-сервера. Этот класс

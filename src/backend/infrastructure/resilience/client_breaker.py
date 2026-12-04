@@ -1,6 +1,6 @@
 """Per-client circuit breaker для infrastructure-клиентов.
 
-Wave 6.1: backend переведён с ``aiocircuitbreaker`` на ``purgatory`` через
+backend переведён с ``aiocircuitbreaker`` на ``purgatory`` через
 единый фасад ``infrastructure.resilience.breaker.BreakerRegistry``.
 
 Класс ``ClientCircuitBreaker`` сохраняет публичный API (``guard()``,

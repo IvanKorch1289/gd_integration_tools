@@ -1,5 +1,5 @@
 # ruff: noqa: F401 — false positive (optional-import probe / re-export / availability check)
-"""Prometheus exporter для cert_store (S171 M23, D259).
+"""Prometheus exporter для cert_store (D259).
 
 Метрики для мониторинга cert_expiring через Prometheus:
 - cert_expired_total (counter) — всего certs с expired (last check)

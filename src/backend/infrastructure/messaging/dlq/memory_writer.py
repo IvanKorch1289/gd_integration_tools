@@ -1,4 +1,4 @@
-"""InMemoryDLQWriter — для unit-тестов и dev_light (Sprint 9 K2 W1).
+"""InMemoryDLQWriter — для unit-тестов и dev_light.
 
 Хранит DLQ-envelope'ы в list для inspection в тестах. Идемпотентно
 дедуплицирует по ``dlq_id``.

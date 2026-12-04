@@ -1,6 +1,5 @@
 """Qdrant vector store — production backend (RE_AUDIT_2026-08-25 split).
 
-Wave 6: extracted from vector_store.py (god-object refactor 1/5).
 Qdrant is the canonical prod backend — no open CVE per M2 audit.
 
 ABC ``BaseVectorStore`` lives in ``core/interfaces/vector_store.py``.
@@ -232,7 +231,7 @@ class QdrantVectorStore(BaseVectorStore):
     async def health_check(
         self, *, mode: Literal["fast", "deep"] = "fast"
     ) -> dict[str, Any]:
-        """Health probe для HealthAggregator (Sprint 170 M2 Phase 1)."""
+        """Health probe для HealthAggregator."""
         try:
             import time
 

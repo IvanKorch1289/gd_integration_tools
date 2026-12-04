@@ -42,7 +42,7 @@ _logger = get_logger("workflow.temporal_backend")
 def build_temporal_data_converter() -> Any:
     """Собрать `DataConverter` поверх ``canonical_json_bytes``.
 
-    Wave 7 / ADR-045: byte-stable сериализация для replay-корректности
+    ADR-045: byte-stable сериализация для replay-корректности
     + интероперабельности с pg-runner snapshot'ами. Возвращает
     ``temporalio.converter.DataConverter`` с custom payload converter,
     использующим ``canonical_json_bytes`` (sort_keys=True, separators
@@ -114,14 +114,14 @@ def build_temporal_data_converter() -> Any:
     )
 
 
-# D-A8-08 fix (cycle 1): explicit exception для multi-tenant namespace mismatch.
+# D-A8-08 fix: explicit exception для multi-tenant namespace mismatch.
 # Banking context: silent use of wrong tenant namespace = tenant isolation
 # bypass (cross-tenant data leak). Раньше logger.warning + use client's
 # namespace — silent fail-OPEN.
 class TemporalNamespaceMismatchError(RuntimeError):
     """Raised when Temporal client namespace не совпадает с requested namespace.
 
-    D-A8-08 cycle 1: multi-tenant routing должен быть fail-CLOSED, не
+    D-A8-08: multi-tenant routing должен быть fail-CLOSED, не
     silent fallthrough на client's namespace. R3 multi-tenant ADR-045
     §opens описывает per-namespace client composition.
     """
@@ -210,7 +210,7 @@ class TemporalWorkflowBackend(WorkflowBackend):
         # отдельный client per namespace в R3 (см. ADR-045 §opens).
         client_namespace = getattr(self._client, "namespace", target_namespace)
         if client_namespace != target_namespace:
-            # D-A8-08 fix (cycle 1): fail-CLOSED при multi-tenant namespace
+            # D-A8-08 fix: fail-CLOSED при multi-tenant namespace
             # mismatch. Ранее bare logger.warning + continue с использованием
             # client's namespace — silent tenant isolation bypass (banking context).
             raise TemporalNamespaceMismatchError(
@@ -306,7 +306,7 @@ class TemporalWorkflowBackend(WorkflowBackend):
         совместим с зафиксированной историей — ``Replayer.replay``
         бросит ``WorkflowNonDeterminismError``.
 
-        B-10 fix (cycle 33): ``Replayer.workflows`` ожидает
+        B-10 fix: ``Replayer.workflows`` ожидает
         ``Sequence[type]`` workflow-классов, а Protocol
         ``WorkflowBackend.replay`` принимает ``workflow_name: str``.
         Мост — глобальный :data:`workflow_registry`
@@ -352,7 +352,7 @@ class TemporalWorkflowBackend(WorkflowBackend):
                 ни один класс с таким именем (раньше — silent cast).
 
         Note:
-            B-15 fix (cycle 37): end-to-end replay теперь работает
+            B-15 fix: end-to-end replay теперь работает
             благодаря ``compile_workflow()`` →
             ``workflow_registry.register(cls)`` в
             :mod:`dsl.workflow.compiler.emitter`. Без этого fix'а

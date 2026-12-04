@@ -1,4 +1,4 @@
-"""PrometheusAlertManager (S171 M26-P0-3, D285).
+"""PrometheusAlertManager (D285).
 
 Единый реестр Prometheus alert rules для observability.
 Включает D259 cert_expired + cert_rotation_failures (D274).
@@ -42,8 +42,8 @@ class PrometheusAlertManager:
             "summary": "Certificate rotation failures (S171 M24 D274)",
             "description": "Auto-rotation of expired certificates is failing. Check CertRotationWatcher logs.",
         },
-        # S60 W1 (D-XXX-6): alert when any circuit breaker is in OPEN state
-        # (state=2). Wired by S58 W2 cycle (record_circuit_breaker_state).
+        # (D-XXX-6): alert when any circuit breaker is in OPEN state
+        # (state=2). Wired by (record_circuit_breaker_state).
         # Without this alert, the new metric had no consumer endpoint.
         "circuit_breaker_open": {
             "condition": "circuit_breaker_state == 2",

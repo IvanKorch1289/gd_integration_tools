@@ -1,4 +1,4 @@
-"""W23.6 — :class:`SoapSource` (SOAP polling-клиент через zeep).
+"""class:`SoapSource` (SOAP polling-клиент через zeep).
 
 Периодически вызывает указанный SOAP-метод и эмитит ``SourceEvent`` при
 изменении ответа (по hash). По сути — :class:`PollingSource` для SOAP:
@@ -121,7 +121,7 @@ class SoapSource:
                             await on_event(event)
                         except Exception as exc:
                             logger.error("SoapSource on_event failed: %s", exc)
-                            # Cycle 25 I1: do NOT update _last_hash on
+                            # I1: do NOT update _last_hash on
                             # callback failure — otherwise event is lost
                             # and next poll won't detect it as changed.
                             continue

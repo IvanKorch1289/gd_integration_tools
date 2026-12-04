@@ -4,7 +4,7 @@ Ponytail: minimal file-per-key backend без внешних зависимос�
 Ключ хэшируется SHA256; файлы раскладываются по подкаталогам для
 избежания переполнения одной директории.
 
-Cycle 168 (PROD_READINESS_LOGGING_CACHE_2026-10-20 §1.1): per-key TTL
+(PROD_READINESS_LOGGING_CACHE_2026-10-20 §1.1): per-key TTL
 реализован через expiry sidecar (``.expires`` файл рядом с data файлом).
 ``get()`` проверяет expiry и удаляет файл при истечении. ``set()``
 записывает ``expires_at`` в sidecar при наличии ``ttl``.
@@ -31,7 +31,7 @@ _logger = get_logger("infrastructure.cache.disk")
 class DiskCacheBackend(CacheBackend):
     """Файловый CacheBackend для tiered-fallback (L3 disk).
 
-    Cycle 168: per-key TTL через sidecar ``.expires`` файл.
+    per-key TTL через sidecar ``.expires`` файл.
     ``set(key, value, ttl=60)`` записывает ``expires_at`` рядом с данными;
     ``get(key)`` проверяет sidecar и удаляет просроченное значение.
 
@@ -47,7 +47,7 @@ class DiskCacheBackend(CacheBackend):
         self._base.mkdir(parents=True, exist_ok=True)
         # In-memory индекс записанных ключей — нужен для pattern-delete
         # (из файла имя ключа не восстановить: ключ хэшируется SHA256).
-        # Wave 18 (ADR-0391), дефект 8.
+        # (ADR-0391), дефект 8.
         self._keys: set[str] = set()
         # ADR-0401: tag-индекс ``{tag: {key, ...}}`` — без него
         # ``CacheInvalidator.delete_by_tag`` не мог почистить L3-тир
@@ -69,7 +69,7 @@ class DiskCacheBackend(CacheBackend):
     async def _is_expired(self, key: str) -> bool:
         """True если sidecar указывает на прошедшее время.
 
-        Отсутствие sidecar = no expiry (для backward-compat с pre-cycle-168
+        Отсутствие sidecar = no expiry (для backward-compat с pre
         файлами).
         """
         ep = self._expiry_path(key)
@@ -100,7 +100,7 @@ class DiskCacheBackend(CacheBackend):
     async def get(self, key: str) -> bytes | None:
         """Get value from disk cache.
 
-        Cycle 168: проверяет expiry sidecar. Возвращает ``None`` и удаляет
+        проверяет expiry sidecar. Возвращает ``None`` и удаляет
         data+sidecar при истечении TTL.
 
         Args:
@@ -126,7 +126,7 @@ class DiskCacheBackend(CacheBackend):
     async def set(self, key: str, value: bytes, ttl: int | None = None) -> None:
         """Set value in disk cache.
 
-        Cycle 168: ``ttl`` honored через ``.expires`` sidecar. При ``ttl=None``
+        ``ttl`` honored через ``.expires`` sidecar. При ``ttl=None``
         sidecar не создаётся → значение хранится без TTL (backward-compat).
 
         Args:
@@ -162,7 +162,7 @@ class DiskCacheBackend(CacheBackend):
     async def delete(self, *keys: str) -> None:
         """Delete values from disk cache (включая expiry sidecar).
 
-        Cycle 168: удаляет data + ``.expires`` sidecar (cycle 168 TTL).
+        удаляет data + ``.expires`` sidecar (TTL).
 
         Args:
             keys: Cache keys.
@@ -269,7 +269,7 @@ class DiskCacheBackend(CacheBackend):
     async def exists(self, key: str) -> bool:
         """Check if key exists in disk cache.
 
-        Cycle 271 (audit HIGH-08): раньше проверялось только наличие файла,
+        (audit HIGH-08): раньше проверялось только наличие файла,
         поэтому для просроченного ключа возвращалось ``True`` — stale-результат
         прямо в обход ``get()``, который sidecar проверяет. Теперь expiry
         проверяется так же, как в ``get()``.

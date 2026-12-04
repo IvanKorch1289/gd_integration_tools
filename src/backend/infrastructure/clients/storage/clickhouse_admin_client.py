@@ -1,10 +1,10 @@
-"""ClickHouse admin client singleton (S176 fix).
+"""ClickHouse admin client singleton.
 
 Закрывает anti-pattern из Infrastructure audit: admin endpoints
 ``admin_workflow_audit.py`` и ``admin_workflow_cost.py`` создавали
 новый ``clickhouse_connect.get_async_client()`` на каждый вызов.
 
-S176 fix: singleton через :func:`app_state_singleton` decorator — переиспользует
+singleton через :func:`app_state_singleton` decorator — переиспользует
 HTTPX connection pool между requests.
 """
 
@@ -38,7 +38,7 @@ async def get_admin_clickhouse_client() -> AdminClickHouseClient | None:
     runtime object is narrowed to the query-only protocol used by admin pages.
 
     Admin pages are a read-only UI path: if the optional
-    ``clickhouse_connect`` driver is missing (Wave 13 Q8 — the package is not
+    ``clickhouse_connect`` driver is missing (Q8 — the package is not
     declared in the manifest yet) or ClickHouse is down, the helper degrades
     to ``None`` with a warning instead of failing the request.
     """

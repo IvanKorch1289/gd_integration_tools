@@ -1,6 +1,6 @@
 """Profile-based маршрутизация логов в активные :class:`LogSink`-ы.
 
-Wave 2.5 (Roadmap V10): единая точка, через которую structlog отправляет
+(Roadmap V10): единая точка, через которую structlog отправляет
 event_dict во все настроенные backend-sinks (console / disk / Graylog).
 
 Состав:
@@ -69,7 +69,7 @@ _INTERNAL_LOG = logging.getLogger("logging.router")
 
 # ─────────────── sync-диспатчер: один writer-поток + очередь ───────────────
 #
-# ADR-0392 (волна 18, кластер G3 — логирование): раньше каждый sync-вызов
+# ADR-0392 (кластер G3 — логирование): раньше каждый sync-вызов
 # ``route_to_sinks`` порождал СВОЙ поток (``threading.Thread(...).start()``) —
 # проба аудита: 50 вызовов → 50 потоков (CLI, воркеры, threadpool).
 #
@@ -302,7 +302,7 @@ def configure_router(
         sinks: Явный список sink-ов; если ``None`` — строится по profile.
         profile: Профиль (``dev_light`` / ``prod`` / ...). По умолчанию
             берётся из окружения.
-        batching: Принудительно вкл/выкл async batching (Wave 7.7).
+        batching: Принудительно вкл/выкл async batching.
             При ``None`` — auto-on для ``staging`` / ``prod``.
         batch_size: Размер пачки в batching-режиме.
         flush_interval_ms: Период принудительного flush'а.

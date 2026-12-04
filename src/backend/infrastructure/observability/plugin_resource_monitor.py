@@ -1,4 +1,4 @@
-"""[wave:s19/k1-w2-current-frames-fallback] Sprint 14 K2 W1 — per-plugin resource monitor для Prometheus.
+"""per-plugin resource monitor для Prometheus.
 
 Назначение:
     Периодически (interval=30s по default) снимает CPU/RSS-метрики
@@ -203,7 +203,7 @@ class PluginResourceMonitor:
 
             return float(psutil.Process().cpu_percent(interval=None))
         except (ImportError, OSError, AttributeError) as exc:
-            # D-AUDIT-15201 fix (cycle 152): narrow от bare
+            # D-AUDIT-15201 fix: narrow от bare
             # 'except Exception: _' (swallow'ил SystemExit/KeyboardInterrupt
             # + unexpected exceptions) до конкретных psutil-специфичных
             # типов:
@@ -229,9 +229,9 @@ class PluginResourceMonitor:
 
         ``sys._current_frames`` — приватный CPython API (best-effort,
         graceful fallback на ``{}`` для альтернативных runtime'ов).
-        См. ``.claude/KNOWN_ISSUES.md`` (S14 carryover F-6).
+        См. ``.claude/KNOWN_ISSUES.md`` (carryover F-6).
 
-        [wave:s19/k1-w2-current-frames-fallback] graceful fallback
+        graceful fallback
         реализован здесь (absorbed into backbone at 154dc52e).
         """
         import sys

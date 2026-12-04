@@ -1,10 +1,10 @@
-"""In-process LRU cache for embedding vectors (Sprint 86).
+"""In-process LRU cache for embedding vectors.
 
 ponytail: async-native rewrite — threading.Lock blocked event loop when called
 from async context (L2SemanticRagCache._embed is async). Fixed by replacing
 with asyncio.Lock and making get/set async.
 
-cycle-1/P3-01 fix: custom TTL+LRU заменён на `cachetools.TTLCache` wrapped
+custom TTL+LRU заменён на `cachetools.TTLCache` wrapped
 в `asyncio.Lock` (cachetools не thread-safe). Async API сохранён.
 """
 

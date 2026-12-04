@@ -1,6 +1,6 @@
 """Вспомогательные методы репозитория SQLAlchemy.
 
-Cycle 172 (MEDIUM-13): ``SQLAlchemyRepository`` был God-object'ом — 491 LOC
+(MEDIUM-13): ``SQLAlchemyRepository`` был God-object'ом — 491 LOC
 и 11 публичных методов (порог проекта: >300 строк, >10 методов). Класс
 разбит на семейные модули; этот модуль содержит прежний вложенный класс
 ``HelperMethods``, вынесенный в отдельный модуль.
@@ -65,7 +65,7 @@ class RepositoryHelper[ConcreteTable: BaseModel]:
         await session.flush()
 
         if load_into_memory:
-            # S83 W1 (V2 P0 N1): fix DetachedInstanceError.
+            # (V2 P0 N1): fix DetachedInstanceError.
             # session.refresh() marks all attrs as expired; после
             # @main_session_manager.connection() closes session
             # доступ к obj.field = DetachedInstanceError.

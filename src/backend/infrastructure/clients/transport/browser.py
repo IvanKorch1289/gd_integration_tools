@@ -6,7 +6,6 @@
 Human-like: random delays, viewport randomization.
 Anti-detection: stealth mode, user-agent rotation.
 
-S163 W5: добавлен per-instance Circuit Breaker (canonical pattern из smtp.py).
 Каждая network-операция (navigate/extract/click/screenshot/fill_form/
 run_scenario) обёрнута в ``async with self._breaker.guard():``.
 Lifecycle-методы (start/stop) — без обёртки.
@@ -18,7 +17,7 @@ import asyncio
 import random
 from typing import Any
 
-# NB: порядок импортов критичен (S163 W3 lesson, см. ftp.py).
+# NB: порядок импортов критичен (lesson, см. ftp.py).
 # ``core.config.settings`` грузится ПЕРВЫМ — pre-breaks circular import chain
 # breaker → core.logging → infrastructure.logging → core.interfaces → breaker.
 from src.backend.core.logging import get_logger
@@ -42,7 +41,7 @@ _logger = get_logger("transport.browser")
 class BrowserClient:
     """Async browser automation через Playwright.
 
-    S163 W5: per-instance Circuit Breaker через ``get_breaker_registry()``.
+    per-instance Circuit Breaker через ``get_breaker_registry``.
     Дефолт: failure_threshold=5, recovery_timeout=60s.
     """
 
@@ -65,7 +64,7 @@ class BrowserClient:
         self._allow_private = allow_private
         self._playwright: Any = None
         self._browser: Any = None
-        # S163 W5: per-instance Circuit Breaker (canonical pattern из smtp.py).
+        # per-instance Circuit Breaker (canonical pattern из smtp.py).
         self._breaker = get_breaker_registry().get_or_create(
             "browser",
             BreakerSpec(name="browser", failure_threshold=5, recovery_timeout=60.0),

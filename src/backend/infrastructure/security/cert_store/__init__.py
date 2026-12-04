@@ -1,4 +1,4 @@
-"""CertStore package (S55 W1 decomp from cert_store.py 628 LOC).
+"""CertStore package.
 
 7 classes decomposed в 7 files:
 - ``models.py``: CertEntry (data class)
@@ -17,28 +17,24 @@ from __future__ import annotations
 from src.backend.core.config.cert_store import (
     cert_store_settings as cert_store_settings,
 )
-from src.backend.infrastructure.security.cert_store.backend_base import (
-    CertBackend,  # S55 W1: re-export
-)
+from src.backend.infrastructure.security.cert_store.backend_base import CertBackend
 from src.backend.infrastructure.security.cert_store.backend_memory import (
-    MemoryCertBackend,  # S55 W1: re-export
+    MemoryCertBackend,
 )
 from src.backend.infrastructure.security.cert_store.backend_mongo import (
-    MongoCertBackend,  # S55 W1: re-export
+    MongoCertBackend,
 )
 from src.backend.infrastructure.security.cert_store.backend_postgres import (
-    PostgresCertBackend,  # S55 W1: re-export
+    PostgresCertBackend,
 )
 from src.backend.infrastructure.security.cert_store.backend_vault import (
-    VaultCertBackend,  # S55 W1: re-export
+    VaultCertBackend,
 )
 from src.backend.infrastructure.security.cert_store.models import (
-    CertEntry,  # S55 W1: re-export
-    _fingerprint,  # S55 W1: re-export
+    CertEntry,
+    _fingerprint,
 )
-from src.backend.infrastructure.security.cert_store.store import (
-    CertStore,  # S55 W1: re-export
-)
+from src.backend.infrastructure.security.cert_store.store import CertStore
 
 __all__ = (
     "CertBackend",
@@ -53,7 +49,7 @@ __all__ = (
 )
 
 
-# --- Top-level re-exports (S55 W1 decomp: preserve original public surface) ---
+# --- Top-level re-exports
 
 
 def create_cert_store() -> CertStore:
@@ -61,7 +57,7 @@ def create_cert_store() -> CertStore:
     return CertStore.from_settings(cert_store_settings)
 
 
-# S171 M16: file watcher для cert hot-reload (D245)
+# file watcher для cert hot-reload (D245)
 from src.backend.infrastructure.security.cert_store.hot_reload import (
     CertFileWatcher as CertFileWatcher,
 )

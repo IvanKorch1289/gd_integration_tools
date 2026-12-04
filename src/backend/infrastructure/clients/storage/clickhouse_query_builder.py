@@ -1,4 +1,4 @@
-"""Типизированный SQL-builder для ClickHouse (S13 K2 W2).
+"""Типизированный SQL-builder для ClickHouse.
 
 Fluent API c защитой от SQL-injection через параметризацию. Заменяет
 raw-SQL запросы в ``services/analytics/`` и DSL audit-шагах.
@@ -124,10 +124,10 @@ class ClickHouseQueryBuilder:
 
         Raises:
             ValueError: Если ``table``/``alias`` — не валидные
-                SQL-идентификаторы (S-30, Wave 13 Q18).
+                SQL-идентификаторы (S-30, Q18).
 
         """
-        # S-30 (Wave 13, Q18): FROM/alias попадают в SQL через f-string —
+        # S-30 (Q18): FROM/alias попадают в SQL через f-string
         # валидируем allowlist'ом на границе (до похода в БД).
         validate_identifier(table, context="clickhouse_query_builder.from.table")
         if alias is not None:
@@ -150,7 +150,7 @@ class ClickHouseQueryBuilder:
 
         Raises:
             ValueError: Если ``name`` — не валидный SQL-идентификатор
-                (S-30, Wave 13 Q18).
+                (S-30, Q18).
 
         """
         validate_identifier(name, context="clickhouse_query_builder.cte.name")
@@ -207,10 +207,10 @@ class ClickHouseQueryBuilder:
 
         Raises:
             ValueError: Если колонка — не валидный SQL-идентификатор
-                (S-30, Wave 13 Q18).
+                (S-30, Q18).
 
         """
-        # S-30 (Wave 13, Q18): GROUP BY попадает в SQL через f-string —
+        # S-30 (Q18): GROUP BY попадает в SQL через f-string
         # валидируем allowlist'ом на границе (до похода в БД).
         for col in cols:
             validate_identifier(col, context="clickhouse_query_builder.group_by.column")

@@ -1,4 +1,4 @@
-"""Sequential execution mixin для DSLStepExecutor (S61 W3).
+"""Sequential execution mixin для DSLStepExecutor.
 
 B1-phase-2: опциональный Exchange wrapping через feature-flag
 ``workflow_exchange_wrapping`` (default OFF — backward compat dict→dict).
@@ -51,14 +51,14 @@ _logger = get_logger("workflow.executor")
 def _is_exchange_wrapping_enabled() -> bool:
     """Feature-flag для dict→Exchange wrapping.
 
-    S175: default изменён на True — bug A-2 fix. Все BaseProcessor-наследники
+    default изменён на True — bug A-2 fix. Все BaseProcessor-наследники
     ожидают ``Exchange[Any]`` в ``process(self, exchange, context)``. Передача
     dict ломает контракт (380+ процессоров). При True — Exchange wrapping
     активен по умолчанию.
 
     Для backward-compat с legacy processors, ожидающими dict, можно отключить
     через feature-flag ``workflow_exchange_wrapping=False``. Но это deprecated —
-    S176+ все процессоры должны быть мигрированы на Exchange API.
+    все процессоры должны быть мигрированы на Exchange API.
 
     ponytail: ceiling — Exchange wrapping добавляет ~10% overhead на каждый
     proc call; upgrade path — мигрировать legacy processors на native
@@ -69,7 +69,7 @@ def _is_exchange_wrapping_enabled() -> bool:
 
         return bool(getattr(feature_flags, "workflow_exchange_wrapping", True))
     except (ImportError, AttributeError, RuntimeError) as ff_exc:
-        # cycle-9/D-AUDIT-936: narrow exceptions + observability.
+        # D-AUDIT-936: narrow exceptions + observability.
         # ImportError — features module missing, AttributeError — config
         # not initialized, RuntimeError — feature_flags unavailable. Bare
         # `except Exception` маскировал unrelated runtime errors.
@@ -79,7 +79,7 @@ def _is_exchange_wrapping_enabled() -> bool:
             "sequential_mixin.workflow_exchange_wrapping_fallback",
             extra={"error": str(ff_exc)},
         )
-        # S175: fallback default — True (безопасный путь через Exchange)
+        # fallback default — True (безопасный путь через Exchange)
         return True
 
 
@@ -125,7 +125,7 @@ async def _run_processor(
 
 
 class SequentialMixin:
-    """sequential execution для DSLStepExecutor. S61 W3 extraction."""
+    """sequential execution для DSLStepExecutor. extraction."""
 
     __slots__ = ()
 

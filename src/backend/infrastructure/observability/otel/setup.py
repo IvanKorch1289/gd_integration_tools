@@ -1,10 +1,10 @@
 """Базовая настройка OpenTelemetry TracerProvider + MeterProvider + Propagators.
 
-Sprint 3 К2 W1: установка единого ``TracerProvider`` с резервным
+К2 W1: установка единого ``TracerProvider`` с резервным
 ``ConsoleSpanExporter`` и composite-propagator из W3C TraceContext + B3
 (если установлен ``opentelemetry-propagator-b3``).
 
-Sprint 16 K2 W3 (L3-P0-1, 2026-05-20): добавлен ``MeterProvider`` +
+(L3-P0-1, 2026-05-20): добавлен ``MeterProvider`` +
 ``OTLPMetricExporter`` для экспорта метрик workflow + REST endpoints
 в OTLP-коллектор (Grafana/Prometheus pipeline). Default-OFF через ENV
 ``OTLP_METRICS_ENABLED=true``; FastAPI/asyncpg/SQLAlchemy auto-instrumentation
@@ -197,7 +197,7 @@ def setup_otel_metrics(
 
     Дополняет :func:`configure_otel` (traces) метрическим каналом для
     отправки workflow + REST + business-event метрик в OTLP-коллектор.
-    Sprint 16 K2 W3 (L3-P0-1).
+    (L3-P0-1).
 
     Args:
         service_name: ``service.name`` атрибут Resource'а.

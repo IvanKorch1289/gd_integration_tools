@@ -1,4 +1,4 @@
-"""Антивирусная подсистема (Wave 2.4 + Sprint 0 dedup).
+"""Антивирусная подсистема (dedup).
 
 Модули:
 
@@ -10,7 +10,7 @@
 * :mod:`infrastructure.antivirus.factory` — выбор бэкенда по конфигу +
   сборка цепочки fallback;
 * :mod:`infrastructure.antivirus.service` — HTTP-фасад
-  :class:`AntivirusService` (Sprint 0: объединён из
+  :class:`AntivirusService` (объединён из
   ``infrastructure/external_apis/antivirus.py``).
 """
 

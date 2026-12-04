@@ -1,4 +1,4 @@
-"""OpenTelemetry baseline package (Sprint 3 К2 W1 + Sprint 16 K2 W3).
+"""OpenTelemetry baseline package (К2 W1 +).
 
 Содержит:
 
@@ -7,7 +7,7 @@
   TraceContext + B3 (composite) propagator'ов;
 * ``setup_otel_metrics`` для startup-конфигурации
   :class:`opentelemetry.sdk.metrics.MeterProvider` + OTLPMetricExporter
-  (Sprint 16 K2 W3, L3-P0-1, 2026-05-20);
+  (2026-05-20);
 * ``shutdown_otel_metrics`` для корректного завершения metrics-стека
   в lifespan teardown.
 

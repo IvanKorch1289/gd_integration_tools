@@ -1,4 +1,4 @@
-"""GrpcSink — outbound unary gRPC call (Wave 3.1).
+"""GrpcSink — outbound unary gRPC call.
 
 Минимальная унарная отправка: открыть канал, вызвать method,
 прочитать ответ, закрыть. Сериализация — JSON по умолчанию
@@ -44,7 +44,7 @@ class GrpcSink(Sink):
         ``payload`` сериализуется в bytes (если не bytes уже —
         через ``json.dumps`` UTF-8). Получатель должен уметь
         читать JSON-binary; для строго типизированных proto
-        используйте codegen-обёртку (Wave 1.3) и не унары через
+        используйте codegen-обёртку и не унары через
         этот sink.
 
     """
@@ -52,7 +52,7 @@ class GrpcSink(Sink):
     sink_id: str
     target: str
     full_method: str
-    timeout: float = DEFAULT_SINK_TIMEOUT_S  # Cycle 12: externalized to sinks/_timeouts
+    timeout: float = DEFAULT_SINK_TIMEOUT_S
     secure: bool = True
     metadata: list[tuple[str, str]] = field(default_factory=list)
     kind: SinkKind = field(default=SinkKind.GRPC, init=False)
@@ -93,7 +93,7 @@ class GrpcSink(Sink):
         except ImportError:
             # ImportError is non-retryable: surface as SinkResult(ok=False).
             return SinkResult(ok=False, details={"error": "grpcio not installed"})
-        # Cycle 22 P1-6: let transport exceptions propagate so the
+        # let transport exceptions propagate so the
         # @with_retry / @with_breaker decorators on send() can see them.
         # Previously, except Exception returned SinkResult(ok=False) which
         # bypassed retry/breaker entirely.

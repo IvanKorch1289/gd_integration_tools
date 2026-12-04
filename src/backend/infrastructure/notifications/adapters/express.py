@@ -77,7 +77,7 @@ class ExpressAdapter:
             mentions=mentions,
         )
 
-        # Sprint 37 W1 (Phase B Item 5, ADR-0282 §3): inline client factory
+        # (Phase B Item 5, ADR-0282 §3): inline client factory
         # directly (no DSL bridge — `infrastructure→infrastructure` allowed).
         # Previously: `from src.backend.dsl.engine.processors.express._common
         # import get_express_client` (1 cross-layer entry in allowlist).

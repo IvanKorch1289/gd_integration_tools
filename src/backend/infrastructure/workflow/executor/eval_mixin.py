@@ -27,7 +27,7 @@ StepKind = Literal[
 
 
 class EvalMixin:
-    """predicate + expression evaluation для DSLStepExecutor. S61 W3 extraction."""
+    """predicate + expression evaluation для DSLStepExecutor. extraction."""
 
     __slots__ = ()
 

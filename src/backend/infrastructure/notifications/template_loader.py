@@ -1,4 +1,4 @@
-"""File-based loader для notification templates (Wave 8.3).
+"""File-based loader для notification templates.
 
 Загружает YAML/TOML файлы из директории ``resources/templates/notifications/``
 и регистрирует их в ``TemplateRegistry``. Формат файла:

@@ -140,7 +140,7 @@ class SchemaRegistry:
 
 @lru_cache(maxsize=1)
 def get_schema_registry() -> SchemaRegistry:
-    """Lazy singleton (Wave 6.1; обычно резолвится через svcs)."""
+    """Lazy singleton (обычно резолвится через svcs)."""
     return SchemaRegistry()
 
 

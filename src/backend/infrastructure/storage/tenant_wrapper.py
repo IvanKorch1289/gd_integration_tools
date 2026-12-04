@@ -1,6 +1,6 @@
 """``TenantObjectStorage`` — multi-tenant object storage с auto-prefix.
 
-Cycle 271 audit (CRITICAL-03). До этого ``S3ObjectStorage`` применял один
+(CRITICAL-03). До этого ``S3ObjectStorage`` применял один
 глобальный ``key_prefix="uploads"`` ко всем объектам всех тенантов, а
 параметр ``key_prefix`` в конструкторе, документированный в ``s3.py:109`` как
 «override префикса (для tenant-изоляции)», из ``factory.py`` **никогда не
@@ -171,7 +171,7 @@ class TenantObjectStorage(ObjectStorage):
         return self._wrapped.supports_presigned()
 
     async def aclose(self) -> None:
-        """Закрыть долгоживущий клиент underlying backend'а (cycle 172, HIGH-01).
+        """Закрыть долгоживущий клиент underlying backend'а (HIGH-01).
 
         Проброс выполняется по всей цепочке обёрток: S3-клиент держит пул
         соединений, и без явного закрытия сокеты остаются жить до конца

@@ -1,4 +1,4 @@
-"""S68 W3 sample refactor: local ``dumps_str`` для audit infrastructure.
+"""sample refactor: local ``dumps_str`` для audit infrastructure.
 
 TD-S65-W4 violations: 2 entries для ``infrastructure/audit/ →
 src.backend.dsl.codec.json:dumps_str``:
@@ -13,7 +13,7 @@ UTF-8 decode, 2 строки). Trivially moveable в local helper.
 dsl. dsl.codec.json сохраняет свой ``dumps_str`` для workflow use-cases
 (unrelated to audit).
 
-Примечание: S68 W2 + S68 W3 вместе закрыли 4 violations (RetryPolicy +
+Примечание: вместе закрыли 4 violations (RetryPolicy +
 audit JSON). Allowlist: 201 → 199 → 197.
 """
 
@@ -21,7 +21,7 @@ from __future__ import annotations
 
 from typing import Any
 
-# S68 W3: локальный orjson-based JSON serializer для audit infrastructure.
+# локальный orjson-based JSON serializer для audit infrastructure.
 # Избегает reverse-dependency на dsl/codec/json (TD-S65-W4).
 # Использует те же defaults что и dsl/codec/dumps_str: sort_keys/indent
 # опциональны, default=str для non-serializable values.
@@ -31,7 +31,7 @@ try:
     def dumps_str(value: Any, *, sort_keys: bool = False, indent: bool = False) -> str:
         """Локальный orjson-based JSON сериализатор (UTF-8 str).
 
-        S68 W3: replaces infrastructure/audit/ reverse import
+        replaces infrastructure/audit/ reverse import
         на dsl/codec/json. Mirror API dsl.codec.dumps_str для
         compatibility (same kwargs, same default=str fallback).
         """

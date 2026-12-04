@@ -1,4 +1,4 @@
-"""D-A8-04 fix (cycle 1): TemporalWorkerRuntime — composition root для Worker'ов.
+"""D-A8-04 fix: TemporalWorkerRuntime — composition root для Worker'ов.
 
 GAP: ``TemporalWorkerPool`` (см. ``temporal_client.py``) был определён, но
 НИКОГДА не инстанцировался в production lifespan. ADR-045 обещал "Temporal
@@ -61,7 +61,7 @@ class TemporalWorkerRuntime:
         self._task: asyncio.Task[None] | None = None
         self._lock = asyncio.Lock()
         self._task_queue: str | None = None
-        # D-AUDIT-808 fix (cycle 8): TemporalWorkerPool instance (production wire).
+        # D-AUDIT-808 fix: TemporalWorkerPool instance (production wire).
         # Production lifespan создаёт pool через :func:`start_temporal_worker_runtime`
         # и регистрирует worker в нём — это даёт OTel-interceptor + Worker Versioning
         # kwargs в production. Unit-тесты :func:`start` (single-client path) — не
@@ -69,7 +69,7 @@ class TemporalWorkerRuntime:
         self._pool: Any | None = None
 
     def bind_pool(self, pool: Any) -> None:
-        """D-AUDIT-808 fix (cycle 8): привязать worker+task от :class:`TemporalWorkerPool`.
+        """D-AUDIT-808 fix: привязать worker+task от :class:`TemporalWorkerPool`.
 
         Используется в production lifespan после :meth:`TemporalWorkerPool.register_worker`
         — копирует ссылки на worker и background-task из pool'а в runtime,
@@ -232,7 +232,7 @@ def reset_temporal_worker_runtime() -> None:
 async def start_temporal_worker_runtime(*, activities: list[Any] | None = None) -> None:
     """Lifespan-entrypoint: подключить Temporal client + запустить Worker.
 
-    D-A8-03 fix (cycle 28): kw-only ``activities`` — список activity-callables,
+    D-A8-03 fix: kw-only ``activities`` — список activity-callables,
     decorated через ActivityBridge.decorate() в composition layer (см.
     ``_start_temporal_worker_runtime_with_activities`` wrapper в
     plugins/composition/setup_infra/lifecycle.py).
@@ -273,7 +273,7 @@ async def start_temporal_worker_runtime(*, activities: list[Any] | None = None) 
     from src.backend.core.config.features import FeatureFlags
 
     flags = FeatureFlags()
-    # D-A8-04 fix (cycle 1): explicit feature-flag guard, default-OFF.
+    # D-A8-04 fix: explicit feature-flag guard, default-OFF.
     enabled = bool(getattr(flags, "workflow_use_temporal", False))
     if not enabled:
         # ADR-0395: флаг выключен — worker не поднимается, поэтому
@@ -317,7 +317,7 @@ async def start_temporal_worker_runtime(*, activities: list[Any] | None = None) 
         namespace = "default"
         task_queue = "default"
 
-    # D-A8-03 fix (cycle 28): kw-only activities параметр.
+    # D-A8-03 fix: kw-only activities параметр.
     # F-AT3: пустой список activity-callable'ов означает воркер, который
     # гарантированно падает на первом же execute_activity. Fail-closed.
     #
@@ -354,15 +354,15 @@ async def start_temporal_worker_runtime(*, activities: list[Any] | None = None) 
             f"(target={target}, namespace={namespace}): {exc}"
         ) from exc
 
-    # D-AUDIT-808 fix (cycle 8): wire TemporalWorkerPool в production lifespan.
-    # Раньше (cycle 1 D-A8-04) Worker создавался напрямую через
+    # D-AUDIT-808 fix: wire TemporalWorkerPool в production lifespan.
+    # Раньше (D-A8-04) Worker создавался напрямую через
     # :meth:`TemporalWorkerRuntime.start` (client, task_queue, workflows, activities) —
     # TemporalWorkerPool был defined but never instantiated. Этот fix
     # оборачивает production-wire через :class:`TemporalWorkerPool`, что даёт:
     #   * OTel-interceptor auto-wire (TD-013 observability);
     #   * Worker Versioning kwargs через :class:`WorkerVersioningHelper`
-    #     (S171 M10 P0, D172);
-    #   * единая точка для мульти-task_queue scale-out (S180 P0-4).
+    # (D172);
+    # * единая точка для мульти-task_queue scale-out.
     # Pre-seed factory cache — чтобы :meth:`TemporalWorkerPool.register_worker`
     # использовал уже подключённый client, а не переподключался.
     try:
@@ -418,7 +418,7 @@ async def start_temporal_worker_runtime(*, activities: list[Any] | None = None) 
 async def stop_temporal_worker_runtime() -> None:
     """Lifespan-entrypoint: graceful shutdown worker'а. Idempotent.
 
-    D-AUDIT-808 fix (cycle 8): также закрывает :class:`TemporalWorkerPool`
+    D-AUDIT-808 fix: также закрывает :class:`TemporalWorkerPool`
     если production-lifespan его wire'нул (через :meth:`TemporalWorkerRuntime.bind_pool`).
     Для unit-test path (single-client ``runtime.start``) ``_pool is None`` — fallback
     на ``runtime.stop()`` как раньше.

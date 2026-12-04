@@ -1,4 +1,4 @@
-"""S55 W3 — event_store.py part of pg_runner_internals decomp.
+"""event_store.py part of pg_runner_internals decomp.
 
 Classes: WorkflowEventStore.
 Funcs: _find_last_snapshot, _advisory_lock_key.
@@ -27,7 +27,7 @@ from src.backend.infrastructure.workflow.pg_runner_internals.rows import (
 # ─────────────────────────────── DTO ───────────────────────────────
 
 
-# S153 W4d: убран @dataclass — custom __init__ + slots/frozen → super() TypeError
+# убран @dataclass — custom __init__ + slots/frozen → super TypeError
 class WorkflowEventStore:
     """Append-only event store для durable workflows."""
 

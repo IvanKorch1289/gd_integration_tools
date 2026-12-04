@@ -23,8 +23,8 @@ from src.backend.core.logging import get_logger
 logger = get_logger(__name__)
 
 # Re-export `MaskingEvent` / `SanitizationResult` для backward-compat:
-# S11+ callers ожидают этот модуль источником DTO. Canonical source
-# теперь `core.interfaces.sanitization` (S24 W1, ADR-NEW-16).
+# callers ожидают этот модуль источником DTO. Canonical source
+# теперь `core.interfaces.sanitization` (ADR-NEW-16).
 __all__ = ("AIDataSanitizer", "MaskingEvent", "SanitizationResult")
 
 # Регулярные выражения для PII
@@ -177,7 +177,7 @@ class AIDataSanitizer:
         if result.audit_events:
             try:
                 from src.backend.infrastructure.clients.storage.redis import (
-                    redis_client,  # S71 W1 fix
+                    redis_client,  # fix
                 )
 
                 for event in result.audit_events:

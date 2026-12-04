@@ -1,6 +1,6 @@
 """SQLAlchemy 2.x async-репозиторий ruleset'ов rule-engine.
 
-Wave: ``[wave:s8/k3-rule-engine-finale]``. Реализация Protocol
+Wave: ````. Реализация Protocol
 :class:`src.backend.core.interfaces.rule_engine.RuleEngineRepository`
 поверх таблицы ``rule_engine_rulesets`` (см. ORM-модель
 :class:`src.backend.infrastructure.database.models.rule_engine.RuleEngineRulesetORM`

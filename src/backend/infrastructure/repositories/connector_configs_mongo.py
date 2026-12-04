@@ -1,4 +1,4 @@
-"""MongoDB-имплементация ``ConnectorConfigStore`` (Wave 9.2.3).
+"""MongoDB-имплементация ``ConnectorConfigStore``.
 
 Коллекция ``connector_configs``. ``_id == name`` (имя коннектора).
 """

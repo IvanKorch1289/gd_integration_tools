@@ -21,7 +21,7 @@ RedisKind = Literal["cache", "queue", "limits"]
 
 
 class HelpersMixin(_RedisClientProtocol):
-    """general helpers (execute, limits/queue clients, key listing, value retrieval, invalidation) для RedisClient. S59 W3 extraction."""
+    """general helpers (execute, limits/queue clients, key listing, value retrieval, invalidation) для RedisClient. extraction."""
 
     __slots__ = ()
 

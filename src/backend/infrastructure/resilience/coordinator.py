@@ -279,7 +279,7 @@ class ResilienceCoordinator:
         """Имена всех зарегистрированных компонентов (для health-checks)."""
         return list(self._components.keys())
 
-    # ─────────── Декоративный API (Sprint 1 V16 Single Entry) ───────────
+    # ─────────── Декоративный API (V16 Single Entry) ───────────
 
     def apply_policy(
         self,

@@ -1,6 +1,6 @@
 """Resilience bridge — lazy accessors for ``resilience.*``.
 
-Extracted from the monolithic ``infrastructure_facade.py`` (S171 decomp).
+Extracted from the monolithic ``infrastructure_facade.py``.
 Each accessor performs a lazy import so that infrastructure modules are
 not loaded until first call, preserving import-time isolation (D102).
 

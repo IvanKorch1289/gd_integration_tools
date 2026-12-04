@@ -51,11 +51,11 @@ class ThreeTierRagCache:
     async def lookup_chunks(
         self, query: str, *, tenant: str | None = None, namespace: str | None = None
     ) -> tuple[list[dict[str, Any]] | None, str | None]:
-        """Ищет сырые retrieval-чанки в L3 с tenant-isolation (Sprint 2.1).
+        """Ищет сырые retrieval-чанки в L3 с tenant-isolation.
 
         Args:
             query: Query string.
-            tenant: Optional tenant scope (Sprint 2.1 — L5 RAG/Memory).
+            tenant: Optional tenant scope (RAG/Memory).
                 Если не указан, ключ пишется в ``_unscoped_`` namespace —
                 consistent с :class:`TenantCacheBackend`.
             namespace: Optional namespace scope.
@@ -87,12 +87,12 @@ class ThreeTierRagCache:
         tenant: str | None = None,
         namespace: str | None = None,
     ) -> None:
-        """Store retrieval chunks in L3 cache (tenant-scoped, Sprint 2.1).
+        """Store retrieval chunks in L3 cache (tenant-scoped).
 
         Args:
             query: Query string.
             chunks: List of chunk dictionaries.
-            tenant: Optional tenant scope (Sprint 2.1 — L5 RAG/Memory).
+            tenant: Optional tenant scope (RAG/Memory).
             namespace: Optional namespace scope.
 
         """

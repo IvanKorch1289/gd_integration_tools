@@ -33,7 +33,7 @@ StepKind = Literal[
 
 
 class SubFlowMixin:
-    """sub_flow + wait control flow для DSLStepExecutor. S61 W3 extraction."""
+    """sub_flow + wait control flow для DSLStepExecutor. extraction."""
 
     __slots__ = ()
 

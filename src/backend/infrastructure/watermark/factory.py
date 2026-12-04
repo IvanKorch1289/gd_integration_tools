@@ -1,4 +1,4 @@
-"""W14.5 — фабрика :class:`WatermarkStore` по конфигу.
+"""фабрика :class:`WatermarkStore` по конфигу.
 
 Используется в composition root (``register_app_state``) для выбора
 конкретного бэкенда (``memory``/``postgres``) на основании

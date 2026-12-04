@@ -1,4 +1,4 @@
-"""MongoDB-имплементация ``ExpressSessionStore`` (Wave 9.2.4).
+"""MongoDB-имплементация ``ExpressSessionStore``.
 
 Коллекция ``express_sessions``. TTL по ``last_activity_at``
 (1 час неактивности → авто-удаление).

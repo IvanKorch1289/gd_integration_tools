@@ -1,6 +1,6 @@
 """APSchedulerBackend — реализация :class:`SchedulerBackend` поверх APScheduler.
 
-Wave ``[wave:s18/w0-goal-driven-sweep-8-scheduler-backend-protocol]``.
+Wave ````.
 
 Тонкий wrapper над существующим :class:`SchedulerManager` (см.
 ``infrastructure/scheduler/scheduler_manager.py``), который инкапсулирует
@@ -106,7 +106,7 @@ class APSchedulerBackend:
             AttributeError,
             RuntimeError,
         ) as cancel_exc:  # APScheduler JobLookupError + др.
-            # cycle-9/D-AUDIT-927: narrow exceptions + observability.
+            # D-AUDIT-927: narrow exceptions + observability.
             # LookupError — APScheduler JobLookupError (most common),
             # AttributeError — scheduler API change, RuntimeError —
             # scheduler not started. Bare `except Exception` маскировал

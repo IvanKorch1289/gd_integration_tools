@@ -1,4 +1,4 @@
-"""HTTP-бэкенд антивируса (Wave 2.4 + Sprint 0 dedup).
+"""HTTP-бэкенд антивируса (dedup).
 
 Тонкая обёртка над :class:`AntivirusService` (HTTP API) из
 ``infrastructure/antivirus/service.py``. Используется как fallback,
@@ -34,7 +34,7 @@ class HttpAntivirusBackend(AntivirusBackend):
         try:
             return bool(await check())
         except (ConnectionError, TimeoutError, OSError) as exc:
-            # D-AUDIT-15101 fix (cycle 151): narrow от bare
+            # D-AUDIT-15101 fix: narrow от bare
             # 'except Exception: _' (swallow'ил SystemExit/KeyboardInterrupt
             # + unexpected exceptions) до конкретных network-related
             # exceptions. AV HTTP ping может fail с:

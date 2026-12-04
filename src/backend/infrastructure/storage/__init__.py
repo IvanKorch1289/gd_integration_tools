@@ -1,8 +1,8 @@
-"""S67 W1: PEP 420 namespace package для ``src.backend.infrastructure.storage``.
+"""PEP 420 namespace package для ``src.backend.infrastructure.storage``.
 
 Storage abstractions (object store, filesystem, key-value).
 
-Cycle-81 (D-AUDIT-8101): re-export :mod:`tenant_file_quota` API из
+(D-AUDIT-8101): re-export :mod:`tenant_file_quota` API из
 пакета, чтобы callers (включая ``services.storage.facade``) могли
 импортировать через canonical path ``from src.backend.infrastructure
 .storage import TenantFileQuotaManager``. Раньше модуль был доступен

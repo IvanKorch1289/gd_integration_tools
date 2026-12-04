@@ -1,6 +1,6 @@
 """L3 Retrieval cache (Redis prefix ``rag:l3:v2:``).
 
-Sprint 2.1 (L5 RAG/Memory tenant-scope): добавлен tenant-prefix к ключу
+(L5 RAG/Memory tenant-scope): добавлен tenant-prefix к ключу
 для закрытия cross-tenant cache poisoning в L3 (L1/L2 уже tenant-aware).
 Consistent с :class:`TenantCacheBackend` ``tenant:{id}:` / `_unscoped_`
 sentinel. Версионированный namespace (``v2``) обеспечивает backward-compat:
@@ -78,7 +78,7 @@ class L3RetrievalCache:
 
         Args:
             query: Query string.
-            tenant: Optional tenant scope (Sprint 2.1).
+            tenant: Optional tenant scope.
             namespace: Optional namespace scope.
 
         Returns:
@@ -118,7 +118,7 @@ class L3RetrievalCache:
         Args:
             query: Query string.
             chunks: List of chunk dictionaries.
-            tenant: Optional tenant scope (Sprint 2.1).
+            tenant: Optional tenant scope.
             namespace: Optional namespace scope.
 
         """
@@ -139,7 +139,7 @@ class L3RetrievalCache:
 
         Args:
             query: Query string.
-            tenant: Optional tenant scope (Sprint 2.1).
+            tenant: Optional tenant scope.
             namespace: Optional namespace scope.
 
         """

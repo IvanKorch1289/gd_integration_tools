@@ -25,7 +25,7 @@ _logger = get_logger("workflow.executor")
 
 
 class ControlFlowMixin:
-    """branch + loop + for_each control flow для DSLStepExecutor. S61 W3 extraction."""
+    """branch + loop + for_each control flow для DSLStepExecutor. extraction."""
 
     __slots__ = ()
 

@@ -1,4 +1,4 @@
-"""TenantCacheBackend — multi-tenant cache wrapper с auto-prefix (Sprint 21 W2).
+"""TenantCacheBackend — multi-tenant cache wrapper с auto-prefix.
 
 Источник: PLAN.md V22.2 §4 + B-03 cache poisoning closure.
 
@@ -21,7 +21,7 @@ Feature-flag:
     * :mod:`src.backend.core.tenancy` — ``TenantContext`` / ``current_tenant()``
       (источник tenant_id для префикса).
     * ``core/tenancy/cache.py::TenantNamespacedCache`` удалён как мёртвый код
-      (wave 18, ADR-0391, дефект 8) — потребителей в ``src/`` не было;
+      (ADR-0391, дефект 8) — потребителей в ``src/`` не было;
       канонический tenant-namespacing выполняет этот wrapper.
 """
 
@@ -155,7 +155,7 @@ class TenantCacheBackend(CacheBackend):
         """
         return await self._wrapped.exists(self._scoped(key))
 
-    # ── Tag-index support (wave 18, ADR-0391, дефект 5) ───────────────────
+    # ── Tag-index support (ADR-0391, дефект 5) ───────────────────
     #
     # Tag-инвалидация через ``CacheInvalidator`` работает только если
     # backend умеет ``delete_by_tag``/``delete_by_pattern``. Wrapper

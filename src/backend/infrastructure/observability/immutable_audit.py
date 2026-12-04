@@ -99,7 +99,7 @@ class ImmutableAuditStore:
 
     Raises:
         ValueError: Если ``table_name`` не является валидным
-            SQL-идентификатором (S-30, Wave 13 Q18 — fail-fast на старте).
+            SQL-идентификатором (S-30, Q18 — fail-fast на старте).
 
     """
 
@@ -111,7 +111,7 @@ class ImmutableAuditStore:
         table_name: str = _TABLE,
     ) -> None:
         self._session_factory = session_factory
-        # S-30 (Wave 13, Q18): имя таблицы подставляется в SQL как
+        # S-30 (Q18): имя таблицы подставляется в SQL как
         # идентификатор — bind-параметры неприменимы, валидируем allowlist'ом
         # ДО любых запросов (fail-fast на старте).
         self._table = validate_identifier(table_name, context="immutable_audit.table")

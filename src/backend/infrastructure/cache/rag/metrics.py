@@ -1,6 +1,6 @@
 """Prometheus-метрики 3-tier RAG cache (К4 MVP, Шаг 2).
 
-Round 5 Imp.4 (Sprint 2.1 followup): добавлен label ``version`` в
+Imp.4: добавлен label ``version`` в
 метрики ``rag_cache_hits_total`` и ``rag_cache_misses_total``. Это
 позволяет разделять legacy-ключи ``rag:l3:*`` (без ``v2``) от
 текущих ``rag:l3:v2:*`` через ``metrics.labels(tier=..., version=...)``
@@ -28,7 +28,7 @@ _snapshot: dict[str, dict[str, int]] = {
 # Версия текущего key-scheme (синхронизирована с
 # src.backend.infrastructure.cache.rag.retrieval.L3RetrievalCache.PREFIX).
 # "v2" = rag:l3:v2:* (current), "legacy" = rag:l3:* без v2 (carried over
-# после cutover, см. Sprint 2.1).
+# после cutover, см.).
 DEFAULT_VERSION = "v2"
 
 

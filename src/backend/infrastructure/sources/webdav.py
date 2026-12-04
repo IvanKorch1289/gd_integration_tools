@@ -1,4 +1,4 @@
-"""WebDAV polling source — закрывает GAP INF-2.8 (S13 K3 W2).
+"""WebDAV polling source — закрывает GAP INF-2.8.
 
 Async-source, периодически опрашивает WebDAV-сервер и эмитит ``FileEvent``
 для новых файлов. Marker-based dedup: уже обработанные файлы записываются
@@ -6,7 +6,7 @@ Async-source, периодически опрашивает WebDAV-сервер 
 повторных эмиссий после restart.
 
 Использует ``webdav4.Client`` (sync API) через ``asyncio.to_thread`` —
-аналогично существующему DSL-processor ``webdav_io.py`` (S5 K3 W3).
+аналогично существующему DSL-processor ``webdav_io.py``.
 
 Поддерживаемые провайдеры: Nextcloud, OwnCloud, любой WebDAV-сервер
 RFC 4918 (PROPFIND/GET/PUT).

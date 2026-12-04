@@ -1,4 +1,4 @@
-"""Env-inline cert backend (S171 M18, D248).
+"""Env-inline cert backend (D248).
 
 Cert store backend, читающий PEM из ENV vars ``CERT_INLINE_<cert_id>``.
 Используется как terminal fallback при отсутствии vault и file.

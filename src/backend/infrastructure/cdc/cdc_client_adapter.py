@@ -1,10 +1,10 @@
-"""Адаптер CDCClient → CDCSource Protocol (Wave 5).
+"""Адаптер CDCClient → CDCSource Protocol.
 
 Позволяет использовать production-ready CDCClient (polling, listen_notify,
 logminer) как ``CDCSource`` для DSL-процессоров и других consumers,
 ожидающих AsyncIterator[CDCEvent].
 
-M5: на overflow (queue FULL после 5s backpressure) — ранее event
+на overflow (queue FULL после 5s backpressure) — ранее event
 терялся с ERROR-логом. Теперь при наличии ``dlq_writer`` event
 сериализуется в :class:`DLQEnvelope` (reason=``"queue_overflow"``,
 class=``"operational"``) и записывается в DLQ (per ``DLQWriter.send``).
@@ -102,7 +102,7 @@ class CDCClientAdapter(CDCSource):
         self._queue: asyncio.Queue[CDCEvent] | None = None
         self._sub_id: str | None = None
         self._stopped = False
-        # M5: optional DLQ handoff on overflow. If ``None`` — pre-M5
+        # optional DLQ handoff on overflow. If ``None`` — pre-M5
         # behavior (ERROR log + drop). See ``_enqueue_or_dlq``.
         self._dlq_writer = dlq_writer
 
@@ -122,7 +122,7 @@ class CDCClientAdapter(CDCSource):
                 try:
                     self._queue.put_nowait(event)
                 except asyncio.QueueFull:
-                    # Cycle 20 P0-6: QueueFull → silent drop was data-loss.
+                    # QueueFull → silent drop was data-loss.
                     # Apply backpressure: block briefly, then drop with
                     # ERROR (not warning) so DLQ/Dashboard sees the loss.
                     logger.error(
@@ -194,7 +194,7 @@ class CDCClientAdapter(CDCSource):
             self._sub_id = None
 
     async def _on_overflow(self, event: CDCEvent) -> None:
-        """M5: handle queue overflow with optional DLQ handoff.
+        """handle queue overflow with optional DLQ handoff.
 
         Pre-M5: ERROR log + drop (data loss).
         Post-M5: serialize ``event`` to :class:`DLQEnvelope` and forward

@@ -13,7 +13,7 @@ Redis / Logging / aiokafka / aio-pika / PyMongo (Motor) / gRPC client
 IL1.3 (ADR-022): добавлены Kafka / RabbitMQ / MongoDB / gRPC-client
 instrumentations — закрывает observability-gap в infra-слое.
 
-Sprint 1 V16: добавлен asyncpg instrumentor (detail-level db spans
+V16: добавлен asyncpg instrumentor (detail-level db spans
 поверх SQLAlchemy spans, raw asyncpg-вызовы вне ORM).
 """
 
@@ -81,7 +81,7 @@ def init_otel(*, app: Any = None, service_name: str | None = None) -> bool:
     - FastAPI (HTTP server spans)
     - httpx (HTTP client spans)
     - SQLAlchemy (DB query spans)
-    - asyncpg (raw asyncpg detail-level spans) — Sprint 1 V16
+    - asyncpg (raw asyncpg detail-level spans) — V16
     - Redis (command spans)
     - Logging (trace_id/span_id в log records)
     - aiokafka (Kafka produce/consume spans) — IL1.3
@@ -131,7 +131,7 @@ def init_otel(*, app: Any = None, service_name: str | None = None) -> bool:
     _instrument_aiopika()
     _instrument_pymongo()
     _instrument_grpc_client()
-    # Sprint 1 V16: detail-level spans для raw asyncpg вне SQLAlchemy.
+    # V16: detail-level spans для raw asyncpg вне SQLAlchemy.
     _instrument_asyncpg()
 
     logger.info(

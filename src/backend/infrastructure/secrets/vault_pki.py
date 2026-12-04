@@ -1,4 +1,4 @@
-"""Vault PKI client — Sprint 12 K1 W2.
+"""Vault PKI client.
 
 Lazy-import обёртка над ``hvac.Client`` для issue/renew TLS-сертификатов
 через Vault PKI engine. Используется :class:`TemporalClientFactory` для

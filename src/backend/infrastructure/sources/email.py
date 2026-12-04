@@ -1,5 +1,5 @@
 # ruff: noqa: F401 — false positive (optional-import probe / re-export / availability check)
-"""Sprint 3 (V16.1 P1) — :class:`EmailSource`.
+"""(V16.1 P1) — :class:`EmailSource`.
 
 Полноценный Source для IMAP-ящиков. Отличия от
 :class:`entrypoints.email.imap_monitor.ImapMonitor`:
@@ -14,7 +14,7 @@
 * Использует :func:`get_task_registry` для leak-prevention asyncio-задач.
 
 Реальные IMAP-операции и парсинг писем переиспользуют утилиту из
-``infrastructure.sources.email_utils.parse_email`` (S27 refactoring).
+``infrastructure.sources.email_utils.parse_email`` (refactoring).
 """
 
 from __future__ import annotations

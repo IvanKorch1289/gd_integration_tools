@@ -1,4 +1,4 @@
-"""W24 — WSDL → ``ConnectorSpec`` через zeep.
+"""WSDL → ``ConnectorSpec`` через zeep.
 
 Парсит WSDL 1.1/2.0 через ``zeep.wsdl.Document``: извлекает services,
 bindings, operations и приводит к ``ConnectorSpec`` с

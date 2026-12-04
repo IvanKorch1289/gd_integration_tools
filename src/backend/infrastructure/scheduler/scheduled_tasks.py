@@ -44,7 +44,7 @@ async def check_all_services():
 
 
 async def consolidate_idle_sessions():
-    """APScheduler-cron job (Sprint 19 K4 W4b): LangMem consolidation.
+    """APScheduler-cron job: LangMem consolidation.
 
     Запускает :meth:`LangMemService.consolidate()` для idle-эпизодов.
     Регистрируется только если ``langmem_settings.consolidation_schedule_cron``

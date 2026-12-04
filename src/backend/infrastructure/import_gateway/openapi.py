@@ -1,4 +1,4 @@
-"""W24 — OpenAPI 3.x → ``ConnectorSpec`` через openapi-pydantic.
+"""OpenAPI 3.x → ``ConnectorSpec`` через openapi-pydantic.
 
 Заменяет legacy ``src/dsl/importers/openapi_parser.py`` и
 ``src/tools/schema_importer/openapi_parser.py`` (унификация).

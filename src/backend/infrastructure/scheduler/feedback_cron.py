@@ -1,4 +1,4 @@
-"""APScheduler cron-job для DSPy feedback nightly (Sprint 11 K4 W5).
+"""APScheduler cron-job для DSPy feedback nightly.
 
 Регистрируется в lifespan'е plugins/composition при включённом
 ``feature_flags.dspy_feedback_loop``. Запускается ежедневно в 03:00.

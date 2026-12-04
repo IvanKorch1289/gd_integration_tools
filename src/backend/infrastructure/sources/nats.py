@@ -1,10 +1,10 @@
-"""S106 W4 — ``NatsSource``: regular NATS core pub/sub source (no JetStream).
+"""``NatsSource``: regular NATS core pub/sub source (no JetStream).
 
 Источник поверх NATS core (без JetStream / durable consumer / ack).
 Подходит для fire-and-forget pub/sub-паттернов: LLM-events, metrics,
 notification fan-out, ephemeral-команды.
 
-S107 W5: real runtime — ``stream()`` async-iterator с subscribe +
+real runtime — ``stream`` async-iterator с subscribe +
 reconnect-loop (max-attempts настраивается), ``start()`` callback-
 обёртка для Source-контракта, ``health()`` для liveness-проб.
 
@@ -17,7 +17,7 @@ reconnect-loop (max-attempts настраивается), ``start()`` callback-
   в subject (fan-out), а не shared queue.
 * **Проще конфиг** — только subject + nats_url, без stream/durable.
 
-Требования: ``nats-py`` в pyproject.toml (S3 Wave 3 cutover, как и
+Требования: ``nats-py`` в pyproject.toml (S3 cutover, как и
 JetStream variant).
 """
 
@@ -104,7 +104,7 @@ class NatsSource:
         self._running = False
 
     async def stream(self) -> AsyncIterator[NatsMessage]:
-        """Async-iterator по NATS-сообщениям с reconnect-loop (S107 W5).
+        """Async-iterator по NATS-сообщениям с reconnect-loop.
 
         Алгоритм:
 
@@ -132,7 +132,7 @@ class NatsSource:
                 "(S3 Wave 3 cutover). For now: pip install nats-py."
             ) from exc
 
-        # S172 (Wave S2): capability check на старте stream-сессии.
+        # capability check на старте stream-сессии.
         if not await check_source_capability(
             "nats.read",
             action="read",

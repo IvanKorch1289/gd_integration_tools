@@ -1,4 +1,4 @@
-"""S-17 (Wave 13, Q11): allowlist-валидация SQL-идентификаторов для CDC.
+"""S-17 (Q11): allowlist-валидация SQL-идентификаторов для CDC.
 
 Имена таблиц и timestamp-колонок из :class:`CDCSubscription` попадают
 в SQL polling-/logminer-стратегий через f-string: bind-параметры в

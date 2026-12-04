@@ -1,9 +1,9 @@
-"""MemcachedBackend на ``aiomcache`` (Wave 8.4 — stub).
+"""MemcachedBackend на ``aiomcache``.
 
 Реализует :class:`core.interfaces.CacheBackend` через ``aiomcache.Client``.
 Зависимость ``aiomcache`` опциональная — если она не установлена,
 конструктор бросает ``RuntimeError`` с понятным сообщением. Этот же
-паттерн используется в Mongo cert-store backend (Wave 8.4).
+паттерн используется в Mongo cert-store backend.
 
 Memcached не поддерживает pattern-удаление (нет KEYS/SCAN), поэтому
 ``delete_pattern`` логирует warning и завершает no-op. Для production

@@ -18,7 +18,7 @@ RedisKind = Literal["cache", "queue", "limits"]
 
 
 class StreamMixin(_RedisClientProtocol):
-    """stream ops (publish, move, read, retry, stats, init, exists) для RedisClient. S59 W3 extraction."""
+    """stream ops (publish, move, read, retry, stats, init, exists) для RedisClient. extraction."""
 
     __slots__ = ()
 

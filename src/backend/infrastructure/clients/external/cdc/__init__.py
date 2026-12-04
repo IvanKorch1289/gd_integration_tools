@@ -1,4 +1,4 @@
-"""CDC client package (S60 W2 decomp from cdc.py 538 LOC).
+"""CDC client package.
 
 7 classes + 1 helper decomposed в 3 files (per concern):
 - ``events.py``: CDCEvent, CDCSubscription (data classes)
@@ -11,20 +11,20 @@ Backward-compat: ``from src.backend.infrastructure.clients.external.cdc import C
 from __future__ import annotations
 
 from src.backend.infrastructure.clients.external.cdc.client import (
-    CDCClient,  # S60 W2: re-export
-    get_cdc_client,  # S60 W2: helper re-export
-    get_task_registry,  # S60 W2: re-export for test patching
-    reset_cdc_client,  # S102 W1: test helper re-export
+    CDCClient,
+    get_cdc_client,
+    get_task_registry,
+    reset_cdc_client,
 )
 from src.backend.infrastructure.clients.external.cdc.events import (
-    CDCEvent,  # S60 W2: re-export
-    CDCSubscription,  # S60 W2: re-export
+    CDCEvent,
+    CDCSubscription,
 )
 from src.backend.infrastructure.clients.external.cdc.strategies import (
-    _CDCStrategy,  # S60 W2: re-export
-    _ListenNotifyStrategy,  # S60 W2: re-export
-    _LogMinerStrategy,  # S60 W2: re-export
-    _PollingStrategy,  # S60 W2: re-export
+    _CDCStrategy,
+    _ListenNotifyStrategy,
+    _LogMinerStrategy,
+    _PollingStrategy,
 )
 
 __all__ = (

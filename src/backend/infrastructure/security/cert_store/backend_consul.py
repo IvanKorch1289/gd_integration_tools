@@ -1,4 +1,4 @@
-"""S128 W1 — ConsulCertBackend (TD-024).
+"""ConsulCertBackend (TD-024).
 
 Consul KV v2 backend для CertStore. Аналог :class:`VaultCertBackend`,
 но использует Consul (уже в deps для hot-reload feature flags).

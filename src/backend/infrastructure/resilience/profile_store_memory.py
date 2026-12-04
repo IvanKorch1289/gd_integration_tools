@@ -1,4 +1,4 @@
-"""In-memory реализация :class:`ResilienceProfileStore` (S13 K2 W5).
+"""In-memory реализация :class:`ResilienceProfileStore`.
 
 Используется для dev_light и unit-тестов; на production подключается
 :class:`ResilienceProfilePgStore` (через Alembic-миграцию ``2026_05_21_*``).

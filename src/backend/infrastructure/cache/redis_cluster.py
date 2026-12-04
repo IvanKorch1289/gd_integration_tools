@@ -1,6 +1,6 @@
 """RedisClusterAdapter — тонкая обёртка над ``redis.asyncio.RedisCluster``.
 
-Sprint 3 К2 W1: подготовительная инфраструктура для multi-master Redis
+К2 W1: подготовительная инфраструктура для multi-master Redis
 cluster (без TLS, single-DC). Полное wiring через DI выполняется в
 ``plugins/composition/`` под env-flag ``REDIS_CLUSTER_ENABLED=false``.
 
@@ -26,7 +26,7 @@ from src.backend.core.logging import get_logger
 
 __all__ = ("RedisClusterAdapter",)
 
-# P2 (cycle 9, production-grade plan): batch limit для mget_batch/mset_batch
+# P2: batch limit для mget_batch/mset_batch
 # (anti-OOM protection). 5000 keys — параллельный паттерн с cache_mixin.py
 # (1000) и backends/redis.py (10 000). Cluster fan-out дороже per-shard
 # round-trip, поэтому меньший лимит достаточен.
@@ -119,10 +119,10 @@ class RedisClusterAdapter:
             logger.warning("RedisClusterAdapter.close error: %s", exc)
         self._closed = True
 
-    # ──────────────── S13 K2 W6: pipelining + batch ops ────────────────
+    # ────────────────: pipelining + batch ops ────────────────
 
     def pipeline(self, *, routing_key: str | None = None) -> Any:
-        """Возвращает RedisCluster pipeline (S13 K2 W6).
+        """Возвращает RedisCluster pipeline.
 
         Pipeline в Redis Cluster привязан к одному shard (CRC16(routing_key)).
         Используется через ``async with``::
@@ -139,7 +139,7 @@ class RedisClusterAdapter:
         return self._cluster.pipeline()
 
     async def mget_batch(self, keys: Sequence[str]) -> list[Any]:
-        """Batch GET с распределением по shard'ам (S13 K2 W6).
+        """Batch GET с распределением по shard'ам.
 
         В отличие от обычного ``mget`` (требует все keys в одном slot),
         этот метод группирует keys по shard и параллельно выполняет.
@@ -151,7 +151,7 @@ class RedisClusterAdapter:
             Значения в исходном порядке (``None`` для отсутствующих).
 
         Raises:
-            ValueError: ``len(keys) > _MAX_MGET_BATCH`` (P2 cycle 9).
+            ValueError: ``len(keys) > _MAX_MGET_BATCH`` (P2).
 
         """
         if not keys:
@@ -174,13 +174,13 @@ class RedisClusterAdapter:
             return list(results)
 
     async def mset_batch(self, mapping: dict[str, Any]) -> None:
-        """Batch SET с распределением по shard'ам (S13 K2 W6).
+        """Batch SET с распределением по shard'ам.
 
         Args:
             mapping: ``{key: value}`` (max ``_MAX_MGET_BATCH`` items).
 
         Raises:
-            ValueError: ``len(mapping) > _MAX_MGET_BATCH`` (P2 cycle 9).
+            ValueError: ``len(mapping) > _MAX_MGET_BATCH`` (P2).
 
         """
         if not mapping:
@@ -199,7 +199,7 @@ class RedisClusterAdapter:
     async def keys_scan_batch(
         self, pattern: str, *, batch_size: int = 1000
     ) -> AsyncIterator[list[bytes]]:
-        """SCAN keys батчами по shard'ам (S13 K2 W6).
+        """SCAN keys батчами по shard'ам.
 
         Используется для bulk-cleanup и invalidation operations.
 
@@ -217,7 +217,7 @@ class RedisClusterAdapter:
     async def eval_script(
         self, script: str, keys: Sequence[str], args: Sequence[Any]
     ) -> Any:
-        """Lua scripting (atomic multi-key operations) (S13 K2 W6).
+        """Lua scripting (atomic multi-key operations).
 
         Все ``keys`` ДОЛЖНЫ находиться в одном slot (используй hashtag
         для force routing: ``{user:42}:name`` + ``{user:42}:visits``).

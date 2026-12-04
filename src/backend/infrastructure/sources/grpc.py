@@ -1,4 +1,4 @@
-"""W23.7 — :class:`GrpcSource` (gRPC server-streaming клиент).
+"""class:`GrpcSource` (gRPC server-streaming клиент).
 
 Подключается к удалённому gRPC-сервису, вызывает указанный server-streaming
 метод и эмитит ``SourceEvent`` на каждое сообщение из стрима. Оборачивает
@@ -58,7 +58,7 @@ class GrpcSource:
         request_module: str,
         request_class: str,
         request_kwargs: dict[str, Any] | None = None,
-        secure: bool = True,  # Cycle 25 I2: secure by default (was False)
+        secure: bool = True,  # I2: secure by default (was False)
         reconnect_delay_seconds: float = 2.0,
     ) -> None:
         """Метод __init__ (см. signature)."""

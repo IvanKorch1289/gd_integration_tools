@@ -1,4 +1,4 @@
-"""ClamAV PayloadScanner для WAF (Sprint 16 Wave 6, B-3 finale).
+"""ClamAV PayloadScanner для WAF (B-3 finale).
 
 Async-обёртка вокруг :class:`AntivirusBackend` (clamd unix/TCP), которая
 соответствует :data:`src.backend.core.net.waf.AsyncPayloadScanner`

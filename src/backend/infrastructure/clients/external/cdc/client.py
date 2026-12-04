@@ -1,4 +1,4 @@
-"""S60 W2 — client.py part of cdc decomp.
+"""client.py part of cdc decomp.
 
 Classes: CDCClient.
 
@@ -19,25 +19,25 @@ from src.backend.core.types.invocation_command import (
 )
 from src.backend.core.utils.task_registry import get_task_registry
 from src.backend.infrastructure.clients.external.cdc._dlq_writer_guard import (
-    mark_cdc_dlq_writer_wired,  # B-17 fix (cycle 37): fail-loud DLQ wiring
+    mark_cdc_dlq_writer_wired,  # B-17 fix: fail-loud DLQ wiring
 )
 from src.backend.infrastructure.clients.external.cdc._identifiers import (
     validate_subscription_identifiers,  # S-17: allowlist для SQL-идентификаторов
 )
 from src.backend.infrastructure.clients.external.cdc.events import (
-    CDCEvent,  # S60 W2: cross-import
-    CDCSubscription,  # S60 W2: cross-import
+    CDCEvent,
+    CDCSubscription,
 )
 from src.backend.infrastructure.clients.external.cdc.kafka_strategy import (
     DEFAULT_GROUP_ID,
-    _KafkaDebeziumStrategy,  # S166 W1: cross-import (S167 W1.1 wired)
+    _KafkaDebeziumStrategy,  # cross-import (wired)
     resolve_bootstrap_servers,
 )
 from src.backend.infrastructure.clients.external.cdc.strategies import (
-    _CDCStrategy,  # S60 W2: cross-import
-    _ListenNotifyStrategy,  # S60 W2: cross-import
-    _LogMinerStrategy,  # S60 W2: cross-import
-    _PollingStrategy,  # S60 W2: cross-import
+    _CDCStrategy,
+    _ListenNotifyStrategy,
+    _LogMinerStrategy,
+    _PollingStrategy,
 )
 
 if TYPE_CHECKING:
@@ -51,7 +51,7 @@ MAX_BATCH_SIZE = 10_000
 MAX_INTERVAL_SECONDS = 3600.0
 
 
-# S102 W1: module-level singleton holder. До этого момента
+# module-level singleton holder. До этого момента
 # ``get_cdc_client()`` падал с NameError на ``_cdc_instance``
 # (pre-existing bug с S60 W2 — был определён в client.py, но
 # потерян при decomp из monolithic cdc.py). Lock добавляет
@@ -72,7 +72,7 @@ class CDCClient:
         "polling": _PollingStrategy,
         "listen_notify": _ListenNotifyStrategy,
         "logminer": _LogMinerStrategy,
-        "kafka": _KafkaDebeziumStrategy,  # S166 W1: re-added в S167 W1.1
+        "kafka": _KafkaDebeziumStrategy,  # re
     }
 
     def __init__(
@@ -87,13 +87,13 @@ class CDCClient:
         # ADR-0384: стратегии хранятся рядом с подписками — по ним видно
         # фактические параметры (bootstrap/group_id) и их можно остановить.
         self._strategies: dict[str, _CDCStrategy] = {}
-        # B-02 fix (S176 cycle 33): DLQ handoff on callback/dispatch failure.
+        # B-02 fix: DLQ handoff on callback/dispatch failure.
         # When set, exceptions in ``_dispatch_change`` no longer silently
         # drop the event — they are serialized as ``DLQEnvelope`` and written
         # via ``dlq_writer.write(envelope)``. Composition root wires the
         # writer via :meth:`set_dlq_writer` (singleton-friendly).
         self._dlq_writer: DLQWriter | None = dlq_writer
-        # B-17 fix (cycle 37): fail-loud DLQ wiring. When ``True`` (default,
+        # B-17 fix: fail-loud DLQ wiring. When ``True`` (default,
         # production), :meth:`_send_to_dlq` raises ``RuntimeError`` instead
         # of silent log-drop if writer is missing. dev_light / unit tests
         # set ``dlq_required=False`` to preserve pre-fix log+drop behavior.
@@ -106,11 +106,11 @@ class CDCClient:
     def set_dlq_writer(self, writer: DLQWriter | None) -> None:
         """Установить/сбросить DLQ-writer (для composition root wiring).
 
-        B-02 fix (S176 cycle 33): singleton-инстанс, полученный через
+        B-02 fix: singleton-инстанс, полученный через
         :func:`get_cdc_client`, не имеет доступа к ``__init__``-аргументам;
         этот метод позволяет wiring-слою установить writer пост-фактум.
 
-        B-17 fix (cycle 37): при установке ``writer is not None`` —
+        B-17 fix: при установке ``writer is not None``
         автоматически помечает :data:`cdc_dlq_writer_guard` как wired.
         Composition root может также явно вызвать
         :func:`mark_cdc_dlq_writer_wired` после этого вызова.
@@ -122,7 +122,7 @@ class CDCClient:
     def set_dlq_required(self, required: bool) -> None:
         """Override ``_dlq_required`` (для dev_light / tests).
 
-        B-17 fix (cycle 37): production default ``True``; dev_light
+        B-17 fix: production default ``True``; dev_light
         выставляет ``False`` через ``DLQSettings``/profile.
         """
         self._dlq_required = required
@@ -329,7 +329,7 @@ class CDCClient:
     async def _dispatch_change(self, sub: CDCSubscription, event: CDCEvent) -> None:
         """Обрабатывает обнаруженное изменение.
 
-        B-02 fix (S176 cycle 33): на исключение в callback или
+        B-02 fix: на исключение в callback или
         ``dispatcher.dispatch()`` событие сериализуется в
         :class:`DLQEnvelope` (reason=``UNEXPECTED``) и отправляется в
         ``dlq_writer`` если он сконфигурирован. Без writer — fallback
@@ -362,7 +362,7 @@ class CDCClient:
             command = ActionCommandSchema(
                 action=sub.target_action,
                 payload=event_dict,
-                # P0 (cycle 39, production-grade plan): explicit system
+                # P0: explicit system
                 # principal для CDC-driven actions (no user context — CDC
                 # callback runs in background subscription).
                 meta=ActionCommandMetaSchema(
@@ -393,14 +393,14 @@ class CDCClient:
         ``exc_info`` и не пробрасывается (consumer-loop не должен
         падать из-за сбоя нижестоящей системы).
 
-        B-17 fix (cycle 37): в production (default ``dlq_required=True``)
+        B-17 fix: в production (default ``dlq_required=True``)
         отсутствие writer'а — ``RuntimeError`` (fail-loud), а не silent
         log+drop. Pre-fix поведение сохранено для dev_light / unit tests
         (``dlq_required=False``) — log+drop, не raise.
         """
         if self._dlq_writer is None:
             if self._dlq_required:
-                # B-17 fix (cycle 37): production fail-loud guard.
+                # B-17 fix: production fail-loud guard.
                 msg = (
                     f"CDC event dropped: DLQ writer not wired "
                     f"[stage={stage}, subscription={sub.id}, "
@@ -478,7 +478,6 @@ class CDCClient:
 def get_cdc_client() -> CDCClient:
     """Фабрика CDC-клиента (singleton, thread-safe).
 
-    S102 W1: добавлен ``_cdc_lock`` (threading.Lock) для concurrent
     first-call safety. ``_cdc_instance`` теперь явно объявлен на
     module level (раньше — NameError, см. ADR-0186).
     """
@@ -492,7 +491,7 @@ def get_cdc_client() -> CDCClient:
 
 
 def reset_cdc_client() -> None:
-    """Сбрасывает singleton (для tests). S102 W1."""
+    """Сбрасывает singleton (для tests).."""
     global _cdc_instance
     with _cdc_lock:
         _cdc_instance = None

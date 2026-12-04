@@ -1,6 +1,6 @@
 """Единая точка импорта опционального драйвера ``clickhouse_connect``.
 
-Wave 13 Q8: пакет ``clickhouse_connect`` использовался в 6 местах ``src/``,
+Q8: пакет ``clickhouse_connect`` использовался в 6 местах ``src/``,
 но не был объявлен ни в ``[project].dependencies``, ни в одном extra — только
 как mypy-override. 4 из 6 мест импортировали его без fallback'а
 (``ModuleNotFoundError`` при первом обращении), ещё 2 — молча деградировали

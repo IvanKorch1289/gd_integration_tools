@@ -9,7 +9,7 @@
 * Per-resource RateLimiter (Redis token-bucket).
 * Retry — ``tenacity``; единый источник правды.
 * Per-host circuit breaker — единый фасад
-  ``infrastructure.resilience.breaker.BreakerRegistry`` (purgatory backend, Wave 6.1).
+  ``infrastructure.resilience.breaker.BreakerRegistry`` (purgatory backend).
 * orjson — дефолтный JSON-сериализатор.
 """
 
@@ -88,11 +88,11 @@ def build_unified_transport(
 ) -> httpx.AsyncBaseTransport:
     """Собирает unified-transport stack: HTTPTransport → RetryTransport → CacheTransport.
 
-    K2 Sprint 7: единый transport stack для всех external API. При отсутствии
+    единый transport stack для всех external API. При отсутствии
     опциональных пакетов (``httpx-retries`` / ``hishel``) gracefully fallback
     на следующий доступный слой.
 
-    **S31 Task 6 — Retry de-stack.**
+    **Retry de-stack.**
     ``retry_status_codes`` defaults to ``()`` (empty tuple). httpx-retries now
     handles **only transport-level errors** (connection reset, DNS failures).
     HTTP status code retries (429/502/503/504) are handled by application-level
@@ -184,7 +184,7 @@ class HttpxClient:
                 if cert is not None:
                     kwargs["cert"] = cert
 
-                # K2 S7: feature-flagged unified transport (httpx-retries + hishel cache).
+                # feature-flagged unified transport (httpx-retries + hishel cache).
                 # Default-OFF до staging-smoke; graceful fallback на встроенный httpx.
                 if self._is_unified_transport_enabled():
                     try:
@@ -214,7 +214,7 @@ class HttpxClient:
 
             return bool(getattr(feature_flags, "httpx_unified_transport", False))
         except ImportError as exc:
-            # D-AUDIT-15401 fix (cycle 154): narrow от bare
+            # D-AUDIT-15401 fix: narrow от bare
             # 'except Exception: _' (swallow'ил SystemExit/KeyboardInterrupt)
             # до конкретного ImportError. Soft-fail behavior сохранён
             # (return False → default HTTP transport).
@@ -271,7 +271,7 @@ class HttpxClient:
                 self._cert_subscribed = True
                 return
             except (TypeError, AttributeError, RuntimeError) as rotation_exc:
-                # cycle-17/D-AUDIT-1703: narrow exceptions + observability.
+                # D-AUDIT-1703: narrow exceptions + observability.
                 # TypeError — wrong callback signature, AttributeError —
                 # cert_store API change, RuntimeError — callback raised.
                 import logging
@@ -286,7 +286,7 @@ class HttpxClient:
                 register_listener(self._on_cert_rotated)
                 self._cert_subscribed = True
             except (TypeError, AttributeError, RuntimeError) as listener_exc:
-                # cycle-17/D-AUDIT-1704: см. D-AUDIT-1703 — тот же narrow для
+                # D-AUDIT-1704: см. D-AUDIT-1703 — тот же narrow для
                 # register_listener path.
                 import logging
 

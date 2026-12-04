@@ -1,8 +1,8 @@
-"""K3 W2 — NATSJetStreamSource: durable consumer через NATS JetStream.
+"""NATSJetStreamSource: durable consumer через NATS JetStream.
 
 Реализует входящий источник поверх NATS JetStream с поддержкой
 durable consumers (pull-модель). Lazy-import ``nats`` — библиотека
-добавляется в pyproject.toml в S3 cutover (Wave 3).
+добавляется в pyproject.toml в S3 cutover.
 
 Под feature-flag ``nats_jetstream_dsl`` (default-OFF).
 """
@@ -100,7 +100,7 @@ class NATSJetStreamSource:
                 "(S3 Wave 3 cutover). Временно используйте pytest.importorskip('nats')."
             ) from exc
 
-        # S172 (Wave S2): capability check на старте stream-сессии.
+        # capability check на старте stream-сессии.
         if not await check_source_capability(
             "nats.read",
             action="read",
@@ -229,7 +229,7 @@ class NATSJetStreamSource:
         return HealthResult.failed(error="Not started", mode=mode)
 
     async def fetch_consumer_info(self) -> dict[str, Any]:
-        """Снимок состояния durable consumer (S13 K3 W5).
+        """Снимок состояния durable consumer.
 
         Возвращает словарь:
         ``{"pending_messages": int, "delivered_consumer_seq": int,

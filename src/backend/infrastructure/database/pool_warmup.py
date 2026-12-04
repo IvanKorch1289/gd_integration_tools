@@ -1,4 +1,4 @@
-"""Pool warm-up — pre-spin connection pools в lifespan (Sprint 9 K2 W3).
+"""Pool warm-up — pre-spin connection pools в lifespan.
 
 Цель: убрать cold-start latency на первый запрос. До warm-up:
 
@@ -50,7 +50,7 @@ def _current_tenant_label() -> str:
     try:
         ctx = current_tenant()
     except (ImportError, AttributeError, RuntimeError) as ten_exc:
-        # cycle-9/D-AUDIT-1032: narrow exceptions + observability.
+        # D-AUDIT-1032: narrow exceptions + observability.
         # ImportError — tenancy missing, AttributeError — context API
         # change, RuntimeError — context unavailable.
         import logging
@@ -94,7 +94,7 @@ def _record_warmup(pool: str, duration_ms: float, success: bool) -> None:
         try:
             _WARMUP_DURATION.labels(pool=pool).observe(duration_ms)
         except (AttributeError, TypeError, ValueError) as observe_exc:
-            # cycle-9/D-AUDIT-930: narrow exceptions + observability.
+            # D-AUDIT-930: narrow exceptions + observability.
             # AttributeError — histogram API change, TypeError — invalid
             # arg type, ValueError — invalid label value. Bare `except
             # Exception` маскировал unrelated runtime errors.
@@ -112,7 +112,7 @@ def _record_warmup(pool: str, duration_ms: float, success: bool) -> None:
         try:
             _WARMUP_FAILURES.labels(pool=pool).inc()
         except (AttributeError, TypeError, ValueError) as inc_exc:
-            # cycle-9/D-AUDIT-930: см. выше — тот же narrow для counter inc.
+            # D-AUDIT-930: см. выше — тот же narrow для counter inc.
             import logging
 
             logging.getLogger(__name__).debug(
@@ -131,7 +131,7 @@ def _record_reconnect(pool: str) -> None:
         try:
             _POOL_RECONNECTS.labels(pool=pool).inc()
         except (AttributeError, TypeError, ValueError) as reconnect_exc:
-            # cycle-9/D-AUDIT-930: см. выше — тот же narrow для reconnect counter.
+            # D-AUDIT-930: см. выше — тот же narrow для reconnect counter.
             import logging
 
             logging.getLogger(__name__).debug(
@@ -301,7 +301,7 @@ class PoolWarmup:
         min_connections: int = 3,
         timeout_seconds: float = 5.0,
     ) -> WarmupResult:
-        """Прогреть HTTPX OutboundHttpClient серией HEAD-запросов (S13 K2 W7).
+        """Прогреть HTTPX OutboundHttpClient серией HEAD-запросов.
 
         Args:
             client: ``OutboundHttpClient`` или ``httpx.AsyncClient`` с ``head()``.
@@ -337,7 +337,7 @@ class PoolWarmup:
     async def warmup_graylog(
         self, sink: Any, *, ping_count: int = 3, timeout_seconds: float = 3.0
     ) -> WarmupResult:
-        """Прогреть Graylog TCP-pool серией keepalive GELF-чанков (S13 K2 W7).
+        """Прогреть Graylog TCP-pool серией keepalive GELF-чанков.
 
         Args:
             sink: GraylogSink с методом ``async def emit_keepalive()`` или
@@ -374,7 +374,7 @@ class PoolWarmup:
 
 
 class PoolReconnectMonitor:
-    """Фоновая задача, мониторит health пулов и переинициализирует при reconnect (S13 K2 W7).
+    """Фоновая задача, мониторит health пулов и переинициализирует при reconnect.
 
     Args:
         pools: Dict ``{"name": healthcheck_callable}``. Callable должен быть

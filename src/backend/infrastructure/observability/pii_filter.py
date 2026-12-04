@@ -30,7 +30,7 @@ from typing import Any
 
 __all__ = ("mask_pii", "redact_for_observability")
 
-# S222: Email/Phone/Card shared via core.security.pii_patterns.
+# Email/Phone/Card shared via core.security.pii_patterns.
 # S219: SNILS/INN/RU_PASSPORT (single source of truth).
 from src.backend.core.security.pii_patterns import CARD as _CARD
 from src.backend.core.security.pii_patterns import INN as _INN

@@ -18,7 +18,7 @@ RedisKind = Literal["cache", "queue", "limits"]
 
 
 class ConnectionMixin(_RedisClientProtocol):
-    """connection lifecycle (_build_client, get_client, reset, close, ensure/check) для RedisClient. S59 W3 extraction."""
+    """connection lifecycle (_build_client, get_client, reset, close, ensure/check) для RedisClient. extraction."""
 
     __slots__ = ()
 
@@ -56,7 +56,7 @@ class ConnectionMixin(_RedisClientProtocol):
                 ssl_ca_certs=self.settings.ca_bundle,
             )
 
-        # Sentinel-режим (S59 W2): master-replica failover. Sentinel
+        # Sentinel-режим: master-replica failover. Sentinel
         # автоматически обнаруживает текущий master и переключает клиент
         # при failover. ``master_for`` возвращает клиент с прозрачным
         # failover (redis-py обрабатывает обновление IP master).

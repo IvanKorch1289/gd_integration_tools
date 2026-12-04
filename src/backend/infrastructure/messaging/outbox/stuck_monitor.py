@@ -1,4 +1,4 @@
-"""Stuck-pending monitor — periodic gauge updater для Prometheus (S72 W2).
+"""Stuck-pending monitor — periodic gauge updater для Prometheus.
 
 Назначение:
     Периодически вызывает :func:`count_stuck_pending` из
@@ -15,7 +15,7 @@
       через :func:`stop_outbox_stuck_monitor`.
     * Никаких ``time.sleep`` — только ``asyncio.sleep``.
 
-Wave: ``[wave:s72/w2-stuck-monitor]``.
+Wave: ````.
 
 Использование::
 
@@ -54,7 +54,7 @@ __all__ = (
 
 _logger = get_logger("infrastructure.messaging.outbox.stuck_monitor")
 
-#: Prometheus gauge для outbox stuck-pending count (S72 W2).
+#: Prometheus gauge для outbox stuck-pending count.
 #: Optional import — graceful no-op если prometheus_client не установлен.
 try:  # pragma: no cover - prometheus_client optional
     from prometheus_client import Gauge as _PromGauge
@@ -156,7 +156,7 @@ class OutboxStuckMonitor:
         _logger.info("OutboxStuckMonitor stopped")
 
     async def _sample_loop(self) -> None:
-        """Periodic gauge update loop (S81 W2: per-transport)."""
+        """Periodic gauge update loop (per-transport)."""
         while self._running:
             try:
                 await self._sample_once()
@@ -169,7 +169,7 @@ class OutboxStuckMonitor:
             await asyncio.sleep(self._sample_interval)
 
     async def _sample_once(self) -> None:
-        """Один sample (S81 W2, ND-001 step 5): per-transport breakdown.
+        """Один sample (ND-001 step 5): per-transport breakdown.
 
         Calls:
           * count_stuck_pending → aggregate gauge (label=transport='_aggregate_')

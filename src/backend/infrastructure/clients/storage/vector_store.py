@@ -1,6 +1,6 @@
 """Vector store backends — facade module (RE_AUDIT_2026-08-25 split).
 
-Wave 6: god-object refactor 1/5. Original 599-LOC file split into:
+god-object refactor 1/5. Original 599-LOC file split into:
 * :mod:`qdrant` — QdrantVectorStore (default prod backend, no CVE)
 * :mod:`chroma` — ChromaVectorStore (gated by CVE protection)
 * :mod:`faiss` — FAISSVectorStore (in-memory, dev/tests)
@@ -11,7 +11,7 @@ factory function) so existing callers (``tests``, ``infrastructure/cache/rag``,
 work without modification.
 
 ABC :class:`BaseVectorStore` lives in ``core/interfaces/vector_store.py``
-(Wave 6 original).
+(original).
 """
 
 from __future__ import annotations

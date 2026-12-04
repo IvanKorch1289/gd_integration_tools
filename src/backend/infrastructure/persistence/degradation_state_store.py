@@ -1,4 +1,4 @@
-"""Persistence layer для ``DegradationManager`` (S13 K2 W4).
+"""Persistence layer для ``DegradationManager``.
 
 Хранит текущий :class:`DegradationMode` + историю transitions. На production
 рекомендуется Redis-implementation; на dev_light — in-memory fallback.

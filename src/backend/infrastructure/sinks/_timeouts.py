@@ -1,4 +1,4 @@
-"""Cycle 12 swarm: default HTTP/network timeouts for sink operations.
+"""default HTTP/network timeouts for sink operations.
 
 Centralizes hardcoded numeric defaults previously scattered across
 8 sink modules. Per D421 (constants module for timeouts), this

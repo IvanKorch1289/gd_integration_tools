@@ -1,4 +1,4 @@
-"""Resolver: определяет ``dlq_class`` для envelope на основании route manifest (S13 K3 W4).
+"""Resolver: определяет ``dlq_class`` для envelope на основании route manifest.
 
 Используется в DLQ writers (4 транспорта) до записи: заполняет ``dlq_class``
 и применяет policy retention.

@@ -1,6 +1,6 @@
-"""Async MongoDB client через ``pymongo.AsyncMongoClient`` (S31 Task 7).
+"""Async MongoDB client через ``pymongo.AsyncMongoClient``.
 
-S31 Task 7: мигрировано с ``motor.motor_asyncio.AsyncIOMotorClient`` на
+мигрировано с ``motor.motor_asyncio.AsyncIOMotorClient`` на
 ``pymongo.AsyncMongoClient`` (native async, available in PyMongo 4.9+).
 Motor is in maintenance mode per MongoDB official guidance; PyMongo native
 async is the recommended path.
@@ -26,9 +26,8 @@ class MongoDBClient:
     """Асинхронный MongoDB клиент через ``pymongo.AsyncMongoClient``.
 
     Implements ManagedResource pattern (start/stop + health check).
-    S181: добавлен Circuit Breaker + Retry через :func:`resilient` decorator
     для критических операций (find, insert, update, delete).
-    S31 Task 7: мигрировано с motor на pymongo native async.
+    мигрировано с motor на pymongo native async.
     """
 
     def __init__(
@@ -40,7 +39,7 @@ class MongoDBClient:
         tls_enabled: bool = False,
         tls_ca_file: str | None = None,
     ) -> None:
-        # S182: TLS/SSL support (security hardening для банковской шины)
+        # TLS/SSL support (security hardening для банковской шины)
         self._tls_enabled = tls_enabled
         self._tls_ca_file = tls_ca_file
         self._url = connection_url
@@ -56,7 +55,7 @@ class MongoDBClient:
         Uses :class:`pymongo.AsyncMongoClient` (PyMongo >= 4.9). Previously
         used ``motor.motor_asyncio.AsyncIOMotorClient`` (deprecated upstream).
         """
-        # S182: TLS configuration
+        # TLS configuration
         tls_options: dict[str, Any] | None = None
         if self._tls_enabled:
             tls_options = {"tls": True}
@@ -68,7 +67,7 @@ class MongoDBClient:
         }
         if tls_options:
             client_kwargs.update(tls_options)
-        # S31 Task 7: native async client (PyMongo 4.9+). No wrapper layer.
+        # native async client (PyMongo 4.9+). No wrapper layer.
         from pymongo import AsyncMongoClient
 
         self._client = AsyncMongoClient(self._url, **client_kwargs)
@@ -145,7 +144,7 @@ class MongoDBClient:
             List of matching documents.
 
         Note:
-            S181: Circuit Breaker "mongodb_find" + 3 retry attempts.
+            Circuit Breaker "mongodb_find" + 3 retry attempts.
 
         """
         cursor = self.db[collection].find(query or {}, projection)
@@ -194,9 +193,8 @@ class MongoDBClient:
         ordered: bool = True,
         batch_size: int = 1000,
     ) -> list[str]:
-        """Insert multiple documents в батчах (S182 I-4.4).
+        """Insert multiple documents в батчах (I-4.4).
 
-        S182: добавлен ``batch_size`` и ``ordered`` параметры.
         При ``batch_size > 0`` — chunks для защиты от OOM при больших bulk-операциях.
 
         Args:
@@ -348,7 +346,7 @@ class MongoDBClient:
     async def health_check(
         self, *, mode: Literal["fast", "deep"] = "fast"
     ) -> dict[str, Any]:
-        """Health probe для HealthAggregator (Sprint 170 M2 Phase 1)."""
+        """Health probe для HealthAggregator."""
         try:
             import time
 

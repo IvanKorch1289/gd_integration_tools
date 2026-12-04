@@ -1,4 +1,4 @@
-r"""RedisClient package (S59 W3 decomp from redis.py 647 LOC).
+r"""RedisClient package.
 
 32 methods decomposed в 4 mixin files:
 - ``connection_mixin.py`` (6): _build_client, get_client, reset_client, close, ensure_connected, check_connection
@@ -38,19 +38,19 @@ RedisKind = Literal["cache", "queue", "limits"]
 
 
 from src.backend.infrastructure.clients.storage.redis._protocol import (
-    _RedisClientProtocol,  # S146 W1: re-export для test imports
+    _RedisClientProtocol,
 )
 from src.backend.infrastructure.clients.storage.redis.cache_mixin import (
-    CacheMixin,  # S59 W3: MRO
+    CacheMixin,  # MRO
 )
 from src.backend.infrastructure.clients.storage.redis.connection_mixin import (
-    ConnectionMixin,  # S59 W3: MRO
+    ConnectionMixin,  # MRO
 )
 from src.backend.infrastructure.clients.storage.redis.helpers_mixin import (
-    HelpersMixin,  # S59 W3: MRO
+    HelpersMixin,  # MRO
 )
 from src.backend.infrastructure.clients.storage.redis.stream_mixin import (
-    StreamMixin,  # S59 W3: MRO
+    StreamMixin,  # MRO
 )
 
 __all__ = (
@@ -65,7 +65,7 @@ __all__ = (
 class RedisClient(ConnectionMixin, CacheMixin, HelpersMixin, StreamMixin):
     """Redis client (4 mixins = 25 methods + 4 core)."""
 
-    # S149 W1: declare slots matching ``__init__`` instance attributes.
+    # declare slots matching ``__init__`` instance attributes.
     # ``__slots__ = ()`` declared in S43-45 refactor (commit 58f4d73) left
     # the class with no ``__dict__`` AND no slot names — so ``__init__``
     # raised ``AttributeError: 'RedisClient' object has no attribute
@@ -74,7 +74,7 @@ class RedisClient(ConnectionMixin, CacheMixin, HelpersMixin, StreamMixin):
     # either stubbed ``__init__`` or never exercised ``RedisClient()``.
     __slots__ = ("_breakers", "_clients", "_locks", "logger", "settings")
 
-    # D-AUDIT-20814 fix (cycle 224) + D-AUDIT-20818 (cycle 226):
+    # D-AUDIT-20814 fix + D-AUDIT-20818:
     # public ``ping()`` И ``health_check()`` для health-check'ов.
     # Раньше \`RedisClient\` не inheritил от \`ManagedAsyncClient\`,
     # а only 4 mixins. Caller \`setup_infra/health.py\` вызывал
@@ -111,7 +111,7 @@ class RedisClient(ConnectionMixin, CacheMixin, HelpersMixin, StreamMixin):
         except Exception as exc:
             return {"status": "down", "error": str(exc)[:200]}
 
-    # D-AUDIT-20815 fix (cycle 225): public ``pubsub()`` for HITL signal store.
+    # D-AUDIT-20815 fix: public ``pubsub`` for HITL signal store.
     # Caller: ``src/backend/services/workflows/hitl_signal_store_redis.py:328``
     #   \`pubsub = client.pubsub()\`
     # но RedisClient не expose'ил \`pubsub\` (только StreamMixin для
@@ -178,7 +178,7 @@ class RedisClient(ConnectionMixin, CacheMixin, HelpersMixin, StreamMixin):
     def client(self) -> RedisClient:
         """Self-reference для backward-compat ``redis_client.client.*``.
 
-        S146 W2: некоторые caller'ы (ai_sanitizer, cache/factory) ожидают
+        некоторые caller'ы (ai_sanitizer, cache/factory) ожидают
         доступ к RedisClient через ``.client``. Возвращаем ``self``.
         """
         return self
@@ -198,7 +198,7 @@ class RedisClient(ConnectionMixin, CacheMixin, HelpersMixin, StreamMixin):
 
 
 def get_redis_client() -> RedisClient:
-    """Lazy singleton ``RedisClient`` (Wave 6.1).
+    """Lazy singleton ``RedisClient``.
 
     Создаёт ``asyncio.Lock``-и в ``__init__`` — отложено до первого
     обращения, чтобы избежать привязки к event-loop'у времён импорта.

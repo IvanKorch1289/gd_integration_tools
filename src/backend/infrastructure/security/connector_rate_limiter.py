@@ -1,4 +1,4 @@
-"""Per-connector rate limiter (Security Wave S1).
+"""Per-connector rate limiter (Security).
 
 Унифицированный rate-limit для всех не-HTTP коннекторов (sources, sinks,
 storage). Каждый connector регистрирует свой bucket при первом использовании,
