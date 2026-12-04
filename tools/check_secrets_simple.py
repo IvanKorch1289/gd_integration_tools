@@ -1,4 +1,4 @@
-"""Secret-leakage detector (S173 M8.4 — DX/security).
+"""Secret-leakage detector (DX/security).
 
 Lightweight pre-commit hook для pre-push security gate. Detects
 common secret patterns в source code (PEM blocks, JWT, AWS, generic
@@ -31,7 +31,7 @@ from typing import NamedTuple
 
 _ROOT = Path(__file__).resolve().parents[1]
 
-# S173 M8.4: directory allowlist (NE scan in venvs/build artifacts).
+# directory allowlist (NE scan in venvs/build artifacts).
 _SCAN_DIRS: tuple[str, ...] = ("src", "tests", "tools")
 
 # 2026-10-16: allowlist опубликованных вендорами демо-значений.
@@ -39,7 +39,7 @@ _SCAN_DIRS: tuple[str, ...] = ("src", "tests", "tools")
 # проверена вручную (см. обоснование в самом файле).
 _ALLOWLIST_FILE = _ROOT / "tools" / "check_secrets_simple_allowlist.txt"
 
-# S173 M8.4: high-confidence secret patterns.
+# high-confidence secret patterns.
 _PATTERNS: tuple[tuple[str, re.Pattern[str]], ...] = (
     ("aws_access_key", re.compile(r"AKIA[0-9A-Z]{16}")),
     (
@@ -202,7 +202,7 @@ def main(argv: list[str] | None = None) -> int:
     findings = _apply_allowlist(findings)
 
     if args.json:
-        # S176 M11.3: JSON output mode для CI integration.
+        # JSON output mode для CI integration.
         import json as _json
 
         # Group findings по pattern_name для JSON aggregation.

@@ -1,13 +1,13 @@
-"""SKB-Техно клиент для credit_pipeline (Sprint 7 Team T3).
+"""SKB-Техно клиент для credit_pipeline (Team T3).
 
-Wave: ``[wave:s7/team-03-credit-1st-client]``. Каноническая точка
+Wave: ````. Каноническая точка
 для credit-pipeline V11 (R-V15-13: per-service timeouts через
 :class:`BaseExternalAPIClient` + :class:`OutboundHttpClient` (WAF)).
 
 Под feature_flag.credit_pipeline_v2 (default-OFF):
 * при ON используется этот клиент (через ``get_credit_skb_client``);
 * при OFF callsites продолжают использовать legacy
-  ``services.integrations.skb.APISKBService`` (миграция Sprint 8).
+  ``services.integrations.skb.APISKBService`` (миграция).
 
 После flip default-ON legacy-клиент станет shim'ом → этот файл.
 """
@@ -149,7 +149,7 @@ def get_credit_skb_client() -> CreditSKBClient:
     return _credit_skb_client_instance
 
 
-# B-101 fix (cycle 1): module-level callable для DSL ``call_function``.
+# B-101 fix: module-level callable для DSL ``call_function``.
 # Метод ``CreditSKBClient.get_result`` не виден через ``getattr(module, ...)``,
 # поэтому оборачиваем в top-level функцию, совместимую с контрактом
 # ``call_function``: ``fn(payload: dict) -> Any`` (sync или async).

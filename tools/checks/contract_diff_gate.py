@@ -45,7 +45,7 @@ References:
     - api_fuzz_runner.py (REST fuzzing).
     - /grpc/schema/json (gRPC proto JSON).
     - GraphQL introspection.
-    - Sprint 6 K2 schemathesis integration.
+    - schemathesis integration.
 """
 
 from __future__ import annotations

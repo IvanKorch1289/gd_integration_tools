@@ -1,4 +1,4 @@
-"""Двусторонний аудит конфигурации (W20.1+W20.2) + CI-гейт (Wave 13 Q16).
+"""Двусторонний аудит конфигурации (W20.1+W20.2) + CI-гейт (Q16).
 
 Сверяет YAML-конфигурацию (``config_profiles/base.yml`` + overlay активного
 профиля) с моделями ``BaseSettingsWithLoader`` из ``src/backend/core/config/``.
@@ -13,7 +13,7 @@
     * missing-secret: secret-поле (по имени или ``SecretStr``),
       отсутствующее в ``.env.example``.
 
-Зачем гейт (Wave 13 Q16)
+Зачем гейт (Q16)
 ------------------------
 Механизм загрузки конфигурации ТИХО отбрасывает неизвестные YAML-ключи
 (``FilteredSettingsSource._filter_data``): опечатка в имени = тихая потеря
@@ -64,7 +64,7 @@ from typing import Any
 import yaml
 
 ROOT = Path(__file__).resolve().parents[1]
-# cycle-7/D-AUDIT-701 fix: real path is src/backend/core/config/ (was src/core/config/)
+# D-AUDIT-701 fix: real path is src/backend/core/config/ (was src/core/config/)
 # Сканируем весь core: yaml-модели лежат не только в core/config
 # (например core/scaling/granian_tuning.py → группа "granian").
 CONFIG_DIR = ROOT / "src" / "backend" / "core"
@@ -82,7 +82,7 @@ from tools.config_secret_rules import (  # noqa: E402
     is_secret_field,
 )
 
-#: Baseline известного долга (Wave 13 Q16).
+#: Baseline известного долга (Q16).
 ALLOWLIST_PATH = ROOT / "tools" / "config_audit_allowlist.txt"
 
 #: ADR-0403: явный allowlist класса ``missing-secret`` (с обоснованиями).

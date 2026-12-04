@@ -1,6 +1,6 @@
-"""CI-runnable audit: detect new ``stdlib logging`` uses в src/backend (S100 W4).
+"""CI-runnable audit: detect new ``stdlib logging`` uses в src/backend.
 
-Background (S93-S100 ratchet):
+Background (ratchet):
     22 files были мигрированы с stdlib ``logging`` → ``src.backend.core.logging``
     (facade поверх structlog). 7 файлов legitimately остаются на stdlib
     (type annotation, stdlib Handler class, tenacity DEBUG constant,
@@ -17,7 +17,7 @@ Background (S93-S100 ratchet):
     python tools/audit_stdlib_logging.py          # human-readable report
     python tools/audit_stdlib_logging.py --ci     # CI mode (exit 1 on new)
 
-Используется в pre-push gate (per ``S100 W4 plan``) — блокирует случайный
+Используется в pre-push gate (per `` plan``) — блокирует случайный
 import stdlib logging в новых файлах.
 """
 from __future__ import annotations

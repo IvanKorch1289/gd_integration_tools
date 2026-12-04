@@ -1,4 +1,4 @@
-"""S106 W5 — ``check_test_baseline.py``: gate для pytest regressions.
+"""``check_test_baseline.py``: gate для pytest regressions.
 
 CI-runnable script. Запускает ``pytest tests/unit`` и сравнивает результат
 с allowlist pre-existing failures. Exit codes:
@@ -13,8 +13,8 @@ extra"``, ``"loaders.py: NameError pre-existing"``). При matching
 failing test'а с allowlist — failure классифицируется как
 ``PRE_EXISTING``, не считается регрессией.
 
-S106 W5 scope: baseline establishment + skeleton. Расширенная
-интеграция с junit-xml и parallel-mode — S106+ W6+ (multi-wave).
+scope: baseline establishment + skeleton. Расширенная
+интеграция с junit-xml и parallel-mode — (multi-wave).
 
 Использование::
 

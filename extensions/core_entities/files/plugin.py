@@ -1,4 +1,4 @@
-"""V11 plugin entry для core_entities_files (Sprint 7, R-V15-16).
+"""V11 plugin entry для core_entities_files (R-V15-16).
 
 Минимальный BasePlugin-наследник: миграция File-ресурса из ядра.
 Тяжёлая логика (сервис + репозиторий) живёт в подмодулях ``services/``

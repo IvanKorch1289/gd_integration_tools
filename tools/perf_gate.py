@@ -1,11 +1,11 @@
-"""ADR-0055 — Performance gate CLI (Sprint 6 K2 — расширенный baseline.json режим).
+"""ADR-0055 — Performance gate CLI (расширенный baseline.json режим).
 
 Запускает locust-сценарий + анализирует метрики по порогам.
 
 Два режима:
 
 1. **Аргумент-режим** — пороги задаются через --rps-floor/--p95-max-ms/--p99-max-ms.
-2. **Baseline-режим** — пороги читаются из ``tests/perf/baseline.json`` (Sprint 6 K2):
+2. **Baseline-режим** — пороги читаются из ``tests/perf/baseline.json``:
    - per-endpoint лимиты;
    - global agregated лимит;
    - feature-flag ``perf_gate_strict`` определяет, блокировать ли при нарушении.
@@ -21,7 +21,7 @@
         --p99-max-ms 500 \\
         --report tests/perf/reports/perf_$(date +%s).json
 
-Использование (Sprint 6 baseline-режим, warn-only)::
+Использование (baseline-режим, warn-only):
 
     python tools/perf_gate.py \\
         --scenario tests/perf/locust_baseline.py \\
@@ -34,7 +34,7 @@ Exit-codes:
 * ``1`` — нарушен хотя бы один порог при включённом ``perf_gate_strict``;
 * ``2`` — error (нет locust / нет сценария / locust-fail).
 
-S63 W3: миграция argparse → typer+rich. CLI interface (имена флагов,
+миграция argparse → typer+rich. CLI interface (имена флагов,
 exit-коды, формат вывода) preserved для backward compat.
 """
 
@@ -314,7 +314,7 @@ def main(
         _err_console.print(f"ERROR: {metrics['error']}")
         raise typer.Exit(code=EXIT_ERROR)
 
-    # Sprint 6 K2: baseline-режим переопределяет CLI-пороги.
+    # baseline-режим переопределяет CLI-пороги.
     if args.baseline is not None:
         baseline_data = _load_baseline(args.baseline)
         if not baseline_data:

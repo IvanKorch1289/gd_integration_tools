@@ -1,13 +1,12 @@
-"""S168 W15 P2-10: filter_schemas для Orderkinds.
+"""filter_schemas для Orderkinds.
 
-S168 W15 P2-10: moved from src/backend/schemas/filter_schemas/orderkinds.py
 to extensions/core_entities/orderkinds/schemas/filter.py per master prompt v8 P2-10.
 """
 
 from fastapi_filter.contrib.sqlalchemy import Filter
 
-# S106 W3: OrderKind model migrated to extensions/core_entities/orderkinds/domain/models/.
-# S168 W14 P2-10 closure: updated from legacy src.backend.core.domain.models.orderkinds.
+# OrderKind model migrated to extensions/core_entities/orderkinds/domain/models/.
+# updated from legacy src.backend.core.domain.models.orderkinds.
 from extensions.core_entities.orderkinds.domain.models import (  # noqa: E402,F401
     OrderKind,
 )

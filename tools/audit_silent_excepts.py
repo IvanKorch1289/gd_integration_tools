@@ -1,4 +1,4 @@
-"""S48 W4 AST audit — find suspicious except: pass patterns.
+"""AST audit — find suspicious except: pass patterns.
 
 Distinguishes:
 - CRITICAL: bare except (catches SystemExit, KeyboardInterrupt, etc.)

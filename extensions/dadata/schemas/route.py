@@ -1,6 +1,5 @@
-"""S168 W17 P2-10: route_schemas для DaData.
+"""route_schemas для DaData.
 
-S168 W17 P2-10: moved from src/backend/schemas/route_schemas/dadata.py
 to extensions/dadata/schemas/route.py per master prompt v8 P2-10.
 DaData is cross-cutting (external geolocation API) — own extension.
 """

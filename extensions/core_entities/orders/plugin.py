@@ -1,4 +1,4 @@
-"""V11 plugin entry для core_entities_orders (Sprint 7, R-V15-16).
+"""V11 plugin entry для core_entities_orders (R-V15-16).
 
 Минимальный BasePlugin-наследник: реализует lifecycle-хуки для миграции
 Order-ресурса из ядра в extensions/. Тяжёлая логика (сервис + репозиторий)

@@ -37,7 +37,7 @@ Pydantic Settings в ``src/backend/core/config/``.
     0 — нет HIGH violations;
     1 — есть HIGH violations или (с --strict) MEDIUM.
 
-MINIMAX W11 P0-2 (cycle 157): закрывает configuration matrix gap из
+MINIMAX: закрывает configuration matrix gap из
 strategic analysis (2026-09-22). ADR-0335.
 """
 

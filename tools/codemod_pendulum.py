@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Codemod: stdlib datetime → pendulum (S61 W3 full migration).
+"""Codemod: stdlib datetime → pendulum (full migration).
 
 Strategy: pendulum.DateTime IS datetime.datetime (subclass), поэтому
 ``from pendulum import DateTime as datetime`` — drop-in replacement.

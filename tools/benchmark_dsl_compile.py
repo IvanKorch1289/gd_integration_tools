@@ -1,4 +1,4 @@
-"""Benchmark DSL workflow compile-stage (S172 M7.3 ARC-010 sub-task).
+"""Benchmark DSL workflow compile-stage (ARC-010 sub-task).
 
 M7.3 lightweight scope: measure DSL workflow compilation latency
 (``compile_workflow``) и validate-этап performance. Pure observability

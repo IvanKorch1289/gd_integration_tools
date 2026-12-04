@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 """AST-сканер для авто-обнаружения capabilities в plugin-коде (V15 GAP Gap 4).
 
-S62 W3: мигрирован с ``argparse`` на ``typer`` + ``rich`` (libraries > custom,
+мигрирован с ``argparse`` на ``typer`` + ``rich`` (libraries > custom,
 per v22 п.5). Сохранены: typer-native entry ``app_main`` + legacy
 ``main()`` callback для backward-compat.
 
@@ -206,7 +206,7 @@ def app_main(
     ),
 ) -> None:
     """Typer-native entry для AST capability discovery."""
-    _ = recursive  # accepted but ignored (TODO S62+)
+    _ = recursive  # accepted but ignored (TODO)
 
     plugin_file = _resolve_plugin_path(plugin_path)
     if plugin_file is None:
@@ -227,7 +227,7 @@ def app_main(
 
 
 def main(argv: list[str] | None = None) -> int:
-    """Backward-compat CLI entry (S58 W2 pattern)."""
+    """Backward-compat CLI entry (pattern)."""
     if argv is None:
         argv = sys.argv[1:]
     try:

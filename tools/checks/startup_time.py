@@ -1,4 +1,4 @@
-"""Startup-time gate (Sprint 9 K3 W3 + K1 W6, расширен Sprint 10 K2 W3).
+"""Startup-time gate (расширен).
 
 Измеряет время холодного импорта ключевых модулей и валидирует, что:
 
@@ -91,7 +91,7 @@ def measure_import(module: str) -> float:
     cached модули родителя. Возвращает время импорта в секундах;
     ``float('inf')`` если subprocess failed.
 
-    Fix (cycle 158+ bug): subprocess stdout был загрязнён Vault
+    Fix (bug): subprocess stdout был загрязнён Vault
     structlog output (hvac missing → repeated error logging при cold
     import config loader). ``float(stdout.strip())`` падал с
     ValueError → ``inf`` для всех 7 critical modules. Новый подход:
@@ -188,7 +188,7 @@ _MARKER_PREFIX = "STARTUP_TIME_MARKER:"
 def _extract_elapsed_from_stdout(stdout: str) -> float:
     """Извлекает elapsed time из subprocess stdout.
 
-    Strategy (cycle 158+ measurement fix):
+    Strategy (measurement fix):
     1. Primary: marker-based extraction — search for ``STARTUP_TIME_MARKER:<float>``
        в stdout lines. Устойчив к stdout pollution (structlog, Vault logger, etc.).
     2. Fallback: legacy behavior — ``float(stdout.strip().splitlines()[-1])``.

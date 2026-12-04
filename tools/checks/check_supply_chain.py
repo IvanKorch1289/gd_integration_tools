@@ -9,7 +9,7 @@
         4. ``cosign_sign.py`` — cosign artifact signing (опционально, требует
            ARTIFACT и KEY env)
 
-    Соответствует Sprint 6 К1 wave [wave:s6/k1-supply-chain-full-gate] и
+    Соответствует К1 и
     BLOCKER #4 closure (KNOWN_ISSUES.md).
 
 Использование:

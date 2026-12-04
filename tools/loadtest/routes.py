@@ -1,4 +1,4 @@
-"""Lightweight async load test scaffold (S55 W5).
+"""Lightweight async load test scaffold.
 
 Проверяет throughput DSL routes под нагрузкой. Pure stdlib + asyncio.
 Запуск: ``python -m tools.loadtest.routes --route-id <id> --rps 100 --duration 30``

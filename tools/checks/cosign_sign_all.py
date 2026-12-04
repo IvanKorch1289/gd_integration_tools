@@ -1,10 +1,10 @@
-"""Multi-artifact cosign signing pipeline (S7 K1 closure).
+"""Multi-artifact cosign signing pipeline.
 
 Назначение:
     Подписывает все release-артефакты единым проходом через ``cosign sign-blob``
     (для файловых артефактов) и ``cosign sign`` (для OCI container images).
     Используется в release-pipeline для финального supply-chain gate
-    [wave:s7/k1-supply-chain-finale].
+.
 
     Покрываемые артефакты:
 

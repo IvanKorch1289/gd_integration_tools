@@ -1,7 +1,7 @@
 """Custom-code audit через vulture (mortal-code detector).
 
 Назначение:
-    Sprint 6 К1 wave [s6/k1-custom-code-audit]. Запускает
+    К1 wave [s6/k1-custom-code-audit]. Запускает
     ``vulture --min-confidence 80 src/backend`` и сопоставляет с
     allowlist в ``tools/checks/custom_code_allowlist.txt``.
 

@@ -1,6 +1,6 @@
 """Проверка docstring/description/example у @service_dsl сервисов.
 
-S59 W1 (libraries > custom, v22 п.5): мигрирован с ``argparse`` на
+(libraries > custom, v22 п.5): мигрирован с ``argparse`` на
 ``typer`` + ``rich``.
 
 Назначение:
@@ -13,7 +13,7 @@ S59 W1 (libraries > custom, v22 п.5): мигрирован с ``argparse`` на
            ``Пример::``/``Примеры::``) в docstring.
 
     Без этого AsyncAPI/Sphinx-autodoc/Schema Registry UI не получают
-    осмысленные описания endpoint'ов, что нарушает Sprint 6 DoD
+    осмысленные описания endpoint'ов, что нарушает
     «CI docs-gate зелёный».
 
 Использование:

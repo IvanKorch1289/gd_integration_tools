@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Typer-based Rich CLI for developer experience (GAP-DX-1 S35).
+"""Typer-based Rich CLI for developer experience (GAP-DX-1).
 
 Provides subcommands to manage routes, workflows, cache, and agents
 via the admin REST API on localhost:8000.

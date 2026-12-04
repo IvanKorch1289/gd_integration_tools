@@ -8,7 +8,7 @@ Pipeline:
 5. LLM call to generate structured report.
 6. Validate report format and length.
 
-Fail-CLOSED contract (cycle-5/D-AUDIT-503):
+Fail-CLOSED contract (D-AUDIT-503):
 - Если search вернул пустые данные — raise InsufficientDataError ДО LLM,
   чтобы LLM не галлюцинировал отчёт без фактов.
 - Если LLM недоступен — raise LLMUnavailableError (НЕ возвращать prompt
@@ -26,7 +26,7 @@ logger = get_logger("osint_agent.workflow")
 from typing import Any
 
 
-# cycle-5/D-AUDIT-503: domain-specific fail-CLOSED exceptions.
+# D-AUDIT-503: domain-specific fail-CLOSED exceptions.
 class LLMUnavailableError(Exception):
     """LLM gateway недоступен — fail-CLOSED, не возвращаем prompt template."""
 
@@ -241,7 +241,7 @@ def validate_report(raw_text: str) -> dict[str, Any]:
 
 
 async def _scrape_url(url: str, *, max_chars: int = 2000) -> str:
-    """Scrape URL content via OutboundHttpClient (D-AUDIT-A2-02 fix cycle 1).
+    """Scrape URL content via OutboundHttpClient (D-AUDIT-A2-02 fix).
 
     Ранее использовался прямой httpx.AsyncClient — обходил WAF-coverage gate.
     Заменён на OutboundHttpClient (WAF pre-hook + capability-gate active).
@@ -265,7 +265,7 @@ async def _scrape_url(url: str, *, max_chars: int = 2000) -> str:
 async def _search_multi_provider(
     query: str, *, max_results: int = 10
 ) -> dict[str, Any]:
-    """Search через Tavily + Perplexity + scraping (Sprint 170 M3 dir 11).
+    """Search через Tavily + Perplexity + scraping (dir 11).
 
     Returns dict с результатами от каждого провайдера + scraped content.
     """
@@ -299,7 +299,7 @@ async def _search_multi_provider(
 
 
 def _all_search_results_empty(*results: dict[str, Any]) -> bool:
-    """cycle-5/D-AUDIT-503: True если во всех 3 search-результатах все провайдеры пусты.
+    """D-AUDIT-503: True если во всех 3 search-результатах все провайдеры пусты.
 
     Пустой = None / [] / {} / "" (после failure-handler search возвращает такие
     sentinel-значения). Если хоть один провайдер дал непустой результат — НЕ пусто.
@@ -317,7 +317,7 @@ def _all_search_results_empty(*results: dict[str, Any]) -> bool:
 async def run_osint(payload: dict[str, Any]) -> dict[str, Any]:
     """Execute OSINT workflow for a company by INN.
 
-    Pipeline (Sprint 170 M3):
+    Pipeline:
     1. Validate INN
     2. Multi-provider search: Tavily + Perplexity + scraping
     3. LLM summarization via OpenAI-compatible provider
@@ -331,9 +331,9 @@ async def run_osint(payload: dict[str, Any]) -> dict[str, Any]:
 
     Raises:
         ValueError: If INN is invalid.
-        InsufficientDataError: All search providers returned empty (cycle-5/D-AUDIT-503).
+        InsufficientDataError: All search providers returned empty (D-AUDIT-503).
             Caller should treat as ``{"status": "insufficient_data", "report": None}``.
-        LLMUnavailableError: LLM gateway failed (cycle-5/D-AUDIT-503). Caller should
+        LLMUnavailableError: LLM gateway failed (D-AUDIT-503). Caller should
             treat as ``{"status": "insufficient_data", "report": None}``.
     """
     inn = str(payload.get("inn", "")).strip()
@@ -353,7 +353,7 @@ async def run_osint(payload: dict[str, Any]) -> dict[str, Any]:
         results_courts = {"perplexity": None, "tavily": None, "scraped": []}
         results_negative = {"perplexity": None, "tavily": None, "scraped": []}
 
-    # cycle-5/D-AUDIT-503 (BL-P0-002): fail-CLOSED — если все 3 search providers
+    # D-AUDIT-503 (BL-P0-002): fail-CLOSED — если все 3 search providers
     # вернули None/empty, НЕ вызываем LLM (иначе LLM галлюцинирует отчёт без фактов).
     if _all_search_results_empty(results_general, results_courts, results_negative):
         logger.error(
@@ -372,7 +372,7 @@ async def run_osint(payload: dict[str, Any]) -> dict[str, Any]:
         results_negative=results_negative,
     )
 
-    # cycle-5/D-AUDIT-503 (BL-P0-001): fail-CLOSED — при LLM failure поднимаем
+    # D-AUDIT-503 (BL-P0-001): fail-CLOSED — при LLM failure поднимаем
     # доменное исключение вместо fallback `raw_text = prompt` (это эхо template
     # как валидный отчёт — compliance risk).
     try:

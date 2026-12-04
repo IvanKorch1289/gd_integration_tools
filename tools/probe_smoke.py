@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Sprint 17 P1-16: HTTP smoke probe harness для gd_integration_tools.
+"""HTTP smoke probe harness для gd_integration_tools.
 
 Проверяет:
 1. Public endpoints (no auth) — должны return 200

@@ -25,7 +25,7 @@ extension'а. Вместо:
 ALLOWED["extensions"]={"core"}).  Канонический plugin.py.j2 template
 должен быть обновлён чтобы использовать этот prelude (см. P1 план).
 
-Импортировано по статистике (S168 W9): 10× BasePlugin, 5× load_plugin_manifest,
+Импортировано по статистике: 10× BasePlugin, 5× load_plugin_manifest,
 4× BaseService, 4× SQLAlchemyRepository, 3× ServiceError/NotFoundError,
 3× main_session_manager.
 
@@ -89,7 +89,7 @@ __all__ = [
 
 
 def __getattr__(name: str):  # type: ignore[no-untyped-def]
-    """PEP 562 lazy attribute access (Sprint 36 — ponytail D111)."""
+    """PEP 562 lazy attribute access (ponytail D111)."""
     if name == "SQLAlchemyRepository":
         from src.backend.core.api import SQLAlchemyRepository
         return SQLAlchemyRepository

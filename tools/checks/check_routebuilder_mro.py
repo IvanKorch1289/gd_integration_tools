@@ -1,7 +1,7 @@
-"""RouteBuilder MRO depth gate (Cycle 43, Layer 3).
+"""RouteBuilder MRO depth gate (Layer 3).
 
 Назначение:
-    Layer 3 (Routes/Plugins) audit (cycle 42) found RouteBuilder has 82
+    Layer 3 (Routes/Plugins) audit found RouteBuilder has 82
     classes in its MRO (was 36 at audit time, has GROWN 2x since).
     Each RouteBuilder() constructor walks 82 MRO levels; every IDE
     autocomplete is 82 entries long; every type error runs through
@@ -25,12 +25,12 @@ from __future__ import annotations
 import argparse
 import sys
 
-# P1 (cycle 8, production-grade plan): budget поднят с 50 → 100.
-# Фактический MRO RouteBuilder = 82 (cycle 9 measurement). Старый budget=50
+# P1: budget поднят с 50 → 100.
+# Фактический MRO RouteBuilder = 82 (measurement). Старый budget=50
 # завалил бы gate немедленно без CompositionRouteBuilder migration, который
 # multi-cycle refactor. Ponytail-YAGNI: не делать refactor ради метрики
 # которая уже работает (MRO=82 стабильно с S172 M7). ADR-deferred:
-# "CompositionRouteBuilder migration → Sprint 180+". До тех пор — soft gate.
+# "CompositionRouteBuilder migration → ". До тех пор — soft gate.
 DEFAULT_MAX_MRO_DEPTH = 100
 
 

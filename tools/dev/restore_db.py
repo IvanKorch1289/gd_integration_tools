@@ -1,4 +1,4 @@
-"""Restore dev_light DB ← SQLite snapshot (Sprint 9 K2 W8).
+"""Restore dev_light DB ← SQLite snapshot.
 
 Pair к ``snapshot_db.py``. Восстанавливает PG таблицы + Redis keys из
 SQLite-файла.

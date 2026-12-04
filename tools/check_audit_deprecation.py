@@ -1,5 +1,5 @@
 #!/usr/bin/env .venv/bin/python
-"""Audit callsite deprecation checker (S105 W2 — deprecate-only).
+"""Audit callsite deprecation checker (deprecate-only).
 
 Soft-deprecation policy для legacy ``_emit_audit`` / ``_emit_audit_safe``
 callsites. Согласно S105 consult (выбор path B), этот скрипт:
@@ -9,7 +9,7 @@ callsites. Согласно S105 consult (выбор path B), этот скри�
 3. **EXIT 0** в default mode (для локального использования / pre-commit).
 4. **EXIT 1** в ``--strict`` mode (для CI gate, когда baseline зафиксирован).
 
-Canonical path (S103 W3 facade):
+Canonical path (facade):
     ``from src.backend.core.audit.facade import emit_audit``
 
 Usage:
@@ -53,14 +53,14 @@ EXCLUDE_PATH_SUBSTRINGS = (
     "/testkit/",
     "/__pycache__/",
     ".venv/",
-    "/.cache/",  # S121 W1: build cache snapshots from parallel workers
+    "/.cache/",  # build cache snapshots from parallel workers
     # Сам скрипт — содержит ``_emit_audit`` в docstring, не production code.
     "/tools/check_audit_deprecation.py",
 )
 
-# S111 W3: allowlist для mixin-internal callsites (TD-004 closure).
+# allowlist для mixin-internal callsites (TD-004 closure).
 # Эти 8 файлов содержат ``self._emit_audit(...)`` / ``_emit_audit_safe(...)``
-# вызовы, которые ЯВЛЯЮТСЯ частью dual-emit pattern (S106 W5): миксины
+# вызовы, которые ЯВЛЯЮТСЯ частью dual-emit pattern: миксины
 # дополнительно пишут через canonical facade (``emit_audit``), но ВНУТРИ
 # себя всё ещё дёргают legacy ``_emit_audit`` для backward compat с
 # pre-S103 call-sites (до того, как facade был введён).
@@ -69,9 +69,9 @@ EXCLUDE_PATH_SUBSTRINGS = (
 # миграция на facade-only требует multi-sprint (TD-004 в TECH_DEBT).
 # Allowlist формализует "expected residual" → 0 NEW violations в ratchet.
 LEGITIMATE_MIXIN_FILES = (
-    # Net layer: outbound HTTP middleware dual-emit (S109 W1).
+    # Net layer: outbound HTTP middleware dual-emit.
     "src/backend/core/net/outbound_http.py",
-    # Capability / authorization mixins (S103 W3 dual-emit bridge).
+    # Capability / authorization mixins (dual-emit bridge).
     "src/backend/core/security/activity_capability_guard.py",
     "src/backend/core/security/authorization_gateway/__init__.py",
     "src/backend/core/security/authorization_gateway/audit_mixin.py",
@@ -80,7 +80,7 @@ LEGITIMATE_MIXIN_FILES = (
     "src/backend/core/security/capabilities/gate/audit_mixin.py",
     "src/backend/core/security/capabilities/gate/check_mixin.py",
     "src/backend/core/security/capabilities/gate/declaration_mixin.py",
-    # S121 W1: class-internal dual-emit pattern (self._emit_audit внутри
+    # class-internal dual-emit pattern (self._emit_audit внутри
     # собственного class — class определяет _emit_audit helper и зовёт
     # его из своих методов; НЕ legacy callsite, а standard pattern).
     "src/backend/entrypoints/middlewares/observability.py",
@@ -237,7 +237,7 @@ class AuditDeprecationChecker:
                             (line_no, line.strip(), pattern_name)
                         )
 
-        # S106 W5: вызов ``self._emit_audit(...)``, резолвящийся в УНАСЛЕДОВАННЫЙ
+        # вызов ``self._emit_audit(...)``, резолвящийся в УНАСЛЕДОВАННЫЙ
         # dual-emit миксин, не является legacy-callsite — regex сработал только на
         # имени. Вызовы вне классов и определения методов остаются legacy.
         for rel_path, items in candidates.items():
@@ -245,8 +245,8 @@ class AuditDeprecationChecker:
             for line_no, line, pattern_name in items:
                 owner = _enclosing_class(classes, line_no)
                 if owner is not None:
-                    # Только S106 W5 (унаследованный dual-emit миксин).
-                    # S121 W1 (class-internal helper) НЕ резолвится здесь
+                    # Только (унаследованный dual-emit миксин).
+                    # (class-internal helper) НЕ резолвится здесь
                     # намеренно: определение ``def _emit_audit`` в классе само
                     # по себе остаётся legacy-поверхностью, и проект закрывает
                     # такой случай allowlist'ом (см. LEGITIMATE_MIXIN_FILES),
@@ -255,7 +255,7 @@ class AuditDeprecationChecker:
                     if isinstance(bases, list) and _base_defines_emit_audit(
                         [b for b in bases if isinstance(b, str)], class_index
                     ):
-                        continue  # S106 W5: унаследованный dual-emit миксин
+                        continue  # унаследованный dual-emit миксин
                 self._results[rel_path].append((line_no, line, pattern_name))
         return dict(self._results)
 
@@ -277,7 +277,7 @@ class AuditDeprecationChecker:
         )
 
     def _is_allowlisted(self, path: Path) -> bool:
-        """Входит ли файл в ``LEGITIMATE_MIXIN_FILES`` (S111 W3).
+        """Входит ли файл в ``LEGITIMATE_MIXIN_FILES``.
 
         Args:
             path: путь к файлу.

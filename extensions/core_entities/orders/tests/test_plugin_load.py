@@ -43,8 +43,8 @@ def test_orders_manifest_loads_and_is_core_compatible() -> None:
 def test_orders_capabilities_declare_db_read_write() -> None:
     r"""capability-список содержит db.read/write на orders.
 
-    Cycle-93 (D-AUDIT-9301): ранее тест ожидал отдельный `db.read`
-    на `orderkinds` scope, но Cycle-17 (D-AUDIT-1701) удалил его —
+    (D-AUDIT-9301): ранее тест ожидал отдельный `db.read`
+    на `orderkinds` scope, но (D-AUDIT-1701) удалил его
     CapabilityGate.declare reject'ит дубликаты (uses `name` как
     bucket-key, без scope), а FK relationship на OrderKind реализован
     через `lazy="joined"` JOIN без отдельного capability check

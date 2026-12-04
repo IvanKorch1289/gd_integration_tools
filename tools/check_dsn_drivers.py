@@ -1,6 +1,5 @@
-"""DSN driver availability + declaration check (S106 W7 = Sprint B W2).
+"""DSN driver availability + declaration check (= Sprint B W2).
 
-S104 W3 added MSSQL/MySQL/DB2 DSN types (DEEP-RESEARCH D19). Drivers
 (``pyodbc``, ``aioodbc``, ``aiomysql``, ``pymysql``, ``ibm_db_sa``) are
 **optional deps** — не в ``[project.dependencies]``, только в
 ``[project.optional-dependencies]`` (или вообще не включены в dev).
@@ -10,7 +9,7 @@ S104 W3 added MSSQL/MySQL/DB2 DSN types (DEEP-RESEARCH D19). Drivers
 (и то через obscure ``ImportError``). Tool даёт fail-fast на этапе
 bootstrap/CI.
 
-Wave 13 Q9 добавляет вторую проверку — **декларативную**: драйвер,
+Q9 добавляет вторую проверку — **декларативную**: драйвер,
 упомянутый в DSN-конструкторе/настройках, должен быть объявлен хотя бы в
 одном extra проекта (``[project.dependencies]`` или
 ``[project.optional-dependencies]``). Раньше ``psycopg2`` был дефолтом
@@ -38,7 +37,7 @@ Exit code 0 — все drivers available и объявлены;
 Exit code 1 — хотя бы один type requires missing driver или есть gap
 в объявлении драйверов.
 
-MINIMAX W6 P1-8 Phase 4 (cycle 153): мигрирован с ``argparse`` на ``typer`` +
+MINIMAX: мигрирован с ``argparse`` на ``typer`` +
 ``rich`` (libraries > custom, per ADR-0084). Сохранены: typer-native entry +
 legacy ``main()`` callback для backward-compat с pre-existing scripts.
 """
@@ -62,7 +61,7 @@ if str(PROJECT_ROOT) not in sys.path:
 
 from src.backend.core.config.db_drivers import DB_DRIVER_DECLARATIONS  # noqa: E402
 
-# S106 W7: маппинг DSN type → (sync_driver, async_driver) modules.
+# маппинг DSN type → (sync_driver, async_driver) modules.
 # Должно mirror то, что ``DatabaseConnectionSettings._build_dsn()`` использует
 # (см. ``src/backend/core/config/database.py``).
 DSN_DRIVER_MAP: dict[str, tuple[str, str]] = {

@@ -1,12 +1,12 @@
-"""S45 W1 (TD-006 partial): verify npm version pins в package.json реальны.
+"""(TD-006 partial): verify npm version pins в package.json реальны.
 
-Mirror of ``tools/verify_pypi_versions.py`` (S44 W3) для npm ecosystem.
+Mirror of ``tools/verify_pypi_versions.py`` для npm ecosystem.
 Ловит phantom versions в ``frontend/admin-react/package.json`` и других
 package.json файлах (recursive scan).
 
 Context: 2026-06-05 security audit рекомендовал phantom npm versions
 (``vite@^6.4.6`` — max в npm = 6.0.2, latest = 8.0.16). ``npm install``
-FAILED. S44 W3 закрыл PyPI side; S45 W1 закрывает npm side → TD-006 done.
+FAILED. закрыл PyPI side; закрывает npm side → TD-006 done.
 
 Использование:
     uv run python tools/verify_npm_versions.py

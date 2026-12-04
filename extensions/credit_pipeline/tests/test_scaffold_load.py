@@ -1,5 +1,5 @@
 # ruff: noqa: S101
-"""Smoke-тесты для credit_pipeline v0.1.0 (S76 W1+W2).
+"""Smoke-тесты для credit_pipeline v0.1.0.
 
 Проверяют:
 * parse manifest V11 (ADR-042);
@@ -100,7 +100,7 @@ class _RecordingRegistry:
 
 
 class _NoOpRegistry:
-    """Mock RepositoryRegistryProtocol / ProcessorRegistryProtocol (defer S77+)."""
+    """Mock RepositoryRegistryProtocol / ProcessorRegistryProtocol (defer)."""
 
     def register_hook(self, *_args: Any, **_kwargs: Any) -> None:
         """No-op для defer."""

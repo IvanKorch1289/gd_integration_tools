@@ -1,4 +1,4 @@
-"""Deadline propagation completeness checker (Sprint 12, ADR-0305).
+"""Deadline propagation completeness checker (ADR-0305).
 
 Сканирует ``src/backend/dsl/engine/processors/`` для проверки полноты
 интеграции с ``RequestContext.deadline_budget``.
@@ -242,7 +242,7 @@ def _iter_dsl_processor_files() -> list[Path]:
     - ``base.py``: utility module (BaseProcessor + SubPipelineExecutor),
       не самостоятельный processor — fanout pattern там определён для переиспользования.
     - ``__init__.py``: re-exports, не процессоры.
-    - ``script_runner.py``: DISABLED (cycle-6/D-AUDIT-602 RCE fix) — fanout
+    - ``script_runner.py``: DISABLED (D-AUDIT-602 RCE fix) — fanout
       patterns в docstring описывают историческое поведение, но ``process()``
       всегда raise NotImplementedError.
     """

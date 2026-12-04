@@ -1,6 +1,6 @@
 """Workflow-YAML credit_pipeline (scaffold).
 
-TODO Team T3 (Sprint 8+):
+TODO Team T3:
 * credit_assessment.workflow.yaml — Temporal-конвейер через Workflow DSL;
 * dispute_resolution.workflow.yaml.
 

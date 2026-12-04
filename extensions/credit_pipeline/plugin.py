@@ -1,6 +1,6 @@
-"""V11 plugin entry для credit_pipeline (S76 W2 — real actions).
+"""V11 plugin entry для credit_pipeline (real actions).
 
-Плагин кредитного конвейера (real impl, S76 W1 + W2). Регистрирует
+Плагин кредитного конвейера (real impl). Регистрирует
 actions для интеграции scoring/document_parser/decision агентов, а также
 sandbox-исполнителя и supervisor-диспетчеризации в основной DSL через
 ``on_register_actions`` hook.
@@ -9,10 +9,10 @@ sandbox-исполнителя и supervisor-диспетчеризации в �
 
 * ADR-042 — формат ``plugin.toml`` (V11);
 * ADR-044 — capability vocabulary;
-* ADR-0099 — v28 reconciliation (S76 W1 closeout context);
-* ADR-0409 — e2b-sandbox / supervisor-агенты (волна 22).
+* ADR-0099 — v28 reconciliation (closeout context);
+* ADR-0409 — e2b-sandbox / supervisor-агенты.
 
-Wave: ``[wave:s76/w2-plugin-action-registration]``.
+Wave: ````.
 """
 
 from __future__ import annotations
@@ -70,7 +70,7 @@ def _make_handler(agent: _ActionHandler) -> _ActionHandler:
 
 
 class CreditPipelinePlugin(BasePlugin):
-    """Плагин кредитного конвейера (S76 — real agents wired).
+    """Плагин кредитного конвейера (real agents wired).
 
     Lifecycle:
     * ``on_load`` — логирует plugin version, наличие 3 real agents.
@@ -88,7 +88,7 @@ class CreditPipelinePlugin(BasePlugin):
       'applicant_id': ..., 'scoring_agent': scoring_output })``
       → decision_agent → decision dict.
 
-    Real impl lives в ``extensions/credit_pipeline/agents/`` (S76 W1).
+    Real impl lives в ``extensions/credit_pipeline/agents/``.
     """
 
     name: str = "credit_pipeline"

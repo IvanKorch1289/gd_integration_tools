@@ -15,7 +15,7 @@ from __future__ import annotations
 
 from pathlib import Path
 
-# Round 11 fix: shared helper для синхронизации default constraint с pyproject.toml.
+# shared helper для синхронизации default constraint с pyproject.toml.
 from tools.wizards.plugin_wizard import _default_requires_core
 
 ROOT = Path(__file__).resolve().parents[2]

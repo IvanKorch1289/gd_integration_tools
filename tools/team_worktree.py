@@ -1,8 +1,8 @@
 #!/usr/bin/env python3
-"""Управление team worktree (K10 Sprint 2 — on-demand creation).
+"""Управление team worktree (on-demand creation).
 
 Назначение:
-    Sprint 2 V15.3 MVP вводит 10-team параллельную работу через git worktree.
+    V15.3 MVP вводит 10-team параллельную работу через git worktree.
     Вместо предсоздания всех 10 копий (~26GB) — команды создают worktree
     при kickoff своей Wave.
 

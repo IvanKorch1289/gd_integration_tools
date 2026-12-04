@@ -1,4 +1,4 @@
-"""Сервис Order (миграция из ядра — Sprint 7, R-V15-16).
+"""Сервис Order (миграция из ядра —, R-V15-16).
 
 Каноническое расположение в V11 plugin layout. Старый модуль
 ``src.backend.services.core.orders`` сохраняется как backward-compat
@@ -17,13 +17,13 @@ from fastapi import status
 from pydantic import BaseModel
 from pydash import get
 
-from extensions.core_entities.orders.schemas.route import (  # S168 W15-17 P2-10
+from extensions.core_entities.orders.schemas.route import (
     OrderSchemaIn,
     OrderSchemaOut,
     OrderVersionSchemaOut,
 )
 from src.backend.core.decorators.caching import response_cache
-from src.backend.core.di.providers import (  # D-AUDIT-9601 fix (cycle 96)
+from src.backend.core.di.providers import (  # D-AUDIT-9601 fix
     get_s3_service_provider,
 )
 from src.backend.core.api import NotFoundError
@@ -99,7 +99,7 @@ class OrderService(
         await response_cache.invalidate_pattern(pattern=self.__class__.__name__)
 
     def _index_order_async(self, instance: Any) -> None:
-        """Wave 9.3.2: fire-and-forget индексация заказа в Elasticsearch.
+        """fire-and-forget индексация заказа в Elasticsearch.
 
         ES-сбой не должен ломать commit заказа — все ошибки гасятся
         в ``OrderIndexer.index_one``.
@@ -114,7 +114,7 @@ class OrderService(
             return
 
     def _delete_order_index_async(self, value: int) -> None:
-        """Wave 9.3.2: удаление документа из ES (fire-and-forget)."""
+        """удаление документа из ES (fire-and-forget)."""
         try:
             from src.backend.core.io.indexers import get_order_indexer
             from src.backend.core.utils.task_registry import get_task_registry
@@ -127,19 +127,19 @@ class OrderService(
             return
 
     async def add(self, data: dict[str, Any]) -> Any:
-        """Добавляет заказ + триггерит индексацию в ES (Wave 9.3.2)."""
+        """Добавляет заказ + триггерит индексацию в ES."""
         result = await super().add(data=data)
         self._index_order_async(result)
         return result
 
     async def update(self, key: str, value: int, data: dict[str, Any]) -> Any:
-        """Обновляет заказ + триггерит индексацию в ES (Wave 9.3.2)."""
+        """Обновляет заказ + триггерит индексацию в ES."""
         result = await super().update(key=key, value=value, data=data)
         self._index_order_async(result)
         return result
 
     async def delete(self, key: str, value: int) -> None:
-        """Удаляет заказ + удаляет документ из ES (Wave 9.3.2)."""
+        """Удаляет заказ + удаляет документ из ES."""
         await super().delete(key=key, value=value)
         self._delete_order_index_async(value)
 
@@ -411,7 +411,7 @@ def get_order_service() -> OrderService:
     if _order_service_instance is None:
         order_repo = importlib.import_module(_REPO_ORDERS_MOD).get_order_repo()
         file_repo = importlib.import_module(_REPO_FILES_MOD).get_file_repo()
-        # D-AUDIT-9601 fix (cycle 96): заменён dynamic import S3 на
+        # D-AUDIT-9601 fix: заменён dynamic import S3 на
         # canonical DI provider. Раньше:
         #   s3_service = importlib.import_module("src.backend.infrastructure.external_apis.s3").get_s3_service_dependency()
         # Это обходило AST layer check (extensions → infrastructure напрямую).

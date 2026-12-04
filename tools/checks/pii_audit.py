@@ -1,4 +1,4 @@
-"""PII detection precision/recall CI-gate (S24 W1, ADR-NEW-16 DoD-2).
+"""PII detection precision/recall CI-gate (ADR-NEW-16 DoD-2).
 
 Запускает Presidio PII detector на hybrid ru-gold-set и измеряет precision
 + recall по entity-уровню. Используется как `make pii-audit` (full, 1000 docs,

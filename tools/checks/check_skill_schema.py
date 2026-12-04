@@ -1,6 +1,6 @@
 """CI-gate: JSON-Schema валидация ``[[skill]]`` TOML-секций (ADR-069, V11.2).
 
-Sprint 35. Запускается через ``make skill-schema``::
+Запускается через ``make skill-schema``:
 
     python tools/checks/check_skill_schema.py
     python tools/checks/check_skill_schema.py --root extensions/

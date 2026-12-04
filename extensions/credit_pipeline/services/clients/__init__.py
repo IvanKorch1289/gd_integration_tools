@@ -1,6 +1,6 @@
 """HTTP-клиенты внешних провайдеров credit_pipeline (scaffold).
 
-TODO Team T3 (Sprint 8+):
+TODO Team T3:
 * skb.py — SKB-Техно API клиент;
 * nbki.py — НБКИ API клиент;
 * cbr.py — ЦБ-РФ клиент.

@@ -5,7 +5,7 @@ Docstring coverage analyzer for Python codebases.
 Scans Python files for public functions/classes without docstrings.
 Supports --summary, --path, and --json output modes.
 
-MINIMAX W6 P1-8 Phase 8 (cycle 153): мигрирован с ``argparse`` на ``typer`` +
+MINIMAX: мигрирован с ``argparse`` на ``typer`` +
 ``rich`` (libraries > custom, per ADR-0084). Сохранены: typer-native entry +
 legacy ``main()`` callback для backward-compat с pre-existing scripts.
 """
@@ -72,7 +72,7 @@ class DocstringVisitor(ast.NodeVisitor):
     def _get_signature(self, node: ast.FunctionDef | ast.AsyncFunctionDef) -> str:
         """Extract function signature as string.
 
-        Cycle 30 fix: оригинал использовал ``args.args[len(args.args):]``
+        оригинал использовал ``args.args[len(args.args):]``
         — пустой slice, regular args выпадали из signature. Теперь явно
         пропускаем ``self/cls`` (если это instance/class method) и
         добавляем все regular args, defaults, *args, kwonly, **kwargs.
@@ -150,7 +150,7 @@ class DocstringVisitor(ast.NodeVisitor):
             return
 
         # Skip __init__ ONLY if body is exactly ``super().__init__()``
-        # (with optional ``pass``). Cycle 30 fix: оригинал использовал
+        # (with optional ``pass``).: оригинал использовал
         # ``isinstance(stmt, ast.Expr)`` который матчил ЛЮБОЕ выражение,
         # не только super().__init__().
         if node.name == '__init__':
@@ -190,7 +190,7 @@ class DocstringVisitor(ast.NodeVisitor):
     def _check_class(self, node: ast.ClassDef) -> None:
         """Check if a class needs a docstring.
 
-        Cycle 30 fix: оригинал НЕ вызывал generic_visit, поэтому
+        оригинал НЕ вызывал generic_visit, поэтому
         методы классов не посещались. ``visit_FunctionDef`` /
         ``visit_AsyncFunctionDef`` срабатывали только на module-level
         functions. Теперь рекурсивно обходим тело класса.
@@ -206,11 +206,11 @@ class DocstringVisitor(ast.NodeVisitor):
                 kind='class',
                 signature=f"class {node.name}",
             ))
-        # Visit class body для методов (Cycle 30 fix).
+        # Visit class body для методов.
         self.generic_visit(node)
 
     def _check_module_docstring(self, tree: ast.Module) -> None:
-        """Cycle 32 (M12): опциональная проверка module-level docstring.
+        """(M12): опциональная проверка module-level docstring.
 
         По умолчанию ВЫКЛЮЧЕНА (через ``enable_module_check``). Включается
         CLI флагом ``--module-level``. Не все модули требуют docstring
@@ -251,7 +251,7 @@ class DocstringVisitor(ast.NodeVisitor):
 def scan_file(filepath: Path, *, enable_module_check: bool = False) -> FileStats:
     """Scan a single Python file for missing docstrings.
 
-    Cycle 32: ``enable_module_check`` (default False) — также проверяет
+    ``enable_module_check`` (default False) — также проверяет
     наличие module-level docstring. Не все модули требуют его, поэтому
     opt-in. Активируется CLI флагом ``--module-level``.
     """
@@ -269,7 +269,7 @@ def scan_file(filepath: Path, *, enable_module_check: bool = False) -> FileStats
         enable_module_check=enable_module_check,
     )
     visitor.visit(tree)
-    # Module-level check (cycle 32) — отдельная проверка после обхода.
+    # Module-level check — отдельная проверка после обхода.
     visitor._check_module_docstring(tree)
 
     for issue in visitor.issues:

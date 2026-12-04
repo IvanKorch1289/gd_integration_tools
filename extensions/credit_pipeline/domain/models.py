@@ -1,6 +1,6 @@
-"""Domain-модели credit_pipeline (Sprint 7 Team T3).
+"""Domain-модели credit_pipeline (Team T3).
 
-Wave: ``[wave:s7/team-03-credit-1st-client]``. Pydantic-модели
+Wave: ````. Pydantic-модели
 для credit-bus pipeline (заявка → отчёты → итоговое решение).
 """
 

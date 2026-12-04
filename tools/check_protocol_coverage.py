@@ -1,4 +1,4 @@
-"""Wave 1.5 — статическая проверка покрытия action унифицированным dispatch.
+"""статическая проверка покрытия action унифицированным dispatch.
 
 Цель: подтвердить, что entrypoint-адаптеры WS / SSE / Webhook / Express
 проходят через единый мост ``src/entrypoints/_action_bridge.py``,
@@ -21,7 +21,7 @@ import sys
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[1]
-# S106 W6: V22 layout — actual code lives at src/backend/entrypoints (NOT
+# V22 layout — actual code lives at src/backend/entrypoints (NOT
 # legacy src/entrypoints). Tool was using stale R3.10 path.
 ENTRYPOINTS = ROOT / "src" / "backend" / "entrypoints"
 BRIDGE_FILE = ENTRYPOINTS / "_action_bridge.py"
@@ -79,7 +79,7 @@ def _check_actions_registered() -> list[str]:
     одного вызова ``action_handler_registry.register(...)``. Цель —
     отметить деградацию реестра, если кто-то снёс все регистрации.
     """
-    # S106 W6: V22 layout — actual code is src/backend/dsl/commands/setup/ (a
+    # V22 layout — actual code is src/backend/dsl/commands/setup/ (a
     # package, not a file). Check the package's __init__.py for registry.
     setup_pkg = ROOT / "src" / "backend" / "dsl" / "commands" / "setup"
     setup_init = setup_pkg / "__init__.py"

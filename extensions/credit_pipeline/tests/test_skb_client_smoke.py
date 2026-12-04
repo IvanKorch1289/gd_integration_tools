@@ -1,7 +1,7 @@
 # ruff: noqa: S101
-"""Smoke-тесты CreditSKBClient (Sprint 7 Team T3).
+"""Smoke-тесты CreditSKBClient (Team T3).
 
-Wave: ``[wave:s7/team-03-credit-1st-client]``.
+Wave: ````.
 
 Покрытие (без сетевых вызовов):
 * класс наследует BaseExternalAPIClient + правильное имя;

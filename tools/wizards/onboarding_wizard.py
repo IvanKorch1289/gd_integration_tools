@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""make onboarding — Typer-based интерактивный onboarding wizard (S42 W2).
+"""make onboarding — Typer-based интерактивный onboarding wizard.
 
 Помогает новому разработчику пройти setup проекта end-to-end:
 1. Pre-flight checks (Python, git, uv, docker, .venv status).

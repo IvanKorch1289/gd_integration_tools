@@ -1,4 +1,4 @@
-"""Sprint 14 W3 — publish-plugin pipeline (bundle + SBOM + cosign + upload).
+"""publish-plugin pipeline (bundle + SBOM + cosign + upload).
 
 Назначение:
     Полный pipeline публикации in-tree плагина:

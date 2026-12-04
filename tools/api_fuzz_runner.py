@@ -1,4 +1,4 @@
-"""Sprint 6 K2 — schemathesis API fuzzing runner.
+"""schemathesis API fuzzing runner.
 
 Назначение:
     Wrapper над ``schemathesis run`` для CI integration. Запускает

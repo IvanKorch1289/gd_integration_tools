@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Cycle-49 (D-AUDIT-3024): silence F401 in multi-line parenthesized imports.
+"""(D-AUDIT-3024): silence F401 in multi-line parenthesized imports.
 
 Для каждого multi-line import ``from X import (\n    Y,\n    Z,\n)`` где
 имена — re-exports, добавляет ``# noqa: F401 — re-export`` на
@@ -25,7 +25,7 @@ Usage:
     # Apply changes (requires explicit --apply):
     python tools/add_f401_multiline_noqa.py --root src/ --apply
 
-MINIMAX W6 P1-8 Phase 9 (cycle 153): мигрирован с ``argparse`` на ``typer`` +
+MINIMAX: мигрирован с ``argparse`` на ``typer`` +
 ``rich`` (libraries > custom, per ADR-0084). Сохранены: typer-native entry +
 legacy ``main()`` callback для backward-compat с pre-existing scripts.
 

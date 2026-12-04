@@ -1,6 +1,6 @@
-"""Sprint 19 K1 W2 — Deadlock detection via sys._current_frames().
+"""Deadlock detection via sys._current_frames.
 
-K1 Sprint 19 Wave 2 (PLAN.md V22 §S19 W17, F-6 carryover).
+(PLAN.md V22 §, F-6 carryover).
 Owner: K1 Security.
 
 Использование::

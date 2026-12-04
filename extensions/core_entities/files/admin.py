@@ -1,9 +1,8 @@
-"""S168 W14 P2-10: FileAdmin + OrderFileAdmin для моделей.
+"""FileAdmin + OrderFileAdmin для моделей.
 
-S168 W14 P2-10: moved from src/backend/utilities/admin_panel/files.py
 to extensions/core_entities/files/admin.py per master prompt v8 P2-10.
 
-S168 delta-2026-06-19: OrderFileAdmin re-added (was missing after migration).
+delta-2026-06-19: OrderFileAdmin re-added (was missing after migration).
 """
 
 from sqladmin import ModelView

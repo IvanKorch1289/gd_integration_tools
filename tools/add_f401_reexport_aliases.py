@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Cycle-48 (D-AUDIT-3022): silence F401 in __init__.py via explicit re-export aliases.
+"""(D-AUDIT-3022): silence F401 in __init__.py via explicit re-export aliases.
 
 Для каждого ``from X import Y, Z, W`` в __init__.py файле добавляет
 ``as Y, as Z, as W`` alias — это explicit re-export pattern, который

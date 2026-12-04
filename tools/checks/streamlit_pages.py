@@ -1,4 +1,4 @@
-"""Streamlit pages collision validator (Sprint 9 K5 W1).
+"""Streamlit pages collision validator.
 
 Цель: автоматическая проверка отсутствия коллизий двузначных префиксов
 в каталоге ``src/frontend/streamlit_app/pages/``.
@@ -11,7 +11,7 @@ Streamlit filename contract требует ASCII-only names: regex
 ``[0-9]+_[A-Za-z0-9_]+\\.py`` (per internal ``NN_Name.py`` convention).
 Cyrillic filenames (e.g. ``00_Вход.py``) нарушают этот contract.
 
-D-AUDIT-FIX-184-3 (S184 W4 #3, 2026-08-05): добавлен ASCII-only gate.
+D-AUDIT-FIX-184-3 (2026-08-05): добавлен ASCII-only gate.
 Ренейм существующих файлов отложен — ломает existing закладки + десятки
 internal ``related_pages_footer`` references. CI guard предотвращает
 появление новых non-ASCII файлов; cleanup — отдельный W5+ ADR.
@@ -47,7 +47,7 @@ def check_collisions(pages_dir: Path) -> int:
     Returns:
         Количество найденных коллизий (0 → success).
 
-    D-AUDIT-FIX-184-3 (S184 W4 #3, 2026-08-05): legacy Cyrillic filenames
+    D-AUDIT-FIX-184-3 (2026-08-05): legacy Cyrillic filenames
     помечены как warnings (not errors) для backward-compat с закладками
     и internal ``related_pages_footer`` references. Cleanup отдельный
     W5+ ADR. New non-ASCII filenames (added after this commit) will

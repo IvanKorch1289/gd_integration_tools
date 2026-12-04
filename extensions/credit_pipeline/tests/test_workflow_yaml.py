@@ -1,7 +1,7 @@
 # ruff: noqa: S101
-"""Smoke-тест YAML workflow credit_assessment (Sprint 7 Team T3).
+"""Smoke-тест YAML workflow credit_assessment (Team T3).
 
-Wave: ``[wave:s7/team-03-credit-1st-client]``.
+Wave: ````.
 
 Тест проверяет наличие YAML, корректность парсинга, обязательные секции
 (steps[] per B-101 schema fix) и правильность wave-связки.
@@ -59,7 +59,7 @@ def test_workflow_steps_include_activity_and_normalize() -> None:
     assert has_normalize, "должен быть step с extensions.credit_pipeline.functions.normalize:apply_rules"
 
 
-# B-101 fix (cycle 1): regression test — все ``name:`` ссылки в
+# B-101 fix: regression test — все ``name:`` ссылки в
 # activity steps должны резолвиться в module-level callable. Раньше
 # ``extensions.credit_pipeline.services.clients.skb:get_result`` указывал
 # на метод класса ``CreditSKBClient`` (не виден через ``getattr(module, ...)``)

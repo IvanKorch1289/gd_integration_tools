@@ -1,6 +1,5 @@
-"""S168 W14 P2-10: UserAdmin для модели User.
+"""UserAdmin для модели User.
 
-S168 W14 P2-10: moved from src/backend/utilities/admin_panel/users.py
 to extensions/core_entities/users/admin.py per master prompt v8 P2-10.
 """
 

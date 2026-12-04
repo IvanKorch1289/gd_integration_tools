@@ -1,4 +1,4 @@
-"""Legacy DSL processors inventory (W2 P1-2 closure, ADR-0341).
+"""Legacy DSL processors inventory (closure, ADR-0341).
 
 Стратегический анализ 2026-09-22 + v4 §10 P1: «Завершение processor
 migration. Построить таблицу 28 legacy-файлов: canonical target, importer
@@ -120,7 +120,7 @@ def _detect_canonical_target(path: Path) -> str:
 
     Приоритеты:
     1. Lazy `__getattr__` proxy → canonical module via importlib.
-       (Образец: single-file shim  из ADR-0313/0314 cycle 152).
+       (Образец: single-file shim из ADR-0313/0314).
     2. Docstring-Deprecation + canonical reference → deprecation shim с
        migration window (DEPRECATED + Removal запланирован/Removal gate).
     3. Literal `from ...engine.processors.X import ...` line.
@@ -140,7 +140,7 @@ def _detect_canonical_target(path: Path) -> str:
                 return m.group(1)
 
     # Pattern 2: docstring-only deprecation shim (DEPRECATED + canonical path).
-    # ADR-0313/0314 cycle 152: docstring содержит
+    # ADR-0313/0314: docstring содержит
     #   - "DEPRECATED"
     #   - "Removal запланирован" / "Removal planned"
     #   - canonical module path (`src.backend.dsl.engine.processors.X`).
@@ -230,7 +230,7 @@ def _classify(row: LegacyProcessorRow) -> str:
     1. `saga_lra_processor/*` → SEMANTIC_KEEP per v4 §9 convergence plan.
     2. Canonical re-export (lazy `__getattr__` proxy, docstring-deprecation-shim,
        literal import-from-canonical, `__module__` override) → SHIMMED.
-       Per ADR-0313/0314 cycle 152: deprecation-shim имеет migration window;
+       Per ADR-0313/0314: deprecation-shim имеет migration window;
        removal gated.
     3. Package-internal sibling (legacy file внутри директории с `__init__.py`):
        SHIMMED (= часть multi-file decomposition; не orphan, даже если 0

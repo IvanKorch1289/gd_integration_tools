@@ -1,4 +1,4 @@
-"""Sprint 6 K2 — единая точка входа для запуска Granian в production.
+"""единая точка входа для запуска Granian в production.
 
 Использование::
 

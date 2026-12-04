@@ -1,6 +1,6 @@
-"""Сервис User (миграция из ядра — Sprint 7, R-V15-16).
+"""Сервис User (миграция из ядра —, R-V15-16).
 
-S58 W6: расширен для unified auth (password + LDAP) с auto-provisioning.
+расширен для unified auth (password + LDAP) с auto-provisioning.
 
 * :meth:`UserService.login_with_method` — единый entry point
   (dispatch по ``method`` — ``"password"`` / ``"ldap"``);
@@ -23,7 +23,7 @@ import importlib
 import warnings
 from typing import Any, Literal
 
-from extensions.core_entities.users.schemas.route import (  # S168 W15-17 P2-10
+from extensions.core_entities.users.schemas.route import (
     UserSchemaIn,
     UserSchemaOut,
     UserVersionSchemaOut,
@@ -90,14 +90,14 @@ class UserService(
         except Exception as exc:
             raise ServiceError from exc
 
-    # === Legacy password auth (DEPRECATED, S58 W6) ===
+    # === Legacy password auth (DEPRECATED) ===
 
     async def login(self, data: dict[str, Any]) -> bool:
         """DEPRECATED: используйте :meth:`login_with_method`.
 
-        Password-based auth — оставлен для backward compat (S58 W6).
+        Password-based auth — оставлен для backward compat.
         Помечен ``DeprecationWarning`` при вызове. Будет удалён когда
-        фронт полностью перейдёт на LDAP (S59+).
+        фронт полностью перейдёт на LDAP.
 
         Args:
             data: Словарь с ``username`` и ``password``.
@@ -119,12 +119,12 @@ class UserService(
         )
         return user is not None
 
-    # === Unified auth dispatch (S58 W6) ===
+    # === Unified auth dispatch ===
 
     async def login_with_method(
         self, *, method: AuthMethod, username: str, password: str | None = None
     ) -> Any:
-        """Единый entry point для аутентификации (S58 W6).
+        """Единый entry point для аутентификации.
 
         Dispatch по ``method``:
         * ``"password"`` — legacy password auth (deprecated);
@@ -173,7 +173,7 @@ class UserService(
         return None
 
     async def _login_ldap(self, *, username: str, password: str) -> Any:
-        """LDAP-based auth с auto-provisioning (S58 W6).
+        """LDAP-based auth с auto-provisioning.
 
         Flow:
         1. Получить singleton :class:`AdDirectoryClient` через
@@ -315,7 +315,7 @@ class UserService(
 
 
 def _extract_username(ad_user: AdSearchEntry) -> str:
-    """Извлекает local username из :class:`AdSearchEntry` (S58 W6c).
+    """Извлекает local username из :class:`AdSearchEntry`.
 
     Priority:
     1. ``sAMAccountName`` (Windows login, no domain) — preferred;

@@ -1,11 +1,11 @@
 """CI-gate: проверка, что все LLM-вызовы идут через AIGateway (ADR-NEW-19).
 
-Scaffold Sprint 25 W1 — warn-only mode. Полная реализация
-strict-mode — Sprint 27 closure (after AIGateway adapter wrap S25 W3).
+Scaffold — warn-only mode. Полная реализация
+strict-mode — closure (after AIGateway adapter wrap).
 
 Назначение
 ----------
-AST-checker, аналогичный ``check_grep_violations.py`` (S17/K9). Ищет
+AST-checker, аналогичный ``check_grep_violations.py``. Ищет
 прямые вызовы LLM в обход :class:`core.ai.gateway.AIGateway`:
 
 * ``litellm.completion()``
@@ -23,10 +23,10 @@ AST-checker, аналогичный ``check_grep_violations.py`` (S17/K9). Ищ�
 
 .. code-block:: bash
 
-    # Warn-only (default S25 W1..S27 W6):
+    # Warn-only (default ..):
     python tools/checks/check_ai_gateway_coverage.py
 
-    # Strict (S27 closure):
+    # Strict:
     python tools/checks/check_ai_gateway_coverage.py --strict
 
 Exit codes:

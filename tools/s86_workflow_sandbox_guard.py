@@ -1,4 +1,4 @@
-"""S86 — Static analyzer: detect Temporal sandbox violations in workflow compile path.
+"""Static analyzer: detect Temporal sandbox violations in workflow compile path.
 
 Цель: предотвратить silent non-determinism failures в Temporal workflows.
 
@@ -21,7 +21,7 @@ Exit codes:
   1 — найдены violations (CI gate fail)
   2 — internal error
 
-MINIMAX W6 P1-8 Phase 5 (cycle 153): мигрирован с ``argparse`` на ``typer`` +
+MINIMAX: мигрирован с ``argparse`` на ``typer`` +
 ``rich`` (libraries > custom, per ADR-0084). Сохранены: typer-native entry +
 legacy ``main()`` callback для backward-compat с pre-existing scripts.
 """
@@ -155,7 +155,7 @@ def _main(
         help="Print scanned files.",
     ),
 ) -> None:
-    """S86 workflow sandbox guard (Temporal CI gate)."""
+    """workflow sandbox guard (Temporal CI gate)."""
     if ctx.invoked_subcommand is not None:
         return
 

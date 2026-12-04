@@ -1,6 +1,6 @@
-"""S33 W4 — CLI: Swagger/OpenAPI → DSL connector actions.
+"""CLI: Swagger/OpenAPI → DSL connector actions.
 
-Улучшения относительно Wave 5.3:
+Улучшения относительно:
 - Лучшая поддержка $ref (--resolve-refs)
 - Multi-file output (--split)
 - Route naming convention (snake_case нормализация operationId)

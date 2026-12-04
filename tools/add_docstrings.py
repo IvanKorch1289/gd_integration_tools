@@ -1,4 +1,4 @@
-"""S46 W1 (TD-019): bulk add placeholder docstrings to public functions.
+"""(TD-019): bulk add placeholder docstrings to public functions.
 
 Inspects a Python file, finds public functions/classes/methods without
 docstrings, и вставляет placeholder docstring (1-line summary) сразу
@@ -14,8 +14,8 @@ docstrings, и вставляет placeholder docstring (1-line summary) сра�
 - --summary: 1-line summary для placeholder.
 - --dry-run: показать, не писать.
 
-Honest scope: 1840 violations = multi-sprint. S46 W1 = bulk placeholder
-lift в 5-10 high-impact files; full docstring authoring = S47+ D.
+Honest scope: 1840 violations = multi-sprint. = bulk placeholder
+lift в 5-10 high-impact files; full docstring authoring = D.
 """
 
 from __future__ import annotations

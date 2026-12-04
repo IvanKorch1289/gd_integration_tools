@@ -1,12 +1,12 @@
-"""Sprint 6 K3 — Coverage gate CLI.
+"""Coverage gate CLI.
 
-Wave ``[wave:s6/k3-coverage-gate-70]`` + ``[wave:s19/k2-w4-coverage-ratchet-75]``.
+Wave ```` + ````.
 
-S59 W1 (libraries > custom, v22 п.5): мигрирован с ``argparse`` на
+(libraries > custom, v22 п.5): мигрирован с ``argparse`` на
 ``typer`` + ``rich``.
 
 Назначение: blocking-проверка покрытия тестами модулей ``src/backend``.
-Целевой порог — **75%** (S19 K2 W4 ratchet: 70% → 75% per PLAN.md V22 Sprint 19 DoD).
+Целевой порог — **75%** (ratchet: 70% → 75% per PLAN.md V22).
 
 Источник данных: ``coverage.xml`` (формат cobertura), создаваемый
 ``pytest --cov=src/backend --cov-report=xml``.
@@ -184,9 +184,9 @@ def check_per_layer_thresholds(
 ) -> int:
     """Проверяет coverage каждого layer против threshold из файла.
 
-    Per ADR-0285 §1.3 (Sprint 40 W1 implementation). Per-layer breakdown
+    Per ADR-0285 §1.3 (implementation). Per-layer breakdown
     выводится через rich console. NOT wired to CI by default (ADR-0285 §2:
-    gradual rollout). Sprint 41 W1 (Item 5): добавлен `strict` param для
+    gradual rollout). (Item 5): добавлен `strict` param для
     Phase 2 CI enforcement.
 
     Args:
@@ -303,7 +303,7 @@ def main(
     if update_baseline:
         baseline_data["coverage_percent"] = current
         baseline_data["threshold"] = threshold
-        # S19 K2 W4: target_threshold — цель ratchet'а (70% → 75%). Записывается
+        # target_threshold — цель ratchet'а (70% → 75%). Записывается
         # явно, чтобы baseline был самодостаточным: по нему видно, к какой
         # отметке идёт проект, даже если threshold ещё не поднят.
         baseline_data["target_threshold"] = _DEFAULT_THRESHOLD
@@ -316,7 +316,7 @@ def main(
         console.print(f"[green]baseline обновлён: {baseline_path}[/green]")
         raise typer.Exit(EXIT_OK)
 
-    # Sprint 41 W1 (Item 5): --update-ratchet bumps coverage_percent + appends
+    # (Item 5): --update-ratchet bumps coverage_percent + appends
     # ratchet_history entry (per Phase 0 §3.1 formula, gradual rollout).
     if update_ratchet:
         baseline_data["coverage_percent"] = current

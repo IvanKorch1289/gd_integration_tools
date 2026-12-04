@@ -1,4 +1,4 @@
-"""Route flow renderer — Mermaid/BPMN/SVG для DSL routes (S10 K3 W9, DOC-7.3).
+"""Route flow renderer — Mermaid/BPMN/SVG для DSL routes (DOC-7.3).
 
 Превращает YAML/TOML route в визуальное представление потока:
 

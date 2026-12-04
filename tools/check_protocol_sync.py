@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Cycle-15 (D-AUDIT-1505): protocol coverage sync check across REST/GraphQL/gRPC/MCP.
+"""(D-AUDIT-1505): protocol coverage sync check across REST/GraphQL/gRPC/MCP.
 
 Назначение:
     Гарантирует, что :class:`ActionHandlerRegistry` экспортирует
@@ -9,10 +9,10 @@
 
 Контекст:
     Раньше каждый протокол имел свой auto_register:
-    - ``entrypoints/api/generator/auto_register.py`` (REST, Wave 1.2)
-    - ``entrypoints/graphql/auto_schema.py`` (GraphQL, Wave 1.4)
-    - ``entrypoints/grpc/auto_servicer.py`` (gRPC, Wave 1.3)
-    - ``mcp_server.register_mcp_tools()`` (MCP, Wave 8.6)
+    - ``entrypoints/api/generator/auto_register.py`` (REST)
+    - ``entrypoints/graphql/auto_schema.py`` (GraphQL)
+    - ``entrypoints/grpc/auto_servicer.py`` (gRPC)
+    - ``mcp_server.register_mcp_tools`` (MCP)
 
     Без cross-check: добавление action в registry без распространения
     на все протоколы — silent. Этот gate ловит такие ситуации.
@@ -38,7 +38,7 @@ Output:
     exit 2 — bootstrap registry failed (parse error или нет actions).
 
 Refs:
-    D-AUDIT-1505 (cycle-15) — protocol coverage sync gate;
+    D-AUDIT-1505 — protocol coverage sync gate;
     ADR-NEW-13 — protocol parity через единый registry.
 """
 
@@ -143,7 +143,7 @@ def _scan_rest_routes() -> set[str]:
 
 
 def _scan_grpc_servicers() -> set[str]:
-    """Сканирует auto/ dir на grpc auto-servicer (Wave 1.3)."""
+    """Сканирует auto/ dir на grpc auto-servicer."""
     grpc_actions: set[str] = set()
     grpc_auto = _REPO_ROOT / "src/backend/entrypoints/grpc/protobuf/auto"
     if not grpc_auto.is_dir():

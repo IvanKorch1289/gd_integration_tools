@@ -1,4 +1,4 @@
-"""Mypy budget gate (Sprint 9 K2 W6 + DoD-12).
+"""Mypy budget gate.
 
 Запускает mypy, считает уникальные ошибки, fail'ит если их больше
 ``MAX_MYPY_ERRORS`` или сохранённого ratcheting baseline. С ``--ratchet``
@@ -12,7 +12,7 @@ Per v6 W1: различает 4 exit codes:
 - ``3`` — environment failure (subprocess не запустился: python missing,
   mypy не установлен, sys.executable неверный).
 
-Idea: budget уменьшается со временем (S9: 30, S10: 25, S11: 15, S12: 0).
+Idea: budget уменьшается со временем (S9: 30,: 25,: 15,: 0).
 """
 
 from __future__ import annotations

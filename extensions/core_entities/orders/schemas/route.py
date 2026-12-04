@@ -1,6 +1,5 @@
-"""S168 W15 P2-10: route_schemas для Order.
+"""route_schemas для Order.
 
-S168 W15 P2-10: moved from src/backend/schemas/route_schemas/orders.py
 to extensions/core_entities/orders/schemas/route.py per master prompt v8 P2-10.
 """
 
@@ -10,10 +9,8 @@ from uuid import UUID
 
 from pydantic import Field
 
-from extensions.core_entities.files.schemas.route import FileSchemaOut  # S168 W15-17
-from extensions.core_entities.orderkinds.schemas.route import (
-    OrderKindSchemaOut,  # S168 W15-17
-)
+from extensions.core_entities.files.schemas.route import FileSchemaOut
+from extensions.core_entities.orderkinds.schemas.route import OrderKindSchemaOut
 from src.backend.schemas.base import BaseSchema
 
 __all__ = (

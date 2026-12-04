@@ -1,4 +1,4 @@
-"""Wave 10.8 — docs coverage gate.
+"""docs coverage gate.
 
 Объединяет 2 проверки:
 

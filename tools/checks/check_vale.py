@@ -1,7 +1,7 @@
 """Vale docs linting CI gate — обнаружение accessibility issues в Markdown.
 
 Назначение:
-    Sprint 24+ gate #12 (pre-prod-check). Запускает ``vale`` на
+    gate #12 (pre-prod-check). Запускает ``vale`` на
     ``docs/docs/`` (где настроен ``.vale.ini`` с Accessibility style).
 
     Vale проверяет:

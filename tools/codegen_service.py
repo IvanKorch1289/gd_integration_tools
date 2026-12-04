@@ -1,6 +1,6 @@
-"""Wave 5.1 — CLI для генерации service+repo+schema+action скелета.
+"""CLI для генерации service+repo+schema+action скелета.
 
-S62 W3: мигрирован с ``argparse`` на ``typer`` + ``rich`` (libraries > custom,
+мигрирован с ``argparse`` на ``typer`` + ``rich`` (libraries > custom,
 per v22 п.5). Сохранены: typer-native entry ``app_main`` + legacy
 ``main()`` callback для backward-compat (sиmple argv parse).
 
@@ -144,9 +144,9 @@ def app_main(
 
 
 def main(argv: list[str] | None = None) -> int:
-    """Backward-compat CLI entry (S58 W2 pattern).
+    """Backward-compat CLI entry (pattern).
 
-    S62 W3: legacy argv parse делегирует в typer app для единой реализации.
+    legacy argv parse делегирует в typer app для единой реализации.
     """
     if argv is None:
         argv = sys.argv[1:]

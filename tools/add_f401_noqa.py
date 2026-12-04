@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Cycle-47 (D-AUDIT-3020): silence F401 for optional-import probes.
+"""(D-AUDIT-3020): silence F401 for optional-import probes.
 
 Walks src/backend/ и для каждого `import X` внутри ``try: ... except ImportError:``
 блока добавляет ``# noqa: F401 — availability probe`` (если ещё нет).

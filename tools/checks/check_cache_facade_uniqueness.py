@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Cache facade uniqueness CI guard (ADR-0352 Stage 1, cycle 163).
+"""Cache facade uniqueness CI guard (ADR-0352 Stage 1).
 
 ADR-0352 documents the merge plan for two ``UnifiedCacheFacade`` classes
 in core/ and services/. Until Stage 2-4 are implemented, we need a CI
@@ -47,7 +47,7 @@ ALLOWED_DEFINITION_FILES: frozenset[str] = frozenset(
     }
 )
 
-# Cycle 164 consolidation (ADR-0352): DiskCacheFacade (core) удалена как
+# consolidation (ADR-0352): DiskCacheFacade (core) удалена как
 # dead code. Только DiskCacheBackend (infrastructure) допустим для disk-tier.
 ALLOWED_DISK_CACHE_DEFINITIONS: frozenset[str] = frozenset(
     {
@@ -56,11 +56,11 @@ ALLOWED_DISK_CACHE_DEFINITIONS: frozenset[str] = frozenset(
 )
 FORBIDDEN_DISK_CACHE_NAMES: frozenset[str] = frozenset(
     {
-        "DiskCacheFacade",  # core — dead code, удалён cycle 164
+        "DiskCacheFacade",  # core — dead code, удалён
     }
 )
 
-# Cycle 164 Stage 6 (ADR-0352): 3 memory-класса в разных слоях с разными ролями.
+# Stage 6 (ADR-0352): 3 memory-класса в разных слоях с разными ролями.
 # Whitelist фиксирует, что consolidation между ними FORBIDDEN без ADR.
 ALLOWED_MEMORY_CACHE_CLASSES: dict[str, str] = {
     "MemoryCacheFacade": "src/backend/core/cache/facade.py",
@@ -68,7 +68,7 @@ ALLOWED_MEMORY_CACHE_CLASSES: dict[str, str] = {
     "LruMemoryCache": "src/backend/infrastructure/cache/lru_cache.py",
 }
 
-# Cycle 165 (ADR-0352 Stage 2): services.UnifiedCacheFacade MUST extend
+# (ADR-0352 Stage 2): services.UnifiedCacheFacade MUST extend
 # core.UnifiedCacheFacade ABC (layer rule: services → core OK; core → services FORBIDDEN).
 SERVICES_FACADE_FILE = "src/backend/services/cache/facade.py"
 CORE_FACADE_FILE = "src/backend/core/cache/facade.py"
@@ -250,7 +250,7 @@ def _extract_all_names(tree: ast.Module) -> set[str]:
 def _check_disk_cache_uniqueness(
     py: Path, report: Report
 ) -> None:
-    """Cycle 164 (ADR-0352 consolidation): DiskCacheFacade (core) forbidden.
+    """(ADR-0352 consolidation): DiskCacheFacade (core) forbidden.
 
     Disk-tier реализуется ТОЛЬКО через DiskCacheBackend (infrastructure).
     Любое определение class DiskCacheFacade за пределами infrastructure/cache/
@@ -308,7 +308,7 @@ def _check_disk_cache_uniqueness(
 def _check_memory_cache_class_locations(
     py: Path, report: Report
 ) -> None:
-    """Cycle 164 Stage 6 (ADR-0352): 3 memory-класса должны быть в своих файлах.
+    """Stage 6 (ADR-0352): 3 memory-класса должны быть в своих файлах.
 
     Whitelist фиксирует, что consolidation между ними FORBIDDEN без ADR.
     Если кто-то попытается:
@@ -354,7 +354,7 @@ def _check_memory_cache_class_locations(
 def _check_services_facade_extends_core(
     py: Path, report: Report
 ) -> None:
-    """Cycle 165 (ADR-0352 Stage 2): services.UnifiedCacheFacade MUST
+    """(ADR-0352 Stage 2): services.UnifiedCacheFacade MUST
     наследоваться от core.UnifiedCacheFacade (ABC).
 
     Layer rule (CLAUDE.md) предписывает `services → core` allowed,

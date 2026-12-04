@@ -1,8 +1,8 @@
 #!/usr/bin/env python3
-"""CI gate: routes capability-gate (K-ARCH-3, Sprint 17).
+"""CI gate: routes capability-gate (K-ARCH-3).
 
 Назначение:
-    Валидирует структурный invariant V11 RouteLoader (S17 K-ARCH-3):
+    Валидирует структурный invariant V11 RouteLoader (K-ARCH-3):
 
     1. ``services/routes/loader.py`` содержит вызов
        ``self._gate.declare(...)`` ДО ``self._registrar(...)``;

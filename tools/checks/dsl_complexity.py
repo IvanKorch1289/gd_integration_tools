@@ -1,4 +1,4 @@
-"""DSL complexity budget gate (S10 K3 W2, DSL-1.3).
+"""DSL complexity budget gate (DSL-1.3).
 
 Анализирует DSL YAML routes и валидирует, что:
 

@@ -56,11 +56,11 @@ async def _call_notification_send(body: dict[str, Any]) -> dict[str, Any]:
     """Processor: send email через NotificationGateway (IL2.2).
 
     Использует canonical DI provider из core/di/providers/notifications
-    (S48 W2 swarm audit backlog #28: layer violation fix — extensions → infrastructure
+    (swarm audit backlog #28: layer violation fix — extensions → infrastructure
     inline-import заменён на core.di.provider, который сам делает resolve
     через capability-checked facade).
 
-    Sprint 35 W1 (ADR-0282 Phase B): inline-import от infrastructure.
+    (ADR-0282 Phase B): inline-import от infrastructure.
     `core.notifications` facade removed (см. SPRINT_35_RETRO §1.2).
     """
     from src.backend.core.di.providers.notifications import get_notification_gateway
@@ -307,7 +307,7 @@ def order_processing_workflow_spec() -> WorkflowDeclaration:
                 },
             )
         )
-        # cycle-12/D-AUDIT-1201 fix: removed invalid `name="initial_delay"` kwarg.
+        # D-AUDIT-1201 fix: removed invalid `name="initial_delay"` kwarg.
         # SleepDeclaration (Pydantic BaseModel) не имеет поля `name`
         # (model_config = ConfigDict(extra="forbid")), при наличии
         # kwargs возникает ValidationError. Полная цепочка была сломана

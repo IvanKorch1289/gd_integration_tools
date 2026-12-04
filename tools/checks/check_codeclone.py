@@ -1,7 +1,7 @@
 """Codeclone CI gate — обнаружение дубликатов кода через jscpd или ASTcomp.
 
 Назначение:
-    Sprint 6 К1 wave [s6/k1-codeclone-strict]. Проверяет, нет ли новых
+    К1 wave [s6/k1-codeclone-strict]. Проверяет, нет ли новых
     клонов кода относительно baseline в ``tools/checks/codeclone_baseline.json``.
 
     Если ``--fail-on-new-clones`` и есть **новые** дубликаты сверх

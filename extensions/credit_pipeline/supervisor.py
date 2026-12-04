@@ -18,7 +18,7 @@
 Расширение импортирует только ``src.backend.core.*`` — слой-правило
 ``extensions → core`` (ADR-042).
 
-Связанные ADR: ADR-0409 (волна 22), ADR-0207 (multi-agent facade),
+Связанные ADR: ADR-0409, ADR-0207 (multi-agent facade),
 ADR-0403 (activity-имена workflow).
 """
 

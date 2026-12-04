@@ -10,7 +10,7 @@
 Запуск: `python tools/build_adr_wiki.py`
 Аналогично tools/build_adr_index.py, но wiki-style (chronological + summary).
 
-S42 W3 — ADR→wiki sync (Sprint 42 DoD #3).
+ADR→wiki sync.
 """
 
 from __future__ import annotations
@@ -27,7 +27,7 @@ OUT = ADR_DIR / "WIKI.md"
 _NUM_RE = re.compile(r"^(\d{3,4})-(.+)\.md$")
 _STATUS_RE = re.compile(r"^\*\s*Статус:\s*(.+?)\s*\*", re.MULTILINE)
 _DATE_RE = re.compile(r"(\d{4}-\d{2}-\d{2})")
-# Match both "Sprint 40 W1" and "S40 W1" formats. "Sprint 40" → group(1)="40".
+# Match both "" and "" formats. "" → group(1)="40".
 _SPRINT_RE = re.compile(r"S(?:print)?\s*(\d+)\s*W(\d+)", re.IGNORECASE)
 
 
@@ -56,7 +56,7 @@ def _parse_adr(path: Path) -> dict[str, str] | None:
     date_m = _DATE_RE.search(src)
     date_str = date_m.group(1) if date_m else "—"
 
-    # Sprint: первое "S## W##" в status line (e.g., "S40 W1" или "Sprint 40 W1")
+    # Sprint: первое "S## W##" в status line (e.g., "" или "")
     sprint_m = _SPRINT_RE.search(status)
     sprint = f"S{sprint_m.group(1)} W{sprint_m.group(2)}" if sprint_m else "—"
 
@@ -90,7 +90,7 @@ def _main() -> int:
         s = a["sprint"]
         if s == "—":
             continue
-        # Group by base sprint (e.g., "S41 W1" → "S41")
+        # Group by base sprint (e.g., "" → "")
         base = re.match(r"(S\d+)", s, re.IGNORECASE)
         if base:
             key = base.group(1).upper()

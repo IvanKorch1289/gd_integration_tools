@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 """Линтер auth-покрытия endpoints (Wave [s2/k1-3-auth-guard], V7).
 
-S59 W1 (libraries > custom, v22 п.5): мигрирован с ``argparse`` на
+(libraries > custom, v22 п.5): мигрирован с ``argparse`` на
 ``typer`` + ``rich``.
 
 Гарантирует, что каждый ``@router.<method>`` в ``entrypoints/api/v1/endpoints/``

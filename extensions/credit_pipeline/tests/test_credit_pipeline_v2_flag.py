@@ -1,7 +1,7 @@
 # ruff: noqa: S101
-"""Тест feature_flag.credit_pipeline_v2 (default-OFF) — Sprint 7 Team T3.
+"""Тест feature_flag.credit_pipeline_v2 (default-OFF) — Team T3.
 
-Wave: ``[wave:s7/team-03-credit-1st-client]``.
+Wave: ````.
 
 DoD: feature_flag.credit_pipeline_v2 default-OFF; миграция legacy→V11
 не активируется без явного flip.

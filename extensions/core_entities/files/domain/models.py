@@ -1,6 +1,6 @@
-"""ORM-модель File (S168 W14 P2-10).
+"""ORM-модель File.
 
-S168 W14 P2-10: actual File SQLAlchemy model moved from
+actual File SQLAlchemy model moved from
 src/backend/core/domain/models/files.py to this location per
 master prompt v8 P2-10.
 
@@ -22,7 +22,7 @@ class File(BaseModel, TenantMixin):
     """
     ORM-класс таблицы учета файлов.
 
-    S92 W2 (V2 P0 #6 continue): тепер TenantMixin subclass.
+    (V2 P0 #6 continue): тепер TenantMixin subclass.
     3/7 моделей tenant-isolated (Order + User + File).
 
     Атрибуты:

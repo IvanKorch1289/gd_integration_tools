@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""AST-checker hardcoded LLM-prompts (Wave 13 GAP-AI).
+"""AST-checker hardcoded LLM-prompts (GAP-AI).
 
 Сканирует Python-исходники и находит «зашитые» строковые промпты
 для LLM, которые должны жить в Langfuse PromptRegistry / external store:

@@ -1,6 +1,6 @@
-"""ORM-модель OrderKind (S168 W13 P2-10).
+"""ORM-модель OrderKind.
 
-S168 W13 P2-10: actual OrderKind model moved from
+actual OrderKind model moved from
 src/backend/core/domain/models/orderkinds.py to this location per
 master prompt v8 P2-10: "Move ORM models from
 src/backend/core/domain/models/{orders,users,files,orderkinds}.py →
@@ -25,7 +25,7 @@ class OrderKind(BaseModel, TenantMixin):
     """
     ORM-класс таблицы учета видов запросов.
 
-    S92 W2 (V2 P0 #6 continue): тепер TenantMixin subclass.
+    (V2 P0 #6 continue): тепер TenantMixin subclass.
     4/7 моделей tenant-isolated (Order + User + File + OrderKind).
 
     Атрибуты:

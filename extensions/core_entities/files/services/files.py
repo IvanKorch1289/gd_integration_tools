@@ -1,4 +1,4 @@
-"""Сервис File (миграция из ядра — Sprint 7, R-V15-16).
+"""Сервис File (миграция из ядра —, R-V15-16).
 
 Каноническое расположение в V11 plugin layout. Старый модуль
 ``src.backend.services.io.files`` сохраняется как backward-compat shim
@@ -9,7 +9,7 @@ from __future__ import annotations
 
 from pydantic import BaseModel
 
-from extensions.core_entities.files.schemas.route import (  # S168 W15-17 P2-10
+from extensions.core_entities.files.schemas.route import (
     FileSchemaIn,
     FileSchemaOut,
     FileVersionSchemaOut,

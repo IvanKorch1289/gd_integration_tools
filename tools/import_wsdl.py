@@ -1,4 +1,4 @@
-"""Wave 5.3 → MINIMAX W6 P1-8 — CLI: SOAP/WSDL → actions.
+"""→ MINIMAX — CLI: SOAP/WSDL → actions.
 
 Использует ``zeep`` (если установлен) для парсинга WSDL и извлечения
 operation'ов. Каждая SOAP-операция превращается в ``action_id =
@@ -9,7 +9,7 @@ operation'ов. Каждая SOAP-операция превращается в `
     uv run python tools/import_wsdl.py --url service.wsdl --connector myapi [--write]
     uv run python tools/import_wsdl.py --help  # auto-generated typer help
 
-MINIMAX W6 P1-8 (cycle 152): мигрирован с ``argparse`` на ``typer`` +
+MINIMAX: мигрирован с ``argparse`` на ``typer`` +
 ``rich (libraries > custom, per ADR-0084). Сохранены: typer-native entry
 ``app_main`` + legacy ``main()`` callback для backward-compat.
 """

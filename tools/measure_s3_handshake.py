@@ -8,7 +8,7 @@ are created for N S3 operations, comparing the two regimes:
   operation. Each client owns its own ``aiohttp.ClientSession`` → its own
   ``TCPConnector`` → its own pool. ``max_pool_connections`` was therefore a
   dead setting and every operation paid a full TCP+TLS handshake.
-* **AFTER (cycle 172)** — one long-lived client per storage instance, closed
+* **AFTER ** — one long-lived client per storage instance, closed
   explicitly via ``aclose()``.
 
 The measurement runs against ``moto.server.ThreadedMotoServer`` (real S3 wire

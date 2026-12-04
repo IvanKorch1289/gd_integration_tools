@@ -1,4 +1,4 @@
-"""Sprint 14 K3 W2 — генератор ``.pyi`` stub'ов для RouteBuilder/WorkflowBuilder.
+"""генератор ``.pyi`` stub'ов для RouteBuilder/WorkflowBuilder.
 
 Назначение:
     Runtime-introspection всех public-методов RouteBuilder и
@@ -20,7 +20,7 @@ Output:
     - Собираем все импорты из исходного модуля, резолвим типы через namespace модуля;
     - Генерируем ``from x import Y`` для всех внешних типов;
     - Короткие имена в stub'ах через replacement table (fq_to_short).
-    - 100% coverage public methods требование DoD §S14.9.
+    - 100% coverage public methods требование DoD §.
 """
 
 from __future__ import annotations

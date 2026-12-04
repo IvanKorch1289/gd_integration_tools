@@ -1,7 +1,7 @@
 #!/usr/bin/env python
 """ingest_docs_to_rag.py — CLI для индексации project markdown docs в Qdrant.
 
-Sprint 40 W5 (v15 §10): use-case "RAG over project documentation".
+(v15 §10): use-case "RAG over project documentation".
 Использует :class:`DocsIndexer` из ``src.backend.services.ai.rag.docs_indexer``.
 
 Запуск::

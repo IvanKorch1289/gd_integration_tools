@@ -1,9 +1,9 @@
-"""Репозиторий Order (Sprint 7, R-V15-16 → Sprint 110, R-V110-01).
+"""Репозиторий Order (R-V15-16 →, R-V110-01).
 
 Каноническое расположение в V11 plugin layout. Зависит от
 ``get_order_kind_repo()`` — прямой импорт из соседнего extension
 ``extensions.core_entities.orderkinds.repositories.orderkinds``.
-Sprint 110 (R-V110-01): удалён устаревший shim в infrastructure.
+(R-V110-01): удалён устаревший shim в infrastructure.
 """
 
 from __future__ import annotations

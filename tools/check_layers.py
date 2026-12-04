@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Линтер архитектурных слоёв (ADR-001 / CLAUDE.md / Wave 1.3 / R3.10d).
+"""Линтер архитектурных слоёв (ADR-001 / CLAUDE.md / / R3.10d).
 
 Проверяет статически (через AST), что Python-файлы соблюдают правила
 импорта между слоями:
@@ -50,12 +50,12 @@ LAYERS = (
     "services",
     "entrypoints",
     "schemas",
-    "dsl",  # S65 W4: DSL — meta-layer, импортирует всё (orchestration)
-    "workflows",  # S65 W4: workflows/ — meta-layer, импортирует всё
+    "dsl",  # DSL — meta-layer, импортирует всё (orchestration)
+    "workflows",  # workflows/ — meta-layer, импортирует всё
 )
 PLUGINS_LAYER = "plugins"
 FRONTEND_LAYER = "frontend"
-EXTENSIONS_LAYER = "extensions"  # S103 W1: extensions scanned by linter
+EXTENSIONS_LAYER = "extensions"  # extensions scanned by linter
 ROUTES_LAYER = "routes"
 TESTKIT_LAYER = "testkit"
 
@@ -69,37 +69,37 @@ FIRST_PARTY_ROOTS: frozenset[str] = frozenset(
 
 ALLOWED: dict[str, set[str]] = {
     "core": set(),
-    # ADR-0286 (S38 W2): infrastructure → services allowance для
+    # ADR-0286: infrastructure → services allowance для
     # Phase B Item 6 prune (`core/observability/log_indexer.py`).
     # NOTE: layer check extracts top-level layer name (`services`), not
     # sub-path (`services.io`). So `services` target covers all
     # `services.*` submodules. Future drift prevention: any new
     # infrastructure→services.X imports require per-ADR (per ADR-0284 §1.1).
     "infrastructure": {"core", "schemas", "services"},
-    # ADR-0284 (S36 W1): services и entrypoints legitimate consumers of
-    # infrastructure. Закрывает Sprint 35 architectural debt (3 entries).
+    # ADR-0284: services и entrypoints legitimate consumers of
+    # infrastructure. Закрывает architectural debt (3 entries).
     # Governance: future ALLOWED matrix changes require per-ADR approval.
     "services": {"core", "schemas", "infrastructure"},
     "entrypoints": {"services", "schemas", "core", "infrastructure", "dsl"},
     "schemas": {"core"},
-    # S65 W4: DSL/workflows — meta-layers, оркестрирующие все backend слои.
+    # DSL/workflows — meta-layers, оркестрирующие все backend слои.
     # Фактически могут импортировать любой слой (DSL строится поверх всего).
     "dsl": {"core", "infrastructure", "services", "entrypoints", "schemas"},
     "workflows": {"core", "infrastructure", "services", "entrypoints", "schemas"},
-    # S103 W1: extensions — meta-layer, импортируют ТОЛЬКО core.
+    # extensions — meta-layer, импортируют ТОЛЬКО core.
     # Корневая причина D5 split-brain: SQLAlchemy models живут в
     # infrastructure/, а extensions обязаны импортировать их для ORM.
-    # Planned fix (S103+ W2+): переместить models в core/domain/models/
+    # Planned fix: переместить models в core/domain/models/
     # (DONE в S106 W2-W3).
     #
-    # S110 W4: framework base classes (SQLAlchemyRepository,
+    # framework base classes (SQLAlchemyRepository,
     # main_session_manager, BaseService) — легитимное исключение.
     # Эти 3 класса являются framework primitives, которые extensions
     # обязаны наследовать/использовать для ORM/Service-логики.
     # Полный перенос в core/ нарушит layering (они используют
     # infrastructure-специфичные зависимости: SQLAlchemy, fastapi_filter,
     # ldap3). Facade pattern в core/ не уменьшает coupling, но создаёт
-    # лишний indirection. См. ADR-0196 (Sprint 110 closure).
+    # лишний indirection. См. ADR-0196.
     "extensions": {"core"},
     # ``routes/`` — декларативные манифесты + DSL-шаги; на уровне Python
     # импортируют только ядро DSL.
@@ -111,7 +111,7 @@ ALLOWED: dict[str, set[str]] = {
     # ``plugins/`` — legacy Wave-4.4 дистрибуция in-tree плагинов.
     "plugins": {"core", "schemas", "infrastructure", "dsl"},
 }
-# S110 W4: точечные исключения для framework base classes.
+# точечные исключения для framework base classes.
 # Применяется после основного ALLOWED check, только для extensions.
 EXTENSIONS_FRAMEWORK_EXCEPTIONS: set[str] = {
     "src.backend.infrastructure.repositories.base",  # SQLAlchemyRepository
@@ -121,7 +121,7 @@ EXTENSIONS_FRAMEWORK_EXCEPTIONS: set[str] = {
     "src.backend.schemas.base",  # BaseSchema (Pydantic base)
     "src.backend.services.core.base_external_api",  # BaseExternalAPIClient
     "src.backend.services.auth.ad_directory_client",  # AdDirectoryClient
-    # S110 W4: per-entity route schemas — extensions владеют
+    # per-entity route schemas — extensions владеют
     # соответствующими сущностями, схемы должны быть доступны.
     "src.backend.schemas.route_schemas.orders",
     "src.backend.schemas.route_schemas.users",
@@ -136,20 +136,20 @@ EXTENSIONS_FRAMEWORK_EXCEPTIONS: set[str] = {
     "src.backend.dsl.helpers.banking",
 }
 
-# Sprint 3 audit (2026-08-19): core → services lazy proxy exceptions.
+# (2026-08-19): core → services lazy proxy exceptions.
 # Sprint 224-226 добавил 7 файлов с ``__getattr__``-based lazy proxies
 # чтобы избежать циклических imports между core/* и services/*. Layer
 # checker их флагует (lazy импорт — это всё равно import). Ponytail
 # decision: легитимный архитектурный pattern (services не должны
 # импортироваться напрямую в core init из-за circular deps).
 # Полная миграция в canonical ``core/services/*`` home — REWRITE-AS-NEW
-# (Sprint 4+ при feature-flag cleanup).
+# (при feature-flag cleanup).
 CORE_LAZY_PROXY_EXCEPTIONS: set[str] = {
     "src.backend.services.auth",  # core/auth/ad_directory.py → services.auth.ad_directory_client
     "src.backend.services.integrations",  # core/integrations/skb.py → services.integrations.skb
     "src.backend.services.io",  # core/io/__init__.py + core/io/indexers.py
     "src.backend.services.core",  # core/services/__init__.py + base.py + base_service.py
-    # Sprint 33: core/api/extensions.py facade — re-exports dsl.* symbols
+    # core/api/extensions.py facade — re-exports dsl.* symbols
     # для entrypoints. Это INTENTIONAL (facade pattern, not lazy proxy).
     # Entry points должны импортировать отсюда, не из dsl.* напрямую.
     "src.backend.core.api.extensions",
@@ -227,13 +227,13 @@ def _file_layer(path: Path, root: Path) -> str | None:
     Поддерживает layout ``src/backend/<layer>/...`` (R3.10+),
     ``src/frontend/...``, ``extensions/...`` и legacy ``src/<layer>/...``.
 
-    S103 W1: extensions layer detection — поддерживает 2 режима:
+    extensions layer detection — поддерживает 2 режима:
     1. ``--root extensions`` → rel path = "core_entities/...", нужно
        проверять ``root.name == EXTENSIONS_LAYER``.
     2. ``--root .`` → rel path = "extensions/...", нужно проверять
        ``rel.parts[0] == EXTENSIONS_LAYER``.
 
-    S121 W1: infrastructure/workflow/* → workflows layer (sub-layer detection).
+    infrastructure/workflow/* → workflows layer (sub-layer detection).
     """
     try:
         rel = path.relative_to(root)
@@ -247,7 +247,7 @@ def _file_layer(path: Path, root: Path) -> str | None:
         candidate = rel.parts[1]
     else:
         candidate = rel.parts[0]
-    # S121 W1: src/backend/infrastructure/workflow/* → workflows layer
+    # src/backend/infrastructure/workflow/* → workflows layer
     # (historical workflow package теперь workflow под in infrastructure).
     if (
         rel.parts[0] == "backend"
@@ -258,7 +258,7 @@ def _file_layer(path: Path, root: Path) -> str | None:
         return "workflows"
     if candidate in LAYERS or candidate == PLUGINS_LAYER:
         return candidate
-    # S103 W1: extensions — отдельный layer (root.name OR rel.parts[0])
+    # extensions — отдельный layer (root.name OR rel.parts[0])
     if root.name == EXTENSIONS_LAYER or rel.parts[0] == EXTENSIONS_LAYER:
         return EXTENSIONS_LAYER
     return None
@@ -268,7 +268,7 @@ def _imports(tree: ast.AST) -> Iterable[tuple[str, int, bool]]:
     """Yield (module, lineno, is_lazy) for each import.
 
     ``is_lazy`` = True if import is inside a function body (not at module level).
-    S27: lazy imports inside functions are not checked (they resolve at runtime).
+    lazy imports inside functions are not checked (they resolve at runtime).
     """
     for node in ast.walk(tree):
         if not isinstance(node, (ast.Import, ast.ImportFrom)):
@@ -284,12 +284,12 @@ def _imports(tree: ast.AST) -> Iterable[tuple[str, int, bool]]:
 def _is_lazy_import(tree: ast.AST, import_node: ast.AST) -> bool:
     """Проверяет, является ли import lazy (внутри тела функции).
 
-    Sprint 43 QW1: добавлена проверка ``ast.AsyncFunctionDef`` — ранее
-    lazy-imports внутри ``async def`` функций ошибочно классифицировались
-    как top-level и проходили через allowlist вместо того чтобы считаться
-    lazy. Это позволяло extensions импортировать из infrastructure/services/
-    entrypoints через async def без CI-провала. См. deep-audit-2026-06-22.md
-    P0-1.
+        QW1: добавлена проверка ``ast.AsyncFunctionDef`` — ранее
+        lazy-imports внутри ``async def`` функций ошибочно классифицировались
+        как top-level и проходили через allowlist вместо того чтобы считаться
+        lazy. Это позволяло extensions импортировать из infrastructure/services/
+        entrypoints через async def без CI-провала. См. deep-audit-2026-06-22.md
+    .
     """
     for node in ast.walk(tree):
         if not isinstance(node, (ast.FunctionDef, ast.AsyncFunctionDef)):
@@ -303,10 +303,10 @@ def _is_lazy_import(tree: ast.AST, import_node: ast.AST) -> bool:
 def _is_in_type_checking_block(tree: ast.AST, target_lineno: int) -> bool:
     """Проверяет, находится ли строка внутри ``if TYPE_CHECKING:`` блока.
 
-    S27: TYPE_CHECKING импорты (например, ``DLQEnvelope`` в dlq_policy.py)
+    TYPE_CHECKING импорты (например, ``DLQEnvelope`` в dlq_policy.py)
     не создают runtime-зависимостей и не должны считаться нарушениями слоёв.
 
-    Sprint 5.3 (L2 typing ratchet): распознаёт обе формы записи условия:
+    (L2 typing ratchet): распознаёт обе формы записи условия:
 
     * ``typing.TYPE_CHECKING`` — qualified form (``import typing``);
     * ``TYPE_CHECKING`` — unqualified form (``from typing import TYPE_CHECKING``).
@@ -377,7 +377,7 @@ def _check_file(path: Path, root: Path) -> list[tuple[str, str, str]]:
         return []
     if layer is None or layer == PLUGINS_LAYER:
         return []
-    # S110 W1: test files inside extensions/ are allowed to import
+    # test files inside extensions/ are allowed to import
     # from any layer (they test internals — fixture/manifest loaders
     # live in services/ for example). Production extension code still
     # must follow core-only rule.
@@ -399,10 +399,10 @@ def _check_file(path: Path, root: Path) -> list[tuple[str, str, str]]:
 
     allowed = ALLOWED.get(layer, set())
     for module, lineno, is_lazy in _imports(tree):
-        # S27 marker удалён S65 W2: lazy imports ДОЛЖНЫ проверяться
-        # (раньше S27 их skip'ал, создавая blind spot). Теперь они
+        # marker удалён: lazy imports ДОЛЖНЫ проверяться
+        # (раньше их skip'ал, создавая blind spot). Теперь они
         # проходят через allowlist/fail-CI как обычные нарушения.
-        # S27: TYPE_CHECKING импорты не считаются нарушениями
+        # TYPE_CHECKING импорты не считаются нарушениями
         if _is_in_type_checking_block(tree, lineno):
             continue
         # R3.10d: одностороннее правило — backend никогда не импортирует frontend.
@@ -413,14 +413,14 @@ def _check_file(path: Path, root: Path) -> list[tuple[str, str, str]]:
         if target is None or target == layer or target == PLUGINS_LAYER:
             continue
         if target not in allowed:
-            # S110 W4: framework base classes — легитимное исключение
+            # framework base classes — легитимное исключение
             # для extensions (SQLAlchemyRepository, main_session_manager,
             # BaseService). См. EXTENSIONS_FRAMEWORK_EXCEPTIONS ниже.
             if layer == EXTENSIONS_LAYER and module in EXTENSIONS_FRAMEWORK_EXCEPTIONS:
                 continue
-            # Sprint 3 (audit 2026-08-19): core → services lazy proxy
-            # exception. Sprint 224-226 добавил __getattr__-based lazy
-            # proxies (avoid circular imports). Полная миграция — Sprint 4+.
+            # (audit 2026-08-19): core → services lazy proxy
+            # exception. добавил __getattr__-based lazy
+            # proxies (avoid circular imports). Полная миграция.
             if layer == "core" and module in CORE_LAZY_PROXY_EXCEPTIONS:
                 continue
             # Фасады core (core/api/*.py, *facade*.py) и composition root
@@ -471,13 +471,13 @@ def _load_baselines() -> tuple[set[str], set[str]]:
 
 
 def _save_allowlist(keys: Iterable[str]) -> None:
-    """S110 W2: MERGE new violations with existing allowlist (was REPLACE).
+    """MERGE new violations with existing allowlist (was REPLACE).
 
     Раньше ``--update-allowlist`` ПЕРЕЗАПИСЫВАЛ весь файл только новыми
     violations, теряя legacy 200+ entries из S103-S106 baseline.
     Теперь MERGE: existing + new = union, deduped, sorted.
 
-    S112 W1: эта функция только MERGE'ит. Для удаления stale entries
+    эта функция только MERGE'ит. Для удаления stale entries
     (allowlist entries, чьи violations больше не в коде) используй
     ``--prune-allowlist`` (вызывает :func:`_prune_allowlist`).
     """
@@ -496,7 +496,7 @@ def _save_allowlist(keys: Iterable[str]) -> None:
 
 
 def _prune_allowlist(keys: Iterable[str]) -> int:
-    """S112 W1: REMOVE stale entries из allowlist.
+    """REMOVE stale entries из allowlist.
 
     Stale entry = entry в allowlist, для которой corresponding violation
     больше не существует в коде (refactored/removed).
@@ -531,7 +531,7 @@ def _prune_allowlist(keys: Iterable[str]) -> int:
 
 
 def _collect_all_violations() -> set[str]:
-    """S112 W1: scan full repo (src/ + extensions/) для root-agnostic prune.
+    """scan full repo (src/ + extensions/) для root-agnostic prune.
 
     Returns:
         set of all current violation keys across both src/ and extensions/.
@@ -578,7 +578,7 @@ def main(argv: list[str] | None = None) -> int:
         return 0
 
     if prune:
-        # S112 W1: --prune-allowlist removes stale entries.
+        # prune-allowlist removes stale entries.
         # Используем FULL repo scan (src/ + extensions/) для root-agnostic
         # pruning, т.к. allowlist содержит mixed entries из обоих roots.
         all_keys = _collect_all_violations()
@@ -599,7 +599,7 @@ def main(argv: list[str] | None = None) -> int:
         allowlist, contract = _load_baselines()
     baseline = allowlist | contract
     new_violations = sorted(keys - baseline)
-    # S112 W1: стейл-проверка должна покрывать FULL repo (src/ + extensions/),
+    # стейл-проверка должна покрывать FULL repo (src/ + extensions/),
     # а не только текущий root — иначе src/ entries выглядят "стейл" при
     # ``--root extensions`` (false positive).
     if not strict:

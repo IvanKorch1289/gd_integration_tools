@@ -1,10 +1,10 @@
 #!/usr/bin/env python3
 """pip-audit CI gate — exits non-zero if unignored vulnerabilities found.
 
-S29 W1: pip-audit 2.10.0 always exits 0 even with vulnerabilities.
+pip-audit 2.10.0 always exits 0 even with vulnerabilities.
 This wrapper parses JSON output and enforces the gate properly.
 
-D-AUDIT-10301 fix (cycle 103, DEPENDENCIES-P0-001): canonical allowlist
+D-AUDIT-10301 fix (DEPENDENCIES-P0-001): canonical allowlist
 теперь LOADED from ``.security/pip-audit-allowlist.txt`` at runtime
 — eliminates 4-way drift между:
   - .security/pip-audit-allowlist.txt (canonical source, 27 IDs)
@@ -33,7 +33,7 @@ _CANONICAL_ALLOWLIST = Path(".security/pip-audit-allowlist.txt")
 # как раньше (без ignores).
 IGNORED_VULNS: frozenset[str] = frozenset(
     [
-        # D-AUDIT-10201 fix (cycle 102, DEPENDENCIES-P0-004): removed
+        # D-AUDIT-10201 fix (DEPENDENCIES-P0-004): removed
         # СТАРЫЙ комментарий "CVE-2025-69872 (diskcache) REMOVED in
         # s170 — diskcache dependency eliminated" — это НЕВЕРНО.
         # Фактчек 2026-08-11: diskcache 5.6.3 всё ещё установлен и
@@ -46,7 +46,7 @@ IGNORED_VULNS: frozenset[str] = frozenset(
 def _load_allowlist() -> frozenset[str]:
     """Загрузить canonical allowlist из .security/pip-audit-allowlist.txt.
 
-    D-AUDIT-10301 fix (cycle 103): один source of truth вместо
+    D-AUDIT-10301 fix: один source of truth вместо
     hardcoded + inline-ignore drift.
 
     Формат файла: одна CVE ID на строку (CVE-..., GHSA-..., PYSEC-...).
@@ -85,11 +85,11 @@ def _load_allowlist() -> frozenset[str]:
 def main() -> None:
     """Run pip-audit gate — exits non-zero на empty/invalid JSON или unignored vulns.
 
-    D-AUDIT-11-1 fix (cycle 1): добавлена явная проверка non-empty ``dependencies``.
+    D-AUDIT-11-1 fix: добавлена явная проверка non-empty ``dependencies``.
     Без этого gate возвращал PASS для ``{"dependencies": []}`` (валидный JSON
     без actual deps), что позволяло CVE от доработок проходить без блокировки.
 
-    D-AUDIT-10301 fix (cycle 103, DEPENDENCIES-P0-001): allowlist loaded
+    D-AUDIT-10301 fix (DEPENDENCIES-P0-001): allowlist loaded
     from canonical source (.security/pip-audit-allowlist.txt) at startup.
 
     Audit 2026-10-09 (DEPENDENCIES-P0-002): добавлен необязательный
@@ -123,7 +123,7 @@ def main() -> None:
         print(f"ERROR: pip-audit.json malformed JSON: {exc}", file=sys.stderr)
         sys.exit(1)
 
-    # D-AUDIT-11-1 fix (cycle 1): enforce non-empty dependencies — fail-CLOSED.
+    # D-AUDIT-11-1 fix: enforce non-empty dependencies — fail-CLOSED.
     if not isinstance(report, dict) or not report.get("dependencies"):
         print(
             "ERROR: pip-audit.json has no 'dependencies' key or empty list. "

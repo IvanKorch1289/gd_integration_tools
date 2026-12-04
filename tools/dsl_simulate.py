@@ -1,4 +1,4 @@
-"""DSL simulate CLI — dry-run для route с waterfall в терминале (S10 K5 W3).
+"""DSL simulate CLI — dry-run для route с waterfall в терминале.
 
 DX-8.3: воспроизводит то же поведение что Streamlit Dry-run UI
 (``46_DSL_DryRun.py``), но из терминала. Удобно для CI-проверок

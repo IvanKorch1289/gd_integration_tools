@@ -1,6 +1,6 @@
 """CI-gate: JSON-Schema валидация ``ai_policies/*.policy.yaml`` (ADR-NEW-20).
 
-Sprint 25 W2. Запускается через ``make ai-policy-schema`` (после добавления
+Запускается через ``make ai-policy-schema`` (после добавления
 target в Makefile) или напрямую::
 
     python tools/checks/check_ai_policy_schema.py

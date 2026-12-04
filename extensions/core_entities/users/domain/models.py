@@ -1,6 +1,6 @@
-"""ORM-модель User (S168 W14 P2-10).
+"""ORM-модель User.
 
-S168 W14 P2-10: actual User SQLAlchemy model moved from
+actual User SQLAlchemy model moved from
 src/backend/core/domain/models/users.py to this location per
 master prompt v8 P2-10.
 
@@ -30,7 +30,7 @@ from sqlalchemy import Boolean, String
 from sqlalchemy.orm import Mapped, mapped_column
 
 from src.backend.core.api import (
-    BaseModel,  # S168 W14 P2-10: from src.backend.core.domain.models.base (not .base)
+    BaseModel,  # from src.backend.core.domain.models.base (not .base)
 )
 from src.backend.core.api import TenantMixin
 
@@ -39,7 +39,7 @@ __all__ = ("User",)
 
 @lru_cache(maxsize=1)
 def _get_password_hasher() -> PasswordHasher:
-    """Lazy singleton ``argon2.PasswordHasher`` (Wave 6.1).
+    """Lazy singleton ``argon2.PasswordHasher``.
 
     OWASP-рекомендованные параметры для интерактивных сервисов:
     ``time_cost=3, memory_cost=64 MiB, parallelism=4, hash_len=32``.
@@ -54,7 +54,7 @@ def _get_password_hasher() -> PasswordHasher:
 class User(BaseModel, TenantMixin):
     """ORM-класс таблицы учёта пользователей.
 
-    S91 W2 (V2 P0 #6 continue): тепер TenantMixin subclass.
+    (V2 P0 #6 continue): тепер TenantMixin subclass.
     2/7 моделей tenant-isolated (Order + User). ``tenant_id`` надається
     через mixin (не потрібен окремий mapped_column).
     """

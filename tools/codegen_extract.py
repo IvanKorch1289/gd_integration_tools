@@ -1,4 +1,4 @@
-"""Wave 5.5 — round-trip extract: Service-class → YAML.
+"""round-trip extract: Service-class → YAML.
 
 Реверс-codegen: читает существующий ``services/<domain>/<name>_service.py``
 через :mod:`libcst`, восстанавливает high-level YAML-описание сервиса.

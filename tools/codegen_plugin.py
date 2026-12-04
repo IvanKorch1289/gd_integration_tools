@@ -1,4 +1,4 @@
-"""Sprint 7 Team T5 — Scaffolder для in-tree V11 плагина.
+"""Team T5 — Scaffolder для in-tree V11 плагина.
 
 Запуск::
 
@@ -261,7 +261,7 @@ Reference V11 plugin (Sprint 7 scaffold).
 
 
 class PluginCodegen:
-    """OO-обёртка над :func:`scaffold_plugin` (Sprint 9 K5 W3).
+    """OO-обёртка над :func:`scaffold_plugin`.
 
     Закрывает A-5 техдолг ("PluginCodegen class missing"). Используется
     как импортируемый API из ``Makefile.codegen`` и для интеграционных
@@ -351,8 +351,8 @@ class PluginCodegen:
 def _interactive_prompts() -> dict[str, object] | None:
     """Collect args via questionary prompts. Returns None if user cancels.
 
-    S42 W4 (Sprint 42 #5): interactive prompts для `make new-plugin`.
-    Паттерн из tools/wizards/plugin_wizard.py (S33 W2) + tools/wizards/onboarding_wizard.py (S42 W2).
+    interactive prompts для `make new-plugin`.
+    Паттерн из tools/wizards/plugin_wizard.py + tools/wizards/onboarding_wizard.py.
     """
     try:
         import questionary

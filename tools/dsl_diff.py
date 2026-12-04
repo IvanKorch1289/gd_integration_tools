@@ -1,6 +1,6 @@
 """Pipeline diff — структурное сравнение двух YAML-определений pipeline.
 
-S62 W3: мигрирован с ``argparse`` на ``typer`` + ``rich`` (libraries > custom,
+мигрирован с ``argparse`` на ``typer`` + ``rich`` (libraries > custom,
 per v22 п.5). Сохранены: typer-native entry ``app_main`` + legacy
 ``main()`` callback для backward-compat.
 
@@ -144,7 +144,7 @@ def app_main(
 
 
 def main() -> None:
-    """Backward-compat CLI entry (S58 W2 pattern)."""
+    """Backward-compat CLI entry (pattern)."""
     try:
         app()
     except SystemExit:

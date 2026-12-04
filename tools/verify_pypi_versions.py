@@ -1,4 +1,4 @@
-"""S44 W3 (TD-006): verify that PyPI version pins в pyproject.toml реальны.
+"""(TD-006): verify that PyPI version pins в pyproject.toml реальны.
 
 Context: 2026-06-05 security audit рекомендовал **phantom versions**:
 - chromadb>=1.5.20,<2.0.0 (max в PyPI = 1.5.9)
@@ -19,7 +19,7 @@ BEFORE applying patches.**
     uv run python tools/verify_pypi_versions.py --strict  # exit 1 on warnings
     uv run python tools/verify_pypi_versions.py --package chromadb
 
-S44 W3 scope: PyPI only (npm deferred до S45+ D). Network access required
+scope: PyPI only (npm deferred D). Network access required
 (PyPI JSON API). При отсутствии сети → graceful warning, не fatal.
 
 NOT a full security audit — это **sanity check** для предотвращения

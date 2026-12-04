@@ -1,4 +1,4 @@
-"""S60 W2 codemod: migrate logging.getLogger() → factory.get_logger().
+"""codemod: migrate logging.getLogger → factory.get_logger.
 
 Strategy:
 - Find all `import logging` (and aliases like `import logging as _logging`) in src/
@@ -19,7 +19,7 @@ Idempotent: detects if file already has `from ...factory import get_logger` and 
 
 Usage: python3 tools/migrate_to_structlog.py [--dry-run] [path ...]
 
-MINIMAX W6 P1-8 Phase 6 (cycle 153): мигрирован с ``argparse`` на ``typer`` +
+MINIMAX: мигрирован с ``argparse`` на ``typer`` +
 ``rich`` (libraries > custom, per ADR-0084). Сохранены: typer-native entry +
 legacy ``main()`` callback для backward-compat с pre-existing scripts.
 """
@@ -254,7 +254,7 @@ def _main(
         help="Print changes without writing files.",
     ),
 ) -> None:
-    """S60 W2 codemod: migrate logging.getLogger() → factory.get_logger()."""
+    """codemod: migrate logging.getLogger → factory.get_logger."""
     if ctx.invoked_subcommand is not None:
         return
 

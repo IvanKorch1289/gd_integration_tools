@@ -1,4 +1,4 @@
-"""Flaky-test budget policy (Sprint 10 — audit 2026-09-22 P2).
+"""Flaky-test budget policy (audit 2026-09-22 P2).
 
 Аудит finding #12 (flaky-test budget): в тестах обнаружены явные xfail
 с пометкой «pre-existing flaky test». Каждый xfail должен иметь owner,

@@ -14,7 +14,7 @@
 ``extensions → core`` (ADR-042). Capability ``code.execute`` проверяется
 внутри ``E2BSandbox`` (fail-closed, ADR-0393).
 
-Связанные ADR: ADR-0409 (волна 22), ADR-0403 (activity-имена workflow).
+Связанные ADR: ADR-0409, ADR-0403 (activity-имена workflow).
 """
 
 from __future__ import annotations

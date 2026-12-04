@@ -1,6 +1,6 @@
-"""Check для ADR collision-slots (S168 W17 P2-3).
+"""Check для ADR collision-slots.
 
-S168 W17 P2-3 (per master prompt v8): "Deduplicate ADRs: 11
+(per master prompt v8): "Deduplicate ADRs: 11
 collision-slots → завести -v2 суффикс или -a/-b, обновить
 обратные ссылки в sprint-closure".
 
@@ -10,7 +10,7 @@ collision-slots → завести -v2 суффикс или -a/-b, обнови
 
 Per Ponytail minimum, текущий commit:
 - ADD check script
-- Не делает rename существующих collisions (S169+ по плану)
+- Не делает rename существующих collisions (по плану)
 - Per ADR-0243 migration plan
 
 Usage:

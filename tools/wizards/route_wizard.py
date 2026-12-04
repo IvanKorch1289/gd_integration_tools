@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""make wizard-route — Typer-based interactive CLI для создания DSL routes (S33 W1).
+"""make wizard-route — Typer-based interactive CLI для создания DSL routes.
 
 Генерирует ``routes/<name>/route.toml`` + ``main.dsl.yaml``.
 Интеграция: ``make wizard-route``.
@@ -39,8 +39,8 @@ if str(ROOT) not in sys.path:
 
 from tools.wizards.route_templates import build_route_toml  # noqa: E402
 
-# Round 11 fix: импортируем shared helper для синхронизации с pyproject.toml.
-# Аналогично Round 8 (plugin_wizard.py) — избегаем дублирования.
+# импортируем shared helper для синхронизации с pyproject.toml.
+# Аналогично (plugin_wizard.py) — избегаем дублирования.
 
 SOURCE_DESCRIPTIONS: dict[str, str] = {
     "http": "HTTP endpoint (REST/webhook-style)",

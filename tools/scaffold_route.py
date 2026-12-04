@@ -1,4 +1,4 @@
-"""make scaffold-route — interactive wizard для нового DSL route (S10 K5 W2).
+"""make scaffold-route — interactive wizard для нового DSL route.
 
 DX-8.2: Typer-prompt спрашивает source / sink / AI? / retry?, затем
 генерирует ``routes/<name>/route.toml`` + ``*.dsl.yaml`` с минимально

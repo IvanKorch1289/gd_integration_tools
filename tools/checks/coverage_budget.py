@@ -1,4 +1,4 @@
-"""Coverage budget ratchet (Wave 4 P3.16).
+"""Coverage budget ratchet.
 
 Reads coverage data и enforces a minimum overall coverage threshold.
 

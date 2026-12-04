@@ -11,7 +11,7 @@ from typing import Any
 
 from pydantic import BaseModel
 
-from extensions.core_entities.orderkinds.schemas.route import (  # S168 W15-17 P2-10
+from extensions.core_entities.orderkinds.schemas.route import (
     OrderKindSchemaIn,
     OrderKindSchemaOut,
     OrderKindVersionSchemaOut,

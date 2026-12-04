@@ -1,4 +1,4 @@
-"""Feature-flag debt policy (Sprint 11 — audit 2026-09-22 P2).
+"""Feature-flag debt policy (audit 2026-09-22 P2).
 
 Аудит finding #16: flag-система развита, но модель lifecycle/expiry/owner
 в runtime-структурах не обнаружена. Каждый флаг должен иметь owner,

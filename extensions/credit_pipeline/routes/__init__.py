@@ -1,6 +1,6 @@
 """DSL-routes credit_pipeline (scaffold).
 
-TODO Team T3 (Sprint 8+):
+TODO Team T3:
 * routes/credit_check_v2/route.toml + pipeline.dsl.yaml;
 * routes/credit_decision/route.toml + *.dsl.yaml.
 

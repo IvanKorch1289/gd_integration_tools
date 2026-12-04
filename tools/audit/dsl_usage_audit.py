@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""DSL Usage Audit — K3 S19 W6 (PLAN.md V22 §S19 W21).
+"""DSL Usage Audit — (PLAN.md V22 §).
 
 Собирает статистику использования DSL процессоров:
 - top-20 steps (по частоте использования в маршрутах);
@@ -246,7 +246,7 @@ def _is_processor_spec(value: dict) -> bool:
     if not isinstance(value, dict):
         return False
     # Упрощенная эвристика: любое непустое dict считается потенциальной спецификацией.
-    # TODO: проверка через known_processor_keys (S78+ backlog).
+    # TODO: проверка через known_processor_keys (backlog).
     return bool(value)
 
 

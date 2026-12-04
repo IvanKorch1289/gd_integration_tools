@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Sprint 36 K5 (D-AUDIT-1504): Alembic drift detection gate.
+"""(D-AUDIT-1504): Alembic drift detection gate.
 
 Назначение:
     Проверяет, что SQLAlchemy ``metadata`` (после auto-import плагинов
@@ -9,7 +9,7 @@
     Это critical gate для CI: поймает ситуацию, когда разработчик добавил
     ORM-модель/колонку в plugin models, но забыл сгенерировать
     autogenerate-миграцию. Раньше drift обнаруживался только в prod при
-    первом SELECT — silent schema drift (ADR-NEW-12, S76 W3 #14).
+    первом SELECT — silent schema drift (ADR-NEW-12).
 
 Использование (CLI):
     python -m tools.check_alembic_drift
@@ -40,9 +40,9 @@ Output:
     Без DB connection (``--metadata-only``) — для офлайн-mode в CI.
 
 Refs:
-    - D-AUDIT-1503 (cycle-15) — auto-discovery plugin models в env.py;
-    - D-AUDIT-1501 (cycle-15) — ``models_module`` field в PluginManifest;
-    - ADR-NEW-12 — schema drift detection как CI gate (S76 W3).
+    - D-AUDIT-1503 — auto-discovery plugin models в env.py;
+    - D-AUDIT-1501 — ``models_module`` field в PluginManifest;
+    - ADR-NEW-12 — schema drift detection как CI gate.
 """
 
 from __future__ import annotations

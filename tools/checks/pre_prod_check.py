@@ -1,4 +1,4 @@
-"""pre-prod-check gate — 36/36 BLOCKING (S17 K-OPS-3 / DoD-13, +8 S36 w4).
+"""pre-prod-check gate — 36/36 BLOCKING (K-OPS-3 / DoD-13, +8).
 
 Запускает 36 проверок и репортит итог. Любая failed проверка → exit 1.
 
@@ -9,7 +9,7 @@
     make pre-prod-check
     # OR:
     python tools/checks/pre_prod_check.py
-    # Dry-run (S17 scaffold, partial WARN не валит):
+    # Dry-run (scaffold, partial WARN не валит):
     python tools/checks/pre_prod_check.py --dry-run
 
 36 проверок (нумерация #14/#29 пропущена — historical, см. P2-6 ledger):
@@ -31,29 +31,28 @@
 16. team-ownership valid
 17. side-effect audit
 18. perf-gate (locust baseline, blocking)
-19. startup-time <3s (Sprint 9 K3 W3)
-20. Streamlit page collisions = 0 (Sprint 9 K5 W1)
-21. ConfigValidator startup gate (S17 K-ARCH-1; D14)
-22. TaskRegistry orphans count = 0 (S17 K-OPS-1; leak prevention)
-23. OTel route coverage ≥80% (S17 W19; carryover full enforce S20)
-24. APScheduler observability metrics expose (S17 DoD-13)
-25. AuthorizationGateway audit emit (S17 K-ARCH-2; carryover S20)
-26. MetricsRegistry default_labels coverage (S17 K-OPS-2; D11 sweep)
-27. Feature-flags default-OFF audit (S17 carryover)
-28. Sphinx docs coverage ≥95% (S20 target)
-29. Numeric perf p95 ≤80ms (S20 target; warn-only S17)
-30. DR backup freshness check (S17 K-OPS-5)
-31. chaos-suite integration (S36 w4; tests/chaos/ + workflow)
-32. ADR freshness <90 days (S36 w4; docs/adr/ mtime check)
-33. plugin-trust-tier validation (S36 w4 / ADR-NEW-6; extensions/*/plugin.toml)
-34. semantic-cache hit-rate ≥30% (S36 w4; TierRouter metrics)
-35. RCA coverage ≥80% (S36 w4; docs/runbooks/ incident-response.md + disaster_recovery.md)
-36. capability-gate full coverage (S36 w4; CapabilityGatewayProtocol)
-37. mypy --strict (S36 w4; replaces #02 ratchet)
-38. p95 perf-blocking (S36 w4; replaces #29 warn-only)
+19. startup-time <3s
+20. Streamlit page collisions = 0
+21. ConfigValidator startup gate (K-ARCH-1; D14)
+22. TaskRegistry orphans count = 0 (K-OPS-1; leak prevention)
+23. OTel route coverage ≥80% (carryover full enforce)
+24. APScheduler observability metrics expose
+25. AuthorizationGateway audit emit (K-ARCH-2; carryover)
+26. MetricsRegistry default_labels coverage (K-OPS-2; D11 sweep)
+27. Feature-flags default-OFF audit (carryover)
+28. Sphinx docs coverage ≥95% (target)
+29. Numeric perf p95 ≤80ms (target; warn-only)
+30. DR backup freshness check (K-OPS-5)
+31. chaos-suite integration (tests/chaos/ + workflow)
+32. ADR freshness <90 days (docs/adr/ mtime check)
+33. plugin-trust-tier validation (ADR-NEW-6; extensions/*/plugin.toml)
+34. semantic-cache hit-rate ≥30% (TierRouter metrics)
+35. RCA coverage ≥80% (docs/runbooks/ incident-response.md + disaster_recovery.md)
+36. capability-gate full coverage (CapabilityGatewayProtocol)
+37. mypy --strict (replaces #02 ratchet)
+38. p95 perf-blocking (replaces #29 warn-only)
 
-S17 scaffold (DoD #13): новые gates #21-#30 запускаются в warn-only
-режиме (partial=PASS), полное enforcement — S20. ``--dry-run`` режим
+режиме (partial=PASS), полное enforcement —. ``--dry-run`` режим
 явно выводит WARN/SKIP вместо FAIL для несозревших чеков.
 """
 
@@ -142,7 +141,7 @@ def _check_optional(name: str, reason: str) -> CheckResult:
 
 
 def _check_warning(name: str, reason: str) -> CheckResult:
-    """S17 K-OPS-3: scaffold-чек, partial=PASS с warning-flag.
+    """K-OPS-3: scaffold-чек, partial=PASS с warning-flag.
 
     Используется для новых gates #21-#30, которые ещё не имеют полной
     реализации в S17. В normal-run отображаются как WARN (не валят
@@ -154,7 +153,7 @@ def _check_warning(name: str, reason: str) -> CheckResult:
 
 
 def _check_config_validator() -> CheckResult:
-    """#21 ConfigValidator startup gate (S17 K-ARCH-1).
+    """#21 ConfigValidator startup gate (K-ARCH-1).
 
     Раньше проверка только искала файл ``src/backend/core/config/validator.py``.
     После того как модуль стал пакетом, путь перестал существовать, и проверка
@@ -201,7 +200,7 @@ def _check_config_validator() -> CheckResult:
 
 
 def _check_task_registry_orphans() -> CheckResult:
-    """#22 TaskRegistry orphans count (S17 K-OPS-1; leak prevention).
+    """#22 TaskRegistry orphans count (K-OPS-1; leak prevention).
 
     Реальная проверка orphaned-tasks в runtime — в S20 через
     make memory-leak-check (psutil snapshot + asyncio.all_tasks diff).
@@ -212,14 +211,14 @@ def _check_task_registry_orphans() -> CheckResult:
 
 
 def _check_otel_route_coverage() -> CheckResult:
-    """#23 OTel route coverage ≥80% (S17 W19; full enforce S20)."""
+    """#23 OTel route coverage ≥80% (full enforce)."""
     return _check_warning(
         "otel-route-coverage", "coverage метрика появится после S20 OTel sweep"
     )
 
 
 def _check_apscheduler_metrics() -> CheckResult:
-    """#24 APScheduler observability metrics expose (S17 DoD-13)."""
+    """#24 APScheduler observability metrics expose."""
     start = time.monotonic()
     module_path = (
         ROOT / "src" / "backend" / "infrastructure" / "scheduler" / "observability.py"
@@ -247,12 +246,12 @@ def _check_apscheduler_metrics() -> CheckResult:
 
 
 def _check_authorization_audit() -> CheckResult:
-    """#25 AuthorizationGateway audit emit (S17 K-ARCH-2; carryover S20)."""
+    """#25 AuthorizationGateway audit emit (K-ARCH-2; carryover)."""
     return _check_warning("authorization-audit", "full audit-emit покрытие — S20")
 
 
 def _check_metrics_registry_labels() -> CheckResult:
-    """#26 MetricsRegistry default_labels coverage (S17 D11 sweep)."""
+    """#26 MetricsRegistry default_labels coverage (D11 sweep)."""
     return _check_warning(
         "metrics-registry-labels",
         "D11 sweep 52 callsites в работе (s17/k2-w2-metrics-migrate)",
@@ -260,11 +259,11 @@ def _check_metrics_registry_labels() -> CheckResult:
 
 
 def _check_feature_flags_default_off() -> CheckResult:
-    """#27 Feature-flags default-OFF audit (S17 carryover).
+    """#27 Feature-flags default-OFF audit (carryover).
 
     Скрипт находится в одном из двух мест (legacy: ``tools/``, новый:
     ``tools/checks/``). При обнаружении запускается; non-zero exit
-    выводится в warn-режиме (S17 baseline).
+    выводится в warn-режиме (baseline).
     """
     start = time.monotonic()
     for candidate in (
@@ -289,16 +288,16 @@ def _check_feature_flags_default_off() -> CheckResult:
 
 
 def _check_numeric_perf() -> CheckResult:
-    """#29 Numeric perf p95 ≤80ms (S20 target; warn-only S17)."""
+    """#29 Numeric perf p95 ≤80ms (target; warn-only)."""
     return _check_warning("numeric-perf-p95", "k6/locust p95 ≤80ms gate — S20")
 
 
 def _check_dr_backup_freshness() -> CheckResult:
-    """#30 DR backup freshness check (S17 K-OPS-5).
+    """#30 DR backup freshness check (K-OPS-5).
 
     Проверяет наличие скриптов в ``ops/backup/`` и runbook в
     ``docs/runbooks/``. Реальная freshness-проверка (last_modified < N
-    hours) — S20 через APScheduler integration + Prometheus metric
+    hours) — через APScheduler integration + Prometheus metric
     ``dr_backup_age_seconds``.
     """
     start = time.monotonic()
@@ -329,7 +328,7 @@ def _check_dr_backup_freshness() -> CheckResult:
 
 
 def _check_chaos_suite_integration() -> CheckResult:
-    """#31 chaos-suite integration (S36 w4).
+    """#31 chaos-suite integration.
 
     Проверяет наличие chaos-тестов в ``tests/chaos/`` и их базовую
     инфраструктуру (toxiproxy service в workflow). Реальный запуск —
@@ -368,7 +367,7 @@ def _check_chaos_suite_integration() -> CheckResult:
 
 
 def _check_adr_freshness() -> CheckResult:
-    """#34 ADR freshness (S36 w4).
+    """#34 ADR freshness.
 
     Проверяет что все ADR в ``docs/adr/`` обновлены за последние
     90 дней. ADRs старше 90 дней → warning (не блокирует в S36, но
@@ -415,7 +414,7 @@ def _check_adr_freshness() -> CheckResult:
 
 
 def _check_plugin_trust_tier() -> CheckResult:
-    """#35 plugin-trust-tier validation (S36 w4 / ADR-NEW-6).
+    """#35 plugin-trust-tier validation (ADR-NEW-6).
 
     Проверяет что все ``extensions/*/plugin.toml`` декларируют
     ``trust_tier = "A" | "B"``. Tier-A (signed by org-CA cosign) —
@@ -479,7 +478,7 @@ def _check_plugin_trust_tier() -> CheckResult:
 
 
 def _check_semantic_cache_hit_rate() -> CheckResult:
-    """#34 semantic-cache hit rate (S36 w4).
+    """#34 semantic-cache hit rate.
 
     Проверяет hit-rate TierRouter (L1 in-proc LRU → L2 Redis exact →
     L3 semantic). Если hit-rate ≥ 30% (или ещё нет данных) → OK.
@@ -536,7 +535,7 @@ def _check_semantic_cache_hit_rate() -> CheckResult:
 
 
 def _check_rca_coverage() -> CheckResult:
-    """#35 RCA coverage (S36 w4).
+    """#35 RCA coverage.
 
     Проверяет что critical incident-related runbooks
     (``docs/runbooks/incident-response.md`` и
@@ -589,12 +588,12 @@ def _check_rca_coverage() -> CheckResult:
 
 
 def _check_capability_gate_coverage() -> CheckResult:
-    """#36 capability-gate full coverage (S36 w4).
+    """#36 capability-gate full coverage.
 
-    Проверяет наличие ``CapabilityGatewayProtocol`` (или
-    ``CapabilityGateway`` concrete impl) с методом ``check()``.
-    Полная проверка (AST analysis всех sensitive calls) — расширение
-    S37; сейчас — smoke test наличия protocol + check() method.
+        Проверяет наличие ``CapabilityGatewayProtocol`` (или
+        ``CapabilityGateway`` concrete impl) с методом ``check()``.
+        Полная проверка (AST analysis всех sensitive calls) — расширение
+    ; сейчас — smoke test наличия protocol + check method.
     """
     start = time.monotonic()
     candidates = (
@@ -629,7 +628,7 @@ def _check_capability_gate_coverage() -> CheckResult:
 
 
 def _check_mypy_strict() -> CheckResult:
-    """#37 mypy --strict (S36 w4).
+    """#37 mypy --strict.
 
     Замещает #02 ratchet (≤30 errors) на жёсткий strict-режим.
     Smoke-режим: проверяет наличие ``mypy`` в PATH + что mypy
@@ -669,7 +668,7 @@ def _check_mypy_strict() -> CheckResult:
 
 
 def _check_p95_perf_blocking() -> CheckResult:
-    """#38 p95 perf-blocking (S36 w4).
+    """#38 p95 perf-blocking.
 
     Замещает #29 ratchet (warn-only p95 ≤80ms) на blocking-режим.
     Проверяет наличие ``make perf-gate-py`` target (python-based
@@ -710,7 +709,7 @@ def _check_p95_perf_blocking() -> CheckResult:
 
 
 def define_checks() -> list[tuple[str, Callable[[], CheckResult]]]:
-    """Список 36 проверок (20 base + 10 S17 K-OPS-3 + 6 S36 w4)."""
+    """Список 36 проверок (20 base + 10 K-OPS-3 + 6)."""
     return [
         (
             "01 coverage ≥50%",
@@ -798,7 +797,7 @@ def define_checks() -> list[tuple[str, Callable[[], CheckResult]]]:
             "20 Streamlit pages",
             lambda: _check_python_script("streamlit-pages", "streamlit_pages.py"),
         ),
-        # S17 K-OPS-3 (DoD #13): новые 10 gates, partial=PASS в warn-режиме.
+        # K-OPS-3 (DoD #13): новые 10 gates, partial=PASS в warn-режиме.
         ("21 ConfigValidator", _check_config_validator),
         ("22 TaskRegistry orphans", _check_task_registry_orphans),
         ("23 OTel route coverage", _check_otel_route_coverage),
@@ -808,11 +807,11 @@ def define_checks() -> list[tuple[str, Callable[[], CheckResult]]]:
         ("27 FF default-OFF", _check_feature_flags_default_off),
         ("28 Numeric perf p95", _check_numeric_perf),
         ("30 DR backup fresh", _check_dr_backup_freshness),
-        # S36 w4 gap closure (K1): +3 gates (Batch 2)
+        # gap closure (K1): +3 gates (Batch 2)
         ("31 chaos-suite", _check_chaos_suite_integration),
         ("32 ADR freshness", _check_adr_freshness),
         ("33 plugin trust-tier", _check_plugin_trust_tier),
-        # S36 w4 gap closure (K1): +5 gates (Batch 3)
+        # gap closure (K1): +5 gates (Batch 3)
         ("34 semantic-cache hit-rate", _check_semantic_cache_hit_rate),
         ("35 RCA coverage", _check_rca_coverage),
         ("36 capability-gate coverage", _check_capability_gate_coverage),
@@ -872,7 +871,7 @@ def main() -> int:
         if result.skipped:
             print(f"SKIP   ({result.skip_reason})")
         elif result.warning and not result.ok:
-            # Warn-only gate: partial=PASS, не валит pipeline (S17 scaffold).
+            # Warn-only gate: partial=PASS, не валит pipeline.
             print(f"WARN   ({result.duration_s:.1f}s) — {result.skip_reason}")
             result.ok = True
         elif result.warning:

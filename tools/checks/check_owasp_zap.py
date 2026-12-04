@@ -1,7 +1,7 @@
 """OWASP ZAP baseline scan через docker.
 
 Назначение:
-    Sprint 6 К1 wave [s6/k1-owasp-zap-gate]. Запускает
+    К1 wave [s6/k1-owasp-zap-gate]. Запускает
     ``zaproxy/zaproxy:stable`` Docker image с baseline-сканом против
     указанных endpoints из ``tests/security/zap_targets.yml``. Создаёт
     JSON+HTML отчёты в ``artifacts/zap/<date>/``.

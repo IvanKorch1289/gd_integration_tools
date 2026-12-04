@@ -1,4 +1,4 @@
-"""Snapshot dev_light DB → SQLite file (Sprint 9 K2 W8).
+"""Snapshot dev_light DB → SQLite file.
 
 Цель: сохранить состояние PG (dev_light схема) + Redis (cache snapshot)
 в один SQLite-файл для:

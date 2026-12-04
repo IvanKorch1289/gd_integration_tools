@@ -1,11 +1,11 @@
 #!/usr/bin/env python3
-"""Генератор индекса ADR (Sprint 42 W3).
+"""Генератор индекса ADR.
 
 Сканирует ``docs/adr/*.md``, парсит номер ADR, название и статус,
 и записывает сводку в ``docs/adr/INDEX.md``. Может использоваться
 локально (``make adr-index``) или в CI (``.github/workflows/adr-sync.yml``).
 
-MINIMAX W6 P1-8 Phase 7 (cycle 153): мигрирован с ``argparse`` на ``typer`` +
+MINIMAX: мигрирован с ``argparse`` на ``typer`` +
 ``rich`` (libraries > custom, per ADR-0084). Сохранены: typer-native entry +
 legacy ``main()`` callback для backward-compat с pre-existing scripts.
 """
@@ -24,7 +24,7 @@ INDEX_PATH = ADR_DIR / "INDEX.md"
 
 # Парсим заголовок вида "# ADR-0108 — DI DSL для RouteBuilder / call_function / process_fn"
 TITLE_RE = re.compile(r"^#\s*(ADR-\d+)\s*[-–—]\s*(.+)$", re.MULTILINE)
-# Парсим статус: "* Статус: Accepted (Sprint 40 W1–W5, 2026-06-09)"
+# Парсим статус: "* Статус: Accepted (2026-06-09)"
 STATUS_RE = re.compile(r"^\*\s*Статус:\s*([^\n(]+)", re.MULTILINE)
 
 

@@ -1,4 +1,4 @@
-"""S64 Org-2 — CI guard: detect duplicate script paths between scripts/ and tools/.
+"""Org-2 — CI guard: detect duplicate script paths between scripts/ and tools/.
 
 Catches the class of bug we hit in S64 Org-1: scripts/check_layers.py
 was a divergent copy of tools/check_layers.py. Both diverged for weeks

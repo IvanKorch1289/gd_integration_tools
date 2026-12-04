@@ -1,4 +1,4 @@
-"""Репозиторий OrderKind (Sprint 7, R-V15-16 → Sprint 110, R-V110-01).
+"""Репозиторий OrderKind (R-V15-16 →, R-V110-01).
 
 Каноническое расположение OrderKindRepository в V11 plugin layout.
 Shim ``src.backend.infrastructure.repositories.orderkinds`` удалён

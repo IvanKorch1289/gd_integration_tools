@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""RAGAS evaluator CLI (Wave 6 GAP-AI, entry-point для ``make ai-rag-eval``).
+"""RAGAS evaluator CLI (GAP-AI, entry-point для ``make ai-rag-eval``).
 
 Запускает batch RAGAS-evaluation на reference-датасете или на пользовательском
 JSON-файле и:

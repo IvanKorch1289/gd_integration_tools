@@ -8,7 +8,7 @@
     - с явным комментарием ``# no dependency required`` рядом с полем.
 
     Парсит features.py (или все .py в features/ package) через AST и
-    сверяет с validator.py константами. Соответствует S31 w1 Фаза D.
+    сверяет с validator.py константами. Соответствует Фаза D.
     Package-aware с S38 T1.3.0 (Sprint 38 разделил monolithic features.py
     в features/ package с per-domain sub-modules).
 
@@ -27,7 +27,7 @@ import sys
 from pathlib import Path
 
 _ROOT = Path(__file__).resolve().parents[2]
-# S52 W2 (validator.py → validator/ package decomp): gate должен
+# (validator.py → validator/ package decomp): gate должен
 # читать все .py файлы в package, не только один файл. Константы
 # _FEATURE_FLAG_DEPENDENCIES* живут в validator/_helpers.py после decomp.
 _VALIDATOR_PATH = _ROOT / "src/backend/core/config/validator.py"  # legacy single-file (kept для back-compat)
@@ -41,7 +41,7 @@ def _find_features_source() -> tuple[dict[str, int], str] | None:
 
     Поддерживает два layout'а:
     - Legacy: src/backend/core/config/features.py (single file)
-    - Modern (S38 T1.3.0+): src/backend/core/config/features/__init__.py + sub-modules
+    - Modern: src/backend/core/config/features/__init__.py + sub-modules
 
     Returns:
         (strict_flags_dict, concatenated_source) или None если ничего не найдено.
@@ -61,7 +61,7 @@ def _find_features_source() -> tuple[dict[str, int], str] | None:
         return strict_flags, "\n".join(sources)
 
     if _FEATURES_PKG.is_dir():
-        # Modern package layout (S38+)
+        # Modern package layout
         for py_file in sorted(_FEATURES_PKG.glob("*.py")):
             if py_file.name == "__init__.py" and not list(
                 _FEATURES_PKG.glob("[a-z]*.py")
@@ -89,7 +89,7 @@ def _find_features_source() -> tuple[dict[str, int], str] | None:
 def _parse_declared_dependencies(validator_py: str) -> tuple[set[str], set[str]]:
     """Парсит validator.py и возвращает множества declared dependencies.
 
-    S52 W2 fix: regex сделан robust к type annotation между name и `=`,
+    regex сделан robust к type annotation между name и `=`,
     плюс extraction всех quoted-keys внутри dict body (не только последнего).
     """
     warning_deps = set()
@@ -100,7 +100,7 @@ def _parse_declared_dependencies(validator_py: str) -> tuple[set[str], set[str]]
         validator_py, "_FEATURE_FLAG_DEPENDENCIES_CRITICAL"
     )
 
-    # S45 W3 (TD-018): _FEATURE_FLAG_DEPENDENCIES_STRICT_AUTOMAP — bulk
+    # (TD-018): _FEATURE_FLAG_DEPENDENCIES_STRICT_AUTOMAP — bulk
     # mapping для *X_strict → X (naming convention). Каждый ключ в
     # automap уже considered WARNING-declared (X_strict requires X).
     # Ищем сначала type-annotated `Final[frozenset[str]] = frozenset(`,
@@ -172,7 +172,7 @@ def _load_validator_source() -> str | None:
 
     Returns concatenated source text, или None если не найдено ничего.
     Приоритет:
-    1. ``validator/`` package (S52 W2+) — все .py файлы concatenated.
+    1. ``validator/`` package — все .py файлы concatenated.
     2. ``validator.py`` single-file (legacy) — fallback.
 
     Порядок чтения в package: ``__init__.py`` сначала, потом остальные.

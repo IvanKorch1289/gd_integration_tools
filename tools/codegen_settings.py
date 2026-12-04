@@ -59,7 +59,7 @@ import libcst as cst
 import libcst.matchers as m
 
 ROOT = Path(__file__).resolve().parents[1]
-# cycle-7/D-AUDIT-701 fix: real path is src/backend/core/config/ (was src/core/config/)
+# D-AUDIT-701 fix: real path is src/backend/core/config/ (was src/core/config/)
 SERVICES_DIR = ROOT / "src" / "backend" / "core" / "config" / "services"
 SETTINGS_FILE = ROOT / "src" / "backend" / "core" / "config" / "settings.py"
 SERVICES_INIT = SERVICES_DIR / "__init__.py"

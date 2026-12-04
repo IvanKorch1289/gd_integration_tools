@@ -9,7 +9,7 @@ Provides:
 Used by :mod:`src.backend.dsl.cli.lsp_server` to populate ``textDocument/completion``
 responses.
 
-ADR-0369 (cycle 172, cluster C4): канон — **имя YAML-шага = имя публичного
+ADR-0369 (cluster C4): канон — **имя YAML-шага = имя публичного
 метода ``RouteBuilder``**. Completion не предлагает фиктивных шагов и
 фиктивных параметров: каждая метка — реальный метод ``RouteBuilder``, каждое
 свойство snippet'а — реальный kwarg этого метода.

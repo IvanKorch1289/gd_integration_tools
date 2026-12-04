@@ -1,7 +1,7 @@
-"""Real credit scoring agent для MultiAgentSupervisor (S76 W1).
+"""Real credit scoring agent для MultiAgentSupervisor.
 
 Replaces the stub implementation в src/backend/services/ai/multi_agent/
-supervisor.py::_build_credit_pipeline_agents (S38 K4 Sprint 7).
+supervisor.py:_build_credit_pipeline_agents (
 
 Integration pattern (вместо supervisor stub):
 
@@ -22,7 +22,7 @@ Integration pattern (вместо supervisor stub):
 Business logic использует existing extensions/credit_pipeline/domain/models.py
 (CreditApplication, CreditReport) + functions/normalize.py::apply_rules.
 
-Wave: ``[wave:s76/w1-real-credit-agents]``.
+Wave: ````.
 """
 
 from __future__ import annotations
@@ -75,7 +75,7 @@ async def scoring_agent(payload: dict[str, Any]) -> dict[str, Any]:
     client_id = payload.get("client_id") or payload.get("applicant_id") or 0
 
     # Rule-based scoring (placeholder для production ML model).
-    # cycle-2/D-AUDIT-10 fix: fail-closed на unknown tenant. Пустой
+    # D-AUDIT-10 fix: fail-closed на unknown tenant. Пустой
     # payload / income <= 0 / amount <= 0 → credit_rejected (HIGH risk).
     # Раньше default score 750 → APPROVE (LOW risk) — fail-OPEN.
     # Реальная banking-логика (load pkl, call SKB/НБКИ) — out of scope.
@@ -104,8 +104,8 @@ async def scoring_agent(payload: dict[str, Any]) -> dict[str, Any]:
         except Exception as audit_exc:
             # Audit emission не должен блокировать scoring decision,
             # но failure должен быть видимым в логах для diagnostics.
-            # Cycle-86 (D-AUDIT-8601): bare pass → logged warning.
-            # Cycle-89 (D-AUDIT-8901): client_id is the closest available
+            # (D-AUDIT-8601): bare pass → logged warning.
+            # (D-AUDIT-8901): client_id is the closest available
             # correlation field (tenant_id not in payload).
             _logger.warning(
                 "scoring_agent.audit_emit_failed (client_id=%s): %s",
@@ -150,11 +150,11 @@ async def scoring_agent(payload: dict[str, Any]) -> dict[str, Any]:
 
 
 async def document_parser_agent(payload: dict[str, Any]) -> dict[str, Any]:
-    """Реальный document parser agent (S76 W1 minimal).
+    """Реальный document parser agent (minimal).
 
-    S76 W1 — rule-based parser: extracts applicant_id + amount + duration
+    rule-based parser: extracts applicant_id + amount + duration
     from raw application dict. Реальный PDF/DOCX parsing — out of scope
-    (Sprint 8+ когда будут SKB/НБКИ clients).
+    (когда будут SKB/НБКИ clients).
 
     Args:
         payload: dict с potential document fields.
@@ -183,12 +183,12 @@ async def document_parser_agent(payload: dict[str, Any]) -> dict[str, Any]:
 
 
 async def decision_agent(payload: dict[str, Any]) -> dict[str, Any]:
-    """Реальный decision agent (S76 W1).
+    """Реальный decision agent.
 
     Использует результат scoring_agent (если есть в payload) для
     финального решения об одобрении. Реальный decision engine с
     multi-factor (amount, score, duration, DTI) — out of scope
-    (Sprint 8+).
+.
 
     Args:
         payload: dict с ``scoring_agent`` output (от предыдущего шага

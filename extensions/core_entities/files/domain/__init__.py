@@ -4,7 +4,7 @@ SQLAlchemy ORM-модели объявляются на общем ``BaseModel``
 ``src.backend.core.domain.models.base``. Side-effect импорта
 ``extensions.core_entities.files.domain.models`` нужен, чтобы таблицы
 регистрировались в ``Base.metadata`` и попадали в Alembic autogenerate
-через :func:`load_plugin_manifests_for_migrations` (cycle-15).
+через :func:`load_plugin_manifests_for_migrations`.
 
 Раньше регистрация шла через реэкспорт в
 ``src.backend.core.domain.models.__init__`` — это создавало прямую

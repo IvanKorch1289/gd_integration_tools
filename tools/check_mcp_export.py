@@ -1,4 +1,4 @@
-"""Wave 8.6 — smoke-проверка MCP экспорта actions.
+"""smoke-проверка MCP экспорта actions.
 
 Гарантирует, что:
 

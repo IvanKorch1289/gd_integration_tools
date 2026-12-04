@@ -29,7 +29,7 @@ class TestValidateInn:
     def test_valid_12_digit_inn(self) -> None:
         r"""Test: valid 12 digit inn.
 
-        Cycle-94 (D-AUDIT-9401): test data `770708389307` — invalid
+        (D-AUDIT-9401): test data `770708389307` — invalid
         checksum (weights1 fail). Replaced with synthetic valid INN
         `123456789047` (checksum-verified via validate_inn).
         """
@@ -170,7 +170,7 @@ class TestComposePrompt:
 
 
 class TestAllSearchResultsEmpty:
-    """cycle-5/D-AUDIT-503 (BL-P0-002): helper для fail-CLOSED до LLM-вызова."""
+    """D-AUDIT-503 (BL-P0-002): helper для fail-CLOSED до LLM-вызова."""
 
     def test_all_none_is_empty(self) -> None:
         """Test: all None providers → empty."""
@@ -202,7 +202,7 @@ class TestAllSearchResultsEmpty:
 
 
 class TestRunOsintFailClosed:
-    """cycle-5/D-AUDIT-503: fail-CLOSED contract для OSINT."""
+    """D-AUDIT-503: fail-CLOSED contract для OSINT."""
 
     @pytest.mark.asyncio
     async def test_llm_failure_raises_unavailable_no_template_echo(self) -> None:

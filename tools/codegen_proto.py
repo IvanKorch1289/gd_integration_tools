@@ -1,7 +1,7 @@
 # ruff: noqa: S101
 """CLI: генерация ``.proto`` + компиляция ``_pb2.py``/``_pb2_grpc.py`` из ActionMetadata.
 
-Wave 1.3 (Roadmap V10) — компайл-тайм codegen для gRPC-транспорта.
+(Roadmap V10) — компайл-тайм codegen для gRPC-транспорта.
 
 Алгоритм::
 
@@ -38,7 +38,7 @@ from dataclasses import dataclass, field
 from pathlib import Path
 from typing import TYPE_CHECKING
 
-# S130 W4 (TD-026 cont.): ``register_all_services`` импортирует
+# (TD-026 cont.): ``register_all_services`` импортирует
 # ``extensions.core_entities.*`` как top-level package. Когда
 # ``make grpc-codegen`` запускает ``python tools/codegen_proto.py``,
 # CWD (project root) не попадает в sys.path автоматически — добавляем

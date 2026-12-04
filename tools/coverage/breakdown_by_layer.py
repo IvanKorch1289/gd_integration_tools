@@ -1,4 +1,4 @@
-"""Per-layer coverage breakdown — Sprint 16 DoD-10.
+"""Per-layer coverage breakdown.
 
 Парсит cobertura ``coverage.xml`` (создаваемый ``pytest --cov=src
 --cov-report=xml``) и печатает разбивку покрытия по архитектурным слоям:

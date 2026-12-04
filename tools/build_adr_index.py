@@ -1,11 +1,11 @@
-"""Генератор ``docs/adr/INDEX.md`` (Wave 10.6).
+"""Генератор ``docs/adr/INDEX.md``.
 
 Сканирует ``docs/adr/*.md`` и извлекает номер ADR из имени файла.
 Поддерживает два паттерна именования:
 
 1. **Текущий** (v22+): ``0050-net-waf-strict-single-entry.md``
    (только номер + slug, без префикса ``ADR-``).
-2. **Legacy** (Wave 10.6): ``ADR-0050-net-waf-strict-single-entry.md``
+2. **Legacy**: ``ADR-0050-net-waf-strict-single-entry.md``
    (с префиксом ``ADR-``).
 
 Извлекает заголовок (первая ``# ...`` строка) и status (если присутствует

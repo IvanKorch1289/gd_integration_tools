@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""make wizard-plugin — Typer-based interactive CLI для создания plugin scaffold (S33 W2).
+"""make wizard-plugin — Typer-based interactive CLI для создания plugin scaffold.
 
 Генерирует:
 - ``extensions/<name>/plugin.toml``
@@ -43,7 +43,7 @@ TENANT_AWARE_CHOICES = ["true", "false"]
 def _get_core_version() -> str:
     """Прочитать текущую версию ядра из ``pyproject.toml``.
 
-    Round 8 fix: wizard раньше хардкодил ``requires_core = ">=22.0,<23"``,
+    wizard раньше хардкодил ``requires_core = ">=22.0,<23"``,
     не соответствующий реальной semver-схеме ядра (``0.20.0``). Теперь
     читаем ``[project].version`` из ``pyproject.toml`` и формируем
     PEP-440 constraint ``>=X.Y,<X.(Y+1)``.
@@ -68,7 +68,7 @@ def _get_core_version() -> str:
 def _default_requires_core() -> str:
     """Сгенерировать ``requires_core`` constraint под текущую версию ядра.
 
-    Round 8 fix: вместо хардкоженного ``">=22.0,<23"`` строим
+    вместо хардкоженного ``">=22.0,<23"`` строим
     ``">=X.Y,<X.(Y+1)"`` из текущей semver-версии. Если версия
     ``0.20.0``, constraint = ``">=0.20,<0.21"``.
     """

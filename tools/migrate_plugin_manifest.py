@@ -1,4 +1,4 @@
-"""Wave R1.2.b — конвертация ``plugin.yaml`` (Wave 4.4) → ``plugin.toml`` (V11).
+"""Wave R1.2.b — конвертация ``plugin.yaml`` → ``plugin.toml`` (V11).
 
 Скрипт читает legacy ``plugins/<name>/plugin.yaml`` и пишет рядом
 ``plugin.toml`` в формате ADR-042. Поля, отсутствующие в legacy

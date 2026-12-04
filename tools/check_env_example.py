@@ -30,7 +30,7 @@
   python tools/check_env_example.py --strict
   python tools/check_env_example.py --secrets-only
 
-MINIMAX W6 P1-8 Phase 3 (cycle 153): мигрирован с ``argparse`` на ``typer`` +
+MINIMAX: мигрирован с ``argparse`` на ``typer`` +
 ``rich`` (libraries > custom, per ADR-0084). Сохранены: typer-native entry +
 legacy ``main()`` callback для backward-compat с pre-existing scripts.
 """
@@ -397,8 +397,7 @@ def _main(
 ) -> None:
     """Wave F.9: проверка покрытия .env.example + правило ADR-0373.
 
-    W11 P0-3: добавлен --matrix для required-secret и unknown-vars проверок.
-    Cycle 172 (ADR-0373): добавлена проверка «в .env только секреты» —
+    (ADR-0373): добавлена проверка «в .env только секреты»
     нарушения блокируют гейт во всех режимах.
     """
     if ctx.invoked_subcommand is not None:
@@ -413,7 +412,7 @@ def _main(
     missing = sorted(expected - documented)
     extra = sorted(documented - expected)
 
-    # W11 P0-3 matrix checks
+    # matrix checks
     matrix_missing_secret: list[str] = []
     if matrix:
         required_secrets = collect_required_secret_env_vars()
@@ -422,7 +421,7 @@ def _main(
     rc = 1 if violations else 0
     if not secrets_only:
         if missing:
-            # W11 P0-3: project convention — .env.example хранит ТОЛЬКО секреты,
+            # project convention — .env.example хранит ТОЛЬКО секреты,
             # остальные vars в config_profiles/{profile}.yml. Default — warning
             # (exit 0), --strict — fail (для проектов, где ВСЁ в .env.example).
             _console.print(

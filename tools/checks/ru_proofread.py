@@ -1,6 +1,6 @@
 """CLI / API ru-language proofreader для Markdown в ``docs/``.
 
-Wave: ``[wave:s8/k5-ru-proofreader]``. Использует
+Wave: ````. Использует
 ``language-tool-python>=2.8`` (опц. extra ``docs-ru``) для grammar check
 русскоязычной документации. Fail-soft: если library не установлена —
 Streamlit-кнопка показывает helpful warning, CI пропускает gate.

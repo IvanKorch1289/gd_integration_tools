@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Гейт: third-party импорты объявлены в ``pyproject.toml`` (Wave 13 Q8).
+"""Гейт: third-party импорты объявлены в ``pyproject.toml`` (Q8).
 
 Зачем
 ----
@@ -8,7 +8,7 @@
 ``[project.optional-dependencies]``. Итог — ``ModuleNotFoundError`` в
 рантайме (когда пакет не установлен) либо «висячий» mypy-override.
 
-Живой пример (Wave 13 Q8): ``clickhouse_connect`` использовался в 6 местах
+Живой пример (Q8): ``clickhouse_connect`` использовался в 6 местах
 ``src/``, но не был объявлен нигде — только как mypy-override.
 
 Что делает гейт

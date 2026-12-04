@@ -1,4 +1,4 @@
-"""make doctor — комплексный health-check разработческого окружения (S10 K5 W1).
+"""make doctor — комплексный health-check разработческого окружения.
 
 DX-8.1: Запускает быструю серию проверок и выводит сводку:
 
@@ -10,7 +10,7 @@ DX-8.1: Запускает быструю серию проверок и выв�
 * TaskIQ imports = 0 (V15 R-V15-7: запрещено);
 * WAF coverage = 0 violations (R-V15-5);
 * layer violations = 0 (Clean Architecture);
-* mypy budget ≤ 5 (S10 K2 W1).
+* mypy budget ≤ 5.
 
 Запуск:
 
@@ -181,7 +181,7 @@ def check_layer_boundaries(report: DoctorReport) -> None:
 
 
 def check_mypy_budget(report: DoctorReport) -> None:
-    """mypy budget ≤ 5 (S10)."""
+    """mypy budget ≤ 5."""
     ok, last = _run_tool(
         [
             sys.executable,

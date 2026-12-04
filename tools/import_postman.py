@@ -1,4 +1,4 @@
-"""Wave 5.3 → MINIMAX W6 P1-8 Phase 2 — CLI: Postman v2.1 collection → actions.
+"""→ MINIMAX — CLI: Postman v2.1 collection → actions.
 
 Минимальный парсер Postman v2.1 collection: рекурсивно обходит ``items``,
 извлекает ``request.method``, ``request.url.path`` и ``name`` →
@@ -9,7 +9,7 @@
     uv run python tools/import_postman.py --file collection.json --connector myapi [--write]
     uv run python tools/import_postman.py --help  # auto-generated typer help
 
-MINIMAX W6 P1-8 Phase 2 (cycle 152): мигрирован с ``argparse`` на
+MINIMAX: мигрирован с ``argparse`` на
 ``typer`` + ``rich`` (libraries > custom, per ADR-0084). Pattern из
 ADR-0318 (Phase 1 pilot для import_wsdl.py).
 """

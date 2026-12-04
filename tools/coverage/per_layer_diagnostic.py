@@ -1,4 +1,4 @@
-"""Per-layer coverage diagnostic (Sprint 4, audit 2026-08-19).
+"""Per-layer coverage diagnostic (audit 2026-08-19).
 
 Reports per-layer coverage % для каждого layer (core, infrastructure,
 services, dsl, entrypoints, extensions). Diagnostic only — no gate

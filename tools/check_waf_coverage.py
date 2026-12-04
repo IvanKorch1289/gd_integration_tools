@@ -20,7 +20,7 @@ Allowlist живёт в ``tools/check_waf_coverage_allowlist.txt`` —
 * exit-code 1 если найдены violations не из allowlist;
 * ``--strict`` игнорирует allowlist (CI/release-gate).
 
-S64 W1: миграция argparse → typer+rich. CLI interface (имена флагов,
+миграция argparse → typer+rich. CLI interface (имена флагов,
 exit-коды) preserved для backward compat.
 """
 
@@ -150,7 +150,7 @@ def _is_httpx_violation(node: ast.AST, aliased_names: set[str]) -> bool:
     ):
         return True
     # Pattern: ``X(...)`` где X получен через
-    # ``from httpx import AsyncClient [as X]`` — Wave 1.5.
+    # ``from httpx import AsyncClient [as X]``.
     if isinstance(func, ast.Name) and func.id in aliased_names:
         return True
     return False

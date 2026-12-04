@@ -1,6 +1,6 @@
 """Streamlit deprecation gate: use_container_width detection.
 
-S170 W14 (commit 348b761) заменил ``st.dataframe(..., use_container_width=True)``
+(commit 348b761) заменил ``st.dataframe(..., use_container_width=True)``
 на ``st.dataframe(..., width="stretch")`` — Streamlit API deprecated
 ``use_container_width`` с 2025-12-31, эмитит warning на каждом рендере.
 

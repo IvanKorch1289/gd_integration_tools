@@ -1,6 +1,6 @@
-"""Нормализация ответов credit-API (Sprint 7 Team T3).
+"""Нормализация ответов credit-API (Team T3).
 
-Wave: ``[wave:s7/team-03-credit-1st-client]``. Бизнес-логика
+Wave: ````. Бизнес-логика
 для подключения через DSL ``call_function('extensions.credit_pipeline.
 functions.normalize:apply_rules')`` (R-V15-6: 80/20 YAML/Python).
 

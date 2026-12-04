@@ -20,7 +20,7 @@ activity или невалидное поле шага обнаруживали�
    (:func:`src.backend.dsl.workflow.compiler.activity_bridge.bridge_call_function`,
    :meth:`src.backend.dsl.engine.processors.function_call.CallFunctionProcessor.process`).
    Если сигнатура функции требует список или скаляр, шаг падает в рантайме
-   (или, что хуже, молча считает неверные значения — F-06, волна 35:
+   (или, что хуже, молча считает неверные значения — F-06,:
    ``estimate_usage(messages: list)`` получала dict и guardrail стоимости
    **никогда не срабатывал**).
 

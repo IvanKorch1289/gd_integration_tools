@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
-"""Аудит ``src/backend/core/config/features.py`` (K10 Sprint 2 platform gate).
+"""Аудит ``src/backend/core/config/features.py`` (platform gate).
 
-S59 W1 (libraries > custom, v22 п.5): мигрирован с ``argparse`` на
+(libraries > custom, v22 п.5): мигрирован с ``argparse`` на
 ``typer`` + ``rich`` (template — ``check_layer_imports`` в S58 W2).
 
 Назначение:

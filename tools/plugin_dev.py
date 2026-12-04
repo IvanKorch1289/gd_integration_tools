@@ -1,4 +1,4 @@
-"""make plugin-dev — поднимает infra-only compose + watch-режим (S10 K5 W4).
+"""make plugin-dev — поднимает infra-only compose + watch-режим.
 
 DX-8.6: Запускает docker-compose.plugin-dev.yml (postgres + redis +
 mock-s3) и затем стартует backend с hot-reload + ``pytest --watch``

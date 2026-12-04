@@ -10,7 +10,7 @@
 ``# TODO`` для мест, где разработчик должен дописать логику. Опция
 ``--dry-run`` показывает содержимое без записи.
 
-MINIMAX W6 P1-8 Phase 10 (cycle 153): мигрирован с ``argparse`` на ``typer`` +
+MINIMAX: мигрирован с ``argparse`` на ``typer`` +
 ``rich`` (libraries > custom, per ADR-0084). Сохранены: 3 subcommands
 (processor/service/route) + ``--dry-run`` safety flag.
 """

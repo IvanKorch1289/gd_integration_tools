@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Валидация ``.claude/team-ownership.toml`` (K10 Sprint 2 coordination gate).
+"""Валидация ``.claude/team-ownership.toml`` (coordination gate).
 
 Назначение:
     Проверяет, что team-ownership-карта актуальна и согласована:

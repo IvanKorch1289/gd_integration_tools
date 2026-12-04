@@ -10,7 +10,7 @@ Gate policy:
   ``import src.backend.dsl.processors.*`` запрещены.
 - Разрешены только через LEGACY_ALLOWLIST (3 legacy mixin в
   ``src/backend/dsl/builders/base/__init__.py``: plan_execute,
-  reflection_loop, router_specialist — Sprint 7 миграция).
+  reflection_loop, router_specialist — миграция).
 - Gate exit 1 если найдены запрещённые импорты вне allowlist.
 
 Использование::

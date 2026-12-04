@@ -1,5 +1,5 @@
 # ruff: noqa: S101
-"""Тесты для 3 real actions кредитного pipeline (S76 W2).
+"""Тесты для 3 real actions кредитного pipeline.
 
 Проверяют, что каждый зарегистрированный action handler:
 * вызывает соответствующий real agent (не stub);
