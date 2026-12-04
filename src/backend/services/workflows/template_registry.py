@@ -1,4 +1,4 @@
-"""Workflow Template Registry — Sprint 12 K3 W5.
+"""Workflow Template Registry.
 
 Public API:
 
@@ -8,7 +8,7 @@ Public API:
     - ``load_all()`` — сканирует ``src/backend/dsl/workflow/templates/*.yaml``;
     - ``get(name)`` — точный lookup;
     - ``search_semantic(query, top_k=5)`` — BGE-M3 поиск с fallback на
-      rapidfuzz (rapidfuzz уже в зависимостях S10 K3 W5).
+      rapidfuzz (rapidfuzz уже в зависимостях).
 
 Lazy-import тяжёлых зависимостей:
 

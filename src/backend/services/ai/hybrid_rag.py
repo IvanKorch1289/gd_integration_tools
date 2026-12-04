@@ -7,7 +7,7 @@
 3. Cross-encoder rerank — финальная оценка (query, document) pairs
 
 Компоненты:
-- BM25 через rank_bm25 (установлен в [project].dependencies — S172)
+- BM25 через rank_bm25 (установлен в [project].dependencies —)
 - Cross-encoder через sentence-transformers (установлен в [project].optional-dependencies].rag)
 
 Multi-instance safety:

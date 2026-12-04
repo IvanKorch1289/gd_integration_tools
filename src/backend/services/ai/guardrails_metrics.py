@@ -1,4 +1,4 @@
-"""Guardrails metrics service (Sprint 9 K4 W5 — GAP-AI-3.8).
+"""Guardrails metrics service (GAP-AI-3.8).
 
 Аггрегирует метрики AI Safety guardrails:
 
@@ -113,7 +113,7 @@ class GuardrailMetrics:
 
 
 class GuardrailsMetricsService:
-    """In-memory + ClickHouse aggregator (Sprint 9 K4 W5 → S28 W8).
+    """In-memory + ClickHouse aggregator (→).
 
     In-memory aggregation supports Prometheus scraping and real-time dashboards.
     ClickHouse bulk writer (if provided) persists every guardrail check to

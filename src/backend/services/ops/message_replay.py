@@ -130,7 +130,7 @@ class MessageReplayService:
                     principal=f"replay:{msg.source}:{msg.id}", permissions=[]
                 ),
             )
-            # ponytail: action_handler_registry lazy __getattr__ proxy (Sprint 226).
+            # ponytail: action_handler_registry lazy __getattr__ proxy.
             # P1-фикс (2026-09-06, ratchet): LOAD_GLOBAL не вызывает module
             # __getattr__ -> bare name падал NameError на каждом replay.
             # Явный lazy-импорт в точке использования — детерминированно.
@@ -202,7 +202,7 @@ def get_replay_service() -> MessageReplayService:
     raise NotImplementedError  # заменяется декоратором
 
 
-# Sprint 226: lazy __getattr__ proxy for action_handler_registry
+# lazy __getattr__ proxy for action_handler_registry
 _LAZY_MAP: dict[str, tuple[str, str]] = {
     "action_handler_registry": (
         "src.backend.dsl.commands.registry",

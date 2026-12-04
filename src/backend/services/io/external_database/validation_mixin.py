@@ -36,7 +36,7 @@ from src.backend.services.io.external_database._protocol import (
 
 
 class ValidationMixin(_ExternalDatabaseProtocol):
-    """identifier + bind name + response validation для ExternalDatabaseService. S63 W4 extraction."""
+    """identifier + bind name + response validation для ExternalDatabaseService. extraction."""
 
     __slots__ = ()
 

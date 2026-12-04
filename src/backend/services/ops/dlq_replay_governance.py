@@ -1,4 +1,4 @@
-"""DLQ replay governance — управляемая модель replay для DLQ (W11 P1-2, ADR-0339).
+"""DLQ replay governance — управляемая модель replay для DLQ (ADR-0339).
 
 Стратегический анализ 2026-09-22 (timestamp 1790089356160) выявил gap:
 

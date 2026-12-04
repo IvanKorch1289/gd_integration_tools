@@ -5,9 +5,7 @@ import uuid
 from datetime import UTC, datetime
 from typing import TYPE_CHECKING, Any, Literal
 
-from src.backend.services.audit.clickhouse_audit_service.state import (
-    AuditEvent,  # S68 W2: cross-import
-)
+from src.backend.services.audit.clickhouse_audit_service.state import AuditEvent
 
 if TYPE_CHECKING:
     from src.backend.services.audit.clickhouse_audit_service.service import (

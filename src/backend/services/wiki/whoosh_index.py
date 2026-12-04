@@ -1,4 +1,4 @@
-"""Whoosh-индекс над ``docs/**/*.md`` для Wiki-страницы (Wave 10.2).
+"""Whoosh-индекс над ``docs/**/*.md`` для Wiki-страницы.
 
 Pure-Python движок (whoosh-reloaded 2.7+) — низкий ABI-risk на
 Python 3.14, нет C-extensions.
@@ -26,7 +26,7 @@ __all__ = ("Hit", "WhooshIndex", "get_wiki_index")
 logger = get_logger(__name__)
 
 # parents[4] = <repo_root> (whoosh_index.py живёт в
-# <root>/src/backend/services/wiki/). Wave 10.2 scaffold ошибочно
+# <root>/src/backend/services/wiki/). scaffold ошибочно
 # использовал parents[3] (= ``src/``) → docs_dir не существовал и поиск
 # был пуст; исправлено в [wave:s8/k5-wiki-whoosh-extend].
 _REPO_ROOT = Path(__file__).resolve().parents[4]
@@ -151,7 +151,7 @@ class WhooshIndex:
                 try:
                     content = md.read_text(encoding="utf-8")
                 except Exception as exc:
-                    # S174 M9.2: structured log (audit-event-type field)
+                    # structured log (audit-event-type field)
                     # — observability через structlog/OTel pipeline.
                     log_audit_event_lite(
                         logger,
@@ -176,7 +176,7 @@ class WhooshIndex:
                 writer.delete_by_term("path", stale)
             writer.commit()
         except Exception as exc:
-            # D-AUDIT-13201 fix (cycle 132): narrow от bare
+            # D-AUDIT-13201 fix: narrow от bare
             # 'except Exception: _' (swallow'ил exc_type/exc_msg).
             # Добавлен logger.exception перед re-raise — captures
             # full traceback (logger.exception = logger.error
@@ -187,7 +187,7 @@ class WhooshIndex:
             raise
 
         self._ix = ix
-        # S174 M9.2: structured log (audit-event-type field).
+        # structured log (audit-event-type field).
         log_audit_event_lite(
             logger,
             severity="info",

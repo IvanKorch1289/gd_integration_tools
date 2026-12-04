@@ -1,4 +1,4 @@
-"""vLLM batch inference client (S13 K4 W2).
+"""vLLM batch inference client.
 
 Self-hosted GPU-accelerated inference через ``vllm.AsyncEngine``.
 Capability: ``ai.batch_inference.vllm:internal`` (без WAF).

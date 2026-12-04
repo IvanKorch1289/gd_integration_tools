@@ -2,7 +2,7 @@
 
 PydanticAI 0.5+ ожидает реализацию ``pydantic_ai.models.Model``. Сигнатуры
 ещё нестабильны (см. ``CHANGELOG``); мы реализуем минимально достаточный
-shim. Если внутреннее API изменится — Sprint 4 переведёт на нативный
+shim. Если внутреннее API изменится — переведёт на нативный
 adapter ``pydantic_ai_litellm``.
 """
 
@@ -70,10 +70,10 @@ class LiteLLMModel(Model if HAS_PYDANTIC_AI else object):  # type: ignore[misc]
     ) -> ModelResponse:
         """Delegate to gateway.acompletion.
 
-        S85 W2 (V2 P0 #1): pre-flight enforcement check перед LiteLLM call.
+        (V2 P0 #1): pre-flight enforcement check перед LiteLLM call.
         Bypass через LiteLLMGateway запрещён.
         """
-        # S85 W2: enforcement gate
+        # enforcement gate
         from src.backend.core.ai.errors import AIGatewayEnforcementRequiredError
         from src.backend.core.config.features import feature_flags
 

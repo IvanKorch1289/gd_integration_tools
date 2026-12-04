@@ -1,6 +1,6 @@
-"""Adaptive RAG Query Classifier — DoD-6 Sprint 16.
+"""Adaptive RAG Query Classifier — DoD-6.
 
-Wave: ``[wave:s16/k4-w1-adaptive-rag-classifier]``.
+Wave: ````.
 
 Назначение: классифицировать пользовательский query в одну из retrieval-
 стратегий (``dense``/``hybrid``/``hyde``/``multi_query``) для повышения

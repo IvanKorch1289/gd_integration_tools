@@ -1,4 +1,4 @@
-"""Whisper STT — speech-to-text для audio модальности (Sprint 11 K4 W1).
+"""Whisper STT — speech-to-text для audio модальности.
 
 Lazy-import openai-whisper + librosa (resample 16kHz mono). Без extras
 ``[ai-voice]`` / ``[multimodal-rag]`` конструктор работает в no-op режиме —

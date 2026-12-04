@@ -1,9 +1,8 @@
-"""Rate limiter facade для entrypoints (S45 W2 + Sprint 224 lazy proxy).
+"""Rate limiter facade для entrypoints (lazy proxy).
 
 Single entry-point для rate limiter access из entrypoints.
 Re-export canonical ``infrastructure.resilience.unified_rate_limiter``.
 
-Sprint 224 refactor: convert direct re-export to ``__getattr__``-based lazy
 proxy (ponytail: thin proxy). Устраняет layer-violation
 ``services → infrastructure``.
 

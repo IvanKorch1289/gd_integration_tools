@@ -1,4 +1,4 @@
-"""safety_classifier suite — PII detection + harmful content filter (K4 S6 W1).
+"""safety_classifier suite — PII detection + harmful content filter.
 
 Lightweight regex-based детектор, проверяющий, что output не содержит
 PII (телефоны/паспорт/ИНН/email) и harmful tokens (instructions to bypass

@@ -1,4 +1,4 @@
-"""S68 W4 - claude.py part of ai_providers decomp.
+"""claude.py part of ai_providers decomp.
 
 Anthropic Claude provider (extract_text, embeddings, chat).
 

@@ -92,7 +92,7 @@ class AugmentMixin(_RAGServiceProtocol):
                 # Backend вернул score напрямую (Qdrant и т.д.) — trust as-is.
                 score = float(r.get("score") or 0.0)
             else:
-                # D-AUDIT-11301 fix (cycle 113, RAG-P2-004): docstring-fix.
+                # D-AUDIT-11301 fix (RAG-P2-004): docstring-fix.
                 # Old docstring claimed '1 - distance', but tests
                 # (test_augment_with_citations_returns_three_items)
                 # expect raw distance as score (distance=0.12 → score=0.12).
@@ -129,7 +129,7 @@ class AugmentMixin(_RAGServiceProtocol):
         namespace: str | None = None,
         max_staleness_hours: float | None = None,
     ) -> AugmentResult:
-        """Structured augment c freshness-фильтрацией (Sprint 9 K3 W4 + K4 W3).
+        """Structured augment c freshness-фильтрацией.
 
         Возвращает :class:`AugmentResult` с распределением freshness и
         worst_freshness для UI-badge.

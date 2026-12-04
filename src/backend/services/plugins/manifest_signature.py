@@ -1,4 +1,4 @@
-"""Plugin manifest signature verification (Sprint 6 — audit 2026-09-22 P1).
+"""Plugin manifest signature verification (audit 2026-09-22 P1).
 
 Аудит finding #6: plugin loader развит, но нет подписанного манифеста,
 capability declaration и provenance enforcement. Неподписанный или
@@ -13,7 +13,7 @@ Production deployment требует:
 - ``cosign`` CLI для keyless verification.
 - Vault-stored ключ для key-based verification.
 
-Sprint 6: structure + capability gate. Cosign integration — stub.
+structure + capability gate. Cosign integration — stub.
 """
 
 from __future__ import annotations

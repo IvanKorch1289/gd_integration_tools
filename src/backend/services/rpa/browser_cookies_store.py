@@ -1,4 +1,4 @@
-"""Browser session cookies Redis-persistence (Sprint 21 W7, G-06 closure).
+"""Browser session cookies Redis-persistence (G-06 closure).
 
 Источник: PLAN.md V22.2 §4 + G-06 closure (browser cookies leak on worker restart).
 
@@ -18,7 +18,7 @@
     список cookies (формат playwright: name/value/domain/path/expires/httpOnly/
     secure/sameSite). TTL 24h.
 
-Security (Cycle 33 RPA1):
+Security (RPA1):
     Cookies **encrypted at rest** via Fernet (AES-128-CBC + HMAC-SHA256).
     Key derived from env var ``BROWSER_COOKIES_FERNET_KEY`` (44-byte URL-safe
     base64). If key not set in production: ``RuntimeError`` at construction.
@@ -60,7 +60,7 @@ class RedisLike(Protocol):
 
 
 def _load_or_create_fernet_key() -> bytes:
-    """Cycle 33 RPA1: load Fernet key from env or generate for dev.
+    """RPA1: load Fernet key from env or generate for dev.
 
     Production: requires ``BROWSER_COOKIES_FERNET_KEY`` env var (44-byte
     URL-safe base64, generate with ``Fernet.generate_key()``).
@@ -129,7 +129,7 @@ class BrowserCookieStore:
         self._redis = redis
         self._ttl = ttl_seconds
         self._prefix = key_prefix
-        # Cycle 33 RPA1: Fernet for at-rest encryption.
+        # RPA1: Fernet for at-rest encryption.
         # Fernet(key) validates key length (44 bytes b64 = 32 bytes raw).
         self._fernet = Fernet(fernet_key or _load_or_create_fernet_key())
 
@@ -162,7 +162,7 @@ class BrowserCookieStore:
         if not cookies:
             return
         key = self._make_key(tenant_id, user_id, domain)
-        # Cycle 35: deduplicate — only write if cookies actually changed
+        # deduplicate — only write if cookies actually changed
         # since last save. Avoids redundant Redis writes on every nav
         # event when browser context didn't accumulate new cookies.
         new_payload = json.dumps(
@@ -172,7 +172,7 @@ class BrowserCookieStore:
         try:
             existing_raw = await self._redis.get(key)
         except (ConnectionError, TimeoutError) as read_exc:
-            # D-A1-04 fix (cycle 36): narrow exceptions + observability.
+            # D-A1-04 fix: narrow exceptions + observability.
             # Bare `except Exception` маскировал Redis backend failures
             # (Redis down, timeout). Fallback: write fresh cookies.
             _logger.warning(
@@ -183,7 +183,7 @@ class BrowserCookieStore:
             try:
                 existing_plain = self._fernet.decrypt(existing_raw)
             except (ValueError, TypeError) as decrypt_exc:
-                # D-A1-04 fix (cycle 36): narrow exceptions + observability.
+                # D-A1-04 fix: narrow exceptions + observability.
                 # Bare `except Exception` маскировал corrupted ciphertext
                 # (key rotation, tampering). Fallback: write fresh cookies.
                 _logger.warning(

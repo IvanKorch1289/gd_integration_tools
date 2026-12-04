@@ -1,9 +1,8 @@
-"""AgentSandboxSelector — runtime sandbox selector (W9 P2-13 Phase 5).
+"""AgentSandboxSelector — runtime sandbox selector.
 
-W9 P2-13 Phase 5 (cycle 153): извлечено из ``services/ai/agent_sandbox.py``
 (601 LOC god-module).
 
-S172 M5 (ARC-008): runtime sandbox selector. Returns :class:`AgentSandbox`
+(ARC-008): runtime sandbox selector. Returns :class:`AgentSandbox`
 instance по ``default_agent_sandbox`` config string. Caller может override
 (например, ``AgentSandboxSelector.from_string("e2b")``).
 
@@ -29,7 +28,7 @@ _logger = get_logger(__name__)
 
 
 class AgentSandboxSelector:
-    """S172 M5 (ARC-008) — runtime sandbox selector.
+    """(ARC-008) — runtime sandbox selector.
 
     Returns :class:`AgentSandbox` instance по ``default_agent_sandbox``
     config string. Caller может override (например,
@@ -105,7 +104,7 @@ def resolve_agent_sandbox(
 
             default_kind = str(ai_workspace_settings.default_agent_sandbox)
         except (ImportError, AttributeError) as ai_settings_exc:
-            # D-A1-04 fix (cycle 38): narrow exceptions + observability.
+            # D-A1-04 fix: narrow exceptions + observability.
             # Bare `except Exception` маскировал ImportError (ai_settings
             # module not ready) и AttributeError (неправильный settings).
             # Fallback "process_pool" — default-OFF-safe.

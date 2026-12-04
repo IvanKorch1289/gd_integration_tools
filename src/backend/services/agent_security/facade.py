@@ -1,4 +1,4 @@
-"""AgentSecurityFacade — unified facade для AI agent security (S187).
+"""AgentSecurityFacade — unified facade для AI agent security.
 
 Wraps :class:`AgentSecurityFramework` через единый entry-point для
 extensions и DSL. Production-ready abstraction layer.
@@ -23,7 +23,7 @@ _logger = get_logger("services.agent_security.facade")
 
 
 class AgentSecurityFacade:
-    """S187: Unified facade для AI agent security operations.
+    """Unified facade для AI agent security operations.
 
     Используется в:
     - DSL processors (`agent_security_check`)
@@ -94,7 +94,7 @@ class AgentSecurityFacade:
     def validate_prompt(
         self, prompt: str, *, workflow_id: str | None = None, **kwargs: Any
     ) -> SecurityDecision:
-        """Validate LLM prompt (S187).
+        """Validate LLM prompt.
 
         Args:
             prompt: Prompt text.
@@ -110,7 +110,7 @@ class AgentSecurityFacade:
     def validate_command(
         self, command: str, *, workflow_id: str | None = None, **kwargs: Any
     ) -> SecurityDecision:
-        """Validate shell command (S187).
+        """Validate shell command.
 
         Args:
             command: Shell command text.
@@ -126,13 +126,13 @@ class AgentSecurityFacade:
     def validate_sql(
         self, query: str, *, workflow_id: str | None = None, **kwargs: Any
     ) -> SecurityDecision:
-        """Validate SQL query (S187).
+        """Validate SQL query.
 
         Args:
             query: SQL query text.
             workflow_id: Опциональный workflow ID для per-workflow policy.
                 При наличии workflow-specific policy override вызов
-                фейлится с :class:`NotImplementedError` (cycle-5/D-AUDIT-502),
+                фейлится с :class:`NotImplementedError` (D-AUDIT-502),
                 поскольку :class:`AgentSecurityFramework.validate_sql` не
                 принимает ни ``context``, ни ``policy_override`` —
                 молчаливое игнорирование override = security P0 fail-OPEN.
@@ -167,7 +167,7 @@ class AgentSecurityFacade:
         workflow_id: str | None = None,
         **kwargs: Any,
     ) -> SecurityDecision:
-        """Validate file modification (S187).
+        """Validate file modification.
 
         Args:
             file_path: Путь к файлу.
@@ -186,7 +186,7 @@ class AgentSecurityFacade:
     def mask_output(
         self, output: str, *, workflow_id: str | None = None, **kwargs: Any
     ) -> SecurityDecision:
-        """Mask sensitive data в output (S187).
+        """Mask sensitive data в output.
 
         Args:
             output: Output text.
@@ -200,7 +200,7 @@ class AgentSecurityFacade:
         return self.framework.mask_output(output, context=ctx)
 
     def register_workflow_hook(self, name: str, trigger: str, check_fn: Any) -> None:
-        """Register workflow-specific hook (S187).
+        """Register workflow-specific hook.
 
         Args:
             name: Hook name.

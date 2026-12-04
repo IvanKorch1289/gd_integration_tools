@@ -1,4 +1,4 @@
-"""PR markdown генератор для route-optimization (Sprint 11 K4 W7)."""
+"""PR markdown генератор для route-optimization."""
 
 from __future__ import annotations
 

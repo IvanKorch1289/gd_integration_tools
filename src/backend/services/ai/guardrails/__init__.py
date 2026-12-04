@@ -1,7 +1,7 @@
-"""Per-tenant guardrails clients (Sprint 11 K1 W2).
+"""Per-tenant guardrails clients.
 
 .. note::
-    LLM Guard (S35 W1) and Rebuff (Sprint 11) clients were removed 2026-07-16
+    LLM Guard and Rebuff clients were removed 2026-07-16
     after both upstream libraries were archived by their maintainers.
     See ``research/agent-framework/REPORT.md`` F4.1, F4.2.
 

@@ -43,9 +43,9 @@ logger = get_logger("services.execution.invoker")
 
 
 class DeferredMixin:
-    """streaming + deferred (jobstore + scheduled) invocation для Invoker. S54 W3 extraction."""
+    """streaming + deferred (jobstore + scheduled) invocation для Invoker. extraction."""
 
-    # State attrs + cross-method hints (S54 W3: class-level annotations for mypy MRO)
+    # State attrs + cross-method hints (class-level annotations for mypy MRO)
     _resolve_reply_registry: Any
     _dispatch: Any
     _build_context: Any

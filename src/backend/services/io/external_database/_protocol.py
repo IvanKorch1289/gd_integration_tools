@@ -1,6 +1,6 @@
 """Structural protocol for ExternalDatabaseService mixins.
 
-Sprint 36 (tech-debt): объявляет cross-mixin атрибуты и методы, чтобы
+объявляет cross-mixin атрибуты и методы, чтобы
 mypy видел ``self.logger``, ``self._validate_identifier`` и т.д.
 """
 

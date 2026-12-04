@@ -1,4 +1,4 @@
-"""Protocol ``NotebookRepository`` + in-memory реализация (Wave 9.1).
+"""Protocol ``NotebookRepository`` + in-memory реализация.
 
 Бизнес-логика ``NotebookService`` ходит только через Protocol —
 конкретный бэкенд (in-memory / MongoDB) подменяется через DI.

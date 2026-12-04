@@ -1,6 +1,6 @@
 """MultimodalRAG legacy scaffold — dummy-embedding фолбэк.
 
-Содержит scaffold-версию ``MultimodalRAGService`` (PLAN V18, Sprint 5)
+Содержит scaffold-версию ``MultimodalRAGService`` (PLAN V18)
 с dummy 384-dim sha-embeddings и in-memory store. K4 W1 расширил
 функционал через ``service.MultimodalRAGService`` (наследует этот класс
 и добавляет ``ingest_document`` / ``search``).
@@ -105,7 +105,7 @@ class MultimodalRAGService:
     - Feature-gate: при ``multimodal_rag_enabled=False`` возвращает пустые
       результаты и не записывает в store.
 
-    Production-расширение (Sprint 5):
+    Production-расширение:
     - Text embedder: BGE-M3 / sentence-transformers через lazy-import.
     - Image embedder: CLIP через lazy-import.
     - Audio embedder: Whisper → text-embedding через lazy-import.
@@ -140,7 +140,7 @@ class MultimodalRAGService:
     ) -> MultimodalEntry:
         """Добавляет текстовый документ в multimodal store.
 
-        # B-11 fix (cycle 37): tenant_id kwarg → stamp ``metadata["tenant_id"]``
+        # B-11 fix: tenant_id kwarg → stamp ``metadata["tenant_id"]``
         # для post-filter изоляции на retrieve.
 
         При отключённом feature-flag возвращает entry без записи в store.
@@ -177,7 +177,7 @@ class MultimodalRAGService:
     ) -> MultimodalEntry:
         """Добавляет изображение в multimodal store.
 
-        # B-11 fix (cycle 37): tenant_id kwarg → stamp ``metadata["tenant_id"]``
+        # B-11 fix: tenant_id kwarg → stamp ``metadata["tenant_id"]``
         # для post-filter изоляции на retrieve.
 
         В production заменяется на CLIP-embedder (lazy-import).
@@ -215,7 +215,7 @@ class MultimodalRAGService:
     ) -> MultimodalEntry:
         """Добавляет аудиофайл в multimodal store.
 
-        # B-11 fix (cycle 37): tenant_id kwarg → stamp ``metadata["tenant_id"]``
+        # B-11 fix: tenant_id kwarg → stamp ``metadata["tenant_id"]``
         # для post-filter изоляции на retrieve.
 
         В production: Whisper транскрибирует аудио → text-embedding.
@@ -254,7 +254,7 @@ class MultimodalRAGService:
     ) -> list[MultimodalEntry]:
         """Возвращает top-K записей, наиболее близких к query.
 
-        # B-11 fix (cycle 37): tenant_id kwarg + defence-in-depth post-filter
+        # B-11 fix: tenant_id kwarg + defence-in-depth post-filter
         # через ``entry.metadata.get("tenant_id") == effective_tenant``.
 
         При отключённом feature-flag возвращает пустой список.

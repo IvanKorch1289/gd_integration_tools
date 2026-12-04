@@ -1,4 +1,4 @@
-"""document_parser DSPy-pipeline (K4 S6 W2).
+"""document_parser DSPy-pipeline.
 
 Извлекает структурные поля (passport_number, full_name, dob) из текста
 банковского документа (паспорт/доверенность/выписка).

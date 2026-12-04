@@ -176,7 +176,7 @@ def populate_from_manifests(registry: ServiceSchemaRegistry | None = None) -> in
         AttributeError,
         RuntimeError,
     ) as plugin_reg_exc:  # pragma: no cover - runtime может быть не готов
-        # cycle-9/D-AUDIT-916: narrow exceptions + observability.
+        # D-AUDIT-916: narrow exceptions + observability.
         # ImportError — plugin_runtime missing, AttributeError — malformed
         # registry, RuntimeError — not initialized. Bare `except Exception`
         # маскировал unrelated runtime errors (KeyError, TypeError).

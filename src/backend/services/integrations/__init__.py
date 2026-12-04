@@ -3,7 +3,6 @@
 W24 добавил :mod:`import_service` — orchestration над ImportGateway.
 pre-W26 добавил :mod:`imported_action_service` — каталог + единая точка
 диспатча импортированных endpoint'ов.
-S203 W4 добавил :mod:`facade` — единый ``IntegrationFacade`` с capability
 gating для extensions/agent'ов.
 """
 

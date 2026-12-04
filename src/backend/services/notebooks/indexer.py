@@ -1,4 +1,4 @@
-"""NotebookIndexer — индексация notebook'ов в RAG (Wave 12).
+"""NotebookIndexer — индексация notebook'ов в RAG.
 
 Каждый ``Notebook`` после ``create`` / ``update_content`` отправляется
 в ``RAGService.ingest``. ID документа в RAG = ``notebook.id`` + версия,

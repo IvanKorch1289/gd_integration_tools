@@ -14,7 +14,7 @@ from src.backend.services.jupyter.execution_service._protocol import (
 
 
 class CoreMixin(_NotebookExecutionProtocol):
-    """public execute_notebook entry (78 LOC, BIG) для NotebookExecutionService. S60 W1 extraction."""
+    """public execute_notebook entry (78 LOC, BIG) для NotebookExecutionService. extraction."""
 
     __slots__ = ()
 

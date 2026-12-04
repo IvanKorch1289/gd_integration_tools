@@ -1,4 +1,4 @@
-"""Custom Presidio recognizers для русских domain-сущностей (S24 W1, ADR-NEW-16).
+"""Custom Presidio recognizers для русских domain-сущностей (ADR-NEW-16).
 
 Покрывают банковские PII-entity, не покрытые встроенными Presidio-recognizers:
 
@@ -6,9 +6,9 @@
 * :class:`SnilsRecognizer` — СНИЛС (11 цифр с control-digit алгоритмом);
 * :class:`PassportRuRecognizer` — паспорт РФ (серия 4 + номер 6 + context);
 * :class:`CreditCaseRecognizer` — номер кредитного дела/договора (regex + context);
-* :class:`AddressRuRecognizer` — российский адрес (regex + context boost, S28 W5);
-* :class:`BankAccountRuRecognizer` — банковские счета РФ (р/с 20 знаков, БИК, S28 W5);
-* :class:`DriverLicenseRuRecognizer` — водительские удостоверения РФ (S28 W5).
+* :class:`AddressRuRecognizer` — российский адрес (regex + context boost);
+* :class:`BankAccountRuRecognizer` — банковские счета РФ (р/с 20 знаков, БИК);
+* :class:`DriverLicenseRuRecognizer` — водительские удостоверения РФ.
 
 Импортируются лениво из
 :func:`services.ai.pii.presidio_analyzer.PresidioSanitizerAdapter._build_custom_recognizers`

@@ -25,7 +25,7 @@ class InMemoryJwtBlacklist:
     ``revoke(jti, expires_at)``, ``unrevoke(jti)``, ``is_revoked(jti)``,
     ``clear()``, ``is_iat_revoked(iat)`` (no-op), ``revoke_before_time(t)`` (no-op).
 
-    S210 Ponytail fix (Layer 2 Cycle 1): ручной ``dict + threading.Lock +
+    S210 Ponytail fix (Layer 2): ручной ``dict + threading.Lock +
     time.time()`` заменён на ``cachetools.TTLCache`` (уже в pyproject.toml).
     - TTL-expiry встроен → не нужно вручную проверять ``exp < time.time()``.
     - maxsize=10_000 защита от unbounded growth.
@@ -33,16 +33,16 @@ class InMemoryJwtBlacklist:
       expires_at, но хранится фиксированный 24h max). Для JWT OK —
       реальные TTL < 24h.
 
-    S210 Cycle 1 review fix: ``cachetools.TTLCache`` **не thread-safe** по
+    S210 review fix: ``cachetools.TTLCache`` **не thread-safe** по
     дизайну (см. cachetools upstream docs). Защита — ``threading.Lock``:
     критическая секция синхронная (операции с dict), поэтому блокировка
     event loop минимальна, а объект остаётся пригодным **из любого** event
     loop и потока. Раньше использовался ``asyncio.Lock``: он привязывается к
     первому event loop, который его await'ит, и при обращении из другого
     loop ожидание блокировки **зависало навсегда** (воспроизведено полной
-    регрессией волны 33: тест на thread-safety падал по таймауту 600 s).
+    регрессией: тест на thread-safety падал по таймауту 600 s).
 
-    S210 Cycle 1 review fix: ``expires_at`` clamped to 24h; для longer-running
+    S210 review fix: ``expires_at`` clamped to 24h; для longer-running
     tokens (e.g. service-to-service > 24h) предпочитать RedisJwtBlacklist
     (production). In-memory fallback — single-process only.
     """
@@ -99,7 +99,7 @@ class JwtBlacklistMixin:
     """JWT-blacklist операции facade (logout/invalidation)."""
 
     async def init_jwt_blacklist(self) -> None:
-        """S189+ fix: lazy-init Redis-backed JWT blacklist.
+        """lazy-init Redis-backed JWT blacklist.
 
         Без этого метода blacklist инициализируется как ``None`` — все
         blacklist_token/unblacklist/is_blacklisted будут no-op.
@@ -110,7 +110,7 @@ class JwtBlacklistMixin:
         self._jwt_blacklist_ready = True
 
     async def _create_jwt_blacklist(self) -> Any:
-        """Create Redis-backed JWT blacklist (S189+).
+        """Create Redis-backed JWT blacklist.
 
         Returns:
             Redis-backed blacklist если Redis доступен, иначе

@@ -1,4 +1,4 @@
-"""[wave:s19/k4-w4-langmem-consolidation-impl] ConsolidationEngine — episodic → semantic (LLM-summarization).
+"""ConsolidationEngine — episodic → semantic (LLM-summarization).
 
 Алгоритм:
 
@@ -215,7 +215,7 @@ def _parse_facts(text: str) -> list[ExtractedFact]:
     try:
         data = orjson.loads(text)
     except (orjson.JSONDecodeError, ValueError, TypeError) as exc:
-        # D-AUDIT-14801 fix (cycle 148): narrow от bare
+        # D-AUDIT-14801 fix: narrow от bare
         # 'except Exception: _' (swallow'ил SystemExit/KeyboardInterrupt
         # + unexpected exceptions) до конкретных orjson/JSON exceptions.
         # Soft-fail behavior сохранён (return [] → caller без facts).

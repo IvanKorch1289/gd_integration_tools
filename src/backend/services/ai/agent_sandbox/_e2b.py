@@ -1,6 +1,5 @@
-"""E2BAgentSandbox — cloud sandbox через e2b_code_interpreter (W9 P2-13 Phase 5).
+"""E2BAgentSandbox — cloud sandbox через e2b_code_interpreter.
 
-W9 P2-13 Phase 5 (cycle 153): извлечено из ``services/ai/agent_sandbox.py``
 (601 LOC god-module). Оптимальный backend для untrusted-code workflows:
 customer data processing, user-submitted notebooks. Sandbox destroyed после
 каждого invocation → zero state-leakage между sessions.
@@ -32,7 +31,7 @@ _logger = get_logger(__name__)
 
 
 class E2BAgentSandbox:
-    """Cloud sandbox backend через :mod:`e2b_code_interpreter` (S172 M5 ARC-008).
+    """Cloud sandbox backend через :mod:`e2b_code_interpreter` (ARC-008).
 
     Оптимальный для untrusted-code workflows: customer data processing,
     user-submitted notebooks. Sandbox destroyed после каждого

@@ -33,7 +33,7 @@ F = TypeVar("F", bound=Callable[..., Awaitable[Any]])
 def _resolve_session_manager(repo: Any) -> Any:
     """Возвращает менеджер сессий для репозитория.
 
-    Cycle 172 (MEDIUM-08): расширения чинили **несуществующий** контракт.
+    (MEDIUM-08): расширения чинили **несуществующий** контракт.
     ``SQLAlchemyRepository`` не имеет атрибута ``session_manager`` — он
     декорирует методы модульным синглтоном ``main_session_manager``. Из-за
     этого ``getattr(repo, "session_manager", None)`` всегда возвращал
@@ -60,7 +60,7 @@ def transactional[F: Callable[..., Awaitable[Any]]](fn: F) -> F:
     Использует менеджер сессий репозитория (``repo.session_manager``), при его
     отсутствии — основной менеджер сессий.
 
-    Cycle 172 (MEDIUM-08): декоратор был **мёртвым no-op** — искомый
+    (MEDIUM-08): декоратор был **мёртвым no-op** — искомый
     ``session_manager`` у репозитория отсутствовал, поэтому ветка с
     ``transaction()`` не срабатывала никогда. Дополнительно
     ``session_manager.transaction()`` требует обязательного аргумента
@@ -149,7 +149,7 @@ async def bulk_upsert(
     if session_manager is None:
         raise RuntimeError("repo.session_manager is required")
 
-    # Cycle 172 (MEDIUM-08): метода ``session_manager.session()`` не
+    # (MEDIUM-08): метода ``session_manager.session`` не
     # существует — у ``DatabaseSessionManager`` есть ``create_session()``.
     # Вызов падал с ``AttributeError``.
     async with session_manager.create_session() as session:
@@ -187,7 +187,7 @@ async def soft_delete(repo: Any, key: str, value: Any) -> bool:
     if session_manager is None:
         raise RuntimeError("repo.session_manager is required")
 
-    # Cycle 172 (MEDIUM-08): см. ``bulk_upsert`` — реальный API менеджера
+    # (MEDIUM-08): см. ``bulk_upsert`` — реальный API менеджера
     # сессий — ``create_session()``, а не ``session()``.
     async with session_manager.create_session() as session:
         result = await session.execute(stmt)

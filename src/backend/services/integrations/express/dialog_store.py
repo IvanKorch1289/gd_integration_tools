@@ -1,4 +1,4 @@
-"""Protocol ``ExpressDialogStore`` + DTO (Wave 9.2.4).
+"""Protocol ``ExpressDialogStore`` + DTO.
 
 Хранит историю переписки Express-бота: documents-per-session,
 ``messages`` — append-only список. TTL-индекс по полю ``ttl``

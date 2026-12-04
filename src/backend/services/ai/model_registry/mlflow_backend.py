@@ -1,6 +1,6 @@
 """MLflow Tracking Server backend для AI Model Registry.
 
-Wave: ``[wave:s8/k4-model-registry]``. Lazy-import ``mlflow``: модуль
+Wave: ````. Lazy-import ``mlflow``: модуль
 импортируется без ``ai-model-registry`` extra; ImportError возникает
 при первом использовании adapter'а.
 """
@@ -19,7 +19,7 @@ from src.backend.services.ai.model_registry.adapter import (
 if TYPE_CHECKING:
     pass
 
-from src.backend.core.logging import get_logger  # D-A1-04 fix (cycle 30)
+from src.backend.core.logging import get_logger  # D-A1-04 fix
 
 __all__ = ("MlflowModelRegistry",)
 
@@ -123,7 +123,7 @@ class MlflowModelRegistry(ModelRegistryAdapter):
                 None, lambda: client.create_registered_model(record.name)
             )
         except (ConnectionError, TimeoutError, RuntimeError) as _mlflow_exc:
-            # D-A1-04 fix (cycle 30): narrow exceptions + debug logging.
+            # D-A1-04 fix: narrow exceptions + debug logging.
             # Bare `except Exception: pass` маскировал MLflow backend failures
             # (e.g. registry down, timeout, name conflict).
             _logger.debug(

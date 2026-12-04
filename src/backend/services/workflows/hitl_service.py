@@ -1,4 +1,4 @@
-"""HITL (Human-in-the-Loop) service (Sprint 9 K3 W2).
+"""HITL (Human-in-the-Loop) service.
 
 DoD-4: backend-сервис для panel-управления pending workflow-сигналами.
 Pattern:
@@ -13,7 +13,7 @@ Pattern:
 In-memory backend для dev_light; production реализует
 :class:`HitlSignalStore` через Redis hash или Postgres table.
 
-Sprint 178 (HITL-1 ARC-010 closeout): :meth:`HitlService.resolve`
+(HITL-1 ARC-010 closeout):meth:`HitlService.resolve`
 дополнительно publishes в Redis pub/sub (per-tenant channel
 ``hitl:resolved:{tenant_id}`` через :mod:`hitl_pubsub`). Это
 **additive notification** для cross-instance consumers
@@ -46,7 +46,7 @@ __all__ = (
 )
 
 
-# Cycle 73 L6: module-level canonical logger (was: inline
+# module-level canonical logger (was: inline
 # logging.getLogger(...)/get_logger(...) scattered).
 _logger = get_logger("services.workflows.hitl")
 
@@ -187,7 +187,7 @@ class HitlService:
         resolved_by: str,
         payload: dict[str, Any] | None,
     ) -> None:
-        """S178 HITL-1: cross-instance notification (best-effort)."""
+        """HITL-1: cross-instance notification (best-effort)."""
         try:
             from src.backend.services.workflows.hitl_pubsub import publish_hitl_resolved
 

@@ -1,9 +1,8 @@
-"""Security facade для entrypoints (S45 W2 + Sprint 224 lazy proxy).
+"""Security facade для entrypoints (lazy proxy).
 
 Single entry-point для security primitives (HMAC signature verification)
 из entrypoints. Re-export canonical ``infrastructure.security.signatures``.
 
-Sprint 224 refactor: convert direct re-export to ``__getattr__``-based lazy
 proxy (ponytail: thin proxy). Устраняет layer-violation
 ``services → infrastructure`` (allowlist entry #1) — infrastructure
 импортируется только при первом lookup атрибута, не при import модуля.

@@ -1,4 +1,4 @@
-"""knowledge_qa suite — Q&A на финансовых документах банка (K4 S6 W1).
+"""knowledge_qa suite — Q&A на финансовых документах банка.
 
 Reference dataset покрывает банковский домен: credit-scoring policy,
 лицензионные обязательства, ставки, customer-onboarding, KYC, AML.

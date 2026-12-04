@@ -1,4 +1,4 @@
-"""Recognizer водительских удостоверений РФ (S28 W5, S218 refactor).
+"""Recognizer водительских удостоверений РФ (refactor).
 
 Russian driver license format (национальные права):
 

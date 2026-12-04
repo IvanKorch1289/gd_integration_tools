@@ -1,4 +1,4 @@
-"""Per-tenant guardrails configuration (Sprint 11 K1 W2, S172 NeMo migration)."""
+"""Per-tenant guardrails configuration (NeMo migration)."""
 
 from __future__ import annotations
 
@@ -15,7 +15,7 @@ class GuardrailsThresholds:
         lakera_threshold: Минимальный score Lakera Guard (0..1), при котором
             запрос блокируется (`flagged=True`). 0.0 — блокировать всё,
             1.0 — фактически отключить.
-        rebuff_threshold: [DEPRECATED S172] Аналогично для Rebuff prompt-injection
+        rebuff_threshold: [DEPRECATED ] Аналогично для Rebuff prompt-injection
             detector (archived 2026); порог сохранён для backward-compat
             tenant-settings. research/agent-framework/REPORT.md F4.2.
 
@@ -32,7 +32,7 @@ class GuardrailsConfig:
     Attributes:
         enabled_providers: Какие провайдеры активны для tenant'а
             (``{"lakera", "nemo"}`` canonical). ``"rebuff"`` оставлен как legacy
-            alias для backward-compat tenant-config (archived upstream, S172,
+            alias для backward-compat tenant-config (archived upstream,
             F4.2).
         thresholds: Численные пороги.
         block_on_failure: ``True`` — при ошибке/timeout провайдера запрос

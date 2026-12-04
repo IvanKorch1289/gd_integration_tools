@@ -1,7 +1,7 @@
-"""Presidio + ru NER PII detector / anonymizer (S24 W1, ADR-NEW-16).
+"""Presidio + ru NER PII detector / anonymizer (ADR-NEW-16).
 
 Реализует :class:`AISanitizerProtocol` (sync, backward-compat) и
-:class:`AsyncPIISanitizerProtocol` (async, новый S24 W1 API). Используется
+:class:`AsyncPIISanitizerProtocol` (async, новый API). Используется
 вместо legacy ``infrastructure.security.ai_sanitizer.AIDataSanitizer`` при
 включённом feature-flag ``PRESIDIO_PII_ENABLED``.
 
@@ -148,8 +148,8 @@ class PresidioSanitizerAdapter:
         Импортируется отдельным методом, чтобы изолировать тяжёлые импорты
         от main module-load (lazy-pattern).
 
-        S24 W1: INN, СНИЛС, паспорт, кредитное дело (4).
-        S28 W5: адрес, банковский счёт, водительское удостоверение (+3 = 7).
+        INN, СНИЛС, паспорт, кредитное дело (4).
+        адрес, банковский счёт, водительское удостоверение (+3 = 7).
         """
         from src.backend.services.ai.pii.recognizers import (
             AddressRuRecognizer,
@@ -166,9 +166,9 @@ class PresidioSanitizerAdapter:
             SnilsRecognizer(),
             PassportRuRecognizer(),
             CreditCaseRecognizer(),
-            AddressRuRecognizer(),  # S28 W5
-            BankAccountRuRecognizer(),  # S28 W5
-            DriverLicenseRuRecognizer(),  # S28 W5
+            AddressRuRecognizer(),
+            BankAccountRuRecognizer(),
+            DriverLicenseRuRecognizer(),
         ]
 
     # ─── sync API (AISanitizerProtocol) ───────────────────────────────────
@@ -217,7 +217,7 @@ class PresidioSanitizerAdapter:
     ) -> SanitizationResult:
         """Async-маскирование через Presidio.
 
-        S168 W9 P0-6: Presidio (spaCy NLP) — CPU-bound. Offloaded to
+        Presidio (spaCy NLP) — CPU-bound. Offloaded to
         ``asyncio.to_thread`` чтобы не блокировать event loop (Rule 12).
 
         Raises:
@@ -243,7 +243,7 @@ class PresidioSanitizerAdapter:
     ) -> tuple[list[dict[str, str]], dict[str, str]]:
         """Async-версия sanitize_messages.
 
-        S168 W9 P0-6: ``asyncio.to_thread`` offload для каждой message
+        ``asyncio.to_thread`` offload для каждой message
         (parallel через TaskGroup даёт <2× ускорения на типичном N=10).
         """
         if not self._ensure_initialized():

@@ -1,4 +1,4 @@
-"""CapabilityFacade — unified facade для capability operations (S183 I-6).
+"""CapabilityFacade — unified facade для capability operations (I-6).
 
 Закрывает gap — extensions и DSL ранее использовали direct calls к
 :func:`CapabilityGate.check` (8+ мест в banking processors — inline pattern).
@@ -42,7 +42,7 @@ class CapabilityFacade:
     def gate(self) -> Any:
         """Lazy accessor для CapabilityGate singleton.
 
-        Cycle 172 (Wave 5): раньше создавался **свой** экземпляр
+        раньше создавался **свой** экземпляр
         ``CapabilityGate()``, не тот же, в который loader'ы декларируют
         capability роутов/плагинов. Из-за split-brain декларации
         роутов не были видны runtime-проверкам вообще. Теперь —
@@ -55,7 +55,7 @@ class CapabilityFacade:
         return self._gate
 
     def check(self, plugin: str, capability: str, scope: str | None = None) -> bool:
-        """Capability check (S183).
+        """Capability check.
 
         Args:
             plugin: Plugin name (e.g., ``"extensions.banking"``).
@@ -152,7 +152,7 @@ class CapabilityFacade:
             return False
 
     def declare(self, plugin: str, capabilities: list[str]) -> None:
-        """Declare capabilities для plugin (S183).
+        """Declare capabilities для plugin.
 
         Args:
             plugin: Plugin name.
@@ -218,7 +218,7 @@ class CapabilityFacade:
         except CapabilityDeniedError:
             raise
         except Exception as exc:
-            # Wrap unexpected errors as denied (S184 fail-safe)
+            # Wrap unexpected errors as denied (fail-safe)
             raise CapabilityDeniedError(
                 plugin=plugin,
                 capability=capability,

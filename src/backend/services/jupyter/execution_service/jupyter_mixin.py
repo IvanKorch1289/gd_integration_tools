@@ -23,7 +23,7 @@ from src.backend.services.jupyter.execution_service._protocol import (
 
 
 class JupyterBackendMixin(_NotebookExecutionProtocol):
-    """jupyter backend internals (server, upload, session, cell execution) для NotebookExecutionService. S60 W1 extraction."""
+    """jupyter backend internals (server, upload, session, cell execution) для NotebookExecutionService. extraction."""
 
     __slots__ = ()
 
@@ -84,14 +84,14 @@ class JupyterBackendMixin(_NotebookExecutionProtocol):
     ) -> list[dict[str, Any]]:
         """Execute single cell via WebSocket kernel channel.
 
-        S74 W3 (FINAL_REPORT_V2 направление #1): WebSocket heartbeat
+        (FINAL_REPORT_V2 направление #1): WebSocket heartbeat
         для long-running cells (model training, etc.) — connection
         may silently drop без ``recv()`` raising. Background
         ``_heartbeat_loop`` sends ping каждые ``HEARTBEAT_INTERVAL_S``
         и abort'ит execution если pong не получен в
         ``HEARTBEAT_TIMEOUT_S``.
         """
-        # S74 W3: heartbeat tuning
+        # heartbeat tuning
         HEARTBEAT_INTERVAL_S = 30.0
         HEARTBEAT_TIMEOUT_S = 60.0  # 2x interval (typical WS pong latency)
 
@@ -128,7 +128,7 @@ class JupyterBackendMixin(_NotebookExecutionProtocol):
 
         outputs: list[dict[str, Any]] = []
 
-        # S74 W3: heartbeat state (single-slot, скоординировано
+        # heartbeat state (single-slot, скоординировано
         # между heartbeat task и main recv loop).
         last_pong_time = time.monotonic()
         connection_dead = asyncio.Event()
@@ -174,7 +174,7 @@ class JupyterBackendMixin(_NotebookExecutionProtocol):
 
         try:
             async with websockets.connect(uri) as ws:  # type: ignore[var-annotated]
-                # S74 W3: register pong handler для updating last_pong_time
+                # register pong handler для updating last_pong_time
                 def _on_pong_received(*_args: Any) -> None:
                     nonlocal last_pong_time
                     last_pong_time = time.monotonic()
@@ -254,7 +254,7 @@ class JupyterBackendMixin(_NotebookExecutionProtocol):
         except Exception as exc:
             raise JupyterExecutionError(f"WebSocket error: {exc}") from exc
         finally:
-            # S74 W3: cancel heartbeat task и cleanup
+            # cancel heartbeat task и cleanup
             if heartbeat_task is not None and not heartbeat_task.done():
                 heartbeat_task.cancel()
                 try:

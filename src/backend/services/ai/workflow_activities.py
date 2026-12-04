@@ -1,4 +1,4 @@
-"""LLM-activity wrapper для Temporal workflow (Sprint 4 Wave C).
+"""LLM-activity wrapper для Temporal workflow (C).
 
 Назначение:
     Декларативная LLM-activity, регистрируемая в Temporal Worker и
@@ -126,13 +126,13 @@ async def _execute_llm_call(
     """
     gateway = _resolve_gateway()
 
-    # Cycle 4 swarm (AI-5 hardening): cap max_tokens if None to prevent
+    # (AI-5 hardening): cap max_tokens if None to prevent
     # unbounded LLM calls. Budget 4096 tokens is a reasonable default for
     # workflow LLM activities. If explicit max_tokens is given, use it.
     effective_max_tokens = input_.max_tokens
     if effective_max_tokens is None or effective_max_tokens <= 0:
         effective_max_tokens = 4096
-        # Cycle 74 L4: use module-level _logger (canonical facade) instead
+        # use module-level _logger (canonical facade) instead
         # of local stdlib bypass.
         _logger.debug(
             "workflow_activities: max_tokens not set, defaulting to 4096 (S227 cycle 4)"
@@ -199,7 +199,7 @@ async def _execute_llm_call(
 
 
 async def llm_activity(input_: LLMActivityInput) -> LLMActivityOutput:
-    """Temporal-activity для LLM-вызова (Sprint 4 Wave C).
+    """Temporal-activity для LLM-вызова (C).
 
     При импорте :mod:`temporalio` оборачивается через ``@activity.defn``;
     при отсутствии — функция доступна как обычная async-callable.
@@ -217,7 +217,7 @@ async def llm_activity(input_: LLMActivityInput) -> LLMActivityOutput:
 
         heartbeat = temporal_activity.heartbeat
     except ImportError, AttributeError:  # noqa: violation-check — temporalio optional dep, narrow
-        # cycle-9/D-AUDIT-903: narrow exceptions — temporalio optional
+        # D-AUDIT-903: narrow exceptions — temporalio optional
         # dep; ImportError when not installed, AttributeError when API
         # surface differs between versions. Bare `except Exception` masks
         # unrelated runtime errors (KeyError, TypeError).
@@ -232,7 +232,7 @@ try:
 
     llm_activity = _temporal_activity_mod.defn(name="ai.llm.call")(llm_activity)
 except (ImportError, AttributeError) as _temporal_decorate_exc:  # noqa: violation-check — temporalio optional
-    # cycle-9/D-AUDIT-903: см. выше — тот же narrow для модуль-level
+    # D-AUDIT-903: см. выше — тот же narrow для модуль-level
     # decorator приложения.
     pass
 

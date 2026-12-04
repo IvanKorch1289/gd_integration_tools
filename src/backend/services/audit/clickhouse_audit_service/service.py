@@ -1,8 +1,8 @@
-"""S68 W2 - service.py part of clickhouse_audit_service decomp.
+"""service.py part of clickhouse_audit_service decomp.
 
 Classes: ClickHouseAuditService.
 
-S180 P1-#1 (S36 multi-agent audit follow-up T7):
+(multi-agent audit follow-up T7):
 ClickHouse DLQ unification через единый :class:`DLQWriter` Protocol.
 Backward-compat: legacy ``dlq_path`` (JSONL) сохранён с WARNING.
 Приоритет: ``dlq_writer`` через setter > ``dlq_path`` legacy.
@@ -70,11 +70,11 @@ class ClickHouseAuditService:
         Args:
             client: Готовый async-клиент ClickHouse (для тестов/инъекции).
                 Если None — будет создан лениво при первом вызове.
-            dlq_path: [DEPRECATED, S180] Путь к JSONL-файлу для DLQ-fallback.
+            dlq_path: [DEPRECATED, ] Путь к JSONL-файлу для DLQ-fallback.
                 Использовать ``set_dlq_writer(DLQWriter)`` для canonical path.
                 Сохранён для backward-compat — для prod-migration переключиться
                 на InboxDLQWriter / KafkaDLQWriter через composition root.
-            dlq_writer: [S180 P1-#1] Канонический DLQWriter через Protocol.
+            dlq_writer: [] Канонический DLQWriter через Protocol.
                 Приоритет над ``dlq_path``. Если None — setter можно
                 использовать post-init (см. :meth:`set_dlq_writer`).
 
@@ -91,8 +91,8 @@ class ClickHouseAuditService:
     def set_dlq_writer(self, writer: DLQWriter | None) -> None:
         """Установить/сбросить canonical DLQWriter (composition root wiring).
 
-        S180 P1-#1: позволяет composer установить writer после init.
-        Тот же паттерн, что и ``CDCClient.set_dlq_writer`` (S176 cycle 33) —
+        позволяет composer установить writer после init.
+        Тот же паттерн, что и ``CDCClient.set_dlq_writer``
         singleton-friendly.
         """
         self._dlq_writer = writer
@@ -108,7 +108,7 @@ class ClickHouseAuditService:
 
         Raises:
             ClickHouseDriverError: Драйвер ``clickhouse_connect`` не
-                установлен (Wave 13 Q8: fail-loud — потеря audit-событий
+                установлен (Q8: fail-loud — потеря audit-событий
                 недопустима; вызывающий код уводит событие в DLQ).
 
         """
@@ -118,7 +118,7 @@ class ClickHouseAuditService:
             if self._client is not None:
                 return self._client
             # Lazy-импорт тяжёлой зависимости только при включённом flag.
-            # Wave 13 Q8: единая точка импорта драйвера — required=True
+            # Q8: единая точка импорта драйвера — required=True
             # даёт доменную ошибку вместо ModuleNotFoundError из ниоткуда.
             from src.backend.infrastructure.clients.storage.clickhouse_driver import (
                 create_clickhouse_async_client,
@@ -132,7 +132,7 @@ class ClickHouseAuditService:
 
         Returns ``None`` если ``dlq_path`` не задан (legacy silent-loss path).
 
-        B-11 fix (cycle 33): factory ``get_jsonl_backend`` живёт в
+        B-11 fix: factory ``get_jsonl_backend`` живёт в
         ``core.audit.facade`` — capability-checked обёртка над
         infrastructure-слоем. Раньше backend подгружался через
         ``importlib.import_module`` (bypass layer-rules); теперь —
@@ -160,7 +160,7 @@ class ClickHouseAuditService:
     ) -> None:
         """Пишет failed-event(ы) в DLQ.
 
-        Приоритет (S180 P1-#1):
+        Приоритет:
         1. ``self._dlq_writer`` (canonical) → через ``DLQWriter.write(envelope)``.
         2. ``self._dlq_path`` legacy → JSONL через ``JsonlAuditBackend``.
         3. None → silent loss (no-op).
@@ -186,7 +186,7 @@ class ClickHouseAuditService:
         if self._dlq_writer is not None:
             try:
                 # Lazy import для layer-clean (services → infrastructure).
-                # Sprint 40 W1 Item 6: DLQEnvelope/DLQReason live в
+                # DLQEnvelope/DLQReason live в
                 # infrastructure.messaging.dlq_base, NOT в core.api.messaging.
                 from src.backend.infrastructure.messaging.dlq_base import (
                     DLQEnvelope,
@@ -208,7 +208,7 @@ class ClickHouseAuditService:
                     )
                     await self._dlq_writer.write(envelope)
             except Exception as dlq_exc:
-                # S180 P1-#1 — same fire-and-forget semantics as legacy path.
+                # same fire-and-forget semantics as legacy path.
                 _logger.error(
                     "DLQWriter fallback failed (count=%d, transport=clickhouse_audit) error=%s",
                     len(targets),
@@ -219,7 +219,7 @@ class ClickHouseAuditService:
         # Приоритет 2: legacy JSONL path (deprecated, для старых deployment).
         backend = self._get_dlq_backend()
         if backend is None:
-            # D-A3-02 fix (cycle 1): silent-loss observability — раньше
+            # D-A3-02 fix: silent-loss observability — раньше
             # bare `return` без trace = production data-loss незаметен.
             # Теперь: CRITICAL log + Prometheus counter audit_silent_loss_total.
             loss_payload = {

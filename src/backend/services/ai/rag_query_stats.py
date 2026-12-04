@@ -2,11 +2,11 @@
 
 Хранит счётчики hash(query) → count в Redis ZSET с TTL 30 дней.
 
-D-A9-02 fix (cycle 1): prewarm-подсистема (ранее ссылавшаяся здесь)
+D-A9-02 fix: prewarm-подсистема (ранее ссылавшаяся здесь)
 удалена как dead code — никогда не инстанцировалась в production lifespan.
-D-AUDIT-506 (cycle 5) закрыл финальный caller.
+D-AUDIT-506 закрыл финальный caller.
 Модуль продолжает собирать статистику для observability/admin endpoints,
-но prewarm больше не используется. cycle-7/D-AUDIT-706 — финальный cleanup
+но prewarm больше не используется. D-AUDIT-706 — финальный cleanup
 dangling references (0 imports, 0 call-sites подтверждено grep'ом).
 """
 
@@ -62,7 +62,7 @@ class RagQueryStatsCollector:
                 await self._redis.expire(f"{self._prefix}:query:{tenant_id}", self._ttl)
                 return
             except (ConnectionError, TimeoutError, ValueError, TypeError) as redis_exc:
-                # cycle-9/D-AUDIT-904: narrow exceptions + observability.
+                # D-AUDIT-904: narrow exceptions + observability.
                 # Bare `except Exception` маскировал Redis failures (Redis
                 # down, malformed payload, decode errors) — silently
                 # fallback в in-memory counter (нужен visibility).
@@ -103,7 +103,7 @@ class RagQueryStatsCollector:
                 if normalized:
                     return normalized
             except (ConnectionError, ValueError, TypeError, KeyError) as redis_exc:
-                # D-A1-04 fix (cycle 43): narrow exceptions + observability.
+                # D-A1-04 fix: narrow exceptions + observability.
                 # Bare `except Exception` маскировал Redis failures
                 # (Redis down, malformed payload, decode errors).
                 logger.debug(

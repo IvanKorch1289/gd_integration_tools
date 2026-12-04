@@ -1,6 +1,5 @@
-"""Exceptions для AgentSandbox (W9 P2-13 Phase 5).
+"""Exceptions для AgentSandbox.
 
-W9 P2-13 Phase 5 (cycle 153): извлечено из ``services/ai/agent_sandbox.py``
 (601 LOC god-module). Содержит кастомные exceptions для sandbox errors.
 
 Back-compat: ``services/ai/agent_sandbox.py`` (file) продолжает re-export

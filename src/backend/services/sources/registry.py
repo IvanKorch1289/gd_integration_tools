@@ -1,4 +1,4 @@
-"""W23 — Реестр Source/Sink (Gateway).
+"""Реестр Source/Sink (Gateway).
 
 ``SourceRegistry`` хранит зарегистрированные source-инстансы по
 ``source_id``. Композиционный корень собирает их по YAML-spec

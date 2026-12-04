@@ -1,4 +1,4 @@
-"""Wiki — full-text поиск по docs/ через Whoosh-reloaded (Wave 10.2)."""
+"""Wiki — full-text поиск по docs/ через Whoosh-reloaded."""
 
 from __future__ import annotations
 

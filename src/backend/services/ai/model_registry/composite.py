@@ -1,4 +1,4 @@
-"""Composite Model Registry — объединяет MLflow + HF Hub + Local FS (Sprint 11 K4 W6 + S29).
+"""Composite Model Registry — объединяет MLflow + HF Hub + Local FS.
 
 Делегирует list_models() во все backends и сводит результаты по
 (name, version, backend) — позволяет UI показывать модели из любых

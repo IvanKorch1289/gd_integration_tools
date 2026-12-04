@@ -19,7 +19,7 @@ from src.backend.services.ai.rag_service._protocol import _RAGServiceProtocol
 
 
 class CollectionMixin(_RAGServiceProtocol):
-    """collection ops (delete/delete_collection/stats/count) для RAGService. S64 W4 extraction."""
+    """collection ops (delete/delete_collection/stats/count) для RAGService. extraction."""
 
     __slots__ = ()
 

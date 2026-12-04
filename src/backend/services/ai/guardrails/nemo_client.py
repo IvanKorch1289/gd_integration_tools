@@ -1,4 +1,4 @@
-"""NeMo Guardrails client (S29 T11).
+"""NeMo Guardrails client.
 
 Self-hosted defense-in-depth pipeline (ADR-0064 Draft).
 GPU availability is checked at startup — NeMo is used only when:

@@ -1,4 +1,4 @@
-"""AIAgentService package (S54 W2 decomp from ai_agent.py 703 LOC).
+"""AIAgentService package.
 
 19 methods decomposed в 5 mixin files:
 - ``http_providers_mixin.py`` (6): HTTP/auth + AI provider integrations
@@ -30,20 +30,16 @@ if TYPE_CHECKING:
     )
 
 from src.backend.services.ai.ai_agent.agent_orchestration_mixin import (
-    AgentOrchestrationMixin,  # S54 W2: MRO
+    AgentOrchestrationMixin,  # MRO
 )
 from src.backend.services.ai.ai_agent.http_providers_mixin import (
-    HttpProvidersMixin,  # S54 W2: MRO
+    HttpProvidersMixin,  # MRO
 )
 from src.backend.services.ai.ai_agent.policy_mixin import (
-    PolicyMixin,  # S54 W2: MRO as PolicyMixin  # S54 W2: MRO
+    PolicyMixin,  # MRO as PolicyMixin # MRO
 )
-from src.backend.services.ai.ai_agent.rag_mixin import (
-    RagMixin,  # S54 W2: MRO as RagMixin  # S54 W2: MRO
-)
-from src.backend.services.ai.ai_agent.web_methods_mixin import (
-    WebMethodsMixin,  # S54 W2: MRO
-)
+from src.backend.services.ai.ai_agent.rag_mixin import RagMixin  # MRO as RagMixin # MRO
+from src.backend.services.ai.ai_agent.web_methods_mixin import WebMethodsMixin  # MRO
 
 __all__ = ("AIAgentService", "get_ai_agent_service")
 
@@ -53,7 +49,7 @@ class AIAgentService(
 ):
     """AI Agent Service (5 mixins = 16 methods + 3 core)."""
 
-    # State attrs (S54 W2: class-level annotations for mypy MRO)
+    # State attrs (class-level annotations for mypy MRO)
     _sanitizer: AISanitizerProtocol
     _ai_cfg: Any
     _providers: dict[str, Any]
@@ -81,7 +77,7 @@ class AIAgentService(
         self._open_webui = OpenWebUISettings()
         self._ai_cfg = AIProvidersSettings()
 
-        # Wave 6.3: lazy-провайдер sanitizer + http-клиент через core/di.
+        # lazy-провайдер sanitizer + http-клиент через core/di.
         self._sanitizer: AISanitizerProtocol = get_ai_sanitizer_provider()
 
         self._providers = {
@@ -91,7 +87,7 @@ class AIAgentService(
         }
 
     def _get_http_client(self) -> HttpClientProtocol:
-        # Wave 6.3: lazy-резолв через core/di.providers — без прямого
+        # lazy-резолв через core/di.providers — без прямого
         # импорта infrastructure/*.
         return get_http_client_provider()
 
@@ -115,10 +111,10 @@ class AIAgentService(
 
 
 def get_ai_agent_service() -> AIAgentService:
-    """Фабрика AI-сервиса (cycle-5/D-AUDIT-501).
+    """Фабрика AI-сервиса (D-AUDIT-501).
 
     Composition-root DI lookup по pattern :func:`get_ai_gateway` из
-    :mod:`src.backend.services.ai.gateway_adapter` (S177 M2 B-05 fix).
+    :mod:`src.backend.services.ai.gateway_adapter` (B-05 fix).
     Приоритет:
 
     1. ``app.state.ai_agent_service`` (composition-root registered singleton);
@@ -142,9 +138,9 @@ def get_ai_agent_service() -> AIAgentService:
     except ImportError, AttributeError, RuntimeError:  # noqa: violation-check — DI-lookup narrow failure modes
         # S44 W42: added RuntimeError (cycle-5/D-AUDIT-501 was too narrow —
         # missed get_app_ref's "not in app context" RuntimeError).
-        # cycle-5/D-AUDIT-501 fix: narrowed from broad `except Exception: pass`
+        # D-AUDIT-501 fix: narrowed from broad `except Exception: pass`
         # to concrete DI-lookup failure modes; bare Exception was silent
-        # fail-OPEN (per critic cycle-5).
+        # fail-OPEN (per critic).
         pass
 
     try:

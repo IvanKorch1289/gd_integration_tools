@@ -44,9 +44,9 @@ logger = get_logger("services.execution.invoker")
 
 
 class InvokeModesMixin:
-    """synchronous + async_api + background invocation modes для Invoker. S54 W3 extraction."""
+    """synchronous + async_api + background invocation modes для Invoker. extraction."""
 
-    # State attrs + cross-method hints (S54 W3: class-level annotations for mypy MRO)
+    # State attrs + cross-method hints (class-level annotations for mypy MRO)
     _resolve_reply_registry: Any
     _dispatch: Any
     _build_context: Any
@@ -71,7 +71,7 @@ class InvokeModesMixin:
             command = ActionCommandSchema(
                 action=request.action,
                 payload=request.payload,
-                # P0 (cycle 35): пробрасываем principal/permissions из
+                # P0: пробрасываем principal/permissions из
                 # InvocationRequest (parity с cycle 24/34 fix).
                 meta=ActionCommandMetaSchema(
                     principal=request.principal, permissions=list(request.permissions)

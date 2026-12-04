@@ -1,4 +1,4 @@
-"""credit_scoring DSPy-pipeline (K4 S6 W2).
+"""credit_scoring DSPy-pipeline.
 
 Принимает структурированный профиль клиента, возвращает decision/score.
 """

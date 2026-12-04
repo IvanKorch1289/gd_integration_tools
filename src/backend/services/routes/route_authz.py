@@ -1,4 +1,4 @@
-"""K3 S19 W3: Route-level authorization via AuthorizationGateway.
+"""Route-level authorization via AuthorizationGateway.
 
 Обеспечивает проверку ``requires_permission`` из ``route.toml [security]``
 перед dispatch на route через :class:`AuthorizationGateway`.
@@ -130,7 +130,7 @@ def _resolve_authz_gateway() -> AuthorizationGateway | None:
         if gateway is not None:
             return gateway
     except (ImportError, AttributeError, RuntimeError) as gw_resolve_exc:
-        # cycle-9/D-AUDIT-902: narrow exceptions (ImportError для missing
+        # D-AUDIT-902: narrow exceptions (ImportError для missing
         # module, AttributeError для malformed agent, RuntimeError для
         # service not initialized). Bare 'except Exception' маскировал
         # unrelated errors (например, KeyError из config).

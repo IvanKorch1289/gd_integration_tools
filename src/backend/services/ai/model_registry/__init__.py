@@ -1,6 +1,6 @@
 """AI Model Registry — MLflow + Hugging Face Hub adapters.
 
-Wave: ``[wave:s8/k4-model-registry]``. Public API:
+Wave: ````. Public API:
 
 * :class:`ModelRegistryAdapter` — Protocol для backend-агностичного
   доступа к реестру моделей.

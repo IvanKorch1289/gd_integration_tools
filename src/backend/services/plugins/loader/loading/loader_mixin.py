@@ -26,7 +26,7 @@ _logger = get_logger("services.plugins.loader")
 
 
 class LoaderMixin(_LoadingProtocol):
-    """plugin loading internals (_load_one BIG 253 LOC + _instantiate) для LoadingMixin. S63 W1 extraction."""
+    """plugin loading internals (_load_one BIG 253 LOC + _instantiate) для LoadingMixin. extraction."""
 
     __slots__ = ()
 
@@ -49,7 +49,7 @@ class LoaderMixin(_LoadingProtocol):
             blocked: Имена плагинов, которые compat-чекер забраковал.
             parse_failures: Mapping ``manifest_path → ошибка`` парсинга,
                 переданный из discover_and_load.
-            cycle_blocked: Sprint 16 K5-W1 — имена плагинов, попавших в
+            cycle_blocked: — имена плагинов, попавших в
                 цикл зависимостей; помечаются ``status="failed"`` с
                 ``reason=cycle_reason`` до import_module.
             cycle_reason: Текст причины для cycle_blocked плагинов.

@@ -137,7 +137,7 @@ class MessagingFacade:
             ConnectionError,
             AttributeError,
         ) as ch_exc:
-            # cycle-9/D-AUDIT-908: narrow exceptions + observability.
+            # D-AUDIT-908: narrow exceptions + observability.
             # Bare `except Exception` маскировал unrelated runtime errors
             # (KeyError, TypeError, ValueError) — ложные 'channel down'.
             import logging

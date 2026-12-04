@@ -4,7 +4,7 @@
 
 * **inline**: ``RAGService.ingest`` вызывается прямо в текущем event-loop
   (default);
-* **deferred**: enqueue в Temporal-activity (Sprint 8 K2 W1: TaskIQ удалён).
+* **deferred**: enqueue в Temporal-activity (TaskIQ удалён).
 
 Wave D.2 / Track D AI: status-tracking вынесен в ``IngestStateStore``
 (memory / redis). ``chunker_fingerprint`` пишется в metadata каждого
@@ -286,7 +286,7 @@ def _maybe_mask_pii(content_text: str) -> tuple[str, dict[str, Any]]:
             "pii_masker_version": masker_version,
         }
     except Exception as exc:
-        # cycle-4/D-AUDIT-109 — fail-CLOSED: raw PII НЕ пишется в vector store.
+        # D-AUDIT-109 — fail-CLOSED: raw PII НЕ пишется в vector store.
         # Caller (RagIngestService._run) ловит PIIFailClosedError и
         # добавляет запись в state["errors"]; файл пропускается.
         from src.backend.core.policy.pii_fail_closed import raise_pii_fail_closed

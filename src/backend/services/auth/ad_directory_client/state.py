@@ -1,4 +1,4 @@
-"""S67 W4 - state.py part of ad_directory_client decomp.
+"""state.py part of ad_directory_client decomp.
 
 Per-class file split.
 

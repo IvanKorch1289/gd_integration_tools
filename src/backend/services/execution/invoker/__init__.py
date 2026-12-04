@@ -1,4 +1,4 @@
-"""Invoker package (S68 W3 decomp from invoker/__init__.py 446 LOC).
+"""Invoker package.
 
 2 classes + 7 funcs -> 3 files (per-concern):
 - ``types.py``: InvocationMode (enum-like)
@@ -11,18 +11,14 @@ Backward-compat: ``from src.backend.services.execution.invoker import Invoker`` 
 from __future__ import annotations
 
 from src.backend.services.execution.invoker.helpers import (
-    _deserialize_request,  # S68 W3: helper re-export
-    _is_async_iterator,  # S68 W3: helper re-export
-    _run_deferred_job,  # S68 W3: helper re-export
-    _serialize_request,  # S68 W3: helper re-export
-    get_invoker,  # S68 W3: helper re-export
+    _deserialize_request,
+    _is_async_iterator,
+    _run_deferred_job,
+    _serialize_request,
+    get_invoker,
 )
-from src.backend.services.execution.invoker.invoker import (
-    Invoker,  # S68 W3: re-export as Invoker  # S68 W3: re-export
-)
-from src.backend.services.execution.invoker.types import (
-    InvocationMode,  # S68 W3: re-export
-)
+from src.backend.services.execution.invoker.invoker import Invoker
+from src.backend.services.execution.invoker.types import InvocationMode
 
 __all__ = (
     "InvocationMode",

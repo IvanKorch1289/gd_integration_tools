@@ -9,7 +9,7 @@ Public API:
     * :func:`get_schema_registry` — global singleton (lazy).
     * :class:`SchemaKind` — enum типов артефактов.
     * :class:`SchemaTypedAdapter` — typed wrapper для public API boundary
-      (D-AUDIT-A5-01 fix, cycle 1).
+      (D-AUDIT-A5-01 fix).
     * :class:`SchemaEntryView`, :class:`SnapshotView` — typed views.
     * Populator-функции (populate_from_*).
     * Экспортеры (export_jsonschema / export_openapi / export_asyncapi).

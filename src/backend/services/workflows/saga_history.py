@@ -1,6 +1,6 @@
 # ruff: noqa: S608 — false positive (controlled pattern)
 
-"""Saga compensation history — Sprint 12 K3 W6.
+"""Saga compensation history.
 
 API:
     * :class:`SagaHistoryRecord` — one saga timeline entry.
@@ -45,7 +45,7 @@ async def _get_clickhouse_client(factory: Any | None = None) -> Any:
 
     Raises:
         ClickHouseDriverError: Драйвер ``clickhouse_connect`` не установлен
-            (Wave 13 Q8: fail-loud — молчаливая потеря истории хуже явной
+            (Q8: fail-loud — молчаливая потеря истории хуже явной
             ошибки).
 
     """

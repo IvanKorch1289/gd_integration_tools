@@ -1,6 +1,6 @@
 """IntegrationFacade — единая точка входа для extensions к sink/source.
 
-S203 W4: закрывает gap Master Prompt §3.3 — у Integration не было facade.
+закрывает gap Master Prompt §3.3 — у Integration не было facade.
 Extension'ы раньше импортировали ``infrastructure.sinks.factory.build_sink``
 напрямую. Теперь — единый ``IntegrationFacade`` с capability-gating.
 
@@ -41,7 +41,7 @@ _logger = get_logger("services.integrations.facade")
 
 
 class IntegrationFacade:
-    """S203 W4: единая точка доступа к Sink/Source для extensions.
+    """единая точка доступа к Sink/Source для extensions.
 
     Methods:
         send_to_sink: capability-gated отправка payload через зарегистрированный Sink.
@@ -72,7 +72,7 @@ class IntegrationFacade:
     async def _check_capability(
         self, capability: str, *, context: dict[str, Any] | None = None
     ) -> bool:
-        """S203 W4: проверка capability через AuthorizationFacade.
+        """проверка capability через AuthorizationFacade.
 
         Args:
             capability: Полное имя capability (e.g., ``"sink.send.http"``).
@@ -128,9 +128,9 @@ class IntegrationFacade:
         if not await self._check_capability(
             capability, context={"tenant_id": tenant_id, "principal": principal}
         ):
-            # Cycle 104 L8: CapabilityDeniedError signature is
+            # CapabilityDeniedError signature is
             # (plugin, capability, requested_scope, declared_scope,
-            # tenant, principal). Per Cycle 61 fix in
+            # tenant, principal). Per fix in
             # activity_capability_guard.py.
             raise CapabilityDeniedError(
                 plugin=sink_id,
@@ -209,7 +209,7 @@ class IntegrationFacade:
 
 @app_state_singleton("integration_facade", factory=IntegrationFacade)
 def get_integration_facade() -> IntegrationFacade:
-    """S203 W4: lazy singleton-аксессор :class:`IntegrationFacade`.
+    """lazy singleton-аксессор :class:`IntegrationFacade`.
 
     Lazy-инициализация через ``@app_state_singleton`` — фабрика создаёт
     пустой facade, sinks/sources подтягиваются через свойства при первом

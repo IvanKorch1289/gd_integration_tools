@@ -1,6 +1,6 @@
 """Billing services package — placeholder для QuotasBackend.
 
-Cycle 33 B-07 fix: stub → :class:`NoOpBillingFacade` (real billing backend
+B-07 fix: stub → :class:`NoOpBillingFacade` (real billing backend
 not yet integrated). При ``BILLING_ENABLED=False`` (default) фасад
 возвращает ``allowed=True`` и эмитит audit-event ``quota_check_skipped``.
 При ``BILLING_ENABLED=True`` — :class:`NotImplementedError`.

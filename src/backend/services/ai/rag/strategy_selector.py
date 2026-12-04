@@ -1,4 +1,4 @@
-"""Adaptive RAG strategy selector (Sprint 11 K4 W3).
+"""Adaptive RAG strategy selector.
 
 LLM-based classifier выбирает retrieval-стратегию ``dense|hybrid|hyde|multi_query``
 по типу пользовательского query. При недоступности классификатора —

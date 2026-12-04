@@ -1,4 +1,4 @@
-"""Notification Hub — thin adapter over :class:`NotificationGateway` (S223).
+"""Notification Hub — thin adapter over :class:`NotificationGateway`.
 
 IL2.2 (ADR-023): **DEPRECATED as direct usage** — call
 :func:`get_gateway` (from :mod:`infrastructure.notifications`) directly.
@@ -55,8 +55,8 @@ __all__ = ("Channel", "NotificationHub", "NotificationRequest", "get_notificatio
 
 logger = get_logger(__name__)
 
-# S223: DeprecationWarning на import — напоминает мигрировать на Gateway.
-# S48 M1 W17 swarm audit (A3 Services #7): hard sunset date passed
+# DeprecationWarning на import — напоминает мигрировать на Gateway.
+# (A3 Services #7): hard sunset date passed
 # (2026-07-01+). Tracking: docs/roadmap/PRODUCTION_READINESS.md M1 W17.
 # 5 consumers (anomaly_detector, scheduled_reports, notify_actions,
 # plugins/composition/lifecycle/protocols, dsl/commands/setup/
@@ -94,7 +94,7 @@ class NotificationRequest:
 
 
 class NotificationHub:
-    """Thin adapter over :class:`NotificationGateway` (S223 rewrite).
+    """Thin adapter over :class:`NotificationGateway` (rewrite).
 
     Каждый метод делегирует в Gateway.send() с translation старого
     subject/message API в новый template_key/context API.
@@ -122,10 +122,10 @@ class NotificationHub:
     ) -> dict[str, Any]:
         """Универсальная отправка: channel + recipient.
 
-        S223: thin wrapper — translation ``{channel, to, subject, message}``
+        thin wrapper — translation ``{channel, to, subject, message}``
         в Gateway ``send(channel, template_key, recipient, context)``.
 
-        S223 limitation: Gateway требует ``template_key`` — для legacy
+        limitation: Gateway требует ``template_key`` — для legacy
         shim используем auto-derived key ``legacy:<channel>:<subject-slug>``.
         Если template не зарегистрирован — Gateway возвращает failure
         (для email/webhook это expected: они принимают raw content).
@@ -191,7 +191,7 @@ class NotificationHub:
     ) -> dict[str, Any]:
         """Создаёт групповой чат в eXpress.
 
-        S223: Gateway не имеет direct create_chat API — fallback to
+        Gateway не имеет direct create_chat API — fallback to
         legacy Express client. Legacy direct migration отложена.
         """
         from src.backend.core.di.providers import get_express_client_provider
@@ -287,5 +287,5 @@ def _slug(text: str, max_len: int = 32) -> str:
 
 @app_state_singleton("notification_hub", factory=NotificationHub)
 def get_notification_hub() -> NotificationHub:
-    """S223: thin adapter singleton (delegates to NotificationGateway)."""
+    """thin adapter singleton (delegates to NotificationGateway)."""
     raise NotImplementedError  # заменяется декоратором

@@ -3,7 +3,6 @@
 Provides capability-checked access to circuit breaker, rate limiter,
 bulkhead, and retry for extensions and DSL processors.
 
-S174: добавлены методы ``bulkhead()`` и ``with_retry()`` для полноты
 resilience-API. Раньше были только ``check_rate_limit()`` и ``get_breaker()``.
 """
 
@@ -22,7 +21,7 @@ _logger = get_logger("services.resilience.facade")
 
 
 def _get_rate_limit_settings() -> Any:
-    """Получить settings-объект для rate-limit fail-mode (B-05 cycle 33).
+    """Получить settings-объект для rate-limit fail-mode (B-05).
 
     Lazy import чтобы избежать циклических зависимостей на старте
     приложения. При ошибке импорта возвращает ``None`` — caller
@@ -33,7 +32,7 @@ def _get_rate_limit_settings() -> Any:
 
         return settings
     except (ImportError, AttributeError) as settings_exc:  # pragma: no cover
-        # D-A1-04 fix (cycle 35): narrow exceptions + observability.
+        # D-A1-04 fix: narrow exceptions + observability.
         # Bare `except Exception` маскировал ImportError (settings module
         # не инициализирован) или AttributeError (неправильный settings).
         from src.backend.core.logging import get_logger
@@ -68,7 +67,7 @@ class ResilienceFacade:
     ) -> bool:
         """Проверить rate limit для идентификатора.
 
-        B-05 fix (cycle 33): fail-mode теперь конфигурируемый через
+        B-05 fix: fail-mode теперь конфигурируемый через
         ``settings.resilience.rate_limit_fail_mode``. ``closed`` (default)
         возвращает ``False`` при ошибке limiter'а (deny-by-default —
         предотвращает abuse при Redis-outage). ``open`` — pass-through
@@ -99,7 +98,7 @@ class ResilienceFacade:
             result = await limiter.check(identifier, policy)
             return result.get("allowed", True)
         except Exception as exc:
-            # B-05 fix (cycle 33): fail-mode читается из настроек,
+            # B-05 fix: fail-mode читается из настроек,
             # default "closed" → deny-by-default (возвращаем False).
             # Логируем на ERROR чтобы alerting pipeline заметил.
             _settings = _get_rate_limit_settings()
@@ -142,7 +141,7 @@ class ResilienceFacade:
             registry = get_breaker_registry()
             return registry.get_or_create(name)
         except Exception as exc:
-            # S175 M10.1: structured log (audit-event-type field).
+            # structured log (audit-event-type field).
             log_audit_event_lite(
                 _logger,
                 severity="warning",
@@ -162,7 +161,7 @@ class ResilienceFacade:
         max_concurrent: int = 50,
         initial_concurrent: int = 10,
     ) -> Any:
-        """Получить или создать :class:`AdaptiveBulkhead` по имени (S174).
+        """Получить или создать :class:`AdaptiveBulkhead` по имени.
 
         Используется для ограничения concurrent-нагрузки на downstream.
         Адаптивный bulkhead увеличивает max_concurrent при устойчивой
@@ -222,7 +221,7 @@ class ResilienceFacade:
         backoff_multiplier: float = 2.0,
         retry_on: tuple[type[BaseException], ...] | None = None,
     ) -> Any:
-        """Создать :func:`with_retry` decorator с capability check (S174).
+        """Создать :func:`with_retry` decorator с capability check.
 
         Decorator wraps async function с retry logic. При capability
         violation — возвращает identity decorator (no-op).

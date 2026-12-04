@@ -1,4 +1,4 @@
-"""S67 W3 - semantic_cache.py part of semantic_cache decomp.
+"""semantic_cache.py part of semantic_cache decomp.
 
 Per-class file split.
 
@@ -78,7 +78,7 @@ class SemanticCache:
         self, query: str, provider: str | None, model: str | None
     ) -> dict[str, Any] | None:
         """Redis-backed exact lookup (fast path)."""
-        # Wave 6.3: Redis-клиент — через core/di.providers.
+        # Redis-клиент — через core/di.providers.
         try:
             import orjson
 
@@ -101,7 +101,7 @@ class SemanticCache:
     async def _exact_store(
         self, query: str, response: Any, provider: str | None, model: str | None
     ) -> None:
-        # Wave 6.3: Redis-клиент — через core/di.providers.
+        # Redis-клиент — через core/di.providers.
         try:
             import orjson
 
@@ -178,7 +178,7 @@ class SemanticCache:
         # наполнялся.
         try:
             if hasattr(rag, "ingest"):
-                # Round 7 Sprint 1.1 P0 fix: mask PII в query перед
+                # mask PII в query перед
                 # сохранением в vector store — чтобы запросы с персональными
                 # данными не оседали в vector store навсегда. Future queries
                 # тоже маскируются при lookup (round-trip consistency).
@@ -189,7 +189,7 @@ class SemanticCache:
 
                     masked_query, pii_meta = _maybe_mask_pii(query)
                 except (ImportError, RuntimeError, ValueError) as pii_mask_exc:
-                    # D-A1-04 fix (cycle 40): narrow exceptions + observability.
+                    # D-A1-04 fix: narrow exceptions + observability.
                     # Bare `except Exception` маскировал ImportError (rag_ingest_service
                     # недоступен), RuntimeError/ValueError (sanitizer failure).
                     # Fallback: ingest raw query (raw + pii_masked=False flag).

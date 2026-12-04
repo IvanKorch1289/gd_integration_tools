@@ -1,6 +1,6 @@
 """KafkaFacade — capability-checked фасад для Kafka producer/consumer.
 
-S174: новый facade для закрытия gap из Master Prompt §3.3. Скрывает прямой
+новый facade для закрытия gap из Master Prompt §3.3. Скрывает прямой
 доступ к :class:`infrastructure.messaging.KafkaProducer` / KafkaConsumer
 от extensions и DSL.
 
@@ -164,7 +164,7 @@ class KafkaFacade:
         try:
             producer = self._get_producer()
             payload = self._serialize(value)
-            # S-L7-5 (cycle 260): inject W3C TraceContext into headers for
+            # S-L7-5: inject W3C TraceContext into headers for
             # end-to-end distributed tracing through Kafka. Lazy import to
             # avoid circular dependency with observability package.
             if headers is None:
@@ -237,7 +237,7 @@ class KafkaFacade:
             ConnectionError,
             AttributeError,
         ) as kafka_exc:
-            # cycle-9/D-AUDIT-907: narrow exceptions + observability.
+            # D-AUDIT-907: narrow exceptions + observability.
             # ImportError — kafka backend not installed, RuntimeError/
             # ConnectionError — broker down, OSError — network, AttributeError
             # — malformed config. Bare `except Exception` маскировал

@@ -58,7 +58,6 @@ class LoadedPlugin:
     def to_dict(self) -> dict[str, Any]:
         """Сериализация для ``/api/v1/plugins/inventory``.
 
-        Sprint 3: добавлены ``requires_core``, ``tenant_aware``,
         ``capabilities`` и ``provides`` — нужны marketplace-UI для
         отображения детализации плагина без отдельных endpoint'ов.
         """
@@ -91,7 +90,7 @@ class LoadedPlugin:
 
 
 class DiscoveryMixin:
-    """Plugin discovery (topo sort, manifest path ordering) для PluginLoader. S52 W3 extraction."""
+    """Plugin discovery (topo sort, manifest path ordering) для PluginLoader. extraction."""
 
     __slots__ = ()
 

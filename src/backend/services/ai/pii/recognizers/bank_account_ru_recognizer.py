@@ -1,4 +1,4 @@
-"""Recognizer российских банковских счетов (S28 W5, S218 refactor).
+"""Recognizer российских банковских счетов (refactor).
 
 Russian bank account numbers (БИК, р/с, к/с):
 

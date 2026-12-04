@@ -15,7 +15,7 @@ _logger = get_logger("services.security.facade")
 def _emit_pii_fail_audit(operation: str, exc: BaseException) -> None:
     """Helper: emit audit-event для fail-open PII operations (W9).
 
-    S48 W9 swarm audit (A3 Services #5): tokenize_pii/mask_pii раньше возвращали
+    (A3 Services #5): tokenize_pii/mask_pii раньше возвращали
     raw text при exception без observability. Caller получал unmasked PII
     без следа в audit. Теперь audit-event с severity=error + failed_operation.
     Lazy import (избегаем circular с core.audit).
@@ -67,7 +67,7 @@ class PiiFacadeMixin:
             return masked_text
         except Exception as exc:
             _logger.warning("tokenize_pii failed: %s", exc)
-            # S48 W9 swarm audit (A3 Services #5): fail-open — caller получает
+            # (A3 Services #5): fail-open — caller получает
             # raw text без маскирования при ошибке tokenizer. PII leak risk.
             # Теперь emit audit-warning с severity=error.
             _emit_pii_fail_audit("tokenize_pii", exc)
@@ -104,7 +104,7 @@ class PiiFacadeMixin:
             return masker.mask_text(text)
         except Exception as exc:
             _logger.warning("mask_pii failed: %s", exc)
-            # S48 W9 swarm audit (A3 Services #5): fail-open — caller получает
+            # (A3 Services #5): fail-open — caller получает
             # raw text. Audit-event (consistent с tokenize_pii fix).
             _emit_pii_fail_audit("mask_pii", exc)
             return text

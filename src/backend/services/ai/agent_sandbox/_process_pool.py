@@ -1,7 +1,6 @@
-"""ProcessPoolAgentSandbox — separate process pool execution (W9 P2-13 Phase 5).
+"""ProcessPoolAgentSandbox — separate process pool execution.
 
-W9 P2-13 Phase 5 (cycle 153): извлечено из ``services/ai/agent_sandbox.py``
-(601 LOC god-module). Default-OFF-safe (S172 M5 ARC-008) backend для
+(601 LOC god-module). Default-OFF-safe (ARC-008) backend для
 untrusted code — process isolation без cloud latency.
 
 Back-compat: ``services/ai/agent_sandbox.py`` (file) продолжает re-export
@@ -24,7 +23,7 @@ _logger = get_logger(__name__)
 class ProcessPoolAgentSandbox:
     """Sandbox через ProcessPoolExecutor.
 
-    S172 M5 ARC-008: hard isolation через отдельные процессы. Каждое
+    ARC-008: hard isolation через отдельные процессы. Каждое
     выполнение в spawn-воркере — process isolation для memory state и
     file descriptors.
 

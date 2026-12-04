@@ -1,4 +1,4 @@
-"""DSPy critical eval pipelines (K4 Sprint 6 Wave 2).
+"""DSPy critical eval pipelines.
 
 Назначение:
     Программирование LLM-цепочек через DSPy (Stanford) с автоматическим

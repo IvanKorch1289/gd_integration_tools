@@ -1,4 +1,4 @@
-"""Notebooks — версионируемые заметки на MongoDB (Wave 9.1).
+"""Notebooks — версионируемые заметки на MongoDB.
 
 Append-only история версий с restore, REST API и Streamlit-страницей.
 """

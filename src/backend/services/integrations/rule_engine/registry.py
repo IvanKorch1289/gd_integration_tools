@@ -1,6 +1,6 @@
 """Service-registry rule-engine ruleset'ов с in-memory кэшем.
 
-Wave: ``[wave:s8/k3-rule-engine-finale]``. Один экземпляр на процесс
+Wave: ````. Один экземпляр на процесс
 (регистрируется в DI). Загружает ruleset'ы из
 :class:`RuleEngineRepository`, парсит YAML и кэширует. Опциональная
 periodic-инвалидация контролируется feature flag

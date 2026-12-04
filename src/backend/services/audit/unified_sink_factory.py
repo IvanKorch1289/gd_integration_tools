@@ -36,7 +36,7 @@ def _create_emit_ai_invocation_event() -> None:
 
             enabled = bool(feature_flags.ai_audit_unified_enabled)
         except ImportError as exc:
-            # D-AUDIT-13101 fix (cycle 131): narrow от bare
+            # D-AUDIT-13101 fix: narrow от bare
             # 'except Exception: _' (swallow'ил SystemExit/KeyboardInterrupt
             # + unexpected exceptions) до конкретного ImportError
             # от feature_flags module. Soft-fail behavior сохранён

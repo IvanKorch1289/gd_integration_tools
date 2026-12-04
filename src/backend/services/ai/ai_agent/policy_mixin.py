@@ -11,9 +11,9 @@ logger = get_logger(__name__)
 
 
 class PolicyMixin:
-    """policy/authz gates (_policy_gate, _resolve_authz_gateway, _policy_gate_deny) для AIAgentService. S54 W2 extraction."""
+    """policy/authz gates (_policy_gate, _resolve_authz_gateway, _policy_gate_deny) для AIAgentService. extraction."""
 
-    # State attrs + cross-method hints (S54 W2: class-level annotations for mypy MRO)
+    # State attrs + cross-method hints (class-level annotations for mypy MRO)
     _sanitizer: AISanitizerProtocol
     _ai_cfg: Any
     _providers: dict[str, Any]

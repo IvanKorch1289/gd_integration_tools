@@ -1,4 +1,4 @@
-"""S74 W1 — PapermillExecutionBackend: parameterized notebook execution.
+"""PapermillExecutionBackend: parameterized notebook execution.
 
 FINAL_REPORT_V2 #9 + направление #1: добавить Papermill для
 parameterized notebook execution. Papermill extends nbclient with:
@@ -12,7 +12,7 @@ parameterized notebook execution. Papermill extends nbclient with:
 
 Use case (FINAL_REPORT_V2): A team wants to run a "model training"
 notebook daily with different ``date`` / ``model_name`` parameters.
-With nbclient (S60 W1), they'd have to programmatically edit the
+With nbclient, they'd have to programmatically edit the
 notebook. With papermill, they submit parameters as dict and papermill
 injects them.
 
@@ -49,7 +49,7 @@ __all__ = ("PapermillExecutionBackend",)
 
 
 class PapermillExecutionBackend:
-    """Papermill-based parameterized notebook execution (S74 W1).
+    """Papermill-based parameterized notebook execution.
 
     Limitations:
     * **No async-first API.** Papermill is sync → wrapped в

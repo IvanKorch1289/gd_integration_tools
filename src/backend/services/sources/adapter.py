@@ -1,4 +1,4 @@
-"""W23 — Адаптер :class:`Source` → :class:`Invoker`.
+"""Адаптер :class:`Source` → :class:`Invoker`.
 
 Source ничего не знает про Invoker. Адаптер — единственное место, где
 ``SourceEvent`` транслируется в ``InvocationRequest`` и пушится в Invoker

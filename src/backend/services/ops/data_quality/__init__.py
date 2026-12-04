@@ -1,4 +1,4 @@
-"""DataQualityMonitor package (S55 W4 decomp from data_quality.py 618 LOC).
+"""DataQualityMonitor package.
 
 10 methods decomposed в 4 mixin files:
 - ``rule_mgmt_mixin.py`` (3): add_rules, list_rules, remediate
@@ -10,7 +10,7 @@ Core (__init__ + add_rule) остается в __init__.py.
 
 Backward-compat: ``from src.backend.services.ops.data_quality import DataQualityMonitor`` works.
 
-cycle-8/D-AUDIT-803: DQSeverity / DQViolation / DQCheckResult / DQRule /
+D-AUDIT-803: DQSeverity / DQViolation / DQCheckResult / DQRule /
 DQRemediationResult consolidated в этот ``__init__.py`` (canonical source).
 Mixin files (apply/check/rule_mgmt/schema) больше НЕ определяют свои копии —
 class identity consistent через post-load injection (см. ниже).
@@ -32,31 +32,29 @@ if TYPE_CHECKING:
 # Mixins грузятся ДО dataclasses; они используют class identity через
 # globals lookup в method bodies (lazy via ``from __future__ import annotations``).
 from src.backend.services.ops.data_quality import (
-    apply_mixin as _apply_mixin_module,  # cycle-8/D-AUDIT-803
+    apply_mixin as _apply_mixin_module,  # D-AUDIT-803
 )
 from src.backend.services.ops.data_quality import (
-    check_mixin as _check_mixin_module,  # cycle-8/D-AUDIT-803
+    check_mixin as _check_mixin_module,  # D-AUDIT-803
 )
 from src.backend.services.ops.data_quality import (
-    rule_mgmt_mixin as _rule_mgmt_mixin_module,  # cycle-8/D-AUDIT-803
+    rule_mgmt_mixin as _rule_mgmt_mixin_module,  # D-AUDIT-803
 )
 from src.backend.services.ops.data_quality import (
-    schema_mixin as _schema_mixin_module,  # cycle-8/D-AUDIT-803
+    schema_mixin as _schema_mixin_module,  # D-AUDIT-803
 )
 
 # Bare-class imports — для MRO в DataQualityMonitor ниже.
 from src.backend.services.ops.data_quality.apply_mixin import (
-    ApplyMixin,  # S55 W4: MRO as ApplyMixin  # S55 W4: MRO
+    ApplyMixin,  # MRO as ApplyMixin # MRO
 )
 from src.backend.services.ops.data_quality.check_mixin import (
-    CheckMixin,  # S55 W4: MRO as CheckMixin  # S55 W4: MRO
+    CheckMixin,  # MRO as CheckMixin # MRO
 )
 from src.backend.services.ops.data_quality.rule_mgmt_mixin import (
-    RuleManagementMixin,  # S55 W4: MRO
+    RuleManagementMixin,  # MRO
 )
-from src.backend.services.ops.data_quality.schema_mixin import (
-    SchemaMixin,  # S55 W4: MRO
-)
+from src.backend.services.ops.data_quality.schema_mixin import SchemaMixin  # MRO
 
 __all__ = (
     "DQCheckResult",
@@ -69,7 +67,7 @@ __all__ = (
 )
 
 
-# ── Canonical DQ types (cycle-8/D-AUDIT-803) ──────────────────────────
+# ── Canonical DQ types (D-AUDIT-803) ──────────────────────────
 # DO NOT move these out of __init__.py — они single source of truth для
 # 5 module surfaces (4 mixin files + this __init__).
 class DQSeverity(StrEnum):
@@ -144,7 +142,7 @@ class DQRule:
     enabled: bool = True
 
 
-# ── cycle-8/D-AUDIT-803: post-load injection ─────────────────────────
+# ── D-AUDIT-803: post-load injection ─────────────────────────
 # Mixin files reference DQSeverity/DQViolation/DQCheckResult/DQRule inside
 # method bodies (runtime constructor calls). To avoid circular imports
 # (each mixin module can't ``from __init__ import`` while __init__ loads them),
@@ -153,7 +151,7 @@ class DQRule:
 # function's enclosing module globals at call time, so this makes method
 # bodies resolve to the canonical class — guaranteeing ``id()`` consistency
 # across all 5 module surfaces.
-# ponytail: post-load class injection (cycle-8/D-AUDIT-803 intentional);
+# ponytail: post-load class injection (D-AUDIT-803 intentional);
 # mypy видит class-name как type при assign к module namespace — задавливаем.
 _apply_mixin_module.DQSeverity = DQSeverity  # type: ignore[attr-defined,misc]
 _apply_mixin_module.DQViolation = DQViolation  # type: ignore[attr-defined,misc]
@@ -175,7 +173,7 @@ _schema_mixin_module.DQRule = DQRule  # type: ignore[attr-defined,misc]
 
 class DataQualityMonitor(
     RuleManagementMixin, CheckMixin, SchemaMixin, ApplyMixin
-):  # cycle-8/D-AUDIT-803
+):  # D-AUDIT-803
     """Data Quality Monitor (4 mixins = 8 methods + 2 core)."""
 
     def __init__(self) -> None:
@@ -204,8 +202,8 @@ _dq_monitor_instance: DataQualityMonitor | None = None
 def get_dq_monitor() -> DataQualityMonitor:
     """Возвращает singleton :class:`DataQualityMonitor`.
 
-    Реализация: lazy-init module-level singleton (S150 W3 closes
-    S55 W4 stub — pre-existing NotImplementedError).
+    Реализация: lazy-init module-level singleton (closes
+    stub — pre-existing NotImplementedError).
     """
     global _dq_monitor_instance
     if _dq_monitor_instance is None:

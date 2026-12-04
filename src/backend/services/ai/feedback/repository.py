@@ -284,6 +284,6 @@ def _default_repository_factory() -> FeedbackRepository:
 def get_feedback_repository() -> FeedbackRepository:  # type: ignore[empty-body]
     """Возвращает singleton ``FeedbackRepository``.
 
-    По умолчанию — ``MongoFeedbackRepository`` (Wave 9.2, регистрируется
+    По умолчанию — ``MongoFeedbackRepository`` (регистрируется
     в lifecycle); fallback — ``InMemoryFeedbackRepository``.
     """

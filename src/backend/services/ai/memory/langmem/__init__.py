@@ -3,7 +3,7 @@
 Экспортирует:
 - ConsolidationEngine / RLMFeedbackProcessor — consolidation pipeline (Wave D.6).
 - EpisodicMemory / SemanticMemory / ProceduralMemory — split memory tier
-  CRUD-операции поверх Postgres (Stream E.7 Sprint 8 K4 W2).
+  CRUD-операции поверх Postgres (Stream E.7).
 """
 
 from src.backend.services.ai.memory.langmem.consolidation import (

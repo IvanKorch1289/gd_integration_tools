@@ -2,7 +2,7 @@ from __future__ import annotations
 
 from pathlib import Path
 
-# Note: LoadedPlugin is also defined locally below (S52 W3 leftover from original imports_block)
+# Note: LoadedPlugin is also defined locally below (leftover from original imports_block)
 from src.backend.core.logging import get_logger
 from src.backend.services.plugins.loader.loading._protocol import _LoadingProtocol
 
@@ -10,7 +10,7 @@ _logger = get_logger("services.plugins.loader")
 
 
 class FrontendMixin(_LoadingProtocol):
-    """frontend page mount/unmount + page prefix для LoadingMixin. S63 W1 extraction."""
+    """frontend page mount/unmount + page prefix для LoadingMixin. extraction."""
 
     __slots__ = ()
 

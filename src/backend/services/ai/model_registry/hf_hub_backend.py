@@ -1,6 +1,6 @@
 """Hugging Face Hub backend для AI Model Registry.
 
-Wave: ``[wave:s8/k4-model-registry]``. Read-only поверх public HF Hub;
+Wave: ````. Read-only поверх public HF Hub;
 upload в registry через HF выполняется отдельным flow (HuggingFace CLI),
 ``register_model`` ограничен созданием repo + tag'ов через
 ``huggingface_hub.HfApi``.

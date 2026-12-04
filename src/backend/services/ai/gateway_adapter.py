@@ -1,4 +1,4 @@
-"""Opt-in hybrid-adapter поверх :class:`AIGateway` (S25 W3, ADR-NEW-19).
+"""Opt-in hybrid-adapter поверх :class:`AIGateway` (ADR-NEW-19).
 
 Назначение
 ----------
@@ -14,17 +14,17 @@
   :meth:`AIGateway.invoke`, возвращается ``response.content``.
 * При :data:`feature_flags.ai_gateway_enforce = False` (default) —
   делегируется ``legacy_callable(*legacy_args, **legacy_kwargs)``;
-  поведение полностью совпадает с pre-S25 W3 кодопутями.
+  поведение полностью совпадает с pre- кодопутями.
 
 Это позволяет постепенно мигрировать callers без single-cut breaking change:
 
 * Шаг 1 (текущая wave) — adapter + tests. 3 LLM-модуля не модифицированы.
 * Шаг 2 (carryover) — каждый из 3 LLM-модулей оборачивает свои публичные
   методы через :func:`invoke_via_gateway`.
-* Шаг 3 (S27 closure) — flag ``ai_gateway_enforce`` → ``True`` в production;
+* Шаг 3 — flag ``ai_gateway_enforce`` → ``True`` в production;
   все callers идут через AIGateway, legacy-paths остаются как fallback.
 
-Sprint 1.5 (L5 Security Chain) — добавлен :func:`adapt_capability_gate` и
+(L5 Security Chain) — добавлен :func:`adapt_capability_gate` и
 :func:`get_ai_gateway`. Canonical ``CapabilityGate`` ожидает сигнатуру
 ``(plugin, capability, scope)``, а AIGateway читает ``_capability_gate.check``
 с теми же 3 аргументами. До Sprint 1.5 pipeline вызывал ``check(capability)``
@@ -45,7 +45,7 @@ fail-open. Адаптер делает связь явной, и использ�
 ---------
 * :class:`core.ai.gateway.AIGateway` (ADR-NEW-19);
 * :class:`core.ai.policy.spec.AIPolicySpec` (ADR-NEW-20);
-* :mod:`tools.checks.check_ai_gateway_coverage` — AST-checker (S27 closure).
+* :mod:`tools.checks.check_ai_gateway_coverage` — AST-checker.
 """
 
 from __future__ import annotations
@@ -68,13 +68,13 @@ __all__ = (
 )
 
 
-# NOTE: Sprint 7 audit — удалена shadowed duplicate ``adapt_capability_gate`` (line 72)
+# NOTE: audit — удалена shadowed duplicate ``adapt_capability_gate`` (line 72)
 # которая была мертвым кодом (Python "last wins" — 2nd определение at line 214 always used).
 # Класс ``_CapabilityGateAdapter`` оставлен для testability (используется в unit tests).
 
 
 class _CapabilityGateAdapter:
-    """Round 39: thin pass-through adapter для canonical ``CheckMixin`` signature.
+    """thin pass-through adapter для canonical ``CheckMixin`` signature.
 
     Canonical ``gate.check(plugin, capability, requested_scope)`` уже matches
     AIGateway expectations. Этот adapter нужен только для testing contract
@@ -91,13 +91,13 @@ class _CapabilityGateAdapter:
         self._gate.check(plugin, capability, requested_scope)
 
 
-# NOTE: Sprint 7 audit — удалена shadowed duplicate ``get_ai_gateway``.
+# NOTE: audit — удалена shadowed duplicate ``get_ai_gateway``.
 # Python "last wins" — actual behavior всегда uses 2nd определение (ниже, dev-fallback).
 # Если нужен полный DI chain — используй ``src.backend.core.di.providers.ai.get_ai_gateway_provider``
 # или ``src.backend.core.di.app_state.get_app_ref().state.ai_gateway``.
 
 
-# NOTE: Sprint 7 audit — удалена shadowed duplicate ``get_ai_gateway`` (1st at line 94).
+# NOTE: audit — удалена shadowed duplicate ``get_ai_gateway`` (1st at line 94).
 # Python "last wins" — actual behavior всегда uses 2nd определение (line ~209, dev-fallback).
 # Если нужен полный DI chain — используй ``src.backend.core.di.providers.ai.get_ai_gateway_provider``
 # или ``src.backend.core.di.app_state.get_app_ref().state.ai_gateway``.
@@ -107,7 +107,7 @@ CapabilityChecker = Callable[[str, str, str | None], None]
 
 
 class AdaptedCapabilityGate:
-    """Wrapper ``CapabilityGatewayProtocol`` для AIGateway (Sprint 1.5).
+    """Wrapper ``CapabilityGatewayProtocol`` для AIGateway.
 
     AIGateway внутри читает ``self._capability_gate.check(...)`` через
     :func:`getattr`. Возвращаем объект с методом ``check``, который
@@ -159,7 +159,7 @@ def get_ai_gateway() -> AIGateway:
             if gateway is not None:
                 return gateway
     except Exception as exc:
-        # D-AUDIT-13501 fix (cycle 135): logger was undefined
+        # D-AUDIT-13501 fix: logger was undefined
         # (bare 'logger.debug' использовался без module-level import).
         # Inline import + get_logger(__name__) pattern matches
         # other usages в этом файле.
@@ -198,7 +198,7 @@ async def invoke_via_gateway(
         correlation_id: Идентификатор запроса из :class:`RequestContext`
             (ADR-NEW-3) для аудит-trace.
         prompt: Inline-промпт (используется как ``AIRequest.prompt_inline``;
-            Langfuse PromptRegistry — carryover Wave S26 W2).
+            Langfuse PromptRegistry — carryover).
         legacy_callable: Async-функция legacy-пути; вызывается при
             ``feature_flags.ai_gateway_enforce=False``. Сигнатура и
             возвращаемый тип определяются caller'ом.
@@ -230,7 +230,7 @@ async def invoke_via_gateway(
     from src.backend.core.config.features import feature_flags
 
     if not feature_flags.ai_gateway_enforce:
-        # Sprint 36 P0 fix: legacy_callable bypass previously allowed agents
+        # legacy_callable bypass previously allowed agents
         # to skip AIGateway (tool whitelist, capability gate, AI safety).
         # Now: throw on production, allow only in dev with explicit warning.
         import os

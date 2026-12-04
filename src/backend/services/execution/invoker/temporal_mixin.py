@@ -43,9 +43,9 @@ logger = get_logger("services.execution.invoker")
 
 
 class TemporalMixin:
-    """async queue + Temporal adapter + Temporal activity execution для Invoker. S54 W3 extraction."""
+    """async queue + Temporal adapter + Temporal activity execution для Invoker. extraction."""
 
-    # State attrs + cross-method hints (S54 W3: class-level annotations for mypy MRO)
+    # State attrs + cross-method hints (class-level annotations for mypy MRO)
     _resolve_reply_registry: Any
     _dispatch: Any
     _build_context: Any
@@ -70,7 +70,7 @@ class TemporalMixin:
     ) -> InvocationResponse:
         """Публикует invocation в очередь через Temporal-activity-adapter.
 
-        K2 W1 (Sprint 8): TaskIQ полностью удалён. Все ASYNC_QUEUE-callsite
+        K2 W1: TaskIQ полностью удалён. Все ASYNC_QUEUE-callsite
         идут через :func:`wrap_as_temporal_activity` — direct-async-execution
         обёрнутого action. Full-blown Temporal workflow с durable replay
         подключается в Sprint 6 (R-V15-7).
@@ -80,7 +80,7 @@ class TemporalMixin:
     async def _invoke_via_temporal_adapter(
         self, request: InvocationRequest
     ) -> InvocationResponse:
-        """K2 W1: Temporal-activity-adapter путь для ASYNC_QUEUE.
+        """Temporal-activity-adapter путь для ASYNC_QUEUE.
 
         Wrap'ит SYNC-invoke в TemporalActivityWrapper и выполняет.
         Reply-channel публикация остаётся синхронной — full-blown

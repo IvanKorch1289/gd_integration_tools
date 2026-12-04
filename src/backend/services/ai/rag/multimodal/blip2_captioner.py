@@ -1,4 +1,4 @@
-"""BLIP2 image captioner (Sprint 11 K4 W1).
+"""BLIP2 image captioner.
 
 Lazy-import transformers/BLIP2 — heavy ML stack (~5GB веса) включается
 только при первом вызове ``caption()``. Без extras ``[multimodal-rag]``

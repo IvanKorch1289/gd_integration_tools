@@ -1,4 +1,4 @@
-"""S66 W3: PEP 420 namespace package для ``src.backend.services``.
+"""PEP 420 namespace package для ``src.backend.services``.
 
 Подпакеты импортируются явно (``from src.backend.services import ai``)
 — этот файл НЕ определяет public API уровня ``services``. ``__all__``

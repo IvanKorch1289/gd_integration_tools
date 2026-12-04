@@ -40,7 +40,7 @@ from src.backend.services.io.external_database._protocol import (
 
 
 class BuildMixin(_ExternalDatabaseProtocol):
-    """arguments SQL building + params conversion + bind name resolution для ExternalDatabaseService. S63 W4 extraction."""
+    """arguments SQL building + params conversion + bind name resolution для ExternalDatabaseService. extraction."""
 
     __slots__ = ()
 

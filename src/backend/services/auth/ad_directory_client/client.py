@@ -1,4 +1,4 @@
-"""S67 W4 - client.py part of ad_directory_client decomp.
+"""client.py part of ad_directory_client decomp.
 
 Per-class file split.
 

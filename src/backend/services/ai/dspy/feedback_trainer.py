@@ -1,4 +1,4 @@
-"""DSPy feedback trainer (Sprint 11 K4 W5).
+"""DSPy feedback trainer.
 
 Запускает BootstrapFewShot оптимизацию по labeled feedback и публикует
 итоговый prompt в LangfusePromptStorage. Все ML-зависимости lazy-import —
@@ -101,7 +101,7 @@ class FeedbackTrainer:
 
 
 class DSPyFeedbackTrainer:
-    """Thin wrapper над FeedbackTrainer (S171 M28-P1-3, D287).
+    """Thin wrapper над FeedbackTrainer (D287).
 
     Pattern (D287, Ponytail): aggregating wrapper, D237 TDD-friendly.
     """

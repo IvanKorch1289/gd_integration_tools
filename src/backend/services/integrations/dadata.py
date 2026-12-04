@@ -11,7 +11,7 @@ from src.backend.services.core.base_external_api import BaseExternalAPIClient
 __all__ = ("APIDADATAService", "get_dadata_service")
 
 # Lazy резолв декоратора через провайдер: services-слой не имеет права
-# импортировать ``infrastructure.*`` напрямую (Wave 6.4).
+# импортировать ``infrastructure.*`` напрямую.
 _response_cache = get_response_cache_provider()
 
 

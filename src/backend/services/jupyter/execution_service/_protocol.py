@@ -1,6 +1,6 @@
 """Structural protocol for NotebookExecutionService mixins.
 
-Sprint 36 (tech-debt): объявляет cross-mixin атрибуты и методы, чтобы
+объявляет cross-mixin атрибуты и методы, чтобы
 mypy видел ``self._settings``, ``self._hub``, ``self._execute_cell`` и т.д.
 """
 

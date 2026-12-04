@@ -51,7 +51,6 @@ class LoadedPlugin:
     def to_dict(self) -> dict[str, Any]:
         """Сериализация для ``/api/v1/plugins/inventory``.
 
-        Sprint 3: добавлены ``requires_core``, ``tenant_aware``,
         ``capabilities`` и ``provides`` — нужны marketplace-UI для
         отображения детализации плагина без отдельных endpoint'ов.
         """
@@ -84,7 +83,7 @@ class LoadedPlugin:
 
 
 class ValidationMixin:
-    """Plugin validation (inventory collisions, owner records) для PluginLoader. S52 W3 extraction."""
+    """Plugin validation (inventory collisions, owner records) для PluginLoader. extraction."""
 
     # State attrs (declared on PluginLoader; mypy needs hint)
     _owners: dict[str, dict[str, str]]

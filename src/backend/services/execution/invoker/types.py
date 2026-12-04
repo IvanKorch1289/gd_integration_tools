@@ -1,4 +1,4 @@
-"""S68 W3 - types.py part of invoker decomp.
+"""types.py part of invoker decomp.
 
 Classes: InvocationMode.
 """
@@ -13,7 +13,7 @@ if TYPE_CHECKING:
 
 
 class InvocationMode(StrEnum):
-    """Режимы вызова через Invoker (S54 W3: decomp + InvocationMode enum defined).
+    """Режимы вызова через Invoker.
 
     Атрибуты:
         SYNC: блокирующий вызов через ActionDispatcher.

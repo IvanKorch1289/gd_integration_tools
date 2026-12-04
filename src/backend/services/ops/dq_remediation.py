@@ -1,4 +1,4 @@
-"""Data Quality auto-remediation strategies (Sprint 53 W2).
+"""Data Quality auto-remediation strategies.
 
 Extension для ``services/ops/data_quality.py``. Каждый remediator — чистая функция
 ``(value, params) -> value``. Composable через ``CompositeRemediator``.

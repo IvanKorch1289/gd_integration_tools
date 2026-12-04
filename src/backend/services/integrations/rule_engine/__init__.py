@@ -1,4 +1,4 @@
-"""Сервис rule-engine ruleset registry (Wave [wave:s8/k3-rule-engine-finale]).
+"""Сервис rule-engine ruleset registry.
 
 Public API:
     * :class:`RuleEngineRegistry` — кэш-обёртка над

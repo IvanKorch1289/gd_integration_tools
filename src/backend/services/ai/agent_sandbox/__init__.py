@@ -1,6 +1,5 @@
-"""AgentSandbox subpackage (W9 P2-13 Phase 5).
+"""AgentSandbox subpackage.
 
-W9 P2-13 Phase 5 (cycle 153, MINIMAX plan): извлечено из
 ``services/ai/agent_sandbox.py`` (601 LOC god-module) в package с 5 cohesion
 submodules (см. ADR-0330).
 

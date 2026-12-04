@@ -47,7 +47,7 @@ class _RouteTimeoutModel(BaseModel):
     total: float | None = Field(default=None, gt=0)
 
     def to_spec(self) -> RouteTimeoutSpec:
-        """S163 W24 fix: конвертация pydantic-модели → frozen dataclass.
+        """конвертация pydantic-модели → frozen dataclass.
 
         NOTE: после W17 (добавление _RouteTransportModel) to_spec случайно
         попал в неправильный класс. W24 переносит обратно.
@@ -58,7 +58,7 @@ class _RouteTimeoutModel(BaseModel):
 
 
 class _RouteTransportModel(BaseModel):
-    """S163 W17: per-transport overrides в ``[transport]`` секции route.toml.
+    """per-transport overrides в ``[transport]`` секции route.toml.
 
     Override values для стандартных settings (WSSettings, GRPCSettings,
     GraphQLSettings и т.п.) на уровне route. Читаются handlers через
@@ -204,7 +204,7 @@ class RouteManifest(BaseModel):
             требуемых плагинов + публичных capabilities ядра
             (проверка в :class:`RouteLoader`, а не в pydantic).
         security: Опц. секция ``[security]`` с requires_permission.
-            K3 S19 W3: route_authz_requires_permission feature flag
+            route_authz_requires_permission feature flag
             активирует проверку permissions через AuthorizationGateway.
         timeout: Конфигурация таймаутов (connect / read / write / total).
         schedule: Планировщик запуска маршрута (``"never"`` — только
@@ -233,7 +233,7 @@ class RouteManifest(BaseModel):
     capabilities: tuple[CapabilityRef, ...] = ()
     security: _SecurityModel | None = None
     timeout: _RouteTimeoutModel | None = None
-    transport: _RouteTransportModel | None = None  # S163 W17
+    transport: _RouteTransportModel | None = None
     schedule: str | None = None  # R-V15-2; "never" — только on-demand
     slo: _RouteSLOModel | None = None  # ADR-0079 inline-SLO
 

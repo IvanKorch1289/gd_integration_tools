@@ -1,4 +1,4 @@
-"""S67 W3 - l3_cache.py part of semantic_cache decomp.
+"""_cache.py part of semantic_cache decomp.
 
 Per-class file split.
 

@@ -1,4 +1,4 @@
-"""LLM Usage Meter — извлечение токенов из ответа LiteLLM (Sprint 9 K4 W2).
+"""LLM Usage Meter — извлечение токенов из ответа LiteLLM.
 
 Утилитный модуль для нормализации полей ``usage`` из ответа разных
 провайдеров (OpenAI / Anthropic / Mistral). LiteLLM унифицирует
@@ -12,7 +12,7 @@ from typing import Any
 
 __all__ = ("UsageStats", "estimate_tokens", "estimate_usage", "extract_usage")
 
-# Cycle 128: lazy import — tiktoken not in pyproject deps (optional,
+# lazy import — tiktoken not in pyproject deps (optional,
 # install via ``uv sync --extra tokencount``). Module is importable
 # without tiktoken; ``estimate_tokens`` raises ImportError if called
 # without the dep (fail-loud, not fail-silent).

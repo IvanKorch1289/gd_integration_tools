@@ -1,7 +1,5 @@
 """RouteAnalyzer — собирает метрики по шагам route и формирует рекомендации.
 
-Sprint 11 K4 W7.
-
 Анализирует структурированные логи outbound→inbound→processing per step
 (input — list of step-event dicts) и выводит:
 

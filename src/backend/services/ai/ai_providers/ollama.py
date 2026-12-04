@@ -1,4 +1,4 @@
-"""S68 W4 - ollama.py part of ai_providers decomp.
+"""ollama.py part of ai_providers decomp.
 
 Ollama local provider (extract_text, embeddings, chat).
 

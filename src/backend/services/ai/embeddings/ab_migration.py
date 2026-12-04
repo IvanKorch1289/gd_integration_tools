@@ -1,4 +1,4 @@
-"""A/B router для прогрессивной миграции embedding-моделей (Sprint 11 K4 W8).
+"""A/B router для прогрессивной миграции embedding-моделей.
 
 Routing рассчитывается по hash(query) % 100 vs threshold (=embedding_v2_traffic).
 При threshold=0 — весь трафик в v1 (rollback-safe); 100 — весь в v2.

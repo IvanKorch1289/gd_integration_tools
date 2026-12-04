@@ -1,4 +1,4 @@
-"""RAG retrieval PII masker (Sprint 11 K1 W1; S24 W1 ADR-NEW-16 расширение).
+"""RAG retrieval PII masker (ADR-NEW-16 расширение).
 
 Тонкая обёртка над :class:`PIIMasker` для применения маскировки к
 ``augment_result["citations"]`` или ``augment_result["raw_results"]``,
@@ -7,7 +7,7 @@
 Feature-flag путь:
     * ``PRESIDIO_PII_ENABLED=False`` (default) — legacy regex (8 паттернов
       из ``core.security.pii_masker``): CC/SSN/email/phone/IP/passport/IBAN/SNILS;
-    * ``PRESIDIO_PII_ENABLED=True`` (S24 W1) — Presidio + ru NER + 4 custom
+    * ``PRESIDIO_PII_ENABLED=True`` — Presidio + ru NER + 4 custom
       recognizers через :class:`PresidioSanitizerAdapter`. Покрывает русские
       ФИО, организации, локации, ИНН/СНИЛС/паспорт/кредитное дело с
       checksum-валидацией.
@@ -45,7 +45,7 @@ def _mask_string(text: str, masker: PIIMasker | None) -> str:
 
         sanitizer = get_ai_sanitizer_provider()
         return sanitizer.sanitize_text(text).sanitized_text
-    # S48 W8 swarm audit (A3 Services #2): раньше silent fallback на
+    # (A3 Services #2): раньше silent fallback на
     # legacy regex-маскер (только 8 patterns: CC/SSN/email/phone/IP/passport/
     # IBAN/SNILS). Если presidio_pii_enabled=False — retrieval возвращал
     # masked text через regex без audit. Production deployment со

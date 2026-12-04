@@ -2,7 +2,7 @@ from __future__ import annotations
 
 from typing import TYPE_CHECKING, Any
 
-if TYPE_CHECKING:  # cycle-8/D-AUDIT-803: canonical DQ types live in __init__.py
+if TYPE_CHECKING:  # D-AUDIT-803: canonical DQ types live in __init__.py
     pass
 
 """Data Quality Monitor — авто-детект схемы + аномалии.
@@ -28,7 +28,7 @@ from src.backend.services.ops.data_quality._protocol import _DataQualityProtocol
 
 
 class SchemaMixin(_DataQualityProtocol):
-    """schema inference + statistics для DataQualityMonitor. S55 W4 extraction."""
+    """schema inference + statistics для DataQualityMonitor. extraction."""
 
     __slots__ = ()
 

@@ -16,7 +16,7 @@ def _is_orm_model(instance: Any) -> bool:
 
 
 class VersioningMixin(_BaseServiceProtocol):
-    """versioning (all versions, latest, restore, changes) для BaseService. S61 W1 extraction."""
+    """versioning (all versions, latest, restore, changes) для BaseService. extraction."""
 
     __slots__ = ()
 

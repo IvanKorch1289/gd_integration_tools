@@ -1,4 +1,4 @@
-"""Express dialogs/sessions stores (Wave 9.2.4)."""
+"""Express dialogs/sessions stores."""
 
 from __future__ import annotations
 

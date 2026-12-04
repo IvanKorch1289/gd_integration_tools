@@ -3,9 +3,9 @@
 Canonical entry point: ``src.backend.services.cache.UnifiedCacheFacade``
 (production concrete impl) + ``get_unified_cache_facade()`` (factory helper).
 
-Cycle 167 (ADR-0352) Stage 4: core ABC остаётся canonical interface;
-production facade в services. Cycle 168 (ADR-0354) добавил
-``get_unified_cache_facade_provider()`` в core DI; cycle 170 — этот helper
+(ADR-0352) Stage 4: core ABC остаётся canonical interface;
+production facade в services. (ADR-0354) добавил
+``get_unified_cache_facade_provider`` в core DI; — этот helper
 возвращает production facade из svcs registry или создаёт новый для
 non-default plugin.
 
@@ -35,7 +35,7 @@ _DEFAULT_PLUGIN = "extension"
 def get_unified_cache_facade(plugin: str = _DEFAULT_PLUGIN) -> UnifiedCacheFacade:
     """Возвращает ``UnifiedCacheFacade`` для указанного plugin.
 
-    Cycle 170 (helper для services-level consumers):
+    (helper для services-level consumers):
     - ``plugin="extension"`` (default) → singleton из svcs registry
       (production facade, зарегистрирован в
       ``plugins.composition.service_setup._register_cache_facade``).

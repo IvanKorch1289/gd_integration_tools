@@ -47,7 +47,7 @@ class JudgeVerdict:
 class _JudgeResponse(BaseModel):
     """Pydantic schema для LLM-judge JSON response.
 
-    M7: замена кастомного ``parsed.get(key, default)`` extraction на
+    замена кастомного ``parsed.get(key, default)`` extraction на
     Pydantic ``model_validate_json``. Преимущества:
 
     - Type coercion: ``"0.5"`` (string) → ``0.5`` (float) автоматически;
@@ -185,7 +185,7 @@ class LLMJudge:
 
     async def _publish_metrics(self, verdict: JudgeVerdict) -> None:
         """Публикует scores в Prometheus + Redis для dashboard."""
-        # Wave 6.3: метрики и Redis-клиент — через core/di.providers,
+        # метрики и Redis-клиент — через core/di.providers,
         # без прямого импорта infrastructure/*.
         from src.backend.core.di.providers import (
             get_llm_judge_metrics_provider,
@@ -232,7 +232,7 @@ class LLMJudge:
 
         Использует APScheduler с Redis jobstore для периодического запуска.
         """
-        # Wave 6.3: Redis-клиент — через core/di.providers.
+        # Redis-клиент — через core/di.providers.
         from src.backend.core.di.providers import get_redis_stream_client_provider
 
         verdicts: list[JudgeVerdict] = []

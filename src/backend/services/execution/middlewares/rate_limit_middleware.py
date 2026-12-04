@@ -48,7 +48,7 @@ _LIMITER_MODULE_NAME = "src.backend.infrastructure.resilience.unified_rate_limit
 def _get_fail_mode() -> str:
     """Читает ``rate_limit_fail_mode`` из resilience_settings (lazy).
 
-    S48 W5+ swarm audit (A3 Services #14): helper extracted для fail-closed
+    (A3 Services #14): helper extracted для fail-closed
     enforcement. Импорт ленивый — middleware не должен тянуть
     resilience_settings при module-level импорте (избегаем circular
     import с core.config.services.resilience).
@@ -100,7 +100,7 @@ class RateLimitMiddleware:
 
         limiter = self._resolve_limiter()
         if limiter is None:
-            # S48 W5+ swarm audit (A3 Services #14): раньше fail-open при
+            # (A3 Services #14): раньше fail-open при
             # недоступности limiter'а (Redis-outage → все запросы пропускались
             # без rate-limit → brute-force protection выключена).
             # Теперь читаем rate_limit_fail_mode (default 'closed' per
@@ -165,7 +165,7 @@ class RateLimitMiddleware:
             try:
                 return self._limiter_provider()
             except Exception as exc:
-                # D-AUDIT-15701 fix (cycle 157): narrow от bare
+                # D-AUDIT-15701 fix: narrow от bare
                 # 'except Exception: _' (swallow'ил SystemExit/KeyboardInterrupt
                 # + unexpected exceptions) + debug-лог. DI provider call
                 # может fail с любым exception (KeyError, RuntimeError,
@@ -183,7 +183,7 @@ class RateLimitMiddleware:
 
             return get_rate_limiter_provider()
         except (ImportError, KeyError, RuntimeError) as exc:
-            # D-AUDIT-15701 fix (cycle 157): narrow до конкретных
+            # D-AUDIT-15701 fix: narrow до конкретных
             # типов которые реально могут возникнуть:
             # - ImportError: di.providers module unavailable
             # - KeyError: rate_limiter_provider not in registry

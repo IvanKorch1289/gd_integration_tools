@@ -1,4 +1,4 @@
-"""BaseService package (S61 W1 decomp from base.py 526 LOC).
+"""BaseService package.
 
 16 methods decomposed в 3 mixin files + helpers.py:
 - ``cache_mixin.py`` (1): _invalidate_entity_cache
@@ -36,19 +36,17 @@ def _is_orm_model(instance: Any) -> bool:
 
 
 from src.backend.services.core.base.cache_mixin import (
-    CacheMixin,  # S61 W1: MRO as CacheMixin  # S61 W1: MRO
+    CacheMixin,  # MRO as CacheMixin # MRO
 )
 from src.backend.services.core.base.crud_mixin import (
-    CrudMixin,  # S61 W1: MRO as CrudMixin  # S61 W1: MRO
+    CrudMixin,  # MRO as CrudMixin # MRO
 )
 from src.backend.services.core.base.helpers import (
-    _is_orm_model,  # S61 W1: re-export
-    create_service_class,  # S61 W1: re-export
-    get_service_for_model,  # S61 W1: re-export
+    _is_orm_model,
+    create_service_class,
+    get_service_for_model,
 )
-from src.backend.services.core.base.versioning_mixin import (
-    VersioningMixin,  # S61 W1: MRO
-)
+from src.backend.services.core.base.versioning_mixin import VersioningMixin  # MRO
 
 __all__ = (
     "BaseService",
@@ -67,7 +65,7 @@ class BaseService[
     """Базовый сервис для работы с репозиториями.
 
     Предоставляет CRUD-операции, кэширование, версионирование.
-    S61 W1 MRO: 3 mixins (cache/crud/versioning) + 4 core.
+    MRO: 3 mixins (cache/crud/versioning) + 4 core.
     """
 
     HelperMethods: type[Any]
@@ -106,7 +104,7 @@ class BaseService[
         self.version_schema = version_schema
         self.table_name = table_name
         # G4-хвост fix (2026-09-14): восстановлен СОБСТВЕННЫЙ HelperMethods
-        # (S61 потерял его: self.helper переприназначали на repo.helper,
+        # (потерял его: self.helper переприназначали на repo.helper,
         # у которого нет _transfer/_process_and_transfer → все write-CRUD
         # сервисов падали AttributeError→ServiceError).
         self.helper = BaseService.ServiceHelper(repo) if repo is not None else None  # type: ignore[attr-defined]
@@ -114,7 +112,7 @@ class BaseService[
     class ServiceHelper:
         """Преобразование ORM-моделей в схемы + вызов repo-методов по имени.
 
-        Восстановлен из pre-S61 BaseService (2026-09-14): CrudMixin и
+        Восстановлен из pre- BaseService (2026-09-14): CrudMixin и
         VersioningMixin вызывают helper._process_and_transfer/_transfer.
         """
 

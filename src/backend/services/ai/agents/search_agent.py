@@ -1,4 +1,4 @@
-"""SearchAgent — RAG + AgentMemory (Wave 8.7).
+"""SearchAgent — RAG + AgentMemory.
 
 Загружает поисковые ``@agent_tool``-функции из
 ``plugins/example_plugin/tools/search_tools.py`` и предоставляет единый

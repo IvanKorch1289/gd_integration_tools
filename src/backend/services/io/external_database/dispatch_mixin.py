@@ -57,7 +57,7 @@ from src.backend.services.io.external_database._protocol import (
 
 
 class DispatchMixin(_ExternalDatabaseProtocol):
-    """DB type dispatch (_execute_by_type + 4 type-specific executors) для ExternalDatabaseService. S63 W4 extraction."""
+    """DB type dispatch (_execute_by_type + 4 type-specific executors) для ExternalDatabaseService. extraction."""
 
     __slots__ = ()
 

@@ -1,4 +1,4 @@
-"""Jupyter execution service (Sprint 1).
+"""Jupyter execution service.
 
 Notebook execution через JupyterHub REST API + WebSocket kernel channels.
 MVP: upload .ipynb → create session → execute cells → collect output.

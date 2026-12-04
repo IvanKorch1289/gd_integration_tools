@@ -1,4 +1,4 @@
-"""PIIFacade — unified facade для PII operations (S183 I-2).
+"""PIIFacade — unified facade для PII operations (I-2).
 
 Закрывает gap — ранее не было единого facade для PII masking/tokenization.
 Теперь extensions и DSL могут использовать единый entry-point:
@@ -7,7 +7,6 @@
 - :func:`tokenize_pii()` / :func:`detokenize_pii()` — reversible tokenization (Presidio)
 - :func:`add_custom_pattern()` — register custom PII pattern
 - :func:`list_patterns()` — list active PII patterns
-
 
 Ponytail: thin wrapper, не дублирует логику.
 """
@@ -52,7 +51,7 @@ class PIIFacade:
         return self._tokenizer
 
     def mask(self, text: str) -> str:
-        """Irreversible PII masking (regex-based, S191 fix: audit emit).
+        """Irreversible PII masking (regex-based,: audit emit).
 
         Args:
             text: Текст с PII (email, phone, INN, SNILS, card, etc.).
@@ -61,7 +60,7 @@ class PIIFacade:
             Masked text: ``"Иван И.***"``, ``"i.***@example.com"``, etc.
 
         Raises:
-            PIIFailClosedError: cycle-4/D-AUDIT-109 — при sanitizer failure.
+            PIIFailClosedError: D-AUDIT-109 — при sanitizer failure.
                 Caller НЕ ДОЛЖЕН пробрасывать raw PII downstream.
 
         """
@@ -100,7 +99,7 @@ class PIIFacade:
         For full reversible tokenization, use SecurityFacade.tokenize_pii (async).
 
         Raises:
-            PIIFailClosedError: cycle-4/D-AUDIT-109 — при sanitizer failure.
+            PIIFailClosedError: D-AUDIT-109 — при sanitizer failure.
 
         """
         try:
@@ -126,7 +125,7 @@ class PIIFacade:
         return text
 
     def _emit_audit(self, event: str, payload: str) -> None:
-        """S191 fix: emit PII audit event для compliance tracking."""
+        """emit PII audit event для compliance tracking."""
         try:
             from src.backend.core.observability.logging_helpers import (
                 log_audit_event_lite,
@@ -166,7 +165,7 @@ class PIIFacade:
             if hasattr(self.masker, "_patterns"):
                 return list(self.masker._patterns.keys())
         except (AttributeError, TypeError) as introspect_exc:
-            # D-A1-04 fix (cycle 29): narrow exceptions + observability.
+            # D-A1-04 fix: narrow exceptions + observability.
             # Раньше bare `except Exception: pass` маскировал любые ошибки
             # в masker._patterns (e.g. corrupted sanitizer state).
             from src.backend.core.logging import get_logger

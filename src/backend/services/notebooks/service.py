@@ -1,4 +1,4 @@
-"""``NotebookService`` — фасад над ``NotebookRepository`` (Wave 9.1).
+"""``NotebookService`` — фасад над ``NotebookRepository``.
 
 Бизнес-логика: создание, обновление контента (append-version), restore,
 list, soft-delete. Конкретный backend (in-memory / Mongo) подменяется

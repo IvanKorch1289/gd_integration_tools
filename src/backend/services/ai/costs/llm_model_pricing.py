@@ -1,4 +1,4 @@
-"""LLM Model Pricing registry — Sprint 12 K4 W2.
+"""LLM Model Pricing registry.
 
 Источник цен на LLM-токены для cost estimation (per 1K tokens):
 

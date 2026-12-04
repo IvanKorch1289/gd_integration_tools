@@ -1,6 +1,6 @@
 """PlaywrightBrowserPool — worker-pool браузерных контекстов patchright.
 
-Wave: ``[wave:s8/k3-rpa-universal-stage1]``. Поддерживает patchright (anti-
+Wave: ````. Поддерживает patchright (anti
 detection fork playwright) и обычный playwright как fallback. Контексты
 переиспользуются между DSL-шагами одного route.
 
@@ -54,13 +54,13 @@ class PlaywrightBrowserPool:
     """Async pool из N браузерных контекстов patchright/playwright.
 
     Args:
-        size: Количество предсозданных контекстов. Cycle 40: defaults to
+        size: Количество предсозданных контекстов.: defaults to
             ``rpa_settings.browser_pool_size`` if not explicitly provided.
         prefer_patchright: ``True`` — пытаться импортировать patchright
             (anti-detection); ``False`` — сразу playwright.
         browser_kind: ``"chromium"`` / ``"firefox"`` / ``"webkit"``.
         headless: ``True`` для CI / production; ``False`` для локальной
-            отладки. Cycle 40: defaults to ``rpa_settings.browser_headless``.
+            отладки.: defaults to ``rpa_settings.browser_headless``.
         viewport: Размер viewport ``{"width": ..., "height": ...}``;
             ``None`` — default 1280×720.
 
@@ -75,7 +75,7 @@ class PlaywrightBrowserPool:
         headless: bool | None = None,
         viewport: dict[str, int] | None = None,
     ) -> None:
-        # Cycle 40: wire rpa_settings.browser_pool_size / .browser_headless
+        # wire rpa_settings.browser_pool_size / .browser_headless
         # (previously dead config fields). Lazy import to avoid circular
         # dependencies at module-load time.
         from src.backend.core.config.services.rpa import rpa_settings

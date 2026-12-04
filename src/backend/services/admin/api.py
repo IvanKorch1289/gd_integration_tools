@@ -1,4 +1,4 @@
-"""Admin API service (Sprint 19 K5 W5b): RBAC + audit trail.
+"""Admin API service: RBAC + audit trail.
 
 Provides admin operations (feature flags, audit log, sessions) with:
 - AuthorizationGateway RBAC checks
@@ -64,7 +64,7 @@ class AdminService:
                 FacadeCapabilityAdapter,
             )
 
-            # S198 fix: use CapabilityFacade singleton + adapter
+            # use CapabilityFacade singleton + adapter
             # вместо direct CapabilityGate() (минуя facade pattern).
             from src.backend.services.capabilities.facade import get_capability_facade
 
@@ -86,8 +86,8 @@ class AdminService:
     ) -> None:
         """Check authorization via AuthorizationGateway.
 
-        D-AUDIT-801 fix (cycle 8): re-verify fail-CLOSED по умолчанию (cycle-1 fix
-        D-AUDIT-A3-01, commit ``da9d6173``). Cycle-4 phase-1/03-services.md
+        D-AUDIT-801 fix: re-verify fail-CLOSED по умолчанию (fix
+        D-AUDIT-A3-01, commit ``da9d6173``). phase-1/03-services.md
         SERV-P0-002 silent fail-OPEN vector ЗАКРЫТ: gateway=None →
         :class:`AdminAuthorizationError` (НЕ silent ``True``). Opt-in fail-OPEN
         только через ``ADMIN_AUTHZ_FAIL_OPEN=true`` (для dev_light без AuthZ
@@ -99,7 +99,7 @@ class AdminService:
         """
         authz = self._get_authz()
         if authz is None:
-            # D-AUDIT-A3-01 fix (cycle 1): fail-CLOSED by default для admin actions.
+            # D-AUDIT-A3-01 fix: fail-CLOSED by default для admin actions.
             # Ранее silent fail-OPEN: при AuthZ unavailable — log warning + return
             # (privilege-escalation vector при AuthZ outage).
             # Default: fail-CLOSED — raise AdminAuthorizationError → 403.
@@ -169,7 +169,7 @@ class AdminService:
     async def toggle_feature_flag(
         self, *, flag_name: str, enabled: bool, actor: str = "system"
     ) -> dict[str, Any]:
-        """Toggle a feature flag by name (S19 K5 W5b).
+        """Toggle a feature flag by name.
 
         Requires AuthZ: ``admin.feature_flag:write``.
         Emits ``admin.action`` audit event.
@@ -202,7 +202,7 @@ class AdminService:
         return {"flag": flag_name, "old": old_value, "new": bool(enabled)}
 
     async def get_feature_flags(self, *, actor: str = "system") -> list[dict[str, Any]]:
-        """List all feature flags with their values (S19 K5 W5b).
+        """List all feature flags with their values.
 
         Requires AuthZ: ``admin.feature_flag:read``.
         """
@@ -234,7 +234,7 @@ class AdminService:
     async def get_audit_log(
         self, *, actor: str = "system", limit: int = 100, event_type: str | None = None
     ) -> list[dict[str, Any]]:
-        """Retrieve audit log entries (S19 K5 W5b).
+        """Retrieve audit log entries.
 
         Requires AuthZ: ``admin.audit:read``.
         Returns entries emitted via ``emit_admin_action`` / ``_audit_emit``.
@@ -259,7 +259,7 @@ class AdminService:
     async def list_active_sessions(
         self, *, actor: str = "system"
     ) -> list[dict[str, Any]]:
-        """List active sessions (placeholder, S19 K5 W5b).
+        """List active sessions (placeholder).
 
         Requires AuthZ: ``admin.sessions:read``.
         Returns empty list until session tracking is implemented.

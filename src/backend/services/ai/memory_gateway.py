@@ -10,7 +10,7 @@
 Все методы принимают ``tenant_id: str`` обязательно (kw-only). Tenant
 изоляция реализуется через namespace-prefix в Mongo collection и
 ``session_id`` prefix в PG/Qdrant (full multi-tenant scoping — carryover
-Block 4.2 + S21 RLS infrastructure).
+Block 4.2 + RLS infrastructure).
 
 Lazy-resolve dependencies: ``AgentMemoryService`` и ``LangMemService``
 резолвятся через ``app_state_singleton`` → graceful behavior при отсутствии

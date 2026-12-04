@@ -53,14 +53,14 @@ _logger = get_logger("services.workflows.hitl_signal_store_redis")
 
 _HASH_KEY = "hitl:signals"
 
-# D-A8-11 fix (cycle 1): default cap для WATCH retry-loop.
+# D-A8-11 fix: default cap для WATCH retry-loop.
 # Persistent contention приводит к tight loop → CPU saturation (DoS vector).
 _MAX_WATCH_RETRIES_DEFAULT: int = 10
 
 
-# D-A8-11 fix (cycle 1): explicit exception при persistent contention.
+# D-A8-11 fix: explicit exception при persistent contention.
 class HITLWatchContentionError(RuntimeError):
-    """Raised when WATCH conflict exceeds max_watch_retries (D-A8-11 cycle 1).
+    """Raised when WATCH conflict exceeds max_watch_retries (D-A8-11).
 
     Persistent contention = tight loop без progress → CPU saturation.
     Caller должен retry с backoff или escalate.
@@ -99,7 +99,7 @@ class RedisHitlSignalStore:
         Args:
             redis_client: Optional redis client (для тестов с fakeredis).
                 Если None — lazy ``get_redis_client().get_client(RedisKind.QUEUE)``.
-            max_watch_retries: D-A8-11 fix (cycle 1): max retries для WATCH
+            max_watch_retries: D-A8-11 fix: max retries для WATCH
                 conflict в _mark_resolved_transactional. Persistent
                 contention → HITLWatchContentionError.
 
@@ -262,7 +262,7 @@ class RedisHitlSignalStore:
     ) -> dict[str, Any]:
         """Atomic WATCH/MULTI update for the production Redis client.
 
-        D-A8-11 fix (cycle 1): iteration cap для WATCH retry-loop. Ранее
+        D-A8-11 fix: iteration cap для WATCH retry-loop. Ранее
         bare 'while True: ... continue' без cap → persistent contention
         приводил к tight loop → CPU saturation (DoS vector). Теперь:
         max_watch_retries (default 10) → raise HITLWatchContentionError
@@ -275,7 +275,7 @@ class RedisHitlSignalStore:
                 try:
                     watch_attempts += 1
                     if watch_attempts > self._max_watch_retries:
-                        # D-A8-11 fix (cycle 1): explicit fail после max_watch_retries.
+                        # D-A8-11 fix: explicit fail после max_watch_retries.
                         raise HITLWatchContentionError(
                             f"HITL signal {signal_id!r} WATCH conflict exceeded "
                             f"{self._max_watch_retries} retries — persistent contention. "
@@ -342,8 +342,8 @@ class RedisHitlSignalStore:
         # Subscribe на ВСЕ tenant channels (pattern subscribe), фильтруем
         # по signal_id в payload. Это покрывает cross-tenant listener use case
         # без необходимости знать tenant_id.
-        # D-AUDIT-20816 (cycle 225): \`await\` — RedisClient.pubsub() is async
-        # (cycle 225 fix). Caller должен await coroutine.
+        # D-AUDIT-20816: \`await\` — RedisClient.pubsub is async
+        # . Caller должен await coroutine.
         pubsub = await client.pubsub()
         await pubsub.psubscribe("hitl:resolved:*")
         try:
@@ -381,7 +381,7 @@ class RedisHitlSignalStore:
                 RuntimeError,
                 AttributeError,
             ) as pubsub_exc:
-                # cycle-9/D-AUDIT-911: narrow exceptions + observability.
+                # D-AUDIT-911: narrow exceptions + observability.
                 # OSError/ConnectionError — network при punsubscribe/aclose,
                 # RuntimeError — pubsub не subscribed, AttributeError —
                 # API changed. Bare `except Exception` маскировал unrelated

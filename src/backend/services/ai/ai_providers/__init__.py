@@ -1,4 +1,4 @@
-"""AI providers package (S68 W4 decomp from ai_providers.py 443 LOC).
+"""AI providers package.
 
 4 provider classes + 1 func -> 5 files (per-provider split):
 - ``claude.py``: ClaudeProvider (Anthropic)
@@ -13,21 +13,11 @@ Backward-compat: ``from src.backend.services.ai.ai_providers import ClaudeProvid
 
 from __future__ import annotations
 
-from src.backend.services.ai.ai_providers.claude import (
-    ClaudeProvider,  # S68 W4: re-export
-)
-from src.backend.services.ai.ai_providers.gemini import (
-    GeminiProvider,  # S68 W4: re-export
-)
-from src.backend.services.ai.ai_providers.helpers import (
-    register_extended_providers,  # S68 W4: helper re-export
-)
-from src.backend.services.ai.ai_providers.ollama import (
-    OllamaProvider,  # S68 W4: re-export
-)
-from src.backend.services.ai.ai_providers.openai import (
-    OpenAIProvider,  # S68 W4: re-export
-)
+from src.backend.services.ai.ai_providers.claude import ClaudeProvider
+from src.backend.services.ai.ai_providers.gemini import GeminiProvider
+from src.backend.services.ai.ai_providers.helpers import register_extended_providers
+from src.backend.services.ai.ai_providers.ollama import OllamaProvider
+from src.backend.services.ai.ai_providers.openai import OpenAIProvider
 from src.backend.services.ai.ai_providers.russian import (
     GigaChatProvider,  # FW4
     SaluteSpeechProvider,  # FW4

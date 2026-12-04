@@ -162,7 +162,7 @@ async def build_and_run_agent(
 ) -> dict[str, Any]:
     """Строит и запускает LangGraph-агента через :class:`AIGateway`.
 
-    S85 W2 (V2 P0 #1): было — обход через LiteLLMGateway напрямую.
+    (V2 P0 #1): было — обход через LiteLLMGateway напрямую.
     Теперь — enforcement check в AIGateway перед LiteLLM call.
     Audit/policy/capability теперь ВСЕГДА active для LangGraph-агентов.
 
@@ -195,7 +195,7 @@ async def build_and_run_agent(
     )
     from src.backend.services.ai.gateway_adapter import get_ai_gateway
 
-    # S85 W2: pre-flight enforcement check.
+    # pre-flight enforcement check.
     if not feature_flags.ai_gateway_enforce:
         from src.backend.core.ai.errors import AIGatewayEnforcementRequiredError
 
@@ -294,7 +294,7 @@ async def build_and_run_agent(
         return {"error": str(exc)}
 
 
-# Sprint 226: lazy __getattr__ proxy for action_handler_registry
+# lazy __getattr__ proxy for action_handler_registry
 _LAZY_MAP: dict[str, tuple[str, str]] = {
     "action_handler_registry": (
         "src.backend.dsl.commands.registry",

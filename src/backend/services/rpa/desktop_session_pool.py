@@ -1,4 +1,4 @@
-"""Desktop RPA session pool (Sprint 21 W6, F-12 + B-09 closure).
+"""Desktop RPA session pool (F-12 + B-09 closure).
 
 Источник: PLAN.md V22.2 §4 + B-09 closure (Desktop RPA создаёт новый
 Application() каждый запрос — массивный overhead).
@@ -15,7 +15,7 @@ Application() каждый запрос — массивный overhead).
     * ``shutdown()`` — graceful close всех клиентов.
 
 Архитектура:
-    Используется как DI-инжекция в :class:`DesktopRpaClient` (S21 W6 carryover —
+    Используется как DI-инжекция в :class:`DesktopRpaClient` (carryover
     рефактор client'а на pool-aware режим). По умолчанию pool не активен;
     feature-flag ``desktop_rpa_session_pool_enabled`` (W0) включает интеграцию.
 
@@ -58,7 +58,7 @@ class PoolCapacityError(RuntimeError):
     """
 
 
-# S164 W2: shared Circuit Breaker для pool (lazy-init для
+# shared Circuit Breaker для pool (lazy-init для
 # избежания side-effects при module-load).
 def _get_pool_breaker():
     """Module-level CB singleton per purge pattern."""
@@ -107,7 +107,7 @@ class DesktopRPASessionPool:
         ttl_seconds: idle TTL до закрытия (default 1800s = 30min).
         max_sessions: верхний лимит pool (default 16).
 
-    S164 W2 — Circuit Breaker (shared singleton, lazy-init):
+    Circuit Breaker (shared singleton, lazy-init):
         ``acquire()`` обёрнут в CB через :func:`_get_pool_breaker`.
         healthcheck() через ``GET /health`` sidecar endpoint.
 
@@ -135,7 +135,7 @@ class DesktopRPASessionPool:
     def _make_client(self) -> httpx.AsyncClient:
         """Создаёт новый AsyncClient с keep-alive + headers.
 
-        S18 W1 (WAF-coverage): создание клиента идёт через
+        (WAF-coverage): создание клиента идёт через
         :func:`make_http_client` (V15 R-V15-5). При default-OFF feature-flag
         ``waf_outbound_via_facade`` legacy-путь возвращает обычный
         ``httpx.AsyncClient`` — поведение и API сохранены полностью.
@@ -145,7 +145,7 @@ class DesktopRPASessionPool:
             headers["X-API-Key"] = self._api_key
         # Pool требует httpx.AsyncClient API (aclose/get/...); WAF flag=ON
         # возвращает OutboundHttpClient — интеграция pool'а с ним отдельный
-        # wave (S18 W1 carryover, см. комментарий ниже).
+        # wave (carryover, см. комментарий ниже).
         return make_http_client(  # type: ignore[return-value]
             plugin="desktop_rpa",
             base_url=self._base_url,
@@ -154,7 +154,7 @@ class DesktopRPASessionPool:
             limits=httpx.Limits(max_keepalive_connections=4, max_connections=8),
         )
         # Default-OFF path возвращает httpx.AsyncClient; runtime-flag=ON
-        # переключение на OutboundHttpClient — отдельный wave (см. S18 W1
+        # переключение на OutboundHttpClient — отдельный wave (см.
         # carryover: headers/limits passthrough в migration_helper).
 
     async def _get_or_create(self, app_name: str) -> _PooledSession:
@@ -230,7 +230,7 @@ class DesktopRPASessionPool:
     async def acquire(self, app_name: str) -> AsyncIterator[httpx.AsyncClient]:
         """Лизит httpx-client для ``app_name`` (session affinity).
 
-        S164 W2: Circuit Breaker guard на acquire. Если pool_breaker
+        Circuit Breaker guard на acquire. Если pool_breaker
         open — при acquire бросает CircuitOpen (или аналог).
 
         Использование::
@@ -285,7 +285,7 @@ class DesktopRPASessionPool:
             raise
 
     async def healthcheck(self, app_name: str = "default") -> bool:
-        """S164 W2: lightweight healthcheck via sidecar ``GET /health``.
+        """lightweight healthcheck via sidecar ``GET /health``.
 
         Args:
             app_name: app для проверки (default = первый в pool или
@@ -354,7 +354,7 @@ class DesktopRPASessionPool:
             try:
                 await s.client.aclose()
             except Exception as exc:
-                # D-AUDIT-13301 fix (cycle 133): narrow от bare
+                # D-AUDIT-13301 fix: narrow от bare
                 # 'except Exception: _' (swallow'ил exc_type/exc_msg).
                 # Добавлен exc_type/exc_msg в debug log — pool shutdown
                 # log теперь содержит конкретный failure context.

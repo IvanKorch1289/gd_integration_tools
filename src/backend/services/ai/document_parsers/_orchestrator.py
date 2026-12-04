@@ -1,6 +1,6 @@
 """Маршрутизатор парсеров: primary (markitdown) → fallback (legacy).
 
-Wave 8.2 + Sprint S5: ``parse_document(content, mime)`` — единая точка
+S5: ``parse_document(content, mime)`` — единая точка
 извлечения текста из загруженного файла. Возвращает кортеж
 ``(text, parse_meta)``:
 

@@ -1,4 +1,4 @@
-"""PII tooling для AI-pipeline (Sprint 11 K1 W1)."""
+"""PII tooling для AI-pipeline."""
 
 from src.backend.services.ai.pii.retrieval_masker import (
     mask_augment_result,

@@ -1,9 +1,8 @@
-"""Scheduler admin facade для entrypoints (S45 W2 + Sprint 224 lazy proxy).
+"""Scheduler admin facade для entrypoints (lazy proxy).
 
 Single entry-point для scheduler DLQ + manager access из admin endpoints.
 Re-export canonical ``infrastructure.scheduler.dlq`` + ``scheduler_manager``.
 
-Sprint 224 refactor: convert direct re-export to ``__getattr__``-based lazy
 proxy (ponytail: thin proxy). Устраняет layer-violation
 ``services → infrastructure``.
 

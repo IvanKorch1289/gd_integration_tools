@@ -1,4 +1,4 @@
-"""Backward-compat shim для FileService (Sprint 7, R-V15-16).
+"""Backward-compat shim для FileService (R-V15-16).
 
 Канонический модуль теперь — ``extensions.core_entities.files.services.files``
 (см. R-V15-16). Этот shim сохраняется на 1 minor-цикл и эмитит DeprecationWarning.

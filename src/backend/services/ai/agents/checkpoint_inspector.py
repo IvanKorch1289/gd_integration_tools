@@ -1,4 +1,4 @@
-"""LangGraph checkpoint inspector (Sprint 11 K4 W4).
+"""LangGraph checkpoint inspector.
 
 Тонкий API поверх :class:`LangGraphPostgresSaverWrapper`:
 * ``list_sessions(limit, offset)`` — active session-ids;

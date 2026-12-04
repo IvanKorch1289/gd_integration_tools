@@ -1,4 +1,4 @@
-"""Admin API service (Sprint 19 K5 W5b): RBAC + audit trail.
+"""Admin API service: RBAC + audit trail.
 
 Wave tags:
     - s19/k5-w5b: AuthorizationGateway RBAC wiring + audit trail

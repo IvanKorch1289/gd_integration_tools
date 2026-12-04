@@ -1,4 +1,4 @@
-"""S80 W1 — LiteLLM Gateway pool registration (FINAL_REPORT_V2 направление #3).
+"""LiteLLM Gateway pool registration (FINAL_REPORT_V2 направление #3).
 
 FINAL_REPORT_V2 P1 #6: "Добавить connection pool для LiteLLM Gateway".
 До S80: LiteLLM Gateway (services/ai/gateway/client.py) использовал
@@ -6,13 +6,13 @@ FINAL_REPORT_V2 P1 #6: "Добавить connection pool для LiteLLM Gateway"
 :func:`PoolHealthMonitor`, health checks НЕ выполнялись,
 unified monitor reports "0 pools registered для AI services".
 
-S80 W1: добавляет :func:`register_litellm_pool` helper, который
+добавляет :func:`register_litellm_pool` helper, который
 регистрирует LiteLLM Gateway в :class:`PoolHealthMonitor` с
 custom ping callable (model list query как liveness check).
 
 **Design**:
 * LiteLLM SDK НЕ exposes native connection pool (manages internally).
-* S80 registers LiteLLM as LOGICAL "pool" с custom ping (model list
+* registers LiteLLM as LOGICAL "pool" с custom ping (model list
   query через ``litellm.get_model_info()`` / ``litellm.models``).
 * PoolHealthMonitor tracks liveness через ``ping_callable`` (async).
 * Health check frequency: 60s (default :data:`idle_timeout`).
@@ -44,7 +44,7 @@ from src.backend.core.logging import get_logger
 
 if TYPE_CHECKING:
     from src.backend.core.clients.pool_health import (
-        PoolHealthMonitor,  # S80 W4: TYPE_CHECKING for testability
+        PoolHealthMonitor,  # TYPE_CHECKING for testability
     )
     from src.backend.services.ai.gateway.client import LiteLLMGateway
 
@@ -54,7 +54,7 @@ __all__ = ("register_litellm_pool",)
 
 
 async def _litellm_ping(gateway: LiteLLMGateway) -> bool:
-    """S80 W1 — LiteLLM liveness check (model list query).
+    """LiteLLM liveness check (model list query).
 
     Returns:
         True если LiteLLM API responds с list of available models.

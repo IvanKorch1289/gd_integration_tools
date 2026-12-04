@@ -1,4 +1,4 @@
-"""tool_use suite — корректность вызова MCP tools (K4 S6 W1).
+"""tool_use suite — корректность вызова MCP tools.
 
 Каждый sample описывает: какой MCP tool должен быть вызван, с какими
 обязательными аргументами. Output моделирует JSON-структуру function-call.

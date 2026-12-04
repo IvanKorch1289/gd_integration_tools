@@ -1,4 +1,4 @@
-"""Jupyter Hub run orchestrator (S170 NEW).
+"""Jupyter Hub run orchestrator (NEW).
 
 Высокоуровневая функция для запуска notebooks на JupyterHub с параметрами.
 Решает задачу: ``notebook_name`` + ``parameters`` → выполнение → outputs.
@@ -164,7 +164,7 @@ async def run_hub_notebook(
     actual_path: str
     timeout: float = 300.0
     default_params: dict[str, Any] = {}
-    is_temp_file: bool = False  # M7.2: cleanup inline-notebook temp after exec
+    is_temp_file: bool = False  # cleanup inline-notebook temp after exec
 
     if notebook_path_override:
         # Явный путь — без обращения к реестру
@@ -210,7 +210,7 @@ async def run_hub_notebook(
             OSError,
             TypeError,
         ) as audit_exc:
-            # cycle-9/D-AUDIT-905: narrow exceptions + observability.
+            # D-AUDIT-905: narrow exceptions + observability.
             # Bare `except Exception` маскировал unrelated runtime errors
             # (KeyError, TypeError, ValueError). Audit emission — best-effort,
             # не блокируем notebook-run, но нужна visibility для диагностики.
@@ -223,7 +223,7 @@ async def run_hub_notebook(
             )
 
         # Сохраняем во временный файл и передаём как path.
-        # M7.2: помечаем ``is_temp_file=True`` для post-execute cleanup
+        # помечаем ``is_temp_file=True`` для post-execute cleanup
         # (раньше temp файл оставался в /tmp → утечка диска).
         actual_path = await _save_inline_notebook(
             notebook_name=notebook_name,
@@ -266,7 +266,7 @@ async def run_hub_notebook(
         _logger.error("Hub run failed: notebook=%s err=%s", notebook_name, exc)
         raise
     finally:
-        # M7.2: best-effort cleanup inline temp файла (защита от /tmp
+        # best-effort cleanup inline temp файла (защита от /tmp
         # leak). Делаем unlink с поглощением OSError (файл уже мог быть
         # удалён или доступен только-read).
         if is_temp_file:

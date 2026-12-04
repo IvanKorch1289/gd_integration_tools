@@ -1,4 +1,4 @@
-"""HITL Pub/Sub publisher (S172 M7.4 — ARC-010 sub-task).
+"""HITL Pub/Sub publisher (ARC-010 sub-task).
 
 Lightweight M7.4: Redis pub/sub broadcast на HITL signal resolution
 (``mark_resolved``). Backward-compat additive — polling waiter в
@@ -26,7 +26,7 @@ from src.backend.core.logging import get_logger
 
 logger = get_logger("services.workflows.hitl_pubsub")
 
-# S172 M7.4: pub/sub channel name pattern.
+# pub/sub channel name pattern.
 HITL_CHANNEL_PREFIX = "hitl:resolved"
 
 

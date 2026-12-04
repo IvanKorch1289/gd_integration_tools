@@ -1,6 +1,6 @@
 """RPA сервисы: browser-pool, OCR, antidetect.
 
-Wave: ``[wave:s8/k3-rpa-universal-stage1]``. Public API:
+Wave: ````. Public API:
 * :class:`PlaywrightBrowserPool` — пул контекстов patchright/playwright.
 """
 

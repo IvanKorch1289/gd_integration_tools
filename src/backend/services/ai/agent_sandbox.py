@@ -1,6 +1,6 @@
 """Backward-compat shim — ``agent_sandbox`` стал package.
 
-W9 P2-13 Phase 5 (cycle 153, MINIMAX plan): ``agent_sandbox.py`` (601 LOC
+``agent_sandbox.py`` (601 LOC
 god-module) → ``agent_sandbox/`` package с 5 cohesion submodules (см. ADR-0330).
 Этот модуль — thin re-export shim для backward-compat:
 ``from services.ai.agent_sandbox import X`` продолжает работать для всех
@@ -8,7 +8,7 @@ god-module) → ``agent_sandbox/`` package с 5 cohesion submodules (см. ADR-0
 
 Migration::
 
-    # До (W9 P2-13 Phase 5 — still works через этот shim):
+    # До (still works через этот shim):
     from src.backend.services.ai.agent_sandbox import (
         InProcessAgentSandbox, ProcessPoolAgentSandbox, E2BAgentSandbox,
         AgentSandboxSelector, resolve_agent_sandbox,

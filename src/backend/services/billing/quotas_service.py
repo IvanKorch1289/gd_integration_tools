@@ -1,4 +1,4 @@
-"""Stub QuotasService skeleton (cycle 33 B-07).
+"""Stub QuotasService skeleton (B-07).
 
 Реальный billing backend не интегрирован — этот модуль существует как
 контрактный placeholder, чтобы DI-провайдер

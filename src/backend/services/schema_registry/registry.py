@@ -10,7 +10,7 @@ JSON-Schema метаданные DSL для экспорта в LSP/OpenAPI/Asyn
 Заполняется на lifespan startup через :mod:`populator` после загрузки
 плагинов и DSL-маршрутов.
 
-Конкурентность (Sprint 16 К2 W1, DoD-2):
+Конкурентность (К2 W1, DoD-2):
     Реестр работает по принципу single-writer/many-reader. Запись
     выполняется один раз в стартовой фазе lifespan (populator + register
     из плагинов), после чего runtime использует только чтения.
@@ -100,9 +100,9 @@ class SchemaEntry:
 
 
 class ServiceSchemaRegistry:
-    """Lock-free каталог схем (Sprint 16 К2 W1).
+    """Lock-free каталог схем (К2 W1).
 
-    D-AUDIT-A5-01 fix (cycle 1): public API использует typed wrapper
+    D-AUDIT-A5-01 fix: public API использует typed wrapper
     ``SchemaTypedAdapter`` / ``SchemaEntryView`` / ``SnapshotView`` для
     type-safe boundary (Pydantic TypeAdapter runtime validation,
     ``from_snapshot`` использует ``schema_view.validate_snapshot``).
@@ -121,7 +121,7 @@ class ServiceSchemaRegistry:
 
     @property
     def schema_view(self) -> SchemaTypedAdapter:
-        """Typed view для public API boundary (D-AUDIT-A5-01 fix, cycle 1).
+        """Typed view для public API boundary (D-AUDIT-A5-01 fix).
 
         Returns:
             :class:`SchemaTypedAdapter` instance, привязанный к этому реестру.
@@ -181,7 +181,7 @@ class ServiceSchemaRegistry:
                 TypeError,
                 ValueError,
             ) as counter_exc:  # pragma: no cover - metrics best-effort
-                # cycle-9/D-AUDIT-938: narrow exceptions + observability.
+                # D-AUDIT-938: narrow exceptions + observability.
                 # AttributeError — counter API change, TypeError — invalid
                 # arg type, ValueError — invalid label value.
                 logger.debug(
@@ -209,7 +209,7 @@ class ServiceSchemaRegistry:
                 TypeError,
                 ValueError,
             ) as counter_exc:  # pragma: no cover - metrics best-effort
-                # cycle-9/D-AUDIT-938: см. выше — тот же narrow для get path.
+                # D-AUDIT-938: см. выше — тот же narrow для get path.
                 logger.debug(
                     "schema_registry.get_counter_failed",
                     extra={"error": str(counter_exc)},
@@ -239,7 +239,7 @@ class ServiceSchemaRegistry:
                 TypeError,
                 ValueError,
             ) as counter_exc:  # pragma: no cover - metrics best-effort
-                # cycle-9/D-AUDIT-939: см. D-AUDIT-938 — тот же narrow.
+                # D-AUDIT-939: см. D-AUDIT-938 — тот же narrow.
                 logger.debug(
                     "schema_registry.list_counter_failed",
                     extra={"error": str(counter_exc)},
@@ -275,7 +275,7 @@ class ServiceSchemaRegistry:
                 TypeError,
                 ValueError,
             ) as counter_exc:  # pragma: no cover - metrics best-effort
-                # cycle-9/D-AUDIT-940: см. D-AUDIT-938 — тот же narrow для clear.
+                # D-AUDIT-940: см. D-AUDIT-938 — тот же narrow для clear.
                 logger.debug(
                     "schema_registry.clear_counter_failed",
                     extra={"error": str(counter_exc)},
@@ -290,7 +290,7 @@ class ServiceSchemaRegistry:
             TypedAdapter-compatible dict ``{"version": "...", "entries": [...]}``
             для последующего восстановления через :meth:`from_snapshot`.
             Для type-safe (de)serialization см. :attr:`schema_view` →
-            :class:`SnapshotView` (D-AUDIT-A5-01 fix, cycle 1).
+            :class:`SnapshotView` (D-AUDIT-A5-01 fix).
 
         """
         entries: list[dict[str, Any]] = []
@@ -311,7 +311,7 @@ class ServiceSchemaRegistry:
         """Восстанавливает реестр из snapshot (идемпотентно).
 
         Использует :class:`pydantic.TypeAdapter` validation через
-        :attr:`schema_view` для type-safe boundary (D-AUDIT-A5-01 fix, cycle 1).
+        :attr:`schema_view` для type-safe boundary (D-AUDIT-A5-01 fix).
         Существующие записи перезаписываются; отсутствующие в snapshot
         остаются нетронутыми. Для полной очистки вызовите :meth:`clear`
         перед восстановлением.

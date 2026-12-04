@@ -1,10 +1,9 @@
-"""Cache metrics facade для entrypoints (S45 W2 + Sprint 224 lazy proxy).
+"""Cache metrics facade для entrypoints (lazy proxy).
 
 Single entry-point для cache metrics access из admin endpoints.
 Re-export canonical ``infrastructure.cache.metrics_collector`` +
 ``infrastructure.cache.rag.metrics``.
 
-Sprint 224 refactor: convert direct re-export to ``__getattr__``-based lazy
 proxy (ponytail: thin proxy). Устраняет layer-violation
 ``services → infrastructure`` (allowlist entries).
 

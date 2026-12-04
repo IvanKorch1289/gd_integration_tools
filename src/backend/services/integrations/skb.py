@@ -3,7 +3,7 @@
 Auth-схема СКБ — query-параметр ``api-key``, поэтому подкласс подмешивает его
 во все запросы через override ``_request``.
 
-Cycle-35 B2: чистая логика WAF-маршрутизации вынесена в
+B2: чистая логика WAF-маршрутизации вынесена в
 ``extensions.skb.services.waf_route.resolve_waf_route``. Старый
 shim-символ ``resolve_waf_route`` оставлен здесь для backward-compat
 с ``DeprecationWarning`` (удалить в Sprint 37+).
@@ -52,7 +52,7 @@ class APISKBService(BaseExternalAPIClient):
         """Возвращает (waf_url, use_waf) для production-маршрутизации.
 
         Используется только в эндпоинте справочника видов запросов.
-        Cycle-35 B2: чистая логика делегирована
+        B2: чистая логика делегирована
         ``extensions.skb.services.waf_route.resolve_waf_route``.
         """
         resolver = get_extension_resource("skb", "service", "resolve_waf_route")
@@ -155,7 +155,7 @@ def get_skb_service() -> APISKBService:
     return _skb_service_instance
 
 
-# Cycle-35 B2: backward-compat shim для ранее приватного WAF-решателя.
+# B2: backward-compat shim для ранее приватного WAF-решателя.
 # Функция была приватным методом ``APISKBService._waf_route``, но в тестах и
 # DSL-роутах иногда использовалась как ``from skb import resolve_waf_route``.
 # Оставляем модульный символ с DeprecationWarning на одну мажорную версию.

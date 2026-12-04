@@ -14,7 +14,7 @@ from src.backend.core.svcs_registry import list_services as _list_services
 if TYPE_CHECKING:
     pass
 
-# Sprint 225: 2 services → dsl imports converted to lazy __getattr__ proxy.
+# 2 services → dsl imports converted to lazy __getattr__ proxy.
 # action_handler_registry и route_registry — глобальные singleton registries,
 # кэшируются в module globals при первом lookup.
 _LAZY_MAP: dict[str, tuple[str, str]] = {

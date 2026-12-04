@@ -57,11 +57,11 @@ class BaseExternalAPIClient:
         name: str | None = None,
         outbound_http_client: Any | None = None,
     ) -> None:
-        # Wave 6 finalize: HTTP-клиент резолвится через DI-провайдер
+        # finalize: HTTP-клиент резолвится через DI-провайдер
         # (см. ``core.di.providers.get_http_client_provider``) — это
         # снимает прямой импорт ``infrastructure.clients.transport.http``
         # из services-слоя.
-        # Wave 1.5 (S1): при ``WAF_OUTBOUND_VIA_FACADE=True`` ходим через
+        # (S1): при ``WAF_OUTBOUND_VIA_FACADE=True`` ходим через
         # ``OutboundHttpClient`` (Single Entry V15.1, R-V15-5). Phase-1 —
         # флаг по умолчанию False, прежнее поведение сохраняется.
         from src.backend.core.di.providers import get_http_client_provider

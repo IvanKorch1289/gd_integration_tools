@@ -1,11 +1,11 @@
-"""AuthorizationFacade — unified facade для authorization operations (S186 extended).
+"""AuthorizationFacade — unified facade для authorization operations (extended).
 
-S183 I-7: Базовый facade с OPA/Casbin policy check.
-S186: Расширен для unified authz через keys + tokens + cookies.
+I-7: Базовый facade с OPA/Casbin policy check.
+Расширен для unified authz через keys + tokens + cookies.
 
 Теперь единый entry-point для ВСЕХ auth-операций:
 
-**Unified Authorization API** (S186):
+**Unified Authorization API**:
 - :func:`authorize()` — unified auth check (capability + policy + tenant)
 - :func:`check_token()` — JWT/API-key/cookie token authorization
 - :func:`check_session()` — cookie-based session authorization
@@ -13,7 +13,7 @@ S186: Расширен для unified authz через keys + tokens + cookies.
 - :func:`check_jwt()` — JWT authorization (with claims validation)
 - :func:`check_principal()` — principal-based auth (unified)
 
-**Policy API** (S183):
+**Policy API**:
 - :func:`check()` — policy-based authz check (Casbin/OPA/Permission)
 - :func:`add_policy()` / :func:`remove_policy()` — policy management
 - :func:`audit_decision()` — emit authz audit event
@@ -35,7 +35,7 @@ _logger = get_logger("services.authorization.facade")
 
 @dataclass(slots=True, frozen=True)
 class AuthDecision:
-    """S186: Unified authorization decision.
+    """Unified authorization decision.
 
     Attributes:
         allowed: True если authorized.
@@ -58,7 +58,7 @@ class AuthDecision:
 
 
 class AuthorizationFacade:
-    """S186: Unified facade для authorization через keys, tokens, cookies.
+    """Unified facade для authorization через keys, tokens, cookies.
 
     Wraps :class:`AuthorizationGateway` (OPA/Casbin/Permission) и
     """
@@ -72,7 +72,7 @@ class AuthorizationFacade:
     def gateway(self) -> Any:
         """Lazy accessor для AuthorizationGateway.
 
-        Cycle 172 (Wave 5): раньше здесь возвращался **класс**
+        раньше здесь возвращался **класс**
         ``AuthorizationGateway``, а не инстанс. Класс — ``Protocol``,
         поэтому ``self.gateway.check(subject, action, resource, ...)``
         уходил в unbound-вызов и падал с
@@ -121,7 +121,7 @@ class AuthorizationFacade:
             self._auth_facade = get_auth_facade()
         return self._auth_facade
 
-    # ──────────────────── Unified Auth API (S186) ────────────────────
+    # ──────────────────── Unified Auth API ────────────────────
 
     async def authorize(
         self,
@@ -133,7 +133,7 @@ class AuthorizationFacade:
         required_resource: str | None = None,
         context: dict[str, Any] | None = None,
     ) -> AuthDecision:
-        """S186: Unified authorization — single entry-point.
+        """Unified authorization — single entry-point.
 
         Поддерживает все 3 метода auth:
         - JWT/API-key через ``token`` param
@@ -218,7 +218,7 @@ class AuthorizationFacade:
     async def check_token(
         self, token: str, *, method: str = "jwt", required_capability: str | None = None
     ) -> AuthDecision:
-        """S186: Token-based authorization (JWT or API key).
+        """Token-based authorization (JWT or API key).
 
         Args:
             token: Encoded token.
@@ -236,7 +236,7 @@ class AuthorizationFacade:
     async def check_session(
         self, session_id: str, *, required_capability: str | None = None
     ) -> AuthDecision:
-        """S186: Cookie session-based authorization.
+        """Cookie session-based authorization.
 
         Args:
             session_id: Session ID из cookie (e.g., ``"sess_abc123"``).
@@ -251,7 +251,7 @@ class AuthorizationFacade:
     async def check_api_key(
         self, api_key: str, *, required_scope: str | None = None
     ) -> AuthDecision:
-        """S186: API key authorization with optional scope check.
+        """API key authorization with optional scope check.
 
         Args:
             api_key: Plain API key (``ak_<key_id>_<secret>``).
@@ -266,7 +266,7 @@ class AuthorizationFacade:
     async def check_jwt(
         self, jwt_token: str, *, required_capability: str | None = None
     ) -> AuthDecision:
-        """S186: JWT authorization with optional capability check.
+        """JWT authorization with optional capability check.
 
         Args:
             jwt_token: Encoded JWT.
@@ -286,7 +286,7 @@ class AuthorizationFacade:
         required_resource: str,
         context: dict[str, Any] | None = None,
     ) -> AuthDecision:
-        """S186: Principal-based authorization (no token, already authenticated).
+        """Principal-based authorization (no token, already authenticated).
 
         Args:
             principal: User/service identity.
@@ -369,7 +369,7 @@ class AuthorizationFacade:
     ) -> AuthDecision:
         """Cookie session verification (S202 audit fix).
 
-        S186: stub возвращал всегда False. S202: реализует Redis-backed
+        stub возвращал всегда False. S202: реализует Redis-backed
         session lookup. Sessions хранятся как JSON под ключом
         ``session:{session_id}`` с TTL.
 
@@ -452,7 +452,7 @@ class AuthorizationFacade:
                 reason=str(exc),
             )
 
-    # ──────────────────── Policy API (S183) ────────────────────
+    # ──────────────────── Policy API ────────────────────
 
     def check(
         self,

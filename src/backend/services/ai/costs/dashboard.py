@@ -1,4 +1,4 @@
-"""AI Cost Dashboard backend (K4 S6 W3).
+"""AI Cost Dashboard backend.
 
 Назначение:
     Агрегирует данные из ``langfuse_reader`` и ``alerts`` для финальной

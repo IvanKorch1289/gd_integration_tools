@@ -1,6 +1,5 @@
 """Per-processor health checks (Kafka SR, Temporal, Vault, ClickHouse, Redis, NATS, Graylog).
 
-W9 P2-13 Phase 4 (cycle 153): извлечено из ``services/ops/health.py``
 (609 LOC god-module).
 
 Default processor-checks, регистрируются при startup через

@@ -1,4 +1,4 @@
-"""S74 W2 — ExecutionBackendFactory: единая точка выбора backend.
+"""ExecutionBackendFactory: единая точка выбора backend.
 
 FINAL_REPORT_V2 направление #1 #3: интегрировать NbClientExecutionBackend
 через фабрику. До S74 backends создавались ad-hoc в caller'ах
@@ -6,18 +6,18 @@ FINAL_REPORT_V2 направление #1 #3: интегрировать NbClien
 Нет single source of truth → сложно enforce security policy, test
 isolation, и runtime substitution (для mock'ов).
 
-**Backend matrix** (S74 W2):
+**Backend matrix**:
 * ``"hub"`` — JupyterHub distributed (default для prod)
-* ``"papermill"`` — local parameterized (S74 W1)
-* ``"nbclient"`` — local bare-execute (S60 W1)
-* ``"e2b"`` — cloud sandbox (Wave 1.7, lazy-import, S74 W2 stub)
+* ``"papermill"`` — local parameterized
+* ``"nbclient"`` — local bare-execute
+* ``"e2b"`` — cloud sandbox (lazy-import, stub)
 
 **Selection**:
 * ``ExecutionBackendFactory.create("hub", settings=settings)`` — explicit
 * ``ExecutionBackendFactory.from_config(backend_kind=None)`` —
   auto-detect from settings (env: ``JUPYTER_BACKEND``)
 
-**Security policy** (S74 W2 stub):
+**Security policy**:
 * ``"hub"`` — production default (JupyterHub auth, isolated kernels)
 * ``"papermill"`` — opt-in local (developer machines, CI)
 * ``"e2b"`` — для untrusted code execution (sandboxed cloud)
@@ -50,7 +50,7 @@ __all__ = ("BackendKind", "ExecutionBackendFactory")
 
 
 class BackendKind(StrEnum):
-    """S74 W2 — enum для type-safe backend selection."""
+    """enum для type-safe backend selection."""
 
     HUB = "hub"
     PAPERMILL = "papermill"
@@ -59,7 +59,7 @@ class BackendKind(StrEnum):
 
 
 class ExecutionBackendFactory:
-    """S74 W2 — single source of truth для notebook execution backends.
+    """single source of truth для notebook execution backends.
 
     Singleton (singleton pattern через instance, не module-level) —
     multiple instances OK, но ``default_factory()`` возвращает
@@ -126,7 +126,7 @@ class ExecutionBackendFactory:
 
             return NbClientExecutionBackend(**kwargs)
         if kind == BackendKind.E2B:
-            # S75 W2: E2BExecutionBackend integration (was NotImplementedError
+            # E2BExecutionBackend integration (was NotImplementedError
             # в S74 W2 stub). e2b_code_interpreter opt-in dep ([ai] extra).
             from src.backend.services.jupyter.execution_service import (
                 E2BExecutionBackend,
@@ -159,7 +159,7 @@ _default_factory: ExecutionBackendFactory | None = None
 
 
 def get_default_factory() -> ExecutionBackendFactory:
-    """Get shared default factory instance (S74 W2 singleton)."""
+    """Get shared default factory instance (singleton)."""
     global _default_factory
     if _default_factory is None:
         _default_factory = ExecutionBackendFactory()

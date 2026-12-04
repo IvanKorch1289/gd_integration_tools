@@ -1,4 +1,4 @@
-"""context_recall suite — recall@k для RAG retrieval (K4 S6 W1).
+"""context_recall suite — recall@k для RAG retrieval.
 
 Каждый sample = (question, ground_truth_doc_ids, retrieved_doc_ids@k).
 Метрики: recall@k, precision@k, mrr@k.

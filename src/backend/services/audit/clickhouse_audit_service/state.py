@@ -1,4 +1,4 @@
-"""S68 W2 - state.py part of clickhouse_audit_service decomp.
+"""state.py part of clickhouse_audit_service decomp.
 
 Classes: AuditEvent.
 """

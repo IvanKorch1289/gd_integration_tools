@@ -1,4 +1,4 @@
-"""Reference Inspect AI suites (K4 S6 W1).
+"""Reference Inspect AI suites.
 
 Содержит 7 эталонных suite для регулярной nightly оценки качества
 LLM-цепочек проекта: knowledge_qa, instruction_following, hallucination,

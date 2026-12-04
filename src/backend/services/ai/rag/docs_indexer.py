@@ -3,7 +3,7 @@
 """DocsIndexer — ingest project markdown docs (CLAUDE.md, .claude/, docs/)
 в Qdrant для RAG-powered search.
 
-Sprint 40 W5 (v15 §10): "RAG over project documentation". Async-first,
+(v15 §10): "RAG over project documentation". Async-first,
 DI-friendly, graceful degradation (no-qdrant → in-memory fallback).
 
 Использование::
@@ -206,7 +206,7 @@ class DocsIndexer:
         try:
             self._qdrant.get_collection(self._collection_name)
         except (ConnectionError, RuntimeError, ValueError) as qdrant_exc:
-            # D-A1-04 fix (cycle 42): narrow exceptions + observability.
+            # D-A1-04 fix: narrow exceptions + observability.
             # Bare `except Exception` маскировал Qdrant backend failures
             # (connection refused, timeout, malformed response).
             from src.backend.core.logging import get_logger
@@ -223,7 +223,7 @@ class DocsIndexer:
                     vectors_config=VectorParams(size=384, distance=Distance.COSINE),
                 )
             except (ImportError, AttributeError, TypeError) as legacy_qdrant_exc:
-                # cycle-9/D-AUDIT-910: narrow exceptions + observability.
+                # D-AUDIT-910: narrow exceptions + observability.
                 # ImportError — qdrant_client.models missing, AttributeError
                 # — legacy Qdrant (нет VectorParams), TypeError —
                 # InMemoryQdrantFallback (только name, без vectors_config).
@@ -309,7 +309,7 @@ class DocsIndexer:
                 for i in range(len(chunks))
             ]
         except (ImportError, AttributeError, TypeError, KeyError) as point_exc:
-            # cycle-9/D-AUDIT-912: narrow exceptions + observability.
+            # D-AUDIT-912: narrow exceptions + observability.
             # ImportError — qdrant_client.models missing, AttributeError —
             # API change, TypeError/KeyError — schema mismatch. Bare
             # `except Exception` маскировал unrelated runtime errors

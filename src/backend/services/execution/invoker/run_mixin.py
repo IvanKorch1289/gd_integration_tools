@@ -45,9 +45,9 @@ logger = get_logger("services.execution.invoker")
 
 
 class RunMixin:
-    """run helpers (channel resolution, tracking, publishing, silent, streaming) для Invoker. S54 W3 extraction."""
+    """run helpers (channel resolution, tracking, publishing, silent, streaming) для Invoker. extraction."""
 
-    # State attrs + cross-method hints (S54 W3: class-level annotations for mypy MRO)
+    # State attrs + cross-method hints (class-level annotations for mypy MRO)
     _resolve_reply_registry: Any
     _dispatch: Any
     _build_context: Any
@@ -108,7 +108,7 @@ class RunMixin:
             command = ActionCommandSchema(
                 action=request.action,
                 payload=request.payload,
-                # P0 (cycle 35): пробрасываем principal/permissions из
+                # P0: пробрасываем principal/permissions из
                 # InvocationRequest (parity с cycle 24 SOAP/DSL fix).
                 meta=ActionCommandMetaSchema(
                     principal=request.principal, permissions=list(request.permissions)
@@ -135,7 +135,7 @@ class RunMixin:
             command = ActionCommandSchema(
                 action=request.action,
                 payload=request.payload,
-                # P0 (cycle 35): пробрасываем principal/permissions.
+                # P0: пробрасываем principal/permissions.
                 meta=ActionCommandMetaSchema(
                     principal=request.principal, permissions=list(request.permissions)
                 ),

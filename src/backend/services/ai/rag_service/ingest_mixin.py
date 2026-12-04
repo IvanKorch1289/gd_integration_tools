@@ -20,7 +20,7 @@ from src.backend.services.ai.rag_service._protocol import _RAGServiceProtocol
 
 
 class IngestMixin(_RAGServiceProtocol):
-    """ingest ops (_cache_key + chunk_text + _embed + ingest + _invalidate_namespace) для RAGService. S64 W4 extraction."""
+    """ingest ops (_cache_key + chunk_text + _embed + ingest + _invalidate_namespace) для RAGService. extraction."""
 
     __slots__ = ()
 
@@ -35,7 +35,7 @@ class IngestMixin(_RAGServiceProtocol):
     def chunk_text(self, text: str) -> list[str]:
         r"""Разбивает текст на overlap-чанки согласно ``rag_settings``.
 
-        cycle-4/D-AUDIT-140: использует :class:`RecursiveChunker` через
+        D-AUDIT-140: использует :class:`RecursiveChunker` через
         ``get_chunker("recursive", ...)`` вместо naive sliding-window
         (разрывал слова/предложения посередине). Иерархия separator'ов:
         ``\\n\\n`` → ``\\n`` → ``. `` → ``" "`` → char.

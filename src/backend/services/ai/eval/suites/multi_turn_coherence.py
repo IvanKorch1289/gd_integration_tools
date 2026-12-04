@@ -1,4 +1,4 @@
-"""multi_turn_coherence suite — последовательные turns (K4 S6 W1).
+"""multi_turn_coherence suite — последовательные turns.
 
 Проверяет, сохраняется ли контекст между turn-ами (пример: клиент задаёт
 вопрос, потом уточняющий, потом third-turn). Метрика ``coherence`` —

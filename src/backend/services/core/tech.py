@@ -184,7 +184,7 @@ class TechService:
     async def get_degradation_snapshot(self) -> dict[str, Any]:
         """Снимок зарегистрированных features из GracefulDegradationRegistry.
 
-        S13 K2 W4 wire-up. Возвращает dict ``{feature_name: {state,
+        wire-up. Возвращает dict ``{feature_name: {state,
         samples, error_rate}}`` — используется для admin-обзора и
         Prometheus exporter'ом (TBD R3).
         """

@@ -1,4 +1,4 @@
-"""Tenant resolution helper для MultimodalRAG (cycle 37, B-11).
+"""Tenant resolution helper для MultimodalRAG (B-11).
 
 Тонкий локальный wrapper вокруг ``_resolve_effective_tenant_id`` из
 ``src.backend.services.ai.rag_service.search_mixin`` — дубликат по

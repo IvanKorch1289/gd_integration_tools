@@ -1,4 +1,4 @@
-"""DSPy critical pipelines registry (K4 S6 W2)."""
+"""DSPy critical pipelines registry."""
 
 from __future__ import annotations
 

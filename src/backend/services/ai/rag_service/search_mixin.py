@@ -12,7 +12,7 @@ logger = get_logger(__name__)
 
 
 def _resolve_effective_tenant_id(tenant_id: str | None) -> str | None:
-    """Резолвит эффективный ``tenant_id`` для retrieval-фильтра (Sprint 2.6).
+    """Резолвит эффективный ``tenant_id`` для retrieval-фильтра.
 
     Контракт:
         * Non-empty explicit (``"bank_x"``) → возвращается as-is,
@@ -37,11 +37,11 @@ def _resolve_effective_tenant_id(tenant_id: str | None) -> str | None:
 
 
 def _build_where(namespace: str | None, tenant_id: str | None) -> dict[str, Any] | None:
-    """Строит compound where-фильтр для ``vector_store.query`` (Sprint 2.6).
+    """Строит compound where-фильтр для ``vector_store.query``.
 
     Комбинирует ``namespace`` и ``tenant_id`` в один dict, чтобы backend
     мог применить оба ограничения за один проход. Возвращает ``None``,
-    если оба ограничения отсутствуют — backward-compat с pre-Sprint 2.6
+    если оба ограничения отсутствуют — backward-compat с pre
     поведением (``where=None`` passthrough).
 
     Args:
@@ -63,7 +63,7 @@ def _build_where(namespace: str | None, tenant_id: str | None) -> dict[str, Any]
 def _filter_chunks_by_tenant(
     chunks: list[dict[str, Any]], tenant_id: str | None
 ) -> list[dict[str, Any]]:
-    """Post-filter retrieval chunks по ``metadata.tenant_id`` (Sprint 2.6).
+    """Post-filter retrieval chunks по ``metadata.tenant_id``.
 
     Defence-in-depth для vector-store backend'ов (FAISS, in-memory),
     которые игнорируют ``where``-фильтр: даже если store вернул чужие
@@ -153,7 +153,7 @@ def _extract_source_id(chunk: dict[str, Any]) -> str:
 
     Priority: metadata.source > metadata.filename > metadata.doc_id > chunk.id.
 
-    S154 W1 stub (post factcheck): minimal implementation. Used by
+    stub (post factcheck): minimal implementation. Used by
     source-attribution logic and exposed via the RAG service for tests.
     Per-test contract (test_rag_source_attribution.py):
     1. ``metadata.source`` if explicitly set.
@@ -175,7 +175,7 @@ from src.backend.services.ai.rag_service._protocol import _RAGServiceProtocol
 
 
 class SearchMixin(_RAGServiceProtocol):
-    """search (semantic search with cache) для RAGService. S64 W4 extraction."""
+    """search (semantic search with cache) для RAGService. extraction."""
 
     __slots__ = ()
 

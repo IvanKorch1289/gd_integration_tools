@@ -1,4 +1,4 @@
-"""sqladmin интеграция для FastAPI на маршруте ``/admin`` (Sprint 7 Team T4).
+"""sqladmin интеграция для FastAPI на маршруте ``/admin`` (Team T4).
 
 Тонкий фасад над существующим
 :func:`src.backend.utilities.admin_panel.setup_admin.setup_admin` с поддержкой

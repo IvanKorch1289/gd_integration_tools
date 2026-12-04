@@ -1,4 +1,4 @@
-"""In-memory реестр доступных notebook'ов для Hub execution (S170 NEW).
+"""In-memory реестр доступных notebook'ов для Hub execution (NEW).
 
 Связывает ``notebook_name`` (slug, без расширения) с путём на JupyterHub
 user-server'е. Заполняется из:

@@ -1,4 +1,4 @@
-"""W25.2 — DSLBuilderService: фасад для просмотра/сохранения DSL-маршрутов.
+"""DSLBuilderService: фасад для просмотра/сохранения DSL-маршрутов.
 
 Используется Streamlit-страницей ``32_DSL_Builder`` и dev-CLI
 ``manage.py dsl write-yaml``. Обращается к ``RouteRegistry`` и

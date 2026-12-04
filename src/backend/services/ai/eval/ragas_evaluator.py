@@ -1,4 +1,4 @@
-"""RAGAS-evaluator: production-grade RAG-evaluation pipeline (Wave 6 GAP-AI).
+"""RAGAS-evaluator: production-grade RAG-evaluation pipeline (GAP-AI).
 
 Назначение
 ----------
@@ -19,7 +19,7 @@ RAG-цепочек проекта (RAGService + HybridRAGSearch). Поддерж
 
 См. также
 ---------
-* ADR-0073 ``docs/adr/0073-ragas-evaluation-gate.md`` (Accepted S29 W3);
+* ADR-0073 ``docs/adr/0073-ragas-evaluation-gate.md`` (Accepted);
 * :mod:`src.backend.services.ai.eval.inspect_runner` — родственный Inspect AI runner;
 * :mod:`src.backend.services.ai.ai_moderation` — legacy single-question RagasEvaluator.
 

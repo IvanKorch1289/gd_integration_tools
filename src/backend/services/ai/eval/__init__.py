@@ -1,4 +1,4 @@
-"""Inspect AI eval framework integration (K4 Sprint 6 Wave 1).
+"""Inspect AI eval framework integration.
 
 Назначение:
     Регулярная (nightly) оценка качества LLM-цепочек проекта через

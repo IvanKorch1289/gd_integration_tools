@@ -1,4 +1,4 @@
-"""Индексеры (Wave 9.3 + 12): logs/orders → ES, notebooks → RAG."""
+"""Индексеры (12): logs/orders → ES, notebooks → RAG."""
 
 from __future__ import annotations
 

@@ -7,7 +7,7 @@
     Gemini Imagen и любые модели, экспортируемые LiteLLM.
 
 Интеграция:
-    * При наличии :class:`LiteLLMGateway` (S5 K4) переиспользует его
+    * При наличии :class:`LiteLLMGateway` переиспользует его
       lazy-import-механику и cost-callbacks через ``_ensure_litellm()``.
     * Cost tracking — best-effort через :class:`AgentMetricsService`
       (``record_cost``) и LiteLLM ``cost_calculator.completion_cost``.
@@ -157,7 +157,7 @@ class LiteLLMImageGenerationService:
     def _ensure_litellm(self) -> Any:
         """Lazy-import litellm. При возможности — через :class:`LiteLLMGateway`.
 
-        Lazy-import S5 K4 артефакта (LiteLLMGateway) сохраняет совместимость
+        Lazy-import артефакта (LiteLLMGateway) сохраняет совместимость
         с его cost-callback регистрацией — мы переиспользуем тот же
         ``litellm``-модуль (success_callback регистрируется одной точкой).
         """

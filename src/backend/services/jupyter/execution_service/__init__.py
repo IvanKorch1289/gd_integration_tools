@@ -1,4 +1,4 @@
-"""Jupyter execution service package (S60 W1 decomp from execution_service.py 571 LOC).
+"""Jupyter execution service package.
 
 10 methods decomposed в 3 mixin files + 2 helper files (errors + backend):
 - ``core_mixin.py`` (1): execute_notebook (78 LOC, BIG)
@@ -24,45 +24,39 @@ from src.backend.core.config.services.jupyter_hub import (
     JupyterHubSettings as JupyterHubSettings,
 )
 from src.backend.services.jupyter.execution_service.backend import (
-    NbClientExecutionBackend,  # S60 W1: re-export
+    NbClientExecutionBackend,
 )
-from src.backend.services.jupyter.execution_service.core_mixin import (
-    CoreMixin,  # S60 W1: MRO
+from src.backend.services.jupyter.execution_service.core_mixin import CoreMixin  # MRO
+from src.backend.services.jupyter.execution_service.e2b_backend import (
+    E2BExecutionBackend,
 )
-from src.backend.services.jupyter.execution_service.e2b_backend import (  # S75 W1
-    E2BExecutionBackend,  # S75 W1: re-export
+from src.backend.services.jupyter.execution_service.errors import JupyterExecutionError
+from src.backend.services.jupyter.execution_service.factory import (
+    BackendKind,
+    ExecutionBackendFactory,
 )
-from src.backend.services.jupyter.execution_service.errors import (
-    JupyterExecutionError,  # S60 W1: re-export
-)
-from src.backend.services.jupyter.execution_service.factory import (  # S74 W2
-    BackendKind,  # S74 W2: re-export
-    ExecutionBackendFactory,  # S74 W2: re-export
-)
-from src.backend.services.jupyter.execution_service.io_mixin import (
-    IOMixin,  # S60 W1: MRO
-)
+from src.backend.services.jupyter.execution_service.io_mixin import IOMixin  # MRO
 from src.backend.services.jupyter.execution_service.jupyter_mixin import (
-    JupyterBackendMixin,  # S60 W1: MRO
+    JupyterBackendMixin,  # MRO
 )
-from src.backend.services.jupyter.execution_service.kernelspec import (  # S75 W3
-    DEFAULT_FALLBACK_SPECS,  # S75 W3: re-export
-    KernelSpecDiscovery,  # S75 W3: re-export
+from src.backend.services.jupyter.execution_service.kernelspec import (
+    DEFAULT_FALLBACK_SPECS,
+    KernelSpecDiscovery,
 )
-from src.backend.services.jupyter.execution_service.papermill_backend import (  # S74 W1
-    PapermillExecutionBackend,  # S74 W1: re-export
+from src.backend.services.jupyter.execution_service.papermill_backend import (
+    PapermillExecutionBackend,
 )
 
 __all__ = (
-    "DEFAULT_FALLBACK_SPECS",  # S75 W3
-    "BackendKind",  # S74 W2
-    "E2BExecutionBackend",  # S75 W1
-    "ExecutionBackendFactory",  # S74 W2
+    "DEFAULT_FALLBACK_SPECS",
+    "BackendKind",
+    "E2BExecutionBackend",
+    "ExecutionBackendFactory",
     "JupyterExecutionError",
-    "KernelSpecDiscovery",  # S75 W3
+    "KernelSpecDiscovery",
     "NbClientExecutionBackend",
     "NotebookExecutionService",
-    "PapermillExecutionBackend",  # S74 W1
+    "PapermillExecutionBackend",
 )
 
 

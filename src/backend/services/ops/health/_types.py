@@ -1,6 +1,5 @@
-"""Shared types для processor health checks (Sprint 6 K2 — W9 P2-13 Phase 4).
+"""Shared types для processor health checks.
 
-W9 P2-13 Phase 4 (cycle 153): извлечено из ``services/ops/health.py`` (609 LOC
 god-module). Содержит ``ProcessorHealthResult`` dataclass.
 
 Back-compat: ``services/ops/health.py`` (file) продолжает re-export через

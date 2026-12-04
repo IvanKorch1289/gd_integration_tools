@@ -1,4 +1,4 @@
-"""LogIndexer — дублирование audit-логов в Elasticsearch (Wave 9.3.1).
+"""LogIndexer — дублирование audit-логов в Elasticsearch.
 
 ClickHouse остаётся primary store (долгосрочное хранилище и аналитика);
 Elasticsearch — secondary search index (полнотекстовый поиск, фильтры по

@@ -129,7 +129,7 @@ class CodecFacade:
         try:
             return self._decode_json(decoded)
         except (ValueError, TypeError) as exc:
-            # cycle-9/D-AUDIT-901: narrow JSON-decode failure (не bare
+            # D-AUDIT-901: narrow JSON-decode failure (не bare
             # ``except Exception`` — ранее маскировал unrelated runtime
             # errors как "not JSON" и терял сигнал).
             import logging

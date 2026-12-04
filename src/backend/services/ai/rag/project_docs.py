@@ -1,6 +1,6 @@
 """DocsIndexer — ingest project markdown docs в Qdrant для RAG search.
 
-Sprint 40 W5 (v15 §10): CLAUDE.md, .claude/CLAUDE.md, docs/users/*.md,
+(v15 §10): CLAUDE.md, .claude/CLAUDE.md, docs/users/*.md,
 docs/devs/*.md → Qdrant collection ``project_docs`` (default).
 
 Usage::
@@ -218,7 +218,7 @@ class DocsIndexer:
         try:
             self._qdrant.get_collection(self._collection_name)
         except AttributeError, RuntimeError, ValueError, ConnectionError:
-            # cycle-9/D-AUDIT-906: narrow exceptions + observability.
+            # D-AUDIT-906: narrow exceptions + observability.
             # Qdrant raises RuntimeError/ValueError для invalid collections,
             # ConnectionError для network issues. Bare `except Exception`
             # маскировал unrelated errors (KeyError, TypeError).
@@ -232,7 +232,7 @@ class DocsIndexer:
                     ),
                 )
             except ImportError, AttributeError:
-                # cycle-9/D-AUDIT-906: см. выше — narrow для fallback API
+                # D-AUDIT-906: см. выше — narrow для fallback API
                 # (legacy qdrant без VectorParams — old signature).
                 self._qdrant.create_collection(self._collection_name)  # type: ignore[call-arg]  # R2.MYPY: fallback expects name kwarg
         self._collection_ready = True
@@ -330,7 +330,7 @@ class DocsIndexer:
                 for i in range(len(chunks))
             ]
         except (ImportError, AttributeError, TypeError, KeyError) as point_exc:
-            # cycle-9/D-AUDIT-909: narrow exceptions + observability.
+            # D-AUDIT-909: narrow exceptions + observability.
             # ImportError — qdrant_client.models missing, AttributeError —
             # API changed, TypeError — schema mismatch, KeyError — chunk
             # missing required field. Bare `except Exception` маскировал

@@ -1,10 +1,9 @@
-"""OutboxStuckMonitor facade для frontend (S44 W3 + Sprint 224 lazy proxy).
+"""OutboxStuckMonitor facade для frontend (lazy proxy).
 
 Single entry-point для in-memory read ``default_stuck_monitor`` из frontend
 (Streamlit developer portal). Re-export canonical
 ``infrastructure.messaging.outbox.stuck_monitor`` symbols.
 
-Sprint 224 refactor: convert direct re-export to ``__getattr__``-based lazy
 proxy (ponytail: thin proxy). Устраняет layer-violation
 ``services → infrastructure``.
 

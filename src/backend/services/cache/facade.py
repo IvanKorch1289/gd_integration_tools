@@ -1,8 +1,8 @@
 """UnifiedCacheFacade — capability-checked фасад кэша с tiered fallback.
 
-P1 S133 W4: Redis ↔ memory ↔ disk fallback через единый API.
+Redis ↔ memory ↔ disk fallback через единый API.
 
-Cycle 165 (ADR-0352 Stage 2): этот фасад теперь ``extends``
+(ADR-0352 Stage 2): этот фасад теперь ``extends``
 :class:`core.cache.facade.UnifiedCacheFacade` ABC. Core ABC — canonical
 interface; services facade добавляет:
   - ``*_ns`` методы (namespace-aware variants) с CacheResult observability
@@ -13,7 +13,7 @@ interface; services facade добавляет:
 Layer rule: services → core (allowed). core → services (FORBIDDEN per
 CLAUDE.md / tools/check_layers.py).
 
-Migration (cycle 165):
+Migration:
   - get(key, namespace=...) → use ``get_ns(key, namespace)``
   - set(key, value, ttl, namespace=...) → use ``set_ns(...)``
   - delete(*keys, namespace=...) → use ``delete_ns(...)``
@@ -46,7 +46,7 @@ __all__ = ("CacheResult", "UnifiedCacheFacade")
 
 _logger = get_logger("services.cache.facade")
 
-# Cycle 168 (PROD_READINESS_LOGGING_CACHE_2026-10-20 §3): log throttling.
+# (PROD_READINESS_LOGGING_CACHE_2026-10-20 §3): log throttling.
 # При недоступности primary (Redis) каждый ``get_ns`` логирует WARNING.
 # В production это приводит к log-spam (5000 warnings/sec observed в
 # benchmark) → backpressure в batching_router → потеря логов.
@@ -153,7 +153,7 @@ class UnifiedCacheFacade(_CoreUnifiedCacheFacade):
         self._disk = disk_fallback
         self._check = capability_check
         self._plugin = plugin
-        # Cycle 165: namespace-scoped tag index для backends без native tag.
+        # namespace-scoped tag index для backends без native tag.
         # _tag_index[namespace][tag] = set[key]
         self._tag_index: dict[str, dict[str, set[str]]] = {}
 
@@ -255,7 +255,7 @@ class UnifiedCacheFacade(_CoreUnifiedCacheFacade):
 
         Raises:
             ValueError: если размер значения превышает
-                ``cache_settings.max_value_bytes`` (wave 18, ADR-0391,
+                ``cache_settings.max_value_bytes`` (ADR-0391,
                 дефект 7) — значение не пишется ни в один tier.
 
         """
@@ -277,7 +277,7 @@ class UnifiedCacheFacade(_CoreUnifiedCacheFacade):
             except Exception as exc:
                 _throttled_warning(backend=name, operation="set", key=full, error=exc)
 
-        # Cycle 168 (PROD_READINESS §1.6): tag_index обновляется только
+        # (PROD_READINESS §1.6): tag_index обновляется только
         # если хотя бы один backend принял запись. Иначе tag invalidation
         # в дальнейшем будет пытаться удалить несуществующие ключи.
         if tags and successful_writes > 0:
@@ -288,7 +288,7 @@ class UnifiedCacheFacade(_CoreUnifiedCacheFacade):
 
     @staticmethod
     def _assert_value_size(value: bytes) -> None:
-        """Проверяет лимит размера значения (wave 18, ADR-0391, дефект 7).
+        """Проверяет лимит размера значения (ADR-0391, дефект 7).
 
         Args:
             value: Значение, которое планируется записать.
@@ -383,7 +383,7 @@ class UnifiedCacheFacade(_CoreUnifiedCacheFacade):
     async def delete_pattern_ns(self, pattern: str, namespace: str = "default") -> None:
         """Namespace-aware delete_pattern (все уровни: primary/memory/disk).
 
-        Wave 18 (ADR-0391), дефект 8: disk-tier тоже чистится. Раньше он
+        (ADR-0391), дефект 8: disk-tier тоже чистится. Раньше он
         намеренно исключался (pattern-delete в disk был no-op) → после
         падения Redis клиент получал stale-значения из L3.
 

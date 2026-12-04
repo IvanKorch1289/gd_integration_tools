@@ -1,4 +1,4 @@
-"""MockLLMProvider — детерминированный LLM-провайдер для dry-run/тестов (S10 K4 W1).
+"""MockLLMProvider — детерминированный LLM-провайдер для dry-run/тестов.
 
 Цель: позволять выполнять AI workflow в dry-run / unit / integration
 тестах без реальных API-вызовов. Гарантии:

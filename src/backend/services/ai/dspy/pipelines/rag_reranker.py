@@ -1,4 +1,4 @@
-"""rag_reranker DSPy-pipeline (K4 S6 W2, Block 3.1 ADR-0074).
+"""rag_reranker DSPy-pipeline (Block 3.1 ADR-0074).
 
 Принимает (query, candidate_docs[]) и возвращает упорядоченный список
 ``doc_id``. Метрика — NDCG@k поверх expected ranking.

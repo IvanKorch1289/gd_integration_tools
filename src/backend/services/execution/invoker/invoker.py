@@ -1,4 +1,4 @@
-"""S68 W3 - invoker.py part of invoker decomp.
+"""invoker.py part of invoker decomp.
 
 Classes: Invoker.
 """
@@ -19,16 +19,12 @@ from src.backend.core.interfaces.invoker import (
 )
 from src.backend.core.types.invocation_command import ActionCommandSchema
 from src.backend.services.execution.action_dispatcher import get_action_dispatcher
-from src.backend.services.execution.invoker.deferred_mixin import (
-    DeferredMixin,  # S54 W3: MRO
-)
+from src.backend.services.execution.invoker.deferred_mixin import DeferredMixin  # MRO
 from src.backend.services.execution.invoker.invoke_modes_mixin import (
-    InvokeModesMixin,  # S54 W3: MRO
+    InvokeModesMixin,  # MRO
 )
-from src.backend.services.execution.invoker.run_mixin import RunMixin  # S54 W3: MRO
-from src.backend.services.execution.invoker.temporal_mixin import (
-    TemporalMixin,  # S54 W3: MRO
-)
+from src.backend.services.execution.invoker.run_mixin import RunMixin  # MRO
+from src.backend.services.execution.invoker.temporal_mixin import TemporalMixin  # MRO
 
 
 class Invoker(InvokeModesMixin, DeferredMixin, TemporalMixin, RunMixin):

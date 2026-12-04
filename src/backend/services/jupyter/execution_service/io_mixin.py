@@ -20,7 +20,7 @@ from src.backend.services.jupyter.execution_service._protocol import (
 
 
 class IOMixin(_NotebookExecutionProtocol):
-    """export + execute + build_ipynb I/O methods для NotebookExecutionService. S60 W1 extraction."""
+    """export + execute + build_ipynb I/O methods для NotebookExecutionService. extraction."""
 
     __slots__ = ()
 

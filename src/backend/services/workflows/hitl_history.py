@@ -1,6 +1,6 @@
 # ruff: noqa: S608 — false positive (controlled pattern)
 
-"""HITL history service — Sprint 12 K5 W2.
+"""HITL history service.
 
 Читает workflow_audit ClickHouse записи с event_type IN
 ('hitl.approved', 'hitl.rejected', 'hitl.requested_info') и
@@ -46,8 +46,8 @@ class HitlHistoryService:
         self._factory = clickhouse_client_factory
 
     def _log_ch_failure(self, event: str, exc: BaseException) -> None:
-        """Cycle 65 L4: DRY — общий helper для ClickHouse failure logging
-        (S176 M11.1 structured log pattern).
+        """DRY — общий helper для ClickHouse failure logging
+        (structured log pattern).
         """
         log_audit_event_lite(
             _logger,
@@ -66,7 +66,7 @@ class HitlHistoryService:
 
         Raises:
             ClickHouseDriverError: Драйвер ``clickhouse_connect`` не установлен
-                (Wave 13 Q8: fail-loud — молчаливая потеря HITL-истории хуже
+                (Q8: fail-loud — молчаливая потеря HITL-истории хуже
                 явной ошибки).
 
         """

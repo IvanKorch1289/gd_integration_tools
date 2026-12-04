@@ -1,4 +1,4 @@
-"""Protocol для batch inference backend'ов (S13 K4 W2).
+"""Protocol для batch inference backend'ов.
 
 Поддерживает 2 production-ready реализации:
 

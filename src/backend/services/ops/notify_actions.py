@@ -1,4 +1,4 @@
-"""Wiring action-handler'ов поверх ``NotificationGateway`` (Wave 8.3).
+"""Wiring action-handler'ов поверх ``NotificationGateway``.
 
 Старые action-spec'ы (``notify.email``, ``notify.telegram``, ...) указывают
 на ``services.ops.notification_hub`` — он помечен deprecated и уйдёт

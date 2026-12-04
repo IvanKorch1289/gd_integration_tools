@@ -1,4 +1,4 @@
-"""LiteLLM Budget Facade — token budget enforcement (Sprint 9 K4 W2).
+"""LiteLLM Budget Facade — token budget enforcement.
 
 Wrapper над :class:`LiteLLMGateway`, который:
 
@@ -10,7 +10,7 @@ Wrapper над :class:`LiteLLMGateway`, который:
    для маппинга в 429 в endpoint-слое.
 
 Feature-flag: ``feature_flags.tenant_token_budget_enabled`` (default-OFF
-до завершения rollout — см. Sprint 9 backbone).
+до завершения rollout — см. backbone).
 """
 
 from __future__ import annotations

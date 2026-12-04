@@ -1,4 +1,4 @@
-"""W23 — Lifecycle helper для запуска/остановки всех Source.
+"""Lifecycle helper для запуска/остановки всех Source.
 
 Использование в composition root (FastAPI lifespan):
 
@@ -42,7 +42,7 @@ logger = get_logger("services.sources.lifecycle")
 
 
 async def make_dedupe_store() -> DedupeStore:
-    """S64 W4: factory для cross-instance safe :class:`DedupeStore`.
+    """factory для cross-instance safe :class:`DedupeStore`.
 
     Под feature flag-ом ``outbox_settings.use_redis_dedupe`` (default OFF):
 

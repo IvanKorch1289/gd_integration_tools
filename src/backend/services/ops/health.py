@@ -1,13 +1,13 @@
 """Backward-compat shim — ``health`` стал package.
 
-W9 P2-13 Phase 4 (cycle 153, MINIMAX plan): ``health.py`` (609 LOC god-module)
+``health.py`` (609 LOC god-module)
 → ``health/`` package с 4 cohesion submodules (см. ADR-0329). Этот модуль —
 thin re-export shim для backward-compat: ``from services.ops.health import X``
 продолжает работать для всех публичных имён.
 
 Migration::
 
-    # До (W9 P2-13 Phase 4 — still works через этот shim):
+    # До (still works через этот shim):
     from src.backend.services.ops.health import (
         ProcessorHealthService, ProcessorHealthResult, get_processor_health_service,
     )

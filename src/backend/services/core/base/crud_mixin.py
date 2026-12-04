@@ -18,7 +18,7 @@ def _is_orm_model(instance: Any) -> bool:
 
 
 class CrudMixin(_BaseServiceProtocol):
-    """CRUD operations (add/add_many/update/get/get_or_add/get_first_or_last_with_limit/delete) для BaseService. S61 W1 extraction."""
+    """CRUD operations (add/add_many/update/get/get_or_add/get_first_or_last_with_limit/delete) для BaseService. extraction."""
 
     __slots__ = ()
 
@@ -188,7 +188,7 @@ class CrudMixin(_BaseServiceProtocol):
     ) -> list[Any]:
         """Возвращает список объектов с пагинацией.
 
-        S108 NEW: метод list() обещан в docstring (S61 W1), но не был реализован
+        S108 NEW: метод list обещан в docstring, но не был реализован
         → AttributeError при обращении. Fix: delegate to repo.get_paginated
         и вернуть items (как ожидает test_crud_mixin_list).
         """

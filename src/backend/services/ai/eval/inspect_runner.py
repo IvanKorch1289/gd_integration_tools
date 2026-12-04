@@ -1,4 +1,4 @@
-"""InspectRunner — оркестратор Inspect AI eval-сюитов (K4 S6 W1).
+"""InspectRunner — оркестратор Inspect AI eval-сюитов.
 
 Назначение:
     Лёгкий wrapper поверх :mod:`inspect_ai`. Регистрирует набор reference

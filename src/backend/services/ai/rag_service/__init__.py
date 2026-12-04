@@ -1,4 +1,4 @@
-"""RAGService package (S64 W4 decomp from rag_service.py 478 LOC).
+"""RAGService package.
 
 14 methods decomposed в 4 mixin files + state.py:
 - ``ingest_mixin.py`` (5): _cache_key, chunk_text, _embed, ingest, _invalidate_namespace
@@ -29,26 +29,20 @@ if TYPE_CHECKING:  # pragma: no cover
         ThreeTierRagCache,  # noqa: F401 — тип в докстрингах
     )
 
-from src.backend.services.ai.rag_service.augment_mixin import (
-    AugmentMixin,  # S64 W4: MRO
-)
-from src.backend.services.ai.rag_service.collection_mixin import (
-    CollectionMixin,  # S64 W4: MRO
-)
+from src.backend.services.ai.rag_service.augment_mixin import AugmentMixin  # MRO
+from src.backend.services.ai.rag_service.collection_mixin import CollectionMixin  # MRO
 from src.backend.services.ai.rag_service.ingest_mixin import (
-    IngestMixin,  # S64 W4: MRO as IngestMixin  # S64 W4: MRO
+    IngestMixin,  # MRO as IngestMixin # MRO
 )
 from src.backend.services.ai.rag_service.search_mixin import (
-    SearchMixin,  # S64 W4: MRO
-    _extract_source_id,  # S152 W2: re-export для tests
-    _filter_by_embedding_version,  # S152 W1: re-export для tests
-    _filter_chunks_by_tenant,  # S2.6: re-export для tests
-    _format_context_with_sources,  # S152 W2: re-export для tests
-    _resolve_effective_tenant_id,  # S2.6: re-export для tests
+    SearchMixin,  # MRO
+    _extract_source_id,
+    _filter_by_embedding_version,
+    _filter_chunks_by_tenant,
+    _format_context_with_sources,
+    _resolve_effective_tenant_id,
 )
-from src.backend.services.ai.rag_service.state import (
-    RAGCitation,  # S64 W4: re-export as RAGCitation  # S64 W4: re-export
-)
+from src.backend.services.ai.rag_service.state import RAGCitation
 from src.backend.services.ai.rag_types import AugmentResult, FreshnessLabel
 
 __all__ = (
@@ -72,7 +66,7 @@ def get_rag_service() -> RAGService:
     Используется lazy-импортом из hybrid_rag / semantic_cache /
     feedback_indexer / ai_agent.rag_mixin.
     """
-    # S133 W4: default store — memory-backed vector store для non-request
+    # default store — memory-backed vector store для non-request
     # контекстов (tests / DSL без зарегистрированного app.state).
     from src.backend.core.vector_store.memory import (  # type: ignore[import-not-found,import-untyped]
         InMemoryVectorStore,

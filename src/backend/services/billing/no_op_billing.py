@@ -1,6 +1,6 @@
-"""No-op BillingFacade — placeholder для :class:`QuotasBackend` (cycle 33).
+"""No-op BillingFacade — placeholder для :class:`QuotasBackend`.
 
-B-07 fix (cycle 33): ``services/billing`` stub заменён на no-op фасад.
+B-07 fix: ``services/billing`` stub заменён на no-op фасад.
 Структурно реализует :class:`core.auth.quotas_protocol.QuotasBackend`,
 возвращает ``QuotaCheckResult(allowed=True, reason='billing_not_configured')``
 и эмитит audit-event ``quota_check_skipped`` через
@@ -65,7 +65,7 @@ class _NoOpResult:
 class NoOpBillingFacade:
     """No-op BillingFacade: разрешает всё, эмитит audit-event.
 
-    B-07 fix (cycle 33): stub → no-op BillingFacade с audit event.
+    B-07 fix: stub → no-op BillingFacade с audit event.
 
     Реализует :class:`QuotasBackend` структурно (duck typing). Используется
     как default в :mod:`core.di.providers.billing`, пока не появится реальный

@@ -1,4 +1,4 @@
-"""Cycle-15 (D-AUDIT-1502): read-only discovery of plugin ORM models.
+"""(D-AUDIT-1502): read-only discovery of plugin ORM models.
 
 Назначение:
     :func:`load_plugin_manifests_for_migrations` сканирует ``extensions/``,
@@ -21,7 +21,7 @@
 Backward compat:
     Плагины без ``models_module = [...]`` в манифесте участвуют в discovery,
     но не вносят путей в итоговый список — это эквивалентно
-    pre-cycle-15 hardcoded импортам для core_entities/* (которые мы
+    pre- hardcoded импортам для core_entities/* (которые мы
     перенесём в plugin.toml в этом же цикле).
 """
 

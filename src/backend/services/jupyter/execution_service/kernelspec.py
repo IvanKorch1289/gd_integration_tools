@@ -1,4 +1,4 @@
-"""S75 W3 — KernelSpec discovery: multiple kernels support.
+"""KernelSpec discovery: multiple kernels support.
 
 FINAL_REPORT_V2 направление #1: «Множественные kernels — ⚠️». До S75
 поддерживался только ``settings.default_kernel`` (один kernel). Real
@@ -32,7 +32,7 @@ Limitations:
   Если worker не имеет всех kernels — discovery покажет только то
   что installed locally.
 * Для Hub-based: use JupyterHub API ``/api/kernelspecs`` (separate
-  integration, S75 W3 stub).
+  integration, stub).
 """
 
 from __future__ import annotations
@@ -47,7 +47,7 @@ __all__ = ("DEFAULT_FALLBACK_SPECS", "KernelSpecDiscovery")
 
 
 # Default fallback если jupyter_client не установлен — single python3
-# spec для backward compat с pre-S75 кодом.
+# spec для backward compat с pre- кодом.
 DEFAULT_FALLBACK_SPECS: dict[str, dict[str, Any]] = {
     "python3": {
         "resource_dir": "",
@@ -59,7 +59,7 @@ DEFAULT_FALLBACK_SPECS: dict[str, dict[str, Any]] = {
 
 
 class KernelSpecDiscovery:
-    """S75 W3 — multi-kernel discovery wrapper.
+    """multi-kernel discovery wrapper.
 
     Singleton (singleton pattern via instance, не module-level) — caller
     can hold reference и share across requests.

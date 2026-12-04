@@ -18,7 +18,7 @@ from src.backend.core.di.app_state import app_state_singleton
 from src.backend.core.logging import get_logger
 
 if TYPE_CHECKING:
-    # Sprint 226: имя резолвится в runtime через module-level __getattr__
+    # имя резолвится в runtime через module-level __getattr__
     # (_LAZY_MAP внизу файла); TYPE_CHECKING-импорт — статика для mypy.
     pass
 
@@ -145,7 +145,7 @@ class ScheduledReportsService:
                     principal=f"report:{report.name}", permissions=[]
                 ),
             )
-            # ponytail: action_handler_registry lazy __getattr__ proxy (Sprint 226).
+            # ponytail: action_handler_registry lazy __getattr__ proxy.
             result = await action_handler_registry.dispatch(  # type: ignore[name-defined]
                 command
             )
@@ -235,7 +235,7 @@ def get_reports_service() -> ScheduledReportsService:
     raise NotImplementedError  # заменяется декоратором
 
 
-# Sprint 226: lazy __getattr__ proxy for action_handler_registry
+# lazy __getattr__ proxy for action_handler_registry
 _LAZY_MAP: dict[str, tuple[str, str]] = {
     "action_handler_registry": (
         "src.backend.dsl.commands.registry",

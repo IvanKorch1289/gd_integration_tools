@@ -1,11 +1,11 @@
-"""HuggingFace TGI batch inference client (S13 K4 W2).
+"""HuggingFace TGI batch inference client.
 
 Использует ``OutboundHttpClient`` (WAF strict policy R-V15-5) для
 параллельных HTTP-запросов к TGI-серверу. Capability:
 ``net.outbound.tgi_server:external``.
 
-S164 W1 (AI-R1): Circuit Breaker + Retry для TGI HTTP-вызовов (ПРАВИЛО 6).
-Module-level singleton CB per S163-W3 pattern (tgi_batch_client создаётся
+(AI-R1): Circuit Breaker + Retry для TGI HTTP-вызовов (ПРАВИЛО 6).
+Module-level singleton CB per pattern (tgi_batch_client создаётся
 per-call → shared breaker для всех instances).
 """
 
@@ -20,7 +20,7 @@ from src.backend.core.resilience.retry import make_async_retry
 __all__ = ("TgiBatchClient",)
 
 
-# S164 W1: shared Circuit Breaker (lazy-init, module-level).
+# shared Circuit Breaker (lazy-init, module-level).
 def _get_tgi_breaker():
     """Module-level CB singleton per purge pattern (smtp.py)."""
     return get_breaker_registry().get_or_create(
@@ -50,7 +50,7 @@ class TgiBatchClient:
     async def _single_completion(
         self, prompt: str, *, max_tokens: int, temperature: float
     ) -> str:
-        # S164 W1 (AI-R1): CB guard + retry для TGI HTTP POST.
+        # (AI-R1): CB guard + retry для TGI HTTP POST.
         breaker = _get_tgi_breaker()
         async with breaker.guard(), self._semaphore:
             payload = {
@@ -92,7 +92,7 @@ class TgiBatchClient:
         """Метод batch_completions (см. signature)."""
         if not prompts:
             return []
-        # S163 W28: asyncio.TaskGroup (Python 3.11+) вместо asyncio.gather
+        # asyncio.TaskGroup (Python 3.11+) вместо asyncio.gather
         # для structured параллелизма. Преимущества:
         # - Если одна task raises, остальные отменяются (clean cancellation)
         # - ExceptionGroup вместо first exception (Py3.11+)

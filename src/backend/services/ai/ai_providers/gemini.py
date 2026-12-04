@@ -1,4 +1,4 @@
-"""S68 W4 - gemini.py part of ai_providers decomp.
+"""gemini.py part of ai_providers decomp.
 
 Google Gemini provider (extract_text, embeddings, chat).
 

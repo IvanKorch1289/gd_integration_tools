@@ -92,7 +92,7 @@ class WebhookRelay:
     при старте). DLQ хранится в Redis — переживает рестарты и shared между
     инстансами приложения.
 
-    cycle-8/D-AUDIT-802: ``_memory_dlq`` ограничен ``_DLQ_MAX_LEN`` через
+    D-AUDIT-802: ``_memory_dlq`` ограничен ``_DLQ_MAX_LEN`` через
     ``deque(maxlen=...)`` — защита от unbounded growth при недоступности Redis.
     ``_dead_rule_dlq`` хранит DLQ-записи, для которых правило уже удалено
     (``dlq_retry`` → ``rule_not_found``) — они не блокируют основную очередь,
@@ -101,10 +101,10 @@ class WebhookRelay:
 
     def __init__(self) -> None:
         self._rules: dict[str, RelayRule] = {}
-        # cycle-8/D-AUDIT-802: Bounded LRU queue — deque(maxlen=...) автоматически
+        # D-AUDIT-802: Bounded LRU queue — deque(maxlen=...) автоматически
         # вытесняет самые старые записи при переполнении (защита от silent loss).
         self._memory_dlq: deque[DLQEntry] = deque(maxlen=_DLQ_MAX_LEN)
-        # cycle-8/D-AUDIT-802: dead-rule DLQ для записей без живого правила —
+        # D-AUDIT-802: dead-rule DLQ для записей без живого правила
         # отдельная bounded очередь, не подмешивается в основную retry-логику.
         self._dead_rule_dlq: deque[DLQEntry] = deque(maxlen=_DLQ_MAX_LEN)
 
@@ -162,7 +162,7 @@ class WebhookRelay:
 
         results = []
         for rule in matching:
-            # S48 W5+ swarm audit (A3 Services #6): deny-by-default для
+            # (A3 Services #6): deny-by-default для
             # outbound webhook без HMAC secret. Раньше правило без secret
             # отправлялось clear-text → клиент не мог проверить подлинность.
             # Теперь reject с явным статусом 'signature_required'.
@@ -255,7 +255,7 @@ class WebhookRelay:
             build_signature_headers = get_signature_builder_provider()
             headers.update(build_signature_headers(payload, rule.secret))
 
-        # K3 W1: замена custom retry-loop на tenacity через make_async_retry.
+        # замена custom retry-loop на tenacity через make_async_retry.
         # Non-success HTTP-ответы превращаются в ValueError, чтобы tenacity
         # мог их поймать и выполнить retry.
         class _HTTPError(Exception):
@@ -338,7 +338,7 @@ class WebhookRelay:
     ) -> None:
         """Удаляет одну запись DLQ по id (находит raw через полный обход).
 
-        cycle-8/D-AUDIT-802: LREM-ошибки логируются на уровне ``error`` (не
+        D-AUDIT-802: LREM-ошибки логируются на уровне ``error`` (не
         warning) + ``exc_info=True`` — иначе silent loss при broken Redis
         оставлял бы записи в DLQ навсегда без видимого сигнала.
         """
@@ -362,7 +362,7 @@ class WebhookRelay:
                     )
                     continue
         except Exception as exc:
-            # cycle-8/D-AUDIT-802: error-уровень + exc_info — иначе сбой LREM
+            # D-AUDIT-802: error-уровень + exc_info — иначе сбой LREM
             # теряется без следа и запись остаётся в DLQ навсегда.
             logger.error(
                 "DLQ Redis remove failed; entry remains in queue until next retry: %s",
@@ -403,7 +403,7 @@ class WebhookRelay:
     async def dlq_list(self, limit: int = 50) -> dict[str, Any]:
         """Список DLQ записей (последние ``limit``).
 
-        cycle-8/D-AUDIT-802: дополнительно возвращает ``dead_rule_total`` и
+        D-AUDIT-802: дополнительно возвращает ``dead_rule_total`` и
         ``dead_rule_entries`` для инспекции перенесённых dead-rule записей.
         """
         all_entries = await self._dlq_all()
@@ -439,7 +439,7 @@ class WebhookRelay:
 
         Если ``entry_id`` передан — ретраим только эту запись; иначе все.
 
-        cycle-8/D-AUDIT-802: записи, для которых правило уже удалено, переносятся
+        D-AUDIT-802: записи, для которых правило уже удалено, переносятся
         в отдельный ``_dead_rule_dlq`` (тоже bounded) и удаляются из основной
         очереди. Раньше они оставались в основной DLQ навсегда — silent loss.
         """
@@ -454,7 +454,7 @@ class WebhookRelay:
         for entry in targets:
             rule = self._rules.get(entry.rule_id)
             if rule is None:
-                # cycle-8/D-AUDIT-802: dead-rule path — переносим в отдельную
+                # D-AUDIT-802: dead-rule path — переносим в отдельную
                 # bounded очередь, не блокируем основную retry-логику.
                 self._dead_rule_dlq.append(entry)
                 remove_ids.add(entry.id)

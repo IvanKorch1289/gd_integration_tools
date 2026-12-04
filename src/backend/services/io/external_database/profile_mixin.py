@@ -35,7 +35,7 @@ from src.backend.services.io.external_database._protocol import (
 
 
 class ProfileMixin(_ExternalDatabaseProtocol):
-    """profile settings lookup для ExternalDatabaseService. S63 W4 extraction."""
+    """profile settings lookup для ExternalDatabaseService. extraction."""
 
     __slots__ = ()
 

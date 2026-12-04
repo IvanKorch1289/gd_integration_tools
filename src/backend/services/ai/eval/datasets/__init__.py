@@ -1,4 +1,4 @@
-"""Reference-датасеты для RAG/AI evaluation (Wave 6 GAP-AI).
+"""Reference-датасеты для RAG/AI evaluation (GAP-AI).
 
 Содержит минимальные sample-датасеты для smoke-проверки RAGAS-pipeline
 без обращения к production-RAG (offline + deterministic).

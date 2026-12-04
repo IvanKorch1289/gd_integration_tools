@@ -1,4 +1,4 @@
-"""Audit replay helpers (Layer 11 Безопасность Cycle 2).
+"""Audit replay helpers (Layer 11 Безопасность).
 
 Раньше ``list_audit_records`` жила в ``entrypoints/middlewares/audit_replay.py``,
 откуда её lazy-импортировал ``services/dsl_portal/builder_facade.py``. Это

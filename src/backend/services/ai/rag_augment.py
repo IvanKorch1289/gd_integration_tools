@@ -1,4 +1,4 @@
-"""AugmentResult + Freshness — структурированный ответ RAG (Sprint 9 K3 W4 + K4 W3).
+"""AugmentResult + Freshness — структурированный ответ RAG.
 
 Раздел A-7 из техдолга: класс :class:`AugmentResult` отсутствовал в
 ``services/ai/rag_service.py``; теперь живёт отдельным модулем без

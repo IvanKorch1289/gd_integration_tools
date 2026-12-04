@@ -112,7 +112,7 @@ class MultimodalRAGService(_LegacyMultimodalRAGService):
         self._image_ingester = ingester
 
     async def caption_image(self, image_bytes: bytes) -> str:
-        """Сгенерировать text caption для изображения (Sprint 11 K4 W1).
+        """Сгенерировать text caption для изображения.
 
         Использует BLIP2 captioner (lazy-import transformers). Возвращает
         plain text — используется при ingest для chunk content.
@@ -129,7 +129,7 @@ class MultimodalRAGService(_LegacyMultimodalRAGService):
     async def transcribe_audio(
         self, audio_bytes: bytes, *, suffix: str = ".wav"
     ) -> str:
-        """STT для audio (Sprint 11 K4 W1).
+        """STT для audio.
 
         Использует Whisper STT (lazy-import openai-whisper). Возвращает
         plain transcript — используется при ingest для chunk content.
@@ -220,7 +220,7 @@ class MultimodalRAGService(_LegacyMultimodalRAGService):
     ) -> list[SearchResult]:
         """Semantic search по embeddings (cosine similarity).
 
-        # B-11 fix (cycle 37): tenant_id filter — обязательный kwarg
+        # B-11 fix: tenant_id filter — обязательный kwarg
         # для cross-tenant изоляции; defence-in-depth post-filter через
         # ``chunk.metadata["tenant_id"] == effective_tenant``.
 

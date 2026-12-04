@@ -1,4 +1,4 @@
-"""Protocol ``ConnectorConfigStore`` + DTO (Wave 9.2.3).
+"""Protocol ``ConnectorConfigStore`` + DTO.
 
 Унифицированное хранилище конфигов внешних коннекторов в MongoDB
 (коллекция ``connector_configs``). Позволяет admin-эндпоинту читать

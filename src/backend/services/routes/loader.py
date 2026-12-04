@@ -178,10 +178,10 @@ class RouteLoader:
         self._audit = audit_callback
         # ── strict-режим: route без declared capabilities → failed.
         #    Источник по умолчанию — feature_flags.routes_capability_gate_strict
-        #    (K-ARCH-3, S17). None → попытаться прочитать из feature_flags.
+        # (K-ARCH-3). None → попытаться прочитать из feature_flags.
         self._strict_capabilities = strict_capabilities
         self._loaded: dict[str, LoadedRoute] = {}
-        # K3 S19 W1: workflow version checking
+        # workflow version checking
         self._installed_workflows = installed_workflows or {}
 
     @property
@@ -318,7 +318,7 @@ class RouteLoader:
             )
             return
 
-        # ── Pre-condition: requires_workflows (K3 S19 W1)
+        # ── Pre-condition: requires_workflows
         if manifest.requires_workflows:
             missing_wf = manifest.missing_workflows(self._installed_workflows)
             if missing_wf:
@@ -341,7 +341,7 @@ class RouteLoader:
                 )
                 return
 
-        # ── Pre-condition: requires_permission format validation (K3 S19 W3)
+        # ── Pre-condition: requires_permission format validation
         if manifest.security and manifest.security.requires_permission:
             invalid = self._validate_permission_strings(
                 manifest.security.requires_permission
@@ -405,7 +405,7 @@ class RouteLoader:
             )
             return
 
-        # ── strict-режим (K-ARCH-3, S17): route без declared capabilities → fail
+        # ── strict-режим (K-ARCH-3): route без declared capabilities → fail
         if self._is_strict() and not manifest.capabilities:
             reason = (
                 "routes_capability_gate_strict: route has no declared "
@@ -422,7 +422,7 @@ class RouteLoader:
             return
 
         # ── Декларация capabilities в gate'е ДО pipeline_registrar
-        #    (route — equal-rights peer плагина). K-ARCH-3 (S17).
+        # (route — equal-rights peer плагина). K-ARCH-3.
         try:
             self._gate.declare(manifest.name, manifest.capabilities)
         except (CapabilityError, ValueError) as exc:
@@ -450,7 +450,7 @@ class RouteLoader:
         )
 
         # ── Регистрация pipelines через registrar
-        # S163 W20: extract route_overrides из manifest.transport (если есть)
+        # extract route_overrides из manifest.transport (если есть)
         # и пробрасываем 4-м аргументом в registrar.
         route_overrides: dict[str, Any] | None = None
         if manifest.transport is not None:
@@ -477,7 +477,7 @@ class RouteLoader:
             )
             return
 
-        # ── Alias-декларация под фактический route_id (Cycle 172, Wave 7a)
+        # ── Alias-декларация под фактический route_id
         #
         # Capability роута декларируются под ``manifest.name`` (TOML
         # ``name``), но runtime-проверка идёт под ``pipeline.route_id``
@@ -524,26 +524,26 @@ class RouteLoader:
     ) -> None:
         """Дублирует декларацию capability роута под его YAML ``route_id``.
 
-        Cycle 172 (Wave 7a). Декларация capability роута делается под
-        ``manifest.name`` (TOML ``name``), а runtime-проверка идёт под
-        ``pipeline.route_id`` (YAML ``route_id``). Для большинства роутов
-        строки совпадают, но не для всех:
+        . Декларация capability роута делается под
+                ``manifest.name`` (TOML ``name``), а runtime-проверка идёт под
+                ``pipeline.route_id`` (YAML ``route_id``). Для большинства роутов
+                строки совпадают, но не для всех:
 
-        - ``routes/composition_demo``: ``name="composition_demo"``,
-          YAML ``route_id: composition.demo``;
-        - ``routes/jupyter_hub_run``: ``name="jupyter_hub_run"``, а
-          fragment'ы ``run_file``/``run_inline`` имеют свои
-          ``route_id`` (``jupyter_hub_run_file`` / ``jupyter_hub_run_inline``).
+                - ``routes/composition_demo``: ``name="composition_demo"``,
+                  YAML ``route_id: composition.demo``;
+                - ``routes/jupyter_hub_run``: ``name="jupyter_hub_run"``, а
+                  fragment'ы ``run_file``/``run_inline`` имеют свои
+                  ``route_id`` (``jupyter_hub_run_file`` / ``jupyter_hub_run_inline``).
 
-        Без алиаса DSL-шаги (S3, cache) в таких роутах получали бы
-        ``CapabilityDeniedError`` на capability, которую роут объявил и
-        которой владеет по праву. Алиас копирует **ту же** декларацию
-        (тот же scope) под runtime-идентификатор — право роута не
-        расширяется, scope остаётся ограниченным.
+                Без алиаса DSL-шаги (S3, cache) в таких роутах получали бы
+                ``CapabilityDeniedError`` на capability, которую роут объявил и
+                которой владеет по праву. Алиас копирует **ту же** декларацию
+                (тот же scope) под runtime-идентификатор — право роута не
+                расширяется, scope остаётся ограниченным.
 
-        Ошибка алиаса не должна ломать загрузку роута: основная
-        декларация уже выполнена, а отсутствие алиаса приведёт к
-        fail-closed (DENY) на конкретном шаге, что видно в логах.
+                Ошибка алиаса не должна ломать загрузку роута: основная
+                декларация уже выполнена, а отсутствие алиаса приведёт к
+                fail-closed (DENY) на конкретном шаге, что видно в логах.
         """
         if not manifest.capabilities:
             return
@@ -599,7 +599,7 @@ class RouteLoader:
         return self._resolve_flag(flag)
 
     def _is_strict(self) -> bool:
-        """K-ARCH-3 (S17): strict-режим routes-capability-gate.
+        """K-ARCH-3: strict-режим routes-capability-gate.
 
         Источник:
             1. Явный конструктор ``strict_capabilities=True/False``;
@@ -612,7 +612,7 @@ class RouteLoader:
 
             return bool(feature_flags.routes_capability_gate_strict)
         except ImportError as exc:
-            # D-AUDIT-13401 fix (cycle 134): narrow от bare
+            # D-AUDIT-13401 fix: narrow от bare
             # 'except Exception: _' (swallow'ил SystemExit/KeyboardInterrupt)
             # до конкретного ImportError. Soft-fail behavior сохранён
             # (False → capability gate не enforced в degraded env).
@@ -631,7 +631,7 @@ class RouteLoader:
         try:
             self._audit(event)
         except (TypeError, ValueError, KeyError, RuntimeError) as audit_cb_exc:
-            # cycle-9/D-AUDIT-923: narrow exceptions + observability.
+            # D-AUDIT-923: narrow exceptions + observability.
             # TypeError — audit callback signature mismatch, ValueError —
             # invalid event payload, KeyError — missing required field,
             # RuntimeError — callback raised. Bare `except Exception`

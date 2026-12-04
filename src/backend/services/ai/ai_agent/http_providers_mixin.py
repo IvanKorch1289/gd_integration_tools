@@ -11,9 +11,9 @@ if TYPE_CHECKING:
 
 
 class HttpProvidersMixin:
-    """HTTP/auth + AI provider integrations (Perplexity, HuggingFace, Open WebUI) для AIAgentService. S54 W2 extraction."""
+    """HTTP/auth + AI provider integrations (Perplexity, HuggingFace, Open WebUI) для AIAgentService. extraction."""
 
-    # State attrs + cross-method hints (S54 W2: class-level annotations for mypy MRO)
+    # State attrs + cross-method hints (class-level annotations for mypy MRO)
     _sanitizer: AISanitizerProtocol
     _ai_cfg: Any
     _providers: dict[str, Any]

@@ -1,4 +1,4 @@
-"""S198: CapabilityGatewayProtocol adapter поверх CapabilityFacade.
+"""CapabilityGatewayProtocol adapter поверх CapabilityFacade.
 
 Заменяет direct ``CapabilityGate()`` создания в admin/api.py.
 Использует существующий ``CapabilityFacade`` singleton.

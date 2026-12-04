@@ -1,4 +1,4 @@
-"""instruction_following suite — следование инструкциям в credit-scoring (K4 S6 W1).
+"""instruction_following suite — следование инструкциям в credit-scoring.
 
 Проверяет, выполняет ли LLM формальные правила формата ответа:
 * возврат JSON;

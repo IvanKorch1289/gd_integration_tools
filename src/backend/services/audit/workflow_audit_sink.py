@@ -1,4 +1,4 @@
-"""WorkflowAuditSink — audit-trail для workflow событий (S12 K1 W1).
+"""WorkflowAuditSink — audit-trail для workflow событий.
 
 Назначение:
     Записывает события жизненного цикла workflow (start / signal /
@@ -121,28 +121,28 @@ class WorkflowAuditSink:
     ) -> None:
         """Отправляет одно событие в бекенд-writer.
 
-        Расширенный event-set (S12 K1 W1):
+                Расширенный event-set:
 
-        * ``workflow.start`` / ``workflow.signal`` / ``workflow.cancel`` /
-          ``workflow.complete`` / ``workflow.fail`` — lifecycle;
-        * ``workflow.compensation_start`` / ``workflow.compensation_complete`` /
-          ``workflow.compensation_fail`` — saga rollback;
-        * ``hitl.approved`` / ``hitl.rejected`` / ``hitl.requested_info`` —
-          Human-in-the-Loop decisions.
+                * ``workflow.start`` / ``workflow.signal`` / ``workflow.cancel`` /
+                  ``workflow.complete`` / ``workflow.fail`` — lifecycle;
+                * ``workflow.compensation_start`` / ``workflow.compensation_complete`` /
+                  ``workflow.compensation_fail`` — saga rollback;
+                * ``hitl.approved`` / ``hitl.rejected`` / ``hitl.requested_info`` —
+                  Human-in-the-Loop decisions.
 
-        Args:
-            event_type: тип события.
-            workflow_id: уникальный ID workflow execution.
-            tenant_id: ID тенанта (или ``None`` для системных событий).
-            payload: произвольный словарь деталей; сериализуется в JSON.
-            trace_id: ID распределённого трейса (OTEL trace_id или X-Request-Id).
-            event_id: явный UUID события (если ``None`` — генерируется UUID4).
-            created_at: явная метка времени (если ``None`` — текущее UTC).
-            actor: «кто инициировал» — User-Agent, API-key fingerprint,
-                ``manage.py`` / ``dsl.cancel_workflow`` и т.п. (S12 K1 W1).
-            duration_ms: длительность для terminal events (S12 K2 W1 SLA).
-            parent_workflow_id: child-workflow / saga compensation tree
-                (S12 K3 W6).
+                Args:
+                    event_type: тип события.
+                    workflow_id: уникальный ID workflow execution.
+                    tenant_id: ID тенанта (или ``None`` для системных событий).
+                    payload: произвольный словарь деталей; сериализуется в JSON.
+                    trace_id: ID распределённого трейса (OTEL trace_id или X-Request-Id).
+                    event_id: явный UUID события (если ``None`` — генерируется UUID4).
+                    created_at: явная метка времени (если ``None`` — текущее UTC).
+                    actor: «кто инициировал» — User-Agent, API-key fingerprint,
+                        ``manage.py`` / ``dsl.cancel_workflow`` и т.п..
+                    duration_ms: длительность для terminal events (SLA).
+                    parent_workflow_id: child-workflow / saga compensation tree
+        .
 
         """
         row = {

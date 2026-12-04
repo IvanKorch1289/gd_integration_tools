@@ -1,8 +1,8 @@
-r"""S75 W1 — E2BExecutionBackend: cloud sandbox notebook execution.
+r"""E2BExecutionBackend: cloud sandbox notebook execution.
 
 FINAL_REPORT_V2 #2 + направление #1 (e2b sandbox): безопасное
 выполнение untrusted notebooks в облачной sandbox-инфраструктуре
-e2b.dev. Backed by ``e2b_code_interpreter`` (Wave 1.7, S1 R-V15-4).
+e2b.dev. Backed by ``e2b_code_interpreter`` (R-V15-4).
 
 **Design**:
 * ``e2b_code_interpreter`` — cloud SDK, opt-in dep (``[ai]`` extra).
@@ -64,7 +64,7 @@ __all__ = ("E2BExecutionBackend", "E2BExecutionError")
 
 
 class E2BExecutionError(Exception):
-    """S75 W1 — explicit error для E2BExecutionBackend failures.
+    """explicit error для E2BExecutionBackend failures.
 
     Distinct from :class:`JupyterExecutionError` чтобы caller мог
     distinguish cloud-sandbox errors (network/quota/auth) from
@@ -73,7 +73,7 @@ class E2BExecutionError(Exception):
 
 
 class E2BExecutionBackend:
-    """E2B cloud-sandbox notebook execution (S75 W1).
+    """E2B cloud-sandbox notebook execution.
 
     Attributes:
         api_key: E2B API key (``E2B_API_KEY`` env var).
@@ -245,7 +245,7 @@ class E2BExecutionBackend:
             raise E2BExecutionError(f"E2B sandbox creation failed: {exc}") from exc
 
         try:
-            # Phase 1: parameter injection (run params_cells first
+            # parameter injection (run params_cells first
             # с injected values)
             for cell in params_cells:
                 injected_source = self._inject_parameters(cell.source, parameters)
@@ -257,7 +257,7 @@ class E2BExecutionBackend:
                     )
                 cells_executed += 1
 
-            # Phase 2: code cells (sequential, stateful)
+            # code cells (sequential, stateful)
             for cell in code_cells:
                 execution = sb.run_code(cell.source)
                 if execution.error:

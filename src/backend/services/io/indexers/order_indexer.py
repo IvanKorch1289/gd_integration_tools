@@ -1,4 +1,4 @@
-"""OrderIndexer — индексация заказов в Elasticsearch (Wave 9.3.2).
+"""OrderIndexer — индексация заказов в Elasticsearch.
 
 Postgres остаётся source-of-truth; ES — secondary search index для
 полнотекстового поиска и фасетных фильтров (статус, дата). Hooks

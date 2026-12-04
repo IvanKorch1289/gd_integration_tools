@@ -1,4 +1,4 @@
-"""TypedAdapter wrapper для public API boundary (D-AUDIT-A5-01 fix, cycle 1).
+"""TypedAdapter wrapper для public API boundary (D-AUDIT-A5-01 fix).
 
 Audit D-A5-01 (P0) — ``ServiceSchemaRegistry`` имеет методы, возвращающие
 ``dict[str, Any]`` для untyped payload на публичной границе (``to_snapshot``
@@ -18,7 +18,7 @@ free-form), но публичная граница API требует type safet
   :meth:`SchemaEntryView.from_json_dict` для safe (de)serialization.
 
 Pattern: 80% declarative (Pydantic TypeAdapter) + 20% Python facade.
-Docstring marker: ``D-AUDIT-A5-01 fix (cycle 1)``.
+Docstring marker: ``D-AUDIT-A5-01 fix ``.
 """
 
 from __future__ import annotations

@@ -13,7 +13,7 @@ def _is_orm_model(instance: Any) -> bool:
 
 
 class CacheMixin(_BaseServiceProtocol):
-    """cache invalidation helper для BaseService. S61 W1 extraction."""
+    """cache invalidation helper для BaseService. extraction."""
 
     __slots__ = ()
 

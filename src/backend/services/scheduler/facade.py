@@ -2,7 +2,7 @@
 
 Provides capability-checked access to APScheduler for extensions.
 
-W11 cycle 158+ wiring fix (v6 P3-13 regression):
+wiring fix (v6 P3-13 regression):
     ``add_job`` переписан с реальным async orchestration:
     - cron_expr вместо trigger= + **trigger_kwargs (overload убран);
     - catchup + catchup_window_days — keyword-only, НЕ передаются в

@@ -1,4 +1,4 @@
-"""Регистрация default event-schemas в :class:`ServiceSchemaRegistry` (S13 K3 W3).
+"""Регистрация default event-schemas в :class:`ServiceSchemaRegistry`.
 
 Вызывается на startup из ``plugins/composition/setup_infra.py`` — после
 инициализации EventBus подключает реестр и регистрирует схемы для 4
@@ -52,7 +52,7 @@ def register_default_event_schemas(registry: ServiceSchemaRegistry) -> int:
             ImportError,
             RuntimeError,
         ) as schema_exc:
-            # cycle-9/D-AUDIT-915: narrow exceptions + observability.
+            # D-AUDIT-915: narrow exceptions + observability.
             # AttributeError — model_cls не Pydantic, TypeError — schema
             # generation failed, ValueError — invalid field, ImportError —
             # forward-ref missing. Bare `except Exception` маскировал

@@ -1,7 +1,6 @@
-"""InProcessAgentSandbox — zero-isolation in-process execution (W9 P2-13 Phase 5).
+"""InProcessAgentSandbox — zero-isolation in-process execution.
 
-W9 P2-13 Phase 5 (cycle 153): извлечено из ``services/ai/agent_sandbox.py``
-(601 LOC god-module). DEPRECATED в production (per ARC-008, S172 M5).
+(601 LOC god-module). DEPRECATED в production (per ARC-008).
 
 Production gate: hard-fail при ``GD_INTEGRATION_PRODUCTION=1`` или
 ``feature_flags.ai_in_process_sandbox_disabled=True`` (default ON).
@@ -19,7 +18,7 @@ from typing import Any
 from src.backend.core.ai.agent_sandbox_protocol import AgentSandboxResult
 from src.backend.core.logging import get_logger
 
-# S172 M5 (ARC-008) — production gate: при ``default_agent_sandbox ==
+# (ARC-008) — production gate: при ``default_agent_sandbox ==
 # "in_process"`` и ``GD_INTEGRATION_PRODUCTION=1`` — raise at runtime.
 # Defensive для ситуаций когда feature-flag bypass завершён.
 _IN_PROCESS_PROD_BLOCKED: bool = bool(os.environ.get("GD_INTEGRATION_PRODUCTION"))
@@ -33,7 +32,7 @@ class InProcessAgentSandbox:
     Используется когда ``isolated=False`` или когда out-of-process backend
     недоступен.
 
-    S172 M5 (ARC-008): при construction в production env — emits
+    (ARC-008): при construction в production env — emits
     :class:`DeprecationWarning`. Hard-fail при
     ``GD_INTEGRATION_PRODUCTION=1`` (defense-in-depth против silent
     regressions).
@@ -43,7 +42,7 @@ class InProcessAgentSandbox:
         # Hard gate (defense-in-depth): in-process НИКОГДА не должен
         # работать в production. Если feature-flag bypass завершён —
         # явный fail-loud. Per D65 / D270 rationale.
-        # Cycle 33 AI2: also check feature_flags.ai_in_process_sandbox_disabled
+        # AI2: also check feature_flags.ai_in_process_sandbox_disabled
         # (default ON). Operator must explicitly opt-out via feature flag
         # — environment variable GD_INTEGRATION_PRODUCTION alone was
         # bypassable in misconfigured deployments.
@@ -97,7 +96,7 @@ class InProcessAgentSandbox:
                 severity="warning",
             )
         except Exception as audit_exc:  # never fail caller on audit error
-            # D-A9-04 fix (cycle 21): логируем audit failure вместо silent pass.
+            # D-A9-04 fix: логируем audit failure вместо silent pass.
             # Раньше bare `except Exception: pass` маскировал audit system
             # failures — observability gap. Теперь: logger.warning + metrics.
             _logger.warning(

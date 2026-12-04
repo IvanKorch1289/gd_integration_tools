@@ -1,4 +1,4 @@
-"""Multimodal RAG pipeline orchestrator (Sprint 11 K4 W2).
+"""Multimodal RAG pipeline orchestrator.
 
 Объединяет:
 1. Ingest по модальности: text/PDF (existing) → chunks; image → caption (BLIP2)
@@ -33,7 +33,7 @@ __all__ = (
 class UnsupportedModalityError(NotImplementedError):
     """Исключение для модальностей, которые ещё не реализованы.
 
-    D-AUDIT-10001 fix (cycle 100, RAG-P2-005): выделено в named class
+    D-AUDIT-10001 fix (RAG-P2-005): выделено в named class
     чтобы callers могли явно ловить (например, REST API → 501 Not
     Implemented вместо 500 Internal Server Error). Bare NotImplementedError
     не имел этой границы — caller не знал, как обрабатывать.
@@ -99,7 +99,7 @@ class MultimodalPipeline:
     ) -> str:
         """Ingest одного объекта произвольной модальности.
 
-        # B-11 fix (cycle 37): tenant_id kwarg → stamp ``metadata["tenant_id"]``
+        # B-11 fix: tenant_id kwarg → stamp ``metadata["tenant_id"]``
         # для post-filter изоляции на query.
 
         Returns:
@@ -130,7 +130,7 @@ class MultimodalPipeline:
                 transcript = await self._service.transcribe_audio(payload)
                 chunk_id = await self._ingest_text(transcript, collection, meta)
             case "video":
-                # D-AUDIT-10001 fix (cycle 100, RAG-P2-005): named exception
+                # D-AUDIT-10001 fix (RAG-P2-005): named exception
                 # вместо bare NotImplementedError. Callers могут явно
                 # обработать (REST → 501 Not Implemented, batch ingest →
                 # skip с WARNING-логом, etc).
@@ -166,7 +166,7 @@ class MultimodalPipeline:
     ) -> list[CrossModalQueryResult]:
         """Cross-modal retrieval: text-query → результаты любой модальности.
 
-        # B-11 fix (cycle 37): tenant_id kwarg + defence-in-depth post-filter
+        # B-11 fix: tenant_id kwarg + defence-in-depth post-filter
         # через ``doc["metadata"]["tenant_id"] == effective_tenant``.
 
         Простой keyword-overlap scoring для tests без embedder.

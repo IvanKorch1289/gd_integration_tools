@@ -1,4 +1,4 @@
-"""W23 — Единый dedup-helper для Source-инстансов.
+"""Единый dedup-helper для Source-инстансов.
 
 ``DedupeStore`` Protocol хранит ``event_id`` с TTL: первое появление —
 ``False`` (= не дубль, продолжаем обработку), повторное — ``True``.
@@ -75,7 +75,7 @@ class RedisDedupeStore:
 
     Не блокирует event loop: использует ``redis.asyncio``.
 
-    **Failure mode** (S71 W3, TD-S64-W4 closure):
+    **Failure mode** (TD-S64-W4 closure):
 
     * ``fail_closed=False`` (default, legacy): ошибки Redis деградируются
       в ``False`` (best-effort, лучше пропустить дубль, чем уронить
@@ -85,7 +85,7 @@ class RedisDedupeStore:
       дубли событий при flapping Redis недопустимы для финансовых /
       regulatory workloads.
 
-    Default оставлен ``False`` для backward-compat (S71 W3 не breaking
+    Default оставлен ``False`` для backward-compat (не breaking
     change). Prod-профили должны переопределять явно.
     """
 

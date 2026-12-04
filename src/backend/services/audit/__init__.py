@@ -7,12 +7,12 @@
     * :func:`~clickhouse_audit_service.get_audit_service` — singleton.
     * :class:`~workflow_audit_sink.WorkflowAuditSink` — typed-обёртка над
       ClickHouseBulkWriter для записи workflow lifecycle событий
-      в таблицу ``workflow_audit`` (S12 K1 W1).
+      в таблицу ``workflow_audit``.
 
 По умолчанию (default-OFF через ``feature_flags.audit_clickhouse_enabled``)
 сервис принимает emit/emit_batch без реального подключения к ClickHouse.
 
-S45 QW10: AuditService + get_unified_audit_service теперь импортируются
+QW10: AuditService + get_unified_audit_service теперь импортируются
 из canonical ``core.audit.facade.audit_service`` (shim удалён в S45 W1).
 """
 

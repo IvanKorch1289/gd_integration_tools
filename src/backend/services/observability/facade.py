@@ -1,6 +1,6 @@
 """ObservabilityFacade — unified facade для metrics/tracing/logging.
 
-S178: новый umbrella facade поверх ``core/observability/*`` модулей.
+новый umbrella facade поверх ``core/observability/*`` модулей.
 Скрывает детали реализации (metrics.py, correlation.py, baggage.py)
 за единым API для extensions и DSL.
 
@@ -123,7 +123,7 @@ class ObservabilityFacade:
 
             return _get_cid()
         except (ImportError, AttributeError, RuntimeError) as cid_exc:
-            # D-A1-04 fix (cycle 33): narrow exceptions + observability.
+            # D-A1-04 fix: narrow exceptions + observability.
             # Bare `except Exception` маскировал correlation_id failures
             # (отсутствующий correlation context, broken tracing backend).
             from src.backend.core.logging import get_logger

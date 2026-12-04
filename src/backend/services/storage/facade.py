@@ -11,7 +11,7 @@
   ``storage.write.<key>``;
 * выдача presigned-ссылки (presign) требует capability
   ``storage.presign.<key>`` — ссылка даёт клиенту прямой доступ
-  к бакету, поэтому это не чтение (Wave 13, Q6).
+  к бакету, поэтому это не чтение (Q6).
 
 При отсутствии ``capability_check`` (unit-тесты) — capability-проверка
 пропускается.
@@ -202,12 +202,12 @@ class StorageFacade:
             self._check(effective_plugin(self._plugin), "storage.write", key)
 
     def _assert_presign(self, key: str) -> None:
-        """Проверка capability для выдачи presigned-ссылки (Wave 13, Q6)."""
+        """Проверка capability для выдачи presigned-ссылки (Q6)."""
         if self._check is not None:
             self._check(effective_plugin(self._plugin), "storage.presign", key)
 
     async def _check_quota(self, key: str, size_bytes: int) -> None:
-        """Per-tenant upload quota gate (cycle 271, CRITICAL-02).
+        """Per-tenant upload quota gate (CRITICAL-02).
 
         ``tenant_file_quota`` был полностью реализован, но не имел ни одного
         вызывающего — ни один upload не проверялся. Здесь фасад становится
@@ -287,7 +287,7 @@ class StorageFacade:
     async def upload_stream(
         self, key: str, data: Any, *, content_type: str | None = None
     ) -> str:
-        """Загрузить объект из async-stream или bytes (S176 fix).
+        """Загрузить объект из async-stream или bytes.
 
         Автоматически использует multipart upload для больших данных
         (>5MB) чтобы не буферизовать всё в памяти. Для маленьких
@@ -384,7 +384,7 @@ class StorageFacade:
         """Сгенерировать presigned URL.
 
         Требует capability ``storage.presign.<key>``: ссылка даёт клиенту
-        прямой доступ к бакету (Wave 13, Q6).
+        прямой доступ к бакету (Q6).
 
         Raises:
             CapabilityDeniedError: недостаточно прав.

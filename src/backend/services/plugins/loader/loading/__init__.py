@@ -1,4 +1,4 @@
-"""LoadingMixin package (S63 W1 decomp from loading.py 496 LOC).
+"""LoadingMixin package.
 
 5 methods decomposed в 2 mixin files + state.py:
 - ``loader_mixin.py`` (2): _load_one (BIG 253 LOC), _instantiate
@@ -19,14 +19,12 @@ if TYPE_CHECKING:
 
 
 from src.backend.services.plugins.loader.loading.frontend_mixin import (
-    FrontendMixin,  # S63 W1: MRO
+    FrontendMixin,  # MRO
 )
-from src.backend.services.plugins.loader.loading.loader_mixin import (
-    LoaderMixin,  # S63 W1: MRO
-)
+from src.backend.services.plugins.loader.loading.loader_mixin import LoaderMixin  # MRO
 from src.backend.services.plugins.loader.loading.state import (
-    LoadedPlugin,  # S63 W1: re-export
-    PluginInventoryConflictError,  # S63 W1: re-export
+    LoadedPlugin,
+    PluginInventoryConflictError,
 )
 
 __all__ = ("LoadedPlugin", "LoadingMixin", "PluginInventoryConflictError")

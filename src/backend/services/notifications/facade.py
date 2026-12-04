@@ -1,6 +1,6 @@
 """NotificationsFacade — unified umbrella над MessagingFacade + AppriseService.
 
-S174: объединяет два параллельных notification-стека:
+объединяет два параллельных notification-стека:
 - ``services.messaging.facade.MessagingFacade`` — Email/Telegram/Webhook/Express
 - ``services.notifications.apprise_service`` — multi-channel через apprise
 
@@ -227,7 +227,7 @@ class NotificationsFacade:
             if await facade.is_available(channel):
                 return True
         except (ConnectionError, TimeoutError, AttributeError) as probe_exc:
-            # D-A1-04 fix (cycle 29): narrow exceptions + observability.
+            # D-A1-04 fix: narrow exceptions + observability.
             # Bare `except Exception` маскировал любые ошибки пробы messaging
             # backend (e.g. RabbitMQ/Redis временно недоступны).
             from src.backend.core.logging import get_logger

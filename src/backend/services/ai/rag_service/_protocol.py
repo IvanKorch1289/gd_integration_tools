@@ -1,6 +1,6 @@
 """Structural protocol for RAGService mixins.
 
-Sprint 36 (tech-debt): объявляет cross-mixin атрибуты и методы,
+объявляет cross-mixin атрибуты и методы,
 чтобы mypy видел ``self._cache`` / ``self.search`` и т.д. внутри миксинов.
 """
 

@@ -1,5 +1,5 @@
 # ruff: noqa: F821 — `ActionHandlerSpec` resolved via module-level __getattr__ proxy (Sprint 226)
-"""Jupyter Hub actions для DSL (S170 NEW).
+"""Jupyter Hub actions для DSL (NEW).
 
 Регистрирует action ``jupyter.hub_run`` в :class:`ActionHandlerRegistry`.
 
@@ -34,7 +34,7 @@ from src.backend.services.jupyter.hub_run_orchestrator import (
 )
 
 if TYPE_CHECKING:
-    pass  # ActionHandlerSpec resolved via module-level __getattr__ proxy (Sprint 226)
+    pass  # ActionHandlerSpec resolved via module-level __getattr__ proxy
 
 _logger = get_logger("services.jupyter.hub_actions")
 
@@ -116,7 +116,7 @@ def register_jupyter_hub_actions(registry: Any) -> list[str]:
         Список зарегистрированных action-имён.
 
     """
-    # ActionHandlerSpec resolved via module-level __getattr__ proxy (Sprint 226)
+    # ActionHandlerSpec resolved via module-level __getattr__ proxy
 
     # T3-фикс (2026-09-06): LOAD_GLOBAL не вызывает module __getattr__,
     # поэтому bare `ActionHandlerSpec` падал NameError. Резолвим явно.
@@ -153,7 +153,7 @@ def register_jupyter_hub_actions(registry: Any) -> list[str]:
 __all__ = ("get_jupyter_hub_run_service", "register_jupyter_hub_actions")
 
 
-# Sprint 226: lazy __getattr__ proxy for ActionHandlerSpec
+# lazy __getattr__ proxy for ActionHandlerSpec
 _LAZY_MAP: dict[str, tuple[str, str]] = {
     "ActionHandlerSpec": (
         "src.backend.dsl.commands.action_registry",

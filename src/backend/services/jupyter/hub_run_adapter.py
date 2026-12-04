@@ -1,4 +1,4 @@
-"""Hub-run adapter function для DSL ``call_function`` step (S170 NEW).
+"""Hub-run adapter function для DSL ``call_function`` step (NEW).
 
 Позволяет вызывать ``run_hub_notebook`` из YAML без прямого импорта::
 

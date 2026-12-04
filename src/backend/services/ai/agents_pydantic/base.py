@@ -1,6 +1,6 @@
 """Базовый класс typed-агентов поверх PydanticAI + LiteLLMGateway.
 
-Sprint 3 W1 К4 Шаг 3: добавлен prod-config (retry / fallback model /
+К4 Шаг 3: добавлен prod-config (retry / fallback model /
 structured-output strict) с lazy-применением через tenacity. Совместим с
 PydanticAI 0.5.x — внутренний API ``Agent.run`` не изменён.
 """
@@ -115,7 +115,7 @@ class BasePydanticAgent[ResultT: BaseModel]:
             ``fallback`` (попытаться через fallback_model). ``warn`` —
             залогировать и вернуть результат как есть.
 
-    Sprint 4 уберёт adapter-shim ``LiteLLMModel`` и привяжет
+    уберёт adapter-shim ``LiteLLMModel`` и привяжет
     ``pydantic_ai_litellm`` напрямую.
 
     """
@@ -157,7 +157,7 @@ class BasePydanticAgent[ResultT: BaseModel]:
     def _ensure_gateway(self) -> Any:
         if self._gateway is not None:
             return self._gateway
-        # S85 W2 (V2 P0 #1): pre-flight enforcement check.
+        # (V2 P0 #1): pre-flight enforcement check.
         # Bypass через LiteLLMGateway запрещён. Если ai_gateway_enforce=False
         # — бросаем AIGatewayEnforcementRequiredError.
         from src.backend.core.ai.errors import AIGatewayEnforcementRequiredError

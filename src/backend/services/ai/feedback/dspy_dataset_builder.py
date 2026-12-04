@@ -1,4 +1,4 @@
-"""DSPy dataset builder из labeled-feedback (Sprint 11 K4 W5).
+"""DSPy dataset builder из labeled-feedback.
 
 Берёт labeled feedback из :class:`AIFeedbackService` и строит DSPy-
 совместимый dataset (``list[dspy.Example]``). DSPy импортируется лениво

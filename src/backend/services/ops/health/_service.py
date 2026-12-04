@@ -1,6 +1,5 @@
 """ProcessorHealthService — координатор processor-specific health-checks.
 
-W9 P2-13 Phase 4 (cycle 153): извлечено из ``services/ops/health.py``
 (609 LOC god-module).
 
 Регистрирует именованные async-checks через ``register_check``, выполняет их
@@ -112,7 +111,7 @@ class ProcessorHealthService:
                     latency_ms=(time.monotonic() - start) * 1000,
                 )
 
-        # Sprint 8A K3 W10: TaskGroup вместо asyncio.gather для structured
+        # A K3 W10: TaskGroup вместо asyncio.gather для structured
         # concurrency. _run_one уже ловит все exceptions внутри, поэтому
         # TaskGroup тут не auto-cancel'ит siblings.
         async with asyncio.TaskGroup() as tg:

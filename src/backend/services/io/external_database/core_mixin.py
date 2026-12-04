@@ -44,7 +44,7 @@ from src.backend.services.io.external_database._protocol import (
 
 
 class CoreMixin(_ExternalDatabaseProtocol):
-    """core execute flow (execute BIG 59 LOC, _validate_request, _build_db_params) для ExternalDatabaseService. S63 W4 extraction."""
+    """core execute flow (execute BIG 59 LOC, _validate_request, _build_db_params) для ExternalDatabaseService. extraction."""
 
     __slots__ = ()
 

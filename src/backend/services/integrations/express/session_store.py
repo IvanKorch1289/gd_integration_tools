@@ -1,4 +1,4 @@
-"""Protocol ``ExpressSessionStore`` + DTO (Wave 9.2.4).
+"""Protocol ``ExpressSessionStore`` + DTO.
 
 Сессии Express-бота. TTL-индекс по ``last_activity_at`` (1 час
 неактивности → авто-удаление).

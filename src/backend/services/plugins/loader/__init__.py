@@ -1,4 +1,4 @@
-"""PluginLoader package (S52 W3 decomp from loader.py 724 LOC).
+"""PluginLoader package.
 
 14 methods decomposed в 3 mixin files:
 - ``discovery.py`` (2): _topo_sort_non_blocked, _reorder_manifest_paths
@@ -28,37 +28,33 @@ from src.backend.core.plugin_runtime.compat_checker import (
     CompatViolation,
     check_compatibility,
 )
-from src.backend.core.plugin_runtime.manifest_toml import (  # S52 W3: needed for _load_one's compat_violations
+from src.backend.core.plugin_runtime.manifest_toml import (  # needed for _load_one's compat_violations
     PluginManifest,
     PluginManifestError,
     load_plugin_manifest,
 )
 from src.backend.services.plugins.loader.discovery import (
-    DiscoveryMixin,  # S52 W3: MRO
-    LoadedPlugin,  # S52 W3: re-export для backward compat
-    PluginInventoryConflictError,  # S52 W3: re-export для backward compat
+    DiscoveryMixin,  # MRO
+    LoadedPlugin,
+    PluginInventoryConflictError,
 )
 from src.backend.services.plugins.loader.loading import (
-    LoadingMixin,  # S52 W3: MRO as LoadingMixin  # S52 W3: MRO
+    LoadingMixin,  # MRO as LoadingMixin # MRO
 )
-from src.backend.services.plugins.loader.models_discovery import (  # cycle-15: D-AUDIT-1502
+from src.backend.services.plugins.loader.models_discovery import (  # D-AUDIT-1502
     ManifestWithPath,
     load_plugin_manifests_for_migrations,
 )
-from src.backend.services.plugins.loader.validation import (
-    ValidationMixin,  # S52 W3: MRO
-)
+from src.backend.services.plugins.loader.validation import ValidationMixin  # MRO
 
-_logger = get_logger(
-    "services.plugins.loader"
-)  # S52 W3: re-defined for backward compat
+_logger = get_logger("services.plugins.loader")  # re-defined for backward compat
 
 __all__ = (
     "LoadedPlugin",
-    "ManifestWithPath",  # cycle-15: D-AUDIT-1502
+    "ManifestWithPath",  # D-AUDIT-1502
     "PluginInventoryConflictError",
     "PluginLoader",
-    "load_plugin_manifests_for_migrations",  # cycle-15: D-AUDIT-1502
+    "load_plugin_manifests_for_migrations",  # D-AUDIT-1502
 )
 
 
@@ -67,13 +63,13 @@ class PluginLoader(DiscoveryMixin, ValidationMixin, LoadingMixin):  # type: igno
 
     ADR-042 R1.2: V11 plugin loader (in-tree extensions/<name>/, no entry_points).
 
-    S133 W4 MRO: ValidationMixin ДО LoadingMixin, чтобы concrete реализации
+    MRO: ValidationMixin ДО LoadingMixin, чтобы concrete реализации
     ``_check_inventory_collisions`` / ``_record_owners`` из ValidationMixin
     брались до Protocol-заглушек в ``_LoadingProtocol`` (иначе mypy считает
     класс abstract).
     """
 
-    # State attrs set in __init__ (S52 W3: class-level annotations for mypy MRO)
+    # State attrs set in __init__ (class-level annotations for mypy MRO)
     _extensions_dir: Path
     _gate: CapabilityGate
     _actions: ActionRegistryProtocol
@@ -130,12 +126,12 @@ class PluginLoader(DiscoveryMixin, ValidationMixin, LoadingMixin):  # type: igno
     async def discover_and_load(self) -> tuple[LoadedPlugin, ...]:
         """Сканировать ``extensions/`` и загрузить все ``plugin.toml``.
 
-        Sprint 14 W1: перед `_load_one` собирает все валидные манифесты
+        перед `_load_one` собирает все валидные манифесты
         и прогоняет через :func:`check_compatibility`. Плагины с
         нарушениями compatibility-матрицы помечаются ``status="failed"``
         ещё до import_module.
 
-        Sprint 16 K5-W1 (L8-P1-1): после compat-check выполняется
+        (L8-P1-1): после compat-check выполняется
         topological sort не-blocked плагинов по
         ``compatibility.requires_plugins`` через
         :class:`PluginGraphResolver`. Гарантирует bootstrap-порядок
@@ -223,7 +219,7 @@ class PluginLoader(DiscoveryMixin, ValidationMixin, LoadingMixin):  # type: igno
     async def shutdown_one(self, plugin_name: str) -> bool:
         """Graceful shutdown одного плагина (per-plugin unload).
 
-        B-04 fix (S176 cycle 33): hot_swap ранее дёргал ``shutdown_all``,
+        B-04 fix: hot_swap ранее дёргал ``shutdown_all``,
         что затрагивало ВСЕ загруженные плагины (включая не-целевые).
         Per-plugin shutdown — минимальная инвазивная операция:
 
@@ -262,7 +258,7 @@ class PluginLoader(DiscoveryMixin, ValidationMixin, LoadingMixin):  # type: igno
                 OSError,
                 TypeError,
             ) as shutdown_exc:
-                # cycle-9/D-AUDIT-958: narrow exceptions + observability.
+                # D-AUDIT-958: narrow exceptions + observability.
                 # ImportError — plugin dep missing, AttributeError — plugin
                 # API change, RuntimeError — plugin shutdown failure,
                 # OSError — file/network cleanup, TypeError — wrong arg type.
@@ -293,7 +289,7 @@ class PluginLoader(DiscoveryMixin, ValidationMixin, LoadingMixin):  # type: igno
                 if owner_name == plugin_name:
                     kind_map.pop(owner_key, None)
 
-        # Cycle 33 S176: emit audit event для security observability.
+        # emit audit event для security observability.
         # hot_swap часто вызывается из admin-endpoint'а — операторам
         # нужно видеть, какие плагины были выгружены и в каком
         # контексте (per-plugin shutdown vs full unload).
@@ -315,7 +311,7 @@ class PluginLoader(DiscoveryMixin, ValidationMixin, LoadingMixin):  # type: igno
             AttributeError,
             RuntimeError,
         ) as audit_exc:  # pragma: no cover — audit must never block
-            # cycle-9/D-AUDIT-937: narrow exceptions + observability.
+            # D-AUDIT-937: narrow exceptions + observability.
             # ImportError — audit facade missing, AttributeError — schema
             # change, RuntimeError — backend unavailable. Bare `except
             # Exception` маскировал unrelated runtime errors.
@@ -330,7 +326,7 @@ class PluginLoader(DiscoveryMixin, ValidationMixin, LoadingMixin):  # type: igno
         return True
 
 
-# Backward-compat singleton accessor (S168 W15-17 deprecation shim).
+# Backward-compat singleton accessor (deprecation shim).
 # The new PluginLoader requires explicit DI (extensions_dir, capability_gate,
 # action_registry, repository_registry, processor_registry, core_version);
 # use the constructor directly. This function is kept for startup.py:421

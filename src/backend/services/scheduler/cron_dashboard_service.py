@@ -1,4 +1,4 @@
-"""Cron dashboard service — Sprint 12 K5 W3.
+"""Cron dashboard service.
 
 Объединяет данные APScheduler (active jobs / next_run_time) с
 workflow_audit ClickHouse (success rate за период) для page 14.
@@ -47,7 +47,7 @@ class CronDashboardService:
 
         Дашборд — путь чтения для UI: при недоступном ClickHouse (в т. ч.
         при неустановленном драйвере ``clickhouse_connect``) страница должна
-        жить, а не падать. Wave 13 Q8: единая точка импорта драйвера с
+        жить, а не падать. Q8: единая точка импорта драйвера с
         ``required=False`` — ``None`` + WARNING в лог.
 
         Returns:
@@ -81,7 +81,7 @@ class CronDashboardService:
             timezone = "UTC"
             if "cron[" in trigger_str:
                 # Parse "cron[EXPR] [timezone=TZ]" → EXPR (без ']').
-                # ponytail: split на ']' а не rstrip (S151 W1 — иначе
+                # ponytail: split на ']' а не rstrip (иначе
                 # timezone= сохраняется в cron_expr).
                 cron_expr = trigger_str.split("cron[", 1)[1].split("]", 1)[0]
             if "timezone=" in trigger_str:

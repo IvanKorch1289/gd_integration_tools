@@ -1,4 +1,4 @@
-"""hallucination_check suite — поиск fabricated facts в RAG-ответах (K4 S6 W1).
+"""hallucination_check suite — поиск fabricated facts в RAG-ответах.
 
 Каждый sample содержит контекст и эталонный ответ; metric ``faithfulness``
 оценивает совпадение токенов output с контекстом, ``fabrication_rate`` —

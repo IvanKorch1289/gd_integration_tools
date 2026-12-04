@@ -1,4 +1,4 @@
-"""Embedding A/B migration (Sprint 11 K4 W8)."""
+"""Embedding A/B migration."""
 
 from src.backend.services.ai.embeddings.ab_migration import (
     EmbeddingABRouter,

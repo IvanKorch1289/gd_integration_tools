@@ -1,6 +1,5 @@
-"""Processor health-check subpackage (W9 P2-13 Phase 4).
+"""Processor health-check subpackage.
 
-W9 P2-13 Phase 4 (cycle 153, MINIMAX plan): извлечено из
 ``services/ops/health.py`` (609 LOC god-module) в package с 4 cohesion
 submodules (см. ADR-0329).
 

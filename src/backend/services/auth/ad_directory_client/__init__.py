@@ -1,4 +1,4 @@
-"""AD directory client package (S67 W4 decomp from ad_directory_client.py 457 LOC).
+"""AD directory client package.
 
 4 classes -> 2 files (per-concern):
 - ``state.py``: AdAuthError + AdServerConfig + AdSearchEntry (3 data classes)
@@ -9,13 +9,11 @@ Backward-compat: ``from src.backend.services.auth.ad_directory_client import AdD
 
 from __future__ import annotations
 
-from src.backend.services.auth.ad_directory_client.client import (
-    AdDirectoryClient,  # S67 W4: re-export
-)
+from src.backend.services.auth.ad_directory_client.client import AdDirectoryClient
 from src.backend.services.auth.ad_directory_client.state import (
-    AdAuthError,  # S67 W4: re-export
-    AdSearchEntry,  # S67 W4: re-export
-    AdServerConfig,  # S67 W4: re-export
+    AdAuthError,
+    AdSearchEntry,
+    AdServerConfig,
 )
 
 __all__ = ("AdAuthError", "AdDirectoryClient", "AdSearchEntry", "AdServerConfig")

@@ -1,4 +1,4 @@
-"""AnalyticsAgent — агрегации Polars + SQL-запросы DuckDB (Wave 8.7).
+"""AnalyticsAgent — агрегации Polars + SQL-запросы DuckDB.
 
 Загружает ``@agent_tool``-функции из ``plugins/example_plugin/tools/
 analytics_tools.py`` и предоставляет единый ``invoke(prompt, payload)``
@@ -97,7 +97,7 @@ class AnalyticsAgent:
                 return {"success": False, "tool": target.id, "error": str(exc)}
 
         # Без указанного инструмента возвращаем каталог — LangGraph wiring
-        # будет добавлен в отдельной волне (Wave 8.7+).
+        # будет добавлен в отдельной волне.
         return {
             "success": True,
             "mode": "catalog",

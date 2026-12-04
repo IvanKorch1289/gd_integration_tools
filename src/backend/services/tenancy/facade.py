@@ -1,4 +1,4 @@
-"""TenantFacade — unified facade для tenant operations (S183 I-4).
+"""TenantFacade — unified facade для tenant operations (I-4).
 
 Закрывает gap — нет явного facade для multi-tenancy. Extensions и DSL
 могут использовать единый entry-point:
@@ -79,7 +79,7 @@ class TenantFacade:
 
             return ctx.tenant_id == SYSTEM_TENANT_ID
         except (ImportError, AttributeError) as tenant_exc:
-            # D-A1-04 fix (cycle 32): narrow exceptions + observability.
+            # D-A1-04 fix: narrow exceptions + observability.
             # Bare `except Exception` маскировал security-critical
             # SYSTEM_TENANT_ID import failure → silent permission grant.
             from src.backend.core.logging import get_logger
@@ -111,7 +111,7 @@ class TenantFacade:
     async def with_tenant(
         self, tenant_id: str, principal_id: str | None = None
     ) -> AsyncIterator[TenantContext]:
-        """Async context manager для scoped tenant (S193 fix).
+        """Async context manager для scoped tenant.
 
         Ставит **канонический** :class:`src.backend.core.tenancy.TenantContext`
         (аудит Z-07): раньше сюда клался :class:`CapabilityTenant` (атрибут

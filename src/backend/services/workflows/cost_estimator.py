@@ -1,4 +1,4 @@
-"""WorkflowCostEstimator — Sprint 12 K3 W3 + K4 W2.
+"""WorkflowCostEstimator.
 
 Pre-run estimation для workflow:
 
@@ -36,7 +36,7 @@ if TYPE_CHECKING:  # pragma: no cover
 
 @dataclass(frozen=True, slots=True)
 class LLMCostBreakdown:
-    """Детализация LLM-стоимости по моделям (S12 K4 W2)."""
+    """Детализация LLM-стоимости по моделям."""
 
     per_model: dict[str, Decimal] = field(default_factory=dict)
     total_usd: Decimal = Decimal(0)
@@ -79,7 +79,7 @@ class WorkflowCostEstimator:
 
         Raises:
             ClickHouseDriverError: Драйвер ``clickhouse_connect`` не установлен
-                (Wave 13 Q8: fail-loud — молчаливый учёт стоимости хуже
+                (Q8: fail-loud — молчаливый учёт стоимости хуже
                 явной ошибки).
 
         """
@@ -190,7 +190,7 @@ class WorkflowCostEstimator:
 
     @staticmethod
     def _estimate_llm_cost(decl: Any, *, sample_size: int) -> LLMCostBreakdown | None:
-        """Sprint 12 K4 W2 — оценка LLM-стоимости на основе activity-types.
+        """оценка LLM-стоимости на основе activity-types.
 
         Сканирует ``decl.steps`` на activity с ``args.model_id`` (или
         ``function`` начинающийся с ``services.ai.``) и умножает на

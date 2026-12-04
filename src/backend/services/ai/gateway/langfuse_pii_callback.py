@@ -1,6 +1,6 @@
 """Re-export шим: реализация перенесена в ``core.ai.gateway.langfuse_pii_callback``.
 
-Инверсия зависимости (волна 33, LAYERS): ядро не должно зависеть от
+Инверсия зависимости (LAYERS): ядро не должно зависеть от
 ``services``. Реализация переехала в core, публичный путь импорта
 ``src.backend.services.ai.gateway.langfuse_pii_callback`` сохранён шимом.
 """
