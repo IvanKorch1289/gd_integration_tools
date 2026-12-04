@@ -1,7 +1,7 @@
-"""Smoke-тесты scaffold :class:`PolicyResolver` (Sprint 25 W2, ADR-NEW-20).
+"""Smoke-тесты scaffold :class:`PolicyResolver` (ADR-NEW-20).
 
 В scaffold-фазе resolver всегда возвращает ``None`` (полная реализация —
-Wave S25 W2 после accept ADR-NEW-20). Тесты проверяют API-контракт и
+после accept ADR-NEW-20). Тесты проверяют API-контракт и
 glob-matcher логику.
 """
 
@@ -14,7 +14,7 @@ from src.backend.core.ai.policy.resolver import PolicyNotResolvedError, PolicyRe
 
 @pytest.mark.asyncio
 async def test_resolver_returns_none_in_scaffold() -> None:
-    """Scaffold-резолвер не находит policy (S25 W2 carryover)."""
+    """Scaffold-резолвер не находит policy (carryover)."""
     resolver = PolicyResolver()
     policy = await resolver.resolve(workflow_id="credit_check", tenant_id="t-1")
     assert policy is None

@@ -1,4 +1,4 @@
-"""Unit tests для Airflow-style sensors (S55 W3).
+"""Unit tests для Airflow-style sensors.
 
 Apache Airflow Sensor: https://airflow.apache.org/docs/apache-airflow/stable/core-concepts/sensors.html
 """
@@ -112,7 +112,7 @@ class TestSqlSensor:
         assert result is False
         assert (
             mock_connect.await_count >= 1
-        )  # S153 W4d: polling — multiple attempts until timeout
+        )  # polling — multiple attempts until timeout
         mock_conn.close.assert_awaited()
 
     @pytest.mark.asyncio
@@ -253,9 +253,7 @@ class TestHttpSensor:
                 trigger=_trigger(timeout_s=0.1, poll=0.5), input={}
             )
         assert result is False
-        assert (
-            MockClient.call_count >= 1
-        )  # S153 W4d: polling — multiple attempts until timeout
+        assert MockClient.call_count >= 1  # polling — multiple attempts until timeout
         assert mock_client.request.await_count >= 1
 
     @pytest.mark.asyncio
@@ -273,7 +271,7 @@ class TestHttpSensor:
                 trigger=_trigger(timeout_s=0.1, poll=0.5), input={}
             )
         assert result is False
-        assert MockClient.call_count >= 1  # S153 W4d: retry-loop
+        assert MockClient.call_count >= 1  # retry-loop
         assert mock_client.request.await_count >= 1
 
 
@@ -283,7 +281,7 @@ class TestHttpSensor:
 def _patch_aiobotocore(monkeypatch, session_cls) -> None:
     """Подменяет ``aiobotocore.get_session()`` на fake-сессию.
 
-    Cycle 172: S3Sensor переведён с ``aioboto3`` на ``aiobotocore``
+    S3Sensor переведён с ``aioboto3`` на ``aiobotocore``
     (см. аудит CRITICAL-06). Тесты, которые раньше подменяли
     ``sys.modules["aioboto3"]`` и ждали пропуска при его отсутствии,
     теперь работают на реальной зависимости.

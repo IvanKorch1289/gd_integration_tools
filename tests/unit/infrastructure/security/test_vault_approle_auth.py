@@ -1,4 +1,4 @@
-"""TDD: VaultCertBackend AppRole auth (S171 M21, D255)."""
+"""TDD: VaultCertBackend AppRole auth (D255)."""
 
 from __future__ import annotations
 
@@ -12,14 +12,14 @@ import pytest
 def _mock_hvac(monkeypatch: pytest.MonkeyPatch) -> None:
     """Подменить модуль ``hvac`` на время тестов (D255: lazy import).
 
-    Раньше подмена делалась на уровне модуля и **не откатывалась**: fake
-    ``hvac`` оставался в ``sys.modules`` для всех следующих тестов
-    воркера → ``import hvac.exceptions`` падал с «'hvac' is not a package»,
-    а Vault-источник настроек вел себя иначе (order-dependent падения,
-    волна 33).
+        Раньше подмена делалась на уровне модуля и **не откатывалась**: fake
+        ``hvac`` оставался в ``sys.modules`` для всех следующих тестов
+        воркера → ``import hvac.exceptions`` падал с «'hvac' is not a package»,
+        а Vault-источник настроек вел себя иначе (order-dependent падения,
+    ).
 
-    Yields:
-        None — подмена действует только внутри теста.
+        Yields:
+            None — подмена действует только внутри теста.
 
     """
     mock_hvac = MagicMock()

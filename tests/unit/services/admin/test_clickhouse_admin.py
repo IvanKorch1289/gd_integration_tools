@@ -1,4 +1,4 @@
-"""S44 W8: tests for clickhouse_admin lazy proxy (W6 added audit,
+"""tests for clickhouse_admin lazy proxy (W6 added audit,
 W7 capability_adapter; W8 closes clickhouse_admin — broken import
 revealed + fixed).
 

@@ -1,4 +1,4 @@
-"""Unit-тесты JqProcessor — Wave [wave:s5/k3-w1-processor-pack-1]."""
+"""Unit-тесты JqProcessor."""
 
 from __future__ import annotations
 

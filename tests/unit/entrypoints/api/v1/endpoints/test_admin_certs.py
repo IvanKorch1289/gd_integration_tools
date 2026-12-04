@@ -1,4 +1,4 @@
-"""TDD: list_expiring admin endpoint (S171 M21, D256).
+"""TDD: list_expiring admin endpoint (D256).
 
 Per M20 plan: GET /admin/certs/expiring?days=N → JSON список
 с {cert_id, expires_at, days_remaining}.

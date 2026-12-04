@@ -1,4 +1,4 @@
-"""Cycle 168 tests: ``DiskCacheBackend`` per-key TTL через expiry sidecar.
+"""tests: ``DiskCacheBackend`` per-key TTL через expiry sidecar.
 
 PROD_READINESS_LOGGING_CACHE_2026-10-20 §1.1: до cycle 168 ``set()``
 игнорировал ``ttl``, что приводило к stale data после primary TTL expiry.

@@ -1,4 +1,4 @@
-"""Focused tests for ``core.docs_generator`` (Wave 2 DX #60)."""
+"""Focused tests for ``core.docs_generator`` (DX #60)."""
 
 from __future__ import annotations
 

@@ -1,4 +1,4 @@
-"""S177 M2: AIGateway production fail-closed wiring guard (regression tests).
+"""AIGateway production fail-closed wiring guard (regression tests).
 
 Покрывает ``AIGateway._enforce_production_wiring`` — guard обязательных
 DI-зависимостей (policy_resolver, capability_gate, token_budget) на
@@ -64,7 +64,7 @@ async def test_production_wiring_error_is_enforcement_error() -> None:
     Endpoint-обработчики, которые ловят AIGatewayEnforcementRequiredError
     для маппинга в 503, должны также ловить новый класс.
 
-    Round 40 fix: ``AIGatewayProductionWiringError`` теперь subclass
+    ``AIGatewayProductionWiringError`` теперь subclass
     ``AIGatewayEnforcementRequiredError`` (был bare ``RuntimeError``).
     """
     from src.backend.core.ai.errors import (
@@ -178,7 +178,7 @@ async def test_staging_no_di_does_not_raise(monkeypatch: pytest.MonkeyPatch) -> 
 def test_production_wiring_error_str_lists_all_missing() -> None:
     """Текст ошибки содержит все три обязательных имени.
 
-    Round 41 fix: тест использует canonical API ``missing=tuple[str, ...]``
+    тест использует canonical API ``missing=tuple[str, ...]``
     (вместо ошибочного single-string как в original forward-looking design).
     ``__str__`` форматирует ``missing ['policy_resolver', ...]``.
     """
@@ -215,7 +215,7 @@ def test_enforce_production_wiring_is_idempotent() -> None:
 
 
 def test_aigateway_stores_token_budget_attribute() -> None:
-    """AIGateway хранит _token_budget (регрессия S177 M2 guard).
+    """AIGateway хранит _token_budget (регрессия guard).
 
     Guard полагается на ``self._token_budget``; если кто-то выпилит
     атрибут в __init__, production-wiring fail-closed сломается
@@ -226,7 +226,7 @@ def test_aigateway_stores_token_budget_attribute() -> None:
     budget = MagicMock(name="TokenBudget")
     gateway = AIGateway(token_budget=budget)
     # ``_token_budget`` — instance-attr, проставляется в __init__ facade.
-    # Слот не обязателен; mixin family допускает запись (см. S141 W2).
+    # Слот не обязателен; mixin family допускает запись (см.).
     assert getattr(gateway, "_token_budget", None) is budget
     # Подтверждаем, что тот же атрибут доступен и через mixin protocol —
     # EnforcedInvokeMixin._enforce_token_budget_pre_call полагается

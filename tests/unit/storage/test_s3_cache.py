@@ -7,7 +7,7 @@
     * delete — S3.delete_object + инвалидация Redis.
     * TTL < 60 сек — кэширование отключается, каждый get идёт в S3.
     * Missing в S3 → None, кэш не наполняется.
-    * Cycle 35 B-03 storage: tenant prefix в cache keys
+    * B-03 storage: tenant prefix в cache keys
       (закрывает cache poisoning в storage layer).
 """
 
@@ -151,14 +151,14 @@ async def test_missing_object_returns_none_and_does_not_cache() -> None:
     assert cache.set_calls == 0
 
 
-# ── Cycle 35 B-03 storage: tenant prefix в cache keys ──────────
+# ── B-03 storage: tenant prefix в cache keys ──────────
 
 
 @pytest.fixture(autouse=True)
 def _disable_tenant_cache_prefix(monkeypatch: pytest.MonkeyPatch) -> None:
     """Existing тесты НЕ ожидают tenant prefix (autouse = backward-compat).
 
-    Cycle 35: feature flag default = True (production). Для существующих
+    feature flag default = True (production). Для существующих
     тестов отключаем префикс — поведение идентично pre-fix.
     """
     from src.backend.core.config.features import feature_flags
@@ -214,7 +214,7 @@ def test_cache_key_uses_unscoped_prefix_when_flag_on_but_no_tenant(
 def test_cache_key_no_prefix_when_flag_off() -> None:
     """B-03: при flag=OFF (autouse fixture) — backward-compat поведение.
 
-    Cycle 35: pre-fix формат ``{key_prefix}{key}`` сохраняется когда
+    pre-fix формат ``{key_prefix}{key}`` сохраняется когда
     feature flag выключен (test override / opt-out в production).
     """
     s3, cache = _FakeS3(), _FakeCache()
@@ -230,7 +230,7 @@ def test_cache_key_separates_tenants_under_same_key(
 ) -> None:
     """B-03: разные tenants — разные Redis keys (cache isolation).
 
-    Cycle 35: без tenant prefix, tenant A и tenant B могут
+    без tenant prefix, tenant A и tenant B могут
     перезаписывать друг друга в shared Redis cache. С prefix —
     ключи полностью изолированы.
     """

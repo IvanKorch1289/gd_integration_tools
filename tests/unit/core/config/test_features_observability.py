@@ -16,10 +16,10 @@ class TestObservabilityFlagsClass:
         flags = ObservabilityFlags()
         assert (
             flags.tracing_baggage_strict is True
-        )  # default=True per code (S171 M9 sync)  # default-OFF feature flag
+        )  # default=True per code (sync) # default-OFF feature flag
         assert (
             flags.audit_clickhouse_enabled is True
-        )  # default=True per code (S171 M9 sync)  # default-OFF feature flag
+        )  # default=True per code (sync) # default-OFF feature flag
         # B-series 2026-08-03: opt-in (default OFF) — флаг фиксации
         # ``start_audit_verify`` в startup-хуке (FIX-H5).
         assert flags.audit_hmac_verify_enabled is False
@@ -46,7 +46,7 @@ class TestObservabilityFlagsClass:
         assert "tracing_baggage_strict" in obs_names
         assert "audit_clickhouse_enabled" in obs_names
         assert "audit_hmac_verify_enabled" in obs_names
-        assert len(obs_names) == 3  # +1 Sprint 4.6 (audit_hmac_verify_enabled)
+        assert len(obs_names) == 3  # +1 (audit_hmac_verify_enabled)
         assert len(obs_names) == 3
 
 
@@ -57,10 +57,10 @@ class TestObservabilityFlagsComposition:
         assert hasattr(feature_flags, "audit_hmac_verify_enabled")
         assert (
             feature_flags.tracing_baggage_strict is True
-        )  # default=True per code (S171 M9 sync)  # default-OFF feature flag
+        )  # default=True per code (sync) # default-OFF feature flag
         assert (
             feature_flags.audit_clickhouse_enabled is True
-        )  # default=True per code (S171 M9 sync)  # default-OFF feature flag
+        )  # default=True per code (sync) # default-OFF feature flag
         assert (
             feature_flags.audit_hmac_verify_enabled is False
         )  # B-series 2026-08-03 (opt-in)

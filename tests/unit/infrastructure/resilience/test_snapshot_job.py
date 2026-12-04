@@ -42,7 +42,7 @@ def reset_snapshot_state() -> None:
 def mock_metrics() -> Any:
     """Замоканный metrics_registry с gauge/counter.
 
-    Cycle 29 P1-#4 retrospective fix: patch target updated to canonical
+    retrospective fix: patch target updated to canonical
     core source (was infrastructure.observability which was removed).
     """
     with patch("src.backend.core.utils.metrics_registry.metrics_registry") as reg:

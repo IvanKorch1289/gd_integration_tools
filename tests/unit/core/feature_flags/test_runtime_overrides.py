@@ -1,4 +1,4 @@
-"""Тесты RuntimeFeatureFlagOverrides (Sprint 16 Wave 9, CP-15)."""
+"""Тесты RuntimeFeatureFlagOverrides (CP-15)."""
 
 from __future__ import annotations
 

@@ -1,4 +1,4 @@
-"""Unit tests для Route Triggers (S55 W4).
+"""Unit tests для Route Triggers.
 
 Camel-style ``from(...)`` builders: from_interval, from_webhook, TriggerRegistry.
 """

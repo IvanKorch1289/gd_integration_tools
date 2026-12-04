@@ -1,4 +1,4 @@
-"""S176 #4: тесты для FileWatchProcessor multi-pattern + multi-directory + max_results.
+"""тесты для FileWatchProcessor multi-pattern + multi-directory + max_results.
 
 Проверяет новые параметры:
 - ``patterns`` (tuple из glob patterns, mutually exclusive с ``pattern``)
@@ -26,7 +26,7 @@ def _allow_tmp_dirs(monkeypatch: pytest.MonkeyPatch) -> None:
 
 
 class TestPatterns:
-    """S176 #4: ``patterns`` (tuple) вместо ``pattern`` (str)."""
+    """``patterns`` (tuple) вместо ``pattern`` (str)."""
 
     @pytest.mark.asyncio
     async def test_multiple_patterns_matches_all(self) -> None:
@@ -65,7 +65,7 @@ class TestPatterns:
 
 
 class TestDirectories:
-    """S176 #4: ``directories`` (tuple) вместо ``directory`` (str)."""
+    """``directories`` (tuple) вместо ``directory`` (str)."""
 
     @pytest.mark.asyncio
     async def test_multiple_directories_aggregate_results(self) -> None:
@@ -106,7 +106,7 @@ class TestDirectories:
 
 
 class TestMaxResults:
-    """S176 #4: ``max_results`` cap."""
+    """``max_results`` cap."""
 
     @pytest.mark.asyncio
     async def test_max_results_caps_output(self) -> None:
@@ -142,7 +142,7 @@ class TestMaxResults:
 
 
 class TestExchangePropertyOverrides:
-    """S176 #4: ``watch_directory`` / ``watch_patterns`` / ``watch_max_results`` overrides."""
+    """``watch_directory`` / ``watch_patterns`` / ``watch_max_results`` overrides."""
 
     @pytest.mark.asyncio
     async def test_watch_directory_override(self) -> None:
@@ -206,7 +206,7 @@ class TestExchangePropertyOverrides:
 
 
 class TestValidation:
-    """S176 #4: validation mutual exclusivity + required params."""
+    """validation mutual exclusivity + required params."""
 
     def test_pattern_and_patterns_mutually_exclusive(self) -> None:
         """pattern + patterns → ValueError."""
@@ -231,7 +231,7 @@ class TestValidation:
 
 
 class TestToSpec:
-    """S176 #4: to_spec сериализация."""
+    """to_spec сериализация."""
 
     def test_to_spec_single_dir_single_pattern_backward_compat(self) -> None:
         """Single dir + single pattern → legacy format."""

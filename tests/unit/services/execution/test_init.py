@@ -1,4 +1,4 @@
-"""Unit-тесты ``services.execution`` — coverage ratchet (Post-Plan A Sprint 6).
+"""Unit-тесты ``services.execution`` — coverage ratchet (Post-Plan A).
 
 core/execution services package facade (W14.1 + W22): re-exports 8 symbols —
 DefaultActionDispatcher + get_action_dispatcher + InvocationMode + Invoker

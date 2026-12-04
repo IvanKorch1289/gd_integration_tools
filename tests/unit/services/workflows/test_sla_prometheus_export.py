@@ -1,6 +1,6 @@
-"""Unit-тесты Prometheus export для SLA — Sprint 12 K2 W1.
+"""Unit-тесты Prometheus export для SLA.
 
-ADR-0408 (волна 22): счётчик переехал в
+ADR-0408: счётчик переехал в
 ``src.backend.core.observability.workflow_sla`` (единый источник
 определения метрики для services и infrastructure).
 """

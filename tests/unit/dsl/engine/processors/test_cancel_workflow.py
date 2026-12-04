@@ -1,4 +1,4 @@
-"""Unit-тесты CancelWorkflowProcessor — Sprint 12 K3 W7.
+"""Unit-тесты CancelWorkflowProcessor.
 
 Проверяемые сценарии:
     * cancel по литералу workflow_id;

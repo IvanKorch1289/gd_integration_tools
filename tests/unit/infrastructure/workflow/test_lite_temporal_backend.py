@@ -1,4 +1,4 @@
-"""Smoke-тесты :class:`LiteTemporalBackend` (Sprint 4 К3-D).
+"""Smoke-тесты :class:`LiteTemporalBackend` (К3-D).
 
 Проверяют:
 * :meth:`connect` с mock ``WorkflowEnvironment.start_local`` — backend.client

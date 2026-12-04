@@ -1,4 +1,4 @@
-"""Wave 1.7: CodeSandbox + NoOp + E2B мок."""
+"""CodeSandbox + NoOp + E2B мок."""
 
 from __future__ import annotations
 

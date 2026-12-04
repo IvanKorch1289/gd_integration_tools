@@ -1,4 +1,4 @@
-"""Tests for fastmcp_server (GAP-AI-1, S35)."""
+"""Tests for fastmcp_server (GAP-AI-1)."""
 
 from __future__ import annotations
 

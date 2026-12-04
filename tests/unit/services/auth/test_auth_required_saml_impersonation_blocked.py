@@ -1,10 +1,10 @@
-"""cycle-6/D-AUDIT-601 (SECURITY-P0-001) — end-to-end SAML impersonation blocked.
+"""D-AUDIT-601 (SECURITY-P0-001) — end-to-end SAML impersonation blocked.
 
 End-to-end тест на уровне сервиса: подделка ``saml_session`` cookie /
 ``X-SAML-Session-ID`` header через ``AuthRequiredMiddleware`` НЕ
 проходит как валидный principal.
 
-Реальная CVE-уязвимость (cycle-4 audit):
+Реальная CVE-уязвимость (audit):
     ``auth_selector._verify_saml`` (до cycle-6 fix) принимал ЛЮБОЕ
     значение cookie/header как валидный principal → impersonation.
 

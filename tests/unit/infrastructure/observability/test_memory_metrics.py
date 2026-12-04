@@ -1,4 +1,4 @@
-"""Unit-тесты для MemoryMetricsBackend (cycle 33 L7 cycle 1).
+"""Unit-тесты для MemoryMetricsBackend (
 
 ``MemoryMetricsBackend`` (72 LOC) — in-memory fallback метрик,
 используемый в dev_light профиле и unit-тестах для ассертов
@@ -93,7 +93,7 @@ def test_observe_histogram_preserves_order() -> None:
 def test_observe_histogram_caps_at_1000_entries() -> None:
     """Histogram cap=1000 entries (deque maxlen) — старые записи вытесняются.
 
-    Cycle 33 L7 invariant: histogram для Prometheus обычно cap'ит на
+    invariant: histogram для Prometheus обычно cap'ит на
     разумном размере, чтобы memory не утекала в long-running tests.
     """
     backend = MemoryMetricsBackend()

@@ -1,4 +1,4 @@
-"""Unit-тесты DocsIndexer (Sprint 40 W5, v15 §10 RAG over project docs).
+"""Unit-тесты DocsIndexer (v15 §10 RAG over project docs).
 
 Покрывает 5+ методов DocsIndexer + InMemoryQdrantFallback:
 1. __init__ / defaults / DI

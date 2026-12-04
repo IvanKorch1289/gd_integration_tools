@@ -1,4 +1,4 @@
-"""Тесты Sprint 11 K2 W1 — DistributedRedisRateLimiter."""
+"""Тесты — DistributedRedisRateLimiter."""
 
 from __future__ import annotations
 

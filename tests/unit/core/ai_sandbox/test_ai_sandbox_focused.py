@@ -1,4 +1,4 @@
-"""Focused tests for ``core.ai_sandbox`` (Wave 3 #21 fix).
+"""Focused tests for ``core.ai_sandbox``.
 
 Проверяем:
 - ProcessSandboxConfig валидация.

@@ -1,10 +1,10 @@
-"""Cycle 168 tests: ``TenantCacheBackend`` обёртка для L1/L3 fallback.
+"""tests: ``TenantCacheBackend`` обёртка для L1/L3 fallback.
 
 PROD_READINESS_LOGGING_CACHE_2026-10-20 §1.2: ``memory_fallback`` и
 ``disk_fallback`` НЕ оборачивались в ``TenantCacheBackend`` (только primary).
 Это потенциальная cross-tenant data leak через shared L1/L3.
 
-Cycle 168: service_setup оборачивает все tiers в ``TenantCacheBackend``.
+service_setup оборачивает все tiers в ``TenantCacheBackend``.
 """
 
 from __future__ import annotations
@@ -75,7 +75,7 @@ class TestTenantWrapperFallback:
 
 
 class TestTagIndexSuccessOnly:
-    """Cycle 168 §1.6: ``_tag_index`` обновляется только при successful set."""
+    """§1.6: ``_tag_index`` обновляется только при successful set."""
 
     async def test_tag_index_not_updated_on_total_failure(self) -> None:
         """Если все backend'ы упали — tag НЕ попадает в _tag_index."""

@@ -1,4 +1,4 @@
-"""P0 regression test (Cycle 26, REVIEW_2026-08-27 W-3).
+"""P0 regression test (REVIEW_2026-08-27 W-3).
 
 ai_costs router был restrict'нут до (OPERATOR, SUPER_ADMIN) — без
 READ_ONLY (cost telemetry = sensitive financial data, READ_ONLY выдаётся
@@ -17,7 +17,7 @@ from src.backend.entrypoints.api.v1.endpoints import ai_costs
 
 
 class TestAiCostsRoleRestriction:
-    """Cycle 26: ai_costs router НЕ принимает READ_ONLY."""
+    """ai_costs router НЕ принимает READ_ONLY."""
 
     def test_router_does_not_accept_read_only(self) -> None:
         """READ_ONLY НЕ в allowed roles."""

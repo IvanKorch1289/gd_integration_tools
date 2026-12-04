@@ -1,4 +1,4 @@
-"""Тесты Pydantic-деклараций DSL workflow (Sprint 4 §4.3).
+"""Тесты Pydantic-деклараций DSL workflow (§4.3).
 
 Проверяют:
 * Round-trip ``dict → Declaration → dict`` для каждого типа шага.

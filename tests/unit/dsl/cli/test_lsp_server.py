@@ -1,6 +1,6 @@
 """Smoke-тесты для LSP-сервера DSL.
 
-Wave ``[wave:s6/k3-dsl-linter-lsp]``.
+Wave ````.
 
 Покрытие:
 

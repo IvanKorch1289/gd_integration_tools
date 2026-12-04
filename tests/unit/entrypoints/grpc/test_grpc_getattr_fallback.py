@@ -6,11 +6,11 @@
 если атрибут не установлен явно. Это safety net для gRPC Cython, который
 читает эти атрибуты на каждом servicer method.
 
-Cycle 194 / D-AUDIT-19401: ``__getattr__`` срабатывает ТОЛЬКО для атрибутов,
+D-AUDIT-19401: ``__getattr__`` срабатывает ТОЛЬКО для атрибутов,
 которые не найдены через normal lookup (``hasattr``/``getattr`` возвращает
 ``False`` → ``__getattr__`` вызывается → возвращает ``False``).
 
-Cycle 198 / D-AUDIT-19801: metaclass ``__getattr__`` — intercept ALL lookups.
+D-AUDIT-19801: metaclass ``__getattr__`` — intercept ALL lookups.
 
 Тесты:
 
@@ -23,7 +23,7 @@ from __future__ import annotations
 
 
 def test_getattr_fallback_set_on_all_servicers() -> None:
-    """``__getattr__`` defined на 3 servicer classes (cycle 194 fix)."""
+    """``__getattr__`` defined на 3 servicer classes."""
     from src.backend.entrypoints.grpc.grpc_server import _patch_rpc_methods
     from src.backend.entrypoints.grpc.grpc_server.file_stream import (
         FileStreamGRPCServicer,
@@ -47,7 +47,7 @@ def test_getattr_fallback_set_on_all_servicers() -> None:
 def test_getattr_fallback_returns_false_for_streaming_attrs() -> None:
     """``__getattr__`` возвращает ``False`` для ``request_streaming``/``response_streaming``.
 
-    Применяется когда direct attr lookup fails (cycle 194 safety net).
+    Применяется когда direct attr lookup fails (safety net).
     """
     from src.backend.entrypoints.grpc.grpc_server import _patch_rpc_methods
     from src.backend.entrypoints.grpc.grpc_server.file_stream import (
@@ -90,7 +90,7 @@ def test_getattr_fallback_raises_attributeerror_for_other_attrs() -> None:
 
 
 def test_method_dict_attr_works_daudit_19801() -> None:
-    """Cycle 198 fix: ``method.__dict__[attr] = value`` (NOT metaclass).
+    """``method.__dict__[attr] = value`` (NOT metaclass).
 
     Альтернатива к metaclass-подходу: напрямую модифицируем ``method.__dict__``
     чтобы ``PyObject_GetAttrString(method, "request_streaming")`` находил

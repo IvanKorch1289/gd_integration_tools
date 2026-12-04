@@ -1,4 +1,4 @@
-"""SSE и потолок TTL для presigned-URL (cycle 271, audit MEDIUM-02).
+"""SSE и потолок TTL для presigned-URL (audit MEDIUM-02).
 
 До изменений: presigned-URL не имел верхней границы TTL (``expires_in`` можно
 было задать чему угодно, вплоть до ссылок «навсегда»), а настройки

@@ -1,4 +1,4 @@
-"""Property-based tests for DegradationManager helpers (Sprint 42 W1 C).
+"""Property-based tests for DegradationManager helpers (C).
 
 Covers:
 - mode_at_least: reflexivity, transitivity, antisymmetry, total order

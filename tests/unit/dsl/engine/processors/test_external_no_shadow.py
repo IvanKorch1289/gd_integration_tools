@@ -1,6 +1,6 @@
 """Regression test for D-A7-02 (MCPToolProcessor shadow fix).
 
-D-AUDIT-04 (cycle 1): дубликаты ``MCPToolProcessor`` и ``AgentGraphProcessor``
+D-AUDIT-04: дубликаты ``MCPToolProcessor`` и ``AgentGraphProcessor``
 были удалены из ``src/backend/dsl/engine/processors/external.py``, потому что:
 
 - ``MCPToolProcessor`` — отсутствовал protocol validation (``file://`` attack surface);

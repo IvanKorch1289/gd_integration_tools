@@ -1,6 +1,6 @@
-"""Focused tests: W2 P0-3 Phase 1B — 5 single-file processors migration.
+"""Focused tests: Phase 1B — 5 single-file processors migration.
 
-Cycle 152 (MINIMAX W2 P0-3): strangler_fig, data_lineage, plan_execute_processor,
+strangler_fig, data_lineage, plan_execute_processor,
 reflection_loop_processor, router_specialist_processor — каждый мигрирован
 в canonical location + legacy → re-export shim с DeprecationWarning.
 

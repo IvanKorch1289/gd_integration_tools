@@ -1,4 +1,4 @@
-"""Smoke-тесты для docs scaffold (К10 Sprint-2 Wave 5).
+"""Smoke-тесты для docs scaffold (К10 Sprint-2).
 
 Docs-конфигурация проекта — **mkdocs**, а не Sphinx: B2 (M10.2) перевёл
 сборку на mkdocs-material + mike и удалил sphinx/sphinx-multiversion из

@@ -1,6 +1,6 @@
-"""Unit-тесты ``services.ai.ai_providers`` — coverage ratchet (Post-Plan A Sprint 24).
+"""Unit-тесты ``services.ai.ai_providers`` — coverage ratchet (Post-Plan A).
 
-core/ai/ai_providers service package facade (S68 W4 decomp from 443 LOC → 5 files per-provider):
+core/ai/ai_providers service package facade:
 re-exports 5 symbols (ClaudeProvider + GeminiProvider + OllamaProvider +
 OpenAIProvider classes + register_extended_providers helper). ~10 stmts, 0%.
 
@@ -53,7 +53,7 @@ class TestAiProvidersFacadeAllExports:
         assert len(ai_providers.__all__) == 8
 
     def test_module_docstring_present(self) -> None:
-        """Module docstring описывает AI providers (S68 W4 decomp)."""
+        """Module docstring описывает AI providers."""
         assert ai_providers.__doc__ is not None
         assert (
             "provider" in ai_providers.__doc__.lower() or "S68" in ai_providers.__doc__

@@ -1,4 +1,4 @@
-"""TDD: DSPy feedback loop integration (S171 M28-P1-3, D287).
+"""TDD: DSPy feedback loop integration (D287).
 
 Pattern (D287, Ponytail): thin wrapper над dspy.
 Replace manual LLM optimization with DSPy signature/optimizer.

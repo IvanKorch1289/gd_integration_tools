@@ -1,6 +1,6 @@
 """Tests for ``src.backend.core.di.providers.cdc``.
 
-S170 NEW (Milestone 1) — CDC domain provider (Debezium/Poll/ListenNotify).
+CDC domain provider (Debezium/Poll/ListenNotify).
 """
 
 from __future__ import annotations

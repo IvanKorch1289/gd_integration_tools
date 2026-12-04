@@ -1,4 +1,4 @@
-"""Unit-tests for EmbeddingVectorCache (cycle-1/P3-01).
+"""Unit-tests for EmbeddingVectorCache.
 
 Покрывает:
 - базовые get/set/miss;
@@ -128,7 +128,7 @@ def test_key_is_sha256_hex() -> None:
 def test_defaults_match_baseline() -> None:
     """Defaults: ttl=300s, maxsize=1024 (baseline контракт сохранён)."""
     cache = EmbeddingVectorCache()
-    # cycle-5/D-AUDIT-501 fix: реальные атрибуты на _maxsize/_ttl/_store (не cachetools subobject).
+    # D-AUDIT-501 fix: реальные атрибуты на _maxsize/_ttl/_store (не cachetools subobject).
     assert cache._maxsize == 1024
     assert cache._ttl == 300.0
     assert cache._store.maxsize == 1024

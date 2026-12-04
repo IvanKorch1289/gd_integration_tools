@@ -1,6 +1,6 @@
-"""Unit-тесты ``core.api.security`` — coverage ratchet (S48 W20).
+"""Unit-тесты ``core.api.security`` — coverage ratchet.
 
-core/api/security.py — Sprint 37 facade: re-exports
+core/api/security.py — facade: re-exports
 infrastructure.security (pii_streaming, signatures, CertStore) +
 backward-compat aliases (PiiStreaming, Signatures). 6 statements, 0% coverage.
 
@@ -41,7 +41,7 @@ class TestSecurityFacadeAllExports:
         assert len(security.__all__) == 5
 
     def test_module_docstring_present(self) -> None:
-        """Module docstring описывает Sprint 37 facade."""
+        """Module docstring описывает facade."""
         assert security.__doc__ is not None
         assert "Sprint 37" in security.__doc__
 

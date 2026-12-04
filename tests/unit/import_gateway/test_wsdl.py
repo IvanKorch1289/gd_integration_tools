@@ -1,4 +1,4 @@
-"""W24 — WSDL backend тесты (через zeep)."""
+"""WSDL backend тесты (через zeep)."""
 
 from __future__ import annotations
 

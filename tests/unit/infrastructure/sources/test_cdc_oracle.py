@@ -1,4 +1,4 @@
-"""TDD: CDC Oracle source без Kafka (S171 M18.2).
+"""TDD: CDC Oracle source без Kafka.
 
 Per user directive: "возможность запустить CDC к Oracle и без Kafka".
 Реализация: polling-based CDC source для Oracle через oracledb (async).

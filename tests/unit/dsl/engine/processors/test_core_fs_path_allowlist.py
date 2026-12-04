@@ -1,4 +1,4 @@
-"""Wave 13 Q7 (A) — ядерные FS-процессоры под path-allowlist.
+"""Q7 (A) — ядерные FS-процессоры под path-allowlist.
 
 ``FileWatchProcessor`` (core, ``dsl/engine/processors/file_watch.py``) и
 ``DirectoryScanProcessor`` (deprecated-shim, ``dsl/engine/processors/
@@ -102,7 +102,7 @@ class TestFileWatchPathAllowlist:
     async def test_directories_tuple_outside_allowlist_is_blocked(
         self, tmp_path: Path, monkeypatch: pytest.MonkeyPatch
     ) -> None:
-        """Multi-directory (S176 #4) — каждый каталог проверяется."""
+        """Multi-directory — каждый каталог проверяется."""
         monkeypatch.setenv("DSL_ALLOWED_PATHS", str(tmp_path / "allowed"))
         outside = tmp_path / "outside"
         outside.mkdir()

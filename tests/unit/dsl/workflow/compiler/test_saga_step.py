@@ -1,4 +1,4 @@
-"""Тесты :func:`compile_saga_step` — determinism forward/compensate (Sprint 4 К3-D §4).
+"""Тесты :func:`compile_saga_step` — determinism forward/compensate (К3-D §4).
 
 5 кейсов покрывают critical paths saga-execution:
     1. all-forward-success → no compensate;
@@ -315,7 +315,7 @@ async def test_saga_strict_compensate_raises_on_failure(
     )
     ctx: dict[str, Any] = {"_default_timeout_s": 60.0, "_input": {}}
 
-    # strict_compensate=True: production (step_compilers/flow.py, Cycle 27
+    # strict_compensate=True: production (step_compilers/flow.py,
     # W1+H2) пере-raises ИСХОДНУЮ ошибку forward-шага, а ошибки компенсации
     # присоединяет как __cause__. Раньше тест ждал message="inventory.release",
     # что соответствовало старому поведению «re-raise comp_exc».

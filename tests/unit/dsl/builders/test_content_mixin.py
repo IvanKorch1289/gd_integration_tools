@@ -1,6 +1,6 @@
 """Tests for src.backend.dsl.builders.content_mixin.
 
-Cycle 45 note: wire_tap, multicast, recipient_list methods were removed
+note: wire_tap, multicast, recipient_list methods were removed
 from EIPContentMixin (they shadowed the working ContentMixin versions
 via MRO ordering — the broken implementations stored properties without
 dispatching). The canonical implementations live in content.py and have
@@ -87,7 +87,7 @@ class TestContentEnrich:
         assert last.strategy == "static"
 
 
-# ─── MRO shadowing regression tests (cycle 45) ──────────────────────
+# ─── MRO shadowing regression tests ──────────────────────
 
 
 class TestMRORoutingResolution:
@@ -96,7 +96,7 @@ class TestMRORoutingResolution:
     def test_wire_tap_resolves_to_content_mixin_implementation(
         self, builder: RouteBuilder
     ) -> None:
-        """Cycle 45: wire_tap() must use the working ContentMixin version.
+        """wire_tap must use the working ContentMixin version.
 
         The ContentMixin version takes tap_processors=[...] and creates
         a real WireTapProcessor (dispatching to side channel).
@@ -110,7 +110,7 @@ class TestMRORoutingResolution:
     def test_multicast_resolves_to_content_mixin_implementation(
         self, builder: RouteBuilder
     ) -> None:
-        """Cycle 45: multicast() must use the working ContentMixin version."""
+        """multicast must use the working ContentMixin version."""
         from src.backend.dsl.engine.processors.base import BaseProcessor
 
         branch_proc = MagicMock(spec=BaseProcessor)
@@ -121,7 +121,7 @@ class TestMRORoutingResolution:
     def test_recipient_list_resolves_to_content_mixin_implementation(
         self, builder: RouteBuilder
     ) -> None:
-        """Cycle 45: recipient_list() must use the working ContentMixin version."""
+        """recipient_list must use the working ContentMixin version."""
         b = builder.recipient_list(recipients_expression=lambda exch: ["a", "b"])
         last = b._processors[-1]
         assert isinstance(last, RecipientListProcessor)

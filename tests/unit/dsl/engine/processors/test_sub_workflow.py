@@ -1,4 +1,4 @@
-"""S106 W3 — tests для ``RouteBuilder.sub_workflow()`` + ``SubWorkflowProcessor``.
+"""tests для ``RouteBuilder.sub_workflow`` + ``SubWorkflowProcessor``.
 
 Покрытие:
 

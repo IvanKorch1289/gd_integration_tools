@@ -125,7 +125,7 @@ async def test_ensure_namespace_known_cache(doc_store: SqliteDocStore) -> None:
     assert table1 == table2
 
 
-# ─────────────────── S-30 (Wave 13, Q18): SQL-инъекция через ключ фильтра ───────────────────
+# ─────────────────── S-30 (Q18): SQL-инъекция через ключ фильтра ───────────────────
 
 
 @pytest.mark.asyncio

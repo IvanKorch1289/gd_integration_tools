@@ -7,7 +7,7 @@ import os
 from src.backend.core.config.features import feature_flags
 from src.backend.core.config.features.sprint5_k2 import Sprint5K2Flags
 
-# 5 fields total, all Sprint 5 K2 Resilience+Perf:
+# 5 fields total, all Resilience+Perf:
 #   inbox_fail_closed (W3)
 #   tenacity_finalized (W6)
 #   per_tenant_rate_limit (W7)

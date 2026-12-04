@@ -1,4 +1,4 @@
-"""ADR-0390 (волна 18, кластер G1) — env-override ``DSL_ALLOWED_PATHS``.
+"""ADR-0390 (кластер G1) — env-override ``DSL_ALLOWED_PATHS``.
 
 Регрессия: ``DSL_ALLOWED_PATHS`` — документированный override поверх YAML-профиля
 (ADR-0358 §2), но pydantic-settings для ``list[str]`` требует JSON. Значение

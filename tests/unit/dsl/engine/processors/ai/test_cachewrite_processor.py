@@ -131,7 +131,7 @@ class TestCacheWriteProcessor:
 
 
 class TestCacheWriteProcessorDegradation:
-    """Wave 18 (ADR-0391), дефект 4/7: ошибка фасада не роняет DSL-роут.
+    """(ADR-0391), дефект 4/7: ошибка фасада не роняет DSL-роут.
 
     ``RuntimeError`` провайдера (например, «Memcached-бэкенд требует
     aiomcache») и ``ValueError`` лимита размера значения (дефект 7)

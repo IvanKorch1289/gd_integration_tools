@@ -1,4 +1,4 @@
-"""Unit-тесты WorkflowAuditSink (S12 K1 W1).
+"""Unit-тесты WorkflowAuditSink.
 
 Покрывает:
     1. emit_basic — single event попадает во writer с правильной схемой.

@@ -1,4 +1,4 @@
-"""TDD: Prometheus cert_expired exporter (S171 M23, D259).
+"""TDD: Prometheus cert_expired exporter (D259).
 
 Метрики:
 - cert_expired_total (counter) — всего expired certs

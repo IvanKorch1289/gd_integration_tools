@@ -1,4 +1,4 @@
-"""Unit tests for external database read-replica support (S38.1)."""
+"""Unit tests for external database read-replica support."""
 
 from __future__ import annotations
 

@@ -1,6 +1,6 @@
-"""S67 W4: regression tests для ``jwt_backend.encode()`` (canonical).
+"""regression tests для ``jwt_backend.encode`` (canonical).
 
-S67 W2: ``encode()`` переехал из shim в ``jwt_backend.py`` (canonical).
+``encode`` переехал из shim в ``jwt_backend.py`` (canonical).
 Раньше ``auth_login.py:173`` использовал shim's ``encode(claims, ...)``
 НЕ совместимую с call signature ``encode(subject=..., claims=...)``
 → TypeError маскировался ``try/except``, mock token fallback.

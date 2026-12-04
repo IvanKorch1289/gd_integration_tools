@@ -1,4 +1,4 @@
-"""Тесты ``EnvSecretsBackend`` (Wave 21.3c)."""
+"""Тесты ``EnvSecretsBackend``."""
 
 from __future__ import annotations
 

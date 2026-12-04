@@ -1,4 +1,4 @@
-"""Property-based tests for RuntimeFeatureFlagOverrides (Sprint 42 W1 C-3).
+"""Property-based tests for RuntimeFeatureFlagOverrides (C-3).
 
 Covers invariants of the singleton state machine:
 - Priority: per-tenant override > global override > default

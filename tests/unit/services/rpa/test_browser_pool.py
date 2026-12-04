@@ -1,4 +1,4 @@
-"""Tests for PlaywrightBrowserPool (PERF-6.6 Sprint 14 coverage ratchet).
+"""Tests for PlaywrightBrowserPool (PERF-6.6 coverage ratchet).
 
 Coverage target: browser_pool.py 33% → 70%+.
 """

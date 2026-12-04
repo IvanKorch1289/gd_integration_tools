@@ -1,4 +1,4 @@
-"""Unit-тесты admin_cron router — Sprint 12 K3 W2 + K5 W3.
+"""Unit-тесты admin_cron router.
 
 Тестирует endpoints через FastAPI TestClient + моки scheduler_manager:
     * POST /admin/cron/validate (dry-run preview);
@@ -26,7 +26,7 @@ pytest.importorskip("croniter", reason="croniter не установлен")
 
 @pytest.fixture
 def client_app() -> TestClient:
-    # Cycle 108: auth middleware — bypass require_admin() via injected
+    # auth middleware — bypass require_admin via injected
     # super_admin role (same pattern as test_admin_scheduler_dlq.py,
     # test_admin_model_registry.py, test_admin_ip_restriction.py).
     app = FastAPI()

@@ -1,4 +1,4 @@
-"""Tests for langmem/rlm.py (cycle 70).
+"""Tests for langmem/rlm.py.
 
 Stream E.7 Wave D.6 — Reinforcement Learning from Memory feedback.
 
@@ -6,7 +6,7 @@ RLMFeedbackProcessor.apply() applies feedback events ('good'/'bad'/'unclear')
 to semantic-entry metadata. RLMConsolidator manages batch
 consolidation with reindex hints when penalty threshold exceeded.
 
-Cycle 70 invariant: tests catch regressions in feedback processing
+invariant: tests catch regressions in feedback processing
 that could corrupt semantic search ranking.
 """
 
@@ -199,7 +199,7 @@ class TestRLMConsolidator:
 
         qdrant = MagicMock()
         proc = RLMConsolidator(qdrant_client=qdrant, embedding_model="custom-embed")
-        # Internal attributes (cycle 70 invariant: tests contract).
+        # Internal attributes (invariant: tests contract).
         assert proc.qdrant is qdrant
         assert proc.embedding_model == "custom-embed"
         # Threshold default is 0.3.

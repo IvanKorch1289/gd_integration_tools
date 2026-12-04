@@ -13,7 +13,7 @@ tenant-ContextVar объект :class:`CapabilityTenant` (у него атриб
 
 Алиас ``CapabilityTenant.tenant_id`` убирает расхождение в core.
 
-Волна 35 (Z-07, план P1-4/P1-5) дополнительно: канонический тип контекста —
+(Z-07, план P1-4/P1-5) дополнительно: канонический тип контекста
 ``core.tenancy.TenantContext`` (несёт ``tenant_id`` **и** ``principal_id``),
 а ``CapabilityTenant`` отдаёт те же значения под алиасами ``tenant_id`` /
 ``principal_id`` — оба типа удовлетворяют протоколу ``TenantContextLike``.

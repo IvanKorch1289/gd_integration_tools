@@ -61,7 +61,7 @@ def test_response_cache_key_with_self() -> None:
 
     owner = Owner()
     key = response_cache_key(func, (owner, 1), {"y": 2})
-    # Wave 18 (ADR-0391): tenant-сегмент добавлен в ключ (дефект 3).
+    # (ADR-0391): tenant-сегмент добавлен в ключ (дефект 3).
     assert key.startswith("cache:_unscoped_:Owner:func:")
 
 

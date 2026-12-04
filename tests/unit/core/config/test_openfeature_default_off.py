@@ -1,6 +1,6 @@
 """D-AUDIT-FIX-184-2 regression test — openfeature_external default-OFF.
 
-Closes D-AUDIT-FIX-184-2 (S184 W4 #2). Pre-fix drift:
+Closes D-AUDIT-FIX-184-2. Pre-fix drift:
 ``default=True`` paired with "default-OFF" string in description.
 Post-fix: code matches docstring.
 """

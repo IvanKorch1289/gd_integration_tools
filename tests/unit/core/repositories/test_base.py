@@ -1,4 +1,4 @@
-"""Tests for core/repositories/base.py (S97 — coverage push).
+"""Tests for core/repositories/base.py (coverage push).
 
 Module re-exports 3 lazy-resolved capabilities:
 - AbstractRepository (abstract base class)

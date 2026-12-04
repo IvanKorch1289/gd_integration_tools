@@ -1,4 +1,4 @@
-"""B-11 regression test (cycle 33): ClickHouseAuditService использует facade, не importlib.
+"""B-11 regression test: ClickHouseAuditService использует facade, не importlib.
 
 Проверяет что:
 1. ``service.py`` НЕ импортирует ``importlib`` (static-source check).

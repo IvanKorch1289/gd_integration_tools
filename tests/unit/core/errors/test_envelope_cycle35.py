@@ -1,4 +1,4 @@
-"""Tests for build_error_envelope helper (cycle 35 A2).
+"""Tests for build_error_envelope helper (A2).
 
 Дополняет существующие tests/unit/core/test_errors.py:
 - envelope format consistency across middlewares

@@ -1,6 +1,6 @@
-"""S59 W2 tests: Redis Sentinel settings (HA failover topology).
+"""tests: Redis Sentinel settings (HA failover topology).
 
-Per docs/security/MOBILE_JWT_PRODUCTION_FLIP_RUNBOOK.md + S58
+Per docs/security/MOBILE_JWT_PRODUCTION_FLIP_RUNBOOK.md +
 S13_PHASE4_STAGING_ROLLOUT_RUNBOOK.md, production deployment requires Redis HA
 infrastructure. Cluster mode (sharding) is already supported. This test
 file verifies Sentinel mode (master-replica failover) configuration.

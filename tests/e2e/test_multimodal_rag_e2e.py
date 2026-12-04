@@ -1,4 +1,4 @@
-"""E2E-тест MultimodalRAG pipeline (cycle 33, agent #11).
+"""E2E-тест MultimodalRAG pipeline (agent #11).
 
 Покрывает полный pipeline ``image_ingester.ingest → multimodal_embedder.embed
 → vector_store.add → multimodal_service.search → llm.generate`` со stub'ами
@@ -299,7 +299,7 @@ async def test_image_caption_pipeline_e2e(
     multimodal_service.set_image_ingester(image_ingester)
 
     # Step 1+2+3: ingest image (real ImageIngester + StubEmbedder).
-    # cycle-8/D-AUDIT-806: tenant_id="e2e" обязателен для consistency с
+    # D-AUDIT-806: tenant_id="e2e" обязателен для consistency с
     # search-tenant — defence-in-depth post-filter в service.search
     # сравнивает chunk.metadata["tenant_id"] == effective_tenant.
     fake_image = _make_fake_png()
@@ -385,7 +385,7 @@ async def test_audio_transcript_pipeline_e2e(
             "transcript": transcript,
             "mime": "audio/wav",
             "collection": "e2e_audio",
-            # cycle-8/D-AUDIT-806: tenant_id для consistency с search.
+            # D-AUDIT-806: tenant_id для consistency с search.
             "tenant_id": "e2e",
         },
         embedding_kind="stub-token-overlap",

@@ -207,7 +207,7 @@ class TestModuleImport:
         assert m is mod
 
     def test_imports_pii_patterns(self) -> None:
-        # Module использует pii_patterns (S219/S222 single source of truth)
+        # Module использует pii_patterns (single source of truth)
         from src.backend.core.security import pii_patterns
 
         assert hasattr(pii_patterns, "SNILS")

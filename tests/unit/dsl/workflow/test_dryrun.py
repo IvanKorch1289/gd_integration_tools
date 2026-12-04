@@ -1,4 +1,4 @@
-"""Unit-тесты workflow dryrun — Wave [wave:s5/k3-w10-workflow-dryrun]."""
+"""Unit-тесты workflow dryrun."""
 
 from __future__ import annotations
 

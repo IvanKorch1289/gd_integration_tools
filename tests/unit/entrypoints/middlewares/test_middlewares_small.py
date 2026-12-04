@@ -24,7 +24,7 @@ from src.backend.entrypoints.middlewares.security_headers import (
 
 @pytest.mark.asyncio
 async def test_auth_method_header_with_method() -> None:
-    # Cycle 37: AuthMethodHeaderMiddleware — pure ASGI.
+    # AuthMethodHeaderMiddleware — pure ASGI.
     app = AsyncMock()
 
     async def downstream(scope, receive, send):
@@ -53,7 +53,7 @@ async def test_auth_method_header_with_method() -> None:
 
 @pytest.mark.asyncio
 async def test_auth_method_header_no_auth() -> None:
-    # Cycle 37: enabled=False default — НЕ emit'ит header (security).
+    # enabled=False default — НЕ emit'ит header (security).
     app = AsyncMock()
 
     async def downstream(scope, receive, send):
@@ -81,7 +81,7 @@ async def test_auth_method_header_no_auth() -> None:
 
 @pytest.mark.asyncio
 async def test_blocked_routes_blocked() -> None:
-    # Cycle 39: pure ASGI — 403 отправляется напрямую через send,
+    # pure ASGI — 403 отправляется напрямую через send,
     # НЕ raise (в pure ASGI exceptions не обрабатываются автоматически).
     from src.backend.core.state.runtime import blocked_routes
 
@@ -122,7 +122,7 @@ async def test_blocked_routes_blocked() -> None:
 
 @pytest.mark.asyncio
 async def test_blocked_routes_allowed() -> None:
-    # Cycle 39: pure ASGI — allowed path пробрасывается downstream.
+    # pure ASGI — allowed path пробрасывается downstream.
     async def downstream(scope, receive, send):
         await send({"type": "http.response.start", "status": 200, "headers": []})
         await send({"type": "http.response.body", "body": b"ok"})
@@ -147,7 +147,7 @@ async def test_blocked_routes_allowed() -> None:
 
 @pytest.mark.asyncio
 async def test_blocked_routes_glob_pattern() -> None:
-    # Cycle 39: pure ASGI — glob matching с ``*``.
+    # pure ASGI — glob matching с ``*``.
     from src.backend.core.state.runtime import blocked_routes
 
     async def downstream(scope, receive, send):
@@ -181,7 +181,7 @@ async def test_blocked_routes_glob_pattern() -> None:
         blocked_routes.discard("/api/v1/admin/*")
 
 
-# ─── Test block (cycle 39): was below, now removed (stale duplicate)
+# ─── Test block: was below, now removed (stale duplicate)
 
 
 # ─── CorrelationIdMiddleware re-export ──────────────────────────────────────
@@ -200,7 +200,7 @@ def test_correlation_middleware_importable() -> None:
 
 @pytest.mark.asyncio
 async def test_request_id_generates_ids() -> None:
-    # Cycle 36: RequestIDMiddleware — pure ASGI (не BaseHTTPMiddleware).
+    # RequestIDMiddleware — pure ASGI (не BaseHTTPMiddleware).
     # Call via __call__(scope, receive, send) and inspect http.response.start.
     app = AsyncMock()
 
@@ -229,7 +229,7 @@ async def test_request_id_generates_ids() -> None:
 
 @pytest.mark.asyncio
 async def test_request_id_preserves_existing() -> None:
-    # Cycle 36: incoming X-Request-ID / X-Correlation-ID пробрасываются.
+    # incoming X-Request-ID / X-Correlation-ID пробрасываются.
     app = AsyncMock()
 
     async def downstream(scope, receive, send):
@@ -268,7 +268,7 @@ async def test_request_id_preserves_existing() -> None:
 
 @pytest.mark.asyncio
 async def test_security_headers() -> None:
-    # Cycle 79 L10: middleware is pure ASGI (not BaseHTTPMiddleware),
+    # middleware is pure ASGI (not BaseHTTPMiddleware),
     # call via __call__(scope, receive, send) and inspect http.response.start.
     app = AsyncMock()
 

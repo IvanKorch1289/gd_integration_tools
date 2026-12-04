@@ -1,4 +1,4 @@
-"""Unit-тесты DiskCacheBackend (S133 W4)."""
+"""Unit-тесты DiskCacheBackend."""
 
 from __future__ import annotations
 
@@ -37,7 +37,7 @@ async def test_delete_missing_is_noop(backend: DiskCacheBackend) -> None:
 
 @pytest.mark.asyncio
 async def test_delete_pattern_removes_matching_keys(backend: DiskCacheBackend) -> None:
-    """Wave 18 (ADR-0391): pattern delete удаляет подходящие ключи.
+    """(ADR-0391): pattern delete удаляет подходящие ключи.
 
     Раньше был no-op (ключи хэшируются SHA256) → disk-tier копил stale
     значения (дефект 8).

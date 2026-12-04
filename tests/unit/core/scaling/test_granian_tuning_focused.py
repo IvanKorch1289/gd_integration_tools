@@ -1,4 +1,4 @@
-"""Focused tests for ``GranianTuning`` (Sprint 24 cont coverage ratchet).
+"""Focused tests for ``GranianTuning`` (cont coverage ratchet).
 
 Цель: поднять покрытие ``src/backend/core/scaling/granian_tuning.py``
 с ~97% до 100% путём покрытия edge-cases build_cli_command + computed fields.

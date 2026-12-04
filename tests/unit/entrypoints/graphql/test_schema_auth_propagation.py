@@ -1,8 +1,8 @@
-"""Sprint 1.4 (L5 Security Chain): regression-проверка проброса
+"""(L5 Security Chain): regression-проверка проброса
 principal/permissions из GraphQL ``info.context["auth"]`` в
 ``_dispatch_dsl`` → ``DslService.dispatch``.
 
-Sprint 1.4 добавляет ``context_getter=_graphql_context_getter`` в
+добавляет ``context_getter=_graphql_context_getter`` в
 ``graphql_router``, чтобы strawberry-резолверы могли читать
 ``info.context["auth"]`` (= ``request.state.auth`` выставленный
 ``require_auth`` dependency). Без этого resolvers ``dsl_query`` /
@@ -44,8 +44,8 @@ from src.backend.dsl.engine.processors.base import BaseProcessor
 from src.backend.dsl.registry import route_registry
 from src.backend.entrypoints.graphql import schema as graphql_schema
 
-# S44 W1: L5 Security Chain restored (4 helpers + _dispatch_dsl wrapper).
-# Pre-R8 verbatim port from commit 93a19638 (Round 87 implementation).
+# L5 Security Chain restored (4 helpers + _dispatch_dsl wrapper).
+# Pre-R8 verbatim port from commit 93a19638 (implementation).
 # 19 tests now ACTIVE — see ADR-0255.
 
 
@@ -91,7 +91,7 @@ def _make_info_without_auth() -> MagicMock:
 
 class TestGraphQlInfoHelpers:
     """Unit tests для helper-функций ``_principal_from_info`` /
-    ``_permissions_from_info`` (Sprint 1.4).
+    ``_permissions_from_info``.
     """
 
     def test_principal_from_info_with_auth(self) -> None:
@@ -165,7 +165,7 @@ class TestGraphQlInfoHelpers:
 
 
 class TestGraphQlContextGetter:
-    """Sprint 1.4: ``_graphql_context_getter`` возвращает dict с
+    """``_graphql_context_getter`` возвращает dict с
     ``request`` и ``auth`` ключами для downstream resolvers.
     """
 

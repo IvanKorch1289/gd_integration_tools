@@ -1,4 +1,4 @@
-"""Регресс-тесты инверсии core → services (волна 33, LAYERS).
+"""Регресс-тесты инверсии core → services (LAYERS).
 
 Задача волны: убрать межслойные нарушения ``core → services.ai``
 (6 записей долга в ``tools/check_layers_allowlist.txt``). Реализация

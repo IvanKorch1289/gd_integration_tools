@@ -113,7 +113,7 @@ async def test_ingest_masks_pii_when_flag_on(monkeypatch: pytest.MonkeyPatch) ->
 async def test_ingest_fail_closed_on_sanitizer_failure(
     monkeypatch: pytest.MonkeyPatch,
 ) -> None:
-    """cycle-4/D-AUDIT-109: при sanitize_text exception — fail-CLOSED.
+    """D-AUDIT-109: при sanitize_text exception — fail-CLOSED.
 
     Raw PII НЕ пишется в vector store; файл пропускается; ошибка
     попадает в state["errors"] для observability.
@@ -147,7 +147,7 @@ async def test_ingest_fail_closed_on_sanitizer_failure(
 
 @pytest.mark.asyncio
 async def test_ingest_maybe_mask_pii_raises_pii_fail_closed() -> None:
-    """cycle-4/D-AUDIT-109: _maybe_mask_pii raises PIIFailClosedError on failure."""
+    """D-AUDIT-109: _maybe_mask_pii raises PIIFailClosedError on failure."""
     from src.backend.core.di import providers
     from src.backend.core.policy.pii_fail_closed import PIIFailClosedError
     from src.backend.services.ai.rag_ingest_service import _maybe_mask_pii

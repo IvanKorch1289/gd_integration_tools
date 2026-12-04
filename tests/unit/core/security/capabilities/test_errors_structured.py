@@ -1,4 +1,4 @@
-"""Unit tests for structured error reporting (Sprint 36 V15 GAP).
+"""Unit tests for structured error reporting (V15 GAP).
 
 Покрывает:
 * ``to_dict()`` для :class:`CapabilityError`, :class:`CapabilityDeniedError`,

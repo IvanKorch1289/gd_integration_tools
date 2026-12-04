@@ -1,4 +1,4 @@
-"""W23.5 — WebhookSource: HMAC + timestamp window."""
+"""WebhookSource: HMAC + timestamp window."""
 
 from __future__ import annotations
 

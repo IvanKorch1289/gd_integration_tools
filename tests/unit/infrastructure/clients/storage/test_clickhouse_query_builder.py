@@ -1,4 +1,4 @@
-"""Unit-тесты ClickHouseQueryBuilder (S13 K2 W2)."""
+"""Unit-тесты ClickHouseQueryBuilder."""
 
 from __future__ import annotations
 
@@ -173,7 +173,7 @@ async def test_execute_passes_params() -> None:
     assert rows == [{"x": 1}]
 
 
-# ── S-30 (Wave 13, Q18): allowlist-валидация идентификаторов билдера ──
+# ── S-30 (Q18): allowlist-валидация идентификаторов билдера ──
 # FROM/GROUP BY/CTE/alias попадают в SQL через f-string → валидируем
 # на границе (в setter'ах билдера), т.е. до похода в БД.
 

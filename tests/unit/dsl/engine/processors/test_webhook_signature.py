@@ -1,4 +1,4 @@
-"""Unit-тесты WebhookSignatureProcessor — Wave [wave:s5/k3-w2-processor-pack-2]."""
+"""Unit-тесты WebhookSignatureProcessor."""
 
 from __future__ import annotations
 

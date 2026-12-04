@@ -1,4 +1,4 @@
-"""W25.2 — Round-trip тесты builder → to_spec → load_pipeline_from_dict.
+"""Round-trip тесты builder → to_spec → load_pipeline_from_dict.
 
 Проверяет, что для процессоров с примитивными аргументами цикл
 ``RouteBuilder → Pipeline.to_dict → load_pipeline_from_dict`` сохраняет

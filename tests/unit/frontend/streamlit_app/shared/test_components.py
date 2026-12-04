@@ -1,4 +1,4 @@
-"""Unit tests for shared/components.py (Sprint 43 W1).
+"""Unit tests for shared/components.py.
 
 Uses sys.modules mocking for streamlit + pandas (not installed in venv,
 frontend-only deps). Tests verify call patterns, not actual rendering.

@@ -1,4 +1,4 @@
-"""Wave 19 / ADR-0394 — ядро PG-runner: данные, FAILED, отмена, branch, wait, lease.
+"""ADR-0394 — ядро PG-runner: данные, FAILED, отмена, branch, wait, lease.
 
 Тесты кластера A (дефекты проб ревью):
 

@@ -1,4 +1,4 @@
-"""Unit tests for TenantMiddleware (cycle 38 — pure ASGI)."""
+"""Unit tests for TenantMiddleware."""
 
 from __future__ import annotations
 
@@ -8,7 +8,7 @@ import pytest
 
 
 class TestTenantMiddleware:
-    """Tests for :class:`TenantMiddleware` (cycle 38 pure ASGI)."""
+    """Tests for :class:`TenantMiddleware`."""
 
     @pytest.fixture
     def middleware(self):

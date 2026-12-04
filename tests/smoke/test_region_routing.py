@@ -1,4 +1,4 @@
-"""S36 w3 — Smoke tests: multi-region routing scaffold."""
+"""Smoke tests: multi-region routing scaffold."""
 
 from __future__ import annotations
 

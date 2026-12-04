@@ -1,6 +1,6 @@
 """Unit tests для DataQualityMonitor.remediate() и dq_remediation strategies.
 
-Sprint 54 W1: auto-remediation для data quality violations.
+auto-remediation для data quality violations.
 """
 
 from __future__ import annotations

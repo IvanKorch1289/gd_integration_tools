@@ -1,4 +1,4 @@
-"""Regression tests для CDC backend registry (S101 W1).
+"""Regression tests для CDC backend registry.
 
 Coverage:
 * ``get_cdc_source`` — каждый backend из :data:`SUPPORTED_BACKENDS`
@@ -96,7 +96,7 @@ def test_get_cdc_source_debezium_constructs() -> None:
 def test_get_cdc_source_adapter_constructs() -> None:
     """``get_cdc_source("adapter", ...)`` — construction OK через legacy CDCClient.
 
-    S102 W1: bug fixed — ``_cdc_instance`` теперь module-level, locked.
+    bug fixed — ``_cdc_instance`` теперь module-level, locked.
     """
     src = get_cdc_source("adapter", profile="dev", strategy="polling")
     assert isinstance(src, CDCSource)

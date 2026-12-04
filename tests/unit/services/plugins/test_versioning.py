@@ -1,4 +1,4 @@
-"""Sprint 14 K5 W2 — unit-тесты ``PluginVersionService``."""
+"""unit-тесты ``PluginVersionService``."""
 
 from __future__ import annotations
 

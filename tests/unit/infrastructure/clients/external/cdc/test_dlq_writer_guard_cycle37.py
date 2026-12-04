@@ -1,4 +1,4 @@
-"""B-17 fix (cycle 37): regression tests для CDC DLQ writer composition.
+"""B-17 fix: regression tests для CDC DLQ writer composition.
 
 Coverage:
     1. :class:`DLQWriterGuard` lifecycle — initial False, mark_wired → True,
@@ -59,7 +59,7 @@ class _FakeDLQWriter:
 def test_dlq_writer_guard_initial_state_is_not_wired() -> None:
     """Fresh guard is not wired (default state).
 
-    B-17 fix (cycle 37): composition root MUST call mark_wired; otherwise
+    B-17 fix: composition root MUST call mark_wired; otherwise
     guard stays False → production health-check can detect missing wiring.
     """
     guard = DLQWriterGuard()
@@ -124,7 +124,7 @@ def test_dlq_writer_guard_mark_wired_module_singleton() -> None:
 @pytest.mark.unit
 @pytest.mark.asyncio
 async def test_cdc_send_to_dlq_no_writer_required_raises_runtime_error() -> None:
-    """B-17 fix (cycle 37): production must fail-loud if DLQ writer missing.
+    """B-17 fix: production must fail-loud if DLQ writer missing.
 
     Pre-fix: ``_send_to_dlq`` silently returned (event loss).
     Post-fix: ``_dlq_required=True`` (default) → ``RuntimeError`` raised,

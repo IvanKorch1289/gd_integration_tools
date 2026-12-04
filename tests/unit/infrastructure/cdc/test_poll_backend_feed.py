@@ -1,4 +1,4 @@
-"""Tests для PollCDCBackend S93 W4 — feed mode (in-memory CDC)."""
+"""Tests для PollCDCBackend — feed mode (in-memory CDC)."""
 
 from __future__ import annotations
 

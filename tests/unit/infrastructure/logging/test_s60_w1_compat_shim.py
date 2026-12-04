@@ -1,11 +1,11 @@
-"""Sprint 60 W1 — compat shim tests for StructlogLogger.
+"""compat shim tests for StructlogLogger.
 
 Покрывает обратную совместимость со stdlib-style API:
 - ``logger.warning("msg %s", arg)`` (positional %-formatting)
 - ``logger.info("msg", key=val)`` (structlog kwargs)
 - ``logger.exception("msg", exc_info=True)`` (auto-inject exc_info)
 
-Это фикс S59 W2 lesson — ранее default-switch structlog ломал callers
+Это фикс lesson — ранее default-switch structlog ломал callers
 из-за несовместимости API. Теперь compat shim в ``StructlogLogger._format``
 перехватывает ``*args`` и применяет ``%``-форматирование ДО передачи в structlog.
 """

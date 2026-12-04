@@ -1,6 +1,6 @@
-"""Tests for core/security/authorization_gateway/policies/*PolicyDecider (S99).
+"""Tests for core/security/authorization_gateway/policies/*PolicyDecider.
 
-Covers: casbin_policy_decider, opa_policy_decider (B-12 fix cycle 37).
+Covers: casbin_policy_decider, opa_policy_decider (B-12 fix).
 """
 
 from __future__ import annotations

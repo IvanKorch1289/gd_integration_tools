@@ -1,4 +1,4 @@
-"""Тесты Sprint 11 K4 W1 — BLIP2 captioner (mock-проводник)."""
+"""Тесты — BLIP2 captioner (mock-проводник)."""
 
 from __future__ import annotations
 

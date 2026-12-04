@@ -1,4 +1,4 @@
-"""Wave 16 / X4: raw SQL не должен обходить tenant-изоляцию (ADR-0383).
+"""X4: raw SQL не должен обходить tenant-изоляцию (ADR-0383).
 
 До правки ORM-фильтр применялся только к ORM-состояниям
 (``do_orm_execute`` → ``is_select/is_update/is_delete``). Для

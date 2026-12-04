@@ -1,4 +1,4 @@
-"""Sprint 21 W3 — RPACallPolicy resilience tests.
+"""RPACallPolicy resilience tests.
 
 Источник: PLAN.md V22.2 §4 + ADR-NEW-13 + B-02 closure.
 

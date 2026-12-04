@@ -1,4 +1,4 @@
-"""Wave 18 (ADR-0391): pattern-delete чистит и disk-tier.
+"""(ADR-0391): pattern-delete чистит и disk-tier.
 
 Дефект 8 (low): ``UnifiedCacheFacade.delete_pattern_ns`` чистил только
 primary + memory. Disk-tier (L3) оставался со stale-значениями → после

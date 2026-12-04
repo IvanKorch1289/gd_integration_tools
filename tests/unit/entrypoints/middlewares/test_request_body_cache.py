@@ -1,4 +1,4 @@
-"""Unit tests for RequestBodyCacheMiddleware (cycle 52 pure ASGI)."""
+"""Unit tests for RequestBodyCacheMiddleware."""
 
 from __future__ import annotations
 
@@ -61,7 +61,7 @@ def _make_receive(body: bytes = b""):
 
 
 class TestRequestBodyCacheMiddleware:
-    """Tests for :class:`RequestBodyCacheMiddleware` (cycle 52 pure ASGI)."""
+    """Tests for :class:`RequestBodyCacheMiddleware`."""
 
     @pytest.fixture
     def middleware(self) -> RequestBodyCacheMiddleware:
@@ -170,7 +170,7 @@ class TestRequestBodyCacheMiddleware:
     async def test_body_read_failure(
         self, middleware: RequestBodyCacheMiddleware
     ) -> None:
-        """Failure to read body passes through gracefully (cycle 52 invariant)."""
+        """Failure to read body passes through gracefully (invariant)."""
         app = AsyncMock()
 
         async def downstream(scope, receive, send):
@@ -236,7 +236,7 @@ class TestRequestBodyCacheMiddleware:
 
 
 class TestCachedBodyHelper:
-    """Tests for :func:`cached_body` (cycle 52 helper)."""
+    """Tests for :func:`cached_body` (helper)."""
 
     def test_returns_cached_bytes(self) -> None:
         """Returns cached body when present."""
@@ -262,7 +262,7 @@ class TestCachedBodyHelper:
 
 
 class TestRequestBodyCacheMiddlewarePureASGI:
-    """Cycle 52: pure ASGI regression-тесты для RequestBodyCacheMiddleware."""
+    """pure ASGI regression-тесты для RequestBodyCacheMiddleware."""
 
     @pytest.fixture
     def middleware(self) -> RequestBodyCacheMiddleware:
@@ -293,7 +293,7 @@ class TestRequestBodyCacheMiddlewarePureASGI:
     async def test_body_cached_in_state_dict(
         self, middleware: RequestBodyCacheMiddleware
     ) -> None:
-        """Cycle 52: cached body в state['body'] (не в request.state)."""
+        """cached body в state['body'] (не в request.state)."""
         app = AsyncMock()
         app.side_effect = _downstream_ok()
         middleware.app = app

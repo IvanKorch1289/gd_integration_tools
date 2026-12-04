@@ -1,4 +1,4 @@
-"""S84 W3 — тесты path traversal защиты JsonFileTraceStorage._file_for.
+"""тесты path traversal защиты JsonFileTraceStorage._file_for.
 
 Проверяет, что ``_file_for``:
     * Безопасно санитизирует ``..`` (parent dir reference).

@@ -1,6 +1,6 @@
 """Tests for ``src.backend.infrastructure.messaging.dlq.policy_resolver``.
 
-S13 K3 W4: DLQ class resolver для envelope на основании route manifest.
+DLQ class resolver для envelope на основании route manifest.
 """
 
 from __future__ import annotations

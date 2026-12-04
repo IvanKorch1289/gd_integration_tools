@@ -1,4 +1,4 @@
-"""Focused tests for ``core.inbox`` (Wave 1 P0 #2).
+"""Focused tests for ``core.inbox``.
 
 Цель: покрыть InboxService + InMemory store на 100%.
 """

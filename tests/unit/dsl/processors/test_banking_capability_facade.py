@@ -1,4 +1,4 @@
-"""Tests для banking capability facade migration (S190)."""
+"""Tests для banking capability facade migration."""
 
 from __future__ import annotations
 
@@ -10,7 +10,7 @@ import pytest
 from src.backend.core.security.capabilities import CapabilityDeniedError
 from src.backend.dsl.engine.processors.ai_banking._base import _BankingAIProcessor
 
-if TYPE_CHECKING:  # Cycle-19 (D-AUDIT-1909): unused but referenced for type stub.
+if TYPE_CHECKING:  # (D-AUDIT-1909): unused but referenced for type stub.
     from typing import Any
 
     from src.backend.dsl.engine.context import ExecutionContext
@@ -22,7 +22,7 @@ class _TestProcessor(_BankingAIProcessor):
 
     capability: str = "ai.banking.test"
 
-    # Cycle 134: stub for abstract process() from BaseProcessor.
+    # stub for abstract process from BaseProcessor.
     # Tests don't exercise process() — only the helper methods.
     async def process(self, exchange: Exchange[Any], context: ExecutionContext) -> None:
         pass  # pragma: no cover
@@ -109,8 +109,8 @@ class TestCheckCapabilityViaFacade:
 
         # Verify plugin attribution includes class name
         call_kwargs = mock_facade.check_or_raise.call_args
-        # Cycle 134: production hardcodes full module path
-        # "dsl.engine.processors.ai_banking.{class_name}" (S190 refactor
+        # production hardcodes full module path
+        # "dsl.engine.processors.ai_banking.{class_name}" (refactor
         # moved base.py there from ai_banking/ subpackage). Test updated.
         assert (
             "dsl.engine.processors.ai_banking._TestProcessor"

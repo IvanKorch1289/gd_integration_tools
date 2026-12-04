@@ -1,6 +1,6 @@
 """Unit tests for src.backend.core.config.features.sprints_15_17 (T1.3.19 split).
 
-Subagent #1 (Sprint 15+17) created sprints_15_17.py but timed out
+Subagent #1 (17) created sprints_15_17.py but timed out
 before test creation. Orchestrator завершил.
 """
 
@@ -54,7 +54,7 @@ class TestSprints1517FlagsClass:
     def test_sprints_15_17_field_count(self) -> None:
         fields = Sprints1517Flags.model_fields
         names = list(fields.keys())
-        # 17 fields: Sprint 15 (5) + Sprint 17 (12)
+        # 17 fields: (5) + (12)
         assert len(names) == 17
 
 

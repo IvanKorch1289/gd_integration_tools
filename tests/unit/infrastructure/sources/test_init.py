@@ -1,4 +1,4 @@
-"""Unit-тесты ``infrastructure.sources`` — coverage ratchet (S49 W8).
+"""Unit-тесты ``infrastructure.sources`` — coverage ratchet.
 
 infrastructure/sources/__init__.py — W23 source backends facade:
 re-exports ``build_source`` (factory) + ``FileWatcherSource`` + ``FileEvent``.

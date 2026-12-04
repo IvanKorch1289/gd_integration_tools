@@ -1,4 +1,4 @@
-"""Regression tests для search_bridge + health_bridge relocation (Sprint 41 W1 Item 6).
+"""Regression tests для search_bridge + health_bridge relocation.
 
 Покрывает:
 1. Both bridges relocated to infrastructure/di_bridge/.

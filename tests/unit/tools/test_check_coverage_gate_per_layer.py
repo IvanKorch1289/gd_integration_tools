@@ -1,4 +1,4 @@
-"""Regression tests для ADR-0285 §1.3 per-layer variant (Sprint 40 W1 Item 2).
+"""Regression tests для ADR-0285 §1.3 per-layer variant.
 
 Покрывает:
 1. `check_per_layer_thresholds` function exists в `tools/check_coverage_gate.py`.

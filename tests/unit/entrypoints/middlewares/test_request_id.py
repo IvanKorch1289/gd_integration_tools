@@ -1,11 +1,11 @@
-"""Pure ASGI regression-тесты для RequestIDMiddleware (cycle 36).
+"""Pure ASGI regression-тесты для RequestIDMiddleware.
 
 RequestIDMiddleware — критический tracing-middleware: добавляет
 X-Request-ID и X-Correlation-ID в каждый request/response. От
 корректности этих заголовков зависит observability всех downstream
 компонентов (логи, audit-events, gRPC metadata, message queues).
 
-Cycle 36: middleware переписан с BaseHTTPMiddleware на pure ASGI.
+middleware переписан с BaseHTTPMiddleware на pure ASGI.
 Без тестов — регрессии в API (например, headers не применяются
 для streaming responses, race condition в send-order) не были бы
 пойманы.

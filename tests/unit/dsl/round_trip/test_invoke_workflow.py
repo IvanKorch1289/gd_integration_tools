@@ -1,4 +1,4 @@
-"""Sprint 4 К3-B §6 — Round-trip тесты ``.invoke_workflow()``."""
+"""К3-B §6 — Round-trip тесты ``.invoke_workflow``."""
 
 from __future__ import annotations
 
@@ -36,7 +36,7 @@ def _round_trip(builder: RouteBuilder) -> tuple[dict, dict]:
             "result_property": "charge_result",
             "invocation_id_property": "wf_id",
         },
-        # Sprint 8A K3 W11 — async-reply mode + custom timeout.
+        # A K3 W11 — async-reply mode + custom timeout.
         {
             "name": "orders.long_running",
             "mode": "async-reply",
@@ -80,7 +80,7 @@ def test_invoke_workflow_preserves_defaults_in_spec() -> None:
 
 
 def test_invoke_workflow_async_reply_default_timeout_not_in_spec() -> None:
-    """Sprint 8A K3 W11: дефолтный reply_timeout_seconds (60.0) не пишется в spec."""
+    """A K3 W11: дефолтный reply_timeout_seconds (60.0) не пишется в spec."""
     builder = RouteBuilder.from_("rt.reply", source="test:rt").invoke_workflow(
         "orders.long", mode="async-reply"
     )
@@ -91,7 +91,7 @@ def test_invoke_workflow_async_reply_default_timeout_not_in_spec() -> None:
 
 
 def test_invoke_workflow_async_reply_custom_timeout_in_spec() -> None:
-    """Sprint 8A K3 W11: кастомный reply_timeout_seconds попадает в spec."""
+    """A K3 W11: кастомный reply_timeout_seconds попадает в spec."""
     builder = RouteBuilder.from_("rt.reply2", source="test:rt").invoke_workflow(
         "orders.long", mode="async-reply", reply_timeout_seconds=120.0
     )

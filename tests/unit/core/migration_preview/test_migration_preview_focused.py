@@ -1,4 +1,4 @@
-"""Focused tests for ``core.migration_preview`` (Wave 4 #33b)."""
+"""Focused tests for ``core.migration_preview`` (b)."""
 
 from __future__ import annotations
 

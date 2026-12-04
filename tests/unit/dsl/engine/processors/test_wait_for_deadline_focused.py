@@ -1,4 +1,4 @@
-"""Focused tests для newly-integrated DSL processors × DeadlineBudget (Sprint 12, cycle 139).
+"""Focused tests для newly-integrated DSL processors × DeadlineBudget.
 
 Покрывает 8 процессоров, интегрированных с ADR-0305 в cycle 139:
 1. ``BulkheadProcessor`` (generic.py) — narrow `timeout` + admission.
@@ -455,7 +455,7 @@ class TestFilteredDirectoryScanDeadline:
             FilteredDirectoryScanProcessor,
         )
 
-        # Wave 13 Q7 (B): сканируемый каталог проверяется по path-allowlist —
+        # Q7 (B): сканируемый каталог проверяется по path-allowlist
         # tmp_path pytest вне дефолтного allowlist.
         monkeypatch.setenv("DSL_ALLOWED_PATHS", str(tmp_path))
 

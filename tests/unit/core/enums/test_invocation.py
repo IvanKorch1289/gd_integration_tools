@@ -1,4 +1,4 @@
-r"""Tests for core/enums/invocation.py (cycle 238 — coverage push).
+r"""Tests for core/enums/invocation.py (coverage push).
 
 Per CYCLE-220 analysis, coverage target 77% → 80% (analyst #12).
 \`core/enums/invocation.py\` (26 LOC, 688 bytes) — small public

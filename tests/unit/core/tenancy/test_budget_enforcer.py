@@ -1,4 +1,4 @@
-"""Unit-тесты TokenBudget + BudgetEnforcer (Sprint 9 K4 W1)."""
+"""Unit-тесты TokenBudget + BudgetEnforcer."""
 
 from __future__ import annotations
 
@@ -182,7 +182,7 @@ async def test_fail_closed_on_backend_error() -> None:
             soft_limit=10, hard_limit=20, fail_mode="closed"
         ),
     )
-    # Cycle 36: raise typed BudgetBackendUnavailable вместо bare ConnectionError.
+    # raise typed BudgetBackendUnavailable вместо bare ConnectionError.
     from src.backend.core.tenancy.token_budget import BudgetBackendUnavailable
 
     with pytest.raises(BudgetBackendUnavailable):

@@ -62,7 +62,7 @@ class TestPoolMonitor:
         mock_engine.pool = mock_pool
 
         mock_initializer = MagicMock()
-        # Cycle 172 (MEDIUM-07): атрибут реально называется ``async_engine``.
+        # (MEDIUM-07): атрибут реально называется ``async_engine``.
         # Тест задавал ``_async_engine`` — то есть **воспроизводил опечатку**
         # в моке, из-за чего оставался зелёным на неработающем
         # ``collect_stats()``. Теперь тест держит настоящий контракт.

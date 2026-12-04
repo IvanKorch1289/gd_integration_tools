@@ -1,4 +1,4 @@
-"""Tests для workflow-specific security hooks (S188)."""
+"""Tests для workflow-specific security hooks."""
 
 from __future__ import annotations
 

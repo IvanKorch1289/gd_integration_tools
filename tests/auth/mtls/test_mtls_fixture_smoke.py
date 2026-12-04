@@ -1,4 +1,4 @@
-"""Smoke-тесты mTLS fixture store (Sprint 3 W1 К1).
+"""Smoke-тесты mTLS fixture store (К1).
 
 Проверяет, что :mod:`testkit.mtls_fixtures` корректно генерирует
 самоподписанные CA + server/client cert chain и что cert'ы парсятся

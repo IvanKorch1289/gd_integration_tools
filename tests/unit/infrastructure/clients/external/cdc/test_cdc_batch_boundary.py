@@ -1,6 +1,6 @@
 """ADR-0384 — граница батча polling-CDC и naive/aware timestamp.
 
-Регрессии волны 16 (кластер X5):
+Регрессии (кластер X5):
 
 1. **[critical] Потеря строк на границе батча.** ``WHERE ts > :last
    ORDER BY ts LIMIT n`` + курсор ``max(ts)`` → строки с одинаковым

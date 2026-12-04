@@ -1,4 +1,4 @@
-"""Unit tests для datetime_utils shim (Sprint 57 W1).
+"""Unit tests для datetime_utils shim.
 
 Coverage:
 * pendulum availability + fallback paths
@@ -27,7 +27,7 @@ from src.backend.core.utils.datetime_utils import (
 
 class TestAvailability:
     def test_pendulum_available(self) -> None:
-        """pendulum установлен в venv (S57 W1 dep)."""
+        """pendulum установлен в venv (dep)."""
         assert is_pendulum_available() is True
 
     def test_utc_now_is_aware(self) -> None:

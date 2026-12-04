@@ -1,6 +1,6 @@
 """Tests for ``src.backend.core.types.side_effect``.
 
-W14.4: ``SideEffectKind`` StrEnum — классификация side-effects
+``SideEffectKind`` StrEnum — классификация side-effects
 процессоров и actions:
 - PURE: детерминированная функция, безопасен retry
 - STATEFUL: мутирует внутреннее состояние, retry в одном процессе

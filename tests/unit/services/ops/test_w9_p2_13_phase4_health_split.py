@@ -1,4 +1,4 @@
-"""Focused tests: W9 P2-13 Phase 4 — services/ops/health god-module split.
+"""Focused tests: — services/ops/health god-module split.
 
 Проверяет:
 1. Shim (services/ops/health.py file) re-exports все публичные имена.

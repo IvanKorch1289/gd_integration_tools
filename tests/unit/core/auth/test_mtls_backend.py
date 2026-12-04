@@ -1,4 +1,4 @@
-"""Тесты :class:`MtlsBackend` (V15 S2 DoD)."""
+"""Тесты :class:`MtlsBackend` (V15)."""
 
 from __future__ import annotations
 

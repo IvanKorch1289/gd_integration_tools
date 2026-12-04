@@ -9,11 +9,11 @@ import pytest
 from src.backend.core.config.features import feature_flags
 from src.backend.core.config.features.sprints_18_21 import Sprints1821Flags
 
-# 18 fields total, distributed across 2 sprints (Sprint 18 + Sprint 21):
-#   Sprint 18 — Operational + Security GAP Carryover: 10
-#   Sprint 21 — Resilience & Multi-tenancy: 8
+# 18 fields total, distributed across 2 sprints:
+# Operational + Security GAP Carryover: 10
+# Resilience & Multi-tenancy: 8
 SPRINTS_18_21_FIELD_NAMES = (
-    # Sprint 18 — Operational + Security GAP Carryover (10)
+    # Operational + Security GAP Carryover (10)
     "waf_strict_zero_allowlist",
     "failing_tests_quarantined_off",
     "sandbox_amortised_final",
@@ -24,7 +24,7 @@ SPRINTS_18_21_FIELD_NAMES = (
     "multi_tenant_rate_limit_enabled",
     "pii_response_middleware_enabled",
     "per_route_timeout_enabled",
-    # Sprint 21 — Resilience & Multi-tenancy (8)
+    # Resilience & Multi-tenancy (8)
     "rls_postgres_enforce",
     "tenant_cache_prefix_enabled",
     "rpa_resilience_wrapper_enabled",
@@ -67,7 +67,7 @@ class TestSprints1821FlagsClass:
     def test_sprints_18_21_field_count(self) -> None:
         fields = Sprints1821Flags.model_fields
         names = list(fields.keys())
-        # 18 fields: 10 Sprint 18 + 8 Sprint 21
+        # 18 fields: 10 8
         assert len(names) == EXPECTED_SPRINTS_18_21_FIELD_COUNT
         assert tuple(names) == SPRINTS_18_21_FIELD_NAMES
 

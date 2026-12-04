@@ -1,4 +1,4 @@
-"""Unit-тесты JWT Introspection endpoint (RFC 7662) — Sprint 16 DoD-7."""
+"""Unit-тесты JWT Introspection endpoint (RFC 7662)."""
 
 from __future__ import annotations
 

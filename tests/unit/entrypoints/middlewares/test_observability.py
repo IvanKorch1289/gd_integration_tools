@@ -1,4 +1,4 @@
-"""Smoke-тесты ObservabilityMiddleware (S171 facade, cycle 33 L1 cycle 1).
+"""Smoke-тесты ObservabilityMiddleware (facade,
 
 :mod:`src.backend.entrypoints.middlewares.observability` консолидирует
 3 observability-канала (OTel + Prometheus + Audit) в один middleware.
@@ -160,7 +160,7 @@ async def test_observability_config_default_values() -> None:
 def test_observability_middleware_uses_base_http_middleware() -> None:
     """ObservabilityMiddleware — BaseHTTPMiddleware subclass (s171 facade).
 
-    Cycle 33 L1 audit note: в отличие от SecurityHeadersMiddleware
+    note: в отличие от SecurityHeadersMiddleware
     (который переписан на pure ASGI), этот facade НАМЕРЕННО остаётся
     на BaseHTTPMiddleware — он не манипулирует response body, только
     добавляет post-request emit (OTel/Prometheus/Audit), для которого

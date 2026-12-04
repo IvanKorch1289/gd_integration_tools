@@ -5,7 +5,7 @@ registry is None ИЛИ registry.list_all() throws Exception → admin UI
 получал mock-список вместо индикатора сбоя. Decisions принимались
 на недостоверных данных.
 
-Фикс (cycle 97): fail-LOUD HTTP 503 + ERROR-лог с structured context.
+Фикс: fail-LOUD HTTP 503 + ERROR-лог с structured context.
 """
 
 from __future__ import annotations

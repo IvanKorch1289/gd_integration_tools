@@ -1,4 +1,4 @@
-"""Focused tests for ParallelProcessor × DeadlineBudget integration (Sprint 12).
+"""Focused tests for ParallelProcessor × DeadlineBudget integration.
 
 Coverage:
     - Без ``RequestContext.deadline_budget`` — поведение legacy (no timeout).

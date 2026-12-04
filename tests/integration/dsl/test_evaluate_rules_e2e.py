@@ -1,4 +1,4 @@
-"""E2E тест .evaluate_rules() (Wave [wave:s8/k3-rule-engine-finale-tests-docs]).
+"""E2E тест .evaluate_rules.
 
 Проверяет полный путь: пример ruleset из docs/dsl/rule-engine-example.yaml
 → парсинг → передача в processor → корректный action для типичных

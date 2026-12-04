@@ -1,6 +1,6 @@
-"""Тесты S29 W3: MLPredictProcessor — DSL step для ML-инференса.
+"""Тесты: MLPredictProcessor — DSL step для ML-инференса.
 
-Wave: ``[wave:s29/local-models-repository]``.
+Wave: ````.
 """
 
 from __future__ import annotations

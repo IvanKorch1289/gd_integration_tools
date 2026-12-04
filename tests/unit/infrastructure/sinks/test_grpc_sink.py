@@ -84,9 +84,9 @@ async def test_send_returns_false_when_grpc_missing(
 
 @pytest.mark.asyncio
 async def test_send_handles_channel_exception(fake_grpc: tuple[Any, MagicMock]) -> None:
-    """RuntimeError в gRPC channel propagate (cycle 22 P1-6 re-raise design).
+    """RuntimeError в gRPC channel propagate (re-raise design).
 
-    S44 W28 (agent audit cycle 22 P1-6 follow-up): production code re-raises
+    (agent audit follow-up): production code re-raises
     transport exceptions so @with_retry / @with_breaker can see them.
     Update test to expect the RuntimeError to propagate.
     """

@@ -1,6 +1,6 @@
-"""Unit-тесты UnifiedCacheFacade (P1 S133 W4 + Cycle 165 ADR-0352 Stage 2).
+"""Unit-тесты UnifiedCacheFacade (P1 ADR-0352 Stage 2).
 
-Cycle 165: services.UnifiedCacheFacade extends core ABC. ABC-style methods
+services.UnifiedCacheFacade extends core ABC. ABC-style methods
 (``get``, ``set``, ``delete``, ``delete_by_tag``, ``exists``, ``healthcheck``)
 используют namespace='default'. Namespace-aware variants — ``*_ns`` методы
 (возвращают ``CacheResult`` с observability).
@@ -127,7 +127,7 @@ async def test_set_and_delete(facade: UnifiedCacheFacade) -> None:
 async def test_delete_pattern_clears_all_tiers(
     primary: _SimpleBackend, facade: UnifiedCacheFacade
 ) -> None:
-    """Wave 18 (ADR-0391), дефект 8: pattern delete чистит и disk-tier.
+    """(ADR-0391), дефект 8: pattern delete чистит и disk-tier.
 
     Раньше disk исключался (pattern-delete в disk был no-op) → после падения
     Redis клиент получал stale-значения из L3.
@@ -192,7 +192,7 @@ async def test_set_propagates_to_all_tiers(
     assert await facade._disk.exists("default:multi")
 
 
-# ─────────────── Cycle 165 (ADR-0352 Stage 2): ABC methods ───────────────
+# ─────────────── (ADR-0352 Stage 2): ABC methods ───────────────
 
 
 @pytest.mark.asyncio

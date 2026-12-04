@@ -1,4 +1,4 @@
-"""Тесты fluent ``WorkflowBuilder`` (Sprint 4 §4.3).
+"""Тесты fluent ``WorkflowBuilder`` (§4.3).
 
 Проверяют:
 * Chain-стиль для всех 5 типов шагов (activity/saga/signal/sleep/sensor).

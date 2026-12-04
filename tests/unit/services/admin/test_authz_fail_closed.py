@@ -1,4 +1,4 @@
-"""D-AUDIT-A3-01 fix (cycle 1): admin AuthZ fail-CLOSED by default.
+"""D-AUDIT-A3-01 fix: admin AuthZ fail-CLOSED by default.
 
 D-AUDIT-A3-01 (P0): AdminService._authorize ранее silent fail-OPEN —
 если AuthorizationGateway unavailable (composition root не подключён),
@@ -20,7 +20,7 @@ from src.backend.services.admin.api import AdminAuthorizationError, AdminService
 
 
 class TestAdminAuthZFailClosed:
-    """D-AUDIT-A3-01 fix (cycle 1): admin AuthZ fail-CLOSED by default."""
+    """D-AUDIT-A3-01 fix: admin AuthZ fail-CLOSED by default."""
 
     @pytest.fixture
     def admin_service_no_authz(self) -> AdminService:

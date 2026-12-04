@@ -1,4 +1,4 @@
-"""Sprint 30 (C): tests for src/backend/dsl/workflow/spec/activity_declarations.py.
+"""(C): tests for src/backend/dsl/workflow/spec/activity_declarations.py.
 
 6 Pydantic v2 BaseModel declarations used in WorkflowBuilder:
 * ActivityDeclaration — atomic Temporal activity

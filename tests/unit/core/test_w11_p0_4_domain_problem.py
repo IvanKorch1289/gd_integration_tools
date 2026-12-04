@@ -1,4 +1,4 @@
-"""Focused tests: W11 P0-4 — DomainProblem + transport adapters.
+"""Focused tests: — DomainProblem + transport adapters.
 
 Validation:
 1. DomainProblem construction + validation (SCREAMING_SNAKE_CASE code).

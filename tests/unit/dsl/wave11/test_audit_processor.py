@@ -1,4 +1,4 @@
-"""Unit-тесты ``AuditProcessor`` (Wave 11).
+"""Unit-тесты ``AuditProcessor``.
 
 Покрывают:
     * Валидацию ``outcome`` (success/failure/denied/error).

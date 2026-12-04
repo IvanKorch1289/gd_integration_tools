@@ -1,4 +1,4 @@
-"""Тесты capability guard для Temporal activities (Sprint 4 Wave E)."""
+"""Тесты capability guard для Temporal activities (E)."""
 
 from __future__ import annotations
 
@@ -120,7 +120,7 @@ def test_disabled_when_flag_off(monkeypatch: pytest.MonkeyPatch) -> None:
 
 
 def test_no_context_failclosed(monkeypatch: pytest.MonkeyPatch) -> None:
-    """Cycle 61 L10 fix: без активного контекста — fail-CLOSED (V22 R-V15-1).
+    """без активного контекста — fail-CLOSED (V22 R-V15-1).
 
     Legacy fail-open был отключён в V22 R-V15-1 (см. комментарий в
     ``activity_capability_guard.py:212``). Тест переименован + переписан:
@@ -165,7 +165,7 @@ def test_get_set_context_roundtrip() -> None:
 def test_dual_emit_calls_both_callback_and_facade(
     monkeypatch: pytest.MonkeyPatch,
 ) -> None:
-    """S109 W1: dual-emit — callback + emit_audit (canonical).
+    """dual-emit — callback + emit_audit (canonical).
 
     Verifies that ``_emit_audit`` emits BOTH the legacy callback
     (for backward compat) AND the canonical facade helper (for
@@ -223,23 +223,23 @@ def test_dual_emit_calls_both_callback_and_facade(
     assert facade_calls[0]["resource"] == "my_activity"
 
 
-# ── S57 W4 coverage ratchet: error-path + marker-preservation branches ──
+# ── coverage ratchet: error-path + marker-preservation branches ──
 
 
 class TestErrorAndMarkerBranches:
-    """S57 W4: cover error fallbacks + activity marker preservation.
+    """cover error fallbacks + activity marker preservation.
 
     Previously uncovered (8 lines + 1 BrPart):
-    - L134-136: feature_flags read exception → False
-    - L150-151: legacy audit callback raises → suppress + log
-    - L175-176: async audit with no running loop → drop coroutine
-    - L274: preserve ``__activity_name__`` Temporal marker on wrapper
+    -: feature_flags read exception → False
+    -: legacy audit callback raises → suppress + log
+    -: async audit with no running loop → drop coroutine
+    -: preserve ``__activity_name__`` Temporal marker on wrapper
     """
 
     def test_is_gate_enabled_returns_false_on_exception(
         self, monkeypatch: pytest.MonkeyPatch
     ) -> None:
-        """L134-136: feature_flags read fails → _is_gate_enabled returns False."""
+        """feature_flags read fails → _is_gate_enabled returns False."""
         from src.backend.core.security import activity_capability_guard as acg
 
         # Patch the SOURCE feature_flags (the function does local import)
@@ -259,7 +259,7 @@ class TestErrorAndMarkerBranches:
         assert acg._is_gate_enabled() is False
 
     def test_legacy_audit_callback_exception_suppressed(self) -> None:
-        """L150-151: legacy audit callback raises → log + suppress (no re-raise)."""
+        """legacy audit callback raises → log + suppress (no re-raise)."""
 
         def failing_audit(event: dict[str, object]) -> None:
             raise RuntimeError("audit backend down")
@@ -274,7 +274,7 @@ class TestErrorAndMarkerBranches:
     def test_async_audit_emission_without_event_loop(
         self, monkeypatch: pytest.MonkeyPatch
     ) -> None:
-        """L175-176: async audit with no running loop → drop coroutine, no raise."""
+        """async audit with no running loop → drop coroutine, no raise."""
 
         # When called from sync test (no running loop), asyncio.get_running_loop()
         # raises RuntimeError which is caught at L175-176. Mock audit facade to
@@ -294,7 +294,7 @@ class TestErrorAndMarkerBranches:
         _emit_audit(context, {"event": "noop-loop-test"})
 
     def test_decorator_preserves_activity_name_marker(self) -> None:
-        """L274: ``__activity_name__`` marker set BEFORE decoration is preserved."""
+        """``__activity_name__`` marker set BEFORE decoration is preserved."""
 
         async def my_activity() -> str:
             return "ok"
@@ -311,7 +311,7 @@ class TestErrorAndMarkerBranches:
     def test_emit_audit_facade_raises_import_error_suppressed(
         self, monkeypatch: pytest.MonkeyPatch
     ) -> None:
-        """L177-187: outer except catches ImportError from emit_audit → log + suppress.
+        """outer except catches ImportError from emit_audit → log + suppress.
 
         When the audit facade itself raises ImportError (module missing,
         attribute gone), the outer narrow-except at L177 catches it, logs,

@@ -1,4 +1,4 @@
-"""ADR-0390 (волна 18, кластер G1) — CsvReadProcessor: кодировка и лимиты.
+"""ADR-0390 (кластер G1) — CsvReadProcessor: кодировка и лимиты.
 
 Дефект (8) [medium]: жёсткий ``encoding="utf-8"`` → cp1251-файл падал с
 необработанным ``UnicodeDecodeError`` (проброс из processor'а без понятного

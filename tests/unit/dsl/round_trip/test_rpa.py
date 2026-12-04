@@ -1,4 +1,4 @@
-"""W30 — Round-trip тесты для RPA-процессоров.
+"""Round-trip тесты для RPA-процессоров.
 
 Покрывает primitive-args batch (21 процессор):
 

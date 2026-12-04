@@ -1,4 +1,4 @@
-"""P0 regression test (Cycle 34, production-grade plan).
+"""P0 regression test.
 
 ``PollingConsumerProcessor.process`` пробрасывает principal/permissions из
 ExecutionContext в ActionCommandSchema.meta (parity с cycle 24 fix
@@ -44,7 +44,7 @@ def mock_action_registry(monkeypatch: pytest.MonkeyPatch) -> dict[str, Any]:
 
 
 class TestPollingConsumerPrincipalPropagation:
-    """Cycle 34: PollingConsumerProcessor пробрасывает principal/permissions."""
+    """PollingConsumerProcessor пробрасывает principal/permissions."""
 
     @pytest.mark.asyncio
     async def test_propagates_principal_from_context(

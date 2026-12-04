@@ -1,6 +1,6 @@
-"""S45 W3 — Stream B: smoke tests for all 17 entrypoint protocols.
+"""Stream B: smoke tests for all 17 entrypoint protocols.
 
-Per ADR-0261 Sprint 45 coverage ratchet plan (Stream B, target +0.5pp).
+Per ADR-0261 coverage ratchet plan (Stream B, target +0.5pp).
 Per ADR-0260 DSL lib map, project supports 17 entrypoint protocols.
 
 Each smoke test verifies the protocol module is importable and exposes
@@ -21,7 +21,7 @@ import sys
 
 import pytest
 
-# 17 entrypoint protocols (per docs/adr/0260-dsl-external-lib-usage-map-cycle-250.md)
+# 17 entrypoint protocols (per docs/adr/0260-dsl-external-lib-usage-map-.md)
 PROTOCOL_DIRS = (
     "api",
     "asyncapi",

@@ -1,4 +1,4 @@
-"""P0 regression test (Cycle 24, production-grade plan).
+"""P0 regression test.
 
 ``DispatchActionProcessor.process`` пробрасывает principal/permissions из
 ExecutionContext в ActionCommandSchema.meta.
@@ -8,10 +8,9 @@ principal/permissions → Tier-1/2 actions с permission checks теряли
 auth context.
 
 Post-fix: context.principal/context.permissions → cmd.meta.principal /
-cmd.meta.permissions (parity с SOAP ActionHandler path, cycle 5 fix).
+cmd.meta.permissions (parity с SOAP ActionHandler path).
 
-Cycle 57: refactored to use shared ``captured_action_command`` fixture
-(cycle 45) вместо inline monkeypatch — убрано ~10 LOC boilerplate.
+ вместо inline monkeypatch — убрано ~10 LOC boilerplate.
 
 Запуск::
 
@@ -40,7 +39,7 @@ def _make_exchange(body: dict[str, Any] | None = None) -> MagicMock:
 
 
 class TestDispatchActionPrincipalPropagation:
-    """Cycle 24: DSL DispatchAction пробрасывает principal/permissions."""
+    """DSL DispatchAction пробрасывает principal/permissions."""
 
     @pytest.mark.asyncio
     async def test_propagates_principal_from_context(

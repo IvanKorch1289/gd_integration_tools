@@ -1,4 +1,4 @@
-"""SAML SSO testkit (Sprint 3 W1 К1).
+"""SAML SSO testkit (К1).
 
 Предоставляет pytest-фикстуры для E2E тестов SAML-flow:
 

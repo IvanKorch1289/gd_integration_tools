@@ -1,4 +1,4 @@
-"""K3 Sprint-3 Wave 5 — unit-тесты EmailIMAPSource.
+"""K3 Sprint-3 — unit-тесты EmailIMAPSource.
 
 Покрывают:
 

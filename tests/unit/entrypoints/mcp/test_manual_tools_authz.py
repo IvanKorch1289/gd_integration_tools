@@ -8,7 +8,7 @@
 3. Smoke-тесты: каждый файл ``tools_*.py`` / ``workflow_tools.py`` импортится
    и не падает при наличии нового helper'а.
 
-Cycle 22 (Sprint 36 audit): per-tool authz для action tools уже есть через
+(audit): per-tool authz для action tools уже есть через
 ``_check_mcp_tool_authz`` inline в helpers.py / namespaces/*.py. Эти тесты
 закрывают gap — manual tools (``route_*``, ``pipeline_*``, ``documents_*``,
 ``workflow_*``, ``convert_*``, ``system_*``, ``template_*``, ``macro_*``)

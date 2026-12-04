@@ -1,4 +1,4 @@
-"""Unit tests for core.auth.admin_role_resolver (S38 T-P0.1.5).
+"""Unit tests for core.auth.admin_role_resolver (T-P0.1.5).
 
 Coverage target: admin_role_resolver.py 0% → 80%+.
 Tests:

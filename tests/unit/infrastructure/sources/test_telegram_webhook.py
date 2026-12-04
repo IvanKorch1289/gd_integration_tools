@@ -1,4 +1,4 @@
-"""S97 W4 — regression-тесты для Telegram webhook source + DSL builder.
+"""regression-тесты для Telegram webhook source + DSL builder.
 
 Покрывает:
 

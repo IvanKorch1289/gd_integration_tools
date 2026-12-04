@@ -38,7 +38,7 @@ class TestApiKeyVerifyNoUnusedKeyId:
             def verify(self, plain: str, hashed: str) -> bool:
                 return True
 
-            # P0-2: facade вызывает async-обёртку (Argon2 verify не должен
+            # facade вызывает async-обёртку (Argon2 verify не должен
             # блокировать event loop). Дубль обязан повторять контракт.
             async def verify_async(self, plain: str, hashed: str) -> bool:
                 return self.verify(plain, hashed)

@@ -1,4 +1,4 @@
-"""S86 W2 — Regression tests для workflow sandbox guard analyzer.
+"""Regression tests для workflow sandbox guard analyzer.
 
 Покрывает:
   * compile_*_step WITHOUT direct I/O → 0 violations

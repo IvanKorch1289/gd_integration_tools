@@ -1,6 +1,6 @@
 """Tests for S106 W2 Audit facade per-domain helpers (Path A).
 
-Subagent S105 W2 обнаружил 7 distinct patterns в legacy `_emit_audit`
+Subagent обнаружил 7 distinct patterns в legacy `_emit_audit`
 callsites. Path A = additive helpers в ``core/audit/facade.py`` для
 постепенной миграции. Эти тесты фиксируют контракты helpers.
 """

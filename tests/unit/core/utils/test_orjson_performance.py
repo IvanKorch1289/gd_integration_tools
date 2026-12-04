@@ -1,4 +1,4 @@
-"""TDD: orjson adoption check (S171 M27-P1-1, D290).
+"""TDD: orjson adoption check (D290).
 
 Pattern (D290, Ponytail): verify orjson is consistently used для hot paths.
 """

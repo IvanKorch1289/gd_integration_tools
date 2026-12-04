@@ -1,6 +1,6 @@
-"""S52 W3 tests: refresh token rotation store.
+"""tests: refresh token rotation store.
 
-Per ADR-0267 (S52 plan): mobile JWT refresh endpoint should rotate
+Per ADR-0267: mobile JWT refresh endpoint should rotate
 refresh tokens via this store. Tests verify rotation tracking.
 """
 

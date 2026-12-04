@@ -1,6 +1,6 @@
 """Unit-тесты для ``setup_otel_metrics`` / ``shutdown_otel_metrics``.
 
-Sprint 16 K2 W3 (L3-P0-1, 2026-05-20). Проверяют:
+(L3-P0-1, 2026-05-20). Проверяют:
 
 * регистрацию глобального MeterProvider после ``setup_otel_metrics``;
 * fallback на ConsoleMetricExporter при отсутствии endpoint;

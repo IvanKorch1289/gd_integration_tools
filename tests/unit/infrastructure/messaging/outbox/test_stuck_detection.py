@@ -1,4 +1,4 @@
-"""Unit-тесты outbox stuck-detection (S68 W1).
+"""Unit-тесты outbox stuck-detection.
 
 Проверяют:
 

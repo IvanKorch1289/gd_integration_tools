@@ -1,6 +1,6 @@
 """ADR-0418 — таймауты подключения и запроса для MySQL / MSSQL / Oracle.
 
-Дефект волны 24 (кластер F3, medium): ``DatabaseInitializer.
+Дефект (кластер F3, medium): ``DatabaseInitializer.
 _get_connect_args`` обрабатывал только PostgreSQL и Oracle (и у Oracle — только
 connect-таймаут). Для MySQL и MSSQL обе опции конфигурации
 (``connect_timeout`` / ``command_timeout``) были **мёртвы**:

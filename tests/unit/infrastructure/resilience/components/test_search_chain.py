@@ -1,4 +1,4 @@
-"""Unit-тесты ``search_chain`` (Wave 13, Q18: SQL-инъекция через ``index``).
+"""Unit-тесты ``search_chain`` (Q18: SQL-инъекция через ``index``).
 
 ``_sqlite_fts5_search`` подставляет ``index`` и в имя файла БД, и в имя
 виртуальной таблицы FTS5. Без allowlist-валидации имя вида

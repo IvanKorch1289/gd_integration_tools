@@ -1,4 +1,4 @@
-"""Unit-тесты для NotebookExecuteProcessor и NotebookExportProcessor (Sprint 1).
+"""Unit-тесты для NotebookExecuteProcessor и NotebookExportProcessor.
 
 Тестирует:
 - выполнение ячеек notebook через NotebookExecutionService (mock)

@@ -1,4 +1,4 @@
-"""DSL processor property-based tests via hypothesis (Sprint 35 w4 GAP-AI).
+"""DSL processor property-based tests via hypothesis (GAP-AI).
 
 Suites:
     - Idempotency: processor applied twice = applied once

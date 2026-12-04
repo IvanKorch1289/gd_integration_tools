@@ -1,4 +1,4 @@
-"""B-05 fix (cycle 33): regression tests для rate_limit_fail_mode.
+"""B-05 fix: regression tests для rate_limit_fail_mode.
 
 Tests:
 * ``fail_closed_returns_false`` — при ``rate_limit_fail_mode="closed"``

@@ -439,7 +439,7 @@ class TestReplay:
     async def test_replay_rejects_unparsable_history(
         self, backend: PgRunnerWorkflowBackend
     ) -> None:
-        """Regression (Cycle 29 P2): silent no-op больше не допустим."""
+        """Regression: silent no-op больше не допустим."""
         with pytest.raises(ValueError, match="UTF-8 JSON"):
             await backend.replay(workflow_name="wf", history=b"any-bytes")
 

@@ -1,4 +1,4 @@
-"""Unit-тесты LLMModelPricing — Sprint 12 K4 W2."""
+"""Unit-тесты LLMModelPricing."""
 
 from __future__ import annotations
 

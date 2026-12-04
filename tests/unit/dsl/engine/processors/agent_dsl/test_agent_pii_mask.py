@@ -1,4 +1,4 @@
-"""Tests for agent-specific PII DSL processors (S170 — user-requested feature).
+"""Tests for agent-specific PII DSL processors (user-requested feature).
 
 Coverage:
 - AgentDictPIIMaskProcessor.for_tools — masks PII in tool_call args

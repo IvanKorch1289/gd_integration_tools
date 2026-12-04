@@ -1,4 +1,4 @@
-"""Unit-тесты для scaffold-route wizard (S10 K5 W2)."""
+"""Unit-тесты для scaffold-route wizard."""
 
 from __future__ import annotations
 

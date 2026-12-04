@@ -1,4 +1,4 @@
-"""Тесты mTLS-поддержки в :class:`HttpxClient` (Wave 1.3 / S2)."""
+"""Тесты mTLS-поддержки в :class:`HttpxClient`."""
 
 from __future__ import annotations
 

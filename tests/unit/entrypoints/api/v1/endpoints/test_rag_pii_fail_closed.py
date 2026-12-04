@@ -1,4 +1,4 @@
-"""D-A9-01 fix (cycle 1): RAG single-doc API PII fail-CLOSED.
+"""D-A9-01 fix: RAG single-doc API PII fail-CLOSED.
 
 Проверяет, что ``POST /ingest`` (text endpoint) применяет
 ``_maybe_mask_pii`` перед ingest. При sanitizer failure:
@@ -17,7 +17,7 @@ from src.backend.core.policy.pii_fail_closed import PIIFailClosedError
 
 
 class TestRagIngestPIIFailClosed:
-    """D-A9-01 fix (cycle 1): default fail-CLOSED behavior."""
+    """D-A9-01 fix: default fail-CLOSED behavior."""
 
     @pytest.mark.asyncio
     async def test_pii_fail_closed_error_raised_on_sanitizer_failure(self) -> None:
@@ -37,7 +37,7 @@ class TestRagIngestPIIFailClosed:
     ) -> None:
         """pii_fail_open=False (default) → endpoint должен propagate PIIFailClosedError.
 
-        D-A9-01 fix (cycle 1): endpoint level PII fail-CLOSED contract.
+        D-A9-01 fix: endpoint level PII fail-CLOSED contract.
         При default pii_fail_open=False sanitizer failure → raise → 503.
         """
         monkeypatch.setattr(

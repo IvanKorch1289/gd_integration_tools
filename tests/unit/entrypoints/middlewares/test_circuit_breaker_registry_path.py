@@ -1,4 +1,4 @@
-"""Tests for CircuitBreakerMiddleware registry-backed path (S50 W1, cycle 276).
+"""Tests for CircuitBreakerMiddleware registry-backed path.
 
 Per ADR-0270 Phase 2b: middleware can use BreakerPolicyAdapter
 (via BreakerRegistry) when circuit_breaker_use_registry flag is ON.

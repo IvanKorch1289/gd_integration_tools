@@ -1,4 +1,4 @@
-"""D-AGENTS-P1-002 fix (cycle 26+27): agent_dsl processors registration.
+"""D-AGENTS-P1-002 fix (+27): agent_dsl processors registration.
 
 Проверяет, что 19 ключевых agent_dsl processors зарегистрированы
 через @processor() decorator в ProcessorRegistry.
@@ -31,7 +31,7 @@ from src.backend.dsl.registry import get_processor_registry
 
 
 class TestAgentDSLProcessorsInRegistry:
-    """D-AGENTS-P1-002 fix (cycle 26+27): 19 agent_dsl processors зарегистрированы."""
+    """D-AGENTS-P1-002 fix (+27): 19 agent_dsl processors зарегистрированы."""
 
     EXPECTED_FQNS = [
         ("core:agent_run", ("ai.gateway.invoke",)),

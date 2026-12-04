@@ -1,4 +1,4 @@
-"""Unit-тесты ``core.config.services`` — coverage ratchet (S48 W38).
+"""Unit-тесты ``core.config.services`` — coverage ratchet.
 
 core/config/services/__init__.py — facade для per-service config Settings
 (40+ symbols: CacheSettings, RedisSettings, GraphQLSettings, InvokerSettings,

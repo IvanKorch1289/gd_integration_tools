@@ -1,4 +1,4 @@
-"""S74 W4 — tests для PapermillExecutionBackend + ExecutionBackendFactory
+"""tests для PapermillExecutionBackend + ExecutionBackendFactory
 + WebSocket heartbeat (FINAL_REPORT_V2 направление #1 closure).
 """
 
@@ -210,7 +210,7 @@ def test_factory_create_hub_with_settings() -> None:
 
 
 def test_factory_create_e2b_returns_backend() -> None:
-    """Factory.create('e2b') → E2BExecutionBackend (S75 W1 implemented)."""
+    """Factory.create('e2b') → E2BExecutionBackend (implemented)."""
     from src.backend.services.jupyter.execution_service import (
         E2BExecutionBackend,
         ExecutionBackendFactory,

@@ -1,4 +1,4 @@
-"""Tests for _KafkaDebeziumStrategy (S166 W1)."""
+"""Tests for _KafkaDebeziumStrategy."""
 
 from __future__ import annotations
 
@@ -15,7 +15,7 @@ def _make_subscription(active: bool = True) -> CDCSubscription:
 
 
 def test_parse_debezium_insert() -> None:
-    """S166 W1: parse Debezium 'c' op → CDCEvent INSERT."""
+    """parse Debezium 'c' op → CDCEvent INSERT."""
     strategy = _KafkaDebeziumStrategy(bootstrap_servers="dummy:9092")
     payload = {
         "op": "c",
@@ -64,7 +64,7 @@ def test_parse_debezium_unknown_op_returns_none() -> None:
 
 
 def test_parse_debezium_handles_missing_keys() -> None:
-    """S166 W1: robust to partial payloads."""
+    """robust to partial payloads."""
     strategy = _KafkaDebeziumStrategy()
     payload = {"op": "c"}  # no before/after/ts_ms
     event = strategy._parse_debezium_event(payload, table="orders", profile="prod")

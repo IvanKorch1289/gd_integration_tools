@@ -1,6 +1,6 @@
-"""Тесты S29 W2: LocalFSModelRegistry — filesystem-based model registry.
+"""Тесты: LocalFSModelRegistry — filesystem-based model registry.
 
-Wave: ``[wave:s29/local-models-repository]``.
+Wave: ````.
 """
 
 from __future__ import annotations

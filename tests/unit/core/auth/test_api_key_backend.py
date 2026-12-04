@@ -1,4 +1,4 @@
-"""Unit tests for Argon2id migration (S172 M2 — ARC-004).
+"""Unit tests for Argon2id migration (ARC-004).
 
 Tests:
 - Argon2id path: hash_key → PHC string, verify happy path.

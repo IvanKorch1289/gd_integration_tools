@@ -1,4 +1,4 @@
-"""Тесты UnifiedMemoryGateway.recall_mem0 (Wave 4)."""
+"""Тесты UnifiedMemoryGateway.recall_mem0."""
 
 from __future__ import annotations
 

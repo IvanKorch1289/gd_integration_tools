@@ -1,4 +1,4 @@
-"""TDD: tools/check_declared_dependencies.py — гейт объявленных зависимостей (Wave 13 Q8).
+"""TDD: tools/check_declared_dependencies.py — гейт объявленных зависимостей (Q8).
 
 Контекст: пакет ``clickhouse_connect`` использовался в 6 местах ``src/``, но не
 был объявлен ни в ``[project].dependencies``, ни в одном extra — только как
@@ -158,7 +158,7 @@ class TestRealRepository:
     def test_allowlist_no_longer_covers_clickhouse_connect(self) -> None:
         """``clickhouse_connect`` объявлен в extra → больше не в baseline долга.
 
-        Wave 13 Q2 (согласовано с владельцем): пакет добавлен в extra
+        Q2 (согласовано с владельцем): пакет добавлен в extra
         ``db_drivers``, поэтому запись вынесена из allowlist'а.
         """
         from tools.check_declared_dependencies import load_allowlist

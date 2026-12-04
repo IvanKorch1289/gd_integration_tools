@@ -1,6 +1,6 @@
-"""Unit-тесты ``core.storage`` — coverage ratchet (S48 W29).
+"""Unit-тесты ``core.storage`` — coverage ratchet.
 
-core/storage/__init__.py — S123 W1 / S36-W23 facade: re-exports DI providers
+core/storage/__init__.py — facade: re-exports DI providers
 для single entry point (``get_object_storage_provider``,
 ``get_storage_facade_provider``, ``set_object_storage_provider``,
 ``set_storage_facade_provider``) — extensions получают StorageFacade
@@ -48,7 +48,7 @@ class TestStorageFacadeAllExports:
         assert len(core_storage.__all__) == 4
 
     def test_module_docstring_present(self) -> None:
-        """Module docstring описывает S123 W1 / S36-W23 capability facade."""
+        """Module docstring описывает capability facade."""
         assert core_storage.__doc__ is not None
         assert "S123" in core_storage.__doc__ or "S36-W23" in core_storage.__doc__
 

@@ -1,4 +1,4 @@
-"""Sprint 21 W4 — Scheduler DLQ tests (G-09 closure).
+"""Scheduler DLQ tests (G-09 closure).
 
 Покрытие:
     * SchedulerDLQStore — add/list/get/delete/capacity.

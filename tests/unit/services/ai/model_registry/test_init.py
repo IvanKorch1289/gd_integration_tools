@@ -1,4 +1,4 @@
-"""Unit-тесты ``services.ai.model_registry`` — coverage ratchet (Post-Plan A Sprint 25).
+"""Unit-тесты ``services.ai.model_registry`` — coverage ratchet (Post-Plan A).
 
 core/ai/model_registry service package facade (s8/k4-model-registry wave): re-exports
 5 symbols (ModelRegistryAdapter Protocol + MlflowModelRegistry +

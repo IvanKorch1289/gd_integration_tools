@@ -1,4 +1,4 @@
-"""Tests for core/security/capabilities/vocabulary/models.py (S99 — coverage push).
+"""Tests for core/security/capabilities/vocabulary/models.py (coverage push).
 
 CapabilityDef dataclass + ScopeMatcher field.
 """

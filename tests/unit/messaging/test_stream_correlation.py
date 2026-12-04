@@ -1,4 +1,4 @@
-"""Тесты propagation correlation_id в FastStream publish (S17 K3 W3 D12).
+"""Тесты propagation correlation_id в FastStream publish (D12).
 
 Покрывают helper ``_inject_correlation_id_headers``:
 

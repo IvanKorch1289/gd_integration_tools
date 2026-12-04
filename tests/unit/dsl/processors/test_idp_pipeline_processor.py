@@ -1,4 +1,4 @@
-"""Unit tests for IDPPipelineProcessor (S39 W1).
+"""Unit tests for IDPPipelineProcessor.
 
 5 stages tested: Ingest → Classify → Extract → Validate → Route.
 17+ test cases covering classification, extraction, validation, routing,

@@ -1,4 +1,4 @@
-"""Unit-тесты для IntegrationFacade (S203 W4)."""
+"""Unit-тесты для IntegrationFacade."""
 
 from __future__ import annotations
 
@@ -27,7 +27,7 @@ class _FakeSink:
 
 
 class TestIntegrationFacadeSendToSink:
-    """S203 W4: capability-gated отправка в Sink."""
+    """capability-gated отправка в Sink."""
 
     async def test_send_allowed(self, monkeypatch) -> None:
         """Если capability granted → sink.send() вызывается."""
@@ -76,7 +76,7 @@ class TestIntegrationFacadeSendToSink:
 
 
 class TestIntegrationFacadeHealth:
-    """S203 W4: read-only health checks (no capability)."""
+    """read-only health checks (no capability)."""
 
     async def test_check_sink_health(self) -> None:
         sink = _FakeSink("alerts.http", SinkKind.HTTP)
@@ -99,7 +99,7 @@ class TestIntegrationFacadeHealth:
 
 
 class TestIntegrationFacadeIntrospection:
-    """S203 W4: list_sinks/list_sources для DSL discoverability."""
+    """list_sinks/list_sources для DSL discoverability."""
 
     def test_list_sinks(self) -> None:
         s1 = _FakeSink("a.http", SinkKind.HTTP)

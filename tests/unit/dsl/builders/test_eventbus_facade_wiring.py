@@ -1,4 +1,4 @@
-"""S173 M-2 closeout: runtime-тесты для EventBusFacade wiring.
+"""closeout: runtime-тесты для EventBusFacade wiring.
 
 Изолированные unit-тесты для ``EventBusPublishProcessor.process()`` и
 ``EventBusSubscribeProcessor.process()`` через mock ``Exchange`` (без
@@ -55,7 +55,7 @@ class TestResolveEventBusFacade:
         self, monkeypatch: pytest.MonkeyPatch
     ) -> None:
         """Без DI-provider — fallback к None (dev_light / unit-tests)."""
-        # Cycle 96 L10: use string-path patch (matches sibling test
+        # use string-path patch (matches sibling test
         # test_publishes_via_facade_when_available pattern). Direct
         # `monkeypatch.setattr(mod, "_resolve_event_bus_facade", ...)`
         # patches the module attribute but NOT the local reference in
@@ -76,11 +76,11 @@ class TestResolveEventBusFacade:
         original_import = builtins.__import__
 
         def _raising_import(name: str, *args: object, **kwargs: object) -> object:
-            # Cycle 96 L10: ``__import__`` is called with MODULE name, not
+            # ``__import__`` is called with MODULE name, not
             # attribute name. ``from X import Y`` triggers __import__('X').
             # Match on the provider MODULE path, not the function name.
-            # Cycle-92 (D-AUDIT-9201): renamed ``infrastructure_facade`` →
-            # ``infrastructure_locator`` (S31 Task 5) — update test match.
+            # (D-AUDIT-9201): renamed ``infrastructure_facade`` →
+            # ``infrastructure_locator`` — update test match.
             if "infrastructure_locator" in name:
                 raise ImportError("provider module not found")
             return original_import(name, *args, **kwargs)
@@ -95,7 +95,7 @@ class TestEventBusPublishProcessorFacadeWiring:
     async def test_publishes_via_facade_when_available(
         self, monkeypatch: pytest.MonkeyPatch
     ) -> None:
-        """S173 M-2: EventBusFacade.publish вызывается с правильным event."""
+        """EventBusFacade.publish вызывается с правильным event."""
         facade = MagicMock()
         facade.publish = AsyncMock()
         monkeypatch.setattr(
@@ -183,7 +183,7 @@ class TestEventBusSubscribeProcessorFacadeWiring:
     async def test_subscribes_via_facade_when_available(
         self, monkeypatch: pytest.MonkeyPatch
     ) -> None:
-        """S173 M-2: subscribe_with_lifecycle вызывается с handler."""
+        """subscribe_with_lifecycle вызывается с handler."""
         facade = MagicMock()
         facade.subscribe_with_lifecycle = AsyncMock()
         monkeypatch.setattr(

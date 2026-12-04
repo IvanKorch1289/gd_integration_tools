@@ -1,4 +1,4 @@
-"""Unit-тесты ``services.ai.gateway`` — coverage ratchet (Post-Plan A Sprint 19).
+"""Unit-тесты ``services.ai.gateway`` — coverage ratchet (Post-Plan A).
 
 core/ai/gateway service package facade (LiteLLM Gateway, К4 MVP): re-exports
 5 symbols (LiteLLMGateway class + get_litellm_gateway singleton getter +

@@ -1,4 +1,4 @@
-"""Unit-тесты AST-checker hardcoded prompts (Wave 13 GAP-AI)."""
+"""Unit-тесты AST-checker hardcoded prompts (GAP-AI)."""
 
 from __future__ import annotations
 

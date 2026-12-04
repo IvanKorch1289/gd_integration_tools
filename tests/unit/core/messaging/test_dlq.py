@@ -1,7 +1,7 @@
 """Tests for src.backend.core.messaging.dlq re-export module.
 
 Covers the re-export surface (``DLQEnvelope``/``DLQReason``/``DLQWriter``) and
-mock-backed behaviour of the underlying writer protocol. Sprint 39 carryover.
+mock-backed behaviour of the underlying writer protocol. carryover.
 """
 
 from __future__ import annotations
@@ -334,7 +334,7 @@ def test_dlq_module_does_not_eagerly_import_infrastructure() -> None:
     try:
         sys.modules.pop("src.backend.core.messaging.dlq", None)
 
-        # S121 W1: actual import — without infrastructure dlq_base, dlq
+        # actual import — without infrastructure dlq_base, dlq
         # должен re-export через TYPE_CHECKING guard.
         importlib.import_module("src.backend.core.messaging.dlq")
         assert "src.backend.core.messaging.dlq" in sys.modules

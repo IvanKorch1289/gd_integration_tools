@@ -1,4 +1,4 @@
-"""Focused tests for ``core.dlq_replay`` (Wave 1 P0 #4 + #5 baseline)."""
+"""Focused tests for ``core.dlq_replay`` (baseline)."""
 
 from __future__ import annotations
 

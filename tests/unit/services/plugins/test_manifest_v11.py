@@ -83,7 +83,7 @@ class TestCapabilityRef:
         "good_name",
         [
             "db.read",
-            # Cycle 172 (Wave 5): 3+ сегмента разрешены — в коде уже
+            # 3+ сегмента разрешены — в коде уже
             # используются rpa.file.list, ai.memory.read,
             # message.claim_check.store, pii.tokenize.reversible.
             "rpa.file.list",
@@ -94,7 +94,7 @@ class TestCapabilityRef:
         ],
     )
     def test_valid_name_multi_segment(self, good_name: str) -> None:
-        """Имена из 3+ сегментов валидны (Cycle 172, Wave 5)."""
+        """Имена из 3+ сегментов валидны."""
         ref = CapabilityRef(name=good_name)
         assert ref.name == good_name
         assert ref.scope is None
@@ -196,14 +196,14 @@ class TestPluginManifest:
             )
 
     def test_models_module_default_empty(self) -> None:
-        """Cycle-15 (D-AUDIT-1501): models_module default = empty tuple."""
+        """(D-AUDIT-1501): models_module default = empty tuple."""
         m = PluginManifest(
             name="x", version="0.1.0", requires_core=">=0.1", entry_class="ext.x.Plugin"
         )
         assert m.models_module == ()
 
     def test_models_module_roundtrip(self, tmp_path: Path) -> None:
-        """Cycle-15 (D-AUDIT-1501): models_module декларируется в TOML и парсится."""
+        """(D-AUDIT-1501): models_module декларируется в TOML и парсится."""
         path = tmp_path / "plugin.toml"
         path.write_text(
             'name = "x"\nversion = "1.0.0"\n'
@@ -215,7 +215,7 @@ class TestPluginManifest:
         assert m.models_module == ("extensions.x.domain.models",)
 
     def test_models_module_multiple(self) -> None:
-        """Cycle-15 (D-AUDIT-1501): models_module принимает несколько модулей."""
+        """(D-AUDIT-1501): models_module принимает несколько модулей."""
         m = PluginManifest(
             name="x",
             version="1.0.0",

@@ -1,4 +1,4 @@
-"""Sprint 3 — unit-тесты frontend pages auto-discovery в PluginLoader.
+"""unit-тесты frontend pages auto-discovery в PluginLoader.
 
 Проверяют:
 

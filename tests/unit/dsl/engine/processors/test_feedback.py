@@ -1,4 +1,4 @@
-"""Unit-тесты для FeedbackProcessor (S10 K4 W2)."""
+"""Unit-тесты для FeedbackProcessor."""
 
 from __future__ import annotations
 

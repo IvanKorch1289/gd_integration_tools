@@ -1,6 +1,6 @@
 """D-AUDIT-FIX-184-5 regression test — plugin.toml trust_tier required.
 
-Closes D-AUDIT-FIX-184-5 (S184 W4 #5): extensions/{core_admin,dadata,skb}
+Closes D-AUDIT-FIX-184-5: extensions/{core_admin,dadata,skb}
 were missing trust_tier key. Pre-prod-check #33 requires it for
 plugin trust-tier validation.
 

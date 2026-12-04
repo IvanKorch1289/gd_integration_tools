@@ -1,8 +1,7 @@
-"""Coverage tests для input_guard_deprecated_engines (Sprint 5 continuation).
+"""Coverage tests для input_guard_deprecated_engines (continuation).
 
 TDD: edge cases для input_guard_mixin.py при работе с deprecated engines.
 
-S172 audit:
 - llm_guard upstream archived 2026-07-16
 - rebuff upstream archived 2026-07-16
 - lakera — только canonical engine
@@ -112,12 +111,12 @@ async def test_unknown_engine_fails_closed_when_fail() -> None:
 @pytest.mark.unit
 @pytest.mark.asyncio
 async def test_nemo_engine_deferred_returns_none_when_warn() -> None:
-    """nemo:* — deferred integration (S172). on_block=warn → None без raise."""
+    """nemo:* — deferred integration. on_block=warn → None без raise."""
     enforcer = _StubEnforcer()
     ref = GuardRef(name="nemo:colang:topics", on_block="warn")
 
     result = await enforcer._guard_input_one(prompt="test prompt", ref=ref)
-    # nemo deferred + warn → None (per S172 audit F4.1)
+    # nemo deferred + warn → None (per audit F4.1)
     assert result is None
 
 

@@ -1,4 +1,4 @@
-"""Sprint 2.1 (L5 RAG/Memory tenant-scope) — cross-tenant isolation regression tests.
+"""(L5 RAG/Memory tenant-scope) — cross-tenant isolation regression tests.
 
 Покрытие:
     * L3RetrievalCache ключи tenant-aware: ключ включает tenant_id,
@@ -90,7 +90,7 @@ def _make_cache() -> tuple[L3RetrievalCache, _FakeRedis]:
 
 
 def test_l3_prefix_is_versioned_v2() -> None:
-    """Sprint 2.1: PREFIX версионирован ``rag:l3:v2:`` для backward-compat."""
+    """PREFIX версионирован ``rag:l3:v2:`` для backward-compat."""
     assert L3RetrievalCache.PREFIX == "rag:l3:v2:"
 
 
@@ -152,7 +152,7 @@ def test_l3_key_query_change_changes_digest() -> None:
 
 @pytest.mark.asyncio
 async def test_l3_cross_tenant_isolation_roundtrip() -> None:
-    """Sprint 2.1: ключевой regression — tenant B не видит данные tenant A."""
+    """ключевой regression — tenant B не видит данные tenant A."""
     cache, _redis = _make_cache()
     chunks_a = [{"document": "tenant-a-secret", "score": 0.9}]
     chunks_b = [{"document": "tenant-b-public", "score": 0.8}]
@@ -199,7 +199,7 @@ async def test_l3_invalidate_tenant_specific() -> None:
 
 @pytest.mark.asyncio
 async def test_l3_set_uses_versioned_v2_prefix_in_redis() -> None:
-    """Sprint 2.1: ровно v2-prefix попадает в Redis (старый ``rag:l3:`` — нет)."""
+    """ровно v2-prefix попадает в Redis (старый ``rag:l3:`` — нет)."""
     cache, redis = _make_cache()
     await cache.set("Q", [{"document": "x"}], tenant="bank_a", namespace="ns")
     stored_keys = list(redis.store.keys())
@@ -311,7 +311,7 @@ async def test_three_tier_store_chunks_passes_tenant_to_l3() -> None:
 
 @pytest.mark.asyncio
 async def test_three_tier_lookup_chunks_backward_compat_without_tenant() -> None:
-    """Sprint 2.1: backward-compat — вызов без tenant работает (default None)."""
+    """backward-compat — вызов без tenant работает (default None)."""
     l3 = AsyncMock()
     l3.get = AsyncMock(return_value=None)
     l3.set = AsyncMock()
@@ -327,7 +327,7 @@ async def test_three_tier_lookup_chunks_backward_compat_without_tenant() -> None
 
 @pytest.mark.asyncio
 async def test_three_tier_store_chunks_backward_compat_without_tenant() -> None:
-    """Sprint 2.1: backward-compat — store_chunks без tenant (default None)."""
+    """backward-compat — store_chunks без tenant (default None)."""
     l3 = AsyncMock()
     l3.set = AsyncMock()
     l3.flush = AsyncMock(return_value=0)

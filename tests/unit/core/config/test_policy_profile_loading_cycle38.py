@@ -1,8 +1,8 @@
-"""Cycle 38 Task #1: prod/staging enable ``policy.engine_enabled``.
+"""prod/staging enable ``policy.engine_enabled``.
 
 Задача: гарантировать, что overlay-файлы ``config_profiles/prod.yml`` и
 ``config_profiles/staging.yml`` явно выставляют ``policy.engine_enabled=true``
-в соответствии с B-12 fix (cycle 37), а dev/dev_light остаются с дефолтным
+в соответствии с B-12 fix, а dev/dev_light остаются с дефолтным
 ``engine_enabled=false`` (никаких сетевых вызовов к OPA/Casbin при разработке).
 
 Тесты читают YAML напрямую (через ``_deep_merge`` base + profile) — это
@@ -38,7 +38,7 @@ def _read_merged_yaml(profile: str) -> dict:
 
 
 class TestPolicyEngineEnabledInProductionProfiles:
-    """Cycle 38 Task #1: prod/staging обязаны включать policy engine."""
+    """prod/staging обязаны включать policy engine."""
 
     @pytest.mark.parametrize("profile", ["prod", "staging"])
     def test_engine_enabled_true(self, profile: str) -> None:
@@ -72,7 +72,7 @@ class TestPolicyEngineEnabledInProductionProfiles:
 
 
 class TestPolicyEngineDisabledInDevProfiles:
-    """Cycle 38 Task #1: dev/dev_light обязаны оставаться с default OFF."""
+    """dev/dev_light обязаны оставаться с default OFF."""
 
     @pytest.mark.parametrize("profile", ["dev", "dev_light"])
     def test_engine_enabled_default_off(self, profile: str) -> None:

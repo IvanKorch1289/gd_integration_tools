@@ -1,4 +1,4 @@
-"""Focused tests for ``core.api_graph`` (Wave 2 DX #56 — security + graph).
+"""Focused tests for ``core.api_graph`` (DX #56 — security + graph).
 
 Проверяем:
 - ``import_openapi_graph`` парсит spec в graph.

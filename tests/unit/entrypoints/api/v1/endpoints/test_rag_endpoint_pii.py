@@ -1,4 +1,4 @@
-"""Sprint 2.2: PII-masking на single-doc RAG endpoint'ах.
+"""PII-masking на single-doc RAG endpoint'ах.
 
 Проверяет, что ``POST /ingest`` (``_RAGFacade.ingest``) и ``POST /upload``
 (``_RAGFacade.upload``) маршрутизируются через :class:`RagIngestService` —
@@ -23,12 +23,12 @@ from src.backend.core.di import providers
 from src.backend.entrypoints.api.v1.endpoints import rag as rag_mod
 from src.backend.services.ai.rag_ingest_service import RagIngestService
 
-# Round 24 fix: forward-looking тесты RAG endpoint PII masking (Sprint 1.1 L5 Security).
+# forward-looking тесты RAG endpoint PII masking (Security).
 _XFAIL_RAG_PII = pytest.mark.xfail(
     reason=(
         "RAG endpoint PII masking: forward-looking TDD для enhanced masking на endpoint level. Дефолтное _maybe_mask_pii (Round 7) применяется на ingest, но response path может требовать отдельной маскировки (DEFER scope)."
     ),
-    # D-AUDIT-20813 (cycle 222): strict=False (Ponytail: boring > clever).
+    # D-AUDIT-20813: strict=False (Ponytail: boring > clever).
     # Раньше strict=True приводил к XPASS → FAILED когда feature
     # был уже реализован. Удаляем strict чтобы ожидаемое поведение
     # фиксировалось как XFAIL (когда фича не реализована) или

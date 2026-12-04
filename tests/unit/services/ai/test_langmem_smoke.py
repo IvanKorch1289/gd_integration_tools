@@ -1,7 +1,7 @@
-"""Smoke-тесты LangMemService: default-OFF + canonical API (Round 38).
+"""Smoke-тесты LangMemService: default-OFF + canonical API.
 
-Round 38 fix: tests переписаны с legacy API (Sprint 164 W3) на
-canonical API (Sprint 164 W3+): ``remember_episode``, ``remember_fact``,
+tests переписаны с legacy API на
+canonical API: ``remember_episode``, ``remember_fact``,
 ``recall``. Тесты больше не зависят от нереализованных методов
 (``add_episodic``, ``add_semantic``).
 
@@ -80,7 +80,7 @@ async def test_recall_returns_entries_after_remember() -> None:
     assert result[0].content == "event 1"
 
 
-# ── Round 38: tests marked as forward-looking TDD (not yet implemented) ───
+# ──: tests marked as forward-looking TDD (not yet implemented) ───
 #
 # Recall-unknown-kind raises ValueError и add_episodic semantic memory
 # variants — планируются в Sprint 1.5 L5 Security Chain migration

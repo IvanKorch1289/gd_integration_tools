@@ -1,4 +1,4 @@
-"""Unit-тесты для fail-closed fixes cycles 19-22 (self-contained).
+"""Unit-тесты для fail-closed fixes -22 (self-contained).
 
 Self-contained — does NOT import modules that chain-import unavailable
 deps (prometheus_client, watchfiles, purgatory). Tests the LOGIC of
@@ -18,7 +18,7 @@ from urllib.parse import urlparse
 
 
 class TestMCPDSLFileURIDeny:
-    """P0-4: MCPToolProcessor rejects file:// URIs at construction."""
+    """MCPToolProcessor rejects file:// URIs at construction."""
 
     def _validate_uri(self, tool_uri: str) -> None:
         if not tool_uri:
@@ -49,7 +49,7 @@ class TestMCPDSLFileURIDeny:
 
 
 class TestMCPAuthzFailClosed:
-    """P0-3: MCP authz returns deny reason on settings import error."""
+    """MCP authz returns deny reason on settings import error."""
 
     def test_import_error_returns_deny_string(self):
         # Simulate: when settings import fails, return deny reason
@@ -67,7 +67,7 @@ class TestMCPAuthzFailClosed:
 
 
 class TestSOAPWSDLSchemeCheck:
-    """P0-7: SOAP sink rejects non-http(s) WSDL URLs."""
+    """SOAP sink rejects non-http(s) WSDL URLs."""
 
     def _is_allowed_wsdl_scheme(self, wsdl_url: str) -> bool:
         parsed = urlparse(wsdl_url)
@@ -91,7 +91,7 @@ class TestSOAPWSDLSchemeCheck:
 
 
 class TestRPAShellDefault:
-    """P0-5: RPA TerminalExecProcessor defaults to shell=False."""
+    """RPA TerminalExecProcessor defaults to shell=False."""
 
     def test_shell_default_false(self):
         @dataclass
@@ -115,7 +115,7 @@ class TestRPAShellDefault:
 
 
 class TestPasswordRedaction:
-    """P1-3: to_spec() redacts runtime passwords."""
+    """to_spec redacts runtime passwords."""
 
     def test_ldap_password_redacted(self):
         @dataclass

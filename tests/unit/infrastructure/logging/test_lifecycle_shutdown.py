@@ -8,7 +8,7 @@ end-to-end:
 3. Логгер может emit'ить events (info/warning/error/critical/exception).
 4. ``bind(**kwargs)`` создаёт дочерний логгер с контекстом.
 5. ``shutdown_logging()`` корректно завершает backend, flush'ит handlers,
-   закрывает GELF sink-ы (S60 W1 fix S-L7-3).
+   закрывает GELF sink-ы (fix S-L7-3).
 6. После shutdown() ``get_logger(name)`` поднимает backend заново (lazy init).
 
 Цель — зафиксировать поведение facade, чтобы future refactor не сломал
@@ -72,7 +72,7 @@ class TestGetLoggerAfterConfigure:
         log.info("hello world", iteration=1, key="value")
 
     def test_get_logger_can_emit_warning_with_positional_args(self) -> None:
-        """``logger.warning("msg %s", arg)`` — Sprint 60 W1 compat shim."""
+        """``logger.warning("msg %s", arg)`` — compat shim."""
         configure_logging()
         log = get_logger("test.lifecycle.posarg")
         log.warning("warning with %s substitution", "arg_value")

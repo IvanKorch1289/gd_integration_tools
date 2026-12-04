@@ -1,6 +1,6 @@
 """Tests for ``src.backend.core.auth.auth_context_helpers``.
 
-Sprint 125 W3: utility functions для извлечения tenant_id / groups /
+utility functions для извлечения tenant_id / groups /
 permissions из AuthContext.metadata.
 
 Покрывает 3 функции:

@@ -99,7 +99,7 @@ class TestHandleRedisInvocation:
 
     @pytest.mark.asyncio
     async def test_invalid_body_enqueues_dlq(self, invoker_fixture: Any) -> None:
-        """cycle-5/D-AUDIT-504: invalid body → DLQ poison message."""
+        """D-AUDIT-504: invalid body → DLQ poison message."""
         handler = invoker_fixture["redis_router"].handlers[0][1]
         invoker_fixture["deserialize"].side_effect = ValueError("bad body")
 
@@ -122,7 +122,7 @@ class TestHandleRedisInvocation:
 
     @pytest.mark.asyncio
     async def test_invoker_raises_enqueues_dlq(self, invoker_fixture: Any) -> None:
-        """cycle-5/D-AUDIT-504: invoker.invoke raises → DLQ poison message."""
+        """D-AUDIT-504: invoker.invoke raises → DLQ poison message."""
         handler = invoker_fixture["redis_router"].handlers[0][1]
         fake_request = MagicMock()
         fake_request.action = "a.c"
@@ -176,7 +176,7 @@ class TestHandleRabbitInvocation:
 
     @pytest.mark.asyncio
     async def test_invalid_body_enqueues_dlq(self, invoker_fixture: Any) -> None:
-        """cycle-5/D-AUDIT-504: invalid body → DLQ poison message (rabbit)."""
+        """D-AUDIT-504: invalid body → DLQ poison message (rabbit)."""
         handler = invoker_fixture["rabbit_router"].handlers[0][1]
         invoker_fixture["deserialize"].side_effect = KeyError("action")
 
@@ -196,7 +196,7 @@ class TestHandleRabbitInvocation:
 
     @pytest.mark.asyncio
     async def test_invoker_raises_enqueues_dlq(self, invoker_fixture: Any) -> None:
-        """cycle-5/D-AUDIT-504: invoker.invoke raises → DLQ poison message (rabbit)."""
+        """D-AUDIT-504: invoker.invoke raises → DLQ poison message (rabbit)."""
         handler = invoker_fixture["rabbit_router"].handlers[0][1]
         fake_request = MagicMock()
         fake_request.action = "a.e"
@@ -222,7 +222,7 @@ class TestHandleRabbitInvocation:
 
 
 class TestInvokerSubscribersDLQWriterNotConfigured:
-    """cycle-5/D-AUDIT-504: DLQ writer=None → log warning (fail-loud signal)."""
+    """D-AUDIT-504: DLQ writer=None → log warning (fail-loud signal)."""
 
     @pytest.fixture
     def no_dlq_fixture(self) -> Any:

@@ -1,4 +1,4 @@
-"""Focused tests for ``core.agent_governance`` (Wave 3 #18, #20)."""
+"""Focused tests for ``core.agent_governance``."""
 
 from __future__ import annotations
 

@@ -1,4 +1,4 @@
-"""Focused tests для 5 fanout processors × DeadlineBudget (Sprint 12, cycle 142).
+"""Focused tests для 5 fanout processors × DeadlineBudget.
 
 Покрывает processor, интегрированные с ADR-0305 в cycle 142:
 

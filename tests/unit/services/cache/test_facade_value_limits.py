@@ -1,4 +1,4 @@
-"""Wave 18 (ADR-0391): лимит размера значения в ``UnifiedCacheFacade``.
+"""(ADR-0391): лимит размера значения в ``UnifiedCacheFacade``.
 
 Дефект 7 (medium): ``set_ns`` / ``CacheWriteProcessor`` писали в Redis
 произвольный orjson-дамп — без лимита размера. Один большой ответ LLM

@@ -1,4 +1,4 @@
-"""Focused tests for DiskCacheBackend (PERF-6.6 Sprint 18 coverage ratchet).
+"""Focused tests for DiskCacheBackend (PERF-6.6 coverage ratchet).
 
 Coverage target: disk.py 27% → 70%+.
 """
@@ -115,7 +115,7 @@ async def test_delete_nonexistent(disk_cache: DiskCacheBackend) -> None:
 
 @pytest.mark.asyncio
 async def test_delete_pattern(disk_cache: DiskCacheBackend) -> None:
-    """delete_pattern() удаляет подходящие ключи (wave 18, ADR-0391).
+    """delete_pattern удаляет подходящие ключи (ADR-0391).
 
     Раньше был no-op: ключи хэшируются SHA256, из файла имя ключа не
     восстановить. Теперь backend держит in-memory индекс записанных ключей.

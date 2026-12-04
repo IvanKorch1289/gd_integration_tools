@@ -1,4 +1,4 @@
-"""Tests для Versioning DSL фасада (S58 W1).
+"""Tests для Versioning DSL фасада.
 
 Coverage:
 * Continuum end-to-end (INSERT/UPDATE/DELETE → version rows);

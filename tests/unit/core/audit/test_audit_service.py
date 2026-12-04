@@ -1,6 +1,6 @@
-"""Unit-тесты ``AuditService.emit`` — coverage ratchet slice 2 (S47 W5).
+"""Unit-тесты ``AuditService.emit`` — coverage ratchet slice 2.
 
-S44 W32 baseline: ``src/backend/core/audit/facade/audit_service.py`` — 35%.
+baseline: ``src/backend/core/audit/facade/audit_service.py`` — 35%.
 Цель slice: поднять до ≥85%, покрывая:
 * ``emit()`` со всеми параметрами контракта;
 * lazy-resolve backend через DI-аргумент;
@@ -61,7 +61,7 @@ def _stub_make_audit_event() -> Any:
 
 @pytest.mark.unit
 class TestAuditServiceEmit:
-    """Покрывает ``AuditService.emit`` — основной контракт (S113 W1)."""
+    """Покрывает ``AuditService.emit`` — основной контракт."""
 
     def setup_method(self) -> None:
         self.backend = _make_mock_backend()
@@ -106,7 +106,7 @@ class TestAuditServiceEmit:
 
     @pytest.mark.asyncio
     async def test_emit_actor_user_prefix_extracts_user_id(self) -> None:
-        """``actor='user:42'`` → ``user_id='42'`` в audit_event (per S113 W1 spec)."""
+        """``actor='user:42'`` → ``user_id='42'`` в audit_event (per spec)."""
         await self.service.emit(event="test.user_extract", actor="user:42")
         assert self.backend.emit.call_count == 1
 

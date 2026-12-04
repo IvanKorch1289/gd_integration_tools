@@ -1,4 +1,4 @@
-"""Sprint 60 W1 — E2E: structlog → Graylog GELF integration tests.
+"""E2E: structlog → Graylog GELF integration tests.
 
 Покрывает полный pipeline:
 1. structlog config (через StructlogGraylogBackend.configure)
@@ -182,7 +182,7 @@ async def test_log_with_kwargs_appears_as_gelf_additional_field(
 async def test_compat_shim_with_positional_args_in_gelf(
     mock_graylog: _MockGraylogServer,
 ) -> None:
-    """stdlib-style %-formatting в GELF (фикс S59 W2 lesson)."""
+    """stdlib-style %-formatting в GELF (фикс lesson)."""
     reset_router()
     configure_logging()
 
@@ -222,7 +222,7 @@ async def test_compat_shim_with_positional_args_in_gelf(
 
 
 @pytest.mark.skipif(
-    # Cycle 126: psutil not in pyproject deps; defer to integration env.
+    # psutil not in pyproject deps; defer to integration env.
     not __import__("importlib").util.find_spec("psutil"),
     reason="psutil not installed (defer to integration env)",
 )

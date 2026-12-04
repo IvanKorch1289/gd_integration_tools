@@ -1,4 +1,4 @@
-"""SAML SSO E2E matrix (Sprint 3 W1 К1).
+"""SAML SSO E2E matrix (К1).
 
 Каркас E2E-тестов SAML flow для трёх IdP:
 

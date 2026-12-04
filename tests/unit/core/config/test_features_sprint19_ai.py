@@ -1,6 +1,6 @@
 """Unit tests for src.backend.core.config.features.sprint19_ai (T1.3.24 split).
 
-Subagent #3 (Sprint 19 second half) created sprint19_ai.py but
+Subagent #3 (second half) created sprint19_ai.py but
 timeout prevented test creation. Orchestrator завершил.
 """
 
@@ -48,7 +48,7 @@ class TestSprint19AIFlagsClass:
     def test_sprint19_ai_field_count(self) -> None:
         fields = Sprint19AIFlags.model_fields
         names = list(fields.keys())
-        # 11 fields: Sprint 19 second half (K2 Resilience + K4 AI + ops)
+        # 11 fields: second half (K2 Resilience + K4 AI + ops)
         assert len(names) == 11
 
 

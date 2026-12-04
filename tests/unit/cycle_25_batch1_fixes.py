@@ -26,7 +26,7 @@ class TestSOAPSourceLastHash:
                 try:
                     on_event(event)
                 except Exception:
-                    # Cycle 25 I1: continue without updating _last_hash
+                    # I1: continue without updating _last_hash
                     return
             last_hash = body_hash
             first = False
@@ -80,7 +80,7 @@ class TestGRPCSourceSecureDefault:
 
 
 class TestSagaLRAUUIDWithRunID:
-    """W4: uuid5 seed includes run_id so different runs are distinct."""
+    """uuid5 seed includes run_id so different runs are distinct."""
 
     def test_same_route_different_runs_different_uuids(self):
         import uuid

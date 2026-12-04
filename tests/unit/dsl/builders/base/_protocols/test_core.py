@@ -1,6 +1,6 @@
 """Tests for ``src.backend.dsl.builders.base._protocols._core``.
 
-S3-3 / M2-#21, W9 P2-13 split: core RouteBuilder contracts.
+S3-3 / M2-#21, split: core RouteBuilder contracts.
 """
 
 from __future__ import annotations

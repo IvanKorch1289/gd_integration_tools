@@ -1,4 +1,4 @@
-"""CI-гейт свежести capability-каталога (ADR-0370, cycle 172).
+"""CI-гейт свежести capability-каталога (ADR-0370).
 
 ``docs/reference/capabilities.md`` — генерируемый артефакт
 (``make capability-catalog`` → ``tools/export_v11_artefacts.py``).

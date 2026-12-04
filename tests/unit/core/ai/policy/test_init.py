@@ -1,6 +1,6 @@
-"""Unit-тесты ``core.ai.policy`` — coverage ratchet (S48 W35).
+"""Unit-тесты ``core.ai.policy`` — coverage ratchet.
 
-core/ai/policy/__init__.py — AI Policy DSL facade (ADR-NEW-20, S25 W2):
+core/ai/policy/__init__.py — AI Policy DSL facade (ADR-NEW-20):
 re-exports AIPolicySpec (Pydantic spec), PolicyResolver + exceptions
 (PolicyLoadError, PolicyNotResolvedError), AIPolicyEnforcer + supporting
 Pydantic models (AuditSpec, BackendSpec, BudgetSpec, GuardRef,
@@ -65,7 +65,7 @@ class TestAiPolicyFacadeAllExports:
         assert len(ai_policy.__all__) == 12
 
     def test_module_docstring_present(self) -> None:
-        """Module docstring описывает AI Policy DSL (ADR-NEW-20, S25 W2)."""
+        """Module docstring описывает AI Policy DSL (ADR-NEW-20)."""
         assert ai_policy.__doc__ is not None
         assert "AI Policy" in ai_policy.__doc__ or "ADR-NEW-20" in ai_policy.__doc__
 

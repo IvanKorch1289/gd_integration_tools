@@ -1,4 +1,4 @@
-"""Smoke-тесты S39 W5 — модуль ``src.backend.plugins.composition.di``.
+"""Smoke-тесты — модуль ``src.backend.plugins.composition.di``.
 
 Покрывают:
 * публичный API модуля (``__all__``);
@@ -110,7 +110,7 @@ def _reset_app_state_caches():
     ``PipelineVersionManager``), а ``app_state_singleton`` кэширует созданный
     инстанс в process-global кэше → после восстановления подмены mock
     оставался в кэше, и следующий тест получал mock вместо реального объекта
-    (order-dependent падение, волна 33).
+    (order-dependent падение).
 
     Yields:
         None — внутри блока кэши чистые.

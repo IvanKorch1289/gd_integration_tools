@@ -1,4 +1,4 @@
-"""TDD: httpx-retries integration (S171 M27-P1-2, D286).
+"""TDD: httpx-retries integration (D286).
 
 Pattern (D286, Ponytail): thin wrapper над httpx + httpx_retries.
 Replace custom retry logic в HTTP-клиентах.

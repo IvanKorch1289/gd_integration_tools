@@ -1,4 +1,4 @@
-"""Coverage ratchet для parallel.py (Sprint 12, cycle 146).
+"""Coverage ratchet для parallel.py.
 
 Покрывает branch'и, не покрытые существующими deadline-focused тестами:
 - ``PipelineRefProcessor.process()`` (lines 36-54).

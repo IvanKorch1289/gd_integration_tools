@@ -7,11 +7,11 @@ import os
 from src.backend.core.config.features import feature_flags
 from src.backend.core.config.features.sprint6 import Sprint6Flags
 
-# Round 7 fix: 20 fields total после удаления ``structlog_batching_enabled``
+# 20 fields total после удаления ``structlog_batching_enabled``
 # (YAGNI cleanup — wrapper был dead code без production callers). Распределение:
 #   K1 Security: 6
 #   K2 Resilience+Perf: 6 (было 7 — minus structlog_batching_enabled)
-# 20 fields total, distributed across 5 K-domains (Sprint 6):
+# 20 fields total, distributed across 5 K-domains:
 #   K1 Security: 6
 #   K2 Resilience+Perf: 6  (structlog_batching_enabled удалён в S4.1 — YAGNI)
 
@@ -26,7 +26,7 @@ SPRINT6_FIELD_NAMES = (
     "owasp_zap_gate_enabled",
     "custom_code_audit_enabled",
     "codeclone_fail_on_new",
-    # K2 Resilience+Perf (6) — Round 7: structlog_batching_enabled удалён
+    # K2 Resilience+Perf (6) —: structlog_batching_enabled удалён
     # K2 Resilience+Perf (6)
     "perf_gate_strict",
     "processor_health_checks_strict",
@@ -75,7 +75,7 @@ class TestSprint6FlagsClass:
     def test_sprint6_field_count(self) -> None:
         fields = Sprint6Flags.model_fields
         names = list(fields.keys())
-        # 20 fields: 6 K1 + 6 K2 + 2 K3 + 3 K4 + 3 K5 (Round 7: structlog_batching removed)
+        # 20 fields: 6 K1 + 6 K2 + 2 K3 + 3 K4 + 3 K5 (structlog_batching removed)
         assert len(names) == EXPECTED_SPRINT6_FIELD_COUNT
         assert tuple(names) == SPRINT6_FIELD_NAMES
 

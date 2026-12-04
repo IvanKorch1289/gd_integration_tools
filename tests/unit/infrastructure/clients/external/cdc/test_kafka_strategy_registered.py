@@ -1,6 +1,5 @@
-"""S167 W1.1: regression test — _KafkaDebeziumStrategy must be wired into CDCClient._STRATEGIES.
+"""regression test — _KafkaDebeziumStrategy must be wired into CDCClient._STRATEGIES.
 
-S166 W1 added _KafkaDebeziumStrategy to cdc/kafka_strategy.py but forgot to register
 it in CDCClient._STRATEGIES dict (client.py:47-51). Result: subscribe(strategy="kafka")
 raised ValueError("Unknown CDC strategy 'kafka'").
 
@@ -12,7 +11,7 @@ from __future__ import annotations
 
 
 def test_kafka_strategy_registered() -> None:
-    """S167 W1.1: _KafkaDebeziumStrategy must be in CDCClient._STRATEGIES."""
+    """_KafkaDebeziumStrategy must be in CDCClient._STRATEGIES."""
     from src.backend.infrastructure.clients.external.cdc.client import CDCClient
     from src.backend.infrastructure.clients.external.cdc.kafka_strategy import (
         _KafkaDebeziumStrategy,
@@ -27,7 +26,7 @@ def test_kafka_strategy_registered() -> None:
 
 
 def test_subscribe_kafka_does_not_raise_value_error() -> None:
-    """S167 W1.1: subscribe(strategy='kafka') must NOT raise ValueError.
+    """subscribe(strategy='kafka') must NOT raise ValueError.
 
     Smoke check that the strategy validation passes. We don't actually run
     the consumer — that's covered by integration tests with real Kafka.
@@ -40,7 +39,7 @@ def test_subscribe_kafka_does_not_raise_value_error() -> None:
 
 
 def test_strategy_docstring_lists_four() -> None:
-    """S167 W1.1: CDCClient docstring must mention 4 strategies (not stale 3)."""
+    """CDCClient docstring must mention 4 strategies (not stale 3)."""
     from src.backend.infrastructure.clients.external.cdc.client import CDCClient
 
     docstring = CDCClient.__doc__ or ""
@@ -51,7 +50,7 @@ def test_strategy_docstring_lists_four() -> None:
 
 
 def test_kafka_strategy_inherits_cdc_strategy_base() -> None:
-    """S167 W1.1: _KafkaDebeziumStrategy must inherit from _CDCStrategy.
+    """_KafkaDebeziumStrategy must inherit from _CDCStrategy.
 
     ABC contract enforcement: all 4 strategies must subclass _CDCStrategy
     so they share the run(sub, dispatch) abstract method signature.

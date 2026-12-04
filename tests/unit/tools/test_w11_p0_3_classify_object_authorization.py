@@ -146,12 +146,12 @@ class TestOutputFormat:
         )
 
     def test_classification_distribution(self) -> None:
-        """Per cycle 158+ measurement: most should be infra-registry."""
+        """P measurement: most should be infra-registry."""
         rows = mod.collect_all_callsites()
         by_type = {}
         for r in rows:
             by_type[r.receiver_type] = by_type.get(r.receiver_type, 0) + 1
-        # Per real cycle 158+ measurement: ~75% infra-registry.
+        # Per real measurement: ~75% infra-registry.
         infra_ratio = by_type.get("infra-registry", 0) / len(rows)
         assert infra_ratio > 0.5, (
             f"Expected infra-registry > 50% (cycle 158+ baseline ~75%); "

@@ -1,4 +1,4 @@
-"""Smoke-тесты OrchestratorSpec и OrchestratorEngine (S28 W4).
+"""Smoke-тесты OrchestratorSpec и OrchestratorEngine.
 
 Проверяют:
 * OrchestratorSpec Pydantic validation;

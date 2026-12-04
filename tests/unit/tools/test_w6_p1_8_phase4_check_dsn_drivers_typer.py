@@ -1,4 +1,4 @@
-"""Focused tests: W6 P1-8 Phase 4 — tools/check_dsn_drivers.py argparse → typer+rich.
+"""Focused tests: — tools/check_dsn_drivers.py argparse → typer+rich.
 
 Validation:
 1. Typer app help output.
@@ -8,7 +8,7 @@ Validation:
 5. Module imports work.
 
 Note: тесты используют importlib.util workaround для pytest --import-mode=importlib
-(pre-existing pytest quirk, затрагивает все W6 P1-8 tests, см. ADR-0318/0319/0322).
+(pre-existing pytest quirk, затрагивает все tests, см. ADR-0318/0319/0322).
 """
 
 from __future__ import annotations

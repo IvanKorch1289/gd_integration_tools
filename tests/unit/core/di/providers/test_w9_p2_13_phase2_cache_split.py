@@ -1,4 +1,4 @@
-"""Focused tests: W9 P2-13 Phase 2 cache.py god-module split + re-exports.
+"""Focused tests: cache.py god-module split + re-exports.
 
 Проверяет:
 1. Cache canonical concerns остались inline в cache.py (cache_invalidator,
@@ -118,13 +118,13 @@ class TestMovedProviders:
         )
 
     def test_sink_factory_in_workflow(self) -> None:
-        # W9 P2-13 Phase 7: split into workflow._messaging submodule.
+        # split into workflow._messaging submodule.
         assert cache_mod.get_sink_factory_provider.__module__ == (
             "src.backend.core.di.providers.workflow._messaging"
         )
 
     def test_dlq_envelope_in_workflow(self) -> None:
-        # W9 P2-13 Phase 7: split into workflow._dlq submodule.
+        # split into workflow._dlq submodule.
         assert cache_mod.get_dlq_envelope_class_provider.__module__ == (
             "src.backend.core.di.providers.workflow._dlq"
         )

@@ -1,8 +1,8 @@
-"""Coverage tests для handle_mixin (Sprint 223, 2026-08-17).
+"""Coverage tests для handle_mixin (2026-08-17).
 
 TDD: tests для core/ai/policy/enforcer/handle_mixin.py.
 
-handle_mixin.py coverage baseline: 69% (per Sprint 222).
+handle_mixin.py coverage baseline: 69% (per).
 Target: 95%+ via these tests.
 
 Coverage targets:

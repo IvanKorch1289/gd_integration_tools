@@ -1,14 +1,14 @@
-"""S89 W4 — regression tests для Order + TenantMixin integration.
+"""regression tests для Order + TenantMixin integration.
 
-S89 W4 (V2 P0 #6): verify that:
+(V2 P0 #6): verify that:
 1. Order успадковує TenantMixin (MRO check)
 2. Order.tenant_id field is present with correct definition
-3. apply_tenant_filter (S88 W2) повертає _is_tenant_aware=True для Order
+3. apply_tenant_filter повертає _is_tenant_aware=True для Order
 4. Order model імпортується без помилок
 5. OrderFile (FK to Order) не ламається
 6. OrderKind (FK to Order) не ламається
 
-S168 W14: orders.py moved to extensions.core_entities.orders.domain.models
+orders.py moved to extensions.core_entities.orders.domain.models
 (backward-compat re-export at src.backend.core.domain.models.orders removed).
 """
 
@@ -59,7 +59,7 @@ def test_is_tenant_aware_for_order() -> None:
 
 
 def test_order_imports_without_error() -> None:
-    """Order module import не ламається після S89 W2+W3 changes."""
+    """Order module import не ламається після changes."""
     # Якщо цей test запускається, імпорт вже відбувся
     assert Order.__tablename__ == "orders"
     assert Order.__name__ == "Order"
@@ -77,7 +77,7 @@ def test_order_mro_order() -> None:
 
 
 def test_order_existing_fields_preserved() -> None:
-    """S89 W2+W3 не видалив жодне з існуючих полів Order."""
+    """не видалив жодне з існуючих полів Order."""
     expected_fields = {
         "order_kind_id",
         "pledge_gd_id",
@@ -98,10 +98,10 @@ def test_order_existing_fields_preserved() -> None:
 
 
 def test_order_relationships_preserved() -> None:
-    """Order.relationships — order_kind, files — збережені після S89."""
+    """Order.relationships — order_kind, files — збережені після."""
     # Import related models для SQLAlchemy mapper initialization
-    from extensions.core_entities.files.domain.models import OrderFile  # S168 W14
-    from extensions.core_entities.orderkinds.domain.models import OrderKind  # S168 W14
+    from extensions.core_entities.files.domain.models import OrderFile
+    from extensions.core_entities.orderkinds.domain.models import OrderKind
 
     # SQLAlchemy relationships
     rels = Order.__mapper__.relationships

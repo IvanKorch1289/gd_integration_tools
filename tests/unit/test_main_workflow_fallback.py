@@ -1,11 +1,11 @@
 """Regression-блокировка для app-side workflow auto-register fallback.
 
-NEW-9 fix (2026-08-14, cycle 208) добавил ``_auto_register_workflows_fallback()``
+NEW-9 fix (2026-08-14) добавил ``_auto_register_workflows_fallback``
 в ``src/backend/main.py`` — синхронный fallback на случай, когда lifespan
 bootstrap не вызвал ``start_workflow_runtime()`` (PluginLoader не bootstrap'нут).
 
 Без этого fallback workflows НЕ регистрируются → ``POST /api/v1/admin/workflows/trigger/credit_assessment``
-возвращает 404 «Workflow not registered» (cycle 208 test failure).
+возвращает 404 «Workflow not registered» (test failure).
 
 Тесты:
 

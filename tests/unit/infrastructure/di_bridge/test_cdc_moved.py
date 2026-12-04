@@ -1,4 +1,4 @@
-"""Regression tests для cdc_bridge relocation (Sprint 42 Item 1).
+"""Regression tests для cdc_bridge relocation.
 
 Покрывает:
 1. `src/backend/infrastructure/di_bridge/cdc.py` exists (NOT

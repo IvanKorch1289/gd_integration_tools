@@ -1,4 +1,4 @@
-"""Unit-тесты ReflectionLoopProcessor (S39 W3)."""
+"""Unit-тесты ReflectionLoopProcessor."""
 
 from __future__ import annotations
 

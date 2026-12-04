@@ -184,9 +184,9 @@ class TestSnapshot:
         assert snap.api_version == "v2"
         # session.add должен быть вызван с экземпляром DslSnapshot
         assert mock_session.add.call_count == 1
-        # Cycle 95 L10: production calls create_session TWICE
+        # production calls create_session TWICE
         # (_next_version line 67 + snapshot line 96), not once. Test
-        # assertion was off-by-one (Cycle 33 vintage).
+        # assertion was off-by-one (vintage).
         assert mock_mgr.create_session.call_count == 2
         added = mock_session.add.call_args[0][0]
         assert added.route_id == "r1"

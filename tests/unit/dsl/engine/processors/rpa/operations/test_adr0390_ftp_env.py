@@ -1,4 +1,4 @@
-"""ADR-0390 (волна 18, кластер G1) — FTP plaintext-гейт.
+"""ADR-0390 (кластер G1) — FTP plaintext-гейт.
 
 Дефект (4) [high]: ``FtpUploadProcessor`` определял production по
 deprecated ``APP_ENV`` — при каноническом ``APP_ENVIRONMENT=production``

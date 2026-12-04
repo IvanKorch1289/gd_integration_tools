@@ -1,4 +1,4 @@
-"""Unit-тесты Wave 2.5: ``LogSink`` ABC, backends, router и circuit-breaker.
+"""Unit-тесты: ``LogSink`` ABC, backends, router и circuit-breaker.
 
 Покрытие (DoD ≥ 8 тестов):
 

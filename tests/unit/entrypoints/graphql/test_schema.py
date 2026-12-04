@@ -1,7 +1,7 @@
 """Smoke tests for GraphQL schema (entrypoints/graphql/schema.py).
 
-S43 W2: ``test_module_imports`` и ``test_graphql_router_is_router``
-восстановлены после R8 refactor (Sprint 43 W2 partial fix —
+``test_module_imports`` и ``test_graphql_router_is_router``
+восстановлены после R8 refactor (partial fix
 graphql_router теперь создаётся в schema.py через auto_schema).
 Production import в ``app_factory.py:9`` тоже restored.
 """

@@ -1,4 +1,4 @@
-"""Sprint 16 K5-W1 — unit-тесты ``PluginGraphResolver``.
+"""unit-тесты ``PluginGraphResolver``.
 
 Покрытие:
     1. Линейная цепочка A → B → C — topo-порядок [A, B, C].

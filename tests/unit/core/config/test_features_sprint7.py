@@ -40,7 +40,7 @@ class TestSprint7FlagsClass:
     def test_sprint7_field_count(self) -> None:
         fields = Sprint7Flags.model_fields
         names = list(fields.keys())
-        # 5 fields: 3 Sprint 7 K4 AI+RAG + 2 Sprint 7 K3 DSL+Workflow
+        # 5 fields: 3 AI+RAG + 2 DSL+Workflow
         assert len(names) == 5, f"expected 5, got {len(names)}: {names}"
 
 

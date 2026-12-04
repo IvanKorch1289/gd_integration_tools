@@ -1,4 +1,4 @@
-"""Unit tests для admin_audit_replay endpoint (S34 W1).
+"""Unit tests для admin_audit_replay endpoint.
 
 Покрывает:
 1. Endpoint возвращает список AuditRecordResponse
@@ -10,8 +10,8 @@
 6. Empty stream → empty list
 
 Не покрывает:
-- Реальный Redis stream integration (требует docker, S34 W2+ если потребуется).
-- Replay-via-HTTP (отдельный endpoint, S34 W3+ если потребуется).
+- Реальный Redis stream integration (требует docker, если потребуется).
+- Replay-via-HTTP (отдельный endpoint, если потребуется).
 """
 
 from __future__ import annotations

@@ -1,9 +1,9 @@
-"""Unit-тесты ``core.api.messaging`` — coverage ratchet (S48 W21).
+"""Unit-тесты ``core.api.messaging`` — coverage ratchet.
 
-core/api/messaging.py — Sprint 38 facade: re-exports
+core/api/messaging.py — facade: re-exports
 infrastructure.messaging (dlq_base, outbox, OutboxStuckMonitor) +
 backward-compat aliases (DLQBase, Outbox) + lazy __getattr__ для
-KafkaProducer (Sprint 38 fix, requires aiokafka). 11 statements, 0% coverage.
+KafkaProducer (fix, requires aiokafka). 11 statements, 0% coverage.
 
 Цель slice: 0% → 100% через __all__ audit + module identity + lazy __getattr__.
 """
@@ -42,7 +42,7 @@ class TestMessagingFacadeAllExports:
         assert len(messaging.__all__) == 5
 
     def test_module_docstring_present(self) -> None:
-        """Module docstring описывает Sprint 38 facade."""
+        """Module docstring описывает facade."""
         assert messaging.__doc__ is not None
         assert "Sprint 38" in messaging.__doc__
 

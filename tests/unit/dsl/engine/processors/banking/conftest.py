@@ -1,6 +1,6 @@
 """Banking-namespace conftest: env-vars fallback для worktree без .env.
 
-Wave ``[wave:s6/k3-banking-processors-tests]``.
+Wave ````.
 
 В worktree без ``.env`` импорт DSL-процессоров триггерит загрузку
 ``DatabaseConnectionSettings`` / ``DadataAPISettings`` через side-effect

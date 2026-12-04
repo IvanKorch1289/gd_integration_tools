@@ -1,4 +1,4 @@
-"""P2 regression test (Cycle 10, production-grade plan).
+"""P2 regression test.
 
 ``PgRunnerBackend.await_completion`` / ``await_external_signal`` emit
 ``DeprecationWarning`` на каждом вызове. Production callers должны

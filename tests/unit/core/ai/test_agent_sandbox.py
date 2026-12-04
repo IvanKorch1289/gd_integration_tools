@@ -1,4 +1,4 @@
-"""Unit-тесты AgentSandbox (S133 W4).
+"""Unit-тесты AgentSandbox.
 
 Покрытие:
     * InProcessAgentSandbox делегирует build_and_run_agent.
@@ -24,7 +24,7 @@ async def test_in_process_delegates_to_build_and_run_agent(
 ) -> None:
     """InProcess sandbox вызывает build_and_run_agent в текущем event loop.
 
-    S44 W20 (agent audit cycle 33 AI2 follow-up): ``InProcessAgentSandbox``
+    (agent audit AI2 follow-up): ``InProcessAgentSandbox``
     now blocks by default via ``ai_in_process_sandbox_disabled=True``.
     Tests must monkeypatch the flag to False to exercise the legacy
     in-process path.
@@ -69,7 +69,7 @@ async def test_in_process_delegates_to_build_and_run_agent(
 async def test_in_process_reports_error(monkeypatch: pytest.MonkeyPatch) -> None:
     """Если build_and_run_agent вернул error — success=False.
 
-    S44 W20: override new fallback-blocked flag to exercise in-process path.
+    override new fallback-blocked flag to exercise in-process path.
     """
     # Override new default-blocked flag for this test.
     import src.backend.core.config.features as _features_mod

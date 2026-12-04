@@ -1,4 +1,4 @@
-"""Unit-тесты для Jinja2 macros в DSL YAML (S10 K3 W7)."""
+"""Unit-тесты для Jinja2 macros в DSL YAML."""
 
 from __future__ import annotations
 

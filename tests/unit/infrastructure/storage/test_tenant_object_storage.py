@@ -1,4 +1,4 @@
-"""Tests для ``TenantObjectStorage`` (cycle 271 audit, CRITICAL-03).
+"""Tests для ``TenantObjectStorage`` (audit, CRITICAL-03).
 
 До фикса все объекты всех тенантов попадали в один бакет под глобальным
 ``key_prefix="uploads"``: два тенанта, записавшие ``report.pdf``, делили один

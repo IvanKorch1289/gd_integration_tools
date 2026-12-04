@@ -1,4 +1,4 @@
-"""Unit tests for DirectoryScanProcessor (S35 GAP-INT-3)."""
+"""Unit tests for DirectoryScanProcessor (GAP-INT-3)."""
 
 from __future__ import annotations
 
@@ -213,11 +213,11 @@ async def test_directory_scan_not_a_directory() -> None:
         os.unlink(fake_path)
 
 
-# ─── S172 M1.2 deprecation tests ────────────────────────────────────────
+# ─── deprecation tests ────────────────────────────────────────
 
 
 def test_directory_scan_emits_deprecation_warning() -> None:
-    """DirectoryScanProcessor используется с deprecation warning (S172 M1.2)."""
+    """DirectoryScanProcessor используется с deprecation warning."""
     import warnings
 
     from src.backend.dsl.engine.processors.fs_directory_scan import (
@@ -268,7 +268,7 @@ async def test_directory_scan_legacy_format_still_dict_list() -> None:
 
 
 def test_filtered_directory_scan_recommended() -> None:
-    """Рекомендуется использовать FilteredDirectoryScanProcessor (S171 M7)."""
+    """Рекомендуется использовать FilteredDirectoryScanProcessor."""
     from src.backend.dsl.engine.processors.rpa.operations.filtereddirectoryscanprocessor import (
         FilteredDirectoryScanProcessor,
     )

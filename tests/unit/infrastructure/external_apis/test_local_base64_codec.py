@@ -1,4 +1,4 @@
-"""S69 W1: tests для local base64 codec в infrastructure/external_apis/.
+"""tests для local base64 codec в infrastructure/external_apis/.
 
 Проверяют:
 1. decode_base64 basic roundtrip

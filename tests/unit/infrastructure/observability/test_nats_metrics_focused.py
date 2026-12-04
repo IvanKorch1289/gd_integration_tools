@@ -1,4 +1,4 @@
-"""Focused tests for nats_metrics (PERF-6.6 Sprint 22 coverage ratchet).
+"""Focused tests for nats_metrics (PERF-6.6 coverage ratchet).
 
 Coverage target: nats_metrics.py → 70%+.
 """

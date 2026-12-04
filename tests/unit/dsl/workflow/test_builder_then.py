@@ -1,4 +1,4 @@
-"""D-AUDIT-A8-06 fix (cycle 1): WorkflowBuilder.then() method.
+"""D-AUDIT-A8-06 fix: WorkflowBuilder.then method.
 
 D-A8-06 (P0): extensions/core_entities/orders/workflows/orders_dsl.py
 использует .then(ActivityDeclaration(...)) в 6 местах, но WorkflowBuilder
@@ -20,7 +20,7 @@ from src.backend.dsl.workflow.spec import (
 
 
 class TestWorkflowBuilderThen:
-    """D-AUDIT-A8-06 fix (cycle 1): WorkflowBuilder.then() fluent method."""
+    """D-AUDIT-A8-06 fix: WorkflowBuilder.then fluent method."""
 
     def test_then_method_exists(self) -> None:
         """WorkflowBuilder имеет метод then."""

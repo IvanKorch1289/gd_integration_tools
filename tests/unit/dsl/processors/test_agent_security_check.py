@@ -1,4 +1,4 @@
-"""Tests для AgentSecurityCheckProcessor (S187 DSL)."""
+"""Tests для AgentSecurityCheckProcessor (DSL)."""
 
 from __future__ import annotations
 

@@ -1,4 +1,4 @@
-"""Unit-тесты PlanExecuteProcessor (S39 W2)."""
+"""Unit-тесты PlanExecuteProcessor."""
 
 from __future__ import annotations
 

@@ -1,4 +1,4 @@
-"""TDD: ContinueAsNew runtime handler (S171 M10 P0).
+"""TDD: ContinueAsNew runtime handler.
 
 Per Temporal best practice, после process() в DSL ставится marker в exchange.
 Worker (или activity step) должен прочитать marker и вызвать

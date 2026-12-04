@@ -172,7 +172,7 @@ class TestTimeSeriesWriteProcessorInit:
         with pytest.raises(ValueError, match="Invalid table name"):
             TimeSeriesWriteProcessor(table="metrics;drop", tags=[])
 
-    # ── S-30 (Wave 13, Q18): allowlist-валидация SQL-идентификаторов ──
+    # ── S-30 (Q18): allowlist-валидация SQL-идентификаторов ──
 
     def test_table_name_starting_with_digit_raises(self) -> None:
         """Слабая проверка ``isalnum`` пропускала имена с цифры в начале."""

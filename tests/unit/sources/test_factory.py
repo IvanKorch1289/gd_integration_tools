@@ -1,4 +1,4 @@
-"""W23 — фабрика build_source + SourceSpec."""
+"""фабрика build_source + SourceSpec."""
 
 from __future__ import annotations
 

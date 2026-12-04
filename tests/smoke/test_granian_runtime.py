@@ -1,4 +1,4 @@
-"""S36 w5 — Smoke tests: Granian runtime mode.
+"""Smoke tests: Granian runtime mode.
 
 Verifies that:
 1. Granian is installed and importable

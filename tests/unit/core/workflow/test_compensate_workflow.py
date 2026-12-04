@@ -1,4 +1,4 @@
-"""TDD: CompensateWorkflow API (S171 M10 P0).
+"""TDD: CompensateWorkflow API.
 
 Saga-pattern compensation для multi-step workflows.
 Temporal: нет native compensation — реализуем через signal + saga_state.

@@ -1,4 +1,4 @@
-"""TDD: Redis transport для cert store subscribe_updates (S171 M22, D257)."""
+"""TDD: Redis transport для cert store subscribe_updates (D257)."""
 
 from __future__ import annotations
 

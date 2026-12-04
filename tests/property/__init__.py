@@ -1,4 +1,4 @@
-"""Property-based tests via hypothesis (Sprint 35 w4 GAP-AI).
+"""Property-based tests via hypothesis (GAP-AI).
 
 Suites:
     - test_dsl_processor_invariants: idempotency, commutativity, round-trip

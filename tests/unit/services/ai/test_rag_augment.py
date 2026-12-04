@@ -1,4 +1,4 @@
-"""Unit-тесты AugmentResult + FreshnessLabel (Sprint 9 K3 W4 + K4 W3)."""
+"""Unit-тесты AugmentResult + FreshnessLabel."""
 
 from __future__ import annotations
 

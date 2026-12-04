@@ -1,6 +1,6 @@
-"""Unit-тесты ``core.api.extensions`` — coverage ratchet (S48 W16).
+"""Unit-тесты ``core.api.extensions`` — coverage ratchet.
 
-core/api/extensions.py — Sprint 33 D.1 facade: re-exports ~40 DSL symbols
+core/api/extensions.py — D.1 facade: re-exports ~40 DSL symbols
 через core.api.* для устранения extensions → dsl.* layer violations (42 → 0).
 40+ statements + 39-item __all__, 0% coverage.
 
@@ -67,7 +67,7 @@ class TestExtensionsFacadeAllExports:
         )
 
     def test_module_docstring_present(self) -> None:
-        """Module docstring описывает Sprint 33 D.1 remediation."""
+        """Module docstring описывает D.1 remediation."""
         assert extensions.__doc__ is not None
         assert "Sprint 33" in extensions.__doc__
 

@@ -1,6 +1,6 @@
 """12 banking-domain unit-тестов для DSL-процессоров.
 
-Wave ``[wave:s6/k3-banking-processors-tests]``.
+Wave ````.
 
 Покрытие banking-namespace ≥85%:
 

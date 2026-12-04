@@ -1,9 +1,9 @@
 """Unit-тесты для cycle 27: deferred items closed.
 
 Coverage:
-- W1: Saga strict_compensate re-raises original exc with chained cause
+-: Saga strict_compensate re-raises original exc with chained cause
 - H1: wait_signal on_timeout="raise" raises TimeoutError
-- W3: WorkflowBuilder.version() propagates to WorkflowDeclaration
+-: WorkflowBuilder.version propagates to WorkflowDeclaration
 
 Self-contained — does NOT import modules with chain deps (workflow.compiler
 uses Temporal). Tests via AST inspection + behavior simulation.
@@ -16,14 +16,14 @@ import re
 
 
 class TestSagaStrictCompensate:
-    """W1: strict_compensate=True re-raises original exc with cause chain."""
+    """strict_compensate=True re-raises original exc with cause chain."""
 
     def test_compiler_uses_raise_from(self):
         """compile_saga_step must use `raise exc from comp_errors[-1]`."""
         path = "src/backend/dsl/workflow/compiler/step_compilers.py"
         with open(path) as f:
             content = f.read()
-        # Cycle 27: chain original exc with compensation errors
+        # chain original exc with compensation errors
         assert "raise exc from comp_errors[-1]" in content, (
             "compile_saga_step must chain original exc with comp_errors"
         )
@@ -78,7 +78,7 @@ class TestWaitSignalOnTimeout:
 
 
 class TestWorkflowBuilderVersion:
-    """W3: WorkflowBuilder.version() propagates to WorkflowDeclaration."""
+    """WorkflowBuilder.version propagates to WorkflowDeclaration."""
 
     def test_protocol_has_version(self):
         path = "src/backend/dsl/workflow/builder/_protocol.py"

@@ -1,6 +1,6 @@
 """Unit tests for src.backend.core.config.features.infrastructure (T1.3.17 split).
 
-Subagent #2 (Sprint 5 K4+K5 + Sprint 8+9+10) created infrastructure.py
+Subagent #2 (9+10) created infrastructure.py
 но timeout prevented test file creation. Orchestrator завершил.
 """
 
@@ -67,10 +67,10 @@ class TestInfrastructureFlagsClass:
     def test_infrastructure_field_count(self) -> None:
         fields = InfrastructureFlags.model_fields
         names = list(fields.keys())
-        # 27 fields (Sprint 5 K4+K5 + Sprint 8+9+10) — cycle 33 AI2 added
-        # ai_in_process_sandbox_disabled; cycle 36 added
+        # 27 fields (9+10) — AI2 added
+        # ai_in_process_sandbox_disabled; added
         # token_budget_fail_closed (mem0ai removed in cycle 31).
-        # Cycle 101 (+2: httpx_unified_transport, stuck_monitor_enabled) → 29.
+        # (+2: httpx_unified_transport, stuck_monitor_enabled) → 29.
         # Hardcode → lower bound to allow future additions.
         assert len(names) >= 27  # allow additions, not removals
 

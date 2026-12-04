@@ -1,4 +1,4 @@
-"""Unit tests for admin_parallelism endpoint (S13 K5 W3 / K2 W3)."""
+"""Unit tests for admin_parallelism endpoint."""
 
 from __future__ import annotations
 
@@ -42,7 +42,7 @@ def _fake_registry_module(route: Any | None = None) -> MagicMock:
 
 # ─── parallelism_report ──────────────────────────────────────────────────────
 
-# S44 W32: 4 tests below fail with ``ModuleNotFoundError: No module named
+# 4 tests below fail with ``ModuleNotFoundError: No module named
 # 'src.backend.dsl.registry.processor'; 'src.backend.dsl.registry' is not a package``.
 # Root cause: pytest's ``--import-mode=importlib`` (pyproject.toml) interacts
 # badly with the dsl.engine.processors.__init__.py → ingest_file.py

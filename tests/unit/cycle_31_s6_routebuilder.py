@@ -12,7 +12,7 @@ from __future__ import annotations
 
 
 class TestRouteBuilderProtocols:
-    """RouteBuilder Protocol definitions (cycle 30 P4-#4) must be valid."""
+    """RouteBuilder Protocol definitions (P4-#4) must be valid."""
 
     def test_protocols_importable(self):
         """Protocol types must be importable from builders.base."""
@@ -27,7 +27,7 @@ class TestRouteBuilderProtocols:
 
         NOTE: actual method in codebase is _add (compliance_mixin.py),
         but Protocol definition uses _add_processor. This is a known
-        naming discrepancy in the cycle 30 Protocol — the docstring
+        naming discrepancy in the Protocol — the docstring
         documents the migration path to fix it. We test the Protocol
         declarations exist (not that they match the codebase exactly).
         """

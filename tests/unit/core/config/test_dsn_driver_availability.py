@@ -1,4 +1,4 @@
-"""Wave 13 Q9 — fail-fast валидация DSN-драйверов (core/config).
+"""Q9 — fail-fast валидация DSN-драйверов (core/config).
 
 Контракт:
 
@@ -116,7 +116,7 @@ class TestUndeclaredDriverRejected:
     def test_pyodbc_accepted_after_declaration(self) -> None:
         """MSSQL sync (``pyodbc``) объявлен в extra → DSN собирается.
 
-        Wave 13 Q2 (согласовано с владельцем): ``pyodbc`` перенесён в extra
+        Q2 (согласовано с владельцем): ``pyodbc`` перенесён в extra
         ``db_drivers``, поэтому рантайм-guard больше не отвергает его.
         """
         settings = _make_settings(

@@ -1,4 +1,4 @@
-"""Cycle 1 DSL — unit-тесты для ``ActionHandlerRegistry``.
+"""DSL — unit-тесты для ``ActionHandlerRegistry``.
 
 Покрывают исправления двух классов дефектов:
 

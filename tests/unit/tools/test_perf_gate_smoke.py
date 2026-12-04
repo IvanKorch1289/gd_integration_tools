@@ -1,9 +1,8 @@
 """Smoke-тесты для perf-gate baseline и CLI.
 
-K3 Sprint-2 Wave 4 (S1-T4): подтверждает базовую работоспособность
+K3 Sprint-2 (S1-T4): подтверждает базовую работоспособность
 tests/perf/baseline.json и CLI tools/perf_gate.py без запуска backend.
 
-Sprint 6 K2: добавлены тесты для baseline-режима (--baseline flag) и
 feature-flag перехода `perf_gate_strict` warn-only → blocking.
 """
 
@@ -57,7 +56,7 @@ def test_perf_gate_module_importable() -> None:
         f"perf_gate.py --help завершился с кодом {result.returncode}.\n"
         f"stderr: {result.stderr[:500]}"
     )
-    # Проверяем, что help содержит ключевые аргументы (Sprint 6 K2: + --baseline + --strict).
+    # Проверяем, что help содержит ключевые аргументы (+ --baseline + --strict).
     # ANSI снимается: в CI rich подсвечивает флаги и разбивает их на спаны.
     out = strip_ansi(result.stdout)
     assert "--scenario" in out, "--scenario должен быть в справке perf_gate.py"
@@ -66,7 +65,7 @@ def test_perf_gate_module_importable() -> None:
 
 
 def test_baseline_has_sprint6_blocks() -> None:
-    """Sprint 6 K2: baseline.json содержит profile/sustained, spike, global, ci."""
+    """baseline.json содержит profile/sustained, spike, global, ci."""
     with BASELINE_PATH.open(encoding="utf-8") as fh:
         data = json.load(fh)
 

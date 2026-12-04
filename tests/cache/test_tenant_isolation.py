@@ -1,4 +1,4 @@
-"""Sprint 21 W2 — TenantCacheBackend isolation tests.
+"""TenantCacheBackend isolation tests.
 
 Источник: PLAN.md V22.2 §4 + B-03 cache poisoning closure.
 

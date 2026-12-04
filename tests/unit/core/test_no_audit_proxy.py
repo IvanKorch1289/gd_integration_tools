@@ -1,4 +1,4 @@
-"""Regression tests для core.audit proxy removal (Sprint 37 W1, ADR-0282 Phase B).
+"""Regression tests для core.audit proxy removal (ADR-0282 Phase B).
 
 Покрывает:
 1. `core.audit` import raises ModuleNotFoundError (proxy removed, NOT stub).
@@ -7,7 +7,7 @@
 4. Caller migration: 2 entrypoint files (admin_tenants, admin_capabilities)
    импортируют напрямую из infrastructure (NOT через proxy).
 
-Per ADR-0282 §3 Phase B (Sprint 37 W1 Item 4): prune 19 LOC lazy proxy.
+Per ADR-0282 §3 Phase B: prune 19 LOC lazy proxy.
 Verified: 3 call sites (2 prod entrypoints + 1 test mock unaffected).
 """
 
@@ -21,7 +21,7 @@ import pytest
 def test_core_audit_get_audit_log_raises_attribute_error() -> None:
     """``core.audit.get_audit_log`` raises AttributeError (proxy removed, namespace package remains).
 
-    Post-fix (Sprint 37 W1): ``core/audit/__init__.py`` deleted.
+    Post-fix: ``core/audit/__init__.py`` deleted.
     ``core/audit/`` becomes PEP 420 namespace package (NO `get_audit_log`).
     Callers MUST import directly из ``infrastructure.audit.event_log``.
 
@@ -69,7 +69,7 @@ class TestCallerMigration:
         """`entrypoints/admin_tenants.py` (1 caller) inline-imports
         `get_audit_log` напрямую из `infrastructure.audit.event_log`.
 
-        Sprint 37 W1: removed core.audit proxy → caller migrated.
+        removed core.audit proxy → caller migrated.
         """
         text = Path(
             "src/backend/entrypoints/api/v1/endpoints/admin_tenants.py"

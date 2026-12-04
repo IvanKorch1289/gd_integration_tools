@@ -1,4 +1,4 @@
-"""S178 #1: тесты batch limit enforcement в CacheMixin.bulk_get/bulk_set.
+"""тесты batch limit enforcement в CacheMixin.bulk_get/bulk_set.
 
 Проверяет:
 - bulk_get с ``len(keys) <= _MAX_BATCH_LIMIT`` → execute() вызывается
@@ -38,7 +38,7 @@ class _StubCache(cm_mod.CacheMixin):
 
 
 class TestBulkGetBatchLimit:
-    """S178 #1: bulk_get batch limit (default 1000)."""
+    """bulk_get batch limit (default 1000)."""
 
     @pytest.mark.asyncio
     async def test_empty_keys_no_op(self) -> None:
@@ -90,7 +90,7 @@ class TestBulkGetBatchLimit:
 
 
 class TestBulkSetBatchLimit:
-    """S178 #1: bulk_set batch limit (default 1000)."""
+    """bulk_set batch limit (default 1000)."""
 
     @pytest.mark.asyncio
     async def test_empty_items_no_op(self) -> None:
@@ -135,10 +135,10 @@ class TestBulkSetBatchLimit:
 
 
 class TestBatchLimitConstant:
-    """S178 #1: _MAX_BATCH_LIMIT constant."""
+    """_MAX_BATCH_LIMIT constant."""
 
     def test_max_batch_limit_is_1000(self) -> None:
-        """Sprint 178 константа = 1000."""
+        """константа = 1000."""
         assert cm_mod._MAX_BATCH_LIMIT == 1000
 
     def test_max_batch_limit_is_positive(self) -> None:

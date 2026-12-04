@@ -1,4 +1,4 @@
-"""Smoke-тесты scaffold AIGateway (Sprint 25 W1, ADR-NEW-19).
+"""Smoke-тесты scaffold AIGateway (ADR-NEW-19).
 
 Проверяют:
 
@@ -54,7 +54,7 @@ def test_ai_response_dataclass_defaults() -> None:
 async def test_invoke_pass_through_when_flag_off(
     monkeypatch: pytest.MonkeyPatch,
 ) -> None:
-    """S162 W8: deprecated post-S85. Kept as xfail for traceability."""
+    """deprecated post-. Kept as xfail for traceability."""
     from src.backend.core.config import features as features_module
 
     monkeypatch.setattr(features_module.feature_flags, "ai_gateway_enforce", False)

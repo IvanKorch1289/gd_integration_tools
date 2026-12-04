@@ -1,4 +1,4 @@
-"""Unit-тесты для DSL entity-процессоров (Wave 11 CRUD).
+"""Unit-тесты для DSL entity-процессоров (CRUD).
 
 Покрытие:
     * Инстанцирование 5 процессоров (Create/Get/Update/Delete/List)

@@ -1,4 +1,4 @@
-"""Coverage ratchet для streaming_llm_publishers.py (Sprint 12, cycle 148).
+"""Coverage ratchet для streaming_llm_publishers.py.
 
 Покрывает branch'и, не покрытые существующими deadline-focused тестами:
 - ``SSEPublisher.publish_chunk / publish_done`` (lines 34-46).

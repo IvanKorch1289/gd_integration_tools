@@ -170,7 +170,7 @@ async def test_send_with_rpa_policy_enabled(monkeypatch: pytest.MonkeyPatch) -> 
     async def _fake_do_post() -> Any:
         return resp
 
-    # S44 W4 fix: import real modules first (before sys.modules swap), then
+    # import real modules first (before sys.modules swap), then
     # setattr on them. Original code did setitem with a fresh ModuleType
     # which broke feature_flags attribute lookup at runtime.
     import src.backend.core.config.features as _features_mod

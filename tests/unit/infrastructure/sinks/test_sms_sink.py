@@ -1,4 +1,4 @@
-"""Unit-тесты для SmsSink (S203 W5)."""
+"""Unit-тесты для SmsSink."""
 
 from __future__ import annotations
 
@@ -11,7 +11,7 @@ from src.backend.infrastructure.sinks.sms_sink import SmsSink
 
 
 class TestSmsSinkConstruction:
-    """S203 W5: валидация провайдера + поля."""
+    """валидация провайдера + поля."""
 
     def test_default_kind_is_sms(self) -> None:
         s = SmsSink(sink_id="t", provider="smsru", api_id="x")

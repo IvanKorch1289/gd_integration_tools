@@ -1,4 +1,4 @@
-"""Тесты Sprint 11 K4 W5 — DSPyDatasetBuilder + FeedbackTrainer."""
+"""Тесты — DSPyDatasetBuilder + FeedbackTrainer."""
 
 from __future__ import annotations
 

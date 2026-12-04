@@ -1,6 +1,6 @@
 """Tests for S-L7-5 W3C TraceContext MQ injection in KafkaFacade.publish().
 
-Per ADR-0263 (cycle 260) + ADR-0252 (Sprint 4 L10 deferred wiring).
+Per ADR-0263 + ADR-0252 (deferred wiring).
 
 Verifies:
 1. publish() injects W3C ``traceparent`` header into Kafka message

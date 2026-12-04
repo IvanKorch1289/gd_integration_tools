@@ -1,4 +1,4 @@
-"""S36 w1 — Smoke test: SemanticCache (AI cache layer).
+"""Smoke test: SemanticCache (AI cache layer).
 
 Проверяет детерминированные части SemanticCache:
 - конструирование с дефолтами;

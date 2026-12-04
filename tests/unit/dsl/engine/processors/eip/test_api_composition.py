@@ -1,4 +1,4 @@
-"""Unit tests for APICompositionProcessor (S50 W2, v21 §7.3)."""
+"""Unit tests for APICompositionProcessor (v21 §7.3)."""
 
 from __future__ import annotations
 

@@ -1,4 +1,4 @@
-"""Unit tests for IPRestrictionMiddleware (cycle 41 pure ASGI)."""
+"""Unit tests for IPRestrictionMiddleware."""
 
 from __future__ import annotations
 
@@ -20,7 +20,7 @@ def _start_message(send: AsyncMock) -> dict | None:
 
 
 class TestIPRestrictionMiddleware:
-    """Tests for :class:`IPRestrictionMiddleware` (cycle 41 pure ASGI)."""
+    """Tests for :class:`IPRestrictionMiddleware`."""
 
     @pytest.fixture
     def middleware(self) -> IPRestrictionMiddleware:
@@ -84,7 +84,7 @@ class TestIPRestrictionMiddleware:
     async def test_admin_route_forbidden_ip(
         self, middleware: IPRestrictionMiddleware
     ) -> None:
-        """Admin route with disallowed IP → 403 (no-raise pattern, cycle 41)."""
+        """Admin route with disallowed IP → 403 (no-raise pattern)."""
         store = get_ip_restriction_store()
         store.update_admin(admin_ips={"192.168.1.1"}, admin_routes=["/admin/*"])
 
@@ -168,7 +168,7 @@ class TestIPRestrictionMiddleware:
 
 
 class TestIPRestrictionMiddlewarePureASGI:
-    """Cycle 41: pure ASGI regression-тесты для IPRestrictionMiddleware."""
+    """pure ASGI regression-тесты для IPRestrictionMiddleware."""
 
     @pytest.fixture
     def middleware(self) -> IPRestrictionMiddleware:
@@ -244,7 +244,7 @@ class TestIPRestrictionMiddlewarePureASGI:
     async def test_does_not_call_downstream_when_blocked(
         self, middleware: IPRestrictionMiddleware
     ) -> None:
-        """При blocked path downstream НЕ вызывается (cycle 41 invariant)."""
+        """При blocked path downstream НЕ вызывается (invariant)."""
         store = get_ip_restriction_store()
         store.update_admin(admin_ips={"192.168.1.1"}, admin_routes=["/admin/*"])
 
@@ -279,9 +279,9 @@ class TestIPRestrictionMiddlewarePureASGI:
     async def test_no_client_info_denies_by_default(
         self, middleware: IPRestrictionMiddleware
     ) -> None:
-        """Cycle 41: если client IP отсутствует (anonymous) → 403.
+        """если client IP отсутствует (anonymous) → 403.
 
-        Cycle 41 invariant (security default): is_allowed возвращает
+        invariant (security default): is_allowed возвращает
         False если client_ip is None. Без client info доступ
         запрещён по умолчанию.
         """

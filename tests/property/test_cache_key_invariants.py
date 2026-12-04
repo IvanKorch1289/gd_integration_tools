@@ -1,4 +1,4 @@
-"""Cache property-based tests (Sprint 35 w4 GAP-AI).
+"""Cache property-based tests (GAP-AI).
 
 Properties:
     - get after set returns the value (basic invariant)

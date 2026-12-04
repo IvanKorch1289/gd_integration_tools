@@ -1,4 +1,4 @@
-"""Unit-тесты AgentGraphProcessor (S133 W4).
+"""Unit-тесты AgentGraphProcessor.
 
 Покрытие:
     * ReAct mode через in-process sandbox.
@@ -147,7 +147,7 @@ def test_to_spec_serializes_isolated() -> None:
 def test_to_spec_omits_isolated_default() -> None:
     """to_spec не включает isolated=False explicit, но default isolated=True — пишет.
 
-    Cycle 30 P0-#6: default isolated=True (ProcessPool) для безопасности.
+    default isolated=True (ProcessPool) для безопасности.
     Тест проверяет что explicit isolated=False не пишется.
     """
     proc = AgentGraphProcessor(
@@ -161,7 +161,7 @@ def test_to_spec_omits_isolated_default() -> None:
 
 
 def test_isolated_true_uses_process_pool_sandbox() -> None:
-    """S3 fix (S36-W15): isolated=True default → ProcessPoolAgentSandbox.
+    """S3 fix: isolated=True default → ProcessPoolAgentSandbox.
 
     Pre-fix: ``sandbox or InProcessAgentSandbox()`` игнорировал isolated
     flag → zero-isolation по умолчанию. Теперь: isolated=True →

@@ -1,4 +1,4 @@
-"""Unit-тесты ``core.config.external_apis`` — coverage ratchet (S48 W34).
+"""Unit-тесты ``core.config.external_apis`` — coverage ratchet.
 
 core/config/external_apis/__init__.py — facade для external API configs
 (Antivirus, Dadata, SKB) — re-exports Settings classes + singleton

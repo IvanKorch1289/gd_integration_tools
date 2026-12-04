@@ -1,6 +1,6 @@
-"""Unit tests for src.backend.dsl.builders.infrastructure_dsl (K3 W4, S38 → S175 #5 hybrid).
+"""Unit tests for src.backend.dsl.builders.infrastructure_dsl (K3 W4, → hybrid).
 
-S175 #5: hybrid resolution of audit-warning vs deletion conflict.
+hybrid resolution of audit-warning vs deletion conflict.
 - 7 phantom stubs DELETED (replaced by infra_* / storage/s3.py).
 - 8 phantom stubs KEPT with audit-warning observability
   (no real replacement yet for: Redis Set/Delete, ClickHouse Insert,
@@ -23,7 +23,7 @@ import pytest
 
 from src.backend.dsl.builders.base import RouteBuilder
 from src.backend.dsl.builders.infrastructure_dsl import (
-    # Kept stubs (S175 #5 hybrid — no real impl yet).
+    # Kept stubs (hybrid — no real impl yet).
     ClickHouseInsertProcessor,
     ElasticsearchIndexProcessor,
     ElasticsearchSearchProcessor,
@@ -51,9 +51,8 @@ class TestInfrastructureDSLInMRO:
         assert InfrastructureDSL.__slots__ == ()
 
     def test_method_count_s175_hybrid(self) -> None:
-        """S175 #5 hybrid + cycle 271: S3-семейство восстановлено.
+        """hybrid +: S3-семейство восстановлено.
 
-        S175 #5 удалил пять S3-методов как «дубли процессоров». Для
         ``redis_get``/``clickhouse_query``/``sql_exec`` это верно — у них нет
         ``@processor`` op_name. Но ``to_s3``/``s3_get``/``s3_presign``/
         ``s3_delete``/``s3_list`` зарегистрированы как публичные processor'ы
@@ -62,7 +61,7 @@ class TestInfrastructureDSLInMRO:
         методов сделало их недостижимыми из YAML (audit 2026-10-21, HIGH-02):
         пять процессоров существовали, имели тесты и не вызывались из DSL.
 
-        Поэтому S3-семейство возвращено; остальные удаления S175 #5 сохраняются.
+        Поэтому S3-семейство возвращено; остальные удаления сохраняются.
         """
         methods = [m for m in dir(InfrastructureDSL) if not m.startswith("_")]
         # KEPT methods (после S175 #5 hybrid).
@@ -85,7 +84,7 @@ class TestInfrastructureDSLInMRO:
         for m in restored:
             assert m in methods, f"Restored S3 method missing: {m}"
 
-        # DELETED methods (S175 #5 hybrid — moved to infra_*).
+        # DELETED methods (hybrid — moved to infra_*).
         deleted = {
             "redis_get",  # InfraRedisGetProcessor
             "clickhouse_query",  # InfraClickHouseQueryProcessor
@@ -105,7 +104,7 @@ class TestInfrastructureDSLInMRO:
 
 
 class TestDeletedStubsRegression:
-    """S175 #5: DELETED stubs не должны импортироваться."""
+    """DELETED stubs не должны импортироваться."""
 
     def test_deleted_stubs_not_importable(self) -> None:
         """Verify 7 DELETED stub classes raised ImportError."""
@@ -221,7 +220,7 @@ class TestKeptSFTPMethods:
 
 
 class TestKeptStubsAuditWarning:
-    """S175 M5.3: kept stubs emit audit-warning через _stub_logger."""
+    """kept stubs emit audit-warning через _stub_logger."""
 
     @pytest.mark.asyncio
     async def test_redis_set_emits_warning_on_execute(self) -> None:

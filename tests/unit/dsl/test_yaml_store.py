@@ -1,4 +1,4 @@
-"""S94 M4 coverage — tests for YAMLStore (yaml_store.py, 31.1% → 90%+).
+"""coverage — tests for YAMLStore (yaml_store.py, 31.1% → 90%+).
 
 Helper functions tested:
 - _route_to_filename
@@ -17,7 +17,7 @@ from src.backend.dsl.yaml_store import YAMLStore, _filename_to_route, _route_to_
 
 
 class TestRouteFilename:
-    """S94: route_id <-> filename conversion helpers."""
+    """route_id <-> filename conversion helpers."""
 
     def test_simple_route(self) -> None:
         assert _route_to_filename("orders.create") == "orders.create.yaml"
@@ -36,7 +36,7 @@ class TestRouteFilename:
         assert _filename_to_route("orders__v2__create.yaml") == "orders.v2.create"
 
     def test_roundtrip_slash(self) -> None:
-        # S94 honest catch: roundtrip loss — single slash replaced with single dot
+        # honest catch: roundtrip loss — single slash replaced with single dot
         # (not double underscore). This is actual behavior of current implementation.
         route_id = "api/v1/health"
         result = _filename_to_route(_route_to_filename(route_id))
@@ -46,7 +46,7 @@ class TestRouteFilename:
 
 
 class TestYAMLStoreLifecycle:
-    """S94: YAMLStore save/load/list/delete."""
+    """YAMLStore save/load/list/delete."""
 
     def test_empty_store(self, tmp_path: Path) -> None:
         store = YAMLStore(tmp_path)
@@ -76,7 +76,7 @@ class TestYAMLStoreLifecycle:
 
 
 class TestYAMLStoreDiff:
-    """S94: diff() method."""
+    """diff method."""
 
     def test_diff_same_pipeline(self, tmp_path: Path) -> None:
         store = YAMLStore(tmp_path)

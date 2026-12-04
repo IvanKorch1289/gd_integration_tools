@@ -1,4 +1,4 @@
-"""Unit-тесты 5-уровневой Graceful Degradation (S13 K2 W4)."""
+"""Unit-тесты 5-уровневой Graceful Degradation."""
 
 from __future__ import annotations
 

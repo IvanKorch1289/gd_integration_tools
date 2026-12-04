@@ -1,4 +1,4 @@
-"""Unit tests для RoutingSlip EIP processor (Sprint 55 W1).
+"""Unit tests для RoutingSlip EIP processor.
 
 Apache Camel Routing Slip: https://camel.apache.org/components/latest/eips/routingSlip.html
 """

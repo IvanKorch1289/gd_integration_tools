@@ -55,7 +55,7 @@ async def run_route(
 
     invoke = getattr(routes_loader, "invoke_route", None)
     if invoke is None:
-        # Wave 0: точка интеграции К2 ещё не выставила публичный invoke.
+        # точка интеграции К2 ещё не выставила публичный invoke.
         # Возвращаем echo-ответ, который соответствует minimal-контракту.
         _logger.info("loader.invoke_route is not exposed; returning echo")
         return {"status_code": 200, "body": payload, "route_id": route_id}

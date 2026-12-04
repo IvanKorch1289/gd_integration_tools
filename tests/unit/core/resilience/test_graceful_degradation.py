@@ -1,4 +1,4 @@
-"""Unit-тесты GracefulDegradationRegistry (S13 K2 W4).
+"""Unit-тесты GracefulDegradationRegistry.
 
 Покрывает:
     1. register + is_registered — корректная регистрация feature.

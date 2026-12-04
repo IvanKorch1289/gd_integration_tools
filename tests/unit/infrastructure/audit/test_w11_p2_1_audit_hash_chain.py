@@ -1,4 +1,4 @@
-"""Focused tests: W11 P2-1 — Audit log integrity hash chain (ADR-0340).
+"""Focused tests: — Audit log integrity hash chain (ADR-0340).
 
 Validation:
 1. Genesis entry (index 0) has prev_hash = 64 zeros.
@@ -451,9 +451,9 @@ class TestEndToEndScenarios:
         assert result.is_valid is True
 
     def test_dlq_replay_audit_chain(self) -> None:
-        """DLQ replay (W11 P1-2 integration) → audit chain."""
+        """DLQ replay (integration) → audit chain."""
         ledger = HashChainLedger()
-        # Correlate with W11 P1-2 ReplayAuditEntry.
+        # Correlate with ReplayAuditEntry.
         ledger.append(
             {
                 "action": "dlq_replay",

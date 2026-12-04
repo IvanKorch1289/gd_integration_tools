@@ -1,6 +1,6 @@
 """Unit-тесты для DSL Linter (``src.backend.dsl.cli.linter``).
 
-Wave ``[wave:s6/k3-dsl-linter-lsp]``.
+Wave ````.
 
 Покрытие 6 классов ошибок:
 

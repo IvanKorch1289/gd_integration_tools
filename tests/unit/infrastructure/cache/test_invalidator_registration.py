@@ -1,4 +1,4 @@
-"""Wave 18 (ADR-0391): tag-инвалидация перестала быть no-op.
+"""(ADR-0391): tag-инвалидация перестала быть no-op.
 
 Дефект 5 (medium): ``CacheInvalidator._backends`` был пуст — ``add_backend()``
 в ``src/`` не вызывался нигде → ``invalidate(tag)`` всегда возвращал 0

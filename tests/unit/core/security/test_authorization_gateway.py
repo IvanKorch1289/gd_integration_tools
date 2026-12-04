@@ -1,4 +1,4 @@
-"""Unit-тесты :class:`AuthorizationGateway` (ADR-NEW-1 + ADR-NEW-4, Sprint 17).
+"""Unit-тесты :class:`AuthorizationGateway` (ADR-NEW-1 + ADR-NEW-4).
 
 Покрытие:
     * happy-path: CapabilityGate allow → policy allow → decision.allowed

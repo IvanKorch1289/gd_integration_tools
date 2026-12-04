@@ -1,4 +1,4 @@
-"""Tests for tools/check_dsn_drivers.py (S106 W7).
+"""Tests for tools/check_dsn_drivers.py.
 
 Verifies DSN driver availability check tool:
 - All DatabaseTypeChoices have driver mappings
@@ -32,7 +32,7 @@ render_human = _check_mod.render_human
 def test_dsn_map_covers_all_types() -> None:
     """DSN_DRIVER_MAP покрывает все DatabaseTypeChoices.
 
-    M2.4 review baseline-tag: pre-existing Cycle-36 failure (failing
+    M2.4 review baseline-tag: pre-existing failure (failing
     import of ``async_chunk_iterator`` unrelated to M3).
     NOT new regression.
     """

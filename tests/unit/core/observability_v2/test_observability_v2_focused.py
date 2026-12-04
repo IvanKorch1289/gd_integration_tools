@@ -1,4 +1,4 @@
-"""Focused tests for ``core.observability_v2`` (Wave 1 P0 #52)."""
+"""Focused tests for ``core.observability_v2``."""
 
 from __future__ import annotations
 

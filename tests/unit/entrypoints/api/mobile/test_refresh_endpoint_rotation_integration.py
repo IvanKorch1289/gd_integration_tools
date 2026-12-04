@@ -1,4 +1,4 @@
-"""S54 W2 (cycle 290) tests: refresh endpoint rotation integration.
+"""tests: refresh endpoint rotation integration.
 
 Verifies that the /auth/login and /auth/refresh endpoints are wired
 to the InMemoryRefreshTokenStore for rotation tracking:

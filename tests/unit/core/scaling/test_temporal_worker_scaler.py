@@ -1,4 +1,4 @@
-"""Unit-тесты TemporalWorkerScaler — Sprint 12 K2 W2."""
+"""Unit-тесты TemporalWorkerScaler."""
 
 from __future__ import annotations
 

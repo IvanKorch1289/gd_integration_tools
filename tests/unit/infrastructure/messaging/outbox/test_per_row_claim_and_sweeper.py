@@ -1,10 +1,10 @@
-"""S72 W4 — TD-S64-W1 closure tests для per-row outbox claim + sweeper.
+"""TD-S64-W1 closure tests для per-row outbox claim + sweeper.
 
-cycle-6/D-AUDIT-610: ``lambda: fake_txn`` → ``lambda *_a, **_kw: fake_txn``
+D-AUDIT-610: ``lambda: fake_txn`` → ``lambda *_a, **_kw: fake_txn``
 (monkeypatch stub) — production вызывает ``main_session_manager.transaction(session)``
 с 1 аргументом, 0-arg lambda падала с TypeError (INFRA-P0-002).
 
-Покрывает S72 W2 (per-row claim) + S72 W3 (sweeper job):
+Покрывает (per-row claim) + (sweeper job):
 
 * ``claim_pending`` sets ``claimed_by/claimed_at/claimed_until`` и propagates
   в OutboxMessage ORM objects.
@@ -29,7 +29,7 @@ import pytest
 
 class _StubSessionManager:
     def transaction(self, _session: object = None) -> MagicMock:
-        # Cycle 86 L10: production ``DatabaseSessionManager.transaction(session)``
+        # production ``DatabaseSessionManager.transaction(session)``
         # accepts the session arg — stub must match.
         m = MagicMock()
         m.__aenter__ = AsyncMock(return_value=MagicMock())
@@ -45,7 +45,7 @@ class _StubSessionManager:
 
 _stub_sm = types.ModuleType("src.backend.infrastructure.database.session_manager")
 _stub_sm.main_session_manager = _StubSessionManager()  # type: ignore[attr-defined]
-# Cycle 86 L10: production session_manager module exports both
+# production session_manager module exports both
 # ``main_session_manager`` (singleton) and ``get_main_session_manager``
 # (factory function). Stub must mirror both — otherwise callers using
 # the factory get AttributeError on import. Lambda accepts *args/**kwargs
@@ -107,7 +107,7 @@ def _make_fake_outbox_row(
 
 
 # ============================================================================
-# S72 W2: claim_pending per-row claim verification
+# claim_pending per-row claim verification
 # ============================================================================
 
 
@@ -116,7 +116,7 @@ async def test_claim_pending_propagates_claimed_columns(
     monkeypatch: pytest.MonkeyPatch,
 ) -> None:
     """Per-row claim: OutboxMessage ORM objects должны иметь
-    claimed_by/claimed_at/claimed_until set (S72 W2 new behavior).
+    claimed_by/claimed_at/claimed_until set (new behavior).
     """
     fake_row = _make_fake_outbox_row(row_id=42, claimed_by="worker-A")
 
@@ -143,7 +143,7 @@ async def test_claim_pending_propagates_claimed_columns(
     result = await claim_pending(limit=10, worker_id="worker-A")
     assert len(result) == 1
     msg = result[0]
-    # NEW S72 W2 columns populated:
+    # NEW columns populated:
     assert msg.claimed_by == "worker-A"
     assert msg.claimed_at is not None
     assert msg.claimed_until is not None
@@ -157,7 +157,7 @@ async def test_claim_pending_propagates_claimed_columns(
 async def test_claim_pending_sql_includes_status_processing(
     monkeypatch: pytest.MonkeyPatch,
 ) -> None:
-    """UPDATE statement должен set status='processing' (S72 W2 per-row)."""
+    """UPDATE statement должен set status='processing' (per-row)."""
     fake_session = MagicMock()
     advisory_result = MagicMock()
     advisory_result.scalar.return_value = True
@@ -197,7 +197,7 @@ async def test_claim_pending_sql_includes_status_processing(
 
 
 # ============================================================================
-# S72 W3: reset_stuck_processing sweeper
+# reset_stuck_processing sweeper
 # ============================================================================
 
 

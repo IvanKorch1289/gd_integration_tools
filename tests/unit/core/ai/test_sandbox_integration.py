@@ -11,7 +11,7 @@ from src.backend.core.ai.sandbox import SandboxResult
 
 @pytest.mark.asyncio
 async def test_run_agent_code_uses_attached_sandbox() -> None:
-    """S166 W2: attached sandbox.run() is called."""
+    """attached sandbox.run is called."""
     from src.backend.core.ai.gateway import AIGateway
 
     mock_sandbox = AsyncMock()
@@ -28,7 +28,7 @@ async def test_run_agent_code_uses_attached_sandbox() -> None:
 
 @pytest.mark.asyncio
 async def test_run_agent_code_fallback_to_noop_raises() -> None:
-    """S166 W2: without attached sandbox, NoOpSandbox raises RuntimeError
+    """without attached sandbox, NoOpSandbox raises RuntimeError
     (explicit refusal to execute in main loop per V15 R-V15-4).
     """
     from src.backend.core.ai.gateway import AIGateway
@@ -41,7 +41,7 @@ async def test_run_agent_code_fallback_to_noop_raises() -> None:
 
 
 def test_attach_sandbox_stores_attribute() -> None:
-    """S166 W2: attach_sandbox stores sandbox for later use."""
+    """attach_sandbox stores sandbox for later use."""
     from src.backend.core.ai.gateway import AIGateway
 
     gateway = AIGateway()

@@ -1,6 +1,6 @@
 """Регресс-тесты: batch-операции RedisBackend идут под circuit breaker.
 
-До фикса (wave 34, infra-аудит) ``mget_pipelined`` / ``mset_pipelined``
+До фикса (infra-аудит) ``mget_pipelined`` / ``mset_pipelined``
 обходили ``ClientCircuitBreaker`` (в отличие от всех остальных операций
 backend'а): при упавшем Redis они висели до socket-таймаута вместо
 быстрого ``CircuitOpen`` — фасад не мог деградировать в memory/disk.

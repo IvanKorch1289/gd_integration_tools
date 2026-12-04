@@ -1,4 +1,4 @@
-"""Unit-тесты S-L7-5 (tenant_id label) + S-L7-6 (W3C TraceContext в MQ) S18 W7.
+"""Unit-тесты S-L7-5 (tenant_id label) + S-L7-6 (W3C TraceContext в MQ).
 
 Покрытие:
     * MetricsRegistry.DEFAULT_LABELS включает ``tenant_id`` (S-L7-5
@@ -7,14 +7,14 @@
       .labels() — компилирует cardinality discipline.
     * mq_trace_propagator.inject_into_headers / extract_from_headers
       работают round-trip (если OTel установлен) либо graceful no-op.
-    * Sprint 4 / L10 (S-L7-5 regression): модуль корректно propagates
+    * (S-L7-5 regression): модуль корректно propagates
       W3C TraceContext при active span; round-trip сохраняет trace_id;
       bytes↔str conversion для Kafka headers работает.
 
 Note (S-L7-5 scope):
     Настоящий файл покрывает только propagator-модуль. Wiring в
     Kafka/RabbitMQ producer/consumer (см. mq_trace_propagator.py:42-43
-    "carryover S19+") — out-of-cycle Sprint 4; regression-локи на
+    "carryover ") — out-of-cycle; regression-локи на
     текущий gap см. в test_mq_trace_propagator_wiring.py.
 """
 
@@ -57,7 +57,7 @@ class TestTenantIdInDefaultLabels:
     """S-L7-5: tenant_id label обязателен во всех metrics через registry."""
 
     def test_tenant_id_in_default_labels(self) -> None:
-        """tenant_id присутствует в DEFAULT_LABELS (S17 W11 D11 backbone)."""
+        """tenant_id присутствует в DEFAULT_LABELS (D11 backbone)."""
         assert "tenant_id" in DEFAULT_LABELS
 
     def test_counter_with_default_labels_requires_tenant_id(self) -> None:
@@ -106,7 +106,7 @@ class TestMQTracePropagator:
         result = extract_from_headers(headers)
         assert result is None or hasattr(result, "__class__")
 
-    # ── Sprint 4 / L10 (S-L7-5) regression locks ────────────────────────
+    # ── (S-L7-5) regression locks ────────────────────────
     # Доказательство корректности модуля при наличии active span — модуль
     # работает как задокументировано. Это НЕ покрывает wiring gap (см.
     # test_mq_trace_propagator_wiring.py), но доказывает что при будущем
@@ -115,7 +115,7 @@ class TestMQTracePropagator:
     def test_inject_populates_traceparent_with_active_span(self) -> None:
         """При active span — ``inject_into_headers`` записывает ``traceparent``.
 
-        Доказывает корректность модуля (carryover S18 W7 contract):
+        Доказывает корректность модуля (carryover contract):
         W3C TraceContext standard headers добавляются в carrier.
         """
         pytest.importorskip("opentelemetry.sdk.trace")

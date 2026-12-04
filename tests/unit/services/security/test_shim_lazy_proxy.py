@@ -1,6 +1,6 @@
 """TDD characterization test для services/security/__init__.py lazy proxy.
 
-Sprint 224 (2026-08-17) — Sprint 4 actual refactor (Agent 1 Candidate #1).
+(2026-08-17) — actual refactor (Agent 1 Candidate #1).
 
 Characterization test BEFORE refactor:
 - Import symbols from services.security.__init__

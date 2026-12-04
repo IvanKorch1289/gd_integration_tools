@@ -1,4 +1,4 @@
-"""Coverage tests для module_whitelist (Sprint 5, 2026-08-17).
+"""Coverage tests для module_whitelist (2026-08-17).
 
 TDD: edge cases для validate_module_whitelist.
 Реальный код в src/backend/core/security/module_whitelist.py.
@@ -85,7 +85,7 @@ class TestValidateModuleWhitelistEmpty:
         )
 
     def test_none_whitelist_treated_as_empty(self) -> None:
-        """None → empty set → fail-closed (Sprint 215+ ponytail fix)."""
+        """None → empty set → fail-closed (ponytail fix)."""
         with pytest.raises(PermissionError):
             validate_module_whitelist("any.module", whitelist=None, context="test_none")
 

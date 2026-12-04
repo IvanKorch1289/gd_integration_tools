@@ -109,11 +109,11 @@ _POLLUTED_MODULE_KEYS = (
     "src.backend.plugins.composition.lifecycle.lifespan",
     "src.backend.plugins.composition.lifecycle.shutdown",
     "src.backend.plugins.composition.lifecycle.signals",
-    # S64 W1 review: outbox-тесты stub'ят session_manager чтобы обойти
+    # review: outbox-тесты stub'ят session_manager чтобы обойти
     # lazy-accessor chain. Заглушка остаётся в sys.modules и ломает
     # последующие тесты, использующие main_session_manager.connection().
     "src.backend.infrastructure.database.session_manager",
-    # S66 lifecycle: test_outbox_dispatcher_cutover.py stub'ит repositories.outbox
+    # lifecycle: test_outbox_dispatcher_cutover.py stub'ит repositories.outbox
     # (line 174), чтобы обойти import-time DB connection. Заглушка остаётся
     # в sys.modules и ломает tests/unit/infrastructure/messaging/outbox/
     # тесты, которым нужен реальный ALLOWED_TRANSPORTS, claim_pending и т.п.
@@ -183,11 +183,11 @@ def _cleanup_polluted_modules() -> int:
             # Но только если пакета НЕТ в окружении: если polars установлен,
             # его подмодули удалять нельзя — «частично инициализированные»
             # подмодули дают циклический импорт при ленивом
-            # ``polars.lazyframe`` (волна 33: ImportError '_is_generator').
+            # ``polars.lazyframe`` (ImportError '_is_generator').
             # В этом случае возвращаем настоящий пакет и не трогаем его
             # подмодули.
             #
-            # Уточнение (волна 34): «не трогать подмодули» означало «не
+            # Уточнение: «не трогать подмодули» означало «не
             # оставлять частично инициализированные». Подмодули от
             # подменённого stub'а остаются в sys.modules → следующий
             # ленивый импорт ``polars.lazyframe`` переиспользует их и
@@ -202,7 +202,7 @@ def _cleanup_polluted_modules() -> int:
                     # Пакет установлен: его подмодули НЕ трогаем — они
                     # кэшированы с начала сессии (см. _preload_polars) и
                     # консистентны. Снос подмодулей оставлял «частично
-                    # инициализированные» (волна 33/34: ImportError
+                    # инициализированные» (34: ImportError
                     # '_is_generator', RecursionError).
                     importlib.import_module("polars")
                 else:
@@ -221,7 +221,7 @@ def _preload_polars() -> None:
     (импорт упал на stub'е корня). Позже, когда настоящий polars импортируется
     заново, кэшированный ``polars._utils.construction.dataframe`` требует
     ``polars._utils.various`` из модуля, который прямо сейчас инициализируется
-    → ``ImportError: cannot import name '_is_generator'`` (волна 34,
+    → ``ImportError: cannot import name '_is_generator'`` (,
     CI-режим xdist).
 
     Полный граф, кэшированный ДО подмен, делает состояние polars
@@ -257,7 +257,7 @@ def _module_installed(name: str) -> bool:
         # момент, когда пакет подменён фронтенд-тестом: cleanup считал, что
         # polars «не установлен», и сносил его подмодули → следующий ленивый
         # импорт ``polars.lazyframe`` падал с ImportError '_is_generator'
-        # (волна 34, CI-режим xdist). PathFinder ищет по sys.path напрямую
+        # (CI-режим xdist). PathFinder ищет по sys.path напрямую
         # и sys.modules не смотрит — ответ честный.
         try:
             return importlib.machinery.PathFinder.find_spec(name) is not None
@@ -450,7 +450,7 @@ def _reset_app_state_singletons():
     Кэш — process-global: если тест подменил конструктор (например
     ``PipelineVersionManager``), созданный mock оставался в кэше навсегда →
     следующий тест в том же воркере получал mock вместо реального объекта
-    (order-dependent падения, волна 33). Сброс делается после **каждого**
+    (order-dependent падения). Сброс делается после **каждого**
     теста — точечные фикстуры в отдельных файлах покрывали лишь часть
     поллитеров.
 
@@ -495,7 +495,7 @@ def _reset_correlation_context():
     Как и tenant-контекст, correlation-id — process-global ContextVar: тест,
     выставивший его, оставлял значение следующим тестам. В outbox-запись
     попадал заголовок ``correlation_id`` от чужого теста → падение
-    «headers == {}» (order-dependent, волна 33).
+    «headers == {}» (order-dependent).
 
     Yields:
         None — внутри блока контекст не меняется.

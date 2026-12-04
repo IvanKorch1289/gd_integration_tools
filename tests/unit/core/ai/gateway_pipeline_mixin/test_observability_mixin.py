@@ -1,8 +1,8 @@
-"""Unit-тесты ``ObservabilityMixin`` — coverage ratchet (S48 W9).
+"""Unit-тесты ``ObservabilityMixin`` — coverage ratchet.
 
-observability_mixin.py — S56 W2 extraction: audit + cost tracking для
+observability_mixin.py — extraction: audit + cost tracking для
 :class:`AIGateway` (audit emit + cost record + budget enforce).
-S44 W32 baseline: 20% coverage (33/45 missing).
+baseline: 20% coverage (33/45 missing).
 
 Цель slice: поднять до максимального coverage на 2 публичных методах
 (_audit_emit, _cost_track) через AsyncMock + duck-typing для self.* attrs.

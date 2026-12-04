@@ -1,4 +1,4 @@
-"""P4 regression test (Cycle 16, production-grade plan).
+"""P4 regression test.
 
 SshCommandProcessor теперь имеет capability-gate parity с
 TerminalExecProcessor: ``required_capability`` + ``audit_event`` ClassVar
@@ -20,7 +20,7 @@ from src.backend.dsl.engine.processors.ssh_command import SshCommandProcessor
 
 
 class TestSshCommandCapabilityParity:
-    """Cycle 16: capability-gate + audit parity с TerminalExecProcessor."""
+    """capability-gate + audit parity с TerminalExecProcessor."""
 
     def test_required_capability_classvar(self) -> None:
         """``SshCommandProcessor.required_capability = 'rpa.shell.exec'``."""

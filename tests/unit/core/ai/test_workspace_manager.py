@@ -35,7 +35,7 @@ async def test_create_new_emits_audit_event(
 ) -> None:
     """create_new эмитит audit-event через canonical facade.emit_ai_workspace.
 
-    S108 W3: после TD-004 migration домена AI legacy `audit=callback`
+    после TD-004 migration домена AI legacy `audit=callback`
     параметр удалён. Тест мокает ``emit_ai_workspace`` напрямую через
     monkeypatch — новый паттерн для audit-tests.
     """
@@ -85,7 +85,7 @@ async def test_cleanup_expired_removes_old_workspaces(
 ) -> None:
     """cleanup_expired удаляет TTL-expired workspaces и эмитит audit-event.
 
-    S108 W3: cleanup_event эмитится через canonical emit_ai_workspace.
+    cleanup_event эмитится через canonical emit_ai_workspace.
     """
     captured_events: list[dict[str, object]] = []
 

@@ -1,4 +1,4 @@
-"""D-AUDIT-A2-03 fix (cycle 1): OtelMiddleware concurrency fix.
+"""D-AUDIT-A2-03 fix: OtelMiddleware concurrency fix.
 
 Ранее OtelMiddleware сохранял status code на instance attribute
 (self._cycle56_status). Middleware instance shared между всеми
@@ -15,7 +15,7 @@ import inspect
 
 
 class TestOtelMiddlewareConcurrencyFix:
-    """D-AUDIT-A2-03 fix (cycle 1): no instance attribute, per-request state."""
+    """D-AUDIT-A2-03 fix: no instance attribute, per-request state."""
 
     def test_no_cycle56_status_attribute_set(self) -> None:
         """OtelMiddleware не использует self._cycle56_status (instance attribute)."""

@@ -1,4 +1,4 @@
-"""Unit tests for websocket_endpoint (S172 M1.1: WS auth facade integration)."""
+"""Unit tests for websocket_endpoint (WS auth facade integration)."""
 
 from __future__ import annotations
 
@@ -171,7 +171,7 @@ class TestWebsocketEndpoint:
     async def test_sprint_1_1_propagates_principal_from_ws_session(
         self, websocket: MagicMock
     ) -> None:
-        """Sprint 1.1: ``ws.state.ws_session.principal`` →
+        """``ws.state.ws_session.principal`` →
         ``dispatch_action_or_dsl(principal=...)``.
 
         Auth fixture (``_mock_ws_authenticator`` autouse) даёт фейковую
@@ -228,7 +228,7 @@ class TestWebsocketEndpoint:
     async def test_sprint_1_1_no_session_backward_compat(
         self, websocket: MagicMock
     ) -> None:
-        """Sprint 1.1: без ``ws.state.ws_session`` → anonymous (backward-compat).
+        """без ``ws.state.ws_session`` → anonymous (backward-compat).
 
         Если auth не проставил WSSession (например, dev/test режим с
         ``require_auth=False``), WS-handler не падает на MagicMock —

@@ -1,4 +1,4 @@
-"""Tests for core/utils/doc_path_validator.py (S98 — coverage push).
+"""Tests for core/utils/doc_path_validator.py (coverage push).
 
 Covers: DocPathValidator + validate_doc_paths entrypoint.
 """

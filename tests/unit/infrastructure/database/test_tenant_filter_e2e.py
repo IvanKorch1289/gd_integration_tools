@@ -1,6 +1,6 @@
-"""S88 W3 — end-to-end test: apply_tenant_filter behavior на Session events.
+"""end-to-end test: apply_tenant_filter behavior на Session events.
 
-S88 W3 (V2 P0 #6): apply_tenant_filter тепер зареєстровано. Перевіряємо що
+(V2 P0 #6): apply_tenant_filter тепер зареєстровано. Перевіряємо що
 listeners реально фільтрують queries при наявності tenant_id в contextvar.
 
 Підхід: mock ORMExecuteState, перевіряємо що statement модифікується коли

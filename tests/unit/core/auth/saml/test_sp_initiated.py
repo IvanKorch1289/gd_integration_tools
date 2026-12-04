@@ -1,4 +1,4 @@
-"""Unit-тесты SP-initiated SAML flow (Sprint 9 K1 W1).
+"""Unit-тесты SP-initiated SAML flow.
 
 Без внешних зависимостей (``python3-saml`` не обязательно — validator
 инжектится).

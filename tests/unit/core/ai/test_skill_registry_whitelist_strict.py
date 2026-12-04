@@ -1,4 +1,4 @@
-"""S177 #5: тесты strict whitelist enforcement в SkillRegistry.invoke().
+"""тесты strict whitelist enforcement в SkillRegistry.invoke.
 
 Проверяет:
 - whitelist=None + call_function_whitelist_strict=True (default) → PermissionError
@@ -21,7 +21,7 @@ from src.backend.core.ai.skill_registry import SkillRegistry, SkillSpec
 
 
 class TestWhitelistStrictEnforcement:
-    """S177 #5: enforce whitelist через call_function_whitelist_strict flag."""
+    """enforce whitelist через call_function_whitelist_strict flag."""
 
     @pytest.mark.asyncio
     async def test_strict_default_raises_without_whitelist(self) -> None:

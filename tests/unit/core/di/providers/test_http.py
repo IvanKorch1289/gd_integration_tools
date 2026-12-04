@@ -49,7 +49,7 @@ class TestExpressMetricsRecorder:
         assert http.get_express_metrics_recorder_provider() is mock
 
     def test_noop_helper_callable(self) -> None:
-        # _noop_express_metrics_recorder must be callable (S38 S30 W5 ref)
+        # _noop_express_metrics_recorder must be callable (ref)
         assert callable(http._noop_express_metrics_recorder)
         # Should not raise
         result = http._noop_express_metrics_recorder(bot="b1", command="c1")

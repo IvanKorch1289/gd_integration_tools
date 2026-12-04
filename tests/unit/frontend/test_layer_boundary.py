@@ -115,7 +115,7 @@ class TestPyprojectLintConfig:
         # The test in TestFrontendNoUpperLayerImports already verifies
         # the actual boundary. This test just confirms pyproject parses.
         assert "tool" in data
-        # Sanity: cycle 29 comment is present
+        # Sanity: comment is present
         with open("pyproject.toml") as f:
             content = f.read()
         assert "P1-#3" in content or "tidy-imports" in content, (
@@ -158,12 +158,12 @@ class TestBoundaryConsistency:
         assert not violations, f"Frontend violations: {violations[:5]}"
 
 
-# P1 S172 W2: ratchet for thin API-client boundary.
+# ratchet for thin API-client boundary.
 # api_clients/ имеет особенно строгий контракт: только HTTP-клиенты,
 # facade-импорты (frontend_facade / core.api) и api-stdlib. Любой import
 # который обходит facade → немедленная blocking-failure.
 class TestApiClientsBoundaryRatchet:
-    """Architecture ratchet (P1 S172 W2): api_clients/ imports only via approved facade."""
+    """Architecture ratchet (P1): api_clients/ imports only via approved facade."""
 
     ALLOWED_FACADES = frozenset(
         {"src.backend.core.api", "src.backend.core.frontend_facade"}
@@ -240,7 +240,7 @@ class TestApiClientsBoundaryRatchet:
         )
 
     def test_ratchet_command_present(self):
-        """CI command доступен через `make arch-ratchet` (P1 S172 W2)."""
+        """CI command доступен через `make arch-ratchet` (P1)."""
         # Target определён в make/quality.mk (sub-make), но также зарегистрирован
         # в root Makefile PHONY list.
         with open("Makefile") as f:
@@ -256,7 +256,7 @@ class TestApiClientsBoundaryRatchet:
 
 
 def test_frontend_ratchet_documented_in_make_quality() -> None:
-    """P1 S172 W2: Makefile `arch-ratchet` определён и использует pytest."""
+    """Makefile `arch-ratchet` определён и использует pytest."""
     with open("make/quality.mk") as f:
         content = f.read()
     assert "arch-ratchet:" in content, (

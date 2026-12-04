@@ -1,4 +1,4 @@
-"""Тесты ``MemoryMetricsBackend`` (Wave 21.3c)."""
+"""Тесты ``MemoryMetricsBackend``."""
 
 from __future__ import annotations
 

@@ -1,4 +1,4 @@
-"""Тесты Sprint 11 K4 W1 — Whisper STT (mock)."""
+"""Тесты — Whisper STT (mock)."""
 
 from __future__ import annotations
 

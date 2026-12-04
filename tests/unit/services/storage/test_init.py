@@ -1,4 +1,4 @@
-"""Unit-тесты ``services.storage`` — coverage ratchet (Post-Plan A Sprint 2).
+"""Unit-тесты ``services.storage`` — coverage ratchet (Post-Plan A).
 
 core/storage services package facade: re-exports ``StorageFacade`` +
 ``get_storage_facade`` factory. ~10 stmts, 0% coverage.

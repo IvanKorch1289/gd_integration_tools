@@ -1,4 +1,4 @@
-"""Unit tests for ExceptionHandlerMiddleware (cycle 51 pure ASGI)."""
+"""Unit tests for ExceptionHandlerMiddleware."""
 
 from __future__ import annotations
 
@@ -66,7 +66,7 @@ def _make_receive():
 
 
 class TestExceptionHandlerMiddleware:
-    """Tests for :class:`ExceptionHandlerMiddleware` (cycle 51 pure ASGI)."""
+    """Tests for :class:`ExceptionHandlerMiddleware`."""
 
     @pytest.fixture
     def middleware(self) -> ExceptionHandlerMiddleware:
@@ -134,7 +134,7 @@ class TestExceptionHandlerMiddleware:
         assert start["status"] == 500
         body = _body_message(send)
         parsed = json.loads(body["body"].decode("utf-8"))
-        # Cycle 34 (B-12 fix): новый envelope с error_id (uuid4).
+        # (B-12 fix): новый envelope с error_id (uuid4).
         assert parsed["code"] == "internal_error"
         assert parsed["detail"] == "Internal server error"
         assert "error_id" in parsed
@@ -213,7 +213,7 @@ class TestExceptionHandlerMiddleware:
     async def test_does_not_call_downstream_after_exception(
         self, middleware: ExceptionHandlerMiddleware
     ) -> None:
-        """Cycle 51 invariant: после exception downstream НЕ вызывается повторно.
+        """invariant: после exception downstream НЕ вызывается повторно.
 
         Exception уже произошла — повторный call downstream мог бы
         привести к двойной обработке или утечке ресурсов.
@@ -263,7 +263,7 @@ class TestExceptionHandlerMiddleware:
     async def test_does_not_modify_normal_response(
         self, middleware: ExceptionHandlerMiddleware
     ) -> None:
-        """Cycle 51 invariant: normal response пробрасывается без modification."""
+        """invariant: normal response пробрасывается без modification."""
         app = AsyncMock()
 
         async def downstream(scope, receive, send):

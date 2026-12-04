@@ -1,4 +1,4 @@
-"""Unit tests for ResponseCacheMiddleware (cycle 55 pure ASGI)."""
+"""Unit tests for ResponseCacheMiddleware."""
 
 from __future__ import annotations
 
@@ -84,7 +84,7 @@ def _make_receive():
 
 
 class TestResponseCacheMiddleware:
-    """Tests for :class:`ResponseCacheMiddleware` (cycle 55 pure ASGI)."""
+    """Tests for :class:`ResponseCacheMiddleware`."""
 
     @pytest.fixture
     def middleware(self) -> ResponseCacheMiddleware:
@@ -106,7 +106,7 @@ class TestResponseCacheMiddleware:
         start = _start_message(send)
         assert start is not None
         assert start["status"] == 200
-        # Headers НЕ содержат ETag (cycle 55 invariant).
+        # Headers НЕ содержат ETag (invariant).
         headers = dict(start["headers"])
         assert b"etag" not in headers
         assert b"cache-control" not in headers
@@ -253,7 +253,7 @@ class TestResponseCacheMiddleware:
 
 
 class TestResponseCacheMiddlewarePureASGI:
-    """Cycle 55: pure ASGI regression-тесты для ResponseCacheMiddleware."""
+    """pure ASGI regression-тесты для ResponseCacheMiddleware."""
 
     @pytest.fixture
     def middleware(self) -> ResponseCacheMiddleware:
@@ -284,7 +284,7 @@ class TestResponseCacheMiddlewarePureASGI:
     async def test_etag_deterministic_for_same_body(
         self, middleware: ResponseCacheMiddleware
     ) -> None:
-        """Cycle 55 invariant: ETag deterministic для одного body."""
+        """invariant: ETag deterministic для одного body."""
         app = AsyncMock()
         app.side_effect = _downstream_json(b'{"x":1}')
         middleware.app = app
@@ -304,7 +304,7 @@ class TestResponseCacheMiddlewarePureASGI:
     async def test_etag_different_for_different_body(
         self, middleware: ResponseCacheMiddleware
     ) -> None:
-        """Cycle 55 invariant: different body → different ETag."""
+        """invariant: different body → different ETag."""
         app1 = AsyncMock()
         app1.side_effect = _downstream_json(b'{"x":1}')
         app2 = AsyncMock()
@@ -328,7 +328,7 @@ class TestResponseCacheMiddlewarePureASGI:
     async def test_does_not_call_downstream_after_caching(
         self, middleware: ResponseCacheMiddleware
     ) -> None:
-        """Cycle 55 invariant: downstream вызван ОДИН раз."""
+        """invariant: downstream вызван ОДИН раз."""
         call_count = 0
 
         async def downstream(scope, receive, send):
@@ -369,6 +369,6 @@ class TestResponseCacheMiddlewarePureASGI:
         start = _start_message(send)
         headers = dict(start["headers"])
         assert b"etag" in headers
-        # Content-Length сохранён (cycle 55: только headers добавляются,
+        # Content-Length сохранён (только headers добавляются,
         # body не модифицируется).
         assert headers[b"content-length"] == str(len(body)).encode("latin-1")

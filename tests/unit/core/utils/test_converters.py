@@ -1,4 +1,4 @@
-"""Tests for core/utils/converters.py (S98 — coverage push).
+"""Tests for core/utils/converters.py (coverage push).
 
 Pure value converters: numpy→Python, glob→regex, model→schema.
 """

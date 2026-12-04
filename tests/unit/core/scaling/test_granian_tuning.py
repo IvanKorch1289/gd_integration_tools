@@ -1,4 +1,4 @@
-"""Sprint 6 K2 — тесты GranianTuning (ADR-0059)."""
+"""тесты GranianTuning (ADR-0059)."""
 
 from __future__ import annotations
 

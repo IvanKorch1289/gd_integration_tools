@@ -1,4 +1,4 @@
-"""K3 W2 — unit-тесты NATSJetStreamSink.
+"""unit-тесты NATSJetStreamSink.
 
 Покрывают:
 

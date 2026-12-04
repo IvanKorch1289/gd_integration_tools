@@ -1,4 +1,4 @@
-"""Unit-тесты для tools/check_docstrings_prune.py (Cycle 34).
+"""Unit-тесты для tools/check_docstrings_prune.py.
 
 Покрывает:
 - parse_entry: valid + invalid formats

@@ -1,6 +1,6 @@
-"""Focused tests: W6 P1-8 import_wsdl argparse → typer migration.
+"""Focused tests: import_wsdl argparse → typer migration.
 
-Cycle 152 (MINIMAX W6 P1-8 pilot): один из ~90 argparse tools мигрирован
+(MINIMAX pilot): один из ~90 argparse tools мигрирован
 на typer + rich. Pattern можно тиражировать на остальные tools.
 
 Validation:

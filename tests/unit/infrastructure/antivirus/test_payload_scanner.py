@@ -1,4 +1,4 @@
-"""Тесты ClamAVPayloadScanner (Sprint 16 Wave 6, B-3 finale)."""
+"""Тесты ClamAVPayloadScanner (B-3 finale)."""
 
 from __future__ import annotations
 

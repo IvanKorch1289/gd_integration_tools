@@ -1,6 +1,6 @@
 """Tests for ``src.backend.core.ai.skill_spec``.
 
-S66 M2-#8: Pydantic v2 model для AI skill declaration.
+Pydantic v2 model для AI skill declaration.
 Маппится 1:1 на TOML-секцию ``[[skill]]`` из plugin.toml V11.2.
 
 Тесты фиксируют контракт Pydantic-модели:

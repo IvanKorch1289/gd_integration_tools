@@ -1,4 +1,4 @@
-"""Unit-тесты для CDC PG LSN fix (cycle-22 P0-2).
+"""Unit-тесты для CDC PG LSN fix.
 
 Self-contained — does NOT import cdc module (chain import purgatory
 not in test env). Tests the fix LOGIC: errors must propagate, NOT
@@ -15,7 +15,7 @@ import pytest
 
 
 class TestEmitRaisesOnCallbackError:
-    """P0-2: _emit() must raise on_event failure (was: log+swallow)."""
+    """_emit must raise on_event failure (was: log+swallow)."""
 
     def test_emit_raises(self):
         """Simulate _emit() logic: calls on_event; if it raises, propagates."""
@@ -25,7 +25,7 @@ class TestEmitRaisesOnCallbackError:
             try:
                 await on_event(msg)
             except Exception as exc:
-                # Cycle 22 P0-2: must RAISE, not log+swallow.
+                # must RAISE, not log+swallow.
                 received_calls.append(("error", str(exc)))
                 raise
             received_calls.append(("ok",))

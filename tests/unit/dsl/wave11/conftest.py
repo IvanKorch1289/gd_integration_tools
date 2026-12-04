@@ -1,4 +1,4 @@
-"""Bootstrap для unit-тестов DSL Wave 11 (audit + scan_file).
+"""Bootstrap для unit-тестов DSL (audit + scan_file).
 
 Общий env-bootstrap (включая REDIS_*) вынесен в ``tests/unit/conftest.py``.
 Специфики нет: lazy-импорты ``ImmutableAuditStore`` / ``create_antivirus_backend`` /

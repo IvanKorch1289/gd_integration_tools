@@ -1,4 +1,4 @@
-"""Unit-тесты ResultUnwrapProcessor — Wave [wave:s5/k3-w12-result-monad]."""
+"""Unit-тесты ResultUnwrapProcessor."""
 
 from __future__ import annotations
 

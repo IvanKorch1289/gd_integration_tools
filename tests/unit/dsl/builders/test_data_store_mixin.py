@@ -1,4 +1,4 @@
-"""Unit-тесты DataStoreMixin (S39 W3a — n8n-style in-memory KV с TTL + thread-safety).
+"""Unit-тесты DataStoreMixin (n8n-style in-memory KV с TTL + thread-safety).
 
 Покрытие:
     * Базовые операции get/set/delete/has.

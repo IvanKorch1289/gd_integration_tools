@@ -1,4 +1,4 @@
-"""Unit tests for JdbcQueryProcessor (GAP-INT-1 S35)."""
+"""Unit tests for JdbcQueryProcessor (GAP-INT-1)."""
 
 from __future__ import annotations
 

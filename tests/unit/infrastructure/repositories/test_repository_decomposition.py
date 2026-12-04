@@ -1,10 +1,8 @@
-"""Тесты Wave 4 — декомпозиция ``SQLAlchemyRepository`` и контракты.
-
-Cycle 172, Wave 4.
+"""Тесты — декомпозиция ``SQLAlchemyRepository`` и контракты.
 
 Крывает:
 
-* **CRITICAL-13** (найден при разборе Wave 4, отсутствовал в отчёте
+* **CRITICAL-13** (найден при разборе, отсутствовал в отчёте
   аудита): декоратор ``connection()`` всегда подставлял свою сессию
   поверх переданной вызывающим, из-за чего ``get_all_versions``,
   ``get_latest_version`` и ``restore_to_version`` падали с
@@ -17,7 +15,7 @@ Cycle 172, Wave 4.
   ``SQLAlchemyRepository.HelperMethods`` сохранены (наследуется
   ``OrderRepository``);
 
-* **Wave 4.1 / 4.2** — ``RepositoryProtocol`` и
+* ** / 4.2** — ``RepositoryProtocol`` и
   ``ExternalSessionManagerProtocol`` объявляют реально используемую
   поверхность.
 """
@@ -242,7 +240,7 @@ def test_no_abstract_methods_left() -> None:
     assert not getattr(SQLAlchemyRepository, "__abstractmethods__", frozenset())
 
 
-# ── Wave 4.1 / 4.2: протоколы ───────────────────────────────────────────
+# ── 4.2: протоколы ───────────────────────────────────────────
 
 
 def test_repository_protocol_declares_used_methods() -> None:

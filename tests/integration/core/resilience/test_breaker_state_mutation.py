@@ -1,7 +1,7 @@
 """Integration tests: real BreakerRegistry state mutation via purgatory.
 
-S52 W1 (cycle 285): proves state mutation ACTUALLY works via
-ContextManager protocol. Previous tests (S49-S51) used mocks that
+proves state mutation ACTUALLY works via
+ContextManager protocol. Previous tests used mocks that
 simulated state changes — these tests use real BreakerRegistry +
 purgatory Context to verify end-to-end behavior.
 
@@ -20,7 +20,7 @@ pytestmark = pytest.mark.asyncio
 async def test_breaker_transitions_to_open_after_threshold_failures() -> None:
     """Real purgatory breaker: threshold failures → state = OPEN.
 
-    S52 W1: first integration test using real purgatory ContextManager.
+    first integration test using real purgatory ContextManager.
     """
     from src.backend.core.resilience.breaker import BreakerRegistry
     from src.backend.core.resilience.breaker_policy_adapter import (

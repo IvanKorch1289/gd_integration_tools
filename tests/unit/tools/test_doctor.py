@@ -1,4 +1,4 @@
-"""Unit-тесты для ``tools/checks/doctor.py`` (S10 K5 W1)."""
+"""Unit-тесты для ``tools/checks/doctor.py``."""
 
 from __future__ import annotations
 

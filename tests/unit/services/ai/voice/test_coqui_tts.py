@@ -1,4 +1,4 @@
-"""Unit-тесты CoquiTTSService (K4 Sprint 7).
+"""Unit-тесты CoquiTTSService.
 
 Покрывают:
 1. default-OFF: is_available() == False при выключенном flag.

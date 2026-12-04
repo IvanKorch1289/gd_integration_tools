@@ -1,4 +1,4 @@
-"""Property-based tests for _percentile (Sprint 42 W1 C-2).
+"""Property-based tests for _percentile (C-2).
 
 Covers:
 - _percentile: empty input, single value, monotonicity, bounds

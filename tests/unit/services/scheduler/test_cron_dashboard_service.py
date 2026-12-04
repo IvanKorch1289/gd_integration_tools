@@ -1,4 +1,4 @@
-"""Unit-тесты CronDashboardService — Sprint 12 K5 W3."""
+"""Unit-тесты CronDashboardService."""
 
 from __future__ import annotations
 
@@ -14,7 +14,7 @@ from src.backend.services.scheduler.cron_dashboard_service import (
 
 # ponytail: service делает `from core.scheduler import get_scheduler_manager`
 # INSIDE list_scheduled() function body, не на module level. Patch source
-# (S146 W3 / S148 W2 precedent — local import → patch source, not target).
+# (precedent — local import → patch source, not target).
 _PATCH_GET_SCHEDULER_MANAGER = "src.backend.core.scheduler.get_scheduler_manager"
 
 

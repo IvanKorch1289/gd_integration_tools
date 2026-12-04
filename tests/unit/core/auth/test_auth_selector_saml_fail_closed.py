@@ -1,10 +1,10 @@
-"""cycle-6/D-AUDIT-601 (SECURITY-P0-001) — SAML impersonation regression.
+"""D-AUDIT-601 (SECURITY-P0-001) — SAML impersonation regression.
 
 Гарантирует, что ``_verify_saml`` в :mod:`core.auth.auth_selector` НЕ
 принимает ЛЮБОЕ значение cookie ``saml_session`` / header'а
 ``X-SAML-Session-ID`` как валидный principal.
 
-Реальная CVE-уязвимость (cycle-4 audit):
+Реальная CVE-уязвимость (audit):
     ``auth_selector.py:147-167`` (до cycle-6 fix) принимал ЛЮБОЕ
     значение cookie / header и строил ``AuthContext(AuthMethod.SAML,
     principal=<attacker_value>, metadata={"session_id": <attacker_value>})``.
@@ -85,7 +85,7 @@ class _FakeRequest:
 async def test_saml_cookie_must_be_rejected_not_authenticated() -> None:
     """Fake ``saml_session`` cookie → raises ``NotImplementedError`` (deny).
 
-    cycle-6/D-AUDIT-601 regression: до fix'а возвращался
+    D-AUDIT-601 regression: до fix'а возвращался
     ``AuthContext(AuthMethod.SAML, principal="ATTACKER", ...)``.
     После fix'а — ``NotImplementedError`` (verify_request ловит в
     try/except, не выставляет ``request.state.auth`` → middleware deny).

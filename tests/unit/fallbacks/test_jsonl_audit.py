@@ -1,4 +1,4 @@
-"""Тесты ``JsonlAuditBackend`` (Wave 21.3c)."""
+"""Тесты ``JsonlAuditBackend``."""
 
 from __future__ import annotations
 

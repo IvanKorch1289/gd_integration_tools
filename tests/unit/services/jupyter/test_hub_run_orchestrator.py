@@ -1,4 +1,4 @@
-"""Unit-тесты для Jupyter Hub run orchestrator (S170 NEW).
+"""Unit-тесты для Jupyter Hub run orchestrator (NEW).
 
 Покрытие:
     * NotebookSpec.validate_parameters
@@ -37,7 +37,7 @@ from src.backend.services.jupyter.notebook_registry import (
 def _enable_flag(monkeypatch: pytest.MonkeyPatch) -> None:
     """Enable jupyter_hub_enabled flag for most tests.
 
-    Cycle 99 L4: feature_flags doesn't have ``jupyter_hub_enabled``
+    feature_flags doesn't have ``jupyter_hub_enabled``
     attribute — production reads via ``getattr(flags, ...)`` fallback.
     Use ``raising=False`` so monkeypatch accepts the new attr.
 
@@ -283,7 +283,7 @@ class TestHubRunAdapter:
 
 
 class TestRunHubNotebookInline:
-    """S170 EXT: inline notebook content (multipart/SOAP/GraphQL)."""
+    """EXT: inline notebook content (multipart/SOAP/GraphQL)."""
 
     async def test_inline_notebook_bytes(
         self, registry: NotebookRegistry, tmp_path: Path
@@ -381,7 +381,7 @@ class TestRunHubNotebookInline:
 
 
 class TestRunHubNotebookActionService:
-    """S170 EXT: _RunHubNotebookService.run() — multi-source notebook."""
+    """EXT: _RunHubNotebookService.run — multi-source notebook."""
 
     async def test_action_with_base64_content(self) -> None:
         """Action service принимает base64-encoded notebook."""

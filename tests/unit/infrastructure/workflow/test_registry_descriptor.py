@@ -1,6 +1,6 @@
-"""Unit-тесты ``core.infrastructure.workflow.registry`` — coverage ratchet (S48 W4).
+"""Unit-тесты ``core.infrastructure.workflow.registry`` — coverage ratchet.
 
-S47 W7 retro identified ``src/backend/infrastructure/workflow/registry.py`` (182 LOC,
+retro identified ``src/backend/infrastructure/workflow/registry.py`` (182 LOC,
 9 публичных методов + dataclass ``WorkflowDescriptor``) как следующий coverage
 target — production используется в Admin API, MCP auto-export, WorkflowBuilder,
 но dedicated test-файла не было.
@@ -21,7 +21,7 @@ target — production используется в Admin API, MCP auto-export, Wo
 Test-env note: import chain ``infrastructure.workflow.__init__`` →
 ``pg_runner_internals.event_store`` → ``core.domain.models`` → ``extensions.*``
 → ``core.utils.metrics_registry`` (prometheus_client) — недоступен.
-Используем sys.modules stub-injection (per S47 W5 lesson), чтобы избежать
+Используем sys.modules stub-injection (per lesson), чтобы избежать
 collection-time ModuleNotFoundError. Импорт registry делаем внутри тестов
 после активации autouse fixture.
 """
@@ -71,10 +71,10 @@ def _stub_import_chain() -> Iterable[None]:
     """autouse: подменяет broken modules на stubs ДО import registry.
 
     Stub модулей (chain блокирует module import registry):
-    * ``metrics_registry`` → prometheus_client chain missing (S47 W5 lesson)
+    * ``metrics_registry`` → prometheus_client chain missing
     * ``infrastructure.workflow.__init__`` → eager imports → куча
       Pydantic model_validators с self-ref NameError (RedisSettings,
-      DatabaseConnectionSettings — тот же класс багов что S47 W7 — без
+      DatabaseConnectionSettings — тот же класс багов что — без
       ``from __future__ import annotations``).
 
     После активации фикстуры test может импортировать

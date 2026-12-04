@@ -1,4 +1,4 @@
-"""Focused tests for ``core.cost_attribution`` (Wave 4 #75)."""
+"""Focused tests for ``core.cost_attribution``."""
 
 from __future__ import annotations
 

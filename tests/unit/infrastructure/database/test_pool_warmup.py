@@ -1,4 +1,4 @@
-"""Unit-тесты PoolWarmup (Sprint 9 K2 W3)."""
+"""Unit-тесты PoolWarmup."""
 
 from __future__ import annotations
 

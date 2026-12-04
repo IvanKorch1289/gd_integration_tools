@@ -36,7 +36,7 @@ class TestSprint5FlagsClass:
     def test_sprint5_field_count(self) -> None:
         fields = Sprint5Flags.model_fields
         names = list(fields.keys())
-        # 4 fields: 3 Sprint 5 K1 + 1 Sprint 5 K2
+        # 4 fields: 3 1
         assert len(names) == 4
 
 

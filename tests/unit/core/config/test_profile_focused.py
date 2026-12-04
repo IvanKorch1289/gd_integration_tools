@@ -1,4 +1,4 @@
-"""Focused tests for ``core.config.profile`` (Sprint 24 coverage ratchet).
+"""Focused tests for ``core.config.profile`` (coverage ratchet).
 
 Цель: покрытие 100% для маленького, но важного ``src/backend/core/config/profile.py``
 (профиль запуска приложения).

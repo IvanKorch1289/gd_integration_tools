@@ -1,4 +1,4 @@
-"""Unit tests for OtelMiddleware (cycle 56 pure ASGI)."""
+"""Unit tests for OtelMiddleware."""
 
 from __future__ import annotations
 
@@ -57,7 +57,7 @@ def _make_receive():
 
 
 class TestOtelMiddleware:
-    """Tests for :class:`OtelMiddleware` (cycle 56 pure ASGI)."""
+    """Tests for :class:`OtelMiddleware`."""
 
     @pytest.fixture
     def middleware_no_tracer(self) -> OtelMiddleware:
@@ -89,7 +89,7 @@ class TestOtelMiddleware:
         start = _start_message(send)
         assert start is not None
         assert start["status"] == 200
-        # Нет traceparent header (cycle 56 invariant).
+        # Нет traceparent header (invariant).
         headers = dict(start["headers"])
         assert b"traceparent" not in headers
 
@@ -192,7 +192,7 @@ class TestOtelMiddleware:
             )
 
         # 502 status set as http.status_code OR span marked as error.
-        # Cycle 56 invariant: status >= 500 -> _mark_error called.
+        # invariant: status >= 500 -> _mark_error called.
         all_calls_str = (
             " ".join(str(call) for call in span_mock.set_attribute.call_args_list)
             + " "
@@ -215,7 +215,7 @@ class TestOtelMiddleware:
 
 
 class TestOtelMiddlewarePureASGI:
-    """Cycle 56: pure ASGI regression-тесты для OtelMiddleware."""
+    """pure ASGI regression-тесты для OtelMiddleware."""
 
     @pytest.fixture
     def middleware_with_tracer(self) -> OtelMiddleware:
@@ -251,7 +251,7 @@ class TestOtelMiddlewarePureASGI:
     async def test_traceparent_in_response_headers(
         self, middleware_with_tracer: OtelMiddleware
     ) -> None:
-        """traceparent injected в response headers (cycle 56 invariant)."""
+        """traceparent injected в response headers (invariant)."""
         app = AsyncMock()
         app.side_effect = _downstream_ok()
         middleware_with_tracer.app = app
@@ -287,7 +287,7 @@ class TestOtelMiddlewarePureASGI:
     async def test_does_not_call_downstream_after_exception(
         self, middleware_with_tracer: OtelMiddleware
     ) -> None:
-        """Cycle 56 invariant: downstream вызван ОДИН раз даже при exception."""
+        """invariant: downstream вызван ОДИН раз даже при exception."""
         call_count = 0
 
         async def downstream(scope, receive, send):
@@ -325,7 +325,7 @@ class TestOtelMiddlewarePureASGI:
     async def test_attribute_collection_from_state(
         self, middleware_with_tracer: OtelMiddleware
     ) -> None:
-        """correlation.id и request.id извлекаются из scope['state'] (cycle 52)."""
+        """correlation.id и request.id извлекаются из scope['state']."""
         app = AsyncMock()
         app.side_effect = _downstream_ok()
         middleware_with_tracer.app = app
@@ -416,7 +416,7 @@ class TestOtelMiddlewarePureASGI:
     async def test_incoming_traceparent_forwarded_to_span_context(
         self, middleware_with_tracer: OtelMiddleware
     ) -> None:
-        """Sprint 1.5 / cycle 56: входящий `traceparent` header извлекается
+        """входящий `traceparent` header извлекается
         из scope и пробрасывается в downstream trace-context через
         ``start_as_current_span(context=...)``.
 
@@ -478,7 +478,7 @@ class TestOtelMiddlewarePureASGI:
     async def test_status_holder_is_per_request_after_sprint15(
         self, middleware_with_tracer: OtelMiddleware
     ) -> None:
-        """Sprint 1.5 fix: ``status_holder`` живёт в closure текущего запроса,
+        """``status_holder`` живёт в closure текущего запроса,
         а не на общем ``self._cycle56_status`` (иначе race при concurrent
         requests ломает http.status_code атрибут).
         """

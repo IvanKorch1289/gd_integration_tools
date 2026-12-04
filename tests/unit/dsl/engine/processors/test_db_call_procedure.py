@@ -1,4 +1,4 @@
-"""Unit-тесты DbCallProcedureProcessor — Wave [wave:s5/k3-w8-db-call-procedure].
+"""Unit-тесты DbCallProcedureProcessor.
 
 ADR-0380: инъекция в ``schema``/``name``/bind-ключи, fail-closed feature-flag,
 ветка ``EXEC`` без result-set, схема из профиля внешней БД.

@@ -106,7 +106,7 @@ def test_allowlist_filter_reduces_findings() -> None:
 
 
 def test_all_findings_classified() -> None:
-    """Инвариант Round 12/13: 100 % findings классифицированы (0 unclassified).
+    """Инвариант /13: 100 % findings классифицированы (0 unclassified).
 
     Регрессия 2026-11-20: две рефакторизации разнесли код по новым файлам,
     а allowlist остался с устаревшими путями — гейт увидел 40 unclassified

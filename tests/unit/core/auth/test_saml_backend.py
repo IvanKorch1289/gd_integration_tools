@@ -1,4 +1,4 @@
-"""Тесты :class:`SamlBackend` (V15 S6 DoD).
+"""Тесты :class:`SamlBackend` (V15).
 
 Не требуют ``python3-saml`` C-extension'а — тестируем контракт класса
 (replay-defence, expiry, redirect URL composition) с инжектируемыми

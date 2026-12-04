@@ -1,4 +1,4 @@
-"""Тесты ``MiddlewareRegistry`` (S17 ADR-NEW-2).
+"""Тесты ``MiddlewareRegistry`` (ADR-NEW-2).
 
 Покрывают регистрацию built-in / plugin.toml / entry-points, порядок
 ``apply_to_app`` по ``order``, ``render_tree``-форматирование и

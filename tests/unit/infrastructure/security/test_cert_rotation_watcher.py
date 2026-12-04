@@ -1,4 +1,4 @@
-"""TDD: CertRotationWatcher (S171 M23, D260).
+"""TDD: CertRotationWatcher (D260).
 
 Periodic check + auto-rotation certs via Vault.
 - start()/stop() — background task

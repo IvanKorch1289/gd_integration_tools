@@ -1,11 +1,11 @@
-"""Unit-тесты для FileWatchProcessor (Sprint 36).
+"""Unit-тесты для FileWatchProcessor.
 
 Тестирует:
 - сканирование директории с фильтрацией по паттерну
 - рекурсивное сканирование
 - обработку несуществующей директории
 
-Wave 13 Q7 (A): FileWatchProcessor проверяет сканируемый каталог по
+Q7 (A): FileWatchProcessor проверяет сканируемый каталог по
 path-allowlist (``settings.dsl.allowed_paths``) → tmp-каталоги тестов
 должны быть разрешены через env-override ``DSL_ALLOWED_PATHS``.
 """

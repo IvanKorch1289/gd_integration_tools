@@ -1,6 +1,6 @@
 """Tests for ``src.backend.entrypoints.graphql.dsl_result``.
 
-S168 W12 P2-4: GraphQL DSL result types (DslResult, ActionResult, dispatch_action).
+GraphQL DSL result types (DslResult, ActionResult, dispatch_action).
 """
 
 from __future__ import annotations

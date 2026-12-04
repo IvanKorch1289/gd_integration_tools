@@ -1,4 +1,4 @@
-"""Focused tests for ``core.lineage_graph`` (Wave 4 #73)."""
+"""Focused tests for ``core.lineage_graph``."""
 
 from __future__ import annotations
 

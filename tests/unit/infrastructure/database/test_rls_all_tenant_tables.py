@@ -236,7 +236,7 @@ class TestUpgradeSQL:
             ), f"Некорректный предикат политики {policy}"
 
     def test_legacy_policies_are_replaced(self) -> None:
-        """Legacy-политики S21 удаляются (иначе две политики на таблицу)."""
+        """Legacy-политики удаляются (иначе две политики на таблицу)."""
         joined = "\n".join(_run_migration("postgresql", "upgrade"))
 
         for table in migration.RLS_TABLES:
@@ -263,7 +263,7 @@ class TestDowngradeSQL:
                 assert f"ALTER TABLE {table.name} DISABLE ROW LEVEL SECURITY" in joined
 
     def test_legacy_policies_restored(self) -> None:
-        """Для таблиц S21 legacy-политика восстанавливается."""
+        """Для таблиц legacy-политика восстанавливается."""
         joined = "\n".join(_run_migration("postgresql", "downgrade"))
 
         for table in migration.RLS_TABLES:

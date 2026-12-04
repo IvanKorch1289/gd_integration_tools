@@ -1,4 +1,4 @@
-"""Smoke-тесты S39 W5 — модуль ``src.backend.plugins.composition.lifecycle``.
+"""Smoke-тесты — модуль ``src.backend.plugins.composition.lifecycle``.
 
 Покрывают:
 * публичный API модуля (``__all__``);

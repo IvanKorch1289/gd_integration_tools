@@ -1,4 +1,4 @@
-"""Regression-тесты B-10 fix (cycle 33): WorkflowRegistry ↔ temporal_backend.replay.
+"""Regression-тесты B-10 fix: WorkflowRegistry ↔ temporal_backend.replay.
 
 Проверяют:
 * :class:`WorkflowRegistry` singleton — register/get/all/clear/``__contains__``;
@@ -10,7 +10,7 @@
 * unknown ``workflow_name`` → ``KeyError`` (раньше — silent cast);
 * ``workflow_registry.all()`` используется для empty-name replay.
 
-B-15 fix (cycle 37): тесты на ``_bootstrap_workflow_registry`` и
+B-15 fix: тесты на ``_bootstrap_workflow_registry`` и
 ``_decorator_attr`` удалены вместе с самим AST-сканером —
 ``compile_workflow()`` теперь регистрирует класс в
 ``workflow_registry`` напрямую (см. emitter.py).

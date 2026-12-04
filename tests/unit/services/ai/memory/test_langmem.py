@@ -1,4 +1,4 @@
-"""Smoke-тесты LangMemService (K4 Sprint-3 Wave 1 baseline).
+"""Smoke-тесты LangMemService (K4 Sprint-3 baseline).
 
 Покрывает:
     - пропуск операций при выключенном feature-flag;

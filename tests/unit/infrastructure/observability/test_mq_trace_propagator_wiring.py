@@ -1,9 +1,9 @@
-"""Regression-локи на wiring gap ``mq_trace_propagator`` (S-L7-5, Sprint 4 L10).
+"""Regression-локи на wiring gap ``mq_trace_propagator`` (S-L7-5).
 
 Назначение:
     Модуль ``infrastructure/observability/mq_trace_propagator.py`` —
-    declared ready (S18 W7, ADR-0096), но wiring в Kafka/RabbitMQ/NATS
-    producer/consumer отсутствует (carryover S19+, требует изменения 4+
+    declared ready (ADR-0096), но wiring в Kafka/RabbitMQ/NATS
+    producer/consumer отсутствует (carryover, требует изменения 4+
     файлов в infrastructure/messaging/ — см. docstring модуля:42-43).
 
     KNOWN_ISSUES.md: ``S-L7-5 Кросс-сервисная trace_id propagation в
@@ -20,7 +20,7 @@
     * Runtime: ``NATSDLQWriter.write`` НЕ инжектит W3C ``traceparent``
       (передаёт ``X-Trace`` envelope.trace_id).
 
-Когда wiring состоится (следующий sprint, не Sprint 4):
+Когда wiring состоится (следующий sprint, не):
     Эти тесты должны быть УДАЛЕНЫ вместе с wiring — они лочат ТЕКУЩЕЕ
     (отсутствующее) поведение. После wiring — НОВЫЕ тесты на
     положительный сценарий (round-trip через реальный брокер).
@@ -133,7 +133,7 @@ def test_mq_writer_does_not_inject_w3c_tracecontext(
 
     Когда wiring состоится (next sprint) — этот тест УДАЛЯЕТСЯ вместе
     с правкой файла. Сейчас — locking current state, документирующий
-    carryover S19+ (см. ADR-NEW-FUTURE).
+    carryover (см. ADR-NEW-FUTURE).
     """
     full_path = _resolve_relative(file_path)
     assert full_path.exists(), f"Файл не найден: {file_path}"

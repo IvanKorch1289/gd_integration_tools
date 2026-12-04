@@ -1,6 +1,6 @@
 """Регресс: compression-middleware не теряет и не буферизует потоковые ответы.
 
-Волна 2026-11-20: ``ResponseCacheMiddleware`` перестал буферизовать GET-ответы
+``ResponseCacheMiddleware`` перестал буферизовать GET-ответы
 целиком, и потоковые ответы (SSE/producer) действительно стали приходить
 чанками. Раньше этот дефект был невидим — буферизация response_cache
 прикрывала оба дефекта compression-middleware.

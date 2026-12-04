@@ -1,4 +1,4 @@
-"""S60 W3: Sentinel connection + failover integration tests.
+"""Sentinel connection + failover integration tests.
 
 Verifies the Sentinel connection path against REAL local Sentinel stack
 (provided by docker-compose.redis-sentinel.yml).

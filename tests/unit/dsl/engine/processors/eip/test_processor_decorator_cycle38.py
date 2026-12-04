@@ -1,9 +1,9 @@
-"""Regression tests для EIP ``@processor`` migration (B-04 fix, cycle 38).
+"""Regression tests для EIP ``@processor`` migration (B-04 fix).
 
 Проверяет, что sample-файлы EIP processors (sample 5/41) зарегистрированы в
 :func:`get_processor_registry` через ``@processor`` декоратор с валидными
 spec_schema / output_schema / capabilities. Reference pattern для оставшихся
-36 EIP процессоров (cycle 39).
+36 EIP процессоров.
 """
 
 from __future__ import annotations
@@ -27,7 +27,7 @@ from src.backend.dsl.engine.processors.eip.resilience import (
 from src.backend.dsl.engine.processors.eip.routing_slip import RoutingSlipProcessor
 from src.backend.dsl.registry.processor import ProcessorSpec, get_processor_registry
 
-# ── Sample EIP processors (cycle 38 batch — 5 files, 7 classes total) ──
+# ── Sample EIP processors (batch — 5 files, 7 classes total) ──
 
 
 SAMPLE_EIP_FQNS: tuple[str, ...] = (

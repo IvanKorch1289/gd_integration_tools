@@ -1,4 +1,4 @@
-"""``rpa_banking.py`` — покрытие ``process()`` 5 процессоров (cycle 172, C5).
+"""``rpa_banking.py`` — покрытие ``process`` 5 процессоров.
 
 До cycle 172 все 5 процессоров покрывались только round-trip'ом
 (``to_spec()``) — ветка ``process()`` (capability-гейт + запись

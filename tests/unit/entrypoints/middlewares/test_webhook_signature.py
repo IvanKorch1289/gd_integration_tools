@@ -1,6 +1,6 @@
 """Regression-тесты B-02 fix: webhook signature fail-closed при missing secret.
 
-P0 security fix (cycle 33): раньше ``WebhookSignatureMiddleware`` skip-verify
+P0 security fix: раньше ``WebhookSignatureMiddleware`` skip-verify
 с ``logger.debug`` для protected path-prefix без сконфигурированного secret.
 Это давало обход HMAC-проверки в любой среде, где оператор забыл
 прописать ``secrets_by_prefix``. Новый контракт: 503 + JSON
@@ -130,7 +130,7 @@ class TestWebhookSignatureMissingSecret:
     async def test_webhook_signature_missing_secret_does_not_call_downstream(
         self, monkeypatch: pytest.MonkeyPatch
     ) -> None:
-        """Cycle 33 invariant: при 503 downstream НЕ вызывается."""
+        """invariant: при 503 downstream НЕ вызывается."""
         monkeypatch.delenv("APP_ENVIRONMENT", raising=False)
         monkeypatch.delenv("WEBHOOK_ALLOW_MISSING_SECRET", raising=False)
 

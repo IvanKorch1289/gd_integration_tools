@@ -4,7 +4,7 @@ Master Prompt P0-#6: «Убери возможность isolated=False →
 InProcessAgentSandbox вне env-флага — сделай ProcessPoolAgentSandbox
 единственным реальным default независимо от окружения».
 
-Cycle 30 fix: AgentGraphProcessor.isolated default changed from
+AgentGraphProcessor.isolated default changed from
 False to True (line 117). Builder already had True (infra.py:141).
 """
 

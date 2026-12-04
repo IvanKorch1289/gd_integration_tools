@@ -1,4 +1,4 @@
-"""Tests for ``StreamlitPageRegistry`` auto-seed (Sprint 175+ P1.1)."""
+"""Tests for ``StreamlitPageRegistry`` auto-seed."""
 
 from __future__ import annotations
 

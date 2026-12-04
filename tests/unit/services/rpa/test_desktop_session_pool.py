@@ -1,4 +1,4 @@
-"""Tests for DesktopRPASessionPool (PERF-6.6 Sprint 14 coverage ratchet).
+"""Tests for DesktopRPASessionPool (PERF-6.6 coverage ratchet).
 
 Coverage target: desktop_session_pool.py 0% → 70%+.
 """

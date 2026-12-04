@@ -1,4 +1,4 @@
-"""Unit-тесты InspectRunner и reference suites (K4 S6 W1)."""
+"""Unit-тесты InspectRunner и reference suites."""
 
 from __future__ import annotations
 

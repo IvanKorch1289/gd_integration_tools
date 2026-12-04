@@ -1,4 +1,4 @@
-"""S36 w1 — Smoke tests: Kubernetes health probes.
+"""Smoke tests: Kubernetes health probes.
 
 Tests that /liveness, /readiness, /startup, /components endpoints
 are correctly mounted and return expected response shapes.

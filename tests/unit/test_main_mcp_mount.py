@@ -1,20 +1,19 @@
 """Regression tests for cycle 210-216 MCP routing fixes.
 
-D-AUDIT-20804 (cycle 210): redirect_slashes=False.
-D-AUDIT-20805 (cycle 213): combined lifespan.
-D-AUDIT-20807 (cycle 216): mount moved to app_factory (granian
+D-AUDIT-20804: redirect_slashes=False.
+D-AUDIT-20805: combined lifespan.
+D-AUDIT-20807: mount moved to app_factory (granian
 imports only `app` attr, НЕ module body).
 
 Pure AST checks — NO runtime side-effects (avoid importing main.py
 которое triggers full app init).
 
-Verifies (cycle 210-213 behavior — main.py context):
+Verifies (213 behavior — main.py context):
 1. Mount logic exists (now in app_factory.py, NOT main.py)
 2. Function has `app.router.redirect_slashes = False` assignment
 3. Assignment happens AFTER `app.mount(...)` call
 4. `return` guard for http_enabled=False present
 
-Cycle 216 added: mount location verification (app_factory, not main).
 """
 
 from __future__ import annotations
@@ -47,7 +46,7 @@ def _get_app_factory_source() -> str:
 
 
 def _get_mount_mcp_http() -> "ast.FunctionDef | None":
-    """Find _mount_mcp_http function in app_factory (cycle 216 location)."""
+    """Find _mount_mcp_http function in app_factory (location)."""
     tree = ast.parse(_get_app_factory_source())
     for stmt in tree.body:
         if isinstance(stmt, ast.FunctionDef) and stmt.name == "_mount_mcp_http":
@@ -55,13 +54,13 @@ def _get_mount_mcp_http() -> "ast.FunctionDef | None":
     return None
 
 
-# ── Cycle 216: mount moved from main.py to app_factory.py ──────────
+# ──: mount moved from main.py to app_factory.py ──────────
 
 
 def test_mount_mcp_http_in_app_factory() -> None:
-    """D-AUDIT-20807 (cycle 216): _mount_mcp_http moved to app_factory.
+    """D-AUDIT-20807: _mount_mcp_http moved to app_factory.
 
-    Cycle 215 investigation: granian/uvicorn импортирует ТОЛЬКО ``app`` attr,
+    investigation: granian/uvicorn импортирует ТОЛЬКО ``app`` attr,
     НЕ module body → module-level call не выполняется. Решение: move
     mount в ``_configure_application_components()`` внутри create_app().
     """

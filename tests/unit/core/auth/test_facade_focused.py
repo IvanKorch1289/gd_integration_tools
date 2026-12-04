@@ -1,4 +1,4 @@
-"""Focused tests for ``AuthFacade`` (Sprint 24 coverage ratchet).
+"""Focused tests for ``AuthFacade`` (coverage ratchet).
 
 Цель: поднять покрытие ``src/backend/core/auth/facade.py`` с ~62% до ≥90%
 путём детального покрытия AuthFacade + lazy accessors + singleton.

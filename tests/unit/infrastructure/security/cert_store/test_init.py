@@ -1,6 +1,6 @@
-"""Unit-тесты ``infrastructure.security.cert_store`` — coverage ratchet (Post-Plan A Sprint 29).
+"""Unit-тесты ``infrastructure.security.cert_store`` — coverage ratchet (Post-Plan A).
 
-core/infrastructure/security/cert_store subpackage (S55 W1 decomp from
+core/infrastructure/security/cert_store subpackage (decomp from
 628 LOC → 7 files per-class): re-exports ~9 symbols (CertStore facade +
 MemoryCertBackend + PostgresCertBackend + VaultCertBackend +
 MongoCertBackend + CertEntry + cert_store_settings + others).
@@ -53,7 +53,7 @@ class TestCertStoreFacadeAllExports:
         assert len(cert_store.__all__) == 9
 
     def test_module_docstring_present(self) -> None:
-        """Module docstring описывает S55 W1 decomp (7 classes в 7 files)."""
+        """Module docstring описывает decomp (7 classes в 7 files)."""
         assert cert_store.__doc__ is not None
         assert "S55 W1" in cert_store.__doc__ or "CertStore" in cert_store.__doc__
 

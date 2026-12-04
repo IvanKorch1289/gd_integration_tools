@@ -1,4 +1,4 @@
-"""Tests for K4APIClient logging improvements (Sprint 47 W4).
+"""Tests for K4APIClient logging improvements.
 
 Verifies:
 1. Backend failures логируются на уровне WARNING (не DEBUG).

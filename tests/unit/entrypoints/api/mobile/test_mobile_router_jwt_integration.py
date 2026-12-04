@@ -1,4 +1,4 @@
-"""Integration tests for mobile router JWT path (S47 W2).
+"""Integration tests for mobile router JWT path.
 
 Per ADR-0265 §2: full mobile router → JWT → response flow.
 

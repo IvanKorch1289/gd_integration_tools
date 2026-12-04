@@ -1,15 +1,15 @@
-"""Unit-тесты для _editor/ helper-модулей DSL Visual Editor (S77 W3).
+"""Unit-тесты для _editor/ helper-модулей DSL Visual Editor.
 
 Покрывают pure-функции (constants, yaml_to_steps, build_yaml_from_steps,
 default_yaml) — те, что не зависят от Streamlit runtime.
 
 Streamlit-зависимые функции (``push_history``, ``undo``, ``redo``,
 ``sync_yaml``) покрываются в
-``tests/unit/frontend/test_dsl_editor_helpers_integration.py`` (S78 W3)
+``tests/unit/frontend/test_dsl_editor_helpers_integration.py``
 через ``_MockSessionState`` + monkeypatch инжект mock streamlit модуля.
 Real streamlit install НЕ требуется.
 
-Wave: ``[wave:s77/w3-dsl-editor-split]``.
+Wave: ````.
 """
 
 from __future__ import annotations

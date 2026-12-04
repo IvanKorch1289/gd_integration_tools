@@ -1,6 +1,5 @@
-"""Integration tests для ``RouteBuilder.from_cdc_registry`` (S101 W2).
+"""Integration tests для ``RouteBuilder.from_cdc_registry``.
 
-S101 W1 added ``from_cdc_registry`` как preferred path для CDC source
 registration через :func:`get_cdc_source` factory (вместо bypass'а через
 concrete ``infrastructure.sources.cdc.CDCSource``).
 
@@ -84,7 +83,7 @@ def test_from_cdc_registry_chains_with_dispatch() -> None:
 def test_legacy_from_cdc_still_works() -> None:
     """Backward compat: ``from_cdc`` (legacy path) — конструктор still works.
 
-    Per S99 W3 lesson: split-brain consolidation, not deprecation. Legacy
+    P lesson: split-brain consolidation, not deprecation. Legacy
     path оставлен для backward compat, новый preferred path — ``from_cdc_registry``.
     """
     builder = RouteBuilder.from_cdc("test_legacy", "orders", dsn="postgresql://x")
@@ -93,7 +92,7 @@ def test_legacy_from_cdc_still_works() -> None:
 
 
 def test_legacy_from_cdc_logical_still_works() -> None:
-    """Backward compat: ``from_cdc_logical`` — K3 S5 W5 path still works."""
+    """Backward compat: ``from_cdc_logical`` — path still works."""
     builder = RouteBuilder.from_cdc_logical(
         "test_logical", "orders", dsn="postgresql://x"
     )

@@ -1,4 +1,4 @@
-"""Focused tests for ``core.rls_verifier`` (Wave 4 P0 #36)."""
+"""Focused tests for ``core.rls_verifier``."""
 
 from __future__ import annotations
 

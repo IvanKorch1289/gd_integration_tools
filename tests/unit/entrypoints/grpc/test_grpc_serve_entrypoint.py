@@ -8,7 +8,7 @@ Verifies:
 
 Примечание: runtime functional test (real gRPC RPC over unix socket)
 требует image rebuild с cycle 202 patches. Этот файл проверяет
-только CONFIG invariants — что блок cycle 208 не сломал cycle 202 fix.
+только CONFIG invariants — что блок не сломал fix.
 """
 
 from __future__ import annotations
@@ -17,7 +17,7 @@ from __future__ import annotations
 def test_patch_rpc_methods_call_is_at_module_level() -> None:
     """``_patch_rpc_methods()`` вызывается на module level (0 indent).
 
-    Cycle 202 fix: dedent (была 4 spaces → recursive call never fired).
+    dedent (была 4 spaces → recursive call never fired).
     Cycle 208 smoke check: убеждаемся, что в cycle 208 не откатили назад.
     """
     import ast
@@ -93,7 +93,7 @@ def test_order_service_subclass_has_streaming_attrs() -> None:
 def test_grpc_serve_entrypoint_exit_guard() -> None:
     """server.py: ``if __name__ == "__main__"`` блок вызывает serve().
 
-    Cycle 208 fix: без этой строки ``python -m <module>`` загружает
+    без этой строки ``python -m <module>`` загружает
     module без вызова serve() → socket не создаётся → graceful hang.
     """
     import ast

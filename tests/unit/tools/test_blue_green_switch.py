@@ -1,6 +1,6 @@
 """D-AUDIT-C-W3.6 test — tools/blue_green.sh switch command idempotency + reload flag.
 
-Per D-AUDIT-C-W3.6 (Sprint 183 W3) + D-LESSON-11: pre-fix ``cmd_switch``
+Per D-AUDIT-C-W3.6 + D-LESSON-11: pre-fix ``cmd_switch``
 только обновлял state-файл без nginx reload. Post-fix: nginx reload
 optional через ``BLUE_GREEN_RELOAD_NGINX=1`` env var (default OFF for dev/CI
 safety). Если nginx или docker в PATH — reload attempt; иначе warning.

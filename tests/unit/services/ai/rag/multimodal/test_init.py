@@ -1,4 +1,4 @@
-"""Unit-тесты ``services.ai.rag.multimodal`` — coverage ratchet (Post-Plan A Sprint 30).
+"""Unit-тесты ``services.ai.rag.multimodal`` — coverage ratchet (Post-Plan A).
 
 core/ai/rag/multimodal subpackage (K4 W1 multimodal RAG): re-exports
 10 symbols (MultimodalRAGService + 2 Ingesters PDF/Image + 2 Embedders

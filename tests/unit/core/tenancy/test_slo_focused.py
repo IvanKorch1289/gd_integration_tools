@@ -1,4 +1,4 @@
-"""Focused tests for ``TenantSLO`` (Sprint 24 coverage ratchet).
+"""Focused tests for ``TenantSLO`` (coverage ratchet).
 
 Цель: поднять покрытие ``src/backend/core/tenancy/slo.py`` с ~53% до ≥95%
 путём детального покрытия TenantSLO + SLOEvaluation pure-evaluator.
@@ -6,7 +6,7 @@
 Контракт API:
 - ``TenantSLO(latency_p99_ms=500.0, availability_target=0.999, error_rate_target=0.01)`` — defaults.
 - ``TenantSLO.default()`` — production baseline (все defaults).
-- ``TenantSLO.for_tenant(tenant_id)`` — per-tenant override (S179+).
+- ``TenantSLO.for_tenant(tenant_id)`` — per-tenant override.
 - ``slo.evaluate(*, latency_p99_ms, availability, error_rate)`` → SLOEvaluation.
 - ``SLOEvaluation.to_log_dict()`` — structured log flat keys.
 """
@@ -77,7 +77,7 @@ class TestTenantSLOFactoryMethods:
         assert slo == TenantSLO.default()
 
     def test_for_tenant_with_id_returns_default(self) -> None:
-        """``for_tenant('tenant-1')`` → default SLO (S179+ overrides)."""
+        """``for_tenant('tenant-1')`` → default SLO (overrides)."""
         slo = TenantSLO.for_tenant("tenant-1")
         assert slo.latency_p99_ms == 500.0
         assert slo.availability_target == 0.999

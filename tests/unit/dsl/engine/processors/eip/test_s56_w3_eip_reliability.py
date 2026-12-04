@@ -1,4 +1,4 @@
-"""Unit tests для EIP reliability patterns (Sprint 56 W3).
+"""Unit tests для EIP reliability patterns.
 
 Coverage:
 * CorrelationIdentifierProcessor — 3 tests
@@ -37,7 +37,7 @@ def _ctx() -> ExecutionContext:
 
 
 def test_common_module_exposes_constants_and_types() -> None:
-    """W3 P0-4 Phase 2A (cycle 152): shared module renamed from ``_legacy.py``
+    """Phase 2A: shared module renamed from ``_legacy.py``
     to ``common.py``. Old ``_legacy`` name was misleading — это не legacy,
     это shared header constants + type aliases для reliability subpackage.
 

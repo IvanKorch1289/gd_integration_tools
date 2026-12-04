@@ -1,4 +1,4 @@
-"""TDD: Worker Versioning helper (S171 M10 P0).
+"""TDD: Worker Versioning helper.
 
 Per https://docs.temporal.io/production-deployment/worker-deployments/worker-versioning:
 - Worker(build_id=..., deployment_options=WorkerDeploymentOptions(...))

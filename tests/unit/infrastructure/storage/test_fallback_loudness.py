@@ -1,6 +1,6 @@
 """Regression tests для fail-open поведения ``FallbackObjectStorage``.
 
-Cycle 171 audit (CRITICAL-01). До фикса дефолт ``fallback_exceptions`` был
+(CRITICAL-01). До фикса дефолт ``fallback_exceptions`` был
 ``(Exception,)``, из-за чего:
 
 * любой баг вызывающего кода (``ValueError``/``TypeError``) маскировался под

@@ -1,4 +1,4 @@
-"""Integration tests AI workflow examples — Sprint 12 K4 W1.
+"""Integration tests AI workflow examples.
 
 Каждый из 3 example yaml парсится через ``yaml.safe_load`` без ошибок
 и проходит базовую smoke-валидацию структуры (поля name/version/steps).
@@ -38,7 +38,7 @@ def test_yaml_parses(yaml_path: Path) -> None:
 
 
 def test_three_examples_present() -> None:
-    """Sprint 12 K4 W1 DoD — 3 example yaml файла."""
+    """3 example yaml файла."""
     yamls = _yaml_files()
     names = {p.name.removesuffix(".workflow.yaml") for p in yamls}
     expected = {

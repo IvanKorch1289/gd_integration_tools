@@ -1,4 +1,4 @@
-"""Unit-тесты LazyProcessorRegistry (Sprint 9 K3 W3)."""
+"""Unit-тесты LazyProcessorRegistry."""
 
 from __future__ import annotations
 

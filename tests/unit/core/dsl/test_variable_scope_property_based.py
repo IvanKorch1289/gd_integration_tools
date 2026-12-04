@@ -1,4 +1,4 @@
-"""S45 W4 — Stream C (additional): Hypothesis tests for VariableScope parsing.
+"""Stream C (additional): Hypothesis tests for VariableScope parsing.
 
 Tests invariants of VariableScope.parse():
 1. Round-trip: parse(scope_str) → str(parse(scope)) == scope_str

@@ -1,4 +1,4 @@
-"""Unit-тесты ``S3Client.put_object_multipart`` (S13 K2 W1).
+"""Unit-тесты ``S3Client.put_object_multipart``.
 
 Использует mock aiobotocore-client'а — реальное взаимодействие с S3
 покрывается отдельным integration-тестом (под testcontainer MinIO).

@@ -1,4 +1,4 @@
-"""Unit-тесты :class:`ProcessorRegistry` — Stage 3, V15 Sprint 1.
+"""Unit-тесты :class:`ProcessorRegistry` — Stage 3, V15.
 
 Включает тесты задачи K5 W3:
 * ``test_decorator_registers_processor`` — @processor помещает в registry;
@@ -211,12 +211,12 @@ class TestProcessorDecorator:
 
 
 # ---------------------------------------------------------------------------
-# K5 W3 — ProcessorRegistry formal API + JSON-Schema export (ADR-0058)
+# ProcessorRegistry formal API + JSON-Schema export (ADR-0058)
 # ---------------------------------------------------------------------------
 
 
 class TestDecoratorRegistersProcessor:
-    """K5 W3: @processor декоратор регистрирует процессор в registry."""
+    """@processor декоратор регистрирует процессор в registry."""
 
     def teardown_method(self) -> None:
         """Очистка после тестов."""
@@ -261,7 +261,7 @@ class TestDecoratorRegistersProcessor:
 
 
 class TestRegistryExportSchemasPydanticModel:
-    """K5 W3: export_schemas() через Pydantic reflection."""
+    """export_schemas через Pydantic reflection."""
 
     def setup_method(self) -> None:
         """Создаёт изолированный реестр + регистрирует тестовый процессор."""
@@ -310,7 +310,7 @@ class TestRegistryExportSchemasPydanticModel:
 
 
 class TestRegistryExportSchemasNoModel:
-    """K5 W3: export_schemas() graceful при отсутствии model и spec_schema."""
+    """export_schemas graceful при отсутствии model и spec_schema."""
 
     def test_registry_export_schemas_no_model(self) -> None:
         """Процессор без model и spec_schema получает минимальную open-schema."""
@@ -333,7 +333,7 @@ class TestRegistryExportSchemasNoModel:
 
 
 class TestSingletonIdempotent:
-    """K5 W3: повторная регистрация не дублирует запись."""
+    """повторная регистрация не дублирует запись."""
 
     def teardown_method(self) -> None:
         """Очистка singleton после теста."""
@@ -370,7 +370,7 @@ class TestSingletonIdempotent:
 
 
 class TestExportProcessorsSchemaToFiles:
-    """K5 W3: export_processors_schema() пишет файлы на диск."""
+    """export_processors_schema пишет файлы на диск."""
 
     def test_export_creates_files(self) -> None:
         """export_processors_schema() создаёт .schema.json и index.json."""

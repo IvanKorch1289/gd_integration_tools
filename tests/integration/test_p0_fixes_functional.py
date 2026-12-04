@@ -1,14 +1,14 @@
 """Functional smoke-test для P0-P1 фиксов без HTTP auth.
 
 Verify, что key components работают end-to-end после правок:
-- P0-S1: IP restriction regex matches nested paths
-- P0-S2: Lakera fail-closed when no API key
+-: IP restriction regex matches nested paths
+-: Lakera fail-closed when no API key
 - P0-S3: nemo guards fail-closed when on_block=fail
-- P0-S4: Capability gate fail-closed in production
-- P0-S5: PII sanitizers fail-closed in production
+-: Capability gate fail-closed in production
+-: PII sanitizers fail-closed in production
 - P0-D2: feature_flags accessible via core.api
-- P1-W1: ContinueAsNewDeclaration registered in _STEP_DISPATCH
-- P1-W2: WorkflowSubprocess actually calls backend.start_workflow
+-: ContinueAsNewDeclaration registered in _STEP_DISPATCH
+-: WorkflowSubprocess actually calls backend.start_workflow
 - P2-DC: Empty _legacy.py stubs removed
 """
 
@@ -33,7 +33,7 @@ os.environ.setdefault("DB_NAME", "gd_integration")
 
 
 def test_p0_s1_ip_restriction_matches_nested_api_path() -> bool:
-    """P0-S1: ``/admin/*`` matches ``/api/v1/admin/foo``."""
+    """``/admin/*`` matches ``/api/v1/admin/foo``."""
     from src.backend.core.security.ip_restriction_store import get_ip_restriction_store
 
     store = get_ip_restriction_store()
@@ -45,9 +45,9 @@ def test_p0_s1_ip_restriction_matches_nested_api_path() -> bool:
 
 
 def test_p0_s2_lakera_fail_closed_without_api_key() -> bool:
-    """P0-S2: без LAKERA_API_KEY → raise LakeraGuardrailUnavailableError.
+    """без LAKERA_API_KEY → raise LakeraGuardrailUnavailableError.
 
-    Sprint 30: actual raise now happens at __init__ (not at screen), so
+    actual raise now happens at __init__ (not at screen), so
     both calls (LakeraClient + screen) are wrapped in try.
     """
     os.environ.pop("LAKERA_API_KEY", None)
@@ -88,7 +88,7 @@ def test_p0_s3_nemo_guards_fail_closed_when_fail() -> bool:
 
 
 def test_p0_s4_capability_gate_fail_closed() -> bool:
-    """P0-S4: no capability_gate + ai_policy_enforce=True → CapabilityDeniedError."""
+    """no capability_gate + ai_policy_enforce=True → CapabilityDeniedError."""
     from src.backend.core.ai.gateway_models import AIRequest
     from src.backend.core.ai.gateway_pipeline_mixin.policy_mixin import PolicyMixin
     from src.backend.core.security.capabilities.errors import CapabilityDeniedError
@@ -108,7 +108,7 @@ def test_p0_s4_capability_gate_fail_closed() -> bool:
 
 
 def test_p0_s5_pii_sanitizers_fail_closed_in_production() -> bool:
-    """P0-S5: PII sanitizer fails → fail-closed in production."""
+    """PII sanitizer fails → fail-closed in production."""
     from unittest.mock import AsyncMock, MagicMock
 
     from src.backend.core.ai.gateway_models import AIRequest
@@ -142,7 +142,7 @@ def test_p0_d2_feature_flags_via_core_api() -> bool:
 
 
 def test_p1_w1_continue_as_new_dispatch_registered() -> bool:
-    """P1-W1: ContinueAsNewDeclaration зарегистрирован."""
+    """ContinueAsNewDeclaration зарегистрирован."""
     from src.backend.dsl.workflow.compiler.step_compilers import (
         _STEP_DISPATCH,
         compile_continue_as_new_step,
@@ -156,7 +156,7 @@ def test_p1_w1_continue_as_new_dispatch_registered() -> bool:
 
 
 def test_p1_w2_workflow_subprocess_actually_starts() -> bool:
-    """P1-W2: WorkflowSubprocess реально стартует workflow через backend."""
+    """WorkflowSubprocess реально стартует workflow через backend."""
     from unittest.mock import AsyncMock, MagicMock, patch
 
     # Eager import: ensure ``src.backend.infrastructure.workflow`` is loaded

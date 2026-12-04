@@ -1,4 +1,4 @@
-"""Unit-тесты ``services.notifications`` — coverage ratchet (Post-Plan A Sprint 5).
+"""Unit-тесты ``services.notifications`` — coverage ratchet (Post-Plan A).
 
 core/notifications service package facade: re-exports ``AppriseNotificationService``
 + ``get_notification_service`` singleton. ~5 stmts, 0% coverage.

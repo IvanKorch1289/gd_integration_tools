@@ -1,4 +1,4 @@
-"""Unit-тесты RAG-augmentation в ``AIAgentService.chat`` (Wave 13).
+"""Unit-тесты RAG-augmentation в ``AIAgentService.chat``.
 
 Проверяется поведение метода ``_maybe_augment_with_rag``:
 

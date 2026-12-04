@@ -1,6 +1,6 @@
-"""Unit-тесты ``core.api.resilience`` — coverage ratchet (S48 W17).
+"""Unit-тесты ``core.api.resilience`` — coverage ratchet.
 
-core/api/resilience.py — Sprint 38 R13 FIX facade: re-exports canonical
+core/api/resilience.py — R13 FIX facade: re-exports canonical
 resilience primitives (CircuitBreaker, RateLimiter, Bulkhead,
 unified_rate_limiter) после S44 W3 layer migration. 6 statements,
 0% coverage.
@@ -48,7 +48,7 @@ class TestResilienceFacadeAllExports:
         assert len(resilience.__all__) == 5
 
     def test_module_docstring_present(self) -> None:
-        """Module docstring описывает Sprint 38 R13 FIX."""
+        """Module docstring описывает R13 FIX."""
         assert resilience.__doc__ is not None
         assert "Sprint 38" in resilience.__doc__
 

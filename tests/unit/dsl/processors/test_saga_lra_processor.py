@@ -1,4 +1,4 @@
-"""Unit tests for SagaLRAProcessor (S38 W3, saga coordinator state machine).
+"""Unit tests for SagaLRAProcessor (saga coordinator state machine).
 
 Covers:
 

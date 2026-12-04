@@ -1,4 +1,4 @@
-"""Unit-тесты ``core.cdc.source`` — coverage ratchet (S48 W39).
+"""Unit-тесты ``core.cdc.source`` — coverage ratchet.
 
 core/cdc/source.py — R2.1 CDC primitives: Pydantic models
 (CDCCursor, CDCEvent, CDCOperation Literal) + CDCSource Protocol
@@ -30,7 +30,7 @@ class TestCdcSourceModels:
         assert cursor.topic is None  # optional
 
     def test_cdc_cursor_with_topic(self) -> None:
-        """``CDCCursor`` с topic (S178 fix)."""
+        """``CDCCursor`` с topic."""
         cursor = CDCCursor(
             value="kafka_offset_42", backend="debezium", topic="public.users"
         )

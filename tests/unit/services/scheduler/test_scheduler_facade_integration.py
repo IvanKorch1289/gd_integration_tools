@@ -1,9 +1,9 @@
-"""Integration test: SchedulerFacade.add_job (v6 W0 P3-13 wiring fix).
+"""Integration test: SchedulerFacade.add_job (v6 wiring fix).
 
 Per v6 prompt: «Добавить integration-тест facade с реальным AsyncIOScheduler
 и SQLite».
 
-Verifies the W11 cycle 158+ P3-13 regression fix:
+Verifies the regression fix:
     - ``add_job`` использует ``SchedulerManager.schedule_cron`` (real method)
     - ``catchup`` + ``catchup_window_days`` — keyword-only, НЕ передаются в
       APScheduler (ранее CronTrigger reject'ил как unknown kwargs).

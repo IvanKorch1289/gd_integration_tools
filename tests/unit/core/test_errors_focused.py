@@ -1,4 +1,4 @@
-"""Focused tests for ``core.errors`` (Sprint 24 coverage ratchet).
+"""Focused tests for ``core.errors`` (coverage ratchet).
 
 Цель: поднять покрытие ``src/backend/core/errors.py`` с ~60% до ≥90%
 путём детального покрытия BaseError + 12 наследников + build_error_envelope.
@@ -372,7 +372,7 @@ class TestErrorInheritance:
 
 
 class TestModuleExports:
-    """``__all__`` экспортирует 15 symbols (W11 P0-4: +DomainProblem, +ProblemCategory)."""
+    """``__all__`` экспортирует 15 symbols (+DomainProblem, +ProblemCategory)."""
 
     def test_all_count(self) -> None:
         """15 symbols в ``__all__`` (13 legacy + DomainProblem + ProblemCategory)."""

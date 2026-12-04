@@ -1,6 +1,6 @@
 """Regression-тесты enforcement ``route.toml [security] requires_permission`` в DslService.dispatch.
 
-K3 S19 W3: проверяет, что canonical dispatch path (``DslService.dispatch``)
+проверяет, что canonical dispatch path (``DslService.dispatch``)
 вызывает :func:`src.backend.services.routes.route_authz.check_route_permission`,
 когда у :class:`Pipeline` задан атрибут ``security`` (кортеж
 ``requires_permission`` из route.toml).
@@ -59,7 +59,7 @@ def _cleanup_registry() -> None:
 
 
 class TestDispatchAuthzEnforcement:
-    """K3 S19 W3: ``DslService.dispatch`` вызывает ``check_route_permission``."""
+    """``DslService.dispatch`` вызывает ``check_route_permission``."""
 
     @pytest.mark.asyncio
     async def test_no_security_skips_check(self) -> None:

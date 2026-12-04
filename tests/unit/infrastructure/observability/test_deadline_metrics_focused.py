@@ -1,4 +1,4 @@
-"""Focused tests for deadline propagation metrics (Sprint 12 — audit 2026-09-22 P1).
+"""Focused tests for deadline propagation metrics (audit 2026-09-22 P1).
 
 Coverage:
     - ``record_deadline_budget_remaining`` accepts valid remaining seconds.

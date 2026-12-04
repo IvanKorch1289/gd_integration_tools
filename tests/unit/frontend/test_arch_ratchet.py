@@ -1,10 +1,10 @@
-"""Architecture ratchet (P1 S172 W2) — frontend boundary.
+"""Architecture ratchet (P1) — frontend boundary.
 
 Запрещает новые прямые импорты ``src.backend.*`` (за пределами approved
 facade/client boundary) в ``src/frontend/streamlit_app``.
 
 Approved boundary:
-- ``src.backend.core.api`` — canonical public API facade (cycle 29 P1-#1)
+- ``src.backend.core.api`` — canonical public API facade
 - ``src.backend.core.frontend_facade`` — legacy facade (streamlit ↔ core)
 
 Запрещены:
@@ -29,7 +29,7 @@ import re
 
 import pytest
 
-# Approved facade boundary (P1 S172 W2).
+# Approved facade boundary (P1).
 ALLOWED_FACADES: frozenset[str] = frozenset(
     {"src.backend.core.api", "src.backend.core.frontend_facade"}
 )

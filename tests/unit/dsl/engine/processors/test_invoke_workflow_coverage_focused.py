@@ -1,4 +1,4 @@
-"""Coverage ratchet для invoke_workflow.py (Sprint 12, cycle 147).
+"""Coverage ratchet для invoke_workflow.py.
 
 Покрывает branch'и InvokeWorkflowProcessor, не покрытые существующими тестами:
 - ``__init__`` валидация ``mode`` через ``_coerce_mode``.

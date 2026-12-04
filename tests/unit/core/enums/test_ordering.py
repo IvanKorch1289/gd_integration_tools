@@ -1,4 +1,4 @@
-"""Tests for core/enums/ordering.py (cycle 229 — coverage push).
+"""Tests for core/enums/ordering.py (coverage push).
 
 Per CYCLE-220 analysis, coverage target 77% → 80% (analyst #12).
 `core/enums/ordering.py` (17 LOC) — small public Enum без тестов.

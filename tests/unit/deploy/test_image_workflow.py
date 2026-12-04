@@ -1,6 +1,6 @@
 """AST-валидация GitHub Actions workflow для container image pipeline.
 
-Sprint 6 Devops + аудит 2026-11-23 (ЭТАП 1): ловит регрессии, при которых
+Devops + аудит 2026-11-23 (ЭТАП 1): ловит регрессии, при которых
 ``.github/workflows/image.yml`` потерял jobs, разорвал порядок
 «build → push по digest → scan → sign → verify → promote» или вернул
 не-якорный identity-регексп подписи.

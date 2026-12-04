@@ -7,11 +7,11 @@ import os
 from src.backend.core.config.features import feature_flags
 from src.backend.core.config.features.ai_rag import AIRAGFlags
 
-# 29 fields total (S38 T1.3.18):
-#   Sprint 11 — AI/RAG Completion (11): 10 bool + 1 int
-#   Sprint 12 — Workflow Enhancement (18): 18 bool
+# 29 fields total:
+# AI/RAG Completion (11): 10 bool + 1 int
+# Workflow Enhancement (18): 18 bool
 AIRAG_FIELD_NAMES = (
-    # Sprint 11 — AI/RAG Completion (10 bool + 1 int)
+    # AI/RAG Completion (10 bool + 1 int)
     "rag_pii_retrieval_mask",
     "guardrails_per_tenant",
     "distributed_rl_redis_cluster",
@@ -23,7 +23,7 @@ AIRAG_FIELD_NAMES = (
     "ai_route_optimization",
     "embedding_ab_migration",
     "embedding_v2_traffic",
-    # Sprint 12 — Workflow Enhancement (18)
+    # Workflow Enhancement (18)
     "workflow_audit_extended",
     "workflow_mtls_enabled",
     "workflow_sla_dashboard_enabled",
@@ -106,7 +106,7 @@ class TestAIRAGFlagsClass:
     def test_ai_rag_field_count(self) -> None:
         fields = AIRAGFlags.model_fields
         names = list(fields.keys())
-        # 29 fields: 11 Sprint 11 (10 bool + 1 int) + 18 Sprint 12 bool
+        # 29 fields: 11 (10 bool + 1 int) + 18 bool
         assert len(names) == EXPECTED_AIRAG_FIELD_COUNT
         assert tuple(names) == AIRAG_FIELD_NAMES
 

@@ -1,6 +1,6 @@
-"""Tests for core.workflow.compensation (Layer 2, cycle 41 review fix).
+"""Tests for core.workflow.compensation (Layer 2, review fix).
 
-The compensation Saga primitive was previously untested. Cycle 41 review
+The compensation Saga primitive was previously untested. review
 identified this as a Layer 2 gap.
 
 Tests focus on:

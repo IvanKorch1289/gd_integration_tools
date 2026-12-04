@@ -11,7 +11,7 @@ Key paths:
   (backward-compat with callers that don't wire budget).
 * Empty ``tenant_id`` → skip (current ARC-007 design).
 * :class:`BudgetExceeded` → :class:`BudgetEnforcementError` raised.
-* Sprint 1.6 (P0-15): :class:`BudgetBackendUnavailable` (production
+* (P0-15):class:`BudgetBackendUnavailable` (production
   fail-closed + Redis-outage) → :class:`BudgetEnforcementError` with
   503 body (per :func:`render_503`).
 
@@ -349,7 +349,7 @@ class TestPreCallHelperUnit:
         assert snapshot is None
 
 
-# ─── Sprint 1.6 (P0-15) ──────────────────────────────────────────
+# ─── (P0-15) ──────────────────────────────────────────
 
 
 class _FlakyBackend(InMemoryTokenBudgetBackend):
@@ -360,7 +360,7 @@ class _FlakyBackend(InMemoryTokenBudgetBackend):
 
 
 class TestBudgetBackendUnavailableFailClosed:
-    """Sprint 1.6 (P0-15): production fail-closed + Redis-outage.
+    """(P0-15): production fail-closed + Redis-outage.
 
     Сценарий: ``feature_flags.token_budget_fail_closed=True`` (production
     override) + Redis недоступен → :class:`TokenBudget` бросает typed

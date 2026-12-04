@@ -1,4 +1,4 @@
-"""Регресс: циклический импорт core.resilience (волна 36, KNOWN-01).
+"""Регресс: циклический импорт core.resilience (KNOWN-01).
 
 Локализация: eager-``__init__`` пакета ``core.resilience`` создавал цикл
 

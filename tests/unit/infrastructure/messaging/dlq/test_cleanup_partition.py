@@ -1,6 +1,6 @@
 """D-AUDIT-FIX-184-4 regression test — DLQ cleanup uses PARTITION DROP.
 
-Closes D-AUDIT-FIX-184-4 (S184 W4 #4): DLQ cleanup_job.py:82 used
+Closes D-AUDIT-FIX-184-4: DLQ cleanup_job.py:82 used
 ``DELETE FROM ...`` (full-table mutation, slow on production scale).
 Post-fix: ``ALTER TABLE ... DROP PARTITION ID 'YYYYMM'`` (per
 b69d6b49 PARTITION migration).

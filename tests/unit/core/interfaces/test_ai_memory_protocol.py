@@ -1,4 +1,4 @@
-"""Unit-тесты для :class:`MemoryProtocol` (S24 W3 + S27 W3 backbone)."""
+"""Unit-тесты для :class:`MemoryProtocol` (backbone)."""
 
 from __future__ import annotations
 

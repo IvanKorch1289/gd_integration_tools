@@ -1,8 +1,8 @@
-"""Cycle 40: verify rpa_settings.browser_pool_size / .browser_headless
+"""verify rpa_settings.browser_pool_size / .browser_headless
 are read by PlaywrightBrowserPool constructor when not explicitly provided.
 
 Previously these settings fields existed but were dead — no constructor
-read them. Cycle 40 wires them as defaults.
+read them. wires them as defaults.
 """
 
 from __future__ import annotations

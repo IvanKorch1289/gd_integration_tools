@@ -1,4 +1,4 @@
-"""ADR-0390 (волна 18, кластер G1) — CSV-инъекция в FileWriteProcessor.
+"""ADR-0390 (кластер G1) — CSV-инъекция в FileWriteProcessor.
 
 Дефект (10) [medium]: ADR-0367 закрыл формулы в ``CsvWriteProcessor``, но
 ``FileWriteProcessor`` (ветка ``format="csv"``) писал значения и заголовки

@@ -1,4 +1,4 @@
-"""W25.3 — load_pipeline_from_yaml автоматически мигрирует apiVersion."""
+"""load_pipeline_from_yaml автоматически мигрирует apiVersion."""
 
 from __future__ import annotations
 

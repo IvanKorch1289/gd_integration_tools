@@ -1,4 +1,4 @@
-"""Focused tests for ``_python_blueprints`` (Sprint 24 coverage ratchet).
+"""Focused tests for ``_python_blueprints`` (coverage ratchet).
 
 Цель: поднять покрытие ``src/backend/dsl/blueprints/_python_blueprints.py``
 с ~19% до ≥80% путём детального покрытия 4 blueprint-функций:

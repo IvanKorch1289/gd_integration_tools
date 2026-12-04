@@ -1,4 +1,4 @@
-"""Wave 13 Q2 — декларация ``log.required_fields`` должна исполняться.
+"""Q2 — декларация ``log.required_fields`` должна исполняться.
 
 Конфиг (``config_profiles/base.yml`` → ``log.required_fields``) объявляет
 обязательные поля записи: ``environment``, ``hostname``, ``user_id``,

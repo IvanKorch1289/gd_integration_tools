@@ -1,4 +1,4 @@
-"""Unit-тесты ``ScanFileProcessor`` (Wave 11).
+"""Unit-тесты ``ScanFileProcessor``.
 
 Покрывают:
     * Валидацию ``on_threat``.
@@ -304,7 +304,7 @@ async def test_scan_file_backend_unavailable_fail_mode(
 async def test_scan_file_backend_unavailable_warn_mode_fails_closed(
     monkeypatch: pytest.MonkeyPatch,
 ) -> None:
-    """``on_threat=warn`` + бэкенд недоступен → fail-CLOSED (cycle-7/D-AUDIT-703).
+    """``on_threat=warn`` + бэкенд недоступен → fail-CLOSED (D-AUDIT-703).
 
     Банковский-grade: при недоступности AV-бэкенда payload НЕ пропускается
     через pipeline как "чистый". ``on_threat`` остаётся для логирования

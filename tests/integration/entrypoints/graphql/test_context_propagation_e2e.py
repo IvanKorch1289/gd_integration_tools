@@ -1,11 +1,11 @@
-"""P0 security regression test (Cycle 4, production-grade plan).
+"""P0 security regression test.
 
 Реальная проверка (не мок): что ``GraphQLRouter`` production-кода
 принимает ``context_getter=_graphql_context_getter`` И что после
 middleware ``AuthRequiredMiddleware`` resolver получает
 ``info.context["auth"]`` (не пустой).
 
-Pre-fix (S44 W1 commit 94960cf4 claimed "19/19 P0 closed" — false claim):
+Pre-fix (commit 94960cf4 claimed "19/19 P0 closed" — false claim):
 ``context_getter`` был определён в schema.py:249, но НЕ передан в
 ``GraphQLRouter(...)``. Strawberry использует свой default
 ``context_getter`` который возвращает ``{"request": request}`` без
@@ -83,7 +83,7 @@ class TestSchemaSourceHasContextGetter:
     """Source-of-truth: source code schema.py передаёт context_getter.
 
     AST-проверка гарантирует, что паттерн wiring'а не будет случайно
-    удалён в будущем (regression guard против S44 W1 false-closure).
+    удалён в будущем (regression guard против false-closure).
     """
 
     def test_schema_py_passes_context_getter(self) -> None:

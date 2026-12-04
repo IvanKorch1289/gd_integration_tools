@@ -1,11 +1,11 @@
-"""S106 W4 — tests для ``RouteBuilder.ai_tool_dispatch()`` + ``AIToolDispatchProcessor``.
+"""tests для ``RouteBuilder.ai_tool_dispatch`` + ``AIToolDispatchProcessor``.
 
 Покрытие:
 
 * DSL registration (chainable, single processor instance);
 * Validation: empty available_tool_ids / no query → ValueError;
 * Capability scope = sorted joined tool_ids (whitelist fingerprint);
-* Result property заполняется skeleton-hint (S106+ W5+ для real LLM);
+* Result property заполняется skeleton-hint (для real LLM);
 * Lazy ToolRegistry resolve — graceful fallback при DI=None;
 * to_spec round-trip (через pipeline.to_dict).
 """
@@ -119,7 +119,7 @@ def test_ai_tool_dispatch_inherits_base_ai_processor() -> None:
 
 @pytest.mark.asyncio
 async def test_ai_tool_dispatch_skeleton_writes_scaffold_result() -> None:
-    """S107 W4 real LLM-wiring: при LLM unavailable → reason='no_selection'."""
+    """real LLM-wiring: при LLM unavailable → reason='no_selection'."""
     p = AIToolDispatchProcessor(
         available_tool_ids=["order.get", "order.list"], query="get order 123"
     )
@@ -128,7 +128,7 @@ async def test_ai_tool_dispatch_skeleton_writes_scaffold_result() -> None:
 
     result = ex.get_property("tool_dispatch_result")
     assert result["dispatched"] is False
-    # S107 W4: AIGateway.invoke raises (logger not defined в test env) →
+    # AIGateway.invoke raises (logger not defined в test env) →
     # graceful fallback to "no_selection" (was "scaffold" в S106).
     assert result["reason"] in ("no_selection", "llm_returned_no_tool", "empty_query")
     assert result["available_tools_count"] == 2
@@ -222,21 +222,21 @@ def test_ai_tool_dispatch_omits_default_query_in_spec() -> None:
     assert p.query_property == "body.q"
 
 
-# ── S108 W4: End-to-end real LLM-wiring tests (plugin discovery + dispatch) ──
+# ──: End-to-end real LLM-wiring tests (plugin discovery + dispatch) ──
 
 
 @pytest.mark.asyncio
 async def test_ai_tool_dispatch_end_to_end_happy_path(
     monkeypatch: pytest.MonkeyPatch,
 ) -> None:
-    """S108 W4: AIGateway returns valid tool_id+args → tool.callable invoked → result written.
+    """AIGateway returns valid tool_id+args → tool.callable invoked → result written.
 
     Full plugin discovery flow: mock AIGateway (returns LLM selection)
     + mock ToolRegistry (contains dynamically-registered tool) →
     verify tool.callable was awaited with parsed args + result_property
     has {dispatched: True, tool_id, args, result}.
     """
-    # Round 20 fix: lru_cache reset между тестами — без cache_clear()
+    # lru_cache reset между тестами — без cache_clear
     # _build_ai_gateway_singleton возвращает cached instance и mock
     # AIGateway class НЕ применяется. Также сбрасываем feature_flag override
     # от других тестов (test_gateway_adapter.py ставит True).
@@ -257,7 +257,7 @@ async def test_ai_tool_dispatch_end_to_end_happy_path(
 
     mock_gateway_instance = MagicMock()
     mock_gateway_instance.invoke = _mock_invoke
-    # Sprint 1.3: код идёт через ``get_ai_gateway()`` resolver — патчим
+    # код идёт через ``get_ai_gateway`` resolver — патчим
     # symbol в модуле ``services.ai.gateway_adapter`` (импортируется
     # внутри ``_ask_llm_for_tool_selection``).
     monkeypatch.setattr(
@@ -310,13 +310,13 @@ async def test_ai_tool_dispatch_end_to_end_happy_path(
 async def test_ai_tool_dispatch_end_to_end_blocks_tool_outside_whitelist(
     monkeypatch: pytest.MonkeyPatch,
 ) -> None:
-    """S108 W4: defense-in-depth — даже если LLM вернёт tool_id вне whitelist, dispatch blocked.
+    """defense-in-depth — даже если LLM вернёт tool_id вне whitelist, dispatch blocked.
 
     Mock AIGateway returns ``{"tool_id": "rogue_tool", ...}`` but
     processor's whitelist only contains ``["safe_tool"]``. The dispatch
     should be blocked with reason ``tool_id_not_in_whitelist``.
     """
-    # Round 20 fix: cache_clear + feature_flag reset (см. happy_path test).
+    # cache_clear + feature_flag reset (см. happy_path test).
     from src.backend.core.di.providers.ai import _build_ai_gateway_singleton, _overrides
 
     _overrides.pop("ai_gateway", None)
@@ -332,7 +332,7 @@ async def test_ai_tool_dispatch_end_to_end_blocks_tool_outside_whitelist(
 
     mock_gateway_instance = MagicMock()
     mock_gateway_instance.invoke = _mock_invoke
-    # Sprint 1.3: код идёт через ``get_ai_gateway()`` resolver — патчим
+    # код идёт через ``get_ai_gateway`` resolver — патчим
     # symbol в модуле ``services.ai.gateway_adapter`` (импортируется
     # внутри ``_ask_llm_for_tool_selection``).
     monkeypatch.setattr(
@@ -367,13 +367,13 @@ async def test_ai_tool_dispatch_end_to_end_blocks_tool_outside_whitelist(
     assert mock_registry.get.call_args[0][0] == "safe_tool"
 
 
-# ── S107 W4: Real LLM-wiring tests ──
+# ──: Real LLM-wiring tests ──
 
 
 @pytest.mark.asyncio
 async def test_ai_tool_dispatch_no_selection_when_llm_unavailable() -> None:
     """AIGateway.invoke fails → reason='no_selection' (graceful)."""
-    # Round 20 fix: cache_clear от предыдущих тестов — без этого cached
+    # cache_clear от предыдущих тестов — без этого cached
     # mock instance от happy_path теста возвращает успех, и этот тест
     # не получает ожидаемый failure path.
     from src.backend.core.di.providers.ai import _build_ai_gateway_singleton, _overrides
@@ -434,7 +434,7 @@ def test_ai_tool_dispatch_build_selection_prompt_contains_tools() -> None:
 
 
 def test_agent_dsl_base_uses_renamed_audit_method() -> None:
-    """S109 W3: ``_emit_audit_safe`` → ``_audit_safe_emit`` (regex-friendly name).
+    """``_emit_audit_safe`` → ``_audit_safe_emit`` (regex-friendly name).
 
     Verifies that AgentDSL base has the renamed method.
     """

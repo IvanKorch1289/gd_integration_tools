@@ -1,4 +1,4 @@
-"""S175 #8: тесты AIGateway split completion (move gateway.py → subpackage).
+"""тесты AIGateway split completion (move gateway.py → subpackage).
 
 Проверяет:
 - AIGateway теперь живёт в src.backend.core.ai.gateway.gateway
@@ -14,7 +14,7 @@ import os
 
 
 class TestAIGatewaySplit:
-    """S175 #8: AIGateway moved from god-file to subpackage."""
+    """AIGateway moved from god-file to subpackage."""
 
     def test_aigateway_lives_in_subpackage(self) -> None:
         """AIGateway class now в ``src.backend.core.ai.gateway.gateway``."""
@@ -96,7 +96,7 @@ class TestAIGatewaySplit:
         )
 
     def test_orchestrator_module_loadable(self) -> None:
-        """Canonical EnforcedInvokeMixin в ``gateway_orchestrator_mixin`` (cycle 11).
+        """Canonical EnforcedInvokeMixin в ``gateway_orchestrator_mixin``.
 
         Раньше этот тест проверял ``gateway/orchestrator/enforced_invoke.py``
         (dead duplicate, 482 LOC, 0 importers), но он удалён в Cycle 11
@@ -110,7 +110,7 @@ class TestAIGatewaySplit:
 
 
 class TestAIGatewayInstantiation:
-    """S175 #8: AIGateway() — минимальный smoke test без DI."""
+    """AIGateway — минимальный smoke test без DI."""
 
     def test_instantiate_without_args(self) -> None:
         """AIGateway() — все DI-args optional (backward-compat)."""

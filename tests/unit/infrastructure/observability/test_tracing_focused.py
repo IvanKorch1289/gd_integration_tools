@@ -1,4 +1,4 @@
-"""Focused tests for TracingMiddleware (PERF-6.6 Sprint 20 coverage ratchet).
+"""Focused tests for TracingMiddleware (PERF-6.6 coverage ratchet).
 
 2026-09-11: переписаны под текущий контракт — TracingMiddleware (ProcessorMiddleware)
 без аргументов: before() создаёт span, after() закрывает; tracer=None → no-op.

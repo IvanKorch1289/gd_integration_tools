@@ -1,4 +1,4 @@
-"""S56 W1 (cycle 293) tests: family revocation (OWASP ASVS V3.5).
+"""tests: family revocation (OWASP ASVS V3.5).
 
 Verifies that on reuse detection, the entire token family is revoked
 by bumping the generation counter for (user, device) pair. New tokens

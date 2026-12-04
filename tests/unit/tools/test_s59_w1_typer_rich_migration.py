@@ -25,7 +25,7 @@ from src.testkit.assertions import strip_ansi
 
 runner = CliRunner()  # Click 8.3+: mix_stderr kwarg removed
 
-# Cycle 33: CHECKER_PATH для subprocess-based tests (typer→argparse миграция).
+# CHECKER_PATH для subprocess-based tests (typer→argparse миграция).
 CHECKER_PATH = (
     Path(__file__).resolve().parent.parent.parent.parent
     / "tools"
@@ -159,7 +159,7 @@ def test_check_coverage_gate_help() -> None:
 def test_check_coverage_gate_missing_xml(tmp_path: Path) -> None:
     """--coverage-xml на nonexistent → exit 2 (error).
 
-    Опции живут в subcommand ``main`` (typer-миграция S59 W1); вызов на
+    Опции живут в subcommand ``main`` (typer-миграция); вызов на
     уровне ``app`` без subcommand — usage error (exit 2), что маскировало
     остальные проверки.
     """
@@ -251,10 +251,10 @@ def test_check_service_docs_clean_target(tmp_path: Path) -> None:
 
 
 # === check_docstrings ===
-# Cycle 33: typer→argparse миграция (cycle 28/120dd73b) — 4 теста ниже
+# typer→argparse миграция (120dd73b) — 4 теста ниже
 # использовали ``from tools.check_docstrings import app`` + ``runner.invoke``,
 # но после миграции ``app`` нет в модуле. Заменено на subprocess-based
-# CLI invocation, аналогично cycle 30 fix в test_pre_receive_docstring.py.
+# CLI invocation, аналогично fix в test_pre_receive_docstring.py.
 
 
 def test_check_docstrings_help() -> None:

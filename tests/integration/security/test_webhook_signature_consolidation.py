@@ -8,7 +8,7 @@
   passthrough + timestamp window);
 * ``timestamp_header=None`` → legacy mode (HMAC только над body).
 
-S44 W3: ``verify_and_dispatch`` обёрнут ``@require_capability("webhook.read")``.
+``verify_and_dispatch`` обёрнут ``@require_capability("webhook.read")``.
 В тестах мокаем ``get_authorization_facade`` чтобы capability check
 разрешал (HMAC остаётся фактической аутентификацией webhook).
 """

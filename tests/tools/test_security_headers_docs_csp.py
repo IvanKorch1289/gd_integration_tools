@@ -1,6 +1,6 @@
 """Regression test: /docs and /openapi.json get DIFFERENT CSP.
 
-После коммита 2a347ee70 (Sprint 16, fix(entrypoints)) /docs и /redoc
+После коммита 2a347ee70 (fix(entrypoints)) /docs и /redoc
 получают relaxed CSP с CDN-allowlist, а /openapi.json (и весь API) —
 строгую default-src 'self'. Без этого /docs был пустым в браузере.
 

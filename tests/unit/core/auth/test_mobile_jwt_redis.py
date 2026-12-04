@@ -169,7 +169,7 @@ async def test_revocation_fails_open_when_redis_unavailable(
     monkeypatch: pytest.MonkeyPatch,
 ) -> None:
     """is_revoked() returns False when Redis unavailable (fail-open)."""
-    # M6-#3: fail-CLOSED enforced по умолчанию. Отключаем для legacy
+    # fail-CLOSED enforced по умолчанию. Отключаем для legacy
     # fail-open теста через monkeypatch на feature_flags (конфиг уже загружен).
     from src.backend.core.config.features import feature_flags as _ff
 

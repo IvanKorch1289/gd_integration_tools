@@ -1,4 +1,4 @@
-"""Unit tests for tools/cli.py (GAP-DX-1 S35 Typer CLI).
+"""Unit tests for tools/cli.py (GAP-DX-1 Typer CLI).
 
 Tests verify the CLI commands are properly structured and call the
 expected admin REST API endpoints.

@@ -77,7 +77,7 @@ class TestCapabilityVocabulary:
             # их нельзя было ни сделать публичными, ни покрыть плагином.
             "audit.write",
             "jupyter.hub",
-            # Cycle 172 (Wave 5): RPA/FS + connector-сегмент.
+            # RPA/FS + connector-сегмент.
             "fs.watch",
             "rpa.file.list",
             "rpa.directory.scan",
@@ -94,8 +94,8 @@ class TestCapabilityVocabulary:
             "pii.tokenize.reversible.agent_tools",
         ):
             assert v.has(name), f"missing {name}"
-        # Cycle 172 (Wave 5): 51 → 107 (RPA/FS + connector-сегмент,
-        # multi-segment pii.* и fs.watch); Wave 13 (Q6): 107 → 108
+        # 51 → 107 (RPA/FS + connector-сегмент,
+        # multi-segment pii.* и fs.watch); (Q6): 107 → 108
         # (storage.presign).
         assert len(v.all()) == 143
 
@@ -111,7 +111,7 @@ class TestCapabilityVocabulary:
         append-only лог, не даёт доступа к данным, плагина-владельца не
         имеет, а шаг ``audit:`` нужен почти каждому маршруту.
 
-        ``storage.read`` / ``storage.write`` — Cycle 172 (Wave 7a):
+        ``storage.read`` / ``storage.write`` —:
         S3-шаги DSL — core-фича без plugin-владельца (как и audit.write).
         Без public роут не может объявить capability в route.toml, а
         ``check_capabilities_subset`` отклоняет такой роут с
@@ -124,7 +124,7 @@ class TestCapabilityVocabulary:
         алиасом профиля БД / таблицы. Scope по-прежнему сверяется
         matcher'ем ExactAliasMatcher, т.е. public не выдаёт доступ.
 
-        ``function.call`` — ADR-0456 (волна 34): шаг ``call_function`` —
+        ``function.call`` — ADR-0456: шаг ``call_function``
         общий DSL-процессор без plugin-владельца; публичность снимает
         только declaration-time проверку манифеста. Рантайм-контроль не
         ослаблен: capability обязана быть объявлена в route.toml, иначе

@@ -1,13 +1,13 @@
-"""S172 M4 ARC-007 — AIGateway token_budget integration tests (cycle 60).
+"""ARC-007 — AIGateway token_budget integration tests.
 
 Real integration tests for Agent Safety P20 (token budget enforcement).
 
-Bug fixed (cycle 2 retro):
+Bug fixed (retro):
 - AIGateway accepted ``token_budget`` parameter but never used it
   in invoke() — budget was documented but not enforced.
 - Tests below verify the wire-up is real (not just stored).
 
-Cycle 60 invariant: tests below catch regressions where someone
+invariant: tests below catch regressions where someone
 removes the budget enforcement call from invoke() pipeline.
 """
 
@@ -45,7 +45,7 @@ def test_aigateway_no_budget_default() -> None:
 def test_aigateway_public_api_includes_token_budget_param() -> None:
     """Public AIGateway API документирует token_budget parameter.
 
-    Cycle 60 invariant: public API contract.
+    invariant: public API contract.
     """
     from src.backend.core.ai.gateway import AIGateway
 
@@ -59,10 +59,10 @@ def test_aigateway_public_api_includes_token_budget_param() -> None:
 def test_aigateway_enforced_invoke_has_budget_methods() -> None:
     """EnforcedInvokeMixin определяет _enforce_token_budget_* methods.
 
-    Cycle 60 invariant: budget enforcement methods are defined
+    invariant: budget enforcement methods are defined
     (we can call them from invoke() pipeline).
 
-    S44 W21 (agent audit cycle 121 cleanup follow-up): EnforcedInvokeMixin
+    (agent audit cleanup follow-up): EnforcedInvokeMixin
     was relocated from ``src.backend.core.ai.gateway.orchestrator`` to
     ``src.backend.core.ai.gateway_orchestrator_mixin`` in commit 7ab73047.
     """
@@ -80,7 +80,7 @@ def test_aigateway_enforced_invoke_has_budget_methods() -> None:
 def test_aigateway_enforced_invoke_exists() -> None:
     """EnforcedInvokeMixin._enforced_invoke is the invoke pipeline.
 
-    Cycle 60 invariant: pipeline method exists.
+    invariant: pipeline method exists.
     """
     from src.backend.core.ai.gateway_orchestrator_mixin import EnforcedInvokeMixin
 

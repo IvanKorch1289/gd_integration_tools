@@ -1,7 +1,7 @@
-"""Cycle 168 tests: ``get_cache_facade`` ABC contract (PROD_READINESS §1.7).
+"""tests: ``get_cache_facade`` ABC contract (PROD_READINESS §1.7).
 
 Раньше ``enable_fallback=False`` игнорировался (memory в обеих ветках).
-Cycle 168: ``False`` → ``None``, ``True`` → ``MemoryBackend``.
+``False`` → ``None``, ``True`` → ``MemoryBackend``.
 """
 
 from __future__ import annotations
@@ -22,7 +22,7 @@ class TestGetCacheFacade:
         assert isinstance(result, MemoryBackend)
 
     def test_enable_fallback_false_returns_none(self) -> None:
-        """Cycle 168: ``enable_fallback=False`` → ``None`` (primary-only path).
+        """``enable_fallback=False`` → ``None`` (primary-only path).
 
         До cycle 168 этот параметр игнорировался (``memory`` в обоих
         ветках). Теперь поведение согласовано с documented intent.

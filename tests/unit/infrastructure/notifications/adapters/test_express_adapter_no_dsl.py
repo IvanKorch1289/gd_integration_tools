@@ -1,4 +1,4 @@
-"""Regression tests для infrastructure.notifications.adapters.express (Sprint 37 W1, ADR-0282 Phase B Item 5).
+"""Regression tests для infrastructure.notifications.adapters.express (ADR-0282 Phase B Item 5).
 
 Покрывает:
 1. Adapter file НЕ импортирует from `dsl.engine.processors.express._common`
@@ -8,7 +8,7 @@
 4. DSL `_common.py` re-export `get_express_client` still works (backward-compat
    для 8 DSL processors, не touched в этом sprint).
 
-Per ADR-0282 §3 Phase B (Sprint 37 W1 Item 5): prune 1 entry.
+Per ADR-0282 §3 Phase B: prune 1 entry.
 infrastructure→infrastructure direct import — allowed (ALLOWED matrix).
 """
 
@@ -21,7 +21,7 @@ from pathlib import Path
 def test_express_adapter_no_dsl_imports() -> None:
     """Express adapter does NOT import from dsl.engine.processors.express._common.
 
-    Sprint 37 W1: DSL bridge removed (infrastructure→infrastructure direct only).
+    DSL bridge removed (infrastructure→infrastructure direct only).
     """
     adapter_path = "src/backend/infrastructure/notifications/adapters/express.py"
     tree = ast.parse(Path(adapter_path).read_text(encoding="utf-8"))
@@ -67,7 +67,7 @@ def test_express_adapter_imports_infrastructure_express_bot() -> None:
 def test_dsl_get_express_client_still_works() -> None:
     """DSL processors (8 importers) still get get_express_client from _common.
 
-    Sprint 37 W1 НЕ трогает DSL processors — backward-compat preserved.
+    НЕ трогает DSL processors — backward-compat preserved.
     The DSL helper remains at `dsl.engine.processors.express._common`.
     """
     from src.backend.dsl.engine.processors.express._common import get_express_client

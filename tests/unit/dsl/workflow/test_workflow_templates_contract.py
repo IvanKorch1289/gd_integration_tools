@@ -1,5 +1,5 @@
 # ruff: noqa: S101
-"""Регресс-тесты контрактов reference-workflow-шаблонов (волна 34).
+"""Регресс-тесты контрактов reference-workflow-шаблонов.
 
 Шаблоны ``src/backend/dsl/workflow/templates/*.workflow.yaml`` — исполняемые
 примеры: их шаги реально собираются в Temporal-workflow. Регрессы ниже

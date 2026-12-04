@@ -340,13 +340,13 @@ class TestConditionalGet:
 
         assert _status_of(second) == 304
         assert _body_of(second) == b"", "304 не должен содержать тело"
-        # ASGI-контракт (волна 35): ответ обязан быть начат И завершён.
+        # ASGI-контракт: ответ обязан быть начат И завершён.
         types = _types_of(second)
         assert types[0] == "http.response.start", types
         assert "http.response.body" in types, types
         # Заголовки 304 согласованы с ответом 200.
         assert (_header_of(second, "etag") or b"").decode("latin-1") == etag
-        # Политика кэширования по умолчанию — private (волна 2026-11-20,
+        # Политика кэширования по умолчанию — private (,
         # дефект 3.1): public допустим только по явному opt-in endpoint'а
         # и только для анонимных запросов. Здесь запрос анонимный, но
         # endpoint политику не задавал → private.

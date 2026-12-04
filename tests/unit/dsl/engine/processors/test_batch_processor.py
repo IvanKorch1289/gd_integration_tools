@@ -1,4 +1,4 @@
-"""Unit-тесты ``BatchWindowProcessor`` (S13 K3 W1).
+"""Unit-тесты ``BatchWindowProcessor``.
 
 Покрывают:
 

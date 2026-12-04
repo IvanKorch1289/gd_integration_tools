@@ -1,4 +1,4 @@
-"""Tests for core/utils/async_helpers.py (S98 — coverage push)."""
+"""Tests for core/utils/async_helpers.py (coverage push)."""
 
 from __future__ import annotations
 

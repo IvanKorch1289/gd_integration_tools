@@ -13,7 +13,7 @@ async def test_raw_saml_assertion_requires_configured_acs_flow() -> None:
     result = await AuthFacade().verify_request("raw-assertion", method="saml")
 
     assert result.is_authenticated is False
-    # Cycle 92 L10: production metadata includes ``assertion_len`` debug
+    # production metadata includes ``assertion_len`` debug
     # info alongside error code. Assert on subset, not exact equality —
     # otherwise future debug fields break this test.
     assert result.metadata["error"] == "saml_requires_acs_flow"

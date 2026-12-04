@@ -1,4 +1,4 @@
-"""S69 W2: tests для pydantic_ai_client top-level gateway exceptions.
+"""tests для pydantic_ai_client top-level gateway exceptions.
 
 Проверяют:
 1. GatewayRateLimited raised при "rate" + "limit" в message
@@ -86,7 +86,7 @@ def test_top_level_gateway_imports() -> None:
     source = Path("src/backend/core/ai/pydantic_ai_client.py").read_text()
     # Module-level (lines 1-50 approx, before any class def)
     first_50_lines = "\n".join(source.split("\n")[:50])
-    # S171: imports migrated from services.ai.gateway.exceptions → core.ai.errors
+    # imports migrated from services.ai.gateway.exceptions → core.ai.errors
     # (layer violation fix, C1 sprint)
     assert "GatewayRateLimited" in first_50_lines
     assert "GatewayUnavailable" in first_50_lines

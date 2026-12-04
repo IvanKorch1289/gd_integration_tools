@@ -1,4 +1,4 @@
-"""D-AUDIT-04 fix (cycle 1): AuthValidateProcessor — canonical _VERIFIERS path + fail-closed.
+"""D-AUDIT-04 fix: AuthValidateProcessor — canonical _VERIFIERS path + fail-closed.
 
 Канонический путь: ``src.backend.core.auth.auth_selector`` (вместо legacy
 entrypoints.api.dependencies.auth_selector, который был DEPRECATED shim без _VERIFIERS).
@@ -31,7 +31,7 @@ def _ex(body: Any = None) -> Exchange[Any]:
 
 
 class TestAuthValidateCanonicalPath:
-    """D-AUDIT-04 fix (cycle 1): canonical _VERIFIERS path resolves correctly."""
+    """D-AUDIT-04 fix: canonical _VERIFIERS path resolves correctly."""
 
     def test_load_verifiers_returns_seven_auth_methods(self) -> None:
         """Канонический путь возвращает ≥7 verifier'ов из core.auth.auth_selector."""

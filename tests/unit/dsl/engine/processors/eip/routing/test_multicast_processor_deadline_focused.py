@@ -1,4 +1,4 @@
-"""Focused tests for MulticastProcessor × DeadlineBudget admission control (Sprint 12, ADR-0305).
+"""Focused tests for MulticastProcessor × DeadlineBudget admission control (ADR-0305).
 
 ``MulticastProcessor`` (inline processor-groups) отличается от
 ``MulticastRoutesProcessor`` (route-based) тем, что не имеет собственного

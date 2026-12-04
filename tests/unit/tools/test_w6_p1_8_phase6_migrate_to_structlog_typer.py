@@ -1,4 +1,4 @@
-"""Focused tests: W6 P1-8 Phase 6 — tools/migrate_to_structlog.py argparse → typer+rich.
+"""Focused tests: — tools/migrate_to_structlog.py argparse → typer+rich.
 
 Validation:
 1. Typer app help output.

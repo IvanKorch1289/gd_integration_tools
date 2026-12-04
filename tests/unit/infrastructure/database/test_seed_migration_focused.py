@@ -99,7 +99,7 @@ class TestSeedMigrationFile:
         assert "DO NOTHING" in seed_source
 
     def test_no_privileged_accounts_in_seed(self, seed_source: str) -> None:
-        """P0: seed НЕ создаёт пользователей (bootstrap — отдельная команда)."""
+        """seed НЕ создаёт пользователей (bootstrap — отдельная команда)."""
         assert "INSERT INTO users" not in seed_source
         assert "password" not in seed_source.lower()
         assert "argon2" not in seed_source.lower()
@@ -114,7 +114,7 @@ class TestSeedMigrationFile:
 
 
 class TestNoPrivilegedCredentials:
-    """P0: privileged credentials отсутствуют в seed-миграции."""
+    """privileged credentials отсутствуют в seed-миграции."""
 
     @pytest.fixture
     def migration_source(self) -> str:
@@ -125,7 +125,7 @@ class TestNoPrivilegedCredentials:
         return path.read_text(encoding="utf-8")
 
     def test_no_default_password_hash_in_source(self, migration_source: str) -> None:
-        """P0: в миграции нет парольных хэшей вовсе."""
+        """в миграции нет парольных хэшей вовсе."""
         assert "$argon2id$" not in migration_source
         assert "$pbkdf2" not in migration_source
 

@@ -1,4 +1,4 @@
-"""End-to-end integration tests for deadline propagation chain (Sprint 12).
+"""End-to-end integration tests for deadline propagation chain.
 
 Validates that ``DeadlineBudget`` propagates correctly through the full pipeline:
 

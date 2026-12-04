@@ -1,6 +1,6 @@
 """Регресс-тесты: cache fallback chain (Redis → Memcached → memory).
 
-До фикса (wave 34, infra-аудит) ``cache_chain`` передавал в
+До фикса (infra-аудит) ``cache_chain`` передавал в
 ``create_cache_backend`` **строку** (``"redis"`` / ``"memcached"``), а
 фабрика ожидала ``CacheSettings`` → ``AttributeError: 'str' object has no
 attribute 'backend'``. Итог: primary и первый fallback chain'а падали

@@ -38,7 +38,7 @@ class TestMypyBudgetExitCodes:
         Реальный mypy здесь не запускается: контракт теста — код возврата
         гейта, а полный анализ ``src`` занимает минуты и в CI-режиме
         (xdist, 4 воркера) превышал per-test timeout → order-dependent
-        падение (волна 33).
+        падение.
         """
         monkeypatch.setattr(
             module_under_test,

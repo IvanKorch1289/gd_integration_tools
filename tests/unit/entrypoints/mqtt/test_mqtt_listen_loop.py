@@ -1,7 +1,7 @@
 """Тесты broker-loop `_listen` (T3 ratchet: mqtt_handler 67%→≥90%).
 
 aiomqtt-фейк: bounded-буфер kwargs, subscribe на каждый topic,
-payload size-guard (S103 P2-7), bounded concurrency (W3),
+payload size-guard, bounded concurrency (W3),
 завершение через CancelledError-маркер конца потока сообщений.
 """
 
@@ -98,7 +98,7 @@ async def test_listen_processes_messages_and_subscribes() -> None:
 
 @pytest.mark.asyncio
 async def test_listen_drops_oversized_payload() -> None:
-    """S103 P2-7: payload > max_payload_bytes отбрасывается до task."""
+    """payload > max_payload_bytes отбрасывается до task."""
     handler = MqttHandler(_settings())
     handler._running = True
     _FakeClient.instances.clear()

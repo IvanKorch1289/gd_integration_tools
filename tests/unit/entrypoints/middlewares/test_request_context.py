@@ -1,4 +1,4 @@
-"""Unit-тесты :class:`RequestContextMiddleware` (ADR-NEW-3, Sprint 17).
+"""Unit-тесты :class:`RequestContextMiddleware` (ADR-NEW-3).
 
 Покрытие:
     * correlation_id из X-Correlation-ID header → в ContextVar;

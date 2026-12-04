@@ -1,4 +1,4 @@
-"""S183 W2 #1 — D-AUDIT-#14: S3 multipart abort on cancel/OOM.
+"""D-AUDIT-#14: S3 multipart abort on cancel/OOM.
 
 Per multi-agent audit (carry-over D-AUDIT-#14) + confirm by current
 ``s3.py:332`` source: ``except (OSError, RuntimeError, KeyError, ValueError)``

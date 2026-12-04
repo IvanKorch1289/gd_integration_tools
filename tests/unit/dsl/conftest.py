@@ -1,12 +1,12 @@
 """Shared fixtures для тестов в tests/unit/dsl/.
 
-Cycle 57: расширил scope conftest из tests/unit/dsl/commands/ до
+расширил scope conftest из tests/unit/dsl/commands/ до
 tests/unit/dsl/ (parent dir) — позволяет использовать fixtures
 в tests/unit/dsl/engine/processors/ и других subdirs.
 
 Fixtures:
 - captured_action_command: monkeypatch ``ActionHandlerRegistry.dispatch``
-  для захвата ``ActionCommandSchema`` (cycle 45).
+  для захвата ``ActionCommandSchema``.
 """
 
 from __future__ import annotations

@@ -22,9 +22,9 @@ from __future__ import annotations
 
 
 def test_repos_files_mapping_points_to_extension() -> None:
-    """``repos.files`` НЕ зарегистрирован (инвертированный контракт, S102 P2-11).
+    """``repos.files`` НЕ зарегистрирован (инвертированный контракт).
 
-    Sprint 37 W1 мигрировал extensions → infrastructure, но модуль
+    мигрировал extensions → infrastructure, но модуль
     ``repositories/files`` физически не существует (verified S102, 2026-09-04:
     repositories/ содержит только *mongo.py/connector/notebooks/outbox).
     Мёртвый ключ удалён; вернуть только вместе с реальным модулем.
@@ -35,7 +35,7 @@ def test_repos_files_mapping_points_to_extension() -> None:
 
 
 def test_repos_orders_mapping_points_to_extension() -> None:
-    """``repos.orders`` НЕ зарегистрирован (инвертированный контракт, S102 P2-11).
+    """``repos.orders`` НЕ зарегистрирован (инвертированный контракт).
 
     Модуль ``repositories/orders`` физически не существует (verified S102) —
     см. test_repos_files_mapping_points_to_extension.

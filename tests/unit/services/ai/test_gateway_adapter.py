@@ -1,4 +1,4 @@
-"""Unit-тесты hybrid-адаптера :mod:`services.ai.gateway_adapter` (S25 W3, ADR-NEW-19).
+"""Unit-тесты hybrid-адаптера :mod:`services.ai.gateway_adapter` (ADR-NEW-19).
 
 Проверяют:
 
@@ -107,7 +107,7 @@ async def test_adapter_default_gateway_construction(
 ) -> None:
     """Без передачи ``gateway`` ``invoke_via_gateway`` использует ``get_ai_gateway()``.
 
-    Sprint 1.3: AIGateway singleton берётся из composition root через
+    AIGateway singleton берётся из composition root через
     :func:`get_ai_gateway` resolver. Тест патчит этот resolver и проверяет,
     что вызов НЕ создаёт ``AIGateway()`` напрямую.
     """

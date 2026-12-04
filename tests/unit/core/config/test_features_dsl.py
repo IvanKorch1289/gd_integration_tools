@@ -44,12 +44,12 @@ class TestDSLFlagsClass:
     def test_dsl_field_count(self) -> None:
         fields = DSLFlags.model_fields
         names = list(fields.keys())
-        # 13 K5 DSL + K3 sources + 2 флага capability-гейта (Wave 14, C1)
+        # 13 K5 DSL + K3 sources + 2 флага capability-гейта
         # + dsl_auto_scan_actions (аудит prod-readiness 2026-11-20, P1)
         assert len(names) == 16
 
     def test_infra_db_query_flag_is_default_off(self) -> None:
-        """infra_db_query — fail-closed по умолчанию (Wave 13/Q13, S-27)."""
+        """infra_db_query — fail-closed по умолчанию (Q13, S-27)."""
         flags = DSLFlags()
         assert flags.infra_db_query_enabled is False
 

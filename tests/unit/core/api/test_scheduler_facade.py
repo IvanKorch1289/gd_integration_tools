@@ -1,6 +1,6 @@
-"""Unit-тесты ``core.api.scheduler`` — coverage ratchet (S48 W18).
+"""Unit-тесты ``core.api.scheduler`` — coverage ratchet.
 
-core/api/scheduler.py — Sprint 38 R13 FIX facade: re-exports
+core/api/scheduler.py — R13 FIX facade: re-exports
 ``infrastructure.scheduler.dlq`` и ``scheduler_manager`` sub-modules
 для lazy proxy resolution в services.scheduler.admin. 3 statements,
 0% coverage.
@@ -33,7 +33,7 @@ class TestSchedulerFacadeAllExports:
         assert len(scheduler.__all__) == 2
 
     def test_module_docstring_present(self) -> None:
-        """Module docstring описывает Sprint 38 R13 FIX."""
+        """Module docstring описывает R13 FIX."""
         assert scheduler.__doc__ is not None
         assert "Sprint 38" in scheduler.__doc__
 

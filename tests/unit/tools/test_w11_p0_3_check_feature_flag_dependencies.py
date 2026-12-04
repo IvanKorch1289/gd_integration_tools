@@ -1,4 +1,4 @@
-"""Regression tests для check_feature_flag_dependencies.py (cycle 158+ fixes).
+"""Regression tests для check_feature_flag_dependencies.py.
 
 Per v4 §10 P1 'evidence требует testable surface': 2 commits (`fccf8b2aa`
 + `12a68b878`) исправили broken gate:

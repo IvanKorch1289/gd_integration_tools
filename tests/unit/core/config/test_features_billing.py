@@ -36,7 +36,7 @@ class TestBillingFlagsClass:
     def test_billing_field_count(self) -> None:
         fields = BillingFlags.model_fields
         names = list(fields.keys())
-        # 4 fields: 3 Sprint 7 K1 per-tenant + 1 K9
+        # 4 fields: 3 per-tenant + 1 K9
         assert len(names) == 4
 
 

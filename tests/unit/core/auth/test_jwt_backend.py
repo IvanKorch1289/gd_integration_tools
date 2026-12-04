@@ -140,7 +140,7 @@ async def test_blacklisted_jti_rejected(base_claims: dict[str, Any]) -> None:
 
 @pytest.mark.asyncio
 async def test_jwks_rotation_revoke_before_time_scenario() -> None:
-    """S18 W4 (S-L8-5): integration rotation scenario.
+    """(S-L8-5): integration rotation scenario.
 
     Шаги:
         1. Issue токен с iat=100 (старый).

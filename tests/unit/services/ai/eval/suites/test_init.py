@@ -1,6 +1,6 @@
-"""Unit-тесты ``services.ai.eval.suites`` — coverage ratchet (Post-Plan A Sprint 16).
+"""Unit-тесты ``services.ai.eval.suites`` — coverage ratchet (Post-Plan A).
 
-core/ai/eval/suites subpackage (K4 S6 W1): re-exports 7 reference Inspect AI
+core/ai/eval/suites subpackage: re-exports 7 reference Inspect AI
 suites (knowledge_qa, instruction_following, hallucination_check, safety,
 context_recall, tool_use, multi_turn_coherence). ~25 stmts, 0% coverage.
 
@@ -31,7 +31,7 @@ class TestEvalSuitesFacadeAllExports:
         assert len(suites.__all__) == 1
 
     def test_module_docstring_present(self) -> None:
-        """Module docstring описывает reference Inspect AI suites (K4 S6 W1)."""
+        """Module docstring описывает reference Inspect AI suites."""
         assert suites.__doc__ is not None
         assert "Inspect" in suites.__doc__ or "suite" in suites.__doc__.lower()
 

@@ -1,4 +1,4 @@
-"""Unit-тесты для SecurityFacade (S183)."""
+"""Unit-тесты для SecurityFacade."""
 
 from __future__ import annotations
 

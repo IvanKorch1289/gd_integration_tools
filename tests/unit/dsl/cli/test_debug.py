@@ -1,7 +1,4 @@
-"""Unit-тесты для CLI debug command.
-
-Wave [wave:h2-cli-debug]
-"""
+"""Unit-тесты для CLI debug command."""
 
 from __future__ import annotations
 

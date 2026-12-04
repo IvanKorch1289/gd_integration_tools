@@ -1,6 +1,6 @@
-"""Unit-тесты для ScriptRunnerProcessor (Sprint 42 + cycle-6/D-AUDIT-602).
+"""Unit-тесты для ScriptRunnerProcessor (D-AUDIT-602).
 
-cycle-6/D-AUDIT-602: процессор DISABLED (RCE fix). ``process()`` всегда
+D-AUDIT-602: процессор DISABLED (RCE fix). ``process`` всегда
 поднимает :class:`NotImplementedError` и логирует RCE-warning. Builder
 methods и ``to_spec`` сохранены для backward-compat.
 
@@ -30,11 +30,11 @@ def _make_exchange(body: Any = None) -> Exchange[Any]:
 
 
 class TestScriptRunnerProcessor:
-    """Tests for ScriptRunnerProcessor (DISABLED cycle-6/D-AUDIT-602)."""
+    """Tests for ScriptRunnerProcessor (DISABLED D-AUDIT-602)."""
 
     @pytest.mark.asyncio
     async def test_process_raises_notimplementederror_disabled(self) -> None:
-        """Любой invocation → NotImplementedError (RCE-fix cycle-6/D-AUDIT-602)."""
+        """Любой invocation → NotImplementedError (RCE-fix D-AUDIT-602)."""
         proc = ScriptRunnerProcessor(language="python", code="print('hi')")
         exchange = _make_exchange()
 
@@ -161,7 +161,7 @@ class TestScriptRunnerProcessor:
 class TestScriptRunnerBuilder:
     """Smoke tests for builder methods added to AIRPAMixin.
 
-    cycle-6/D-AUDIT-602: builder-методы продолжают работать (compile-time
+    D-AUDIT-602: builder-методы продолжают работать (compile-time
     OK), но runtime выполнение всегда падает с NotImplementedError.
     """
 

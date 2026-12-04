@@ -1,4 +1,4 @@
-"""Тесты Prometheus observability для APScheduler (Sprint 16 Wave 5, M-9/CP-22)."""
+"""Тесты Prometheus observability для APScheduler (CP-22)."""
 
 from __future__ import annotations
 
@@ -44,7 +44,7 @@ def test_report_jobstore_type_sqlalchemy_in_prod_clean(
 
 
 def test_attach_scheduler_metrics_attaches_four_listeners() -> None:
-    """attach_scheduler_metrics регистрирует 4 listener'а (S17 K2 W4: +SUBMITTED)."""
+    """attach_scheduler_metrics регистрирует 4 listener'а (+SUBMITTED)."""
     pytest.importorskip("apscheduler")
     from apscheduler.events import (
         EVENT_JOB_ERROR,

@@ -20,7 +20,7 @@ class TestAIFlagsClass:
             "langmem_enabled",
             "mcp_tools_input_schema_strict",
             "langfuse_v3",
-            # "rag_cache_l2_semantic",  # S162 W2: default changed to True
+            # "rag_cache_l2_semantic", # default changed to True
             "rag_cache_l3_retrieval",
             "ai_workspace_ttl_cleanup",
             "prompt_registry_langfuse",
@@ -43,7 +43,7 @@ class TestAIFlagsClass:
         fields = AIFlags.model_fields
         names = list(fields.keys())
         # S162 W2: was 9, sibling Sprint 1 added a field (now 10).
-        # Cycle 99 (jupyter_hub_enabled): +1 → 11. Hardcode → count from class.
+        # (jupyter_hub_enabled): +1 → 11. Hardcode → count from class.
         assert len(names) >= 10  # allow additions, not removals
         assert "search_provider_searxng" in names
         assert "multimodal_rag_enabled" in names

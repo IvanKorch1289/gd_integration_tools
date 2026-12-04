@@ -1,6 +1,6 @@
-"""Tests for Stage 4 REMOVE verification (ADR-0352 cycle 167).
+"""Tests for Stage 4 REMOVE verification (ADR-0352).
 
-Cycle 167: ``MemoryCacheFacade``, ``FallbackCacheFacade``, ``RedisCacheFacade``
+``MemoryCacheFacade``, ``FallbackCacheFacade``, ``RedisCacheFacade``
 (``core.cache.facade``) REMOVED из core. Import попытки должны fail с
 ``ImportError`` (НЕ ``DeprecationWarning``).
 
@@ -19,7 +19,7 @@ import pytest
 
 
 class TestCoreFacadeConcreteImplsRemoved:
-    """Cycle 167 (Stage 4): concrete impls REMOVED — ImportError."""
+    """(Stage 4): concrete impls REMOVED — ImportError."""
 
     def test_memory_cache_facade_import_raises(self) -> None:
         """``from core.cache.facade import MemoryCacheFacade`` → ImportError."""
@@ -43,7 +43,7 @@ class TestCoreFacadeConcreteImplsRemoved:
             )
 
     def test_disk_cache_facade_import_raises(self) -> None:
-        """``from core.cache.facade import DiskCacheFacade`` → ImportError (cycle 164 REMOVE)."""
+        """``from core.cache.facade import DiskCacheFacade`` → ImportError (REMOVE)."""
         with pytest.raises(ImportError):
             exec(  # noqa: S102
                 "from src.backend.core.cache.facade import DiskCacheFacade"
@@ -164,15 +164,15 @@ class TestMigrationGuideExists:
 
 
 class TestFilterWarningsForBackwardCompat:
-    """Cycle 167 (Stage 4 REMOVE): stale filterwarnings pattern removed.
+    """(Stage 4 REMOVE): stale filterwarnings pattern removed.
 
-    Cycle 166 (Stage 3) added DeprecationWarning + filterwarnings pattern.
-    Cycle 167 (Stage 4) REMOVED classes — pattern now stale (no more
+    (Stage 3) added DeprecationWarning + filterwarnings pattern.
+    (Stage 4) REMOVED classes — pattern now stale (no more
     warnings emitted). Pattern удалён из ``pyproject.toml``.
     """
 
     def test_filterwarnings_pattern_removed(self) -> None:
-        """Cycle 167: filterwarnings pattern для core-facade REMOVED.
+        """filterwarnings pattern для core-facade REMOVED.
 
         Pattern from cycle 166 is now stale (no DeprecationWarning emitted
         since classes are REMOVED). Test verifies removal.
@@ -181,7 +181,7 @@ class TestFilterWarningsForBackwardCompat:
 
         pyproject = Path(__file__).parents[4] / "pyproject.toml"
         content = pyproject.read_text(encoding="utf-8")
-        # Pattern was added cycle 166, removed cycle 167.
+        # Pattern was added, removed.
         # Verify it is NOT in pyproject.toml anymore.
         assert (
             "src.backend.core.cache.facade" not in content

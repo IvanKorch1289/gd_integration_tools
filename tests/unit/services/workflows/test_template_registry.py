@@ -1,4 +1,4 @@
-"""Unit-тесты WorkflowTemplateRegistry — Sprint 12 K3 W5.
+"""Unit-тесты WorkflowTemplateRegistry.
 
 Сценарии:
     * load_all() возвращает 10 templates;

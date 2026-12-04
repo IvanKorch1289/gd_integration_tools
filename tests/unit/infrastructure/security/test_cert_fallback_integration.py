@@ -1,4 +1,4 @@
-"""TDD: CertStore.from_settings интеграция с FallbackCertBackend (S171 M20).
+"""TDD: CertStore.from_settings интеграция с FallbackCertBackend.
 
 Per user directive: production-ready cert loading из коробки.
 Сейчас FallbackCertBackend требует ручной сборки. После M20:

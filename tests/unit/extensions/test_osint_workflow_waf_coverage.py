@@ -1,4 +1,4 @@
-"""D-AUDIT-A2-02 fix (cycle 1): osint_workflow.py uses OutboundHttpClient для WAF coverage.
+"""D-AUDIT-A2-02 fix: osint_workflow.py uses OutboundHttpClient для WAF coverage.
 
 Ранее ``extensions/osint_agent/functions/osint_workflow.py:_scrape_url``
 использовал прямой ``httpx.AsyncClient`` — обходил WAF-coverage gate.
@@ -14,7 +14,7 @@ import inspect
 
 
 class TestOsintWorkflowUsesOutboundHttpClient:
-    """D-AUDIT-A2-02 fix (cycle 1): osint_workflow использует OutboundHttpClient."""
+    """D-AUDIT-A2-02 fix: osint_workflow использует OutboundHttpClient."""
 
     def test_scrape_url_no_direct_httpx(self) -> None:
         """_scrape_url не использует httpx.AsyncClient напрямую."""

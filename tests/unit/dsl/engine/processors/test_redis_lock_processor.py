@@ -1,4 +1,4 @@
-"""S84 W3 — тесты RedisLockProcessor (redis_lock DSL step).
+"""тесты RedisLockProcessor (redis_lock DSL step).
 
 Сценарии:
     * Lock acquired → ``_lock_acquired=True``, pipeline продолжается.
@@ -178,7 +178,7 @@ async def test_redis_lock_import_error_fails_exchange() -> None:
     proc = RedisLockProcessor(key="any")
     ex = _exchange_with()
 
-    # S76: прод импортирует RedisLock через DI-провайдер (importlib, мимо
+    # прод импортирует RedisLock через DI-провайдер (importlib, мимо
     # builtins.__import__), поэтому ImportError имитируем на провайдере.
     with patch(
         "src.backend.core.di.providers.cache.get_redis_lock_class_provider",

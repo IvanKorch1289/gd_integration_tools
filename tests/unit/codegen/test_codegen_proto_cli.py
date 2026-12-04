@@ -1,4 +1,4 @@
-"""Wave 1.3 (Roadmap V10) — unit-тесты ``tools/codegen_proto.py`` CLI.
+"""(Roadmap V10) — unit-тесты ``tools/codegen_proto.py`` CLI.
 
 Покрывает:
 

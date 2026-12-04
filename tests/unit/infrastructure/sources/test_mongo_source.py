@@ -1,4 +1,4 @@
-"""S107 W5 — unit-тесты MongoSource (real runtime).
+"""unit-тесты MongoSource (real runtime).
 
 Покрывают:
 

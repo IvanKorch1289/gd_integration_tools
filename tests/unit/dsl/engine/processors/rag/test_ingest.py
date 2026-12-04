@@ -1,4 +1,4 @@
-"""Unit-тесты RagIngestProcessor (S11 K3 W2 — Phase B.1)."""
+"""Unit-тесты RagIngestProcessor (Phase B.1)."""
 
 from __future__ import annotations
 
@@ -61,7 +61,7 @@ async def test_ingest_calls_rag_service_with_body(stub_rag: _StubRag) -> None:
             "metadata": {
                 "modal": "text",
                 "collection": "docs",
-                # Round 7 Sprint 1.1 P0 fix: PII masking auto-applied в metadata.
+                # PII masking auto-applied в metadata.
                 "pii_masked": True,
                 "pii_masker_version": "PresidioSanitizerAdapter",
             },

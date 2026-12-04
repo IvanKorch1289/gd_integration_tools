@@ -1,4 +1,4 @@
-"""Unit-тесты ResilienceProfile + InMemoryResilienceProfileStore (S13 K2 W5)."""
+"""Unit-тесты ResilienceProfile + InMemoryResilienceProfileStore."""
 
 from __future__ import annotations
 

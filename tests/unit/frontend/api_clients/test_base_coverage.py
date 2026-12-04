@@ -1,4 +1,4 @@
-"""Coverage tests для BaseAPIClient base.py (Sprint 47 W3).
+"""Coverage tests для BaseAPIClient base.py.
 
 Targets: 79.1% → 100%.
 
@@ -8,7 +8,7 @@ Targets: 79.1% → 100%.
 - HTTP method shortcuts: put, patch, delete.
 - 401 → PermissionError (NOT retried).
 - Text response (non-JSON content-type).
-- 401 no-retry через _request (S46 W1 path policy не влияет).
+- 401 no-retry через _request (path policy не влияет).
 """
 
 from __future__ import annotations

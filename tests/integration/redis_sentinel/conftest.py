@@ -1,4 +1,4 @@
-"""S60 W3: Pytest fixtures for local Redis Sentinel integration tests.
+"""Pytest fixtures for local Redis Sentinel integration tests.
 
 Tests are in test_*.py files; this conftest provides shared fixtures.
 Tests are SKIPPED if Docker/local Sentinel stack not available.

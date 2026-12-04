@@ -1,6 +1,6 @@
 """ADR-0393 — desktop-RPA session pool: лимит сессий и активные пользователи.
 
-Закрывает дефект волны 18 «(12) ``max_sessions`` не enforced + eviction
+Закрывает дефект «(12) ``max_sessions`` не enforced + eviction
 закрывает клиент под активным пользователем»:
 
 * проба аудита: ``total=3`` при ``max_sessions=2`` (лимит не соблюдался);

@@ -1,6 +1,6 @@
-"""Unit-тесты ``services.ai.multi_agent`` — coverage ratchet (Post-Plan A Sprint 21).
+"""Unit-тесты ``services.ai.multi_agent`` — coverage ratchet (Post-Plan A).
 
-core/ai/multi_agent service package facade (K4 Sprint 7): re-exports 4 symbols
+core/ai/multi_agent service package facade: re-exports 4 symbols
 (MultiAgentSupervisor class + AgentSpec dataclass + get_credit_pipeline_supervisor
 singleton getter + MultiAgentSupervisorUnavailable Exception). ~6 stmts, 0%.
 
@@ -45,7 +45,7 @@ class TestMultiAgentFacadeAllExports:
         assert len(multi_agent.__all__) == 4
 
     def test_module_docstring_present(self) -> None:
-        """Module docstring описывает multi-agent supervisor (K4 Sprint 7)."""
+        """Module docstring описывает multi-agent supervisor."""
         assert multi_agent.__doc__ is not None
         assert (
             "supervisor" in multi_agent.__doc__.lower()

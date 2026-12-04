@@ -1,6 +1,6 @@
-"""Unit-тесты ``services.admin`` — coverage ratchet (Post-Plan A Sprint 27).
+"""Unit-тесты ``services.admin`` — coverage ratchet (Post-Plan A).
 
-core/admin service package facade (Sprint 19 K5 W5b): re-exports
+core/admin service package facade: re-exports
 3 symbols (AdminService class + emit_admin_action helper + register_admin
 sqladmin setup function). ~5 stmts, 0% coverage.
 
@@ -32,7 +32,7 @@ class TestAdminFacadeAllExports:
         assert len(admin.__all__) == 3
 
     def test_module_docstring_present(self) -> None:
-        """Module docstring описывает Admin API (Sprint 19 K5 W5b)."""
+        """Module docstring описывает Admin API."""
         assert admin.__doc__ is not None
         assert "Admin" in admin.__doc__ or "admin" in admin.__doc__.lower()
 

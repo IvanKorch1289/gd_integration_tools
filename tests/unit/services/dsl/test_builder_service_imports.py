@@ -1,4 +1,4 @@
-"""S70 W1: tests для services/dsl/builder_service.py dsl imports.
+"""tests для services/dsl/builder_service.py dsl imports.
 
 TD-S65-W4 sample refactor — закрепляет стиль consolidated top-level dsl
 imports + ``Pipeline`` в TYPE_CHECKING (services ↔ dsl reverse-dep cleanup).
@@ -124,7 +124,7 @@ def test_type_checking_imports() -> None:
 def test_no_lazy_imports() -> None:
     """Zero ``from src.backend.dsl`` imports внутри Function/AsyncFunction.
 
-    Lazy imports ВНУТРИ методов = нарушение стиля (см. TD-S65-W4 + S69 W3
+    Lazy imports ВНУТРИ методов = нарушение стиля (см. TD-S65-W4 +
     прецедент для ``entrypoints/graphql/schema.py``).
     """
     tree = _parse_builder_service()

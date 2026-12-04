@@ -1,4 +1,4 @@
-"""Sprint 14 W3 — unit-тесты ``tools.publish_plugin``.
+"""unit-тесты ``tools.publish_plugin``.
 
 Покрывает:
 

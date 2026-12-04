@@ -1,1 +1,1 @@
-"""Tests для PII fail-CLOSED contract (cycle-4/D-AUDIT-109)."""
+"""Tests для PII fail-CLOSED contract (D-AUDIT-109)."""

@@ -1,4 +1,4 @@
-"""Unit-тесты trust_tier field в PluginManifest (S18 W12, ADR-NEW-6).
+"""Unit-тесты trust_tier field в PluginManifest (ADR-NEW-6).
 
 Покрытие:
     * default trust_tier = "B" (secure-by-default).
@@ -49,7 +49,7 @@ def _read_trust_tier(path: Path) -> str | None:
     """Прямое чтение trust_tier из TOML (минует full pydantic load).
 
     Используется в тестах поверх existing manifest, которые могут иметь
-    pre-existing schema mismatch (carryover S19+) — обходим их для
+    pre-existing schema mismatch (carryover) — обходим их для
     targeted-проверки нашего нового field.
     """
     if not path.is_file():
@@ -58,7 +58,7 @@ def _read_trust_tier(path: Path) -> str | None:
 
 
 class TestExistingPluginsAreTierA:
-    """S18 W12 DoD: 3 existing plugins → Tier-A (Tier-A migration verified)."""
+    """3 existing plugins → Tier-A (Tier-A migration verified)."""
 
     def test_example_plugin_is_tier_a(self) -> None:
         tier = _read_trust_tier(Path("extensions/example_plugin/plugin.toml"))

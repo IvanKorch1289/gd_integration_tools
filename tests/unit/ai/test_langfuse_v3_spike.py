@@ -1,4 +1,4 @@
-"""Smoke-тесты K6 Wave 1: LangFuse v3 parallel shim (W11 GAP-AI finalized).
+"""Smoke-тесты: LangFuse v3 parallel shim (W11 GAP-AI finalized).
 
 Покрывает:
 - ``test_factory_returns_v3`` — фабрика возвращает v3-callback (default-ON).

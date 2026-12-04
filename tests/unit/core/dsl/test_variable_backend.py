@@ -1,4 +1,4 @@
-"""Tests for core/dsl/variable_backend.py (S97 — coverage push).
+"""Tests for core/dsl/variable_backend.py (coverage push).
 
 Покрывает: VariableBackend Protocol, InMemoryVariableBackend,
 ConsulVariableBackend (mocked), PostgresVariableBackend (mocked).

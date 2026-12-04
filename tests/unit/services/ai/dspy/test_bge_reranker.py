@@ -360,7 +360,7 @@ def test_forward_fallback_empty_doc_text(monkeypatch: pytest.MonkeyPatch) -> Non
 
     FlagEmbedding подменяется заглушкой: без неё тест пытается поднять
     реальную BGE-модель (в оффлайн-окружении — долгая загрузка/таймаут под
-    нагрузкой CI, волна 33).
+    нагрузкой CI).
     """
     from src.backend.services.ai.dspy.pipelines.rag_reranker import (
         rag_reranker_pipeline,

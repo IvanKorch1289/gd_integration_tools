@@ -30,7 +30,7 @@ class TestWorkflowHandle:
         assert h.namespace == "t1"
 
     def test_valid_handle_run_id_none(self) -> None:
-        """D-A8-09 fix (cycle 24): run_id=None — cancel/signal/query all runs."""
+        """D-A8-09 fix: run_id=None — cancel/signal/query all runs."""
         h = WorkflowHandle(workflow_id="wf-1", run_id=None, namespace="t1")
         assert h.workflow_id == "wf-1"
         assert h.run_id is None
@@ -46,7 +46,7 @@ class TestWorkflowHandle:
             WorkflowHandle(workflow_id="", run_id="r", namespace="t")
 
     def test_empty_run_id_treated_as_none(self) -> None:
-        """D-A8-09 fix (cycle 24): run_id опциональный — пустая строка допустима (= None)."""
+        """D-A8-09 fix: run_id опциональный — пустая строка допустима (= None)."""
         # D-A8-09 fix: run_id стал опциональным (default=None).
         # Empty string НЕ raise — семантика "all runs".
         h = WorkflowHandle(workflow_id="w", run_id="", namespace="t")

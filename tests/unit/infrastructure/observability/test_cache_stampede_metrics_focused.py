@@ -1,4 +1,4 @@
-"""Focused tests for cache stampede metrics (Sprint 12 — audit 2026-09-22 P1).
+"""Focused tests for cache stampede metrics (audit 2026-09-22 P1).
 
 Coverage:
     - ``cache_coalesced_total`` counter exists and is callable.

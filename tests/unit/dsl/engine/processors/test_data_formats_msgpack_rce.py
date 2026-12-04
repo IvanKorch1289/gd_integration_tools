@@ -1,6 +1,6 @@
-"""cycle-6/D-AUDIT-603 — regression-тесты для Pickle RCE в msgpack fallback.
+"""D-AUDIT-603 — regression-тесты для Pickle RCE в msgpack fallback.
 
-Сценарий атаки до фикса (DSL-P0-002 / cycle-4 DOMAIN-P0-003 зеркало):
+Сценарий атаки до фикса (DSL-P0-002 / DOMAIN-P0-003 зеркало):
 
     1. Злоумышленник поставляет bytes-payload через untrusted-источник
        (HTTP webhook, MQ message, S3-stored blob).
@@ -101,7 +101,7 @@ def hide_msgpack(monkeypatch: pytest.MonkeyPatch) -> None:
 
 
 class TestPickleRceRejected:
-    """cycle-6/D-AUDIT-603 — pickle payload НЕ должен выполняться."""
+    """D-AUDIT-603 — pickle payload НЕ должен выполняться."""
 
     def test_pickle_payload_rejected_when_msgpack_unavailable(
         self, mixin_host: _MsgPickleHost, hide_msgpack: None
@@ -164,7 +164,7 @@ class TestPickleRceRejected:
 
 
 class TestFormatConvertProcessorFailsClosed:
-    """cycle-6/D-AUDIT-603 — process-level fail-closed при отсутствии msgpack."""
+    """D-AUDIT-603 — process-level fail-closed при отсутствии msgpack."""
 
     @pytest.mark.asyncio
     async def test_format_convert_to_msgpack_fails_without_msgpack(

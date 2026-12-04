@@ -1,6 +1,6 @@
-"""Unit-тесты ``core.auth.mobile_jwt_revocation`` — Sprint C (S50 P0 #31).
+"""Unit-тесты ``core.auth.mobile_jwt_revocation`` — Sprint C.
 
-S48 swarm audit (A1 Core #1 / A9 Security #3) зафиксировал что
+(A1 Core #1 / A9 Security #3) зафиксировал что
 ``revocation_store`` параметр в ``build_verifier_with_protections`` ранее
 был no-op (Phase 3 deferred). Sprint C verification:
 1. ``revocation_store`` IS used (passed to ``_WrappedMobileJwtVerifier.__init__``

@@ -1,4 +1,4 @@
-"""D-AUDIT-704 fix (cycle 7): wire ``ActivityBridge`` в production lifespan.
+"""D-AUDIT-704 fix: wire ``ActivityBridge`` в production lifespan.
 
 Без этого теста ``register_langgraph_checkpoint_activities`` остаётся
 dead code (определена в ``activity_bridge.py``, но 0 call-sites в
@@ -7,7 +7,7 @@ dead code (определена в ``activity_bridge.py``, но 0 call-sites в
 ``register_langgraph_checkpoint_activities`` → ``bridge.decorate()``
 → передаёт activities в ``start_temporal_worker_runtime``.
 
-Подход: тесты разнесены на 3 уровня (как требует cycle-7 brief):
+Подход: тесты разнесены на 3 уровня (как требует brief):
     1. ``_build_temporal_activities`` собирает checkpoint activities.
     2. Wrapper в ``starting_operations`` форвардит activities в Worker.
     3. ``start_temporal_worker_runtime`` принимает kw-only ``activities``
@@ -263,7 +263,7 @@ class TestStartTemporalWorkerRuntimeActivitiesParam:
 
     @pytest.mark.asyncio
     async def test_default_activities_is_empty_list(self) -> None:
-        """Backward-compat: без kwarg → activities=[] (cycle 1 поведение)."""
+        """Backward-compat: без kwarg → activities=[] (поведение)."""
         from src.backend.infrastructure.workflow import temporal_worker_runtime as mod
 
         fake_worker_instance = MagicMock(name="Worker-instance")

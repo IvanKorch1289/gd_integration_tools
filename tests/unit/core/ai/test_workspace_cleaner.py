@@ -1,4 +1,4 @@
-"""Unit-тесты AIWorkspaceCleaner (V15 R-V15-11, task K3 Sprint-2 Wave 2)."""
+"""Unit-тесты AIWorkspaceCleaner (V15 R-V15-11, task K3 Sprint-2)."""
 
 from __future__ import annotations
 
@@ -24,7 +24,7 @@ async def test_start_noop_when_flag_off(tmp_path: Path) -> None:
     cleaner = AIWorkspaceCleaner(workspace_root=tmp_path)
     # feature_flags.ai_workspace_ttl_cleanup = False по умолчанию.
     await cleaner.start()
-    assert cleaner._task is not None  # default=True per code (S171 M11 R2 sync)
+    assert cleaner._task is not None  # default=True per code (R2 sync)
 
 
 # ─── Тест 2: cleanup_expired удаляет устаревшие каталоги ───────────────────
@@ -103,9 +103,9 @@ def test_enforce_size_quota_evicts_oldest(tmp_path: Path) -> None:
 async def test_stop_before_start_is_safe(tmp_path: Path) -> None:
     """``stop`` безопасно вызывается до ``start``.
 
-    S44 W11 fix: original assertion ``assert cleaner._task is not None``
+    original assertion ``assert cleaner._task is not None``
     contradicted the test's stated intent ("stop безопасно вызывается до
-    start"). Per S171 M11 R2 design, ``_task`` is ``None`` until ``start``
+    start"). Per R2 design, ``_task`` is ``None`` until ``start``
     is called, and ``stop`` is idempotent on that state. Removed
     meaningless assertion; kept no-throw guarantee.
     """

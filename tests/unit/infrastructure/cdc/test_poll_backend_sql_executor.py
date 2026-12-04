@@ -1,4 +1,4 @@
-"""Sprint 12 P1-4: PollCDCBackend real SQL via sql_executor.
+"""PollCDCBackend real SQL via sql_executor.
 
 Tests use `asyncio.wait_for` for timeout (Python 3.11+ compatible).
 Each test creates a backend, runs subscribe() in a coroutine, and
@@ -38,7 +38,7 @@ async def _collect_events(
 
 @pytest.mark.asyncio
 async def test_poll_backend_with_sql_executor_yields_events() -> None:
-    """Sprint 12 P1-4: executor returns rows → backend yields CDCEvent per row."""
+    """executor returns rows → backend yields CDCEvent per row."""
     rows = [
         {"id": 1, "name": "Alice", "updated_at": "2026-08-19T10:00:00Z"},
         {"id": 2, "name": "Bob", "updated_at": "2026-08-19T10:01:00Z"},
@@ -70,7 +70,7 @@ async def test_poll_backend_with_sql_executor_yields_events() -> None:
 
 @pytest.mark.asyncio
 async def test_poll_backend_advances_cursor() -> None:
-    """Sprint 12 P1-4: cursor advances to last row's timestamp."""
+    """cursor advances to last row's timestamp."""
     rows = [
         {"id": 1, "updated_at": "2026-08-19T10:00:00Z"},
         {"id": 2, "updated_at": "2026-08-19T10:01:00Z"},
@@ -104,7 +104,7 @@ async def test_poll_backend_advances_cursor() -> None:
 
 @pytest.mark.asyncio
 async def test_poll_backend_executor_error_returns_empty() -> None:
-    """Sprint 12 P1-4: executor exception → handled gracefully, no events yielded."""
+    """executor exception → handled gracefully, no events yielded."""
     call_count = 0
 
     async def failing_executor(sql: str, params: list[Any]) -> list[dict[str, Any]]:

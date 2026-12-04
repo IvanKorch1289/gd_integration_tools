@@ -1,4 +1,4 @@
-"""S92 M5-#8: tests for correlation_id propagation in DSL Exchange.
+"""tests for correlation_id propagation in DSL Exchange.
 
 Verifies:
 - Default UUID4 fallback (when ASGI context unavailable)
@@ -19,7 +19,7 @@ UUID4_RE = re.compile(
 
 
 class TestCorrelationIdFallback:
-    """S92 M5-#8: fallback to UUID4 when ASGI context unavailable."""
+    """fallback to UUID4 when ASGI context unavailable."""
 
     def test_fallback_returns_valid_uuid4(self) -> None:
         """No ASGI context → UUID4."""
@@ -40,7 +40,7 @@ class TestCorrelationIdFallback:
 
 
 class TestExchangeCorrelationId:
-    """S92 M5-#8: Exchange.correlation_id uses factory."""
+    """Exchange.correlation_id uses factory."""
 
     def test_new_exchange_has_uuid4_by_default(self) -> None:
         """Fresh Exchange → correlation_id is UUID4 (no ASGI context)."""
@@ -55,7 +55,7 @@ class TestExchangeCorrelationId:
 
 
 class TestCorrelationIdWithAsgiContext:
-    """S92 M5-#8: asgi_correlation_id context propagation."""
+    """asgi_correlation_id context propagation."""
 
     def test_asgi_context_propagates(self) -> None:
         """When asgi_correlation_id context is set, factory returns its value."""

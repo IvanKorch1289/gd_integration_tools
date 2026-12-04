@@ -3,7 +3,7 @@
 Fake-реализации ниже повторяют **полную** публичную поверхность
 ``RepositoryProtocol`` (11 async-методов). Список методов в ``_FakeRepository``
 должен совпадать с ``RepositoryProtocol.__protocol_attrs__`` — иначе
-``isinstance`` начинает молча возвращать ``False`` (cycle 172 расширил
+``isinstance`` начинает молча возвращать ``False`` (расширил
 протокол методами ``get_paginated`` / ``count`` / ``bulk_create``, а Fake
 остался от старой версии).
 """

@@ -1,4 +1,4 @@
-"""Unit-тесты :class:`AgentDefinition` + YAML-loader (S25-S27 Task 3 GAP G5).
+"""Unit-тесты :class:`AgentDefinition` + YAML-loader (GAP G5).
 
 Покрывает:
 

@@ -1,4 +1,4 @@
-"""Focused tests: W9 P2-13 Phase 5 — services/ai/agent_sandbox god-module split.
+"""Focused tests: — services/ai/agent_sandbox god-module split.
 
 Проверяет:
 1. Shim (services/ai/agent_sandbox.py file) re-exports все 8 публичных имён.

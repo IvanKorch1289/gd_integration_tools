@@ -1,4 +1,4 @@
-"""Unit-тесты PDF reader facade — ``[wave:s18/w0-goal-driven-sweep-5-pdf-facade]``."""
+"""Unit-тесты PDF reader facade — ````."""
 
 from __future__ import annotations
 

@@ -1,4 +1,4 @@
-"""Outbox correctness — Hypothesis state machine (Sprint 12 — audit 2026-09-22 P1).
+"""Outbox correctness — Hypothesis state machine (audit 2026-09-22 P1).
 
 Аудит finding #4 (transactional outbox correctness): реализованы outbox/inbox/CDC,
 но нет формализованных инвариантов о повторной доставке, lease expiration

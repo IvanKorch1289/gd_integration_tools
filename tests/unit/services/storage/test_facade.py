@@ -1,4 +1,4 @@
-"""Unit-тесты StorageFacade (S133 W4).
+"""Unit-тесты StorageFacade.
 
 Покрытие:
     * делегация в ObjectStorage;

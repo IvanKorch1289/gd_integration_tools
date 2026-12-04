@@ -1,4 +1,4 @@
-"""RouteBuilder perf benchmark (cycle 202, D-AUDIT-20202).
+"""RouteBuilder perf benchmark (D-AUDIT-20202).
 
 Цель: зафиксировать baseline attribute lookup latency для 76-mixin MRO
 перед декомпозицией. Если будущая декомпозиция увеличит latency
@@ -10,7 +10,7 @@
 
     pytest tests/unit/dsl/builders/test_route_builder_perf.py -v -s
 
-Baseline (cycle 202, 76-mixin MRO, Apple M-class / Linux x86_64):
+Baseline (76-mixin MRO, Apple M-class / Linux x86_64):
 - description:        ~0.05 us/call
 - route_id:           ~0.05 us/call
 - source:             ~0.05 us/call
@@ -21,7 +21,6 @@ Baseline (cycle 202, 76-mixin MRO, Apple M-class / Linux x86_64):
 - feature_flag:       ~0.06 us/call
 
 История:
-- 2026-08-14 cycle 202: baseline (D-AUDIT-20202).
 """
 
 from __future__ import annotations
@@ -70,7 +69,7 @@ def test_route_builder_mro_size() -> None:
 
     Pre-decomp: 76 mixins + RouteBuilder + 5 base classes = 82.
     Post-decomp target: ~10 facade mixins + RouteBuilder + 5 base = ~16.
-    Cycle 170 (ADR-0356): +1 mixin (InfraLoggingMixin) для ``infra_log_write``
+    (ADR-0356): +1 mixin (InfraLoggingMixin) для ``infra_log_write``
     processor integration.
     """
     rb = _build_route_builder()
@@ -88,8 +87,8 @@ def test_route_builder_mro_size() -> None:
 def test_route_builder_own_dict_size() -> None:
     """Own attrs (slots) — proxy для instance state.
 
-    Pre-S97: ``__slots__=()`` + missing __init__ → TypeError.
-    S97 fix: 8 slots (route_id, source, description, _description,
+    Pre-: ``__slots__=`` + missing __init__ → TypeError.
+    8 slots (route_id, source, description, _description,
     _middlewares, _processors, _protocol, _transport_config,
     _feature_flag, _route_overrides, _status, _name, _value, _kind,
     _target, _version, _id, _metadata).
@@ -112,7 +111,7 @@ def test_route_builder_attr_lookup_baseline() -> None:
     rb = _build_route_builder()
     # Use methods that ACTUALLY exist on RouteBuilder MRO.
     # ``add_middleware`` не существует → каждый lookup уходит в __getattr__
-    # (cycle 204 Tier 3 diagnostic fallback) → perf baseline ломается.
+    # (Tier 3 diagnostic fallback) → perf baseline ломается.
     # Используем реальные public methods + cross-mixin methods.
     attrs = [
         "description",  # __slots__ attr (0.05 us)
@@ -169,7 +168,7 @@ def test_route_builder_instantiation_baseline() -> None:
 
 @pytest.mark.unit
 def test_route_builder_does_not_use_object_setattr_for_own_attrs() -> None:
-    """S97 W1: __init__ uses ``object.__setattr__`` (slots compatibility).
+    """__init__ uses ``object.__setattr__`` (slots compatibility).
 
     Own attributes (route_id, source, description) инициализируются через
     ``object.__setattr__`` чтобы обойти __slots__ limitation. Это

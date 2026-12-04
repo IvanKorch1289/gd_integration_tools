@@ -1,4 +1,4 @@
-"""Tests for @with_retry decorator (Security Wave S4)."""
+"""Tests for @with_retry decorator (Security)."""
 
 from __future__ import annotations
 
@@ -49,7 +49,7 @@ async def test_retry_gives_up_after_max_attempts() -> None:
 
 @pytest.mark.unit
 async def test_retry_does_not_retry_on_unmatched_exception() -> None:
-    """M3: после миграции на canonical, narrow retry_on нужно передавать
+    """после миграции на canonical, narrow retry_on нужно передавать
     явно (canonical default = ``(Exception,)``). Тест проверяет, что
     ``retry_on=(ConnectionError,)`` исключает ``ValueError``.
     """

@@ -1,6 +1,6 @@
 """Regression test: assert canonical single-entry для CB + retry.
 
-S93 W2 (fact-check): user/DEEP-RESEARCH список содержал "4× CB дубликатов"
+(fact-check): user/DEEP-RESEARCH список содержал "4× CB дубликатов"
 и "4× retry модулей" — оба FALSE POSITIVES.
 
 Реальная архитектура (verified 2026-06-12):
@@ -117,7 +117,7 @@ def test_no_new_circuit_breaker_files_since_s93() -> None:
         "src/backend/core/utils/circuit_breaker.py",  # deprecated shim
         "src/backend/entrypoints/middlewares/circuit_breaker.py",  # per-route middleware
         "src/backend/core/resilience/circuit_breaker.py",  # alternative impls (SlidingWindowBreaker, ReplicaFailoverBreaker, BreakerLike Protocol)
-        # S52 W1 (cycle 285): BreakerPolicyAdapter bridges middleware-style
+        # BreakerPolicyAdapter bridges middleware-style
         # API и BreakerRegistry. NOT a duplicate — это adapter layer для
         # gradual migration к BreakerRegistry (ADR-0269).
         "src/backend/core/resilience/breaker_policy_adapter.py",

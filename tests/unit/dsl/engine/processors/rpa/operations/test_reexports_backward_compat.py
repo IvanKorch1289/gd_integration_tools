@@ -1,9 +1,9 @@
-"""Regression-тесты для backward-compat re-export S180 P0-5.
+"""Regression-тесты для backward-compat re-export.
 
 Проверяет, что ``from src.backend.dsl.engine.processors.rpa.operations
 import <ProcessorName>`` работает для всех 17 re-exported processors.
 
-История: S171/S180 добавили несколько процессоров (FileDelete, FileList,
+История: добавили несколько процессоров (FileDelete, FileList,
 FileWatch, CsvRead, CsvWrite, FtpUpload, HttpRequest, FilteredDirectoryScan),
 но они не попали в ``__all__`` и ``from ...operations import X`` падал с
 ImportError для внешних потребителей.
@@ -15,7 +15,7 @@ import pytest
 
 # Все 17 публично доступных processors (после S180 P0-5 fix).
 EXPECTED_PROCESSORS = [
-    # S65 W2 original 9:
+    # original 9:
     "ArchiveProcessor",
     "FileMoveProcessor",
     "ImageOcrProcessor",
@@ -73,7 +73,7 @@ def test_reexport_count_matches_files() -> None:
 def test_file_delete_processor_uses_validate_path() -> None:
     """Проверяет что FileDeleteProcessor — реальный processor (не stub).
 
-    S180 P0-5 fix восстановил public-path; сам класс использует
+    восстановил public-path; сам класс использует
     core.rpa.path_safety.validate_path() для cycle 33 fix.
     """
     from src.backend.dsl.engine.processors.rpa.operations import FileDeleteProcessor

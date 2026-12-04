@@ -1,9 +1,9 @@
 """Unit tests for src.backend.core.interfaces.capability_gateway.
 
-Sprint 36 (V15 GAP, Subagent A): добавлен fake-класс с tenant-aware
+(V15 GAP, Subagent A): добавлен fake-класс с tenant-aware
 методами для проверки расширенного протокола.
 
-Sprint 37.X: Protocol разделён на базовый ``CapabilityGatewayProtocol``
+X: Protocol разделён на базовый ``CapabilityGatewayProtocol``
 (3 метода) и ``TenantAwareCapabilityGatewayProtocol`` (+4 tenant-aware
 метода). Тесты отражают новую иерархию.
 """
@@ -30,7 +30,7 @@ class _BaseFake:
 
 
 class _TenantAwareFake(_BaseFake):
-    """Полный fake с tenant-aware методами (Sprint 36 V15 GAP)."""
+    """Полный fake с tenant-aware методами (V15 GAP)."""
 
     def check_tenant(
         self, capability: str, tenant: str, principal: str, scope: str | None = None
@@ -60,7 +60,7 @@ class TestCapabilityGatewayProtocol:
         assert isinstance(_TenantAwareFake(), CapabilityGatewayProtocol)
 
     def test_minimal_fake_passes_runtime_check(self) -> None:
-        # Sprint 37.X: базовый Protocol требует только 3 метода.
+        # X: базовый Protocol требует только 3 метода.
         assert isinstance(_BaseFake(), CapabilityGatewayProtocol)
 
     def test_tenant_aware_protocol_requires_extra_methods(self) -> None:

@@ -1,4 +1,4 @@
-"""Wave 13, Q11: защита SQL-идентификаторов в ``PollCDCBackend``."""
+"""Q11: защита SQL-идентификаторов в ``PollCDCBackend``."""
 
 from __future__ import annotations
 

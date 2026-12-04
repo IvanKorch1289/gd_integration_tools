@@ -1,4 +1,4 @@
-"""Tests for additional RPA DSL processors (S171 M6.1 — gap fill round 2).
+"""Tests for additional RPA DSL processors (gap fill).
 
 5 new processors:
 1. CsvReadProcessor — csv read
@@ -354,7 +354,7 @@ class TestFtpUploadProcessor:
 
         src = tmp_path / "data.txt"
         src.write_text("hello")
-        # Wave 13 Q7 (B): локальный файл проверяется по path-allowlist.
+        # Q7 (B): локальный файл проверяется по path-allowlist.
         monkeypatch.setenv("DSL_ALLOWED_PATHS", str(tmp_path))
         p = FtpUploadProcessor(
             host="ftp.example.com",
@@ -423,7 +423,7 @@ class TestFtpUploadProcessor:
         monkeypatch.setenv("FTP_INSECURE_OK", "1")
         src = tmp_path / "data.txt"
         src.write_text("hello")
-        # Wave 13 Q7 (B): локальный файл проверяется по path-allowlist.
+        # Q7 (B): локальный файл проверяется по path-allowlist.
         monkeypatch.setenv("DSL_ALLOWED_PATHS", str(tmp_path))
         p = FtpUploadProcessor(
             host="ftp.example.com",

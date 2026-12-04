@@ -1,7 +1,4 @@
-"""Unit-тесты для CLI generate command.
-
-Wave [wave:h1-cli-generate]
-"""
+"""Unit-тесты для CLI generate command."""
 
 from __future__ import annotations
 

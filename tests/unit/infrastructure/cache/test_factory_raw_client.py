@@ -1,4 +1,4 @@
-"""Wave 18 (ADR-0391): фабрика кэш-бэкендов обязана отдавать raw redis-клиент.
+"""(ADR-0391): фабрика кэш-бэкендов обязана отдавать raw redis-клиент.
 
 Регрессия (дефект 1, critical): ``_redis_client()`` брал
 ``getattr(client, "_raw_client", None) or getattr(client, "client", None)``.

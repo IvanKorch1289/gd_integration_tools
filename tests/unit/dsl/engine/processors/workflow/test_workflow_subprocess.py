@@ -1,4 +1,4 @@
-"""Tests for WorkflowSubprocessProcessor (S171 M8).
+"""Tests for WorkflowSubprocessProcessor.
 
 Thin wrapper для запуска sub-workflow из текущего workflow.
 """
@@ -29,7 +29,7 @@ def _bypass_auth() -> None:
 
 
 class TestRunWorkflowByIdStandaloneGuard:
-    """Sprint 4 (audit 2026-08-19): standalone guard — production fail-closed."""
+    """(audit 2026-08-19): standalone guard — production fail-closed."""
 
     @pytest.mark.asyncio
     async def test_standalone_production_fail_closed(self) -> None:

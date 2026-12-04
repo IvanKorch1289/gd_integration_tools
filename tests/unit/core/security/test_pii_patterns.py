@@ -1,9 +1,9 @@
-"""Unit-тесты ``core.security.pii_patterns`` — coverage ratchet (S48 W8).
+"""Unit-тесты ``core.security.pii_patterns`` — coverage ratchet.
 
-pii_patterns.py — Single Source of Truth для regex patterns (S219/S221/S222),
+pii_patterns.py — Single Source of Truth для regex patterns,
 используемых в pii_masker (DSL/audit masking) и pii_filter (structlog masking).
 9 statements (6 compiled regex + __all__ + module docstring), 0% coverage
-(S44 W32 baseline).
+(baseline).
 
 Цель slice: 0% → 100% через smoke-тесты на каждом regex — матч и нон-матч.
 """

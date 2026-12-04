@@ -1,4 +1,4 @@
-"""Focused tests for mq_trace_propagator (PERF-6.6 Sprint 23 coverage ratchet).
+"""Focused tests for mq_trace_propagator (PERF-6.6 coverage ratchet).
 
 Coverage target: mq_trace_propagator.py 26% → 70%+.
 """

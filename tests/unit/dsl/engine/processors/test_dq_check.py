@@ -45,12 +45,12 @@ async def test_dq_check_fail_on_violation() -> None:
         assert "DQ violations" in exchange.error
 
 
-# ── Round 14 R14-5: edge-case tests ──────────────────────────────────────
+# ── R14-5: edge-case tests ──────────────────────────────────────
 
 
 @pytest.mark.asyncio
 async def test_dq_check_empty_rules_is_clean() -> None:
-    """Round 14 R14-5: пустой ``rules`` → result clean (no violations).
+    """R14-5: пустой ``rules`` → result clean (no violations).
 
     Конструктор нормализует ``rules=None`` в ``[]`` (line 31), но
     не было теста покрывающего этот edge case.
@@ -71,7 +71,7 @@ async def test_dq_check_empty_rules_is_clean() -> None:
 
 @pytest.mark.asyncio
 async def test_dq_check_none_body_handled() -> None:
-    """Round 14 R14-5: ``body=None`` → monitor.check(None), не падает.
+    """R14-5: ``body=None`` → monitor.check(None), не падает.
 
     Edge case: проверка должна выдержать пустой payload без exception.
     """
@@ -90,7 +90,7 @@ async def test_dq_check_none_body_handled() -> None:
 
 @pytest.mark.asyncio
 async def test_dq_check_violations_set_without_fail_on_violation() -> None:
-    """Round 14 R14-5: violations без ``fail_on_violation=True`` → exchange OK,
+    """R14-5: violations без ``fail_on_violation=True`` → exchange OK,
     ``dq_result`` содержит violations для downstream processors.
 
     Гарантирует что violations видны consumer'ам даже когда не fail-fast.

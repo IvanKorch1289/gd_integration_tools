@@ -1,4 +1,4 @@
-"""S55 W2 tests: Redis-backed refresh token rotation store.
+"""tests: Redis-backed refresh token rotation store.
 
 Multi-pod production-ready implementation. Uses AsyncMock to simulate
 Redis client without requiring real Redis.
@@ -181,7 +181,7 @@ async def test_issue_if_new_uses_atomic_set_nx_ex(mock_redis: AsyncMock) -> None
 
     # Now invoke the captured lambda with a mock conn to verify redis-py
     # set() is called with correct atomic-first-use args.
-    # S56 W1: value is str(generation) for family-revocation tracking.
+    # value is str(generation) for family-revocation tracking.
     conn_mock = AsyncMock()
     conn_mock.set = AsyncMock(return_value=True)
     await captured["fn"](conn_mock)

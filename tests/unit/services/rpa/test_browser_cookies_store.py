@@ -6,7 +6,7 @@ from unittest.mock import AsyncMock
 
 import pytest
 
-# Cycle 33 RPA1: explicit Fernet key for test isolation.
+# RPA1: explicit Fernet key for test isolation.
 from cryptography.fernet import Fernet
 
 from src.backend.services.rpa.browser_cookies_store import BrowserCookieStore
@@ -50,7 +50,7 @@ class TestMakeKey:
 
 class TestSaveAndRestore:
     async def test_roundtrip(self) -> None:
-        # Cycle 33 RPA1: cookies are Fernet-encrypted before save. Build
+        # RPA1: cookies are Fernet-encrypted before save. Build
         # a redis mock that stores the encrypted value and returns it on get.
         from cryptography.fernet import Fernet
 
@@ -96,7 +96,7 @@ class TestSaveAndRestore:
         assert result == []
 
     async def test_restore_bytes(self) -> None:
-        """Cycle 33 RPA1: restore returns decrypted cookies correctly.
+        """RPA1: restore returns decrypted cookies correctly.
 
         Note: prior plaintext behavior is no longer supported — restore
         always Fernet-decrypts. This test verifies the happy path.
@@ -157,7 +157,7 @@ class TestSaveAndRestore:
         assert "failed" in caplog.text
 
     async def test_dedup_skips_redis_set_when_unchanged(self) -> None:
-        """Cycle 35: when cookies unchanged from last save, skip Redis.set.
+        """when cookies unchanged from last save, skip Redis.set.
 
         Saves one Redis write per navigation event in browser_pool.
         Critical for high-traffic RPA scenarios (e.g. scraping many pages).

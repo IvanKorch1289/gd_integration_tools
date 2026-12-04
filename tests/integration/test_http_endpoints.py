@@ -178,7 +178,7 @@ def test_admin_endpoints_count() -> bool:
 
 
 def test_layer_violations_zero_new() -> bool:
-    """Sprint 3 (audit 2026-08-19): ``tools/check_layers.py`` exits 0."""
+    """(audit 2026-08-19): ``tools/check_layers.py`` exits 0."""
     import shutil
     import subprocess
 
@@ -198,7 +198,7 @@ def test_layer_violations_zero_new() -> bool:
 
 
 def test_bandit_strict_no_high() -> bool:
-    """Sprint 3: bandit-strict HIGH = 0 (audit 2026-08-19)."""
+    """bandit-strict HIGH = 0 (audit 2026-08-19)."""
     import subprocess
     import sys
 
@@ -217,7 +217,7 @@ def test_bandit_strict_no_high() -> bool:
 
 
 def test_adr_index_current() -> bool:
-    """Sprint 3: ADR INDEX актуальный (212 files, header отражает count)."""
+    """ADR INDEX актуальный (212 files, header отражает count)."""
     import os
 
     p = "/home/user/dev/gd_integration_tools/docs/adr/INDEX.md"
@@ -234,7 +234,7 @@ def test_adr_index_current() -> bool:
 
 
 def test_per_layer_diagnostic_works() -> bool:
-    """Sprint 4: per-layer diagnostic запускается (exit 0 без --fail-under-layer)."""
+    """per-layer diagnostic запускается (exit 0 без --fail-under-layer)."""
     import subprocess
     import sys
 
@@ -251,7 +251,7 @@ def test_per_layer_diagnostic_works() -> bool:
 
 
 def test_layer_lint_allowlist_includes_core_lazy_proxies() -> bool:
-    """Sprint 3: tools/check_layers.py содержит CORE_LAZY_PROXY_EXCEPTIONS."""
+    """tools/check_layers.py содержит CORE_LAZY_PROXY_EXCEPTIONS."""
 
     p = "/home/user/dev/gd_integration_tools/tools/check_layers.py"
     content = open(p, encoding="utf-8").read()
@@ -262,7 +262,7 @@ def test_layer_lint_allowlist_includes_core_lazy_proxies() -> bool:
 
 
 def test_ci_bandit_blocking_gate() -> bool:
-    """Sprint 3: bandit job в .github/workflows/security.yml теперь blocking."""
+    """bandit job в .github/workflows/security.yml теперь blocking."""
     p = "/home/user/dev/gd_integration_tools/.github/workflows/security.yml"
     content = open(p, encoding="utf-8").read()
     # bandit job block: должно быть `continue-on-error: false` (или отсутствие)
@@ -272,7 +272,7 @@ def test_ci_bandit_blocking_gate() -> bool:
 
 
 def test_bandit_medium_count_trend() -> bool:
-    """Sprint 5: bandit MEDIUM count ≤45 (Sprint 3 baseline: 56)."""
+    """bandit MEDIUM count ≤45 (baseline: 56)."""
     import json as _json
     import subprocess
     import sys
@@ -310,20 +310,20 @@ def test_bandit_medium_count_trend() -> bool:
             return False
         data = _json.loads(text[json_start:])
         med = [r for r in data.get("results", []) if r["issue_severity"] == "MEDIUM"]
-        # Sprint 6: MEDIUM count ≤ 2 (B608 excluded via .bandit).
+        # MEDIUM count ≤ 2 (B608 excluded via .bandit).
         return len(med) <= 2
     except Exception:
         return False
 
 
 def test_defusedxml_in_pyproject() -> bool:
-    """Sprint 5: defusedxml в pyproject.toml (B314 fix requirement)."""
+    """defusedxml в pyproject.toml (B314 fix requirement)."""
     p = "/home/user/dev/gd_integration_tools/pyproject.toml"
     return "defusedxml" in open(p, encoding="utf-8").read()
 
 
 def test_httpx_unified_transport_default_on() -> bool:
-    """Sprint 5: unified transport is active (httpx-retries + hishel)."""
+    """unified transport is active (httpx-retries + hishel)."""
     import subprocess
     import sys
 
@@ -347,7 +347,7 @@ def test_httpx_unified_transport_default_on() -> bool:
 
 
 def test_bandit_config_b608_excluded() -> bool:
-    """Sprint 6: .bandit config excludes B608 (controlled-pattern)."""
+    """bandit config excludes B608 (controlled-pattern)."""
     import os
 
     p = "/home/user/dev/gd_integration_tools/.bandit"

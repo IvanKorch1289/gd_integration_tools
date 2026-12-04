@@ -1,4 +1,4 @@
-"""Wave 13 (Q3) — dispatch-семантика ``core.audit.facade._base.emit_audit``.
+"""(Q3) — dispatch-семантика ``core.audit.facade._base.emit_audit``.
 
 Регрессия: ``AuditService.emit()`` — coroutine, а sync-facade ``emit_audit``
 возвращал её без ``await``. В sync-контексте это давало

@@ -1,4 +1,4 @@
-"""S-17 (Wave 13, Q11): SQL-инъекция через имена таблиц/колонок в CDC.
+"""S-17 (Q11): SQL-инъекция через имена таблиц/колонок в CDC.
 
 Имена таблиц и timestamp-колонки из :class:`CDCSubscription` попадают
 в SQL polling- и logminer-стратегий через f-string (bind-параметры

@@ -1,6 +1,6 @@
 """Integration tests для Versioning DSL + continuum end-to-end с проектным User.
 
-S58 W4: доказательство, что ``Versioning`` facade работает с
+доказательство, что ``Versioning`` facade работает с
 проектной ``User`` моделью (НЕ runtime-defined), через
 проектный ``BaseModel`` / ``mapper_registry`` / init migration
 version tables (users_version, transaction).
@@ -25,7 +25,7 @@ from sqlalchemy import create_engine
 from sqlalchemy.orm import Session, configure_mappers, sessionmaker
 from sqlalchemy_continuum import version_class, versioning_manager
 
-import extensions.core_entities.users.domain.models as users_module  # S168 W14: was src.backend.core.domain.models.users
+import extensions.core_entities.users.domain.models as users_module
 from src.backend.core.domain.models.base import Base
 from src.backend.dsl.audit_versioning import (
     OP_DELETE,

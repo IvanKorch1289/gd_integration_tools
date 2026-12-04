@@ -1,4 +1,4 @@
-"""Unit-тесты для DSL route renderer (S10 K3 W9)."""
+"""Unit-тесты для DSL route renderer."""
 
 from __future__ import annotations
 

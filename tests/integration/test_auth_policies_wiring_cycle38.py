@@ -1,4 +1,4 @@
-"""B-20 fix (cycle 38): composition root fail-loud при fake-active policy.
+"""B-20 fix: composition root fail-loud при fake-active policy.
 
 Задача: подтвердить, что :func:`src.backend.plugins.composition.di.register_app_state`
 поднимает :class:`src.backend.core.errors.ProductionWiringError` при
@@ -25,7 +25,7 @@ Pre-state (зафиксировано до B-20 fix):
   о том, что ничего не заведено. AuthorizationGateway регистрировался с
   пустым ``policies`` tuple, LLM policy-gate оставался только в fail-closed
   capability-check режиме.
-* В prod-профиле (cycle 38 #1) ``engine_enabled=True`` поднимается через
+* В prod-профиле ``engine_enabled=True`` поднимается через
   YAML-overlay → silent fake-active security в production запрещена.
 
 Тесты intentionally минимальные: они верифицируют ТОЛЬКО fail-loud semantic
@@ -147,7 +147,7 @@ def _make_fake_settings(
 
 
 class TestAuthPoliciesWiringCycle38:
-    """B-20 fix (cycle 38): auth_policies fail-loud при engine_enabled=True."""
+    """B-20 fix: auth_policies fail-loud при engine_enabled=True."""
 
     def test_engine_enabled_with_both_urls_empty_raises(
         self, fresh_app: FastAPI, monkeypatch: pytest.MonkeyPatch

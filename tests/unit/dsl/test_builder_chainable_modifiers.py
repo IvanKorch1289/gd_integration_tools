@@ -1,4 +1,4 @@
-"""Тесты chainable per-step modifiers RouteBuilder (Sprint 2 §12.5).
+"""Тесты chainable per-step modifiers RouteBuilder (§12.5).
 
 Проверяют:
 * `with_timeout` — переопределяет ``_timeout`` последнего step.
@@ -170,7 +170,7 @@ def test_modifiers_chain_in_sequence() -> None:
     assert last._auth_token == "tok"
 
 
-# ── depends (Sprint 40 W1) ──
+# ── depends ──
 
 
 def test_depends_adds_inject_to_call_function() -> None:

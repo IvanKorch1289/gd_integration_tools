@@ -1,4 +1,4 @@
-"""Sprint 14 W2 — unit-тесты ``PluginSandboxAdapter`` (resource-limits смысл)."""
+"""unit-тесты ``PluginSandboxAdapter`` (resource-limits смысл)."""
 
 from __future__ import annotations
 

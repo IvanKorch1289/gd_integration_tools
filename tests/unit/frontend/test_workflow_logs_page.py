@@ -1,6 +1,6 @@
 """Smoke-тесты для страницы 66_Workflow_Logs.py + APIClient методов.
 
-Покрывает поведение трёх элементов K5 Sprint 5 Wave 1:
+Покрывает поведение трёх элементов:
 
 - :func:`APIClient.list_step_logs` — правильное формирование query params;
 - :func:`APIClient.get_step_detail` — drill-down endpoint;

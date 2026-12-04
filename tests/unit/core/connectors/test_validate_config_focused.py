@@ -1,4 +1,4 @@
-"""Focused tests for ``BaseConnector.validate_config()`` (Wave 175+ P0.4).
+"""Focused tests for ``BaseConnector.validate_config``.
 
 Tests JSON Schema subset validation: required fields, type checks,
 and graceful failure modes.

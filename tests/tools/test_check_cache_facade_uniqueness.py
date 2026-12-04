@@ -1,6 +1,6 @@
 """Тесты для ``tools/checks/check_cache_facade_uniqueness.py``.
 
-ADR-0352 Stage 1 (cycle 163 cache audit): CI guard предотвращает:
+ADR-0352 Stage 1 (cache audit): CI guard предотвращает:
 
 1. Несанкционированные определения ``class UnifiedCacheFacade`` вне
    whitelist (``core/cache/facade.py``, ``services/cache/facade.py``).

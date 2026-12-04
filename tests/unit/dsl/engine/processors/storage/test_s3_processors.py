@@ -1,4 +1,4 @@
-"""Tests для S3 DSL-процессоров (S61 W3).
+"""Tests для S3 DSL-процессоров.
 
 Использует LocalFSStorage (без moto) через monkeypatch
 ``get_object_storage`` — проще и быстрее, чем aioboto3 round-trip.
@@ -222,7 +222,7 @@ async def test_s3_presign_fails_on_invalid_key(patch_storage: None) -> None:
 async def test_s3_presign_works_via_storage_facade(
     patch_storage_facade: None, fs_storage: LocalFSStorage
 ) -> None:
-    """s3_presign работает поверх StorageFacade (регрессия, Wave 13 Q6).
+    """s3_presign работает поверх StorageFacade (регрессия, Q6).
 
     Процессор звал ``facade.supports_presigned()``, которого у фасада
     не было → ``AttributeError``. Прежние тесты подменяли фасад на сырой

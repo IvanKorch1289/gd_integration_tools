@@ -1,10 +1,10 @@
-"""Тесты для Extension SDK facade (S170 + PLAT-01).
+"""Тесты для Extension SDK facade (PLAT-01).
 
 Проверяет что ``src.backend.sdk`` — стабильная публичная API surface:
     - Все элементы из ``__all__`` доступны.
     - Late-bound imports (ConnectorRegistry, get_provider, etc.) работают.
     - Jupyter Hub additions (run_hub_notebook, NotebookSpec, NotebookRegistry).
-    - AgentToolPolicy (S170 P0-7).
+    - AgentToolPolicy.
 """
 
 from __future__ import annotations

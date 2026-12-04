@@ -1,4 +1,4 @@
-"""Unit-тесты PolicyMixin chainable API — Wave [wave:s5/k3-w7-policy-chainable]."""
+"""Unit-тесты PolicyMixin chainable API."""
 
 from __future__ import annotations
 

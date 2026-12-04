@@ -215,7 +215,7 @@ async def test_first_or_last_desc(repo: SQLAlchemyRepository[_TestItem]) -> None
 
 
 # ====================================================================
-# S83: V2 P0 N1 — DetachedInstanceError regression tests
+# V2 P0 N1 — DetachedInstanceError regression tests
 # ====================================================================
 
 
@@ -224,7 +224,7 @@ async def test_first_or_last_desc(repo: SQLAlchemyRepository[_TestItem]) -> None
 async def test_update_returned_object_attrs_accessible(
     repo: SQLAlchemyRepository[_TestItem],
 ) -> None:
-    """S83 W3: update() returns object; доступ к attrs после return
+    """update returns object; доступ к attrs после return
     НЕ должен выкинуть DetachedInstanceError.
 
     Pre-fix: session.refresh() оставлял attrs expired → доступ к
@@ -248,7 +248,7 @@ async def test_update_returned_object_attrs_accessible(
 async def test_update_returned_object_usable_in_caller(
     repo: SQLAlchemyRepository[_TestItem],
 ) -> None:
-    """S83 W3: caller использует returned object для дальнейших операций."""
+    """caller использует returned object для дальнейших операций."""
     created = await repo.add(data={"name": "test"})
     obj_id = created.id
 
@@ -262,7 +262,7 @@ async def test_update_returned_object_usable_in_caller(
 @pytest.mark.unit
 @pytest.mark.asyncio
 async def test_delete_returns_object_id(repo: SQLAlchemyRepository[_TestItem]) -> None:
-    """S83 W2: delete() возвращает ID удалённого объекта (был None)."""
+    """delete возвращает ID удалённого объекта (был None)."""
     created = await repo.add(data={"name": "to-delete"})
     obj_id = created.id
 
@@ -276,7 +276,7 @@ async def test_delete_returns_object_id(repo: SQLAlchemyRepository[_TestItem]) -
 async def test_delete_returns_none_when_not_found(
     repo: SQLAlchemyRepository[_TestItem],
 ) -> None:
-    """S83 W2: delete() возвращает None если объект не найден."""
+    """delete возвращает None если объект не найден."""
     deleted_id = await repo.delete(key="id", value=999999)
     assert deleted_id is None
 
@@ -286,7 +286,7 @@ async def test_delete_returns_none_when_not_found(
 async def test_update_does_not_affect_other_sessions(
     repo: SQLAlchemyRepository[_TestItem],
 ) -> None:
-    """S83 W3: expire_on_commit=False НЕ должен ломать concurrent sessions.
+    """expire_on_commit=False НЕ должен ломать concurrent sessions.
 
     Гарантия: после commit() в session A, session B всё ещё видит
     свежие данные (read-after-write consistency).
@@ -308,7 +308,7 @@ async def test_update_does_not_affect_other_sessions(
 async def test_update_idempotent_on_repeated_calls(
     repo: SQLAlchemyRepository[_TestItem],
 ) -> None:
-    """S83 W4: повторные update() calls работают корректно (no state leak)."""
+    """повторные update calls работают корректно (no state leak)."""
     created = await repo.add(data={"name": "x", "value": 0})
     obj_id = created.id
 
@@ -322,7 +322,7 @@ async def test_update_idempotent_on_repeated_calls(
 @pytest.mark.unit
 @pytest.mark.asyncio
 async def test_delete_idempotent(repo: SQLAlchemyRepository[_TestItem]) -> None:
-    """S83 W4: повторный delete() возвращает None (no error)."""
+    """повторный delete возвращает None (no error)."""
     created = await repo.add(data={"name": "once"})
     obj_id = created.id
 
@@ -334,7 +334,7 @@ async def test_delete_idempotent(repo: SQLAlchemyRepository[_TestItem]) -> None:
 
 
 # ====================================================================
-# Sprint 3.1: bulk_create через SQLAlchemy 2.0 executemany
+# bulk_create через SQLAlchemy 2.0 executemany
 # ====================================================================
 
 

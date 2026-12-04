@@ -1,4 +1,4 @@
-"""Тесты AutoScaler + BulkheadScaler + LocalProcessScaler (Sprint 4 Wave D)."""
+"""Тесты AutoScaler + BulkheadScaler + LocalProcessScaler (D)."""
 
 from __future__ import annotations
 

@@ -1,4 +1,4 @@
-"""Unit-тесты ``services.ai.tools`` — coverage ratchet (Post-Plan A Sprint 18).
+"""Unit-тесты ``services.ai.tools`` — coverage ratchet (Post-Plan A).
 
 core/ai/tools service package facade (ToolRegistry): re-exports 4 symbols
 (AgentTool dataclass, ToolRegistry class, agent_tool decorator,

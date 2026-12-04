@@ -1,4 +1,4 @@
-"""D-A3-02 fix (cycle 1): ClickHouseAuditService silent-loss observability.
+"""D-A3-02 fix: ClickHouseAuditService silent-loss observability.
 
 Проверяет, что при silent-loss пути (нет DLQ writer, нет DLQ JSONL path)
 ClickHouseAuditService эмитит:
@@ -59,7 +59,7 @@ def _counter_value(reason: str = "no_dlq_configured") -> float:
 
 
 class TestClickHouseAuditSilentLossMetric:
-    """D-A3-02 fix (cycle 1): silent-loss observability."""
+    """D-A3-02 fix: silent-loss observability."""
 
     @pytest.mark.asyncio
     async def test_silent_loss_emits_critical_log(self) -> None:

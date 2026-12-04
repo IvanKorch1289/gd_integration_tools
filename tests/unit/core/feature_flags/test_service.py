@@ -1,4 +1,4 @@
-"""Tests for src.backend.core.feature_flags.service (Sprint 41)."""
+"""Tests for src.backend.core.feature_flags.service."""
 
 from __future__ import annotations
 
@@ -44,7 +44,7 @@ def test_is_enabled_falls_back_to_static_registry(svc: FeatureFlagService) -> No
     """Без override возвращается значение из static registry."""
     # Известный default-OFF флаг из реестра
     result = svc.is_enabled("openfeature_external")
-    # S121 W1: default=False per D-AUDIT-FIX-184-2 (code matches doc).
+    # default=False per D-AUDIT-FIX-184-2 (code matches doc).
     assert result is False  # default=False per experimental.py:79
 
 
@@ -85,7 +85,7 @@ def test_get_int_falls_back_to_default_on_bad_value(svc: FeatureFlagService) -> 
 def test_static_registry_replaced_after_import_is_visible(
     svc: FeatureFlagService, monkeypatch: pytest.MonkeyPatch
 ) -> None:
-    """Подмена реестра после импорта видна сервису (регресс P1-3, волна 34/35).
+    """Подмена реестра после импорта видна сервису (регресс P1-3, /35).
 
     Сервис не должен кэшировать объект ``feature_flags`` на этапе импорта:
     автофикстуры подменяют атрибут

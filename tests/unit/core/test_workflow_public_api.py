@@ -1,4 +1,4 @@
-"""Regression tests для core.workflow facade cleanup (Sprint 35 W1, ADR-0282 Phase B).
+"""Regression tests для core.workflow facade cleanup (ADR-0282 Phase B).
 
 Покрывает:
 1. `core.workflow` no longer re-exports `create_workflow_backend` (lazy
@@ -41,7 +41,7 @@ class TestCoreWorkflowPublicAPI:
         assert FakeWorkflowBackend is not None
 
     def test_create_workflow_backend_no_longer_in_facade(self) -> None:
-        """`create_workflow_backend` removed из core.workflow (Sprint 35 W1).
+        """`create_workflow_backend` removed из core.workflow.
 
         Lazy `__getattr__` block удалён. Caller должен использовать direct
         import из `infrastructure.workflow.factory`.
@@ -72,7 +72,7 @@ class TestCallerMigration:
         """`admin_workflow_versioning.py` (1 caller) inline-imports
         `create_workflow_backend` напрямую из `infrastructure.workflow.factory`.
 
-        Sprint 35 W1: removed core.workflow facade → caller мигрирован.
+        removed core.workflow facade → caller мигрирован.
         """
         text = (
             importlib.resources.files("src.backend.entrypoints.api.v1.endpoints")

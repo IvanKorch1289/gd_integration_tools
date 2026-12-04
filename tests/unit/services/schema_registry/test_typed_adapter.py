@@ -1,6 +1,6 @@
 """Unit tests для :mod:`src.backend.services.schema_registry.typed_adapter`.
 
-D-AUDIT-A5-01 fix (cycle 1) — проверяет typed wrapper для public API
+D-AUDIT-A5-01 fix — проверяет typed wrapper для public API
 boundary ``ServiceSchemaRegistry``: TypeAdapter validation, round-trip и
 обработка ошибок.
 

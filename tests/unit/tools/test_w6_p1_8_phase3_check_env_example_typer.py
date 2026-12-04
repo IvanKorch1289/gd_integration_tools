@@ -1,4 +1,4 @@
-"""Focused tests: W6 P1-8 Phase 3 — tools/check_env_example.py argparse → typer+rich.
+"""Focused tests: — tools/check_env_example.py argparse → typer+rich.
 
 Validation:
 1. Typer app help output.
@@ -51,7 +51,7 @@ class TestCheckEnvExampleTyperMigration:
     def test_no_stdout_write(self) -> None:
         """sys.stdout.write допустим только для JSON output (machine-readable).
 
-        W11 P0-3: --json использует sys.stdout.write для piping в jq;
+        json использует sys.stdout.write для piping в jq;
         human-readable output остаётся на rich.console (stderr).
         """
         source = open(_TOOLS_PATH).read()

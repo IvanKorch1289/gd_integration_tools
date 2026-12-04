@@ -1,4 +1,4 @@
-"""Wave 13 Q7 follow-on — закрытие path-allowlist gap'ов из ADR-0358 §6.
+"""Q7 follow-on — закрытие path-allowlist gap'ов из ADR-0358 §6.
 
 Два файловых процессора обходили allowlist каталогов:
 

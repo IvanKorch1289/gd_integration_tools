@@ -1,4 +1,4 @@
-"""Sprint 1.1 (L5 Security Chain): regression-проверка проброса
+"""(L5 Security Chain): regression-проверка проброса
 principal/permissions из entrypoint-ов в ``DslService.dispatch`` через
 ``ExecutionContext``.
 

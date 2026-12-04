@@ -1,11 +1,11 @@
-"""Sprint 19 iteration 12: probe_smoke.py harness test (improved).
+"""iteration 12: probe_smoke.py harness test (improved).
 
 Test quality audit found 14 issues — fixed in this commit:
-* P0: real HTTP calls → mocked with respx-free httpx.MockTransport
-* P0: trivial isinstance assertions → proper exit code check
-* P0: probe_get/probe_post untested → dedicated test class
-* P1: dead-code tautology removed (N/A in this file)
-* P2: docstring breakdown corrected
+*: real HTTP calls → mocked with respx-free httpx.MockTransport
+*: trivial isinstance assertions → proper exit code check
+*: probe_get/probe_post untested → dedicated test class
+*: dead-code tautology removed (N/A in this file)
+*: docstring breakdown corrected
 """
 
 from __future__ import annotations

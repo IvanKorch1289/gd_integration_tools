@@ -1,4 +1,4 @@
-"""D-A8-04 fix (cycle 1): unit-тесты TemporalWorkerRuntime + lifespan ops.
+"""D-A8-04 fix: unit-тесты TemporalWorkerRuntime + lifespan ops.
 
 Все ``temporalio.*`` импорты мокаются через ``unittest.mock.patch`` —
 SDK может отсутствовать в test env (lazy-import pattern).
@@ -46,7 +46,7 @@ def _patch_temporalio() -> tuple[MagicMock, MagicMock]:
 
 
 class TestTemporalWorkerRuntimeCreation:
-    """D-A8-04 fix (cycle 1): composition + start."""
+    """D-A8-04 fix: composition + start."""
 
     @pytest.mark.asyncio
     async def test_worker_creation_with_classes(self) -> None:
@@ -154,7 +154,7 @@ class TestTemporalWorkerRuntimeCreation:
 
 
 class TestStartTemporalWorkerRuntimeFeatureFlag:
-    """D-A8-04 fix (cycle 1): feature-flag guard в lifespan-op."""
+    """D-A8-04 fix: feature-flag guard в lifespan-op."""
 
     @pytest.mark.asyncio
     async def test_feature_flag_disabled_skips_start(self) -> None:
@@ -228,12 +228,12 @@ class TestStartTemporalWorkerRuntimeFeatureFlag:
 
 
 class TestTemporalWorkerPoolProductionWire:
-    """D-AUDIT-808 fix (cycle 8): TemporalWorkerPool instantiated в production lifespan.
+    """D-AUDIT-808 fix: TemporalWorkerPool instantiated в production lifespan.
 
-    DOMAIN-WF-P0-002 (cycle-4): ``TemporalWorkerPool`` (94 LOC) был
+    DOMAIN-WF-P0-002: ``TemporalWorkerPool`` (94 LOC) был
     defined but never instantiated в production — Worker создавался
-    напрямую через ``runtime.start(client=...)`` (cycle 1 D-A8-04).
-    Cycle-8 verify: добавить explicit ``TemporalWorkerPool.register_worker``
+    напрямую через ``runtime.start(client=...)`` (D-A8-04).
+    verify: добавить explicit ``TemporalWorkerPool.register_worker``
     в ``start_temporal_worker_runtime`` lifespan fn.
     """
 

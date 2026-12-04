@@ -1,4 +1,4 @@
-"""Focused tests: W11 P0-2 — tools/checks/check_unsafe_defaults.py.
+"""Focused tests: — tools/checks/check_unsafe_defaults.py.
 
 Validation:
 1. Module imports + typer app structure.

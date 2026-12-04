@@ -1,4 +1,4 @@
-"""Regression tests для observability_bridge relocation (Sprint 41 W1 Item 3).
+"""Regression tests для observability_bridge relocation.
 
 Покрывает:
 1. `src/backend/infrastructure/di_bridge/observability.py` exists (NOT

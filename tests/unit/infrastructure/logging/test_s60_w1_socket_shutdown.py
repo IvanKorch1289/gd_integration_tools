@@ -1,4 +1,4 @@
-"""Sprint 60 W1 — S-L7-3 fix: GELF socket graceful shutdown tests.
+"""S-L7-3 fix: GELF socket graceful shutdown tests.
 
 Покрывает sync-путь закрытия persistent UDP/TCP сокетов без event loop.
 Ранее (pre-W1) sink.close() был async и требовал живого loop — при

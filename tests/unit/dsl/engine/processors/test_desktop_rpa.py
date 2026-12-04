@@ -1,4 +1,4 @@
-"""Тесты DSL-шага ``desktop_rpa`` (Wave [wave:s8/k3-rpa-windows-desktop]).
+"""Тесты DSL-шага ``desktop_rpa``.
 
 Используют AsyncMock для DesktopRpaClient — реальный pywinauto не нужен.
 

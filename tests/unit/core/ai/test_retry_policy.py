@@ -1,4 +1,4 @@
-"""S68 W2: tests для RetryPolicy (после move в core/ai/).
+"""tests для RetryPolicy (после move в core/ai/).
 
 Проверяют:
 1. RetryPolicy доступен через core.ai.retry_policy

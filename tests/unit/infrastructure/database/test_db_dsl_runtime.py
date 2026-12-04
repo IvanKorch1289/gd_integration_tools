@@ -1,4 +1,4 @@
-"""Runtime-тесты DB-DSL поверхности — cycle 172.
+"""Runtime-тесты DB-DSL поверхности.
 
 Эти дефекты были невидимы, потому что вся DB-DSL поверхность падала на
 первом же обращении к DI-провайдеру, а тестов, которые её дёргали, не было.
@@ -153,7 +153,7 @@ def test_ssl_mode_enables_tls(ssl_mode: str) -> None:
     ],
 )
 def test_ssl_option_key_matches_driver(ssl_mode: str, expected_libpq_mode: str) -> None:
-    """Способ включения TLS зависит от драйвера (P0, волна 36).
+    """Способ включения TLS зависит от драйвера (P0).
 
     ``asyncpg`` принимает ``ssl=`` (SSLContext), psycopg (v3, libpq) —
     ``sslmode=`` (+ ``sslrootcert=``). Ни ``ssl=``, ни ``ssl_context=``

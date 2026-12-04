@@ -1,4 +1,4 @@
-"""Tests for streaming body hash (S171 M5 proposal #3).
+"""Tests for streaming body hash (proposal #3).
 
 Fixes OOM risk in data_masking.py which buffers entire response body
 in memory for hash computation.

@@ -1,4 +1,4 @@
-"""Unit-тесты для NotebookDSLProcessor (S43).
+"""Unit-тесты для NotebookDSLProcessor.
 
 Тестирует:
 - выполнение notebook с параметрами и экспортом;

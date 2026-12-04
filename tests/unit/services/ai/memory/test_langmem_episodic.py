@@ -1,9 +1,9 @@
-"""Tests for EpisodicMemory (cycle 64).
+"""Tests for EpisodicMemory.
 
 Stream E.7 — episodic memory: episodes of dialog/sessions
 (role + content + meta + timestamp) stored в Postgres.
 
-Cycle 64 invariant: tests catch regressions in episodic storage
+invariant: tests catch regressions in episodic storage
 that could lead to silent conversation history corruption.
 """
 

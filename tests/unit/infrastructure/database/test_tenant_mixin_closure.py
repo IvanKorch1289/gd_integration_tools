@@ -1,7 +1,7 @@
 """Verification tests: V2 P0 #6 closure — все 7 моделей tenant-isolated.
 
-S102 W3 honest verification: DEEP-RESEARCH claim "4/7 моделей tenant-isolated"
-(2026-06-12) устарел. S89-S101 + S92 W2 + S101 W4 миграции закрыли ВСЕ 7/7.
+honest verification: DEEP-RESEARCH claim "4/7 моделей tenant-isolated"
+(2026-06-12) устарел. миграции закрыли ВСЕ 7/7.
 
 Этот файл — regression-guard: если какая-то модель потеряет TenantMixin
 (например, при будущем MRO refactor), тест сломается.
@@ -21,7 +21,7 @@ from src.backend.infrastructure.database.tenant_filter import (
 # Все 7 моделей должны иметь TenantMixin. Если новая модель добавлена —
 # добавить в list. Если существующая модель теряет mixin (refactor) —
 # тест сломается.
-# S180 update: business-модели (Order/User/File/OrderKind) переехали в
+# update: business-модели (Order/User/File/OrderKind) переехали в
 # ``extensions/<name>/models/``. Проверяем обе локации.
 ALL_TENANT_AWARE_MODELS = (
     "Order",

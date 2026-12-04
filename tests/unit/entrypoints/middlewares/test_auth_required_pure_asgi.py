@@ -1,8 +1,8 @@
-"""Pure ASGI regression-тесты для AuthRequiredMiddleware (cycle 43).
+"""Pure ASGI regression-тесты для AuthRequiredMiddleware.
 
 Auth-guard middleware, требующий аутентификацию для non-public
-endpoints. Cycle 43: переписано с BaseHTTPMiddleware на pure ASGI
-— 401 отправляется через send (no-raise, cycle 39 lesson).
+endpoints.: переписано с BaseHTTPMiddleware на pure ASGI
+— 401 отправляется через send (no-raise).
 """
 
 from __future__ import annotations
@@ -49,7 +49,7 @@ def _make_scope(method: str = "GET", path: str = "/api/v1/protected") -> dict:
 
 
 class TestAuthRequiredMiddlewarePureASGI:
-    """Cycle 43: pure ASGI regression-тесты для AuthRequiredMiddleware."""
+    """pure ASGI regression-тесты для AuthRequiredMiddleware."""
 
     def test_default_methods_exclude_unverified_credentials(self) -> None:
         """Глобальный guard не предлагает неподтверждённые Basic/SAML/mTLS."""
@@ -145,7 +145,7 @@ class TestAuthRequiredMiddlewarePureASGI:
     ) -> None:
         """Non-public + valid AuthContext → пробрасывает downstream.
 
-        Cycle 43 critical: monkeypatch.setattr с string path
+        critical: monkeypatch.setattr с string path
         иногда НЕ перехватывает module-level re-exports (deps_mod
         vs auth_mod identity mismatch). Fix: patch'уем ОБА пути
         + проверяем что middleware действительно вызвал mock.
@@ -205,7 +205,7 @@ class TestAuthRequiredMiddlewarePureASGI:
     async def test_does_not_call_downstream_when_unauthenticated(
         self, monkeypatch: pytest.MonkeyPatch
     ) -> None:
-        """При 401 downstream НЕ вызывается (cycle 43 invariant)."""
+        """При 401 downstream НЕ вызывается (invariant)."""
         app = AsyncMock()
 
         async def downstream(scope, receive, send):
@@ -261,7 +261,7 @@ class TestAuthRequiredMiddlewarePureASGI:
     ) -> None:
         """accepted_methods constructor arg → пробрасывается в verify_request.
 
-        Cycle 43 retrospective: изначально тест создавал
+        retrospective: изначально тест создавал
         ``mock_verify = AsyncMock(...)`` и патчил через
         ``monkeypatch.setattr(...)``. Из-за test pollution
         (mock_verify reference corruption) `assert_awaited_once()`
@@ -296,7 +296,7 @@ class TestAuthRequiredMiddlewarePureASGI:
 
 
 class TestIsPathPublic:
-    """Tests for :func:`is_path_public` (cycle 43 unchanged)."""
+    """Tests for :func:`is_path_public` (unchanged)."""
 
     def test_matches_prefix(self) -> None:
         assert is_path_public("/health", DEFAULT_PUBLIC_PATH_PREFIXES) is True

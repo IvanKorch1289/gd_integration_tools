@@ -1,4 +1,4 @@
-"""Unit-тесты для plugin-dev mode launcher (S10 K5 W4)."""
+"""Unit-тесты для plugin-dev mode launcher."""
 
 from __future__ import annotations
 

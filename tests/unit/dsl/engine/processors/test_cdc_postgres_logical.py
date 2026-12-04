@@ -1,4 +1,4 @@
-"""Unit-тесты CdcPostgresLogicalSource — Wave [wave:s5/k3-w5-cdc-postgres]."""
+"""Unit-тесты CdcPostgresLogicalSource."""
 
 from __future__ import annotations
 

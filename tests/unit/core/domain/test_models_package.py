@@ -1,4 +1,4 @@
-"""Tests for core/domain/models package (S106 W1 D5 B1).
+"""Tests for core/domain/models package (D5 B1).
 
 Verifies:
 - All 7 Risk A modules importable from new canonical path.
@@ -13,7 +13,7 @@ import pytest
 
 
 class TestCoreDomainModelsPackage:
-    """core/domain/models — canonical package (S106 W1 D5 B1)."""
+    """core/domain/models — canonical package (D5 B1)."""
 
     def test_all_risk_a_models_importable(self) -> None:
         """Risk A-модули, оставшиеся в core: импорт из канонического пути.
@@ -108,7 +108,7 @@ class TestCoreDomainModelsPackage:
             "dsl_snapshot.py",
             "langmem_models.py",
             "outbox.py",
-            # users.py moved to extensions/core_entities/users/ (S171 V11)
+            # users.py moved to extensions/core_entities/users/ (V11)
         )
         # tests/unit/core/domain/test_X.py → project root = 4 levels up
         project_root = Path(__file__).parent.parent.parent.parent.parent
@@ -127,7 +127,7 @@ class TestCoreDomainModelsPackage:
         assert "infrastructure.database.models" not in rule_engine_text
 
     def test_shim_reexports_with_warning(self) -> None:
-        """S106 W5: shims hard deleted, canonical path is the only one."""
+        """shims hard deleted, canonical path is the only one."""
         # After W5, old path does NOT exist
         from pathlib import Path
 
@@ -168,7 +168,7 @@ class TestCoreDomainModelsPackage:
 
     @pytest.mark.skip(reason="S171 V11: orderkinds переехал в extensions/")
     def test_orderkinds_in_canonical_package(self) -> None:
-        """S106 W3 (D5 B2a): OrderKind moved to core.domain.models."""
+        """(D5 B2a): OrderKind moved to core.domain.models."""
         from src.backend.core.domain.models import OrderKind
         from src.backend.core.domain.models.orderkinds import OrderKind as Direct
 
@@ -185,7 +185,7 @@ class TestCoreDomainModelsPackage:
         reason="S171 V11: orders переехал в extensions/core_entities/orders/domain/models"
     )
     def test_orders_in_canonical_package(self) -> None:
-        """S106 W3 (D5 B2b): Order moved to core.domain.models."""
+        """(D5 B2b): Order moved to core.domain.models."""
         from src.backend.core.domain.models import Order
         from src.backend.core.domain.models.orders import Order as Direct
 
@@ -218,7 +218,7 @@ class TestCoreDomainModelsPackage:
 
     @pytest.mark.skip(reason="S171 V11: files переехал в extensions/")
     def test_files_in_canonical_package(self) -> None:
-        """S106 W3 (D5 B2c): File + OrderFile moved to core.domain.models."""
+        """(D5 B2c): File + OrderFile moved to core.domain.models."""
         from src.backend.core.domain.models import File, OrderFile
         from src.backend.core.domain.models.files import File as DirectFile
         from src.backend.core.domain.models.files import OrderFile as DirectOrderFile
@@ -240,7 +240,7 @@ class TestCoreDomainModelsPackage:
         assert Order.files.property.secondary is OrderFile.__table__
 
     def test_workflow_models_in_canonical_package(self) -> None:
-        """S106 W4 (D5 B3): WorkflowInstance + WorkflowEvent moved."""
+        """(D5 B3): WorkflowInstance + WorkflowEvent moved."""
         from src.backend.core.domain.models import (
             WorkflowEvent,
             WorkflowEventType,

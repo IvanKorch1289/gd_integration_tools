@@ -1,4 +1,4 @@
-"""Focused tests for MulticastRoutesProcessor × DeadlineBudget integration (Sprint 12, ADR-0305).
+"""Focused tests for MulticastRoutesProcessor × DeadlineBudget integration (ADR-0305).
 
 Coverage:
     - Без deadline_budget: legacy path (использует ``self._timeout`` per-route).

@@ -1,7 +1,7 @@
 """Regression-test: ``UnifiedRateLimiter`` facade removal (D-AUDIT-9601 follow-up).
 
 Background:
-    ``src/backend/core/resilience/unified_rate_limiter.py`` (S174 scaffold)
+    ``src/backend/core/resilience/unified_rate_limiter.py``
     определял ``UnifiedRateLimiter`` + ``RateLimitResult`` + ``get_unified_rate_limiter``.
     Facade НЕ имел production callsites (verified: 0 import-callsites в
     ``src/``/``extensions/``/``tests/`` за пределами собственного модуля).

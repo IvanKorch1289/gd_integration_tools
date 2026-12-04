@@ -1,4 +1,4 @@
-"""Тесты production-pipeline :class:`AIGateway` (Sprint 25 W1 cut).
+"""Тесты production-pipeline :class:`AIGateway` (cut).
 
 Покрывают:
 
@@ -154,7 +154,7 @@ async def test_pipeline_passes_fallbacks_from_policy(
 ) -> None:
     """Policy.model_router.fallback передаётся в LiteLLMGateway.
 
-    S44 W22 (agent audit S209 follow-up): S209 deny-all default requires
+    (agent audit S209 follow-up): S209 deny-all default requires
     explicit ``allow_all_tools=True`` on empty tool policies. This test
     uses a policy without explicit tools field, so we override the
     resolver to return one with ``allow_all_tools=True`` to preserve the
@@ -225,7 +225,7 @@ async def test_capability_gate_called_with_workflow_id(
 ) -> None:
     """CapabilityGate.check получает 3-arg ``(plugin, capability, scope)``.
 
-    Sprint 1.5: pipeline переключён на canonical signature, чтобы
+    pipeline переключён на canonical signature, чтобы
     ``CapabilityGate.check`` не падал с ``TypeError`` и не глушил deny.
     """
     gate = MagicMock()

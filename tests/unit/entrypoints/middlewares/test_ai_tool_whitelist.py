@@ -1,4 +1,4 @@
-"""Pure ASGI tests для AIToolWhitelistMiddleware (cycle 46)."""
+"""Pure ASGI tests для AIToolWhitelistMiddleware."""
 
 from __future__ import annotations
 
@@ -76,7 +76,7 @@ def _make_receive(body: bytes):
 
 
 class TestAIToolWhitelistMiddlewarePureASGI:
-    """Cycle 46: pure ASGI regression-тесты для AIToolWhitelistMiddleware."""
+    """pure ASGI regression-тесты для AIToolWhitelistMiddleware."""
 
     @pytest.mark.asyncio
     async def test_passes_through_non_http_scope(self) -> None:
@@ -160,7 +160,7 @@ class TestAIToolWhitelistMiddlewarePureASGI:
 
     @pytest.mark.asyncio
     async def test_non_whitelisted_tool_returns_403(self) -> None:
-        """Tool вне whitelist → 403 через send (no-raise, cycle 39)."""
+        """Tool вне whitelist → 403 через send (no-raise)."""
         app = AsyncMock()
 
         async def downstream(scope, receive, send):
@@ -223,7 +223,7 @@ class TestAIToolWhitelistMiddlewarePureASGI:
 
     @pytest.mark.asyncio
     async def test_no_auth_no_tenant_header_returns_400(self) -> None:
-        """Без auth context + без X-Tenant-ID header → 400 (S183: deny by default)."""
+        """Без auth context + без X-Tenant-ID header → 400 (deny by default)."""
         app = AsyncMock()
 
         async def downstream(scope, receive, send):
@@ -318,7 +318,7 @@ class TestAIToolWhitelistMiddlewarePureASGI:
 
     @pytest.mark.asyncio
     async def test_downstream_consumes_replayed_body(self) -> None:
-        """Cycle 46 invariant: downstream прочитывает body через replay_receive."""
+        """invariant: downstream прочитывает body через replay_receive."""
         captured_body = {}
 
         async def downstream(scope, receive, send):
@@ -374,7 +374,7 @@ class TestAIToolWhitelistMiddlewarePureASGI:
 
     @pytest.mark.asyncio
     async def test_does_not_call_downstream_when_blocked(self) -> None:
-        """Cycle 46 invariant: при 403 downstream НЕ вызывается."""
+        """invariant: при 403 downstream НЕ вызывается."""
         app = AsyncMock()
 
         async def downstream(scope, receive, send):

@@ -1,4 +1,4 @@
-"""Pure ASGI regression-тесты для AdminAuditMiddleware (cycle 49)."""
+"""Pure ASGI regression-тесты для AdminAuditMiddleware."""
 
 from __future__ import annotations
 
@@ -12,7 +12,7 @@ from src.backend.entrypoints.middlewares.admin_audit import AdminAuditMiddleware
 
 
 def _audit_fields(record: logging.LogRecord) -> dict[str, Any]:
-    """W5: structlog-пайплайн рендерит audit-поля в JSON-строку сообщения
+    """structlog-пайплайн рендерит audit-поля в JSON-строку сообщения
     (под ключом ``extra``). Возвращает плоский словарь полей аудита.
     """
     import ast
@@ -80,7 +80,7 @@ def _make_receive(body: bytes = b""):
 
 
 class TestAdminAuditMiddlewarePureASGI:
-    """Cycle 49: pure ASGI regression-тесты для AdminAuditMiddleware."""
+    """pure ASGI regression-тесты для AdminAuditMiddleware."""
 
     @pytest.mark.asyncio
     async def test_passes_through_non_http_scope(
@@ -204,7 +204,7 @@ class TestAdminAuditMiddlewarePureASGI:
     async def test_tech_path_emits_audit(
         self, caplog: pytest.LogCaptureFixture
     ) -> None:
-        """Path /tech/* → admin audit (cycle 49 S13 K1 W2 spec)."""
+        """Path /tech/* → admin audit (spec)."""
         caplog.set_level(logging.INFO, logger="audit_log.admin")
         app = AsyncMock()
         app.side_effect = _downstream_ok()
@@ -257,7 +257,7 @@ class TestAdminAuditMiddlewarePureASGI:
     async def test_response_status_captured(
         self, caplog: pytest.LogCaptureFixture
     ) -> None:
-        """Status code из downstream captured через send_wrapper (cycle 49)."""
+        """Status code из downstream captured через send_wrapper."""
         caplog.set_level(logging.INFO, logger="audit_log.admin")
         app = AsyncMock()
         app.side_effect = _downstream_ok(status_code=403)
@@ -320,7 +320,7 @@ class TestAdminAuditMiddlewarePureASGI:
     async def test_downstream_consumes_replayed_body(
         self, caplog: pytest.LogCaptureFixture
     ) -> None:
-        """Cycle 49 invariant: downstream прочитывает body через replay_receive."""
+        """invariant: downstream прочитывает body через replay_receive."""
         caplog.set_level(logging.INFO, logger="audit_log.admin")
         captured_body = {}
 

@@ -1,4 +1,4 @@
-"""D-A8-08 fix (cycle 1): multi-tenant namespace mismatch fail-CLOSED.
+"""D-A8-08 fix: multi-tenant namespace mismatch fail-CLOSED.
 
 Ранее TemporalWorkflowBackend.start_workflow при mismatch namespace
 только logger.warning + use client's namespace — silent tenant
@@ -34,7 +34,7 @@ def _make_client(namespace: str = "tenant-a") -> MagicMock:
 
 
 class TestTemporalNamespaceMismatchFailClosed:
-    """D-A8-08 fix (cycle 1): namespace mismatch fail-CLOSED."""
+    """D-A8-08 fix: namespace mismatch fail-CLOSED."""
 
     @pytest.mark.asyncio
     async def test_matching_namespace_succeeds(self) -> None:

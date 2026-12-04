@@ -1,4 +1,4 @@
-"""Cycle 168 tests: ``MemoryBackend`` per-key TTL через entry wrapper.
+"""tests: ``MemoryBackend`` per-key TTL через entry wrapper.
 
 PROD_READINESS_LOGGING_CACHE_2026-10-20 §1.3: до cycle 168 ``set()``
 игнорировал ``ttl`` параметр (использовал global ``TTLCache.ttl``),

@@ -1,6 +1,6 @@
-"""Unit-тесты ``core.services`` — coverage ratchet (S48 W24).
+"""Unit-тесты ``core.services`` — coverage ratchet.
 
-core/services/__init__.py — Sprint 225 lazy proxy: ``__getattr__``-based
+core/services/__init__.py — lazy proxy: ``__getattr__``-based
 forwarding к ``services.core.base_external_api.BaseExternalAPIClient`` для
 устранения core → services layer-violation. 1 statement + lazy __getattr__,
 0% coverage.
@@ -26,7 +26,7 @@ class TestServicesProxy:
         assert "BaseExternalAPIClient" in services.__all__
 
     def test_module_docstring_present(self) -> None:
-        """Module docstring описывает Sprint 225 lazy proxy."""
+        """Module docstring описывает lazy proxy."""
         assert services.__doc__ is not None
         assert "Sprint 225" in services.__doc__ or "lazy" in services.__doc__.lower()
 

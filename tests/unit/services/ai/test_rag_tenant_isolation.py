@@ -1,4 +1,4 @@
-"""Sprint 2.6 — L5 RAG/Memory tenant-scope: cross-tenant isolation tests.
+"""RAG/Memory tenant-scope: cross-tenant isolation tests.
 
 Проверяет что :class:`SearchMixin.search` изолирует результаты по
 ``tenant_id`` при retrieve. Раньше фильтр был только по ``namespace``
@@ -369,7 +369,7 @@ async def test_search_cache_hit_empty_after_filter_falls_through() -> None:
 async def test_search_passes_tenant_to_cache_lookup_and_store() -> None:
     """Cache.lookup_chunks / store_chunks получают ``tenant`` kwarg.
 
-    Это обеспечивает tenant-scoped ключи в L3 cache (Sprint 2.1) и
+    Это обеспечивает tenant-scoped ключи в L3 cache и
     изоляцию на уровне ключа, без зависимости от post-filter.
     """
     cache = type("C", (), {})()

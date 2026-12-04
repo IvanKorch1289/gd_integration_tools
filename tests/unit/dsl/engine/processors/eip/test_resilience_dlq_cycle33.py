@@ -1,4 +1,4 @@
-"""B-06 fix (cycle 33): 3-stage DLQ fallback — регрессионные тесты.
+"""B-06 fix: 3-stage DLQ fallback — регрессионные тесты.
 
 Покрывает контракт ``DeadLetterProcessor._send_to_dlq``:
 

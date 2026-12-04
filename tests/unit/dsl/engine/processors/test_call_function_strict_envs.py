@@ -1,8 +1,8 @@
 """D-AUDIT-#20 strict-env test для CallFunctionProcessor._is_strict_whitelist.
 
-Per multi-agent audit (Sprint 182 verify): pre-fix code only treated
+Per multi-agent audit (verify): pre-fix code only treated
 ``ENVIRONMENT=production`` as strict. ``staging`` / ``dev_staging`` получали
-dev-bypass (empty whitelist = allow). S183 W2 #2 fix закрывает gap: эти
+dev-bypass (empty whitelist = allow). fix закрывает gap: эти
 envs тоже strict-mode.
 
 Strict test policy per D-LESSON-11: NO lax placeholders.
@@ -77,7 +77,7 @@ def test_strict_function_call_empty_whitelist_raises(monkeypatch) -> None:
 
     We verify helper returns True so upstream PermissionError path activates.
     Full end-to-end test lives in dedicated tests/unit/dsl/engine/processors/
-    test_call_function_whitelist_strict.py (S177-5 regression) — D-AUDIT-#20
+    test_call_function_whitelist_strict.py (5 regression) — D-AUDIT-#20
     closes the env=staging gap so that test must now pass for staging env too.
     """
     # Strict env (staging per D-AUDIT-#20); FF flag off.

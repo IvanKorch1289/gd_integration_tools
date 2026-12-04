@@ -1,6 +1,6 @@
-"""Unit-тесты ``core.actions`` — coverage ratchet (S49 W4).
+"""Unit-тесты ``core.actions`` — coverage ratchet.
 
-core/actions/__init__.py — Wave 14.1.B action adapters facade: re-exports
+core/actions/__init__.py — .B action adapters facade: re-exports
 ``action_spec_to_metadata`` (single export). 7 stmts, 0% coverage.
 
 Цель slice: 0% → 100% через __all__ audit + callable identity + smoke test.
@@ -28,7 +28,7 @@ class TestActionsFacadeAllExports:
         assert len(actions.__all__) == 1
 
     def test_module_docstring_present(self) -> None:
-        """Module docstring описывает Wave 14.1.B action adapters."""
+        """Module docstring описывает .B action adapters."""
         assert actions.__doc__ is not None
         assert "Wave 14.1.B" in actions.__doc__ or "action" in actions.__doc__.lower()
 

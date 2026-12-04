@@ -1,11 +1,11 @@
-"""Unit-тесты ``core.audit.facade.secrets`` — coverage ratchet slice 3 (S47 W6).
+"""Unit-тесты ``core.audit.facade.secrets`` — coverage ratchet slice 3.
 
-S44 W32 baseline: ``src/backend/core/audit/facade/secrets.py`` — 46%.
+baseline: ``src/backend/core/audit/facade/secrets.py`` — 46%.
 Цель slice: поднять до ≥90%, покрывая:
 * ``emit_secret_rotation`` со всеми kwargs и error_class=None vs not-None;
 * ``emit_secret_access`` — cache hit/miss, success/failure, error_class;
 * narrow exception handling (ImportError/AttributeError/RuntimeError)
-  per cycle-9/D-AUDIT-1033.
+  pD-AUDIT-1033.
 """
 
 from __future__ import annotations

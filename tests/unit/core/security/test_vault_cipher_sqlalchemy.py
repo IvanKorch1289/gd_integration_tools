@@ -6,7 +6,7 @@ from unittest.mock import AsyncMock
 
 import pytest
 
-# S124 W2: vault_cipher_sqlalchemy module not yet implemented. Honest skip
+# vault_cipher_sqlalchemy module not yet implemented. Honest skip
 # (TD-0246). See ADR-0208 plan for details.
 pytest.skip(
     "src.backend.core.security.vault_cipher_sqlalchemy not implemented",

@@ -1,4 +1,4 @@
-"""S73 W1 — TD-S64 / FINAL_REPORT_V2 P0-A closure: regression test для
+"""TD-S64 / FINAL_REPORT_V2 P0-A closure: regression test для
 ``tools/fix_except_bug.py`` codemod.
 
 Гарантирует, что в ``src/`` НЕ осталось ``except A, B as e:``
@@ -50,7 +50,7 @@ def test_no_legacy_except_a_b_in_src() -> None:
     Базовый count = 83 файла (по FINAL_REPORT_V2 fact-check 2026-06-12).
     После S73 W1 batch codemod должно быть 0.
 
-    M2.3 review O-4: pre-existing baseline failure (Cycle 36 audit).
+    M2.3 review O-4: pre-existing baseline failure (audit).
     NOT new regression — streamlit ``render.py:106`` содержит
     legacy ``except ValueError, AttributeError:``.
     """

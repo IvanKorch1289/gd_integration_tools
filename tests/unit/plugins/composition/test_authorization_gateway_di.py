@@ -1,6 +1,6 @@
-"""Регресс-тесты: ``AuthorizationGateway`` зарегистрирован в composition root (Sprint 1 K5).
+"""Регресс-тесты: ``AuthorizationGateway`` зарегистрирован в composition root.
 
-Sprint 1 K5: ``AuthorizationGateway`` singleton должен быть доступен через
+``AuthorizationGateway`` singleton должен быть доступен через
 ``app.state.authorization_gateway`` после :func:`register_app_state`, а
 lazy resolver :func:`src.backend.core.security.authorization_gateway.get_authorization_gateway`
 должен возвращать его без ``Request``.
@@ -59,7 +59,7 @@ def _reset_app_state_caches():
     ``PipelineVersionManager``), а декоратор ``app_state_singleton`` кэширует
     созданный инстанс в process-global кэше. После восстановления подмены
     monkeypatch'ем mock оставался в кэше → следующий тест получал mock вместо
-    реального объекта (order-dependent падение, волна 33).
+    реального объекта (order-dependent падение).
 
     Yields:
         None — внутри блока кэши чистые.
@@ -190,7 +190,7 @@ def test_register_app_state_authorization_gateway_is_real_instance(
 def test_register_app_state_authorization_gateway_has_capability_adapter(
     fresh_app: FastAPI, stub_constructors: dict[str, MagicMock]
 ) -> None:
-    """Gateway сконструирован с ``FacadeCapabilityAdapter`` (per S198 pattern)."""
+    """Gateway сконструирован с ``FacadeCapabilityAdapter`` (per pattern)."""
     from src.backend.services.admin._capability_adapter import FacadeCapabilityAdapter
 
     di.register_app_state(fresh_app)
@@ -379,7 +379,7 @@ async def test_resolved_gateway_authorize_returns_decision(
 class TestBackwardCompatRouteAuthz:
     """Patches ``_resolve_authz_gateway`` в ``route_authz.py`` продолжают работать.
 
-    Sprint 1.2 НЕ модифицирует ``services/routes/route_authz.py::_resolve_authz_gateway``
+    НЕ модифицирует ``services/routes/route_authz.py:_resolve_authz_gateway``
     — он по-прежнему читает ``agent._authz_gateway``. Существующие тесты
     патчат эту private-функцию через ``unittest.mock.patch`` и должны
     продолжать работать как раньше.

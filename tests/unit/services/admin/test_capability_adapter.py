@@ -1,4 +1,4 @@
-"""S44 W7: unit tests for services/admin/_capability_adapter.py.
+"""unit tests for services/admin/_capability_adapter.py.
 
 Per-agent-41 (W5 multi-agent analytics): bounded test for smallest 0%-
 covered service. tests FacadeCapabilityAdapter: delegates check() and

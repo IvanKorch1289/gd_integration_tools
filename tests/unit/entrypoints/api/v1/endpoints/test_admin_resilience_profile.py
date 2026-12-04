@@ -1,4 +1,4 @@
-"""Unit tests for admin_resilience_profile endpoints (S13 K2 W5)."""
+"""Unit tests for admin_resilience_profile endpoints."""
 
 from __future__ import annotations
 

@@ -1,4 +1,4 @@
-"""Unit-тесты OutboxStuckMonitor (S72 W2).
+"""Unit-тесты OutboxStuckMonitor.
 
 Проверяют:
 
@@ -101,7 +101,7 @@ def test_stop_clears_running() -> None:
 
 @pytest.mark.asyncio
 async def test_sample_once_calls_count_stuck_pending() -> None:
-    """_sample_once() вызывает count_stuck_pending + by_transport с threshold (S81 W2)."""
+    """_sample_once вызывает count_stuck_pending + by_transport с threshold."""
     m = stuck_monitor.OutboxStuckMonitor(
         threshold_seconds=300, sample_interval_seconds=60
     )
@@ -123,7 +123,7 @@ async def test_sample_once_calls_count_stuck_pending() -> None:
 
 @pytest.mark.asyncio
 async def test_sample_once_updates_gauge() -> None:
-    """_sample_once() обновляет aggregate + per-transport gauges (S81 W2)."""
+    """_sample_once обновляет aggregate + per-transport gauges."""
     m = stuck_monitor.OutboxStuckMonitor(
         threshold_seconds=300, sample_interval_seconds=60
     )
@@ -202,7 +202,7 @@ async def test_sample_loop_handles_exceptions() -> None:
 
 @pytest.mark.asyncio
 async def test_last_count_and_samples_total_updated() -> None:
-    """После sample — last_count и samples_total обновляются (S81 W2)."""
+    """После sample — last_count и samples_total обновляются."""
     m = stuck_monitor.OutboxStuckMonitor(
         threshold_seconds=300, sample_interval_seconds=60
     )
@@ -217,7 +217,7 @@ async def test_last_count_and_samples_total_updated() -> None:
             new=AsyncMock(return_value={}),
         ),
     ):
-        # S81 W2: _sample_once() returns None, sets _last_count internally.
+        # _sample_once returns None, sets _last_count internally.
         await m._sample_once()
         assert m.last_count == 15
         # _sample_loop: simulate one iteration manually.

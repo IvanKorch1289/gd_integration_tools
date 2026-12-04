@@ -1,6 +1,6 @@
 """Tests for ``src.backend.entrypoints.middlewares._body_hash``.
 
-Sprint 171 M5: shared body-hash helper (централизация для 4 middleware).
+shared body-hash helper (централизация для 4 middleware).
 """
 
 from __future__ import annotations

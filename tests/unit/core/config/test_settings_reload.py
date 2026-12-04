@@ -1,4 +1,4 @@
-"""ADR-0372 — ``Settings.reload()`` и hot-reload конфигурации (cycle 172, CF2).
+"""ADR-0372 — ``Settings.reload`` и hot-reload конфигурации (CF2).
 
 Класс дефекта (до фикса)
 ------------------------

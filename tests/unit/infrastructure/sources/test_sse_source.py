@@ -1,4 +1,4 @@
-"""Tests для SSESource + DSL from_sse builder (S94 W4)."""
+"""Tests для SSESource + DSL from_sse builder."""
 
 from __future__ import annotations
 
@@ -189,7 +189,7 @@ def test_sse_event_dataclass() -> None:
 
 
 def test_dsl_sources_mixin_has_from_sse() -> None:
-    """SourcesMixin имеет метод from_sse (S94 W4)."""
+    """SourcesMixin имеет метод from_sse."""
     from src.backend.dsl.builders.sources_mixin import SourcesMixin
 
     assert hasattr(SourcesMixin, "from_sse")

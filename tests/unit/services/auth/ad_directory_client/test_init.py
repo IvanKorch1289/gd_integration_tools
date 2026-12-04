@@ -1,6 +1,6 @@
-"""Unit-тесты ``services.auth.ad_directory_client`` — coverage ratchet (Post-Plan A Sprint 10).
+"""Unit-тесты ``services.auth.ad_directory_client`` — coverage ratchet (Post-Plan A).
 
-core/auth/ad_directory_client subpackage (S67 W4 decomp from 457 LOC → 2 files):
+core/auth/ad_directory_client subpackage:
 re-exports 4 symbols (AdAuthError, AdDirectoryClient, AdSearchEntry, AdServerConfig).
 ~8 stmts, 0% coverage.
 
@@ -42,7 +42,7 @@ class TestAdDirectoryClientFacadeAllExports:
         assert len(ad_directory_client.__all__) == 4
 
     def test_module_docstring_present(self) -> None:
-        """Module docstring описывает S67 W4 decomp."""
+        """Module docstring описывает decomp."""
         assert ad_directory_client.__doc__ is not None
         assert (
             "S67 W4" in ad_directory_client.__doc__

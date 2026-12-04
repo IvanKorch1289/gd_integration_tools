@@ -1,4 +1,4 @@
-"""Unit-тесты WebhookSignVerifyProcessor (Sprint 9 K3 W5)."""
+"""Unit-тесты WebhookSignVerifyProcessor."""
 
 from __future__ import annotations
 

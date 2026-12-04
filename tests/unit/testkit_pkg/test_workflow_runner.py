@@ -1,4 +1,4 @@
-"""Unit-тесты для src/testkit/workflow_runner.py (cycle 33 L10 cycle 1).
+"""Unit-тесты для src/testkit/workflow_runner.py (
 
 WorkflowRunner — thin wrapper over DurableWorkflowRunner, используется
 в unit-тестах для запуска workflow без реального Temporal/Postgres.

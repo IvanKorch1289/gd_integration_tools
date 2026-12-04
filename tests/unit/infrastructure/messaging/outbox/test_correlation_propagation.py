@@ -1,13 +1,13 @@
-"""Регрессионный тест для T4.12 (S17 DoD-12): correlation-id propagation в outbox.
+"""Регрессионный тест для T4.12: correlation-id propagation в outbox.
 
 Контекст:
     :class:`OutboxRepository` должен автоматически inject ``correlation_id``
     из ``RequestContext`` (через ``get_correlation_id()``) в outbox-headers,
-    если caller не передал явное значение. Это закрывает S17 K3 W3
+    если caller не передал явное значение. Это закрывает
     correlation-id e2e для асинхронных consumers (Kafka/RabbitMQ workers
     читают headers и восстанавливают bind в свой RequestContext).
 
-Wave: ``[wave:s17/k3-w3-correlation-id-end-to-end]``.
+Wave: ````.
 """
 
 from __future__ import annotations

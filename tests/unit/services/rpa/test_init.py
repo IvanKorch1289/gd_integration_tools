@@ -1,4 +1,4 @@
-"""Unit-тесты ``services.rpa`` — coverage ratchet (Post-Plan A Sprint 11).
+"""Unit-тесты ``services.rpa`` — coverage ratchet (Post-Plan A).
 
 core/rpa service package facade: re-exports ``PlaywrightBrowserPool``
 (browser-pool: patchright/playwright context pool). ~4 stmts, 0% coverage.

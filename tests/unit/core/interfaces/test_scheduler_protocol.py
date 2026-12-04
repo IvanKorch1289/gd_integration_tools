@@ -1,6 +1,6 @@
 """Unit-тесты Protocol :class:`SchedulerBackend` и его реализаций.
 
-Wave ``[wave:s18/w0-goal-driven-sweep-8-scheduler-backend-protocol]``.
+Wave ````.
 """
 
 from __future__ import annotations

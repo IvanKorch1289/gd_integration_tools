@@ -1,4 +1,4 @@
-"""Sprint 6 K2 — тесты ProcessorHealthService (services/ops/health.py)."""
+"""тесты ProcessorHealthService (services/ops/health.py)."""
 
 from __future__ import annotations
 

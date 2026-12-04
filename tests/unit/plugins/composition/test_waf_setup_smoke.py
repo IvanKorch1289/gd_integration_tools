@@ -1,4 +1,4 @@
-"""Smoke-тесты S39 W5 — модуль ``src.backend.plugins.composition.waf_setup``.
+"""Smoke-тесты — модуль ``src.backend.plugins.composition.waf_setup``.
 
 Покрывают:
 * публичный API модуля (``__all__``);

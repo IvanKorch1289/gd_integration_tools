@@ -1,4 +1,4 @@
-"""Unit-тесты для dsl_diff helper'ов (S10 K3 W6)."""
+"""Unit-тесты для dsl_diff helper'ов."""
 
 from __future__ import annotations
 

@@ -66,7 +66,7 @@ def test_script_returns_one_on_bad_fixture(tmp_path: Path) -> None:
         check=False,
     )
     assert result.returncode == 1, result.stdout + result.stderr
-    # S59 W1: typer+rich routes violations to stderr (console_err).
+    # typer+rich routes violations to stderr (console_err).
     assert (
         "TODO" in result.stdout
         or "FAIL" in result.stdout

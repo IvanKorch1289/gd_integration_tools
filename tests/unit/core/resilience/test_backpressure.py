@@ -1,4 +1,4 @@
-"""Sprint 6 K2 — тесты backpressure (streaming + adaptive bulkhead)."""
+"""тесты backpressure (streaming + adaptive bulkhead)."""
 
 from __future__ import annotations
 

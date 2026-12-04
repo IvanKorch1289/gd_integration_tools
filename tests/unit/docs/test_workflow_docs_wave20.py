@@ -1,10 +1,10 @@
-"""TDD-гейт для кластера W5 — документация волны 20 (ADR-0398…ADR-0401).
+"""TDD-гейт для кластера W5 — документация (ADR-0398…ADR-0401).
 
-Каждый тест воспроизводит конкретный дефект из инвентаризации волны 20 и
+Каждый тест воспроизводит конкретный дефект из инвентаризации и
 проверяет соответствие документации **коду и репозиторию**, а не строковые
 «магические» строки.
 
-Дефекты (инвентаризация волны 20, кластер W5):
+Дефекты (инвентаризация, кластер W5):
 
 1. ``docs/workflows/index.md`` — не описан ADR-0398: пагинация event-log,
    fail-fast ``sub_flow`` в pg-runner, сброс retry-бюджета при admin-retry,
@@ -22,7 +22,7 @@
 6. ``docs/runbooks/hitl-stuck-workflow.md`` — SlaTracker подаётся как
    «не запущен», хотя ``WorkflowFacade`` не инстанцируется **нигде** в
    ``src/`` — это нереализованная возможность, а не сбой конфигурации;
-7. ``CHANGELOG.md`` — волна 20 не отражена;
+7. ``CHANGELOG.md`` — не отражена;
 8. ``src/backend/infrastructure/README.md`` — счётчики модулей не соответствуют
    репозиторию;
 9. ``docs/roadmap/PROD_READINESS_GAPS.md`` — owner-задача GAP-WF-4.5
@@ -53,13 +53,13 @@ _CACHE_AUDIT = _DOCS / "cache" / "CACHE_DSL_AUDIT.md"
 _CHANGELOG = _PROJECT_ROOT / "CHANGELOG.md"
 _INFRA_README = _PROJECT_ROOT / "src" / "backend" / "infrastructure" / "README.md"
 
-#: Сводка owner-задач волны 20.
+#: Сводка owner-задач.
 _OWNER_TASKS = _DOCS / "roadmap" / "OWNER_TASKS.md"
 
-#: ADR волны 20, которые обязаны быть отражены в документации.
+#: ADR, которые обязаны быть отражены в документации.
 _WAVE20_ADRS = ("0398", "0399", "0400", "0401")
 
-#: Документы, в которых волна 20 обязана быть отражена.
+#: Документы, в которых обязана быть отражена.
 _WAVE20_DOCS = (
     _WORKFLOWS_INDEX,
     _CAPABILITY,
@@ -354,7 +354,7 @@ def test_owner_tasks_summary_exists() -> None:
     ids=lambda value: value if isinstance(value, str) else "",
 )
 def test_owner_tasks_summary_covers_inventory(marker: str, description: str) -> None:
-    """(5) Каждая позиция инвентаризации волны 20 есть в сводке."""
+    """(5) Каждая позиция инвентаризации есть в сводке."""
     text = _read(_OWNER_TASKS)
     assert marker in text, f"в сводке owner-задач нет позиции: {description}"
 
@@ -384,7 +384,7 @@ def test_owner_tasks_summary_dlq_formulation_is_correct() -> None:
 def test_hitl_runbook_marks_sla_tracker_not_implemented() -> None:
     """(6) SLA-алертинг: метрика + alert-рул реализованы (ADR-0408).
 
-    Волна 21 (ADR-0403) удалила трекер как мёртвый код; волна 22
+    (ADR-0403) удалила трекер как мёртвый код;
     (ADR-0408) закрыла gap метрикой и alert-рулом. Runbook обязан
     описывать фактическую семантику: терминальный FAILED + DLQ + метрика,
     без устаревшего «не реализовано».
@@ -436,12 +436,12 @@ def test_hitl_runbook_links_owner_tasks() -> None:
 
 
 # ---------------------------------------------------------------------------
-# 7. CHANGELOG — волна 20
+# 7. CHANGELOG
 # ---------------------------------------------------------------------------
 
 
 def test_changelog_has_wave20_section() -> None:
-    """(7) CHANGELOG содержит раздел волны 20."""
+    """(7) CHANGELOG содержит раздел."""
     text = _read(_CHANGELOG)
     assert "Волна 20" in text, "CHANGELOG не содержит раздела «Волна 20»"
     for number in _WAVE20_ADRS:

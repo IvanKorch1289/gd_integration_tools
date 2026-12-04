@@ -428,7 +428,7 @@ class TestInvokerDeferred:
 
 
 class TestInvokerAsyncQueue:
-    """Sprint 8 K2 W1: ASYNC_QUEUE через Temporal-activity adapter."""
+    """ASYNC_QUEUE через Temporal-activity adapter."""
 
     async def test_async_queue_via_temporal_adapter_returns_accepted(self) -> None:
         """Temporal-adapter wrap → ACCEPTED + invocation_id."""

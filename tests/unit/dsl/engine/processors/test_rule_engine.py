@@ -1,6 +1,6 @@
 """Unit-тесты для DSL ``evaluate_rules`` процессора.
 
-Wave ``[wave:s8/rule-engine-scaffold]``. Покрытие:
+Wave ````. Покрытие:
 
 * first-match-wins (несколько подходящих правил — берётся первое).
 * default_decision если ни одно правило не сработало.
@@ -86,7 +86,7 @@ async def test_broken_rule_is_skipped_others_evaluated() -> None:
     assert exchange.in_message.body["matched_rule"] == "ok"
 
 
-# ── Sandbox-safety тесты [wave:s8/k3-rule-engine-finale-tests] ────────────
+# ── Sandbox-safety тесты ────────────
 
 
 @pytest.mark.asyncio

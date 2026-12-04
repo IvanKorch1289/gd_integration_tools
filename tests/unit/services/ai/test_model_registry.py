@@ -1,4 +1,4 @@
-"""Тесты AI Model Registry (Wave [wave:s8/k4-model-registry]).
+"""Тесты AI Model Registry.
 
 ModelRecord (Pydantic): валидация полей.
 MlflowModelRegistry: с MagicMock'нутым MlflowClient (без реального mlflow).

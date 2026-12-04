@@ -1,4 +1,4 @@
-"""Unit-тесты для ABTestProcessor (S10 K3 W3)."""
+"""Unit-тесты для ABTestProcessor."""
 
 from __future__ import annotations
 

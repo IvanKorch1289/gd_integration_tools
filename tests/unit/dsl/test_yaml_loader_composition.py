@@ -1,4 +1,4 @@
-"""Tests for YAML loader include:/extends: composition (S19 K3 W2)."""
+"""Tests for YAML loader include:/extends: composition."""
 
 from __future__ import annotations
 
@@ -12,7 +12,7 @@ from src.backend.dsl.yaml_loader import load_pipeline_from_yaml
 
 
 class TestIncludeExtends:
-    """K3 S19 W2: route composition via include:/extends: with cycle detection."""
+    """route composition via include:/extends: with cycle detection."""
 
     def test_cycle_detection_extends_raises_runtime_error(self) -> None:
         """Cycle in extends chain should raise RuntimeError."""
@@ -197,7 +197,7 @@ steps:
 
 
 class TestPathContainment:
-    """Path-traversal защита для extends/include (S171 M8)."""
+    """Path-traversal защита для extends/include."""
 
     def test_extends_parent_traversal_blocked(self) -> None:
         """``extends: ../foo.yaml`` за пределами base_path → ValueError."""

@@ -1,4 +1,4 @@
-"""Unit-тесты WorkflowCostEstimator — Sprint 12 K3 W3.
+"""Unit-тесты WorkflowCostEstimator.
 
 Сценарии:
     * empty history → defaults;

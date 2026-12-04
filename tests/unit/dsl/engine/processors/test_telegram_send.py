@@ -1,6 +1,6 @@
 """Tests for src.backend.dsl.engine.processors.telegram.send.
 
-T3 coverage sprint cycle 18: TelegramSendProcessor (Telegram message send).
+T3 coverage sprint: TelegramSendProcessor (Telegram message send).
 """
 
 from __future__ import annotations

@@ -97,7 +97,7 @@ def _service() -> tuple[AgentMemoryService, _FakeMongoClient]:
 
 @pytest.mark.asyncio
 async def test_add_message_without_tenant_id_raises_type_error() -> None:
-    """``add_message`` без tenant_id → TypeError (cycle-6/D-AUDIT-606).
+    """``add_message`` без tenant_id → TypeError (D-AUDIT-606).
 
     Без явного tenant kwarg вызов обязан упасть: kw-only required
     параметр без default не имеет смысла при multi-tenant storage.
@@ -111,7 +111,7 @@ async def test_add_message_without_tenant_id_raises_type_error() -> None:
 
 @pytest.mark.asyncio
 async def test_get_conversation_without_tenant_id_raises_type_error() -> None:
-    """``get_conversation`` без tenant_id → TypeError (cycle-6/D-AUDIT-606)."""
+    """``get_conversation`` без tenant_id → TypeError (D-AUDIT-606)."""
     service, _ = _service()
     with pytest.raises(TypeError, match="tenant_id"):
         await service.get_conversation(  # type: ignore[call-arg]

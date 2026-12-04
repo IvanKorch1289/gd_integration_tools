@@ -1,4 +1,4 @@
-"""Tests for RetryPolicyHelper (S171 M5 proposals)."""
+"""Tests for RetryPolicyHelper (proposals)."""
 
 from __future__ import annotations
 

@@ -1,4 +1,4 @@
-"""Smoke-тесты :class:`AgentSpec`, :class:`MemoryScope`, :class:`HandoffPolicy` (S28 W1).
+"""Smoke-тесты :class:`AgentSpec`, :class:`MemoryScope`, :class:`HandoffPolicy`.
 
 Проверяют:
 

@@ -16,7 +16,7 @@ class TestSecurityFlagsClass:
         flags = SecurityFlags()
         assert (
             flags.vault_rotation_enabled is True
-        )  # default=True per code (S171 M9 sync)  # default-OFF feature flag
+        )  # default=True per code (sync) # default-OFF feature flag
 
     def test_vault_rotation_via_env_var(self) -> None:
         os.environ["FEATURE_VAULT_ROTATION_ENABLED"] = "true"
@@ -39,7 +39,7 @@ class TestSecurityFlagsComposition:
         assert hasattr(feature_flags, "vault_rotation_enabled")
         assert (
             feature_flags.vault_rotation_enabled is True
-        )  # default=True per code (S171 M9 sync)  # default-OFF feature flag
+        )  # default=True per code (sync) # default-OFF feature flag
 
     def test_feature_flags_class_mro(self) -> None:
         from src.backend.core.config.features import FeatureFlags

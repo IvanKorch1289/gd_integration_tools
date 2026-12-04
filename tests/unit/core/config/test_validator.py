@@ -1,4 +1,4 @@
-"""Тесты ConfigValidator (Sprint 16 Wave 3, CP-24, B-2, B-9).
+"""Тесты ConfigValidator (CP-24, B-2, B-9).
 
 Проверяет cross-settings правила:
 
@@ -282,7 +282,7 @@ class TestCorsCredentialsWildcard:
 
 
 class TestClamAVFailOpenInProd:
-    """Sprint 16 Wave 7 (B-3 finale): ClamAV fail_open в prod = WARNING."""
+    """(B-3 finale): ClamAV fail_open в prod = WARNING."""
 
     def test_clamav_enabled_fail_open_in_prod_is_warning(self) -> None:
         settings = _make_settings(app=_make_app(environment="production"))

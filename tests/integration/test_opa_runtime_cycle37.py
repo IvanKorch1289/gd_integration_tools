@@ -1,4 +1,4 @@
-"""B-12 fix (cycle 37): smoke-test production-like OPA/Casbin runtime wiring.
+"""B-12 fix: smoke-test production-like OPA/Casbin runtime wiring.
 
 Задача: подтвердить, что composition root (см. ``plugins/composition/di.py``)
 поднимает :class:`AuthorizationGateway` с policy-цепочкой, если в :class:`PolicySettings`
@@ -140,7 +140,7 @@ class TestFactoryWrappers:
 
 @pytest.mark.asyncio
 class TestOPAPolicyDeciderRuntime:
-    """OPA decider: allow / deny / fail-closed (B-12 fix, cycle 37)."""
+    """OPA decider: allow / deny / fail-closed (B-12 fix)."""
 
     async def test_opa_allow_passes_through_gateway(self) -> None:
         opa = _FakeOPA(allow=True)
@@ -202,7 +202,7 @@ class TestOPAPolicyDeciderRuntime:
 
 @pytest.mark.asyncio
 class TestCasbinPolicyDeciderRuntime:
-    """Casbin decider через TenantScopedCasbin (B-12 fix, cycle 37)."""
+    """Casbin decider через TenantScopedCasbin (B-12 fix)."""
 
     async def test_casbin_allow(self) -> None:
         casbin = _FakeTenantScopedCasbin(allow=True)
@@ -386,7 +386,7 @@ class TestCompositionRootWiring:
         self, fresh_app: FastAPI, monkeypatch: pytest.MonkeyPatch
     ) -> None:
         """engine_enabled=False (default) → _policies пустой."""
-        # B-12 fix (cycle 37): composition root не инстанцирует движки.
+        # B-12 fix: composition root не инстанцирует движки.
         fake_settings = type(
             "_S",
             (),

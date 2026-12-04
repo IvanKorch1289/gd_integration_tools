@@ -1,4 +1,4 @@
-"""Focused tests for ``InMemoryMessageBroker`` (Sprint 24 coverage ratchet).
+"""Focused tests for ``InMemoryMessageBroker`` (coverage ratchet).
 
 Цель: поднять покрытие ``src/backend/infrastructure/clients/messaging/memory_broker.py``
 с ~31% до ≥70% путём детального покрытия fanout-семантики, lifecycle и

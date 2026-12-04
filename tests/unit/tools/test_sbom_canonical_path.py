@@ -1,4 +1,4 @@
-"""D-AUDIT-11-5 fix (cycle 1): SBOM canonical path verification.
+"""D-AUDIT-11-5 fix: SBOM canonical path verification.
 
 Канонический путь SBOM — ``dist/sbom/sbom.cdx.json``. До фикса было 3-way drift:
 1. ``make/security.mk:sbom`` → ``dist/sbom.cdx.json`` (legacy flat)

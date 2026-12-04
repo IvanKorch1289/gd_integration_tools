@@ -1,4 +1,4 @@
-"""Tests for run_cpu_bound (S171 M6 — performance helper)."""
+"""Tests for run_cpu_bound (performance helper)."""
 
 from __future__ import annotations
 

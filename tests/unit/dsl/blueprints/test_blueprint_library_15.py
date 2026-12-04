@@ -1,4 +1,4 @@
-"""Smoke-тесты для 15 новых blueprints (S10 K3 W1)."""
+"""Smoke-тесты для 15 новых blueprints."""
 
 from __future__ import annotations
 

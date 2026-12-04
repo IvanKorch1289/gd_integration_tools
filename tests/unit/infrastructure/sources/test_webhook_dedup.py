@@ -1,4 +1,4 @@
-"""Unit-тесты для webhook dedup (cycle-22 P1-1 fix).
+"""Unit-тесты для webhook dedup.
 
 Self-contained — does NOT import webhook module (which has chain
 import of watchfiles not in test env). Tests the dedup algorithm

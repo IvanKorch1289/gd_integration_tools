@@ -1,4 +1,4 @@
-"""D-A8-11 fix (cycle 1): WatchError retry-loop без iteration cap — DoS vector.
+"""D-A8-11 fix: WatchError retry-loop без iteration cap — DoS vector.
 
 Ранее _mark_resolved_transactional использовал bare 'while True: ... continue'
 без iteration cap. Persistent contention приводил к tight loop → CPU
@@ -33,7 +33,7 @@ def _make_signal_data() -> dict[str, Any]:
 
 
 class TestHITLWatchCap:
-    """D-A8-11 fix (cycle 1): WatchError retry-loop iteration cap."""
+    """D-A8-11 fix: WatchError retry-loop iteration cap."""
 
     @pytest.mark.asyncio
     async def test_default_max_watch_retries(self) -> None:

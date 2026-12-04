@@ -1,4 +1,4 @@
-"""Tests for cache_expire_seconds migration from RedisSettings → CacheSettings (cycle 164).
+"""Tests for cache_expire_seconds migration from RedisSettings → CacheSettings.
 
 ADR-0352 consolidation plan item #2: cache_expire_seconds — это CACHE
 concern, не redis-специфичный. Мигрировал из RedisSettings в CacheSettings
@@ -111,7 +111,7 @@ class TestDecoratorUsesCacheSettings:
         assert decorator_path.exists()
         source = decorator_path.read_text(encoding="utf-8")
 
-        # Cycle 164: decorator reads from settings.cache (canonical).
+        # decorator reads from settings.cache (canonical).
         assert "settings.cache.cache_expire_seconds" in source, (
             "Cycle 164 regression: decorator.py must read "
             "settings.cache.cache_expire_seconds (canonical)."

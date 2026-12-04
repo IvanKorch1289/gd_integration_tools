@@ -1,4 +1,4 @@
-"""Тесты Sprint 11 K4 W6 — CompositeModelRegistry."""
+"""Тесты — CompositeModelRegistry."""
 
 from __future__ import annotations
 

@@ -1,4 +1,4 @@
-"""Tests for core/enums/external_db.py (S97 — coverage push).
+"""Tests for core/enums/external_db.py (coverage push).
 
 Покрывает: StrEnum, Pydantic BaseModel валидаторы, Enum whitelist,
 property methods (qualified_name, is_read_operation).

@@ -1,4 +1,4 @@
-"""Тесты PoolHealthMonitor (K8 Wave 5, S1-R6).
+"""Тесты PoolHealthMonitor (R6).
 
 Покрывают три ключевых сценария DoD:
 - singleton не запускает background-task при default-OFF flag;

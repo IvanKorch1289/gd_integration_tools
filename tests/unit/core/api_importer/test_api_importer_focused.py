@@ -1,4 +1,4 @@
-"""Focused tests for ``core.api_importer`` (Wave 2 DX)."""
+"""Focused tests for ``core.api_importer`` (DX)."""
 
 from __future__ import annotations
 

@@ -1,4 +1,4 @@
-"""Unit-тесты SmartSessionManager (S11 K2 W2).
+"""Unit-тесты SmartSessionManager.
 
 Покрывает:
     1. read_routes_to_replica — read-mode → replica sessionmaker.
@@ -32,7 +32,7 @@ class _FakeSession:
 
 @pytest.fixture(autouse=True)
 def _disable_lag_probe(monkeypatch: pytest.MonkeyPatch) -> None:
-    """K2 S19: lag-probe трогает primary на первом read — отключаем flag.
+    """lag-probe трогает primary на первом read — отключаем flag.
 
     Эти тесты проверяют routing/breaker в изоляции; lag-budget path
     (``_update_lag_status`` открывает primary-сессию) здесь не тестируется.

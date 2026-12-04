@@ -1,4 +1,4 @@
-"""Unit-тесты для ``_resolve_known_hosts`` (Sprint 17 W1 b2 partial closure).
+"""Unit-тесты для ``_resolve_known_hosts`` (b2 partial closure).
 
 Покрывают V1 security constraint: SFTP-клиент должен требовать явный путь
 к ``known_hosts`` в production-профилях и допускать skip только в

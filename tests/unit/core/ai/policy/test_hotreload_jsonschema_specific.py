@@ -1,4 +1,4 @@
-"""S77 W4 — tests для hot-reload + JSON-Schema + specificity-based resolution
+"""tests для hot-reload + JSON-Schema + specificity-based resolution
 (FINAL_REPORT_V2 P0-C closure, ADR-0067).
 """
 
@@ -39,7 +39,7 @@ def test_json_schema_is_valid_object() -> None:
 
 
 def test_json_schema_includes_tools_subschema() -> None:
-    """JSON Schema includes tools sub-schema (S76 ToolsSpec)."""
+    """JSON Schema includes tools sub-schema (ToolsSpec)."""
     schema = export_aipolicy_json_schema()
     # Either direct or via $defs
     assert "tools" in schema["properties"]

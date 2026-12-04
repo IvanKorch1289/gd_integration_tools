@@ -11,7 +11,7 @@
 тестируем функцию ``_register_outbox_dispatcher`` через monkeypatching
 outbox_settings + worker functions (не импортируем lifespan.py напрямую).
 
-S38 lesson: function-local import → patch source module, not consumer.
+lesson: function-local import → patch source module, not consumer.
 """
 
 from __future__ import annotations
@@ -37,7 +37,7 @@ def _load_lifespan_isolated() -> ModuleType:
     (которые содержат сломанные imports — graphql_router и т.п.).
     Только ``lifespan.py`` + ``startup.py`` грузятся по реальному пути.
 
-    S111 W2: ``_register_outbox_dispatcher`` переехал из ``lifespan.py``
+    ``_register_outbox_dispatcher`` переехал из ``lifespan.py``
     в ``startup.py``. lifespan.py ре-экспортирует её для backward compat.
     Тест грузит ОБА модуля, чтобы покрыть и реальный код, и re-export.
     """
@@ -49,7 +49,7 @@ def _load_lifespan_isolated() -> ModuleType:
     # NOTE: bootstrap/protocols/watchers импортируются из
     # ``src.backend.plugins.composition.lifecycle.*`` (не из
     # ``src.backend.plugins.composition.*``).
-    # S111 W2: ``startup`` module is now a sibling (S111 W2 extract).
+    # ``startup`` module is now a sibling (extract).
     broken_pkgs_and_subs = {
         "src.backend.plugins.composition": True,  # package (has __path__)
         "src.backend.plugins.composition.lifecycle": True,
@@ -66,7 +66,7 @@ def _load_lifespan_isolated() -> ModuleType:
             sys.modules[mod_name] = _stub_mod
 
     # 2. Stub имена, которые lifespan.py / startup.py импортируют на module-level.
-    # S111 W2: startup.py использует ТОЛЬКО lazy imports внутри функций
+    # startup.py использует ТОЛЬКО lazy imports внутри функций
     # (для избежания pre-existing import-bugs в composition package).
     # Поэтому module-level stubs нужны ТОЛЬКО для lifespan.py.
     module_level_stubs: dict[str, object] = {
@@ -333,7 +333,7 @@ async def test_cutover_legacy_path_when_disabled(
 async def test_cutover_dispatcher_path_when_enabled(
     fresh_app: MagicMock, enable_dispatcher: None, mock_lifespan_logger: MagicMock
 ) -> None:
-    """``enabled=True`` → ``start_outbox_dispatcher`` (S64 W1+W3 path)."""
+    """``enabled=True`` → ``start_outbox_dispatcher`` (path)."""
     # Verify fixture applied
 
     with patch(

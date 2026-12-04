@@ -1,6 +1,6 @@
-"""Unit tests for BreakerPolicyAdapter (S52 W1, cycle 285).
+"""Unit tests for BreakerPolicyAdapter.
 
-S52 W1: tests updated for WRAPPER-based adapter. Manual state machine
+tests updated for WRAPPER-based adapter. Manual state machine
 on top of core.Breaker._state/_set_state API.
 
 Tests cover:

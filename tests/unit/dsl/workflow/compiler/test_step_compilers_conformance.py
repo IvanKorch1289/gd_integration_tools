@@ -1,6 +1,6 @@
-"""Sprint 19 iteration 14: step_compilers subpackage conformance test.
+"""iteration 14: step_compilers subpackage conformance test.
 
-After P1-11 (Sprint 16) split step_compilers.py (885 LOC) into 4 files
+After P1-11 split step_compilers.py (885 LOC) into 4 files
 (__init__.py + activity.py + flow.py + governance.py), verify the
 contract is preserved:
 * 13 compile functions registered

@@ -1,4 +1,4 @@
-"""S91 W4 — User TenantMixin + processors 'del context' fix regression tests.
+"""User TenantMixin + processors 'del context' fix regression tests.
 
 V2 P0 #6 continue: User тепер TenantMixin subclass (2/7 моделей).
 V2 P0 #7 fix: 10 processors замість 'del context' використовують '_ = context'.
@@ -67,7 +67,7 @@ PROCESSOR_FILES_WITH_CONTEXT = [
 
 @pytest.mark.unit
 def test_no_processor_uses_del_context() -> None:
-    """Жоден з 10 processors не використовує 'del context' (regression S91 W3)."""
+    """Жоден з 10 processors не використовує 'del context' (regression)."""
     import importlib
     import inspect
 

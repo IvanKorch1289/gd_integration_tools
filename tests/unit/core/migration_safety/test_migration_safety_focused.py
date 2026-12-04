@@ -1,4 +1,4 @@
-"""Focused tests for ``core.migration_safety`` (Wave 4 #33)."""
+"""Focused tests for ``core.migration_safety``."""
 
 from __future__ import annotations
 

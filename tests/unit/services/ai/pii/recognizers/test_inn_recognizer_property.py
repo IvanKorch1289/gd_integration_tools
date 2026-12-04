@@ -1,4 +1,4 @@
-"""Property-based tests for _inn_checksum_valid (Sprint 42 W1 C-4).
+"""Property-based tests for _inn_checksum_valid (C-4).
 
 Covers invariants of the ФНС checksum algorithm (10/12 digit ИНН):
 - Length: only 10/12 digits accepted, all other lengths rejected

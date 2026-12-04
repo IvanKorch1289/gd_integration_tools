@@ -1,4 +1,4 @@
-"""Unit-тесты ``core.messaging`` — coverage ratchet (S49 W5).
+"""Unit-тесты ``core.messaging`` — coverage ratchet.
 
 core/messaging/__init__.py — messaging contracts facade: re-exports
 Protocol + Pydantic models + Fake implementations for unit tests

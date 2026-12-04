@@ -1,4 +1,4 @@
-"""TDD characterization для services/core/admin.py lazy proxy (Sprint 225 Tier 3)."""
+"""TDD characterization для services/core/admin.py lazy proxy (Tier 3)."""
 
 from __future__ import annotations
 

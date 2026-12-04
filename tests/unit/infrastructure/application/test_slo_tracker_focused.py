@@ -1,4 +1,4 @@
-"""Focused tests for SLOTracker (PERF-6.6 Sprint 17 coverage ratchet).
+"""Focused tests for SLOTracker (PERF-6.6 coverage ratchet).
 
 Coverage target: slo_tracker.py 29% → 70%+.
 """

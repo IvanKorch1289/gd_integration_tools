@@ -1,4 +1,4 @@
-"""Unit-тесты per-route :class:`TimeoutMiddleware` (S18 W6).
+"""Unit-тесты per-route :class:`TimeoutMiddleware`.
 
 Покрытие:
     * Flag OFF → legacy behaviour (single global timeout).

@@ -514,7 +514,7 @@ def test_agent_pipeline_template_contract() -> None:
 def test_sensor_polling_template_contract() -> None:
     """``sensor_polling``: sensor c предикатом готовности и timeout_s.
 
-    Контракт предиката (волна 34, аудит F-07): движок вызывает предикат
+    Контракт предиката (аудит F-07): движок вызывает предикат
     как activity с **пустым** payload (``execute_activity(predicate, {})``) →
     предикат не может зависеть от входных данных, он проверяет внешнее
     состояние. Поэтому допустимы два вида: зарегистрированный action-id

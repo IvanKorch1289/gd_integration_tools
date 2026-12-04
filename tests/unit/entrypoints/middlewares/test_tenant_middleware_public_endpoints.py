@@ -1,6 +1,6 @@
-"""S88 W4 — public/system endpoints exemption перевірка (cycle 38: pure ASGI).
+"""public/system endpoints exemption перевірка.
 
-S88 W4 (V2 P0 #6): public/system endpoints мають працювати БЕЗ tenant context.
+(V2 P0 #6): public/system endpoints мають працювати БЕЗ tenant context.
 Перевіряємо що:
 1. public routes (без X-Tenant-ID) — НЕ ламаються
 2. system_mcp namespace — НЕ потребує tenant
@@ -93,7 +93,7 @@ async def test_tenant_middleware_uses_header() -> None:
 async def test_tenant_middleware_uses_state() -> None:
     """Без header, но с request.state.tenant_id → middleware использует state.
 
-    Cycle 38: inner auth middleware (downstream) устанавливает
+    inner auth middleware (downstream) устанавливает
     state['tenant_id'] ПЕРЕД нашим send-wrapper, поэтому resolution
     в send-wrapper видит актуальное значение.
     """
@@ -122,7 +122,7 @@ async def test_tenant_middleware_uses_state() -> None:
 def test_tenant_middleware_does_not_break_on_init() -> None:
     """TenantMiddleware __init__ не ломается без app.
 
-    Cycle 38: middleware больше не имеет .dispatch (pure ASGI).
+    middleware больше не имеет .dispatch.
     """
     middleware = TenantMiddleware(app=AsyncMock(), default_tenant="default")
     assert middleware._default == "default"

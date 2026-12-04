@@ -1,4 +1,4 @@
-"""Unit-тесты per-tenant pool metrics (S72 W1).
+"""Unit-тесты per-tenant pool metrics.
 
 Проверяют:
 

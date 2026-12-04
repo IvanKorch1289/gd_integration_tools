@@ -1,4 +1,4 @@
-"""Tests for core/observability/correlation.py (S100 — coverage push).
+"""Tests for core/observability/correlation.py (coverage push).
 
 contextvars-based correlation_id / request_id / tenant_id + start_span context manager.
 """

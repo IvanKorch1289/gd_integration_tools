@@ -1,4 +1,4 @@
-"""Tests для tools/check_layer_imports.py (S58 W2 typer+rich миграция).
+"""Tests для tools/check_layer_imports.py (typer+rich миграция).
 
 Coverage:
 * Exit codes 0/1/2 (clean / violations / error);

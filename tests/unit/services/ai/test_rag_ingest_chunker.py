@@ -1,4 +1,4 @@
-"""Regression-тест cycle-4/D-AUDIT-140: IngestMixin.chunk_text использует RecursiveChunker.
+"""Regression-тест D-AUDIT-140: IngestMixin.chunk_text использует RecursiveChunker.
 
 Проверяет что naive sliding-window chunker заменён на рекурсивный chunker
 через фабрику ``get_chunker("recursive", ...)``.
@@ -19,12 +19,12 @@ def _mixin() -> IngestMixin:
 
 
 def test_chunk_text_short_text_single_chunk() -> None:
-    """cycle-4/D-AUDIT-140: короткий текст → один чанк."""
+    """D-AUDIT-140: короткий текст → один чанк."""
     assert _mixin().chunk_text("короткий") == ["короткий"]
 
 
 def test_chunk_text_paragraphs_preserved() -> None:
-    """cycle-4/D-AUDIT-140: RecursiveChunker не разрезает абзацы посередине."""
+    """D-AUDIT-140: RecursiveChunker не разрезает абзацы посередине."""
     text = (
         "Первый параграф. Содержит несколько предложений.\n\n"
         "Второй параграф. Тоже содержит текст.\n\n"
@@ -39,7 +39,7 @@ def test_chunk_text_paragraphs_preserved() -> None:
 
 
 def test_chunk_text_long_text_produces_multiple_chunks() -> None:
-    """cycle-4/D-AUDIT-140: длинный текст → несколько чанков через рекурсию."""
+    """D-AUDIT-140: длинный текст → несколько чанков через рекурсию."""
     text = ("Предложение номер один. " * 50 + "\n\n") * 5
     chunks = _mixin().chunk_text(text)
     assert len(chunks) > 1

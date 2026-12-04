@@ -1,6 +1,6 @@
 """Regression-тесты: docs/adr/WIKI.md не должен содержать битую ссылку на PLAN.md.
 
-Контекст (Sprint 7 / Docs 3):
+Контекст (Docs 3):
 * PLAN.md не существует в репозитории (проверено: `ls /home/user/dev/gd_integration_tools/PLAN.md` → ENOENT).
 * WIKI.md генерируется из `tools/build_adr_wiki.py` (auto-generated footer).
 * Без root-cause fix в build_adr_wiki.py следующий sync (adr-sync.yml) вернёт битую ссылку.

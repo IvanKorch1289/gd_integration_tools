@@ -1,4 +1,4 @@
-"""Unit-тесты на :class:`PydanticAIClient` (S32 W1).
+"""Unit-тесты на :class:`PydanticAIClient`.
 
 Тестируют:
 - happy path (primary model OK)

@@ -1,4 +1,4 @@
-"""Unit-тесты httpx_cache_adapter (Sprint 9 K2 W5)."""
+"""Unit-тесты httpx_cache_adapter."""
 
 from __future__ import annotations
 

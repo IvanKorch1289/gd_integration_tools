@@ -1,4 +1,4 @@
-"""Regression tests for P0 tool_name mandatory enforcement (cycle 30).
+"""Regression tests for P0 tool_name mandatory enforcement.
 
 Reproduces the original vulnerability: tool whitelist bypassed via
 ``workflow_id`` fallback when ``tool_name`` is absent.

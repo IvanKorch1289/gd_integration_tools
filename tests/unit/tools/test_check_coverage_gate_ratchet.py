@@ -1,4 +1,4 @@
-r"""Regression tests для coverage-gate flags (Sprint 41 W1 Item 5).
+r"""Regression tests для coverage-gate flags.
 
 Покрывает:
 1. \`--update-ratchet\` flag bumps coverage_percent + appends ratchet_history.
@@ -204,7 +204,7 @@ class TestUpdateRatchetCliIntegration:
     """CLI integration tests для --update-ratchet."""
 
     def test_cli_help_shows_update_ratchet_flag(self) -> None:
-        r"""\`--help\` lists \`--update-ratchet\` flag (Sprint 41 W1 Item 5)."""
+        r"""\`--help\` lists \`--update-ratchet\` flag."""
         result = subprocess.run(
             [sys.executable, "tools/check_coverage_gate.py", "main", "--help"],
             capture_output=True,

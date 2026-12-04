@@ -1,4 +1,4 @@
-"""Unit-тесты RAGAS evaluator (Wave 6 GAP-AI)."""
+"""Unit-тесты RAGAS evaluator (GAP-AI)."""
 
 from __future__ import annotations
 

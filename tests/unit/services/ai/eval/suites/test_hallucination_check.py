@@ -1,6 +1,6 @@
-"""Tests for hallucination_check eval suite (cycle 62).
+"""Tests for hallucination_check eval suite.
 
-S173 K4 W1 — Fabrication detection в RAG-ответах через
+Fabrication detection в RAG-ответах через
 context overlap (faithfulness + fabrication_rate metrics).
 
 This suite is critical for banking-grade AI quality:
@@ -8,7 +8,7 @@ This suite is critical for banking-grade AI quality:
 - fabrication_rate = fraction of output tokens NOT in context
 - Lower fabrication_rate = better answer (grounded in context)
 
-Cycle 62 invariant: these tests catch regressions in the
+invariant: these tests catch regressions in the
 fabrication detection metric that could lead to silent hallucinations
 in production.
 """
@@ -21,7 +21,7 @@ pytestmark = pytest.mark.unit
 
 
 class TestHallucinationCheckSuite:
-    """S173 K4 W1 — hallucination_check eval suite."""
+    """hallucination_check eval suite."""
 
     def test_suite_name(self) -> None:
         """Suite metadata: name and description are set."""

@@ -1,4 +1,4 @@
-"""P0-NEW-4 (cycle 242): WF-4 documentation test.
+"""P0-NEW-4: WF-4 documentation test.
 
 WF-4 finding from cycle 242 audit: feature flag disabled route → 404 (not 503).
 

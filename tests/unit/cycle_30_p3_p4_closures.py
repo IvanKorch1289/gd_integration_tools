@@ -1,6 +1,6 @@
 """Unit-тесты для cycle 30 P3 + P4 closures.
 
-P3: Browser RPA full DSL builder methods (browser_launch, wait_for_selector, print_pdf)
+Browser RPA full DSL builder methods (browser_launch, wait_for_selector, print_pdf)
 P4-#3: vulture CI gate target exists in Makefile
 P4-#4: Protocol definitions exist in RouteBuilder module
 """
@@ -11,7 +11,7 @@ import os
 
 
 class TestBrowserRPABuilderMethods:
-    """P3: Builder must have all browser RPA methods."""
+    """Builder must have all browser RPA methods."""
 
     def test_browser_launch_exists(self):
         path = "src/backend/dsl/builders/ai_rpa/rpa.py"
@@ -51,7 +51,7 @@ class TestBrowserRPABuilderMethods:
 
 
 class TestBrowserRPAProcessors:
-    """P3: All 8 processors must exist in rpa_browser.py."""
+    """All 8 processors must exist in rpa_browser.py."""
 
     def test_all_processors_present(self):
         path = "src/backend/dsl/engine/processors/rpa_browser.py"

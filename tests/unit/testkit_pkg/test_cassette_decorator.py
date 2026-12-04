@@ -1,4 +1,4 @@
-"""Тесты для @cassette decorator (S10 K5 W6)."""
+"""Тесты для @cassette decorator."""
 
 from __future__ import annotations
 

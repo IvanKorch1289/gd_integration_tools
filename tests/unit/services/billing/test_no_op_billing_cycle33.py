@@ -1,4 +1,4 @@
-"""Unit tests for NoOpBillingFacade + DI provider (cycle 33, B-07).
+"""Unit tests for NoOpBillingFacade + DI provider (B-07).
 
 Тесты покрывают:
 

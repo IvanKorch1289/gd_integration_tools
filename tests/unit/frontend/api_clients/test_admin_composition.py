@@ -1,4 +1,4 @@
-"""Tests for AdminClient composition (Sprint 46 W4 refactor).
+"""Tests for AdminClient composition (refactor).
 
 AdminClient теперь composition facade: 8 методов делегируют в
 FlagsClient / MetricsClient / ConfigClient. Эти тесты верифицируют

@@ -1,4 +1,4 @@
-"""Tests for new DSL wrappers over libs (Sprint 170 S170 — agent layer).
+"""Tests for new DSL wrappers over libs (agent layer).
 
 Coverage:
 - LangGraph agent invocation DSL (wraps services.ai.ai_graph.build_and_run_agent)

@@ -1,6 +1,6 @@
 """Request-логирование идёт через structlog-стек, тела — замаскированы.
 
-ADR-0392 (волна 18, кластер G3 — логирование).
+ADR-0392 (кластер G3 — логирование).
 
 Дефект: ``InnerRequestLoggingMiddleware`` брал логгер через
 ``get_app_logger_provider()`` → legacy ``external_apis.logging_service``

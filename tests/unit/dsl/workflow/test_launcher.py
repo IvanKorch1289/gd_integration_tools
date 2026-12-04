@@ -1,4 +1,4 @@
-"""Tests for WorkflowLauncher (S19 K3 W1: SemVer range resolution)."""
+"""Tests for WorkflowLauncher (SemVer range resolution)."""
 
 import pytest
 
@@ -10,7 +10,7 @@ from src.backend.dsl.workflow.launcher import (
 
 
 class TestWorkflowLauncher:
-    """K3 S19 W1: WorkflowLauncher SemVer range resolution tests."""
+    """WorkflowLauncher SemVer range resolution tests."""
 
     def test_resolve_no_spec_returns_installed_version(self) -> None:
         """When no spec is provided, returns installed version."""

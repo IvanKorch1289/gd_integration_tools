@@ -1,4 +1,4 @@
-"""Тесты PII streaming async-generator (Sprint 3 W1 К1).
+"""Тесты PII streaming async-generator (К1).
 
 Покрывает три сценария:
 

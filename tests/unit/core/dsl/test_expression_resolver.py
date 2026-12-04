@@ -1,6 +1,6 @@
 """Tests for ``src.backend.core.dsl.expression_resolver``.
 
-S127 W2: Async DSL expression resolver для ``${var('key')}`` syntax.
+Async DSL expression resolver для ``${var('key')}`` syntax.
 Поддерживает var() expressions, env:VAR_NAME, passthrough для
 body/properties/secret.
 

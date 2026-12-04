@@ -1,6 +1,6 @@
 """Tests for ``src.backend.core.auth.ad_directory``.
 
-Sprint 225: ``__getattr__``-based lazy proxy для services.auth.ad_directory_client.
+``__getattr__``-based lazy proxy для services.auth.ad_directory_client.
 Устраняет layer-violation ``core → services``: импорт services
 происходит ТОЛЬКО при lookup атрибута, а не на module-load.
 

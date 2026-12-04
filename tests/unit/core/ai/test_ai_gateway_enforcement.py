@@ -1,4 +1,4 @@
-"""S85 W4: full test suite для AIGateway enforcement (V2 P0 #1).
+"""full test suite для AIGateway enforcement (V2 P0 #1).
 
 Tests:
 1. AIGateway.invoke() бросает AIGatewayEnforcementRequiredError
@@ -19,7 +19,7 @@ pytestmark = pytest.mark.unit
 
 
 def test_legacy_invoke_removed() -> None:
-    """W1: _legacy_invoke метод удалён из AIGateway."""
+    """_legacy_invoke метод удалён из AIGateway."""
     from src.backend.core.ai.gateway import AIGateway
 
     assert not hasattr(AIGateway, "_legacy_invoke"), (
@@ -28,7 +28,7 @@ def test_legacy_invoke_removed() -> None:
 
 
 def test_enforcement_required_error_exported() -> None:
-    """W1: AIGatewayEnforcementRequiredError в public API."""
+    """AIGatewayEnforcementRequiredError в public API."""
     from src.backend.core.ai.errors import AIGatewayEnforcementRequiredError
 
     assert AIGatewayEnforcementRequiredError is not None
@@ -37,7 +37,7 @@ def test_enforcement_required_error_exported() -> None:
 
 @pytest.mark.asyncio
 async def test_aigateway_invoke_blocks_when_enforce_false() -> None:
-    """W1: AIGateway.invoke() бросает enforcement error при enforce=False.
+    """AIGateway.invoke бросает enforcement error при enforce=False.
 
     Используем mock для feature_flags.ai_gateway_enforce=False.
     """
@@ -62,7 +62,7 @@ async def test_aigateway_invoke_blocks_when_enforce_false() -> None:
 
 
 def test_ai_graph_enforcement_check_exists() -> None:
-    """W2: ai_graph.build_and_run_agent содержит enforcement check.
+    """ai_graph.build_and_run_agent содержит enforcement check.
 
     Smoke-test: модуль импортируется + содержит pre-flight check.
     """
@@ -76,7 +76,7 @@ def test_ai_graph_enforcement_check_exists() -> None:
 
 
 def test_base_pydantic_agent_enforcement_check_exists() -> None:
-    """W2: BasePydanticAgent._ensure_gateway содержит enforcement check."""
+    """BasePydanticAgent._ensure_gateway содержит enforcement check."""
     import inspect
 
     from src.backend.services.ai.agents_pydantic.base import BasePydanticAgent
@@ -87,7 +87,7 @@ def test_base_pydantic_agent_enforcement_check_exists() -> None:
 
 
 def test_litellm_model_enforcement_check_exists() -> None:
-    """W2: LiteLLMModel.request содержит enforcement check."""
+    """LiteLLMModel.request содержит enforcement check."""
     import inspect
 
     from src.backend.services.ai.agents_pydantic.adapter import LiteLLMModel

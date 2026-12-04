@@ -1,6 +1,6 @@
 """Unit tests for WebhookRelay DLQ lifecycle (services/integrations/webhook_relay.py).
 
-cycle-8/D-AUDIT-802 — фикс silent-loss в DLQ:
+D-AUDIT-802 — фикс silent-loss в DLQ:
 
 * (a) ``_memory_dlq`` ограничен ``deque(maxlen=_DLQ_MAX_LEN)``;
 * (b) ``_dlq_remove`` логирует LREM-сбои на уровне ``error`` + ``exc_info``;

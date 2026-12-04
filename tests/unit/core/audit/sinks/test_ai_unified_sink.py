@@ -1,7 +1,7 @@
 """Tests for core.audit.sinks.ai_unified_sink.UnifiedAISink.
 
 Layer 2 (Core Kernel) coverage: audit sink that dual-writes AI invocation
-events to ClickHouse + Langfuse. Cycle 41 review identified this file as
+events to ClickHouse + Langfuse. review identified this file as
 having zero direct test coverage — security-relevant (audit-trail risk).
 
 Tests focus on:

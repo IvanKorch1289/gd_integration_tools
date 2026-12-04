@@ -1,6 +1,6 @@
 """Regression-тесты для cycle 33 P1A: exception envelope.
 
-Покрывает B-12 fix (cycle 34): non-BaseError → 500 c error_id
+Покрывает B-12 fix: non-BaseError → 500 c error_id
 (uuid4) в envelope + propagation correlation_id из ASGI scope.
 
 Source: src/backend/entrypoints/middlewares/exception_handler.py
@@ -55,7 +55,7 @@ def _make_receive():
 
 
 class TestExceptionHandlerEnvelopeCycle33:
-    """Cycle 33 P1A: non-BaseError → 500 c error_id envelope."""
+    """P1A: non-BaseError → 500 c error_id envelope."""
 
     @pytest.mark.asyncio
     async def test_non_base_error_returns_500_with_error_id_envelope(self) -> None:
@@ -79,7 +79,7 @@ class TestExceptionHandlerEnvelopeCycle33:
         assert body is not None
         parsed = json.loads(body["body"].decode("utf-8"))
 
-        # Новый envelope (B-12 fix, cycle 34).
+        # Новый envelope (B-12 fix).
         assert parsed["code"] == "internal_error"
         assert parsed["detail"] == "Internal server error"
         # error_id — валидный uuid4 hex (version 4).

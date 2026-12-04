@@ -1,4 +1,4 @@
-"""Focused tests for ``core.outbox_verify`` (Wave 1 P0 #3)."""
+"""Focused tests for ``core.outbox_verify``."""
 
 from __future__ import annotations
 

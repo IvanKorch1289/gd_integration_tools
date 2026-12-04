@@ -1,6 +1,6 @@
 """Smoke-тесты для проверки semver plugin.toml манифестов.
 
-K1 Sprint-3 Wave 5 (S3-W5): проверяет базовую работоспособность
+K1 Sprint-3 (S3-W5): проверяет базовую работоспособность
 tools/checks/check_plugin_semver.py и
 src/backend/core/plugin_runtime/semver_checker.py.
 

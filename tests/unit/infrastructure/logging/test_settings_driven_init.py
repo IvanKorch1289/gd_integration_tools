@@ -1,4 +1,4 @@
-"""Settings-driven init tests (cycle 162 audit).
+"""Settings-driven init tests (audit).
 
 Проверяет, что :func:`init_application_logging` корректно читает все
 параметры из settings (LogStorageSettings, AppBaseSettings, profile) без
@@ -117,7 +117,7 @@ class TestSettingsDrivenInitFailureTolerant:
     def test_init_with_settings_not_available_uses_defaults(self) -> None:
         """Если settings module не загружен — использует явные defaults.
 
-        Cycle 162 design: use_settings=True пытается загрузить settings
+        design: use_settings=True пытается загрузить settings
         внутри try/except. Если settings не доступны (например, в
         минимальном unit-test окружении), использует явные defaults
         из параметров сигнатуры.

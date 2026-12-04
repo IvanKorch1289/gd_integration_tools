@@ -1,6 +1,6 @@
-"""Unit-тесты ``services.ai.guardrails`` — coverage ratchet (Post-Plan A Sprint 23).
+"""Unit-тесты ``services.ai.guardrails`` — coverage ratchet (Post-Plan A).
 
-core/ai/guardrails service package facade (Sprint 11 K1 W2): re-exports
+core/ai/guardrails service package facade: re-exports
 4 symbols (GuardrailsConfig + GuardrailsThresholds Pydantic models +
 LakeraClient class + LakeraResult dataclass). ~5 stmts, 0% coverage.
 

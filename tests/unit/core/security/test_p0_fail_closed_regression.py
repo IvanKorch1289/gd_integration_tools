@@ -1,6 +1,6 @@
 """Regression tests для P0 fail-closed semantics (Phase 0 verification 2026-08-17).
 
-Sprint 203 README заявляет 6/6 P0 security закрытыми. Эти тесты
+README заявляет 6/6 P0 security закрытыми. Эти тесты
 фиксируют fail-closed поведение чтобы регрессия (например, при
 рефакторинге) была немедленно поймана в CI.
 
@@ -25,7 +25,7 @@ class TestToolPolicyFailClosed:
     """P0 (1): tool policy пустой whitelist+blacklist → fail-closed."""
 
     def test_enforce_tool_policy_disallowed_tool_raises(self) -> None:
-        """Sprint 203 cycle 30 fix — tool в blacklist → ToolPolicyViolationError."""
+        """tool в blacklist → ToolPolicyViolationError."""
         from src.backend.core.ai.policy.enforcer.tools_policy import enforce_tool_policy
         from src.backend.core.ai.policy.spec import ToolsSpec
 
@@ -87,7 +87,7 @@ class TestInProcessSandboxFailClosed:
     def test_in_process_sandbox_default_settings_raise(
         self, monkeypatch: pytest.MonkeyPatch
     ) -> None:
-        """Sprint 172 ARC-008 fix — production env должен блокировать
+        """ARC-008 fix — production env должен блокировать
         zero-isolation construction."""
         from src.backend.services.ai.agent_sandbox import InProcessAgentSandbox
 

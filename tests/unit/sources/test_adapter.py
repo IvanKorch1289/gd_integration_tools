@@ -1,4 +1,4 @@
-"""W23 — SourceToInvokerAdapter."""
+"""SourceToInvokerAdapter."""
 
 from __future__ import annotations
 

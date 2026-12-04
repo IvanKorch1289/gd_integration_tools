@@ -1,4 +1,4 @@
-"""Edge-case tests for ``DeadlineBudget`` (Sprint 12 — coverage ratchet).
+"""Edge-case tests for ``DeadlineBudget`` (coverage ratchet).
 
 Coverage:
     - ``asyncio_timeout`` CM defensive path: ``__aexit__`` raises

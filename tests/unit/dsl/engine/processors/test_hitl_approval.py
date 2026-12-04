@@ -1,4 +1,4 @@
-"""Unit-тесты HitlApprovalProcessor (S133 W4).
+"""Unit-тесты HitlApprovalProcessor.
 
 Покрытие:
     * approve → exchange.properties["hitl_approval"].

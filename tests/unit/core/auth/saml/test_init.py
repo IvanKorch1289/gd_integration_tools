@@ -1,6 +1,6 @@
-"""Unit-тесты ``core.auth.saml`` — coverage ratchet (S48 W31).
+"""Unit-тесты ``core.auth.saml`` — coverage ratchet.
 
-core/auth/saml/__init__.py — Sprint 9 K1 W1 facade: re-exports SAML
+core/auth/saml/__init__.py — facade: re-exports SAML
 классы (SamlBackend, SamlConfig, SamlAuthResult, SamlError, IdpMetadata
 из saml_backend + SamlSpHandler, SpInitiatedLoginResult из sp_handler).
 11 statements, 0% coverage.
@@ -52,7 +52,7 @@ class TestSamlFacadeAllExports:
         assert len(auth_saml.__all__) == 7
 
     def test_module_docstring_present(self) -> None:
-        """Module docstring описывает Sprint 9 K1 W1 SAML package decomp."""
+        """Module docstring описывает SAML package decomp."""
         assert auth_saml.__doc__ is not None
         assert "Sprint 9" in auth_saml.__doc__
 

@@ -1,10 +1,10 @@
-"""Smoke tests for cache facade (cycle 163 → cycle 167).
+"""Smoke tests for cache facade (→).
 
-Cycle 163 cache audit found two ``UnifiedCacheFacade`` classes. After
-ADR-0352 Stages 1-4 (cycles 163-167), canonical ABC остаётся в core,
+cache audit found two ``UnifiedCacheFacade`` classes. After
+ADR-0352 Stages 1-4 (167), canonical ABC остаётся в core,
 production impl — в services (extends ABC).
 
-Cycle 167 (Stage 4): core-facade concrete impls (MemoryCacheFacade,
+(Stage 4): core-facade concrete impls (MemoryCacheFacade,
 FallbackCacheFacade, RedisCacheFacade) REMOVED. ABC + CacheError +
 CacheInvalidationPolicy — единственное что осталось.
 
@@ -58,7 +58,7 @@ class TestCoreUnifiedCacheFacadeExists:
         assert CacheInvalidationPolicy is not None
 
     def test_concrete_impls_removed(self) -> None:
-        """Cycle 167 (Stage 4): MemoryCacheFacade, FallbackCacheFacade,
+        """(Stage 4): MemoryCacheFacade, FallbackCacheFacade,
         RedisCacheFacade REMOVED из core.cache.facade.
         """
         # Direct submodule imports should fail.
@@ -82,7 +82,7 @@ class TestCoreUnifiedCacheFacadeExists:
             )
 
     def test_disk_cache_facade_removed(self) -> None:
-        """Cycle 164: DiskCacheFacade (core) удалена."""
+        """DiskCacheFacade (core) удалена."""
         with pytest.raises(ImportError):
             from src.backend.core.cache.facade import DiskCacheFacade  # noqa: F401
 
@@ -173,7 +173,7 @@ class TestFacadesAreDifferent:
         assert "bytes" in str(sig.return_annotation)
 
     def test_services_is_core_subclass(self) -> None:
-        """Cycle 165 (Stage 2): services.UnifiedCacheFacade IS-A core ABC."""
+        """(Stage 2): services.UnifiedCacheFacade IS-A core ABC."""
         from src.backend.core.cache import UnifiedCacheFacade as Core
         from src.backend.services.cache import UnifiedCacheFacade as Services
 

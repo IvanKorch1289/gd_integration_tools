@@ -1,4 +1,4 @@
-"""D-AUDIT-A2-01 fix (cycle 1): sms_sink uses OutboundHttpClient для WAF coverage.
+"""D-AUDIT-A2-01 fix: sms_sink uses OutboundHttpClient для WAF coverage.
 
 Ранее sms_sink использовал прямой ``httpx.AsyncClient`` в 2 местах —
 это обходило WAF-coverage gate (``tools/check_waf_coverage.py`` exit 1).
@@ -12,7 +12,7 @@ import inspect
 
 
 class TestSmsSinkUsesOutboundHttpClient:
-    """D-AUDIT-A2-01 fix (cycle 1): sms_sink использует OutboundHttpClient."""
+    """D-AUDIT-A2-01 fix: sms_sink использует OutboundHttpClient."""
 
     def test_no_direct_httpx_client_in_send(self) -> None:
         """SmsSink.send не использует httpx.AsyncClient напрямую."""

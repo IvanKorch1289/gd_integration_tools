@@ -81,7 +81,7 @@ class FakeWebSocket:
         self.sent.append(data)
 
     async def close(self, code: int = 1000, reason: str | None = None) -> None:
-        # Cycle 111: production ws_handler.py:126 calls
+        # production ws_handler.py:126 calls
         # ``await websocket.close(code=1008, reason="auth_required")``
         # (Starlette WebSocket API). FakeWebSocket previously took
         # no args → TypeError on auth-rejection path.

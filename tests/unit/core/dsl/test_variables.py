@@ -72,7 +72,7 @@ class TestVariableScope:
         """Pre-fix: parse silently fell back to global. Post-fix: raises ValueError.
 
         Failing-fast предпочтительнее silent swallow — помогает заметить
-        misconfig в YAML/ENV (S36-W17 follow-up).
+        misconfig в YAML/ENV.
         """
         with pytest.raises(ValueError, match="Invalid VariableScope"):
             VariableScope.parse("anything")

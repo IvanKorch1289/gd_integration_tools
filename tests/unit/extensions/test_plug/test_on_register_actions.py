@@ -1,4 +1,4 @@
-"""Регрессионные тесты для extensions/test_plug — entry-class + on_register_actions (Sprint 8 Extensions 1).
+"""Регрессионные тесты для extensions/test_plug — entry-class + on_register_actions (Extensions 1).
 
 Контракт:
 
@@ -10,7 +10,7 @@
   ``BasePlugin`` (``src.backend.core.interfaces.plugin.BasePlugin``).
 
 Эти тесты ловят регрессии, при которых файл плагина теряет канонический
-импорт ``BasePlugin`` (Sprint 36 BugBash: ``gd_integration_tools.*`` namespace
+импорт ``BasePlugin`` (BugBash: ``gd_integration_tools.*`` namespace
 не существует — единственный рабочий путь ``src.backend.core.interfaces.plugin``)
 или entry-class из манифеста расходится с реальным модулем.
 
@@ -71,7 +71,7 @@ class _StubRegistry:
 def test_entry_class_imports_successfully() -> None:
     """``extensions.test_plug.plugin.TestPlugPlugin`` импортируется через dotted-path.
 
-    Бросает ``ImportError`` если цикл 2 (BugBash) снова ввёл невалидный
+    Бросает ``ImportError`` если (BugBash) снова ввёл невалидный
     ``from gd_integration_tools.... import BasePlugin`` (такого namespace нет).
     """
 

@@ -1,4 +1,4 @@
-"""Regression-тест для CDC status-claims из ARCHITECTURE.md (Sprint 7 Docs 2).
+"""Regression-тест для CDC status-claims из ARCHITECTURE.md (Docs 2).
 
 Пинит фактический статус каждого backend'а, чтобы future drift
 между docstring/architecture.md и реальной реализацией ловился CI.
@@ -248,7 +248,7 @@ def test_architecture_no_stale_production_ready_for_poll_or_listen(
 ) -> None:
     """ARCHITECTURE.md CDC table: НЕТ ``production-ready`` для Poll или Listen/Notify.
 
-    Регрессия: Sprint 18 W0 помечал оба как production-ready, что не
+    Регрессия: помечал оба как production-ready, что не
     соответствует реальному коду.
     """
     for fname in ("poll_backend.py", "listen_notify_backend.py"):

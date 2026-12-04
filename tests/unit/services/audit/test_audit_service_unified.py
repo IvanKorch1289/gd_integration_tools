@@ -1,4 +1,4 @@
-"""Тесты unified AuditService facade (Sprint 16 Wave 8, CP-20)."""
+"""Тесты unified AuditService facade (CP-20)."""
 
 from __future__ import annotations
 

@@ -1,4 +1,4 @@
-"""Smoke-тесты для ResilienceCoordinator + register_all_components ([wave:s17/k2-w5]).
+"""Smoke-тесты для ResilienceCoordinator + register_all_components.
 
 Покрывают:
     1. Канонический список компонентов RESILIENCE_COMPONENTS.

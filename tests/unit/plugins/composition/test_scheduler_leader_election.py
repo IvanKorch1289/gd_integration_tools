@@ -19,7 +19,7 @@ Integration test с реальным Redis — manual через ``make test-int
 
 TD-0247: тест stubs ``redis_lock`` через importlib hack, но
 ``redis_lock.acquire`` теперь — это ``@asynccontextmanager`` decorated
-function (S71 W3 refactor), и его mock через ``redis_lock.lock`` стал
+function (refactor), и его mock через ``redis_lock.lock`` стал
 invalid. Чтобы починить, нужно либо (a) переписать test без
 importlib-hack и использовать ``patch.object(redis_lock, 'acquire')``, либо
 (b) обновить ``_load_setup_infra_isolated`` чтобы не подменять
@@ -120,7 +120,7 @@ def _load_setup_infra_isolated() -> ModuleType:
     return module
 
 
-# S116 W4 fix: НЕ перезаписываем sys.modules["...setup_infra"], иначе
+# НЕ перезаписываем sys.modules["...setup_infra"], иначе
 # composition/__init__.py (импортирует ending, starting из setup_infra)
 # падает при collection последующих тестов в директории. Stubs в
 # sys.modules[infra clients] достаточны — setup_infra/__init__.py
@@ -166,7 +166,7 @@ def mock_distributed_lock() -> object:  # type: ignore[valid-type]
     """Подменяет ``distributed_lock`` в исходном модуле redis_lock на stub.
 
     ВАЖНО: ``distributed_lock`` импортируется function-local внутри
-    ``_start_scheduler_with_leader_election()`` (S38 lesson —
+    ``_start_scheduler_with_leader_election`` (lesson
     function-local import → patch must target source module, not
     consumer). Patch на ``src.backend.infrastructure.clients.storage.redis_lock.distributed_lock``.
     """
@@ -182,7 +182,7 @@ def mock_distributed_lock() -> object:  # type: ignore[valid-type]
 def mock_scheduler_manager(monkeypatch: pytest.MonkeyPatch) -> object:  # type: ignore[valid-type]
     """Подменяет ``get_scheduler_manager()`` на mock с start/stop.
 
-    S116 W4: scheduler декомпозирован в setup_infra/scheduler_leader.py,
+    scheduler декомпозирован в setup_infra/scheduler_leader.py,
     который импортирует ``get_scheduler_manager`` напрямую из
     ``infrastructure.scheduler.scheduler_manager`` (не через setup_infra
     re-export). Поэтому patch'им source-of-truth, а не setup_infra.

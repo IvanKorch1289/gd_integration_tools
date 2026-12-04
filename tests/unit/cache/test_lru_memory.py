@@ -1,6 +1,6 @@
 """Тесты L1 LruMemoryCache: set+get / TTL / max_size / invalidate.
 
-Покрывает Sprint 3 W1 К4 Шаг 1. Метрики prometheus не проверяются (no-op
+Покрывает К4 Шаг 1. Метрики prometheus не проверяются (no-op
 fallback при отсутствии библиотеки), достаточно функциональной части API.
 """
 
@@ -34,7 +34,7 @@ async def test_get_missing_returns_none() -> None:
 async def test_ttl_expiry_evicts_value() -> None:
     """После истечения TTL значение более не возвращается.
 
-    ITER 11 (Sprint 19): ttl=0.1s + sleep=0.2s для устранения flakiness
+    ITER 11: ttl=0.1s + sleep=0.2s для устранения flakiness
     на slow CI runners (1.1s sleep добавлял 1.1s к test suite + ceiling
     от GC pauses). TTLCache использует time.monotonic() с микросекундной
     resolution, 0.1s + 0.2s margin достаточно для детерминированной

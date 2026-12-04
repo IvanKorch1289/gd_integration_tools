@@ -1,4 +1,4 @@
-"""W28 — Round-trip тесты для enrichment + business процессоров.
+"""Round-trip тесты для enrichment + business процессоров.
 
 Покрывает primitive-args batch (12 процессоров):
 

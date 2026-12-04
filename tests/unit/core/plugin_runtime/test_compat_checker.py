@@ -1,8 +1,8 @@
-"""Sprint 14 W1 — marker-тест для ``core.plugin_runtime.compat_checker``.
+"""marker-тест для ``core.plugin_runtime.compat_checker``.
 
 Полный набор кейсов покрыт в
 :mod:`tests/unit/services/plugins/test_compatibility_matrix.py`; этот
-файл существует, чтобы план S14 K5 W4 не показывал «missing file» по
+файл существует, чтобы план не показывал «missing file» по
 ожидаемому пути (``tests/unit/core/plugin_runtime/test_compat_checker.py``),
 и одновременно проверяет:
 

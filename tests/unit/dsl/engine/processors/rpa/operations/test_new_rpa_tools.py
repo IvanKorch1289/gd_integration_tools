@@ -1,4 +1,4 @@
-"""Tests for new RPA DSL processors (S171 M6 — gap fill).
+"""Tests for new RPA DSL processors (gap fill).
 
 5 new processors covering most popular RPA gaps:
 1. FileDeleteProcessor — secure file deletion
@@ -23,10 +23,10 @@ class TestFileDeleteProcessor:
     async def test_deletes_file(
         self, tmp_path: Path, monkeypatch: pytest.MonkeyPatch
     ) -> None:
-        # Cycle 33 DS2: FileDeleteProcessor enforces path-traversal guard via
+        # DS2: FileDeleteProcessor enforces path-traversal guard via
         # _path_safety.validate_path; pytest's tmp_path is NOT in the default
         # allowlist → разрешаем его через DSL_ALLOWED_PATHS.
-        # Cycle 172 (C5): было — запись в общий /tmp/dsl (гонки при -n auto,
+        # (C5): было — запись в общий /tmp/dsl (гонки при -n auto,
         # мусор на машине); стало — изолированный tmp_path.
         from src.backend.dsl.engine.processors.rpa.operations.filedeleteprocessor import (
             FileDeleteProcessor,
@@ -107,7 +107,7 @@ class TestFileListProcessor:
             FileListProcessor,
         )
 
-        # Wave 13 Q7 (B): RPA-процессоры проверяют путь по allowlist
+        # Q7 (B): RPA-процессоры проверяют путь по allowlist
         # (DSL_ALLOWED_PATHS) — tmp_path pytest вне дефолтного allowlist.
         monkeypatch.setenv("DSL_ALLOWED_PATHS", str(tmp_path))
 
@@ -148,7 +148,7 @@ class TestFileWatchProcessor:
             FileWatchProcessor,
         )
 
-        # Wave 13 Q7 (B): наблюдаемая директория проверяется по allowlist.
+        # Q7 (B): наблюдаемая директория проверяется по allowlist.
         monkeypatch.setenv("DSL_ALLOWED_PATHS", str(tmp_path))
 
         p = FileWatchProcessor(directory=str(tmp_path), pattern="*.txt", timeout=0.1)

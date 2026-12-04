@@ -53,7 +53,7 @@ def _restore_core_verifiers():
     Подмена реестра verifier'ов делалась в helper'е ``_add_middleware`` и
     откатывалась только в app-обработчике shutdown — если тест не закрывал
     TestClient, тестовый набор оставался в модуле, и следующий тест
-    видел меньше 7 verifier'ов (order-dependent падение, волна 33).
+    видел меньше 7 verifier'ов (order-dependent падение).
 
     Yields:
         None — внутри блока подмена разрешена.

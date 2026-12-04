@@ -1,4 +1,4 @@
-"""S36 w1 — Smoke test: ActionHandlerRegistry.
+"""Smoke test: ActionHandlerRegistry.
 
 Проверяет критический путь: регистрация action-handler'ов,
 получение метаданных, листинг, dispatch через in-memory stub.

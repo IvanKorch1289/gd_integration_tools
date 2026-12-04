@@ -1,4 +1,4 @@
-"""Unit tests for DebeziumEventsCDCBackend (S62 W2).
+"""Unit tests for DebeziumEventsCDCBackend.
 
 Mock-based — no real Kafka required. Verifies:
 * ``parse_debezium_event`` — already tested in debezium_events_backend
@@ -268,7 +268,7 @@ async def test_close_stops_consumer(mock_aiokafka: Any, fake_message: Any) -> No
 
     async for _ in backend.subscribe(tables=["users"]):
         await backend.close()
-    # S62 W2: close() leaves consumer instance for post-mortem, sets stopped=True
+    # close leaves consumer instance for post-mortem, sets stopped=True
     assert backend._consumer is not None
     assert backend._consumer.stopped is True
 

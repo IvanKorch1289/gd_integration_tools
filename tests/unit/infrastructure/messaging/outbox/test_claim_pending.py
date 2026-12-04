@@ -1,6 +1,6 @@
-"""Unit-тесты для outbox.claim_pending (S64 W1).
+"""Unit-тесты для outbox.claim_pending.
 
-cycle-6/D-AUDIT-610: ``lambda: fake_txn`` → ``lambda *_a, **_kw: fake_txn``
+D-AUDIT-610: ``lambda: fake_txn`` → ``lambda *_a, **_kw: fake_txn``
 (monkeypatch stub) — production вызывает ``main_session_manager.transaction(session)``
 с 1 аргументом, 0-arg lambda падала с TypeError (INFRA-P0-002).
 
@@ -24,11 +24,11 @@ import pytest
 
 
 # Stub for ``main_session_manager`` ДО импорта outbox.py — pre-existing
-# lazy-accessor chain в project ломает collection (см. S64 W1 review).
+# lazy-accessor chain в project ломает collection (см. review).
 # Достаточно MagicMock, потому что test-ы ниже monkeypatch-ат его явно.
 class _StubSessionManager:
     def transaction(self, _session: object = None) -> MagicMock:
-        # Cycle 86 L10: production ``DatabaseSessionManager.transaction(session)``
+        # production ``DatabaseSessionManager.transaction(session)``
         # accepts the session arg — stub must match.
         m = MagicMock()
         m.__aenter__ = AsyncMock(return_value=MagicMock())
@@ -47,7 +47,7 @@ import types
 
 _stub_sm = types.ModuleType("src.backend.infrastructure.database.session_manager")
 _stub_sm.main_session_manager = _StubSessionManager()  # type: ignore[attr-defined]
-# Cycle 86 L10: production session_manager module exports both
+# production session_manager module exports both
 # ``main_session_manager`` (singleton) and ``get_main_session_manager``
 # (factory function). Stub must mirror both — otherwise callers using
 # the factory get AttributeError on import. Lambda accepts *args/**kwargs

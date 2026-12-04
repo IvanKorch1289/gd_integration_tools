@@ -1,4 +1,4 @@
-"""Tests for core/security/capabilities/__init__.py (S99 — coverage push).
+"""Tests for core/security/capabilities/__init__.py (coverage push).
 
 Module-level re-exports — verifies all expected names are accessible.
 """
@@ -10,7 +10,7 @@ def test_capabilities_dunder_all_count() -> None:
     """__all__ содержит 28 публичных symbols."""
     import src.backend.core.security.capabilities as mod
 
-    # Cycle 172 (Wave 5): 27 → 28 (+get_capability_gate).
+    # 27 → 28 (+get_capability_gate).
     assert len(mod.__all__) == 28
 
 
@@ -45,7 +45,7 @@ def test_capabilities_dunder_all_specific_names() -> None:
         "URISchemeMatcher",
         "build_default_vocabulary",
         "check_capabilities_subset",
-        # Cycle 172 (Wave 5): единый process-wide гейт.
+        # единый process-wide гейт.
         "get_capability_gate",
         "log_capability_event",
     )

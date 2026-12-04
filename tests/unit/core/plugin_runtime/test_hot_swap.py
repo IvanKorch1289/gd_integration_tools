@@ -1,4 +1,4 @@
-"""Sprint 7 Team T5 — unit-тесты hot_swap API.
+"""Team T5 — unit-тесты hot_swap API.
 
 Покрывает:
     1. hot_swap(unknown_plugin) → HotSwapError.

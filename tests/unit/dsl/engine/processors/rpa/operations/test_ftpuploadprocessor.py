@@ -1,4 +1,4 @@
-"""Tests for :class:`FtpUploadProcessor` (S171 M6.1 — V1 hotfix).
+"""Tests for :class:`FtpUploadProcessor` (V1 hotfix).
 
 Покрывает:
 - **Default = TLS**: ``FTP_TLS`` создаётся с ``ssl.create_default_context``
@@ -36,7 +36,7 @@ class TestFtpUploadSecurity:
     ) -> None:
         local = tmp_path / "f.txt"
         local.write_text("x")
-        # Wave 13 Q7 (B): локальный файл проверяется по path-allowlist —
+        # Q7 (B): локальный файл проверяется по path-allowlist
         # tmp_path pytest вне дефолтного allowlist.
         monkeypatch.setenv("DSL_ALLOWED_PATHS", str(tmp_path))
         # Ensure insecure flag is NOT set.
@@ -109,7 +109,7 @@ class TestFtpUploadSecurity:
     ) -> None:
         local = tmp_path / "f.txt"
         local.write_text("x")
-        # Wave 13 Q7 (B): локальный файл проверяется по path-allowlist —
+        # Q7 (B): локальный файл проверяется по path-allowlist
         # tmp_path pytest вне дефолтного allowlist.
         monkeypatch.setenv("DSL_ALLOWED_PATHS", str(tmp_path))
         monkeypatch.delenv(_INSECURE_ENV, raising=False)
@@ -177,7 +177,7 @@ class TestFtpUploadSecurity:
     ) -> None:
         local = tmp_path / "f.txt"
         local.write_text("x")
-        # Wave 13 Q7 (B): локальный файл проверяется по path-allowlist —
+        # Q7 (B): локальный файл проверяется по path-allowlist
         # tmp_path pytest вне дефолтного allowlist.
         monkeypatch.setenv("DSL_ALLOWED_PATHS", str(tmp_path))
         # Set ONLY the env var; ctor flag stays False.
@@ -247,7 +247,7 @@ class TestFtpUploadSecurity:
     ) -> None:
         local = tmp_path / "f.txt"
         local.write_text("x")
-        # Wave 13 Q7 (B): локальный файл проверяется по path-allowlist —
+        # Q7 (B): локальный файл проверяется по path-allowlist
         # tmp_path pytest вне дефолтного allowlist.
         monkeypatch.setenv("DSL_ALLOWED_PATHS", str(tmp_path))
         monkeypatch.setenv(_INSECURE_ENV, "1")

@@ -1,4 +1,4 @@
-"""D-AUDIT-A10/B-101/102/103 fix (cycle 1): broken YAML refs в extensions/routes.
+"""D-AUDIT-A10/B-101/102/103 fix: broken YAML refs в extensions/routes.
 
 B-101 (P0): extensions/credit_pipeline/workflows/credit_assessment.workflow.yaml
 ссылался на 2 несуществующие функции (fetch_for_workflow + emit_decision).
@@ -58,11 +58,11 @@ class TestBrokenYAMLRefsFixed:
     ) -> None:
         """fetch_skb_report и fetch_nbki_report используют реально существующую функцию.
 
-        B-101 fix (cycle 1): было extensions.credit_pipeline.services.clients.
+        B-101 fix: было extensions.credit_pipeline.services.clients.
         skb:fetch_for_workflow (НЕ существует). Заменено на get_result
         (метод на CreditSKBClient class — AttributeError при getattr).
 
-        D-AUDIT-A10 carry-over (cycle 1, follow-up 2026-08-12): get_result
+        D-AUDIT-A10 carry-over (follow-up 2026-08-12): get_result
         заменён на module-level fetch_result wrapper (skb.py:152-181),
         matching call_function contract fn(payload) -> Any.
 
@@ -70,7 +70,7 @@ class TestBrokenYAMLRefsFixed:
         ``steps[]`` с ``type`` ("activity") и ``name``, где ``name`` несёт
         dotted-ссылку ``module:function``. Охраняемый инвариант прежний.
 
-        ADR-0409 (волна 22): ожидалось ровно 2 fetch-шага (SKB + «nbki»),
+        ADR-0409: ожидалось ровно 2 fetch-шага (SKB + «nbki»),
         но второй был фиктивным дублем SKB-клиента — адаптера НБКИ в
         расширении нет. Теперь fetch-шаг один, а инвариант — «refs ведут на
         существующие module-level callable».

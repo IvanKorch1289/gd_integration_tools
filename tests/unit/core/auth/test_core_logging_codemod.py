@@ -1,4 +1,4 @@
-"""Regression test: core/auth/* use core.logging.get_logger (S93 W4).
+"""Regression test: core/auth/* use core.logging.get_logger.
 
 Проверяет что 5 файлов в core/auth/ переведены с stdlib logging на
 core.logging facade (structured logging, Graylog routing, etc).

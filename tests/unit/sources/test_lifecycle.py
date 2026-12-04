@@ -1,4 +1,4 @@
-"""W23 — start_all_sources / stop_all_sources + e2e через адаптер."""
+"""start_all_sources / stop_all_sources + e2e через адаптер."""
 
 from __future__ import annotations
 

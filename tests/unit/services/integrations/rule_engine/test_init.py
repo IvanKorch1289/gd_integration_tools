@@ -1,4 +1,4 @@
-"""Unit-тесты ``services.integrations.rule_engine`` — coverage ratchet (S49 W6).
+"""Unit-тесты ``services.integrations.rule_engine`` — coverage ratchet.
 
 services/integrations/rule_engine/__init__.py — rule-engine ruleset
 registry facade: re-exports RuleEngineRegistry (cache wrapper) +

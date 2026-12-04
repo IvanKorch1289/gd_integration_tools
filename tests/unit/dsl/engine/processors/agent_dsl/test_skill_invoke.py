@@ -1,4 +1,4 @@
-"""Unit-тесты для :class:`SkillInvokeProcessor` (S27 W3)."""
+"""Unit-тесты для :class:`SkillInvokeProcessor`."""
 
 from __future__ import annotations
 

@@ -1,4 +1,4 @@
-"""Tests for :class:`TimeoutHelper` (S171 M5 proposals)."""
+"""Tests for :class:`TimeoutHelper` (proposals)."""
 
 from __future__ import annotations
 

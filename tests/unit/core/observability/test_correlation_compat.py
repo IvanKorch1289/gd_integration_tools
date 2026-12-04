@@ -1,4 +1,4 @@
-"""Round 5 Sprint 5.2: compat-shims для ``correlation.py``.
+"""compat-shims для ``correlation.py``.
 
 Покрывает 2 compat-функции, добавленные в Round 5:
 
@@ -57,7 +57,7 @@ class TestSetCorrelationIdCompat:
 class TestStartSpanCompat:
     """``start_span`` — no-op context manager (OTEL SDK carryover).
 
-    cycle-9/D-AUDIT-916 fix: production code теперь возвращает
+    D-AUDIT-916 fix: production code теперь возвращает
     ``NonRecordingSpan`` (real OTel context manager), а не None.
     Раньше тест был рассчитан на no-op fallback. Тест обновлён:
     проверяет что ``start_span`` возвращает context manager (т.е.

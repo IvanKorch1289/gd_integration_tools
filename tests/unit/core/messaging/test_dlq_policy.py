@@ -1,4 +1,4 @@
-"""Unit-тесты DLQPolicy + Registry + Resolver + Cleanup job (S13 K3 W4)."""
+"""Unit-тесты DLQPolicy + Registry + Resolver + Cleanup job."""
 
 from __future__ import annotations
 

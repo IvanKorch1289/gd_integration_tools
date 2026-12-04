@@ -1,6 +1,6 @@
-"""Tests for CacheSettings.disk_fallback_path + disk_fallback_enabled (cycle 163).
+"""Tests for CacheSettings.disk_fallback_path + disk_fallback_enabled.
 
-Cycle 163 cache audit found: ``service_setup.py::_register_cache_facade``
+cache audit found: ``service_setup.py:_register_cache_facade``
 resolved ``disk_fallback_path`` via ``getattr(cache_settings, ..., None)`` —
 a field that didn't exist in ``CacheSettings``. This hid the gap and
 DEFP-вred hardcoded ``Path("var/cache/disk_fallback")`` in composition root.
@@ -42,9 +42,9 @@ class TestDiskFallbackDefaults:
         assert field_default == "var/cache/disk_fallback"
 
     def test_disk_fallback_enabled_default_true(self) -> None:
-        """Pydantic default ``disk_fallback_enabled`` is True (cycle 163: backward-compat).
+        """Pydantic default ``disk_fallback_enabled`` is True (backward-compat).
 
-        Cycle 168: проверка через ``model_fields[...]`` — runtime значение
+        проверка через ``model_fields[...]`` — runtime значение
         может быть переопределено через ``config_profiles/base.yml`` (для
         in-cluster production disk=off). См. ``TestSingletonExposesFields``
         для проверки runtime значения.
@@ -79,7 +79,7 @@ class TestSingletonExposesFields:
 
     def test_getattr_no_longer_needed(self) -> None:
         """``getattr(cache_settings, 'disk_fallback_path', None)`` returns the value
-        (not None fallback). This is the regression test for the cycle 163 audit.
+        (not None fallback). This is the regression test for the audit.
         """
         # This is exactly the pattern that existed in service_setup.py before
         # the fix. After the fix, getattr is no longer needed; the field is

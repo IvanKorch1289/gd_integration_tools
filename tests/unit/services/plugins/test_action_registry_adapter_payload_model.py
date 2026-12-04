@@ -1,6 +1,6 @@
 """F-01e — ``ActionRegistryAdapter`` не затирает ``payload_model`` ядра.
 
-Аудит F-01e (волна 35): ``ActionRegistryAdapter.register`` всегда создавал
+Аудит F-01e: ``ActionRegistryAdapter.register`` всегда создавал
 ``ActionHandlerSpec(payload_model=None)`` и перезаписывал запись, уже
 зарегистрированную ядром (``ActionHandlerRegistry.register_with_metadata``
 при ``metadata.input_model is None`` пропускает conflict-check, а затем

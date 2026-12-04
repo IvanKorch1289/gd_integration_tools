@@ -1,6 +1,6 @@
 """Sync-диспатчер логов: один writer-поток вместо потока на каждый вызов.
 
-ADR-0392 (волна 18, кластер G3 — логирование).
+ADR-0392 (кластер G3 — логирование).
 
 Дефект: ``infrastructure/logging/router.py::route_to_sinks`` в sync-контексте
 создавал поток на КАЖДЫЙ log-call (``threading.Thread(...).start()``).

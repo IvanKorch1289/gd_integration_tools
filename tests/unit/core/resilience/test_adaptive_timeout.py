@@ -1,4 +1,4 @@
-"""Unit-тесты AdaptiveTimeoutPolicy (S11 K3 W1).
+"""Unit-тесты AdaptiveTimeoutPolicy.
 
 Покрывает:
     1. compute_from_p99 — после ≥10 замеров get_timeout возвращает p99 × multiplier.

@@ -1,4 +1,4 @@
-"""Focused tests for ``core.retention_policy`` (Wave 4 #74)."""
+"""Focused tests for ``core.retention_policy``."""
 
 from __future__ import annotations
 

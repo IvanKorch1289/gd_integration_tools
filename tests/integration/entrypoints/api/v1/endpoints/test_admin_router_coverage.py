@@ -1,4 +1,4 @@
-"""P0 security regression test (Cycle 6, production-grade plan).
+"""P0 security regression test.
 
 Проверка: 3 admin-prefixed роутера, которые ранее использовали только
 ``require_auth`` (любой authenticated principal — без role check), теперь
@@ -71,7 +71,7 @@ def _has_require_admin_in_router(kwargs: ast.keyword) -> bool:
 
 
 class TestLangmemAdminCoverage:
-    """Cycle 6 fix: ``langmem_admin.py`` router-level ``require_admin``."""
+    """``langmem_admin.py`` router-level ``require_admin``."""
 
     def test_router_has_require_admin(self) -> None:
         """``APIRouter(dependencies=[Depends(require_admin(...))])`` в source."""
@@ -97,7 +97,7 @@ class TestLangmemAdminCoverage:
 
 
 class TestAiCostsCoverage:
-    """Cycle 6 fix: ``ai_costs.py`` router-level ``require_admin``."""
+    """``ai_costs.py`` router-level ``require_admin``."""
 
     def test_router_has_require_admin(self) -> None:
         """``APIRouter(dependencies=[..., require_admin(...)])`` в source."""
@@ -120,7 +120,7 @@ class TestAiCostsCoverage:
 
 
 class TestTechEndpointsCoverage:
-    """Cycle 6 fix: ``tech.py`` per-endpoint ``require_admin``."""
+    """``tech.py`` per-endpoint ``require_admin``."""
 
     @pytest.mark.parametrize(
         "spec_name", ["send_email", "degradation_snapshot", "get_all_custom_tables"]

@@ -1,6 +1,6 @@
-"""Unit-тесты ``core.resilience.backpressure`` — coverage ratchet (S48 W30).
+"""Unit-тесты ``core.resilience.backpressure`` — coverage ratchet.
 
-core/resilience/backpressure/__init__.py — S67 W1 decomp: re-exports
+core/resilience/backpressure/__init__.py — decomp: re-exports
 5 classes + 1 helper function from per-concern submodules (types,
 controller, stream_reader, bulkhead, helpers). 12 statements, 0% coverage.
 
@@ -50,7 +50,7 @@ class TestBackpressureFacadeAllExports:
         assert len(backpressure.__all__) == 6
 
     def test_module_docstring_present(self) -> None:
-        """Module docstring описывает S67 W1 decomp."""
+        """Module docstring описывает decomp."""
         assert backpressure.__doc__ is not None
         assert "S67 W1" in backpressure.__doc__
 

@@ -1,4 +1,4 @@
-"""TDD: Cert fallback chain (S171 M18, D248).
+"""TDD: Cert fallback chain (D248).
 
 Fallback chain: vault → file → env_inline
 - vault: HashiCorp Vault KV v2 (prod primary)

@@ -1,6 +1,6 @@
 """Регресс-тесты: S3 multipart-upload abort при botocore-ошибках.
 
-До фикса (wave 34, infra-аудит) ``upload_stream`` ловил только
+До фикса (infra-аудит) ``upload_stream`` ловил только
 ``(OSError, RuntimeError, KeyError, ValueError)``. Транспортный отказ
 (``BotoCoreError``) и ответ S3 с ошибкой (``ClientError``) — это
 **sibling-классы**, не подклассы перечисленных, поэтому:

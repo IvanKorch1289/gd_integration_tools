@@ -1,4 +1,4 @@
-"""Тесты для шаблона ``testkit/templates/extension_conftest.py`` (S10 K1 W2)."""
+"""Тесты для шаблона ``testkit/templates/extension_conftest.py``."""
 
 from __future__ import annotations
 

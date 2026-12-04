@@ -1,6 +1,6 @@
-"""Unit-тесты ``core.api.storage`` — coverage ratchet (S48 W19).
+"""Unit-тесты ``core.api.storage`` — coverage ratchet.
 
-core/api/storage.py — Sprint 38 facade: re-exports
+core/api/storage.py — facade: re-exports
 infrastructure.clients.storage (clickhouse, clickhouse_admin_client,
 redis) для устранения services → infrastructure layer violations.
 5 statements, 0% coverage.
@@ -38,7 +38,7 @@ class TestStorageFacadeAllExports:
         assert len(storage.__all__) == 5
 
     def test_module_docstring_present(self) -> None:
-        """Module docstring описывает Sprint 38 R13 FIX."""
+        """Module docstring описывает R13 FIX."""
         assert storage.__doc__ is not None
         assert "Sprint 38" in storage.__doc__
 

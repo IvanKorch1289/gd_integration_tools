@@ -1,4 +1,4 @@
-"""Coverage tests для 6 small api_clients (Sprint 47 W1).
+"""Coverage tests для 6 small api_clients.
 
 Targets:
 - config.py: 46.7% → 100% (2 methods)

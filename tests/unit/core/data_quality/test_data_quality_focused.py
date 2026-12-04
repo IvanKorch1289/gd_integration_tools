@@ -1,4 +1,4 @@
-"""Focused tests for ``core.data_quality`` (Wave 4 #35)."""
+"""Focused tests for ``core.data_quality``."""
 
 from __future__ import annotations
 

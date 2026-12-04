@@ -1,9 +1,9 @@
-"""S88 W2 — regression tests для apply_tenant_filter wire-up (DEPRECATED S107 W1).
+"""regression tests для apply_tenant_filter wire-up (DEPRECATED).
 
-S107 W1 (TD-002): ``infrastructure.database.tenant_filter`` заменён на
+(TD-002): ``infrastructure.database.tenant_filter`` заменён на
 ``core.tenancy.sqlalchemy_filter``. Тесты для deprecated shim'а — skip.
 
-S88 W2 (V2 P0 #6 HIGH): apply_tenant_filter був dead code з S21 W0. S88 W2 fix:
+(V2 P0 #6 HIGH): apply_tenant_filter був dead code з .:
 apply_tenant_filter() викликається з DatabaseSessionManager.__init__ и
 реєструє listeners на класі Session (SessionEvents).
 

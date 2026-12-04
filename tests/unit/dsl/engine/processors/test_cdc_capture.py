@@ -1,4 +1,4 @@
-"""Unit-тесты CDCCaptureProcessor — Wave [wave:6.2/cdc-capture-processor]."""
+"""Unit-тесты CDCCaptureProcessor."""
 
 from __future__ import annotations
 

@@ -1,4 +1,4 @@
-"""Тесты Sprint 11 K4 W8 — EmbeddingABRouter + EmbeddingMigrationRunner."""
+"""Тесты — EmbeddingABRouter + EmbeddingMigrationRunner."""
 
 from __future__ import annotations
 

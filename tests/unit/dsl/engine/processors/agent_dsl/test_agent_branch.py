@@ -1,4 +1,4 @@
-"""Unit-тесты для :class:`AgentBranchProcessor` (S27 W1)."""
+"""Unit-тесты для :class:`AgentBranchProcessor`."""
 
 from __future__ import annotations
 

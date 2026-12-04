@@ -1,4 +1,4 @@
-"""Unit-тесты LiteLLMImageGenerationService (K4 Sprint 7).
+"""Unit-тесты LiteLLMImageGenerationService.
 
 Покрывают:
 1. default-OFF: is_available() == False при выключенном flag.

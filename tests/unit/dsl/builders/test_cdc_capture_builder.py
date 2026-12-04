@@ -1,6 +1,6 @@
 """ADR-0384 — DSL-путь CDC: builder-метод ``cdc_capture`` и ``from_cdc_capture``.
 
-Регрессии волны 16 (кластер X5, дефект 3):
+Регрессии (кластер X5, дефект 3):
 
 * YAML-шаг ``cdc_capture`` падал с ``Unknown or forbidden processor
   'cdc_capture'`` — метода не было в ``RouteBuilder``;

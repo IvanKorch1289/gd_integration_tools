@@ -1,4 +1,4 @@
-"""TDD: tools/check_decorative_capabilities.py — гейт S-18 (Wave 13 Q15).
+"""TDD: tools/check_decorative_capabilities.py — гейт S-18 (Q15).
 
 Проверяет класс дефекта: непустая ``capabilities=`` в ``@processor`` должна
 сопровождаться работающим ``required_capability``. Иначе декларация попадает

@@ -19,7 +19,7 @@ import pytest
 # purgatory / tenacity могут отсутствовать в окружении unit-тестов;
 # подменяем модули до импорта resilience-пакета.
 #
-# Cycle 172: прежняя подмена оставалась в ``sys.modules`` навсегда, и
+# прежняя подмена оставалась в ``sys.modules`` навсегда, и
 # ``importlib.util.find_spec("purgatory")`` в
 # ``core.resilience.circuit_breaker`` падал с
 # ``ValueError: purgatory.__spec__ is not set`` — из-за этого сбор всего

@@ -1,6 +1,6 @@
 """Unit-тесты :class:`RedisTokenRegistry` + :class:`EnvAESGCMKeyProvider`.
 
-Sprint 25 W4 / ADR-NEW-21 / ADR-0068.
+ADR-NEW-21 / ADR-0068.
 
 Покрывает:
 
@@ -378,7 +378,7 @@ def _cleanup_env_pollution() -> None:
 
 
 def test_token_registry_uses_renamed_audit_method() -> None:
-    """S109 W4: ``_emit_audit`` → ``_audit_emit`` (regex-friendly name).
+    """``_emit_audit`` → ``_audit_emit`` (regex-friendly name).
 
     Verifies that RedisTokenRegistry has the renamed method.
     """

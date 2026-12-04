@@ -1,4 +1,4 @@
-"""Unit tests для json_utils (Sprint 57 W3).
+"""Unit tests для json_utils.
 
 Coverage:
 * dumps_str — basic, indent, non-str keys, datetime, custom default

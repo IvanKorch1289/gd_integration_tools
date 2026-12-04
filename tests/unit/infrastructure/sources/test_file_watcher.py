@@ -1,4 +1,4 @@
-"""K7 W4 — smoke-тесты FileWatcherSource.
+"""smoke-тесты FileWatcherSource.
 
 Покрывают:
 * эмиссию события ``added`` при создании файла;

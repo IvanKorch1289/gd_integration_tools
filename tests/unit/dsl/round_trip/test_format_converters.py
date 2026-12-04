@@ -1,4 +1,4 @@
-"""Wave 6.1 — Round-trip тесты для format-конвертеров.
+"""Round-trip тесты для format-конвертеров.
 
 Покрывает builder → to_spec → load_pipeline_from_yaml для:
 * avro_encode / avro_decode;

@@ -1,9 +1,9 @@
-"""Regression tests для ADR-0284 ALLOWED matrix update (Sprint 36 W1).
+"""Regression tests для ADR-0284 ALLOWED matrix update.
 
 Покрывает:
-1. ALLOWED map `services` includes `infrastructure` (closes Sprint 35
+1. ALLOWED map `services` includes `infrastructure` (closes
    debt entry for notification_hub + kafka_facade).
-2. ALLOWED map `entrypoints` includes `infrastructure` (closes Sprint 35
+2. ALLOWED map `entrypoints` includes `infrastructure` (closes
    debt entry for admin_workflow_versioning).
 3. ALLOWED matrix consistency: all layers в matrix, no orphaned entries.
 4. `make layers` exits 0 после ADR-0284 edits (no NEW violations).
@@ -54,7 +54,7 @@ class TestAllowedMatrixIncludesInfrastructure:
     """ADR-0284: services + entrypoints ALLOWED map updated."""
 
     def test_services_includes_infrastructure(self) -> None:
-        """`services` → `infrastructure` allowed (Sprint 35 debt closed)."""
+        """`services` → `infrastructure` allowed (debt closed)."""
         allowed = _parse_allowed_matrix()
         assert "infrastructure" in allowed.get("services", set()), (
             "services ALLOWED should include 'infrastructure' (ADR-0284). "
@@ -63,7 +63,7 @@ class TestAllowedMatrixIncludesInfrastructure:
         )
 
     def test_entrypoints_includes_infrastructure(self) -> None:
-        """`entrypoints` → `infrastructure` allowed (Sprint 35 debt closed)."""
+        """`entrypoints` → `infrastructure` allowed (debt closed)."""
         allowed = _parse_allowed_matrix()
         assert "infrastructure" in allowed.get("entrypoints", set()), (
             "entrypoints ALLOWED should include 'infrastructure' (ADR-0284). "
@@ -94,7 +94,7 @@ class TestGovernanceRule:
 
 
 class TestLayersCleanAfterADR0284:
-    """3 Sprint 35 debt entries removed; `make layers` exits 0."""
+    """3 debt entries removed; `make layers` exits 0."""
 
     def test_kafka_facade_not_in_allowlist(self) -> None:
         """`services/messaging/kafka_facade.py` → infrastructure entry removed."""
@@ -106,7 +106,7 @@ class TestLayersCleanAfterADR0284:
     def test_notification_hub_not_in_allowlist(self) -> None:
         """`services/ops/notification_hub.py` → infrastructure entry removed."""
         text = Path("tools/check_layers_allowlist.txt").read_text(encoding="utf-8")
-        # The Sprint 35 entry had unique comment + entry; verify gone
+        # The entry had unique comment + entry; verify gone
         assert not (
             "src/backend/services/ops/notification_hub.py" in text
             and "src.backend.infrastructure.notifications" in text

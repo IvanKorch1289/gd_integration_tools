@@ -1,6 +1,6 @@
-"""S103 W4 — V2 P0 #10 HTTP drain verification.
+"""V2 P0 #10 HTTP drain verification.
 
-DEEP-RESEARCH claim "HTTP drain ⏳" (S92, 2026-06-12) был УСТАРЕВШИМ.
+DEEP-RESEARCH claim "HTTP drain ⏳" (2026-06-12) был УСТАРЕВШИМ.
 Реальная картина:
 * src/backend/entrypoints/http3/server.py:98 — ``server.close()`` в finally
   (HTTP/3 explicit drain).
@@ -23,7 +23,7 @@ import pytest
 def test_lifespan_calls_ending_in_finally() -> None:
     """Drain-цепочка: lifespan finally -> run_shutdown -> ``await ending()``.
 
-    S111 W2: lifespan отрефакторен в slim-оркестратор — ``await ending()``
+    lifespan отрефакторен в slim-оркестратор — ``await ending``
     переехал в ``lifecycle.shutdown.run_shutdown``. Guard проверяет оба
     звена цепочки.
     """
@@ -92,9 +92,9 @@ def test_v2_p0_10_closure_documented() -> None:
 
     Сводка:
     * uvicorn handles SIGTERM → triggers lifespan shutdown → finally block
-      в ``lifespan()`` → ``await ending()`` (S103 W4 verified).
+      в ``lifespan`` → ``await ending`` (verified).
     * HTTP/3: ``serve_http3()`` finally → ``server.close()``.
-    * Worker drain: был closed ранее (S86 W2).
+    * Worker drain: был closed ранее.
     """
     # Architectural invariant: both entrypoints (uvicorn + http3) have
     # finally-based drain. Verified by source inspection (тесты выше).

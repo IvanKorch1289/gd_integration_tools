@@ -1,4 +1,4 @@
-"""Focused tests for ``ReplyChannel`` (Sprint 24 coverage ratchet).
+"""Focused tests for ``ReplyChannel`` (coverage ratchet).
 
 Цель: поднять покрытие ``src/backend/infrastructure/clients/messaging/reply_channel.py``
 с ~21% до ≥70% путём детального покрытия request/deliver механизма без

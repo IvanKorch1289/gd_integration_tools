@@ -1,4 +1,4 @@
-"""Regression test for D-AUDIT-98 (S183 W1.1): CapabilityGate cache race.
+"""Regression test for D-AUDIT-98: CapabilityGate cache race.
 
 The previous implementation of ``CapabilityGate._cache`` /
 ``_tenant_cache`` mutated plain ``dict`` instances without any

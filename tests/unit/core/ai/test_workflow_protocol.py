@@ -1,6 +1,6 @@
 """Tests for ``src.backend.core.ai.workflow_protocol``.
 
-Protocol-фасад для workflow registry/descriptor (cycle-5/D-AUDIT-501).
+Protocol-фасад для workflow registry/descriptor (D-AUDIT-501).
 DSL-слой зависит ТОЛЬКО от структурных Protocol, конкретные реализации
 подгружаются ленивым импортом на use-site.
 

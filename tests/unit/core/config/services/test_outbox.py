@@ -128,7 +128,7 @@ class TestOutboxSettingsDefaults:
         s = OutboxSettings()
         assert (
             s.enabled is True
-        )  # default=True per code (S171 M9 sync)  # default-OFF feature flag
+        )  # default=True per code (sync) # default-OFF feature flag
         assert s.poll_interval_seconds == 1.0
         assert s.batch_size == 100
         assert s.max_retries == 5
@@ -154,7 +154,7 @@ class TestOutboxSettingsDefaults:
         assert isinstance(outbox_settings, OutboxSettings)
         assert (
             outbox_settings.enabled is True
-        )  # default=True per code (S171 M9 sync)  # default-OFF feature flag
+        )  # default=True per code (sync) # default-OFF feature flag
         assert outbox_settings.batch_size == 100
 
     def test_all_fields_have_descriptions(self) -> None:

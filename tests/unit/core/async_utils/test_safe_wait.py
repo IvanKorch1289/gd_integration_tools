@@ -1,6 +1,6 @@
 """Focused tests for ``src.backend.core.async_utils.safe_wait``.
 
-Coverage target: ``safe_wait.py`` 33% → 100% (Sprint 12 ratchet).
+Coverage target: ``safe_wait.py`` 33% → 100% (ratchet).
 
 Coverage:
     - ``safe_wait_for``: success path, TimeoutError reraise, reraise=False (return None),

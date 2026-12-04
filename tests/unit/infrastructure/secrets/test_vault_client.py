@@ -1,6 +1,6 @@
 """Tests for VaultClient zero-downtime secret rotation.
 
-K1 S19 W1: Validates:
+Validates:
     - graceful reconnect with exponential backoff
     - old secret kept during drift-toleration window
     - new credentials validated BEFORE activation

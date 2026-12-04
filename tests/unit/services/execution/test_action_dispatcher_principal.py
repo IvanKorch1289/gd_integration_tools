@@ -1,4 +1,4 @@
-"""P0 regression test (Cycle 38, production-grade plan).
+"""P0 regression test.
 
 ``action_dispatcher._terminal_handler`` пробрасывает principal/permissions
 из DispatchContext в ActionCommandSchema.meta (parity с cycle 24/34/35).
@@ -25,7 +25,7 @@ from src.backend.services.execution.action_dispatcher import DefaultActionDispat
 
 
 class TestDispatchContextPrincipal:
-    """Cycle 38: DispatchContext.principal + permissions defaults."""
+    """DispatchContext.principal + permissions defaults."""
 
     def test_default_principal_empty(self) -> None:
         """``DispatchContext()`` → principal='', permissions=()."""
@@ -43,7 +43,7 @@ class TestDispatchContextPrincipal:
 
 
 class TestActionDispatcherPrincipalPropagation:
-    """Cycle 38: _terminal_handler пробрасывает principal/permissions."""
+    """_terminal_handler пробрасывает principal/permissions."""
 
     @pytest.mark.asyncio
     async def test_terminal_handler_propagates_principal(

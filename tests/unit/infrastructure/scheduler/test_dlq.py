@@ -308,7 +308,7 @@ class TestAttachSchedulerDLQ:
         # Задача DLQ создана. Строго «один вызов» не проверяем: в том же
         # воркере может быть зарегистрирован log-sink (process-global), и
         # listener дополнительно отдаёт событие в него → create_task
-        # вызывается дважды (order-dependent падение, волна 33).
+        # вызывается дважды (order-dependent падение).
         dlq_calls = [
             call
             for call in tr.create_task.call_args_list
@@ -361,11 +361,11 @@ class TestAttachSchedulerDLQ:
         assert "DLQ listener failed" in caplog.text
 
 
-# ─── S180 P0-3 regression: SchedulerManager.start() wires DLQ listener ─────
+# ─── regression: SchedulerManager.start wires DLQ listener ─────
 
 
 class TestSchedulerManagerDLQAttach:
-    """S180 regression: SchedulerManager.start() должна вызывать
+    """regression: SchedulerManager.start должна вызывать
     attach_scheduler_dlq чтобы /admin/scheduler/dlq endpoint работал.
 
     Без wire admin endpoint всегда возвращает 503 (default store stays None),

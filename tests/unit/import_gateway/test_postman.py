@@ -1,4 +1,4 @@
-"""W24 — Postman backend тесты."""
+"""Postman backend тесты."""
 
 from __future__ import annotations
 

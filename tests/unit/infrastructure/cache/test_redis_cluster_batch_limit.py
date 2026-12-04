@@ -1,4 +1,4 @@
-"""P2 regression test (Cycle 9, production-grade plan).
+"""P2 regression test.
 
 ``RedisClusterAdapter.mget_batch`` / ``mset_batch`` должны enforce
 ``_MAX_MGET_BATCH`` (5000) лимит на размер батча.
@@ -28,7 +28,7 @@ from src.backend.infrastructure.cache.redis_cluster import (
 
 
 class TestRedisClusterBatchLimits:
-    """P2 (cycle 9): batch size guards в mget_batch / mset_batch."""
+    """P2: batch size guards в mget_batch / mset_batch."""
 
     @pytest.fixture
     def adapter(self) -> RedisClusterAdapter:

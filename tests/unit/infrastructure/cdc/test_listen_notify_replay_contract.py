@@ -1,4 +1,4 @@
-"""Sprint 11 P1-7: документирующий test для ListenNotifyCDCBackend.replay contract.
+"""документирующий test для ListenNotifyCDCBackend.replay contract.
 
 API contract:
 - ``replay()`` — **allways returns empty async iterator** (no events).

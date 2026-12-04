@@ -1,4 +1,4 @@
-"""Unit tests for src.backend.core.di.providers.storage (S36-W23).
+"""Unit tests for src.backend.core.di.providers.storage.
 
 Validates the new single entry point для файлового хранилища.
 """

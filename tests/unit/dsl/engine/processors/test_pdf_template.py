@@ -1,4 +1,4 @@
-"""Unit-тесты PdfTemplateProcessor — Wave [wave:s5/k3-w2-processor-pack-2]."""
+"""Unit-тесты PdfTemplateProcessor."""
 
 from __future__ import annotations
 

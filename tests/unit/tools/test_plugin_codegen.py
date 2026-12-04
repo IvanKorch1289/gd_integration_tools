@@ -1,4 +1,4 @@
-"""Unit-тесты PluginCodegen (Sprint 9 K5 W3)."""
+"""Unit-тесты PluginCodegen."""
 
 from __future__ import annotations
 

@@ -1,4 +1,4 @@
-"""Unit-тесты для MongoDB batch operations (S182).
+"""Unit-тесты для MongoDB batch operations.
 
 Coverage:
 - insert_many с batching (chunked insert при > batch_size)
@@ -27,7 +27,7 @@ class TestInsertManyBatch:
 
         result = await client.insert_many("test", [])
 
-        # Cycle 122: production early-returns on empty list (no db access).
+        # production early-returns on empty list (no db access).
         # Was: client.db.__getitem__.assert_not_called() — relied on
         # monkeypatched client.db, which is no longer needed (production
         # never accesses db on empty path).

@@ -1,6 +1,6 @@
-"""Unit tests for LoginStepUpMiddleware (B-04 fix, cycle 33 pure ASGI).
+"""Unit tests for LoginStepUpMiddleware (B-04 fix, pure ASGI).
 
-B-04 fix (cycle 33): step-up auth для ``POST /api/v1/auth/login``:
+B-04 fix: step-up auth для ``POST /api/v1/auth/login``:
 1. ``X-Step-Up-Token`` header обязателен.
 2. Rate-limit 10 attempts / 5 min per IP.
 3. CSRF cookie default: ``httponly=True``, ``samesite=strict``.

@@ -1,4 +1,4 @@
-"""Тесты async-pathway WafPolicy (Sprint 16 Wave 6, B-3 finale)."""
+"""Тесты async-pathway WafPolicy (B-3 finale)."""
 
 from __future__ import annotations
 

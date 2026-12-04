@@ -1,4 +1,4 @@
-"""Unit-тесты для DSL processor search (S10 K3 W5)."""
+"""Unit-тесты для DSL processor search."""
 
 from __future__ import annotations
 

@@ -1,4 +1,4 @@
-"""Sprint 1.4 (L5 Security Chain): regression-проверка проброса
+"""(L5 Security Chain): regression-проверка проброса
 principal/permissions из ``request.state.auth`` в
 ``dispatch_action_or_dsl`` → ``DslService.dispatch`` через SSE
 ``/events/invoke`` endpoint.
@@ -42,7 +42,7 @@ from src.backend.entrypoints.sse.handler import _InvokeRequest, sse_invoke
 # Round 24 fix: 8 тестов — forward-looking TDD для Sprint 1.4 L5 Security
 # Chain: SSE /events/invoke endpoint должен пробрасывать principal/permissions
 # из request.state.auth в DslService.dispatch (parity с GraphQL/REST/SOAP).
-# Cycle-6/D-AUDIT-609: xfail снят — handler пробрасывает principal/permissions
+# D-AUDIT-609: xfail снят — handler пробрасывает principal/permissions
 # через _extract_auth_from_request (parity с GraphQL/SOAP).
 
 
@@ -82,7 +82,7 @@ def _make_request(auth: AuthContext | None) -> MagicMock:
 
 
 class TestSseAuthContextPropagation:
-    """Sprint 1.4: SSE handler пробрасывает principal/permissions
+    """SSE handler пробрасывает principal/permissions
     в ``dispatch_action_or_dsl`` через ``request.state.auth``.
     """
 
@@ -339,7 +339,7 @@ class TestSseAuthContextEdgeCases:
 
 
 class TestSseAuthIntegrationNoAuth:
-    """Cycle-6/D-AUDIT-609: integration-проверка fail-closed на route-level.
+    """D-AUDIT-609: integration-проверка fail-closed на route-level.
 
     POST /events/invoke без auth → ``require_auth`` dependency raises
     ``HTTPException(401)`` → FastAPI возвращает 401 до вызова

@@ -1,4 +1,4 @@
-"""Unit-тесты StepAuditMiddleware — Wave [wave:s5/k3-w11-step-log-clickhouse]."""
+"""Unit-тесты StepAuditMiddleware."""
 
 from __future__ import annotations
 

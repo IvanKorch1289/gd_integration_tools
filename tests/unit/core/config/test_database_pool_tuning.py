@@ -1,4 +1,4 @@
-"""Sprint 6 K2 — тесты per-environment DB pool tuning (V15 R-V15-14).
+"""тесты per-environment DB pool tuning (V15 R-V15-14).
 
 Проверяет, что:
 * `pool_pre_ping` (default-True) и `pool_use_lifo` (default-True) добавлены

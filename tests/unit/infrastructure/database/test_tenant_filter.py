@@ -1,6 +1,6 @@
 """Unit-tests for tenant filter (RLS helper).
 
-S107 W1: ``infrastructure.database.tenant_filter`` — shim; реализация
+``infrastructure.database.tenant_filter`` — shim; реализация
 живёт в ``core.tenancy.sqlalchemy_filter``. Тесты патчат canonical-модуль
 (шим только реэкспортирует), сбрасывая ``_INSTALLED`` перед каждой
 проверкой регистрации.

@@ -1,4 +1,4 @@
-"""Alembic upgrade test на PostgreSQL (Sprint 3 — audit 2026-09-22 P0).
+"""Alembic upgrade test на PostgreSQL (audit 2026-09-22 P0).
 
 Аудит finding: dev_light использует SQLite + ``metadata.create_all`` fallback.
 Это означает, что production PostgreSQL schema может дрифовать от dev_light.

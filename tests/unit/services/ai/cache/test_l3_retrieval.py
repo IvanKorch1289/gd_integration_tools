@@ -1,4 +1,4 @@
-"""Unit-тесты L3 retrieval-graph cache (S5 W1).
+"""Unit-тесты L3 retrieval-graph cache.
 
 Покрывают:
 1. default-OFF поведение (lookup → None, store → no-op).

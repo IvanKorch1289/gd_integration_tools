@@ -3,7 +3,7 @@
 Per v4 §10 P1 '0 importers + migration window + contract test':
 contract tests verify fail-closed behavior в ``RedisErasureAdapter``.
 
-Cycle 158+ Privacy investigation (commit ca9fa600c) found that
+Privacy investigation (commit ca9fa600c) found that
 ``RedisErasureAdapter`` uses ``subject_id`` only (NO ``current_tenant()``).
 Per ADR-0345/v5 prompt Option A: added ``tenant_id`` parameter +
 ``get_tenant_id()`` fallback для tenant-awareness.

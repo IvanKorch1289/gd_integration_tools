@@ -1,4 +1,4 @@
-"""Unit-тесты cron-callable whitelist — cycle-6/D-AUDIT-608.
+"""Unit-тесты cron-callable whitelist — D-AUDIT-608.
 
 Покрывает API-P0-002 (admin_cron arbitrary RCE): ``_resolve_callable``
 до фикса импортировал произвольный модуль, поэтому OPERATOR-админ мог

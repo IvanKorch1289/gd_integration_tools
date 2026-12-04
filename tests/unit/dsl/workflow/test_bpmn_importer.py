@@ -1,4 +1,4 @@
-"""Тесты BPMN 2.0 импортёра (Sprint 4 Wave B)."""
+"""Тесты BPMN 2.0 импортёра (B)."""
 
 from __future__ import annotations
 

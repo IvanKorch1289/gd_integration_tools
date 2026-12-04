@@ -1,4 +1,4 @@
-"""Unit tests for Mobile BFF (S50 W3, v21 §7.2)."""
+"""Unit tests for Mobile BFF (v21 §7.2)."""
 
 from __future__ import annotations
 

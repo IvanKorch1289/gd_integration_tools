@@ -66,7 +66,7 @@ class _SyncApschedulerLikeBackend:
 
 @pytest.mark.asyncio
 async def test_async_backend_schedule_cron_actually_registers() -> None:
-    """P0: async schedule_cron awaited (не coroutine в registered_job_id)."""
+    """async schedule_cron awaited (не coroutine в registered_job_id)."""
     backend = _AsyncTemporalLikeBackend()
     facade = SchedulerFacade(backend=backend)
 

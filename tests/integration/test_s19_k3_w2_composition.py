@@ -1,4 +1,4 @@
-"""S19 K3 W2: smoke tests for route composition include:/extends: (wave:s19/k3-w2-route-composition-include).
+"""smoke tests for route composition include:/extends: (wave:s19/k3-w2-route-composition-include).
 
 DoD checkpoint:
     1. routes/composition_demo/route.toml загружается через RouteManifest

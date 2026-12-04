@@ -169,7 +169,7 @@ class TestIntegrationWithLlmMixin:
 
 
 # ---------------------------------------------------------------------------
-# S128 W3 — OpenAI prompt caching (TD-022 cont.)
+# OpenAI prompt caching (TD-022 cont.)
 # ---------------------------------------------------------------------------
 
 

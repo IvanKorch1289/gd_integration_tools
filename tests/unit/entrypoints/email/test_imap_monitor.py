@@ -1,6 +1,6 @@
 """Smoke tests for IMAP monitor (entrypoints/email/imap_monitor.py).
 
-Sprint 41 Wave 2: добавляем ``@pytest.mark.unit`` ко всем существующим
+добавляем ``@pytest.mark.unit`` ко всем существующим
 smoke-тестам и расширяем покрытие lifecycle / fetch / dispatch / IDLE-loop
 методами ``ImapMonitor``.
 
@@ -300,7 +300,7 @@ async def test_connect_live_server() -> None:
 
 
 # ══════════════════════════════════════════════════════════════════════
-# Wave 41 coverage push — new unit tests
+# coverage push — new unit tests
 # ══════════════════════════════════════════════════════════════════════
 
 

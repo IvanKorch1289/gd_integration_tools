@@ -1,4 +1,4 @@
-"""P0 security regression test (Cycle 5, production-grade plan).
+"""P0 security regression test.
 
 Проверка: ``dispatch_action()`` пробросил ``principal`` / ``permissions``
 в ``ActionCommandSchema.meta`` для SOAP ActionHandler path.

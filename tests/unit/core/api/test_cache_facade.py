@@ -1,6 +1,6 @@
-"""Unit-тесты ``core.api.cache`` — coverage ratchet (S48 W15).
+"""Unit-тесты ``core.api.cache`` — coverage ratchet.
 
-core/api/cache.py — Sprint 38 R13 FIX facade: re-export canonical cache
+core/api/cache.py — R13 FIX facade: re-export canonical cache
 primitives (``get_cache_metrics_snapshot``, ``get_metrics_snapshot``) для
 lazy proxy resolution в services.cache.metrics. 5 statements, 0% coverage.
 

@@ -1,4 +1,4 @@
-"""TDD: tools/config_audit.py — гейт рассинхронизации YAML и моделей (Wave 13 Q16).
+"""TDD: tools/config_audit.py — гейт рассинхронизации YAML и моделей (Q16).
 
 Класс дефекта
 -------------
@@ -294,6 +294,6 @@ class TestRealRepository:
     def test_repo_orphan_class_is_clean(
         self, capsys: pytest.CaptureFixture[str]
     ) -> None:
-        """orphan-класс в текущем репозитории пуст (Wave 13 Q17 починил ключи)."""
+        """orphan-класс в текущем репозитории пуст (Q17 починил ключи)."""
         assert main(["--profile", "dev"]) == 0
         assert "OK: 0 orphan issues" in capsys.readouterr().out

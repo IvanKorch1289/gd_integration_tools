@@ -1,4 +1,4 @@
-"""Pure ASGI regression-тесты для TenantMiddleware (cycle 38).
+"""Pure ASGI regression-тесты для TenantMiddleware.
 
 Middleware извлекает tenant_id из request и устанавливает в
 ``scope['state']`` + response header ``X-Tenant-ID``.
@@ -221,7 +221,7 @@ async def test_preserves_body_chunks_unchanged() -> None:
 
 @pytest.mark.asyncio
 async def test_correlation_context_setter_called_with_resolved_tenant() -> None:
-    """Cycle 38: set_correlation_context(tenant_id=X) вызывается с resolved value."""
+    """set_correlation_context(tenant_id=X) вызывается с resolved value."""
     from src.backend.entrypoints.middlewares.tenant import TenantMiddleware
 
     app = AsyncMock()

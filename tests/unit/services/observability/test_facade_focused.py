@@ -1,4 +1,4 @@
-"""Focused tests for ObservabilityFacade (PERF-6.6 Sprint 15 coverage ratchet).
+"""Focused tests for ObservabilityFacade (PERF-6.6 coverage ratchet).
 
 Coverage target: services/observability/facade.py 40% → 70%+.
 """

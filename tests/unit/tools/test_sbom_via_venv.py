@@ -1,4 +1,4 @@
-"""D-AUDIT-11-2 fix (cycle 1): SBOM генерируется через pip-audit в .venv.
+"""D-AUDIT-11-2 fix: SBOM генерируется через pip-audit в .venv.
 
 Корневая причина бага: ``make/security.mk:sbom`` вызывал ``cyclonedx-py environment``
 через ``$(UV_RUN)``, но ``cyclonedx-py`` резолвился в

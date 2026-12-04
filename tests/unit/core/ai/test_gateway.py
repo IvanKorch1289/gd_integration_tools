@@ -148,7 +148,7 @@ async def test_input_sanitizers_handles_runtime_error_gracefully(
 ) -> None:
     """Если Presidio raise RuntimeError — возвращается исходный prompt.
 
-    S44 W25 (agent audit P0-S5 follow-up): production code now raises
+    (agent audit P0-S5 follow-up): production code now raises
     RuntimeError when ``ai_policy_enforce=True`` (fail-closed, PII safety).
     Test the legacy "graceful return original prompt" path with the flag
     explicitly disabled (dev/staging contract).
@@ -178,7 +178,7 @@ async def test_input_sanitizers_handles_unexpected_exception_gracefully(
 ) -> None:
     """Любая иная ошибка sanitizer'а не ломает шаг (логируется, возврат исходного).
 
-    S44 W25: same P0-S5 follow-up. Disable ai_policy_enforce to test legacy path.
+    same P0-S5 follow-up. Disable ai_policy_enforce to test legacy path.
     """
     import src.backend.core.config.features as _features_mod
 

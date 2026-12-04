@@ -1,4 +1,4 @@
-"""S67 W3: regression test для pre-existing import bug ``accessors.py``.
+"""regression test для pre-existing import bug ``accessors.py``.
 
 Bug: ``src/backend/infrastructure/database/database/accessors.py``
 ссылался на ``DatabaseInitializer`` и ``ExternalDatabaseRegistry``
@@ -6,7 +6,6 @@ Bug: ``src/backend/infrastructure/database/database/accessors.py``
 На момент вызова ``get_db_initializer()`` / ``get_external_db_registry()``
 Python бросал ``NameError: name 'DatabaseInitializer' is not defined``.
 
-S67 W3: добавлены импорты в ``accessors.py``. Этот тест ВОСПРОИЗВОДИТ
 старый NameError при отсутствии импорта и подтверждает, что
 после fix все 3 accessors возвращают правильные экземпляры.
 """
@@ -19,7 +18,7 @@ import pytest
 def test_accessors_module_imports_succeed() -> None:
     """Импорт ``accessors`` сам по себе НЕ должен падать.
 
-    S67 W3: до fix NameError возникал при первом вызове
+    до fix NameError возникал при первом вызове
     ``get_db_initializer()`` (lazy lru_cache), а не на import.
     Сейчас проверим, что import не падает И что символы резолвятся
     в правильные классы.
@@ -65,7 +64,7 @@ def test_external_database_registry_is_resolvable() -> None:
 def test_get_db_initializer_no_nameerror() -> None:
     """``get_db_initializer()`` НЕ падает с ``NameError`` на импорт.
 
-    S67 W3: до fix — NameError ``DatabaseInitializer is not defined``
+    до fix — NameError ``DatabaseInitializer is not defined``
     при первом вызове. После fix — NameError отсутствует.
 
     Проверяем ТОЛЬКО NameError, не пытаемся реально создать engine
@@ -128,7 +127,7 @@ def test_get_external_db_registry_no_nameerror() -> None:
 def test_module_getattr_raises_for_unknown_attr() -> None:
     """``__getattr__`` поднимает AttributeError для неизвестных имён.
 
-    Backward-compat hook (S64 W3 decomp) — должен соответствовать
+    Backward-compat hook — должен соответствовать
     стандартному module-attr semantics.
     """
     from src.backend.infrastructure.database.database import accessors

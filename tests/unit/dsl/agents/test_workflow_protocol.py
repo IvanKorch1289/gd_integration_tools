@@ -1,4 +1,4 @@
-"""Tests for workflow Protocol layer fix (cycle-5/D-AUDIT-501).
+"""Tests for workflow Protocol layer fix (D-AUDIT-501).
 
 Verifies:
 1. :mod:`src.backend.core.ai.workflow_protocol` exports Protocol-only API.

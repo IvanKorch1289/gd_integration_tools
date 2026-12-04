@@ -1,4 +1,4 @@
-"""Round-trip регрессии для plugin wizard (Sprint 8 Extensions 2).
+"""Round-trip регрессии для plugin wizard (Extensions 2).
 
 Проверяют, что:
 
@@ -12,7 +12,7 @@
    для runtime plugin loader).
 
 Не делает cross-sprint правок (default ``requires_core`` остаётся как в
-wizard S33 W2; mismatch с core 0.20.x — отдельный scope).
+wizard; mismatch с core 0.20.x — отдельный scope).
 """
 
 from __future__ import annotations
@@ -28,7 +28,7 @@ import pytest
 
 _ROOT = Path(__file__).resolve().parents[3]
 
-# Round 8 fix: import default-constraint helper at module level для DRY
+# import default-constraint helper at module level для DRY
 # (все тесты используют ``_default_requires_core()`` вместо хардкоженного
 # ``">=22.0,<23"`` который не соответствует semver-схеме ``0.20.0``).
 sys.path.insert(0, str(_ROOT))
@@ -206,7 +206,7 @@ def test_write_scaffold_creates_all_three_files(isolated_extensions_dir: Path) -
     plugin_src = (target / "plugin.py").read_text(encoding="utf-8")
     compile(plugin_src, str(target / "plugin.py"), "exec")
     assert "BasePlugin" in plugin_src
-    # Wizard S33 W2 добавляет суффикс ``Plugin`` к PascalCase-имени,
+    # Wizard добавляет суффикс ``Plugin`` к PascalCase-имени,
     # поэтому для ``three_files_plugin`` ожидаем ``ThreeFilesPluginPlugin``.
     assert "class ThreeFilesPluginPlugin(BasePlugin):" in plugin_src
     assert plugin_src.count("def healthcheck") == 1
@@ -217,7 +217,7 @@ def test_write_scaffold_default_requires_core_matches_wizard(
 ) -> None:
     """Default ``requires_core`` — синхронизировано с pyproject.toml::version.
 
-    Round 8 fix: wizard читает ``[project].version`` из ``pyproject.toml``
+    wizard читает ``[project].version`` из ``pyproject.toml``
     и формирует ``">=X.Y,<X.(Y+1)"``. Не хардкодим значение (был баг
     ``">=22.0,<23"`` не соответствующий semver-схеме ``0.20.0``).
     """
@@ -287,7 +287,7 @@ def test_wizard_output_is_accepted_by_canonical_manifest_facade(
     assert manifest.description == "Facade compat"
 
     # is_compatible_with_core — facade-метод; PEP 440 specifier парсится.
-    # Round 8 fix: default constraint теперь синхронизирован с core
+    # default constraint теперь синхронизирован с core
     # ``0.20.x`` semver-схемой (а не хардкоженный ``">=22.0,<23"``).
     expected_constraint = _default_requires_core()
     # Извлекаем minor из constraint вида ">=X.Y,<X.(Y+1)".

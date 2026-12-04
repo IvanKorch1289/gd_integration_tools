@@ -1,4 +1,4 @@
-"""Unit-тесты admin_workflow_versioning — Sprint 12 K3 W8."""
+"""Unit-тесты admin_workflow_versioning."""
 
 from __future__ import annotations
 

@@ -1,4 +1,4 @@
-"""Unit tests для glom-based EIP processors (Sprint 57 W4).
+"""Unit tests для glom-based EIP processors.
 
 Coverage:
 * GlomExtractProcessor — 5 tests (Coalesce fallback chain, Path programmatic,

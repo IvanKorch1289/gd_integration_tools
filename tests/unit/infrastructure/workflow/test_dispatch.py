@@ -1,6 +1,6 @@
 """Unit tests for the step-kind dispatch dict in DSLStepExecutor.
 
-Validates the Ponytail refactor (cycle 19 / S36-W17): if/elif chain
+Validates the Ponytail refactor: if/elif chain
 replaced with a dict lookup.
 """
 

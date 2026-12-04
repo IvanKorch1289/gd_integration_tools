@@ -1,4 +1,4 @@
-"""S55 W1 (cycle 291) tests: JWT path refresh rotation integration.
+"""tests: JWT path refresh rotation integration.
 
 Verifies that /auth/refresh in JWT mode enforces single-use of JWT jti:
 

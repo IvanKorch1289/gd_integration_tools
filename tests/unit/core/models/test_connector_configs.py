@@ -1,6 +1,6 @@
 """Tests for ``src.backend.core.models.connector_configs``.
 
-DTO ConnectorConfigEntry (Wave 9.2.3) — запись конфигурации внешнего коннектора.
+DTO ConnectorConfigEntry — запись конфигурации внешнего коннектора.
 """
 
 from __future__ import annotations

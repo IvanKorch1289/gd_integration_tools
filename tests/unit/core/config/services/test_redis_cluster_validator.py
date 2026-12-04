@@ -1,4 +1,4 @@
-"""D-A12-04 fix (cycle 25): RedisSettings cluster_mode ↔ cluster_nodes consistency.
+"""D-A12-04 fix: RedisSettings cluster_mode ↔ cluster_nodes consistency.
 
 Проверяет cross-field validator:
 - cluster_mode=True + cluster_nodes=[] → ValidationError
@@ -13,7 +13,7 @@ from pydantic import ValidationError
 
 
 class TestRedisClusterModeConsistency:
-    """D-A12-04 fix (cycle 25): cluster_mode cross-field validation."""
+    """D-A12-04 fix: cluster_mode cross-field validation."""
 
     def test_cluster_mode_true_empty_cluster_nodes_raises(self) -> None:
         """cluster_mode=True + cluster_nodes=[] → ValidationError.

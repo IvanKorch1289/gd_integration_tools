@@ -1,4 +1,4 @@
-"""Тесты AgentSecurityFacade.validate_sql — cycle-5/D-AUDIT-502.
+"""Тесты AgentSecurityFacade.validate_sql — D-AUDIT-502.
 
 Проверяет, что per-workflow policy override НЕ дропается silently:
 при наличии override должен подниматься NotImplementedError.
@@ -47,7 +47,7 @@ def test_validate_sql_with_policy_override_raises_not_implemented(
 ) -> None:
     """policy_override не должен silently дропаться → NotImplementedError.
 
-    Это cycle-5/D-AUDIT-502: раньше facade клал policy_override в kwargs,
+    Это D-AUDIT-502: раньше facade клал policy_override в kwargs,
     но framework.validate_sql(query) принимает только query — override
     выкидывался без ошибки (security fail-OPEN).
     """

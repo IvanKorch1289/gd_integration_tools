@@ -1,4 +1,4 @@
-"""``ImageOcrProcessor.process`` — покрытие (cycle 172, кластер C5).
+"""``ImageOcrProcessor.process`` — покрытие (кластер C5).
 
 До cycle 172 процессор не имел тестов на ``process()``: был покрыт
 только round-trip (``to_spec()``). Проверяются три ветви:

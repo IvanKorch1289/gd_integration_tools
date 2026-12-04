@@ -1,4 +1,4 @@
-"""S92 W3 — File + OrderKind TenantMixin regression tests.
+"""File + OrderKind TenantMixin regression tests.
 
 V2 P0 #6 continue: 4/7 models tenant-isolated (Order + User + File + OrderKind).
 """
@@ -88,7 +88,7 @@ def test_orderkind_tenant_id_column_present() -> None:
 
 @pytest.mark.unit
 def test_files_migration_chain() -> None:
-    """S92 W1 files migration має правильні revision/down_revision."""
+    """files migration має правильні revision/down_revision."""
     import importlib.util
     from pathlib import Path
 

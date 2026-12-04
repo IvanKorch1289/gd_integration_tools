@@ -1,4 +1,4 @@
-"""Тесты ``SqliteFTS5Search`` (Wave 21.3c)."""
+"""Тесты ``SqliteFTS5Search``."""
 
 from __future__ import annotations
 

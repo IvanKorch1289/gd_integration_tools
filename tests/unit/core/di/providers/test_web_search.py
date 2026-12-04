@@ -1,6 +1,6 @@
 """Tests for ``src.backend.core.di.providers.web_search``.
 
-S170 NEW (Milestone 1) — web search domain provider.
+web search domain provider.
 """
 
 from __future__ import annotations

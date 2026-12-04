@@ -1,4 +1,4 @@
-"""Focused tests for ``core.streaming_parser`` (Wave 2 DX #42)."""
+"""Focused tests for ``core.streaming_parser`` (DX #42)."""
 
 from __future__ import annotations
 
@@ -317,7 +317,7 @@ class TestRealisticExample:
 
 
 class TestStreamingCSVGzip:
-    """Sprint 175+ P1.4: gzip auto-detection для CSV."""
+    """gzip auto-detection для CSV."""
 
     def test_gzip_csv_detected_by_extension(self, tmp_path: Path) -> None:
         """CSV.gz files auto-detected and decompressed on-the-fly."""

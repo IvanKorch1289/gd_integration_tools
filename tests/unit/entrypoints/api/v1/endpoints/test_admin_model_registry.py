@@ -1,4 +1,4 @@
-"""Unit tests for admin_model_registry endpoints (Sprint 11 K4 W6)."""
+"""Unit tests for admin_model_registry endpoints."""
 
 from __future__ import annotations
 
@@ -15,7 +15,7 @@ def _make_app() -> FastAPI:
     app = FastAPI()
     app.include_router(mod.router, prefix="/api/v1")
 
-    # Cycle 106: auth middleware to inject super_admin role —
+    # auth middleware to inject super_admin role
     # otherwise require_admin() returns 403 before tests can mock
     # the registry.
     @app.middleware("http")

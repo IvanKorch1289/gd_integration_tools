@@ -1,6 +1,6 @@
-"""Focused tests: W2 P0-3 Phase 2 — SagaLRAProcessor migration (mixin-based).
+"""Focused tests: — SagaLRAProcessor migration (mixin-based).
 
-Cycle 152 (MINIMAX W2 P0-3 Phase 2): SagaLRA — **другая реализация**,
+SagaLRA — **другая реализация**,
 не дубликат. ADR-0316 (Variant A) — migrate legacy subpackage
 (4 mixins + state + _protocol) в canonical `engine.processors.saga_lra_processor`,
 превратить legacy в re-export shim.

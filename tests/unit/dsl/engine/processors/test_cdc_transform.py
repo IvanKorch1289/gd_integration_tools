@@ -1,4 +1,4 @@
-"""Unit-тесты TransformCdcEventProcessor — S128 W2 (TD-023)."""
+"""Unit-тесты TransformCdcEventProcessor — (TD-023)."""
 
 from __future__ import annotations
 

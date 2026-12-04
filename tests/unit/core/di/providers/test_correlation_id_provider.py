@@ -1,4 +1,4 @@
-"""TDD: infrastructure_facade.get_correlation_id должен возвращать value (S171 M12 R4 #3).
+"""TDD: infrastructure_facade.get_correlation_id должен возвращать value (R4 #3).
 
 Per D102 (single-source-of-truth through facade), infrastructure_facade
 должен возвращать value из underlying function, а не саму function.

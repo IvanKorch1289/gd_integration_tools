@@ -1,4 +1,4 @@
-"""TDD cycle 37: ContinueAsNew TypeError fix.
+"""TDD: ContinueAsNew TypeError fix.
 
 Reproduces the bug:
 `temporalio.workflow.continue_as_new()` does NOT accept ``search_attributes``
@@ -69,7 +69,7 @@ def _build_handler_with_marker(
 
 
 class TestContinueAsNewCycle37:
-    """B-18 fix (cycle 37): TypeError split into upsert + continue_as_new."""
+    """B-18 fix: TypeError split into upsert + continue_as_new."""
 
     def test_perform_continue_calls_upsert_then_continue_with_payload(self) -> None:
         """upsert_search_attributes получает SA; continue_as_new получает ТОЛЬКО input."""

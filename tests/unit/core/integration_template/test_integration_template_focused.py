@@ -1,4 +1,4 @@
-"""Focused tests for ``core.integration_template`` (Wave 2 DX #58-#59)."""
+"""Focused tests for ``core.integration_template`` (DX #58-#59)."""
 
 from __future__ import annotations
 

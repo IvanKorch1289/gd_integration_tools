@@ -1,4 +1,4 @@
-"""Tests для ForkJoinProcessor (S93 W5) + DSL builder fork_join()."""
+"""Tests для ForkJoinProcessor + DSL builder fork_join."""
 
 from __future__ import annotations
 
@@ -158,7 +158,7 @@ def test_fork_join_invalid_aggregation_raises() -> None:
 
 
 def test_fork_join_dsl_builder_method_exists() -> None:
-    """DSL RouteBuilder имеет метод fork_join (S93 W5)."""
+    """DSL RouteBuilder имеет метод fork_join."""
     from src.backend.dsl.builder import RouteBuilder
 
     assert hasattr(RouteBuilder, "fork_join"), "RouteBuilder.fork_join missing"

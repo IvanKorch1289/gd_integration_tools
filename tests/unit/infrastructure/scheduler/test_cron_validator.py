@@ -1,4 +1,4 @@
-"""Unit-тесты cron_validator — Sprint 12 K3 W2.
+"""Unit-тесты cron_validator.
 
 Сценарии:
     * valid 5-field cron;

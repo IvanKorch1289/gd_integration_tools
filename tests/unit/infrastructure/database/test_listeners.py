@@ -1,4 +1,4 @@
-"""Unit-тесты для DatabaseListener (cycle 33 L6 cycle 1, biggest gap).
+"""Unit-тесты для DatabaseListener (biggest gap).
 
 DatabaseListener (96 LOC) — SQLAlchemy event listener для telemetry:
 - измерение длительности SQL запросов
@@ -37,7 +37,7 @@ def _make_context(
 ) -> MagicMock:
     """Создаёт mock SQLAlchemy context с нужными атрибутами.
 
-    Cycle 33 L6 fix: ``MagicMock._query_start_time`` без явного
+    ``MagicMock._query_start_time`` без явного
     set возвращает auto-generated Mock (НЕ None), что ломает
     ``getattr(ctx, "_query_start_time", None) → MagicMock()`` в
     ``after_cursor_execute``. Устанавливаем явно None если не
@@ -55,7 +55,7 @@ def _make_context(
 def captured_handlers() -> list[tuple[str, object]]:
     """Перехватывает вызовы ``event.listens_for`` и возвращает зарегистрированные handlers.
 
-    Cycle 33 L6 fix: предыдущая версия теста пыталась mock'ать
+    предыдущая версия теста пыталась mock'ать
     ``engine.sync_engine.event.listens_for`` — но в реальном коде
     ``event.listens_for`` это module-level функция из ``sqlalchemy.event``,
     а не атрибут engine'а. Этот fixture patch'ит module-level функцию
@@ -251,7 +251,7 @@ def test_handle_error_logs_error_without_query_parameters(
 ) -> None:
     """handle_error логирует DB error, но НЕ параметры запроса (PII-safe).
 
-    Cycle 33 L6 PII-invariant: driver errors не должны leak'ать
+    PII-invariant: driver errors не должны leak'ать
     query parameters в Graylog. ``statement_preview`` — ок (первые
     500 chars), но ``parameters`` НЕ логируются.
     """

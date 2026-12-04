@@ -1,6 +1,6 @@
-"""Unit-тесты ``core.domain.feedback`` — coverage ratchet (S48 W27).
+"""Unit-тесты ``core.domain.feedback`` — coverage ratchet.
 
-core/domain/feedback/__init__.py — S38.4 DDD domain layer: re-exports
+core/domain/feedback/__init__.py — DDD domain layer: re-exports
 ``FeedbackDomainService`` (aggregate root для AI Feedback aggregate).
 3 statements, 0% coverage.
 
@@ -29,7 +29,7 @@ class TestFeedbackFacadeAllExports:
         assert len(feedback.__all__) == 1
 
     def test_module_docstring_present(self) -> None:
-        """Module docstring описывает S38.4 DDD domain layer."""
+        """Module docstring описывает DDD domain layer."""
         assert feedback.__doc__ is not None
         assert "S38.4" in feedback.__doc__ or "DDD" in feedback.__doc__
 

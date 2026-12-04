@@ -1,4 +1,4 @@
-"""Unit-тесты PoolWarmup HTTPX/Graylog + PoolReconnectMonitor (S13 K2 W7)."""
+"""Unit-тесты PoolWarmup HTTPX/Graylog + PoolReconnectMonitor."""
 
 from __future__ import annotations
 

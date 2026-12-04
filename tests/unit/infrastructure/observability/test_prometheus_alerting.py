@@ -1,4 +1,4 @@
-"""TDD: Prometheus alert integration (S171 M26-P0-3, D285).
+"""TDD: Prometheus alert integration (D285).
 
 Pattern (D285, Ponytail): thin wrapper над prometheus_client.
 Все алерты в одном месте для observability.
@@ -90,7 +90,7 @@ class TestPrometheusAlertManager:
         assert "test_alert" in yaml_str
 
     def test_circuit_breaker_open_alert_registered_s60_w1(self) -> None:
-        """S60 W1 D-XXX-6: alert rule for circuit_breaker_state == 2 (OPEN).
+        """D-XXX-6: alert rule for circuit_breaker_state == 2 (OPEN).
 
         After S58 W2 wired record_circuit_breaker_state, the metric had
         no consumer. D-XXX-6 closes the loop: PrometheusAlertManager

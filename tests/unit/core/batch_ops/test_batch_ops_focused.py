@@ -1,4 +1,4 @@
-"""Focused tests for ``core.batch_ops`` (Wave 4 P2.13)."""
+"""Focused tests for ``core.batch_ops``."""
 
 from __future__ import annotations
 
@@ -137,7 +137,7 @@ class TestExports:
 
 
 class TestRealisticExample:
-    """Realistic: Redis bulk_set with batching (Wave 4 P2.13 use case)."""
+    """Realistic: Redis bulk_set with batching (use case)."""
 
     def test_redis_bulk_set_batching(self) -> None:
         """Simulate bulk_set с 10 000 keys, batched по 1000."""

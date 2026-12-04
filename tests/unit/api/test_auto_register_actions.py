@@ -1,4 +1,4 @@
-"""Wave 1.2 (Roadmap V10) — unit-тесты ``auto_register_unrouted_actions``.
+"""(Roadmap V10) — unit-тесты ``auto_register_unrouted_actions``.
 
 Покрывает:
 

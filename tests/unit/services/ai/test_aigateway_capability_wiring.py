@@ -1,4 +1,4 @@
-"""Sprint 1.5 — CapabilityGate fail-closed wiring в AIGateway composition path.
+"""CapabilityGate fail-closed wiring в AIGateway composition path.
 
 Покрывает:
 * canonical 3-arg signature адаптера (``adapt_capability_gate``);
@@ -23,7 +23,7 @@ pytestmark = pytest.mark.unit
 # (capability_gate adaptation). Функция ``adapt_capability_gate`` ещё
 # не реализована в ``gateway_adapter.py`` (planned в Sprint 1.5, carryover).
 # Помечаем 4 failing теста как xfail — verification post-implementation.
-# S44 W43: removed strict=True (was failing on XPASS in current production
+# removed strict=True (was failing on XPASS in current production
 # where the capability check now works). Converted to skip since the
 # 3-mock DI setup still requires dedicated sprint.
 _SKIP_ADAPT_CAPABILITY = pytest.mark.skip(
@@ -73,7 +73,7 @@ def _enforced(monkeypatch: pytest.MonkeyPatch) -> None:
 def _reset_aigateway_provider() -> None:
     """Сбрасывает override + lru_cache + ``app.state.ai_gateway`` между тестами.
 
-    Sprint 1.3 ввёл ``@lru_cache(maxsize=1)`` в ``get_ai_gateway_provider`` и
+    ввёл ``@lru_cache(maxsize=1)`` в ``get_ai_gateway_provider`` и
     app.state-binding в composition root. Без reset-фикстуры
     ``test_get_ai_gateway_returns_registered_singleton`` получает устаревший
     ``app.state.ai_gateway`` от предыдущего теста и фейлится на
@@ -189,7 +189,7 @@ async def test_aigateway_pipeline_propagates_capability_denied(
 ) -> None:
     """Pipeline не глушит CapabilityDeniedError → caller получает 403.
 
-    S177 M2 + Sprint 1.5: pre-Sprint 1.5 вызов был ``check(capability)`` с
+    pre-вызов был ``check(capability)`` с
     try/except, и реальный gate-исключения терялись → silent fail-open.
     Адаптер через 3-arg signature ловит real deny.
     """

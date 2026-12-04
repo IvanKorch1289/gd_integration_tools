@@ -1,7 +1,7 @@
-"""Tests for :func:`get_ai_agent_service` factory (cycle-5/D-AUDIT-501).
+"""Tests for :func:`get_ai_agent_service` factory (D-AUDIT-501).
 
 Regression на Phase-1 finding ``AGENTS-P0-001``: ранее функция
-поднимала :class:`NotImplementedError`; cycle-5 заменил её на
+поднимала :class:`NotImplementedError`; заменил её на
 composition-root DI lookup по pattern :func:`get_ai_gateway`.
 """
 
@@ -75,5 +75,5 @@ class TestGetAiAgentServiceFactory:
         assert "ai_agent_service" in exc_info.value.missing
 
     def test_docstring_marker_cycle_5_d_audit_501(self) -> None:
-        """Docstring содержит cycle-5/D-AUDIT-501 маркер (per AGENTS.md)."""
+        """Docstring содержит D-AUDIT-501 маркер (per AGENTS.md)."""
         assert "cycle-5/D-AUDIT-501" in (get_ai_agent_service.__doc__ or "")

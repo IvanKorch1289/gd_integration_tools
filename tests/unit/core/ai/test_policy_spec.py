@@ -175,7 +175,7 @@ class TestAIPolicySpec:
         assert spec.model == "openai/gpt-4o"
 
     def test_full(self) -> None:
-        # S44 W19 (agent audit S172 M7.1 follow-up): MemorySpec uses
+        # (agent audit follow-up): MemorySpec uses
         # nested BackendSpec (``short_term=BackendSpec(backend=..., namespace=...)``)
         # since fcfb1e89. Direct ``backend=``/``namespace=`` kwargs are rejected
         # by ``extra="forbid"`` Pydantic config.

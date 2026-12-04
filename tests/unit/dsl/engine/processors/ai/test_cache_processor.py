@@ -130,7 +130,7 @@ class TestCacheProcessor:
 
 
 class TestCacheProcessorDegradation:
-    """Wave 18 (ADR-0391), дефект 4: ошибка фасада = cache miss, не падение.
+    """(ADR-0391), дефект 4: ошибка фасада = cache miss, не падение.
 
     Раньше ``_get_facade()`` ловил только ``ImportError`` — ``RuntimeError``
     от провайдера (например, «Memcached-бэкенд требует aiomcache»)

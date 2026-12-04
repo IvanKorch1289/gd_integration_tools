@@ -1,4 +1,4 @@
-"""Tests for gap-fill DSL processors (Sprint 170 M2 Phase 3).
+"""Tests for gap-fill DSL processors.
 
 New processors for infra categories that lacked DSL:
 - infra_clickhouse_query: ClickHouse analytical queries

@@ -1,4 +1,4 @@
-"""V15 GAP Gap 4 (Sprint 36) — тесты ``[[tenants]]`` манифеста + loader integration.
+"""V15 GAP Gap 4 — тесты ``[[tenants]]`` манифеста + loader integration.
 
 Покрывает:
 
@@ -53,7 +53,7 @@ from tests.unit.services.plugins.test_loader_v11_frontend_pages import (
     _FakeRepos,
 )
 from tests.unit.services.plugins.test_loader_v11_frontend_pages import (
-    _write_plugin as _write_extension,  # S168 W15-17: renamed _write_extension → _write_plugin
+    _write_plugin as _write_extension,
 )
 
 

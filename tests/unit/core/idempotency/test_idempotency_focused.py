@@ -1,4 +1,4 @@
-"""Focused tests for ``core.idempotency`` (Wave 1 P0 #1).
+"""Focused tests for ``core.idempotency``.
 
 Цель: покрыть ``IdempotencyService`` + backends + decorator на 100%.
 Проверяет:

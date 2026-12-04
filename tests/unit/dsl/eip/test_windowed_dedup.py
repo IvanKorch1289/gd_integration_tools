@@ -1,4 +1,4 @@
-"""Unit-тесты WindowedDedupProcessor + WindowedCollectProcessor (Wave 18.U3).
+"""Unit-тесты WindowedDedupProcessor + WindowedCollectProcessor (.U3).
 
 Покрытие:
     * mode=first   — первое сообщение в окне проходит, дубль — стоп.

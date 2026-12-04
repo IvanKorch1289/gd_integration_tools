@@ -1,10 +1,9 @@
-"""S99 W1 — S40 TODO closure: DSL codegen template updated.
+"""TODO closure: DSL codegen template updated.
 
-Pre-S99: ``dsl/cli/generate.py:304`` имел TODO ``TODO(S40-W6): Implement
+Pre-: ``dsl/cli/generate.py:304`` имел TODO ``TODO: Implement
 {name} — audit found placeholder``. Шаблон process() body подставляет
 ``{name}`` корректно (f-string substitution в `'''...'''`).
 
-S99 W1:
 - Replace TODO with actionable hint comment.
 - Add ``{ptype}`` к NotImplementedError message (more context).
 - 2 NEW regression tests:
@@ -66,7 +65,7 @@ def test_generate_template_substitutes_name() -> None:
 
 
 def test_generate_template_not_implemented_error_uses_ptype() -> None:
-    """NotImplementedError message использует ``{ptype}`` (added S99 W1)."""
+    """NotImplementedError message использует ``{ptype}`` (added)."""
     from pathlib import Path
 
     p = Path("src/backend/dsl/cli/generate.py")

@@ -1,4 +1,4 @@
-"""S36 w1 — Smoke tests: FastMCP HTTP transport, schema registry, admin routers.
+"""Smoke tests: FastMCP HTTP transport, schema registry, admin routers.
 
 Tests that FastMCP is correctly mounted, schema registry is accessible,
 and key admin routers are included in the API.
@@ -102,12 +102,12 @@ def test_mcp_http_app_routes_exist() -> None:
     from src.backend.entrypoints.mcp.http_server import create_mcp_http_app
 
     app, _lifespan = create_mcp_http_app()
-    # S49 W1: create_mcp_http_app() возвращает McpAuthMiddleware, обёрнутый
+    # create_mcp_http_app возвращает McpAuthMiddleware, обёрнутый
     # вокруг ASGI-приложения FastMCP, а не сам FastAPI/Starlette app —
     # поэтому ``.routes`` есть только у внутреннего приложения.
     inner = getattr(app, "_app", app)
     routes = [getattr(r, "path", "") for r in inner.routes]
-    # D-AUDIT-20812 (cycle 218): внутренний путь намеренно "/" — Starlette
+    # D-AUDIT-20812: внутренний путь намеренно "/" — Starlette
     # Mount re-root'ит входящий запрос в "/", и внутренний route обязан
     # совпасть, иначе /mcp отдаёт 404. Ожидание "/tools" или "/mcp" было
     # написано до этого фикса и проверяло уже несуществующий контракт.

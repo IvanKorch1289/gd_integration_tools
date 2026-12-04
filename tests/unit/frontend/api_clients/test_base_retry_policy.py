@@ -1,6 +1,6 @@
 """Tests for TD-012: per-path retry policy в BaseAPIClient.
 
-Sprint 46 W1: configurable retry policy per-endpoint.
+configurable retry policy per-endpoint.
 
 Покрывает:
 - Default health paths (``/health``, ``/ready``, ``/api/v1/health/components``) → 0 retries.

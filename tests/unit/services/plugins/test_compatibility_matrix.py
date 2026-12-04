@@ -1,4 +1,4 @@
-"""Sprint 14 W1 — unit-тесты ``PluginCompatibility`` и ``check_compatibility``.
+"""unit-тесты ``PluginCompatibility`` и ``check_compatibility``.
 
 Покрывает 4 ключевых кейса:
 

@@ -17,7 +17,7 @@ class TestMqttSettings:
         s = MqttSettings(broker_host="localhost", broker_port=1883)
         assert s.broker_host == "localhost"
         assert s.broker_port == 1883
-        assert s.enabled is True  # S171 M9: default=True (project not in prod)
+        assert s.enabled is True  # default=True (project not in prod)
         assert s.qos == 1
         assert s.topics == ["gd/#"]
 

@@ -1,4 +1,4 @@
-"""Cycle-15 (D-AUDIT-1507): tests for TenantFileQuotaManager."""
+"""(D-AUDIT-1507): tests for TenantFileQuotaManager."""
 
 from __future__ import annotations
 

@@ -1,4 +1,4 @@
-"""Smoke-тесты импорта Streamlit-страниц Sprint 7 Team K5.
+"""Smoke-тесты импорта Streamlit-страниц Team K5.
 
 Проверяют AST-syntax новых страниц и базовые архитектурные инварианты
 (только через api_client / capability-checked facades; нет прямого импорта
@@ -74,7 +74,7 @@ def test_frontend_layer_isolation(filename: str) -> None:
 
 
 def test_dlq_replay_uses_outbox_protocol() -> None:
-    """DLQ Replay (S173 refactor) — shim делегирует в _groups/replay/render.
+    """DLQ Replay (refactor) — shim делегирует в _groups/replay/render.
 
     Реальная логика вынесена в ``render_dlq_replay()``; проверяем shim +
     OutboxBackend usage в render.py.
@@ -91,7 +91,7 @@ def test_dlq_replay_uses_outbox_protocol() -> None:
 
 
 def test_dlq_replay_has_bulk_and_manual_modes() -> None:
-    """DLQ Replay (S173 refactor) — UI logic в render.py."""
+    """DLQ Replay (refactor) — UI logic в render.py."""
     render_path = Path(__file__).resolve().parents[3] / (
         "src/frontend/streamlit_app/pages/_groups/replay/render.py"
     )

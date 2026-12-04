@@ -1,4 +1,4 @@
-"""Шаблонные файлы для тестов extension'ов (Sprint 10 K1 W2)."""
+"""Шаблонные файлы для тестов extension'ов."""
 
 from __future__ import annotations
 

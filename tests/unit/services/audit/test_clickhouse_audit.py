@@ -1,4 +1,4 @@
-"""Unit-тесты ClickHouseAuditService (K8 Wave 4).
+"""Unit-тесты ClickHouseAuditService.
 
 Покрывает:
     1. ``test_emit_skips_when_flag_off`` — при flag=OFF вызов emit() не

@@ -215,7 +215,7 @@ async def test_query_escapes_quotes(
 async def test_query_escapes_injection_attempts(
     fresh_audit_log: AuditEventLog, fake_clickhouse: MagicMock, malicious_who: str
 ) -> None:
-    """S61 W4: parameterized queries protect against SQLi.
+    """parameterized queries protect against SQLi.
 
     With {name:String} bound parameters, ClickHouse handles escaping
     at the protocol level. We verify that:

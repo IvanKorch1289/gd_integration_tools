@@ -1,8 +1,8 @@
-"""Round 5 Imp.4: RAG cache metrics получили label ``version``.
+"""Imp.4: RAG cache metrics получили label ``version``.
 
 Это позволяет в Grafana разделять legacy-ключи ``rag:l3:*`` от
 текущих ``rag:l3:v2:*`` после cutover и видеть, есть ли вообще
-legacy-нагрузка (carry-over от pre-Sprint 2.1 deployments).
+legacy-нагрузка (carry-over от pre-deployments).
 """
 
 from __future__ import annotations

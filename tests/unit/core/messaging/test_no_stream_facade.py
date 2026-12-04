@@ -1,11 +1,11 @@
-"""Regression tests для core.messaging.stream_facade facade removal (Sprint 36 W1, ADR-0282 Phase B).
+"""Regression tests для core.messaging.stream_facade facade removal (ADR-0282 Phase B).
 
 Покрывает:
 1. `core.messaging.stream_facade` import raises ModuleNotFoundError (facade removed)
 2. `infrastructure.clients.messaging.stream.get_stream_client` is canonical home
 3. Caller migration: `entrypoints/asyncapi/exporter.py:48` теперь import из infrastructure
 
-Per ADR-0282 §3 Phase B (Sprint 36 W1 Item 3): pure lazy facade removal.
+Per ADR-0282 §3 Phase B: pure lazy facade removal.
 Нет architectural debt created (entrypoints→infra уже allowed via ADR-0284).
 """
 
@@ -18,7 +18,7 @@ import pytest
 
 
 def test_core_messaging_stream_facade_module_does_not_exist() -> None:
-    """``core.messaging.stream_facade`` facade fully removed (Sprint 36 W1).
+    """``core.messaging.stream_facade`` facade fully removed.
 
     Pre-fix: 36 LOC фасад с lazy `__getattr__` для 3 symbols:
     `EventBusFacade`, `get_event_bus_facade`, `get_stream_client`.
@@ -64,7 +64,7 @@ class TestCallerMigration:
         """`entrypoints/asyncapi/exporter.py:48` (1 prod caller) inline-imports
         `get_stream_client` напрямую из `infrastructure.clients.messaging.stream`.
 
-        Sprint 36 W1: removed core.messaging.stream_facade facade → caller migrated.
+        removed core.messaging.stream_facade facade → caller migrated.
         """
         import importlib.resources
 

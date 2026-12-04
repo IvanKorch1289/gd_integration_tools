@@ -1,4 +1,4 @@
-"""Focused tests for export_service exporters (PERF-6.6 Sprint 16 coverage ratchet).
+"""Focused tests for export_service exporters (PERF-6.6 coverage ratchet).
 
 Coverage target: export_service.py 30% → 70%+.
 """

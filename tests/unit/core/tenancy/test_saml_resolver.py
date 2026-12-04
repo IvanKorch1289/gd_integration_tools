@@ -1,4 +1,4 @@
-"""Unit-тесты SAML → TenantContext resolver (Sprint 9 K1 W2)."""
+"""Unit-тесты SAML → TenantContext resolver."""
 
 from __future__ import annotations
 

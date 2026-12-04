@@ -1,4 +1,4 @@
-"""Integration-тест B-15 fix (cycle 37): end-to-end WorkflowRegistry registration.
+"""Integration-тест B-15 fix: end-to-end WorkflowRegistry registration.
 
 Проверяет, что цепочка ``compile_workflow()`` →
 ``workflow_registry.register()`` → ``TemporalWorkflowBackend.replay()``

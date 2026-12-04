@@ -1,4 +1,4 @@
-"""Tests для load test scaffold (S55 W5)."""
+"""Tests для load test scaffold."""
 
 from __future__ import annotations
 

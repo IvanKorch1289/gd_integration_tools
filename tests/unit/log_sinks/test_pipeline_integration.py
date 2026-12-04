@@ -1,4 +1,4 @@
-"""Wave 2.5 (техдолг): интеграция structlog pipeline ↔ ``SinkRouter``.
+"""(техдолг): интеграция structlog pipeline ↔ ``SinkRouter``.
 
 Покрытие:
 

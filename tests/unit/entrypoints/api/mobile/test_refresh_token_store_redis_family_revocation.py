@@ -1,4 +1,4 @@
-"""S56 W2 tests: Redis-backed family revocation parity.
+"""tests: Redis-backed family revocation parity.
 
 Tests for RedisRefreshTokenStore family revocation:
 - Generation tracking via gen key (INCR)

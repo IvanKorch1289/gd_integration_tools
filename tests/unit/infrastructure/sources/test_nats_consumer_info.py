@@ -1,4 +1,4 @@
-"""Unit-тесты NATSJetStreamSource.fetch_consumer_info + admin endpoint (S13 K3 W5)."""
+"""Unit-тесты NATSJetStreamSource.fetch_consumer_info + admin endpoint."""
 
 from __future__ import annotations
 

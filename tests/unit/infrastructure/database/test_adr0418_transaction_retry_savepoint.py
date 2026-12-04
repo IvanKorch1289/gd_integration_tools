@@ -1,6 +1,6 @@
 """ADR-0418 — retry на сериализацию и SAVEPOINT в менеджере сессий.
 
-Дефект волны 24 (кластер F3, medium):
+Дефект (кластер F3, medium):
 
 * ``_RETRYABLE_CONNECT_ERRORS`` содержал только ``OperationalError`` /
   ``InterfaceError`` и срабатывал **только** на этапе ``connect`` —

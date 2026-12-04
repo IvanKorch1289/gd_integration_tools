@@ -1,4 +1,4 @@
-"""Sprint 14 K5 W4 — smoke-тесты ``tools.plugin_dev_server``."""
+"""smoke-тесты ``tools.plugin_dev_server``."""
 
 from __future__ import annotations
 

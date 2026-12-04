@@ -1,4 +1,4 @@
-"""Regression test: SMTP client uses canonical ``core.resilience.breaker`` (S130 W2).
+"""Regression test: SMTP client uses canonical ``core.resilience.breaker``.
 
 Защищает от возврата к deprecated ``core.utils.circuit_breaker`` shim.
 Проверяет:
@@ -48,7 +48,7 @@ def _read_smtp_source() -> str:
 def test_smtp_source_does_not_import_deprecated_circuit_breaker() -> None:
     """Static guard: smtp.py НЕ должен импортировать ``core.utils.circuit_breaker``.
 
-    Если этот тест упал — кто-то вернул deprecated shim, S130 W2 migration
+    Если этот тест упал — кто-то вернул deprecated shim, migration
     была откатена, и нужен повторный refactor.
 
     Проверяем ТОЛЬКО строки импорта (``from ... import ...`` / ``import ...``),

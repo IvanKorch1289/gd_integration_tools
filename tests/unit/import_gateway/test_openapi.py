@@ -1,4 +1,4 @@
-"""W24 — OpenAPI backend тесты."""
+"""OpenAPI backend тесты."""
 
 from __future__ import annotations
 

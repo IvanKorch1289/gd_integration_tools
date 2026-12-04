@@ -1,6 +1,6 @@
 """Tests for ``src.backend.dsl.versioning.migrations_v1_to_v2``.
 
-W25.3: identity-миграция v1 → v2 (apiVersion + _migrated_from history).
+identity-миграция v1 → v2 (apiVersion + _migrated_from history).
 """
 
 from __future__ import annotations

@@ -21,7 +21,7 @@ def test_init_creates_base_path(tmp_path: Path) -> None:
 
 
 def test_init_does_not_warn_in_production(monkeypatch: pytest.MonkeyPatch) -> None:
-    """Sprint 3.2: production-check вынесен из ``__init__`` в composition root.
+    """production-check вынесен из ``__init__`` в composition root.
 
     Прямая инстанцияция ``LocalFSStorage`` (в т.ч. в production env) больше
     НЕ эмитит ``RuntimeWarning`` — hot-path чистый. fail-stop живёт в

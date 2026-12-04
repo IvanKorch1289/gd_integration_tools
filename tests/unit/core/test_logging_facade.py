@@ -1,4 +1,4 @@
-"""S84 W3: core.logging facade regression tests.
+"""core.logging facade regression tests.
 
 V2 P0 #3: 260 файлов теперь импортируют ``src.backend.core.logging``
 вместо ``src.backend.infrastructure.logging.factory``.

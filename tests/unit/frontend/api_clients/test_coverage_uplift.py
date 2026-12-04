@@ -1,4 +1,4 @@
-"""Coverage tests для 5 worst-covered api_clients (Sprint 46 W3).
+"""Coverage tests для 5 worst-covered api_clients.
 
 Targets:
 - feedback.py: 21.3% → 75%+

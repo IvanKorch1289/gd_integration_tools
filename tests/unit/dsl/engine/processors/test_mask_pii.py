@@ -1,4 +1,4 @@
-"""Unit-тесты ``MaskPiiProcessor`` (Sprint 8A K1 W4).
+"""Unit-тесты ``MaskPiiProcessor`` (A K1 W4).
 
 Покрывают:
 
@@ -159,7 +159,7 @@ def test_unknown_target_raises() -> None:
         MaskPiiProcessor(targets=["body", "cookies"])
 
 
-# ── Round 37 R37-4: DataMaskingProcessor._mask_value edge cases ───────────────
+# ── R37-4: DataMaskingProcessor._mask_value edge cases ───────────────
 
 
 def test_data_masking_processor_nested_dict_masking() -> None:

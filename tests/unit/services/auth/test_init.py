@@ -1,4 +1,4 @@
-"""Unit-тесты ``services.auth`` — coverage ratchet (Post-Plan A Sprint 3).
+"""Unit-тесты ``services.auth`` — coverage ratchet (Post-Plan A).
 
 core/auth service package facade: re-exports AD/LDAP client + error +
 search entry + server config (4 symbols). ~6 stmts, 0% coverage.

@@ -1,4 +1,4 @@
-"""P4 regression test (Cycle 15, production-grade plan).
+"""P4 regression test.
 
 5 новых builder methods для rpa_browser.py processors:
 - ``rpa_navigate`` → NavigateProcessor
@@ -74,9 +74,9 @@ class TestRpaBrowserBuilderMethods:
     def test_rpa_screenshot_default_property_namespace(
         self, builder: RouteBuilder
     ) -> None:
-        """Cycle 29: default property namespace = ``rpa.screenshot`` (NOT ``screenshot``).
+        """default property namespace = ``rpa.screenshot`` (NOT ``screenshot``).
 
-        Regression: cycle 29 migrated rpa.screenshot() от web.ScreenshotProcessor
+        Regression: migrated rpa.screenshot от web.ScreenshotProcessor
         (default ``output_property='screenshot'``) к rpa_browser.ScreenshotProcessor
         (default ``to='property:rpa.screenshot'``). Downstream routes,
         читающие ``exchange.properties.get("screenshot")``, должны использовать

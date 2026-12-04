@@ -1,4 +1,4 @@
-"""Wave 13 Q9 — тесты гейта объявления DSN-драйверов (tools/check_dsn_drivers.py).
+"""Q9 — тесты гейта объявления DSN-драйверов (tools/check_dsn_drivers.py).
 
 Гейт ловит ситуацию «DSN-конструктор упоминает драйвер, который не объявлен
 ни в одном extra проекта» — с allowlist-файлом для известного долга
@@ -166,7 +166,7 @@ class TestAllowlistFile:
     def test_allowlist_is_loadable(self) -> None:
         """Allowlist читается: комментарии игнорируются.
 
-        Wave 13 Q2: ``pyodbc`` объявлен в extra ``db_drivers`` — запись снята.
+        Q2: ``pyodbc`` объявлен в extra ``db_drivers`` — запись снята.
         ADR-0381 (A4): ``ibm_db_sa`` снят — DB2 недостижим через SQLAlchemy
         DSN (диалект удалён в 2.0), тип отвергается fail-fast; allowlist
         гейта объявления драйверов пуст.
@@ -202,7 +202,7 @@ class TestKnownDriverVocabulary:
 
 @pytest.mark.unit
 class TestScopeSplit:
-    """Wave 13 Q9 — разделение scope: declarations блокирует, availability — нет.
+    """Q9 — разделение scope: declarations блокирует, availability — нет.
 
     CI выполняет ``uv sync`` без extras, поэтому драйверы ``db_drivers``
     в CI-окружении не установлены. Блокирующим в CI может быть только

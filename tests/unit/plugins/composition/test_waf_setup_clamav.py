@@ -1,4 +1,4 @@
-"""Тесты production wiring ClamAV scanner в WAF policy (Sprint 16 Wave 7, B-3 finale).
+"""Тесты production wiring ClamAV scanner в WAF policy (B-3 finale).
 
 Проверяет, что :func:`build_clamav_scanner_if_enabled` корректно
 создаёт :class:`ClamAVPayloadScanner` по feature-flag ``waf.clamav_enabled``,

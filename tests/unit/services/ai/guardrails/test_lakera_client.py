@@ -1,4 +1,4 @@
-"""Sprint 30 (B): tests for src/backend/services/ai/guardrails/lakera_client.py.
+"""(B): tests for src/backend/services/ai/guardrails/lakera_client.py.
 
 Lakera is the PII/guardrail provider. Construction without API key
 must fail-closed (P0-S2 audit fix).
@@ -15,7 +15,7 @@ class TestLakeraClientFailClosed:
     def test_no_api_key_raises_unavailable(
         self, monkeypatch: pytest.MonkeyPatch
     ) -> None:
-        """Sprint 7 P0-S2: construction without API key → raises LakeraGuardrailUnavailableError."""
+        """construction without API key → raises LakeraGuardrailUnavailableError."""
         monkeypatch.delenv("LAKERA_API_KEY", raising=False)
 
         from src.backend.services.ai.guardrails.lakera_client import (

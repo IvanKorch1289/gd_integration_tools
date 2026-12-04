@@ -1,4 +1,4 @@
-"""Tests for AIAgentService factory wiring (cycle-5/D-AUDIT-501).
+"""Tests for AIAgentService factory wiring (D-AUDIT-501).
 
 Verifies:
 1. :func:`get_ai_agent_service` no longer raises ``NotImplementedError``.

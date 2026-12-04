@@ -1,4 +1,4 @@
-"""Tests for SemanticMemory (cycle 63).
+"""Tests for SemanticMemory.
 
 Stream E.7: semantic memory поверх Qdrant.
 
@@ -13,7 +13,7 @@ Coverage:
 - add() returns point_id (uuid format)
 - add() with custom collection name → uses it for upsert
 
-Cycle 63 invariant: tests catch regressions in Qdrant vector storage
+invariant: tests catch regressions in Qdrant vector storage
 that could lead to silent memory corruption in AI agents.
 """
 
@@ -247,7 +247,7 @@ class TestSemanticMemoryAddErrors:
 
         mem = SemanticMemory(qdrant_client=qdrant, embedder=embedder)
 
-        # Cycle 63 invariant: embedder errors propagate, qdrant not called.
+        # invariant: embedder errors propagate, qdrant not called.
         with pytest.raises(RuntimeError, match="embed failed"):
             await mem.add(text="x")
 
@@ -284,7 +284,7 @@ class TestSemanticMemoryMissingClientMethod:
     async def test_add_silently_no_op_if_upsert_missing(self) -> None:
         """add() returns point_id even if qdrant.upsert doesn't exist.
 
-        Cycle 63 invariant: graceful degradation if qdrant_client
+        invariant: graceful degradation if qdrant_client
         is misconfigured (no upsert method). Returns point_id but
         doesn't actually store (logs warning, continues).
         """

@@ -107,7 +107,7 @@ async def test_create_new_capability_check_invoked(manager: AIWorkspaceManager) 
     fs = AIFsFacade(workspace_manager=manager, capability_check=fake_check)
     handle = await manager.create_new(tenant="t1")
     fs.create_new(handle, "report.json", b"{}")
-    # ai_safety_capability_unify=True (default, S19 W5): unified fs.write scope
+    # ai_safety_capability_unify=True (default): unified fs.write scope
     assert seen == [("ai-agent", "fs.write", f"workspace.{handle.session_id}")]
 
 
@@ -129,7 +129,7 @@ async def test_create_new_symlink_escape(
 
 @pytest.mark.asyncio
 async def test_create_new_unified_capability(manager: AIWorkspaceManager) -> None:
-    """K1 S19 W5: unified fs.write.workspace.<session_id> capability."""
+    """unified fs.write.workspace.<session_id> capability."""
     seen: list[tuple[str, str, str | None]] = []
 
     def fake_check(plugin: str, capability: str, scope: str | None) -> None:

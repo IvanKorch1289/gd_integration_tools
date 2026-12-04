@@ -1,4 +1,4 @@
-"""Тесты :class:`VaultSecretsBackend` (Wave 1.2 / S3).
+"""Тесты :class:`VaultSecretsBackend` (S3).
 
 Используем мок-клиент hvac (`FakeHvacClient`), чтобы не требовать сетевого
 доступа к реальному Vault. Smoke-тест с реальным Vault — в

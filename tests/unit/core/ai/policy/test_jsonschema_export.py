@@ -1,4 +1,4 @@
-"""Unit-тесты для core/ai/policy/jsonschema_export.py (cycle 33 L4 cycle 1).
+"""Unit-тесты для core/ai/policy/jsonschema_export.py (
 
 Модуль предоставляет 3 функции для external consumers (admin UI,
 MCP docs, IDE autocomplete, config validators):
@@ -123,7 +123,7 @@ def test_export_default_policy_yaml_has_strict_defaults() -> None:
     data = yaml.safe_load(yaml_str)
 
     # S209 fail-closed: default tools.on_violation = fail
-    # (S176: пустые whitelist+blacklist + fail = strict policy)
+    # (пустые whitelist+blacklist + fail = strict policy)
     assert data.get("tools", {}).get("on_violation") == "fail"
     # required=True — policy обязателен к применению.
     assert data.get("required") is True

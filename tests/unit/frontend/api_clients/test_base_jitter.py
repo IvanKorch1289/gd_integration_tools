@@ -1,6 +1,5 @@
 """Tests for TD-013: jitter в exponential backoff.
 
-Sprint 46 W2: добавлен ``jitter_ratio`` параметр в ``BaseAPIClient`` для
 предотвращения thundering herd при одновременных retries.
 
 Покрывает:

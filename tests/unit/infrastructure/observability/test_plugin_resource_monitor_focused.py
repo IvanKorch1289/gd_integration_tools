@@ -1,4 +1,4 @@
-"""Focused tests for plugin_resource_monitor (PERF-6.6 Sprint 24 coverage ratchet).
+"""Focused tests for plugin_resource_monitor (PERF-6.6 coverage ratchet).
 
 2026-09-11: переписаны под текущий контракт — PluginResourceMetrics(plugin,
 cpu_percent, rss_bytes, requests_total) dataclass; _RequestCounter.total;

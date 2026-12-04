@@ -1,4 +1,4 @@
-"""Wave 20 / ADR-0398 — DSL workflow: activity-резолв, sensor, BPMN gateway.
+"""ADR-0398 — DSL workflow: activity-резолв, sensor, BPMN gateway.
 
 Дефекты проб ре-аудита:
 

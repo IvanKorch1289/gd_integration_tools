@@ -1,6 +1,6 @@
 """D-AUDIT-FIX-184-3 regression test — streamlit_pages gate.
 
-Closes D-AUDIT-FIX-184-3 (S184 W4 #3, 2026-08-05): pre-prod-check
+Closes D-AUDIT-FIX-184-3 (2026-08-05): pre-prod-check
 gate #20 (Streamlit pages) was reporting ``OK: 0 pages, 0 collisions``
 but failing in dev envs where pages contain non-ASCII filenames. Pre-fix
 exit code was > 0 (due to bad filenames); post-fix: exit 0 with warnings.

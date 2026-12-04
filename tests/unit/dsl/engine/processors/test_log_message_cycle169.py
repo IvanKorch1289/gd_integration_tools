@@ -1,4 +1,4 @@
-"""Cycle 169 tests: ``LogProcessor`` + ``InfraLogWriteProcessor`` message interpolation.
+"""tests: ``LogProcessor`` + ``InfraLogWriteProcessor`` message interpolation.
 
 DSL_AUDIT_CACHE_LOGGING_2026-10-20 §2.1, §2.2:
 - ``RouteBuilder.log(level, message)`` — добавлен опциональный ``message``.
@@ -147,7 +147,7 @@ class TestLogProcessorMessage:
 
 
 class TestRouteBuilderLogMessage:
-    """``RouteBuilder.log(level, message)`` — добавлен optional message (cycle 169)."""
+    """``RouteBuilder.log(level, message)`` — добавлен optional message."""
 
     def test_log_without_message_still_works(self) -> None:
         """Backward-compat: ``log(level)`` — без message."""
@@ -170,7 +170,7 @@ class TestInfraLogWriteInterpolation:
     async def test_message_interpolated(self, infra_logger: CapturingHandler) -> None:
         """``message="${properties.order_id}"`` → интерполируется.
 
-        Cycle 169 fix: раньше ``message`` логировался literal-строкой.
+        раньше ``message`` логировался literal-строкой.
         """
         exchange = Exchange(in_message=Message(body={}, headers={}))
         exchange.set_property("order_id", "ORD-456")

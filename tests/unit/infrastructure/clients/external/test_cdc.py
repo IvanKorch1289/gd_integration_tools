@@ -399,10 +399,10 @@ async def test_cdc_dispatch_change_default_dispatcher_preserves_behavior() -> No
 async def test_cdc_dispatch_change_handles_callback_error() -> None:
     """Callback raising must be logged but not propagated.
 
-    Pre-fix (B-02 / S176 cycle 33): event was dropped silently.
+    Pre-fix (B-02 /): event was dropped silently.
     Post-fix: if ``dlq_writer`` is configured, the failed event is
     forwarded as :class:`DLQEnvelope`. Without a writer, the legacy
-    log+drop behavior is preserved (B-17 cycle 37: requires
+    log+drop behavior is preserved (B-17: requires
     ``dlq_required=False`` opt-out).
     """
     client = CDCClient(dlq_required=False)  # B-17: dev_light opt-out
@@ -423,7 +423,7 @@ async def test_cdc_dispatch_change_handles_callback_error() -> None:
     await client._dispatch_change(sub, event)
 
 
-# ── CDCClient._dispatch_change: B-02 DLQ handoff (S176 cycle 33) ──
+# ── CDCClient._dispatch_change: B-02 DLQ handoff ──
 
 
 class _FakeDLQWriter:
@@ -495,7 +495,7 @@ async def test_cdc_dispatch_change_no_dlq_legacy_silent_drop() -> None:
 
     Pre-fix поведение сохранено для backward-compat: запуск без
     сконфигурированного writer роняет событие только в ERROR-лог.
-    B-17 (cycle 37): production default ``dlq_required=True`` → legacy
+    B-17: production default ``dlq_required=True`` → legacy
     test должен явно opt-out через ``dlq_required=False``.
     """
     client = CDCClient(dlq_required=False)  # no dlq_writer, dev mode

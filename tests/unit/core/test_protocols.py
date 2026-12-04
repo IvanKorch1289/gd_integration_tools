@@ -101,7 +101,7 @@ class TestExporter:
 
 
 class TestAgentMemoryBackend:
-    """Cycle 164 (ADR-0352 Stage 6): renamed from TestMemoryBackend.
+    """(ADR-0352 Stage 6): renamed from TestMemoryBackend.
 
     Disambiguates from cache MemoryBackend
     (src.backend.infrastructure.cache.backends.memory.MemoryBackend).

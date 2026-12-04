@@ -1,6 +1,6 @@
 """Regression tests for services contract adapters fixed by the mypy sweep.
 
-SKIPPED (S48 W1 swarm audit A8 Tests #4): src.backend.services.secrets facade
+SKIPPED (swarm audit A8 Tests #4): src.backend.services.secrets facade
 не реализован — модуль отсутствует в src/. SecretsFacade import ломал pytest
 collection. Весь файл переведён в module-level skip до появления реализации.
 """
@@ -12,7 +12,7 @@ from unittest.mock import AsyncMock, MagicMock, patch
 
 import pytest
 
-# Skip всего модуля до реализации secrets facade (S48 W1 swarm audit A8 #4).
+# Skip всего модуля до реализации secrets facade (swarm audit A8 #4).
 pytestmark = [
     pytest.mark.unit,
     pytest.mark.skip(
@@ -79,7 +79,7 @@ def test_observability_log_event_uses_logging_helper_as_function() -> None:
 async def test_secrets_facade_uses_async_backend_contract() -> None:
     backend = AsyncMock()
     backend.get_secret.return_value = "value"
-    facade = SecretsFacade(backend=backend)  # noqa: F821 — secrets.facade не реализован (S48 W1), см. test_facades.py importorskip
+    facade = SecretsFacade(backend=backend)  # noqa: F821 — secrets.facade не реализован, см. test_facades.py importorskip
 
     assert await facade.get_secret("key") == "value"
     await facade.set_secret("key", "new-value")

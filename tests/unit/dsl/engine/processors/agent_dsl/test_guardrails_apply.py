@@ -1,4 +1,4 @@
-"""Unit-тесты для :class:`GuardrailsApplyProcessor` (S27 W2)."""
+"""Unit-тесты для :class:`GuardrailsApplyProcessor`."""
 
 from __future__ import annotations
 
@@ -202,7 +202,7 @@ async def test_feature_flag_off_is_pass_through(
 def test_resolve_runtime_returns_none_when_provider_unavailable(
     monkeypatch: pytest.MonkeyPatch,
 ) -> None:
-    """cycle-6/D-AUDIT-605: без override provider возвращает ``None``.
+    """D-AUDIT-605: без override provider возвращает ``None``.
 
     ``LlamaGuardRuntime`` в текущем HEAD не инстанцируется (upstream stale
     import из несуществующего ``llamaguard.py``); при таких условиях
@@ -221,7 +221,7 @@ def test_resolve_runtime_returns_none_when_provider_unavailable(
 def test_resolve_runtime_not_none_when_provider_set(
     monkeypatch: pytest.MonkeyPatch,
 ) -> None:
-    """cycle-6/D-AUDIT-605: с override provider runtime НЕ None.
+    """D-AUDIT-605: с override provider runtime НЕ None.
 
     Verification gate задачи: после фикса ``_resolve_runtime`` ДОЛЖЕН
     вернуть установленный через :func:`set_llm_guard_runtime_provider`
@@ -244,7 +244,7 @@ def test_resolve_runtime_not_none_when_provider_set(
 async def test_run_uses_provider_runtime_without_monkeypatch(
     monkeypatch: pytest.MonkeyPatch, context: ExecutionContext
 ) -> None:
-    """cycle-6/D-AUDIT-605: end-to-end без monkeypatch на ``_resolve_runtime``.
+    """D-AUDIT-605: end-to-end без monkeypatch на ``_resolve_runtime``.
 
     Регистрируем runtime через :func:`set_llm_guard_runtime_provider` и
     убеждаемся, что ``_run`` его использует: ``classify`` вызван, verdict

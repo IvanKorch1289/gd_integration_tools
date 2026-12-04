@@ -1,6 +1,6 @@
 """Unit-тесты FallbackCache: Redis → cachetools.TTLCache graceful degrade.
 
-Wave: ``[wave:s16/k2-w5-redis-graceful-degrade]``.
+Wave: ````.
 
 Покрытие:
 * Get/Set через Redis (golden path) — degraded=False.

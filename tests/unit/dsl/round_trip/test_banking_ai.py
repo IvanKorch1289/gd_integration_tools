@@ -1,4 +1,4 @@
-"""W29 — Round-trip тесты для ai_banking процессоров (AI pipelines).
+"""Round-trip тесты для ai_banking процессоров (AI pipelines).
 
 Покрывает primitive-args batch (7 процессоров):
 

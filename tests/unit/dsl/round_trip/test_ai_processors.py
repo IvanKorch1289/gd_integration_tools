@@ -1,4 +1,4 @@
-"""W27 — Round-trip тесты для AI-процессоров.
+"""Round-trip тесты для AI-процессоров.
 
 Покрывает primitive-args batch:
 ``sanitize_pii`` / ``rag_search`` / ``compose_prompt`` / ``call_llm``.

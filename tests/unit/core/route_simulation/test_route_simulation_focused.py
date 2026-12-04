@@ -1,4 +1,4 @@
-"""Focused tests for ``core.route_simulation`` (Wave 1 P0 #26)."""
+"""Focused tests for ``core.route_simulation``."""
 
 from __future__ import annotations
 

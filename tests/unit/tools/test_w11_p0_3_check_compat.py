@@ -1,4 +1,4 @@
-"""Regression tests для check_compat.py (cycle 158+ fix cc6806bd6).
+"""Regression tests для check_compat.py (fix cc6806bd6).
 
 Per v4 §10 P1 'evidence требует testable surface': broken-gate fix
 importing из несуществующего 'src.backend.services.plugins.manifest_toml'

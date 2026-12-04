@@ -1,4 +1,4 @@
-"""S57 W1 — Unit-тесты AuditMixin (_emit_audit).
+"""Unit-тесты AuditMixin (_emit_audit).
 
 Покрывает все 4 code-path'а из ``audit_mixin.py:19-39``:
 1. self._audit is None → no-op (early return)
@@ -7,7 +7,7 @@
    (verifies "allow"/"deny" mapping в outcome)
 4. self._audit raises → exception log'd, не propagates
 
-Часть S57 W1 coverage ratchet (+0.1pp по ADR-0261).
+Часть coverage ratchet (+0.1pp по ADR-0261).
 До этого теста module_whitelist 100%, ip_restriction_store 94%,
 audit_mixin 0% (39 stmts / 12 branches без тестов).
 """

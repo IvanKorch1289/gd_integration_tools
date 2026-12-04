@@ -1,14 +1,14 @@
-"""S104 W3 — tests для DSN builder MSSQL / MySQL / DB2 (DEEP-RESEARCH D19).
+"""tests для DSN builder MSSQL / MySQL / DB2 (DEEP-RESEARCH D19).
 
 Verifies DSN format для новых database types в ``DatabaseConnectionSettings``.
 
-Wave 13 Q9: DSN-конструктор теперь fail-fast на драйверах, которые не
+Q9: DSN-конструктор теперь fail-fast на драйверах, которые не
 объявлены ни в одном extra проекта (``core/config/db_drivers.py``):
 
 * ``aioodbc`` (MSSQL async), ``aiomysql``/``pymysql`` (MySQL),
   ``oracledb`` (Oracle) объявлены в extra ``db_drivers`` → DSN строится.
 
-ADR-0381 (волна 16, кластер X2):
+ADR-0381 (кластер X2):
 
 * проверяется **пара** (тип СУБД, драйвер): MSSQL/MySQL больше не
   наследуют PG-драйверы (``asyncpg``) → невалидный ``mssql+asyncpg://``;
@@ -71,7 +71,7 @@ def _make_settings(**overrides: Any) -> DatabaseConnectionSettings:
 
 
 def test_database_type_choices_has_new_types() -> None:
-    """``DatabaseTypeChoices`` имеет mssql / mysql / db2 (S104 W3).
+    """``DatabaseTypeChoices`` имеет mssql / mysql / db2.
 
     ADR-0381: значение ``db2`` остаётся в enum (на него ссылается внешний
     контур), но тип **недостижим** через SQLAlchemy DSN — отвергается
@@ -90,9 +90,9 @@ def test_database_type_choices_has_new_types() -> None:
 def test_mssql_dsn_format_sync() -> None:
     """MSSQL sync: ``pyodbc`` объявлен в extra ``db_drivers`` → DSN собирается.
 
-    Wave 13 Q9: драйвер не был объявлен ни в одном extra → конструктор
+    Q9: драйвер не был объявлен ни в одном extra → конструктор
     отвергал его понятным сообщением вместо позднего ``ModuleNotFoundError``.
-    Wave 13 Q2 (согласовано с владельцем): ``pyodbc`` объявлен в
+    Q2 (согласовано с владельцем): ``pyodbc`` объявлен в
     ``db_drivers`` — DSN теперь собирается; пароль URL-кодируется
     (``quote_plus``, коммит 8a0933cd3).
     """
@@ -214,7 +214,7 @@ def test_db2_dsn_format_async() -> None:
 
 
 def test_postgres_dsn_still_works() -> None:
-    """PostgreSQL DSN НЕ regression (S104 W3 additive only)."""
+    """PostgreSQL DSN НЕ regression (additive only)."""
     s = _make_settings(
         type=DatabaseTypeChoices.postgresql,
         async_driver="asyncpg",
@@ -227,7 +227,7 @@ def test_postgres_dsn_still_works() -> None:
 def test_oracle_dsn_still_works() -> None:
     """Oracle DSN НЕ regression.
 
-    Wave 13 Q9: используется ``oracledb`` (объявлен в extra ``db_drivers``),
+    Q9: используется ``oracledb`` (объявлен в extra ``db_drivers``),
     а не legacy ``cx_Oracle`` — тот в проекте не объявлен.
     """
     s = _make_settings(

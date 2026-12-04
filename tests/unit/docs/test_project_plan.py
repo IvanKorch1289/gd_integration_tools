@@ -1,4 +1,4 @@
-"""Targeted regression: PROJECT_PLAN.md как canonical roadmap (Sprint 7 Docs).
+"""Targeted regression: PROJECT_PLAN.md как canonical roadmap (Docs).
 
 Этот тест проверяет, что `docs/PROJECT_PLAN.md` существует и содержит
 обязательные секции, на которые ссылаются AGENTS.md, CLAUDE.md,
@@ -53,7 +53,7 @@ def test_project_plan_declares_v22_frozen() -> None:
 
 
 def test_project_plan_sprint_1_to_8_status() -> None:
-    """Sprint 1-8 status matrix присутствует."""
+    """status matrix присутствует."""
     content = _PROJECT_PLAN.read_text(encoding="utf-8")
     # Все 8 спринтов должны быть упомянуты.
     required_sprints = [f"**Sprint {i}**" for i in range(1, 9)]

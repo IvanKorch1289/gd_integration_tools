@@ -2,7 +2,7 @@
 ``src.backend.core.frontend_facade`` (после cycles 207-209).
 
 Это enforcement-тест для FRONTEND_FACADE_MIGRATION_FINAL.md
-(cycle 209/210): все 17 файлов мигрированы. Если кто-то случайно
+: все 17 файлов мигрированы. Если кто-то случайно
 re-импортирует facade (например, при слиянии веток), этот тест упадёт
 с понятным message.
 
@@ -54,7 +54,7 @@ _FORBIDDEN_FACADE_FILES = (
     "src/frontend/streamlit_app/pages/34_DSL_Отладчик.py",
     # HTTP migration в admin.py (добавлен list_workflow_templates в cycle 208)
     "src/frontend/streamlit_app/api_clients/admin.py",
-    # NS-3 (cycle 32, production-grade plan): core-only symbols migrated
+    # NS-3: core-only symbols migrated
     # to ``src.backend.core.api``. Remaining 17 dsl_portal-файлов stay on
     # facade (YAGNI/ponytail — layer boundary frontend → services).
     "src/frontend/streamlit_app/app.py",
@@ -81,8 +81,8 @@ _FACADE_IMPORT_RE = re.compile(
     re.MULTILINE,
 )
 
-# Symbols which have HTTP equivalents (cycle 207-208) — MUST NOT be imported via facade
-# Sprint 33 W1: 2 symbols removed (no actual HTTP endpoint exists):
+# Symbols which have HTTP equivalents (208) — MUST NOT be imported via facade
+# 2 symbols removed (no actual HTTP endpoint exists):
 #   - list_audit_records (no /audit/capability endpoint registered)
 #   - list_recent_trace_events (no /workflow-audit/events endpoint registered)
 # These stay on facade — Phase C deferred (audit/trace HTTP endpoints not in scope).
@@ -91,8 +91,8 @@ _SYMBOLS_WITH_HTTP_EQUIVALENT = frozenset(
         "get_saga_history",  # /admin/workflows/{id}/saga-history
         "list_workflow_templates",  # /admin/workflow-templates/
         "get_ai_cost_snapshot",  # /admin/ai-costs
-        "get_global_registry",  # /admin/workflow-versioning/{id}/history (S33 W1)
-        "list_route_ids",  # /dsl-routes (cycle 207-208)
+        "get_global_registry",  # /admin/workflow-versioning/{id}/history
+        "list_route_ids",  # /dsl-routes (208)
     }
 )
 
@@ -166,12 +166,12 @@ def test_no_frontend_facade_imports_in_migrated_files() -> None:
 def test_total_migrated_files_count() -> None:
     """Sanity: forbidden list покрывает HTTP + core-only migrations.
 
-    NS-3 (cycle 32): +13 core-only файлов мигрированы на ``core.api``
+    NS-3: +13 core-only файлов мигрированы на ``core.api``
     (1 dsl_portal file — ``import_tab.py`` — excluded: stays on facade
     with documented-intentional comment).
-    Итого: 10 HTTP (cycle 207-208) + 13 core-only (cycle 32) = 23 файла.
+    Итого: 10 HTTP (208) + 13 core-only = 23 файла.
     """
-    # 10 HTTP (cycle 207-208) + 13 core-only (cycle 32 NS-3) = 23
+    # 10 HTTP (208) + 13 core-only (NS-3) = 23
     assert len(_FORBIDDEN_FACADE_FILES) == 23, (
         f"Expected 23 forbidden files (10 HTTP + 13 core-only), "
         f"got {len(_FORBIDDEN_FACADE_FILES)}. "

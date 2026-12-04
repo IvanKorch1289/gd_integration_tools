@@ -1,4 +1,4 @@
-"""Tests for FilteredDirectoryScanProcessor (S171 M7)."""
+"""Tests for FilteredDirectoryScanProcessor."""
 
 from __future__ import annotations
 
@@ -26,7 +26,7 @@ class TestFilteredDirectoryScanProcessor:
             FilteredDirectoryScanProcessor,
         )
 
-        # Wave 13 Q7 (B): сканируемая директория проверяется по allowlist.
+        # Q7 (B): сканируемая директория проверяется по allowlist.
         monkeypatch.setenv("DSL_ALLOWED_PATHS", str(tmp_path))
 
         (tmp_path / "a.txt").write_text("a")
@@ -55,7 +55,7 @@ class TestFilteredDirectoryScanProcessor:
             FilteredDirectoryScanProcessor,
         )
 
-        # Wave 13 Q7 (B): сканируемая директория проверяется по allowlist.
+        # Q7 (B): сканируемая директория проверяется по allowlist.
         monkeypatch.setenv("DSL_ALLOWED_PATHS", str(tmp_path))
 
         (tmp_path / "small.txt").write_text("hi")

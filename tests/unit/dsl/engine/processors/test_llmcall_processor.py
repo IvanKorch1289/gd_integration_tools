@@ -142,7 +142,7 @@ class TestLLMCallProcessor:
         mock_agent = AsyncMock()
         mock_agent.chat.return_value = {
             "content": "ok",
-            # S156 W8: include prompt_tokens and completion_tokens so
+            # include prompt_tokens and completion_tokens so
             # _compute_cost() can compute non-zero cost. Was only
             # total_tokens: 100, which split into prompt=0, completion=0.
             "usage": {

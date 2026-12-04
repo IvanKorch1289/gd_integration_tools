@@ -1,6 +1,6 @@
-"""P0 regression test (Cycle 7, production-grade plan).
+"""P0 regression test.
 
-Cycle 7 fix: admin роли для API key holder configurable через
+admin роли для API key holder configurable через
 ``settings.secure.api_key_admin_roles``. Раньше — hardcoded
 ``["operator", "super_admin"]`` в ``api_key.py:107-115``.
 
@@ -25,7 +25,7 @@ from src.backend.core.config.security import SecureSettings
 
 
 class TestSecureSettingsApiKeyAdminRoles:
-    """P0 (cycle 7): SecureSettings.api_key_admin_roles существует."""
+    """P0: SecureSettings.api_key_admin_roles существует."""
 
     def test_field_exists(self) -> None:
         """``SecureSettings`` имеет поле ``api_key_admin_roles``."""

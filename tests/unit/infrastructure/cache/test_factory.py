@@ -5,7 +5,7 @@ Covers all 4 backend modes (memory/redis/keydb/memcached) + error paths:
 - memcached backend raises RuntimeError if aiomcache missing
 - default settings (no arg) uses cache_settings singleton
 - keydb_active_replica passed through to KeyDBBackend
-- B-03 fix (cycle 34): returned backend wrapped in TenantCacheBackend
+- B-03 fix: returned backend wrapped in TenantCacheBackend
 """
 
 from __future__ import annotations
@@ -25,7 +25,7 @@ from src.backend.infrastructure.cache.tenant_wrapper import TenantCacheBackend
 
 @pytest.fixture(autouse=True)
 def _disable_tenant_cache_prefix(monkeypatch: pytest.MonkeyPatch) -> None:
-    """Cycle 34 B-03: existing tests assume plain backend (no tenant prefix).
+    """B-03: existing tests assume plain backend (no tenant prefix).
 
     Feature flag default = True (production). For factory tests that
     только verify backend construction (not tenant namespacing), мы
@@ -249,7 +249,7 @@ def test_module_logger() -> None:
     assert factory.logger.name == "infrastructure.cache.factory"
 
 
-# ── B-03: TenantCacheBackend wrapping (cycle 34) ──────────────────
+# ── B-03: TenantCacheBackend wrapping ──────────────────
 
 
 def test_create_cache_backend_wraps_in_tenant_cache_backend(
@@ -258,7 +258,7 @@ def test_create_cache_backend_wraps_in_tenant_cache_backend(
     """B-03: create_cache_backend оборачивает результат в TenantCacheBackend.
 
     Регрессионный тест для архитектурного долга: TenantCacheBackend
-    существовал (Sprint 21 K1 W2), но не был подключён в factory.py —
+    существовал, но не был подключён в factory.py
     все cache backends создавались без tenant prefix, открывая
     cache poisoning (B-03). Теперь обёртка гарантирует, что все
     cache consumers получают tenant-scoped keys.
@@ -276,7 +276,7 @@ def test_create_cache_backend_wraps_in_tenant_cache_backend(
 def test_create_cache_backend_wraps_for_all_4_backends() -> None:
     """B-03: wrapper применяется к memory/redis/keydb — memcached skip (требует aiomcache).
 
-    Cycle 34 (ретроспектива): в multi-tenant production все 4 backend
+    (ретроспектива): в multi-tenant production все 4 backend
     типа должны быть tenant-scoped. Тест проверяет wrapping для
     memory/redis/keydb (memcached требует реального aiomcache dep).
     """
@@ -305,7 +305,7 @@ def test_wrapped_backend_uses_unscoped_prefix_when_flag_off_and_no_tenant(
 ) -> None:
     """B-03: при flag=OFF (autouse fixture) wrapper не применяет prefix.
 
-    Cycle 34 contract: TenantCacheBackend при выключенном feature flag
+    contract: TenantCacheBackend при выключенном feature flag
     ведёт себя как no-op (прямая делегация, без prefix). Это позволяет
     постепенно включать tenant cache prefix через feature flag без
     breaking changes.
@@ -346,7 +346,7 @@ def test_wrapped_backend_uses_unscoped_prefix_when_flag_on_but_no_tenant(
 ) -> None:
     """B-03: при flag=ON без tenant → ``tenant:_unscoped_:`` (изоляция).
 
-    Cycle 34: даже при включённом tenant cache prefix, ключи без
+    даже при включённом tenant cache prefix, ключи без
     tenant контекста изолируются в dedicated namespace, чтобы НЕ
     смешиваться с tenant-scoped ключами.
     """

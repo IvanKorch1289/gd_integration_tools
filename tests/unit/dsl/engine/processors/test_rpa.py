@@ -1,4 +1,4 @@
-"""Тесты RPA процессоров (Wave 6)."""
+"""Тесты RPA процессоров."""
 
 from __future__ import annotations
 

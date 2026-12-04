@@ -3,7 +3,7 @@
 Предоставляет:
   - test_db: SQLAlchemy async engine против тестовой БД
   - test_cache: Redis клиент против тестового Redis
-  - _set_test_env_vars: pytest_configure hook (S159 W3) sets DB
+  - _set_test_env_vars: pytest_configure hook sets DB
     env vars BEFORE module-level settings instantiation (env =
     pyproject.toml directive is a pytest-env plugin feature, not core).
 
@@ -18,7 +18,7 @@ import pytest
 
 
 def pytest_configure(config: pytest.Config) -> None:
-    """S159 W3: set DB env vars before any test module is imported.
+    """set DB env vars before any test module is imported.
 
     pydantic_settings auto-loads from config_profiles/{profile}.yml.
     YAML has type=postgresql and no username — fails at module-level
@@ -48,14 +48,14 @@ def pytest_configure(config: pytest.Config) -> None:
         os.environ.setdefault(key, value)
 
 
-# L10: маркеры принадлежности к комплекту (suite), коррелирующие с директорией.
+# маркеры принадлежности к комплекту (suite), коррелирующие с директорией.
 # Только их наличие блокирует авто-маркировку, чтобы побочные маркеры
 # (parametrize, usefixtures, xfail, slow, ...) не мешали выводить категорию.
 _SUITE_MARKERS = frozenset({"unit", "integration"})
 
 
 def pytest_collection_modifyitems(items: list[pytest.Item]) -> None:
-    """L10: авто-маркировка тестов по директории.
+    """авто-маркировка тестов по директории.
 
     Без этого хука ``pytest -m unit`` молча пропускает каждый unit-тест без
     явного ``@pytest.mark.unit`` (1192 из 1273 файлов под ``tests/unit/``).

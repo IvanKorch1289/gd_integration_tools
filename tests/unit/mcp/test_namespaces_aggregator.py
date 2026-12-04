@@ -1,4 +1,4 @@
-"""Tests for MCP namespace aggregation (ADR-0070 §1, S27 W4).
+"""Tests for MCP namespace aggregation (ADR-0070 §1).
 
 Verifies:
 - MCPNamespace.get_namespace_for_action

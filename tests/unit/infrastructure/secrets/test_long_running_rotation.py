@@ -1,4 +1,4 @@
-"""Тесты LongRunningSecretRotator (Sprint 4 Wave E)."""
+"""Тесты LongRunningSecretRotator (E)."""
 
 from __future__ import annotations
 

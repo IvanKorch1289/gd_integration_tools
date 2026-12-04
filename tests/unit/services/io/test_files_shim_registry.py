@@ -28,7 +28,7 @@ _SHIM_MODULE = "src.backend.services.io.files"
 def _isolated_file_service(monkeypatch: pytest.MonkeyPatch) -> Any:
     """Изолирует синглтон сервиса файлов и подменяет провайдер репозитория.
 
-    Ключ ``repos.files`` в DI-реестре не существует (S102 P2-11) — сервис
+    Ключ ``repos.files`` в DI-реестре не существует — сервис
     создаётся только с тестовым override'ом репозитория.
     """
     from src.backend.core.di.providers import db

@@ -1,4 +1,4 @@
-"""Unit-тесты Inbox с fail_mode (Sprint 8 K2 W4)."""
+"""Unit-тесты Inbox с fail_mode."""
 
 from __future__ import annotations
 

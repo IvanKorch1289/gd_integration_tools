@@ -1,7 +1,4 @@
-"""Tests for ``src.backend.core.resilience.backpressure.types``.
-
-S67 W1: core types for backpressure decomp (Protocol + state dataclass).
-"""
+"""Tests for ``src.backend.core.resilience.backpressure.types``."""
 
 from __future__ import annotations
 

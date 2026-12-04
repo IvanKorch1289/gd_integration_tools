@@ -1,8 +1,8 @@
-"""S111 W2 — тесты для декомпозиции lifespan.py на startup/shutdown/signals.
+"""тесты для декомпозиции lifespan.py на startup/shutdown/signals.
 
 Покрывают (5 NEW tests):
 1. ``lifespan._register_outbox_dispatcher`` ре-экспортируется из ``startup``
-   (backward compat — S64 W3 test ссылается).
+   (backward compat — test ссылается).
 2. ``startup.run_startup`` существует с правильной сигнатурой.
 3. ``startup._register_outbox_dispatcher`` существует.
 4. ``shutdown.run_shutdown`` существует с правильной сигнатурой.
@@ -135,7 +135,7 @@ def test_lifespan_reexports_startup_function(
 ) -> None:
     """``lifespan._register_outbox_dispatcher`` ре-экспортируется из startup.
 
-    Backward compat: S64 W3 test (``test_outbox_dispatcher_cutover.py``)
+    Backward compat: test (``test_outbox_dispatcher_cutover.py``)
     импортирует функцию из ``lifespan``. После S111 W2 рефактора функция
     переехала в ``startup``, но lifespan.py должен её ре-экспортировать.
     """
@@ -153,7 +153,7 @@ def test_startup_exposes_run_startup(startup_module: ModuleType) -> None:
     assert hasattr(startup_module, "run_startup")
     assert callable(startup_module.run_startup)
     # Проверяем signature через inspect.
-    # Round 7 fix: signature ``(app, task_registry)`` — task_registry reserved
+    # signature ``(app, task_registry)`` — task_registry reserved
     # for future use (correlating startup tasks to registry for graceful shutdown).
     import inspect
 
@@ -163,7 +163,7 @@ def test_startup_exposes_run_startup(startup_module: ModuleType) -> None:
 
 
 def test_startup_exposes_outbox_dispatcher(startup_module: ModuleType) -> None:
-    """``startup.py`` экспортирует ``_register_outbox_dispatcher(app)`` (S64 W3)."""
+    """``startup.py`` экспортирует ``_register_outbox_dispatcher(app)``."""
     assert hasattr(startup_module, "_register_outbox_dispatcher")
     assert callable(startup_module._register_outbox_dispatcher)
     import inspect

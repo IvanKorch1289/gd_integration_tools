@@ -1,4 +1,4 @@
-"""Unit-тесты для SshCommandProcessor (S35 GAP-INT-2).
+"""Unit-тесты для SshCommandProcessor (GAP-INT-2).
 
 Тестирует:
 - выполнение удалённой команды
@@ -6,7 +6,7 @@
 - поднятие исключения при ненулевом exit_code
 - аутентификацию по ключу
 
-Cycle 16 (P4-B): SshCommandProcessor теперь имеет capability-gate
+(P4-B): SshCommandProcessor теперь имеет capability-gate
 ``required_capability = "rpa.shell.exec"`` и вызывает ``self.auth_check``
 в ``process()``. Существующие тесты auto-mock auth_check = True через
 ``_auth_check_patcher`` fixture (ниже).
@@ -36,7 +36,7 @@ def _mock_asyncssh() -> MagicMock:
 
 @pytest.fixture(autouse=True)
 def _auth_check_patcher(monkeypatch: pytest.MonkeyPatch) -> None:
-    """P4-B (cycle 16): SshCommandProcessor теперь требует capability-gate.
+    """P4-B: SshCommandProcessor теперь требует capability-gate.
     Существующие unit tests bypass auth_check (mock возвращает True).
     Реальные capability-тесты — test_ssh_command_capability.py.
     """

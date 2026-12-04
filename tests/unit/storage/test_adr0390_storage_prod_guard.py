@@ -1,4 +1,4 @@
-"""ADR-0390 (волна 18, кластер G1) — prod-guard storage + tenant-префикс.
+"""ADR-0390 (кластер G1) — prod-guard storage + tenant-префикс.
 
 Дефекты:
 * (1) critical: ``factory.get_object_storage()`` вызывал

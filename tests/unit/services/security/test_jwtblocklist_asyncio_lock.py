@@ -1,10 +1,10 @@
 """Regression tests для JWTBlocklist: блокировка без deadlock между loop'ами.
 
-История (Sprint 215+): в ``InMemoryJwtBlacklist`` использовался
+История: в ``InMemoryJwtBlacklist`` использовался
 ``threading.Lock()`` в async-методах — это блокировало event loop на каждой
 проверке blacklist, и lock заменили на ``asyncio.Lock()``.
 
-Волна 33 (полная регрессия): ``asyncio.Lock`` привязывается к первому
+(полная регрессия): ``asyncio.Lock`` привязывается к первому
 event loop, который его ``await``'ит. При обращении к тому же объекту из
 другого loop (sync-middleware в ThreadPoolExecutor, отдельные loop'и в
 тестах) ожидание блокировки **зависало навсегда** — тест на thread-safety
@@ -18,7 +18,7 @@ event loop, который его ``await``'ит. При обращении к �
 1. используется ``threading.Lock`` (loop-agnostic);
 2. async API (revoke/unvoke/is_revoked/clear) работает корректно;
 3. конкурентный доступ из **разных** event loop'ов не деградирует и не
-   зависает (регрессия волны 33).
+   зависает (регрессия).
 """
 
 from __future__ import annotations

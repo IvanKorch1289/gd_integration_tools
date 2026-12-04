@@ -1,5 +1,5 @@
 """Unit-тесты collection processors: Collect, FindAll, GroupBy, OrElse +
-Sprint 37 Foundation: Partition, Unique, Flatten, Intersect, Diff,
+Foundation: Partition, Unique, Flatten, Intersect, Diff,
 SumBy, MaxBy, MinBy, SortBy.
 
 Покрывают поведение (не сериализацию round-trip).

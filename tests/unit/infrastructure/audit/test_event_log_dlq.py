@@ -1,6 +1,6 @@
-"""Unit-тесты AuditEventLog DLQ wiring (B-25 fix, cycle 1).
+"""Unit-тесты AuditEventLog DLQ wiring (B-25 fix).
 
-Зеркалит ``test_cdc_dlq_*`` (cycle 37, B-17):
+Зеркалит ``test_cdc_dlq_*`` (B-17):
 * CDCClient._send_to_dlq → AuditEventLog._send_to_dlq;
 * silent-loss устранён (events → DLQ через DLQWriter);
 * production без writer'а → RuntimeError (fail-loud);
@@ -75,14 +75,14 @@ def _make_event(**overrides: Any) -> AuditEvent:
     return AuditEvent(**base)
 
 
-# ───────────────────── DLQ tests (B-25 fix, cycle 1) ─────────────────────
+# ───────────────────── DLQ tests (B-25 fix) ─────────────────────
 
 
 @pytest.mark.asyncio
 async def test_flush_failure_routes_events_to_dlq(
     fresh_audit_log: AuditEventLog, fake_clickhouse: MagicMock, fake_correlation: None
 ) -> None:
-    """B-25 fix (cycle 1): ClickHouse-failure → DLQ-writer (silent-loss устранён).
+    """B-25 fix: ClickHouse-failure → DLQ-writer (silent-loss устранён).
 
     Pre-fix: события терялись (только logger.error без routing).
     Post-fix: writer.write(envelope) вызывается для каждого event'а в batch.
@@ -106,7 +106,7 @@ async def test_flush_failure_routes_events_to_dlq(
 async def test_dlq_envelope_payload_mirrors_audit_event_fields(
     fresh_audit_log: AuditEventLog, fake_clickhouse: MagicMock, fake_correlation: None
 ) -> None:
-    """B-25 fix (cycle 1): DLQ envelope корректно сериализует AuditEvent.
+    """B-25 fix: DLQ envelope корректно сериализует AuditEvent.
 
     Проверяем:
     * transport / reason / error_class / dlq_class — стандартные поля;
@@ -165,9 +165,9 @@ async def test_dlq_envelope_payload_mirrors_audit_event_fields(
 async def test_production_no_dlq_writer_raises_runtime_error(
     fresh_audit_log: AuditEventLog, fake_clickhouse: MagicMock, fake_correlation: None
 ) -> None:
-    """B-25 fix (cycle 1): production без writer'а → fail-loud RuntimeError.
+    """B-25 fix: production без writer'а → fail-loud RuntimeError.
 
-    Это аналог ``mark_cdc_dlq_writer_wired`` (cycle 37) — composition
+    Это аналог ``mark_cdc_dlq_writer_wired`` — composition
     root ОБЯЗАН подключить DLQ-writer; без него silent loss НЕДОПУСТИМ.
     """
     fresh_audit_log.set_dlq_required(True)
@@ -185,14 +185,14 @@ async def test_production_no_dlq_writer_raises_runtime_error(
 async def test_production_constructor_default_dlq_required_true(
     fresh_audit_log: AuditEventLog,
 ) -> None:
-    """B-25 fix (cycle 1): default ``dlq_required=True`` (production-safe)."""
+    """B-25 fix: default ``dlq_required=True`` (production-safe)."""
     assert fresh_audit_log._dlq_required is True
     assert fresh_audit_log._dlq_writer is None
 
 
 @pytest.mark.asyncio
 async def test_set_dlq_writer_overrides_post_init() -> None:
-    """B-25 fix (cycle 1): setter pattern для singleton-friendly wiring.
+    """B-25 fix: setter pattern для singleton-friendly wiring.
 
     Composition root не имеет доступа к ``__init__`` ``get_audit_log()``
     singleton'а — wire выполняется через setter (как ``CDCClient``).
@@ -213,7 +213,7 @@ async def test_dev_light_no_dlq_writer_logs_and_does_not_raise(
     fake_correlation: None,
     caplog: pytest.LogCaptureFixture,
 ) -> None:
-    """B-25 fix (cycle 1): dev_light без writer'а → log+drop, НЕ raise.
+    """B-25 fix: dev_light без writer'а → log+drop, НЕ raise.
 
     ``DLQSettings`` / dev_light профиль выставляет ``dlq_required=False``
     через :meth:`set_dlq_required`. Pre-fix поведение сохранено
@@ -240,7 +240,7 @@ async def test_dlq_writer_failure_does_not_propagate(
     fake_correlation: None,
     caplog: pytest.LogCaptureFixture,
 ) -> None:
-    """B-25 fix (cycle 1): DLQ writer exception → log+drop, не пробрасывается.
+    """B-25 fix: DLQ writer exception → log+drop, не пробрасывается.
 
     Defense-in-depth: если даже DLQ-writer упал (Kafka outage, Inbox
     down), audit-middleware не должен падать. Fire-and-forget semantics
@@ -270,7 +270,7 @@ async def test_dlq_writer_failure_does_not_propagate(
 async def test_set_dlq_required_toggle(
     fresh_audit_log: AuditEventLog, fake_clickhouse: MagicMock, fake_correlation: None
 ) -> None:
-    """B-25 fix (cycle 1): set_dlq_required(False) отключает fail-loud guard."""
+    """B-25 fix: set_dlq_required(False) отключает fail-loud guard."""
     fresh_audit_log.set_dlq_writer(None)
     fresh_audit_log.set_dlq_required(False)
     fake_clickhouse.insert = AsyncMock(side_effect=RuntimeError("test"))
@@ -288,7 +288,7 @@ async def test_set_dlq_required_toggle(
 async def test_dlq_envelope_succeeds_through_async_batch_path(
     fresh_audit_log: AuditEventLog, fake_clickhouse: MagicMock, fake_correlation: None
 ) -> None:
-    """B-25 fix (cycle 1): end-to-end через ``emit()`` + ``stop()``.
+    """B-25 fix: end-to-end через ``emit`` + ``stop``.
 
     Доказываем что DLQ-routing работает через полный AsyncBatcher
     pipeline (не только прямой вызов ``_flush_to_clickhouse``).

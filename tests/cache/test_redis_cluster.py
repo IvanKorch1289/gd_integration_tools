@@ -1,4 +1,4 @@
-"""Smoke-тесты для :class:`RedisClusterAdapter` (Sprint 3 К2 W1).
+"""Smoke-тесты для :class:`RedisClusterAdapter` (К2 W1).
 
 Тесты не требуют живого Redis cluster — проверяют:
 

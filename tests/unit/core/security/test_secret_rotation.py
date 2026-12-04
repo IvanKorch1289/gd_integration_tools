@@ -1,6 +1,6 @@
 """Unit-тесты Protocol secret_rotation + AuditableRotator + FakeRotator.
 
-Wave: ``[wave:s16/k1-w3-vault-rotation-protocol]`` — DoD-8 Sprint 16.
+Wave: ```` — DoD-8.
 
 Покрытие:
 * FakeRotator: счётчик по path, new_version инкрементируется.
@@ -137,7 +137,7 @@ async def test_auditable_rotator_defaults_actor_to_system() -> None:
 
 
 def test_secret_rotation_uses_renamed_audit_method() -> None:
-    """S109 W3: ``_emit_audit`` → ``_audit_emit`` (regex-friendly name).
+    """``_emit_audit`` → ``_audit_emit`` (regex-friendly name).
 
     Verifies that AuditableRotator has the renamed method.
     """

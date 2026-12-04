@@ -1,6 +1,6 @@
 """Tests for src.backend.dsl.engine.processors.telegram.status.
 
-T3 coverage sprint cycle 9: TelegramStatusProcessor (health-check через getMe).
+T3 coverage sprint: TelegramStatusProcessor (health-check через getMe).
 """
 
 from __future__ import annotations

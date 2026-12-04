@@ -1,4 +1,4 @@
-"""Smoke-тесты scaffold :class:`SkillRegistry` V11.2 (Sprint 26 W5, ADR-NEW-22).
+"""Smoke-тесты scaffold :class:`SkillRegistry` V11.2 (ADR-NEW-22).
 
 Проверяют:
 
@@ -84,9 +84,9 @@ async def test_skill_registry_invoke_raises_key_error_for_unknown_skill() -> Non
 
 
 def test_skill_registry_export_methods_not_implemented() -> None:
-    """auto-export методы: S162 W1, Sibling Sprint 7 реализовал.
+    """auto-export методы:, Sibling реализовал.
 
-    Was originally scaffold (NotImplementedError). After Sibling Sprint 7
+    Was originally scaffold (NotImplementedError). After Sibling
     implementation, methods return lists. Test now verifies they work
     without raising.
     """

@@ -1,6 +1,6 @@
 """Tests for ``src.backend.core.di.providers.notifications``.
 
-S170 NEW (Milestone 1) — notification gateway provider с test-override.
+notification gateway provider с test-override.
 """
 
 from __future__ import annotations

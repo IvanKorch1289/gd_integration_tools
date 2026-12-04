@@ -19,7 +19,7 @@ from src.backend.dsl.workflow.spec.advanced_declarations import ContinueAsNewDec
 @pytest.mark.unit
 @pytest.mark.asyncio
 async def test_continue_as_new_dispatch_registered() -> None:
-    """P1-W1: ContinueAsNewDeclaration зарегистрирован в _STEP_DISPATCH."""
+    """ContinueAsNewDeclaration зарегистрирован в _STEP_DISPATCH."""
     from src.backend.dsl.workflow.compiler.step_compilers import (
         _STEP_DISPATCH,
         compile_continue_as_new_step,
@@ -32,7 +32,7 @@ async def test_continue_as_new_dispatch_registered() -> None:
 @pytest.mark.unit
 @pytest.mark.asyncio
 async def test_continue_as_new_step_invokes_handler() -> None:
-    """P1-W1: ``compile_continue_as_new_step`` вызывает ``handler.perform_continue``."""
+    """``compile_continue_as_new_step`` вызывает ``handler.perform_continue``."""
     decl = ContinueAsNewDeclaration(
         same_workflow_id=True, same_input=True, search_attributes={"priority": "high"}
     )

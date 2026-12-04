@@ -1,4 +1,4 @@
-"""Smoke-тесты S39 W5 — модуль ``src.backend.plugins.composition.app_factory``.
+"""Smoke-тесты — модуль ``src.backend.plugins.composition.app_factory``.
 
 Покрывают:
 * публичный API модуля (``__all__``);

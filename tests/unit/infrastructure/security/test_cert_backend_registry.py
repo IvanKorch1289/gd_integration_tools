@@ -1,4 +1,4 @@
-"""TDD: CertBackend registry pattern (S171 M22, D258).
+"""TDD: CertBackend registry pattern (D258).
 
 Per M20 plan: extensions могут регистрировать свои CertBackend
 (например, HSM-bridge, cloud-KMS, etc.) без изменения core.

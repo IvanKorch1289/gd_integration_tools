@@ -1,4 +1,4 @@
-"""Unit-тесты MultiAgentSupervisor (K4 Sprint 7).
+"""Unit-тесты MultiAgentSupervisor.
 
 Покрывают:
 1. default-OFF: supervisor.run() возвращает stub при выключенном flag.

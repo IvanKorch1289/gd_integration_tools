@@ -133,7 +133,7 @@ routes:
         assert store.is_allowed("/admin/users", "10.0.0.1") is False
 
     def test_admin_empty_ips_fail_closed(self) -> None:
-        """P0-S1: admin_routes настроен, но admin_ips пуст → fail-closed (deny).
+        """admin_routes настроен, но admin_ips пуст → fail-closed (deny).
 
         Без fix — паттерн не матчил, доступ разрешался для всех (silent allow-all).
         """
@@ -143,13 +143,13 @@ routes:
         assert store.is_allowed("/api/v1/admin/users", "192.168.1.1") is False
 
     def test_per_route_empty_ips_fail_closed(self) -> None:
-        """P0-S1: per-route rule с пустым allowed_ips → fail-closed."""
+        """per-route rule с пустым allowed_ips → fail-closed."""
         store = get_ip_restriction_store()
         store.set_route_rule("/api/v1/secret/*", set())
         assert store.is_allowed("/api/v1/secret/foo", "127.0.0.1") is False
 
     def test_per_route_matches_nested_path(self) -> None:
-        """P0-S1: per-route rule ``/foo/*`` матчит ``/api/v1/foo/bar``."""
+        """per-route rule ``/foo/*`` матчит ``/api/v1/foo/bar``."""
         store = get_ip_restriction_store()
         store.set_route_rule("/foo/*", ["127.0.0.1"])
         assert store.is_allowed("/api/v1/foo/bar", "127.0.0.1") is True

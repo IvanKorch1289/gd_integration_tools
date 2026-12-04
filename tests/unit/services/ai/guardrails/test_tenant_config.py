@@ -1,6 +1,6 @@
 """Tests for ``src.backend.services.ai.guardrails.tenant_config``.
 
-Sprint 11 K1 W2, S172 NeMo migration: per-tenant guardrails config
+NeMo migration: per-tenant guardrails config
 с поддержкой legacy ``rebuff`` provider.
 """
 
@@ -23,7 +23,7 @@ class TestGuardrailsThresholdsDefaults:
         assert t.lakera_threshold == 0.5
 
     def test_default_rebuff_threshold(self) -> None:
-        # legacy S172 — но default сохранён
+        # legacy — но default сохранён
         t = GuardrailsThresholds()
         assert t.rebuff_threshold == 0.7
 
@@ -171,7 +171,7 @@ class TestAllExports:
 
 
 class TestBackwardCompatRebuff:
-    """S172 NeMo — ``rebuff`` сохранён как legacy alias."""
+    """NeMo — ``rebuff`` сохранён как legacy alias."""
 
     def test_rebuff_in_default_thresholds(self) -> None:
         # rebuff_threshold default есть, хотя upstream archived

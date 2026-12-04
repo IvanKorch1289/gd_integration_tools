@@ -3,7 +3,7 @@
 Verifies that 2 CircuitBreakerMiddleware instances sharing the same
 BreakerRegistry see consistent state via the adapter.
 
-S13 Phase 3 of 4 (ADR-0268). Phase 4 (production deployment) deferred
+of 4 (ADR-0268). Phase 4 (production deployment) deferred
 to actual rollout cycle.
 
 NOTE: These tests verify the ADAPTER + REGISTRY integration. Actual

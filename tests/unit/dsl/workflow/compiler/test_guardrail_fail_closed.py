@@ -1,4 +1,4 @@
-"""D-A8-07 fix (cycle 1): GuardrailDeclaration fail-CLOSED при non-numeric.
+"""D-A8-07 fix: GuardrailDeclaration fail-CLOSED при non-numeric.
 
 Banking context critical: раньше compile_guardrail_step fallback к 0.0
 при non-numeric value (dict/str/None) → silent fail-OPEN → guardrail
@@ -31,7 +31,7 @@ def _make_decl(
 
 
 class TestGuardrailFailClosedOnNonNumeric:
-    """D-A8-07 fix (cycle 1): GuardrailDeclaration fail-CLOSED."""
+    """D-A8-07 fix: GuardrailDeclaration fail-CLOSED."""
 
     @pytest.mark.asyncio
     async def test_string_value_raises(self) -> None:

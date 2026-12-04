@@ -1,4 +1,4 @@
-"""Тесты workflow versioning (Sprint 7 K3 ``[wave:s7/k3-workflow-versioning]``)."""
+"""Тесты workflow versioning."""
 
 from __future__ import annotations
 
@@ -91,7 +91,7 @@ class TestWorkflowVersionRegistry:
 
     def test_all_workflow_ids(self) -> None:
         reg = WorkflowVersionRegistry()
-        # Cycle 125: use same major (1.x.x) for "a" second registration —
+        # use same major (1.x.x) for "a" second registration
         # production strict-mode rejects different majors (v1.0.0 vs v2.0.0
         # raises ValueError). Test purpose: verify unique workflow IDs
         # returned by all_workflow_ids().

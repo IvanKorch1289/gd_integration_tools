@@ -1,8 +1,8 @@
-"""Coverage tests для output_guard_mixin (Sprint 222, 2026-08-17).
+"""Coverage tests для output_guard_mixin (2026-08-17).
 
 TDD: tests для core/ai/policy/enforcer/output_guard_mixin.py.
 
-output_guard_mixin.py coverage baseline: 82% (per Sprint 221).
+output_guard_mixin.py coverage baseline: 82% (per).
 Target: 95%+ via these tests.
 
 Coverage targets:

@@ -1,6 +1,6 @@
 """Smoke-тесты для supply-chain CI gate scaffold.
 
-K1 Sprint-3 Wave 3: подтверждает базовую работоспособность трёх скриптов
+K1 Sprint-3: подтверждает базовую работоспособность трёх скриптов
 (generate_sbom, run_pip_audit, cosign_sign) и наличие Makefile targets.
 
 Тесты не запускают реальный cyclonedx/pip-audit/cosign — только
@@ -19,8 +19,8 @@ _ROOT = Path(__file__).parent.parent.parent.parent
 _GENERATE_SBOM = _ROOT / "tools" / "checks" / "generate_sbom.py"
 _RUN_PIP_AUDIT = _ROOT / "tools" / "checks" / "run_pip_audit.py"
 _COSIGN_SIGN = _ROOT / "tools" / "checks" / "cosign_sign.py"
-# D-AUDIT-11-3 fix (cycle 1): canonical path — make/security.mk, не legacy Makefile.security.
-# Makefile.security был разделён на make/*.mk в Org-4 S64; supply-chain Makefile — make/security.mk.
+# D-AUDIT-11-3 fix: canonical path — make/security.mk, не legacy Makefile.security.
+# Makefile.security был разделён на make/*.mk в Org-4; supply-chain Makefile — make/security.mk.
 _MAKEFILE_SECURITY = _ROOT / "make" / "security.mk"
 
 
@@ -75,7 +75,7 @@ def test_cosign_sign_module_importable() -> None:
 def test_makefile_targets_present() -> None:
     """make/security.mk содержит все три обязательных supply-chain targets.
 
-    D-AUDIT-11-3 fix (cycle 1): Makefile.security → make/security.mk (canonical path).
+    D-AUDIT-11-3 fix: Makefile.security → make/security.mk (canonical path).
     """
     assert _MAKEFILE_SECURITY.exists(), (
         f"make/security.mk не найден: {_MAKEFILE_SECURITY}"

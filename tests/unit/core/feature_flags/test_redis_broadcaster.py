@@ -1,4 +1,4 @@
-"""Тесты ``RedisFeatureFlagBroadcaster`` (Sprint 17 K5 W1 / D9).
+"""Тесты ``RedisFeatureFlagBroadcaster`` (D9).
 
 Покрывают:
 

@@ -1,4 +1,4 @@
-"""Tests for manage.py grpc-serve command (D-AUDIT-20801, cycle 208).
+"""Tests for manage.py grpc-serve command (D-AUDIT-20801).
 
 Verifies CLI parsing + option forwarding to ``serve()`` без
 реального запуска gRPC server (cycle unit test scope).

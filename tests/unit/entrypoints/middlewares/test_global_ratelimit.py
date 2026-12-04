@@ -1,6 +1,6 @@
 """Unit-тесты GlobalRateLimitMiddleware (scaffold).
 
-Wave: ``[wave:s16/k5-w2-global-ratelimit-mw]``.
+Wave: ````.
 
 Покрытие:
 * feature_enabled=False → pass-through без вызова checker.
@@ -86,7 +86,7 @@ async def test_blocked_returns_429() -> None:
     """allowed=False → 429 + Retry-After header."""
     inner = _RecordingApp()
     checker = FakeRateLimitChecker(max_per_window=1, window_seconds=60)
-    # S18 W7: default `feature_enabled` теперь читает feature-flag
+    # default `feature_enabled` теперь читает feature-flag
     # `multi_tenant_rate_limit_enabled` (default-OFF). Тест требует
     # активное middleware — указываем явный enable.
     middleware = GlobalRateLimitMiddleware(
@@ -137,7 +137,7 @@ async def test_checker_failure_falls_through() -> None:
     )
     send = _RecordingSend()
     await middleware({"type": "http", "client": ("1.2.3.4", 0)}, _empty_receive, send)
-    # cycle-9/D-AUDIT-913 fix: fail-CLOSED на rate-limit checker exception.
+    # D-AUDIT-913 fix: fail-CLOSED на rate-limit checker exception.
     # Раньше тест ожидал fail-OPEN ("Не SPoF: запрос проходит дальше"),
     # но security best-practice: rate-limiter failure → deny, чтобы не
     # ослаблять protection при сбое upstream-зависимости. Production

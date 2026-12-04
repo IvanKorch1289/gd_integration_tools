@@ -1,4 +1,4 @@
-"""Wave 6.2 — smoke-тесты для ``ExternalDbQueryProcessor``.
+"""smoke-тесты для ``ExternalDbQueryProcessor``.
 
 Использует mock-провайдер ``get_external_session_manager_provider``, чтобы
 не подниматься в реальную внешнюю БД. Проверяется:
@@ -201,7 +201,7 @@ def test_db_query_external_validates_fetch() -> None:
 
 
 class TestExternalDbQuerySqlValidation:
-    """Wave 13 (Q14) — валидация SQL внешней БД.
+    """(Q14) — валидация SQL внешней БД.
 
     Произвольный SQL к ВНЕШНЕЙ БД обязан проходить тот же guard, что и
     ``jdbc_query``: multi-statement и DDL/privilege-команды запрещены.

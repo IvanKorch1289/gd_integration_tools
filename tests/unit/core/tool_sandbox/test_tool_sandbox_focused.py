@@ -1,4 +1,4 @@
-"""Focused tests for ``core.tool_sandbox`` (Wave 3 #21)."""
+"""Focused tests for ``core.tool_sandbox``."""
 
 from __future__ import annotations
 

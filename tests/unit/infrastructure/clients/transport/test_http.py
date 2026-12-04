@@ -1,6 +1,6 @@
 """Smoke + targeted unit/property tests for HTTP client (infrastructure/clients/transport/http.py).
 
-Top-3 deep coverage (S36 W? — worst-coverage lift):
+Top-3 deep coverage (W? — worst-coverage lift):
 * ``_is_retryable_exception`` — PROPERTY TEST (status codes 408,409,425,429,500,502,503,504);
 * ``_build_headers`` — unit + property (auth, content-type inference, multipart strip);
 * ``_process_response`` — unit (auto/json/text/bytes/unknown).

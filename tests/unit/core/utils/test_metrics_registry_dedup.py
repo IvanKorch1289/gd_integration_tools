@@ -127,7 +127,7 @@ class TestMigrationCompleteness:
             )
 
     def test_observability_bridge_no_infrastructure_metrics_registry(self):
-        """Cycle 29 retrospective fix: observability_bridge must NOT
+        """retrospective fix: observability_bridge must NOT
         import the removed infrastructure.observability.metrics_registry.
 
         The bridge runs at DI init time (no try/except protection),
@@ -152,7 +152,7 @@ class TestMigrationCompleteness:
             )
 
     def test_snapshot_job_patch_target_updated(self):
-        """Cycle 29 retrospective: test_snapshot_job.py must patch
+        """retrospective: test_snapshot_job.py must patch
         the canonical core path, not the removed infrastructure path.
         """
         path = "tests/unit/infrastructure/resilience/test_snapshot_job.py"

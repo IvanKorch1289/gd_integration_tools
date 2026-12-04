@@ -1,4 +1,4 @@
-"""Tests for mobile /auth/refresh JWT path integration (S49 W3, cycle 275).
+"""Tests for mobile /auth/refresh JWT path integration.
 
 Pattern follows test_mobile_router_jwt_integration.py (proven working).
 """
@@ -14,7 +14,7 @@ def _build_client_with_flags(
 ) -> Any:
     """Build TestClient with given feature flag configuration.
 
-    S55 W1: also call ``reset_mobile_state()`` before yielding the
+    also call ``reset_mobile_state`` before yielding the
     client to ensure clean rotation store state. Without this, JWT
     tests using hardcoded ``VALID_JWT_CLAIMS["jti"]`` would leak
     state across tests and trigger false reuse-detection 401s.

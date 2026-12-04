@@ -1,6 +1,6 @@
-"""S52 W2 tests: adapter accepts actual exception parameter.
+"""tests: adapter accepts actual exception parameter.
 
-Per ADR-0267 (S52 plan): adapter refactored to pass actual exception
+Per ADR-0267: adapter refactored to pass actual exception
 to record_failure. Tests verify exception is logged but doesn't change
 state machine behavior.
 """
@@ -35,7 +35,7 @@ def test_record_failure_accepts_exception_param() -> None:
     adapter, mock_breaker = _make_adapter_with_mock()
     policy = BreakerPolicy(failure_threshold=3)
 
-    # Call with actual exception (S52 W2 production pattern)
+    # Call with actual exception (production pattern)
     actual_exc = ConnectionError("upstream timeout")
     adapter.record_failure("/test", policy, exception=actual_exc)
 

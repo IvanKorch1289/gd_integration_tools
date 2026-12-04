@@ -1,1 +1,1 @@
-"""Тесты production saga-деклараций (Sprint 4 К3-D §3)."""
+"""Тесты production saga-деклараций (К3-D §3)."""

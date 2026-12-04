@@ -1,4 +1,4 @@
-"""Unit-тесты ``to_mermaid`` — Sprint 12 K5 W1.
+"""Unit-тесты ``to_mermaid``.
 
 Проверяет:
     * linear flow с activities;

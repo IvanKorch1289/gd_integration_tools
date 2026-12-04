@@ -1,4 +1,4 @@
-"""Runtime-тесты DB-HIGH фиксов — cycle 172, Wave 3.
+"""Runtime-тесты DB-HIGH фиксов,.
 
 Каждый тест закрывает конкретный дефект из
 ``S3_CACHE_DB_FS_LOGGING_AUDIT_2026-10-22.md`` и **падал бы** до правки:
@@ -381,7 +381,7 @@ def test_external_session_manager_is_cached() -> None:
     в общем реестре: счётчики отказов обнулялись и breaker не накапливал
     историю сбоев.
 
-    Cycle 172 (Wave 4.3): патчится **пакетный** экспорт
+    патчится **пакетный** экспорт
     ``src.backend.infrastructure.database.database.get_external_db_registry``,
     а не ``session_manager.get_external_db_registry``. Прямой импорт
     привязывал функцию к конкретному объекту модуля, и в батчевом прогоне

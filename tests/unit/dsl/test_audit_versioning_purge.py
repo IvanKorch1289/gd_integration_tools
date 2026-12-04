@@ -1,4 +1,4 @@
-"""Tests для ``Versioning.purge_old_versions`` (S61 W2 retention policy).
+"""Tests для ``Versioning.purge_old_versions`` (retention policy).
 
 Coverage:
 * ``retention_days <= 0`` → VersioningError;

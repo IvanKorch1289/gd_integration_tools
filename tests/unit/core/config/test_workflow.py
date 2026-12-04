@@ -1,6 +1,6 @@
 """Tests for src.backend.core.config.workflow.
 
-D-AUDIT-A8-05 fix (cycle 1): ``bootstrap_defaults_enabled`` поле удалено
+D-AUDIT-A8-05 fix: ``bootstrap_defaults_enabled`` поле удалено
 вместе с ``_bootstrap_default_declarations``. Тесты проверяют, что поле
 больше не присутствует в ``WorkflowSettings``.
 """
@@ -11,7 +11,7 @@ from src.backend.core.config.workflow import WorkflowSettings
 
 
 class TestWorkflowSettings:
-    """D-AUDIT-A8-05 fix (cycle 1): WorkflowSettings не имеет bootstrap-полей."""
+    """D-AUDIT-A8-05 fix: WorkflowSettings не имеет bootstrap-полей."""
 
     def test_bootstrap_defaults_enabled_field_removed(self) -> None:
         """D-AUDIT-A8-05 fix: поле удалено (saga-демо больше не существуют)."""

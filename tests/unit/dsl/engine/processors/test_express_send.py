@@ -1,6 +1,6 @@
 """Tests for src.backend.dsl.engine.processors.express.send.
 
-T3 coverage sprint cycle 7: тесты для ``ExpressSendProcessor.__init__``,
+T3 coverage sprint: тесты для ``ExpressSendProcessor.__init__``,
 ``_normalize_btn`` (static helper), ``process()`` (BotxMessage construction +
 send_message call + metrics recording), ``to_spec``.
 """

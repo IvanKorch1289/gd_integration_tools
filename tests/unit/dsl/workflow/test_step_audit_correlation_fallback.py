@@ -1,4 +1,4 @@
-"""Тесты fallback в ``StepAuditMiddleware.track_step`` на ContextVar (S17 K3 W3 D12).
+"""Тесты fallback в ``StepAuditMiddleware.track_step`` на ContextVar (D12).
 
 Покрывают:
 

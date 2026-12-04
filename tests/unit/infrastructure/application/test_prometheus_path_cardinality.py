@@ -1,6 +1,6 @@
 """Регресс-тесты: PrometheusMiddleware не создаёт unbounded cardinality.
 
-До фикса (wave 34, infra-аудит) label ``path`` содержал **сырой** URL
+До фикса (infra-аудит) label ``path`` содержал **сырой** URL
 (``scope["path"]``) — каждый уникальный entity-id порождал новую
 Prometheus-серию (``http_requests_total``, ``http_request_duration_seconds``,
 ``http_requests_in_progress``). В проде (``monitoring_enabled: true``)

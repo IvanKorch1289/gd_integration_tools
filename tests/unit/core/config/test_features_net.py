@@ -1,6 +1,6 @@
 """Unit tests for src.backend.core.config.features.net (T1.3.5 split).
 
-Round 51: ``connection_reuse_manager`` удалён (vaporware — сам класс
+``connection_reuse_manager`` удалён (vaporware — сам класс
 не реализован, см. S204 retro-audit B21; idle-ping перенесён в
 ``infrastructure/clients/clickhouse.py`` и ``pool_health.py``).
 """
@@ -19,10 +19,8 @@ class TestNetFlagsClass:
 
     def test_net_flags_instantiates(self) -> None:
         flags = NetFlags()
-        assert flags.metering_per_host is True  # default=True per code (S171 M9 sync)
-        assert (
-            flags.waf_outbound_via_facade is True
-        )  # default=True per code (S171 M9 sync)
+        assert flags.metering_per_host is True  # default=True per code (sync)
+        assert flags.waf_outbound_via_facade is True  # default=True per code (sync)
 
     def test_net_env_vars(self) -> None:
         os.environ["FEATURE_METERING_PER_HOST"] = "true"
@@ -36,7 +34,7 @@ class TestNetFlagsClass:
             del os.environ["FEATURE_WAF_OUTBOUND_VIA_FACADE"]
 
     def test_net_field_count(self) -> None:
-        # Round 51: 2 fields (metering_per_host, waf_outbound_via_facade).
+        # 2 fields (metering_per_host, waf_outbound_via_facade).
         # connection_reuse_manager удалён как vaporware.
         fields = NetFlags.model_fields
         names = list(fields.keys())
@@ -53,7 +51,7 @@ class TestNetFlagsComposition:
         assert not hasattr(feature_flags, "connection_reuse_manager")
         assert (
             feature_flags.metering_per_host is True
-        )  # default=True per code (S171 M9 sync)  # default-OFF feature flag
+        )  # default=True per code (sync) # default-OFF feature flag
 
     def test_feature_flags_class_mro(self) -> None:
         from src.backend.core.config.features import FeatureFlags

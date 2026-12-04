@@ -1,4 +1,4 @@
-"""Unit-тесты :class:`RedisJwtBlacklist` (S18 W4, S-L8-5 batch-revoke).
+"""Unit-тесты :class:`RedisJwtBlacklist` (S-L8-5 batch-revoke).
 
 Покрытие:
     * revoke_before_time устанавливает global barrier (Redis SET без TTL).
@@ -124,7 +124,7 @@ class TestIsIatRevoked:
 
 
 class TestPerJtiUnchanged:
-    """S18 W4 не должна сломать существующий per-jti path."""
+    """не должна сломать существующий per-jti path."""
 
     async def test_per_jti_revoke_and_check(self) -> None:
         redis = _FakeRedis()

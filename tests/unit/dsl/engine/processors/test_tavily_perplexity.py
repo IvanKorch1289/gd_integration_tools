@@ -1,4 +1,4 @@
-"""TDD: Tavily + Perplexity dedicated DSL processors (S171 M19.2).
+"""TDD: Tavily + Perplexity dedicated DSL processors.
 
 Per user directive: "возможность поиска, получения определенных элементов
 + Tavily + Perplexity".

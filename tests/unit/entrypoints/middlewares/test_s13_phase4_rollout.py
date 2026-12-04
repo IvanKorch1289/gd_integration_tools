@@ -1,9 +1,9 @@
-"""S64 W2 tests: S13 Phase 4 staging rollout scenarios.
+"""tests: staging rollout scenarios.
 
 Verifies behavior expected during phased rollout:
-- Phase 1: Dev rollout (3-day soak)
-- Phase 2: Staging rollout (5-day soak)
-- Phase 3: Prod canary (10% → 50% → 100%)
+-: Dev rollout (3-day soak)
+-: Staging rollout (5-day soak)
+-: Prod canary (10% → 50% → 100%)
 
 Tests cover:
 1. Flag toggle: enable → adapter path; disable → legacy path
@@ -12,7 +12,7 @@ Tests cover:
 4. Pre-flight checks: scripts/verify_s13_phase4_readiness.sh validates config
 
 These tests are unit-level (mocked); for full multi-pod integration, use
-docker compose Redis Sentinel stack (S60) + S61 CI workflow.
+docker compose Redis Sentinel stack + CI workflow.
 """
 
 from __future__ import annotations

@@ -4,7 +4,7 @@
 принимал ЛЮБОЙ bearer token формата 'mobile:<user_id>:<token>' без
 валидации. Production: любой мог залогиниться от имени user_<...>.
 
-Фикс (cycle 91): feature flag ``mobile_demo_auth_enabled`` (default
+Фикс: feature flag ``mobile_demo_auth_enabled`` (default
 False в core/config/features/infrastructure.py). В production
 (flag OFF) ЛЮБОЙ mobile:* токен → 401. В dev_light (flag ON) — старое
 поведение для удобства разработки.

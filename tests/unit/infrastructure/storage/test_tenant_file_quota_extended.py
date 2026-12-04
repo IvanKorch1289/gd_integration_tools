@@ -1,4 +1,4 @@
-"""Coverage ratchet tests для TenantFileQuotaManager (Sprint 41 W1 Item 2).
+"""Coverage ratchet tests для TenantFileQuotaManager.
 
 Покрывает:
 1. QuotaConfig.from_dict (3 cases: empty, partial, full dict).
@@ -7,7 +7,7 @@
 4. record_upload / record_delete (Redis interaction).
 5. get_usage / reset_tenant (Redis interaction).
 
-Per Sprint 41 gap-doc Item 2: coverage ratchet +5pp via infrastructure tests.
+Pgap-doc Item 2: coverage ratchet +5pp via infrastructure tests.
 """
 
 from __future__ import annotations
@@ -135,7 +135,7 @@ class TestTenantFileQuotaManagerNoRedis:
 
 
 class TestTenantFileQuotaManagerWithRedis:
-    """Manager с Redis — coverage baseline (real Redis tests S50 W2+)."""
+    """Manager с Redis — coverage baseline (real Redis tests)."""
 
     @pytest.mark.asyncio
     async def test_check_can_upload_tenant_id_none_skips(self) -> None:

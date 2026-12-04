@@ -38,10 +38,10 @@ class TestRefreshTokenRotation:
         )
 
     def test_jwt_blacklist_revoke_before_method(self):
-        """RedisJwtBlacklist.revoke_before must exist (S18 W4 feature)."""
+        """RedisJwtBlacklist.revoke_before must exist (feature)."""
         from src.backend.core.auth.jwt_blacklist import RedisJwtBlacklist
 
-        # The class has these methods per S18 W4 (batch-revocation)
+        # The class has these methods per (batch-revocation)
         assert hasattr(RedisJwtBlacklist, "is_revoked")
         assert hasattr(RedisJwtBlacklist, "is_iat_revoked") or hasattr(
             RedisJwtBlacklist, "revoke_before"
@@ -52,7 +52,7 @@ class TestRefreshTokenRotation:
         path = "src/backend/core/auth/jwt_backend.py"
         with open(path) as f:
             content = f.read()
-        # Pattern: rotation logic is present (S18 W4 + S172 fixes)
+        # Pattern: rotation logic is present
         assert "rotation" in content.lower() or "iat" in content.lower(), (
             "JWT rotation pattern not found in jwt_backend.py"
         )

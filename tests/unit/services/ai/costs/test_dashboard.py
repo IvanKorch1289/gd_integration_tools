@@ -1,4 +1,4 @@
-"""Unit-тесты AICostDashboard (K4 S6 W3)."""
+"""Unit-тесты AICostDashboard."""
 
 from __future__ import annotations
 

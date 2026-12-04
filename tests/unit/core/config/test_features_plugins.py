@@ -14,7 +14,7 @@ class TestPluginsFlagsClass:
 
     def test_plugins_flags_instantiates(self) -> None:
         flags = PluginsFlags()
-        # Cycle-91 (D-AUDIT-9101): credit_pipeline_v2 default-OFF per
+        # (D-AUDIT-9101): credit_pipeline_v2 default-OFF per
         # plugin.toml/README contract ("default-OFF до Sprint 8 flip ON").
         # extensions_credit_workflow остаётся default-ON (активирован).
         assert flags.extensions_credit_workflow is True
@@ -36,7 +36,7 @@ class TestPluginsFlagsClass:
     def test_plugins_field_count(self) -> None:
         fields = PluginsFlags.model_fields
         names = list(fields.keys())
-        # 2 fields: 1 K9 Wave 4 + 1 T3 Sprint 7
+        # 2 fields: 1 1 T3
         assert len(names) == 2
 
 

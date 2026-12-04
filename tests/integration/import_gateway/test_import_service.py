@@ -1,4 +1,4 @@
-"""W24 — ImportService integration: idempotency + orphan cleanup + secret_refs."""
+"""ImportService integration: idempotency + orphan cleanup + secret_refs."""
 
 from __future__ import annotations
 

@@ -1,6 +1,6 @@
 """Tests for ``src.backend.core.di.providers.workflow._notifications``.
 
-W9 P2-13 Phase 7: workflow_factory_module + notifications_module providers
+workflow_factory_module + notifications_module providers
 extracted from god-module.
 """
 

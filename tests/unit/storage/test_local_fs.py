@@ -117,7 +117,7 @@ async def test_unsafe_key_empty_rejected(storage: LocalFSStorage) -> None:
         await storage.exists("")
 
 
-# ─── Cycle-16 (D-AUDIT-1601): tenant_root + slug validation ────────────
+# ─── (D-AUDIT-1601): tenant_root + slug validation ────────────
 
 
 async def test_tenant_root_returns_tenant_subdir(storage: LocalFSStorage) -> None:

@@ -1,6 +1,5 @@
 """Unit tests for the infrastructure-client Protocols in ``core.interfaces.integrations``.
 
-Wave 6.4 introduced 10 ``@runtime_checkable`` Protocols describing the
 public surface that ``services/{io,ops,integrations,execution}`` may rely on,
 without importing ``infrastructure.*`` directly. These tests cover:
 
@@ -210,7 +209,7 @@ class _FakeAsyncContextManager:
 class _FakeExternalSession:
     """Implements ``ExternalSessionManagerProtocol`` (5 методов).
 
-    Cycle 172 (Wave 4.2) расширил протокол: кроме ``create_session`` в нём
+    расширил протокол: кроме ``create_session`` в нём
     объявлены ``transaction`` / ``connection`` / ``get_session`` /
     ``get_transaction_session``. Fake обязан реализовывать полную
     поверхность — иначе ``isinstance`` возвращает ``False`` и тест падает.

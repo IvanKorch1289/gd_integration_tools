@@ -45,13 +45,13 @@ def _install_protobuf_stubs() -> None:
             mod.DeleteResponse = MagicMock()
             mod.OrderDetailResponse = MagicMock()
             mod.OrderResponse = MagicMock()
-            # D-AUDIT-20201 (cycle 202): OrderService classes define 7 RPC
+            # D-AUDIT-20201: OrderService classes define 7 RPC
             # methods per orders.proto. Use empty Stub classes здесь
             # (FileStream tests не тестируют patch).
             mod.OrderServiceServicer = type("Stub", (), {})
             mod.OrderServiceStub = type("Stub", (), {})
 
-            # D-AUDIT-20201 (cycle 202): 7 RPC methods (per orders.proto)
+            # D-AUDIT-20201: 7 RPC methods (per orders.proto)
             # на OrderServiceServicer/Stub classes. Use real `def` (not
             # MagicMock) so hasattr() returns False до patch.
             def _stub_method(self, request, context):  # pragma: no cover

@@ -1,4 +1,4 @@
-"""P0 regression test (Cycle 35, production-grade plan).
+"""P0 regression test.
 
 ``InvocationRequest`` теперь имеет ``principal``/``permissions`` поля,
 которые прокидываются в ``ActionCommandSchema.meta`` через
@@ -21,7 +21,7 @@ from src.backend.core.interfaces.invoker import InvocationMode, InvocationReques
 
 
 class TestInvocationRequestPrincipal:
-    """Cycle 35: InvocationRequest.principal + permissions defaults."""
+    """InvocationRequest.principal + permissions defaults."""
 
     def test_default_principal_empty(self) -> None:
         """``InvocationRequest(action='x')`` → principal='', permissions=()."""

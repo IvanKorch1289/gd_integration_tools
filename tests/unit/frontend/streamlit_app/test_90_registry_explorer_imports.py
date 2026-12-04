@@ -1,4 +1,4 @@
-"""S175 W2: tests для 90_Реестр_Маршрутов.py (Registry Explorer page).
+"""tests для 90_Реестр_Маршрутов.py (Registry Explorer page).
 
 Проверяем:
 - Файл существует.
@@ -186,7 +186,7 @@ def _neutralize_real_page_config() -> object | None:
     ``shared.components`` уже импортирован ранее в этом же процессе.
     Реальный ``st.set_page_config`` можно вызвать только один раз за процесс
     → второй вызов (в нашем тесте) падал с ``StreamlitAPIException``
-    (order-dependent падение, волна 33).
+    (order-dependent падение).
 
     Returns:
         Контекстный менеджер патча либо ``None``, если реального streamlit нет.

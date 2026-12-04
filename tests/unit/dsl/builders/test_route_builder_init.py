@@ -1,10 +1,10 @@
-"""S97 W1 — regression-блокировка для RouteBuilder.__init__ fix.
+"""regression-блокировка для RouteBuilder.__init__ fix.
 
-Pre-S97: ``RouteBuilder`` имел ``__slots__=()`` и **нет** ``__init__``,
+Pre-: ``RouteBuilder`` имел ``__slots__=`` и **нет** ``__init__``,
 поэтому ``from_`` (``cls(route_id=..., source=..., description=...)``)
 → ``TypeError: RouteBuilder() takes no arguments``.
 
-S97 W1 fix: explicit ``__init__(route_id, source, description)`` + 8 slots
+explicit ``__init__(route_id, source, description)`` + 8 slots
 для instance attrs (route_id, source, description, _description, processors,
 _protocol, _transport_config, _feature_flag).
 
@@ -15,7 +15,7 @@ _protocol, _transport_config, _feature_flag).
 3. ``from_`` возвращает RouteBuilder с правильными attrs.
 4. ``from_registered_source`` — аналогично.
 5. ``from_sse`` (mixin method) — actual DSL integration, не TypeError.
-6. ``from_sse_multi`` (S96 W4 builder) — multi-source.
+6. ``from_sse_multi`` (builder) — multi-source.
 7. ``build()`` работает на instantiated builder.
 8. ``_add(processor)`` — fluent chain.
 """
@@ -39,7 +39,7 @@ def test_route_builder_init_with_args() -> None:
     assert b.description == "Order creation consumer"
 
 
-# ── D-AUDIT-20402 (cycle 204 Tier 3): __getattr__ diagnostic ─────
+# ── D-AUDIT-20402 (Tier 3): __getattr__ diagnostic ─────
 
 
 def test_getattr_diagnostic_for_missing_attribute() -> None:
@@ -126,7 +126,7 @@ def test_from_registered_source_creates_builder() -> None:
 
 
 def test_from_sse_instantiates() -> None:
-    """``RouteBuilder.from_sse`` — DSL integration, S94 W4 orphan fixed."""
+    """``RouteBuilder.from_sse`` — DSL integration, orphan fixed."""
     from src.backend.dsl.builders.base import RouteBuilder
 
     b = RouteBuilder.from_sse(

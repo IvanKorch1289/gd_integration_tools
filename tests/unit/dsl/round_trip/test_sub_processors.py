@@ -1,4 +1,4 @@
-"""W26.1 — Round-trip тесты sub-processors (Retry / TryCatch / Parallel / Saga / Choice).
+"""Round-trip тесты sub-processors (Retry / TryCatch / Parallel / Saga / Choice).
 
 Проверяет, что для control-flow процессоров с вложенными sub-pipeline'ами цикл
 ``RouteBuilder → Pipeline.to_dict → load_pipeline_from_yaml → to_dict`` сохраняет

@@ -1,4 +1,4 @@
-"""Wave 18 (ADR-0391): circuit breaker на пути cache-фасада.
+"""(ADR-0391): circuit breaker на пути cache-фасада.
 
 Дефект 6 (medium): ``RedisBackend`` работает напрямую с raw
 ``redis.asyncio.Redis`` и идёт мимо ``RedisClient.execute()`` — там CB

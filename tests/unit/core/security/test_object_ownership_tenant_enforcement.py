@@ -4,7 +4,7 @@ decorator (Option A, ADR-0345 fix #7).
 Per v4 §10 P1 '0 importers + migration window + contract test':
 contract tests verify fail-closed behavior в ``_verify_ownership``.
 
-Cycle 158+ implementation (v5 prompt directive): decorator
+implementation (v5 prompt directive): decorator
 ``require_object_ownership`` теперь принимает optional ``session_factory``
 + ``explicit_tenant_id`` параметры. При наличии обоих — full fail-closed
 verification через DB load + tenant_id compare. Без них — legacy stub

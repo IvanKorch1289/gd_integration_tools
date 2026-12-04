@@ -3,7 +3,7 @@
 Не требует ``aiomcache`` (не установлен в main venv); проверяет только
 семантику pattern-delete, contract-protocol ABC обязательной реализации.
 
-S181 P0-#10: silent warning → ``NotImplementedError`` (fail-loud).
+silent warning → ``NotImplementedError`` (fail-loud).
 """
 
 from __future__ import annotations
@@ -31,7 +31,7 @@ def _make_backend() -> MemcachedBackend:
 
 @pytest.mark.asyncio
 async def test_delete_pattern_raises_not_implemented_error() -> None:
-    """S181 P0-#10: ``delete_pattern`` raises вместо silent no-op."""
+    """``delete_pattern`` raises вместо silent no-op."""
     backend = _make_backend()
     with pytest.raises(NotImplementedError, match="pattern-delete"):
         await backend.delete_pattern("any:*")

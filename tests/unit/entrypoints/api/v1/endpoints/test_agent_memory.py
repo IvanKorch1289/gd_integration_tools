@@ -1,8 +1,8 @@
-"""Регрессии tenant isolation для AgentMemory REST и service (cycle-8/D-AUDIT-807).
+"""Регрессии tenant isolation для AgentMemory REST и service (D-AUDIT-807).
 
-cycle-6/D-AUDIT-606: ``AgentMemoryService.add_message`` / ``get_conversation``
+D-AUDIT-606: ``AgentMemoryService.add_message`` / ``get_conversation``
 теперь требуют ``tenant_id`` (kw-only required).
-cycle-8/D-AUDIT-807: REST facade ``_AgentMemoryFacade`` пробрасывает
+D-AUDIT-807: REST facade ``_AgentMemoryFacade`` пробрасывает
 ``tenant_id`` из :class:`RequestContext` (X-Tenant-ID header через
 :class:`RequestContextMiddleware`) в service — иначе kw-only ``tenant_id``
 бросает TypeError на каждом вызове и открывает cross-tenant data breach.
@@ -101,7 +101,7 @@ class _FakeMongoClient:
 async def test_service_tenant_a_cannot_read_tenant_b_session() -> None:
     """Tenant A не читает сообщения tenant B при одинаковом session_id.
 
-    cycle-6/D-AUDIT-606: ``add_message``/``get_conversation`` теперь
+    D-AUDIT-606: ``add_message``/``get_conversation`` теперь
     требуют ``tenant_id`` (kw-only) → Mongo query фильтрует по
     ``(session_id, tenant_id)`` → cross-tenant read невозможен.
     """
@@ -122,7 +122,7 @@ def test_rest_tenant_a_cannot_read_tenant_b_session(
 ) -> None:
     """REST извлекает tenant из RequestContext и изолирует одинаковый session_id.
 
-    cycle-8/D-AUDIT-807: facade ``_AgentMemoryFacade.list_messages`` /
+    D-AUDIT-807: facade ``_AgentMemoryFacade.list_messages`` /
     ``add_message`` пробрасывают ``tenant_id`` из
     :class:`RequestContext` (X-Tenant-ID header) в service. Tenant A
     GET видит ``items=[]``; tenant B GET видит ``tenant-b-secret``.
@@ -159,7 +159,7 @@ def test_rest_tenant_a_cannot_read_tenant_b_session(
 
 
 def test_rest_missing_tenant_header_rejected(monkeypatch: pytest.MonkeyPatch) -> None:
-    """POST без X-Tenant-ID → 403 (cycle-8/D-AUDIT-807: fail-CLOSED)."""
+    """POST без X-Tenant-ID → 403 (D-AUDIT-807: fail-CLOSED)."""
     mongo = _FakeMongoClient()
     service = AgentMemoryService(client_factory=mongo.factory)
     monkeypatch.setattr(endpoint_module, "get_agent_memory_service", lambda: service)

@@ -1,4 +1,4 @@
-"""Unit-тесты для WorkflowDeclaration YAML round-trip (cycle 28 phase 4).
+"""Unit-тесты для WorkflowDeclaration YAML round-trip.
 
 Self-contained — uses only stdlib + pydantic + the project's yaml_io.
 

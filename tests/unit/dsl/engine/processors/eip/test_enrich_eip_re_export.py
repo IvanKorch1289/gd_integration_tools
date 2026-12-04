@@ -1,4 +1,4 @@
-"""P4-C regression test (Cycle 20, production-grade plan).
+"""P4-C regression test.
 
 EnrichProcessor теперь доступен в eip/ namespace (Camel Content Enricher
 EIP discoverability parity).

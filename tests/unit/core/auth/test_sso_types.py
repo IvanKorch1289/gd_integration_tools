@@ -1,6 +1,6 @@
 """Tests for ``src.backend.core.auth.sso_types``.
 
-Sprint 125 W2: public DTOs для SSO-стека.
+public DTOs для SSO-стека.
 - GroupsToCapabilities (Pydantic frozen): IdP groups → capability-scope'ы
 - IdpConfig (Pydantic frozen): per-tenant IdP config record
 - SSOUserInfo: runtime DTO с default factory lists

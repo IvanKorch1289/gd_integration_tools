@@ -1,4 +1,4 @@
-"""E2E-тест text-RAG pipeline (cycle-7/D-AUDIT-705).
+"""E2E-тест text-RAG pipeline (D-AUDIT-705).
 
 Покрывает полный pipeline ``ingest → chunking → embedding → retrieval →
 rerank → LLM stub`` для текстового RAG, используя реальный

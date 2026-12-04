@@ -3,7 +3,7 @@
 Per v4 §10 P1 '0 importers + migration window + contract test':
 contract tests verify fail-closed behavior в NotebookRepository.
 
-Cycle 158+ implementation: добавлен ``tenant_id`` parameter в
+implementation: добавлен ``tenant_id`` parameter в
 NotebookRepository Protocol + ``InMemoryNotebookRepository`` impl +
 ``NotebookService.get()``. Per v4 §3 evidence-first, эти tests
 verify actual behavior (NOT just compile-clean).

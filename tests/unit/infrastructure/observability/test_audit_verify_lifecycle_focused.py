@@ -1,4 +1,4 @@
-"""Focused tests for audit_verify_lifecycle (PERF-6.6 Sprint 22 coverage ratchet).
+"""Focused tests for audit_verify_lifecycle (PERF-6.6 coverage ratchet).
 
 2026-09-11: переписаны под текущий контракт — AuditVerifyScheduler(*, store,
 interval_hours=24.0), verify() через store, start_audit_verify(store=...).

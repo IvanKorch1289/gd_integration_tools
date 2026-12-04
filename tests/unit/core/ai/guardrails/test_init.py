@@ -1,7 +1,7 @@
-"""Unit-тесты ``core.ai.guardrails`` — coverage ratchet (S48 W33).
+"""Unit-тесты ``core.ai.guardrails`` — coverage ratchet.
 
 core/ai/guardrails/__init__.py — safety runtime facade для AI-агентов.
-S48 W33 fix: убран broken import ``llamaguard`` (submodule не существует
+убран broken import ``llamaguard`` (submodule не существует
 в этой ревизии — TODO для реализации LlamaGuardRuntime). Facade остаётся
 importable с пустым ``__all__``.
 
@@ -17,7 +17,7 @@ import pytest
 
 @pytest.mark.unit
 class TestGuardrailsFacadeEmpty:
-    """Empty facade после fix broken import (S48 W33)."""
+    """Empty facade после fix broken import."""
 
     def test_module_importable(self) -> None:
         """``core.ai.guardrails`` importable (после S48 W33 broken import fix)."""
@@ -32,7 +32,7 @@ class TestGuardrailsFacadeEmpty:
         assert g.__all__ == ()
 
     def test_module_docstring_present(self) -> None:
-        """Module docstring описывает Guardrails purpose + S48 W33 TODO."""
+        """Module docstring описывает Guardrails purpose + TODO."""
         import src.backend.core.ai.guardrails as g
 
         assert g.__doc__ is not None
@@ -41,7 +41,7 @@ class TestGuardrailsFacadeEmpty:
     def test_llamaguard_submodule_not_yet_implemented(self) -> None:
         """``llamaguard`` submodule отсутствует — TODO для будущей реализации.
 
-        Это документированный gap (см. S48 W33 retro + module docstring).
+        Это документированный gap (см. retro + module docstring).
         """
         import importlib.util
 

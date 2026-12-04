@@ -1,4 +1,4 @@
-"""TDD: Cert file watcher + hot-reload (S171 M16).
+"""TDD: Cert file watcher + hot-reload.
 
 При изменении/добавлении/удалении .pem/.crt файла в cert_watch_path
 CertStore автоматически обновляется + уведомляет подписчиков.

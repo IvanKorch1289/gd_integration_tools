@@ -1,10 +1,10 @@
-"""Regression-тесты для TenantFacade.with_tenant kwargs (cycle-4/D-AUDIT-100).
+"""Regression-тесты для TenantFacade.with_tenant kwargs (D-AUDIT-100).
 
 Закрывает T-08 (services:SERV-P0-001 + business-logic:BL-P1-002): CapabilityTenant
 принимает ``(id, principal)``, а НЕ ``(tenant_id, principal_id)``. До фикса
 каждый вызов ``with_tenant`` падал с ``TypeError``.
 
-Волна 35 (аудит Z-07): контекст в tenant-ContextVar — **единый** тип
+(аудит Z-07): контекст в tenant-ContextVar — **единый** тип
 ``core.tenancy.TenantContext`` (несёт ``tenant_id`` **и** ``principal_id``),
 а не ``CapabilityTenant``. Поэтому проверки ниже смотрят на канонические
 поля ``tenant_id`` / ``principal_id``.
@@ -25,7 +25,7 @@ class TestTenantFacadeKwargs:
 
     @pytest.mark.asyncio
     async def test_with_tenant_accepts_principal_id_kwarg(self) -> None:
-        """cycle-4/D-AUDIT-100: ``with_tenant(tenant_id=..., principal_id=...)`` работает.
+        """D-AUDIT-100: ``with_tenant(tenant_id=..., principal_id=...)`` работает.
 
         До фикса: ``CapabilityTenant(tenant_id=..., principal_id=...)`` → TypeError.
         После: канонический ``TenantContext(tenant_id=..., principal_id=...)``.

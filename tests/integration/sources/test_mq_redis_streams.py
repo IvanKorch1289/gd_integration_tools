@@ -1,4 +1,4 @@
-"""W23.4 — integration-тесты :class:`MQSource` (Redis-Streams).
+"""integration-тесты :class:`MQSource` (Redis-Streams).
 
 Используем встроенный ``TestRedisBroker`` из faststream — in-memory
 эмуляция без поднятия настоящего Redis. Перекрываем ``_build_broker``

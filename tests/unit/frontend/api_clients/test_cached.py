@@ -1,4 +1,4 @@
-"""Unit tests для src.frontend.streamlit_app.api_clients.cached (S171 W2/M3).
+"""Unit tests для src.frontend.streamlit_app.api_clients.cached.
 
 Тестируем:
 - Module-level constants (TTL_*) from env vars

@@ -1,4 +1,4 @@
-"""Smoke-тесты для :func:`configure_otel` (Sprint 3 К2 W1).
+"""Smoke-тесты для :func:`configure_otel` (К2 W1).
 
 Проверяют:
 

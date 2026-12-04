@@ -1,4 +1,4 @@
-"""Unit-тесты ParallelismAnalyzer (S13 K2 W3, PERF-6.8)."""
+"""Unit-тесты ParallelismAnalyzer (PERF-6.8)."""
 
 # ruff: noqa: S101
 

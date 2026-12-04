@@ -1,10 +1,10 @@
-"""S103 W3 — tests для audit facade canonical re-export.
+"""tests для audit facade canonical re-export.
 
 Verifies:
 * ``core.audit.facade`` re-exports ``AuditService`` и ``get_unified_audit_service``.
 * ``emit_audit()`` sync wrapper вызывает ``AuditService.emit()``.
 
-S45 QW10: removed identity tests against deleted shim
+QW10: removed identity tests against deleted shim
 (services/audit/audit_service.py был удалён в S45 W1).
 """
 
@@ -18,7 +18,7 @@ from src.backend.core.audit.facade import (
 
 
 def test_audit_service_identity() -> None:
-    """Canonical class is the same object (S45 QW10: shim удалён, identity check trivially True)."""
+    """Canonical class is the same object (QW10: shim удалён, identity check trivially True)."""
     from src.backend.core.audit.facade.audit_service import (
         AuditService as CanonicalAuditService,
     )
@@ -27,7 +27,7 @@ def test_audit_service_identity() -> None:
 
 
 def test_get_unified_audit_service_identity() -> None:
-    """Canonical function is the same object (S45 QW10)."""
+    """Canonical function is the same object (QW10)."""
     from src.backend.core.audit.facade.audit_service import (
         get_unified_audit_service as CanonicalGet,
     )

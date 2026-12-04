@@ -1,14 +1,14 @@
-"""Sprint 7 — pg_runner_backend.replay deprecation tests (TDD, 2026-08-17).
+"""pg_runner_backend.replay deprecation tests (TDD, 2026-08-17).
 
 Phase 0 verification (2026-08-17) подтвердил что ``PgRunnerWorkflowBackend.
-replay()`` всегда raise NotImplementedError — Sprint 203 README заявлял
+replay`` всегда raise NotImplementedError — README заявлял
 «pg_runner replay (P2) closed», но это FALSE_CLAIM.
 
-Sprint 7 decision (per MULTI_SPRINT_2026-08-17.md, Sprint 7 candidate):
+decision (per MULTI_SPRINT_2026-08-17.md, candidate):
 deprecate pg_runner backend entirely. Backend deprecated, production →
 TemporalWorkflowBackend.
 
-Волна 22 (ADR-0408): ``replay()`` заменён на **реализацию** — переигровку
+(ADR-0408): ``replay`` заменён на **реализацию** — переигровку
 исчерпанного шага по DLQ-записи (``history`` — JSON DLQ-записи): сброс
 retry-бюджета инстанса + перевод в ``pending``. Инвариант «не молчать»
 (``TestPgRunnerRejectsFalseClaim``) сохранён: некорректный вход →
@@ -163,7 +163,7 @@ class TestPgRunnerRejectsFalseClaim:
 
 
 class TestPgRunnerDeprecationWarning:
-    """Sprint 7 target: при import модуля emit DeprecationWarning (с
+    """target: при import модуля emit DeprecationWarning (с
     warnings.simplefilter('default') или явным DeprecationWarning вызовом).
 
     Это явно отмечает callers что backend deprecated."""

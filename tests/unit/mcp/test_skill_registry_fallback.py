@@ -8,8 +8,8 @@ User spec (P1 - "недоделанные публичные поверхнос�
 > - удалить после проверки import/registry/string references.
 
 `SkillRegistry` в `src/backend/core/ai/skill_registry.py` помечен
-как scaffold (S26 W5): "модель + методы-сигнатуры; полная реализация
-loader'а + auto-export — Wave S26 W5". Существующая реализация
+как scaffold: "модель + методы-сигнатуры; полная реализация
+loader'а + auto-export — ". Существующая реализация
 может быть None при импорт-failure или явно NoneType.
 
 MCP gateway (`src/backend/entrypoints/mcp/gateway.py`) уже graceful

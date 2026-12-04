@@ -1,8 +1,8 @@
-"""Coverage tests для capabilities/audit (Sprint 222, 2026-08-17).
+"""Coverage tests для capabilities/audit (2026-08-17).
 
 TDD: tests для core/security/capabilities/audit.py.
 
-capabilities/audit.py coverage baseline: 15% (per Sprint 221).
+capabilities/audit.py coverage baseline: 15% (per).
 Target: 90%+ via these tests.
 
 Coverage targets:

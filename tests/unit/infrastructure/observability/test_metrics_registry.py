@@ -1,4 +1,4 @@
-"""Unit-тесты :class:`MetricsRegistry` (D11, Sprint 17).
+"""Unit-тесты :class:`MetricsRegistry` (D11).
 
 Покрытие:
     * idempotent counter / histogram / gauge — повторный вызов

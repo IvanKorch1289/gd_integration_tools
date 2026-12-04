@@ -1,13 +1,11 @@
-"""Sprint 5.2 — regression-тесты re-export фасадов ``core/observability``.
-
-Цель: поднять coverage двух <30%-файлов до ≥60%:
+"""Цель: поднять coverage двух <30%-файлов до ≥60%:
 
 * :mod:`core.observability.metrics` — DI-provider facade с
   ``DEFAULT_LABELS`` / :class:`MetricsRegistry` / singleton.
   Pre: 0% (8 stmts). Post: ≥60%.
 
-Note (Sprint 40 W1 Item 6b): ``core.observability.log_indexer`` proxy REMOVED
-(Sprint 38 W2 commit ``3f21b2fc`` per ADR-0282 Phase B Item 6). Single caller
+Note (6b): ``core.observability.log_indexer`` proxy REMOVED
+(commit ``3f21b2fc`` per ADR-0282 Phase B Item 6). Single caller
 ``infrastructure/audit/event_log.py:195`` migrated to direct infra import.
 ``log_indexer`` regression tests REMOVED from this file (proxy НЕ существует).
 

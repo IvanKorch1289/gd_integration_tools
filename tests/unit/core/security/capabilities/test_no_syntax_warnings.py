@@ -1,8 +1,8 @@
-"""S96 W2 — regression-блокировка против SyntaxWarning от invalid escape sequences.
+"""regression-блокировка против SyntaxWarning от invalid escape sequences.
 
 Гарантирует что модули собираются БЕЗ ``SyntaxWarning: invalid escape sequence``.
 
-S96 W2: ``tool_policy_integration.py:172`` имел ``\\`tools\\``` (legacy escape)
+``tool_policy_integration.py:172`` имел ``\\`tools\\``` (legacy escape)
 → SyntaxWarning. Заменён на ````tools````.
 
 Этот тест собирает ВСЕ модули core/security/capabilities/ и проверяет

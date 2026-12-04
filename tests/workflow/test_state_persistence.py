@@ -1,4 +1,4 @@
-"""Sprint 21 W8 — WorkflowState persistence tests (B-05 closure + S17 K-OPS-1).
+"""WorkflowState persistence tests (B-05 closure + K-OPS-1).
 
 Покрытие (4 crash-recover сценария):
     1. Saga checkpoint persists после step N → restore on retry → продолжает с N+1.

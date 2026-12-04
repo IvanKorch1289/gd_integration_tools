@@ -1,4 +1,4 @@
-"""Unit-тесты DeferredExecutionMixin (S39 W5 — Airflow-style scheduling).
+"""Unit-тесты DeferredExecutionMixin (Airflow-style scheduling).
 
 Покрытие:
     * ``defer_for(seconds)`` — set ``_deferred`` (default 60s).

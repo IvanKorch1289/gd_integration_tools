@@ -1,4 +1,4 @@
-"""Тесты Sprint 11 K1 W1 — RAG PII redaction processor."""
+"""Тесты — RAG PII redaction processor."""
 
 from __future__ import annotations
 

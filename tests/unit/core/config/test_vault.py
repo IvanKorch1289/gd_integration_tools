@@ -8,7 +8,7 @@ from src.backend.core.config.vault import VaultSettings
 class TestVaultSettings:
     def test_defaults(self) -> None:
         s = VaultSettings()
-        # S162 W6: Sibling Sprint 7 + conftest set VAULT_ENABLED=false
+        # Sibling conftest set VAULT_ENABLED=false
         # for test isolation. Production default is True, but in tests
         # it's False (per conftest env override).
         assert s.enabled is False

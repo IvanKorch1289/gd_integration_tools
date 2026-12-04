@@ -1,4 +1,4 @@
-"""Tests for WorkflowsClient + CapabilityClient (Sprint 45 W3 — coverage uplift)."""
+"""Tests for WorkflowsClient + CapabilityClient (coverage uplift)."""
 
 from __future__ import annotations
 

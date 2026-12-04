@@ -33,7 +33,7 @@ class _FakeSettingsNoStorage:
     pass
 
 
-# Sprint 3.2: composition root fail-stop при APP_ENVIRONMENT=production.
+# composition root fail-stop при APP_ENVIRONMENT=production.
 # Вложенный класс ``app.environment`` поверх существующих стабов
 # (``_FakeSettings*``) — паттерн ``class.app.environment = "..."``
 # используется в Settings.app из pydantic.
@@ -102,7 +102,7 @@ def test_get_object_storage_local(monkeypatch: pytest.MonkeyPatch) -> None:
 def test_get_object_storage_non_local_fallback_and_warns(
     monkeypatch: pytest.MonkeyPatch, caplog: pytest.LogCaptureFixture
 ) -> None:
-    """S61 W1 regression: provider='s3' + missing aioboto3 → fallback на LocalFS.
+    """regression: provider='s3' + missing aioboto3 → fallback на LocalFS.
 
     В dev-окружении aioboto3 установлен, поэтому ImportError нужно
     форсировать через monkeypatch на factory-импорт.
@@ -139,7 +139,7 @@ def test_get_object_storage_exception_fallback(monkeypatch: pytest.MonkeyPatch) 
     assert isinstance(storage.wrapped, LocalFSStorage)
 
 
-# === S131 W1: FallbackObjectStorage wrapping in factory ===
+# ===: FallbackObjectStorage wrapping in factory ===
 
 
 class _FakeS3ObjectStorage:
@@ -152,11 +152,11 @@ class _FakeS3ObjectStorage:
 def test_get_object_storage_s3_returns_fallback_wrapper(
     monkeypatch: pytest.MonkeyPatch, caplog: pytest.LogCaptureFixture
 ) -> None:
-    """S131 W1 + cycle 271: provider='s3' → TenantObjectStorage(Fallback(S3, LocalFS)).
+    """provider='s3' → TenantObjectStorage(Fallback(S3, LocalFS)).
 
     Singleton (``lru_cache``) — wrapper переиспользуется между вызовами.
 
-    Cycle 271 (CRITICAL-03) добавил внешний tenant-слой поверх fallback-цепочки,
+    (CRITICAL-03) добавил внешний tenant-слой поверх fallback-цепочки,
     поэтому корень композиции теперь ``TenantObjectStorage``, а цепочка лежит
     в ``._wrapped``.
     """
@@ -180,7 +180,7 @@ def test_get_object_storage_s3_returns_fallback_wrapper(
     with caplog.at_level("INFO"):
         storage = get_object_storage()
 
-    # Tenant-слой — корень композиции (cycle 271).
+    # Tenant-слой — корень композиции.
     assert isinstance(storage, TenantObjectStorage), (
         f"expected TenantObjectStorage, got {type(storage).__name__}"
     )
@@ -205,7 +205,7 @@ def test_get_object_storage_s3_returns_fallback_wrapper(
 def test_get_object_storage_s3_init_failure_returns_bare_local(
     monkeypatch: pytest.MonkeyPatch, caplog: pytest.LogCaptureFixture
 ) -> None:
-    """S131 W1: provider='s3' + S3 init raises Exception → LocalFS-fallback.
+    """provider='s3' + S3 init raises Exception → LocalFS-fallback.
 
     Pre-existing test ``test_get_object_storage_non_local_fallback_and_warns``
     покрывает ImportError path. Этот test — generic Exception path
@@ -240,7 +240,7 @@ def test_get_object_storage_s3_init_failure_returns_bare_local(
     assert "S3ObjectStorage init failed" in caplog.text
 
 
-# === Sprint 3.2: composition root fail-stop при APP_ENVIRONMENT=production ===
+# ===: composition root fail-stop при APP_ENVIRONMENT=production ===
 # (L7 Infra completion). Production-check переехал из ``LocalFSStorage.__init__``
 # (runtime warning) в ``factory._enforce_local_fs_safe_in_prod`` (fail-stop
 # ``ProductionConfigError`` — RuntimeError-subclass с явным ConfigViolation).
@@ -249,7 +249,7 @@ def test_get_object_storage_s3_init_failure_returns_bare_local(
 def test_get_local_fs_storage_raises_in_production(
     monkeypatch: pytest.MonkeyPatch,
 ) -> None:
-    """Sprint 3.2: ``get_local_fs_storage()`` поднимает ``ProductionConfigError``
+    """``get_local_fs_storage`` поднимает ``ProductionConfigError``
     в production-окружении.
 
     Composition root fail-stop: вместо ``warnings.warn`` в ``__init__``
@@ -281,7 +281,7 @@ def test_get_local_fs_storage_raises_in_production(
 def test_get_local_fs_storage_succeeds_in_development(
     monkeypatch: pytest.MonkeyPatch,
 ) -> None:
-    """Sprint 3.2: guard — no-op в development (sanity test).
+    """guard — no-op в development (sanity test).
 
     Без этого guard'а dev-окружение падало бы на каждом старте.
     """
@@ -297,7 +297,7 @@ def test_get_local_fs_storage_succeeds_in_development(
 def test_get_object_storage_raises_in_production_when_provider_local(
     monkeypatch: pytest.MonkeyPatch,
 ) -> None:
-    """Sprint 3.2: ``get_object_storage()`` поднимает ``ProductionConfigError``
+    """``get_object_storage`` поднимает ``ProductionConfigError``
     при ``provider='local'`` в production.
 
     Проверяет, что guard работает через публичный API
@@ -321,7 +321,7 @@ def test_get_object_storage_raises_in_production_when_provider_local(
 def test_get_object_storage_raises_in_production_when_s3_fallback_to_local(
     monkeypatch: pytest.MonkeyPatch, caplog: pytest.LogCaptureFixture
 ) -> None:
-    """Sprint 3.2: ``provider='s3'`` + init failure в production → fail-stop
+    """``provider='s3'`` + init failure в production → fail-stop
     (а НЕ silent fallback на LocalFS).
 
     Production-окружение не должно маскировать misconfiguration через

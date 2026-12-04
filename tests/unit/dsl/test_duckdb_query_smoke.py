@@ -1,4 +1,4 @@
-"""Wave 7-tail smoke: DuckDbQueryProcessor — конструктор + валидация ввода.
+"""tail smoke: DuckDbQueryProcessor — конструктор + валидация ввода.
 
 DuckDB-движок не запускается (требует runtime установки duckdb), но
 конструкторские контракты и валидация SQL должны работать без deps.
@@ -36,7 +36,7 @@ def test_duckdb_whitespace_sql_rejected() -> None:
 
 
 class TestDuckDbSqlValidation:
-    """Wave 13 (Q14) — валидация SQL DuckDB-процессора.
+    """(Q14) — валидация SQL DuckDB-процессора.
 
     DuckDB — embedded-движок, но SQL в нём произвольный (в т.ч. при
     ``persistent_path`` — данные переживают перезапуск), поэтому DDL и

@@ -1,4 +1,4 @@
-"""Unit-тесты для tools/add_docstrings.py (Cycle 32).
+"""Unit-тесты для tools/add_docstrings.py.
 
 Покрывает базовые сценарии bulk placeholder docstring generator:
 - Class without docstring → docstring added
@@ -11,7 +11,7 @@
 
 Honest scope: 4 теста достаточно для smoke coverage. Полное покрытие
 ``add_docstrings_to_file`` — multi-sprint (см. tools/add_docstrings.py
-docstring про 1840 violations = S46 W1 honest scope).
+docstring про 1840 violations = honest scope).
 """
 
 from __future__ import annotations

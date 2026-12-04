@@ -1,6 +1,6 @@
 """Shared test helpers for AuthorizationFacade mocking.
 
-S44 W4: 60+ tests fail across 13 files because ``@require_capability``
+60+ tests fail across 13 files because ``@require_capability``
 decorator on sink/source ``send`` methods fails closed when called
 without a registered policy for the principal. The standard test
 pattern (see ``test_connector_auth.py::test_allowed_capability_passes_through``)
@@ -28,7 +28,7 @@ Usage::
     ):
         await source.verify_and_dispatch(body, headers, _principal="webhook-service")
 
-Architectural note (S44 W3, commit b1018f96):
+Architectural note (commit b1018f96):
     ``@require_capability`` on connector methods is defense-in-depth at
     the wrong layer. HMAC signatures ARE the auth for webhooks. Future
     refactor: move capability check to router layer (where ``require_auth``

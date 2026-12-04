@@ -1,6 +1,6 @@
 """Integration-тесты для _editor/ helper-модулей (streamlit-зависимые).
 
-S78 W3. Покрывают push_history / undo / redo / sync_yaml через
+Покрывают push_history / undo / redo / sync_yaml через
 ``_MockSessionState`` — кастомный mock, поддерживающий и dict-style
 (``st.session_state["k"] = v``), и attribute-style (``st.session_state.k = v``)
 доступ. Реальный streamlit install НЕ требуется.
@@ -8,7 +8,7 @@ S78 W3. Покрывают push_history / undo / redo / sync_yaml через
 Pattern: monkeypatch инжектит mock ``streamlit`` модуль в ``sys.modules``
 → lazy ``import streamlit as st`` внутри функций возвращает mock.
 
-Wave: ``[wave:s78/w3-integration-tests-streamlit-helpers]``.
+Wave: ````.
 """
 
 from __future__ import annotations

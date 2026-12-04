@@ -1,4 +1,4 @@
-"""Unit tests for ChaosEngineering probes (S37.4)."""
+"""Unit tests for ChaosEngineering probes."""
 
 from __future__ import annotations
 
@@ -162,7 +162,7 @@ class TestChaosEngineering:
         assert a is b
 
     def test_is_chaos_enabled_safe_default(self) -> None:
-        """Флаг читается через FeatureFlagService (S41 W5), не static registry."""
+        """Флаг читается через FeatureFlagService, не static registry."""
         from src.backend.core.feature_flags.runtime_overrides import (
             get_runtime_overrides,
         )

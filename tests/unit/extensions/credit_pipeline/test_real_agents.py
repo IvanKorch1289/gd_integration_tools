@@ -1,4 +1,4 @@
-"""Smoke tests для extensions/credit_pipeline/agents (S76 W1).
+"""Smoke tests для extensions/credit_pipeline/agents.
 
 Проверяют:
 

@@ -1,8 +1,8 @@
-"""Coverage tests для sanitize_mixin (Sprint 222, 2026-08-17).
+"""Coverage tests для sanitize_mixin (2026-08-17).
 
 TDD: tests для core/ai/policy/enforcer/sanitize_mixin.py.
 
-sanitize_mixin.py coverage baseline: 18% (per Sprint 221 analysis).
+sanitize_mixin.py coverage baseline: 18% (per analysis).
 Target: 60-70% via these tests.
 
 Coverage targets:
@@ -118,7 +118,7 @@ class TestSanitizeInputException:
         policy: MagicMock,
         monkeypatch: pytest.MonkeyPatch,
     ) -> None:
-        """P0-S5: tokenizer throws в production → propagate exception (fail-closed)."""
+        """tokenizer throws в production → propagate exception (fail-closed)."""
         mock_tokenizer = AsyncMock(side_effect=RuntimeError("PII service down"))
         mock_pii_tokenizer = MagicMock()
         mock_pii_tokenizer.sanitize_async = mock_tokenizer
@@ -126,7 +126,7 @@ class TestSanitizeInputException:
 
         request = _make_request(prompt_inline="user@example.com text")
 
-        # P0-S5: production (ai_policy_enforce=True) → fail-closed (raise).
+        # production (ai_policy_enforce=True) → fail-closed (raise).
         monkeypatch.setattr(
             "src.backend.core.config.features.feature_flags.ai_policy_enforce",
             True,
@@ -142,7 +142,7 @@ class TestSanitizeInputException:
         policy: MagicMock,
         monkeypatch: pytest.MonkeyPatch,
     ) -> None:
-        """P0-S5: dev (ai_policy_enforce=False) → fail-soft (return original)."""
+        """dev (ai_policy_enforce=False) → fail-soft (return original)."""
         mock_tokenizer = AsyncMock(side_effect=RuntimeError("PII service down"))
         mock_pii_tokenizer = MagicMock()
         mock_pii_tokenizer.sanitize_async = mock_tokenizer
@@ -247,7 +247,7 @@ class TestSanitizeOutputException:
         policy: MagicMock,
         monkeypatch: pytest.MonkeyPatch,
     ) -> None:
-        """P0-S5: production → propagate exception (fail-closed)."""
+        """production → propagate exception (fail-closed)."""
         mock_tokenizer = AsyncMock(side_effect=RuntimeError("service down"))
         mock_pii_tokenizer = MagicMock()
         mock_pii_tokenizer.sanitize_async = mock_tokenizer
@@ -274,7 +274,7 @@ class TestSanitizeOutputException:
         policy: MagicMock,
         monkeypatch: pytest.MonkeyPatch,
     ) -> None:
-        """P0-S5: dev → fail-soft (return original)."""
+        """dev → fail-soft (return original)."""
         mock_tokenizer = AsyncMock(side_effect=RuntimeError("service down"))
         mock_pii_tokenizer = MagicMock()
         mock_pii_tokenizer.sanitize_async = mock_tokenizer

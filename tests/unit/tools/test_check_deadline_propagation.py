@@ -1,4 +1,4 @@
-"""Unit-тесты check_deadline_propagation.py (Sprint 12, ADR-0305).
+"""Unit-тесты check_deadline_propagation.py (ADR-0305).
 
 Тестирует статический анализатор, который проверяет полноту интеграции
 ``RequestContext.deadline_budget`` в DSL processors.
@@ -559,7 +559,7 @@ class TestEdgeCasesRealFiles:
     """Integration тесты с реальными файлами в repo."""
 
     def test_real_scatter_gather_is_integrated(self) -> None:
-        """``scatter_gather.py`` в repo → integrated (cycle 140)."""
+        """``scatter_gather.py`` в repo → integrated."""
         repo_path = (
             Path(__file__).resolve().parents[3]
             / "src/backend/dsl/engine/processors/eip/routing/scatter_gather.py"
@@ -603,7 +603,7 @@ class TestEdgeCasesRealFiles:
             assert f.name != "__init__.py"
 
     def test_real_script_runner_excluded(self) -> None:
-        """``script_runner.py`` исключён (DISABLED per cycle-6/D-AUDIT-602)."""
+        """``script_runner.py`` исключён (DISABLED per D-AUDIT-602)."""
         from checks.check_deadline_propagation import _iter_dsl_processor_files
 
         files = _iter_dsl_processor_files()

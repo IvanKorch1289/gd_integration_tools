@@ -20,7 +20,7 @@ class TestExperimentalFlagsClass:
             "activity_capability_gate_enabled",
             "ai_workflow_activity_enabled",
             # openfeature_external переведён в default=False в D-AUDIT-FIX-184-2
-            # (cycle 184); иначе он появлялся в production при default=True
+            # ; иначе он появлялся в production при default=True
             # и ломал closed-by-default контракт. Тест default-True:
             # "plugin_semver_strict",
             "frontend_plugin_marketplace",
@@ -42,7 +42,7 @@ class TestExperimentalFlagsClass:
         fields = ExperimentalFlags.model_fields
         names = list(fields.keys())
         # 7 experimental fields (T1.3.9 scope)
-        # Cycle 100 (workflow_exchange_wrapping): +1 → 8. Hardcode → lower bound.
+        # (workflow_exchange_wrapping): +1 → 8. Hardcode → lower bound.
         assert len(names) >= 7  # allow additions, not removals
 
 

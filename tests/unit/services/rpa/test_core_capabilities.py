@@ -1,7 +1,7 @@
-"""Baseline-декларации capability ядра (ADR-0370, cycle 172; ADR-0416).
+"""Baseline-декларации capability ядра (ADR-0370,; ADR-0416).
 
 ``CORE_CAPABILITIES`` — набор capability, которые core-процессоры DSL
-декларируют в process-wide singleton-гейте. Cycle 172 (решение владельца)
+декларируют в process-wide singleton-гейте. (решение владельца)
 в нём не хватало 4 capability, которые реально используются процессорами
 и уже присутствуют в vocabulary:
 

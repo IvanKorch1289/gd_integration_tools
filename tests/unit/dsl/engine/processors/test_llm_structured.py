@@ -1,4 +1,4 @@
-"""Тесты LLMStructuredProcessor (Wave [wave:s8/k4-llm-structured-finale]).
+"""Тесты LLMStructuredProcessor.
 
 Покрытие:
 * Validation в ``__init__`` (model format, retry, cost_budget).

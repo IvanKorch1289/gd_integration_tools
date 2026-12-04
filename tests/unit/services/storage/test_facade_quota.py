@@ -1,4 +1,4 @@
-"""Quota gate в ``StorageFacade`` (cycle 271 audit, CRITICAL-02).
+"""Quota gate в ``StorageFacade`` (audit, CRITICAL-02).
 
 ``tenant_file_quota`` был полностью реализован, но не имел **ни одного**
 вызывающего вне собственного модуля (``check_can_upload`` / ``record_upload``

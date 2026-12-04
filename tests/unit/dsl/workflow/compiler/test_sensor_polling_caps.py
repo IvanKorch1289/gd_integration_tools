@@ -1,4 +1,4 @@
-"""D-A8-10 fix (cycle 1): sensor infinite polling guards.
+"""D-A8-10 fix: sensor infinite polling guards.
 
 Ранее compile_sensor_step использовал bare 'while True:' без cap —
 infinite polling при timeout_s=None. Даже с timeout_s unbounded
@@ -49,7 +49,7 @@ def _ctx() -> dict[str, Any]:
 
 
 class TestSensorPollingGuards:
-    """D-A8-10 fix (cycle 1): защита от infinite polling."""
+    """D-A8-10 fix: защита от infinite polling."""
 
     @pytest.mark.asyncio
     async def test_timeout_none_raises_runtime_check(self) -> None:

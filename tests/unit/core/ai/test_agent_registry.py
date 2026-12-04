@@ -131,7 +131,7 @@ class TestHotReload:
         """hot_reload opens the file and raises FileNotFoundError when .toml is missing.
 
         The implementation calls from_toml_manifest which calls plugin_toml.open().
-        NotImplementedError was never raised — docstring claim S28 W2 is stale.
+        NotImplementedError was never raised — docstring claim is stale.
         """
         reg = AgentRegistry()
         with pytest.raises(FileNotFoundError):

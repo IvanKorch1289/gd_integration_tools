@@ -1,6 +1,6 @@
 """Tests for ``src.backend.entrypoints.graphql.canonical_errors``.
 
-Sprint 3: GraphQL canonical error formatting with extensions.code,
+GraphQL canonical error formatting with extensions.code,
 status_code, category, retryable.
 """
 

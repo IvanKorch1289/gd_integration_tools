@@ -1,4 +1,4 @@
-"""Sprint 1 V16 — smoke-тест регистрации ``TenantMiddleware`` в цепочке.
+"""V16 — smoke-тест регистрации ``TenantMiddleware`` в цепочке.
 
 Проверяет, что ``setup_middlewares`` устанавливает ``TenantMiddleware``
 между ``CorrelationIdMiddleware`` и ``IdempotencyHeaderMiddleware``,

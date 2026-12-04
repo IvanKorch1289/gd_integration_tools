@@ -5,7 +5,7 @@
 сигнал о SemVer mismatch (workflow запускался с default version, не с
 запрошенной).
 
-Фикс (cycle 85): при except логируется WARNING с workflow_name, spec и exc.
+Фикс: при except логируется WARNING с workflow_name, spec и exc.
 """
 
 from __future__ import annotations

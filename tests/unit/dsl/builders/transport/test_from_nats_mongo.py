@@ -1,9 +1,9 @@
-"""S106 W4 — tests для ``RouteBuilder.from_nats()`` + ``RouteBuilder.from_mongo()``.
+"""tests для ``RouteBuilder.from_nats`` + ``RouteBuilder.from_mongo``.
 
 Покрытие:
 
 * DSL registration: classmethod создаёт RouteBuilder с правильным source URI;
-* Smoke-валидация конструктора source (S50 W2 pattern, как from_webdav);
+* Smoke-валидация конструктора source (pattern, как from_webdav);
 * Source ID format (``nats:{subject}`` / ``mongo:{db}/{collection}``);
 * Validation: Mongo отвергает пустые connection_url/database, NATS —
   пустой subject.

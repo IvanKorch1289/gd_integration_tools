@@ -1,4 +1,4 @@
-"""Integration-тесты LangfusePIICallback (S24 W1, ADR-NEW-16).
+"""Integration-тесты LangfusePIICallback (ADR-NEW-16).
 
 Проверяют, что Langfuse before_send hook anonymizes PII в payload до
 отправки в API. Тесты используют только in-memory подмену

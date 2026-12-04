@@ -1,4 +1,4 @@
-"""Unit-тесты visualize.py — Sprint 12 K3 W1 + K5 W1.
+"""Unit-тесты visualize.py.
 
 Проверяет:
     * to_graphviz для линейного / parallel-branch / gateway / saga;

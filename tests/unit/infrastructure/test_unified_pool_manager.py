@@ -1,4 +1,4 @@
-"""Unit tests for UnifiedPoolManager (S37.2)."""
+"""Unit tests for UnifiedPoolManager."""
 
 from __future__ import annotations
 

@@ -1,8 +1,8 @@
 """Coverage tests для APIClient (generic.py) back-compat facade.
 
-Sprint 47 W2: test all 46 thin wrapper methods → 12 domain clients.
+test all 46 thin wrapper methods → 12 domain clients.
 
-APIClient (S45 W1) — back-compat facade с 46 wrapper методами,
+APIClient — back-compat facade с 46 wrapper методами,
 делегирующими в 12 domain clients. Эти тесты verify что delegation
 работает корректно и wrappers передают args/kwargs правильно.
 """

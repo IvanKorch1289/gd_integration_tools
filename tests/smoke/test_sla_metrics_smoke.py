@@ -1,11 +1,11 @@
-"""S36 w1 — Smoke test: SLA metrics (workflow SLA evaluation).
+"""Smoke test: SLA metrics (workflow SLA evaluation).
 
 Проверяет критический путь:
 - evaluate_sla возвращает правильный breach level;
 - SlaBreachRecord.to_dict() сериализуется.
 
 .. note::
-   ADR-0403 (волна 21): исполнитель SLA-трекинга (``SlaTracker``) и
+   ADR-0403: исполнитель SLA-трекинга (``SlaTracker``) и
    протокол диспетчера удалены как мёртвый код (owner-задача GAP-WF-4.5) —
    smoke-тесты диспетчера удалены вместе с ними.
 """

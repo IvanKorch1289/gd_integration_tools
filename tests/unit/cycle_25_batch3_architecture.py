@@ -31,8 +31,7 @@ class TestLayerCheckAllowlist:
     def test_allowlist_has_recent_entries(self):
         """Allowlist should have 100+ entries documenting legacy debt.
 
-        Cycle 118 L10: was 200+ but allowlist shrank to 169 after
-        S171+ cleanup waves. Lower bound to 100 (still meaningful —
+        cleanup waves. Lower bound to 100 (still meaningful
         catches catastrophic shrink, but allows gradual cleanup).
         """
         path = "tools/check_layers_allowlist.txt"

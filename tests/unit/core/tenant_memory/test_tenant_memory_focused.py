@@ -1,4 +1,4 @@
-"""Focused tests for ``core.tenant_memory`` (Wave 3 #24)."""
+"""Focused tests for ``core.tenant_memory``."""
 
 from __future__ import annotations
 

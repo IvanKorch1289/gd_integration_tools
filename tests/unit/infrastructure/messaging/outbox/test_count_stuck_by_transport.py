@@ -1,4 +1,4 @@
-"""Unit-тесты count_stuck_pending_by_transport (S80 W3, ND-001 step 3).
+"""Unit-тесты count_stuck_pending_by_transport (ND-001 step 3).
 
 Использует in-memory SQLite + inline query (тот же pattern что
 test_stuck_detection.py). Production function (count_stuck_pending_by_transport)

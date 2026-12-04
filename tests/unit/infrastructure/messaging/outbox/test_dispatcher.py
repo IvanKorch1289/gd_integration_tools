@@ -382,7 +382,7 @@ async def test_dispatcher_handles_incremental_pending(outbox: FakeOutbox) -> Non
 
 
 # ---------------------------------------------------------------------------
-# Sprint 4.2 (L10 Observability): jitter в _compute_sleep_for.
+# (L10 Observability): jitter в _compute_sleep_for.
 # Mirror pattern из infrastructure/workflow/runner.py:_compute_backoff.
 # ---------------------------------------------------------------------------
 

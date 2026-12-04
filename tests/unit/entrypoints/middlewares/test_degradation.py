@@ -1,4 +1,4 @@
-"""Unit tests for DegradationMiddleware (cycle 42 pure ASGI)."""
+"""Unit tests for DegradationMiddleware."""
 
 from __future__ import annotations
 
@@ -63,7 +63,7 @@ def _make_scope(method: str = "POST", path: str = "/api/v1/users") -> dict:
 
 
 class TestDegradationMiddleware:
-    """Tests for :class:`DegradationMiddleware` (cycle 42 pure ASGI)."""
+    """Tests for :class:`DegradationMiddleware`."""
 
     @pytest.fixture
     def middleware(self) -> DegradationMiddleware:
@@ -334,7 +334,7 @@ class TestDegradationMiddleware:
 
 
 class TestDegradationMiddlewarePureASGI:
-    """Cycle 42: pure ASGI regression-тесты для DegradationMiddleware."""
+    """pure ASGI regression-тесты для DegradationMiddleware."""
 
     @pytest.mark.asyncio
     async def test_passes_through_non_http_scope(self) -> None:
@@ -381,7 +381,7 @@ class TestDegradationMiddlewarePureASGI:
 
     @pytest.mark.asyncio
     async def test_does_not_call_downstream_when_blocked(self) -> None:
-        """При blocked mode downstream НЕ вызывается (cycle 42 invariant)."""
+        """При blocked mode downstream НЕ вызывается (invariant)."""
         app = AsyncMock()
 
         async def downstream(scope, receive, send):

@@ -1,4 +1,4 @@
-"""cycle-6/D-AUDIT-607: HITL permission и tenant isolation regressions."""
+"""D-AUDIT-607: HITL permission и tenant isolation regressions."""
 
 from __future__ import annotations
 

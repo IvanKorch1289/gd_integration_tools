@@ -1,4 +1,4 @@
-"""Sprint 21 W1 — PostgreSQL Row-Level Security isolation tests.
+"""PostgreSQL Row-Level Security isolation tests.
 
 Источник: PLAN.md V22.2 §4 + ADR-NEW-12 + gap-analysis/DEEP-RESEARCH-2026-05-20.md.
 Закрывает: B-03 cache poisoning + G-08 RLS missing.
@@ -219,7 +219,7 @@ async def test_rls_superuser_bypass(
 ) -> None:
     """Scenario 5: SUPERUSER override — bypassrls видит все строки.
 
-    Xfail до создания testkit-фикстуры (S22 carryover) с явным GRANT BYPASSRLS.
+    Xfail до создания testkit-фикстуры (carryover) с явным GRANT BYPASSRLS.
     """
     _tenant_a, _tenant_b, table = populated_table
     async with pg_session_factory() as session:

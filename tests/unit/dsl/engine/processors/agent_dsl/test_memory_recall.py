@@ -1,4 +1,4 @@
-"""Unit-тесты для :class:`MemoryRecallProcessor` (S27 W3)."""
+"""Unit-тесты для :class:`MemoryRecallProcessor`."""
 
 from __future__ import annotations
 

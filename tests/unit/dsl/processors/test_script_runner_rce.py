@@ -1,4 +1,4 @@
-"""RCE-rejection tests для ScriptRunnerProcessor (cycle-6/D-AUDIT-602).
+"""RCE-rejection tests для ScriptRunnerProcessor (D-AUDIT-602).
 
 Эти тесты расположены в ``tests/unit/dsl/processors/`` (вне
 ``engine/processors/``), т.к. относятся к DSL security regression-pack
@@ -30,7 +30,7 @@ def _make_exchange() -> Exchange:
 
 
 class TestScriptRunnerRCERejection:
-    """RCE-rejection tests (cycle-6/D-AUDIT-602)."""
+    """RCE-rejection tests (D-AUDIT-602)."""
 
     @pytest.mark.asyncio
     async def test_rm_rf_payload_rejected(self) -> None:

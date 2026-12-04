@@ -1,4 +1,4 @@
-"""Unit-тесты WhisperSTTService (K4 Sprint 7).
+"""Unit-тесты WhisperSTTService.
 
 Покрывают:
 1. default-OFF: is_available() возвращает False при выключенном flag.

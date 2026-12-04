@@ -1,4 +1,4 @@
-"""Unit-тесты LiteLLMBudgetFacade (Sprint 9 K4 W2)."""
+"""Unit-тесты LiteLLMBudgetFacade."""
 
 from __future__ import annotations
 
@@ -6,7 +6,7 @@ from typing import Any
 
 import pytest
 
-# Cycle 128: tests call estimate_tokens() which requires tiktoken
+# tests call estimate_tokens which requires tiktoken
 # (lazy import in production usage_meter.py). When tiktoken not
 # installed, fail-loud ImportError — skip entire file in unit env.
 pytestmark = pytest.mark.skipif(

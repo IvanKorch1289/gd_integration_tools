@@ -1,4 +1,4 @@
-"""W14.5 — durable WatermarkStore.
+"""durable WatermarkStore.
 
 Покрывает:
 

@@ -1,10 +1,10 @@
-"""Unit-тесты ``services.workflow`` — coverage ratchet (Post-Plan A Sprint 4).
+"""Unit-тесты ``services.workflow`` — coverage ratchet (Post-Plan A).
 
-core/workflow service package facade (S45 W2 + Sprint 224 lazy proxy):
+core/workflow service package facade (lazy proxy):
 re-exports ``WorkflowDescriptor`` + ``workflow_registry`` через
 ``__getattr__``-based lazy proxy → infrastructure.workflow.registry.
 
-Per Sprint 224 refactor: lazy proxy устраняет layer-violation
+Prefactor: lazy proxy устраняет layer-violation
 ``services → infrastructure``. __getattr__ imports только при lookup.
 
 Цель slice: 0% → 100% через __all__ audit + __getattr__ lazy resolution +
@@ -33,7 +33,7 @@ class TestWorkflowFacadeAllExports:
         assert len(workflow.__all__) == 2
 
     def test_module_docstring_present(self) -> None:
-        """Module docstring описывает workflow registry facade (S45 W2)."""
+        """Module docstring описывает workflow registry facade."""
         assert workflow.__doc__ is not None
         assert "Workflow" in workflow.__doc__
 

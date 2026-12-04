@@ -87,7 +87,7 @@ class TestValidateWriteSql:
             _validate_write_sql("/*x*/DROP DATABASE prod")
 
     def test_multi_statement_with_comment_bypass_blocked(self) -> None:
-        # M2: the bypass used to slip through when comments were stripped
+        # the bypass used to slip through when comments were stripped
         # AFTER the whitespace collapse. Now the order is reversed.
         with pytest_raises(SqlValidationError, "single statement"):
             _validate_write_sql("INSERT INTO t VALUES (1);--\nDROP DATABASE prod")

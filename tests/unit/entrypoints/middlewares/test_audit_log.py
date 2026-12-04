@@ -1,4 +1,4 @@
-"""Unit tests for AuditLogMiddleware (cycle 48 pure ASGI)."""
+"""Unit tests for AuditLogMiddleware."""
 
 from __future__ import annotations
 
@@ -61,7 +61,7 @@ def _make_receive(body: bytes = b""):
 
 
 class TestAuditLogMiddleware:
-    """Tests for :class:`AuditLogMiddleware` (cycle 48 pure ASGI)."""
+    """Tests for :class:`AuditLogMiddleware`."""
 
     @pytest.fixture
     def middleware(self) -> AuditLogMiddleware:
@@ -293,7 +293,7 @@ class TestAuditLogMiddleware:
 
     @pytest.mark.asyncio
     async def test_downstream_consumes_replayed_body(self) -> None:
-        """Cycle 48 invariant: downstream прочитывает body через replay_receive."""
+        """invariant: downstream прочитывает body через replay_receive."""
         captured_body = {}
 
         async def downstream(scope, receive, send):
@@ -438,7 +438,7 @@ class TestAuditLogMiddleware:
 
     @pytest.mark.asyncio
     async def test_does_not_break_request_on_audit_failure(self) -> None:
-        """Cycle 48 invariant: audit emit error НЕ ломает request."""
+        """invariant: audit emit error НЕ ломает request."""
         app = AsyncMock()
         app.side_effect = _downstream_ok()
         mw = AuditLogMiddleware(app=app)

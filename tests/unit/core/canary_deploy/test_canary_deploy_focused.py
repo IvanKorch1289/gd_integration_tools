@@ -1,4 +1,4 @@
-"""Focused tests for ``core.canary_deploy`` (Wave 4 #76)."""
+"""Focused tests for ``core.canary_deploy``."""
 
 from __future__ import annotations
 

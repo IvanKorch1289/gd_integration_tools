@@ -1,4 +1,4 @@
-"""Unit-тесты ``services.ai.memory.langmem`` — coverage ratchet (Post-Plan A Sprint 17).
+"""Unit-тесты ``services.ai.memory.langmem`` — coverage ratchet (Post-Plan A).
 
 core/ai/memory/langmem subpackage (Wave D.6 + Stream E.7): re-exports
 6 symbols (ConsolidationEngine + ConsolidationReport + EpisodicMemory +

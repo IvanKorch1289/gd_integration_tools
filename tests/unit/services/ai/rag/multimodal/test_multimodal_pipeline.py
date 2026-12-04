@@ -1,4 +1,4 @@
-"""Тесты Sprint 11 K4 W2 — MultimodalPipeline."""
+"""Тесты — MultimodalPipeline."""
 
 from __future__ import annotations
 

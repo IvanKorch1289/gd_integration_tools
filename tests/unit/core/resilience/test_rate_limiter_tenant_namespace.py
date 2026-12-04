@@ -1,4 +1,4 @@
-"""Тесты per-tenant namespace для rate-limiter (Sprint 8A K2 W7).
+"""Тесты per-tenant namespace для rate-limiter (A K2 W7).
 
 Проверяет:
 - ``RateLimit.tenant_aware`` дефолтит в False (backward-compat).
@@ -55,7 +55,7 @@ class _FakeRedis:
 
 @pytest.fixture
 def fake_redis(monkeypatch: pytest.MonkeyPatch) -> _FakeRedis:
-    # M6-#3: включить redis.enabled (guard в unified_rate_limiter
+    # включить redis.enabled (guard в unified_rate_limiter
     # не пропускает к fake_redis при redis.enabled=False в dev_light).
     """Подменяет ``get_redis_client`` на in-memory fake для unified_rate_limiter.
 
@@ -67,7 +67,7 @@ def fake_redis(monkeypatch: pytest.MonkeyPatch) -> _FakeRedis:
     import src.backend.infrastructure.clients.storage.redis as redis_mod
 
     monkeypatch.setattr(redis_mod, "get_redis_client", lambda: fake)
-    # M6-#3: включить redis.enabled (guard в unified_rate_limiter
+    # включить redis.enabled (guard в unified_rate_limiter
     # возвращает fail-open при enabled=False, не достигая fake_redis)
     from src.backend.core.config.settings import settings as _s
 

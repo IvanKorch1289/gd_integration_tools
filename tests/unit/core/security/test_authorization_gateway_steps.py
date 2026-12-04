@@ -1,4 +1,4 @@
-"""Unit-тесты :func:`AuthorizationGateway.casbin_step` / `opa_step` (S18 W3).
+"""Unit-тесты :func:`AuthorizationGateway.casbin_step` / `opa_step`.
 
 Покрытие (S-L8-1, S-L8-2 smoke):
     * casbin_step: allow → AuthorizationReason(source="casbin", outcome="allow")

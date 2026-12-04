@@ -1,4 +1,4 @@
-"""Тесты ImageResizeProcessor (S83 W3 PIL leak fix).
+"""Тесты ImageResizeProcessor (PIL leak fix).
 
 Сценарии:
     * Happy path: bytes → resized bytes валидного PNG.
@@ -252,7 +252,7 @@ async def test_image_resize_fails_on_format_outside_allowlist() -> None:
     assert "PPM" in error
 
 
-# ─── PIL resource cleanup (S83 W3 leak fix) ────────────────────────────────
+# ─── PIL resource cleanup (leak fix) ────────────────────────────────
 
 
 class _TrackedImage:

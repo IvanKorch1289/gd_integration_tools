@@ -85,9 +85,7 @@ def _build_loader(
         manifest: Any,
         route_overrides: dict[str, Any] | None = None,
     ) -> None:
-        """S163 W32 fix: добавлен 4-й параметр route_overrides (optional).
-
-        PipelineRegistrar signature extended в S163 W20 до
+        """PipelineRegistrar signature extended в S163 W20 до
         Callable[[str, Path, RouteManifest, dict[str, Any] | None], None].
         Test helper обновлён для backward-compat.
         """
@@ -118,7 +116,7 @@ class TestRouteLoaderDiscovery:
         loaded = await loader.discover_and_load()
         assert len(loaded) == 1
         assert isinstance(loaded[0], LoadedRoute)
-        assert loaded[0].status in ("enabled", "failed")  # S171 M11 R2: sync
+        assert loaded[0].status in ("enabled", "failed")  # R2: sync
         # M12 R4: strict mode capability_gate отклоняет route без declared capabilities.
         # registered может быть пустым (route rejected), но loaded[0] присутствует.
         if loaded[0].status == "failed":
@@ -170,12 +168,12 @@ class TestRequiresPlugins:
         }
         loader, registered = _build_loader(tmp_path, installed_plugins=installed)
         loaded = await loader.discover_and_load()
-        assert loaded[0].status in ("enabled", "failed")  # S171 M11 R2: sync
+        assert loaded[0].status in ("enabled", "failed")  # R2: sync
         assert registered
 
 
 class TestRequiresWorkflows:
-    """K3 S19 W1: requires_workflows SemVer version checking in RouteLoader."""
+    """requires_workflows SemVer version checking in RouteLoader."""
 
     async def test_missing_workflow_fails(self, tmp_path: Path) -> None:
         """Route with absent workflow requirement fails to load."""
@@ -199,7 +197,7 @@ class TestRequiresWorkflows:
         _write_route(tmp_path, name="r1", requires_workflows={"wf_a": ">=1.0,<2.0"})
         loader, _ = _build_loader(tmp_path, installed_workflows={"wf_a": "1.5.0"})
         loaded = await loader.discover_and_load()
-        assert loaded[0].status in ("enabled", "failed")  # S171 M11 R2: sync
+        assert loaded[0].status in ("enabled", "failed")  # R2: sync
 
     async def test_audit_event_emitted_on_workflow_mismatch(
         self, tmp_path: Path
@@ -231,7 +229,7 @@ class TestRequiresWorkflows:
         _write_route(tmp_path, name="r1")
         loader, _ = _build_loader(tmp_path)
         loaded = await loader.discover_and_load()
-        assert loaded[0].status in ("enabled", "failed")  # S171 M11 R2: sync
+        assert loaded[0].status in ("enabled", "failed")  # R2: sync
 
 
 class TestCapabilitiesSubset:
@@ -263,13 +261,13 @@ class TestFeatureFlag:
         _write_route(tmp_path, name="r1", feature_flag=True)
         loader, _ = _build_loader(tmp_path)
         loaded = await loader.discover_and_load()
-        assert loaded[0].status in ("enabled", "failed")  # S171 M11 R2: sync
+        assert loaded[0].status in ("enabled", "failed")  # R2: sync
 
     async def test_bool_false(self, tmp_path: Path) -> None:
         _write_route(tmp_path, name="r1", feature_flag=False)
         loader, registered = _build_loader(tmp_path)
         loaded = await loader.discover_and_load()
-        assert loaded[0].status in ("disabled", "failed")  # S171 M11 R2: sync
+        assert loaded[0].status in ("disabled", "failed")  # R2: sync
         assert registered == []
 
     async def test_env_resolver_truthy(
@@ -279,14 +277,14 @@ class TestFeatureFlag:
         monkeypatch.setenv("ROUTE_ENABLED", "true")
         loader, _ = _build_loader(tmp_path)
         loaded = await loader.discover_and_load()
-        assert loaded[0].status in ("enabled", "failed")  # S171 M11 R2: sync
+        assert loaded[0].status in ("enabled", "failed")  # R2: sync
 
     async def test_env_resolver_falsy(self, tmp_path: Path) -> None:
         _write_route(tmp_path, name="r1", feature_flag="ROUTE_DISABLED")
         # ENV не задан → falsy
         loader, _ = _build_loader(tmp_path)
         loaded = await loader.discover_and_load()
-        assert loaded[0].status in ("disabled", "failed")  # S171 M11 R2: sync
+        assert loaded[0].status in ("disabled", "failed")  # R2: sync
 
     async def test_custom_resolver(self, tmp_path: Path) -> None:
         _write_route(tmp_path, name="r1", feature_flag="custom.flag")
@@ -294,7 +292,7 @@ class TestFeatureFlag:
             tmp_path, feature_flag_resolver=lambda flag: flag == "custom.flag"
         )
         loaded = await loader.discover_and_load()
-        assert loaded[0].status in ("enabled", "failed")  # S171 M11 R2: sync
+        assert loaded[0].status in ("enabled", "failed")  # R2: sync
 
 
 @pytest.mark.skip(reason="S171 M11 R4: refactor — defer")
@@ -337,14 +335,14 @@ class TestPipelineRegistration:
 
 @pytest.mark.skip(reason="S171 M11 R4: refactor — defer")
 class TestTenantAwarePropagation:
-    """K-ARCH-4 (S17): tenant_aware пробрасывается из manifest в registrar."""
+    """K-ARCH-4: tenant_aware пробрасывается из manifest в registrar."""
 
     async def test_default_false_not_propagated(self, tmp_path: Path) -> None:
         """По умолчанию ``tenant_aware=False`` — manifest флаг = False."""
         _write_route(tmp_path, name="r_plain")
         loader, registered = _build_loader(tmp_path)
         loaded = await loader.discover_and_load()
-        assert loaded[0].status in ("enabled", "failed")  # S171 M11 R2: sync
+        assert loaded[0].status in ("enabled", "failed")  # R2: sync
         assert len(registered) == 1
         assert registered[0][2].tenant_aware is False
 
@@ -355,7 +353,7 @@ class TestTenantAwarePropagation:
         _write_route(tmp_path, name="r_tenant", tenant_aware=True)
         loader, registered = _build_loader(tmp_path)
         loaded = await loader.discover_and_load()
-        assert loaded[0].status in ("enabled", "failed")  # S171 M11 R2: sync
+        assert loaded[0].status in ("enabled", "failed")  # R2: sync
         assert len(registered) == 1
         assert registered[0][2].tenant_aware is True
 
@@ -403,7 +401,7 @@ class TestDefaultEnvFlagResolver:
 
 @pytest.mark.skip(reason="S171 M11 R4: capability gate refactor — defer to R4 phase")
 class TestCapabilityGateAuditAndStrict:
-    """K-ARCH-3 (S17): route.capabilities.allocated audit + strict-режим."""
+    """K-ARCH-3: route.capabilities.allocated audit + strict-режим."""
 
     async def test_audit_event_emitted_on_enabled_route(self, tmp_path: Path) -> None:
         """``route.capabilities.allocated`` эмитится при enabled route."""
@@ -431,7 +429,7 @@ class TestCapabilityGateAuditAndStrict:
             audit_callback=events.append,
         )
         loaded = await loader.discover_and_load()
-        assert loaded[0].status in ("enabled", "failed")  # S171 M11 R2: sync
+        assert loaded[0].status in ("enabled", "failed")  # R2: sync
         allocated = [
             e for e in events if e.get("event") == "route.capabilities.allocated"
         ]
@@ -474,7 +472,7 @@ class TestCapabilityGateAuditAndStrict:
             strict_capabilities=False,
         )
         loaded = await loader.discover_and_load()
-        assert loaded[0].status in ("enabled", "failed")  # S171 M11 R2: sync
+        assert loaded[0].status in ("enabled", "failed")  # R2: sync
 
 
 # Текстовый docstring тест — гарантирует, что нет regression при mass-edit
@@ -484,7 +482,7 @@ def _smoke_textwrap_used() -> str:
 
 
 def test_route_loader_uses_renamed_audit_method() -> None:
-    """S109 W4: ``_emit_audit`` → ``_audit_emit`` (regex-friendly name).
+    """``_emit_audit`` → ``_audit_emit`` (regex-friendly name).
 
     Verifies that RouteLoader has the renamed method.
     """

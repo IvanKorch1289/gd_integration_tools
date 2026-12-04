@@ -1,8 +1,8 @@
-"""Cycle 169 regression: YAML `log: {level, message}` интерполяция.
+"""regression: YAML `log: {level, message}` интерполяция.
 
 DSL_AUDIT_CACHE_LOGGING_2026-10-20 §1.1-§1.2: до cycle 169
 `RouteBuilder.log(level)` не принимал `message`. YAML с
-`log: {level, ..., message: '...'}` не работал. Cycle 169 расширил
+`log: {level, ..., message: '...'}` не работал. расширил
 signature + добавил интерполяцию.
 """
 
@@ -64,15 +64,14 @@ steps:
 
 
 class TestYamlInfraLogWriteNotInWhitelist:
-    """Cycle 169 discovery: `infra_log_write` задекларирован через
+    """discovery: `infra_log_write` задекларирован через
     `@processor(...)`, но НЕ доступен через YAML DSL whitelist.
 
-    Cycle 170 (ADR-0356) followup: добавлен `InfraLoggingMixin` в
+    (ADR-0356) followup: добавлен `InfraLoggingMixin` в
     `RouteBuilder` MRO. Теперь `infra_log_write` доступен через YAML DSL.
 
     Этот тест — regression test для fix:
-    - Cycle 169: test_yaml_infra_log_write_rejected — ожидал ValueError.
-    - Cycle 170: переименован в test_yaml_infra_log_write_works — теперь
+    -: test_yaml_infra_log_write_rejected — ожидал ValueError.
       успешно резолвится.
     """
 

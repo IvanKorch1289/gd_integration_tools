@@ -1,10 +1,10 @@
-"""Sprint 14 K2 W2 — bench overhead PluginSandboxAdapter vs прямой вызов.
+"""bench overhead PluginSandboxAdapter vs прямой вызов.
 
 Запуск:
     pytest tests/perf/test_plugin_sandbox_overhead.py --benchmark-only
 
 Цель:
-    Подтвердить DoD §S14.5 — sandbox isolation overhead < 5% относительно
+    Подтвердить DoD § — sandbox isolation overhead < 5% относительно
     baseline (без обёртки). e2b backend замокаем :class:`FakeSandbox`,
     чтобы измерять только overhead адаптера (capability check + psutil
     snapshot), а не I/O в реальный e2b.

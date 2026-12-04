@@ -1,4 +1,4 @@
-"""Tests for core/types/ (S97 — coverage push).
+"""Tests for core/types/ (coverage push).
 
 Покрывает: data_kind.py, side_effect.py, watermark.py, invocation_command.py.
 """

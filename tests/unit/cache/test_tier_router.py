@@ -1,4 +1,4 @@
-"""Тесты TierRouter: L1→L2→L3 + write-through promotion (Sprint 3 W1 К4 Шаг 2).
+"""Тесты TierRouter: L1→L2→L3 + write-through promotion (К4 Шаг 2).
 
 Покрывает 5 базовых сценариев:
     1. L1 hit — без обращения к нижним tier'ам.

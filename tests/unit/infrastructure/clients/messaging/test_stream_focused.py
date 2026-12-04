@@ -1,4 +1,4 @@
-"""Focused tests for ``stream`` module (Sprint 24 coverage ratchet).
+"""Focused tests for ``stream`` module (coverage ratchet).
 
 Цель: поднять покрытие ``src/backend/infrastructure/clients/messaging/stream.py``
 с ~24% до ≥60% путём тестирования StreamMessage, BreakerSpec, StreamClient.

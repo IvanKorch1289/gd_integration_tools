@@ -1,4 +1,4 @@
-"""TDD: DocPathValidator (S171 M26-P0-2, D288).
+"""TDD: DocPathValidator (D288).
 
 Pattern (D288, Ponytail): AST-based regex validator.
 Validates src/backend/ + extensions/ paths cited in docs/.

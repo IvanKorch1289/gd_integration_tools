@@ -9,7 +9,7 @@ Verifies:
    the Protocol, this test fails).
 4. Plain object does NOT satisfy any Protocol (negative test).
 
-Cycle 244 (commit 201a2c0d): added 20 Protocol classes documenting the
+(commit 201a2c0d): added 20 Protocol classes documenting the
 RouteBuilder contract. Goal: ≥20/41 mixins documented as Protocol.
 This test file locks in the public surface so future refactoring
 cannot silently break the contract.
@@ -153,7 +153,7 @@ def test_module_protocols_are_documented() -> None:
 
 
 def test_protocol_count_meets_sprint45_target() -> None:
-    """Sanity check: we still have ≥20 Protocol classes (S45 target)."""
+    """Sanity check: we still have ≥20 Protocol classes (target)."""
     from src.backend.dsl.builders import base
 
     protocol_classes = [

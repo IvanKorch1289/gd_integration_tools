@@ -1,4 +1,4 @@
-"""ADR-0412 — deploy-манифесты: Service для sidecar'ов и endpoint'ов (волна 23, C2).
+"""ADR-0412 — deploy-манифесты: Service для sidecar'ов и endpoint'ов.
 
 Контракт ADR-0412: конфигурация адресует sidecar'ы и внутренние сервисы по
 service-DNS, поэтому в кластере обязаны быть соответствующие ``Service``:

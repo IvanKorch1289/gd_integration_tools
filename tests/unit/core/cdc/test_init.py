@@ -1,4 +1,4 @@
-"""Unit-тесты ``core.cdc`` — coverage ratchet (S48 W23).
+"""Unit-тесты ``core.cdc`` — coverage ratchet.
 
 core/cdc/__init__.py — R2.1 facade: CDC primitives (Protocol + Pydantic events).
 Concrete backends живут в infrastructure/cdc/. 9 symbols re-exported,

@@ -1,6 +1,6 @@
-"""Unit-тесты ``services.ai.voice`` — coverage ratchet (Post-Plan A Sprint 12).
+"""Unit-тесты ``services.ai.voice`` — coverage ratchet (Post-Plan A).
 
-core/ai/voice service package facade (K4 S7 + V11.1): re-exports 4 symbols
+core/ai/voice service package facade (V11.1): re-exports 4 symbols
 (CoquiTTSService, STTResult, VoiceServiceUnavailable, WhisperSTTService).
 ~8 stmts, 0% coverage.
 
@@ -45,7 +45,7 @@ class TestVoiceFacadeAllExports:
         assert len(voice.__all__) == 5
 
     def test_module_docstring_present(self) -> None:
-        """Module docstring описывает voice services (K4 S7 + V11.1)."""
+        """Module docstring описывает voice services (V11.1)."""
         assert voice.__doc__ is not None
         assert (
             "Voice" in voice.__doc__ or "STT" in voice.__doc__ or "TTS" in voice.__doc__

@@ -1,4 +1,4 @@
-"""Smoke-тесты расширенного :class:`AgentInvokeDeclaration` (S28 W2).
+"""Smoke-тесты расширенного :class:`AgentInvokeDeclaration`.
 
 Проверяют:
 * Memory orchestration fields (memory_scope, write_episode, namespace_template,

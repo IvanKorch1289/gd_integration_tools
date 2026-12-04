@@ -1,6 +1,6 @@
 """E2E-тест: один pilot action auto-регистрируется в 6 протоколах.
 
-Wave ``[wave:s6/k3-e2e-six-protocols]``.
+Wave ````.
 
 Цель: проверить, что один action (``credit.score.calculate``),
 зарегистрированный через ``ActionHandlerRegistry`` (что соответствует
@@ -222,7 +222,7 @@ async def test_six_protocols_approve_branch(register_pilot_action):
 async def test_action_metadata_registered_for_all_transports(register_pilot_action):
     """После регистрации pilot-action попадает в metadata реестра.
 
-    Проверяет parallel-storage метаданных (Wave 14.1.B). MCP/Gateway-слой
+    Проверяет parallel-storage метаданных (.B). MCP/Gateway-слой
     использует ``list_metadata()`` для discover'а tools — должен видеть
     pilot action.
     """

@@ -1,4 +1,4 @@
-"""Wave 20 / ADR-0398 — admin-retry сбрасывает retry-бюджет workflow.
+"""ADR-0398 — admin-retry сбрасывает retry-бюджет workflow.
 
 Регрессия: ``POST /admin/workflows/{id}/retry`` менял только статус
 инстанса. Счётчик падений в event log'е оставался равным 11, поэтому

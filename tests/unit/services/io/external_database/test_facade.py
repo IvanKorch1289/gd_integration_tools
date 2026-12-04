@@ -1,4 +1,4 @@
-"""Unit-тесты ExternalDatabaseFacade (P1 S133 W4).
+"""Unit-тесты ExternalDatabaseFacade (P1).
 
 Покрытие:
     * делегация в DatabaseSessionManager;
@@ -125,7 +125,7 @@ async def test_execute_delegates_and_checks_write_capability() -> None:
         capability_check=lambda plugin, cap, scope: checks.append((plugin, cap, scope)),
     )
 
-    # M2: ``UPDATE t SET x = 1`` (no WHERE) is rejected by the
+    # ``UPDATE t SET x = 1`` (no WHERE) is rejected by the
     # defense-in-depth SQL validation gate. The test exercises the
     # safe path (with WHERE) and verifies the capability check +
     # commit side-effect.

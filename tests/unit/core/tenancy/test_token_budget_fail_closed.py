@@ -66,7 +66,7 @@ class TestTokenBudgetFailMode:
 
 
 class TestTokenBudgetFeatureFlagOverride:
-    """Cycle 36: feature_flags.token_budget_fail_closed overrides per-tenant config."""
+    """feature_flags.token_budget_fail_closed overrides per-tenant config."""
 
     @pytest.mark.asyncio
     async def test_flag_off_preserves_per_tenant_fail_open(

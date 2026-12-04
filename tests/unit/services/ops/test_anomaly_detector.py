@@ -1,4 +1,4 @@
-"""Unit-тесты для AnomalyDetector (cycle 33 L9 cycle 1, DevOps).
+"""Unit-тесты для AnomalyDetector (DevOps).
 
 ``AnomalyDetector`` (151 LOC) — pure logic: rolling window (deque) +
 Z-score anomaly detection. Используется в ops layer для мониторинга
@@ -173,7 +173,7 @@ def test_list_metrics_returns_observed_names() -> None:
 def test_window_size_enforced_via_deque() -> None:
     """deque(maxlen=window_size) — старые observations вытесняются.
 
-    Cycle 33 L9 invariant: long-running detector не должен leak
+    invariant: long-running detector не должен leak
     memory. Deque cap enforcement гарантирует bounded memory.
     """
     detector = AnomalyDetector(window_size=5)

@@ -1,5 +1,5 @@
 """Regression tests: ``PiiEraseProcessor`` теперь fail-CLOSED при сбое
-backend erasure (cycle-8/D-AUDIT-804).
+backend erasure (D-AUDIT-804).
 
 Раньше ``_delete_vectors`` / ``_anonymize_db`` под bare ``except Exception``
 молча возвращали ``0`` — PII оставался в vector store / таблице
@@ -68,7 +68,7 @@ class TestDeleteVectorsFailClosed:
     async def test_vector_backend_failure_raises_not_silent(self) -> None:
         """Mock exception в vector store backend → ``_delete_vectors``
         propagate до outer ``process()``, который re-raises (НЕ silent
-        return 0). Это — фикс fail-OPEN (cycle-8/D-AUDIT-804).
+        return 0). Это — фикс fail-OPEN (D-AUDIT-804).
         """
         mod = _load_pii_erase_module()
         proc = mod.PiiEraseProcessor(scope="user:42", hard_delete=True)

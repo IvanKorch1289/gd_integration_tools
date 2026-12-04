@@ -1,4 +1,4 @@
-"""Focused tests for ``EventBus`` Pydantic models + state (Sprint 24 coverage ratchet).
+"""Focused tests for ``EventBus`` Pydantic models + state (coverage ratchet).
 
 Цель: поднять покрытие ``src/backend/infrastructure/clients/messaging/event_bus.py``
 с ~38% до ≥60% путём тестирования Pydantic-моделей событий и базового

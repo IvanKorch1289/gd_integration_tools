@@ -1,4 +1,4 @@
-"""Unit-тесты ``infrastructure.observability`` — coverage ratchet (Post-Plan A Sprint 9).
+"""Unit-тесты ``infrastructure.observability`` — coverage ratchet (Post-Plan A).
 
 core/infrastructure/observability (G3) facade: re-exports 4 symbols
 (get_correlation_id, new_correlation_id, set_correlation_context,

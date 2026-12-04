@@ -1,4 +1,4 @@
-"""Bootstrap для unit-тестов DSL EIP (Wave 18.U3).
+"""Bootstrap для unit-тестов DSL EIP (.U3).
 
 Общий env-bootstrap (ROOT_DIR / LOG_HOST) вынесен в ``tests/unit/conftest.py``.
 

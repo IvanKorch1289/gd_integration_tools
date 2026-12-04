@@ -1,4 +1,4 @@
-"""ADR-0412 — service-DNS для sidecar'ов и endpoint-контракты (волна 23, C2).
+"""ADR-0412 — service-DNS для sidecar'ов и endpoint-контракты.
 
 Контракт ADR-0412: в prod/staging sidecar'ы (``clamd``, ``otel-collector``)
 и внутренние endpoint'ы (``OpenWebUI``) адресуются по service-DNS, а не по

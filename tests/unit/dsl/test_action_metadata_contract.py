@@ -1,4 +1,4 @@
-"""Wave 14.1 post-sprint-2 техдолг #6 — contract-test метаданных action.
+"""post-sprint-2 техдолг #6 — contract-test метаданных action.
 
 Проверяет инварианты :class:`ActionMetadata` для всех action,
 которые регистрируются ``ActionRouterBuilder.add_action()`` при импорте

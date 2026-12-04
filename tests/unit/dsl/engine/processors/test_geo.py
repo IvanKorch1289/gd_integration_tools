@@ -1,4 +1,4 @@
-"""Unit-тесты GeoProcessor — Wave [wave:s5/k3-w3-processor-pack-3]."""
+"""Unit-тесты GeoProcessor."""
 
 from __future__ import annotations
 

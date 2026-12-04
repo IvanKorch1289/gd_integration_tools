@@ -1,4 +1,4 @@
-"""Unit-тесты ``infrastructure.cache`` — coverage ratchet (Post-Plan A Sprint 28).
+"""Unit-тесты ``infrastructure.cache`` — coverage ratchet (Post-Plan A).
 
 core/infrastructure/cache package facade (ADR-004 no-double-cache): re-exports
 14 symbols (KeyDBBackend + MemoryBackend + RedisBackend + CacheInvalidator +

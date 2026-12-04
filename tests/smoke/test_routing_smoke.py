@@ -1,4 +1,4 @@
-"""S36 w1 — Smoke test: DSL RouteBuilder + PipelineCompiler.
+"""Smoke test: DSL RouteBuilder + PipelineCompiler.
 
 Проверяет критический путь: собрать pipeline из RouteBuilder
 и скомпилировать через PipelineCompiler с LRU-кэшем.

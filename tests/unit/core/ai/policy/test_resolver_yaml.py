@@ -1,4 +1,4 @@
-"""Unit-тесты :class:`PolicyResolver` YAML-loader (Sprint 25 W2, ADR-NEW-20).
+"""Unit-тесты :class:`PolicyResolver` YAML-loader (ADR-NEW-20).
 
 Покрывает:
 

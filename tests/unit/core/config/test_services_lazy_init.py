@@ -1,7 +1,7 @@
 """Regression tests для lazy `__getattr__` proxy в config.services.
 
 Per v4 §10 P1 'evidence требует testable surface': lazy proxy pattern
-(cycle 158+ Option A из STARTUP_BOTTLENECK_INVESTIGATION_2026-09-23).
+(Option A из STARTUP_BOTTLENECK_INVESTIGATION_2026-09-23).
 
 Pre-fix: config.services/__init__.py eager imports 15 submodules
 + 38 public symbols. Cold import = ~1.374s alone.

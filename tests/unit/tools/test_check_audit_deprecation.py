@@ -1,4 +1,4 @@
-"""Tests для tools/check_audit_deprecation.py (S105 W2).
+"""Tests для tools/check_audit_deprecation.py.
 
 Покрывает:
 * ``AuditDeprecationChecker.scan()`` — находит legacy callsites.
@@ -148,7 +148,7 @@ def test_real_codebase_finds_legacy_callsites() -> None:
     checker = AuditDeprecationChecker(root=repo_root)
     checker.scan()
 
-    # S155: все legacy callsites мигрированы; остаются только allowlisted
+    # все legacy callsites мигрированы; остаются только allowlisted
     # mixin-internal stubs / Protocol declarations.
     assert checker.total_callsites == 0, (
         f"Expected 0 non-allowlisted callsites, got {checker.total_callsites}. "
@@ -263,7 +263,7 @@ def test_cli_runs_via_subprocess() -> None:
 
 
 # ---------------------------------------------------------------------------
-# Резолвинг вызовов: S106 W5 (унаследованный миксин) и S121 W1 (свой helper)
+# Резолвинг вызовов: (унаследованный миксин) и (свой helper)
 # не являются legacy-callsite, а нерезолвящийся и module-level — являются.
 # ---------------------------------------------------------------------------
 

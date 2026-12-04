@@ -1,4 +1,4 @@
-"""Тесты unified rate-limiter (Sprint 1 V16 Single-Entry, Step 3.2)."""
+"""Тесты unified rate-limiter (V16 Single-Entry, Step 3.2)."""
 
 from __future__ import annotations
 

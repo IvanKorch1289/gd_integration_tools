@@ -1,4 +1,4 @@
-"""Unit-тесты ``infrastructure.policy`` — coverage ratchet (S49 W9).
+"""Unit-тесты ``infrastructure.policy`` — coverage ratchet.
 
 infrastructure/policy/__init__.py — ADR-012 OPA + Casbin two-layer auth facade:
 re-exports CasbinAdapter (RBAC), OPAClient (data-level policy), PolicyDecision.

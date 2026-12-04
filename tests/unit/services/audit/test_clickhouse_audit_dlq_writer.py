@@ -1,4 +1,4 @@
-"""S180 P1-#1: regression тесты для canonical ``DLQWriter`` path.
+"""regression тесты для canonical ``DLQWriter`` path.
 
 Проверяет, что ``ClickHouseAuditService`` использует canonical
 :class:`DLQWriter` Protocol (через :meth:`set_dlq_writer` или

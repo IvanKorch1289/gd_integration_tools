@@ -1,4 +1,4 @@
-"""Tenant-isolation negative tests для MultimodalRAG (cycle 37, B-11).
+"""Tenant-isolation negative tests для MultimodalRAG (B-11).
 
 Покрывает defense-in-depth post-filter на трёх retrieval-методах:
 ``MultimodalRAGService.search``, ``MultimodalRAGService.retrieve``
@@ -10,7 +10,7 @@
     3. Ingest без tenant_id → chunks становятся невидимы при scoped query
        (fail-closed через post-filter, без silent passthrough).
 
-Регрессия против cycle 37 P0 (cross-tenant data leak в multimodal).
+Регрессия против (cross-tenant data leak в multimodal).
 
 NB: ``service.ingest_document`` хранит ``ChunkDoc`` (dataclass),
 а ``pipeline.ingest`` хранит ``dict`` — это два независимых пути в
@@ -100,7 +100,7 @@ async def test_pipeline_query_cross_tenant_returns_empty() -> None:
 async def test_mismatched_metadata_chunks_filtered_out() -> None:
     """Чанки с чужим ``metadata["tenant_id"]`` отфильтрованы post-filter'ом.
 
-    B-11 fix (cycle 37): даже если кто-то вставил chunk в store напрямую
+    B-11 fix: даже если кто-то вставил chunk в store напрямую
     (минуя ingest-метод), retrieval отсекает чужие tenant'ы на Python-стороне.
     """
     svc = _make_service()
@@ -149,7 +149,7 @@ async def test_mismatched_metadata_chunks_filtered_out() -> None:
 async def test_ingest_without_tenant_id_filtered_at_service_search() -> None:
     """Ingest БЕЗ tenant_id → ``service.search`` с явным tenant_id → [].
 
-    B-11 fix (cycle 37): post-filter проверяет
+    B-11 fix: post-filter проверяет
     ``chunk.metadata.get("tenant_id") == effective_tenant``. Чанк без
     metadata-тега НЕ ПРОХОДИТ фильтр при scoped query — это fail-closed
     гарантия (вместо silent passthrough).
@@ -199,7 +199,7 @@ async def test_ingest_without_tenant_id_filtered_at_pipeline_query() -> None:
 async def test_explicit_empty_tenant_id_passthrough() -> None:
     """``tenant_id=""`` — явный opt-out, возвращает ВСЕ чанки (legacy).
 
-    B-11 fix (cycle 37): соответствует контракту ``_resolve_effective_tenant_id``
+    B-11 fix: соответствует контракту ``_resolve_effective_tenant_id``
     из ``search_mixin.py`` — empty string → ``None`` → post-filter skip.
     """
     svc = _make_service()

@@ -1,4 +1,4 @@
-"""Tests for AdminClient (Sprint 45 W3 — coverage uplift).
+"""Tests for AdminClient (coverage uplift).
 
 admin.py was 19.8% covered (96 stmt, 75 miss). These tests exercise
 the 16 admin methods with mocked httpx.Client.

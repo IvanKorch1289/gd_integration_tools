@@ -1,4 +1,4 @@
-"""Focused tests: W9 P2-13 Phase 7 — core/di/providers/workflow god-module split.
+"""Focused tests: — core/di/providers/workflow god-module split.
 
 Проверяет:
 1. Shim (workflow.py file) re-exports все 58 публичных функций.

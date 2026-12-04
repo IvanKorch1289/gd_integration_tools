@@ -49,9 +49,9 @@ async def test_check_rate_limit_returns_disallowed_flag() -> None:
     def _factory(**_kwargs: Any) -> Any:
         return fake_limiter
 
-    # Cycle 130: production imports ``get_rate_limiter`` from
+    # production imports ``get_rate_limiter`` from
     # ``src.backend.core.resilience`` (a __getattr__ delegating to
-    # infrastructure_locator). Patch the local import (cycle 130).
+    # infrastructure_locator). Patch the local import.
     from src.backend.core import resilience as _core_resilience
 
     with patch.object(_core_resilience, "get_rate_limiter", _factory):
@@ -99,7 +99,7 @@ def test_get_breaker_returns_breaker_instance() -> None:
         fake_registry.get_or_create.assert_called_once_with("redis")
 
 
-# ── bulkhead: lazy-create via registry (S174) ───────────────────────
+# ── bulkhead: lazy-create via registry ───────────────────────
 
 
 def test_bulkhead_returns_existing() -> None:
@@ -143,7 +143,7 @@ def test_bulkhead_creates_new_when_missing() -> None:
         fake_registry.register.assert_called_once_with("kafka_produce", fake_bh)
 
 
-# ── with_retry: decorator factory (S174) ────────────────────────────
+# ── with_retry: decorator factory ────────────────────────────
 
 
 def test_with_retry_returns_decorator() -> None:

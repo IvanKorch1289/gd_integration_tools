@@ -1,4 +1,4 @@
-"""Sprint 4 (partial) — characterization test для layer violations baseline.
+"""(partial) — characterization test для layer violations baseline.
 
 TDD principle applied: tests describe the current state explicitly.
 Refactor toward target count (167 → ~140) — multi-sprint effort.
@@ -9,7 +9,7 @@ This test FAILS if:
 
 Tests do NOT enforce removal of violations — только freeze baseline +
 detect drift. Real reduction — multi-sprint work per
-MULTI_SPRINT_2026-08-17.md Sprint 4 roadmap.
+MULTI_SPRINT_2026-08-17.md roadmap.
 """
 
 from __future__ import annotations
@@ -23,7 +23,7 @@ REPO_ROOT = Path(__file__).resolve().parents[2]
 ALLOWLIST_FILE = REPO_ROOT / "tools" / "check_layers_allowlist.txt"
 
 # Верхняя граница legacy-нарушений, зафиксированная в Phase 0
-# (MULTI_SPRINT_2026-08-17.md, Sprint 4). Канонический закон проекта:
+# (MULTI_SPRINT_2026-08-17.md). Канонический закон проекта:
 # allowlist может только УМЕНЬШАТЬСЯ. Поэтому ниже тесты — не «фотография»
 # текущего числа, а рэтчеты: рост относительно этой границы — регресс,
 # уменьшение — ожидаемый прогресс.
@@ -111,7 +111,7 @@ class TestLayerViolationsBaseline:
 
 
 class TestLayerViolationsCountReduction:
-    """Target: 167 → 140 (Sprint 4 roadmap). Multi-sprint effort."""
+    """Target: 167 → 140 (roadmap). Multi-sprint effort."""
 
     def test_target_baseline_documented(self) -> None:
         """Roadmap target должен быть в MULTI_SPRINT_2026-08-17.md."""
@@ -119,7 +119,7 @@ class TestLayerViolationsCountReduction:
         assert roadmap.exists(), f"Roadmap file not found: {roadmap}"
 
         content = roadmap.read_text()
-        # Sprint 4 target: 167 → 140
+        # target: 167 → 140
         assert "167" in content, (
             "MULTI_SPRINT_2026-08-17.md не содержит baseline reference (167)"
         )

@@ -1,4 +1,4 @@
-"""Unit-тесты ``services.execution.middlewares`` — coverage ratchet (Post-Plan A Sprint 7).
+"""Unit-тесты ``services.execution.middlewares`` — coverage ratchet (Post-Plan A).
 
 core/execution middlewares subpackage (W14.1.C + ADR-0062): re-exports
 3 middleware classes (Audit, Idempotency, RateLimit). ~6 stmts, 0%.

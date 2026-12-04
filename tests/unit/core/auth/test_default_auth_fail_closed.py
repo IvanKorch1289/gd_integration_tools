@@ -1,6 +1,6 @@
-"""Unit-тесты ``core.auth.auth_selector`` fail-CLOSED default (S49 W2).
+"""Unit-тесты ``core.auth.auth_selector`` fail-CLOSED default.
 
-S49 W2 fix (P0 swarm-48 backlog #4): default ``_default_auth`` был
+(P0 swarm-48 backlog #4): default ``_default_auth`` был
 ``AuthMethod.API_KEY`` — silent global fallback для ``require_auth(methods=None)``.
 Если production не вызывает ``set_default_auth()`` явно → fallback на API_KEY
 без логов. Риск: misconfigured prod → silent anonymous allowed.
@@ -23,7 +23,7 @@ from src.backend.core.auth.auth_selector import (
 
 @pytest.mark.unit
 class TestDefaultAuthFailClosed:
-    """S49 W2: ``_default_auth=None`` → require_auth() без methods raises."""
+    """``_default_auth=None`` → require_auth без methods raises."""
 
     def test_require_auth_without_methods_raises_runtime_error(self) -> None:
         """``require_auth()`` без methods AND без ``set_default_auth()`` →
@@ -62,7 +62,7 @@ class TestDefaultAuthFailClosed:
 
 @pytest.mark.unit
 class TestAuthGatewayRequireUsesInstanceDefault:
-    """S49 W2: ``AuthGateway.require()`` passes ``_default_method`` явно."""
+    """``AuthGateway.require`` passes ``_default_method`` явно."""
 
     def test_require_uses_default_method(self) -> None:
         """``AuthGateway(default_method=JWT).require()`` works без global state."""

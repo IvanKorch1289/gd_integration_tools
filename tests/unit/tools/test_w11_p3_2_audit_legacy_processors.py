@@ -1,4 +1,4 @@
-"""Focused tests: W11 P3-2 — audit_legacy_processors.py tool.
+"""Focused tests: — audit_legacy_processors.py tool.
 
 Validation:
 1. Module imports + main() works without args.
@@ -250,7 +250,7 @@ class TestClassify:
 class TestShimIntegration:
     """Live integration tests: SHIM proxy работает correctly.
 
-    ADR-0313/0314 cycle 152: deprecation-shim emit DeprecationWarning + proxies
+    ADR-0313/0314: deprecation-shim emit DeprecationWarning + proxies
     to canonical. Migration window до cycle 156 (после telemetry audit).
     Тест проверяет runtime поведение shim → не ABI-only.
     """
@@ -283,7 +283,7 @@ class TestShimIntegration:
             assert shim.BatchProcessor is canonical.BatchProcessor
 
     def test_docstring_warns_cycle_156_removal(self) -> None:
-        """Deprecation message mentions cycle 156 (migration window).
+        """Deprecation message mentions (migration window).
 
         Force re-import через importlib.reload — иначе Python кэширует модуль
         после первого импорта и DeprecationWarning (top-level, fires once) не
@@ -364,14 +364,14 @@ class TestRealInventory:
         assert 150 <= total_loc <= 3000
 
     def test_real_inventory_postfix_no_orphan_files(self, real_inventory: list) -> None:
-        """Post-W2 P1-2 bug fix: 0 truely-orphan files в реальном inventory.
+        """Post- bug fix: 0 truely-orphan files в реальном inventory.
 
         Все legacy файлы теперь классифицируются как:
           - SEMANTIC_KEEP (saga_lra) — preserve per v4 §9.
           - SHIMMED (docstring-deprecation или package-internal) — migration window.
 
         Per v4 §10 P1: '0 importers + migration_window_elapsed → REMOVABLE'.
-        Migration window ещё не истёк (cycle 156 не достигнут), поэтому
+        Migration window ещё не истёк (не достигнут), поэтому
         SHIMMED правомерно. 0 REMOVABLE — это не сбой; это честный результат.
         """
         rows = real_inventory

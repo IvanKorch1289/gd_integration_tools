@@ -1,4 +1,4 @@
-"""Focused tests for ScatterGatherProcessor × DeadlineBudget integration (Sprint 12, ADR-0305).
+"""Focused tests for ScatterGatherProcessor × DeadlineBudget integration (ADR-0305).
 
 Coverage:
     - Без ``RequestContext.deadline_budget`` — поведение legacy (uses ``self._timeout``).

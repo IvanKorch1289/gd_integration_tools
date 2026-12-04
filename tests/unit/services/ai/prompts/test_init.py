@@ -1,4 +1,4 @@
-"""Unit-тесты ``services.ai.prompts`` — coverage ratchet (Post-Plan A Sprint 20).
+"""Unit-тесты ``services.ai.prompts`` — coverage ratchet (Post-Plan A).
 
 core/ai/prompts service package facade: re-exports 3 symbols
 (LangfusePromptStorage class + PromptEntry dataclass + get_prompt_storage

@@ -1,4 +1,4 @@
-"""Unit tests for AuditReplayMiddleware (cycle 45 pure ASGI)."""
+"""Unit tests for AuditReplayMiddleware."""
 
 from __future__ import annotations
 
@@ -62,7 +62,7 @@ def _make_receive(body: bytes):
 
 
 class TestAuditReplayMiddleware:
-    """Tests for :class:`AuditReplayMiddleware` (cycle 45 pure ASGI)."""
+    """Tests for :class:`AuditReplayMiddleware`."""
 
     @pytest.fixture
     def middleware(self) -> AuditReplayMiddleware:
@@ -224,7 +224,7 @@ class TestAuditReplayMiddleware:
 
     @pytest.mark.asyncio
     async def test_downstream_consumes_replayed_body(self) -> None:
-        """Cycle 45 critical: downstream должен прочитать body через replay_receive."""
+        """critical: downstream должен прочитать body через replay_receive."""
         captured_body = {}
 
         async def downstream(scope, receive, send):
@@ -301,7 +301,7 @@ class TestAuditReplayMiddleware:
 
     @pytest.mark.asyncio
     async def test_audit_failure_does_not_break_request(self) -> None:
-        """Cycle 45 invariant: audit error → request всё равно проходит."""
+        """invariant: audit error → request всё равно проходит."""
         app = AsyncMock()
         app.side_effect = _downstream_ok()
         mw = AuditReplayMiddleware(app)

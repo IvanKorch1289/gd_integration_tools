@@ -1,8 +1,8 @@
-"""Coverage tests для permission_mixin (Sprint 222, 2026-08-17).
+"""Coverage tests для permission_mixin (2026-08-17).
 
 TDD: tests для core/security/authorization_gateway/permission_mixin.py.
 
-permission_mixin.py coverage baseline: 17% (per Sprint 221 analysis).
+permission_mixin.py coverage baseline: 17% (per analysis).
 Target: 90%+ via these tests.
 
 Coverage targets:

@@ -1,4 +1,4 @@
-"""Unit-тесты MulticastRoutesProcessor (cycle-1/B-04 regression).
+"""Unit-тесты MulticastRoutesProcessor (B-04 regression).
 
 Цель: зафиксировать, что ``MulticastRoutesProcessor.process()`` использует
 **реальный** ``ExecutionEngine`` (а не мок конструктора). До фикса
@@ -13,7 +13,7 @@
     * Незарегистрированный route_id → запись в ``multicast_route_errors``.
     * Конструктор ExecutionEngine без ``route_registry`` kwarg (no-TypeError guard).
 
-cycle-1/B-04
+B-04
 """
 
 from __future__ import annotations
@@ -76,7 +76,7 @@ def _build_registry_with_routes(
 def test_execution_engine_init_signature_has_no_route_registry_kwarg() -> None:
     """Regression: ``ExecutionEngine.__init__`` НЕ принимает ``route_registry``.
 
-    До фикса cycle-1/B-04 ``multicast.py:172`` вызывал
+    До фикса /B-04 ``multicast.py:172`` вызывал
     ``ExecutionEngine(route_registry=...)`` — kwarg отсутствовал, на
     Python 3.14 падало с TypeError в production. Тест фиксирует канон.
     """

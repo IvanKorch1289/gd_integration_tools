@@ -1,4 +1,4 @@
-"""Focused tests for PrometheusAlertManager (PERF-6.6 Sprint 19 coverage ratchet).
+"""Focused tests for PrometheusAlertManager (PERF-6.6 coverage ratchet).
 
 2026-09-11: переписаны под текущий контракт — register_alert(condition=,
 summary=, description=) без labels/annotations/for_duration, init сеет

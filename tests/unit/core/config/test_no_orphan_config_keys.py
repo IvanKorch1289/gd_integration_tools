@@ -1,4 +1,4 @@
-"""Wave 13 Q17 — в ``config_profiles`` нет мёртвой конфигурации (orphan-ключей).
+"""Q17 — в ``config_profiles`` нет мёртвой конфигурации (orphan-ключей).
 
 Контекст: ``config_profiles/base.yml`` содержал 10 ключей, которых нет ни в
 одной модели ``src/backend/core/config``. YAML-источник
@@ -153,7 +153,7 @@ def test_profile_has_no_orphan_keys(
     "profile_path", sorted(PROFILES_DIR.glob("*.yml")), ids=lambda path: path.name
 )
 def test_dead_config_keys_absent_in_profile_files(profile_path: Path) -> None:
-    """Мёртвые ключи волны 13 Q17 отсутствуют в YAML-файлах профилей."""
+    """Мёртвые ключи Q17 отсутствуют в YAML-файлах профилей."""
     data = _load_yaml(profile_path)
     found = [path for path in DEAD_KEY_PATHS if _resolve(data, path) is not _MISSING]
     assert not found, f"{profile_path.name}: мёртвые ключи конфигурации: {found}"

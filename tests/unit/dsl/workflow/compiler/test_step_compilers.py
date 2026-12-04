@@ -311,7 +311,7 @@ async def test_sensor_step_returns_truthy_first_iteration(
     decl = SensorDeclaration(
         predicate="src.x:check",
         poll_interval_s=10.0,
-        timeout_s=30.0,  # P0-NEW-3 (cycle 242): D-A8-10 required
+        timeout_s=30.0,  # P0-NEW-3: D-A8-10 required
     )
     ctx = {"_default_timeout_s": 30.0}
     result = await compile_sensor_step(decl, ctx)
@@ -415,7 +415,7 @@ def test_build_retry_policy_includes_max_interval_and_non_retryable(
     assert rp.kwargs["non_retryable_error_types"] == ["ValidationError", "AuthError"]
 
 
-# ---------- compile_agent_invoke_step (S27 W6: Temporal activity wrapper) ----------
+# ---------- compile_agent_invoke_step (Temporal activity wrapper) ------
 
 
 def _mock_ai_response(content: str) -> SimpleNamespace:
@@ -427,7 +427,7 @@ def _mock_ai_response(content: str) -> SimpleNamespace:
 async def test_agent_invoke_step_stateless_via_temporal_activity(
     monkeypatch: pytest.MonkeyPatch,
 ) -> None:
-    """S27 W6: stateless agent_invoke вызывает ``_agent_invoke`` Temporal activity."""
+    """stateless agent_invoke вызывает ``_agent_invoke`` Temporal activity."""
     fake_response = _mock_ai_response("Credit approved")
     fake_wf, recorder = _make_fake_temporal(execute_activity_return=fake_response)
     monkeypatch.setitem(
@@ -466,7 +466,7 @@ async def test_agent_invoke_step_stateless_via_temporal_activity(
 async def test_agent_invoke_step_durable_falls_back_to_stateless(
     monkeypatch: pytest.MonkeyPatch,
 ) -> None:
-    """S27 W6: durable agent_invoke → fallback на stateless activity при недоступности checkpointer."""
+    """durable agent_invoke → fallback на stateless activity при недоступности checkpointer."""
     fake_response = _mock_ai_response("Approved")
     fake_wf, _recorder = _make_fake_temporal(execute_activity_return=fake_response)
     monkeypatch.setitem(
@@ -495,7 +495,7 @@ async def test_agent_invoke_step_durable_falls_back_to_stateless(
 
 @pytest.mark.asyncio
 async def test_agent_invoke_writes_output_key(monkeypatch: pytest.MonkeyPatch) -> None:
-    """S27 W6: agent_invoke пишет AIResponse в ``ctx._outputs`` при заданном ``output_key``."""
+    """agent_invoke пишет AIResponse в ``ctx._outputs`` при заданном ``output_key``."""
     fake_response = _mock_ai_response("Result content")
     fake_wf, _recorder = _make_fake_temporal(execute_activity_return=fake_response)
     monkeypatch.setitem(
@@ -527,7 +527,7 @@ async def test_agent_invoke_writes_output_key(monkeypatch: pytest.MonkeyPatch) -
 async def test_agent_invoke_resolves_dot_path_input(
     monkeypatch: pytest.MonkeyPatch,
 ) -> None:
-    """S27 W6: input_context ``${body.user_query}`` попадает в payload.prompt_inline."""
+    """input_context ``${body.user_query}`` попадает в payload.prompt_inline."""
     fake_response = _mock_ai_response("Done")
     fake_wf, recorder = _make_fake_temporal(execute_activity_return=fake_response)
     monkeypatch.setitem(
@@ -560,7 +560,7 @@ async def test_agent_invoke_resolves_dot_path_input(
 
 @pytest.mark.asyncio
 async def test_agent_invoke_uses_decl_timeout(monkeypatch: pytest.MonkeyPatch) -> None:
-    """S27 W6: ``decl.timeout_s`` имеет приоритет над ``_default_timeout_s``."""
+    """``decl.timeout_s`` имеет приоритет над ``_default_timeout_s``."""
     fake_response = _mock_ai_response("Done")
     fake_wf, recorder = _make_fake_temporal(execute_activity_return=fake_response)
     monkeypatch.setitem(

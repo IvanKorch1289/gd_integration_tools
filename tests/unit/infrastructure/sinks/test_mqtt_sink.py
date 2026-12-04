@@ -1,4 +1,4 @@
-"""Sprint 3 — unit-тесты MqttSink (V16.1 P1)."""
+"""unit-тесты MqttSink (V16.1 P1)."""
 
 from __future__ import annotations
 

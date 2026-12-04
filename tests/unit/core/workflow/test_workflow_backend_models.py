@@ -27,7 +27,7 @@ class TestWorkflowHandle:
             WorkflowHandle(run_id="r-1", namespace="ns-1")
 
     def test_missing_run_id_raises(self) -> None:
-        """cycle-9/D-AUDIT-917 fix: D-A8-09 (ee1105ce) — run_id сделан
+        """D-AUDIT-917 fix: D-A8-09 (ee1105ce) — run_id сделан
         optional. WorkflowHandle может быть создан без run_id (для
         workflows которые ещё не запущены). Тест обновлён: run_id
         опционален, остальные 2 поля (workflow_id, namespace) required.
@@ -46,7 +46,7 @@ class TestWorkflowHandle:
             WorkflowHandle(workflow_id="", run_id="r-1", namespace="ns-1")
 
     def test_empty_run_id_raises(self) -> None:
-        """cycle-9/D-AUDIT-917 fix: run_id optional + no empty-string check.
+        """D-AUDIT-917 fix: run_id optional + no empty-string check.
 
         Production (WorkflowHandle.run_id: str | None = None) разрешает
         None и empty string (тест обратной совместимости — раньше

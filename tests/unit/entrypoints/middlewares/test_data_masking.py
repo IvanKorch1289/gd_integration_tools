@@ -1,4 +1,4 @@
-"""Unit tests for DataMaskingMiddleware (cycle 58 pure ASGI, FINAL L1)."""
+"""Unit tests for DataMaskingMiddleware (pure ASGI, FINAL L1)."""
 
 from __future__ import annotations
 
@@ -85,7 +85,7 @@ def _make_receive():
 
 
 class TestDataMaskingMiddleware:
-    """Tests for :class:`DataMaskingMiddleware` (cycle 58 pure ASGI)."""
+    """Tests for :class:`DataMaskingMiddleware`."""
 
     @pytest.fixture
     def middleware(self) -> DataMaskingMiddleware:
@@ -95,7 +95,7 @@ class TestDataMaskingMiddleware:
     async def test_masks_sensitive_keys(
         self, middleware: DataMaskingMiddleware
     ) -> None:
-        """password → *** (cycle 58 PII safety invariant)."""
+        """password → *** (PII safety invariant)."""
         body = json.dumps({"password": "secret123", "name": "Alice"}).encode()
         app = AsyncMock()
         app.side_effect = _downstream_json(body)
@@ -132,7 +132,7 @@ class TestDataMaskingMiddleware:
     async def test_non_json_passes_through(
         self, middleware: DataMaskingMiddleware
     ) -> None:
-        """Non-JSON content-type → pass through unchanged (cycle 58 invariant)."""
+        """Non-JSON content-type → pass through unchanged (invariant)."""
         body = b"plain text with email@x.com"
         app = AsyncMock()
         app.side_effect = _downstream_plain(body)
@@ -167,7 +167,7 @@ class TestDataMaskingMiddleware:
         self, middleware: DataMaskingMiddleware
     ) -> None:
         """Invalid JSON body → masked fallback (fail-closed)."""
-        # Cycle 58 fail-closed: invalid JSON → masked error response
+        # fail-closed: invalid JSON → masked error response
         # (НЕ raw body — иначе утекает PII).
         raw = b"not-json"
         app = AsyncMock()
@@ -259,7 +259,7 @@ class TestDataMaskingMiddleware:
 
 
 class TestDataMaskingMiddlewarePureASGI:
-    """Cycle 58: pure ASGI regression-тесты для DataMaskingMiddleware."""
+    """pure ASGI regression-тесты для DataMaskingMiddleware."""
 
     @pytest.fixture
     def middleware(self) -> DataMaskingMiddleware:
@@ -290,7 +290,7 @@ class TestDataMaskingMiddlewarePureASGI:
     async def test_content_length_updated_after_masking(
         self, middleware: DataMaskingMiddleware
     ) -> None:
-        """Content-Length обновляется после masking (cycle 58 invariant)."""
+        """Content-Length обновляется после masking (invariant)."""
         original_body = json.dumps({"password": "x" * 100, "name": "y"}).encode()
         app = AsyncMock()
         app.side_effect = _downstream_json(original_body)
@@ -312,7 +312,7 @@ class TestDataMaskingMiddlewarePureASGI:
     async def test_does_not_call_downstream_after_masking(
         self, middleware: DataMaskingMiddleware
     ) -> None:
-        """Cycle 58 invariant: downstream вызван ОДИН раз."""
+        """invariant: downstream вызван ОДИН раз."""
         call_count = 0
 
         async def downstream(scope, receive, send):
@@ -344,7 +344,7 @@ class TestDataMaskingMiddlewarePureASGI:
     async def test_email_in_string_value_masked(
         self, middleware: DataMaskingMiddleware
     ) -> None:
-        """Email в string value → masked (cycle 58 PII)."""
+        """Email в string value → masked (PII)."""
         body = json.dumps({"contact": "alice@example.com"}).encode()
         app = AsyncMock()
         app.side_effect = _downstream_json(body)
@@ -365,7 +365,7 @@ class TestDataMaskingMiddlewarePureASGI:
     ) -> None:
         """Masking failure (JSON parse error) → masked error response (fail-closed)."""
         # Invalid JSON → _mask_bytes возвращает raw body (JSONDecodeError
-        # catch в pure ASGI version). Но cycle 78 L1 invariant:
+        # catch в pure ASGI version). Но invariant:
         # pure ASGI version возвращает masked error при любой failure.
         app = AsyncMock()
         app.side_effect = _downstream_json(b"not-json")

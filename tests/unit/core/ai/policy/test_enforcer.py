@@ -1,4 +1,4 @@
-"""Unit-тесты для :class:`AIPolicyEnforcer` (S27 W2).
+"""Unit-тесты для :class:`AIPolicyEnforcer`.
 
 Coverage:
 - guard_output: Llama Guard safe / unsafe (fail/warn/dlq)
@@ -76,7 +76,7 @@ def mock_lakera_client() -> MagicMock:
     return client
 
 
-# LLM Guard fixtures REMOVED (S172 T37): llm_guard_client deleted 2026-07-09.
+# LLM Guard fixtures REMOVED: llm_guard_client deleted 2026-07-09.
 # 6 tests using llm_guard-specific fixtures are skipped below.
 # See research/agent-framework/REPORT.md F4.1.
 @pytest.fixture
@@ -341,7 +341,7 @@ async def test_guard_input_lakera_provider_error_fails_closed_and_audits() -> No
         with pytest.raises(GuardrailViolationError) as exc_info:
             await AIPolicyEnforcer().guard_input("safe prompt", policy)
 
-    # Production code (cycle 30): fail-closed default with new category name.
+    # Production code: fail-closed default with new category name.
     assert exc_info.value.flagged_categories == ["guard_provider_unavailable"]
     assert exc_info.value.on_block == "fail"
     # Без fail_open=True → audit event НЕ emitted (только override path).
@@ -369,7 +369,7 @@ async def test_guard_input_lakera_provider_error_explicit_fail_open_audits() -> 
         results = await AIPolicyEnforcer().guard_input("safe prompt", policy)
 
     assert results[0].verdict == "warned"
-    # Production code (cycle 30): category renamed to guard_provider_unavailable
+    # Production code: category renamed to guard_provider_unavailable
     assert results[0].categories == ["guard_provider_unavailable"]
     # Audit event emitted for fail-open override (production actual signature)
     audit.assert_called_once_with(
@@ -415,7 +415,7 @@ async def test_guard_input_lakera_flagged_blocks_even_with_fail_open(
 async def test_guard_input_nemo_skipped() -> None:
     """NeMo guard пропускается (Python 3.14 incompat) с on_block='warn'.
 
-    S44 W24 (agent audit S172/P0-S3 follow-up): nemo guards now fail-CLOSED
+    (agent audit -S3 follow-up): nemo guards now fail-CLOSED
     when ``on_block="fail"`` (see input_guard_mixin.py:47-65). To preserve
     the original test intent ('NeMo guard is skipped, just log warning'),
     use ``on_block="warn"`` — the warning is still logged, but no raise.
@@ -498,7 +498,7 @@ async def test_guard_input_llm_guard_no_client_warns() -> None:
         results = await enforcer.guard_input(prompt, policy)
         mock_log.warning.assert_called()
     # Без client'а — degraded state, audit должен видеть "warned",
-    # а не silent "passed" (security fix S168).
+    # а не silent "passed" (security fix).
     assert len(results) == 1
     assert results[0].verdict == "warned"
     assert "llm_guard_disabled" in results[0].categories
@@ -524,7 +524,7 @@ async def test_guard_input_llm_guard_warns_on_error(
         results = await enforcer.guard_input(prompt, policy)
         mock_log.warning.assert_called()
     # warn mode: returns "warned" (Q-FIX: audit должен видеть degraded state),
-    # а не silent "passed" (security fix S168).
+    # а не silent "passed" (security fix).
     assert results[0].verdict == "warned"
     assert "llm_guard_error" in results[0].categories
 

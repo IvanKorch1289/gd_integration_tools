@@ -314,7 +314,7 @@ class TestPluginLoaderHelpers:
         assert "manifest_path" in d
 
 
-# ── B-04 regression: PluginLoader.shutdown_one (S176 cycle 33) ──
+# ── B-04 regression: PluginLoader.shutdown_one ──
 
 
 class TestPluginLoaderShutdownOne:
@@ -422,7 +422,7 @@ class TestPluginLoaderShutdownOne:
     async def test_shutdown_one_emits_audit_event(
         self, isolated_extensions_dir: Path, monkeypatch: pytest.MonkeyPatch
     ) -> None:
-        """Cycle 33 S176: shutdown_one эмитит audit-event для security observability.
+        """shutdown_one эмитит audit-event для security observability.
 
         Регрессионный тест: hot_swap часто вызывается из admin-endpoint'а
         (с auth), но сама операция выгрузки плагина — security-relevant.

@@ -1,4 +1,4 @@
-"""Тесты ``InMemoryMessageBroker`` (Wave 21.3c)."""
+"""Тесты ``InMemoryMessageBroker``."""
 
 from __future__ import annotations
 

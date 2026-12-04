@@ -1,4 +1,4 @@
-"""S62 W2 tests: edge cases for _verify_mobile_token (authorization header).
+"""tests: edge cases for _verify_mobile_token (authorization header).
 
 Edge cases that matter in production:
 - Empty token after "Bearer " (trailing space only)
@@ -7,7 +7,7 @@ Edge cases that matter in production:
 - Extra whitespace in token
 - Demo auth disabled + demo format token → 401
 
-Per S62 audit: real edge cases worth testing for auth path security.
+P audit: real edge cases worth testing for auth path security.
 
 Uses established ``for client, _ in _build_client_with_flags()`` pattern
 from existing JWT integration tests to keep mock active during requests.

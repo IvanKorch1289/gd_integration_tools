@@ -1,4 +1,4 @@
-"""Unit-тесты для MockLLMProvider (S10 K4 W1)."""
+"""Unit-тесты для MockLLMProvider."""
 
 from __future__ import annotations
 

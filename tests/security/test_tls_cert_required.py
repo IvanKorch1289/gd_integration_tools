@@ -1,12 +1,12 @@
-"""Регрессионный тест для T4.9 (S17 DoD-7): K-TLS-1..3.
+"""Регрессионный тест для T4.9: K-TLS-1..3.
 
 Контекст:
-    Согласно V15 Security Constraints (V1, hotfix Sprint 0): в проде
+    Согласно V15 Security Constraints (V1, hotfix): в проде
     запрещено использование ``ssl.CERT_NONE`` и ``check_hostname=False``.
     Все клиенты ДОЛЖНЫ использовать ``ssl.create_default_context()`` +
     ``verify_mode=CERT_REQUIRED`` для защиты от MITM-атак.
 
-Wave: ``[wave:s17/k1-w1-tls-cert-required]``.
+Wave: ````.
 """
 
 from __future__ import annotations

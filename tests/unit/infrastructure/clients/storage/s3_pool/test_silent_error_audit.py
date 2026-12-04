@@ -1,11 +1,11 @@
-"""Unit-тесты ``infrastructure.clients.storage.s3_pool`` — Sprint C2 (S50 P0 #9).
+"""Unit-тесты ``infrastructure.clients.storage.s3_pool`` — Sprint C2.
 
-S48 swarm audit (A2 Infra #9): ``put_object/copy_object/delete_object/
+(A2 Infra #9): ``put_object/copy_object/delete_object/
 delete_objects`` возвращали ``{"status": "error"}`` dict при BotoClientError
 без observability → callers могли проигнорировать → потерянные данные/удаления.
 
-S49 fix: 3 из 4 sites добавили ``self._emit_s3_silent_error_audit(...)``.
-S50 Sprint C2 fix:
+3 из 4 sites добавили ``self._emit_s3_silent_error_audit(...)``.
+C2 fix:
 1. ``copy_object`` — добавил аудит-emit (missing ранее).
 2. ``delete_object`` — удалён dead-code duplicate ``except BotoClientError``
    блок (Python unreachable после первого except).
@@ -52,7 +52,7 @@ def _patch_is_connected(pool: S3Client) -> MagicMock:
 
 @pytest.mark.unit
 class TestS3SilentErrorAuditEmission:
-    """S49/S50: каждый silent-error site должен emit audit-event."""
+    """каждый silent-error site должен emit audit-event."""
 
     def test_put_object_method_has_audit_emit(self) -> None:
         """``put_object`` вызывает ``_emit_s3_silent_error_audit`` в except."""
@@ -111,7 +111,7 @@ class TestS3SilentErrorAuditHelper:
 
 @pytest.mark.unit
 class TestS3DeleteObjectDeadCodeRemoval:
-    """S50 Sprint C2: dead-code duplicate ``except BotoClientError`` block удалён."""
+    """C2: dead-code duplicate ``except BotoClientError`` block удалён."""
 
     def test_delete_object_has_single_except_block(self) -> None:
         """``delete_object`` имеет ровно один ``except BotoClientError`` block."""
@@ -171,7 +171,7 @@ class TestS3SilentErrorReturnShape:
 
     @pytest.mark.asyncio
     async def test_copy_object_returns_error_dict_on_boto_error(self) -> None:
-        """``copy_object`` на BotoClientError → dict + audit emit (S50 fix)."""
+        """``copy_object`` на BotoClientError → dict + audit emit."""
 
         pool = _make_pool_with_audit_mock()
 

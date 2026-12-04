@@ -1,4 +1,4 @@
-"""Unit-тесты расширенного WorkflowAuditSink — Sprint 12 K1 W1.
+"""Unit-тесты расширенного WorkflowAuditSink.
 
 Проверяемые сценарии:
     * новые event_types (signal/cancel/complete/fail/compensation_*/hitl.*);

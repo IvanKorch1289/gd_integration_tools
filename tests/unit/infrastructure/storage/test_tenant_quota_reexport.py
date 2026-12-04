@@ -1,4 +1,4 @@
-"""Cycle-81 (D-AUDIT-8101): canonical re-export test для TenantFileQuotaManager.
+"""(D-AUDIT-8101): canonical re-export test для TenantFileQuotaManager.
 
 Проверяет, что ``from src.backend.infrastructure.storage import
 TenantFileQuotaManager`` работает (через ``__init__.py`` re-export).

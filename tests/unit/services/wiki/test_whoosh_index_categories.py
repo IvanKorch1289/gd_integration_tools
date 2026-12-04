@@ -1,4 +1,4 @@
-"""Тесты Wave [wave:s8/k5-wiki-whoosh-extend] расширения WhooshIndex.
+"""Тесты расширения WhooshIndex.
 
 * ``_categorize`` — Diátaxis-классификация по path.
 * ``search(category=...)`` — фильтр результатов поиска.
@@ -40,8 +40,8 @@ def test_categorize_classifies_by_path(rel: str, expected: str) -> None:
 def test_default_docs_dir_points_to_repo_root() -> None:
     """``_DEFAULT_DOCS_DIR`` лежит в репо-руте, а не в ``src/``.
 
-    Pre-existing bug: scaffold Wave 10.2 указывал ``parents[3]`` →
-    ``src/docs`` (не существует). [wave:s8/k5-wiki-whoosh-extend] правит
+    Pre-existing bug: scaffold указывал ``parents[3]`` →
+    ``src/docs`` (не существует). правит
     на ``parents[4]`` → ``<repo>/docs``.
     """
     assert _DEFAULT_DOCS_DIR.is_dir(), (
@@ -75,5 +75,5 @@ def test_yaml_files_are_indexed() -> None:
         dsl_hits = idx.search("rule-engine", top=10, category="dsl")
 
     # rule-engine-example.yaml должен найтись (создан в commit
-    # [wave:s8/k3-rule-engine-finale-tests-docs]).
+    # ).
     assert any(h.path.endswith(".yaml") for h in dsl_hits), "DSL .yaml не индексируется"

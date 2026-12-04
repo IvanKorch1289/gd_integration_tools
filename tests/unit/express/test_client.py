@@ -456,7 +456,7 @@ class TestContextManager:
     def test_http_property_lazy_init(self, bot_config: BotConfig) -> None:
         """``client.http`` лениво создаёт async HTTP-клиент.
 
-        S171+: ``make_http_client`` возвращает ``OutboundHttpClient``
+        ``make_http_client`` возвращает ``OutboundHttpClient``
         (WAF-обвязка) при включённом flag, иначе legacy
         ``httpx.AsyncClient`` — принимаем оба контракта.
         """

@@ -1,4 +1,4 @@
-"""Тесты RuleEngineRegistry (Wave [wave:s8/k3-rule-engine-finale]).
+"""Тесты RuleEngineRegistry.
 
 Используют fake-репозиторий и controllable clock — проверяют cache hit/miss,
 invalidate и hot-reload через feature flag.

@@ -1,6 +1,6 @@
-"""Unit-тесты ``core.cache`` — coverage ratchet (S48 W28 + cycle 167).
+"""Unit-тесты ``core.cache`` — coverage ratchet.
 
-Cycle 167 (ADR-0352 Stage 4): concrete impls REMOVED из core.cache.facade.
+(ADR-0352 Stage 4): concrete impls REMOVED из core.cache.facade.
 ``core/cache/__init__.py`` re-exports canonical: UnifiedCacheFacade ABC +
 CacheError + CacheInvalidationPolicy + ThreeTierRagCache (4 symbols,
 down from 6).
@@ -42,11 +42,11 @@ class TestCacheFacadeAllExports:
         )
 
     def test_all_declared_count(self) -> None:
-        """``__all__`` содержит 4 символа (down from 6 — cycle 167 REMOVE)."""
+        """``__all__`` содержит 4 символа (down from 6 — REMOVE)."""
         assert len(core_cache.__all__) == 4
 
     def test_module_docstring_present(self) -> None:
-        """Module docstring описывает cycle 167 / Stage 4."""
+        """Module docstring описывает / Stage 4."""
         assert core_cache.__doc__ is not None
         assert (
             "S165" in core_cache.__doc__
@@ -55,7 +55,7 @@ class TestCacheFacadeAllExports:
         )
 
     def test_deprecated_concrete_impls_not_exported(self) -> None:
-        """Cycle 167 (Stage 4): MemoryCacheFacade/FallbackCacheFacade/RedisCacheFacade
+        """(Stage 4): MemoryCacheFacade/FallbackCacheFacade/RedisCacheFacade
         НЕ в ``__all__``.
         """
         for name in ("MemoryCacheFacade", "FallbackCacheFacade", "RedisCacheFacade"):
@@ -89,7 +89,7 @@ class TestCacheFacadeIdentity:
 
 @pytest.mark.unit
 class TestCacheFacadeCanonicalUnchanged:
-    """Cycle 167: ABC остаётся canonical, не помечается deprecated."""
+    """ABC остаётся canonical, не помечается deprecated."""
 
     def test_unified_cache_facade_abstract_methods(self) -> None:
         """ABC имеет abstract methods после Stage 4 REMOVE."""

@@ -1,4 +1,4 @@
-"""Focused tests for ``core.dsl_lint`` (Wave 2 DX #28)."""
+"""Focused tests for ``core.dsl_lint`` (DX #28)."""
 
 from __future__ import annotations
 

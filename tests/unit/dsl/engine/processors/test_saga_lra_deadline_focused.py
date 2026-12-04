@@ -1,8 +1,8 @@
 """Focused tests: SagaLRA deadline-budget integration (ADR-0305).
 
-Cycle 152 (MINIMAX W2 prerequisite): re-applied ADR-0305 deadline-budget
+(MINIMAX W2 prerequisite): re-applied ADR-0305 deadline-budget
 narrowing к current branch `src/backend/dsl/engine/processors/saga_lra.py`
-(Critical Finding — cycle 135 work был только на LEGACY
+(Critical Finding — work был только на LEGACY
 `dsl/processors/saga_lra_processor/`).
 
 Эти тесты покрывают:
@@ -291,7 +291,7 @@ class TestSagaLRAProcessDeadlineIntegration:
 
     Примечание: SagaLRA.process использует ``_run_step_with_deadline``
     только в persistent-path (когда repo не None). In-memory fallback
-    (когда repo=None) НЕ narrowing — это by design (cycle 19 P1.4 fix:
+    (когда repo=None) НЕ narrowing — это by design (
     graceful degradation без БД). Unit-тесты на ``_run_step_with_deadline``
     уже покрывают deadline-логику; этот класс фокусируется на
     in-memory успешном пути как smoke-test.

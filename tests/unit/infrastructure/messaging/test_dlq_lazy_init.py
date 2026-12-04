@@ -1,7 +1,7 @@
 """Regression tests для lazy `__getattr__` proxy в dlq/__init__.py.
 
 Per v4 §10 P1 'evidence требует testable surface': lazy proxy pattern
-(cycle 158+ Option A из STARTUP_BOTTLENECK_INVESTIGATION_2026-09-23)
+(Option A из STARTUP_BOTTLENECK_INVESTIGATION_2026-09-23)
 требует regression coverage.
 
 Pre-fix: dlq/__init__.py eager imports 6 writers + dlq_base.

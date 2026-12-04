@@ -1,6 +1,6 @@
 """ADR-0384 — registry-backend'ы CDC: граница батча и реальный LISTEN/NOTIFY.
 
-Волна 16 (кластер X5, дефект 4): ``PollCDCBackend`` и
+(кластер X5, дефект 4): ``PollCDCBackend`` и
 ``ListenNotifyCDCBackend`` были заглушками (``if False:`` в poll-backend'е,
 ``wait()`` в listen/notify). Закрываем:
 

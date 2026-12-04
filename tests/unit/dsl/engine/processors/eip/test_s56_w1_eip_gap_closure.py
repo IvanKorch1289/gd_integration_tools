@@ -1,4 +1,4 @@
-"""Unit tests для Camel EIP gap closure (Sprint 56 W1).
+"""Unit tests для Camel EIP gap closure.
 
 Coverage:
 * PipesAndFiltersProcessor — 5 tests (sequential, async, transform, failure modes, stop)
@@ -117,7 +117,7 @@ class TestPipesAndFilters:
 
         p = PipesAndFiltersProcessor(steps=[good, bad, should_not_run])
         ex = _exchange("x")
-        # handle_processor_error swallows; check error attribute per S49 pattern
+        # handle_processor_error swallows; check error attribute per pattern
         await p.process(ex, _ctx())
         assert ex.error is not None
         assert "intentional" in ex.error
@@ -320,6 +320,6 @@ class TestMarshalUnmarshal:
         u = UnmarshalProcessor(JsonDataFormat())
         ex = _exchange(b"{not-valid-json")
         await u.process(ex, _ctx())
-        # per S49 pattern: tests check exchange.error, not pytest.raises
+        # p pattern: tests check exchange.error, not pytest.raises
         assert ex.error is not None
         assert "marshal" in ex.error or "json" in ex.error.lower()

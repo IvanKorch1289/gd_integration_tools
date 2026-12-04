@@ -1,4 +1,4 @@
-"""Pure ASGI regression-тесты для PIIMaskingResponseMiddleware (cycle 54)."""
+"""Pure ASGI regression-тесты для PIIMaskingResponseMiddleware."""
 
 from __future__ import annotations
 
@@ -81,7 +81,7 @@ def _clear_pii_cache():
 
 
 class TestPIIMaskingResponseMiddlewarePureASGI:
-    """Cycle 54: pure ASGI regression-тесты для PIIMaskingResponseMiddleware."""
+    """pure ASGI regression-тесты для PIIMaskingResponseMiddleware."""
 
     @pytest.mark.asyncio
     async def test_disabled_flag_passes_through(
@@ -219,7 +219,7 @@ class TestPIIMaskingResponseMiddlewarePureASGI:
 
         monkeypatch.setattr(feature_flags, "pii_response_middleware_enabled", True)
 
-        # Cycle 54 note: orjson re-encodes without spaces → 15 bytes
+        # note: orjson re-encodes without spaces → 15 bytes
         # (NOT 16 from the human-readable form b'{"email": "***"}').
         app = AsyncMock()
         app.side_effect = _downstream_json(b'{"email": "alice@example.com"}')
@@ -239,7 +239,7 @@ class TestPIIMaskingResponseMiddlewarePureASGI:
     async def test_does_not_call_downstream_after_masking(
         self, monkeypatch: pytest.MonkeyPatch
     ) -> None:
-        """Cycle 54 invariant: после masking downstream НЕ вызывается повторно."""
+        """invariant: после masking downstream НЕ вызывается повторно."""
         from src.backend.core.config.features import feature_flags
 
         monkeypatch.setattr(feature_flags, "pii_response_middleware_enabled", True)

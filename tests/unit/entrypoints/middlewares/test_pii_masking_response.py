@@ -1,6 +1,6 @@
-"""Unit-тесты :class:`PIIMaskingResponseMiddleware` (S18 W3, S-L8-4).
+"""Unit-тесты :class:`PIIMaskingResponseMiddleware` (S-L8-4).
 
-Покрытие (DoD S18 #6):
+Покрытие (DoD):
     * Feature-flag OFF → pass-through без изменения тела ответа.
     * Flag ON + path matches → email/phone/INN маскируются на ``***``.
     * Flag ON + path НЕ matches → no masking (regex isolation).
@@ -163,7 +163,7 @@ class TestFeatureFlagEnabled:
 
 
 class TestDoDIntegration:
-    """DoD S18 #6: PII не утекает на configured paths."""
+    """DoD: PII не утекает на configured paths."""
 
     def test_dod_pii_does_not_leak_on_configured_path(
         self, monkeypatch: pytest.MonkeyPatch

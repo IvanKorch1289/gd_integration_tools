@@ -1,4 +1,4 @@
-"""S65 W1: Docker-gated integration tests for circuit breaker + Sentinel state propagation.
+"""Docker-gated integration tests for circuit breaker + Sentinel state propagation.
 
 Phase 4 staging requirement: when `circuit_breaker_use_registry=True` AND
 BreakerRegistry uses Redis Sentinel URL, state must propagate across pods

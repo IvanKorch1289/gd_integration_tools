@@ -1,4 +1,4 @@
-"""Unit-тесты для msgspec hotpath serializers (S10 K2 W1)."""
+"""Unit-тесты для msgspec hotpath serializers."""
 
 from __future__ import annotations
 

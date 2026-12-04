@@ -87,7 +87,7 @@ KNOWN_ORDER_DEPENDENT_FILES: frozenset[str] = frozenset(
         "tests/unit/services/sources/test_idempotency.py",
         "tests/unit/services/sources/test_lifecycle.py",
         "tests/unit/tools/test_py3_syntax_migration.py",
-        # ADR-0410 (волна 22, кластер B6): закрытые order-dependent жертвы.
+        # ADR-0410 (кластер B6): закрытые order-dependent жертвы.
         # Перечислены для истории — как только причина устранена, файл больше
         # не является order-dependent, но остаётся в реестре, чтобы новый
         # маркер в нём нельзя было добавить молча.

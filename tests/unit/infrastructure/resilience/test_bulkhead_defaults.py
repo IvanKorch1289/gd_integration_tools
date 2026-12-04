@@ -1,4 +1,4 @@
-"""Sprint 8A K2 W6 — unit-тесты для Bulkhead defaults (http/db/redis presets).
+"""A K2 W6 — unit-тесты для Bulkhead defaults (http/db/redis presets).
 
 Покрывает:
     1. BULKHEAD_DEFAULTS содержит 3 ожидаемых preset.

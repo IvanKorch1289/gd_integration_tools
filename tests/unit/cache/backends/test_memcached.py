@@ -70,7 +70,7 @@ async def test_delete_multiple_keys(backend: MemcachedBackend) -> None:
 async def test_delete_pattern_raises_not_implemented(backend: MemcachedBackend) -> None:
     """``delete_pattern`` raises NotImplementedError вместо silent no-op.
 
-    S181 P0-#10 — silent warning был foot-gun (cache invalidation silently
+    silent warning был foot-gun (cache invalidation silently
     игнорировалась на Memcached). Теперь fail-loud: caller знает о
     неподдерживаемой операции и может degraded mode (см.
     services/cache/facade.py:164 try/except).

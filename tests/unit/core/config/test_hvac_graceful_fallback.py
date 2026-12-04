@@ -1,4 +1,4 @@
-"""Regression tests для hvac graceful fallback fix (cycle 158+).
+"""Regression tests для hvac graceful fallback fix.
 
 Per v4 §10 P1 'evidence требует testable surface': VaultConfigSettingsSource
 fix для silent degradation when ``hvac`` missing в venv.
@@ -11,7 +11,7 @@ Problem (pre-fix):
 - Per Pydantic class construction = 1 log entry → 17+ Settings-классов =
   17+ duplicate log spam + per-class ImportError overhead.
 
-Fix (cycle 158+):
+Fix:
 - Module-level ``_HVAC_AVAILABLE`` cached check через
   ``_hvac_module_available()`` (uses ``importlib.util.find_spec``).
 - Early return в ``_load_data()`` если ``hvac`` не importable.
@@ -46,7 +46,7 @@ def _restore_config_loader_globals() -> Iterator[None]:
     создаёт новые объекты классов, а остальной процесс продолжает ссылаться
     на старые (split-brain) → источники настроек переставали совпадать, и
     Vault-источник молча выключался для всех следующих тестов
-    (order-dependent падения, волна 33). Теперь сбрасывается только
+    (order-dependent падения). Теперь сбрасывается только
     module-level флаг, а фикстура восстанавливает исходные значения.
 
     Yields:

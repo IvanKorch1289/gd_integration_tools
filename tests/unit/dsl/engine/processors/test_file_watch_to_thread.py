@@ -1,4 +1,4 @@
-"""S178 #2: тесты что file_watch.py использует asyncio.to_thread (не блокирует event loop).
+"""тесты что file_watch.py использует asyncio.to_thread (не блокирует event loop).
 
 Проверяем что ``FileWatchProcessor.process()`` не делает blocking I/O
 напрямую — оборачивает в ``asyncio.to_thread``.
@@ -29,7 +29,7 @@ def _make_exchange() -> Exchange:
 
 
 class TestFileWatchUsesToThread:
-    """S178 #2: file_watch.process() оборачивает I/O в asyncio.to_thread."""
+    """file_watch.process оборачивает I/O в asyncio.to_thread."""
 
     @pytest.mark.asyncio
     async def test_isdir_called_via_to_thread(self) -> None:

@@ -1,4 +1,4 @@
-"""Unit-тесты :class:`SsoRegistry` (Sprint 125 W2).
+"""Unit-тесты :class:`SsoRegistry`.
 
 Покрывает:
 

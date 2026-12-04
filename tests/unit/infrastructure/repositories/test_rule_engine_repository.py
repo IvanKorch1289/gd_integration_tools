@@ -1,4 +1,4 @@
-"""Тесты SQL-репозитория rule-engine (Wave [wave:s8/k3-rule-engine-finale]).
+"""Тесты SQL-репозитория rule-engine.
 
 Поднимают SQLite in-memory (aiosqlite), создают таблицу
 ``rule_engine_rulesets`` через ORM-метаданные и проверяют upsert / get /

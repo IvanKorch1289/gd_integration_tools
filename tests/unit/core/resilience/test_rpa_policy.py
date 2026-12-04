@@ -157,7 +157,7 @@ class TestCallDisabled:
 
         with pytest.raises(
             Exception, match="immediate"
-        ):  # S171 M11 R2: ValueError wrapped in RPACallExhausted
+        ):  # R2: ValueError wrapped in RPACallExhausted
             await p.call(factory, transport="cdc")
 
 

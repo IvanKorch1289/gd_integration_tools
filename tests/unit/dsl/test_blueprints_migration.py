@@ -1,8 +1,7 @@
 """Тесты миграции DSL blueprints в пакет ``src.backend.dsl.blueprints``.
 
-Sprint 7 / K3 (``[wave:s7/k3-dsl-blueprints-migrate]``):
-    Проверяет, что после переноса legacy-модулей публичные импорты
-    работают как через новый путь, так и через legacy shim.
+Проверяет, что после переноса legacy-модулей публичные импорты
+работают как через новый путь, так и через legacy shim.
 """
 
 from __future__ import annotations

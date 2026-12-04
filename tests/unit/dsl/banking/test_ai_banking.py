@@ -1,4 +1,4 @@
-"""Sprint 6 — Banking processors unit-тесты (AI-блок 7/12).
+"""Banking processors unit-тесты (AI-блок 7/12).
 
 Покрывает 7 thin-wrapper процессоров из
 :mod:`src.backend.dsl.engine.processors.ai_banking`:
@@ -20,7 +20,7 @@
 4. ``to_spec()`` совместим с round-trip: значение по умолчанию опускается,
    кастомное — попадает в spec.
 
-PLAN.md V16.1 §3 Sprint 6 DSL/Workflow row: «Banking-процессоры unit-тесты
+PLAN.md V16.1 §3 DSL/Workflow row: «Banking-процессоры unit-тесты
 (12 шт.)» — этот файл закрывает 7 шт. (AI-блок); RPA-блок 5 шт. — в
 ``test_rpa_banking.py``.
 """

@@ -1,10 +1,10 @@
-r"""Tests for tools/check_protocol_coverage.py (S106 W6).
+r"""Tests for tools/check_protocol_coverage.py.
 
 Verifies the protocol coverage check tool uses V22 layout paths
 (\`src/backend/entrypoints/\`, \`src/backend/dsl/commands/setup/\`) instead
 of the legacy R3.10 paths.
 
-S106 W6 fix: оригинальный check использовал stale \`src/entrypoints/\`
+оригинальный check использовал stale \`src/entrypoints/\`
 path (R3.10 layout), что приводило к ложным FAIL'ам для 4 существующих
 entrypoint handlers (ws/webhook/express/sse). Фактически все 4 файла
 с bridge import + dispatch call уже были на месте — нужно было обновить

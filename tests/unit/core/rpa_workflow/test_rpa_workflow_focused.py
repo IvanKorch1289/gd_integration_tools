@@ -1,4 +1,4 @@
-"""Focused tests for ``core.rpa_workflow`` (Wave 3 RPA)."""
+"""Focused tests for ``core.rpa_workflow`` (RPA)."""
 
 from __future__ import annotations
 

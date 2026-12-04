@@ -1,6 +1,6 @@
-"""Unit-тесты ``services.ai.semantic_cache`` — coverage ratchet (Post-Plan A Sprint 22).
+"""Unit-тесты ``services.ai.semantic_cache`` — coverage ratchet (Post-Plan A).
 
-core/ai/semantic_cache subpackage (S67 W3 decomp from 461 LOC → 3 files per-class):
+core/ai/semantic_cache subpackage:
 re-exports 5 symbols (SemanticCache + L3RetrievalGraphCache classes +
 get_semantic_cache/get_l3_retrieval_cache singletons + RAG_CACHE_INVALIDATE_CHANNEL
 constant). ~10 stmts, 0% coverage.
@@ -48,7 +48,7 @@ class TestSemanticCacheFacadeAllExports:
         assert len(semantic_cache.__all__) == 5
 
     def test_module_docstring_present(self) -> None:
-        """Module docstring описывает semantic cache (S67 W3 decomp)."""
+        """Module docstring описывает semantic cache."""
         assert semantic_cache.__doc__ is not None
         assert (
             "Semantic" in semantic_cache.__doc__

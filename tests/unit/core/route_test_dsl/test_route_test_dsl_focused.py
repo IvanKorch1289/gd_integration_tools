@@ -1,4 +1,4 @@
-"""Focused tests for ``core.route_test_dsl`` (Wave 2 DX #27).
+"""Focused tests for ``core.route_test_dsl`` (DX #27).
 
 Цель: покрыть RouteTest DSL на 100% — given/when/then fluent API.
 """

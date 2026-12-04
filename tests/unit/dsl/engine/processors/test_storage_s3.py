@@ -1,4 +1,4 @@
-"""Unit-тесты S3 storage processors (S133 W4).
+"""Unit-тесты S3 storage processors.
 
 Покрытие:
     * to_s3 использует StorageFacade;

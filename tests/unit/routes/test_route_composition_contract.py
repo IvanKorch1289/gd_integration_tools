@@ -1,5 +1,5 @@
 # ruff: noqa: S101
-"""Регресс-тесты reference-роутов ``routes/`` (волна 34).
+"""Регресс-тесты reference-роутов ``routes/``.
 
 Роуты — декларативные манифесты + DSL-спеки; они реально загружаются
 ``RouteLoader``'ом на старте (``v11.route_loader_enabled`` — default ON).

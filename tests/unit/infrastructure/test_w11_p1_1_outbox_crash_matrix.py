@@ -1,11 +1,11 @@
-"""W11 P1-1: Outbox state-machine crash matrix (model-based tests).
+"""Outbox state-machine crash matrix (model-based tests).
 
 Стратегический анализ 2026-09-22 (timestamp 1790089356160) выявил gap:
 «Нет полноценной state-machine crash matrix. … Лучше реализовать через
 model-based testing, а не десятки независимых unit-тестов».
 
 Этот файл реализует 6 narrative crash scenarios, не покрытых в
-``tests/unit/infrastructure/test_outbox_state_machine.py`` (Sprint 12):
+``tests/unit/infrastructure/test_outbox_state_machine.py``:
 
 | # | Scenario | Статус |
 |---|---|---|

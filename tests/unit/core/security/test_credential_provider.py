@@ -72,12 +72,12 @@ async def test_invalidate(monkeypatch: pytest.MonkeyPatch) -> None:
     assert c2.value == {"value": "v1"}
 
 
-# ── Cycle 59 L8 regression tests ─────────────────────────────────────────
+# ── regression tests ─────────────────────────────────────────
 
 
 @pytest.mark.unit
 async def test_get_unknown_spec_raises_keyerror() -> None:
-    """Cycle 59 fix: cache-hit path no longer crashes with KeyError on
+    """cache-hit path no longer crashes with KeyError on
     unknown spec; raises clear KeyError listing available specs.
     """
     provider = CredentialProvider()
@@ -87,7 +87,7 @@ async def test_get_unknown_spec_raises_keyerror() -> None:
 
 @pytest.mark.unit
 async def test_resolve_unsupported_ref_format_raises_value_error() -> None:
-    """Cycle 59 fix: unknown secret_ref format now raises ValueError
+    """unknown secret_ref format now raises ValueError
     (was silently returning {} → connectors connected with no auth).
     """
     provider = CredentialProvider()
@@ -100,7 +100,7 @@ async def test_resolve_unsupported_ref_format_raises_value_error() -> None:
 async def test_resolve_missing_env_var_raises_keyerror(
     monkeypatch: pytest.MonkeyPatch,
 ) -> None:
-    """Cycle 59 fix: missing env var raises KeyError (was returning '')."""
+    """missing env var raises KeyError (was returning '')."""
     monkeypatch.delenv("DEFINITELY_NOT_SET", raising=False)
     provider = CredentialProvider()
     provider.register_spec(
@@ -110,14 +110,14 @@ async def test_resolve_missing_env_var_raises_keyerror(
         await provider.get("missing")
 
 
-# ── Cycle 60 L8: audit-emit regression tests ──────────────────────────────
+# ──: audit-emit regression tests ──────────────────────────────
 
 
 @pytest.mark.unit
 async def test_get_emits_audit_on_cache_miss_and_hit(
     monkeypatch: pytest.MonkeyPatch,
 ) -> None:
-    """Cycle 60 L8: emit_secret_access fires on cache miss + cache hit."""
+    """emit_secret_access fires on cache miss + cache hit."""
     from src.backend.core.audit.facade import audit_service
 
     captured: list[dict[str, object]] = []
@@ -156,7 +156,7 @@ async def test_get_emits_audit_on_cache_miss_and_hit(
 async def test_get_emits_failure_audit_on_unknown_spec(
     monkeypatch: pytest.MonkeyPatch,
 ) -> None:
-    """Cycle 60 L8: emit_secret_access fires with outcome=failure on unknown spec."""
+    """emit_secret_access fires with outcome=failure on unknown spec."""
     from src.backend.core.audit.facade import audit_service
 
     captured: list[dict[str, object]] = []
@@ -181,7 +181,7 @@ async def test_get_emits_failure_audit_on_unknown_spec(
 async def test_get_emits_failure_audit_on_missing_env(
     monkeypatch: pytest.MonkeyPatch,
 ) -> None:
-    """Cycle 60 L8: emit_secret_access fires with outcome=failure on missing env var."""
+    """emit_secret_access fires with outcome=failure on missing env var."""
     from src.backend.core.audit.facade import audit_service
 
     captured: list[dict[str, object]] = []
@@ -205,7 +205,7 @@ async def test_get_emits_failure_audit_on_missing_env(
     assert secret_events[0]["details"]["error_class"] == "KeyError"
 
 
-# ── S57 W2 coverage ratchet: edge cases on empty vault/env paths + singleton ──
+# ── coverage ratchet: edge cases on empty vault/env paths + singleton ──
 
 
 @pytest.mark.unit

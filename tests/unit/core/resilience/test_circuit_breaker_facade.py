@@ -1,4 +1,4 @@
-"""Unit-тесты для Circuit Breaker Facade (S173 + FW6.1).
+"""Unit-тесты для Circuit Breaker Facade (FW6.1).
 
 Тестирует scaffold из :mod:`src.backend.core.resilience.circuit_breaker`:
 - :class:`BreakerLike` — minimal contract Protocol
@@ -81,7 +81,7 @@ class TestBreakerLikeProtocol:
 
 
 class TestReplicaFailoverBreaker:
-    """Тесты ReplicaFailoverBreaker — S173 M2.4 реализация."""
+    """Тесты ReplicaFailoverBreaker — реализация."""
 
     def test_initial_state_closed(self) -> None:
         """Изначально breaker закрыт."""
@@ -149,7 +149,7 @@ class TestReplicaFailoverBreaker:
 
 
 class TestSlidingWindowBreaker:
-    """Тесты SlidingWindowBreaker (S173 M2.4 реализация)."""
+    """Тесты SlidingWindowBreaker (реализация)."""
 
     def test_initial_state_closed(self) -> None:
         """Изначально breaker закрыт."""

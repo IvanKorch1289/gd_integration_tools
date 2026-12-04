@@ -93,7 +93,7 @@ async def test_dead_letter_sends_to_dlq_on_failure() -> None:
 @pytest.mark.asyncio
 async def test_dead_letter_dlq_error_logged(tmp_path: Any) -> None:
     """Stage 1 (Redis) fail + dlq_path задан → Stage 2 (JSONL) подхватывает,
-    ошибка НЕ поднимается наружу. B-06 fix (cycle 33): заменили silent
+    ошибка НЕ поднимается наружу. B-06 fix: заменили silent
     log на 3-stage fallback — файл создаётся на диске, caller чист.
     """
     failing = SetFailProcessor("boom")

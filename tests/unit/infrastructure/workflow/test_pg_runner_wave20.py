@@ -1,4 +1,4 @@
-"""Wave 20 / ADR-0398 — PG-runner: пагинация event-log, sub_flow, for_each.
+"""ADR-0398 — PG-runner: пагинация event-log, sub_flow, for_each.
 
 Дефекты проб ре-аудита:
 

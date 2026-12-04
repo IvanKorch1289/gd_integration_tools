@@ -1,9 +1,9 @@
 """Unit-тесты ClickHouseClient — chunking, batch_size override, fail-fast.
 
-Cycle 29 P2: тесты НЕ зависят от optional ``clickhouse_driver`` —
+тесты НЕ зависят от optional ``clickhouse_driver``
 используем только встроенный ``httpx`` путь через ``_ensure_client`` patch.
 
-Sprint 3.6: regression-тесты для ``ping()`` и ``_ensure_client()`` pre-ping —
+regression-тесты для ``ping`` и ``_ensure_client`` pre-ping
 CH-down сценарий не должен пробрасывать ``httpx.HTTPError`` наружу
 (httpx.ConnectError / ConnectTimeout НЕ наследуются от stdlib
 ConnectionError/TimeoutError/OSError).
@@ -46,7 +46,7 @@ async def test_insert_chunking_with_default_max_batch_size() -> None:
 async def test_insert_batch_size_override_reaches_client() -> None:
     """batch_size=2 при дефолтном max_batch_size=10000 → 5 chunks для 10 rows.
 
-    Cycle 29 P2: caller-side ``batch_size`` реально доходит до client
+    caller-side ``batch_size`` реально доходит до client
     (а не игнорируется в пользу singleton'овского ``max_batch_size``).
     """
     client = ClickHouseClient(max_batch_size=10_000)
@@ -93,7 +93,7 @@ async def test_insert_invalid_batch_size_raises() -> None:
 async def test_insert_fails_fast_on_oversized_batch() -> None:
     """len(rows) > MAX_INSERT_ROWS → ValueError до первого POST.
 
-    Cycle 29 P2: защита от OOM / runaway-ETL.
+    защита от OOM / runaway-ETL.
     """
     client = ClickHouseClient()
     fake_http = AsyncMock()
@@ -125,7 +125,7 @@ async def test_insert_accepts_exactly_max_insert_rows() -> None:
 
 @pytest.mark.asyncio
 async def test_chunking_covers_all_rows_without_duplicates() -> None:
-    """Cycle 29 P2: каждый row попадает ровно в один chunk.
+    """каждый row попадает ровно в один chunk.
 
     Без optional driver — проверяем через размер chunk'ов в POST-content.
     """
@@ -150,7 +150,7 @@ async def test_chunking_covers_all_rows_without_duplicates() -> None:
     assert seen_ids == set(range(10))
 
 
-# ── S-30 (Wave 13, Q18): allowlist-валидация имени таблицы в insert() ──
+# ── S-30 (Q18): allowlist-валидация имени таблицы в insert ──
 
 
 @pytest.mark.asyncio
@@ -227,7 +227,7 @@ async def test_aggregate_builds_query_for_valid_identifiers() -> None:
     assert sql == "SELECT day, count(id) as value FROM events GROUP BY day"
 
 
-# ── Sprint 3.6: ping() / pre-ping не должны пробрасывать httpx.HTTPError ──
+# ──: ping / pre-ping не должны пробрасывать httpx.HTTPError ──
 # ── когда CH down: httpx.ConnectError/ConnectTimeout НЕ являются ──
 # ── наследниками (ConnectionError, TimeoutError, OSError) stdlib'а. ──
 
@@ -244,7 +244,7 @@ async def test_aggregate_builds_query_for_valid_identifiers() -> None:
     ],
 )
 async def test_ping_returns_false_on_httpx_transport_error(exc: Exception) -> None:
-    """Sprint 3.6: ping() возвращает False при недоступном CH.
+    """ping возвращает False при недоступном CH.
 
     CH-down → httpx бросает ``httpx.ConnectError``/``ConnectTimeout``/etc.
     Они НЕ наследуются от ``ConnectionError``/``TimeoutError``/``OSError``,
@@ -260,7 +260,7 @@ async def test_ping_returns_false_on_httpx_transport_error(exc: Exception) -> No
 
 @pytest.mark.asyncio
 async def test_ensure_client_pre_ping_recreates_pool_on_httpx_error() -> None:
-    """Sprint 3.6: _ensure_client pre-ping ловит httpx.HTTPError и recreate'ит пул.
+    """_ensure_client pre-ping ловит httpx.HTTPError и recreate'ит пул.
 
     Раньше except ловил только (ConnectionError, TimeoutError, OSError, RuntimeError)
     и пропускал httpx.ConnectError → propagate'илось в execute/query/insert.
@@ -291,7 +291,7 @@ async def test_ensure_client_pre_ping_recreates_pool_on_httpx_error() -> None:
 
 @pytest.mark.asyncio
 async def test_ping_does_not_block_when_ch_is_down() -> None:
-    """Sprint 3.6: ping() не блокирует production-мониторинг при CH-down.
+    """ping не блокирует production-мониторинг при CH-down.
 
     Сценарий: HealthAggregator периодически пингует CH. Если CH down и
     ``ping()`` бросает ``httpx.ConnectError`` вместо возврата False,

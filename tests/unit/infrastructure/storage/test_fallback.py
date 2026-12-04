@@ -1,4 +1,4 @@
-"""Tests для ``FallbackObjectStorage`` (S130 W3, FB-1 closure).
+"""Tests для ``FallbackObjectStorage`` (FB-1 closure).
 
 10+ tests покрывают:
 - download: primary success, primary fail → secondary, both fail
@@ -85,7 +85,7 @@ def _make_storage(
     _configure(presigned_mock, presigned_return, presigned_raises)
     s.presigned_url = presigned_mock
 
-    # Cycle 98 L10: production method is ``health`` (not ``healthcheck``).
+    # production method is ``health`` (not ``healthcheck``).
     # Production returns ``HealthResult`` (mode is Literal, not enum).
     from src.backend.infrastructure.clients.base_connector import HealthResult
 
@@ -297,7 +297,7 @@ def test_supports_presigned_delegates_to_primary() -> None:
 
 @pytest.mark.asyncio
 async def test_healthcheck_primary_ok() -> None:
-    # Cycle 98 L10: production has ``health`` (not ``healthcheck``),
+    # production has ``health`` (not ``healthcheck``),
     # returns ``HealthResult`` (not bool).
     primary = _make_storage(healthcheck_return=True)
     secondary = _make_storage(healthcheck_return=False)
@@ -311,7 +311,7 @@ async def test_healthcheck_primary_fail_secondary_ok() -> None:
     primary = _make_storage(healthcheck_raises=ConnectionError("S3"))
     secondary = _make_storage(healthcheck_return=True)
     fb = FallbackObjectStorage(primary, secondary)
-    # Cycle 98 L10: production method is ``health``, returns HealthResult.
+    # production method is ``health``, returns HealthResult.
     # When primary fails but secondary succeeds, status is "degraded"
     # (not "ok") — system is operational via fallback.
     result = await fb.health()

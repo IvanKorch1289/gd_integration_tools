@@ -1,4 +1,4 @@
-"""Unit-тесты PII streaming в SSE handler (S13 K1 W1).
+"""Unit-тесты PII streaming в SSE handler.
 
 Проверяет что ``stream_filter`` оборачивает SSE-stream и маскирует PII
 across chunk boundaries.

@@ -1,4 +1,4 @@
-"""Focused tests for ``core.cdc_control_plane`` (Wave 4 #34)."""
+"""Focused tests for ``core.cdc_control_plane``."""
 
 from __future__ import annotations
 

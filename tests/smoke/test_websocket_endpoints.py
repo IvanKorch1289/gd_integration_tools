@@ -1,4 +1,4 @@
-"""S36 w1 — Smoke tests: WebSocket endpoints.
+"""Smoke tests: WebSocket endpoints.
 
 Tests that /ws and /ws/invocations WebSocket routes are mounted
 and accept connections with correct protocol negotiation.

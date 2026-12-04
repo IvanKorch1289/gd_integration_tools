@@ -1,8 +1,8 @@
-"""Sprint 19 iteration 10: P1-14 Protocol conformance test.
+"""iteration 10: P1-14 Protocol conformance test.
 
 Verifies that :class:`core.interfaces.middleware.ProcessorMiddleware` is
 correctly implemented by both DSL and observability middlewares. This is an
-architectural test that prevents regressions of the Sprint 18 P1-14 refactor
+architectural test that prevents regressions of the refactor
 which moved ProcessorMiddleware from dsl.engine.middleware to core.interfaces.
 """
 
@@ -91,7 +91,7 @@ def test_observability_middlewares_implement_protocol() -> None:
 
 @pytest.mark.unit
 def test_protocol_import_path_is_core_not_dsl() -> None:
-    """P1-14: ProcessorMiddleware должен быть в core.interfaces, не dsl.engine.
+    """ProcessorMiddleware должен быть в core.interfaces, не dsl.engine.
 
     Это prevents regression: наблюдательные middlewares импортируют
     из core (architecture-clean), не из dsl (layer violation).

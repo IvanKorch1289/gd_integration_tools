@@ -1,4 +1,4 @@
-"""Tests for ``CostAttribution.purge_older_than()`` (Sprint 175+ P1.2)."""
+"""Tests for ``CostAttribution.purge_older_than``."""
 
 from __future__ import annotations
 

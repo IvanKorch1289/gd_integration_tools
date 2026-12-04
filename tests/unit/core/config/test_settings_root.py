@@ -1,6 +1,6 @@
-"""Unit-тесты ``core.config.settings.Settings`` — coverage ratchet (S48 W6).
+"""Unit-тесты ``core.config.settings.Settings`` — coverage ratchet.
 
-S44 W32 + S48 W5 batch-fix обнаружили что ``core/config/settings.py`` —
+обнаружили что ``core/config/settings.py``
 Pydantic aggregator (185 LOC, ~30 sub-settings) — **0% coverage** (72 stmts
 untouched). При этом Settings используется в production повсеместно
 (test_app_factory_smoke и др.).

@@ -1,4 +1,4 @@
-"""Tests for BreakerRegistry Redis support (S48 W1, ADR-0267).
+"""Tests for BreakerRegistry Redis support (ADR-0267).
 
 Verifies:
 1. BreakerRegistry with redis_url=None uses in-memory (backward compat)
@@ -8,7 +8,7 @@ Verifies:
 4. get_breaker_registry() singleton preserves backward compat
 5. get_breaker_registry(redis_url=...) returns separate singleton per URL
 
-S13 Phase 1 of 4 — foundation only. Phase 2 (middleware) + Phase 3
+of 4 — foundation only. Phase 2 (middleware) + Phase 3
 (multi-pod) deferred per ADR-0266 ceremony plan.
 """
 

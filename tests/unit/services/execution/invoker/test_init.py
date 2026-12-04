@@ -1,6 +1,6 @@
-"""Unit-тесты ``services.execution.invoker`` — coverage ratchet (Post-Plan A Sprint 8).
+"""Unit-тесты ``services.execution.invoker`` — coverage ratchet (Post-Plan A).
 
-core/execution/invoker subpackage (S68 W3 decomp): re-exports 8 symbols
+core/execution/invoker subpackage: re-exports 8 symbols
 (Invoker + InvocationMode + get_invoker + 4 private helpers). ~10 stmts, 0%.
 
 Цель slice: 0% → 100% через __all__ audit + class/callable identity.
@@ -39,7 +39,7 @@ class TestInvokerFacadeAllExports:
         assert len(invoker.__all__) == 7
 
     def test_module_docstring_present(self) -> None:
-        """Module docstring описывает S68 W3 decomp."""
+        """Module docstring описывает decomp."""
         assert invoker.__doc__ is not None
         assert "S68 W3" in invoker.__doc__ or "Invoker" in invoker.__doc__
 

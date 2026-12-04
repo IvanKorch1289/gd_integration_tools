@@ -1,4 +1,4 @@
-"""W25.1 — Unit-тесты атомарности reload в DSLYamlWatcher."""
+"""Unit-тесты атомарности reload в DSLYamlWatcher."""
 
 from __future__ import annotations
 

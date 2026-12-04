@@ -1,4 +1,4 @@
-"""Pipeline round-trip: ``to_yaml()`` ↔ ``load_pipeline_from_yaml()`` (Wave 18.U3).
+"""Pipeline round-trip: ``to_yaml`` ↔ ``load_pipeline_from_yaml`` (.U3).
 
 Покрытие:
     * Pipeline c 15+ процессорами, имеющими ``to_spec()`` (redirect /

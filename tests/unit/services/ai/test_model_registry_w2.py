@@ -1,6 +1,6 @@
-"""Тесты S32 W2: ModelRecord capability-tags + LiteLLMGateway dynamic routing.
+"""Тесты: ModelRecord capability-tags + LiteLLMGateway dynamic routing.
 
-Wave: ``[wave:s32/w2]``.
+Wave: ````.
 """
 
 from __future__ import annotations

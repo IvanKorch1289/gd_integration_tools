@@ -1,6 +1,6 @@
 """Tests for ``src.backend.core.di.providers.scheduler``.
 
-S170 NEW (Milestone 1) — scheduler domain provider.
+scheduler domain provider.
 """
 
 from __future__ import annotations

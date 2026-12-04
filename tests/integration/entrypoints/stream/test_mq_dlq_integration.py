@@ -1,4 +1,4 @@
-"""Integration tests для MQ subscribers DLQ handoff (cycle-5/D-AUDIT-504).
+"""Integration tests для MQ subscribers DLQ handoff (D-AUDIT-504).
 
 Тесты верифицируют end-to-end flow без mock'ов внутренних компонент:
 реальный :class:`InMemoryDLQWriter` + реальный :class:`FanoutDLQWriter`
@@ -99,7 +99,7 @@ def integration_fixture() -> Any:
 
 
 class TestSubscribersFanoutDLQIntegration:
-    """cycle-5/D-AUDIT-504: real FanoutDLQWriter получает все poison messages."""
+    """D-AUDIT-504: real FanoutDLQWriter получает все poison messages."""
 
     @pytest.mark.asyncio
     async def test_redis_invalid_body_writes_to_both_writers(
@@ -147,7 +147,7 @@ class TestSubscribersFanoutDLQIntegration:
 
 
 class TestInvokerSubscribersFanoutDLQIntegration:
-    """cycle-5/D-AUDIT-504: real FanoutDLQWriter для invoker pathway."""
+    """D-AUDIT-504: real FanoutDLQWriter для invoker pathway."""
 
     @pytest.mark.asyncio
     async def test_redis_invalid_body_writes_to_both_writers(
@@ -200,7 +200,7 @@ class TestInvokerSubscribersFanoutDLQIntegration:
 
 
 class TestEnvelopeStructureIntegration:
-    """cycle-5/D-AUDIT-504: structure envelope соответствует :class:`DLQEnvelope`."""
+    """D-AUDIT-504: structure envelope соответствует :class:`DLQEnvelope`."""
 
     @pytest.mark.asyncio
     async def test_envelope_has_required_fields(self, integration_fixture: Any) -> None:

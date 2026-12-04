@@ -1,10 +1,10 @@
 """Unit-тесты атомарности transactional outbox-паттерна.
 
-Проверяют главный инвариант DoD-4 Sprint 16:
+Проверяют главный инвариант DoD-4:
 запись `outbox_messages` происходит в одной транзакции с бизнес-данными.
 При rollback откатываются обе записи; при commit — обе сохранены.
 
-Wave: ``[wave:s16/k2-w2-outbox-tx-atomic]``.
+Wave: ````.
 """
 
 from __future__ import annotations

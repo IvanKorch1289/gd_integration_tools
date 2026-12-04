@@ -1,4 +1,4 @@
-"""E2E test scaffold for CdcPostgresLogicalSource (Cycle 14).
+"""E2E test scaffold for CdcPostgresLogicalSource.
 
 Реальная live-verification против in-process Postgres (testgres) или
 Docker Postgres. Текущий scaffold — mock-based с явными skip-маркерами
@@ -6,11 +6,11 @@ Docker Postgres. Текущий scaffold — mock-based с явными skip-м�
 production dependency).
 
 Что покрывает:
-- LSN tracking через at-least-once feedback loop (Cycle 22 P0-2 fix).
+- LSN tracking через at-least-once feedback loop.
 - Slot DDL idempotency (re-run tolerates "slot already exists").
 - CursorStore durability (last_lsn read/write roundtrip).
 - mode='full' → marker event only (snapshot dump — out of scope, см.
-  Cycle 17 doc fix).
+  doc fix).
 
 Запуск::
 
@@ -23,7 +23,7 @@ production dependency).
       tests/integration/infrastructure/sources/test_cdc_postgres_logical_e2e.py -v
 
 Note: ``testgres`` не установлен (Ponytail-YAGNI). Live path — scaffold для
-будущего Sprint 180+ когда test infrastructure добавится.
+будущего когда test infrastructure добавится.
 """
 
 from __future__ import annotations
@@ -73,7 +73,7 @@ class TestCdcPostgresLogicalModes:
 
 
 class TestCdcCursorStoreDurability:
-    """LSN durable storage roundtrip (Cycle 22 P0-2)."""
+    """LSN durable storage roundtrip."""
 
     @pytest.mark.asyncio
     async def test_cursor_store_roundtrip(self) -> None:
@@ -148,7 +148,7 @@ class TestCdcPostgresSourceFactory:
         assert source.mode == "delta"
 
     def test_mode_full_marker_only(self, source: CdcPostgresLogicalSource) -> None:
-        """mode='full' — marker-only (см. Cycle 17 doc fix).
+        """mode='full' — marker-only (см. doc fix).
 
         Реальный row-dump не реализован (Ponytail: explicit doc-only fix).
         """

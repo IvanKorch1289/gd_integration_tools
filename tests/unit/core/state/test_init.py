@@ -1,4 +1,4 @@
-"""Unit-тесты ``core.state`` — coverage ratchet (S48 W22).
+"""Unit-тесты ``core.state`` — coverage ratchet.
 
 core/state/__init__.py — facade для runtime-состояния приложения:
 ``blocked_routes`` и ``disabled_feature_flags`` мутабельные dict'ы,

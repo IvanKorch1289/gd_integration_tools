@@ -1,4 +1,4 @@
-"""VCR-style cassette decorator для testkit (Sprint 10 K5 W6, EXT-5.5).
+"""VCR-style cassette decorator для testkit (EXT-5.5).
 
 Декоратор ``@cassette(path)`` оборачивает test-функцию: при первом
 запуске запись HTTP-вызовов в YAML-файл, при повторных запусках —

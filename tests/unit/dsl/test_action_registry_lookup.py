@@ -1,4 +1,4 @@
-"""ActionHandlerRegistry lookup & middleware methods (cycle 61).
+"""ActionHandlerRegistry lookup & middleware methods.
 
 Coverage of public methods that existing test_action_registry.py doesn't cover:
 - get_metadata (lookup by action name)
@@ -20,7 +20,7 @@ pytestmark = pytest.mark.unit
 
 
 class TestActionHandlerRegistryLookup:
-    """Lookup + middleware methods — round 61 test contract."""
+    """Lookup + middleware methods — test contract."""
 
     @pytest.fixture
     def registry(self):
@@ -86,7 +86,7 @@ class TestActionHandlerRegistryLookup:
     def test_register_with_metadata_action_mismatch_raises(
         self, registry, sample_handler
     ) -> None:
-        """ValueError when metadata.action != action argument (cycle 133 invariant)."""
+        """ValueError when metadata.action != action argument (invariant)."""
         from src.backend.core.interfaces.action_dispatcher import ActionMetadata
         from src.backend.dsl.commands.action_registry import ActionHandlerSpec
 

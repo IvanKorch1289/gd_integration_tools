@@ -1,4 +1,4 @@
-"""Unit-тесты FormatConvertersMixin (S40 W1 — JSON/CSV/XML/YAML/Excel).
+"""Unit-тесты FormatConvertersMixin (JSON/CSV/XML/YAML/Excel).
 
 Покрытие для каждого из 10 методов:
     * test_<method>_basic: dict → format → обратно, проверка результата.
@@ -92,7 +92,7 @@ class TestMixinRegistration:
             "to_jwt",
             "to_bencode",
             "from_bencode",
-            # S40 W4 FINAL (5 → 40/40)
+            # (5 → 40/40)
             "from_jwt",
             "to_compact_json",
             "to_protobuf_like",
@@ -506,7 +506,7 @@ class TestChaining:
         assert len(result._processors) == 3
 
 
-# ─── Parquet (S40 W2) ─────────────────────────────────────────────────
+# ─── Parquet ─────────────────────────────────────────────────
 
 
 class TestToParquet:
@@ -577,7 +577,7 @@ class TestFromParquet:
         assert ex2.out_message.body == data
 
 
-# ─── MessagePack (S40 W2) ─────────────────────────────────────────────
+# ─── MessagePack ─────────────────────────────────────────────
 
 
 class TestToMsgpack:
@@ -635,7 +635,7 @@ class TestFromMsgpack:
         assert ex2.out_message.body == data
 
 
-# ─── TOML (S40 W2) ────────────────────────────────────────────────────
+# ─── TOML ────────────────────────────────────────────────────
 
 
 class TestToToml:
@@ -702,7 +702,7 @@ class TestFromToml:
         assert ex2.out_message.body == data
 
 
-# ─── INI (S40 W2) ──────────────────────────────────────────────────────
+# ─── INI ──────────────────────────────────────────────────────
 
 
 class TestToIni:
@@ -761,7 +761,7 @@ class TestFromIni:
         assert ex.out_message.body["s"]["k"] == "v"
 
 
-# ─── Base64 (S40 W2) ──────────────────────────────────────────────────
+# ─── Base64 ──────────────────────────────────────────────────
 
 
 class TestToBase64:
@@ -824,7 +824,7 @@ class TestFromBase64:
         assert ex2.out_message.body == original
 
 
-# ─── S40 W3: URL-encoding / HTML / Markdown / UUID / JWT / Bencode ───
+# ───: URL-encoding / HTML / Markdown / UUID / JWT / Bencode ───
 
 
 class TestToUrlEncoded:
@@ -1188,7 +1188,7 @@ class TestFromBencode:
         }
 
 
-# ─── S40 W4 FINAL: from_jwt / to_compact_json / to|from_protobuf_like / to_avro_like ──
+# ───: from_jwt / to_compact_json / to|from_protobuf_like / to_avro_like ──
 
 
 class TestFromJwt:

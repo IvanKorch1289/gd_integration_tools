@@ -1,4 +1,4 @@
-"""Unit-тесты ClickHouseBulkWriter (Sprint 9 K2 W2)."""
+"""Unit-тесты ClickHouseBulkWriter."""
 
 from __future__ import annotations
 
@@ -121,7 +121,7 @@ async def test_writer_start_idempotent() -> None:
     await writer.aclose()
 
 
-# ── S-30 (Wave 13, Q18): allowlist-валидация имени таблицы ──
+# ── S-30 (Q18): allowlist-валидация имени таблицы ──
 
 
 @pytest.mark.unit

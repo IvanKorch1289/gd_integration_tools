@@ -1,4 +1,4 @@
-"""Unit-тесты ``services.ai.document_parsers`` — coverage ratchet (Post-Plan A Sprint 14).
+"""Unit-тесты ``services.ai.document_parsers`` — coverage ratchet (Post-Plan A).
 
 core/ai/document_parsers service package facade: re-exports 3 symbols
 (SUPPORTED_MIME_TYPES frozenset, parse_document function, sniff_mime function).

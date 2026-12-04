@@ -1,4 +1,4 @@
-"""S111 W3 — тесты для ``tools/check_audit_deprecation.py`` (TD-004 allowlist).
+"""тесты для ``tools/check_audit_deprecation.py`` (TD-004 allowlist).
 
 Покрывают:
 1. ``LEGITIMATE_MIXIN_FILES`` существует и содержит 8 файлов.
@@ -39,9 +39,9 @@ def _load_module():
 
 
 def test_legitimate_mixin_files_constant_exists() -> None:
-    """``LEGITIMATE_MIXIN_FILES`` — constant с 14 mixin/stub файлами (S111 W3 + S155 + S121 W1).
+    """``LEGITIMATE_MIXIN_FILES`` — constant с 14 mixin/stub файлами.
 
-    S121 W1: расширен 5 class-internal dual-emit (observability middleware,
+    расширен 5 class-internal dual-emit (observability middleware,
     card_tokenize/pii_erase DSL processors, pii/facade service, hitl_service
     workflow service).
     """
@@ -50,8 +50,8 @@ def test_legitimate_mixin_files_constant_exists() -> None:
     assert isinstance(mod.LEGITIMATE_MIXIN_FILES, tuple)
     assert len(mod.LEGITIMATE_MIXIN_FILES) == 14
 
-    # S111 W3: файлы могут быть в core/security, core/net, или
-    # class-internal dual-emit (S121 W1: middleware/dsl/services).
+    # файлы могут быть в core/security, core/net, или
+    # class-internal dual-emit (middleware/dsl/services).
     allowed_prefixes = (
         "src/backend/core/",
         "src/backend/entrypoints/",
@@ -68,7 +68,7 @@ def test_legitimate_mixin_files_constant_exists() -> None:
 def test_legitimate_mixin_files_contain_expected_dual_emit_files() -> None:
     """Allowlist содержит известные dual-emit файлы (TD-004 audit).
 
-    S121 W1: расширен 5 классов с class-internal dual-emit pattern
+    расширен 5 классов с class-internal dual-emit pattern
     (self._emit_audit внутри собственного class):
     - observability.py — middleware
     - card_tokenize.py + pii_erase.py — DSL processors
@@ -115,7 +115,7 @@ def test_audit_deprecation_checker_exits_zero_in_strict() -> None:
 
 
 def test_audit_deprecation_checker_json_includes_allowlist_count() -> None:
-    """``--json`` вывод содержит ``allowlisted_files`` field = 14 (S121 W1)."""
+    """``--json`` вывод содержит ``allowlisted_files`` field = 14."""
     result = subprocess.run(
         [".venv/bin/python", str(_TOOL_PATH), "--json"],
         cwd=_REPO_ROOT,

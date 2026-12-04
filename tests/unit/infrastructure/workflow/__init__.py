@@ -1,1 +1,1 @@
-"""Тесты infrastructure/workflow (Sprint 4 К3-D)."""
+"""Тесты infrastructure/workflow (К3-D)."""

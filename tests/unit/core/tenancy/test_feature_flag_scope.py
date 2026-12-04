@@ -1,4 +1,4 @@
-"""Sprint 7 Team T5 — unit-тесты TenantFeatureFlagResolver.
+"""Team T5 — unit-тесты TenantFeatureFlagResolver.
 
 Покрывает:
     1. Без provider → fallback на локальный feature_flags.
@@ -206,7 +206,7 @@ async def test_local_registry_read_dynamically(monkeypatch: pytest.MonkeyPatch) 
     До фикса реестр кэшировался при первом обращении (``self._local_features
     = feature_flags``): подмена ``feature_flags`` в модуле после первого
     чтения не влияла на резолвер — тот же класс order-dependent падений,
-    что закрыт в ``core/feature_flags/service.py`` (волна 34/35).
+    что закрыт в ``core/feature_flags/service.py`` (35).
     """
     from src.backend.core.config import features as features_module
 

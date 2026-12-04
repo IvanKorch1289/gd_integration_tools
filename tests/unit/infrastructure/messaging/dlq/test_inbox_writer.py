@@ -1,4 +1,4 @@
-"""S-30 (Wave 13, Q18): allowlist-валидация имени таблицы в InboxDLQWriter.
+"""S-30 (Q18): allowlist-валидация имени таблицы в InboxDLQWriter.
 
 Имя таблицы подставляется в ``INSERT INTO {table}`` через f-string
 (bind-параметры применимы только к значениям) → невалидное имя должно

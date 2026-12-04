@@ -1,4 +1,4 @@
-"""Focused tests для RecipientList/LoadBalancer/DynamicRouter × DeadlineBudget admission control (Sprint 12, ADR-0305).
+"""Focused tests для RecipientList/LoadBalancer/DynamicRouter × DeadlineBudget admission control (ADR-0305).
 
 Все три процессора — aggregators без собственного timeout. Deadline
 integration сводится к admission control на входе через

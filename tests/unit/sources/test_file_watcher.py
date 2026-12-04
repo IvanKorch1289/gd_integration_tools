@@ -1,4 +1,4 @@
-"""W23.3 — FileWatcherSource (integration через tmp_path)."""
+"""FileWatcherSource (integration через tmp_path)."""
 
 from __future__ import annotations
 

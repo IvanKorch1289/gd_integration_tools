@@ -1,13 +1,13 @@
 """Regression test: HttpClient circuit breaker wiring.
 
 History:
-* S127 W1 removed the unused ``self.circuit_breaker = get_circuit_breaker()``
+* removed the unused ``self.circuit_breaker = get_circuit_breaker``
   from ``HttpClient.__init__``. The instance attribute was pure dead code
   (and ``core.utils.circuit_breaker`` import that fed it was deprecated).
-* S140-W5 (``924a48d``) re-added the assignment as part of CB consolidation
-  (S43), making ``self.circuit_breaker`` actively used in
+* (``924a48d``) re-added the assignment as part of CB consolidation
+, making ``self.circuit_breaker`` actively used in
   ``request_mixin.py:117`` (``async with self.circuit_breaker.guard()``).
-* S163 W31: test updated — verify CB IS correctly wired (positive test),
+*: test updated — verify CB IS correctly wired (positive test),
   not absent. Matches current canonical pattern.
 
 Tests enforce:
@@ -60,9 +60,9 @@ class TestHttpClientDeadCodeRemoved:
         )
 
     def test_circuit_breaker_attribute_wired(self) -> None:
-        """S163 W31: verify ``self.circuit_breaker`` IS wired (S140-W5+).
+        """verify ``self.circuit_breaker`` IS wired.
 
-        S140-W5 (``924a48d``) restored ``self.circuit_breaker = ...`` as
+        (``924a48d``) restored ``self.circuit_breaker = ...`` as
         actively-used CB (see ``request_mixin.py:117`` where it's used via
         ``async with self.circuit_breaker.guard():``). The test now verifies
         CB IS wired correctly (positive assertion), not that it's absent.
@@ -88,7 +88,7 @@ class TestHttpClientDeadCodeRemoved:
             CircuitOpen,
         )
 
-        # All public names must be present (S100+ canonical).
+        # All public names must be present (canonical).
         assert Breaker is not None
         assert BreakerRegistry is not None
         assert BreakerSpec is not None
@@ -108,7 +108,7 @@ class TestDeprecatedShimRemoved:
 
 
 class TestLayerLinterNoRegression:
-    """S127 W1 must not introduce NEW layer violations."""
+    """must not introduce NEW layer violations."""
 
     def test_extensions_layer_linter_clean(self) -> None:
         """After ``--prune-allowlist``, extensions must have 0 NEW violations."""

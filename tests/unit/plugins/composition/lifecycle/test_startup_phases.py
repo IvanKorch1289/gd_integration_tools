@@ -1,4 +1,4 @@
-"""Sprint 19 iteration 10: startup_phases smoke test.
+"""iteration 10: startup_phases smoke test.
 
 Verifies:
 * STARTUP_PHASES list has 19 phases in correct order
@@ -25,10 +25,10 @@ from src.backend.plugins.composition.lifecycle.startup_phases import (
 def test_startup_phases_count() -> None:
     """STARTUP_PHASES: 21 фаза (6 obs + 3 infra + 1 extensions + 11 services).
 
-    Cycle 271: добавляется ``services.phase_ai_safety_cleanup`` — cleanup-loop
+    добавляется ``services.phase_ai_safety_cleanup`` — cleanup-loop
     для AI-workspace (R-V15-11) больше не остаётся незапущенным.
 
-    Волна 36 (P2-1): добавлена фаза ``extensions.phase_extension_resources`` —
+    (P2-1): добавлена фаза ``extensions.phase_extension_resources``
     pre-load ресурсов расширений (ADR-0457): тяжёлый импорт уходит из
     request-path, поломка расширения видна в логах старта.
 
@@ -92,7 +92,7 @@ def test_startup_phases_order_infrastructure_second() -> None:
         assert STARTUP_PHASES[i].__module__ == infrastructure.__name__, (
             f"Phase {i} should be infrastructure, got {STARTUP_PHASES[i].__module__}"
         )
-    # After infrastructure: фаза расширений (P2-1 волны 36), затем services.
+    # After infrastructure: фаза расширений (P2-1), затем services.
     if obs_count + infra_count < len(STARTUP_PHASES):
         assert (
             STARTUP_PHASES[obs_count + infra_count].__module__ == extensions.__name__

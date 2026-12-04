@@ -49,9 +49,7 @@ sys.modules["src.backend.infrastructure.resilience.region_health"] = _rh
 _spec_rh.loader.exec_module(_rh)
 
 Region = _rr.Region
-RegionHealthChecker = (
-    _rh.RegionHealthChecker
-)  # S168 W11 P2-6: extracted to region_health.py
+RegionHealthChecker = _rh.RegionHealthChecker
 RegionRouter = _rr.RegionRouter
 RegionStatus = _rr.RegionStatus
 get_active_region = _rr.get_active_region

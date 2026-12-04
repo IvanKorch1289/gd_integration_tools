@@ -1,4 +1,4 @@
-"""Unit-тесты cycle 33 B-01/B-03 fix: authz fail-open → deny-by-default.
+"""Unit-тесты B-01/B-03 fix: authz fail-open → deny-by-default.
 
 B-01: ``_is_enabled()`` — раньше возвращал ``False`` при исключении из
 ``get_feature_flag_service()`` → ``authorize()`` дальше делал allow без

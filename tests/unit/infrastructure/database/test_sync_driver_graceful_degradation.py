@@ -1,8 +1,8 @@
-"""Wave 13 Q9 — graceful degradation sync-engine при неразрешимом драйвере.
+"""Q9 — graceful degradation sync-engine при неразрешимом драйвере.
 
 Контракт (Wave F.3, async-first): если sync-драйвер недоступен, старт НЕ
 валится — ``sync_engine=None``, warning в лог, async-путь продолжает
-работать. Wave 13 Q9 добавил в этот сценарий ``DatabaseDriverError``
+работать. Q9 добавил в этот сценарий ``DatabaseDriverError``
 (драйвер не объявлен ни в одном extra проекта) — раньше такой случай
 доходил до рантайма как ``ModuleNotFoundError`` внутри SQLAlchemy.
 """

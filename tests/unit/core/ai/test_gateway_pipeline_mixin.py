@@ -1,7 +1,7 @@
-"""Unit tests for :class:`PipelineStepsMixin` (S41 W2, S38 P1.1b).
+"""Unit tests for :class:`PipelineStepsMixin` (.1b).
 
 Эти тесты фокусируются на mixin-методах напрямую, без участия фасада
-:class:`AIGateway`. Wave 1 (``test_gateway_pipeline.py``) уже покрыл
+:class:`AIGateway`. (``test_gateway_pipeline.py``) уже покрыл
 end-to-end pipeline через ``gateway.invoke()`` — здесь проверяем
 контракты отдельных шагов и helper-функций.
 
@@ -217,7 +217,7 @@ async def test_resolve_policy_none_in_soft_mode_returns_none(
 ) -> None:
     """При ``ai_policy_enforce=False`` — ``None`` без ошибки.
 
-    S44 W19 (agent audit S143 W2 follow-up): feature flag default
+    (agent audit follow-up): feature flag default
     flipped False→True via commit 9164a5918. This test now explicitly
     patches the flag to False to test the soft-mode contract.
     """
@@ -261,7 +261,7 @@ async def test_check_capability_no_gate_fails_closed_in_production() -> None:
 async def test_check_capability_no_gate_allows_in_dev(
     monkeypatch: pytest.MonkeyPatch,
 ) -> None:
-    """P0-S4: dev (ai_policy_enforce=False) → backward-compat silent allow."""
+    """dev (ai_policy_enforce=False) → backward-compat silent allow."""
     mixin = _make_mixin()
     req = AIRequest(
         workflow_id="wf", tenant_id="t", correlation_id="c", prompt_inline="hi"
@@ -308,7 +308,7 @@ async def test_check_capability_async_check_awaited() -> None:
 @pytest.mark.unit
 @pytest.mark.asyncio
 async def test_check_capability_gate_without_check_attr_fails_closed() -> None:
-    """P0-S4: CapabilityGate без метода ``check`` → fail-closed в production."""
+    """CapabilityGate без метода ``check`` → fail-closed в production."""
     gate = MagicMock(spec=[])  # no `check` attribute
     mixin = _make_mixin(_capability_gate=gate)
     req = AIRequest(
@@ -332,10 +332,10 @@ async def test_input_sanitizers_no_sanitizer_returns_prompt(
 
     Тест патчит presidio-резолв чтобы вернуть None (имитация «Presidio недоступен»).
 
-    S44 W27 (S44 W2 follow-up): patch target moved from
+    patch target moved from
     ``src.backend.services.ai.pii.presidio_analyzer.get_presidio_sanitizer_adapter``
     to ``src.backend.core.api.extensions.get_presidio_sanitizer_adapter``
-    after the S44 W2 facade consolidation.
+    after the facade consolidation.
     """
     mixin = _make_mixin()
     with patch(
@@ -393,7 +393,7 @@ async def test_input_sanitizers_runtime_error_failsoft_in_dev(
     caplog: pytest.LogCaptureFixture,
     monkeypatch: pytest.MonkeyPatch,
 ) -> None:
-    """P0-S5: dev (ai_policy_enforce=False) → fail-soft (original prompt)."""
+    """dev (ai_policy_enforce=False) → fail-soft (original prompt)."""
     sanitizer = _FakeSanitizer(fail=True)
     mixin = _make_mixin(_sanitizer=sanitizer)
     monkeypatch.setattr(
@@ -414,7 +414,7 @@ async def test_input_sanitizers_runtime_error_failsoft_in_dev(
 async def test_input_sanitizers_generic_exception_fails_closed_in_production(
     basic_request: AIRequest,
 ) -> None:
-    """P0-S5: Generic Exception в sanitizer → fail-closed в production."""
+    """Generic Exception в sanitizer → fail-closed в production."""
 
     class _BadSanitizer:
         async def sanitize_async(self, text: str, **kwargs: Any) -> Any:
@@ -430,7 +430,7 @@ async def test_input_sanitizers_generic_exception_fails_closed_in_production(
 async def test_input_sanitizers_generic_exception_failsoft_in_dev(
     basic_request: AIRequest, monkeypatch: pytest.MonkeyPatch
 ) -> None:
-    """P0-S5: dev (ai_policy_enforce=False) → fail-soft на original prompt."""
+    """dev (ai_policy_enforce=False) → fail-soft на original prompt."""
 
     class _BadSanitizer:
         async def sanitize_async(self, text: str, **kwargs: Any) -> Any:
@@ -597,7 +597,7 @@ async def test_render_prompt_under_limit_unchanged() -> None:
 async def test_render_prompt_over_limit_truncates_with_tiktoken() -> None:
     """При превышении budget и доступном tiktoken — token-level truncation.
 
-    S44 W19 (agent audit S172 M7.1 follow-up): BudgetSpec has new
+    (agent audit follow-up): BudgetSpec has new
     cross-field invariant ``max_tokens_prompt >= max_tokens_completion``.
     To get a TINY prompt budget that still satisfies the invariant,
     set completion=2 (then prompt must be >= 2; using prompt=2 keeps
@@ -630,7 +630,7 @@ async def test_render_prompt_over_limit_truncates_with_tiktoken() -> None:
 async def test_render_prompt_over_limit_fallback_no_tiktoken() -> None:
     """При недоступности tiktoken — char-level fallback (truncated marker).
 
-    S44 W19: max_tokens_prompt=2 satisfies new invariant (prompt>=completion)
+    max_tokens_prompt=2 satisfies new invariant (prompt>=completion)
     only when completion is also tiny. Use completion=2, prompt=2.
     """
     mixin = _make_mixin()

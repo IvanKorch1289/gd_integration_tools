@@ -1,4 +1,4 @@
-"""Unit-тесты EventBusPublishProcessor runtime (S133 W4).
+"""Unit-тесты EventBusPublishProcessor runtime.
 
 Покрытие:
     * feature-flag OFF → no-op.

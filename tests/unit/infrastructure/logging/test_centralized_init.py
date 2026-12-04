@@ -1,4 +1,4 @@
-"""Centralized logging init regression tests (cycle 161 audit).
+"""Centralized logging init regression tests (audit).
 
 Проверяет, что :func:`init_application_logging` корректно настраивает
 весь logging-стек одной функцией — backend + SinkRouter — в порядке,
@@ -82,7 +82,7 @@ class TestInitApplicationLoggingFailureTolerant:
         """Backend accepts any level string (default 'INFO' если unrecognized).
 
         Это сознательная policy: backend лучше работать с произвольным
-        уровнем, чем крашить startup (cycle 161 audit). Если нужен strict
+        уровнем, чем крашить startup (audit). Если нужен strict
         validation — добавляется в factory._VALID_LEVELS whitelist в ADR.
         """
         # НЕ должно raise — startup должен быть failure-tolerant.

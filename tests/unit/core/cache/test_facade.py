@@ -1,6 +1,6 @@
-"""Tests for core.UnifiedCacheFacade ABC (cycle 167 Stage 4).
+"""Tests for core.UnifiedCacheFacade ABC (Stage 4).
 
-Cycle 167: concrete impls (MemoryCacheFacade, FallbackCacheFacade,
+concrete impls (MemoryCacheFacade, FallbackCacheFacade,
 RedisCacheFacade) REMOVED из ``core.cache.facade``. Тесты для ABC
 используют mock backend implementations (mock UnifiedCacheFacade impl).
 
@@ -215,7 +215,7 @@ def test_cache_invalidation_policy_validation() -> None:
 async def test_fallback_chain_with_mock_impls() -> None:
     """Fallback pattern: если primary fails, fallback возвращает значение.
 
-    Cycle 167: используем mock impls вместо удалённых
+    используем mock impls вместо удалённых
     FallbackCacheFacade.
     """
     primary = _FailingFacade()
@@ -254,17 +254,17 @@ async def test_fallback_chain_redis_to_memory_simulation() -> None:
     assert value == b"value"
 
 
-# ─────────────── Cycle 164 verification (cycle 167 regression) ───────────────
+# ─────────────── verification (regression) ───────────────
 
 
 def test_cycle_164_concrete_subclasses_removed() -> None:
-    """Cycle 164 (Stage 6) + Cycle 167 (Stage 4): concrete impls REMOVED.
+    """(Stage 6) + (Stage 4): concrete impls REMOVED.
 
     ADR-0352 Stage 4 REMOVED:
     - MemoryCacheFacade
     - FallbackCacheFacade
     - RedisCacheFacade
-    - DiskCacheFacade (cycle 164)
+    - DiskCacheFacade
     """
     import pytest
 

@@ -1,4 +1,4 @@
-"""Unit tests для pydash-based EIP processors (Sprint 57 W2).
+"""Unit tests для pydash-based EIP processors.
 
 Coverage:
 * PydashGetProcessor — 4 tests

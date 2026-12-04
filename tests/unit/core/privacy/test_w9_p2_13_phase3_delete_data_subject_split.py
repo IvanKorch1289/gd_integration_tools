@@ -1,4 +1,4 @@
-"""Focused tests: W9 P2-13 Phase 3 — core/privacy/delete_data_subject god-module split.
+"""Focused tests: — core/privacy/delete_data_subject god-module split.
 
 Проверяет:
 1. Все 11 публичных имён доступны из обоих путей (core.privacy + core.privacy.delete_data_subject).

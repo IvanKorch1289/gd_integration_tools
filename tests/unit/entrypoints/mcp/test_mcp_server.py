@@ -77,7 +77,7 @@ def test_create_mcp_server() -> None:
     assert server is not None
 
 
-# === Unit tests (Wave 41 coverage push) ===
+# === Unit tests (coverage push) ===
 
 
 # ── _check_mcp_tool_authz: dispatch policy for MCP tool calls ─────────

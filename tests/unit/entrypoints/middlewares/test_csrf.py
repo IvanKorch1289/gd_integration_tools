@@ -1,4 +1,4 @@
-"""Unit tests for CSRFMiddleware (cycle 57 pure ASGI)."""
+"""Unit tests for CSRFMiddleware."""
 
 from __future__ import annotations
 
@@ -61,7 +61,7 @@ def _make_receive():
 
 
 class TestCSRFMiddleware:
-    """Tests for :class:`CSRFMiddleware` (cycle 57 pure ASGI)."""
+    """Tests for :class:`CSRFMiddleware`."""
 
     @pytest.fixture
     def middleware(self) -> CSRFMiddleware:
@@ -125,7 +125,7 @@ class TestCSRFMiddleware:
     async def test_post_without_csrf_returns_403(
         self, middleware: CSRFMiddleware
     ) -> None:
-        """POST без CSRF token → 403 (no-raise, cycle 39 pattern)."""
+        """POST без CSRF token → 403 (no-raise, pattern)."""
         app = AsyncMock()
 
         async def downstream(scope, receive, send):
@@ -149,7 +149,7 @@ class TestCSRFMiddleware:
     async def test_post_with_matching_csrf_passes(
         self, middleware: CSRFMiddleware
     ) -> None:
-        """POST с matching cookie+header → 200 (cycle 57 invariant)."""
+        """POST с matching cookie+header → 200 (invariant)."""
         app = AsyncMock()
         app.side_effect = _downstream_ok()
         middleware.app = app
@@ -348,7 +348,7 @@ class TestCSRFMiddleware:
 
 
 class TestCSRFMiddlewarePureASGI:
-    """Cycle 57: pure ASGI regression-тесты для CSRFMiddleware."""
+    """pure ASGI regression-тесты для CSRFMiddleware."""
 
     @pytest.fixture
     def middleware(self) -> CSRFMiddleware:
@@ -379,7 +379,7 @@ class TestCSRFMiddlewarePureASGI:
     async def test_does_not_call_downstream_when_csrf_invalid(
         self, middleware: CSRFMiddleware
     ) -> None:
-        """Cycle 57 invariant: при CSRF invalid downstream НЕ вызывается."""
+        """invariant: при CSRF invalid downstream НЕ вызывается."""
         call_count = 0
 
         async def downstream(scope, receive, send):
@@ -427,7 +427,7 @@ class TestCSRFMiddlewarePureASGI:
     async def test_body_unchanged_in_safe_method(
         self, middleware: CSRFMiddleware
     ) -> None:
-        """Cycle 57 invariant: body не модифицируется в safe method pass-through."""
+        """invariant: body не модифицируется в safe method pass-through."""
         app = AsyncMock()
         app.side_effect = _downstream_ok(body=b"original")
         middleware.app = app

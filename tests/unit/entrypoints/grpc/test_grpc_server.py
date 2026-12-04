@@ -34,7 +34,7 @@ def _install_protobuf_stubs() -> None:
         if name not in sys.modules:
             mod = types.ModuleType(name)
 
-            # D-AUDIT-20201 (cycle 202): real `def` для methods
+            # D-AUDIT-20201: real `def` для methods
             # (MagicMock auto-creates attrs → hasattr always True).
             # Empty stub classes для Invoker/FileStream (no methods to
             # patch в test scope); OrderService classes полные.
@@ -133,7 +133,7 @@ def test_base_grpc_servicer_init(grpc_server_module) -> None:
     assert servicer.logger is not None
 
 
-# === Unit tests (Wave 41 coverage push) ===
+# === Unit tests (coverage push) ===
 
 
 @pytest.mark.unit
@@ -160,7 +160,7 @@ def test_serialize_dict_returns_json(grpc_server_module) -> None:
 def test_load_tls_credentials_disabled_returns_none(grpc_server_module) -> None:
     """When tls_enabled=False on settings.grpc → return None (no TLS).
 
-    Note (S129 W2, Rule #124): ``_load_tls_credentials`` lives в
+    Note (Rule #124): ``_load_tls_credentials`` lives в
     ``grpc_server.server`` submodule (не в package ``__init__``), и его
     name-binding ``settings`` resolves в server module namespace.
     Патчить нужно ``server.settings``, не package ``settings``.
@@ -175,7 +175,7 @@ def test_load_tls_credentials_disabled_returns_none(grpc_server_module) -> None:
     assert result is None
 
 
-# ── D-AUDIT-20201: OrderService RPC method patching (cycle 202) ─────
+# ── D-AUDIT-20201: OrderService RPC method patching ─────
 
 
 @pytest.mark.unit
@@ -185,10 +185,10 @@ def test_order_service_servicer_methods_have_streaming_attrs(
     """OrderServiceServicer 7 RPC methods (per orders.proto) receive
     request_streaming/response_streaming=False after _patch_rpc_methods().
 
-    Cycle 188/194/198 fixes patches InvokerServiceServicer и
+    patches InvokerServiceServicer и
     FileServiceServicer, но OrderServiceServicer был MISSING →
     gRPC server падал с ``'OrderService' object has no attribute
-    'HelperMethods'`` при Invoke. Cycle 202 closes the gap.
+    'HelperMethods'`` при Invoke. closes the gap.
     """
     from src.backend.entrypoints.grpc.protobuf import orders_pb2_grpc
 
@@ -220,7 +220,7 @@ def test_order_service_stub_methods_have_streaming_attrs(grpc_server_module) -> 
 
     Stub методы назначаются в ``__init__`` (после class definition),
     поэтому D-AUDIT-18801 wrap __init__ патчит их post-assignment.
-    Cycle 202 добавляет OrderServiceStub в _stub_method_map.
+    добавляет OrderServiceStub в _stub_method_map.
     """
     from src.backend.entrypoints.grpc.protobuf import orders_pb2_grpc
 

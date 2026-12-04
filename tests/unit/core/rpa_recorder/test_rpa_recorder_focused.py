@@ -1,4 +1,4 @@
-"""Focused tests for ``core.rpa_recorder`` (Wave 3 #16)."""
+"""Focused tests for ``core.rpa_recorder``."""
 
 from __future__ import annotations
 

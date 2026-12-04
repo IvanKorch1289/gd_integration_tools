@@ -84,7 +84,7 @@ class TestPathTraversalError:
 
 
 class TestAllowedPathsSource:
-    """Wave 13 Q7 (A) — источники allowlist: env → конфиг → defaults.
+    """Q7 (A) — источники allowlist: env → конфиг → defaults.
 
     env ``DSL_ALLOWED_PATHS`` остаётся override'ом поверх конфига
     ``settings.dsl.allowed_paths`` (YAML-профиль).

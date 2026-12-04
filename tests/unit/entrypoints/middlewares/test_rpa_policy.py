@@ -1,9 +1,9 @@
-"""Tests for RpaPolicyMiddleware (S171 M6 — security middleware, cycle 40 pure ASGI).
+"""Tests for RpaPolicyMiddleware (security middleware, pure ASGI).
 
 Deny-by-default policy для /api/v1/rpa/* endpoints:
 - Block RCE-shaped operations unless explicit role granted
 - Audit all RPA requests (success and deny)
-- Optional IP allowlist (out of scope cycle 40)
+- Optional IP allowlist (out of scope)
 """
 
 from __future__ import annotations
@@ -78,7 +78,7 @@ class TestRpaPolicyMiddleware:
     async def test_allows_rpa_path_with_role(self) -> None:
         """/api/v1/rpa/* WITH role 'rpa.admin' → pass through.
 
-        Cycle 40: в pure ASGI auth middleware идёт OUTER (раньше) и
+        в pure ASGI auth middleware идёт OUTER (раньше) и
         устанавливает state['auth'] в scope ПЕРЕД тем, как rpa_policy
         __call__ отработает. Поэтому scope передаётся с уже
         установленным state['auth'].

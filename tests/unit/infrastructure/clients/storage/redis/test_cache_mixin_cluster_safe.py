@@ -1,8 +1,8 @@
-"""Wave 18 (ADR-0391): cluster-safe UNLINK в ``CacheMixin``.
+"""(ADR-0391): cluster-safe UNLINK в ``CacheMixin``.
 
 Регрессия (дефект 2, high): ``cache_delete()`` и ``cache_delete_pattern()``
 вызывали ``conn.unlink(*keys)`` — multi-key UNLINK. В RedisCluster это
-бросает ``CROSSSLOT`` (ключи попадают в разные hash-слоты). Волна 13
+бросает ``CROSSSLOT`` (ключи попадают в разные hash-слоты).
 починила только ``RedisBackend.delete`` — mixin остался непочиненным.
 
 Контракт: UNLINK вызывается ТОЛЬКО с одним ключом за вызов.

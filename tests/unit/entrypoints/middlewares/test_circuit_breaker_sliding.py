@@ -137,7 +137,7 @@ def test_get_policy_longest_prefix() -> None:
 
 
 def test_use_sliding_window_breaker_parameter_removed() -> None:
-    """S51 W2: ``use_sliding_window_breaker`` parameter removed per ADR-0271.
+    """``use_sliding_window_breaker`` parameter removed per ADR-0271.
 
     Parameter was deprecated in P2-R2, fully removed in S51 W2 after
     Phase 2c legacy deque path deprecation. CircuitBreakerMiddleware now

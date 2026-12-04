@@ -16,7 +16,7 @@ server-side mocking.
 * path-traversal (``..``, абсолютные, пустые) → ``ValueError``;
 * ``healthcheck`` → True на живой bucket;
 * ``ServiceError`` оборачивает boto-исключения;
-* переиспользование долгоживущего клиента между операциями (cycle 172, HIGH-01).
+* переиспользование долгоживущего клиента между операциями (HIGH-01).
 """
 
 # assert — стандартная идиома pytest
@@ -32,7 +32,7 @@ import pytest
 pytest.importorskip(
     "moto", reason="moto not in test deps; S124 W2 honest skip (TD-0244)"
 )
-# Cycle 172 (CRITICAL-06): aioboto3 заменён на aiobotocore — весь релизный ряд
+# (CRITICAL-06): aioboto3 заменён на aiobotocore — весь релизный ряд
 # aioboto3 жёстко пинит aiobotocore==2.x → botocore<1.40.62, что несовместимо
 # с зафиксированным botocore 1.43.75. aiobotocore 3.9.1 совместим и объявлен
 # прямой зависимостью (pyproject.toml).
@@ -223,7 +223,7 @@ def test_supports_presigned_true(storage: S3ObjectStorage) -> None:
 async def test_healthcheck_true_when_bucket_accessible(
     storage: S3ObjectStorage,
 ) -> None:
-    # Cycle 172: тест был написан против несуществующего ``healthcheck()`` и
+    # тест был написан против несуществующего ``healthcheck`` и
     # потому 100% скипался — дефект был невидим. Реальный контракт —
     # ``health()`` → ``HealthResult`` (см. ``HealthCheckable``).
     result = await storage.health()
@@ -275,7 +275,7 @@ async def test_key_with_double_slash_rejected(storage: S3ObjectStorage) -> None:
 async def test_factory_uses_s3_when_provider_not_local(moto_server: Any) -> None:
     """``get_object_storage`` возвращает S3-цепочку при provider != local.
 
-    Cycle 172: утверждение было написано против ``S3ObjectStorage`` напрямую,
+    утверждение было написано против ``S3ObjectStorage`` напрямую,
     но с cycle 171 (CRITICAL-03) фабрика оборачивает цепочку в
     ``TenantObjectStorage(FallbackObjectStorage(S3, LocalFS))``. Тест 100%
     скипался, поэтому устарел незамеченным.
@@ -322,7 +322,7 @@ async def test_factory_returns_local_when_provider_local() -> None:
     factory.get_local_fs_storage.cache_clear()
 
 
-# ── долгоживущий клиент (cycle 172, HIGH-01) ────────────────────────────
+# ── долгоживущий клиент (HIGH-01) ────────────────────────────
 
 
 async def test_client_is_reused_across_operations(storage: S3ObjectStorage) -> None:

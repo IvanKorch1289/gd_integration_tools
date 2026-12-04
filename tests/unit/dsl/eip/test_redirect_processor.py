@@ -1,4 +1,4 @@
-"""Unit-тесты RedirectProcessor (Wave 18.U3).
+"""Unit-тесты RedirectProcessor (.U3).
 
 Покрытие:
     * Все 5 источников URL (static / header / body_field / exchange_var / query_param).

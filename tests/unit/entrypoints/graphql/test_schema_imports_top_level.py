@@ -1,6 +1,6 @@
-"""S69 W3: tests для graphql/schema.py top-level dsl imports.
+"""tests для graphql/schema.py top-level dsl imports.
 
-S43 W2: ``test_top_level_dsl_imports`` skip после R8 facade refactor
+``test_top_level_dsl_imports`` skip после R8 facade refactor
 (graphql 825→31 LOC). Facade не имеет top-level dsl imports —
 они consolidated в ``core.api.extensions``. Тест проверял pre-R8
 архитектуру (825-LOC schema.py с inline resolvers).
@@ -57,11 +57,11 @@ def test_no_lazy_dsl_imports_in_resolvers() -> None:
 def test_top_level_dsl_imports() -> None:
     """Top-level imports section содержит 4 canonical dsl modules.
 
-    cycle-9/D-AUDIT-915 fix: schema.py grew with docstring (S168 W11
+    D-AUDIT-915 fix: schema.py grew with docstring (
     P2-4 DECISION block ~30 lines). Тест больше не привязан к "first
     30 lines"; проверяет наличие 4 canonical dsl imports в любом месте
     top-level (module-level) источника. Lazy imports в функциях НЕ
-    считаются (S69 W3 refactor).
+    считаются (refactor).
     """
     import ast
 
@@ -93,10 +93,10 @@ def test_top_level_dsl_imports() -> None:
 def test_no_duplicate_dsl_imports() -> None:
     """No duplicate dsl module imports (был get_tracer imported 2x).
 
-    cycle-9/D-AUDIT-915 fix: schema.py grew to 5 dsl imports (canonical
+    D-AUDIT-915 fix: schema.py grew to 5 dsl imports (canonical
     4 + 1 additional per concurrent work). Тест не привязан к
     фиксированному count=4, проверяет только отсутствие дубликатов.
-    Sprint 1.1 (L5 Security Chain): ``src.backend.dsl.engine.context``
+    (L5 Security Chain): ``src.backend.dsl.engine.context``
     добавлен к top-level imports (для ``ExecutionContext.from_auth``).
     Ожидаем 5 уникальных dsl submodule imports.
     """

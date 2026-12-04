@@ -1,4 +1,4 @@
-"""S59 W2 tests: Redis Sentinel connection path in connection_mixin.
+"""tests: Redis Sentinel connection path in connection_mixin.
 
 Per docs/security/MOBILE_JWT_PRODUCTION_FLIP_RUNBOOK.md, production HA
 requires Sentinel support. This test verifies the _build_client method

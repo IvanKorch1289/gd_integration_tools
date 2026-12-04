@@ -1,4 +1,4 @@
-"""Integration-тесты DSPy pipelines + reference dataset (K4 S6 W2).
+"""Integration-тесты DSPy pipelines + reference dataset.
 
 Запускает baseline + optimized eval по 3 critical-пайплайнам и проверяет
 lift против threshold (10% prod / 5% deferred). Mock LiteLLM не нужен —

@@ -1,4 +1,4 @@
-"""Tests для JWT blacklist Redis fallback (S189+)."""
+"""Tests для JWT blacklist Redis fallback."""
 
 from __future__ import annotations
 
@@ -14,7 +14,7 @@ pytestmark = pytest.mark.security
 class TestJWTBlacklistFallback:
     """Тесты JWT blacklist Redis fallback (переписаны под async facade).
 
-    История: старые sync-тесты (S189+) вызывали async-методы без await —
+    История: старые sync-тесты вызывали async-методы без await
     не работали с момента появления async facade (B-NEW-3, 2026-09-05).
     """
 
@@ -118,7 +118,7 @@ class TestJWTBlacklistFallback:
 
 
 class TestInMemoryJwtBlacklistTTLCache:
-    """S210 Cycle 1 regression: TTLCache + Lock correctness."""
+    """S210 regression: TTLCache + Lock correctness."""
 
     @pytest.mark.asyncio
     async def test_revoke_unrevoke_is_revoked(self) -> None:

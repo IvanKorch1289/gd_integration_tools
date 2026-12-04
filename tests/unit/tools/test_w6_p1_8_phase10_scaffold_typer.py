@@ -1,4 +1,4 @@
-"""Focused tests: W6 P1-8 Phase 10 — tools/scaffold.py argparse → typer+rich.
+"""Focused tests: — tools/scaffold.py argparse → typer+rich.
 
 Validation:
 1. Typer app help output (3 subcommands: processor/service/route).

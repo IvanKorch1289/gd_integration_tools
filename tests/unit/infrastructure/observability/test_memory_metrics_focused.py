@@ -1,4 +1,4 @@
-"""Focused tests for MemoryMetricsBackend (PERF-6.6 Sprint 15 coverage ratchet).
+"""Focused tests for MemoryMetricsBackend (PERF-6.6 coverage ratchet).
 
 Coverage target: memory_metrics.py 64% → 70%+.
 """

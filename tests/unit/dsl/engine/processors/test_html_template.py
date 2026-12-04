@@ -1,4 +1,4 @@
-"""Unit-тесты HtmlTemplateProcessor — Wave [wave:s5/k3-w1-processor-pack-1]."""
+"""Unit-тесты HtmlTemplateProcessor."""
 
 from __future__ import annotations
 

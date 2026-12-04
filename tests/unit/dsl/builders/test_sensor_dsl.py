@@ -1,6 +1,6 @@
-"""Unit tests для sensor DSL coverage (S55 W6).
+"""Unit tests для sensor DSL coverage.
 
-Verifies that all S55 EIP + sensor + trigger DSL methods are exposed
+Verifies that all EIP + sensor + trigger DSL methods are exposed
 on RouteBuilder через EIPMixin.
 """
 
@@ -10,16 +10,16 @@ import pytest
 
 from src.backend.dsl.builders.eip import EIPMixin
 
-# All S55 DSL methods that должны быть exposed
+# All DSL methods that должны быть exposed
 EXPECTED_DSL_METHODS = [
-    # EIP processors (S55 W1, W2)
+    # EIP processors
     "routing_slip",
     "content_based_router",
     "sampling",
-    # Triggers (S55 W4)
+    # Triggers
     "from_interval",
     "from_webhook",
-    # Sensors (S55 W6)
+    # Sensors
     "from_file",
     "from_sql",
     "from_http",
@@ -28,11 +28,11 @@ EXPECTED_DSL_METHODS = [
 
 
 class TestDSLCoverage:
-    """Verify all major S55 EIPs are accessible via DSL."""
+    """Verify all major EIPs are accessible via DSL."""
 
     @pytest.mark.parametrize("method_name", EXPECTED_DSL_METHODS)
     def test_dsl_method_present(self, method_name: str) -> None:
-        """Каждый S55 pattern должен быть доступен через DSL."""
+        """Каждый pattern должен быть доступен через DSL."""
         assert hasattr(EIPMixin, method_name), (
             f"Missing DSL method: {method_name} (S55 incomplete)"
         )

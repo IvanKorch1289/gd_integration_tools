@@ -1,4 +1,4 @@
-"""Unit-тесты ``CallFunctionProcessor`` (K-ARCH-5, Sprint 17).
+"""Unit-тесты ``CallFunctionProcessor`` (K-ARCH-5).
 
 Покрытие:
     * strict-режим через ENV ``ENVIRONMENT=production`` — пустой
@@ -140,7 +140,7 @@ class TestCapabilityCheck:
 
 
 class TestActiveWhitelist:
-    """Sprint 226 (2026-10-06): process-global whitelist от PluginLoader.
+    """(2026-10-06): process-global whitelist от PluginLoader.
 
     Контракт:
         * ``register_active_whitelist(modules)`` доливает в общий set;

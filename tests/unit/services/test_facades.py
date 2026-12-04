@@ -1,4 +1,4 @@
-"""Unit-тесты для новых facades (S183).
+"""Unit-тесты для новых facades.
 
 Coverage:
 - PIIFacade: mask, mask_struct, tokenize, detokenize, add_custom_pattern, list_patterns
@@ -25,7 +25,7 @@ from src.backend.services.capabilities.facade import (
 from src.backend.services.pii.facade import PIIFacade, get_pii_facade
 from src.backend.services.tenancy.facade import TenantFacade, get_tenant_facade
 
-# S48 W1 swarm audit (A8 Tests #4): src/backend/services/secrets/ facade
+# (A8 Tests #4): src/backend/services/secrets/ facade
 # не реализован — модуль отсутствует в src/. Тесты SecretFacade в этом
 # файле (430 LOC, 23 функции) перенесены в Skip-режим до появления
 # реальной реализации. Tracking issue — задокументировать как next-iteration P1.
@@ -48,7 +48,7 @@ class TestPIIFacade:
         """mask возвращает string при успехе (или raises при failure)."""
         facade = PIIFacade()
         # Если sanitizer работает — возвращает string.
-        # Если sanitizer падает — cycle-4/D-AUDIT-109 raise PIIFailClosedError.
+        # Если sanitizer падает — D-AUDIT-109 raise PIIFailClosedError.
         try:
             result = facade.mask("test@example.com")
             assert isinstance(result, str)
@@ -61,7 +61,7 @@ class TestPIIFacade:
         """mask_struct возвращает тот же тип объекта (или raises)."""
         facade = PIIFacade()
         data = {"email": "user@example.com", "age": 30}
-        # cycle-4/D-AUDIT-109: либо dict, либо fail-CLOSED raise.
+        # D-AUDIT-109: либо dict, либо fail-CLOSED raise.
         try:
             result = facade.mask_struct(data)
             assert isinstance(result, dict)
@@ -81,7 +81,7 @@ class TestPIIFacade:
 class TestSecretFacade:
     """Тесты SecretFacade.
 
-    SKIPPED (S48 W1 swarm audit A8 Tests #4): src.backend.services.secrets
+    SKIPPED (swarm audit A8 Tests #4): src.backend.services.secrets
     facade не реализован. Все тесты класса пропускаются до появления модуля.
     """
 
@@ -91,8 +91,8 @@ class TestSecretFacade:
 
     def test_singleton(self) -> None:  # pragma: no cover — skipped
         """get_secret_facade singleton."""
-        f1 = get_secret_facade()  # noqa: F821 — secrets.facade не реализован (S48 W1), класс под skip
-        f2 = get_secret_facade()  # noqa: F821 — secrets.facade не реализован (S48 W1), класс под skip
+        f1 = get_secret_facade()  # noqa: F821 — secrets.facade не реализован, класс под skip
+        f2 = get_secret_facade()  # noqa: F821 — secrets.facade не реализован, класс под skip
         assert f1 is f2
 
     @pytest.mark.asyncio
@@ -100,7 +100,7 @@ class TestSecretFacade:
         """При ошибке возвращается default."""
         backend = MagicMock()
         backend.get_secret = AsyncMock(side_effect=RuntimeError("boom"))
-        facade = SecretFacade(backend=backend)  # noqa: F821 — secrets.facade не реализован (S48 W1), класс под skip
+        facade = SecretFacade(backend=backend)  # noqa: F821 — secrets.facade не реализован, класс под skip
 
         result = await facade.get_secret("missing.key", default="fallback")
 
@@ -111,7 +111,7 @@ class TestSecretFacade:
         """При ошибке без default → None."""
         backend = MagicMock()
         backend.get_secret = AsyncMock(side_effect=RuntimeError("boom"))
-        facade = SecretFacade(backend=backend)  # noqa: F821 — secrets.facade не реализован (S48 W1), класс под skip
+        facade = SecretFacade(backend=backend)  # noqa: F821 — secrets.facade не реализован, класс под skip
 
         result = await facade.get_secret("missing.key")
 
@@ -122,7 +122,7 @@ class TestSecretFacade:
         """set_secret делегирует в canonical async backend contract."""
         backend = MagicMock()
         backend.set_secret = AsyncMock()
-        facade = SecretFacade(backend=backend)  # noqa: F821 — secrets.facade не реализован (S48 W1), класс под skip
+        facade = SecretFacade(backend=backend)  # noqa: F821 — secrets.facade не реализован, класс под skip
 
         await facade.set_secret("custom.key", "value")
 

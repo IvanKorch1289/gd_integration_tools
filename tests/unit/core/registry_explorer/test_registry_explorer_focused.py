@@ -1,4 +1,4 @@
-"""Focused tests for ``core.registry_explorer`` (Wave 2 DX #54)."""
+"""Focused tests for ``core.registry_explorer`` (DX #54)."""
 
 from __future__ import annotations
 

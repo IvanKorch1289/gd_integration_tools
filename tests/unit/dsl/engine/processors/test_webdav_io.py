@@ -1,4 +1,4 @@
-"""Unit-тесты WebDavProcessor — Wave [wave:s5/k3-w3-processor-pack-3]."""
+"""Unit-тесты WebDavProcessor."""
 
 from __future__ import annotations
 

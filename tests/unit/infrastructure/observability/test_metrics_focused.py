@@ -1,4 +1,4 @@
-"""Focused tests for metrics (PERF-6.6 Sprint 22 coverage ratchet).
+"""Focused tests for metrics (PERF-6.6 coverage ratchet).
 
 Coverage target: metrics.py → 70%+.
 """

@@ -1,4 +1,4 @@
-"""Focused tests for ``core.canonical_map`` (Wave 1 P0 #61)."""
+"""Focused tests for ``core.canonical_map``."""
 
 from __future__ import annotations
 
@@ -273,7 +273,7 @@ class TestExports:
 
 class TestRealisticExample:
     def test_register_wave1_modules(self) -> None:
-        """Register все Wave 1 P0 модули с их canonical placements."""
+        """Register все модули с их canonical placements."""
         m = get_canonical_map()
 
         # Core.

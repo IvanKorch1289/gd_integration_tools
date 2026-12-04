@@ -1,4 +1,4 @@
-"""Unit tests для src.frontend.streamlit_app.shared.page_registry (S171 W1).
+"""Unit tests для src.frontend.streamlit_app.shared.page_registry.
 
 Тестируем:
 - Все 70 page files имеют entry в PAGE_METADATA (no missing)
@@ -44,7 +44,7 @@ def _restore_streamlit() -> Iterator[None]:
 
 
 def test_registry_has_71_pages() -> None:
-    """PAGE_METADATA должна содержать все 71 pages (S172: Home переехал в entry-point; S175: +90_Реестр_Маршрутов, +91_Операционные_Затраты)."""
+    """PAGE_METADATA должна содержать все 71 pages (Home переехал в entry-point;: +90_Реестр_Маршрутов, +91_Операционные_Затраты)."""
     assert len(PAGE_METADATA) == 71, f"Expected 71 pages, got {len(PAGE_METADATA)}"
 
 
@@ -113,7 +113,7 @@ def test_get_page_metadata_unknown() -> None:
 def test_specific_pages_present() -> None:
     """Critical pages must be in registry."""
     expected = {
-        # Note: S172 "Главная" is the entry-point (root), not in pages/
+        # Note: "Главная" is the entry-point (root), not in pages/
         "00_Вход": "Вход",
         "10_Заказы": "Заказы",
         "62_Админ_схем": "Админ схем",

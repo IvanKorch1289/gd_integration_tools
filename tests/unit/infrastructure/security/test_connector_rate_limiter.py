@@ -1,4 +1,4 @@
-"""Tests for ConnectorRateLimiter (Security Wave S1)."""
+"""Tests for ConnectorRateLimiter (Security)."""
 
 from __future__ import annotations
 

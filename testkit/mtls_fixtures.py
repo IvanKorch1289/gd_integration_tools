@@ -1,4 +1,4 @@
-"""mTLS testkit (Sprint 3 W1 К1).
+"""mTLS testkit (К1).
 
 Генерирует self-signed CA + server-cert + client-cert chain для
 интеграционных тестов mTLS-handshake. Использует ``cryptography``

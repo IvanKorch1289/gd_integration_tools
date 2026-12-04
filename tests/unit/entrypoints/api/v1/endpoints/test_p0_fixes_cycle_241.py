@@ -1,8 +1,8 @@
-"""P0 fixes integration tests — cycle 241.
+"""P0 fixes integration tests.
 
-P0-1: MOCK action handler → fail-closed (503, не silent 200).
-P0-2: Legacy URL aliases — `/api/v1/orders/all/` → `/api/v1/auto/orders.list`.
-P0-5: Lakera fail-closed test re-enabled (старый skip удалён).
+MOCK action handler → fail-closed (503, не silent 200).
+Legacy URL aliases — `/api/v1/orders/all/` → `/api/v1/auto/orders.list`.
+Lakera fail-closed test re-enabled (старый skip удалён).
 
 Эти тесты НЕ требуют live backend — проверяют in-process через TestClient.
 """
@@ -25,7 +25,7 @@ from src.backend.entrypoints.api.v1.endpoints.admin_actions import (
 )
 
 # ──────────────────────────────────────────────────────────────────
-# P0-1: MOCK action handler → fail-closed
+# MOCK action handler → fail-closed
 # ──────────────────────────────────────────────────────────────────
 
 
@@ -83,7 +83,7 @@ async def test_p0_1_invoke_action_registry_none_logs_warning(
 
 
 # ──────────────────────────────────────────────────────────────────
-# P0-2: Legacy URL aliases
+# Legacy URL aliases
 # ──────────────────────────────────────────────────────────────────
 
 

@@ -1,4 +1,4 @@
-"""Unit-тесты EventBus schema validation hook (S13 K3 W3)."""
+"""Unit-тесты EventBus schema validation hook."""
 
 from __future__ import annotations
 
@@ -55,7 +55,7 @@ def test_register_default_event_schemas() -> None:
 @pytest.mark.asyncio
 async def test_event_bus_no_registry_no_validation() -> None:
     bus = EventBus()
-    # M2: publish now raises ``EventBusNotStartedError`` when called
+    # publish now raises ``EventBusNotStartedError`` when called
     # before ``start()`` (was: silent warning + drop). Caller must
     # opt-in to fire-and-forget if needed.
     with pytest.raises(EventBusNotStartedError, match="events.orders"):

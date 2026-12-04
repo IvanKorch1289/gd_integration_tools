@@ -1,4 +1,4 @@
-"""Unit-тесты per-route + tenant-aware extension (S18 W7).
+"""Unit-тесты per-route + tenant-aware extension.
 
 Покрытие:
     * tenant_aware_identifier: X-Tenant-ID > X-User-ID > client.host.

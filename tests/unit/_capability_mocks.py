@@ -1,6 +1,6 @@
 """Shared test helpers для capability-гейта DSL-БД-шагов (ADR-0393).
 
-С 2026-10-29 (волна 18) DSL-процессоры доступа к БД объявляют
+С 2026-10-29 DSL-процессоры доступа к БД объявляют
 ``required_capability`` (``db.read`` / ``db.write``) и вызывают
 ``auth_check``. Это меняет контракт юнит-тестов: прямой вызов
 ``processor.process(exchange, ctx)`` без namespace'а роута получал бы

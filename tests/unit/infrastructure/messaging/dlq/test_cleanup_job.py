@@ -111,7 +111,7 @@ async def test_run_uses_custom_clock(
     assert "2023-12-02T00:00:00+00:00" in flat
 
 
-# ── S-30 (Wave 13, Q18): allowlist-валидация имени таблицы ──
+# ── S-30 (Q18): allowlist-валидация имени таблицы ──
 
 
 @pytest.mark.unit

@@ -1,4 +1,4 @@
-"""Regression-тесты B-14 fix (cycle 36): webhook_signature 503 → unified error envelope.
+"""Regression-тесты B-14 fix: webhook_signature 503 → unified error envelope.
 
 Проверяет, что ``WebhookSignatureMiddleware._send_503`` использует
 :func:`src.backend.core.errors.build_error_envelope` и body содержит
@@ -72,7 +72,7 @@ class TestWebhookSignature503Envelope:
         """503 body содержит code/detail/error_id/correlation_id.
 
         Также проверяется, что correlation_id из scope пробрасывается
-        в envelope (фиксирует cycle 35 A2 контракт).
+        в envelope (фиксирует A2 контракт).
         """
         monkeypatch.delenv("APP_ENVIRONMENT", raising=False)
         monkeypatch.delenv("WEBHOOK_ALLOW_MISSING_SECRET", raising=False)

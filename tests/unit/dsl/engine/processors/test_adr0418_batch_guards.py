@@ -1,6 +1,6 @@
 """ADR-0418 — гварды batch-процессоров (capability / quoting / tenant / лимит).
 
-Дефект волны 24 (кластер F3, medium): ``batch_insert`` / ``batch_update`` /
+Дефект (кластер F3, medium): ``batch_insert`` / ``batch_update`` /
 ``batch_delete`` шли в БД без единого защитного контура:
 
 * **нет capability-гейта** — шаг писал в любую внешнюю БД (в отличие от

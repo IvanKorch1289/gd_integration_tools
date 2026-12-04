@@ -1,6 +1,6 @@
-"""Smoke-тесты Sprint 4 К3-B §5 — workflow_setup runtime.
+"""Smoke-тесты К3-B §5 — workflow_setup runtime.
 
-D-AUDIT-A8-05 fix (cycle 1): ``_bootstrap_default_declarations`` удалена.
+D-AUDIT-A8-05 fix: ``_bootstrap_default_declarations`` удалена.
 Ранее тесты проверяли saga-bootstrap, но saga-демо удалены в 9164a59.
 """
 
@@ -28,7 +28,7 @@ def _clean_registry() -> workflow_setup.WorkflowCompilerRegistry:
 
 
 class TestBootstrapRemoved:
-    """D-AUDIT-A8-05 fix (cycle 1): _bootstrap_default_declarations удалена."""
+    """D-AUDIT-A8-05 fix: _bootstrap_default_declarations удалена."""
 
     def test_bootstrap_function_removed(self) -> None:
         """D-AUDIT-A8-05 fix: функция удалена — saga-демо модулей больше нет."""

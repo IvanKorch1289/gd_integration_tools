@@ -1,4 +1,4 @@
-"""Unit-тесты WebDAVSource (S13 K3 W2).
+"""Unit-тесты WebDAVSource.
 
 Использует mock webdav4.Client — реальный Nextcloud-testcontainer test
 вынесен в integration-suite.

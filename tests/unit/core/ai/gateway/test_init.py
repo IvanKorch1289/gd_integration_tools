@@ -1,6 +1,6 @@
-"""Unit-тесты ``core.ai.gateway`` — coverage ratchet (S48 W32).
+"""Unit-тесты ``core.ai.gateway`` — coverage ratchet.
 
-core/ai/gateway/__init__.py — S175 M2.1 ARC-009 facade subpackage:
+core/ai/gateway/__init__.py — ARC-009 facade subpackage:
 re-exports AIGateway (main facade), AIRequest/AIResponse (external models),
 EnforcedInvokeMixin (orchestrator mixin). 9 statements, 0% coverage.
 
@@ -37,7 +37,7 @@ class TestAiGatewayFacadeAllExports:
         assert len(gateway.__all__) == 4
 
     def test_module_docstring_present(self) -> None:
-        """Module docstring описывает S175 M2.1 ARC-009 facade subpackage."""
+        """Module docstring описывает ARC-009 facade subpackage."""
         assert gateway.__doc__ is not None
         assert "S175" in gateway.__doc__ or "ARC-009" in gateway.__doc__
 

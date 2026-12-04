@@ -1,4 +1,4 @@
-"""Unit-тесты HitlService + InMemoryHitlSignalStore (Sprint 9 K3 W2)."""
+"""Unit-тесты HitlService + InMemoryHitlSignalStore."""
 
 from __future__ import annotations
 
@@ -103,7 +103,7 @@ async def test_resolve_unknown_raises_key_error() -> None:
 
 @pytest.mark.asyncio
 async def test_resolve_publishes_hitl_event() -> None:
-    """S178 HITL-1: resolve publishes в Redis pub/sub (best-effort)."""
+    """HITL-1: resolve publishes в Redis pub/sub (best-effort)."""
     import sys
     from unittest.mock import MagicMock, patch
 

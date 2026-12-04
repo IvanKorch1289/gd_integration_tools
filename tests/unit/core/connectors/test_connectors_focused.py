@@ -1,4 +1,4 @@
-"""Focused tests for ``core.connectors`` (Wave 1 P0 #6)."""
+"""Focused tests for ``core.connectors``."""
 
 from __future__ import annotations
 

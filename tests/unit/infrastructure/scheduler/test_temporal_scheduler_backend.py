@@ -1,6 +1,6 @@
-"""Tests for TemporalSchedulerBackend real implementation (S105 W3).
+"""Tests for TemporalSchedulerBackend real implementation.
 
-Replaces S18 W0 stub. Tests cover:
+Replaces stub. Tests cover:
 * ``__init__`` — singleton factory lazy-bind.
 * ``start`` / ``stop`` — no-op контракт.
 * ``schedule_cron`` — happy path с mock client, callable_ref validation,
@@ -191,7 +191,7 @@ async def test_schedule_cron_replace_existing_missing_schedule() -> None:
     factory = _make_factory_with_client()
     client = factory.get_client.return_value
     # get_schedule_handle().delete() бросает (schedule не найден);
-    # cycle-9/D-AUDIT-1023: prod ловит только RuntimeError/AttributeError/KeyError.
+    # D-AUDIT-1023: prod ловит только RuntimeError/AttributeError/KeyError.
     client.get_schedule_handle = MagicMock(
         side_effect=RuntimeError("schedule not found")
     )
@@ -329,7 +329,7 @@ async def test_cancel_workflow_fallback() -> None:
     factory = _make_factory_with_client()
     client = factory.get_client.return_value
 
-    # cycle-9/D-AUDIT-1023: prod ловит только RuntimeError/AttributeError/KeyError.
+    # D-AUDIT-1023: prod ловит только RuntimeError/AttributeError/KeyError.
     client.get_schedule_handle = MagicMock(side_effect=RuntimeError("not schedule"))
     wf_handle = MagicMock()
     wf_handle.cancel = AsyncMock()
@@ -430,7 +430,7 @@ async def test_list_jobs_handles_list_schedules_failure() -> None:
     """list_jobs: list_schedules бросает (старая temporalio) → fallback на cache."""
     factory = _make_factory_with_client()
     client = factory.get_client.return_value
-    # cycle-9/D-AUDIT-1024: prod ловит RuntimeError/AttributeError/OSError.
+    # D-AUDIT-1024: prod ловит RuntimeError/AttributeError/OSError.
     client.list_schedules = MagicMock(side_effect=RuntimeError("old temporalio"))
 
     fake_client_module = MagicMock()

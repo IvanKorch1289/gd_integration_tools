@@ -1,6 +1,6 @@
-"""Unit tests for ProcessingResult TypedDict (S168 W13 P2-7).
+"""Unit tests for ProcessingResult TypedDict.
 
-S168 W12 P2-7: ProcessingResult moved from src.backend.workflows.dicts
+ProcessingResult moved from src.backend.workflows.dicts
 to src.backend.schemas.processing_result. Tests updated to new location.
 """
 

@@ -1,14 +1,14 @@
-"""Tests for 3 memory cache classes — distinct roles (cycle 164, ADR-0352 Stage 6).
+"""Tests for 3 memory cache classes — distinct roles (ADR-0352 Stage 6).
 
 CACHE_AUDIT_2026-10-20 §6 mentions "MemoryCacheFacade vs LruMemoryCache" as a
-known inconsistency. Cycle 164 analysis: this is INTENTIONAL design — three
+known inconsistency. analysis: this is INTENTIONAL design — three
 memory classes serve different layers with different responsibilities:
 
 1. ``MemoryCacheFacade`` (core/cache/facade.py) — ``UnifiedCacheFacade`` ABC
    impl. USED BY ``core/di/providers/cache.py::get_cache_facade`` for
    dev_light/test fallback + ``FallbackCacheFacade`` chain.
 
-   **Cycle 167 (ADR-0352 Stage 4)**: REMOVED из ``core.cache.facade``.
+   **(ADR-0352 Stage 4)**: REMOVED из ``core.cache.facade``.
    Тесты для MemoryCacheFacade удалены (см. ADR-0352.1 migration guide).
    Disk-tier покрывается DiskCacheBackend (infrastructure):
    см. tests/unit/infrastructure/cache/test_disk_backend.py +
@@ -21,7 +21,7 @@ memory classes serve different layers with different responsibilities:
 3. ``LruMemoryCache`` (infrastructure/cache/lru_cache.py) — duck-typed
    L1 of RAG 3-tier router. Has prometheus metrics + Any types (RAG embeddings).
 
-After Stage 4 (cycle 167):
+After Stage 4:
 - core.cache.MemoryCacheFacade REMOVED (только ABC + CacheError + Policy).
 - services.cache.UnifiedCacheFacade — canonical production facade.
 - MemoryBackend + LruMemoryCache — separate abstractions для разных слоёв.
@@ -62,7 +62,7 @@ class TestMemoryBackendInfrastructureRole:
     async def test_supports_tag_invalidation(self) -> None:
         """MemoryBackend поддерживает tag-инвалидацию (ADR-0401).
 
-        Cycle 167: MemoryCacheFacade удалена, tag-инвалидация осталась
+        MemoryCacheFacade удалена, tag-инвалидация осталась
         только в services.UnifiedCacheFacade. ADR-0401: глобальный
         ``CacheInvalidator`` чистит только primary-тир, поэтому
         fallback-уровни (L1 memory / L3 disk) должны уметь
@@ -183,7 +183,7 @@ class TestTwoClassesHaveDifferentRoles:
 
 
 class TestCoreMemoryCacheFacadeRemoved:
-    """Cycle 167 (Stage 4): MemoryCacheFacade REMOVED из core.cache.facade."""
+    """(Stage 4): MemoryCacheFacade REMOVED из core.cache.facade."""
 
     def test_memory_cache_facade_removed_from_core(self) -> None:
         """``MemoryCacheFacade`` больше не доступен в ``core.cache.facade``."""

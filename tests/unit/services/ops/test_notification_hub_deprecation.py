@@ -1,6 +1,6 @@
-"""Unit-тесты ``services.ops.notification_hub`` deprecation — Sprint C3 (S50 P0 #17).
+"""Unit-тесты ``services.ops.notification_hub`` deprecation — Sprint C3.
 
-S48 swarm audit (A3 Services #7): ``services.ops.notification_hub`` помечен
+(A3 Services #7): ``services.ops.notification_hub`` помечен
 deprecated (IL2.2 / ADR-023) но 5 consumers ещё не мигрировали:
 - services.ops.anomaly_detector (uses ``hub.broadcast(channels, subject, message)``)
 - services.ops.scheduled_reports (uses ``hub.broadcast``)

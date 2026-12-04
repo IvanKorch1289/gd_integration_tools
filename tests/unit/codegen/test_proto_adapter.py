@@ -1,4 +1,4 @@
-"""Wave 1.3 (Roadmap V10) — unit-тесты Pydantic→protobuf адаптера.
+"""(Roadmap V10) — unit-тесты Pydantic→protobuf адаптера.
 
 Покрывает:
 

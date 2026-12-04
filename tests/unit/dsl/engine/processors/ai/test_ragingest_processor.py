@@ -41,7 +41,7 @@ class TestRagIngestProcessor:
         exchange = _Exchange(body="document text")
         proc = RagIngestProcessor(collection="docs")
 
-        # Round 7 Sprint 1.1 P0 fix: RagIngestProcessor теперь применяет
+        # RagIngestProcessor теперь применяет
         # _maybe_mask_pii перед записью в vector store. Mock'аем sanitizer
         # в SOURCE-модуле (rag_ingest_service) — потому что processor импортит
         # helper через from-import внутри process(), что привязывает к
@@ -105,7 +105,7 @@ class TestRagIngestProcessor:
 
     @pytest.mark.asyncio
     async def test_pii_masking_applied_to_content(self) -> None:
-        """Round 7 Sprint 1.1 P0: PII в content маскируется перед ingest.
+        """PII в content маскируется перед ingest.
 
         Тест проверяет, что ``_maybe_mask_pii`` вызывается и его результат
         (masked text + pii_meta) пробрасывается в ``rag.ingest``. Реальный

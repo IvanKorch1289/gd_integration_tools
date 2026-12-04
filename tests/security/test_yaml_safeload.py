@@ -1,4 +1,4 @@
-"""Регрессионные тесты для T2.5 (S17 DoD-3): YAML-injection защита.
+"""Регрессионные тесты для T2.5: YAML-injection защита.
 
 Контекст:
     DSL workflow YAML loader (:mod:`src.backend.dsl.workflow.yaml_io`)
@@ -7,7 +7,7 @@
     ``!!python/object/new``, ``!!python/name`` и т. п.) должны отвергаться
     конструктором.
 
-Wave: ``[wave:s17/k1-w6-yaml-safeload]``.
+Wave: ````.
 """
 
 from __future__ import annotations

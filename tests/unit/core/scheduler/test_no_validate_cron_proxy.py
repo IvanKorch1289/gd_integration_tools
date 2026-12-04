@@ -1,4 +1,4 @@
-"""Regression tests для core.scheduler __getattr__ proxy removal (Sprint 39 W1, ADR-0282 Phase B Item 7).
+"""Regression tests для core.scheduler __getattr__ proxy removal (ADR-0282 Phase B Item 7).
 
 Покрывает:
 1. `core.scheduler` НЕ содержит `validate_cron_expression` (__getattr__ block removed).
@@ -6,7 +6,7 @@
 3. Direct infra import works: `infrastructure.scheduler.cron_validator.validate_cron_expression`.
 4. Caller migration: `entrypoints/api/v1/endpoints/admin_cron.py:218` → direct infrastructure import.
 
-Per ADR-0282 §3 Phase B (Sprint 39 W1 Item 7): prune 1 entry.
+Per ADR-0282 §3 Phase B: prune 1 entry.
 Caller inventory verified 2026-08-27:
 - 1 cross-layer caller: `admin_cron.py:218`
 - 0 extensions callers
@@ -24,7 +24,7 @@ import pytest
 def test_validate_cron_expression_raises_attribute_error() -> None:
     """`core.scheduler.validate_cron_expression` raises AttributeError.
 
-    Sprint 39 W1: removed `__getattr__` block → `validate_cron_expression`
+    removed `__getattr__` block → `validate_cron_expression`
     no longer accessible через core facade.
     """
     sys.modules.pop("src.backend.core.scheduler", None)
@@ -38,7 +38,7 @@ def test_validate_cron_expression_raises_attribute_error() -> None:
 
 
 def test_di_symbols_still_importable() -> None:
-    """3 DI symbols preserved (NOT touched by Sprint 39 W1)."""
+    """3 DI symbols preserved (NOT touched by)."""
     from src.backend.core.scheduler import (
         SchedulerManager,
         get_scheduler_manager,
@@ -65,7 +65,7 @@ def test_caller_inline_imports_infrastructure() -> None:
     """`entrypoints/admin_cron.py` (1 caller) inline-imports
     `validate_cron_expression` напрямую из infrastructure.
 
-    Sprint 39 W1: removed core.scheduler __getattr__ → caller migrated.
+    removed core.scheduler __getattr__ → caller migrated.
     """
     text = Path("src/backend/entrypoints/api/v1/endpoints/admin_cron.py").read_text(
         encoding="utf-8"

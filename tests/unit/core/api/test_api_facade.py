@@ -1,4 +1,4 @@
-"""Unit-тесты для core/api facade (cycle 29, Master Prompt P1-#1).
+"""Unit-тесты для core/api facade (Master Prompt P1-#1).
 
 Self-contained — does NOT import deps that require chain infrastructure
 (Vault, FastAPI app, etc.). Tests facade re-exports + lazy loads.

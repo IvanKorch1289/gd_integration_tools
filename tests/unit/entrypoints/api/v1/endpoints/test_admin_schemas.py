@@ -1,7 +1,7 @@
-"""Coverage ratchet tests для admin_schemas endpoint (Sprint 42 Item 4).
+"""Coverage ratchet tests для admin_schemas endpoint.
 
 Smoke tests verifying endpoint responses without service-level mocking.
-Target: bump entrypoints coverage ~+2-3pp per Sprint 42 Item 4.
+Target: bump entrypoints coverage ~+2-3pp per.
 """
 
 from __future__ import annotations

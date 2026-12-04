@@ -1,4 +1,4 @@
-"""Focused tests for hitl_pubsub (PERF-6.6 Sprint 17 coverage ratchet).
+"""Focused tests for hitl_pubsub (PERF-6.6 coverage ratchet).
 
 Coverage target: hitl_pubsub.py 45% → 70%+.
 """

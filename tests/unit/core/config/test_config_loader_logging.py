@@ -1,4 +1,4 @@
-"""S98 W4 — stdlib logging cleanup: config_loader.py uses core.logging."""
+"""stdlib logging cleanup: config_loader.py uses core.logging."""
 
 from __future__ import annotations
 
@@ -9,7 +9,7 @@ def test_config_loader_no_stdlib_logging() -> None:
 
     p = Path("src/backend/core/config/config_loader.py")
     src = p.read_text()
-    # Per S95 W3 rule: stdlib logging should be replaced with core.logging
+    # P rule: stdlib logging should be replaced with core.logging
     assert "import logging\n" not in src and "import logging" not in src, (
         f"{p} still uses stdlib 'import logging'. Use core.logging instead."
     )

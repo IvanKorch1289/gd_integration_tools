@@ -1,6 +1,6 @@
 """Tests for src.backend.dsl.engine.processors.telegram.edit.
 
-T3 coverage sprint cycle 11: TelegramEditProcessor (edit Telegram message).
+T3 coverage sprint: TelegramEditProcessor (edit Telegram message).
 """
 
 from __future__ import annotations

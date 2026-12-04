@@ -1,4 +1,4 @@
-"""Focused tests for RedisHitlSignalStore (PERF-6.6 Sprint 16 coverage ratchet).
+"""Focused tests for RedisHitlSignalStore (PERF-6.6 coverage ratchet).
 
 Coverage target: hitl_signal_store_redis.py 15% → 70%+.
 """

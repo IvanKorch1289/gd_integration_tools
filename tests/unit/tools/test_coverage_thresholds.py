@@ -1,4 +1,4 @@
-"""Regression tests для ADR-0285 per-layer coverage thresholds (Sprint 39 W1).
+"""Regression tests для ADR-0285 per-layer coverage thresholds.
 
 Покрывает:
 1. `.baselines/coverage_thresholds.txt` exists с 7 lines (6 layers + aggregate).

@@ -14,7 +14,7 @@ class TestWorkflowFlagsClass:
 
     def test_workflow_flags_instantiates(self) -> None:
         flags = WorkflowFlags()
-        # D-AUDIT-A11 fix (cycle 1): 4 флага default=False per docstring "default-OFF"
+        # D-AUDIT-A11 fix: 4 флага default=False per docstring "default-OFF"
         assert flags.workflow_legacy_disabled is False
         assert flags.workflow_yaml_round_trip is False
         assert flags.workflow_bpmn_import is False
@@ -27,7 +27,7 @@ class TestWorkflowFlagsClass:
             flags = WorkflowFlags()
             assert flags.workflow_yaml_round_trip is True
             assert flags.workflow_gateways_enabled is True
-            # Other 2 still default-OFF (D-AUDIT-A11 fix cycle 1)
+            # Other 2 still default-OFF (D-AUDIT-A11 fix)
             assert flags.workflow_legacy_disabled is False
             assert flags.workflow_bpmn_import is False
         finally:
@@ -52,11 +52,9 @@ class TestWorkflowFlagsComposition:
         assert hasattr(feature_flags, "workflow_bpmn_import")
         assert hasattr(feature_flags, "workflow_gateways_enabled")
         assert hasattr(feature_flags, "workflow_orchestrator_enabled")
-        # D-AUDIT-A11 fix (cycle 1): aligned with docstring "default-OFF"
+        # D-AUDIT-A11 fix: aligned with docstring "default-OFF"
         assert feature_flags.workflow_gateways_enabled is False
-        assert (
-            feature_flags.workflow_orchestrator_enabled is False
-        )  # default-OFF (S28 W4)
+        assert feature_flags.workflow_orchestrator_enabled is False  # default-OFF
 
     def test_feature_flags_class_mro(self) -> None:
         from src.backend.core.config.features import FeatureFlags

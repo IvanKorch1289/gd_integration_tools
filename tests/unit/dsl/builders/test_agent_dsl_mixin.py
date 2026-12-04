@@ -1,4 +1,4 @@
-"""Unit-тесты для :class:`AgentDSLMixin` — финальный 11-methods coverage (S27 W3)."""
+"""Unit-тесты для :class:`AgentDSLMixin` — финальный 11-methods coverage."""
 
 from __future__ import annotations
 

@@ -1,9 +1,9 @@
-"""S98 W3 — DSL integration tests для 12+ from_* builders.
+"""DSL integration tests для 12+ from_* builders.
 
-Pre-S98: ``RouteBuilder`` had ``__slots__=()`` без ``__init__``, builders
-ломались. Post-S97 W1 fix builders work, но **НЕ** integration-tested.
+Pre-: ``RouteBuilder`` had ``__slots__=`` без ``__init__``, builders
+ломались. Post- fix builders work, но **НЕ** integration-tested.
 
-S98 W3: тесты для топ-5 builders (from_cdc, from_kafka, from_rabbit,
+тесты для топ-5 builders (from_cdc, from_kafka, from_rabbit,
 from_file, from_webhook) + comprehensive chainable test — реальный DSL
 integration через RouteBuilder (НЕ _FakeRouteBuilder).
 """
@@ -156,14 +156,14 @@ def test_build_pipeline_after_chain() -> None:
     assert len(pipeline.processors) == 2
 
 
-# ── S132 W4: gRPC server-streaming (TD-011 partial) ─────────────────
+# ──: gRPC server-streaming (TD-011 partial) ─────────────────
 
 
 def test_route_builder_from_grpc_stream() -> None:
     """``RouteBuilder.from_grpc_stream`` создаёт builder + grpc source.
 
-    S132 W4 (TD-011). 1 method, не дублирующий существующие ``from_nats``
-    (S106 W4 в transport/sources.py) и ``from_mongo`` (S106 W4 там же).
+    (TD-011). 1 method, не дублирующий существующие ``from_nats``
+    (в transport/sources.py) и ``from_mongo`` (там же).
     """
     from src.backend.dsl.builders.base import RouteBuilder
 

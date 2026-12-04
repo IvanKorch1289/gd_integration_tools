@@ -1,4 +1,4 @@
-"""Tests для DSL db_insert/db_update/db_upsert/db_delete (S95 W1) + execute_dml P3 unified DML."""
+"""Tests для DSL db_insert/db_update/db_upsert/db_delete + execute_dml P3 unified DML."""
 
 from __future__ import annotations
 
@@ -239,7 +239,7 @@ def test_processor_update_rejects_empty_where() -> None:
 
 
 def test_dsl_persistence_mixin_has_crud_methods() -> None:
-    """PersistenceMixin имеет db_insert/db_upsert/db_delete (S95 W1)."""
+    """PersistenceMixin имеет db_insert/db_upsert/db_delete."""
     from src.backend.dsl.builders.transport.persistence import PersistenceMixin
 
     assert hasattr(PersistenceMixin, "db_insert")
@@ -257,7 +257,7 @@ def test_dsl_persistence_mixin_has_crud_methods() -> None:
 
 
 def test_dsl_persistence_total_method_count() -> None:
-    """PersistenceMixin: 12 методов (9 original + 3 CRUD S95 W1)."""
+    """PersistenceMixin: 12 методов (9 original + 3 CRUD)."""
     from src.backend.dsl.builders.transport.persistence import PersistenceMixin
 
     methods = [

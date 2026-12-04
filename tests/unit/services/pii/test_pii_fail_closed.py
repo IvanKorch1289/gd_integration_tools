@@ -1,4 +1,4 @@
-"""Regression tests для PII fail-CLOSED contract (cycle-4/D-AUDIT-109).
+"""Regression tests для PII fail-CLOSED contract (D-AUDIT-109).
 
 Проверяет, что при sanitizer failure:
 1. ``PIIFailClosedError`` поднимается (НЕ silent return raw PII);
@@ -86,7 +86,7 @@ class TestPIIFacadeMaskFailClosed:
     """``PIIFacade.mask`` raises PIIFailClosedError on sanitizer failure."""
 
     def test_mask_raises_on_masker_failure(self) -> None:
-        """cycle-4/D-AUDIT-109: mask raises PIIFailClosedError, НЕ returns raw."""
+        """D-AUDIT-109: mask raises PIIFailClosedError, НЕ returns raw."""
         from src.backend.services.pii.facade import PIIFacade
 
         facade = PIIFacade()
@@ -99,7 +99,7 @@ class TestPIIFacadeMaskFailClosed:
             assert "simulated masker failure" in str(caught.value.__cause__)
 
     def test_tokenize_raises_on_masker_failure(self) -> None:
-        """cycle-4/D-AUDIT-109: tokenize raises PIIFailClosedError, НЕ returns raw."""
+        """D-AUDIT-109: tokenize raises PIIFailClosedError, НЕ returns raw."""
         from src.backend.services.pii.facade import PIIFacade
 
         facade = PIIFacade()

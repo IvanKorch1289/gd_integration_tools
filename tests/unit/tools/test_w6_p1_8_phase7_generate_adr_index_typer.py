@@ -1,4 +1,4 @@
-"""Focused tests: W6 P1-8 Phase 7 — tools/generate_adr_index.py argparse → typer+rich.
+"""Focused tests: — tools/generate_adr_index.py argparse → typer+rich.
 
 Validation:
 1. Typer app help output.

@@ -1,4 +1,4 @@
-"""Unit-тесты для DSL Express-процессоров (Wave 11 expansion).
+"""Unit-тесты для DSL Express-процессоров (expansion).
 
 Покрытие 7 процессоров:
     * ``ExpressSendProcessor``

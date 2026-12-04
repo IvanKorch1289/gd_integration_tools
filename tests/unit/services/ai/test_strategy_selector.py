@@ -1,4 +1,4 @@
-"""Тесты Sprint 11 K4 W3 — AdaptiveStrategySelector."""
+"""Тесты — AdaptiveStrategySelector."""
 
 from __future__ import annotations
 

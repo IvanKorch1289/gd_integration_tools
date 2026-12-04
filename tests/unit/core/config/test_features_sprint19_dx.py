@@ -7,7 +7,7 @@ import os
 from src.backend.core.config.features import feature_flags
 from src.backend.core.config.features.sprint19_dx import Sprint19DXFlags
 
-# 12 fields total, first half of Sprint 19 (DSL+DX themes: routes, AI/RAG, LSP/IDE):
+# 12 fields total, first half of (DSL+DX themes: routes, AI/RAG, LSP/IDE):
 #   K3 DSL/Workflow: 3
 #   K4 AI/RAG: 5
 #   K5 RPA/DX: 4

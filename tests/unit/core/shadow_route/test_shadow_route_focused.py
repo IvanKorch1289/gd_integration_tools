@@ -1,4 +1,4 @@
-"""Focused tests for ``core.shadow_route`` (Wave 4 #51)."""
+"""Focused tests for ``core.shadow_route``."""
 
 from __future__ import annotations
 

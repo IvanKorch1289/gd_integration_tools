@@ -1,4 +1,4 @@
-"""Tests for core/security/capabilities/gate/_protocol.py (S99).
+"""Tests for core/security/capabilities/gate/_protocol.py.
 
 Protocol definition only — no executable statements, but verify it imports.
 """

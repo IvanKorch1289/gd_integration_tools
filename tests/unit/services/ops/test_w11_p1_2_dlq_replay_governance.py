@@ -1,4 +1,4 @@
-"""Focused tests: W11 P1-2 — DLQ replay governance (ADR-0339).
+"""Focused tests: — DLQ replay governance (ADR-0339).
 
 Validation:
 1. 7-step flow: inspect → classify → redact → dry-run → replay → verify → archive.

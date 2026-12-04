@@ -1,4 +1,4 @@
-"""Focused tests: W11 P0-3 — tools/check_env_example.py matrix mode.
+"""Focused tests: — tools/check_env_example.py matrix mode.
 
 Validation:
 1. Class detection fix: env_prefix in model_config (vs only BaseSettings in bases).
@@ -43,7 +43,7 @@ runner = CliRunner()
 
 
 class TestConfigDirFix:
-    """W11 P0-3 fix: CONFIG_DIR был src/core/config (несуществующий) → src/backend/core/config."""
+    """CONFIG_DIR был src/core/config (несуществующий) → src/backend/core/config."""
 
     def test_config_dir_exists(self) -> None:
         """CONFIG_DIR должен указывать на реальный каталог."""
@@ -61,7 +61,7 @@ class TestConfigDirFix:
 
 
 class TestClassDetection:
-    """W11 P0-3 fix: detect Settings via env_prefix в model_config, не только BaseSettings."""
+    """detect Settings via env_prefix в model_config, не только BaseSettings."""
 
     def _make_tmp_settings(self, tmp_path: Path, body: str) -> Path:
         f = tmp_path / "test_settings.py"
@@ -123,7 +123,7 @@ class NotSettings(BaseModel):
 
 
 class TestRequiredFieldTracking:
-    """W11 P0-3: track is_required per field via Field(...) pattern."""
+    """track is_required per field via Field(...) pattern."""
 
     def _make_tmp_settings(self, tmp_path: Path, body: str) -> Path:
         f = tmp_path / "test_settings.py"
@@ -204,7 +204,7 @@ class TestCollectRequiredSecretEnvVars:
     def test_only_secret_named_fields(self) -> None:
         """В результат попадают ТОЛЬКО поля с secret-именами.
 
-        Cycle 172 (ADR-0373): эвристика унифицирована — используется
+        (ADR-0373): эвристика унифицирована — используется
         канонический модуль ``tools/config_secret_rules.py`` (общий для
         ``check_env_example`` и ``config_audit``).
         """
@@ -243,7 +243,7 @@ class TestCliMatrix:
         assert "--matrix" in strip_ansi(result.stdout)
 
     def test_default_mode_exits_zero_on_warnings(self) -> None:
-        """Default mode: warn (exit 0) даже если missing vars (W11 P0-3 soft-warn)."""
+        """Default mode: warn (exit 0) даже если missing vars (soft-warn)."""
         rc = main([])
         assert rc == 0
 

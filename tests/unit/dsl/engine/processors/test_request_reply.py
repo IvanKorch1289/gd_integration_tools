@@ -72,7 +72,7 @@ async def test_reply_processor_success() -> None:
     with patch(
         "src.backend.core.di.providers.infrastructure_locator.get_event_bus_facade_provider"
     ) as mock_get_facade:
-        # CRIT-2 fix (cycle 31 retro): EventBusFacade stores underlying bus
+        # CRIT-2 fix (retro): EventBusFacade stores underlying bus
         # as ``self._bus``, NOT ``self._broker``. The test mocks must mirror
         # this nested structure to validate the production code path.
         broker = AsyncMock()

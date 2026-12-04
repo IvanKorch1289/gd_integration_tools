@@ -1,4 +1,4 @@
-"""Tests for services/cache/__init__.py (S100 — coverage push).
+"""Tests for services/cache/__init__.py (coverage push).
 
 get_unified_cache_facade factory + re-exports.
 """

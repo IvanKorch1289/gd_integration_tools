@@ -1,4 +1,4 @@
-"""Cycle 31 audit fact-check fixes: regression tests.
+"""fact-check fixes: regression tests.
 
 Tests for:
 1. enforced_invoke.py security sync — tool_name mandatory + S209 fail-closed.
@@ -26,7 +26,7 @@ import pytest
 class TestEnforcedInvokeToolPolicy:
     """Verify tool_policy enforcement — test CANONICAL location used by AIGateway.
 
-    HIGH-1 retro fix (cycle 31): imports from ``gateway_orchestrator_mixin``
+    HIGH-1 retro fix: imports from ``gateway_orchestrator_mixin``
     (production code path) instead of the orphan ``gateway/orchestrator/
     enforced_invoke.py``. The orphan is only re-exported for back-compat.
     """
@@ -124,7 +124,7 @@ class TestInProcessAgentSandboxAudit:
 
         monkeypatch.setattr(facade_mod, "emit_audit_safe", spy_emit)
 
-        # Cycle 33 AI2: feature_flags.ai_in_process_sandbox_disabled=True
+        # AI2: feature_flags.ai_in_process_sandbox_disabled=True
         # blocks construction by default. For this test, we need to verify
         # the audit-event emission path, which only fires WHEN construction
         # succeeds. Override the flag via monkeypatch.
@@ -344,7 +344,7 @@ class TestRedisBatchLimits:
             await backend.mset_pipelined(items)
 
 
-# ─────────── Cycle 33 AI2: InProcessAgentSandbox feature-flag gate ───────────
+# ─────────── AI2: InProcessAgentSandbox feature-flag gate ───────────
 
 
 class TestInProcessAgentSandboxFeatureFlag:

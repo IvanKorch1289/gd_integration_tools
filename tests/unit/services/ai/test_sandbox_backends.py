@@ -20,7 +20,7 @@ from unittest.mock import patch
 import pytest
 
 
-# S172 M5 ARC-008: пропускаем ARC-008 тесты если запуск в production-env
+# ARC-008: пропускаем ARC-008 тесты если запуск в production-env
 # (GD_INTEGRATION_PRODUCTION=1 уже set). In-process тесты будут raise.
 @pytest.fixture(autouse=True)
 def _ensure_dev_env(monkeypatch: pytest.MonkeyPatch) -> None:
@@ -28,7 +28,7 @@ def _ensure_dev_env(monkeypatch: pytest.MonkeyPatch) -> None:
 
     Также устанавливает ``feature_flags.ai_in_process_sandbox_disabled=False``
     для legacy-тестов, которые проверяют DeprecationWarning-путь.
-    Тесты которые тестируют fail-closed (cycle 33) явно patch'ат флаг
+    Тесты которые тестируют fail-closed явно patch'ат флаг
     обратно в True внутри test-body.
     """
     # Через monkeypatch: прямая запись ``del os.environ[...]`` не восстанавливается
@@ -138,7 +138,7 @@ class TestProcessPoolAgentSandboxUnchanged:
 
 
 class TestInProcessAgentSandboxFeatureFlagGate:
-    """Cycle 33 S176: feature-flag fail-closed regression tests (P0-1 second layer).
+    """feature-flag fail-closed regression tests (P0-1 second layer).
 
     Дополнительно к production hard-gate (тест выше): при
     ``feature_flags.ai_in_process_sandbox_disabled=True`` (default ON)
@@ -173,7 +173,7 @@ class TestInProcessAgentSandboxFeatureFlagGate:
         """ai_in_process_sandbox_disabled=False (explicit opt-out) → DeprecationWarning.
 
         Оператор явно отключил feature-flag для dev-использования.
-        Sandbox создаётся, но emit DeprecationWarning (S172 ARC-008).
+        Sandbox создаётся, но emit DeprecationWarning (ARC-008).
         """
         from src.backend.core.config.features import feature_flags
         from src.backend.services.ai.agent_sandbox import InProcessAgentSandbox
@@ -196,7 +196,7 @@ class TestInProcessAgentSandboxFeatureFlagGate:
         Защита от ситуации, когда feature_flags сломан/не установлен
         и default ON пропускается. Безопасный fallback — блокировать.
 
-        Cycle 33 S176 review: предыдущая версия использовала manual
+        review: предыдущая версия использовала manual
         try/finally с importlib.reload в cleanup — fragile (если
         assert fail до finally, sys.modules остаётся broken и
         ломает ВСЕ последующие тесты в pytest run). Текущая

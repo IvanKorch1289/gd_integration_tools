@@ -1,4 +1,4 @@
-"""S68 W3: tests для local audit JSON codec.
+"""tests для local audit JSON codec.
 
 Проверяют:
 1. dumps_str (orjson backend) корректно сериализует basic types

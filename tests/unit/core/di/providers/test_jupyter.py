@@ -1,6 +1,6 @@
 """Tests for ``src.backend.core.di.providers.jupyter``.
 
-S93 W1 C6: NotebookExecutionService singleton provider с test-override
+NotebookExecutionService singleton provider с test-override
 и late import для избежания циркуляра.
 """
 

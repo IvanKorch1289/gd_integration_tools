@@ -324,7 +324,7 @@ class TestMqttPublishProcessor:
         assert call_args[1]["payload"] == "raw"
 
     def test_init_reads_default_port(self) -> None:
-        # S164 W40: MqttSettings moved to core.config.services.mqtt (not
+        # MqttSettings moved to core.config.services.mqtt (not
         # entrypoints.mqtt.mqtt_handler). Verify wiring with real default.
         proc = MqttPublishProcessor(host="h", topic="t")
         # Default port is 1883 (standard MQTT) per core.config.services.mqtt
@@ -344,7 +344,7 @@ class TestMqttPublishProcessor:
         assert spec["qos"] == 1
         assert spec["retain"] is True
         assert spec["username"] == "u"
-        # Cycle 20 P1-3: runtime password is never serialized — replaced
+        # runtime password is never serialized — replaced
         # with a redacted placeholder so the YAML spec cannot leak secrets.
         assert spec["password"] == "<redacted: use credential_ref>"
 

@@ -1,10 +1,10 @@
-"""Pure ASGI regression-тесты для AuthMethodHeaderMiddleware (cycle 37).
+"""Pure ASGI regression-тесты для AuthMethodHeaderMiddleware.
 
 Middleware добавляет ``X-Auth-Method`` header в response на основе
-``scope['state']['auth'].method``. S191 security: default = disabled
+``scope['state']['auth'].method``. security: default = disabled
 (information disclosure prevention).
 
-Cycle 37: middleware переписан с BaseHTTPMiddleware на pure ASGI.
+middleware переписан с BaseHTTPMiddleware на pure ASGI.
 Auth context устанавливается downstream (auth_selector пишет в
 ``scope['state']`` ПОСЛЕ нашего __call__), поэтому header value
 вычисляется ВНУТРИ send-wrapper, а не в __call__.
@@ -67,7 +67,7 @@ async def test_emits_header_when_enabled_and_auth_context_set() -> None:
 
 @pytest.mark.asyncio
 async def test_no_header_when_disabled_default() -> None:
-    """S191: enabled=False (default) → НЕ emit'ит header (security default)."""
+    """enabled=False (default) → НЕ emit'ит header (security default)."""
     app = AsyncMock()
 
     async def downstream(scope, receive, send):
@@ -168,7 +168,7 @@ async def test_passes_through_non_http_scope() -> None:
 
 @pytest.mark.asyncio
 async def test_preserves_body_chunks_unchanged() -> None:
-    """Body-сообщения пробрасываются без модификации (cycle 37 invariant)."""
+    """Body-сообщения пробрасываются без модификации (invariant)."""
     app = AsyncMock()
 
     async def downstream(scope, receive, send):

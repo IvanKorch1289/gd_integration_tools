@@ -1,6 +1,6 @@
 """Тесты server-side pre-receive docstring-gate.
 
-Wave: [wave:s8/k1-pre-receive-docstring]
+Wave:
 
 Покрывают:
 
@@ -272,7 +272,7 @@ def test_cli_unknown_flag_errors() -> None:
 
 
 # --------------------------------------------------------------------------- #
-# --module-level opt-in (Cycle 32): проверяет module-level docstrings         #
+# --module-level opt-in: проверяет module-level docstrings #
 # --------------------------------------------------------------------------- #
 def test_cli_module_level_off_by_default(tmp_path: Path) -> None:
     """Без ``--module-level`` флага — module docstring не проверяется.

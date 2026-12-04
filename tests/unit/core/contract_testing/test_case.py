@@ -1,6 +1,6 @@
 """Tests for ``src.backend.core.contract_testing.case``.
 
-Wave 1 P0 #7: ContractTestCase, ContractTestResult, CompatibilityTest DTO.
+ContractTestCase, ContractTestResult, CompatibilityTest DTO.
 """
 
 from __future__ import annotations

@@ -1,4 +1,4 @@
-"""Integration tests для Rate Limiting на коннекторах (S182 retrospective).
+"""Integration tests для Rate Limiting на коннекторах (retrospective).
 
 Coverage:
 - EventBus rate limit (1000 msg/min per channel)

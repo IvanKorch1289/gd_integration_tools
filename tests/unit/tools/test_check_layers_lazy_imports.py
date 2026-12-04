@@ -1,7 +1,7 @@
 """Unit tests for tools/check_layers.py — focus on S65 W2 changes.
 
 Проверяют:
-* ``_check_file`` теперь детектит lazy imports (раньше skip'алось S27).
+* ``_check_file`` теперь детектит lazy imports (раньше skip'алось).
 * Stale allowlist entries репортятся.
 * ``--update-allowlist`` создаёт/обновляет allowlist корректно.
 """
@@ -23,7 +23,7 @@ import check_layers
 
 
 def test_lazy_import_is_now_detected() -> None:
-    """S65 W2: lazy import (внутри функции) ДОЛЖЕН быть пойман.
+    """lazy import (внутри функции) ДОЛЖЕН быть пойман.
 
     До S65 W2 — skip'ался ``if is_lazy: continue`` (S27 marker).
     """
@@ -84,9 +84,9 @@ def test_type_checking_import_is_skipped() -> None:
 
 
 def test_type_checking_unqualified_import_is_skipped() -> None:
-    """Sprint 5.3: ``if TYPE_CHECKING:`` (через ``from typing import TYPE_CHECKING``) — НЕ нарушение.
+    """``if TYPE_CHECKING:`` (через ``from typing import TYPE_CHECKING``) — НЕ нарушение.
 
-    Pre-Sprint 5.3 функция распознавала только qualified form
+    Pre-функция распознавала только qualified form
     (``typing.TYPE_CHECKING``), unqualified (``TYPE_CHECKING``) ошибочно
     считалась violation → ~20-24 false positives в allowlist (real
     примеры: ``core/audit/facade/audit_service.py``,
@@ -121,7 +121,7 @@ def test_violation_key_format() -> None:
 
 
 def test_dsl_and_workflows_in_layers() -> None:
-    """S65 W4: ``dsl`` и ``workflows`` — часть LAYERS.
+    """``dsl`` и ``workflows`` — часть LAYERS.
 
     Без этого 280+ файлов в ``dsl/`` импортируют из других слоёв
     и линтер их не видит (blind spot).
@@ -137,7 +137,7 @@ def test_dsl_and_workflows_in_layers() -> None:
 
 
 def test_file_layer_detects_dsl() -> None:
-    """S65 W4: ``_file_layer`` корректно определяет ``dsl`` layer."""
+    """``_file_layer`` корректно определяет ``dsl`` layer."""
     from pathlib import Path
 
     root = Path("src")
@@ -147,9 +147,9 @@ def test_file_layer_detects_dsl() -> None:
 
 @pytest.mark.pre_existing
 def test_file_layer_detects_workflows() -> None:
-    """S65 W4: ``_file_layer`` корректно определяет ``workflows`` layer.
+    """``_file_layer`` корректно определяет ``workflows`` layer.
 
-    M2.3 review O-4: pre-existing baseline failure (Cycle 36 audit).
+    M2.3 review O-4: pre-existing baseline failure (audit).
     NOT new regression.
     """
     from pathlib import Path
@@ -162,7 +162,7 @@ def test_file_layer_detects_workflows() -> None:
 
 
 def test_test_files_in_extensions_are_excluded() -> None:
-    """S110 W1: extensions/*/tests/ are excluded from layer check.
+    """extensions/*/tests/ are excluded from layer check.
 
     Tests are allowed to import from any layer (test internals).
     Production code in extensions/ still must follow core-only rule.
@@ -176,7 +176,7 @@ def test_test_files_in_extensions_are_excluded() -> None:
         prod_file = root / "extensions" / "ext1" / "service.py"
         prod_file.parent.mkdir(parents=True)
         prod_file.write_text(
-            # S110 W4: services.integrations.skb — НЕ framework exception,
+            # services.integrations.skb — НЕ framework exception,
             # остаётся violation для production code.
             "from src.backend.services.integrations.skb import APISKBService\n"
         )
@@ -199,9 +199,9 @@ def test_test_files_in_extensions_are_excluded() -> None:
 
 
 def test_update_allowlist_merges_with_existing(tmp_path, monkeypatch) -> None:
-    """S110 W2: --update-allowlist MERGES with existing (was REPLACE).
+    """update-allowlist MERGES with existing (was REPLACE).
 
-    Regression: pre-S110 W2 the function used ``sorted(set(keys))``
+    Regression: pre- the function used ``sorted(set(keys))``
     which DROPPED existing entries. Test verifies legacy entries
     survive a refresh.
     """
@@ -233,10 +233,10 @@ def test_update_allowlist_merges_with_existing(tmp_path, monkeypatch) -> None:
 
 
 def test_prune_allowlist_removes_stale_entries(tmp_path, monkeypatch) -> None:
-    """S112 W1: --prune-allowlist removes stale entries (complement to MERGE).
+    """prune-allowlist removes stale entries (complement to MERGE).
 
     Stale = entry в allowlist, для которой corresponding violation
-    больше не в коде. Полная противоположность S110 W2 MERGE.
+    больше не в коде. Полная противоположность MERGE.
     """
     # Pre-populate allowlist with 3 entries: 2 current, 1 stale.
     # Use chr(9) to insert actual TAB characters (raw "\t" gets escape-interpreted).
@@ -269,7 +269,7 @@ def test_prune_allowlist_removes_stale_entries(tmp_path, monkeypatch) -> None:
 
 
 def test_prune_allowlist_no_stale_returns_zero(tmp_path, monkeypatch) -> None:
-    """S112 W1: если нет stale entries, --prune-allowlist no-op (return 0)."""
+    """если нет stale entries, --prune-allowlist no-op (return 0)."""
     TAB = chr(9)
     current = f"extensions/current.py{TAB}extensions{TAB}src.backend.services.foo"
     monkeypatch.setattr(check_layers, "ALLOWLIST_PATH", tmp_path / "allowlist.txt")
@@ -285,7 +285,7 @@ def test_prune_allowlist_no_stale_returns_zero(tmp_path, monkeypatch) -> None:
 
 
 def test_collect_all_violations_covers_src_and_extensions(tmp_path) -> None:
-    """S112 W1: _collect_all_violations scans BOTH src/ and extensions/.
+    """_collect_all_violations scans BOTH src/ and extensions/.
 
     Проверяет, что root-agnostic prune (для --prune-allowlist) не
     оставляет src/ entries как "стейл" при extensions/ scan (и наоборот).
@@ -303,7 +303,7 @@ def test_collect_all_violations_covers_src_and_extensions(tmp_path) -> None:
 
 
 def test_framework_exceptions_list_exists() -> None:
-    """S110 W4: EXTENSIONS_FRAMEWORK_EXCEPTIONS defined и non-empty.
+    """EXTENSIONS_FRAMEWORK_EXCEPTIONS defined и non-empty.
 
     11 модулей: SQLAlchemyRepository, main_session_manager, BaseService,
     BaseEntrypoint, BaseSchema, BaseExternalAPIClient, AdDirectoryClient,
@@ -321,7 +321,7 @@ def test_framework_exceptions_list_exists() -> None:
 
 
 def test_framework_exception_hides_violation() -> None:
-    """S110 W4: framework base classes НЕ считаются нарушениями в extensions.
+    """framework base classes НЕ считаются нарушениями в extensions.
 
     Regression: до S110 W4 extensions импортирующие SQLAlchemyRepository
     или main_session_manager считались layer violations. Теперь это
@@ -348,7 +348,7 @@ def test_framework_exception_hides_violation() -> None:
 
 
 def test_framework_exception_does_not_apply_to_other_layers() -> None:
-    """S110 W4: framework exception ТОЛЬКО для extensions layer.
+    """framework exception ТОЛЬКО для extensions layer.
 
     Core/Services/Infra не получают bonus — для них те же imports
     остаются легитимными (allowed set), но exceptions здесь не нужны.

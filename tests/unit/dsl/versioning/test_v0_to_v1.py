@@ -1,4 +1,4 @@
-"""W25.3 — Unit-тест V0ToV1Migration."""
+"""Unit-тест V0ToV1Migration."""
 
 from __future__ import annotations
 

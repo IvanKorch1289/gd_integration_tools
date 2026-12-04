@@ -1,6 +1,6 @@
 """D-A10-100 regression test — SchemasOnlyEntry plugin pattern.
 
-Закрывает D-A10-100 (Cycle 1, Phase 3, Task E-5/A10):
+Закрывает D-A10-100 (E-5/A10):
 ``extensions/{core_admin,dadata,skb}/plugin.toml`` должны иметь
 ``entry_class = "extensions.<name>.schemas_only:SchemasOnlyEntry"`` —
 это schemas-only plugin pattern (плагин содержит ТОЛЬКО Pydantic-схемы,

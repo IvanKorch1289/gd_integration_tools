@@ -1,4 +1,4 @@
-"""Smoke-тест CLI ``tools/checks/pii_audit.py`` (S24 W1 DoD-2).
+"""Smoke-тест CLI ``tools/checks/pii_audit.py``.
 
 Без реального Presidio:
     * gold-set строится корректно (smoke mode → 20 docs);

@@ -1,6 +1,6 @@
 """Tests for ``src.backend.core.types.invocation_command``.
 
-W14.1: DTO для контракта ActionDispatcher. Pydantic v2 schemas
+DTO для контракта ActionDispatcher. Pydantic v2 schemas
 для InvocationOptions/Result/ActionCommand, перемещены из schemas/
 в core/types для устранения layer-violation.
 

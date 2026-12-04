@@ -40,7 +40,7 @@ def workflows_client() -> Any:
 
 
 class TestAdminListWorkflowTemplates:
-    """Cycle 208: AdminClient.list_workflow_templates() (33_DSL_Шаблоны миграция)."""
+    """AdminClient.list_workflow_templates (33_DSL_Шаблоны миграция)."""
 
     def test_returns_list_on_200(self, admin_client: Any) -> None:
         """200 + list payload → return list as-is."""
@@ -71,7 +71,7 @@ class TestAdminListWorkflowTemplates:
 
 
 class TestWorkflowsGetVersionHistory:
-    """Cycle 208: get_workflow_versioning_history() (18_Версионирование миграция)."""
+    """get_workflow_versioning_history (18_Версионирование миграция)."""
 
     def test_returns_list_on_200(self, workflows_client: Any) -> None:
         """200 + list payload → return list as-is."""
@@ -124,7 +124,7 @@ class TestWorkflowsGetVersionHistory:
     )
 )
 class TestWorkflowsListAllIds:
-    """Cycle 208: list_workflow_versioning_ids() (15_Оценка_стоимости миграция)."""
+    """list_workflow_versioning_ids (15_Оценка_стоимости миграция)."""
 
     def test_extracts_workflow_names(self, workflows_client: Any) -> None:
         """Из list[dict] извлекает 'workflowName' field в list[str]."""

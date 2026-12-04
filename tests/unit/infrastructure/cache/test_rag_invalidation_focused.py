@@ -1,4 +1,4 @@
-"""Focused tests for RagInvalidationBus (PERF-6.6 Sprint 21 coverage ratchet).
+"""Focused tests for RagInvalidationBus (PERF-6.6 coverage ratchet).
 
 2026-09-11: переписаны под текущий контракт — конструктор (channel,
 redis_client), publish через client.execute("queue", fn), async-handlers

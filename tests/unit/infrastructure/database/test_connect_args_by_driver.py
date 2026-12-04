@@ -1,6 +1,6 @@
 """ADR-0381 — driver-specific ``connect_args`` и пул SQLite.
 
-Дефекты волны 16 (кластер X2):
+Дефекты (кластер X2):
 
 1. **psycopg3-async сломан.** ``DatabaseInitializer._get_connect_args``
    для async-движка всегда передавал опции asyncpg (``command_timeout`` /

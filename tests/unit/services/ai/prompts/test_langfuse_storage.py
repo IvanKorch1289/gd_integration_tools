@@ -24,7 +24,7 @@ def _make_storage(langfuse_flag: bool = False) -> LangfusePromptStorage:
     """Создаёт свежий экземпляр LangfusePromptStorage с нужным флагом.
 
     Синглтон сбрасывается перед каждым тестом через этот хелпер.
-    Патчим ``feature_flags.prompt_registry_langfuse`` напрямую (S152 W3:
+    Патчим ``feature_flags.prompt_registry_langfuse`` напрямую (
     production использует ``feature_flags`` модуль, а не абстрактный
     ``get_feature_flag_service``).
 
@@ -41,7 +41,7 @@ def _make_storage(langfuse_flag: bool = False) -> LangfusePromptStorage:
     mod._instance = None
 
     # ponytail: патчим реальное API (feature_flags) а не выдуманный
-    # get_feature_flag_service (S152 W3 — production uses module-level
+    # get_feature_flag_service (production uses module-level
     # `from src.backend.core.config.features import feature_flags`).
     with patch.object(mod, "feature_flags") as mock_ff:
         mock_ff.prompt_registry_langfuse = langfuse_flag

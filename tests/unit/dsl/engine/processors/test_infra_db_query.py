@@ -1,4 +1,4 @@
-"""Unit-тесты ``InfraDbQueryProcessor`` — Wave 13 / Q13 (S-27, критическая).
+"""Unit-тесты ``InfraDbQueryProcessor`` — / Q13 (S-27, критическая).
 
 Контракт, который фиксирует этот файл:
 

@@ -1,4 +1,4 @@
-"""W23 — контракт ``Source`` Protocol и ``SourceEvent``."""
+"""контракт ``Source`` Protocol и ``SourceEvent``."""
 
 from __future__ import annotations
 

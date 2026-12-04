@@ -91,7 +91,7 @@ class TestHandleUniversalRedisAction:
 
     @pytest.mark.asyncio
     async def test_invalid_body_enqueues_dlq(self, subscribers_fixture: Any) -> None:
-        """cycle-5/D-AUDIT-504: invalid body → DLQ poison message."""
+        """D-AUDIT-504: invalid body → DLQ poison message."""
         redis_handler = subscribers_fixture["redis_router"].handlers[0][1]
         registry = subscribers_fixture["registry"]
         registry.dispatch = AsyncMock()
@@ -117,7 +117,7 @@ class TestHandleUniversalRedisAction:
     async def test_dispatch_exception_enqueues_dlq(
         self, subscribers_fixture: Any
     ) -> None:
-        """cycle-5/D-AUDIT-504: dispatch exception → DLQ poison message."""
+        """D-AUDIT-504: dispatch exception → DLQ poison message."""
         redis_handler = subscribers_fixture["redis_router"].handlers[0][1]
         registry = subscribers_fixture["registry"]
         registry.dispatch = AsyncMock(side_effect=RuntimeError("dispatch err"))
@@ -143,7 +143,7 @@ class TestHandleUniversalRedisAction:
     async def test_dispatch_exception_correlation_id_none(
         self, subscribers_fixture: Any
     ) -> None:
-        """cycle-5/D-AUDIT-504: correlation_id=None не падает, DLQ записан."""
+        """D-AUDIT-504: correlation_id=None не падает, DLQ записан."""
         redis_handler = subscribers_fixture["redis_router"].handlers[0][1]
         registry = subscribers_fixture["registry"]
         registry.dispatch = AsyncMock(side_effect=ValueError("boom"))
@@ -179,7 +179,7 @@ class TestHandleUniversalRabbitAction:
 
     @pytest.mark.asyncio
     async def test_invalid_body_enqueues_dlq(self, subscribers_fixture: Any) -> None:
-        """cycle-5/D-AUDIT-504: invalid body → DLQ poison message (rabbit)."""
+        """D-AUDIT-504: invalid body → DLQ poison message (rabbit)."""
         rabbit_handler = subscribers_fixture["rabbit_router"].handlers[0][1]
         registry = subscribers_fixture["registry"]
         registry.dispatch = AsyncMock()
@@ -202,7 +202,7 @@ class TestHandleUniversalRabbitAction:
     async def test_dispatch_exception_enqueues_dlq(
         self, subscribers_fixture: Any
     ) -> None:
-        """cycle-5/D-AUDIT-504: dispatch exception → DLQ poison message (rabbit)."""
+        """D-AUDIT-504: dispatch exception → DLQ poison message (rabbit)."""
         rabbit_handler = subscribers_fixture["rabbit_router"].handlers[0][1]
         registry = subscribers_fixture["registry"]
         registry.dispatch = AsyncMock(side_effect=ValueError("fail"))
@@ -222,7 +222,7 @@ class TestHandleUniversalRabbitAction:
 
 
 class TestSubscribersDLQWriterNotConfigured:
-    """cycle-5/D-AUDIT-504: DLQ writer=None → log warning (fail-loud signal)."""
+    """D-AUDIT-504: DLQ writer=None → log warning (fail-loud signal)."""
 
     @pytest.fixture
     def no_dlq_fixture(self) -> Any:

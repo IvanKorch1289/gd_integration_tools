@@ -1,4 +1,4 @@
-"""Тесты Sprint 11 K4 W7 — RouteAnalyzer + PRGenerator."""
+"""Тесты — RouteAnalyzer + PRGenerator."""
 
 from __future__ import annotations
 

@@ -1,4 +1,4 @@
-"""Unit-тесты DaskMixin — S128 W2 (TD-025)."""
+"""Unit-тесты DaskMixin — (TD-025)."""
 
 from __future__ import annotations
 

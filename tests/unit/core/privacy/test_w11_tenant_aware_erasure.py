@@ -1,10 +1,10 @@
-"""Regression tests: W11 P0 privacy erasure — tenant-aware propagation.
+"""Regression tests: privacy erasure — tenant-aware propagation.
 
 Per ADR-0345 Option A + v4 §10 P0 'privacy erasure backends':
 оркестратор + S3/Qdrant/Langmem адаптеры обязаны принимать ``tenant_id``
 (per-call override) и резолвить через TenantContext при отсутствии.
 
-Scope (W11 P0):
+Scope:
 - Orchestrator: accept + resolve + pass through tenant_id.
 - S3: prefix-based filter ``tenants/{tenant_id}/{subject_type}/{subject_id}/``
       (no schema change required). Fail-closed if tenant_id unavailable.
@@ -14,7 +14,7 @@ Scope (W11 P0):
       has ``tenant_id`` column (migration deferred — logs warning otherwise).
 
 Honest scope notes (per audit "Не завышай"):
-- Postgres/Redis: tenant-aware filtering ALREADY implemented (cycle 158+).
+- Postgres/Redis: tenant-aware filtering ALREADY implemented.
 - Qdrant payload schema: NOT yet guaranteed — filter is no-op без schema fix.
 - LangMem model: NOT yet имеет tenant_id column — filter is no-op без migration.
 - Backwards-compat: legacy callers without tenant_id получают warning +

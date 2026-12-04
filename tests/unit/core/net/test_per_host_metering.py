@@ -1,4 +1,4 @@
-"""Smoke-тесты для per_host_metering.py (K2 Wave 1 early-signal)."""
+"""Smoke-тесты для per_host_metering.py (early-signal)."""
 
 from __future__ import annotations
 

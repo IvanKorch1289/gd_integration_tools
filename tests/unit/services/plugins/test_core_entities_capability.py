@@ -1,4 +1,4 @@
-"""Smoke-тест для 4 in-tree core_entities плагинов (Sprint 8 Extensions 3).
+"""Smoke-тест для 4 in-tree core_entities плагинов (Extensions 3).
 
 Проверяет для ``extensions/core_entities/{orders,users,files,orderkinds}``:
 
@@ -52,7 +52,7 @@ _CORE_ENTITIES: Final[tuple[tuple[str, str, str], ...]] = (
     ("orderkinds", "extensions.core_entities.orderkinds.plugin", "OrderKindsPlugin"),
 )
 
-# Cycle-17 (D-AUDIT-1701): pre-cycle-17 orders дублировал ``db.read`` —
+# (D-AUDIT-1701): pre- orders дублировал ``db.read``
 # фикс убрал второй scope='orderkinds' (silently dropped gate'ом).
 # _XFAIL_GATE_DECLARE оставлен как ``frozenset()`` для совместимости
 # signature теста; новые сущности с дубликатами должны попадать сюда.

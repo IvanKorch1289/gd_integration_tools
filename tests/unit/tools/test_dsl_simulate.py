@@ -1,4 +1,4 @@
-"""Тесты для dsl_simulate CLI (S10 K5 W3)."""
+"""Тесты для dsl_simulate CLI."""
 
 from __future__ import annotations
 

@@ -1,4 +1,4 @@
-"""S96 W1 — regression-блокировка для auth_selector relocation.
+"""regression-блокировка для auth_selector relocation.
 
 Гарантирует:
 
@@ -100,7 +100,7 @@ def test_entrypoints_shim_is_deprecated() -> None:
     импорте модуля внутри ``pytest.warns`` предупреждение уходило бы во
     вложенный ``catch_warnings`` и тест падал бы с «DID NOT WARN» — если
     модуль уже был импортирован ранее в этом же процессе (order-dependent
-    падение, волна 33).
+    падение).
     """
     import importlib
 
@@ -111,7 +111,7 @@ def test_entrypoints_shim_is_deprecated() -> None:
     # переимпортирует их заново, а если в этот момент core.auth_selector
     # был подменён моком — шим «запомнил» бы мок, и инвариант «gateway
     # re-export = тот же объект» сломался бы для следующих тестов
-    # (order-dependent падение, волна 33). Поэтому сохраняем и возвращаем
+    # (order-dependent падение). Поэтому сохраняем и возвращаем
     # исходные re-export'ы.
     preserved = {
         name: value
@@ -151,7 +151,7 @@ def test_entrypoints_shim_re_exports_core() -> None:
     # Исходные re-export'ы сохраняем и восстанавливаем: reload пересоздаёт
     # функции модуля, а соседние модули (``core.auth.gateway``) держат ссылки
     # на прежние объекты → проверка «шм-объект == core-объект» ломалась бы
-    # для следующих тестов (order-dependent падение, волна 36).
+    # для следующих тестов (order-dependent падение).
     preserved = {
         name: value
         for name, value in vars(shim).items()

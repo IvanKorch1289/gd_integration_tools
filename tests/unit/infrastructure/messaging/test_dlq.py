@@ -1,4 +1,4 @@
-"""Unit-тесты DLQEnvelope scaffold (Sprint 8 K2 W3)."""
+"""Unit-тесты DLQEnvelope scaffold."""
 
 from __future__ import annotations
 

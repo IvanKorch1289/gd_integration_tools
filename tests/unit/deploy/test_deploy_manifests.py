@@ -1,4 +1,4 @@
-"""Offline-валидация deploy-манифестов (Sprint 171 / K-OPS-4 audit + Sprint 6 Devops 2).
+"""Offline-валидация deploy-манифестов (K-OPS-4 audit + Devops 2).
 
 Проверяет критичные deployment-blockers без поднятия Docker/k8s/Helm:
 
@@ -13,7 +13,7 @@
   WORKDIR образа и ломается при пересборке с другим WORKDIR;
 * ``deploy/helm/gd-integration-tools/values.yaml`` и
   ``deploy/k8s/deployment-app.yaml`` консистентны по ``runAsUser/Group/fsGroup``
-  (Sprint 6 Devops 2 audit) — drift между ними вызывает permission-failures
+  (Devops 2 audit) — drift между ними вызывает permission-failures
   с ``readOnlyRootFilesystem: true`` (см. S204 retro-audit B03);
 * Helm-шаблон ``servicemonitor.yaml`` для Prometheus Operator содержит
   корректные selector/endpoints/port и opt-in через ``.Values.serviceMonitor``.
@@ -389,7 +389,7 @@ def test_helm_secret_template_is_template_only() -> None:
     )
 
 
-# ── Sprint 6 Devops 2: consistency audit (values.yaml ↔ k8s raw) ──────
+# ── Devops 2: consistency audit (values.yaml ↔ k8s raw) ──────
 
 
 @pytest.fixture(scope="module")
@@ -448,7 +448,7 @@ def test_k8s_app_runasuser_matches_values(
 ) -> None:
     """``runAsUser/Group/fsGroup`` в raw k8s deployment совпадают с values.yaml.
 
-    Sprint 6 Devops 2 audit: drift между raw k8s и Helm values вызывает
+    Devops 2 audit: drift между raw k8s и Helm values вызывает
     permission-failures при ``readOnlyRootFilesystem: true`` (см. S204
     retro-audit B03 — было 1000 в обоих местах, должно быть 10001 = uid
     appuser из ``ops/compose/Dockerfile``).
@@ -473,7 +473,7 @@ def test_k8s_app_runasuser_matches_values(
 def test_k8s_app_probes_match_helm_values(k8s_app_deployment: dict[str, Any]) -> None:
     """Параметры probes в raw k8s совпадают с ``values.yaml`` probes.
 
-    Sprint 6 Devops 2 audit: явная проверка ``failureThreshold``/``periodSeconds``
+    Devops 2 audit: явная проверка ``failureThreshold``/``periodSeconds``
     /``initialDelaySeconds``/``timeoutSeconds`` для startup/readiness/liveness —
     drift ломает rolling-update (liveness слишком агрессивен → CrashLoopBackOff).
     """
@@ -522,7 +522,7 @@ def test_k8s_app_probes_match_helm_values(k8s_app_deployment: dict[str, Any]) ->
     ), "livenessProbe.failureThreshold drift"
 
 
-# ── Sprint 6 Devops 2: Helm ServiceMonitor для Prometheus Operator ─────
+# ── Devops 2: Helm ServiceMonitor для Prometheus Operator ─────
 
 
 def test_helm_servicemonitor_template_exists() -> None:
@@ -540,7 +540,7 @@ def test_helm_servicemonitor_template_exists() -> None:
 def test_helm_servicemonitor_structure_and_selector() -> None:
     """ServiceMonitor содержит правильный kind, apiVersion, selector и endpoints.
 
-    Sprint 6 Devops 2: ``selector.matchLabels`` должен совпадать с labels
+    Devops 2: ``selector.matchLabels`` должен совпадать с labels
     ``Service gd-app`` (``templates/service-app.yaml``); ``endpoints[].port``
     — имя порта из Service (`metrics`); ``endpoints[].path`` — фактический
     scrape-path контейнера. Без этого Prometheus Operator не подберёт target.

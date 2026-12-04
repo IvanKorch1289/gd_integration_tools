@@ -1,4 +1,4 @@
-"""Sprint 14 K5 W1 — unit-тесты ``MigrationDiffer`` + render_guide."""
+"""unit-тесты ``MigrationDiffer`` + render_guide."""
 
 from __future__ import annotations
 

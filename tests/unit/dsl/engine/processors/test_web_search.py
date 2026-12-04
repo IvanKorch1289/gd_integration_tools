@@ -1,4 +1,4 @@
-"""Unit-тесты WebSearchProcessor — Wave [wave:s5/k3-w9-web-search-builder]."""
+"""Unit-тесты WebSearchProcessor."""
 
 from __future__ import annotations
 

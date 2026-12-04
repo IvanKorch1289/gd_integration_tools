@@ -1,11 +1,11 @@
-"""Regression-тесты для api_key AuthContext write (cycle 34, B-13).
+"""Regression-тесты для api_key AuthContext write (B-13).
 
 Проверяет, что после успешной валидации API-ключа в middleware
 ``scope['state']['auth']`` устанавливается ``AuthContext`` (interop
 с audit_log и rpa_policy, которые читают ``auth.principal`` /
 ``auth.roles``).
 
-B-13 fix (cycle 34): api_key пишет AuthContext в scope['state'] для
+B-13 fix: api_key пишет AuthContext в scope['state'] для
 interop с audit_log/rpa_policy. До фикса audit_log получал ``anonymous``
 для запросов через legacy APIKeyMiddleware path, что ломало actor_id
 в ClickHouse audit_log.

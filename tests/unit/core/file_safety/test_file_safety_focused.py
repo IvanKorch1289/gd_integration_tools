@@ -1,4 +1,4 @@
-"""Focused tests for ``core.file_safety`` (Wave 1 P0 #37-#39)."""
+"""Focused tests for ``core.file_safety``."""
 
 from __future__ import annotations
 

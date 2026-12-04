@@ -1,6 +1,6 @@
-"""Unit-тесты ``core.config.base`` — coverage ratchet (S48 W36).
+"""Unit-тесты ``core.config.base`` — coverage ratchet.
 
-core/config/base/__init__.py — S65 W3 decomp facade: re-exports
+core/config/base/__init__.py — decomp facade: re-exports
 AppBaseSettings + SchedulerSettings + singleton instances
 (app_base_settings, scheduler_settings). 8 statements, 0% coverage.
 
@@ -38,7 +38,7 @@ class TestConfigBaseFacadeAllExports:
         assert len(config_base.__all__) == 2
 
     def test_module_docstring_present(self) -> None:
-        """Module docstring описывает S65 W3 decomp."""
+        """Module docstring описывает decomp."""
         assert config_base.__doc__ is not None
         assert "S65 W3" in config_base.__doc__
 

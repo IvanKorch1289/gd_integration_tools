@@ -1,4 +1,4 @@
-"""Unit-тесты DLQ writers (Sprint 9 K2 W1).
+"""Unit-тесты DLQ writers.
 
 Покрывает: InMemoryDLQWriter, FanoutDLQWriter. Реальные backend-ы
 (Kafka/Rabbit/NATS/Inbox) тестируются на integration-уровне (см.

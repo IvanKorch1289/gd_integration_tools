@@ -1,4 +1,4 @@
-"""Chaos-fixtures для resilience-тестов K5 Sprint 6.
+"""Chaos-fixtures для resilience-тестов.
 
 Назначение:
     Набор pytest-фикстур, обёртывающих ``toxiproxy`` поверх стандартных

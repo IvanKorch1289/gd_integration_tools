@@ -3,7 +3,7 @@
 Два инструмента с разным назначением:
 
 * ``tools/pip_audit_gate.py`` — гейт по УЖЕ ГОТОВОМУ отчёту (exit 1 при
-  неуспехе, D-AUDIT-11-1 fix, cycle 1). Гейт должен FAIL-CLOSED на:
+  неуспехе, D-AUDIT-11-1 fix). Гейт должен FAIL-CLOSED на:
   - несуществующий файл (exit 1);
   - malformed JSON (exit 1, не traceback);
   - пустой JSON {} (exit 1);

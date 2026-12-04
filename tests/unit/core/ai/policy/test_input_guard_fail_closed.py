@@ -1,4 +1,4 @@
-"""Regression tests for P0 input guard fail-closed semantics (cycle 30).
+"""Regression tests for P0 input guard fail-closed semantics.
 
 Reproduces the original vulnerability: guard provider failure silently
 degraded to ``"warned"`` instead of blocking input.

@@ -1,4 +1,4 @@
-"""Focused tests for ``core.dsl.aggregator`` (Wave 4 P4.19)."""
+"""Focused tests for ``core.dsl.aggregator`` (P4.19)."""
 
 from __future__ import annotations
 

@@ -1,1 +1,1 @@
-"""Тесты DSL Workflow Compiler (Sprint 4 К3-D)."""
+"""Тесты DSL Workflow Compiler (К3-D)."""

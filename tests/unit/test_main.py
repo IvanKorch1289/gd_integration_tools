@@ -15,7 +15,7 @@ with isolated_action_registry():
     from src.backend import main
 
 # ``_mount_mcp_http`` переехал из ``src.backend.main`` в
-# ``src.backend.plugins.composition.app_factory`` (D-AUDIT-20807, cycle 216)
+# ``src.backend.plugins.composition.app_factory`` (D-AUDIT-20807)
 # и теперь принимает FastAPI-приложение аргументом, а не берёт module-global.
 # Тесты ниже всё ещё обращались к ``main._mount_mcp_http`` и падали с
 # AttributeError: module 'src.backend.main' has no attribute '_mount_mcp_http'.

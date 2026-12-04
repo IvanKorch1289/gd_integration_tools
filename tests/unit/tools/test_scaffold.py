@@ -5,7 +5,7 @@ Scaffold СОЗДАЁТ файлы в ``src/dsl/...`` (без backend), но р�
 1. Fix scaffold.py — добавить "backend" в пути
 2. Или удалить scaffold (Ponytail: dry-run должен быть tested)
 
-M14.3: fix path bug.
+path bug.
 """
 
 from __future__ import annotations

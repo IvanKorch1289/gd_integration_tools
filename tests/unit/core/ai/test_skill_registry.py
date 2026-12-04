@@ -105,7 +105,7 @@ class TestInvoke:
                 await reg.invoke("s1", whitelist={"mod"})
 
     async def test_whitelist_allowed_exact(self) -> None:
-        """S2 fix: whitelist с exact match — module разрешён."""
+        """whitelist с exact match — module разрешён."""
         reg = SkillRegistry()
         reg._skills["s1"] = SkillSpec(
             id="s1", version="1", handler="extensions.credit:fn"
@@ -119,7 +119,7 @@ class TestInvoke:
         assert result == 42
 
     async def test_whitelist_allowed_glob(self) -> None:
-        """S2 fix: whitelist с glob-паттерном ``prefix.*`` — module разрешён."""
+        """whitelist с glob-паттерном ``prefix.*`` — module разрешён."""
         reg = SkillRegistry()
         reg._skills["s1"] = SkillSpec(
             id="s1", version="1", handler="extensions.credit.sub:fn"
@@ -131,7 +131,7 @@ class TestInvoke:
         assert result == 42
 
     async def test_whitelist_denied(self) -> None:
-        """S2 fix: module не в whitelist — PermissionError, без import."""
+        """module не в whitelist — PermissionError, без import."""
         reg = SkillRegistry()
         reg._skills["s1"] = SkillSpec(id="s1", version="1", handler="os.system:rm")
         # import НЕ должен вызываться — guard срабатывает раньше
@@ -141,7 +141,7 @@ class TestInvoke:
         mock_imp.assert_not_called()
 
     async def test_whitelist_none_no_check(self) -> None:
-        """S177 #5 backward-compat removed: whitelist=None теперь raise PermissionError.
+        """backward-compat removed: whitelist=None теперь raise PermissionError.
 
         Раньше (MVP-skip) whitelist=None → silent best-effort без check.
         Теперь strict mode (call_function_whitelist_strict=True default)
@@ -156,7 +156,7 @@ class TestInvoke:
             await reg.invoke("s1")
 
     async def test_whitelist_none_with_strict_disabled(self) -> None:
-        """S177 #5: при ``call_function_whitelist_strict=False`` legacy compat — no PermissionError."""
+        """при ``call_function_whitelist_strict=False`` legacy compat — no PermissionError."""
         from src.backend.core.config.features import feature_flags
 
         original = feature_flags.call_function_whitelist_strict
@@ -203,19 +203,19 @@ class TestNotImplemented:
 
     def test_export_to_mcp(self) -> None:
         reg = SkillRegistry()
-        # S162 W1: Sibling Sprint 7 implemented export_to_mcp.
+        # Sibling implemented export_to_mcp.
         # The method now returns a list (possibly empty).
         result = reg.export_to_mcp()
         assert isinstance(result, list)
 
     def test_export_to_langgraph(self) -> None:
         reg = SkillRegistry()
-        # S162 W1: Sibling Sprint 7 implemented export_to_langgraph.
+        # Sibling implemented export_to_langgraph.
         result = reg.export_to_langgraph()
         assert isinstance(result, list)
 
     def test_export_to_openai_tools(self) -> None:
         reg = SkillRegistry()
-        # S162 W1: Sibling Sprint 7 implemented export_to_openai_tools.
+        # Sibling implemented export_to_openai_tools.
         result = reg.export_to_openai_tools()
         assert isinstance(result, list)

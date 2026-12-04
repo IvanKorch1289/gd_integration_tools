@@ -5,7 +5,7 @@ Verifies:
 2. K1 — Auth field (auth_mtls_client) доступен
 3. FeatureFlags composition (multiple inheritance) работает
 4. feature_flags singleton имеет все auth-поля
-5. S68 W1: ``auth_joserfc`` field полностью удалён (TD-S67-feature-flag-deprecation)
+5.: ``auth_joserfc`` field полностью удалён (TD-S67-feature-flag-deprecation)
 """
 
 from __future__ import annotations
@@ -36,13 +36,13 @@ class TestAuthFlagsClass:
             del os.environ["FEATURE_AUTH_MTLS_CLIENT"]
 
     def test_auth_flags_field_count(self) -> None:
-        # S68 W1: ``auth_joserfc`` удалён (S67 W2 сделал no-op после deletion
+        # ``auth_joserfc`` удалён (сделал no-op после deletion
         # ``jwt_backend_joserfc.py`` shim). ``AuthFlags`` теперь пустой
         # класс (резерв для future K1 — Auth flags).
         fields = AuthFlags.model_fields
         auth_field_names = [name for name in fields if name.startswith("auth_")]
         assert "auth_joserfc" not in auth_field_names
-        # S68 W1 fix: auth_mtls_client оставлен (ТОЛЬКО auth_joserfc в scope cleanup)
+        # auth_mtls_client оставлен (ТОЛЬКО auth_joserfc в scope cleanup)
         assert "auth_mtls_client" in auth_field_names
         # 1 K1 — Auth field (auth_mtls_client) после S68 W1 cleanup
         assert len(auth_field_names) == 1
@@ -85,10 +85,10 @@ class TestAuthFlagsBackwardsCompat:
 
 
 class TestAuthJoserfcFlagRemoved:
-    """S68 W1: ``auth_joserfc`` field должен быть полностью удалён.
+    """``auth_joserfc`` field должен быть полностью удалён.
 
-    Reference: TD-S67-feature-flag-deprecation. S67 W2 удалил
-    ``jwt_backend_joserfc.py`` shim, flag стал no-op. S68 W1 cleanup —
+    Reference: TD-S67-feature-flag-deprecation. удалил
+    ``jwt_backend_joserfc.py`` shim, flag стал no-op. cleanup
     field удалён, dead branch в ``jwt_backend.py::verify()`` убран.
     """
 

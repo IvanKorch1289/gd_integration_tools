@@ -53,7 +53,7 @@ def _vc() -> Any:
 
 
 class TestVaultTokenAutoRenewal:
-    """Cycle 38: token renewal to prevent silent 32-day failure."""
+    """token renewal to prevent silent 32-day failure."""
 
     @pytest.mark.asyncio
     async def test_renew_token_when_ttl_below_threshold(self) -> None:

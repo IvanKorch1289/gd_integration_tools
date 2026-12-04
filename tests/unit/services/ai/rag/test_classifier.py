@@ -1,6 +1,6 @@
 """Unit-тесты QueryClassifier + benchmark accuracy.
 
-Wave: ``[wave:s16/k4-w1-adaptive-rag-classifier]`` — DoD-6 Sprint 16.
+Wave: ```` — DoD-6.
 
 Покрытие:
 * classify() с heuristic-only — возвращает source='heuristic'.

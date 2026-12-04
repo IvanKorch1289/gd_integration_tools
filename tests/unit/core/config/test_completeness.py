@@ -1,4 +1,4 @@
-"""Config completeness test (Sprint 170 M2 Phase 5)."""
+"""Config completeness test."""
 
 from __future__ import annotations
 

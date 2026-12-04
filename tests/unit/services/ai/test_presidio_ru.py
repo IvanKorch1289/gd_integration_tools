@@ -1,4 +1,4 @@
-"""Unit-тесты PresidioSanitizerAdapter (S24 W1, ADR-NEW-16).
+"""Unit-тесты PresidioSanitizerAdapter (ADR-NEW-16).
 
 Покрывают граничные сценарии адаптера без обязательной установки presidio:
 

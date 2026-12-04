@@ -1,4 +1,4 @@
-"""Tests for ``SLOPeriodReport`` + ``aggregate_evaluations`` (Wave 175+ P1.3)."""
+"""Tests for ``SLOPeriodReport`` + ``aggregate_evaluations``."""
 
 from __future__ import annotations
 

@@ -1,4 +1,4 @@
-"""Sprint 3 — unit-тесты EmailSource (V16.1 P1).
+"""unit-тесты EmailSource (V16.1 P1).
 
 Покрывают:
 

@@ -1,4 +1,4 @@
-"""Unit-тесты saga_history — Sprint 12 K3 W6."""
+"""Unit-тесты saga_history."""
 
 from __future__ import annotations
 

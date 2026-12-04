@@ -1,4 +1,4 @@
-"""S115 W1 — тесты для core/dsl/protocols.
+"""тесты для core/dsl/protocols.
 
 Verify:
 1. Protocol'ы импортируются из core (no dsl import).

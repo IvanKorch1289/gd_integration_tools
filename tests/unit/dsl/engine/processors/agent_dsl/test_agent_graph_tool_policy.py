@@ -1,4 +1,4 @@
-"""Unit-тесты для AgentToolPolicy wire-up в AgentGraphProcessor (S170 P0-7).
+"""Unit-тесты для AgentToolPolicy wire-up в AgentGraphProcessor.
 
 Проверяет, что AgentToolPolicy.check() фильтрует tool_actions на pre-flight
 уровне процессора — denied tools не попадают в sandbox.run_react.
@@ -46,7 +46,7 @@ def context() -> ExecutionContext:
 
 
 class TestAgentGraphToolPolicyWireUp:
-    """S170 P0-7: AgentGraphProcessor._run_react фильтрует tools по политике."""
+    """AgentGraphProcessor._run_react фильтрует tools по политике."""
 
     async def test_all_tools_allowed_pass_through(
         self, exchange: Exchange[Any], context: ExecutionContext
@@ -98,7 +98,7 @@ class TestAgentGraphToolPolicyWireUp:
             assert fake.calls[0]["tool_actions"] == ["db.query"]
             assert (
                 "http.get" not in fake.calls[0]["tool_actions"]
-            )  # M2.1: http.get filtered out by policy
+            )  # http.get filtered out by policy
         finally:
             _reset_policy()
 
@@ -120,7 +120,7 @@ class TestAgentGraphToolPolicyWireUp:
             await proc.process(exchange, context)
             assert all(
                 c.get("durable") is False for c in fake.calls
-            )  # S171 M11 R2: filter check
+            )  # R2: filter check
             result = exchange.get_property("agent_graph_result")
             assert result is not None
             assert "all tools denied" in result["error"]
@@ -133,7 +133,7 @@ class TestAgentGraphToolPolicyWireUp:
     ) -> None:
         """Без registered policy — все tools БЛОКИРУЮТСЯ (fail-closed).
 
-        Cycle 2: изменено с fail-open на fail-closed для security gate.
+        изменено с fail-open на fail-closed для security gate.
         Если нужен legacy fail-open — установить env AGENT_TOOL_POLICY_FAIL_OPEN=true.
         """
         import os

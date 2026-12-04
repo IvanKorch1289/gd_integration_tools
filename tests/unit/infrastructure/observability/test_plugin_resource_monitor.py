@@ -1,4 +1,4 @@
-"""Sprint 14 K2 W1 — unit-тесты ``PluginResourceMonitor``."""
+"""unit-тесты ``PluginResourceMonitor``."""
 
 from __future__ import annotations
 

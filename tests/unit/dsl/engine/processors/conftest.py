@@ -1,6 +1,6 @@
-"""Round 21+22: autouse fixtures для сброса state между DSL-тестами.
+"""+22: autouse fixtures для сброса state между DSL-тестами.
 
-Зеркало :mod:`tests.unit.services.ai.conftest` (Sprint 3 improvement #5)
+Зеркало :mod:`tests.unit.services.ai.conftest` (improvement #5)
 расширенное с Round 22:
 
 1. AIGateway composition root reset (``_overrides``, ``lru_cache``).
@@ -11,7 +11,7 @@
 Без этих fixtures DSL тесты получают silent pollution от предыдущих
 тестов → test ordering failures.
 
-ADR-0393 (волна 18): добавлен autouse-fixture, разрешающий capability-гейт
+ADR-0393: добавлен autouse-fixture, разрешающий capability-гейт
 для DSL-шагов БД. С 2026-10-29 процессоры БД объявляют
 ``required_capability`` (``db.read`` / ``db.write``) → прямой вызов
 ``process()`` без namespace'а роута получал бы fail-closed отказ
@@ -40,7 +40,7 @@ def _reset_ai_gateway_singleton_for_dsl() -> None:
 
 @pytest.fixture(autouse=True)
 def _reset_svcs_registry_for_dsl() -> None:
-    """Round 22: clear svcs registry между DSL-тестами.
+    """clear svcs registry между DSL-тестами.
 
     ``test_agent_graph_tool_policy.py`` вызывает ``clear_registry()``
     внутри test bodies без proper teardown — следующий тест в

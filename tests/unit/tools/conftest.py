@@ -1,4 +1,4 @@
-"""Conftest для тестов scripts/utilities в tools/ (Sprint 9 K5 W3).
+"""Conftest для тестов scripts/utilities в tools/.
 
 ``tools/`` не установлен как пакет в pyproject — добавляем корень
 проекта в sys.path локально для этой суб-папки тестов.

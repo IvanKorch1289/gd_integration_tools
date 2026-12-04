@@ -1,4 +1,4 @@
-"""Unit tests for src.backend.dsl.processors.batch_processor (K3 W3b, S39).
+"""Unit tests for src.backend.dsl.processors.batch_processor (K3 W3b).
 
 Subagent #1 created batch_processor.py but timed out before test creation.
 Orchestrator завершил.

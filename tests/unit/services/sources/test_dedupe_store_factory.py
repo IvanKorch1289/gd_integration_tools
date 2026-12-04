@@ -1,4 +1,4 @@
-"""Unit tests for ``make_dedupe_store`` (S64 W4).
+"""Unit tests for ``make_dedupe_store``.
 
 Проверяют:
 * default (flag=False) → MemoryDedupeStore;

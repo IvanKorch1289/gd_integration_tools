@@ -7,7 +7,7 @@ import os
 from src.backend.core.config.features import feature_flags
 from src.backend.core.config.features.sprint5_dsl import Sprint5DSLFlags
 
-# 25 fields total, Sprint 5 K3 DSL+Workflow (S38 T1.3.16):
+# 25 fields total, DSL+Workflow:
 SPRINT5_DSL_FIELD_NAMES = (
     # K3 DSL+Workflow W1 (4)
     "proc_html_template",
@@ -57,7 +57,7 @@ class TestSprint5DSLFlagsClass:
         # 5 fields added in cycle 248 default to False (opt-in features):
         # demo_routes_enabled, external_health_proxy_enabled,
         # osint_agent_enabled, hello_route_enabled, test_route_w1_enabled.
-        # S44 W45: these are not in the originally-tested default-True set.
+        # these are not in the originally-tested default-True set.
         # ADR-0380: db_call_procedure_enabled — default-OFF (вызов stored
         # procedure = исполняемый код в БД).
         _DEFAULT_TRUE_FIELDS = tuple(
@@ -93,7 +93,7 @@ class TestSprint5DSLFlagsClass:
     def test_sprint5_dsl_field_count(self) -> None:
         fields = Sprint5DSLFlags.model_fields
         names = list(fields.keys())
-        # 25 fields: Sprint 5 K3 DSL+Workflow
+        # 25 fields: DSL+Workflow
         assert len(names) == EXPECTED_SPRINT5_DSL_FIELD_COUNT
         assert tuple(names) == SPRINT5_DSL_FIELD_NAMES
 

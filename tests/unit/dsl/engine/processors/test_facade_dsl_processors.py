@@ -1,4 +1,4 @@
-"""Tests for Facade → DSL processors (Sprint 170 M2 Phase 2).
+"""Tests for Facade → DSL processors.
 
 Pattern: DSL processor lazy-imports facade provider, calls it, returns result to Exchange.
 """
@@ -248,7 +248,7 @@ class TestInfraDbQueryProcessor:
         from src.backend.core.config.features import feature_flags
         from src.backend.dsl.engine.processors.infra_db import InfraDbQueryProcessor
 
-        # infra_db_query за feature-флагом (default-OFF, Wave 13/Q13).
+        # infra_db_query за feature-флагом (default-OFF, /Q13).
         monkeypatch.setattr(feature_flags, "infra_db_query_enabled", True)
         p = InfraDbQueryProcessor(sql="SELECT 1", to="body.result")
         ex = MagicMock()

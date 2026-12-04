@@ -1,4 +1,4 @@
-r"""Tests for dsl/engine/processors/format_convert/_protocol.py (cycle 237).
+r"""Tests for dsl/engine/processors/format_convert/_protocol.py.
 
 Per CYCLE-220 analysis, coverage target 77% → 80% (analyst #12).
 `_protocol.py` (10 LOC, 503 bytes) — small Protocol без тестов.

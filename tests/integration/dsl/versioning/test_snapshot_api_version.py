@@ -1,4 +1,4 @@
-"""W25.3 — Integration: модель DslSnapshot принимает api_version.
+"""Integration: модель DslSnapshot принимает api_version.
 
 Smoke-тест на SQLite (через testcontainers Postgres skipped если не доступен):
 проверяет, что после добавления колонки можно создать запись со

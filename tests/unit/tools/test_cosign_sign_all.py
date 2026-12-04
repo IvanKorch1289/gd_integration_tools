@@ -1,4 +1,4 @@
-"""Unit-тесты для :mod:`tools.checks.cosign_sign_all` (S7 K1 finale).
+"""Unit-тесты для :mod:`tools.checks.cosign_sign_all` (finale).
 
 Покрывают:
     - skip-пути при отсутствии артефактов;

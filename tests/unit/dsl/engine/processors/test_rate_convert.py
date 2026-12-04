@@ -1,4 +1,4 @@
-"""Unit-тесты RateConvertProcessor — Wave [wave:s5/k3-w4-processor-pack-4]."""
+"""Unit-тесты RateConvertProcessor."""
 
 from __future__ import annotations
 

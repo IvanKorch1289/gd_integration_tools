@@ -1,4 +1,4 @@
-"""D-AUDIT-A12-06 fix (cycle 1): ConfigHotReloader wired в production lifespan.
+"""D-AUDIT-A12-06 fix: ConfigHotReloader wired в production lifespan.
 
 Без фикса :class:`ConfigHotReloader` оставался dead code — никто в
 production не вызывал ``watch()`` / ``start()``. Операторы не могли
@@ -17,7 +17,7 @@ from src.backend.plugins.composition.setup_infra import lifecycle
 
 
 class TestHotReloadWired:
-    """D-AUDIT-A12-06 fix (cycle 1): ConfigHotReloader wired в production."""
+    """D-AUDIT-A12-06 fix: ConfigHotReloader wired в production."""
 
     def test_start_config_hot_reload_registered_in_starting_operations(self) -> None:
         """_start_config_hot_reload присутствует в starting_operations."""

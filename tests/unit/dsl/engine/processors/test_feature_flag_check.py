@@ -1,4 +1,4 @@
-"""S84 W1 — тесты FeatureFlagCheckProcessor.
+"""тесты FeatureFlagCheckProcessor.
 
 Сценарии:
     * Flag enabled + stop_on_disabled=True → pipeline продолжается,

@@ -1,4 +1,4 @@
-"""Unit-тесты RouteHotReloader (Sprint 9 K3 W1)."""
+"""Unit-тесты RouteHotReloader."""
 
 from __future__ import annotations
 

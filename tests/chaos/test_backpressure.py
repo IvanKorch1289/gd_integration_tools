@@ -1,4 +1,4 @@
-"""Sprint 6 K2 — chaos-test: no OOM при 10× spike с backpressure.
+"""chaos-test: no OOM при 10× spike с backpressure.
 
 Сценарий:
     1. Создать StreamingBackpressureController + AdaptiveBulkhead.

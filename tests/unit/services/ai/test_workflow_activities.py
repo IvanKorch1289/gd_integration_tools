@@ -1,4 +1,4 @@
-"""Тесты LLM-activity wrapper для Temporal (Sprint 4 Wave C)."""
+"""Тесты LLM-activity wrapper для Temporal (C)."""
 
 from __future__ import annotations
 

@@ -1,4 +1,4 @@
-"""W14.3 — watermarks и late events.
+"""watermarks и late events.
 
 Покрывает:
 

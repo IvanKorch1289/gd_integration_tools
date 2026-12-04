@@ -1,4 +1,4 @@
-"""Tests for core/utils/datetime_utils.py (S98 — coverage push).
+"""Tests for core/utils/datetime_utils.py (coverage push).
 
 Covers: utc_now, parse_dt (4 input types), ensure_utc, humanize_delta.
 """

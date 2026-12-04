@@ -1,4 +1,4 @@
-"""Unit-тесты Redis Cluster pipelining + batch ops (S13 K2 W6).
+"""Unit-тесты Redis Cluster pipelining + batch ops.
 
 Использует mock'и т.к. реальный 3-node testcontainer недоступен в unit-suite.
 """

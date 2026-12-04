@@ -1,4 +1,4 @@
-"""Unit-тесты для MCPToolProcessor (S27 W3, S28 W5)."""
+"""Unit-тесты для MCPToolProcessor."""
 
 from __future__ import annotations
 

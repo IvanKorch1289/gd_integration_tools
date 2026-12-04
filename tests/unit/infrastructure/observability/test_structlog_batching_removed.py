@@ -1,7 +1,7 @@
-"""Sprint 4.1 — regression gate на удаление BatchingStructlogWrapper (YAGNI).
+"""regression gate на удаление BatchingStructlogWrapper (YAGNI).
 
-Cycle 1 P1-1 нашёл: BatchingStructlogWrapper мёртвый — ``bind_inner``
-вызывался только из tests/, 0 production-caller'ов. Sprint 4.1 решил
+нашёл: BatchingStructlogWrapper мёртвый — ``bind_inner``
+вызывался только из tests/, 0 production-caller'ов. решил
 удалить целиком (wrapper + flag + migration-tool entries).
 
 Anti-regression gate:

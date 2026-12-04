@@ -1,4 +1,4 @@
-"""Focused tests for ``core.sla_cockpit`` (Wave 4 #74)."""
+"""Focused tests for ``core.sla_cockpit``."""
 
 from __future__ import annotations
 

@@ -1,4 +1,4 @@
-"""Unit tests for admin_scheduler_dlq endpoints (Sprint 21 W4, G-09)."""
+"""Unit tests for admin_scheduler_dlq endpoints (G-09)."""
 
 from __future__ import annotations
 

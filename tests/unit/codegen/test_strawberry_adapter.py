@@ -1,4 +1,4 @@
-"""Wave 1.4 (Roadmap V10) — unit-тесты Pydantic→Strawberry адаптера.
+"""(Roadmap V10) — unit-тесты Pydantic→Strawberry адаптера.
 
 Покрывает:
 

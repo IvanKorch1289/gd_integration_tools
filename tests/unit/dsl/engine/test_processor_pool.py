@@ -1,7 +1,4 @@
-"""Unit-тесты для processor_pool.py.
-
-Wave [wave:g1-processor-pool]
-"""
+"""Unit-тесты для processor_pool.py."""
 
 from __future__ import annotations
 

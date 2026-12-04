@@ -1,6 +1,6 @@
 """ADR-0393 — capability-гейт DSL: engine-уровневые тесты.
 
-Ядро кластера G4 (волна 18):
+Ядро кластера G4:
 
 * **Отказ capability-гейта обязан провалить маршрут.** Раньше
   ``BaseProcessor.auth_check`` делал ``set_error`` + ``stop()`` → статус
@@ -92,7 +92,7 @@ def _pipeline(*processors: BaseProcessor, route_id: str = "r_cap_gate") -> Pipel
 async def test_denied_capability_marks_route_failed(gate: CapabilityGate) -> None:
     """Отказ capability-гейта проваливает маршрут (ADR-0393).
 
-    Регрессия волны 18: ``DENIED → status: completed | error: None`` —
+    Регрессия: ``DENIED → status: completed | error: None``
     клиент получал «успех», SLO-счётчик писал ``is_error=False``.
     """
     engine = ExecutionEngine(validate_before_execute=False)

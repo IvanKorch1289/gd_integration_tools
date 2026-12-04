@@ -1,4 +1,4 @@
-"""Unit-тесты AIFeedbackService + FeedbackDomainService (S38.4 DDD)."""
+"""Unit-тесты AIFeedbackService + FeedbackDomainService (DDD)."""
 
 from __future__ import annotations
 

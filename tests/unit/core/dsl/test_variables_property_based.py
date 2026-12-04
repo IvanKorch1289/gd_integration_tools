@@ -1,6 +1,6 @@
-"""S45 W4 — Stream C: Hypothesis property-based tests for DSL Variable Store.
+"""Stream C: Hypothesis property-based tests for DSL Variable Store.
 
-Per ADR-0261 Sprint 45 ratchet plan (Stream C, target +0.5pp).
+Per ADR-0261 ratchet plan (Stream C, target +0.5pp).
 hypothesis >= 6.0 already in dev deps.
 
 Tests invariants of DSLVariableStore:

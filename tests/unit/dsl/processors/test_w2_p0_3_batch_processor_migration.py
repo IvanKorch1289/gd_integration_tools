@@ -1,4 +1,4 @@
-"""Focused tests: batch_processor migration W2 P0-3 (cycle 152).
+"""Focused tests: batch_processor migration.
 
 Verifies that legacy ``src.backend.dsl.processors.batch_processor`` теперь
 re-export shim, и `BatchProcessor` доступен через оба пути с identical class

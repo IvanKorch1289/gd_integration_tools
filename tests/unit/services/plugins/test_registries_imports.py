@@ -1,6 +1,6 @@
-"""S70 W3 — style-guard для ``src.backend.services.plugins.registries``.
+"""style-guard для ``src.backend.services.plugins.registries``.
 
-Защищаем инвариант S70 W3:
+Защищаем инвариант:
 
 * ``from src.backend.dsl`` встречается **ровно в 3 уникальных модулях**
   (``action_registry``, ``plugin_registry``, ``engine.processors``), не больше;

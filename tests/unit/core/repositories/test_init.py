@@ -1,6 +1,6 @@
-"""Unit-тесты ``core.repositories`` — coverage ratchet (S48 W29).
+"""Unit-тесты ``core.repositories`` — coverage ratchet.
 
-core/repositories/__init__.py — S38.4 DDD facade: re-exports
+core/repositories/__init__.py — DDD facade: re-exports
 ``FeedbackRepository`` (abstract interface для AI Feedback aggregate
 storage, независимый от конкретной infrastructure-реализации).
 3 statements, 0% coverage.
@@ -30,7 +30,7 @@ class TestRepositoriesFacadeAllExports:
         assert len(core_repos.__all__) == 1
 
     def test_module_docstring_present(self) -> None:
-        """Module docstring описывает S38.4 DDD repository abstractions."""
+        """Module docstring описывает DDD repository abstractions."""
         assert core_repos.__doc__ is not None
         assert "S38.4" in core_repos.__doc__ or "DDD" in core_repos.__doc__
 

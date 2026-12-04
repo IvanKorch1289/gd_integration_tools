@@ -1,4 +1,4 @@
-"""S65 W1: Pytest fixtures for circuit breaker + Sentinel integration tests.
+"""Pytest fixtures for circuit breaker + Sentinel integration tests.
 
 Tests in this directory are SKIPPED if local Redis Sentinel stack
 is not running. Start with:

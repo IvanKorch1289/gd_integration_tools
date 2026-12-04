@@ -1,6 +1,6 @@
-"""Тесты S29 W1: MLModelLoader — универсальный lazy-loading ML models.
+"""Тесты: MLModelLoader — универсальный lazy-loading ML models.
 
-Wave: ``[wave:s29/local-models-repository]``.
+Wave: ````.
 """
 
 from __future__ import annotations

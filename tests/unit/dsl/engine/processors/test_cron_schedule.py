@@ -1,4 +1,4 @@
-"""S103 W2 — tests для ``RouteBuilder.cron_schedule`` + ``CronScheduleProcessor``.
+"""tests для ``RouteBuilder.cron_schedule`` + ``CronScheduleProcessor``.
 
 DSL skeleton: validates registration, validation, chainable.
 """

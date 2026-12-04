@@ -1,4 +1,4 @@
-"""TDD characterization для services/execution/action_dispatcher.py lazy proxy (Sprint 226)."""
+"""TDD characterization для services/execution/action_dispatcher.py lazy proxy."""
 
 from __future__ import annotations
 

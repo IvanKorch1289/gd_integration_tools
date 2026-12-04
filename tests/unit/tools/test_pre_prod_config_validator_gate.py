@@ -1,4 +1,4 @@
-"""Регрессионные тесты для pre-prod гейта #21 ConfigValidator (S17 K-ARCH-1).
+"""Регрессионные тесты для pre-prod гейта #21 ConfigValidator (K-ARCH-1).
 
 Гейт молча деградировал: он искал файл
 ``src/backend/core/config/validator.py``, который перестал существовать после

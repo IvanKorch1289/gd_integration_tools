@@ -1,6 +1,6 @@
 """ADR-0384 — диалекты CDC: LIMIT/FETCH FIRST/TOP и LogMiner только для Oracle.
 
-Волна 16 (кластер X5, дефект 6): polling всегда использовал
+(кластер X5, дефект 6): polling всегда использовал
 ``LIMIT :limit`` (невалидно для Oracle/MSSQL/DB2), а LogMiner работал с
 любой СУБД и не вызывал ``DBMS_LOGMNR.START_LOGMNR``.
 """

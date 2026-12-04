@@ -1,4 +1,4 @@
-"""Sprint 1.4 (L5 Security Chain): regression-проверка того, что MCP
+"""(L5 Security Chain): regression-проверка того, что MCP
 dispatch **не пробрасывает** principal/permissions в
 ``DslService.dispatch`` — by design.
 
@@ -28,7 +28,7 @@ DSL-fallback (Tier 3) — не применим к MCP: MCP tools зарегис
 
 Если в будущем MCP нужно будет пробрасывать principal/permissions
 (например, для DSL-routes, доступных через MCP), это потребует
-отдельного дизайна (Sprint 2+ WIP).
+отдельного дизайна (WIP).
 
 Запуск::
 
@@ -174,7 +174,7 @@ class TestMcpToolAuthzBypass:
 
 
 class TestMcpAuthMiddlewareBlocksAnonymous:
-    """Sprint 1.4: verify ``McpAuthMiddleware`` blocks anonymous requests
+    """verify ``McpAuthMiddleware`` blocks anonymous requests
     (ASGI-level fail-closed).
     """
 

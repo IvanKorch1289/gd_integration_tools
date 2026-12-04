@@ -1,4 +1,4 @@
-"""Extended end-to-end chain integration tests (Sprint 12, cycle 150).
+"""Extended end-to-end chain integration tests.
 
 Extends `test_deadline_chain_integration.py` (5 tests) with chain scenarios
 through fanout processors added in cycles 136-148.
@@ -219,7 +219,7 @@ class TestChainMulticast:
     @pytest.mark.asyncio
     async def test_active_budget_multicast_runs(self, monkeypatch) -> None:
         """Active budget → multicast все routes выполняются."""
-        # Per-cycle 137: MulticastRoutesProcessor интегрирован через narrow self._timeout.
+        # Per-: MulticastRoutesProcessor интегрирован через narrow self._timeout.
         from src.backend.dsl.engine.processors.eip.routing.multicast import (
             MulticastRoutesProcessor,
         )

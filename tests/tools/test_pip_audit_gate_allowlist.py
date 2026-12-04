@@ -9,10 +9,10 @@
 Раньше: gate использовал hardcoded (пустой) allowlist, поэтому все 27
 allowlist entries не работали — fail-OPEN.
 
-Фикс (cycle 103): _load_allowlist() читает .security/pip-audit-allowlist.txt
+Фикс: _load_allowlist читает .security/pip-audit-allowlist.txt
 at runtime, gate использует loaded IDs.
 
-История prune-ов (S58 / ADR-0290, S96, 2026-09-11): 22 stale CVE удалены,
+История prune-ов (ADR-0290, 2026-09-11): 22 stale CVE удалены,
 PYSEC-2026-3552 (cryptography) снята после обновления uv.lock до 50.0.1,
 diskcache (PYSEC-2026-2447 / CVE-2025-69872) удалены после устранения
 зависимости. Текущий файл содержит только комментарии, Active count = 0.
@@ -41,7 +41,7 @@ def test_canonical_allowlist_exists() -> None:
 def test_load_allowlist_returns_set_matching_file_content() -> None:
     """_load_allowlist() обязан отражать фактическое содержимое файла.
 
-    S58 / ADR-0290: 22 stale CVE удалены, PYSEC-2026-3552 (cryptography) снята,
+    ADR-0290: 22 stale CVE удалены, PYSEC-2026-3552 (cryptography) снята,
     diskcache CVE удалены. Файл был пуст до Dependabot 2026-10-15.
 
     2026-10-15 Dependabot: 5 entries re-added (см. .security/pip-audit-allowlist.txt):

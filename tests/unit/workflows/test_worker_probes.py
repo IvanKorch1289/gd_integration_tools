@@ -13,9 +13,7 @@ from starlette.routing import Route
 from starlette.testclient import TestClient
 
 from src.backend.core.utils.metrics_registry import MetricsRegistry
-from src.backend.infrastructure.workflow import (
-    worker_probes as wp,  # S168 W13: moved from src/backend/workflows/
-)
+from src.backend.infrastructure.workflow import worker_probes as wp
 
 
 @pytest.fixture(autouse=True)

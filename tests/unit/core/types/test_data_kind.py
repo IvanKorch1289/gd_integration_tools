@@ -1,6 +1,6 @@
 """Tests for ``src.backend.core.types.data_kind``.
 
-W14.2: ``DataKind`` StrEnum — маркер формы данных в ``Message``.
+``DataKind`` StrEnum — маркер формы данных в ``Message``.
 - SINGLE (default) — одиночное событие
 - BATCH — конечный список
 - STREAM — асинхронный поток

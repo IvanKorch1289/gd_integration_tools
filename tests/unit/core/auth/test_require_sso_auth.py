@@ -1,4 +1,4 @@
-"""Tests for require_sso_auth decorator (S125 W3).
+"""Tests for require_sso_auth decorator.
 
 Validates SSO session auth + groups-to-capabilities RBAC.
 """

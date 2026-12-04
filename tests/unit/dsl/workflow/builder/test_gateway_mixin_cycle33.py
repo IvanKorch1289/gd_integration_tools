@@ -1,4 +1,4 @@
-"""Тесты :class:`GatewayMixin` (cycle 33 restore, closes P0 #8 + #9).
+"""Тесты :class:`GatewayMixin` (restore, closes P0 #8 + #9).
 
 Три теста покрывают:
     * XOR (exclusive) — первая ветка с истинным ``condition``,
@@ -44,7 +44,7 @@ def _gateway_decl(builder: WorkflowBuilder) -> ActivityDeclaration:
 async def test_gateway_xor_first_match(monkeypatch: pytest.MonkeyPatch) -> None:
     """XOR: первая ветка с истинным condition выполняется; остальные — нет.
 
-    B-08/B-09 fix (cycle 33): exclusive-routing. Ветка с condition=None
+    B-08/B-09 fix: exclusive-routing. Ветка с condition=None
     (default) выполняется ТОЛЬКО если ни одна explicit-condition ветка
     не matched.
     """
@@ -135,7 +135,7 @@ async def test_gateway_xor_default_fallback(monkeypatch: pytest.MonkeyPatch) -> 
 async def test_gateway_and_waits_all(monkeypatch: pytest.MonkeyPatch) -> None:
     """AND: asyncio.gather — все ветки выполняются, join-all.
 
-    B-08 fix (cycle 33): parallel fan-out через asyncio.gather.
+    B-08 fix: parallel fan-out через asyncio.gather.
     Проверяем что ВСЕ ветки выполнились.
     """
     executed: list[str] = []
@@ -183,7 +183,7 @@ async def test_gateway_and_waits_all(monkeypatch: pytest.MonkeyPatch) -> None:
 async def test_gateway_or_cancels_remaining(monkeypatch: pytest.MonkeyPatch) -> None:
     """OR: asyncio.wait(FIRST_COMPLETED) — первая ветка побеждает, остальные cancelled.
 
-    B-09 fix (cycle 33): inclusive race. Cancel pending tasks через
+    B-09 fix: inclusive race. Cancel pending tasks через
     ``task.cancel()`` после FIRST_COMPLETED.
     """
     executed: list[str] = []

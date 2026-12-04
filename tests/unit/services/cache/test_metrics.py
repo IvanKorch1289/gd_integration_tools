@@ -1,4 +1,4 @@
-"""Tests for services/cache/metrics.py (S98 — coverage push).
+"""Tests for services/cache/metrics.py (coverage push).
 
 PEP 562 lazy proxy to infrastructure.cache.metrics_collector.
 """

@@ -1,4 +1,4 @@
-"""Tests for MiniMaxProvider (Sprint 170 M3).
+"""Tests for MiniMaxProvider.
 
 Covers:
 - Default settings (model, base_url, api_key fallback)

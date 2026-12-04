@@ -1,4 +1,4 @@
-"""Unit-тесты ``services.jupyter`` — coverage ratchet (Post-Plan A Sprint 1).
+"""Unit-тесты ``services.jupyter`` — coverage ratchet (Post-Plan A).
 
 core/jupyter execution service facade: re-exports ``NotebookExecutionService``
 + ``JupyterExecutionError`` + singleton factory. ~10 stmts, 0% coverage.
@@ -41,7 +41,7 @@ class TestJupyterFacadeAllExports:
         assert len(jupyter.__all__) == 3
 
     def test_module_docstring_present(self) -> None:
-        """Module docstring описывает Jupyter execution service (Sprint 1)."""
+        """Module docstring описывает Jupyter execution service."""
         assert jupyter.__doc__ is not None
         assert "Jupyter" in jupyter.__doc__ or "Notebook" in jupyter.__doc__
 

@@ -1,4 +1,4 @@
-"""Tests for services/audit/replay_query.py (S98 — coverage push).
+"""Tests for services/audit/replay_query.py (coverage push).
 
 Async audit replay helpers: list_audit_records, replay_audit_record.
 """

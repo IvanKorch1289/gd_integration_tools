@@ -1,4 +1,4 @@
-"""Unit-тесты DSPyOptimizer и critical pipelines (K4 S6 W2)."""
+"""Unit-тесты DSPyOptimizer и critical pipelines."""
 
 from __future__ import annotations
 
@@ -13,9 +13,9 @@ import pytest
 
 from src.backend.services.ai.dspy import BaselineDataset, CompileReport, DSPyOptimizer
 
-# cycle 38 fix (Task #3): stale pytestmark.skip removed.
+# (Task #3): stale pytestmark.skip removed.
 # Verifier: `grep -i cache src/backend/services/ai/dspy/optimizer.py` → 0 matches.
-# Skip-причина S171 M13.3 R3 ("cache.lookup returns data when disabled") относится
+# Skip-причина R3 ("cache.lookup returns data when disabled") относится
 # к services/ai/cache/, не к DSPyOptimizer. Все 9 тестов проходят без skip.
 # ponytail: удаление вместо замены на skipif — модуль domain-clean, skip не нужен.
 
@@ -172,7 +172,7 @@ def test_rag_reranker_metric(monkeypatch: pytest.MonkeyPatch) -> None:
 
     # FlagEmbedding подменяется заглушкой: без неё pipeline поднимает
     # реальную BGE-модель (в оффлайне — долгая загрузка, таймаут под
-    # нагрузкой CI, волна 33).
+    # нагрузкой CI).
     class _ScalarReranker:
         def __init__(self, *_: Any, **__: Any) -> None:
             pass

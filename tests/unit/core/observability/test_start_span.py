@@ -1,9 +1,9 @@
-"""S182 P0-#9 STRICT regression: ``start_span`` real OTel integration.
+"""STRICT regression: ``start_span`` real OTel integration.
 
 Проверяет реальный fix Sprint 182 (после Sprint 36 sham-fix fb16f5d4).
-Sprint 36 test file был sham: docstring говорил "yield не None", но assertions
+test file был sham: docstring говорил "yield не None", но assertions
 были lax (`with start_span...: pass`), и они проходили против старого
-``yield None`` no-op. Sprint 182 заменяет test на **strict assertions** чтобы
+``yield None`` no-op. заменяет test на **strict assertions** чтобы
 future sham-fix attempts ловились автоматически.
 
 Cases:
@@ -14,7 +14,7 @@ Cases:
 - С OTel TracerProvider активным — span BЕЗ ИСКЛЮЧЕНИЙ (strict non-None
   result, future-proof)
 
-Honest history: Sprint 36 commit fb16f5d4 заявил fix, но только добавил
+Honest history: commit fb16f5d4 заявил fix, но только добавил
 test без изменения source. Этот тест имеет strict assertions чтобы будущий
 sham-fix не мог пройти тесты молча.
 """
@@ -100,7 +100,7 @@ def test_start_span_with_real_tracer_no_exception() -> None:
     from src.backend.core.observability import correlation
 
     # Если предыдущие тесты установили TracerProvider — он остаётся; иначе
-    # будет использован default proxy-tracer (Sprint 36-style no-op).
+    # будет использован default proxy-tracer (style no-op).
     # Главное: ``start_span`` не должен raise ни в одном случае.
     with correlation.start_span("test.no.exc") as span:
         # Никаких исключений — главное условие.

@@ -1,4 +1,4 @@
-"""Coverage tests для connector_auth (Sprint 5 continuation, 2026-08-17).
+"""Coverage tests для connector_auth (continuation, 2026-08-17).
 
 TDD: tests для security-critical connector authorization decorator.
 Реальный code в src/backend/core/security/connector_auth.py.
@@ -215,11 +215,11 @@ class TestCheckSourceCapability:
             assert result is False
 
 
-# ── S57 W3 coverage ratchet: tenant_id resolution from TenantContext ──
+# ── coverage ratchet: tenant_id resolution from TenantContext ──
 
 
 class TestTenantScopeResolvesTenantId:
-    """S57 W3 ratchet: cover L93 + L193 (`tenant_id = ctx.tenant_id` branch).
+    """ratchet: cover L93 + L193 (`tenant_id = ctx.tenant_id` branch).
 
     Previously uncovered: ``if ctx is not None`` true branch in both
     ``require_capability`` (L87-93) and ``check_source_capability``
@@ -287,7 +287,7 @@ class TestTenantScopeResolvesTenantId:
         assert call_kwargs["context"]["tenant_id"] == "globex-inc"
 
 
-# ── Wave 33 (LAYERS, инверсия): core → services.authorization через DI ──
+# ── (LAYERS, инверсия): core → services.authorization через DI ──
 
 
 class TestAuthorizationFacadeProvider:

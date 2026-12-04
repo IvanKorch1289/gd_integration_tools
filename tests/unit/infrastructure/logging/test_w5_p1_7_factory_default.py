@@ -1,4 +1,4 @@
-"""Focused tests: factory auto-detect structlog (MINIMAX W5 P1-7, cycle 152).
+"""Focused tests: factory auto-detect structlog.
 
 Verifies that :func:`infrastructure.logging.factory.get_logger` (cold-start
 fallback) prefers :class:`StructlogGraylogBackend` over StdlibLogger when
@@ -70,7 +70,7 @@ class TestGetLoggerUsesStructlogByDefault:
         log.info("test message", extra_field="value", iteration=152)
 
     def test_get_logger_positional_args_formatting(self) -> None:
-        """stdlib-style ``logger.info('msg %s', arg)`` работает (Sprint 60 W1 compat shim)."""
+        """stdlib-style ``logger.info('msg %s', arg)`` работает (compat shim)."""
         log = factory.get_logger("test.w5_p1_7.posarg")
         log.warning("warning with %s substitution", "arg_value")
 
@@ -100,7 +100,7 @@ class TestGetLoggerFallbackWhenStructlogUnavailable:
 
 
 class TestStructlogBackendLazyImport:
-    """structlog_backend lazy-importы устраняют circular import (W5 P1-7 fix)."""
+    """structlog_backend lazy-importы устраняют circular import."""
 
     def test_structlog_backend_configure_uses_lazy_processor(self) -> None:
         """``StructlogGraylogBackend.configure()`` использует lazy processor вместо eager import.
@@ -116,7 +116,7 @@ class TestStructlogBackendLazyImport:
         )
 
         source = inspect.getsource(StructlogGraylogBackend.configure)
-        # Lazy processor wrappers (W5 P1-7 fix) должны присутствовать.
+        # Lazy processor wrappers должны присутствовать.
         assert "_route_to_sinks_lazy" in source
         assert "_mask_pii_lazy" in source
         # И в shared_processors они должны быть в списке.
@@ -131,5 +131,5 @@ class TestStructlogBackendLazyImport:
         log = factory.get_logger("test.w5_p1_7.cold_start_works")
         # kwargs API работает.
         log.info("after_cold_start", iteration=1)
-        # positional args (%s formatting) тоже работает (Sprint 60 W1 compat shim).
+        # positional args (%s formatting) тоже работает (compat shim).
         log.warning("positional %s works", "substitution")

@@ -1,4 +1,4 @@
-"""Unit-тесты для lazy __getattr__ facade re-exports (S171 F822 cleanup).
+"""Unit-тесты для lazy __getattr__ facade re-exports (F822 cleanup).
 
 Verifies that ``cert_store_facade`` and ``pii_streaming_facade`` expose
 every name from their ``__all__`` at runtime via ``__getattr__``, and

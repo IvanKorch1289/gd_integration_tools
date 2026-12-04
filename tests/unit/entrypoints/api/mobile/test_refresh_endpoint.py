@@ -1,4 +1,4 @@
-"""Tests for mobile /auth/refresh endpoint (S48 W2, ADR-0267).
+"""Tests for mobile /auth/refresh endpoint (ADR-0267).
 
 Verifies:
 1. Valid refresh token + matching device_id → 200 + new tokens

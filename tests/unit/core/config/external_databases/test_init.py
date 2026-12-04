@@ -1,4 +1,4 @@
-"""Unit-тесты ``core.config.external_databases`` — coverage ratchet (S48 W37).
+"""Unit-тесты ``core.config.external_databases`` — coverage ratchet.
 
 core/config/external_databases/__init__.py — facade для external DB configs:
 re-exports 3 Pydantic Settings classes + 1 singleton (item, connection,

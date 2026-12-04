@@ -1,6 +1,6 @@
 """Синхронный контекст: audit-событие ДОСТАВЛЯЕТСЯ, а не теряется.
 
-ADR-0392 (волна 18, кластер G3 — логирование).
+ADR-0392 (кластер G3 — логирование).
 
 Дефект: ``core/audit/facade/_base.py`` при отсутствии running event loop
 делал ``coro.close()`` и писал ``audit.emit.dropped_no_event_loop`` —

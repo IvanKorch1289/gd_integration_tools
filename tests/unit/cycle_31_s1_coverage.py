@@ -1,6 +1,6 @@
 """S1: Coverage push — module structure + capability module tests.
 
-Cycle 31 S1-#2: structural tests for critical modules.
+structural tests for critical modules.
 Tests importability + class presence + exception type correctness
 (without complex internal state setup).
 """

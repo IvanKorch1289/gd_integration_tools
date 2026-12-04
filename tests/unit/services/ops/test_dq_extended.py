@@ -1,4 +1,4 @@
-"""Unit tests for extended DQ rule types (S50 W1).
+"""Unit tests for extended DQ rule types.
 
 v21 §7.1: Data Quality Framework — extended dq_check 49→300 LOC.
 New check types: regex_match, enum, length, date_format, cross_field, json_schema, cardinality.

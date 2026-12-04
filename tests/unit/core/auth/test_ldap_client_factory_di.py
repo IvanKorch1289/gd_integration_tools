@@ -80,7 +80,7 @@ class TestLdapClientFactoryMigration:
     def test_has_no_runtime_services_fallback(self) -> None:
         """Core LDAP factory has fallback in except block, not top-level.
 
-        Cycle 29 retrospective: AdServerConfig now imported at runtime
+        retrospective: AdServerConfig now imported at runtime
         (was only TYPE_CHECKING) to fix NameError on DI success path.
         Direct import IS present in try block, but only in fallback except
         path (Ponytail pattern for dev_light).
@@ -102,7 +102,7 @@ class TestLdapClientFactoryMigration:
     def test_no_unconditional_direct_import(self) -> None:
         """Factory source has no module-level services-layer import.
 
-        Cycle 29 retrospective: services imports are inside try/except
+        retrospective: services imports are inside try/except
         blocks (DI success + dev_light fallback). Module-level direct
         import is forbidden.
         """
@@ -164,7 +164,7 @@ class TestLayerViolationsClosed:
 
 
 class TestLdapClientFactoryRuntimeSymbols:
-    """Cycle 29 retrospective fix: AdServerConfig must be importable.
+    """retrospective fix: AdServerConfig must be importable.
 
     Without runtime import of AdServerConfig, the DI success path
     raises NameError when constructing the client. This test ensures
@@ -195,7 +195,7 @@ class TestLdapClientFactoryRuntimeSymbols:
         path = "src/backend/core/auth/ldap_client_factory.py"
         with open(path) as f:
             content = f.read()
-        # Cycle 30 P1 fix: DI success path imports AdServerConfig from
+        # DI success path imports AdServerConfig from
         # core-owned contract (core.auth.ldap_contract) — NOT from
         # services.auth.ad_directory_client (would be layer violation).
         # The runtime import is inside a try/except block.

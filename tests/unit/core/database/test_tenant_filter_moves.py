@@ -1,10 +1,10 @@
-"""S107 W1 — tests для TD-002 residual (tenant_filter + _compat moves).
+"""tests для TD-002 residual (tenant_filter + _compat moves).
 
 Покрытие:
 
 * Canonical imports работают (TenantMixin / apply_tenant_filter +
   json_b / uuid_t);
-* Shim emits DeprecationWarning при import (S58 W3 pattern);
+* Shim emits DeprecationWarning при import (pattern);
 * Shim re-exports symbols из canonical;
 * TenantMixin добавляет tenant_id column (subclass inheritance);
 * apply_tenant_filter idempotent (повторный вызов = no-op);
@@ -52,7 +52,7 @@ def test_canonical_tenant_mixin_adds_tenant_id_column() -> None:
 
 
 def test_canonical_apply_tenant_filter_is_idempotent() -> None:
-    """Повторный вызов ``apply_tenant_filter`` — no-op (per S88 W2)."""
+    """Повторный вызов ``apply_tenant_filter`` — no-op (per)."""
     from src.backend.core.tenancy.sqlalchemy_filter import apply_tenant_filter
 
     # Просто проверяем что повторный вызов не raise'ит
@@ -214,6 +214,6 @@ def test_tenant_mixin_consumers_still_work_via_canonical() -> None:
 def test_dialect_types_consumers_still_work_via_canonical() -> None:
     """Domain models + saga_state импортируют json_b/uuid_t из canonical.
 
-    Round 54: missing import block restored (Round 32 left orphan body —
+    missing import block restored (left orphan body
     function body без ``from ... import (...)`` блока, syntax error).
     """

@@ -1,4 +1,4 @@
-"""Smoke-тесты scaffold :class:`PIITokenizer` (Sprint 25 W4, ADR-NEW-21).
+"""Smoke-тесты scaffold :class:`PIITokenizer` (ADR-NEW-21).
 
 Покрывают:
 
@@ -10,7 +10,7 @@
 * :meth:`PIITokenizer._supported_entity_types` различает ru / en.
 
 Полноценный round-trip с Presidio + AES-GCM — отдельный набор
-:mod:`tests.unit.core.security.test_pii_tokenizer_roundtrip` (S25 W4).
+:mod:`tests.unit.core.security.test_pii_tokenizer_roundtrip`.
 """
 
 from __future__ import annotations

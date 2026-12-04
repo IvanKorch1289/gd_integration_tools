@@ -84,7 +84,7 @@ def test_linter_detects_call_function_with_non_dict_payload(tmp_path: Path) -> N
 
     Движок вызывает ``fn(payload)``, где ``payload`` — словарь. Функция
     ``estimate_usage(messages: list, ...)`` список ожидает — счётчик
-    usage молча считает неверные значения (F-06, волна 35).
+    usage молча считает неверные значения (F-06).
     """
     from tools import check_workflow_specs as linter
 

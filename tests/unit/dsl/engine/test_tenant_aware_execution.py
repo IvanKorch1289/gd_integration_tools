@@ -1,4 +1,4 @@
-"""K-ARCH-4 (S17): ExecutionEngine tenant_aware enforcement.
+"""K-ARCH-4: ExecutionEngine tenant_aware enforcement.
 
 Pipeline с ``tenant_aware=True`` обязан валиться с
 :class:`TenantContextRequiredError`, если ни RequestContext, ни

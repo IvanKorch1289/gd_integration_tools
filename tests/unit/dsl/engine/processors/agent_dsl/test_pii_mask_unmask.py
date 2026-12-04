@@ -1,4 +1,4 @@
-"""Unit-тесты для :class:`PIIMaskProcessor` + :class:`PIIUnmaskProcessor` (S27 W2)."""
+"""Unit-тесты для :class:`PIIMaskProcessor` + :class:`PIIUnmaskProcessor`."""
 
 from __future__ import annotations
 
@@ -386,7 +386,7 @@ async def test_pii_mask_tokenizer_raises_pass_through(
 async def test_pii_unmask_uses_di_provider_without_monkeypatch(
     monkeypatch: pytest.MonkeyPatch, context: ExecutionContext
 ) -> None:
-    """cycle-6/D-AUDIT-604: ``PIIUnmaskProcessor._resolve_tokenizer`` обязан
+    """D-AUDIT-604: ``PIIUnmaskProcessor._resolve_tokenizer`` обязан
     работать через DI provider ``get_pii_tokenizer_provider``, а не возвращать
     ``None`` hardcoded. Тест НЕ мокает ``_resolve_tokenizer`` напрямую —
     вместо этого инжектит tokenizer через ``set_pii_tokenizer_provider`` и

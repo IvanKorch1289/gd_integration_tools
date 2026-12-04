@@ -1,6 +1,6 @@
 """Round-trip тесты :class:`PIITokenizer` на gold-set 500 ru-банковских docs.
 
-Sprint 25 W4 / ADR-NEW-21 / ADR-0068.
+ADR-NEW-21 / ADR-0068.
 
 Тестируется:
 
@@ -422,7 +422,7 @@ async def test_testkit_path_mask_unmask_without_registry(
 
 @pytest.mark.asyncio
 async def test_pii_tokenizer_uses_renamed_audit_method() -> None:
-    """S109 W3: ``_emit_audit_safe`` → ``_audit_safe_emit`` (regex-friendly name).
+    """``_emit_audit_safe`` → ``_audit_safe_emit`` (regex-friendly name).
 
     Verifies that PIITokenizer has the renamed method (no longer
     matches ``\\b_emit_audit\\b`` pattern in

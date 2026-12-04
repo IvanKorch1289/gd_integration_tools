@@ -1,4 +1,4 @@
-"""D-AUDIT-A12-02 fix (cycle 1): ConsulConfigSettingsSource wired в settings_customise_sources.
+"""D-AUDIT-A12-02 fix: ConsulConfigSettingsSource wired в settings_customise_sources.
 
 Без фикса :class:`ConsulConfigSettingsSource` оставался dead code —
 определён в config_loader.py, но НЕ включён в
@@ -17,7 +17,7 @@ from src.backend.core.config.config_loader import (
 
 
 class TestConsulConfigSourceWired:
-    """D-AUDIT-A12-02 fix (cycle 1): ConsulConfigSettingsSource в source chain."""
+    """D-AUDIT-A12-02 fix: ConsulConfigSettingsSource в source chain."""
 
     def test_consul_source_in_customise_sources(self) -> None:
         """BaseSettingsWithLoader.settings_customise_sources возвращает ConsulConfigSettingsSource."""

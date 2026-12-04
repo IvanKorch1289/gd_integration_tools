@@ -1,4 +1,4 @@
-"""Тесты bridge StdlibLoggingBackend → logging_service (Wave 2)."""
+"""Тесты bridge StdlibLoggingBackend → logging_service."""
 
 from __future__ import annotations
 
@@ -39,7 +39,7 @@ def test_stdlib_logger_supports_exc_info(backend: StdlibLoggingBackend) -> None:
 def test_get_logger_returns_stdlib_logger_directly(
     backend: StdlibLoggingBackend,
 ) -> None:
-    """Sprint 38: get_logger возвращает stdlib logger напрямую без legacy manager."""
+    """get_logger возвращает stdlib logger напрямую без legacy manager."""
     logger = backend.get_logger("database")
     assert isinstance(logger._inner, logging.Logger)
     assert logger._inner.name == "database"

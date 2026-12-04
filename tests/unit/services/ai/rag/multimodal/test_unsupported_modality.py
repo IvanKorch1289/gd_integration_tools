@@ -5,7 +5,7 @@
 абстрактный метод' → caller не знал, как обрабатывать (501 vs 500
 HTTP code; skip vs fail в batch ingest).
 
-Фикс (cycle 100): named exception UnsupportedModalityError(NotImplementedError)
+Фикс: named exception UnsupportedModalityError(NotImplementedError)
 с атрибутами modality и planned_release. Callers могут явно ловить
 и принимать решения (REST API → 501 Not Implemented, batch → skip
 с WARNING).

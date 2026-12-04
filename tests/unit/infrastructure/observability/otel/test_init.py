@@ -1,6 +1,6 @@
-"""Unit-тесты ``infrastructure.observability.otel`` — coverage ratchet (Post-Plan A Sprint 26).
+"""Unit-тесты ``infrastructure.observability.otel`` — coverage ratchet (Post-Plan A).
 
-core/infrastructure/observability/otel subpackage (Sprint 3 K2 W1 + Sprint 16 K2 W3):
+core/infrastructure/observability/otel subpackage:
 re-exports 3 functions (configure_otel, setup_otel_metrics, shutdown_otel_metrics).
 ~6 stmts, 0% coverage.
 

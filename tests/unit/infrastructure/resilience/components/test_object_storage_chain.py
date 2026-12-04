@@ -1,6 +1,6 @@
 """Tests for ``src.backend.infrastructure.resilience.components.object_storage_chain``.
 
-W26.4: MinIO/S3 → LocalFS chain pattern. StorageGetCallable contract.
+MinIO/S3 → LocalFS chain pattern. StorageGetCallable contract.
 """
 
 from __future__ import annotations

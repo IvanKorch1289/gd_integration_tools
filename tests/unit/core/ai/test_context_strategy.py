@@ -1,4 +1,4 @@
-"""Smoke-тесты для HierarchicalStrategy (Round 44 R44-5).
+"""Smoke-тесты для HierarchicalStrategy (R44-5).
 
 HierarchicalStrategy зарегистрирована в ``_STRATEGIES`` dict
 (context_strategy.py:383) и используется через ``ContextStrategyType.HIERARCHICAL``,
@@ -34,7 +34,7 @@ def _budget(limit: int = 1000) -> TokenBudget:
 
 
 def test_hierarchical_strategy_apply_smoke() -> None:
-    """Round 44 R44-5: ``HierarchicalStrategy().apply(messages, budget)`` возвращает list[ContextMessage].
+    """R44-5: ``HierarchicalStrategy.apply(messages, budget)`` возвращает list[ContextMessage].
 
     Smoke test — проверяем что apply() не падает и возвращает
     непустой список (recent messages kept verbatim + older summarized).
@@ -65,7 +65,7 @@ def test_hierarchical_strategy_empty_input() -> None:
 
 
 def test_get_context_strategy_returns_hierarchical() -> None:
-    """Round 44 R44-5: factory ``get_context_strategy(HIERARCHICAL)`` возвращает HierarchicalStrategy.
+    """R44-5: factory ``get_context_strategy(HIERARCHICAL)`` возвращает HierarchicalStrategy.
 
     Проверяет регистрацию strategy в ``_STRATEGIES`` dict и
     правильную работу factory function.
@@ -75,7 +75,7 @@ def test_get_context_strategy_returns_hierarchical() -> None:
 
 
 def test_get_context_strategy_default_is_rolling_window() -> None:
-    """Round 44 R44-5: factory default — ``RollingWindowStrategy``."""
+    """R44-5: factory default — ``RollingWindowStrategy``."""
     from src.backend.core.ai.context_strategy import RollingWindowStrategy
 
     strategy = get_context_strategy()

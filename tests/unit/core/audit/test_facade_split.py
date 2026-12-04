@@ -1,4 +1,4 @@
-"""S107 W3 — tests для ``core.audit.facade`` package split (TD-008).
+"""tests для ``core.audit.facade`` package split (TD-008).
 
 Покрытие:
 
@@ -7,7 +7,7 @@
   capability, secrets, ai, banking);
 * ``_base`` экспортирует ``emit_audit`` + ``emit_audit_safe``;
 * ``AuditService`` + ``get_unified_audit_service`` re-exported
-  из ``services.audit.audit_service`` (S103 W3 pattern);
+  из ``services.audit.audit_service`` (pattern);
 * Backward compat: ``from src.backend.core.audit.facade import X``
   работает для всех 8 helpers;
 * Lazy-load: helper делегирует на ``emit_audit`` (canonical).
@@ -79,7 +79,7 @@ def test_all_8_helpers_reexported_from_package() -> None:
 
 
 def test_audit_service_reexport_preserves_identity() -> None:
-    """S45 QW10: shim удалён, identity trivially через canonical import."""
+    """QW10: shim удалён, identity trivially через canonical import."""
     from src.backend.core.audit.facade import AuditService as Facade_AuditService
     from src.backend.core.audit.facade.audit_service import (
         AuditService as Canonical_AuditService,

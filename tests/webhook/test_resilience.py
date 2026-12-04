@@ -1,4 +1,4 @@
-"""Sprint 21 W5 — Webhook resilience через RPACallPolicy (G-07 closure).
+"""Webhook resilience через RPACallPolicy (G-07 closure).
 
 Покрытие:
     * WebhookSink с RPACallPolicy: 5xx burst → retries → DLQ.

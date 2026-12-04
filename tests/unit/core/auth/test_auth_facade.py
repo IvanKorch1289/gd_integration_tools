@@ -1,4 +1,4 @@
-"""Tests для AuthFacade (S185) — production-ready state.
+"""Tests для AuthFacade — production-ready state.
 
 Coverage:
 - verify_request для JWT (success/failure)
@@ -69,7 +69,7 @@ class TestAuthFacadeJWT:
 
 
 class TestAuthFacadeAPIKey:
-    """Тесты AuthFacade API key verification (S183 fix)."""
+    """Тесты AuthFacade API key verification."""
 
     @pytest.mark.asyncio
     async def test_verify_api_key_invalid_format(self) -> None:
@@ -96,7 +96,7 @@ class TestAuthFacadeSAML:
         result = await facade.verify_request("raw-assertion", method="saml")
 
         assert result.is_authenticated is False
-        # Cycle 94 L10: subset check (same fix as Cycle 92) — production
+        # subset check (same fix as) — production
         # metadata includes assertion_len debug info.
         assert result.metadata["error"] == "saml_requires_acs_flow"
         assert "assertion_len" in result.metadata
@@ -118,10 +118,10 @@ class TestAuthFacadePermissions:
         facade = AuthFacade()
         from src.backend.core.auth.facade import AuthResult
 
-        # Cycle 91 L10: production calls extract_admin_roles(auth) which
+        # production calls extract_admin_roles(auth) which
         # reads auth.metadata. AuthResult (not AuthContext) is the correct
         # type — it has is_authenticated attribute that check_permission
-        # checks first. Per S189+ fix: AdminRole enum, not "admin" string.
+        # checks first. Per: AdminRole enum, not "admin" string.
         auth = AuthResult(
             is_authenticated=True,
             method="jwt",
@@ -185,7 +185,7 @@ class TestAuthFacadeHelpers:
             mock_facade.is_token_blacklisted = AsyncMock(return_value=True)
             mock_get_facade.return_value = mock_facade
 
-            # Cycle 89 L10: await the async call.
+            # await the async call.
             import asyncio
 
             result = asyncio.run(facade._is_blacklisted("jti-123"))
@@ -200,7 +200,7 @@ class TestAuthFacadeHelpers:
             "src.backend.services.security.facade.get_security_facade",
             side_effect=RuntimeError("boom"),
         ):
-            # Cycle 88 L10: _is_blacklisted is async — was never awaited.
+            # _is_blacklisted is async — was never awaited.
             # Production is FAIL-CLOSED on Redis failure (treats token as
             # revoked). Test updated to match production semantics — the
             # old assertion was fail-OPEN which would be a security bug.
@@ -211,7 +211,7 @@ class TestAuthFacadeHelpers:
 
 
 class TestAuthFacadeTokenIssuance:
-    """S31 Task 4: JWT issuance + revocation."""
+    """JWT issuance + revocation."""
 
     def test_issue_token_returns_jwt(self) -> None:
         """issue_token делегирует в jwt_backend.encode и возвращает (token, expires_in)."""
@@ -299,7 +299,7 @@ class TestAuthFacadeTokenIssuance:
 
 
 class TestAuthFacadeSAMLDevMode:
-    """S31 Task 4: SAML verification с config gate."""
+    """SAML verification с config gate."""
 
     @pytest.mark.asyncio
     async def test_saml_dev_mode_disabled_fails_closed(self) -> None:
@@ -375,7 +375,7 @@ class TestAuthFacadeSAMLDevMode:
 
 
 class TestAuthFacadeLDAP:
-    """S31 Task 4: LDAP credential verification."""
+    """LDAP credential verification."""
 
     @pytest.mark.asyncio
     async def test_ldap_empty_credentials(self) -> None:

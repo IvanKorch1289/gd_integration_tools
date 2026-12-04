@@ -1,4 +1,4 @@
-"""Focused tests for client_metrics (PERF-6.6 Sprint 18 coverage ratchet).
+"""Focused tests for client_metrics (PERF-6.6 coverage ratchet).
 
 2026-09-11: переписаны под текущий API (Outcome/duration_s, track/report_pool
 на миксине); прежние тесты вызывали методы/kwargs, удалённые при эволюции

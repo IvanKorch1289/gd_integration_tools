@@ -1,4 +1,4 @@
-"""Unit tests for InnerRequestLoggingMiddleware (cycle 53 pure ASGI)."""
+"""Unit tests for InnerRequestLoggingMiddleware."""
 
 from __future__ import annotations
 
@@ -54,7 +54,7 @@ def _make_receive(body: bytes = b""):
 
 
 class TestInnerRequestLoggingMiddleware:
-    """Tests for :class:`InnerRequestLoggingMiddleware` (cycle 53 pure ASGI)."""
+    """Tests for :class:`InnerRequestLoggingMiddleware`."""
 
     @pytest.fixture
     def middleware(self) -> InnerRequestLoggingMiddleware:
@@ -161,7 +161,7 @@ class TestInnerRequestLoggingMiddleware:
     async def test_logs_error_on_exception(
         self, middleware: InnerRequestLoggingMiddleware
     ) -> None:
-        """Exception → logger.error + re-raise (cycle 51 invariant)."""
+        """Exception → logger.error + re-raise (invariant)."""
         app = AsyncMock()
 
         async def downstream(scope, receive, send):
@@ -180,7 +180,7 @@ class TestInnerRequestLoggingMiddleware:
     async def test_get_request_body_from_cache(
         self, middleware: InnerRequestLoggingMiddleware
     ) -> None:
-        """_get_request_body использует cached body из state (cycle 52 pattern)."""
+        """_get_request_body использует cached body из state (pattern)."""
         middleware.log_body = True  # Enable body logging.
         app = AsyncMock()
         app.side_effect = _downstream_ok()
@@ -248,7 +248,7 @@ class TestInnerRequestLoggingMiddleware:
 
 
 class TestInnerRequestLoggingMiddlewarePureASGI:
-    """Cycle 53: pure ASGI regression-тесты для InnerRequestLoggingMiddleware."""
+    """pure ASGI regression-тесты для InnerRequestLoggingMiddleware."""
 
     @pytest.fixture
     def middleware(self) -> InnerRequestLoggingMiddleware:
@@ -286,7 +286,7 @@ class TestInnerRequestLoggingMiddlewarePureASGI:
     async def test_response_status_captured(
         self, middleware: InnerRequestLoggingMiddleware
     ) -> None:
-        """Response status captured через send_wrapper (cycle 53 invariant)."""
+        """Response status captured через send_wrapper (invariant)."""
         app = AsyncMock()
         app.side_effect = _downstream_ok(status_code=500)
         middleware.app = app

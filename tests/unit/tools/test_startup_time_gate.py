@@ -1,4 +1,4 @@
-"""Тесты для расширенного startup-time gate (S10 K2 W3)."""
+"""Тесты для расширенного startup-time gate."""
 
 from __future__ import annotations
 
@@ -66,7 +66,7 @@ def test_constants_defined() -> None:
 # ──────────────────── Measurement bug regression tests (06b83cd49) ──────────────
 
 # Subprocess-скрипт, который пишет elapsed на stdout с маркером
-# STARTUP_TIME_MARKER (per cycle 158+ fix).
+# STARTUP_TIME_MARKER (per fix).
 _SUBPROCESS_SCRIPT_VALID = (
     "import sys\n"
     "sys.stdout.write('noise-line-1\\n')  # загрязнение от structlog/side effects\n"

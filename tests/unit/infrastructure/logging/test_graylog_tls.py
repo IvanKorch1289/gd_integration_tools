@@ -1,4 +1,4 @@
-"""TLS-транспорт для ``GraylogGelfLogSink`` (cycle 171 audit, CRITICAL-04).
+"""TLS-транспорт для ``GraylogGelfLogSink`` (audit, CRITICAL-04).
 
 До фикса ``use_tls`` из конфигурации использовался **только** как выбор
 ``tcp``/``udp``: ``_send_tcp`` открывал сырой ``socket.socket(AF_INET,

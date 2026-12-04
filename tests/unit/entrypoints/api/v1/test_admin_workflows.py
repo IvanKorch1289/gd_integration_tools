@@ -1,4 +1,4 @@
-"""Smoke-тесты admin_workflows endpoints (Sprint 4 Wave F)."""
+"""Smoke-тесты admin_workflows endpoints (F)."""
 
 from __future__ import annotations
 
@@ -39,7 +39,7 @@ def test_workflow_replay_page_importable() -> None:
         / "frontend"
         / "streamlit_app"
         / "pages"
-        / "17_Replay_Воркфлоу.py"  # Cycle 105: Russian filename (Cyrillic)
+        / "17_Replay_Воркфлоу.py"  # Russian filename (Cyrillic)
     )
     assert page_path.exists(), f"Страница не найдена: {page_path}"
     spec = importlib.util.spec_from_file_location("_replay_page_check", page_path)

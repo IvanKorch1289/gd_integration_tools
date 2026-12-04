@@ -1,4 +1,4 @@
-"""Focused tests for ``core.route_contract`` (Wave 1 P0 #25)."""
+"""Focused tests for ``core.route_contract``."""
 
 from __future__ import annotations
 

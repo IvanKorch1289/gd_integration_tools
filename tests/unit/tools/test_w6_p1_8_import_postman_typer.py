@@ -1,6 +1,6 @@
-"""Focused tests: W6 P1-8 Phase 2 — import_postman argparse → typer migration.
+"""Focused tests: — import_postman argparse → typer migration.
 
-Cycle 152 (MINIMAX W6 P1-8 Phase 2): второй pilot ( после import_wsdl.py ).
+второй pilot (после import_wsdl.py).
 Pattern повторяется — тот же `app.callback(invoke_without_command=True)`
 + `CliRunner` для тестов + `app()` для CLI invocation.
 """

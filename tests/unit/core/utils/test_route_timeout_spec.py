@@ -1,4 +1,4 @@
-"""Unit-тесты :class:`RouteTimeoutSpec` + manifest [timeout] + PolicyChain (S18 W6).
+"""Unit-тесты :class:`RouteTimeoutSpec` + manifest [timeout] + PolicyChain.
 
 Покрытие:
     * RouteTimeoutSpec frozen dataclass (immutable, slots).
@@ -142,7 +142,7 @@ class TestPolicyChainTimeout:
         return PolicyChain(stub)  # type: ignore[arg-type]
 
     def test_legacy_seconds_alias(self) -> None:
-        """S5 W7 backward-compat: .timeout(seconds=X) → total=X."""
+        """backward-compat: .timeout(seconds=X) → total=X."""
         chain = self._builder()
         builder = chain.timeout(seconds=10.0)
         marker = builder._processors[-1]

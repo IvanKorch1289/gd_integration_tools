@@ -43,7 +43,7 @@ class TestValidateStrengthPublicAPI:
         result = APIKeyAuth.validate_strength(secret)
         assert result.is_acceptable is True
         assert result.issues == ()
-        assert result.length == len(secret)  # Cycle 93 L10: was off-by-2 hardcoded
+        assert result.length == len(secret)
 
     def test_empty_rejected(self) -> None:
         result = APIKeyAuth.validate_strength("")

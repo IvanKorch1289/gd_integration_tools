@@ -1,4 +1,4 @@
-"""Unit-тесты для DSL complexity gate (S10 K3 W2)."""
+"""Unit-тесты для DSL complexity gate."""
 
 from __future__ import annotations
 

@@ -1,4 +1,4 @@
-"""TDD characterization для services/dsl_portal/builder_facade.py lazy proxy (Sprint 225 Tier 2).
+"""TDD characterization для services/dsl_portal/builder_facade.py lazy proxy (Tier 2).
 
 10 services → dsl imports converted to lazy __getattr__.
 """

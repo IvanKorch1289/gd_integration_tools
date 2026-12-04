@@ -1,4 +1,4 @@
-"""TDD: единая точка импорта драйвера ``clickhouse_connect`` (Wave 13 Q8).
+"""TDD: единая точка импорта драйвера ``clickhouse_connect`` (Q8).
 
 Пакет ``clickhouse_connect`` не объявлен ни в ``[project].dependencies``, ни в
 одном extra. Helper закрывает оба режима:

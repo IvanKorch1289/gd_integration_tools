@@ -315,7 +315,7 @@ class TestMutmutCachePreserved:
 class TestCiWiring:
     """CI-обвязка mutation-гейта в lint.yml.
 
-    Волна 35: гейт вынесен из перегруженного job'а ``lint`` (15 мин на ~35
+    гейт вынесен из перегруженного job'а ``lint`` (15 мин на ~35
     шагов) в отдельный job ``mutation`` (45 мин) с кэшем ``mutants/`` —
     иначе прогон не укладывался в бюджет и гейт всегда давал SKIPPED.
     """

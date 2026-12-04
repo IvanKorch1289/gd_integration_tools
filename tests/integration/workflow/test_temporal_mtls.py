@@ -1,4 +1,4 @@
-"""Integration tests Temporal mTLS — Sprint 12 K1 W2.
+"""Integration tests Temporal mTLS.
 
 Тесты падают gracefully когда Vault/Temporal недоступны.
 """

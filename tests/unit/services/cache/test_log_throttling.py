@@ -1,10 +1,10 @@
-"""Cycle 168 tests: log throttling в ``UnifiedCacheFacade``.
+"""tests: log throttling в ``UnifiedCacheFacade``.
 
 PROD_READINESS_LOGGING_CACHE_2026-10-20 §3: при недоступности primary (Redis)
 каждое обращение к кэшу логировало WARNING → log-spam (5000 warnings/s) →
 backpressure в batching_router → потеря логов.
 
-Cycle 168: throttling через ``_LOG_THROTTLE_WINDOW_SECONDS = 60s``.
+throttling через ``_LOG_THROTTLE_WINDOW_SECONDS = 60s``.
 Первый warning за window — WARNING с описанием; последующие — DEBUG.
 """
 
@@ -78,7 +78,7 @@ async def counter() -> AsyncIterator[CountingHandler]:
 def _reset_throttle_counters() -> None:
     """Сбрасывает ``_log_throttle_counters`` перед каждым тестом.
 
-    Cycle 168: counter — module-level ``defaultdict``; другие тесты в suite
+    counter — module-level ``defaultdict``; другие тесты в suite
     могут наполнить его до запуска этих тестов. autouse гарантирует чистый
     state для каждого теста.
     """

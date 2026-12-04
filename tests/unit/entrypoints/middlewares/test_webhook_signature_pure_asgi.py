@@ -1,7 +1,7 @@
-"""Pure ASGI regression-тесты для WebhookSignatureMiddleware (cycle 44).
+"""Pure ASGI regression-тесты для WebhookSignatureMiddleware.
 
 HMAC-SHA256 signature verification для входящих webhooks
-(Stripe-style). Cycle 44: переписано с BaseHTTPMiddleware на pure
+(Stripe-style).: переписано с BaseHTTPMiddleware на pure
 ASGI — body буферизуется в middleware, re-injected для downstream.
 """
 
@@ -74,7 +74,7 @@ def _make_receive(body: bytes):
 
 
 class TestWebhookSignatureMiddlewarePureASGI:
-    """Cycle 44: pure ASGI regression-тесты для WebhookSignatureMiddleware."""
+    """pure ASGI regression-тесты для WebhookSignatureMiddleware."""
 
     @pytest.mark.asyncio
     async def test_unprotected_path_passes_through(self) -> None:
@@ -126,7 +126,7 @@ class TestWebhookSignatureMiddlewarePureASGI:
 
     @pytest.mark.asyncio
     async def test_invalid_signature_returns_401(self) -> None:
-        """Invalid signature → 401 через send (no-raise, cycle 39)."""
+        """Invalid signature → 401 через send (no-raise)."""
         app = AsyncMock()
 
         async def downstream(scope, receive, send):
@@ -211,7 +211,7 @@ class TestWebhookSignatureMiddlewarePureASGI:
         """B-02 fix: path protected, но secret не сконфигурирован → 503 fail-closed.
 
         Раньше этот тест проверял fail-open (skip-verify с warning).
-        Cycle 33 B-02: protected path без secret = misconfiguration
+        B-02: protected path без secret = misconfiguration
         = потенциальный обход подписи. Возвращаем 503 и инкрементируем
         ``webhook_signature_missing_secret_total`` для алертинга.
         Dev escape требует явного opt-in (см. test_webhook_signature.py).
@@ -228,7 +228,7 @@ class TestWebhookSignatureMiddlewarePureASGI:
         Используется явный ``fail_closed=False`` (dev/test opt-out).
         Request passes through to downstream (which returns 200).
 
-        S44 W31: original test referenced ``downstream`` which was defined
+        original test referenced ``downstream`` which was defined
         in the previous test method scope (test_protected_prefix_without_secret_returns_503).
         Define ``downstream`` locally to fix NameError. Also fix the
         downstream to actually send a 200 response (production behavior:
@@ -359,7 +359,7 @@ class TestWebhookSignatureMiddlewarePureASGI:
 
     @pytest.mark.asyncio
     async def test_does_not_call_downstream_when_invalid(self) -> None:
-        """Cycle 44 invariant: при 401 downstream НЕ вызывается."""
+        """invariant: при 401 downstream НЕ вызывается."""
         app = AsyncMock()
 
         async def downstream(scope, receive, send):

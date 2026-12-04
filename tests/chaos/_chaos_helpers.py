@@ -23,7 +23,7 @@ __all__ = (
 )
 
 # Унифицированные toxiproxy-сценарии для всех chain-chaos-тестов
-# (S11 carryover: добавлены, чтобы убрать collection-ImportError в 11
+# (carryover: добавлены, чтобы убрать collection-ImportError в 11
 # файлах ``tests/chaos/test_*_chain_chaos.py``).
 SCENARIOS: tuple[str, ...] = ("slow", "error", "disconnect")
 

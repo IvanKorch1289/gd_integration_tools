@@ -1,6 +1,6 @@
-"""Unit-тесты ``core.serialization`` — coverage ratchet (S48 W26).
+"""Unit-тесты ``core.serialization`` — coverage ratchet.
 
-core/serialization/__init__.py — S10 K2 W1 / PERF-6.5 hot-path serializers:
+core/serialization/__init__.py — / PERF-6.5 hot-path serializers:
 re-exports msgspec-based JSON encode/decode + audit event encoder +
 WebSocket frame encoder + cache key hashing. 6 symbols re-exported,
 ~9 statements, 0% coverage.
@@ -49,7 +49,7 @@ class TestSerializationFacadeAllExports:
         assert len(core_ser.__all__) == 6
 
     def test_module_docstring_present(self) -> None:
-        """Module docstring описывает S10 K2 W1 / PERF-6.5 hot-path."""
+        """Module docstring описывает / PERF-6.5 hot-path."""
         assert core_ser.__doc__ is not None
         assert "S10" in core_ser.__doc__ or "PERF" in core_ser.__doc__
 

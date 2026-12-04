@@ -1,4 +1,4 @@
-"""Sprint 183 W1.2 — D-AUDIT-95 regression tests.
+"""D-AUDIT-95 regression tests.
 
 Строгие ассерты per D-LESSON-11:
 - pre-fix падают (нет --workers-kill-timeout флага),

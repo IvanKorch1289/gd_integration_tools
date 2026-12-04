@@ -1,6 +1,6 @@
 """Banking-namespace unit-тесты для DSL-процессоров.
 
-Wave ``[wave:s6/k3-banking-processors-tests]``.
+Wave ````.
 
 Содержит 12 unit-тестов на banking-domain процессоры:
 

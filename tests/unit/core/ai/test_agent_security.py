@@ -1,4 +1,4 @@
-"""Tests для AgentSecurityFramework (S187)."""
+"""Tests для AgentSecurityFramework."""
 
 from __future__ import annotations
 

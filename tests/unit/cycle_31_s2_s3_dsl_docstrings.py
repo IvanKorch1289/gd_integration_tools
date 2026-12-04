@@ -58,6 +58,6 @@ class TestWorkflowProcessorStructure:
             assert cls in content, f"Missing re-export: {cls}"
 
     def test_db_subdir_still_exists(self):
-        """db/ subdir (S2 step 1, cycle 30) must still exist."""
+        """db/ subdir must still exist."""
         path = "src/backend/dsl/engine/processors/db/__init__.py"
         assert os.path.exists(path), "db/ subdir missing (cycle 30)"

@@ -1,4 +1,4 @@
-"""Focused tests: W6 P1-8 Phase 9 — tools/add_f401_multiline_noqa.py argparse → typer+rich.
+"""Focused tests: — tools/add_f401_multiline_noqa.py argparse → typer+rich.
 
 Validation:
 1. Typer app help output.

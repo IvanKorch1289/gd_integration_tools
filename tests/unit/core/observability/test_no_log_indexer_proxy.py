@@ -1,7 +1,7 @@
-"""Regression tests для core.observability.log_indexer proxy removal (Sprint 38 W2, ADR-0282 Phase B Item 6).
+"""Regression tests для core.observability.log_indexer proxy removal (ADR-0282 Phase B Item 6).
 
 Покрывает:
-1. `core/observability/log_indexer` proxy fully removed (Sprint 38 W2).
+1. `core/observability/log_indexer` proxy fully removed.
 2. `infrastructure/audit/event_log.py` → canonical home (services.io.indexers.log_indexer).
 3. ADR-0286 narrow allowance verified — `infrastructure → services` allowed.
 4. `core/observability/` is now PEP 420 namespace package (subpackages preserved).
@@ -20,7 +20,7 @@ import pytest
 
 
 def test_core_observability_log_indexer_module_does_not_exist() -> None:
-    """``core.observability.log_indexer`` proxy fully removed (Sprint 38 W2).
+    """``core.observability.log_indexer`` proxy fully removed.
 
     Pre-fix: 27 LOC pure re-export proxy (LogIndexer, get_log_indexer).
     Post-fix: caller imports напрямую из `services.io.indexers.log_indexer`.
@@ -50,7 +50,7 @@ class TestCallerMigration:
         """`infrastructure/audit/event_log.py` (1 caller) inline-imports
         `get_log_indexer` напрямую из `services.io.indexers.log_indexer`.
 
-        Sprint 38 W2: removed core.observability.log_indexer proxy → caller migrated.
+        removed core.observability.log_indexer proxy → caller migrated.
         """
         text = Path("src/backend/infrastructure/audit/event_log.py").read_text(
             encoding="utf-8"
@@ -103,7 +103,7 @@ class TestADR0286Allowance:
 
 
 class TestSiblingModulesPreserved:
-    """`core/observability/` sibling modules (NOT touched by Sprint 38 W2)."""
+    """`core/observability/` sibling modules (NOT touched by)."""
 
     def test_other_observability_modules_intact(self) -> None:
         """Other `core.observability.*` modules preserved (NOT touched)."""

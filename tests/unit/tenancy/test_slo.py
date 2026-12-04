@@ -1,4 +1,4 @@
-"""S178 #4: тесты per-tenant SLO модуля.
+"""тесты per-tenant SLO модуля.
 
 Проверяет:
 - TenantSLO.default() — production baseline values
@@ -16,7 +16,7 @@ from src.backend.core.tenancy import TenantSLO
 
 
 class TestTenantSLODefault:
-    """S178 #4: production baseline SLO."""
+    """production baseline SLO."""
 
     def test_default_values(self) -> None:
         """Default = 500ms p99, 99.9% availability, 1% error rate."""
@@ -42,10 +42,10 @@ class TestTenantSLODefault:
 
 
 class TestTenantSLOForTenant:
-    """S178 #4: TenantSLO.for_tenant() — backward-compat."""
+    """TenantSLO.for_tenant — backward-compat."""
 
     def test_for_tenant_with_id_returns_default(self) -> None:
-        """S178 #4: per-tenant override не реализован → всегда default."""
+        """per-tenant override не реализован → всегда default."""
         slo = TenantSLO.for_tenant("tenant-42")
         assert slo == TenantSLO.default()
 
@@ -61,7 +61,7 @@ class TestTenantSLOForTenant:
 
 
 class TestEvaluateAllMetrics:
-    """S178 #4: evaluate() все 3 метрики одновременно."""
+    """evaluate все 3 метрики одновременно."""
 
     def test_all_within_slo(self) -> None:
         """Все метрики within budget → within_slo=True."""
@@ -113,7 +113,7 @@ class TestEvaluateAllMetrics:
 
 
 class TestEvaluatePartial:
-    """S178 #4: evaluate() с partial metrics (None = не замеряли)."""
+    """evaluate с partial metrics (None = не замеряли)."""
 
     def test_no_metrics_returns_true(self) -> None:
         """Нет метрик → within_slo=True (vacuously)."""
@@ -138,7 +138,7 @@ class TestEvaluatePartial:
 
 
 class TestToLogDict:
-    """S178 #4: structured log integration."""
+    """structured log integration."""
 
     def test_to_log_dict_keys(self) -> None:
         """Все slo.* keys присутствуют."""

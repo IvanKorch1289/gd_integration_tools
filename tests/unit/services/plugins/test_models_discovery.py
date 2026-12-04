@@ -1,4 +1,4 @@
-"""Cycle-15 (D-AUDIT-1502): tests for models_discovery helper.
+"""(D-AUDIT-1502): tests for models_discovery helper.
 
 Coverage:
 - Empty / missing extensions_dir → returns []
@@ -38,15 +38,15 @@ def _write_plugin(root: Path, *, name: str, manifest_body: str | None = None) ->
 
 class TestLoadPluginManifestsForMigrations:
     def test_no_extensions_dir(self, tmp_path: Path) -> None:
-        """Cycle-15 (D-AUDIT-1502): missing dir → empty list, no raise."""
+        """(D-AUDIT-1502): missing dir → empty list, no raise."""
         assert load_plugin_manifests_for_migrations(tmp_path / "missing") == []
 
     def test_empty_extensions_dir(self, tmp_path: Path) -> None:
-        """Cycle-15 (D-AUDIT-1502): пустой каталог → пустой результат."""
+        """(D-AUDIT-1502): пустой каталог → пустой результат."""
         assert load_plugin_manifests_for_migrations(tmp_path) == []
 
     def test_single_valid_manifest(self, tmp_path: Path) -> None:
-        """Cycle-15 (D-AUDIT-1502): один плагин с models_module."""
+        """(D-AUDIT-1502): один плагин с models_module."""
         _write_plugin(tmp_path, name="alpha")
         results = load_plugin_manifests_for_migrations(tmp_path)
         assert len(results) == 1
@@ -56,7 +56,7 @@ class TestLoadPluginManifestsForMigrations:
         assert path.parent.name == "alpha"
 
     def test_multiple_manifests_sorted(self, tmp_path: Path) -> None:
-        """Cycle-15 (D-AUDIT-1502): порядок детерминирован (sorted)."""
+        """(D-AUDIT-1502): порядок детерминирован (sorted)."""
         for name in ("zebra", "alpha", "mango"):
             _write_plugin(tmp_path, name=name)
         results = load_plugin_manifests_for_migrations(tmp_path)
@@ -64,7 +64,7 @@ class TestLoadPluginManifestsForMigrations:
         assert names == ["alpha", "mango", "zebra"]
 
     def test_invalid_toml_skipped(self, tmp_path: Path) -> None:
-        """Cycle-15 (D-AUDIT-1502): битый TOML — warning + skip, partial discovery."""
+        """(D-AUDIT-1502): битый TOML — warning + skip, partial discovery."""
         _write_plugin(tmp_path, name="good")
         bad = tmp_path / "bad"
         bad.mkdir()
@@ -75,7 +75,7 @@ class TestLoadPluginManifestsForMigrations:
         assert "bad" not in names
 
     def test_manifest_without_models_module_returned(self, tmp_path: Path) -> None:
-        """Cycle-15 (D-AUDIT-1502): пустой models_module — manifest в выдаче,
+        """(D-AUDIT-1502): пустой models_module — manifest в выдаче,
         downstream сам решает фильтровать.
         """
         _write_plugin(
@@ -95,7 +95,7 @@ class TestLoadPluginManifestsForMigrations:
         assert results[0].manifest.models_module == ()
 
     def test_subdir_without_plugin_toml_skipped(self, tmp_path: Path) -> None:
-        """Cycle-15 (D-AUDIT-1502): каталог без plugin.toml пропускается."""
+        """(D-AUDIT-1502): каталог без plugin.toml пропускается."""
         pkg = tmp_path / "no_manifest"
         pkg.mkdir()
         (pkg / "README.md").write_text("# nope", encoding="utf-8")
@@ -112,7 +112,7 @@ class TestLoadPluginManifestsForMigrations:
     ],
 )
 def test_schema_violation_skipped(tmp_path: Path, manifest_body: str) -> None:
-    """Cycle-15 (D-AUDIT-1502): schema violation → skip с warning."""
+    """(D-AUDIT-1502): schema violation → skip с warning."""
     pkg = tmp_path / "bad_schema"
     pkg.mkdir()
     (pkg / "plugin.toml").write_text(manifest_body, encoding="utf-8")

@@ -1,6 +1,6 @@
-"""Sprint 14 K3 W1 — unit-тест fuzzy-search каталога процессоров.
+"""unit-тест fuzzy-search каталога процессоров.
 
-План S14 §C T-3: ``_ProcessorsCatalogFacade.search`` имела только smoke,
+План §C T-3: ``_ProcessorsCatalogFacade.search`` имела только smoke,
 без проверки rapidfuzz-логики. Здесь вызываем facade напрямую и
 проверяем: top-результат для очевидной фразы — релевантный процессор.
 """

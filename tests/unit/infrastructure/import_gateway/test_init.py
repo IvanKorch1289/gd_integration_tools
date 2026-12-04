@@ -1,4 +1,4 @@
-"""Unit-тесты ``infrastructure.import_gateway`` — coverage ratchet (S49 W10).
+"""Unit-тесты ``infrastructure.import_gateway`` — coverage ratchet.
 
 infrastructure/import_gateway/__init__.py — W24 import backends facade:
 re-exports ``build_import_gateway`` (factory for Postman/OpenAPI/WSDL
