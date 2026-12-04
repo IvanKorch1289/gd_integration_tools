@@ -1,7 +1,4 @@
-"""Core EIP-методы: transform / filter.
-
-Sprint 60 W4 — split из eip.py (1354 LOC).
-"""
+"""Core EIP-методы: transform / filter."""
 
 from __future__ import annotations
 

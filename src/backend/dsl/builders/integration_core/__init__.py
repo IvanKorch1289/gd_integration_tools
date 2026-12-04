@@ -1,4 +1,4 @@
-"""IntegrationCoreMixin package (S62 W3 decomp from integration_core.py 498 LOC).
+"""IntegrationCoreMixin package.
 
 15 methods decomposed в 4 mixin files:
 - ``core_mixin.py`` (3): dispatch_action, invoke, to_route
@@ -22,16 +22,14 @@ from typing import TYPE_CHECKING as TYPE_CHECKING
 if TYPE_CHECKING:
     pass
 from src.backend.dsl.builders.integration_core.ai_mixin import (
-    AiOpsMixin,  # S62 W3: MRO as AiOpsMixin  # S62 W3: MRO
+    AiOpsMixin,  # MRO as AiOpsMixin # MRO
 )
 from src.backend.dsl.builders.integration_core.core_mixin import (
-    CoreDispatchMixin,  # S62 W3: MRO
+    CoreDispatchMixin,  # MRO
 )
-from src.backend.dsl.builders.integration_core.utils_mixin import (
-    UtilsMixin,  # S62 W3: MRO
-)
+from src.backend.dsl.builders.integration_core.utils_mixin import UtilsMixin  # MRO
 from src.backend.dsl.builders.integration_core.workflow_mixin import (
-    WorkflowOpsMixin,  # S62 W3: MRO
+    WorkflowOpsMixin,  # MRO
 )
 
 __all__ = ("IntegrationCoreMixin",)

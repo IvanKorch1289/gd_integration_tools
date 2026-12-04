@@ -1,4 +1,4 @@
-"""RequestReplyMixin (S38 W2 — Async Request-Reply EIP, Camel-style).
+"""RequestReplyMixin (Async Request-Reply EIP, Camel-style).
 
 Apache Camel **Async Request-Reply**: send request → wait for reply on
 correlation ID → return reply. Return address = ``reply:<cid>``.
@@ -203,7 +203,7 @@ class RequestReplyBackend:
 
 
 class RequestReplyMixin:
-    """Async Request-Reply EIP mixin для :class:`RouteBuilder` (S38 W2).
+    """Async Request-Reply EIP mixin для :class:`RouteBuilder`.
 
     Per-builder backend (lazy, isolated). По умолчанию —
     :class:`InMemoryTransport`; в production attach'ится EventBus/Redis

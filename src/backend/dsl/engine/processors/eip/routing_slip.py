@@ -1,4 +1,4 @@
-"""Routing Slip EIP processor (Sprint 55 W1).
+"""Routing Slip EIP processor.
 
 Apache Camel Routing Slip: https://camel.apache.org/components/latest/eips/routingSlip.html
 
@@ -18,7 +18,7 @@ names, через которые message должен пройти. Порядо
         registry=processor_registry,  # map name → processor instance
     ))
 
-Или через DSL builder (S55 W1.2)::
+Или через DSL builder:
 
     .routing_slip(header="routing_slip", registry=processor_registry)
 
@@ -120,7 +120,7 @@ class RoutingSlipProcessor(BaseProcessor):
     в текущем ExecutionContext. Если step не найден в registry — raises
     ``KeyError`` (можно отключить strict mode).
 
-    B-04 fix (cycle 38): registered через ``@processor`` декоратор —
+    B-04 fix: registered через ``@processor`` декоратор
     ``core:routing_slip``. Spec покрывает strict/max_steps; output
     описывает Exchange с tracking-properties.
 

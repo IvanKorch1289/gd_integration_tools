@@ -1,6 +1,6 @@
-"""SkillInvokeProcessor — DSL-вызов :class:`SkillRegistry.invoke` (S27 W3).
+"""SkillInvokeProcessor — DSL-вызов :class:`SkillRegistry.invoke`.
 
-Декларативный invoke skill'а из TOML manifest (ADR-NEW-22, S26 W5):
+Декларативный invoke skill'а из TOML manifest (ADR-NEW-22):
 
 YAML контракт::
 
@@ -36,7 +36,7 @@ __all__ = ("SkillInvokeProcessor",)
 _logger = get_logger(__name__)
 
 
-from src.backend.dsl.registry import processor  # D-AGENTS-P1-002 fix (cycle 27)
+from src.backend.dsl.registry import processor  # D-AGENTS-P1-002 fix
 
 
 @processor(
@@ -51,7 +51,7 @@ from src.backend.dsl.registry import processor  # D-AGENTS-P1-002 fix (cycle 27)
     meta={"tier": 1, "category": "agent"},
 )
 class SkillInvokeProcessor(BaseAIProcessor):
-    """Вызов AI skill через :class:`SkillRegistry.invoke` (S27 W3).
+    """Вызов AI skill через :class:`SkillRegistry.invoke`.
 
     Args:
         skill_id: Идентификатор skill (``"credit.score.calculate"``);

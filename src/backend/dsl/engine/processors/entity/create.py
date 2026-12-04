@@ -1,4 +1,4 @@
-"""S175 Phase 2: EntityCreateProcessor (full implementation).
+"""EntityCreateProcessor (full implementation).
 
 Split из entity.py godfile.
 """

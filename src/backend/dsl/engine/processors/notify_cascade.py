@@ -111,7 +111,7 @@ class NotifyCascadeProcessor(BaseProcessor):
     async def _cascade_send(self, message: NotificationMessage) -> None:
         """Перебор adapter'ов с retry до первого успешного.
 
-        S105 P2-3 fix: ручной retry-loop → tenacity make_async_retry.
+        ручной retry-loop → tenacity make_async_retry.
         ConnectionError — retryable; non-ConnectionError → break (no retry).
         """
         from src.backend.core.resilience.retry import make_async_retry

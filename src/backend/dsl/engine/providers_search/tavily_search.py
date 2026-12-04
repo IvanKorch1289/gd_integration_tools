@@ -1,4 +1,4 @@
-"""TavilySearchProcessor — dedicated DSL processor для Tavily (S171 M19.2).
+"""TavilySearchProcessor — dedicated DSL processor для Tavily.
 
 Per Tavily API docs:
 - search_depth: "basic" | "advanced"

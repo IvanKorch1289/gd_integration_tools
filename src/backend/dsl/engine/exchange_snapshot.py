@@ -1,6 +1,6 @@
 """msgspec hotpath для (де)сериализации Exchange-объектов.
 
-S39 W2: выделенный fast-path для dict ↔ typed object. msgspec даёт ~2-6x
+выделенный fast-path для dict ↔ typed object. msgspec даёт ~2-6x
 ускорение против orjson на dataclass/msgspec.Struct за счёт zero-copy encode
 и compiled C-extension decode. При недоступности msgspec — graceful fallback
 на orjson (encode) и ``cls(**data)`` (decode).
@@ -8,7 +8,7 @@ S39 W2: выделенный fast-path для dict ↔ typed object. msgspec д�
 Границы:
   * один модуль, две публичные функции (``to_dict_fast``, ``from_dict_fast``);
   * НЕ глобальная миграция — точечная замена существующих сериализаторов
-    остаётся вне scope (см. PLAN.md S39 W2);
+    остаётся вне scope (см. PLAN.md);
   * Все typed-объекты (msgspec.Struct, dataclass, pydantic v1/v2) идут через
     единый duck-typed ``_to_dict_safe``, который пробует msgspec первым и
     валится на orjson с robust ``default=``-callback для случаев, которые
@@ -81,7 +81,7 @@ def _orjson_default(obj: Any) -> Any:
             AttributeError,
             NotImplementedError,
         ) as msgspec_exc:
-            # cycle-9/D-AUDIT-942: narrow exceptions + observability.
+            # D-AUDIT-942: narrow exceptions + observability.
             # TypeError для unsupported type, ValueError для invalid value,
             # AttributeError для msgspec API change. Bare `except Exception`
             # маскировал unrelated runtime errors (KeyError).
@@ -146,7 +146,7 @@ def to_dict_fast(obj: Any, *, use_msgspec: bool = True) -> dict[str, Any]:
             AttributeError,
             NotImplementedError,
         ) as msgspec_exc:
-            # cycle-9/D-AUDIT-943: narrow exceptions + observability.
+            # D-AUDIT-943: narrow exceptions + observability.
             # Тип не поддерживается msgspec (pydantic / exotic) — fallback.
             import logging
 
@@ -178,7 +178,7 @@ def from_dict_fast[T](cls: type[T], data: dict[str, Any]) -> T:
             AttributeError,
             NotImplementedError,
         ) as msgspec_exc:
-            # cycle-9/D-AUDIT-944: narrow exceptions + observability.
+            # D-AUDIT-944: narrow exceptions + observability.
             # cls не поддерживается msgspec.convert (pydantic и пр.) — fallback.
             import logging
 

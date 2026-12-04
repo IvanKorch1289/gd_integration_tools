@@ -1,4 +1,4 @@
-"""W25.3 — Migration framework для DSL-spec'ов.
+"""Migration framework для DSL-spec'ов.
 
 Контракт:
 

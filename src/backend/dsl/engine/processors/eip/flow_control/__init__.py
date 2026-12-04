@@ -1,4 +1,4 @@
-"""S175: eip/flow_control subpackage — split 433 LOC god-file.
+"""eip/flow_control subpackage — split 433 LOC god-file.
 
 Phase 2 done: все 7 классов вынесены в отдельные файлы.
 
@@ -10,7 +10,7 @@ Modules:
 - :mod:`loop` — :class:`LoopProcessor`
 - :mod:`foreach` — :class:`ForEachProcessor`
 - :mod:`oncompletion` — :class:`OnCompletionProcessor`
-- :mod:`_legacy` — backward-compat stub (S175 Phase 1)
+- :mod:`_legacy` — backward-compat stub
 """
 
 from __future__ import annotations

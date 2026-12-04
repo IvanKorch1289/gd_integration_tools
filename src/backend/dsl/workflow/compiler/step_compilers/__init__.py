@@ -1,4 +1,4 @@
-"""Sprint 16 P1-11: Step compiler subpackage — extracted из monolithic 885 LOC файла.
+"""Step compiler subpackage — extracted из monolithic 885 LOC файла.
 
 Каждая группа step'ов изолирована в свой модуль:
 - :mod:`activity` — activity/signal_wait/sleep/pause/resume/sensor/agent_invoke
@@ -75,7 +75,7 @@ from ..activity_bridge import (
     LANGGRAPH_CHECKPOINT_PUT_ACTIVITY,
 )
 
-# Cycle 33 restore: gateway runtime compilers (P0 #8 + #9).
+# restore: gateway runtime compilers (P0 #8 + #9).
 # Lazy import inside compile_activity_step to avoid circular import at module
 # load time (gateways.py imports from spec.py which is already in MRO).
 from ..gateways import (  # noqa: F401 — backward-compat re-export
@@ -84,7 +84,7 @@ from ..gateways import (  # noqa: F401 — backward-compat re-export
     compile_xor,
 )
 
-# Layer 6 Workflow Cycle 2 fix: именованные константы для magic
+# Layer 6 Workflow: именованные константы для magic
 # timeout-чисел (Ponytail D-rule: no magic numbers).
 # LangGraph checkpoint I/O activities — обычно быстрые DB calls,
 # 10s достаточно для типичной нагрузки.
@@ -120,40 +120,40 @@ __all__ = (
 _logger = get_logger("workflow.compiler.step_compilers")
 
 
-# D-A8-10 fix (cycle 1): guards для sensor infinite polling.
+# D-A8-10 fix: guards для sensor infinite polling.
 _SENSOR_MAX_ITERATIONS_DEFAULT: int = 1000
 
 
 class SensorTimeoutRequiredError(ValueError):
-    """Raised when sensor timeout_s не выставлен (D-A8-10 cycle 1).
+    """Raised when sensor timeout_s не выставлен (D-A8-10).
 
     Default-OFF policy: sensor без timeout = infinite polling.
     """
 
 
 class SensorPollIntervalError(ValueError):
-    """Raised when sensor poll_interval_s <= 0 (D-A8-10 cycle 1).
+    """Raised when sensor poll_interval_s <= 0 (D-A8-10).
 
     Tight loop DoS vector — poll_interval_s должно быть > 0.
     """
 
 
 class SensorMaxIterationsError(RuntimeError):
-    """Raised when sensor exceeds max_iterations (D-A8-10 cycle 1).
+    """Raised when sensor exceeds max_iterations (D-A8-10).
 
     Защита от unbounded event history growth в Temporal даже при
     выставленном timeout_s.
     """
 
 
-# D-A8-07 fix (cycle 1): explicit exception для non-numeric guardrail value.
+# D-A8-07 fix: explicit exception для non-numeric guardrail value.
 # Banking context: guardrail на cost/max должен fail-CLOSED, не silently
 # PASS при non-numeric value (cost explosion без обнаружения).
 class GuardrailValueTypeError(RuntimeError):
     """Raised when guardrail target value не является numeric (int/float).
 
     Banking-context critical: silent fail-OPEN при non-numeric = cost
-    explosion без alerting. D-A8-07 cycle 1 fix.
+    explosion без alerting. D-A8-07 fix.
     """
 
 
@@ -163,13 +163,13 @@ class GuardrailValueTypeError(RuntimeError):
 StepCompiler = Callable[[Any, dict[str, Any]], Any]
 
 
-# Sprint 169 R-fix: _build_retry_policy экстрагирована в ``_retry.py`` для
+# R-fix: _build_retry_policy экстрагирована в ``_retry.py`` для
 # устранения циклической зависимости при импорте activity.py/flow.py.
 from src.backend.dsl.workflow.compiler.step_compilers._retry import (  # noqa: E402,F401
     _build_retry_policy,
 )
 
-# Sprint 16 P1-11: dispatch registry — single source of truth для step type → compiler.
+# dispatch registry — single source of truth для step type → compiler.
 # All 13 compile функции импортируются из подмодулей (activity/flow/governance).
 _STEP_DISPATCH: dict[type, StepCompiler] = {
     ActivityDeclaration: compile_activity_step,
@@ -181,7 +181,7 @@ _STEP_DISPATCH: dict[type, StepCompiler] = {
     ResumeDeclaration: compile_resume_step,
     SensorDeclaration: compile_sensor_step,
     AgentInvokeDeclaration: compile_agent_invoke_step,
-    # S7 fix: 4 advanced declarations registered.
+    # 4 advanced declarations registered.
     ReflectDeclaration: compile_reflect_step,
     CheckpointDeclaration: compile_checkpoint_step,
     GuardrailDeclaration: compile_guardrail_step,

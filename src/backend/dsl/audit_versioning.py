@@ -1,6 +1,6 @@
 """DSL-фасад для row-level history (обёртка над ``sqlalchemy-continuum``).
 
-S58 W1: предоставляет высокоуровневый API для работы с историей записей,
+предоставляет высокоуровневый API для работы с историей записей,
 делегируя всю работу библиотечному ``sqlalchemy-continuum``.
 
 Архитектура:
@@ -267,9 +267,9 @@ class Versioning:
         batch_size: int = 1000,
         dry_run: bool = False,
     ) -> dict[str, int]:
-        """Удаляет version rows старше ``retention_days`` (S61 W2 retention policy).
+        """Удаляет version rows старше ``retention_days`` (retention policy).
 
-        Закрывает S58 W1 LESSON: continuum по умолчанию хранит ВСЕ версии
+        Закрывает LESSON: continuum по умолчанию хранит ВСЕ версии
         вечно. Для production это недопустимо (рост таблиц, GDPR/152-ФЗ
         требования, производительность). Данный метод — единственный
         штатный способ удалить старые version rows, не ломая

@@ -1,4 +1,4 @@
-"""S61 W2 — compression.py part of enrichment decomp.
+"""compression.py part of enrichment decomp.
 
 Classes: CompressProcessor, DecompressProcessor.
 

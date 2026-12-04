@@ -1,4 +1,4 @@
-"""AI-пайплайны для банковского домена (K4 S19 W3, S-L4-1).
+"""AI-пайплайны для банковского домена (S-L4-1).
 
 Каждый процессор выполняет:
 - LLM call с retry и rate-limit detection
@@ -22,13 +22,11 @@ from typing import Any, TypeVar
 import orjson
 from pydantic import BaseModel, Field
 
-from src.backend.core.audit.facade import (
-    emit_banking_audit,  # S109 W2: migrated to canonical facade
-)
+from src.backend.core.audit.facade import emit_banking_audit
 from src.backend.dsl.engine.context import ExecutionContext
 from src.backend.dsl.engine.exchange import Exchange
 from src.backend.dsl.engine.processors.ai_banking._base import (
-    _BankingAIProcessor,  # S50 W3: base class
+    _BankingAIProcessor,  # base class
 )
 
 _T = TypeVar("_T", bound=BaseModel)
@@ -114,7 +112,7 @@ class KycAmlVerifyProcessor(_BankingAIProcessor):
     def _build_prompt(
         self, customer: dict[str, Any], documents: list[dict[str, Any]]
     ) -> str:
-        # S227 cycle 14 (D432): bound customer JSON + documents list to
+        # (D432): bound customer JSON + documents list to
         # 8000 chars each to prevent prompt-injection via oversized KYC
         # payloads. Highest-risk vector in this domain — KYC blobs include
         # full passport / SSN / address history.
@@ -135,7 +133,7 @@ class KycAmlVerifyProcessor(_BankingAIProcessor):
     async def _check_capability(
         self, exchange: Exchange[Any], context: ExecutionContext
     ) -> bool:
-        """Verify ai.banking.kyc_aml capability (S190 — unified facade pattern).
+        """Verify ai.banking.kyc_aml capability (unified facade pattern).
 
         Мигрировано с inline gate.check() на CapabilityFacade.check_or_raise()
         для unified capability semantics + plugin attribution.
@@ -249,7 +247,7 @@ class AntiFraudScoreProcessor(_BankingAIProcessor):
     async def _check_capability(
         self, exchange: Exchange[Any], context: ExecutionContext
     ) -> bool:
-        """Verify capability (S190 — unified facade pattern).
+        """Verify capability (unified facade pattern).
 
         Мигрировано с inline gate.check() на CapabilityFacade.check_or_raise()
         для unified capability semantics + plugin attribution.

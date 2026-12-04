@@ -1,4 +1,4 @@
-"""S68 W1 - etl_pipeline blueprint extracted from macros.py.
+"""etl_pipeline blueprint extracted from macros.py.
 
 ETL pipeline blueprint (extract-transform-load).
 """

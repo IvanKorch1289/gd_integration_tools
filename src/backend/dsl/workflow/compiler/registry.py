@@ -1,6 +1,6 @@
 """Registry — кеш скомпилированных workflow-классов.
 
-План V16.1 §4 Sprint 4 (К3): держим compile result между YAML
+План V16.1 §4 (К3): держим compile result между YAML
 hot-reload'ами, чтобы `register_workflows_with_temporal` не
 пересобирал worker'а при каждом изменении YAML без надобности.
 

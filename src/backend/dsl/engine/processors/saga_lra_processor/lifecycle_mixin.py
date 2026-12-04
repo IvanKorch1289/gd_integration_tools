@@ -46,7 +46,7 @@ _VALID_STATES = frozenset(
 
 
 class LifecycleMixin(_SagaLRAProcessorProtocol):
-    """saga action + compensation для SagaLRAProcessor. S58 W2 extraction."""
+    """saga action + compensation для SagaLRAProcessor. extraction."""
 
     __slots__ = ()
 

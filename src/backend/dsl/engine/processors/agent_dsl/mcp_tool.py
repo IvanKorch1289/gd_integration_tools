@@ -1,4 +1,4 @@
-"""MCPToolProcessor — DSL-вызов MCP tool через FastMCP (S27 W3, S28 W5).
+"""MCPToolProcessor — DSL-вызов MCP tool через FastMCP.
 
 Декларативный вызов внешнего MCP tool из DSL pipeline. Использует
 :class:`fastmcp.Client` для соединения с MCP-сервером по ``tool_uri``.
@@ -47,7 +47,7 @@ except ImportError:
 __all__ = ("MCPToolProcessor",)
 
 
-from src.backend.dsl.registry import processor  # D-AGENTS-P1-002 fix (cycle 27)
+from src.backend.dsl.registry import processor  # D-AGENTS-P1-002 fix
 
 
 @processor(
@@ -91,14 +91,14 @@ class MCPToolProcessor(BaseAIProcessor):
         tool_name: str,
         arguments_property: str = "body",
         result_property: str = "mcp_result",
-        timeout_s: float = DEFAULT_MCP_TIMEOUT_S,  # Cycle 13: externalized to _timeouts
+        timeout_s: float = DEFAULT_MCP_TIMEOUT_S,
         name: str | None = None,
     ) -> None:
         if not tool_uri:
             raise ValueError("MCPToolProcessor: tool_uri обязателен")
         if not tool_name:
             raise ValueError("MCPToolProcessor: tool_name обязателен")
-        # Cycle 20 P0-4: file:// transport bypasses network policy and
+        # file:// transport bypasses network policy and
         # enables arbitrary code execution via Python stdlib. Deny at
         # construction time; only http(s) is policy-approved.
         if tool_uri.startswith("file:"):

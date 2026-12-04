@@ -1,4 +1,4 @@
-"""Event Message EIP processor (Sprint 56 W1).
+"""Event Message EIP processor.
 
 Apache Camel Event Message:
 https://camel.apache.org/components/latest/eips/event-message.html

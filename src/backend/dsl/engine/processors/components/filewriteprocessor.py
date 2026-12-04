@@ -1,4 +1,4 @@
-"""S65 W1 — FileWriteProcessor extracted from components.py.
+"""FileWriteProcessor extracted from components.py.
 
 Per-processor file split.
 """

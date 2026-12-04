@@ -1,4 +1,4 @@
-"""Banking AI processors (S50 W3 decomp).
+"""Banking AI processors.
 
 10 processors + 5 result dataclasses + 1 base class + 1 audit helper.
 Decomposed в ``_audit.py`` / ``_base.py`` / ``identity.py`` / ``credit.py`` /
@@ -11,15 +11,15 @@ KycAmlResult, KycAmlVerifyProcessor`` works через re-exports ниже.
 from __future__ import annotations
 
 from src.backend.dsl.engine.processors.ai_banking._base import (
-    _BankingAIProcessor,  # S50 W3: base
+    _BankingAIProcessor,  # base
 )
-from src.backend.dsl.engine.processors.ai_banking.credit import (  # S50 W3: re-export
+from src.backend.dsl.engine.processors.ai_banking.credit import (
     AppealProcessorAI,
     CreditScoringRagProcessor,
     CreditScoringResult,
     CustomerChatbotProcessor,
 )
-from src.backend.dsl.engine.processors.ai_banking.document import (  # S50 W3: re-export
+from src.backend.dsl.engine.processors.ai_banking.document import (
     DocumentClassifierProcessor,
     DocumentClassifierResult,
     FinDocOcrLlmProcessor,
@@ -27,7 +27,7 @@ from src.backend.dsl.engine.processors.ai_banking.document import (  # S50 W3: r
     FrancotypingResult,
     TransactionCategorizerProcessor,
 )
-from src.backend.dsl.engine.processors.ai_banking.identity import (  # S50 W3: re-export
+from src.backend.dsl.engine.processors.ai_banking.identity import (
     AntiFraudResult,
     AntiFraudScoreProcessor,
     KycAmlResult,

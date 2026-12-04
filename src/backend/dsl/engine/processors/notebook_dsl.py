@@ -1,4 +1,4 @@
-"""Notebook DSL Processor (S43).
+"""Notebook DSL Processor.
 
 Выполняет локальный Jupyter notebook через :class:`NotebookExecutionService`
 с поддержкой параметров и опционального экспорта.
@@ -74,7 +74,7 @@ class NotebookDSLProcessor(BaseProcessor):
         self._output_format = output_format
         self._user_name = user_name
         self._timeout = timeout_seconds
-        # S93 W1 C6: singleton via DI (lazy).
+        # singleton via DI (lazy).
         self._svc: NotebookExecutionService | None = None
 
     def _get_service(self) -> NotebookExecutionService:

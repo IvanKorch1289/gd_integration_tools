@@ -1,4 +1,4 @@
-"""Control-flow processors package (S55 W2 decomp from control_flow.py 628 LOC).
+"""Control-flow processors package.
 
 8 classes + 4 helpers decomposed в 4 files (per control-flow concept):
 - ``choice.py``: ChoiceBranch, ChoiceProcessor, _normalize_choice_branches
@@ -12,18 +12,18 @@ Backward-compat: ``from src.backend.dsl.engine.processors.control_flow import Ch
 from __future__ import annotations
 
 from src.backend.dsl.engine.processors.control_flow.choice import (
-    ChoiceBranch,  # S55 W2: re-export
-    ChoiceProcessor,  # S55 W2: re-export
-    _normalize_choice_branches,  # S55 W2: re-export
+    ChoiceBranch,
+    ChoiceProcessor,
+    _normalize_choice_branches,
 )
 from src.backend.dsl.engine.processors.control_flow.flow import (
-    RetryProcessor,  # S55 W2: re-export
-    TryCatchProcessor,  # S55 W2: re-export
-    _RetryAbort,  # S55 W2: re-export
+    RetryProcessor,
+    TryCatchProcessor,
+    _RetryAbort,
 )
 from src.backend.dsl.engine.processors.control_flow.parallel import (
-    ParallelProcessor,  # S55 W2: re-export
-    PipelineRefProcessor,  # S55 W2: re-export
+    ParallelProcessor,
+    PipelineRefProcessor,
 )
 from src.backend.dsl.engine.processors.control_flow.saga import (
     SagaProcessor,

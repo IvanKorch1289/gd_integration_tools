@@ -41,7 +41,7 @@ from src.backend.dsl.engine.processors.idp_pipeline_processor._protocol import (
 
 
 class PipelineMixin(_IDPPipelineProtocol):
-    """pipeline execution (process + _run_pipeline) для IDPPipelineProcessor. S65 W4 extraction."""
+    """pipeline execution (process + _run_pipeline) для IDPPipelineProcessor. extraction."""
 
     __slots__ = ()
 

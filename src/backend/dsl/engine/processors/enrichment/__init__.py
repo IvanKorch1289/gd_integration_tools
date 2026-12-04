@@ -1,4 +1,4 @@
-"""Enrichment processors package (S61 W2 decomp from enrichment.py 523 LOC).
+"""Enrichment processors package.
 
 8 processor classes decomposed в 5 files (per enrichment type):
 - ``geo_ip.py``: GeoIpProcessor
@@ -13,22 +13,18 @@ Backward-compat: ``from src.backend.dsl.engine.processors.enrichment import GeoI
 from __future__ import annotations
 
 from src.backend.dsl.engine.processors.enrichment.compression import (
-    CompressProcessor,  # S61 W2: re-export
-    DecompressProcessor,  # S61 W2: re-export
+    CompressProcessor,
+    DecompressProcessor,
 )
-from src.backend.dsl.engine.processors.enrichment.deadline import (
-    DeadlineProcessor,  # S61 W2: re-export
-)
-from src.backend.dsl.engine.processors.enrichment.geo_ip import (
-    GeoIpProcessor,  # S61 W2: re-export
-)
+from src.backend.dsl.engine.processors.enrichment.deadline import DeadlineProcessor
+from src.backend.dsl.engine.processors.enrichment.geo_ip import GeoIpProcessor
 from src.backend.dsl.engine.processors.enrichment.jwt import (
-    JwtSignProcessor,  # S61 W2: re-export
-    JwtVerifyProcessor,  # S61 W2: re-export
+    JwtSignProcessor,
+    JwtVerifyProcessor,
 )
 from src.backend.dsl.engine.processors.enrichment.webhook import (
-    WebhookSignProcessor,  # S61 W2: re-export
-    WebhookSignVerifyProcessor,  # S61 W2: re-export
+    WebhookSignProcessor,
+    WebhookSignVerifyProcessor,
 )
 
 __all__ = (

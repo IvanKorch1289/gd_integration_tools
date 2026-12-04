@@ -1,4 +1,4 @@
-"""S65 W2 — ImageResizeProcessor extracted from rpa/operations.py.
+"""ImageResizeProcessor extracted from rpa/operations.py.
 
 Per-processor file split.
 """
@@ -59,7 +59,7 @@ class ImageResizeProcessor(BaseProcessor):
             # ``open_image`` гарантирует .close() даже при исключении в
             # resize/save. PIL держит reference на underlying file пока
             # Image жив; при больших batch'ах это приводит к
-            # file-descriptor leak (Sprint 83 W3).
+            # file-descriptor leak.
             with open_image(body) as src:
                 if self._width and self._height:
                     resized = src.resize((self._width, self._height))
@@ -92,7 +92,7 @@ class ImageResizeProcessor(BaseProcessor):
             exchange.fail("Pillow not installed: pip install Pillow")
             return
         exchange.set_out(body=result, headers=dict(exchange.in_message.headers))
-        # W34: observability trace.
+        # observability trace.
         exchange.set_property("image_resized", True)
         exchange.set_property("image_format", self._format)
 

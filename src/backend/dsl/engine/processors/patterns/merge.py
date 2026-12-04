@@ -1,4 +1,4 @@
-"""S175 Phase 2: MergeProcessor (full implementation).
+"""MergeProcessor (full implementation).
 
 Split из patterns.py godfile.
 """
@@ -64,7 +64,7 @@ try:  # pragma: no cover - prometheus_client опционален в dev_light
         ("reason", "group"),
     )
 except ImportError:
-    # D-AUDIT-12801 fix (cycle 128): narrow от bare 'except Exception: _'
+    # D-AUDIT-12801 fix: narrow от bare 'except Exception: _'
     # до конкретного ImportError от prometheus_client. Soft-fail
     # behavior сохранён (если prometheus_client недоступен —
     # _BATCH_FLUSH_COUNTER = None → _record_batch_flush no-op).

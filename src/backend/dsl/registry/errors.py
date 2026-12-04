@@ -1,4 +1,4 @@
-"""Исключения для ProcessorRegistry (Stage 3, V15 Sprint 1).
+"""Исключения для ProcessorRegistry (Stage 3, V15).
 
 См. ``processor.py`` и план
 ``/home/user/.claude/plans/replicated-seeking-panda.md`` (раздел A5/Stage 3).

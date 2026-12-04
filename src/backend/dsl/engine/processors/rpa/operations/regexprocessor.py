@@ -1,4 +1,4 @@
-"""S65 W2 — RegexProcessor extracted from rpa/operations.py.
+"""RegexProcessor extracted from rpa/operations.py.
 
 Per-processor file split.
 """
@@ -60,7 +60,7 @@ class RegexProcessor(BaseProcessor):
             return
         import re
 
-        # W34: source resolution.
+        # source resolution.
         if self._source == "body":
             body = exchange.in_message.body
         else:

@@ -1,4 +1,4 @@
-"""S175 Phase 2: OnCompletionProcessor (full implementation).
+"""OnCompletionProcessor (full implementation).
 
 Split из eip/flow_control.py godfile.
 """

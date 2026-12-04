@@ -22,12 +22,12 @@ class CacheWriteProcessor(BaseProcessor):
     Записывает только если property cached=False (промах).
     Ставится после вычислительных процессоров.
 
-    Cycle 170 (ADR-0354): процессор использует
+    (ADR-0354): процессор использует
     :func:`get_unified_cache_facade_provider` вместо прямого вызова
     ``redis_client.cache_set()``. Tenant prefix применяется автоматически.
     Namespace = ``"dsl_cache"`` (consistent с :class:`CacheProcessor`).
 
-    Cycle 170 (ADR-0356): ``except`` расширен до
+    (ADR-0356): ``except`` расширен до
     ``redis.exceptions.RedisError`` + builtin errors.
 
     Usage::
@@ -54,7 +54,7 @@ class CacheWriteProcessor(BaseProcessor):
         if exchange.properties.get("cached", True):
             return
 
-        # Cycle 170 (ADR-0354): key через CacheProcessor contract.
+        # (ADR-0354): key через CacheProcessor contract.
         # Если ``_cache_key`` установлен — используется (с prefix);
         # иначе fallback на ``self._key_fn(exchange)`` + добавляем prefix.
         existing_key = exchange.properties.get("_cache_key")
@@ -84,14 +84,14 @@ class CacheWriteProcessor(BaseProcessor):
         except redis.exceptions.RedisError, ConnectionError, TimeoutError, OSError:
             pass
         except Exception as exc:
-            # Wave 18 (ADR-0391), дефект 4/7: ошибка записи в кэш (в т.ч.
+            # (ADR-0391), дефект 4/7: ошибка записи в кэш (в т.ч.
             # превышение лимита размера значения) не должна ронять роут.
             _logger.warning("Cache write failed, деградация без кэша: %s", exc)
 
     def _get_facade(self) -> Any:
         """Получает ``UnifiedCacheFacade`` из svcs registry (lazy resolve).
 
-        Wave 18 (ADR-0391), дефект 4: ловится ЛЮБОЕ исключение провайдера
+        (ADR-0391), дефект 4: ловится ЛЮБОЕ исключение провайдера
         (``RuntimeError`` от ``create_cache_backend`` — например, «Memcached-
         бэкенд требует aiomcache» — не является ``ImportError``).
 

@@ -1,11 +1,11 @@
-"""Core RouteBuilder contracts (S3-3 / M2-#21, W9 P2-13 split).
+"""Core RouteBuilder contracts (S3-3 / M2-#21, split).
 
 Базовые контракты — identity, output sink, processor chain. Эти протоколы
 лежат в фундаменте public API surface и импортируются остальными семействами
 через ``_protocols/__init__.py`` ре-экспорт.
 
 ADR-0320: вынесено из ``_protocols.py`` (1094 LOC god-module) в отдельный
-sub-module ``_core.py`` как часть W9 P2-13 (god-object decomposition).
+sub-module ``_core.py`` как часть (god-object decomposition).
 """
 
 from __future__ import annotations
@@ -18,7 +18,7 @@ from typing import runtime_checkable as _runtime_checkable
 def _shares_prefix(a: str, b: str, n: int = 3) -> bool:
     """True если ``a`` и ``b`` имеют общий prefix длиной ≥ ``n``.
 
-    Helper для ``__getattr__`` diagnostic (cycle 204 Tier 3):
+    Helper для ``__getattr__`` diagnostic (Tier 3):
     если запрошенный attr похож на mixin-name — suggest category.
     """
     if len(a) < n or len(b) < n:

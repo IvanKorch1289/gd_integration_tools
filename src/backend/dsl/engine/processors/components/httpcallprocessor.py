@@ -1,4 +1,4 @@
-"""S65 W1 — HttpCallProcessor extracted from components.py.
+"""HttpCallProcessor extracted from components.py.
 
 Per-processor file split.
 """
@@ -45,7 +45,7 @@ class HttpCallProcessor(BaseProcessor):
 
     async def process(self, exchange: Exchange[Any], context: ExecutionContext) -> None:
         """Выполняет HTTP-запрос через общий http-клиент и пишет ответ в exchange."""
-        # S87 M2-#11 final batch: DI provider.
+        # DI provider.
         from src.backend.core.di.providers.cache import get_httpx_client_provider
 
         _http_module = get_httpx_client_provider()

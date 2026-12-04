@@ -1,4 +1,4 @@
-"""S175 Phase 2: FormatterProcessor (full implementation).
+"""FormatterProcessor (full implementation).
 
 Split из patterns.py godfile.
 """

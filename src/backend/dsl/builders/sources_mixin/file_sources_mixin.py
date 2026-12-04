@@ -8,7 +8,7 @@ if TYPE_CHECKING:
 
 
 class FileSourcesMixin:
-    """file-based source registration (filewatcher) для RouteBuilder. S57 W2 extraction."""
+    """file-based source registration (filewatcher) для RouteBuilder. extraction."""
 
     __slots__ = ()
 

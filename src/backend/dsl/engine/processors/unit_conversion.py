@@ -1,6 +1,6 @@
 """DSL-процессор ``unit_conversion`` — конвертация единиц через pint.
 
-Wave ``[wave:s5/k3-w3-processor-pack-3]``.
+Wave ````.
 
 Использует библиотеку ``pint`` (lazy). Конвертирует физические/инженерные
 величины между единицами (метры → футы, килограммы → фунты, бар → паскали).
@@ -128,7 +128,7 @@ class UnitConversionProcessor(BaseProcessor):
                 exchange.set_property("unit_conversion_status", "skipped")
                 return
         except (ImportError, AttributeError, RuntimeError) as ff_exc:
-            # cycle-9/D-AUDIT-1720: narrow exceptions + observability (mirror
+            # D-AUDIT-1720: narrow exceptions + observability (mirror
             # D-AUDIT-1706..1719).
             import logging
 

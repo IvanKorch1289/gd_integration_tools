@@ -31,7 +31,7 @@ class AILlMMixin:
 
     __slots__ = ()
 
-    # --- AI / LLM methods (S51 W1 extraction) ---
+    # --- AI / LLM methods
 
     def mcp_tool(
         self, uri: str, tool: str, *, result_property: str = "mcp_result"
@@ -121,7 +121,7 @@ class AILlMMixin:
         system_prompt: str = "",
         output_property: str = "augment_result",
     ) -> RouteBuilder:
-        """RAG query с выбором стратегии retrieval (S11 K3 W3).
+        """RAG query с выбором стратегии retrieval.
 
         ``strategy`` ∈ ``{"dense", "hybrid", "hyde", "multi_query"}`` —
         прокидывается в exchange.property ``rag_strategy`` и в payload
@@ -149,7 +149,7 @@ class AILlMMixin:
         modal: str = "text",
         output_property: str = "ingest_doc_id",
     ) -> RouteBuilder:
-        """RAG ingest: добавление документа из body/property в vector store (S11 K3 W2).
+        """RAG ingest: добавление документа из body/property в vector store.
 
         ``modal`` хранится в metadata для downstream-консьюмеров
         мультимодального индекса (``text``/``image``/``audio``/``video``).

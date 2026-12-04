@@ -1,4 +1,4 @@
-"""S66 W2 — helpers.py part of setup.py decomp.
+"""helpers.py part of setup.py decomp.
 
 shared helper (CRUD actions registration).
 

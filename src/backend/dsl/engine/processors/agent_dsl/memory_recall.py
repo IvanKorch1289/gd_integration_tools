@@ -1,4 +1,4 @@
-"""MemoryRecallProcessor — DSL-обёртка :meth:`MemoryProtocol.recall` (S27 W3).
+"""MemoryRecallProcessor — DSL-обёртка :meth:`MemoryProtocol.recall`.
 
 Получает релевантные записи из :class:`MemoryProtocol`-backend'а
 (LangGraph Checkpointer / Mem0 / AgentMemory). См. ADR-NEW-18.
@@ -38,7 +38,7 @@ __all__ = ("MemoryRecallProcessor",)
 _logger = get_logger(__name__)
 
 
-from src.backend.dsl.registry import processor  # D-AGENTS-P1-002 fix (cycle 27)
+from src.backend.dsl.registry import processor  # D-AGENTS-P1-002 fix
 
 
 @processor(

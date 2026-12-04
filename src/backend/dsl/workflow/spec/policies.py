@@ -1,4 +1,4 @@
-"""S56 W1 — policies.py part of workflow spec decomp.
+"""policies.py part of workflow spec decomp.
 
 Schemas: RetryPolicy, SlaPolicy, MemoryScope.
 
@@ -11,7 +11,7 @@ from typing import Literal
 
 from pydantic import BaseModel, ConfigDict, Field
 
-# S68 W2: RetryPolicy moved в core/ai/retry_policy.py (re-export здесь для
+# RetryPolicy moved в core/ai/retry_policy.py (re-export здесь для
 # backward compat — existing imports ``from src.backend.dsl.workflow.spec
 # import RetryPolicy`` продолжают работать).
 from src.backend.core.ai.retry_policy import RetryPolicy
@@ -20,7 +20,7 @@ __all__ = ("MemoryScope", "RetryPolicy", "SlaPolicy")
 
 
 class SlaPolicy(BaseModel):
-    """SLA-политика workflow (Sprint 9 K3 W10 — GAP-WF-4.4).
+    """SLA-политика workflow (GAP-WF-4.4).
 
     Декларируется в ``workflow.yaml::sla``:
 
@@ -52,7 +52,7 @@ class SlaPolicy(BaseModel):
 
 
 class MemoryScope(BaseModel):
-    """Memory scope policy для :class:`AgentInvokeDeclaration` (S28 W2).
+    """Memory scope policy для :class:`AgentInvokeDeclaration`.
 
     Pydantic-версия :class:`core.ai.agent_spec.MemoryScope` для
     декларативного использования в YAML workflow definition.

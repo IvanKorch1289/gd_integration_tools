@@ -1,4 +1,4 @@
-"""S65 W2 — FileMoveProcessor extracted from rpa/operations.py.
+"""FileMoveProcessor extracted from rpa/operations.py.
 
 Per-processor file split.
 """

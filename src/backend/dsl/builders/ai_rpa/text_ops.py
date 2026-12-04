@@ -22,7 +22,7 @@ if TYPE_CHECKING:
 
 
 class TextOpsMixin:
-    """text utilities (regex / templates / hash / encrypt / decrypt) для ``RouteBuilder``. S52 W1 extraction."""
+    """text utilities (regex / templates / hash / encrypt / decrypt) для ``RouteBuilder``. extraction."""
 
     __slots__ = ()
 

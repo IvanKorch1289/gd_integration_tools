@@ -1,4 +1,4 @@
-"""S58 W3 — toml.py part of format_converters decomp.
+"""toml.py part of format_converters decomp.
 
 Classes: TomlEncodeProcessor, TomlDecodeProcessor.
 

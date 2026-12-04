@@ -1,4 +1,4 @@
-"""Notebook Export Processor (Sprint 1).
+"""Notebook Export Processor.
 
 Экспортирует Jupyter notebook через ``/api/nbconvert`` JupyterHub.
 Input: Exchange property ``notebook_path``.
@@ -68,7 +68,7 @@ class NotebookExportProcessor(BaseProcessor):
         self._notebook_path = notebook_path
         self._fmt = fmt
         self._timeout = timeout_seconds
-        # S93 W1 C6: singleton via DI (lazy).
+        # singleton via DI (lazy).
         self._svc: NotebookExecutionService | None = None
 
     def _get_service(self) -> NotebookExecutionService:

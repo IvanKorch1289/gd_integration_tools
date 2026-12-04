@@ -1,6 +1,6 @@
-"""K3 S5 W10 — workflow dryrun: симуляция execution без Temporal.
+"""workflow dryrun: симуляция execution без Temporal.
 
-Wave ``[wave:s5/k3-w10-workflow-dryrun]``.
+Wave ````.
 
 Принимает :class:`WorkflowDeclaration` и input_data, проходит по шагам
 последовательно, генерирует JSON-отчёт со списком activities + signals +

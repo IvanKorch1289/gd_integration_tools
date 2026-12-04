@@ -39,7 +39,7 @@ from src.backend.dsl.engine.processors import BaseProcessor
 
 
 class FeatureMixin(_RouteBuilderProtocol):
-    """feature flags + AB testing для RouteBuilder. S57 W1 extraction."""
+    """feature flags + AB testing для RouteBuilder. extraction."""
 
     __slots__ = ()
 

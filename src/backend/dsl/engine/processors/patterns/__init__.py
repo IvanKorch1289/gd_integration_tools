@@ -1,4 +1,4 @@
-"""S175: patterns subpackage — split 372 LOC god-file.
+"""patterns subpackage — split 372 LOC god-file.
 
 Разбивает :file:`patterns.py` (372 LOC, 6 классов + _SafeDict helper) на subpackage.
 
@@ -11,7 +11,7 @@ Modules:
 - :mod:`debounce` — :class:`DebounceProcessor`
 
 Ponytail: Phase 1 = re-export из legacy godfile (zero-risk).
-Phase 2 = физическое разделение в thematic files (S175.5+).
+Phase 2 = физическое разделение в thematic files.
 """
 
 from __future__ import annotations

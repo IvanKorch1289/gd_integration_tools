@@ -1,11 +1,11 @@
-"""Control-flow RouteBuilder contracts (W9 P2-13 split).
+"""Control-flow RouteBuilder contracts.
 
 Control-flow + concurrency + time/resilience семейство — все операции
 управления потоком исполнения: choice/switch/try/retry/fallback/DLQ/saga,
 parallel/fork-join/loop/for-each/throttle, circuit-breaker/timeout/expire/HITL.
 
 ADR-0320: вынесено из ``_protocols.py`` (1094 LOC god-module) в отдельный
-sub-module ``_flow.py`` как часть W9 P2-13 (god-object decomposition).
+sub-module ``_flow.py`` как часть (god-object decomposition).
 """
 
 from __future__ import annotations

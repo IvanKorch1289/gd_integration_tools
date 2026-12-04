@@ -42,7 +42,7 @@ from src.backend.dsl.engine.processors import (
 
 
 class FluentMixin(_RouteBuilderProtocol):
-    """fluent chaining (to, process_fn, include + internal helpers) для RouteBuilder. S57 W1 extraction."""
+    """fluent chaining (to, process_fn, include + internal helpers) для RouteBuilder. extraction."""
 
     __slots__ = ()
 

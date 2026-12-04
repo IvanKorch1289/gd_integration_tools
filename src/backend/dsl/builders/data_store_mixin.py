@@ -1,4 +1,4 @@
-"""DataStoreMixin (S39 W3a — n8n-style in-memory KV с TTL + thread-safety).
+"""DataStoreMixin (n8n-style in-memory KV с TTL + thread-safety).
 
 Adds ``RouteBuilder.data_store(name)`` -> workflow-scoped :class:`DataStore`.
 Stdlib only; thread-safe via RLock; lazy TTL expiry на чтении; O(1) average.

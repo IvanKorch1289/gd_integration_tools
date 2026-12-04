@@ -17,7 +17,7 @@ _DEFAULT_RETRY: int = 3
 
 
 class SerializationMixin(_LLMStructuredProcessorProtocol):
-    """write_result + to_spec для LLMStructuredProcessor. S65 W2 extraction."""
+    """write_result + to_spec для LLMStructuredProcessor. extraction."""
 
     __slots__ = ()
 

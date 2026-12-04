@@ -1,4 +1,4 @@
-"""DSL security-процессоры (Wave 8.1).
+"""DSL security-процессоры.
 
 Содержит ``AuthValidateProcessor`` — DSL-узел проверки авторизации
 для запроса, обрабатываемого pipeline-ом. Поддерживает round-trip
@@ -27,7 +27,7 @@ if TYPE_CHECKING:  # pragma: no cover
 __all__ = ("AuthValidateProcessor",)
 
 
-# cycle-2/D-AUDIT-03 fix: явный fail-closed exception при недоступности
+# D-AUDIT-03 fix: явный fail-closed exception при недоступности
 # реестра verifiers. Раньше _load_verifiers возвращал {} — silent fail-open.
 class AuthenticationProviderUnavailableError(RuntimeError):
     """Поднимается когда реестр verifiers недоступен.
@@ -37,7 +37,7 @@ class AuthenticationProviderUnavailableError(RuntimeError):
     """
 
 
-# D-AUDIT-04 fix (cycle 1): канонический путь к verifier-реестру — core.auth.auth_selector,
+# D-AUDIT-04 fix: канонический путь к verifier-реестру — core.auth.auth_selector,
 # а не legacy entrypoints.api.dependencies.auth_selector (DEPRECATED shim, не содержит
 # _VERIFIERS — auth всегда fail-CLOSED через AuthenticationProviderUnavailableError).
 #
@@ -51,7 +51,7 @@ _logger = get_logger("dsl.security.auth")
 def _load_verifiers() -> dict[AuthMethod, Any]:
     """Lazy-loads verifier-реестр из entrypoints (runtime-only).
 
-    cycle-2/D-AUDIT-03 fix: pure ASGI fail-closed. При недоступности реестра
+    D-AUDIT-03 fix: pure ASGI fail-closed. При недоступности реестра
     (import error, missing ``_VERIFIERS``) поднимает
     :class:`AuthenticationProviderUnavailableError` вместо silent
     ``return {}`` (который ранее приводил к fail-open auth bypass).
@@ -136,7 +136,7 @@ class AuthValidateProcessor(BaseProcessor):
             )
             return
 
-        # cycle-2/D-AUDIT-03 fix: pure ASGI fail-closed при недоступности
+        # D-AUDIT-03 fix: pure ASGI fail-closed при недоступности
         # реестра verifiers. AuthenticationProviderUnavailableError →
         # exchange.set_error + stop (DSL-движок возвращает 401/503).
         try:

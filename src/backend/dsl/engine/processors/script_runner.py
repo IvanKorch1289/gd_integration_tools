@@ -1,20 +1,20 @@
-"""Script Runner DSL processor — DISABLED (cycle-6/D-AUDIT-602).
+"""Script Runner DSL processor — DISABLED (D-AUDIT-602).
 
 Security model:
 - ВНИМАНИЕ: процессор ОТКЛЮЧЁН. Любая попытка выполнить ``script_runner``
   поднимает :class:`NotImplementedError` и логирует RCE-попытку.
-- Причина (cycle-4 phase-1 DOMAIN-P0-002): ``script_runner`` шаг исполнял
+- Причина (phase-1 DOMAIN-P0-002): ``script_runner`` шаг исполнял
   произвольный user-supplied код через ``asyncio.create_subprocess_exec``,
   наследуя ``os.environ`` целиком (creds, vault-token протекали в дочерний
   процесс). Default ``allowed_languages=None`` разрешал все 4 интерпретатора
   (``python/node/ruby/shell``) → arbitrary code execution на production-узле.
 - Альтернатива (a) AST-validated allowlist не была выбрана потому что
-  ``dsl → core.python_ast_sandbox`` ещё не спроектирован; cycle-5/D-AUDIT-502
+  ``dsl → core.python_ast_sandbox`` ещё не спроектирован; D-AUDIT-502
   в смежном модуле использует тот же подход (NotImplementedError + logger.error)
   при policy_override — синхронизируемся.
 - Безопасная замена для бизнес-логики: вынести shell/python вызовы в
   ``extensions/<name>/`` с явным capability ``script_runner.execute`` и
-  audit-event. См. ``docs/audit/swarm-2026-08-06/cycle-4/phase-1/06-dsl.md``.
+  audit-event. См. ``docs/audit/swarm-2026-08-06//phase-1/06-dsl.md``.
 
 DSL signature и ``to_spec`` сохранены для backward-compat: существующие
 routes, импортирующие ``ScriptRunnerProcessor`` (например,
@@ -38,7 +38,7 @@ _logger = get_logger("dsl.processors.script_runner")
 
 
 class ScriptRunnerProcessor(BaseProcessor):
-    """Inline script execution for DSL routes — DISABLED (cycle-6/D-AUDIT-602).
+    """Inline script execution for DSL routes — DISABLED (D-AUDIT-602).
 
     Usage (legacy, no longer executes)::
 
@@ -72,7 +72,7 @@ class ScriptRunnerProcessor(BaseProcessor):
         self._env = dict(env) if env else None
 
     async def process(self, exchange: Exchange[Any], context: ExecutionContext) -> None:
-        """Disabled: всегда reject с NotImplementedError (cycle-6/D-AUDIT-602).
+        """Disabled: всегда reject с NotImplementedError (D-AUDIT-602).
 
         RCE-fix: subprocess-execution удалён. Любой invocation считается
         malicious и логируется с language/length markers для audit.

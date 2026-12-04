@@ -1,7 +1,7 @@
 """Pydantic-модели DSL подсистемы.
 
 Модули:
-    * :mod:`agent_definition` — декларация AI-агента (S25-S27 AI Platform).
+    * :mod:`agent_definition` — декларация AI-агента (AI Platform).
 """
 
 from src.backend.dsl.models.agent_definition import (

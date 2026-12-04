@@ -1,4 +1,4 @@
-"""S171 M6.1 — HttpRequestProcessor (gap fill).
+"""HttpRequestProcessor (gap fill).
 
 Async HTTP request через :mod:`httpx` (modern async HTTP client,
 уже в pyproject deps). Заменяет aiohttp — меньше deps, лучше type hints.
@@ -76,7 +76,7 @@ class HttpRequestProcessor(BaseProcessor):
             else:
                 request_kwargs["content"] = str(self.body)
 
-        # S195 fix: use make_http_client facade (WAF + capability gate)
+        # use make_http_client facade (WAF + capability gate)
         # вместо raw httpx.AsyncClient. Eliminates inline HTTP bypass.
         from src.backend.core.net.migration_helper import make_http_client
 

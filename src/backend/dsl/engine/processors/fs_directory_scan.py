@@ -1,8 +1,8 @@
-"""Directory Scan processor — backward-compat wrapper (S172 M1.2 deprecation).
+"""Directory Scan processor — backward-compat wrapper (deprecation).
 
 DEPRECATED since Sprint 172:
     :class:`DirectoryScanProcessor` is a backward-compat shim вокруг
-    :class:`FilteredDirectoryScanProcessor` (S171 M7). Используйте
+    :class:`FilteredDirectoryScanProcessor`. Используйте
     новый процессор напрямую — он async-safe (``asyncio.to_thread`` +
     ``asyncio.wait_for``), поддерживает size/mtime filters и
     safety caps (max_results, timeout_seconds).
@@ -22,7 +22,7 @@ Migration::
     # Old (synchronous I/O, blocking event loop):
     DirectoryScanProcessor(path="/data", pattern="*.csv")
 
-    # New (S171 M7, async-safe):
+    # New (async-safe):
     FilteredDirectoryScanProcessor(directory="/data", pattern="*.csv",
                                     min_size=1024, to="body.files")
 """
@@ -55,9 +55,9 @@ _logger = get_logger("dsl.fs_directory_scan")
 
 
 class _DeprecationAuditEmitted:
-    """S172 M1.2: per-process guard чтобы emit audit только один раз.
+    """per-process guard чтобы emit audit только один раз.
 
-    Round 44 fix: Простой once-per-process boolean guard (``_emitted: bool``).
+    Простой once-per-process boolean guard (``_emitted: bool``).
     Best-effort signal для audit-event, не более (no counter, no set).
     """
 
@@ -65,7 +65,7 @@ class _DeprecationAuditEmitted:
 
 
 class DirectoryScanProcessor(BaseProcessor):
-    """DEPRECATED shim → :class:`FilteredDirectoryScanProcessor` (S171 M7).
+    """DEPRECATED shim → :class:`FilteredDirectoryScanProcessor`.
 
     Сохранён legacy API:
 
@@ -76,7 +76,7 @@ class DirectoryScanProcessor(BaseProcessor):
     * ``result_property`` — куда записать ``list[dict]`` (legacy format).
 
     Implementation делегирует glob в
-    :class:`FilteredDirectoryScanProcessor` (S171 M7, async-safe
+    :class:`FilteredDirectoryScanProcessor` (async-safe
     через ``asyncio.to_thread``), затем обогащает результат dict-метаданными
     (size/mtime/name) и сортирует.
 
@@ -116,7 +116,7 @@ class DirectoryScanProcessor(BaseProcessor):
         self._sort_by = sort_by
         self._result_property = result_property
 
-        # S172 M1.2: emit DeprecationWarning при инстанциировании.
+        # emit DeprecationWarning при инстанциировании.
         warnings.warn(
             (
                 "DirectoryScanProcessor is deprecated since Sprint 172 "
@@ -152,7 +152,7 @@ class DirectoryScanProcessor(BaseProcessor):
             context: Контекст выполнения маршрута.
 
         Warning:
-            Депрекирован (S172 M1.2). Используйте
+            Депрекирован. Используйте
             :class:`FilteredDirectoryScanProcessor`.
 
         """
@@ -165,7 +165,7 @@ class DirectoryScanProcessor(BaseProcessor):
             exchange.fail("DirectoryScanProcessor: no path provided")
             return
 
-        # Wave 13 Q7 (A): path-traversal guard — сканировать можно только
+        # Q7 (A): path-traversal guard — сканировать можно только
         # каталоги из allowlist (``settings.dsl.allowed_paths``). Проверка
         # идёт ДО existence-check, чтобы нарушение allowlist не маскировалось
         # сообщением «not a directory».
@@ -195,7 +195,7 @@ class DirectoryScanProcessor(BaseProcessor):
                 effective_pattern = "**/" + effective_pattern
 
         # FilteredDirectoryScanProcessor возвращает sorted list of strings.
-        # S171 M7 — async-safe (asyncio.to_thread + asyncio.wait_for).
+        # async-safe (asyncio.to_thread + asyncio.wait_for).
         inner = FilteredDirectoryScanProcessor(
             directory=path,
             pattern=effective_pattern,

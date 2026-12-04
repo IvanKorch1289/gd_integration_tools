@@ -46,7 +46,7 @@ _VALID_STATES = frozenset(
 
 
 class ExecutionMixin(_SagaLRAProcessorProtocol):
-    """process (BIG 118 LOC) + to_spec для SagaLRAProcessor. S58 W2 extraction."""
+    """process (BIG 118 LOC) + to_spec для SagaLRAProcessor. extraction."""
 
     __slots__ = ()
 

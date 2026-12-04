@@ -33,7 +33,7 @@ class IdempotentConsumerProcessor(BaseProcessor):
     async def process(self, exchange: Exchange[Any], context: ExecutionContext) -> None:
         """Filter duplicate messages using Redis deduplication."""
         try:
-            # S60 M2-#11: DI provider вместо inline infrastructure import
+            # DI provider вместо inline infrastructure import
             # (layer rule DSL → infrastructure через facade).
             from src.backend.core.di.providers.cache import get_redis_client_provider
 

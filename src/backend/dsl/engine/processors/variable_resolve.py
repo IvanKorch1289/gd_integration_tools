@@ -1,4 +1,4 @@
-"""S127 W2 — VariableResolveProcessor (DSL processor for var resolution).
+"""VariableResolveProcessor (DSL processor for var resolution).
 
 DSL step ``variable_resolve``: walks the entire exchange.body tree and
 resolves all ``${var('key')}`` expressions via the default

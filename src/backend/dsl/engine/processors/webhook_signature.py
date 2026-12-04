@@ -1,6 +1,6 @@
 """DSL-процессор ``webhook_signature`` — HMAC/JWS-проверка webhooks.
 
-Wave ``[wave:s5/k3-w2-processor-pack-2]``.
+Wave ````.
 
 Stripe-style проверка signature через библиотеку ``standardwebhooks``
 (spec https://www.standardwebhooks.com/). Lazy-import: если библиотека
@@ -120,7 +120,7 @@ class WebhookSignatureProcessor(BaseProcessor):
             try:
                 secret_bytes_raw = base64.b64decode(secret_bytes[len("whsec_") :])
             except (binascii.Error, ValueError) as exc:
-                # D-AUDIT-14501 fix (cycle 145): narrow от bare
+                # D-AUDIT-14501 fix: narrow от bare
                 # 'except Exception: _' (swallow'ил SystemExit/KeyboardInterrupt
                 # + unexpected exceptions) до конкретных binascii.Error/
                 # ValueError. Fallback к raw bytes encoding сохранён.
@@ -166,7 +166,7 @@ class WebhookSignatureProcessor(BaseProcessor):
                 exchange.set_property("webhook_signature_status", "skipped")
                 return
         except (ImportError, AttributeError, RuntimeError) as ff_exc:
-            # cycle-9/D-AUDIT-1705: narrow exceptions + observability.
+            # D-AUDIT-1705: narrow exceptions + observability.
             # ImportError — features module missing, AttributeError —
             # config not initialized, RuntimeError — feature_flags unavailable.
             import logging
@@ -202,7 +202,7 @@ class WebhookSignatureProcessor(BaseProcessor):
                 )
                 verified = True
             except Exception as exc:
-                # D-AUDIT-14501 fix (cycle 145): narrow от bare
+                # D-AUDIT-14501 fix: narrow от bare
                 # 'except Exception: _' (swallow'ил exc_type/exc_msg).
                 # standardwebhooks raises WebhookVerificationError —
                 # broader Exception narrow всё равно (callback в

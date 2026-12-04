@@ -1,4 +1,4 @@
-"""SagaLRAProcessor package (S58 W2 decomp from saga_lra_processor.py 587 LOC).
+"""SagaLRAProcessor package.
 
 9 methods decomposed в 4 mixin files (3 small classes в state.py):
 - ``state.py``: SagaState, SagaLRAError, SagaCompensationError
@@ -52,22 +52,22 @@ _VALID_STATES = frozenset(
 
 
 from src.backend.dsl.engine.processors.saga_lra_processor.core_mixin import (
-    CoreMixin,  # S58 W2: MRO
-    SagaStepTimeoutError,  # W2 P0-3 Phase 2: re-export
+    CoreMixin,  # MRO
+    SagaStepTimeoutError,
 )
 from src.backend.dsl.engine.processors.saga_lra_processor.execution_mixin import (
-    ExecutionMixin,  # S58 W2: MRO
+    ExecutionMixin,  # MRO
 )
 from src.backend.dsl.engine.processors.saga_lra_processor.lifecycle_mixin import (
-    LifecycleMixin,  # S58 W2: MRO
+    LifecycleMixin,  # MRO
 )
 from src.backend.dsl.engine.processors.saga_lra_processor.serialization_mixin import (
-    SerializationMixin,  # S58 W2: MRO
+    SerializationMixin,  # MRO
 )
 from src.backend.dsl.engine.processors.saga_lra_processor.state import (
-    SagaCompensationError,  # S58 W2: re-export
-    SagaLRAError,  # S58 W2: re-export
-    SagaState,  # S58 W2: re-export
+    SagaCompensationError,
+    SagaLRAError,
+    SagaState,
 )
 
 __all__ = (
@@ -87,7 +87,7 @@ __all__ = (
 class SagaLRAProcessor(CoreMixin, LifecycleMixin, SerializationMixin, ExecutionMixin):
     """Saga LRA processor (4 mixins = 6 methods + 3 core)."""
 
-    # S159 W4: removed __slots__ = (). Python's __slots__ is silently
+    # removed __slots__ =. Python's __slots__ is silently
     # ignored when any parent class in MRO has __dict__ (BaseProcessor
     # has none, but the mixin chain introduces __dict__). This caused
     # 'super().__init__(name=...)' to fail with AttributeError.

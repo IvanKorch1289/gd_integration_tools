@@ -1,4 +1,4 @@
-"""Data-layer RouteBuilder contracts (W9 P2-13 split).
+"""Data-layer RouteBuilder contracts.
 
 CRUD/batch/SQL/templates семейство — все операции над структурированными
 данными: entity CRUD (entity_*/crud_*), batch-DB + in-memory KV
@@ -6,7 +6,7 @@ CRUD/batch/SQL/templates семейство — все операции над �
 Jinja2/PDF templates.
 
 ADR-0320: вынесено из ``_protocols.py`` (1094 LOC god-module) в отдельный
-sub-module ``_data.py`` как часть W9 P2-13 (god-object decomposition).
+sub-module ``_data.py`` как часть (god-object decomposition).
 """
 
 from __future__ import annotations

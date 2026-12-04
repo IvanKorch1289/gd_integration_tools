@@ -1,6 +1,6 @@
 """DSL-процессор ``jq`` — фильтрация / трансформация через JMESPath-выражения.
 
-Wave ``[wave:s5/k3-w1-processor-pack-1]``.
+Wave ````.
 
 Использует библиотеку ``jmespath`` (из ``[core]`` deps). Lazy-import: если
 библиотека не установлена, процессор fail-завершается с понятной ошибкой.
@@ -100,7 +100,7 @@ class JqProcessor(BaseProcessor):
                 exchange.set_property("jq_status", "skipped")
                 return
         except (ImportError, AttributeError, RuntimeError) as ff_exc:
-            # cycle-9/D-AUDIT-1709: narrow exceptions + observability (mirror
+            # D-AUDIT-1709: narrow exceptions + observability (mirror
             # D-AUDIT-1705/1706/1707/1708).
             import logging
 

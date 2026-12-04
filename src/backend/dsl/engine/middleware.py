@@ -32,7 +32,7 @@ ProcessFn = Any
 class ProcessorMiddleware(ABC):
     """Middleware для DSL-процессоров.
 
-    Sprint 18 P1-14: теперь thin wrapper вокруг :class:`core.interfaces.middleware.ProcessorMiddleware` Protocol.
+    теперь thin wrapper вокруг :class:`core.interfaces.middleware.ProcessorMiddleware` Protocol.
     Generic Protocol живёт в core (Ponytail D-rule: dependencies point inward);
     DSL layer расширяет с DSL-типами (Exchange, ExecutionContext) для type safety.
     """
@@ -209,7 +209,7 @@ class MiddlewareChain:
                 try:
                     await mw.after(name, exchange, context, error, duration_ms)
                 except Exception as exc:
-                    # D-AUDIT-14301 fix (cycle 143): narrow от bare
+                    # D-AUDIT-14301 fix: narrow от bare
                     # 'except Exception: _' (swallow'ил exc_type/exc_msg) +
                     # structured warn log. Другие middlewares не должны
                     # fail из-за одного broken after() callback.

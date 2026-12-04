@@ -1,4 +1,4 @@
-"""DB domain processors (Cycle 30 P4-#1: directory split step 1).
+"""DB domain processors (P4-#1: directory split step 1).
 
 Re-exports DB processors from flat layout. New code should import from
 this package; old code continues to work via the flat module path.

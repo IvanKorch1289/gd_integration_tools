@@ -1,4 +1,4 @@
-"""Notebook DSL mixin для RouteBuilder (Sprint 1).
+"""Notebook DSL mixin для RouteBuilder.
 
 Добавляет chainable методы для создания и выполнения Jupyter notebook'ов.
 

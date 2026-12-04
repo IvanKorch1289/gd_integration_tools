@@ -1,15 +1,15 @@
-"""WorkflowBuilder package (S58 W4 decomp from builder.py 554 LOC).
+"""WorkflowBuilder package.
 
-21 methods decomposed в 6 mixin files (cycle 33 restore):
+21 methods decomposed в 6 mixin files (restore):
 - ``sla_mixin.py`` (2): sla, activity
 - ``workflow_mixin.py`` (2): saga, build
 - ``wait_mixin.py`` (3): wait_for_signal, sleep, sensor
-- ``gateway_mixin.py`` (3): gateway_xor, gateway_and, gateway_or  [cycle 33 restore]
+- ``gateway_mixin.py`` (3): gateway_xor, gateway_and, gateway_or [ restore]
 - ``ai_mixin.py`` (1): invoke_agent (BIG 66 LOC)
 - ``lifecycle_mixin.py`` (6): reflect, checkpoint, guardrail, pause, resume, escalate
 
-Cycle 3 → Cycle 33: gateway_mixin был удалён (Layer 6 refactor 53bf6c3c,
-XOR/AND/OR — silent no-op → fail-fast в compile). Cycle 33 восстанавливает
+→: gateway_mixin был удалён (Layer 6 refactor 53bf6c3c,
+XOR/AND/OR — silent no-op → fail-fast в compile). восстанавливает
 mixin + runtime-компиляцию (compiler/gateways.py) для closes P0 #8 + #9.
 
 Core (4) остается в __init__.py: __init__, description, default_timeout, default_retry.
@@ -40,22 +40,18 @@ if TYPE_CHECKING:
     pass
 
 from src.backend.dsl.workflow.builder.ai_mixin import (
-    AiAgentMixin,  # S58 W4: MRO as AiAgentMixin  # S58 W4: MRO
+    AiAgentMixin,  # MRO as AiAgentMixin # MRO
 )
 from src.backend.dsl.workflow.builder.gateway_mixin import (
-    GatewayMixin,  # cycle 33 restore: BPMN gateway DSL (P0 #8 + #9)
+    GatewayMixin,  # restore: BPMN gateway DSL (P0 #8 + #9)
 )
-from src.backend.dsl.workflow.builder.lifecycle_mixin import (
-    LifecycleMixin,  # S58 W4: MRO
-)
-from src.backend.dsl.workflow.builder.sla_mixin import (
-    SlaMixin,  # S58 W4: MRO as SlaMixin  # S58 W4: MRO
-)
+from src.backend.dsl.workflow.builder.lifecycle_mixin import LifecycleMixin  # MRO
+from src.backend.dsl.workflow.builder.sla_mixin import SlaMixin  # MRO as SlaMixin # MRO
 from src.backend.dsl.workflow.builder.wait_mixin import (
-    WaitMixin,  # S58 W4: MRO as WaitMixin  # S58 W4: MRO
+    WaitMixin,  # MRO as WaitMixin # MRO
 )
 from src.backend.dsl.workflow.builder.workflow_mixin import (
-    WorkflowMixin,  # S58 W4: MRO as WorkflowMixin  # S58 W4: MRO
+    WorkflowMixin,  # MRO as WorkflowMixin # MRO
 )
 
 __all__ = ("SagaBuilder", "WorkflowBuilder")
@@ -67,11 +63,11 @@ class WorkflowBuilder(
     WaitMixin,
     AiAgentMixin,
     LifecycleMixin,
-    GatewayMixin,  # cycle 33 restore: 17 methods = 14 + 3 gateway
+    GatewayMixin,  # restore: 17 methods = 14 + 3 gateway
 ):
     """Workflow DSL builder (6 mixins = 17 methods + 4 core).
 
-    Cycle 33: GatewayMixin восстановлен (3 метода: gateway_xor/and/or).
+    GatewayMixin восстановлен (3 метода: gateway_xor/and/or).
     Runtime-компиляция — в :mod:`src.backend.dsl.workflow.compiler.gateways`.
     MRO: Sla → Workflow → Wait → Ai → Lifecycle → Gateway.
     """
@@ -101,7 +97,7 @@ class WorkflowBuilder(
         return self
 
     def then(self, step: WorkflowStep) -> Self:
-        """D-AUDIT-A8-06 fix (cycle 1): добавить произвольный WorkflowStep в pipeline.
+        """D-AUDIT-A8-06 fix: добавить произвольный WorkflowStep в pipeline.
 
         Fluent alias для добавления шага декларативно. Используется в
         extensions/core_entities/orders/workflows/orders_dsl.py и других
@@ -126,7 +122,7 @@ class WorkflowBuilder(
     def version(self, ver: str) -> Self:
         """Установить semver-версию workflow (например, ``"2.1"``).
 
-        Cycle 27 W3: builder now пробрасывает user-supplied version в
+        builder now пробрасывает user-supplied version в
         ``WorkflowDeclaration.version`` через ``build()``. Без этого
         вызова версия всегда была default ``"1.0"``.
         """

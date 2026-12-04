@@ -1,4 +1,4 @@
-"""Workflow best-practice processors (S171 M9).
+"""Workflow best-practice processors.
 
 Temporal best-practices для долгоживущих workflows:
 

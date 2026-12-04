@@ -1,6 +1,6 @@
-"""ScanFileProcessor (Wave 11) — антивирусная проверка файла в DSL.
+"""ScanFileProcessor — антивирусная проверка файла в DSL.
 
-Использует :class:`AntivirusBackend` (Wave 2.4) — фабрика
+Использует :class:`AntivirusBackend` — фабрика
 :func:`create_antivirus_backend` собирает цепочку
 ClamAV unix → TCP → HTTP fallback. Hash-кэш (Redis) применяется
 автоматически в фабрике.
@@ -84,7 +84,7 @@ class ScanFileProcessor(BaseProcessor):
             return
 
         try:
-            # S78 M2-#11 batch 13: DI provider вместо inline infrastructure import.
+            # DI provider вместо inline infrastructure import.
             from src.backend.core.di.providers.security import (
                 get_antivirus_backend_factory_provider,
             )
@@ -94,7 +94,7 @@ class ScanFileProcessor(BaseProcessor):
             backend = create_antivirus_backend()
             result = await backend.scan_bytes(payload)
         except Exception as exc:
-            # cycle-7/D-AUDIT-703 fix: банковский-grade fail-CLOSED.
+            # D-AUDIT-703 fix: банковский-grade fail-CLOSED.
             # Раньше при ``on_threat="warn"`` + AV-бэкенд недоступен
             # payload пропускался через pipeline как "чистый" (fail-OPEN).
             # Теперь — всегда exchange.fail (по требованиям 152-ФЗ +
@@ -138,8 +138,8 @@ class ScanFileProcessor(BaseProcessor):
             key = _resolve(exchange, self._s3_key_from)
             if key:
                 try:
-                    # S78 M2-#11 batch 13: DI provider вместо inline infrastructure import.
-                    # R1 fix (S95): provider returns factory function — call it.
+                    # DI provider вместо inline infrastructure import.
+                    # R1 fix: provider returns factory function — call it.
                     from src.backend.core.di.providers.storage import (
                         get_s3_client_provider,
                     )
@@ -170,7 +170,7 @@ class ScanFileProcessor(BaseProcessor):
         может быть недоступен в тестах.
         """
         try:
-            # S78 M2-#11 batch 13: DI provider вместо inline infrastructure import.
+            # DI provider вместо inline infrastructure import.
             from src.backend.core.di.providers.observability import (
                 get_record_antivirus_scan_provider,
             )
@@ -179,7 +179,7 @@ class ScanFileProcessor(BaseProcessor):
 
             record_antivirus_scan(threat=threat)
         except (ImportError, AttributeError, RuntimeError, OSError) as metrics_exc:
-            # cycle-9/D-AUDIT-945: narrow exceptions + observability.
+            # D-AUDIT-945: narrow exceptions + observability.
             # ImportError — metrics missing, AttributeError — schema change,
             # RuntimeError — metrics unavailable, OSError — backend failure.
             import logging

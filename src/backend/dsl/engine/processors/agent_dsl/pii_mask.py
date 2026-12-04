@@ -1,7 +1,7 @@
-"""PIIMaskProcessor — reversible PII tokenization (S27 W2, ADR-NEW-21).
+"""PIIMaskProcessor — reversible PII tokenization (ADR-NEW-21).
 
 Декларативная обёртка над :class:`PIITokenizer.mask_reversible`
-(S25 W4 ADR-NEW-21). Маскирует PII (placeholder ``[PHONE_1]`` /
+(ADR-NEW-21). Маскирует PII (placeholder ``[PHONE_1]`` /
 ``[EMAIL_1]``) в указанной части exchange и сохраняет ``token_map``
 для последующего :class:`PIIUnmaskProcessor`.
 
@@ -44,7 +44,7 @@ __all__ = ("PIIMaskProcessor",)
 _logger = get_logger(__name__)
 
 
-from src.backend.dsl.registry import processor  # D-AGENTS-P1-002 fix (cycle 27)
+from src.backend.dsl.registry import processor  # D-AGENTS-P1-002 fix
 
 
 @processor(

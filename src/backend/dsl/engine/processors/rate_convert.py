@@ -1,6 +1,6 @@
 """DSL-процессор ``rate_convert`` — конвертация валют через external HTTP.
 
-Wave ``[wave:s5/k3-w4-processor-pack-4]``.
+Wave ````.
 
 Обращается к внешнему provider курсов валют (по умолчанию — open.er-api.com)
 через :class:`OutboundHttpClient` (R-V15-5: WAF-обязателен для всех external).
@@ -168,7 +168,7 @@ class RateConvertProcessor(BaseProcessor):
                 exchange.set_property("rate_convert_status", "skipped")
                 return
         except (ImportError, AttributeError, RuntimeError) as ff_exc:
-            # cycle-9/D-AUDIT-1711: narrow exceptions + observability (mirror
+            # D-AUDIT-1711: narrow exceptions + observability (mirror
             # D-AUDIT-1710 html_template).
             import logging
 

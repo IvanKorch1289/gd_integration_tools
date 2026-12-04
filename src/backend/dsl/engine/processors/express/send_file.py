@@ -2,7 +2,7 @@
 
 Источники файла:
 - ``s3_key_from`` — выражение, возвращающее S3-ключ; файл скачивается через
-  ``s3_client.get_object_bytes`` (Wave 2.3 LocalFS — поддерживается тем же
+  ``s3_client.get_object_bytes`` (LocalFS — поддерживается тем же
   интерфейсом при ``FS_PROVIDER=local``).
 - ``file_data_property`` — exchange-property с готовыми ``bytes`` (например,
   результат предыдущего шага).
@@ -83,7 +83,7 @@ class ExpressSendFileProcessor(BaseProcessor):
 
     async def process(self, exchange: Exchange[Any], context: ExecutionContext) -> None:
         """Загружает файл в BotX и отправляет сообщение со ссылкой."""
-        # S87 M2-#11 final batch: DI provider.
+        # DI provider.
         from src.backend.core.di.providers.cache import get_express_bot_module_provider
 
         _express_bot_module = get_express_bot_module_provider()
@@ -152,7 +152,7 @@ class ExpressSendFileProcessor(BaseProcessor):
         if self._s3_key_from:
             key = resolve_value(exchange, self._s3_key_from)
             if key:
-                # S87 M2-#11 final batch: DI provider (S78 added).
+                # DI provider (added).
                 from src.backend.core.di.providers.storage import get_s3_client_provider
 
                 s3_client = get_s3_client_provider()()

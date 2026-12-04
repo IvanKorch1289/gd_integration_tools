@@ -1,7 +1,4 @@
-"""Transformation EIP-методы: split / aggregate / sort / sample / claim_check / normalize / resequence.
-
-Sprint 60 W4 — split из eip.py (1354 LOC).
-"""
+"""Transformation EIP-методы: split / aggregate / sort / sample / claim_check / normalize / resequence."""
 
 from __future__ import annotations
 

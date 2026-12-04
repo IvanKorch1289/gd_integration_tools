@@ -1,6 +1,5 @@
 """Processor Pool — пул процессоров для параллельного выполнения задач.
 
-Wave [wave:g1-processor-pool]
 K-ARCH-2: Processors are poolable for parallel execution.
 """
 
@@ -40,7 +39,7 @@ class PooledProcessor:
 class PoolMetrics:
     """Метрики пула процессоров (atomic под GIL, eventually consistent).
 
-    Sprint 19 (analyst swarm iteration 3) CRIT-2: удалён ``threading.Lock`` — он блокирует
+    (analyst swarm iteration 3) CRIT-2: удалён ``threading.Lock`` — он блокирует
     asyncio event loop при contention. CPython GIL гарантирует атомарность int/float
     assignments, поэтому ``+=`` безопасен без lock. ``snapshot()`` может вернуть слегка
     inconsistent view (между inc и snapshot), но для metrics endpoint это acceptable.

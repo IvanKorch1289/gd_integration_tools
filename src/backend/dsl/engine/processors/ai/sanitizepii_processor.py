@@ -21,7 +21,7 @@ class SanitizePIIProcessor(BaseProcessor):
         body = exchange.in_message.body
         if not isinstance(body, str):
             body = str(body)
-        # S86 M2-#11 accelerated batch: DI provider.
+        # DI provider.
         from src.backend.core.di.providers.cache import get_ai_sanitizer_provider
 
         sanitizer = get_ai_sanitizer_provider()  # instance (fix 2026-09-23)
@@ -29,7 +29,7 @@ class SanitizePIIProcessor(BaseProcessor):
         # (``AsyncMock``) любой атрибут «есть», и ``hasattr``-проверка
         # уводила процессор в sync-ветку с awaitable-результатом →
         # «'coroutine' object has no attribute 'replacements'» и PII не
-        # маскировалась (волна 36).
+        # маскировалась.
         #
         # * async-канон ``sanitize`` (legacy AIDataSanitizer) — если это
         #   coroutine-функция;

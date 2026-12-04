@@ -1,9 +1,9 @@
-"""FormatConvertersMixin (S40 W1+W2+W3+W4 FINAL — format conversions для body).
+"""FormatConvertersMixin (FINAL — format conversions для body).
 
-S40 W1: 10 chainable методов (JSON/CSV/XML/YAML/Excel).
-S40 W2: +10 chainable методов (Parquet/MessagePack/TOML/INI/Base64).
-S40 W3: +10 chainable методов (URL/HTML/Markdown/UUID/JWT/Bencode).
-S40 W4 FINAL: +5 chainable методов (from_jwt/to_compact_json/to|from_protobuf_like/
+10 chainable методов (JSON/CSV/XML/YAML/Excel).
++10 chainable методов (Parquet/MessagePack/TOML/INI/Base64).
++10 chainable методов (URL/HTML/Markdown/UUID/JWT/Bencode).
++5 chainable методов (from_jwt/to_compact_json/to|from_protobuf_like/
                                     to_avro_like).
 Итого 40/40 converters.
 
@@ -12,9 +12,9 @@ S40 W4 FINAL: +5 chainable методов (from_jwt/to_compact_json/to|from_prot
 decrypt/compress/decompress — 5 методов), который уже в MRO.
 
 30 методов = 15 форматов × 2 направления (для большинства):
-    W1: JSON, CSV, XML, YAML, Excel.
-    W2: Parquet, MessagePack, TOML, INI, Base64.
-    W3: URL-encoding, HTML, Markdown, UUID*, JWT*, Bencode (* = to_ only).
+    JSON, CSV, XML, YAML, Excel.
+    Parquet, MessagePack, TOML, INI, Base64.
+    URL-encoding, HTML, Markdown, UUID*, JWT*, Bencode (* = to_ only).
 """
 
 from __future__ import annotations
@@ -30,7 +30,7 @@ __all__ = ("FormatConvertProcessor", "FormatConvertersMixin")
 
 
 class FormatConvertersMixin:
-    """40 chainable format-conversion методов для ``RouteBuilder`` (S40 W1–W4).
+    """40 chainable format-conversion методов для ``RouteBuilder``.
 
     Все методы возвращают ``self`` для fluent-цепочки. Реальная работа
     делегируется :class:`FormatConvertProcessor`.
@@ -130,7 +130,7 @@ class FormatConvertersMixin:
             )
         )
 
-    # ── Parquet (S40 W2) ──
+    # ── Parquet ──
 
     def to_parquet(self, *, compression: str = "snappy") -> RouteBuilder:
         """Convert ``list[dict]`` → parquet bytes (pyarrow)."""
@@ -148,7 +148,7 @@ class FormatConvertersMixin:
             )
         )
 
-    # ── MessagePack (S40 W2) ──
+    # ── MessagePack ──
 
     def to_msgpack(self) -> RouteBuilder:
         """Convert ``dict``/``list`` → msgpack bytes (fallback: ``pickle``)."""
@@ -164,7 +164,7 @@ class FormatConvertersMixin:
             )
         )
 
-    # ── TOML (S40 W2) ──
+    # ── TOML ──
 
     def to_toml(self) -> RouteBuilder:
         """Convert ``dict`` → TOML string (``tomli_w``)."""
@@ -180,7 +180,7 @@ class FormatConvertersMixin:
             )
         )
 
-    # ── INI (S40 W2) ──
+    # ── INI ──
 
     def to_ini(self) -> RouteBuilder:
         """Convert ``dict`` → INI string (stdlib ``configparser``)."""
@@ -196,7 +196,7 @@ class FormatConvertersMixin:
             )
         )
 
-    # ── Base64 (S40 W2) ──
+    # ── Base64 ──
 
     def to_base64(self) -> RouteBuilder:
         """Encode ``bytes``/``str`` → base64 string (stdlib ``base64``)."""
@@ -212,7 +212,7 @@ class FormatConvertersMixin:
             )
         )
 
-    # ── URL-encoding (S40 W3) ──
+    # ── URL-encoding ──
 
     def to_url_encoded(self) -> RouteBuilder:
         """Convert ``dict`` → URL-encoded string (application/x-www-form-urlencoded)."""
@@ -228,7 +228,7 @@ class FormatConvertersMixin:
             )
         )
 
-    # ── HTML (S40 W3) ──
+    # ── HTML ──
 
     def to_html_escape(self) -> RouteBuilder:
         """HTML-escape string (``<>&"'`` → entities, ``quote=True``)."""
@@ -246,7 +246,7 @@ class FormatConvertersMixin:
             )
         )
 
-    # ── Markdown (S40 W3) — simple header-based ──
+    # ── Markdown — simple header-based ──
 
     def to_markdown(self) -> RouteBuilder:
         """Convert ``dict`` → markdown string (``# key`` per top-level key)."""
@@ -262,7 +262,7 @@ class FormatConvertersMixin:
             )
         )
 
-    # ── UUID (S40 W3) — generator (to_ only) ──
+    # ── UUID — generator (to_ only) ──
 
     def to_uuid_string(self) -> RouteBuilder:
         """Generate UUID4 string (``body`` ignored, always fresh)."""
@@ -270,7 +270,7 @@ class FormatConvertersMixin:
             FormatConvertProcessor(direction="to_uuid_string", fmt="uuid_string")
         )
 
-    # ── JWT (S40 W3) — encoder (to_ only; decode вне scope) ──
+    # ── JWT — encoder (to_ only; decode вне scope) ──
 
     def to_jwt(
         self,
@@ -294,7 +294,7 @@ class FormatConvertersMixin:
             )
         )
 
-    # ── Bencode (S40 W3) ──
+    # ── Bencode ──
 
     def to_bencode(self) -> RouteBuilder:
         """Convert ``dict``/``list`` → bencoded bytes (bitTorrent metafile)."""
@@ -310,7 +310,7 @@ class FormatConvertersMixin:
             )
         )
 
-    # ── JWT decode (S40 W4) — companion к to_jwt (W3) ──
+    # ── JWT decode — companion к to_jwt (W3) ──
 
     def from_jwt(
         self, jwt_string: str | None = None, *, secret: str, algorithm: str = "HS256"
@@ -331,7 +331,7 @@ class FormatConvertersMixin:
             )
         )
 
-    # ── Compact JSON (S40 W4) — minified JSON без пробелов ──
+    # ── Compact JSON — minified JSON без пробелов ──
 
     def to_compact_json(self) -> RouteBuilder:
         """Convert ``dict`` → minified JSON ``str`` (no indent, no spaces)."""
@@ -339,7 +339,7 @@ class FormatConvertersMixin:
             FormatConvertProcessor(direction="to_compact_json", fmt="compact_json")
         )
 
-    # ── Protobuf-like (S40 W4) — base64(JSON) (без real protobuf dep) ──
+    # ── Protobuf-like — base64(JSON) (без real protobuf dep) ──
 
     def to_protobuf_like(self) -> RouteBuilder:
         """Convert ``dict`` → base64-encoded JSON ``bytes`` (protobuf-like wire format).
@@ -361,7 +361,7 @@ class FormatConvertersMixin:
             )
         )
 
-    # ── Avro-like (S40 W4) — JSON c ``{"schema": ..., "data": ...}`` обёрткой ──
+    # ── Avro-like — JSON c ``{"schema": ..., "data": ...}`` обёрткой ──
 
     def to_avro_like(self, schema: dict[str, Any] | None = None) -> RouteBuilder:
         """Convert ``dict`` → JSON ``str`` c обёрткой ``{"schema": ..., "data": ...}``.

@@ -1,6 +1,6 @@
 """Emitter — динамическая генерация Temporal workflow-классов через ``type()``.
 
-План V16.1 §4 Sprint 4 (К3): :class:`WorkflowDeclaration` →
+План V16.1 §4 (К3):class:`WorkflowDeclaration` →
 динамически собранный класс с ``@workflow.defn``, ``@workflow.run``
 методом и signal-handler'ами для всех :class:`SignalWaitDeclaration`
 шагов в декларации.
@@ -84,7 +84,7 @@ def compile_workflow(decl: WorkflowDeclaration) -> CompiledWorkflow:
     Side effects:
         Регистрирует скомпилированный класс в singleton
         :data:`src.backend.core.workflow_registry.workflow_registry`
-        (см. B-15 fix (cycle 37)). Повторная компиляция того же
+        (см. B-15 fix). Повторная компиляция того же
         ``decl.name`` **заменяет** ранее зарегистрированный класс
         (ADR-0395): старый класс удаляется из реестра, чтобы worker и
         replay не видели устаревшую версию.
@@ -160,7 +160,7 @@ def compile_workflow(decl: WorkflowDeclaration) -> CompiledWorkflow:
     # Применяем @workflow.defn(name=decl.name) ПОСЛЕ создания класса.
     cls = temporal_workflow.defn(name=decl.name)(cls)
 
-    # B-15 fix (cycle 37): register compiled class in workflow_registry so that
+    # B-15 fix: register compiled class in workflow_registry so that
     # ``TemporalWorkflowBackend.replay(workflow_name=...)`` может резолвить
     # имя → класс через ``workflow_registry.get(name)`` (иначе KeyError).
     #
@@ -205,7 +205,7 @@ def compile_workflows(
     """
     out = [compile_workflow(decl) for decl in declarations]
 
-    # B-15 fix (cycle 37): post-step guard — все скомпилированные классы
+    # B-15 fix: post-step guard — все скомпилированные классы
     # должны попасть в реестр. Если нет — fail-loud: replay через
     # ``TemporalWorkflowBackend.replay()`` молча вернёт ``KeyError``.
     #

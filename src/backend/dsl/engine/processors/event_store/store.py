@@ -1,4 +1,4 @@
-"""S66 W1 — store.py part of event_store decomp.
+"""store.py part of event_store decomp.
 
 event store (EventStore ABC + InMemoryEventStore impl).
 
@@ -11,10 +11,7 @@ import threading
 from typing import TYPE_CHECKING, Protocol
 
 from src.backend.core.logging import get_logger
-from src.backend.dsl.engine.processors.event_store.types import (  # S66 W1: cross-import
-    Event,
-    EventStream,
-)
+from src.backend.dsl.engine.processors.event_store.types import Event, EventStream
 
 if TYPE_CHECKING:
     from src.backend.dsl.engine.processors.event_store.cqrs import Projection

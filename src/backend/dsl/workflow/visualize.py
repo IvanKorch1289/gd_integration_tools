@@ -1,4 +1,4 @@
-"""Визуализация :class:`WorkflowDeclaration` — Sprint 12 K3 W1 + K5 W1.
+"""Визуализация :class:`WorkflowDeclaration`.
 
 Public API:
 

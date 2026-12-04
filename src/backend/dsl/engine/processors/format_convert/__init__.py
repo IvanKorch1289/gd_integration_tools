@@ -1,4 +1,4 @@
-"""FormatConvertProcessor package (S53 W1 decomp from format_convert.py 744 LOC).
+"""FormatConvertProcessor package.
 
 38 methods decomposed в 3 mixin files:
 - ``data_formats.py`` (16): CSV, XML, YAML, Excel, Parquet, Msgpack, TOML, INI
@@ -18,16 +18,16 @@ from typing import Any as Any
 
 from src.backend.dsl.engine.processors.base import BaseProcessor as BaseProcessor
 from src.backend.dsl.engine.processors.format_convert._helpers import (
-    _to_text,  # S53 W1: shared helper
+    _to_text,  # shared helper
 )
 from src.backend.dsl.engine.processors.format_convert.data_formats import (
-    DataFormatsMixin,  # S53 W1: MRO
+    DataFormatsMixin,  # MRO
 )
 from src.backend.dsl.engine.processors.format_convert.encodings import (
-    EncodingsMixin,  # S53 W1: MRO
+    EncodingsMixin,  # MRO
 )
 from src.backend.dsl.engine.processors.format_convert.specialized import (
-    SpecializedFormatsMixin,  # S53 W1: MRO
+    SpecializedFormatsMixin,  # MRO
 )
 
 if TYPE_CHECKING:
@@ -43,18 +43,18 @@ class FormatConvertProcessor(
     """Format conversion (JSON/CSV/XML/Avro/etc.) processor.
 
     .. note::
-        S133 W2 fix: ``BaseProcessor`` added to MRO at the END (after all
+        ``BaseProcessor`` added to MRO at the END (after all
         mixins). Previously the class inherited only from 3 mixins, so
         ``super().__init__(name=...)`` walked through mixins →
         ``object.__init__()`` and raised
         ``TypeError: object.__init__() takes exactly one argument``
-        (S133 W1 confirmed in ``test_converters_mixin.py::TestToJson::test_to_json_basic``).
-        Same pattern as S132 W2 ``LLMStructuredProcessor`` MRO fix.
+        (confirmed in ``test_converters_mixin.py:TestToJson:test_to_json_basic``).
+        Same pattern as ``LLMStructuredProcessor`` MRO fix.
     """
 
     """Format conversions (3 mixins = 33 format methods + 5 core)."""
 
-    # State attrs (S53 W1: class-level annotations for mypy MRO)
+    # State attrs (class-level annotations for mypy MRO)
     root_tag: str | None
     sheet_name: str | None
     compression: str | None
@@ -78,11 +78,11 @@ class FormatConvertProcessor(
         source_value: Any = None,
         from_property: str = "body",
         name: str | None = None,
-        # JWT (S40 W3)
+        # JWT
         secret: str | None = None,
         algorithm: str = "HS256",
         claims: dict[str, Any] | None = None,
-        # Avro-like (S40 W4)
+        # Avro-like
         schema: dict[str, Any] | None = None,
     ) -> None:
         super().__init__(name=name or f"format:{direction}:{fmt}")
@@ -161,7 +161,7 @@ class FormatConvertProcessor(
             return self._to_base64(data)
         if self.direction == "from_base64":
             return self._from_base64(data)
-        # ── S40 W3: URL / HTML / Markdown / UUID / JWT / Bencode ──
+        # ──: URL / HTML / Markdown / UUID / JWT / Bencode ──
         if self.direction == "to_url_encoded":
             return self._to_url_encoded(data)  # type: ignore[attr-defined]
         if self.direction == "from_url_encoded":
@@ -182,7 +182,7 @@ class FormatConvertProcessor(
             return self._to_bencode(data)  # type: ignore[attr-defined]
         if self.direction == "from_bencode":
             return self._from_bencode(data)  # type: ignore[attr-defined]
-        # ── S40 W4 FINAL: from_jwt / to_compact_json / to|from_protobuf_like / to_avro_like ──
+        # ──: from_jwt / to_compact_json / to|from_protobuf_like / to_avro_like ──
         if self.direction == "from_jwt":
             return self._from_jwt(data)  # type: ignore[attr-defined]
         if self.direction == "to_compact_json":

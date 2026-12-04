@@ -1,4 +1,4 @@
-"""DSL processor ``infra_db`` (Sprint 170 M2 Phase 2) — fail-closed (Wave 13 / Q13).
+"""DSL processor ``infra_db`` — fail-closed (Q13).
 
 SQL query к ВНУТРЕННЕЙ БД через инфраструктурный facade session manager::
 
@@ -7,7 +7,7 @@ SQL query к ВНУТРЕННЕЙ БД через инфраструктурны
         params: {id: 42}
         to: body.result
 
-Security (Wave 13 / Q13, аудит S-27 — критическая находка):
+Security (Q13, аудит S-27 — критическая находка):
 
 * **feature-flag, default-OFF** — ``feature_flags.infra_db_query_enabled``.
   Произвольный SQL к внутренней БД — тот же класс риска, что и отключённый
@@ -26,14 +26,14 @@ Security (Wave 13 / Q13, аудит S-27 — критическая находк
 Результат: ``SELECT`` → ``list[dict]`` в ``to``-target; DML → коммит и
 ``[{"rowcount": <int>}]`` в ``to``-target.
 
-NOTE (ADR-0393, волна 18): capability-барьер больше не «отложен на
+NOTE (ADR-0393): capability-барьер больше не «отложен на
 потом» — ``required_capability`` задан (``db.read`` / ``db.write``), а
 enforcement включается флагом ``dsl_capability_gate_enabled`` (ADR-0366),
 который в prod/staging включён явно. Scope — алиас таблицы из SQL.
 Также добавлены лимит выборки (``max_rows``) и audit-событие доступа
 к данным (без значений данных).
 
-ADR-0418 (волна 24): лимит выборки применяется **до** материализации
+ADR-0418: лимит выборки применяется **до** материализации
 результата (``fetchmany(limit + 1)`` вместо сплошной итерации); «лишняя»
 строка — маркер усечения (``db_truncated`` в ``Exchange.properties``).
 """

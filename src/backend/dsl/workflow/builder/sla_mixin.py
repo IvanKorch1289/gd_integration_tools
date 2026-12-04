@@ -14,7 +14,7 @@ if TYPE_CHECKING:
 
 
 class SlaMixin(_WorkflowBuilderProtocol):
-    """SLA + activity config для WorkflowBuilder. S58 W4 extraction."""
+    """SLA + activity config для WorkflowBuilder. extraction."""
 
     __slots__ = ()
 
@@ -27,7 +27,7 @@ class SlaMixin(_WorkflowBuilderProtocol):
         escalation_slack: str | None = None,
         breach_action: str = "alert",
     ) -> Self:
-        """Установить SLA-политику workflow (Sprint 9 K3 W10).
+        """Установить SLA-политику workflow.
 
         Args:
             soft_limit_seconds: warning threshold.

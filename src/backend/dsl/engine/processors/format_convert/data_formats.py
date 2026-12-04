@@ -1,23 +1,23 @@
-"""FormatConvertProcessor (S40 W1+W2+W3+W4 FINAL — format conversions для body).
+"""FormatConvertProcessor (FINAL — format conversions для body).
 
-S40 W1: 10 chainable методов (JSON/CSV/XML/YAML/Excel).
-S40 W2: +10 chainable методов (Parquet/MessagePack/TOML/INI/Base64).
-S40 W3: +10 chainable методов (URL/HTML/Markdown/UUID/JWT/Bencode).
-S40 W4 FINAL: +5 chainable методов (from_jwt/to_compact_json/to|from_protobuf_like/
+10 chainable методов (JSON/CSV/XML/YAML/Excel).
++10 chainable методов (Parquet/MessagePack/TOML/INI/Base64).
++10 chainable методов (URL/HTML/Markdown/UUID/JWT/Bencode).
++5 chainable методов (from_jwt/to_compact_json/to|from_protobuf_like/
                                     to_avro_like).
 Итого 40/40 converters.
 
 30 методов = 15 форматов × 2 направления (для большинства):
-    W1: JSON, CSV, XML, YAML, Excel.
-    W2: Parquet, MessagePack, TOML, INI, Base64.
-    W3: URL-encoding, HTML, Markdown, UUID*, JWT*, Bencode (* = to_ only).
+    JSON, CSV, XML, YAML, Excel.
+    Parquet, MessagePack, TOML, INI, Base64.
+    URL-encoding, HTML, Markdown, UUID*, JWT*, Bencode (* = to_ only).
 
 Зависимости (lazy-import, dev-friendly):
     * stdlib: ``json``, ``csv``, ``defusedxml.ElementTree`` (XXE-safe),
       ``base64``, ``configparser``, ``tomllib`` (3.11+), ``pickle``, ``html``,
       ``urllib.parse``, ``uuid``, ``re``;
     * optional: ``yaml``, ``openpyxl``, ``xmltodict``, ``joserfc``;
-    * optional: ``pyarrow`` (Parquet), ``msgpack`` (cycle-6/D-AUDIT-603:
+    * optional: ``pyarrow`` (Parquet), ``msgpack`` (D-AUDIT-603:
       pickle fallback удалён → ImportError при отсутствии),
       ``tomli_w`` (TOML write — fallback на ImportError с понятным message);
     * bencode: собственная ~40-строчная реализация (без внешних deps).
@@ -30,7 +30,7 @@ import io
 import json
 from typing import TYPE_CHECKING, Any
 
-# cycle-4/D-AUDIT-103 — defusedxml drop-in удалён: dead ``_xml_to_dict_stdlib``
+# D-AUDIT-103 — defusedxml drop-in удалён: dead ``_xml_to_dict_stdlib``
 # (ранее вызывала ``ET.fromstring`` — XXE-unsafe через stdlib ElementTree)
 # снесена. Парсинг XML теперь только через ``xmltodict`` (hard-dep).
 # Для serialization используется stdlib ``ElementTree`` — безопасно
@@ -70,12 +70,12 @@ def _populate_xml(el: Any, data: Any) -> None:
 
 
 from src.backend.dsl.engine.processors.format_convert._helpers import (
-    _to_text,  # S53 W1: shared helper
+    _to_text,  # shared helper
 )
 
 
 class DataFormatsMixin:
-    """Data formats (CSV, XML, YAML, Excel, Parquet, Msgpack, TOML, INI) для FormatConvertProcessor. S53 W1 extraction."""
+    """Data formats (CSV, XML, YAML, Excel, Parquet, Msgpack, TOML, INI) для FormatConvertProcessor. extraction."""
 
     # State attrs (declared on FormatConvertProcessor; mypy needs hint)
     headers: list[str] | None
@@ -112,7 +112,7 @@ class DataFormatsMixin:
     def _from_xml(self, data: Any) -> dict[str, Any]:
         """XML → dict через ``xmltodict`` (hard-dep в pyproject.toml).
 
-        cycle-4/D-AUDIT-103: удалён dead fallback ``_xml_to_dict_stdlib``
+        D-AUDIT-103: удалён dead fallback ``_xml_to_dict_stdlib``
         (ранее вызывался при ``ImportError``; ``xmltodict`` теперь жёсткая
         зависимость → fallback path был недостижим).
         """
@@ -215,7 +215,7 @@ class DataFormatsMixin:
         return table.to_pylist()
 
     def _to_msgpack(self, data: Any) -> bytes:
-        # cycle-6/D-AUDIT-603: pickle fallback удалён (RCE: ``pickle.loads``
+        # D-AUDIT-603: pickle fallback удалён (RCE: ``pickle.loads``
         # исполняет произвольный код из payload). При отсутствии ``msgpack``
         # ImportError пробрасывается наверх, ``process()`` ловит в ``except
         # Exception`` и делает ``exchange.fail``. Тот же паттерн что и
@@ -235,7 +235,7 @@ class DataFormatsMixin:
             raw = data.encode("utf-8")
         else:
             raw = data
-        # cycle-6/D-AUDIT-603: симметрично ``_to_msgpack`` — pickle fallback
+        # D-AUDIT-603: симметрично ``_to_msgpack`` — pickle fallback
         # удалён. ``msgpack.unpackb`` не выполняет произвольный код (только
         # msgpack-типы), в отличие от pickle, поэтому единственный безопасный
         # путь — требовать ``msgpack`` как hard-dep.

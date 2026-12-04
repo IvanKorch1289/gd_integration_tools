@@ -1,4 +1,4 @@
-"""W25.3 — Migration v1 → v2.
+"""Migration v1 → v2.
 
 Демонстрационная миграция второго поколения. Identity по структуре —
 только обновляет ``apiVersion`` и расширяет ``_migrated_from``.

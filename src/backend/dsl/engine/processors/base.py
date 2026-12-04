@@ -163,7 +163,7 @@ class BaseProcessor(ABC):
             Если задано — ``auth_check`` (helper) делает
             capability-check через runtime-резолвер (ADR-0366) перед
             выполнением. Если ``None`` — auth-check пропускается.
-            (S172 Wave S2 — connector authorization.)
+            (S2 — connector authorization.)
         audit_event: Имя audit-события шага (``"rpa.browser.launch"``).
             ADR-0370: поле было объявлено более чем 40 классами, но
             **ни один потребитель его не читал** — событие не создавалось.
@@ -320,7 +320,7 @@ class BaseProcessor(ABC):
         возвращается ``False``. Caller (subclass ``process()``) должен
         проверить return value и прервать выполнение (``return``).
 
-        Почему именно ``failed``, а не ``stopped`` (ADR-0393, волна 18):
+        Почему именно ``failed``, а не ``stopped`` (ADR-0393):
         раньше отказ записывался через ``set_error`` + ``stop()``, из-за
         чего статус exchange оставался ``processing``/``completed``:
         ``ExecutionEngine._finalize`` вызывал ``exchange.complete()``,
@@ -667,7 +667,7 @@ class CapabilityGuardedProcessor(BaseProcessor):
     """Обёртка: capability-гейт перед делегированием legacy-процессору.
 
     Используется для шагов, чей процессор живёт в legacy-модуле и сам
-    не проверяет ``required_capability`` (ADR-0393, волна 18 — дефект
+    не проверяет ``required_capability`` (ADR-0393, — дефект
     «обход гейта RPA»): ``fill_form`` / ``run_scenario`` из
     :mod:`src.backend.dsl.builders.ai_rpa.rpa` вели прямо в
     ``processors/web.py`` без какого-либо контроля доступа.

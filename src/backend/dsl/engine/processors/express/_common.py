@@ -33,14 +33,14 @@ async def log_outgoing_message(
 ) -> None:
     """Дописывает исходящее сообщение бота в ``ExpressDialogStore`` (best-effort).
 
-    Wave 9.2.4: Mongo-сбой не должен ломать отправку — все ошибки гасятся.
+    Mongo-сбой не должен ломать отправку — все ошибки гасятся.
     Входящие сообщения логируются напрямую в ``ExpressDialogStore.append_message``
     в call-sites (см. ``services/integrations/express/``).
     """
     if not session_id:
         return
     try:
-        # S87 M2-#11 final batch: DI provider.
+        # DI provider.
         from src.backend.core.di.providers.cache import (
             get_express_dialogs_mongo_provider,
         )
@@ -63,7 +63,7 @@ async def log_outgoing_message(
             keyboard=keyboard,
         )
     except Exception as exc:
-        # D-AUDIT-13701 fix (cycle 137): narrow от bare 'except Exception: _'
+        # D-AUDIT-13701 fix: narrow от bare 'except Exception: _'
         # (swallow'ил exc_type/exc_msg) + structured debug log.
         # Best-effort сохранён (return None, errors Mongo не критичны).
         logger.debug(
@@ -124,7 +124,7 @@ def get_express_client(bot_name: str = "main_bot") -> ExpressBotClient:
     from src.backend.core.config.express import express_settings
     from src.backend.core.config.secret import secret_value
 
-    # S87 M2-#11 final batch: DI provider.
+    # DI provider.
     from src.backend.core.di.providers.cache import get_express_bot_module_provider
 
     _express_bot_module = get_express_bot_module_provider()

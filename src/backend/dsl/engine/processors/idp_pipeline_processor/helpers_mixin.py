@@ -12,7 +12,7 @@ from src.backend.dsl.engine.processors.idp_pipeline_processor.state import IDPRe
 
 
 class HelpersMixin(_IDPPipelineProtocol):
-    """pipeline helpers (_pattern_count + _result_to_dict) для IDPPipelineProcessor. S65 W4 extraction."""
+    """pipeline helpers (_pattern_count + _result_to_dict) для IDPPipelineProcessor. extraction."""
 
     __slots__ = ()
 

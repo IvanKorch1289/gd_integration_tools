@@ -35,7 +35,7 @@ def _guard_last_processor(
     """Обернуть последний добавленный процессор capability-гейтом (ADR-0393).
 
     Legacy-процессоры (``processors/web.py``) не проверяют capability сами,
-    поэтому шаг без обёртки был обходом гейта (волна 18, дефект «обход
+    поэтому шаг без обёртки был обходом гейта (дефект «обход
     гейта RPA»).
 
     Args:
@@ -89,12 +89,12 @@ class RPAMixin:
 
     __slots__ = ()
 
-    # --- RPA / automation / documents methods (S51 W2 extraction) ---
+    # --- RPA / automation / documents methods
 
     def navigate(self, url: str) -> RouteBuilder:
         """Открыть URL в браузере (Playwright).
 
-        Cycle 29 (production-grade plan): мигрирован с deprecated web.py
+        мигрирован с deprecated web.py
         (services.io.web_automation) на rpa_browser (Playwright + capability-gate).
         Поведение улучшено: capability-gate, audit events, cookies persistence.
         """
@@ -107,7 +107,7 @@ class RPAMixin:
     def click(self, url: str, selector: str) -> RouteBuilder:
         """Клик по CSS-селектору.
 
-        Cycle 29: Playwright-based (rpa_browser) вместо deprecated web.py.
+        Playwright-based (rpa_browser) вместо deprecated web.py.
         Page берётся из предыдущей browser сессии (``rpa.browser.launch``
         + ``rpa_navigate``); ``url`` arg игнорируется (Playwright session).
         """
@@ -131,11 +131,11 @@ class RPAMixin:
     ) -> RouteBuilder:
         """Заполнение формы по полям + опциональный submit.
 
-        Cycle 29: остаётся на web.py (FillFormProcessor — единственный
+        остаётся на web.py (FillFormProcessor — единственный
         multi-field form processor в legacy module). Playwright-based
-        multi-field эквивалент — Sprint 180+ migration.
+        multi-field эквивалент — migration.
 
-        ADR-0393 (волна 18): legacy-процессор сам capability не проверял
+        ADR-0393: legacy-процессор сам capability не проверял
         (в ``processors/web.py`` нет ``required_capability``/``auth_check``)
         → шаг был обходом гейта. Поэтому он оборачивается в
         :class:`~src.backend.dsl.engine.processors.base.CapabilityGuardedProcessor`
@@ -155,7 +155,7 @@ class RPAMixin:
     ) -> RouteBuilder:
         """Извлечение текста по CSS-селектору.
 
-        Cycle 29: Playwright-based (rpa_browser) вместо deprecated web.py.
+        Playwright-based (rpa_browser) вместо deprecated web.py.
         Page берётся из предыдущей browser сессии (``rpa.browser.launch``
         + ``rpa_navigate``); ``url`` arg игнорируется (Playwright session).
 
@@ -184,7 +184,7 @@ class RPAMixin:
     def screenshot(self, url: str | None = None) -> RouteBuilder:
         """Скриншот страницы как bytes.
 
-        Cycle 29: Playwright-based (rpa_browser) вместо deprecated web.py.
+        Playwright-based (rpa_browser) вместо deprecated web.py.
         Page берётся из предыдущей browser сессии (``rpa.browser.launch``
         + ``rpa_navigate``); ``url`` arg игнорируется (Playwright session).
         """
@@ -261,14 +261,14 @@ class RPAMixin:
             landscape=landscape,
         )
 
-    # P4 (cycle 15, production-grade plan): 5 missing builder methods для
+    # P4: 5 missing builder methods для
     # rpa_browser.py processors (NavigateProcessor, ClickProcessor,
     # FillProcessor, ExtractProcessor, ScreenshotProcessor). Старые
     # ``navigate()`` / ``click()`` / etc. ссылаются на legacy web.py —
     # эти ``rpa_*()`` builder methods используют правильный rpa_browser.py
     # path (Playwright pool, capability-gated).
     def rpa_navigate(self, *, url: str) -> RouteBuilder:
-        """Browser navigate через Playwright (Cycle 15 / P4-A)."""
+        """Browser navigate через Playwright (P4-A)."""
         return self._add_lazy(  # type: ignore[attr-defined]
             "src.backend.dsl.engine.processors.rpa_browser",
             "NavigateProcessor",
@@ -276,7 +276,7 @@ class RPAMixin:
         )
 
     def rpa_click(self, *, selector: str, timeout: float = 30.0) -> RouteBuilder:
-        """Browser click по CSS/XPath селектору (Cycle 15 / P4-A)."""
+        """Browser click по CSS/XPath селектору (P4-A)."""
         return self._add_lazy(  # type: ignore[attr-defined]
             "src.backend.dsl.engine.processors.rpa_browser",
             "ClickProcessor",
@@ -285,7 +285,7 @@ class RPAMixin:
         )
 
     def rpa_fill(self, *, selector: str, value: str) -> RouteBuilder:
-        """Browser fill input (Cycle 15 / P4-A)."""
+        """Browser fill input (P4-A)."""
         return self._add_lazy(  # type: ignore[attr-defined]
             "src.backend.dsl.engine.processors.rpa_browser",
             "FillProcessor",
@@ -296,7 +296,7 @@ class RPAMixin:
     def rpa_extract(
         self, *, selector: str, attribute: str | None = None
     ) -> RouteBuilder:
-        """Browser extract text/attribute (Cycle 15 / P4-A)."""
+        """Browser extract text/attribute (P4-A)."""
         kwargs: dict[str, Any] = {"selector": selector}
         if attribute is not None:
             kwargs["attribute"] = attribute
@@ -309,7 +309,7 @@ class RPAMixin:
     def rpa_screenshot(
         self, *, full_page: bool = False, path: str | None = None
     ) -> RouteBuilder:
-        """Browser screenshot (Cycle 15 / P4-A)."""
+        """Browser screenshot (P4-A)."""
         kwargs: dict[str, Any] = {"full_page": full_page}
         if path is not None:
             kwargs["path"] = path
@@ -322,7 +322,7 @@ class RPAMixin:
     def run_scenario(self, steps: list[dict] | None = None) -> RouteBuilder:
         """Multi-step web сценарий (navigate/click/fill/extract).
 
-        ADR-0393 (волна 18): capability-гейт обязателен — legacy-шаг
+        ADR-0393: capability-гейт обязателен — legacy-шаг
         оборачивается в ``CapabilityGuardedProcessor`` с capability
         ``rpa.browser.navigate`` (сценарий начинается с навигации; полный
         набор capability сценария описывает его шаги).
@@ -778,7 +778,7 @@ class RPAMixin:
     ) -> RouteBuilder:
         """Desktop UI-автоматизация через windows-worker sidecar.
 
-        ADR-0393 (волна 18): процессор ``desktop_rpa`` документировал
+        ADR-0393: процессор ``desktop_rpa`` документировал
         YAML-использование, но был недостижим из YAML — YAML-loader
         принимает только публичные методы ``RouteBuilder`` (ADR-0369),
         а метода ``desktop_rpa`` в билдере не было. Теперь метод есть,
@@ -825,7 +825,7 @@ class RPAMixin:
     ) -> RouteBuilder:
         """Desktop-автоматизация через pyautogui (Linux/macOS).
 
-        ADR-0393 (волна 18): тот же недостижимый-YAML дефект, что и у
+        ADR-0393: тот же недостижимый-YAML дефект, что и у
         ``desktop_rpa`` (ADR-0369) — метод добавлен в билдер, поэтому шаг
         доступен из YAML:
 

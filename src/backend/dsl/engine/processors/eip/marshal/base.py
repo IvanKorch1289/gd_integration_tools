@@ -1,4 +1,4 @@
-"""S63 W3 — base.py part of marshal decomp.
+"""base.py part of marshal decomp.
 
 DataFormat base class (4 methods).
 """

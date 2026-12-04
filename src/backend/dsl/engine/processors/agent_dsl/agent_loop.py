@@ -1,4 +1,4 @@
-"""AgentLoopProcessor — циклический запуск агентских шагов (S27 W1).
+"""AgentLoopProcessor — циклический запуск агентских шагов.
 
 Повторяет вложенный pipeline до достижения ``max_iterations`` или
 выполнения ``stop_condition`` (булевое свойство в exchange). Опционально
@@ -49,7 +49,7 @@ __all__ = ("AgentLoopProcessor",)
 
 _logger = get_logger(__name__)
 
-from src.backend.dsl.registry import processor  # D-AGENTS-P1-002 fix (cycle 26)
+from src.backend.dsl.registry import processor  # D-AGENTS-P1-002 fix
 
 
 @processor(

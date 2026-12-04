@@ -1,4 +1,4 @@
-"""Collection EIP processors package (S57 W3 decomp from collection.py 569 LOC).
+"""Collection EIP processors package.
 
 13 processor classes + 1 helper decomposed в 4 files (per collection concept):
 - ``collect.py``: CollectProcessor, FindAllProcessor, GroupByProcessor + _resolve_field
@@ -12,26 +12,26 @@ Backward-compat: ``from src.backend.dsl.engine.processors.eip.collection import 
 from __future__ import annotations
 
 from src.backend.dsl.engine.processors.eip.collection.aggregators import (
-    MaxByProcessor,  # S57 W3: re-export
-    MinByProcessor,  # S57 W3: re-export
-    SortByProcessor,  # S57 W3: re-export
-    SumByProcessor,  # S57 W3: re-export
+    MaxByProcessor,
+    MinByProcessor,
+    SortByProcessor,
+    SumByProcessor,
 )
 from src.backend.dsl.engine.processors.eip.collection.collect import (
-    CollectProcessor,  # S57 W3: re-export
-    FindAllProcessor,  # S57 W3: re-export
-    GroupByProcessor,  # S57 W3: re-export
-    _resolve_field,  # S57 W3: re-export
+    CollectProcessor,
+    FindAllProcessor,
+    GroupByProcessor,
+    _resolve_field,
 )
 from src.backend.dsl.engine.processors.eip.collection.partition import (
-    FlattenProcessor,  # S57 W3: re-export
-    OrElseProcessor,  # S57 W3: re-export
-    PartitionProcessor,  # S57 W3: re-export
-    UniqueProcessor,  # S57 W3: re-export
+    FlattenProcessor,
+    OrElseProcessor,
+    PartitionProcessor,
+    UniqueProcessor,
 )
 from src.backend.dsl.engine.processors.eip.collection.set_ops import (
-    DiffProcessor,  # S57 W3: re-export
-    IntersectProcessor,  # S57 W3: re-export
+    DiffProcessor,
+    IntersectProcessor,
 )
 
 __all__ = (

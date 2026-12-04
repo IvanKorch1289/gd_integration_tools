@@ -1,4 +1,4 @@
-"""Agent DSL package (S51 W3 decomp from agent_dsl.py 771 LOC).
+"""Agent DSL package.
 
 17 methods decomposed в ``orchestration.py`` (8) + ``infra.py`` (9).
 
@@ -8,11 +8,9 @@ works через re-export ниже.
 
 from __future__ import annotations
 
-from src.backend.dsl.builders.agent_dsl.infra import (
-    InfraMixin,  # S51 W3: MRO composition
-)
+from src.backend.dsl.builders.agent_dsl.infra import InfraMixin  # MRO composition
 from src.backend.dsl.builders.agent_dsl.orchestration import (
-    OrchestrationMixin,  # S51 W3: MRO composition
+    OrchestrationMixin,  # MRO composition
 )
 
 

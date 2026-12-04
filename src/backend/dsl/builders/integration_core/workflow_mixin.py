@@ -12,7 +12,7 @@ if TYPE_CHECKING:
 
 
 class WorkflowOpsMixin:
-    """workflow ops (invoke/cancel/audit) для IntegrationCoreMixin. S62 W3 extraction."""
+    """workflow ops (invoke/cancel/audit) для IntegrationCoreMixin. extraction."""
 
     __slots__ = ()
 
@@ -41,7 +41,7 @@ class WorkflowOpsMixin:
                 * ``"sync"`` — ждёт terminal-статуса (без timeout).
                 * ``"async-api"`` — возвращает handle сразу (default).
                 * ``"async-reply"`` — fire-and-await с
-                  ``reply_timeout_seconds`` timeout (Sprint 8A K3 W11).
+                  ``reply_timeout_seconds`` timeout (A K3 W11).
 
             args: Базовые аргументы (если ``None`` — берётся
                 ``in_message.body`` если dict).
@@ -80,7 +80,7 @@ class WorkflowOpsMixin:
         namespace: str = "default",
         result_property: str = "cancel_result",
     ) -> RouteBuilder:
-        """Отмена workflow по ``workflow_id`` (Sprint 12 K3 W7).
+        """Отмена workflow по ``workflow_id``.
 
         Args:
             workflow_id: Литерал или Ref-выражение
@@ -119,7 +119,7 @@ class WorkflowOpsMixin:
         correlation_id_from: str | None = None,
         result_property: str = "audit_event_hash",
     ) -> RouteBuilder:
-        """Записать событие в immutable audit log (Wave 5.1)."""
+        """Записать событие в immutable audit log."""
         from src.backend.dsl.engine.processors.audit import AuditProcessor
 
         return self._add(  # type: ignore[attr-defined]
@@ -150,7 +150,7 @@ class WorkflowOpsMixin:
         parent_workflow_id_property: str = "workflow_id",
         parent_correlation_id_property: str = "correlation_id",
     ) -> RouteBuilder:
-        """Запуск sub-workflow (fire-and-forget) — S106 W3 / TD-006.
+        """Запуск sub-workflow (fire-and-forget) — TD-006.
 
         Сахар над :meth:`invoke_workflow` с зафиксированным
         ``mode="async-api"``. Семантически отличается от
@@ -226,7 +226,7 @@ class WorkflowOpsMixin:
         result_property: str = "schedule_handle",
         timezone: str = "UTC",
     ) -> RouteBuilder:
-        """S103 W2 — DSL-шаг ``cron_schedule``: запуск workflow по cron-расписанию.
+        """DSL-шаг ``cron_schedule``: запуск workflow по cron-расписанию.
 
         Temporal-style scheduled workflow (Schedule-to-Close). ``cron_expr``
         в формате ``"*/5 * * * *"`` (5-field cron, как в APScheduler/CronTrigger).
@@ -258,8 +258,8 @@ class WorkflowOpsMixin:
         Returns:
             RouteBuilder с добавленным ``CronScheduleProcessor`` в pipeline.
 
-        S103 W2 scope: DSL skeleton + processor class. Real Temporal
-        Schedule-to-Close wiring — S103+ W3+ (требует apscheduler adapter +
+        scope: DSL skeleton + processor class. Real Temporal
+        Schedule-to-Close wiring — (требует apscheduler adapter +
         Temporal Schedule client, multi-wave scope).
 
         """

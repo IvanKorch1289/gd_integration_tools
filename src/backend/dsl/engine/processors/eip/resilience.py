@@ -9,7 +9,7 @@ from src.backend.dsl.engine.exchange import Exchange, ExchangeStatus
 from src.backend.dsl.engine.processors.base import BaseProcessor, run_gated_step
 from src.backend.dsl.registry import processor
 
-# S50 M2-#11 swarm audit (A4 DSL #1 / A2 Infra #7): inline imports от
+# (A4 DSL #1 / A2 Infra #7): inline imports от
 # infrastructure (line 111, 180, 230, etc.) внутри _dlq_push fallback
 # chain — layer rule violation (DSL → infrastructure напрямую).
 #
@@ -66,7 +66,7 @@ class DeadLetterProcessor(BaseProcessor):
     Оборачивает sub-pipeline. При неуспехе сохраняет Exchange
     в DLQ-хранилище (Redis stream) с полным контекстом ошибки.
 
-    B-04 fix (cycle 38): registered через ``@processor`` декоратор —
+    B-04 fix: registered через ``@processor`` декоратор
     ``core:dead_letter``. Spec покрывает DLQ-target + max_retries.
     """
 
@@ -86,7 +86,7 @@ class DeadLetterProcessor(BaseProcessor):
         self._max_retries = max_retries
 
     async def _send_to_dlq(self, exchange: Exchange[Any]) -> None:
-        """B-06 fix (cycle 33): 3-stage DLQ fallback (Redis → JSONL → metric+raise).
+        """B-06 fix: 3-stage DLQ fallback (Redis → JSONL → metric+raise).
 
         Stage 1: ``redis_client.add_to_stream(self._dlq_stream, dlq_entry)``
             — primary hot-path DLQ (Redis stream).
@@ -120,7 +120,7 @@ class DeadLetterProcessor(BaseProcessor):
 
         # ── Stage 1: Redis stream (primary) ──────────────────────────────
         try:
-            # S60 M2-#11: DI provider вместо inline infrastructure import
+            # DI provider вместо inline infrastructure import
             from src.backend.core.di.providers.cache import get_redis_client_provider
 
             _redis_client = get_redis_client_provider()
@@ -141,7 +141,7 @@ class DeadLetterProcessor(BaseProcessor):
         stage2_error: BaseException | None = None
         if self._dlq_path:
             try:
-                # B-11 follow-up (cycle 33): use capability-checked facade
+                # B-11 follow-up: use capability-checked facade
                 # instead of raw importlib (FAIL-2 Phase-5 ревью).
                 from src.backend.core.audit.facade import get_jsonl_backend
                 from src.backend.core.interfaces.audit import AuditRecord
@@ -226,7 +226,7 @@ class FallbackChainProcessor(BaseProcessor):
     Останавливается на первом успешном. Если все провалились —
     Exchange завершается ошибкой последнего.
 
-    B-04 fix (cycle 38): registered через ``@processor`` декоратор —
+    B-04 fix: registered через ``@processor`` декоратор
     ``core:fallback_chain``.
     """
 
@@ -310,12 +310,12 @@ class _SubPipelineFailure(Exception):
 class CircuitBreakerProcessor(BaseProcessor):
     """Camel Circuit Breaker EIP — fail-fast pattern inside DSL pipeline.
 
-    Wave 26.7: делегирует state-machine в общий ``breaker_registry``
+    делегирует state-machine в общий ``breaker_registry``
     (purgatory-based). Метрика ``infra_client_circuit_state`` публикуется
     автоматически. Локальное состояние не хранится — единый источник
     правды на процесс.
 
-    B-04 fix (cycle 38): registered через ``@processor`` декоратор —
+    B-04 fix: registered через ``@processor`` декоратор
     ``core:circuit_breaker``. Spec покрывает threshold/timeout/breaker_name.
 
     Namespace в имени breaker'а:
@@ -437,7 +437,7 @@ class TimeoutProcessor(BaseProcessor):
     If processing exceeds the timeout, the exchange is failed
     and an optional fallback is executed.
 
-    B-04 fix (cycle 38): registered через ``@processor`` декоратор —
+    B-04 fix: registered через ``@processor`` декоратор
     ``core:timeout``.
 
     Usage::

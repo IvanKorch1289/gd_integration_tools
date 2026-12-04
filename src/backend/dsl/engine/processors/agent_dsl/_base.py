@@ -1,4 +1,4 @@
-"""BaseAIProcessor — общий boilerplate для 10 Agent DSL processors (S27 W1-W3).
+"""BaseAIProcessor — общий boilerplate для 10 Agent DSL processors.
 
 Назначение
 ----------
@@ -222,7 +222,7 @@ class BaseAIProcessor(BaseProcessor):
 
     @staticmethod
     def _resolve_audit_service() -> Any | None:
-        """Lazy-резолв Unified :class:`AuditService` (S17/K3)."""
+        """Lazy-резолв Unified :class:`AuditService`."""
         try:
             from src.backend.core.audit.facade.audit_service import (
                 get_unified_audit_service,
@@ -230,7 +230,7 @@ class BaseAIProcessor(BaseProcessor):
 
             return get_unified_audit_service()
         except ImportError as exc:
-            # D-AUDIT-13901 fix (cycle 139): narrow от bare
+            # D-AUDIT-13901 fix: narrow от bare
             # 'except Exception: _' до конкретного ImportError.
             # Soft-fail behavior сохранён.
             _logger.debug(

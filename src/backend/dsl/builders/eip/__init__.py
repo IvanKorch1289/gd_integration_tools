@@ -1,7 +1,5 @@
 """EIP / streaming / transport / messaging mixins для RouteBuilder.
 
-Sprint 60 W4 — split из god-file ``eip.py`` (1354 LOC) на 8 per-domain модулей:
-
 - :mod:`._base` — общие импорты, базовый контракт
 - :mod:`.core` — transform, filter, cdc
 - :mod:`.routing` — dynamic_route, scatter_gather, routing_slip, content_based_router,

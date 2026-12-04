@@ -37,7 +37,7 @@ from src.backend.dsl.engine.processors import BaseProcessor
 
 
 class ResilienceMixin(_RouteBuilderProtocol):
-    """resilience (bulkhead, cost_tracker, outbox) для RouteBuilder. S57 W1 extraction."""
+    """resilience (bulkhead, cost_tracker, outbox) для RouteBuilder. extraction."""
 
     __slots__ = ()
 

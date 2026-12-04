@@ -1,7 +1,7 @@
-"""Pydash-based EIP processors для deep dict operations (S57 W2).
+"""Pydash-based EIP processors для deep dict operations.
 
 Apache Camel EIP / DSL extension: deep access, transform, omit, pick.
-Uses :mod:`pydash` (Sprint 5 dep, S57 W2 adoption) для declarative
+Uses :mod:`pydash` (dep, adoption) для declarative
 dict operations.
 
 Pydash 8.0 API (post-rename от lodash convention):

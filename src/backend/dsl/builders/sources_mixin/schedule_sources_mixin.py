@@ -7,7 +7,7 @@ if TYPE_CHECKING:
 
 
 class ScheduleSourcesMixin:
-    """schedule-based source registration для RouteBuilder. S57 W2 extraction."""
+    """schedule-based source registration для RouteBuilder. extraction."""
 
     __slots__ = ()
 

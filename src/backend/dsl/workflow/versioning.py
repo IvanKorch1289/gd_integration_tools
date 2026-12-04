@@ -1,6 +1,5 @@
 """Workflow versioning + Temporal patched-API integration.
 
-Sprint 7 / K3 (``[wave:s7/k3-workflow-versioning]``):
     Реестр версий workflow с semver-парсингом + лёгкая обёртка над
     Temporal ``workflow.patched(patch_id)`` API для безопасной миграции
     между мажорными версиями.
@@ -21,7 +20,7 @@ Strict-mode (под feature flag ``workflow_versioning_strict``):
 
 References:
     * temporalio Python SDK: https://docs.temporal.io/develop/python/versioning
-    * Plan V15 R-V15-9 (AI-функции через Workflow DSL), Sprint 7 K3.
+    * Plan V15 R-V15-9 (AI-функции через Workflow DSL),.
 
 """
 
@@ -154,7 +153,7 @@ class WorkflowVersionRegistry:
                     getattr(feature_flags, "workflow_versioning_strict", False)
                 )
             except ImportError as exc:
-                # D-AUDIT-14601 fix (cycle 146): narrow от bare
+                # D-AUDIT-14601 fix: narrow от bare
                 # 'except Exception: _' (swallow'ил SystemExit/KeyboardInterrupt
                 # + unexpected exceptions) до конкретного ImportError.
                 # Soft-fail behavior сохранён (strict=False → default mode).
@@ -227,7 +226,7 @@ class WorkflowVersionRegistry:
         return sorted({v.workflow_id for v in self.versions})
 
     def pin_default(self, workflow_id: str, *, semver: str) -> WorkflowVersion:
-        """Sprint 12 K3 W8 — назначить указанную версию как default.
+        """назначить указанную версию как default.
 
         Снимает default-флаг с других версий того же ``workflow_id``,
         ищет версию с ``semver`` в registry и помечает её default.
@@ -288,7 +287,7 @@ class WorkflowVersionRegistry:
         return updated_target
 
     def rollback(self, workflow_id: str) -> WorkflowVersion | None:
-        """Sprint 12 K3 W8 — откатить default на предыдущую версию.
+        """откатить default на предыдущую версию.
 
         Ищет текущую default-версию + предыдущую (по semver). Если есть
         previous — устанавливает её default. Возвращает новую default-версию
@@ -416,7 +415,7 @@ def patched(patch_id: str) -> bool:
     try:
         return bool(temporal_workflow.patched(patch_id))
     except Exception as exc:  # noqa: BLE001 — см. комментарий ниже
-        # D-AUDIT-14701 fix (cycle 147): narrow от bare
+        # D-AUDIT-14701 fix: narrow от bare
         # 'except Exception: _' (swallow'ил SystemExit/KeyboardInterrupt
         # + unexpected exceptions) до конкретного RuntimeError.
         #

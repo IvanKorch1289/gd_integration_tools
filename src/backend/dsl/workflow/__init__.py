@@ -3,15 +3,15 @@
 Контракт (план V16.2 §4.3):
     DSL workflow обёртка над Temporal SDK, описанная декларативно
     (Pydantic / YAML / fluent-builder). Компилируется в ``@workflow.defn``
-    через :mod:`dsl.workflow.compiler` (отложен на следующий шаг Sprint 4).
+    через :mod:`dsl.workflow.compiler` (отложен на следующий шаг).
 
 Public API:
     * :class:`ActivityDeclaration` — atomic Temporal-activity step.
     * :class:`SagaDeclaration` — forward + compensation цепочка.
     * :class:`SignalWaitDeclaration` — ожидание внешнего сигнала (HITL).
     * :class:`SleepDeclaration` — durable sleep.
-    * :class:`PauseDeclaration` — pause workflow execution (S35 GAP-DSL-2).
-    * :class:`ResumeDeclaration` — resume paused workflow (S35 GAP-DSL-2).
+    * :class:`PauseDeclaration` — pause workflow execution (GAP-DSL-2).
+    * :class:`ResumeDeclaration` — resume paused workflow (GAP-DSL-2).
     * :class:`SensorDeclaration` — periodic predicate poll.
     * :class:`RetryPolicy` — retry-настройки activity-уровня.
     * :class:`WorkflowDeclaration` — top-level декларация workflow.

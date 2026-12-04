@@ -10,7 +10,7 @@ from src.backend.dsl.engine.processors.base import BaseProcessor
 
 # Допустимые стратегии retrieval для :class:`RagQueryProcessor`.
 # ``dense`` — стандартный k-NN; остальные обрабатываются downstream
-# retriever'ом (см. RAG plan S11 K3) и активируются по namespace-config.
+# retriever'ом (см. RAG plan) и активируются по namespace-config.
 _RAG_STRATEGIES: tuple[str, ...] = (
     "dense",
     "hybrid",
@@ -21,13 +21,12 @@ _RAG_STRATEGIES: tuple[str, ...] = (
 
 
 class RagQueryProcessor(BaseProcessor):
-    """Structured RAG query с freshness-фильтрацией (Sprint 9 K4 W3).
+    """Structured RAG query с freshness-фильтрацией.
 
     В отличие от :class:`VectorSearchProcessor` (raw vectors), возвращает
     :class:`AugmentResult` с метаданными по freshness и worst_freshness
     для UI-badge или branch-logic.
 
-    S11 K3 W3: добавлен параметр ``strategy`` — outbound-сигнал для
     retriever'а о желаемой стратегии (``dense``/``hybrid``/``hyde``/
     ``multi_query``). Стратегия пишется в exchange property
     ``rag_strategy`` и в ``augment_result["strategy"]``, чтобы
@@ -82,7 +81,7 @@ class RagQueryProcessor(BaseProcessor):
             return
         from src.backend.services.ai.rag_service import get_rag_service
 
-        # S11 K4 W3: adaptive — селектор выбирает реальную стратегию
+        # adaptive — селектор выбирает реальную стратегию
         # на основе query-features + feature_flag.
         effective_strategy = self._strategy
         if effective_strategy == "adaptive":

@@ -1,4 +1,4 @@
-"""PlanExecuteProcessor — Plan-and-Execute agentic pattern (S39 W2).
+"""PlanExecuteProcessor — Plan-and-Execute agentic pattern.
 
 ReAct-альтернатива для сложных многошаговых задач:
 1. **Plan** — LLM генерирует структурированный план (список шагов).
@@ -47,7 +47,7 @@ __all__ = ("PlanExecuteProcessor",)
 _logger = get_logger(__name__)
 
 
-from src.backend.dsl.registry import processor  # D-AGENTS-P1-002 fix (cycle 27)
+from src.backend.dsl.registry import processor  # D-AGENTS-P1-002 fix
 
 
 @processor(
@@ -88,7 +88,7 @@ class PlanExecuteProcessor(BaseAIProcessor):
         max_replans: int = 3,
         plan_output_property: str = "plan",
         result_property: str = "plan_execute_result",
-        timeout_s: float = DEFAULT_AGENT_TIMEOUT_S,  # Cycle 13: externalized to _timeouts
+        timeout_s: float = DEFAULT_AGENT_TIMEOUT_S,
         name: str | None = None,
     ) -> None:
         if not planner_workflow_id:
@@ -358,7 +358,7 @@ class PlanExecuteProcessor(BaseAIProcessor):
 
             return get_ai_gateway()
         except (ImportError, AttributeError, RuntimeError) as di_exc:
-            # cycle-9/D-AUDIT-966: narrow exceptions + observability.
+            # D-AUDIT-966: narrow exceptions + observability.
             # ImportError — gateway_adapter missing, AttributeError —
             # function API change, RuntimeError — DI unavailable.
             import logging

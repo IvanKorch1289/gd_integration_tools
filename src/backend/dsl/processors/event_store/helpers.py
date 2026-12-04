@@ -1,4 +1,4 @@
-"""Compatibility shim для legacy migration tests (W2 P0-3).
+"""Compatibility shim для legacy migration tests.
 
 Canonical: ``src.backend.dsl.engine.processors.event_store/helpers.py``.
 

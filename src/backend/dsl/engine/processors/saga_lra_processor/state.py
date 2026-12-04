@@ -1,4 +1,4 @@
-"""S58 W2 — state.py part of saga_lra_processor decomp.
+"""state.py part of saga_lra_processor decomp.
 
 3 small classes: SagaState, SagaLRAError, SagaCompensationError.
 """

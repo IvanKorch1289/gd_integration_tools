@@ -1,4 +1,4 @@
-"""DAG-анализ DSL-маршрута: поиск параллелизуемых шагов (S13 K2 W3, PERF-6.8).
+"""DAG-анализ DSL-маршрута: поиск параллелизуемых шагов (PERF-6.8).
 
 Строит граф зависимостей между шагами (по data-flow ``body.*`` / ``header.*``
 / ``property.*`` references), выполняет топологическую сортировку и определяет
@@ -57,7 +57,7 @@ class ParallelismReport:
 
 
 class ParallelismAnalyzer:
-    """Статический анализатор DAG-параллелизма (S13 K2 W3)."""
+    """Статический анализатор DAG-параллелизма."""
 
     def analyze(self, steps: list[dict[str, Any]]) -> ParallelismReport:
         """Анализирует список шагов route.toml.

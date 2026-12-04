@@ -1,4 +1,4 @@
-"""S65 W1 — FileReadProcessor extracted from components.py.
+"""FileReadProcessor extracted from components.py.
 
 Per-processor file split.
 """

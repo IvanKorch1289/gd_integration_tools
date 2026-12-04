@@ -1,6 +1,5 @@
-r"""S46 W3 (TD-026): TraceStorage abstraction + JSON file implementation.
+r"""(TD-026): TraceStorage abstraction + JSON file implementation.
 
-S44 W1 добавил in-memory ring buffer (maxlen=1000 per route) в
 ``ExecutionTracer``. Buffer теряется при restart. Этот модуль добавляет
 ``TraceStorage`` Protocol с двумя impl:
 
@@ -9,19 +8,19 @@ S44 W1 добавил in-memory ring buffer (maxlen=1000 per route) в
 2. ``JsonFileTraceStorage`` — append-only JSONL файл (per route). Каждый
    event → JSON строка + ``\\n``. Read = tail. Persistent across restarts.
 
-**Trade-off vs Redis/PostgreSQL (TD-026, S45+ D)**:
+**Trade-off vs Redis/PostgreSQL (TD-026, D)**:
 - JSON file: persistent, simple, zero external deps. **Не** поддерживает
   efficient range queries (linear scan). Подходит для low-volume dev/test.
 - Redis/PostgreSQL: production-grade. Требует setup infra + connection
-  management. S47+ D.
+  management. D.
 
-**Использование** (S46+ design):
+**Использование** (design):
     storage: TraceStorage = JsonFileTraceStorage(Path("./traces/"))
     tracer = ExecutionTracer(storage=storage)
     # emit → write to both in-memory buffer AND storage
     events = storage.read_recent(route_id, limit=100)
 
-S46 W3 scope: abstraction + JSON impl + tests. Redis/PG impl = S47+ D.
+scope: abstraction + JSON impl + tests. Redis/PG impl = D.
 """
 
 from __future__ import annotations
@@ -45,8 +44,8 @@ class TraceStorage(Protocol):
     Trade-off choice:
     - InMemoryTraceStorage: zero overhead, no persistence.
     - JsonFileTraceStorage: persistent, low-volume dev/test.
-    - RedisTraceStorage (S47+ D): production, high-volume.
-    - PostgresTraceStorage (S47+ D): production, queryable history.
+    - RedisTraceStorage (D): production, high-volume.
+    - PostgresTraceStorage (D): production, queryable history.
     """
 
     async def append(self, event: TraceEvent) -> None:
@@ -70,7 +69,7 @@ class InMemoryTraceStorage:
     """
 
     def __init__(self, *, maxlen: int = 1000) -> None:
-        # S102 P2-2 fix: maxlen parameter теперь используется (был micro-bug,
+        # maxlen parameter теперь используется (был micro-bug,
         # hardcoded 1000 в deque init игнорировал parameter).
         self._maxlen = maxlen
         self._buffer: dict[str, deque[TraceEvent]] = {}
@@ -111,7 +110,7 @@ class JsonFileTraceStorage:
 
     def _file_for(self, route_id: str) -> Path:
         # Sanitize route_id: drop NUL bytes, replace path separators
-        # and parent-dir references ("..") with "_" (S156 W7).
+        # and parent-dir references ("..") with "_".
         safe = (
             route_id.replace("\x00", "")
             .replace("..", "_")
@@ -151,7 +150,7 @@ class JsonFileTraceStorage:
         except OSError:
             return []
         tail = lines[-min(limit, 1000) :]
-        # S47 W1: lazy import to avoid circular dep (tracer → trace_storage).
+        # lazy import to avoid circular dep (tracer → trace_storage).
         from src.backend.dsl.engine.tracer import TraceEvent
 
         events: list[TraceEvent] = []

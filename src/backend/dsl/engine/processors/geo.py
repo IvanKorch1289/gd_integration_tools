@@ -1,6 +1,6 @@
 """DSL-процессор ``geo`` — геокодинг и distance через geopy (sync via thread).
 
-Wave ``[wave:s5/k3-w3-processor-pack-3]``.
+Wave ````.
 
 Использует библиотеку ``geopy`` (lazy). Поддерживает 3 операции:
 
@@ -151,7 +151,7 @@ class GeoProcessor(BaseProcessor):
                 exchange.set_property("geo_status", "skipped")
                 return
         except (ImportError, AttributeError, RuntimeError) as ff_exc:
-            # cycle-9/D-AUDIT-1713: narrow exceptions + observability (mirror
+            # D-AUDIT-1713: narrow exceptions + observability (mirror
             # D-AUDIT-1706..1712).
             import logging
 

@@ -102,7 +102,7 @@ class DispatchActionProcessor(BaseProcessor):
     async def process(self, exchange: Exchange[Any], context: ExecutionContext) -> None:
         """Обработать exchange согласно логике процессора. Читает body / properties, мутирует exchange, raises exceptions для error handling pipeline.
 
-        P0 (cycle 24, production-grade plan): пробрасываем principal/permissions
+        P0: пробрасываем principal/permissions
         из ExecutionContext в ActionCommandSchema.meta. Раньше DSL-routed actions
         получали anonymous principal/permissions → Tier-1/2 actions с permission
         checks теряли auth context.
@@ -245,7 +245,7 @@ class EnrichProcessor(BaseProcessor):
 class LogProcessor(BaseProcessor):
     """Логирует текущее состояние Exchange.
 
-    Cycle 169 (DSL_AUDIT_CACHE_LOGGING_2026-10-20 §2.1): добавлена
+    (DSL_AUDIT_CACHE_LOGGING_2026-10-20 §2.1): добавлена
     опциональная интерполяция ``message`` через ``${body.x}`` /
     ``${properties.foo}`` / ``${result.bar}`` / ``${header.X-Foo}``
     (используется ``_resolve`` helper из

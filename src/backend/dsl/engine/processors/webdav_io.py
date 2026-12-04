@@ -2,7 +2,7 @@
 
 """DSL-процессор ``webdav_io`` — WebDAV upload/download/list через webdav4.
 
-Wave ``[wave:s5/k3-w3-processor-pack-3]``.
+Wave ````.
 
 Использует библиотеку ``webdav4`` (lazy-import). Поддерживает 4 операции:
 ``upload`` / ``download`` / ``list`` / ``delete``.
@@ -176,7 +176,7 @@ class WebDavProcessor(BaseProcessor):
                 exchange.set_property("webdav_status", "skipped")
                 return
         except (ImportError, AttributeError, RuntimeError) as ff_exc:
-            # cycle-9/D-AUDIT-1719: narrow exceptions + observability (mirror
+            # D-AUDIT-1719: narrow exceptions + observability (mirror
             # D-AUDIT-1706..1718).
             import logging
 
@@ -205,7 +205,7 @@ class WebDavProcessor(BaseProcessor):
         }
         if self._username:
             spec["username"] = self._username
-        # Cycle 20 P1-3: never serialize runtime password.
+        # never serialize runtime password.
         if self._password:
             # ``password`` dict key in YAML spec; value is the redacted
             # placeholder string, runtime secret is never serialized.

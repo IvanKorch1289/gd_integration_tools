@@ -1,6 +1,6 @@
 """DSL-процессор ``zip_archive`` — упаковка/распаковка ZIP (stdlib zipfile).
 
-Wave ``[wave:s5/k3-w2-processor-pack-2]``.
+Wave ````.
 
 Поддерживает 2 операции:
 
@@ -142,7 +142,7 @@ class ZipArchiveProcessor(BaseProcessor):
                 exchange.set_property("zip_archive_status", "skipped")
                 return
         except (ImportError, AttributeError, RuntimeError) as ff_exc:
-            # cycle-9/D-AUDIT-1706: narrow exceptions + observability (mirror
+            # D-AUDIT-1706: narrow exceptions + observability (mirror
             # D-AUDIT-1705 webhook_signature).
             import logging
 

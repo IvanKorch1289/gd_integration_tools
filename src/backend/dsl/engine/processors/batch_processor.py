@@ -1,6 +1,6 @@
 """BatchProcessor — unified bulk insert/update/delete с chunking.
 
-S39 W3b: ``bulk_insert_mappings`` / ``bulk_update_mappings`` через
+``bulk_insert_mappings`` / ``bulk_update_mappings`` через
 ``run_sync`` (AsyncSession). Commit per batch → partial-commit.
 ``IntegrityError`` на duplicate PK → batch пропускается (idempotent).
 """

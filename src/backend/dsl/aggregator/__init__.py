@@ -1,4 +1,4 @@
-"""EIP Aggregator — completion-based batching (Wave 4 P4.19).
+"""EIP Aggregator — completion-based batching (P4.19).
 
 Реализация Camel EIP Aggregator pattern:
 - correlation key (группировка messages в batch).

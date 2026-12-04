@@ -7,7 +7,7 @@ if TYPE_CHECKING:
 
 
 class StreamingSourcesMixin:
-    """streaming source registration (Redis Streams) для RouteBuilder. S57 W2 extraction."""
+    """streaming source registration (Redis Streams) для RouteBuilder. extraction."""
 
     __slots__ = ()
 

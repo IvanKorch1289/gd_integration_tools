@@ -97,7 +97,7 @@ class MemorySaveProcessor(BaseProcessor):
 
 
 class AwaitReplyProcessor(BaseProcessor):
-    """Публикует запрос через EventBus и дожидается reply (Wave 3.3).
+    """Публикует запрос через EventBus и дожидается reply.
 
     Пример использования в Route:
 

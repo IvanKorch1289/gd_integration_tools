@@ -19,7 +19,7 @@ _DEFAULT_RETRY: int = 3
 
 
 class ResolveMixin(_LLMStructuredProcessorProtocol):
-    """resolve schema + prompt + provider для LLMStructuredProcessor. S65 W2 extraction."""
+    """resolve schema + prompt + provider для LLMStructuredProcessor. extraction."""
 
     __slots__ = ()
 

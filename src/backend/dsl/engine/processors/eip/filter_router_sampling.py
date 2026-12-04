@@ -1,6 +1,6 @@
 # ruff: noqa: S311 — false positive (non-cryptographic random: backoff/load balancing/sampling)
 
-"""Content-Based Router, Message Filter, Sampling EIP processors (S55 W2).
+"""Content-Based Router, Message Filter, Sampling EIP processors.
 
 Apache Camel references:
 - Content-Based Router: https://camel.apache.org/components/latest/eips/contentBasedRouter.html

@@ -1,4 +1,4 @@
-"""Formal API реестра процессоров DSL (Stage 3, V15 Sprint 1).
+"""Formal API реестра процессоров DSL (Stage 3, V15).
 
 Декоратор :func:`processor` регистрирует тип ``BaseProcessor`` в
 :class:`ProcessorRegistry` с namespacing (``core:`` / ``<plugin>:``),

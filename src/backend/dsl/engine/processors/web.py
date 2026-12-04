@@ -1,17 +1,17 @@
 """Web Automation DSL процессоры — navigate, click, fill, extract, screenshot.
 
-.. deprecated:: P4-A cycle 21 (production-grade plan)
+.. deprecated: P4-A
     Этот модуль deprecated. Playwright-based canonical implementation —
     ``src.backend.dsl.engine.processors.rpa_browser`` (импортируется
     из ``processors.__init__`` под именами NavigateProcessor,
     ClickProcessor, ExtractProcessor, ScreenshotProcessor, FillProcessor,
-    WaitForProcessor — см. cycle 15 fix).
+    WaitForProcessor — см. fix).
 
     **Remaining live classes**: ``FillFormProcessor`` + ``RunScenarioProcessor``
     (legacy ``services.io.web_automation``-based, не Playwright). Builders
     ``rpa.fill_form()`` + ``rpa.run_scenario()`` ссылаются на них.
 
-    Полное удаление — Sprint 180+ после миграции FillFormProcessor →
+    Полное удаление — после миграции FillFormProcessor →
     rpa_browser.FillProcessor (multi-field form) и RunScenarioProcessor →
     custom user DSL.
 
@@ -26,13 +26,13 @@ from src.backend.core.logging import get_logger
 
 _warn_logger = get_logger("dsl.legacy.web")
 
-# P4-A (cycle 21): module-level deprecation warning при первом импорте.
+# P4-A: module-level deprecation warning при первом импорте.
 _warn_logger.warning(
     "dsl.engine.processors.web is DEPRECATED since 2026-08-27 (P4-A cycle 21). "
     "Используйте rpa_browser (Playwright) для navigate/click/extract/screenshot. "
     "FillFormProcessor/RunScenarioProcessor остаются — миграция в Sprint 180+."
 )
-# S48 M2-#9 swarm audit (A4 DSL #6): module-level DeprecationWarning spammил
+# (A4 DSL #6): module-level DeprecationWarning spammил
 # при каждом import — даже если web.py фактически не использовался
 # (например через transitive import chain). Перенесён в __init__
 # классов NavigateProcessor/ClickProcessor/ExtractProcessor/ScreenshotProcessor

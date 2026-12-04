@@ -1,4 +1,4 @@
-"""Route Triggers DSL: Camel-style ``from(...)`` builders (S55 W4).
+"""Route Triggers DSL: Camel-style ``from(...)`` builders.
 
 Apache Camel: каждый route начинается с ``from("timer:foo")`` / ``from("kafka:...")``
 или подобного source'а. Здесь — DSL-методы на RouteBuilder, которые bind'ят
@@ -40,7 +40,7 @@ class FileSensorTaskWrapper:
 
     Имплементирует Trigger Protocol для совместимости с TriggerRegistry.
 
-    Cycle 46: supports lazy task creation. If DSL is built outside an
+    supports lazy task creation. If DSL is built outside an
     event loop (sync context), pass ``task_factory`` instead of ``task``.
     The task is then created when :meth:`start` is called from an async
     context (e.g., during app startup).
@@ -67,7 +67,7 @@ class FileSensorTaskWrapper:
         return self._task
 
     async def start(self) -> None:
-        """Cycle 46: create task lazily if not already created.
+        """create task lazily if not already created.
 
         If task was created at DSL build time (running event loop),
         this is no-op. Otherwise, create task now using ``task_factory``.
@@ -145,7 +145,7 @@ class IntervalTrigger:
     async def start(self) -> None:
         """Запускает background loop: dispatch payload с interval_s, опционально immediate.
 
-        Layer 9 RPA Cycle 2 fix: idempotent guard — если start() вызван
+        Layer 9 RPA: idempotent guard — если start вызван
         повторно без stop(), возвращаемся без создания нового task
         (предотвращает утечку asyncio.Task).
         """
@@ -206,7 +206,7 @@ class IntervalTrigger:
             ConnectionError,
             OSError,
         ) as dispatch_exc:
-            # cycle-9/D-AUDIT-968: narrow exceptions + observability.
+            # D-AUDIT-968: narrow exceptions + observability.
             # ImportError — DSL service missing, AttributeError — service
             # API change, RuntimeError — dispatch failure, ConnectionError/
             # OSError — backend unavailable.
@@ -217,14 +217,14 @@ class IntervalTrigger:
     async def tick(self) -> bool:
         """Manual tick — возвращает True если trigger должен dispatch'ить сейчас.
 
-        S168 W10 P1-2: helper для CronTrigger. APScheduler CronTrigger
+        helper для CronTrigger. APScheduler CronTrigger
         сам вычисляет next_fire_time; мы используем её для проверки.
         """
         return True
 
 
 class CronTrigger:
-    """Cron-выражение для периодического запуска route (S168 W10 P1-2).
+    """Cron-выражение для периодического запуска route.
 
     Uses APScheduler ``CronTrigger.from_crontab`` (canonical scheduler;
     already in deps as ``apscheduler>=3.11.0,<4.0.0``).
@@ -265,7 +265,7 @@ class CronTrigger:
     async def start(self) -> None:
         """Запускает background loop: вычисляет next_fire_time, sleep до tick.
 
-        Layer 9 RPA Cycle 2 fix: idempotent guard (см. IntervalTrigger.start).
+        Layer 9 RPA: idempotent guard (см. IntervalTrigger.start).
         """
         if self._task and not self._task.done():
             _log.debug(
@@ -329,7 +329,7 @@ class CronTrigger:
             ConnectionError,
             OSError,
         ) as dispatch_exc:
-            # cycle-9/D-AUDIT-969: narrow exceptions + observability (mirror
+            # D-AUDIT-969: narrow exceptions + observability (mirror
             # D-AUDIT-968 для IntervalTrigger).
             _log.exception(
                 "CronTrigger %s: dispatch failed: %s", self.name, dispatch_exc
@@ -389,7 +389,7 @@ class WebhookTrigger:
 
                 app = get_app()
             except (ImportError, AttributeError, RuntimeError) as app_exc:
-                # cycle-9/D-AUDIT-1017: narrow exceptions + observability.
+                # D-AUDIT-1017: narrow exceptions + observability.
                 # ImportError — get_app missing, AttributeError — API
                 # change, RuntimeError — FastAPI app unavailable.
                 _log.warning(
@@ -418,7 +418,7 @@ class WebhookTrigger:
                 TypeError,
                 ValueError,
             ) as dispatch_exc:
-                # cycle-9/D-AUDIT-970: narrow exceptions + observability (mirror
+                # D-AUDIT-970: narrow exceptions + observability (mirror
                 # D-AUDIT-968/969 для WebhookTrigger). TypeError/ValueError
                 # включены т.к. body может быть malformed.
                 _log.exception(
@@ -448,7 +448,7 @@ class WebhookTrigger:
                     if getattr(r, "name", "") != f"webhook_{self.name}"
                 ]
             except (AttributeError, TypeError, RuntimeError) as router_exc:
-                # cycle-9/D-AUDIT-971: narrow exceptions + observability.
+                # D-AUDIT-971: narrow exceptions + observability.
                 # AttributeError — router API change, TypeError — wrong
                 # routes type, RuntimeError — router mutated concurrently.
                 import logging
@@ -511,7 +511,7 @@ class TriggerRegistry:
                 ConnectionError,
                 OSError,
             ) as start_exc:
-                # cycle-9/D-AUDIT-972: narrow exceptions + observability.
+                # D-AUDIT-972: narrow exceptions + observability.
                 # ImportError — trigger dep missing, AttributeError — API
                 # change, RuntimeError — start failure, ConnectionError/
                 # OSError — backend unavailable.
@@ -531,7 +531,7 @@ class TriggerRegistry:
                 ConnectionError,
                 OSError,
             ) as stop_exc:
-                # cycle-9/D-AUDIT-1018: narrow exceptions + observability (mirror
+                # D-AUDIT-1018: narrow exceptions + observability (mirror
                 # D-AUDIT-972 для start_all).
                 # ImportError — trigger dep missing, AttributeError —
                 # API change, RuntimeError — stop failure, ConnectionError/

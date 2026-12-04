@@ -84,7 +84,7 @@ class RouteBuilder:
         branches: dict[str, list[BaseProcessor]],
         default: Union[list[BaseProcessor], None] = ...,
     ) -> RouteBuilder:
-        """Verdict-based routing по ``agent_result`` (S27 W1)."""
+        """Verdict-based routing по ``agent_result``."""
         ...
 
     def agent_graph(
@@ -99,7 +99,7 @@ class RouteBuilder:
         result_property: str = ...,
         isolated: bool = ...,
     ) -> RouteBuilder:
-        """LangGraph execution as DSL step (S28 W4)."""
+        """LangGraph execution as DSL step."""
         ...
 
     def agent_loop(
@@ -111,7 +111,7 @@ class RouteBuilder:
         budget_cost_usd: Union[float, None] = ...,
         budget_tokens: Union[int, None] = ...,
     ) -> RouteBuilder:
-        """Циклическое выполнение вложенного pipeline (S27 W1)."""
+        """Циклическое выполнение вложенного pipeline."""
         ...
 
     def agent_parallel(
@@ -122,7 +122,7 @@ class RouteBuilder:
         timeout_s: Union[float, None] = ...,
         continue_on_error: bool = ...,
     ) -> RouteBuilder:
-        """Параллельный fan-out агентов через :class:`asyncio.TaskGroup` (S27 W1)."""
+        """Параллельный fan-out агентов через :class:`asyncio.TaskGroup`."""
         ...
 
     def agent_run(
@@ -137,7 +137,7 @@ class RouteBuilder:
         timeout_s: float = ...,
         max_retries: int = ...,
     ) -> RouteBuilder:
-        """Вызов :class:`AIGateway.invoke` по ``workflow_id`` (S27 W1)."""
+        """Вызов :class:`AIGateway.invoke` по ``workflow_id``."""
         ...
 
     def aggregate(
@@ -172,7 +172,7 @@ class RouteBuilder:
         k: int = ...,
         result_property: str = ...,
     ) -> RouteBuilder:
-        """RAG-style retrieval из :class:`MemoryProtocol` (S27 W3, ADR-NEW-18)."""
+        """RAG-style retrieval из :class:`MemoryProtocol` (ADR-NEW-18)."""
         ...
 
     def ai_memory_store(
@@ -184,7 +184,7 @@ class RouteBuilder:
         value_property: str = ...,
         ttl_s: Union[int, None] = ...,
     ) -> RouteBuilder:
-        """Запись в :class:`MemoryProtocol` (S27 W3, ADR-NEW-18)."""
+        """Запись в :class:`MemoryProtocol` (ADR-NEW-18)."""
         ...
 
     def ai_rpa(
@@ -197,7 +197,7 @@ class RouteBuilder:
         temperature: float = ...,
         to: str = ...,
     ) -> RouteBuilder:
-        """AI-driven RPA action selection via LLM (S28 W5, wave:s8/k3-rpa-ai-decide)."""
+        """AI-driven RPA action selection via LLM (wave:s8/k3-rpa-ai-decide)."""
         ...
 
     def ai_tool_dispatch(
@@ -210,7 +210,7 @@ class RouteBuilder:
         model: str = ...,
         temperature: float = ...,
     ) -> RouteBuilder:
-        """LLM-orchestrated dispatch к одному tool из whitelist (S106 W4 / TD-009)."""
+        """LLM-orchestrated dispatch к одному tool из whitelist (TD-009)."""
         ...
 
     def antifraud_score(self, model: str = ...) -> RouteBuilder:
@@ -252,7 +252,7 @@ class RouteBuilder:
         correlation_id_from: Union[str, None] = ...,
         result_property: str = ...,
     ) -> RouteBuilder:
-        """Записать событие в immutable audit log (Wave 5.1)."""
+        """Записать событие в immutable audit log."""
         ...
 
     def auth(
@@ -262,7 +262,7 @@ class RouteBuilder:
         result_property: str = ...,
         required: bool = ...,
     ) -> RouteBuilder:
-        """Проверяет авторизацию запроса (Wave 8.1)."""
+        """Проверяет авторизацию запроса."""
         ...
 
     def batch(
@@ -374,7 +374,7 @@ class RouteBuilder:
         namespace: str = ...,
         result_property: str = ...,
     ) -> RouteBuilder:
-        """Отмена workflow по ``workflow_id`` (Sprint 12 K3 W7)."""
+        """Отмена workflow по ``workflow_id``."""
         ...
 
     def cdc_capture(
@@ -542,7 +542,7 @@ class RouteBuilder:
         result_property: str = ...,
         timezone: str = ...,
     ) -> RouteBuilder:
-        """S103 W2 — DSL-шаг ``cron_schedule``: запуск workflow по cron-расписанию."""
+        """DSL-шаг ``cron_schedule``: запуск workflow по cron-расписанию."""
         ...
 
     def crud_create(
@@ -641,19 +641,19 @@ class RouteBuilder:
         result_property: str = ...,
         dialect: Union[str, None] = ...,
     ) -> RouteBuilder:
-        """K3 S5 W8 — вызвать stored procedure через ExternalDatabaseRegistry."""
+        """вызвать stored procedure через ExternalDatabaseRegistry."""
         ...
 
     def db_delete(
         self, table: str, where: dict[str, Any], *, result_property: str = ...
     ) -> RouteBuilder:
-        """Safe DELETE с explicit WHERE (S95 W1)."""
+        """Safe DELETE с explicit WHERE."""
         ...
 
     def db_insert(
         self, table: str, data: dict[str, Any], *, result_property: str = ...
     ) -> RouteBuilder:
-        """Safe INSERT через parameterized SQL (S95 W1)."""
+        """Safe INSERT через parameterized SQL."""
         ...
 
     def db_query(self, sql: str, *, result_property: str = ...) -> RouteBuilder:
@@ -1062,7 +1062,7 @@ class RouteBuilder:
         ...
 
     def facade_get_health(self, name: str, *, to: str = ...) -> RouteBuilder:
-        """Ping инфраструктурного компонента через HealthAggregator (S203 W2)."""
+        """Ping инфраструктурного компонента через HealthAggregator."""
         ...
 
     def fallback(self, processors: list[BaseProcessor]) -> RouteBuilder:
@@ -1229,13 +1229,13 @@ class RouteBuilder:
         plugin: str = ...,
         **kwargs: Any,
     ) -> RouteBuilder:
-        """K3 S5 W5 — расширенный CDC через :class:`CdcPostgresLogicalSource`."""
+        """расширенный CDC через :class:`CdcPostgresLogicalSource`."""
         ...
 
     def from_cdc_registry(
         cls: Any, route_id: str, backend: str, **kwargs: Any
     ) -> RouteBuilder:
-        """S101 W1 — создать маршрут с CDC-source через :func:`get_cdc_source`."""
+        """создать маршрут с CDC-source через :func:`get_cdc_source`."""
         ...
 
     def from_cron(
@@ -1245,7 +1245,7 @@ class RouteBuilder:
         timezone_name: str = ...,
         payload: Union[dict[str, Any], None] = ...,
     ) -> RouteBuilder:
-        """Camel-style ``from(\"cron:*/5 * * * *\")`` — cron periodic trigger (S168 W10 P1-2)."""
+        """Camel-style ``from(\"cron:*/5 * * * *\")`` — cron periodic trigger."""
         ...
 
     def from_csv(self, csv_string: Union[str, None] = ...) -> RouteBuilder:
@@ -1398,7 +1398,7 @@ class RouteBuilder:
         pipeline: Union[list[dict[str, Any]], None] = ...,
         description: Union[str, None] = ...,
     ) -> Self:
-        """Точка входа: маршрут из MongoDB change-streams — S106 W4."""
+        """Точка входа: маршрут из MongoDB change-streams."""
         ...
 
     def from_mqtt(
@@ -1419,7 +1419,7 @@ class RouteBuilder:
         nats_url: str = ...,
         description: Union[str, None] = ...,
     ) -> Self:
-        """Точка входа: маршрут из NATS core (sub, без JetStream) — S106 W4."""
+        """Точка входа: маршрут из NATS core (sub, без JetStream)."""
         ...
 
     def from_nats_js(
@@ -1517,7 +1517,7 @@ class RouteBuilder:
         reconnect_max_retries: Union[int, None] = ...,
         parse_json: bool = ...,
     ) -> _T:
-        """S96 W4: multi-stream SSE consumer — subscribe N URLs параллельно."""
+        """multi-stream SSE consumer — subscribe N URLs параллельно."""
         ...
 
     def from_telegram(
@@ -1554,7 +1554,7 @@ class RouteBuilder:
         marker_dedup: bool = ...,
         description: Union[str, None] = ...,
     ) -> Self:
-        """Точка входа: WebDAV polling-источник (S13 K3 W2, INF-2.8)."""
+        """Точка входа: WebDAV polling-источник (INF-2.8)."""
         ...
 
     def from_webhook(self, path: str, *, method: str = ...) -> RouteBuilder:
@@ -1671,7 +1671,7 @@ class RouteBuilder:
         on_block: str = ...,
         categories: Union[list[str], None] = ...,
     ) -> RouteBuilder:
-        """Content safety через LLM Guard (S27 W2)."""
+        """Content safety через LLM Guard."""
         ...
 
     def hash(self, *, algorithm: str = ...) -> RouteBuilder:
@@ -1956,7 +1956,7 @@ class RouteBuilder:
     def lookup(
         self, key_from: str, *, target: str, result_property: str = ...
     ) -> RouteBuilder:
-        """Chainable lookup DSL method (S168 W10 P1-1, per master prompt)."""
+        """Chainable lookup DSL method (per master prompt)."""
         ...
 
     def loop(
@@ -1984,7 +1984,7 @@ class RouteBuilder:
         replacement: str = ...,
         patterns: Union[list[str], None] = ...,
     ) -> RouteBuilder:
-        """Маскировка PII в request/response (Sprint 8A K1 W4)."""
+        """Маскировка PII в request/response (A K1 W4)."""
         ...
 
     def max_by(self, field: str) -> RouteBuilder:
@@ -2000,7 +2000,7 @@ class RouteBuilder:
     def merge(
         self, source_property: str, *, target_property: str = ..., strategy: str = ...
     ) -> RouteBuilder:
-        """Chainable merge DSL method (S168 W10 P1-1, per master prompt)."""
+        """Chainable merge DSL method (per master prompt)."""
         ...
 
     def middleware(
@@ -2110,7 +2110,7 @@ class RouteBuilder:
         context_property: Union[str, None] = ...,
         result_property: str = ...,
     ) -> RouteBuilder:
-        """Отправка уведомления через NotificationGateway (Wave 8.3)."""
+        """Отправка уведомления через NotificationGateway."""
         ...
 
     def notify_apprise(
@@ -2249,7 +2249,7 @@ class RouteBuilder:
         target_property: Union[str, None] = ...,
         language: str = ...,
     ) -> RouteBuilder:
-        """Reversible PII tokenization через PIITokenizer (S27 W2, ADR-NEW-21)."""
+        """Reversible PII tokenization через PIITokenizer (ADR-NEW-21)."""
         ...
 
     def pii_unmask(
@@ -2261,7 +2261,7 @@ class RouteBuilder:
         scope: str = ...,
         strict: bool = ...,
     ) -> RouteBuilder:
-        """Восстановить PII по ``token_map`` от ``pii_mask`` (S27 W2)."""
+        """Восстановить PII по ``token_map`` от ``pii_mask``."""
         ...
 
     def plan_execute(
@@ -2275,7 +2275,7 @@ class RouteBuilder:
         result_property: str = ...,
         timeout_s: float = ...,
     ) -> RouteBuilder:
-        """Plan-and-Execute agentic pattern с verification + replan (S39 W2)."""
+        """Plan-and-Execute agentic pattern с verification + replan."""
         ...
 
     def plan_execute_with_callbacks(
@@ -2352,7 +2352,7 @@ class RouteBuilder:
         modal: str = ...,
         output_property: str = ...,
     ) -> RouteBuilder:
-        """RAG ingest: добавление документа из body/property в vector store (S11 K3 W2)."""
+        """RAG ingest: добавление документа из body/property в vector store."""
         ...
 
     def rag_query(
@@ -2366,7 +2366,7 @@ class RouteBuilder:
         system_prompt: str = ...,
         output_property: str = ...,
     ) -> RouteBuilder:
-        """RAG query с выбором стратегии retrieval (S11 K3 W3)."""
+        """RAG query с выбором стратегии retrieval."""
         ...
 
     def rag_search(
@@ -2444,7 +2444,7 @@ class RouteBuilder:
         history_property: Union[str, None] = ...,
         timeout_s: float = ...,
     ) -> RouteBuilder:
-        """Generate → Reflect → Refine agentic pattern via workflows (S39 W3)."""
+        """Generate → Reflect → Refine agentic pattern via workflows."""
         ...
 
     def regex(
@@ -2635,27 +2635,27 @@ class RouteBuilder:
         ...
 
     def rpa_click(self, *, selector: str, timeout: float = ...) -> RouteBuilder:
-        """Browser click по CSS/XPath селектору (Cycle 15 / P4-A)."""
+        """Browser click по CSS/XPath селектору (P4-A)."""
         ...
 
     def rpa_extract(
         self, *, selector: str, attribute: Union[str, None] = ...
     ) -> RouteBuilder:
-        """Browser extract text/attribute (Cycle 15 / P4-A)."""
+        """Browser extract text/attribute (P4-A)."""
         ...
 
     def rpa_fill(self, *, selector: str, value: str) -> RouteBuilder:
-        """Browser fill input (Cycle 15 / P4-A)."""
+        """Browser fill input (P4-A)."""
         ...
 
     def rpa_navigate(self, *, url: str) -> RouteBuilder:
-        """Browser navigate через Playwright (Cycle 15 / P4-A)."""
+        """Browser navigate через Playwright (P4-A)."""
         ...
 
     def rpa_screenshot(
         self, *, full_page: bool = ..., path: Union[str, None] = ...
     ) -> RouteBuilder:
-        """Browser screenshot (Cycle 15 / P4-A)."""
+        """Browser screenshot (P4-A)."""
         ...
 
     def run_scenario(self, steps: Union[list[dict], None] = ...) -> RouteBuilder:
@@ -2730,7 +2730,7 @@ class RouteBuilder:
         on_threat: str = ...,
         result_property: str = ...,
     ) -> RouteBuilder:
-        """Сканировать файл AV-бэкендом (Wave 2.4)."""
+        """Сканировать файл AV-бэкендом."""
         ...
 
     def scatter_gather(
@@ -2856,7 +2856,7 @@ class RouteBuilder:
         timeout: float = ...,
         result_property: str = ...,
     ) -> RouteBuilder:
-        """S104 W1 — GET файла с SFTP-сервера."""
+        """GET файла с SFTP-сервера."""
         ...
 
     def sftp_put(
@@ -2871,7 +2871,7 @@ class RouteBuilder:
         timeout: float = ...,
         result_property: str = ...,
     ) -> RouteBuilder:
-        """S104 W1 — PUT файла на SFTP-сервер."""
+        """PUT файла на SFTP-сервер."""
         ...
 
     def shadow_mode(self, processors: list[BaseProcessor]) -> Self:
@@ -2904,7 +2904,7 @@ class RouteBuilder:
         payload_property: Union[str, None] = ...,
         result_property: str = ...,
     ) -> RouteBuilder:
-        """Camel-style fluent для SMTP-публикации (Sprint 3 W1 K3)."""
+        """Camel-style fluent для SMTP-публикации."""
         ...
 
     def sink_file(
@@ -2930,7 +2930,7 @@ class RouteBuilder:
         payload_property: Union[str, None] = ...,
         result_property: str = ...,
     ) -> RouteBuilder:
-        """Camel-style fluent для gRPC unary-вызова (Sprint 3 W1 K3)."""
+        """Camel-style fluent для gRPC unary-вызова."""
         ...
 
     def sink_http(
@@ -2998,7 +2998,7 @@ class RouteBuilder:
         payload_property: Union[str, None] = ...,
         result_property: str = ...,
     ) -> RouteBuilder:
-        """Camel-style fluent для SOAP/WSDL-вызова (Sprint 3 W1 K3)."""
+        """Camel-style fluent для SOAP/WSDL-вызова."""
         ...
 
     def sink_webhook(
@@ -3034,7 +3034,7 @@ class RouteBuilder:
         params_property: Union[str, None] = ...,
         result_property: str = ...,
     ) -> RouteBuilder:
-        """Вызов AI skill через :class:`SkillRegistry.invoke` (S27 W3, ADR-NEW-22)."""
+        """Вызов AI skill через :class:`SkillRegistry.invoke` (ADR-NEW-22)."""
         ...
 
     def sliding_window(
@@ -3084,7 +3084,7 @@ class RouteBuilder:
         result_property: str = ...,
         continue_on_error: bool = ...,
     ) -> RouteBuilder:
-        """SSH remote command execution (Sprint 35)."""
+        """SSH remote command execution."""
         ...
 
     def ssh_exec(
@@ -3114,7 +3114,7 @@ class RouteBuilder:
         parent_workflow_id_property: str = ...,
         parent_correlation_id_property: str = ...,
     ) -> RouteBuilder:
-        """Запуск sub-workflow (fire-and-forget) — S106 W3 / TD-006."""
+        """Запуск sub-workflow (fire-and-forget) — TD-006."""
         ...
 
     def sum_by(self, field: str) -> RouteBuilder:
@@ -3511,7 +3511,7 @@ class RouteBuilder:
         to: str = ...,
         deep_research: bool = ...,
     ) -> RouteBuilder:
-        """K3 S5 W9 — web-поиск через WebSearchService (Tavily/Perplexity/SearXNG)."""
+        """web-поиск через WebSearchService (Tavily/Perplexity/SearXNG)."""
         ...
 
     def webdav(
@@ -3586,7 +3586,7 @@ class RouteBuilder:
     def with_circuit_breaker(
         self, name: str, *, failure_threshold: int = ..., recovery_timeout: float = ...
     ) -> Self:
-        """Переопределяет Circuit Breaker для предыдущего step (S168 W10 P1-4)."""
+        """Переопределяет Circuit Breaker для предыдущего step."""
         ...
 
     def with_connection_pool(

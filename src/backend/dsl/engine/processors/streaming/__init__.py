@@ -1,4 +1,4 @@
-"""Streaming processors package (S53 W2 decomp from streaming.py 737 LOC).
+"""Streaming processors package.
 
 13 classes split into 4 groups:
 - ``windows.py`` (5): _BaseWindow, TumblingWindowProcessor, SlidingWindowProcessor, SessionWindowProcessor, GroupByKeyProcessor
@@ -11,21 +11,21 @@ Backward-compat: ``from src.backend.dsl.engine.processors.streaming import X`` w
 
 from __future__ import annotations
 
-from src.backend.dsl.engine.processors.streaming.message_meta import (  # S53 W2
+from src.backend.dsl.engine.processors.streaming.message_meta import (
     CorrelationIdProcessor,
     MessageExpirationProcessor,
     SchemaRegistryValidator,
 )
-from src.backend.dsl.engine.processors.streaming.operations import (  # S53 W2
+from src.backend.dsl.engine.processors.streaming.operations import (
     ChannelPurgerProcessor,
     SamplingProcessor,
 )
-from src.backend.dsl.engine.processors.streaming.reliability import (  # S53 W2
+from src.backend.dsl.engine.processors.streaming.reliability import (
     DurableSubscriberProcessor,
     ExactlyOnceProcessor,
     ReplyToProcessor,
 )
-from src.backend.dsl.engine.processors.streaming.windows import (  # S53 W2
+from src.backend.dsl.engine.processors.streaming.windows import (
     GroupByKeyProcessor,
     SessionWindowProcessor,
     SlidingWindowProcessor,

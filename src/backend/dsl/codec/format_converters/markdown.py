@@ -1,4 +1,4 @@
-"""S58 W3 — markdown.py part of format_converters decomp.
+"""markdown.py part of format_converters decomp.
 
 Classes: MarkdownToHtmlProcessor, HtmlToMarkdownProcessor.
 

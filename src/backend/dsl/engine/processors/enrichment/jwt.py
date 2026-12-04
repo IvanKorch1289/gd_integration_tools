@@ -1,4 +1,4 @@
-"""S61 W2 — jwt.py part of enrichment decomp.
+"""jwt.py part of enrichment decomp.
 
 Classes: JwtSignProcessor, JwtVerifyProcessor.
 

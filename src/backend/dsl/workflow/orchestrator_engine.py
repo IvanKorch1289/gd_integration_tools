@@ -1,4 +1,4 @@
-"""OrchestratorEngine — runtime маршрутизация задач между агентами (S28 W4).
+"""OrchestratorEngine — runtime маршрутизация задач между агентами.
 
 План Agent DSL + Memory Orchestration Layer, Phase 4.
 
@@ -60,7 +60,7 @@ class RoutingResult:
 
 
 class OrchestratorEngine:
-    """Engine маршрутизации задач между агентами (S28 W4).
+    """Engine маршрутизации задач между агентами.
 
     Использует JMESPath для evaluate ``RoutingRule.when`` условий
     относительно task input.

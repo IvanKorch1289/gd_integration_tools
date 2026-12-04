@@ -2,7 +2,7 @@
 # ruff: noqa: S301 — false positive (controlled pattern)
 
 
-"""S63 W3 — formats.py part of marshal decomp.
+"""formats.py part of marshal decomp.
 
 5 data format classes (Json/Xml/Csv/MessagePack/Pickle) + 3 helpers.
 """
@@ -13,7 +13,7 @@ import csv
 import io
 import json
 import pickle  # nosec B403 — internal cache serialization (controlled data)
-import xml.etree.ElementTree as _ET_Builder  # nosec B405 — read-only well-formed XML parsing (no external feeds)  # S44 W30: defusedxml has no Element/SubElement/indent/tostring (only safe-parsing helpers). Use stdlib for XML construction.
+import xml.etree.ElementTree as _ET_Builder  # nosec B405 — read-only well-formed XML parsing (no external feeds) # defusedxml has no Element/SubElement/indent/tostring (only safe-parsing helpers). Use stdlib for XML construction.
 from typing import Any
 
 # P0-S6 (audit 2026-08-19): B314 fix — defusedxml для защиты от XXE.
@@ -29,9 +29,7 @@ from src.backend.core.logging import get_logger
 # untrusted input — defusedxml для marshal и unmarshal paths.
 # ADR-0419: pickle десериализуется через restricted_unpickler (whitelist).
 from src.backend.core.security.restricted_unpickler import safe_loads
-from src.backend.dsl.engine.processors.eip.marshal.base import (
-    DataFormat,  # S63 W3: cross-import
-)
+from src.backend.dsl.engine.processors.eip.marshal.base import DataFormat
 
 _log = get_logger(__name__)
 
@@ -124,7 +122,7 @@ class XmlDataFormat(DataFormat):
     def marshal(self, body: Any) -> bytes:
         """Encode dict → XML bytes с XML declaration.
 
-        S44 W30: defusedxml.ElementTree doesn't expose Element/SubElement/
+        defusedxml.ElementTree doesn't expose Element/SubElement/
         indent/tostring (only safe-parsing helpers). Use stdlib's
         ``xml.etree.ElementTree`` for XML construction (safe — no XXE
         risk when BUILDING XML, only when parsing untrusted input).

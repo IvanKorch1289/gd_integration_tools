@@ -1,4 +1,4 @@
-"""Express DSL процессоры (Wave 4.2).
+"""Express DSL процессоры.
 
 Публичный re-export::
 

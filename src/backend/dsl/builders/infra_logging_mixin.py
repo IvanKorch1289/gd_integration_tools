@@ -1,6 +1,6 @@
 """InfraLoggingMixin — DSL builders для infrastructure logging processors.
 
-Cycle 170 (ADR-0356): добавлен mixin для интеграции ``InfraLogWriteProcessor``
+(ADR-0356): добавлен mixin для интеграции ``InfraLogWriteProcessor``
 с :class:`RouteBuilder`. Раньше процессор был задекларирован через
 ``@processor(\"infra_log_write\", namespace=\"infra\", ...)``, но
 отсутствовал как метод builder'а → YAML вызов падал с

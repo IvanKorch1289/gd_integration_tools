@@ -1,4 +1,4 @@
-"""Compatibility shim для legacy migration tests (W2 P0-3).
+"""Compatibility shim для legacy migration tests.
 
 Canonical: ``dsl/engine/processors/event_store/`` — типы и хранилище.
 Legacy: ``dsl/processors/event_store/processor.py`` — EventStoreProcessor

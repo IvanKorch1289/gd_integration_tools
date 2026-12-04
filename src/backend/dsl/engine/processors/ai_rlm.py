@@ -1,6 +1,5 @@
 """AI RLM Processor — Recursive Language Model processor.
 
-Wave [wave:rlm-toolkit]
 K-ARCH-2: AI/RAG/agents with MCP-server.
 
 Implements the RLM (Recursive Language Model) approach from the paper:
@@ -164,7 +163,7 @@ class AIRLMProcessor(BaseProcessor):
             else:
                 result = await self._execute_direct(ctx, query)
         except Exception as exc:
-            # Round 14 fix: include ``exc`` в log message (stdlib idiom:
+            # include ``exc`` в log message (stdlib idiom:
             # format-args style; traceback добавлен автоматически через
             # ``logger.exception`` + ``exc_info=True``).
             logger.exception("ai_rlm execution failed: %s", exc)
@@ -315,7 +314,7 @@ class AIRLMProcessor(BaseProcessor):
     def _estimate_tokens(self, text: str) -> int:
         """Token estimation via heuristic (4 chars per token).
 
-        S156 W9: removed tiktoken try/except — tiktoken's BPE
+        removed tiktoken try/except — tiktoken's BPE
         significantly underestimates for repeated-character text
         ('a' * 400 → 50 tokens, but test contract expects 100 via
         ~4 chars/token heuristic). Use the simpler formula for

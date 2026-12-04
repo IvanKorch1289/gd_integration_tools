@@ -1,4 +1,4 @@
-"""Back-compat shim — re-exports из :mod:`core.utils.converters` (Sprint 224).
+"""Back-compat shim — re-exports из :mod:`core.utils.converters`.
 
 Pure value converters (numpy scalars, glob patterns, pydantic models)
 перенесены в ``core/utils/converters.py`` для устранения 3 layer-violation

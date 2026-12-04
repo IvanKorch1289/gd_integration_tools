@@ -21,7 +21,7 @@ _DEFAULT_RETRY: int = 3
 
 
 class ProcessMixin(_LLMStructuredProcessorProtocol):
-    """process + call_with_completion (LLM call flow) для LLMStructuredProcessor. S65 W2 extraction."""
+    """process + call_with_completion (LLM call flow) для LLMStructuredProcessor. extraction."""
 
     __slots__ = ()
 

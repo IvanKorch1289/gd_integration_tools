@@ -97,7 +97,7 @@ class LoanEligibilityProcessor(_BankingAIProcessor):
         exchange.set_property("loan_max_amount", result.max_amount)
 
     def _build_prompt(self, body: dict[str, Any]) -> str:
-        # S227 cycle 14 (D432): per-field 1000-char truncation prevents
+        # (D432): per-field 1000-char truncation prevents
         # prompt-injection via oversized string fields + matches the
         # document.py pattern. Each field is truncated to keep prompt total
         # bounded.
@@ -127,7 +127,7 @@ class LoanEligibilityProcessor(_BankingAIProcessor):
     async def _check_capability(
         self, exchange: Exchange[Any], context: ExecutionContext
     ) -> bool:
-        """Verify capability (S190 — unified facade pattern).
+        """Verify capability (unified facade pattern).
 
         Мигрировано с inline gate.check() на CapabilityFacade.check_or_raise()
         для unified capability semantics + plugin attribution.

@@ -1,4 +1,4 @@
-"""S66 W2 — registers_integrations.py part of setup.py decomp.
+"""registers_integrations.py part of setup.py decomp.
 
 integration registrations (AI, analytics, search, RAG, etc.).
 

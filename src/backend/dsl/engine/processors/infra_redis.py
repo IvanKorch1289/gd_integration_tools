@@ -1,4 +1,4 @@
-"""DSL processor ``infra_redis`` (Sprint 170 M2 Phase 2).
+"""DSL processor ``infra_redis``.
 
 Redis operations через facade_get_redis_client::
 

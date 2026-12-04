@@ -3,7 +3,7 @@
 #   from __init__ (not user input), values bound via :param placeholders)
 """Batch DB processors — INSERT / UPDATE / DELETE через SQLAlchemy core.
 
-ADR-0418 (волна 24) — что закрывает этот модуль:
+ADR-0418 — что закрывает этот модуль:
 
 * **Capability-гейт.** ``required_capability = "db.write"`` + ``auth_check``
   (тот же канон, что у ``db_crud`` / ``db_query``). Раньше шаг писал в любую
@@ -39,7 +39,7 @@ from src.backend.dsl.engine.processors.base import BaseProcessor, handle_process
 
 # Канонический квотер идентификаторов — тот же, что в ``db_crud``
 # (ADR-0382): кавычки по правилам диалекта целевой СУБД. Дублировать
-# реализацию в третьем месте нельзя (Wave 13/Q13 — канонизация
+# реализацию в третьем месте нельзя (Q13 — канонизация
 # SQL-хелперов). Приватное имя — сознательный компромисс: оба модуля в
 # одном пакете ``dsl.engine.processors``.
 from src.backend.dsl.engine.processors.db_crud import _quote_identifier as _quote
@@ -81,7 +81,7 @@ _get_external_db_registry = None
 def _lazy_get_external_db_registry():
     global _get_external_db_registry
     if _get_external_db_registry is None:
-        # S75 M2-#11 batch 10: DI provider вместо inline infrastructure import.
+        # DI provider вместо inline infrastructure import.
         from src.backend.core.di.providers.db import get_external_db_registry_provider
 
         _get_external_db_registry = get_external_db_registry_provider
@@ -400,7 +400,7 @@ class BatchInsertProcessor(BaseProcessor):
 class BatchUpdateProcessor(BaseProcessor):
     """Batch UPDATE через SQLAlchemy core (executemany per column-group).
 
-    S66 W4: docstring clarification (vs analysis P1-5 claim "один UPDATE per item").
+    docstring clarification (vs analysis P1-5 claim "один UPDATE per item").
 
     Реально:
     * Items группируются по ``frozenset(update_columns)`` (идентичный

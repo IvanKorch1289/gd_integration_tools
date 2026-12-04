@@ -1,4 +1,4 @@
-"""S61 W2 — geo_ip.py part of enrichment decomp.
+"""geo_ip.py part of enrichment decomp.
 
 Classes: GeoIpProcessor.
 

@@ -1,4 +1,4 @@
-"""DSL processor ``infra_s3`` (Sprint 170 M2 Phase 2).
+"""DSL processor ``infra_s3``.
 
 S3/MinIO operations через StorageFacade::
 
@@ -6,7 +6,7 @@ S3/MinIO operations через StorageFacade::
         key: reports/2026.pdf
         to: body.content
 
-Wave 13 (Q6): процессор больше не обходит фасад. Раньше storage
+(Q6): процессор больше не обходит фасад. Раньше storage
 поднимался напрямую через ``get_object_storage_class()(context)``
 (и вообще был нерабочим — модуль ``infrastructure.storage.object_storage``
 не существует), из-за чего ``_assert_read`` не вызывался и capability

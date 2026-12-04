@@ -34,7 +34,7 @@ business-helpers (tenant_scope/cost_tracker/outbox/mask/compliance_labels),
 
 
 class ComplianceMixin(_RouteBuilderProtocol):
-    """multi-tenant + compliance (tenant_scope, mask, compliance_labels, lineage) для RouteBuilder. S57 W1 extraction."""
+    """multi-tenant + compliance (tenant_scope, mask, compliance_labels, lineage) для RouteBuilder. extraction."""
 
     __slots__ = ()
 

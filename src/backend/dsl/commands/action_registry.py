@@ -4,7 +4,7 @@
 action-команд. Каждый action привязан к сервису и методу,
 которые вызываются при поступлении ``ActionCommandSchema``.
 
-Wave 14.1.B (Phase B) — расширение реестра под Gateway-функциональность:
+B (Phase B) — расширение реестра под Gateway-функциональность:
 
 * parallel storage метаданных (:class:`ActionMetadata`) рядом с
   существующим хранилищем :class:`ActionHandlerSpec`;
@@ -258,7 +258,7 @@ class ActionHandlerRegistry:
     единый ``dispatch()`` для вызова из любого entrypoint
     (HTTP, stream, gRPC, DSL pipeline).
 
-    Wave 14.1.B: дополнительно хранит ``action_name`` ->
+    B: дополнительно хранит ``action_name`` ->
     :class:`ActionMetadata` (parallel storage) и упорядоченный
     список middleware. Метаданные используются Gateway-слоем
     (W14.1.A контракт :class:`ActionGatewayDispatcher`) и developer
@@ -311,7 +311,7 @@ class ActionHandlerRegistry:
                 # оставался пустым, и контракт метаданных («transports —
                 # непустой кортеж») выполнялся только для REST-action'ов —
                 # проверка зависела от того, успел ли до теста выполниться
-                # bootstrap (order-dependent падение, волна 33).
+                # bootstrap (order-dependent падение).
                 transports=("internal",),
             )
 
@@ -374,7 +374,7 @@ class ActionHandlerRegistry:
                 f"metadata.action={metadata.action!r} != action={action!r}"
             )
 
-        # Cycle 133: atomic re-registration conflict check (BEFORE any
+        # atomic re-registration conflict check (BEFORE any
         # mutation — ensures ``test_conflict_does_not_mutate_registry``
         # passes with state intact on raise).
         #
@@ -575,7 +575,7 @@ class ActionHandlerRegistry:
         method = getattr(service, spec.service_method)
 
         if spec.payload_model is not None:
-            # Cycle 132: validate even on empty payload (previously
+            # validate even on empty payload (previously
             # ``and command.payload`` skipped validation on falsy
             # dict, which masked required-field violations on
             # empty commands).

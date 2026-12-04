@@ -81,7 +81,7 @@ class DSLLinter:
         return issues
 
     def _check_dead_code(self, pipeline: Pipeline, issues: list[LintIssue]) -> None:
-        """W001: процессоры после stop/fail — dead code."""
+        """процессоры после stop/fail — dead code."""
         stop_idx = None
         for i, p in enumerate(pipeline.processors):
             type_name = type(p).__name__
@@ -107,7 +107,7 @@ class DSLLinter:
 
             known_actions = set(action_handler_registry.list_actions())
         except ImportError as exc:
-            # D-AUDIT-12601 fix (cycle 126): narrow от bare
+            # D-AUDIT-12601 fix: narrow от bare
             # 'except Exception: _' (swallow'ил SystemExit/KeyboardInterrupt)
             # до конкретного ImportError от registry module. Soft-fail
             # behavior сохранён (если registry недоступен — skip check).
@@ -138,7 +138,7 @@ class DSLLinter:
                     )
 
     def _check_pii_order(self, pipeline: Pipeline, issues: list[LintIssue]) -> None:
-        """W002: LLM вызов без sanitize_pii до него."""
+        """LLM вызов без sanitize_pii до него."""
         sanitize_idx = None
         for i, p in enumerate(pipeline.processors):
             name = type(p).__name__
@@ -179,7 +179,7 @@ class DSLLinter:
     def _check_property_usage(
         self, pipeline: Pipeline, issues: list[LintIssue]
     ) -> None:
-        """W003: set_property результаты не используются."""
+        """set_property результаты не используются."""
         # Собираем все установленные свойства: key -> processor_index
         set_props: dict[str, int] = {}
         for i, p in enumerate(pipeline.processors):

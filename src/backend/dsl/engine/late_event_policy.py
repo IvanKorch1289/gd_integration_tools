@@ -1,4 +1,4 @@
-"""W14.3 — обработка late events в DSL-процессорах.
+"""обработка late events в DSL-процессорах.
 
 Применение :class:`LatePolicy` к одному ``Exchange``:
 

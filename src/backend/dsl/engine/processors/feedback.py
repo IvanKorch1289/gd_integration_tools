@@ -1,4 +1,4 @@
-"""FeedbackProcessor — DSL step ``.record_feedback()`` (S10 K4 W2).
+"""FeedbackProcessor — DSL step ``.record_feedback``.
 
 Записывает feedback по результату выполнения route/workflow в
 :class:`~src.backend.services.ai.feedback.feedback_service.AIFeedbackService`.

@@ -1,4 +1,4 @@
-"""S93 W5 — ForkJoinProcessor: explicit join semantics поверх ParallelProcessor.
+"""ForkJoinProcessor: explicit join semantics поверх ParallelProcessor.
 
 DSL-процессор, оборачивающий ``ParallelProcessor`` и применяющий aggregation
 стратегию к результатам веток.

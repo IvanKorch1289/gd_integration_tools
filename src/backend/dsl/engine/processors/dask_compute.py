@@ -1,4 +1,4 @@
-"""Wave 7.1 — DSL-процессор Dask compute для тяжёлых job'ов.
+"""DSL-процессор Dask compute для тяжёлых job'ов.
 
 Поддерживаемые формы graph (декларативные, для YAML/builder):
 
@@ -20,7 +20,7 @@ from __future__ import annotations
 import importlib
 from typing import TYPE_CHECKING, Any, ClassVar
 
-from src.backend.core.di.providers.db import get_dask_backend_provider  # S68 M2-#11
+from src.backend.core.di.providers.db import get_dask_backend_provider
 from src.backend.core.types.side_effect import SideEffectKind
 from src.backend.dsl.engine.processors.base import BaseProcessor
 
@@ -49,7 +49,7 @@ def _resolve_callable(dotted: str) -> Callable[..., Any]:
 
 
 class DaskComputeProcessor(BaseProcessor):
-    """Wave 7.1 — выполнение dask-graph над ``body``.
+    """выполнение dask-graph над ``body``.
 
     Args:
         graph: Список шагов. Каждый шаг — dict вида ``{"op": "...", "fn": "..."}``.

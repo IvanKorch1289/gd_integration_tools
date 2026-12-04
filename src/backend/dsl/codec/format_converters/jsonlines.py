@@ -1,4 +1,4 @@
-"""S58 W3 — jsonlines.py part of format_converters decomp.
+"""jsonlines.py part of format_converters decomp.
 
 Classes: JsonLinesEncodeProcessor, JsonLinesDecodeProcessor.
 

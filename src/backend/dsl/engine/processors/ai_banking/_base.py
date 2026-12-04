@@ -1,9 +1,8 @@
-"""Banking AI base processor (S50 W3 extraction).
+"""Banking AI base processor.
 
 Extracted from ``ai_banking.py`` god-file (828 LOC).
 Backward-compat: re-exported via ``ai_banking/__init__.py``.
 
-S190: добавлен helper ``_check_capability_via_facade`` для миграции
 inline ``gate.check()`` pattern → unified ``CapabilityFacade.check_or_raise``.
 """
 
@@ -35,7 +34,7 @@ class _BankingAIProcessor(BaseProcessor):
     COST_PER_1K_TOKENS: float = 0.02
 
     async def _check_capability_via_facade(self, exchange: Exchange[Any]) -> bool:
-        """S190: unified capability check через CapabilityFacade.
+        """unified capability check через CapabilityFacade.
 
         Заменяет inline ``gate.check(self.capability, scope=None)`` pattern
         в banking processors на единый facade call. Преимущества:
@@ -146,7 +145,7 @@ class _BankingAIProcessor(BaseProcessor):
                 parsed = orjson.loads(text[start:end])
                 return output_model.model_validate(parsed)
             except (ValueError, TypeError, orjson.JSONDecodeError) as parse_exc:
-                # cycle-9/D-AUDIT-1723: narrow exceptions + observability.
+                # D-AUDIT-1723: narrow exceptions + observability.
                 # ValueError — malformed JSON, TypeError — wrong payload
                 # type, orjson.JSONDecodeError (subclass of ValueError)
                 # — explicitly captured for clarity.

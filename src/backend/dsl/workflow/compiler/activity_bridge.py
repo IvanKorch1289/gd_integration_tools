@@ -1,6 +1,6 @@
 """Activity Bridge — обёртки DSL action-handlers в Temporal ``@activity.defn``.
 
-План V16.1 §4 Sprint 4 (К3): existing action-handlers
+План V16.1 §4 (К3): existing action-handlers
 (:mod:`dsl.commands.setup.register_action_handlers`) автоматически
 становятся Temporal-activities. Это убирает необходимость дублировать
 бизнес-логику между REST/gRPC/MQ и workflow-движком.
@@ -61,7 +61,7 @@ __all__ = (
 
 _logger = get_logger("workflow.compiler.activity_bridge")
 
-# Stable activity names for LangGraph Checkpointer integration (S100 W1).
+# Stable activity names for LangGraph Checkpointer integration.
 # These activities are NOT in any declaration — they are called by name from
 # ``compile_agent_invoke_step`` when ``durable=True``. Worker must register
 # them via :func:`register_langgraph_checkpoint_activities`.
@@ -93,7 +93,7 @@ INTERNAL_ACTIVITY_NAMES: frozenset[str] = frozenset(
 
 
 async def _agent_invoke_activity(payload: dict[str, Any]) -> Any:
-    """Temporal activity-обёртка для вызова AIGateway.invoke (S27 W6).
+    """Temporal activity-обёртка для вызова AIGateway.invoke.
 
     Выполняет stateless AI-инвокацию вне workflow-sandbox'а.
     Payload содержит сериализованный :class:`AIRequest` как dict.
@@ -108,7 +108,7 @@ async def _agent_invoke_activity(payload: dict[str, Any]) -> Any:
 
 
 async def _langgraph_checkpoint_get_activity(thread_id: str) -> dict[str, Any] | None:
-    """Temporal activity для чтения LangGraph checkpoint по ``thread_id`` (S100 W1).
+    """Temporal activity для чтения LangGraph checkpoint по ``thread_id``.
 
     Выполняется вне workflow-sandbox'а, поэтому может делать DB I/O.
     Используется в :func:`compile_agent_invoke_step` для resume в
@@ -131,7 +131,7 @@ async def _langgraph_checkpoint_get_activity(thread_id: str) -> dict[str, Any] |
 
 
 async def _langgraph_checkpoint_put_activity(state: dict[str, Any]) -> bool:
-    """Temporal activity для записи LangGraph checkpoint (S100 W1).
+    """Temporal activity для записи LangGraph checkpoint.
 
     Best-effort persist: при недоступности saver или ошибке записи
     возвращает ``False`` (НЕ raise) — durable mode degraded до
@@ -261,7 +261,7 @@ async def _workflow_checkpoint_put_activity(payload: dict[str, Any]) -> dict[str
 
 
 def register_langgraph_checkpoint_activities(bridge: ActivityBridge) -> None:
-    """Регистрирует LangGraph checkpoint activities в bridge (S100 W1).
+    """Регистрирует LangGraph checkpoint activities в bridge.
 
     Worker-инициализатор должен вызвать эту функцию ДО
     :meth:`ActivityBridge.decorate` чтобы checkpoint activities попали
@@ -483,7 +483,7 @@ class ActivityBridge:
                 wrapper = _agent_invoke_activity
                 wrapper.__activity_name__ = action_id  # type: ignore[attr-defined]
             elif action_id == LANGGRAPH_CHECKPOINT_GET_ACTIVITY:
-                # S100 W1: direct binding, чтобы cache identity match
+                # direct binding, чтобы cache identity match
                 # ``is _langgraph_checkpoint_get_activity`` (тесты).
                 wrapper = _langgraph_checkpoint_get_activity
                 wrapper.__activity_name__ = action_id  # type: ignore[attr-defined]
@@ -571,7 +571,7 @@ class ActivityBridge:
             self._cache[action_id] = decorated
 
 
-# D-AUDIT-10501 fix (cycle 105, WORKFLOW-P2-001): removed dead
+# D-AUDIT-10501 fix (WORKFLOW-P2-001): removed dead
 # helper _iter_activity_names (определён 'для backward-compat' но
 # не использовался НИГДЕ кроме собственного определения — verified
 # через 'grep -rn _iter_activity_names src/ tests/'). Внутренний

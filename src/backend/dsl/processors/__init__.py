@@ -4,36 +4,34 @@ Domain-specific standalone processors (не engine-processors). Каждый
 процессор наследует :class:`BaseProcessor` из engine.processors и
 предоставляет fluent-цепочку через :mod:`builders.base`.
 
-W2 P0-3 (cycle 152): single-file + subpackage processors мигрированы в
+single-file + subpackage processors мигрированы в
 ``src.backend.dsl.engine.processors``. Этот модуль — re-export hub,
 импортирующий напрямую из canonical location (НЕ через legacy shim),
 чтобы избежать DeprecationWarning при импорте :mod:`dsl.processors`
 (как часто делается downstream tooling'ом).
 
-Sprint 36+:
-
-* :class:`BatchProcessor` — bulk insert/update/delete с chunking (S39 W3b).
+* :class:`BatchProcessor` — bulk insert/update/delete с chunking.
 * :class:`PlanExecuteProcessor` — Plan-and-Execute agentic pattern (v17 §2.1 #2).
 * :class:`SagaLRAProcessor` (legacy, mixin-based) — Saga LRA coordinator
-  (S38 W3). Это **другая реализация**, не дубликат — Phase 2 ADR pending.
+. Это **другая реализация**, не дубликат — Phase 2 ADR pending.
 
 .. deprecated::
     :class:`ClaimCheckProcessor` more полно реализован в
     :class:`src.backend.dsl.engine.processors.eip.transformation.ClaimCheckProcessor`
-    (Redis + S3 composite, mode="store"/"retrieve"). Старый S38 W1 SLIM S3-only
+    (Redis + S3 composite, mode="store"/"retrieve"). Старый SLIM S3-only
     variant удалён в S63 W2 (dedup).
 
-Refs: ADR-0313 (W2 P0-3 Phase 1A pilot), ADR-0314 (Phase 1B), ADR-0315 (Phase 1C).
+Refs: ADR-0313 (Phase 1A pilot), ADR-0314 (Phase 1B), ADR-0315 (Phase 1C).
 """
 
 from __future__ import annotations
 
-# W2 P0-3: импортируем напрямую из canonical location (НЕ через legacy shim)
+# импортируем напрямую из canonical location (НЕ через legacy shim)
 # чтобы избежать DeprecationWarning на каждом import :mod:`dsl.processors`.
 from src.backend.dsl.engine.processors.batch_processor import BatchProcessor
 from src.backend.dsl.engine.processors.data_lineage import DataLineageProcessor
 
-# W2 P0-3 Phase 1C: event_store/ и idp_pipeline_processor/ subpackages.
+# Phase 1C: event_store/ и idp_pipeline_processor/ subpackages.
 # Re-export from canonical subpackage (НЕ через legacy shim).
 from src.backend.dsl.engine.processors.event_store import (
     CommandBus,
@@ -68,7 +66,7 @@ from src.backend.dsl.engine.processors.router_specialist_processor import (
     RouterSpecialistProcessor,
 )
 
-# W2 P0-3 Phase 2: SagaLRAProcessor canonical — saga_lra_processor subpackage
+# SagaLRAProcessor canonical — saga_lra_processor subpackage
 # (mixin-based, state machine с 5 states + SagaCompensationError/SagaLRAError).
 # Это ДРУГАЯ реализация, не дубликат current saga_lra.py (single-file).
 from src.backend.dsl.engine.processors.saga_lra_processor import (

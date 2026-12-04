@@ -1,4 +1,4 @@
-"""S57 W3 — partition.py part of collection EIP decomp.
+"""partition.py part of collection EIP decomp.
 
 Classes: PartitionProcessor, OrElseProcessor, FlattenProcessor, UniqueProcessor.
 

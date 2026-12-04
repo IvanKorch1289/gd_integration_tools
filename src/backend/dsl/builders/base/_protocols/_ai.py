@@ -1,11 +1,11 @@
-"""AI/Workflow RouteBuilder contracts (W9 P2-13 split).
+"""AI/Workflow RouteBuilder contracts.
 
 AI/ML + Temporal workflow + agent DSL семейство — все операции AI/agent/
 workflow: LLM/RAG/inference/structured_output, Temporal orchestration
 (invoke/cancel/sub/cron), agent graph/memory/skills.
 
 ADR-0320: вынесено из ``_protocols.py`` (1094 LOC god-module) в отдельный
-sub-module ``_ai.py`` как часть W9 P2-13 (god-object decomposition).
+sub-module ``_ai.py`` как часть (god-object decomposition).
 """
 
 from __future__ import annotations

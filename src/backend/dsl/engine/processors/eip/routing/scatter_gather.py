@@ -1,4 +1,4 @@
-"""S63 W2 — scatter_gather.py part of routing decomp.
+"""scatter_gather.py part of routing decomp.
 
 Classes: ScatterGatherProcessor.
 

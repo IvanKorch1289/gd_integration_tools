@@ -1,6 +1,6 @@
 # ruff: noqa: S105 — false positive (config field name, not a password)
 
-"""S57 W4 — messaging.py part of sink_publish decomp.
+"""messaging.py part of sink_publish decomp.
 
 Classes: MqPublishProcessor, WsPublishProcessor, MqttPublishProcessor.
 
@@ -13,7 +13,7 @@ import json
 from dataclasses import dataclass
 from typing import Any
 
-# S164 W40: MqttSettings import (was missing — sibling's MQTT processor
+# MqttSettings import (was missing — sibling's MQTT processor
 # referenced undefined symbol). Per Rule 8 (no dead code) + Rule 15
 # (zero TD): fix import.
 from src.backend.core.config.services.mqtt import MqttSettings
@@ -58,7 +58,7 @@ class MqPublishProcessor(BaseProcessor):
     @handle_processor_error
     async def process(self, exchange: Exchange[Any], context: ExecutionContext) -> None:
         """Конструирует :class:`MqSink` и публикует ``payload``."""
-        # S87 M2-#11 final batch: DI provider.
+        # DI provider.
         from src.backend.core.di.providers.cache import get_mq_sink_class_provider
 
         MqSink = get_mq_sink_class_provider()
@@ -121,7 +121,7 @@ class WsPublishProcessor(BaseProcessor):
     @handle_processor_error
     async def process(self, exchange: Exchange[Any], context: ExecutionContext) -> None:
         """Конструирует :class:`WsSink` и публикует payload."""
-        # S87 M2-#11 final batch: DI provider.
+        # DI provider.
         from src.backend.core.di.providers.cache import get_ws_sink_class_provider
 
         WsSink = get_ws_sink_class_provider()
@@ -242,7 +242,7 @@ class MqttPublishProcessor(BaseProcessor):
         }
         if self._username is not None:
             spec["username"] = self._username
-        # Cycle 20 P1-3: never serialize runtime password.
+        # never serialize runtime password.
         if self._password is not None:
             # ``password`` dict key; value is the redacted placeholder
             # string, runtime secret is never serialized.

@@ -1,4 +1,4 @@
-"""S66 W1 — cqrs.py part of event_store decomp.
+"""cqrs.py part of event_store decomp.
 
 CQRS bus (Projection + CommandBus + QueryBus + CQRSMixin).
 
@@ -16,10 +16,7 @@ from src.backend.dsl.engine.processors.event_store.store import (
     EventStore,
     InMemoryEventStore,
 )
-from src.backend.dsl.engine.processors.event_store.types import (  # S66 W1: cross-import
-    Event,
-    EventStream,
-)
+from src.backend.dsl.engine.processors.event_store.types import Event, EventStream
 
 if TYPE_CHECKING:
     from src.backend.dsl.builders.base import RouteBuilder

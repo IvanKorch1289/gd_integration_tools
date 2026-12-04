@@ -35,7 +35,7 @@ from src.backend.dsl.engine.processors.idp_pipeline_processor._protocol import (
 
 
 class SerializationMixin(_IDPPipelineProtocol):
-    """spec serialization (to_spec) для IDPPipelineProcessor. S65 W4 extraction."""
+    """spec serialization (to_spec) для IDPPipelineProcessor. extraction."""
 
     __slots__ = ()
 

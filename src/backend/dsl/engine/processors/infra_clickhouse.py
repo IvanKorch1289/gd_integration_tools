@@ -1,4 +1,4 @@
-"""DSL processor ``infra_clickhouse_query`` (Sprint 170 M2 Phase 3).
+"""DSL processor ``infra_clickhouse_query``.
 
 ClickHouse analytical queries через facade::
 

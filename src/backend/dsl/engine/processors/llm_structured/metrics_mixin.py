@@ -17,7 +17,7 @@ _DEFAULT_RETRY: int = 3
 
 
 class MetricsMixin(_LLMStructuredProcessorProtocol):
-    """cost estimation + token extraction для LLMStructuredProcessor. S65 W2 extraction."""
+    """cost estimation + token extraction для LLMStructuredProcessor. extraction."""
 
     __slots__ = ()
 

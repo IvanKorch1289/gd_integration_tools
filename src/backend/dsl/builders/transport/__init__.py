@@ -1,8 +1,8 @@
 """Transport / Storage / Sink mixin для RouteBuilder.
 
 Decomposed в S84 W2 (B1, ADR-0107 pending):
-- ``sinks.py`` — 10 sink_* методов (S84 W2 B1 extraction)
-- persistence / scheduling / sources / proxy / external — S85+ backlog
+- ``sinks.py`` — 10 sink_* методов (B1 extraction)
+- persistence / scheduling / sources / proxy / external — backlog
 
 Backward-compat: ``from src.backend.dsl.builders.transport import TransportMixin``
 работает как раньше (MRO композитный).
@@ -36,7 +36,7 @@ class TransportMixin(
 
     Stateless: миксин использует ``self._add`` / ``self._add_lazy`` через
     MRO; собственных полей не содержит. 10 ``sink_*`` методов вынесены в
-    :class:`SinksMixin` (S84 W2 B1 extraction, ADR-0107). Контракт см. в ``base.py``.
+    :class:`SinksMixin` (B1 extraction, ADR-0107). Контракт см. в ``base.py``.
     """
 
     __slots__ = ()

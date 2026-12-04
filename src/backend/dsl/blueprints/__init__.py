@@ -1,6 +1,6 @@
 """DSL Blueprints — каталог готовых шаблонов интеграционных pipeline.
 
-Sprint 7 / K3 — миграция legacy-модулей в пакет:
+миграция legacy-модулей в пакет:
 
 * ``_python_blueprints`` — Python-функции (api_normalize_persist_webhook,
   cdc_enrich_publish, file_watch_parse_validate_action,

@@ -32,7 +32,7 @@ class NotifyMixin:
         context_property: str | None = None,
         result_property: str = "notify_result",
     ) -> RouteBuilder:
-        """Отправка уведомления через NotificationGateway (Wave 8.3).
+        """Отправка уведомления через NotificationGateway.
 
         Args:
             channel: ``email|sms|slack|teams|telegram|webhook|express``.
@@ -255,7 +255,7 @@ class NotifyMixin:
     ) -> RouteBuilder:
         """Выполняет remote-команду через SSH (asyncssh).
 
-        Wave: ``[wave:s35/gap-int-2-ssh-processor]``. Использует
+        Wave: ````. Использует
         :class:`SshCommandProcessor` для выполнения команд на удалённых
         SSH-серверах из DSL-маршрутов.
 

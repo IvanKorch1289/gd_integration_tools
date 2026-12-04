@@ -17,7 +17,7 @@ if TYPE_CHECKING:
 
 
 class PersistenceMixin:
-    """Mixin: 9 db/file/storage методов (S84 W2 B2 extraction)."""
+    """Mixin: 9 db/file/storage методов (B2 extraction)."""
 
     __slots__ = ()
 
@@ -31,7 +31,7 @@ class PersistenceMixin:
         result_property: str = "sp_result",
         dialect: str | None = None,
     ) -> RouteBuilder:
-        """K3 S5 W8 — вызвать stored procedure через ExternalDatabaseRegistry.
+        """вызвать stored procedure через ExternalDatabaseRegistry.
 
         Args:
             profile: Профиль внешней БД из ``settings.external_databases``.
@@ -44,7 +44,7 @@ class PersistenceMixin:
             result_property: Куда положить result-set.
             dialect: ``postgres`` / ``mssql`` / ``oracle`` / ``mysql`` / ``db2``.
                 Если не задан (``None``) — диалект выводится из типа СУБД
-                профиля. Cycle 172 (HIGH-14): дефолт был ``"postgres"`` для
+                профиля. (HIGH-14): дефолт был ``"postgres"`` для
                 любого профиля, из-за чего Oracle-профиль получал
                 невалидный ``CALL`` вместо ``BEGIN ... END;``.
 
@@ -87,7 +87,7 @@ class PersistenceMixin:
         *,
         result_property: str = "db_crud_result",
     ) -> RouteBuilder:
-        """Safe INSERT через parameterized SQL (S95 W1).
+        """Safe INSERT через parameterized SQL.
 
         Auto-генерирует ``INSERT INTO "t" ("c1", "c2") VALUES (:c1, :c2)`` из
         ``data`` dict. Идентификаторы (table, columns) проходят whitelist
@@ -263,7 +263,7 @@ class PersistenceMixin:
         *,
         result_property: str = "db_crud_result",
     ) -> RouteBuilder:
-        """Safe DELETE с explicit WHERE (S95 W1).
+        """Safe DELETE с explicit WHERE.
 
         ``where`` НЕ МОЖЕТ быть пустым (защита от accidental DELETE all).
 
@@ -293,13 +293,13 @@ class PersistenceMixin:
     ) -> RouteBuilder:
         """SQL-запрос через инфраструктурный facade session manager.
 
-        Cycle 172 (HIGH-09): процессор ``infra_db_query`` был зарегистрирован
+        (HIGH-09): процессор ``infra_db_query`` был зарегистрирован
         в реестре, но метода ``RouteBuilder`` не существовало — YAML-шаг
         падал с ``ValueError: Unknown or forbidden processor 'infra_db_query'``.
         Тем самым заявленная в документации возможность была недостижима из
         маршрута.
 
-        Wave 13/Q13 (S-27): шаг за feature-флагом
+        Q13 (S-27): шаг за feature-флагом
         ``feature_flags.infra_db_query_enabled`` (default-OFF) — без флага
         шаг fail-closed. ``params`` — bind-параметры для ``:name``-
         плейсхолдеров (значения не конкатенируются в SQL).
@@ -439,7 +439,7 @@ class PersistenceMixin:
     def lookup(
         self, key_from: str, *, target: str, result_property: str = "lookup_result"
     ) -> RouteBuilder:
-        """Chainable lookup DSL method (S168 W10 P1-1, per master prompt).
+        """Chainable lookup DSL method (per master prompt).
 
         Сейчас: thin wrapper над ``data_store_get`` (in-memory dict lookup).
         Per master prompt: "first-class lookup-with-merge" pattern.
@@ -476,7 +476,7 @@ class PersistenceMixin:
         target_property: str = "merge_result",
         strategy: str = "merge_dicts",
     ) -> RouteBuilder:
-        """Chainable merge DSL method (S168 W10 P1-1, per master prompt).
+        """Chainable merge DSL method (per master prompt).
 
         Per master prompt: "first-class merge with on, strategy"
         pattern. Семантика: deep-merge dict из source_property в

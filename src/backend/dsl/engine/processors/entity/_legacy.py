@@ -1,4 +1,4 @@
-"""S175 Phase 2: _BaseEntityProcessor (inline в _legacy.py для простоты).
+"""_BaseEntityProcessor (inline в _legacy.py для простоты).
 
 Shared entity resolution helpers + common params для всех 5 Entity операций.
 """
@@ -60,7 +60,7 @@ class _BaseEntityProcessor(BaseProcessor):
             ValueError,
             jmespath.exceptions.ParseError,
         ) as jmespath_exc:
-            # cycle-9/D-AUDIT-975: narrow exceptions + observability.
+            # D-AUDIT-975: narrow exceptions + observability.
             # ImportError — jmespath missing, AttributeError — jmespath
             # API change, TypeError — wrong body type, ValueError — invalid
             # search syntax, jmespath.exceptions.ParseError — bad query.

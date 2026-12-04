@@ -7,7 +7,7 @@ from src.backend.dsl.engine.processors.idp_pipeline_processor.state import IDPRe
 
 
 class RoutingMixin(_IDPPipelineProtocol):
-    """pipeline routing (_route) для IDPPipelineProcessor. S65 W4 extraction."""
+    """pipeline routing (_route) для IDPPipelineProcessor. extraction."""
 
     __slots__ = ()
 

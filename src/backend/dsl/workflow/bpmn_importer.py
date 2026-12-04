@@ -1,6 +1,6 @@
-"""BPMN 2.0 импортёр в WorkflowDeclaration (Sprint 4 K3 Wave B).
+"""BPMN 2.0 импортёр в WorkflowDeclaration (B).
 
-PLAN V18.1 [wave:s4/k3-bpmn-import].
+PLAN V18.1.
 
 Модуль реализует декларативный импорт BPMN 2.0 XML-файлов в
 :class:`WorkflowDeclaration` для последующей компиляции в Temporal-классы
@@ -51,7 +51,7 @@ from __future__ import annotations
 from graphlib import CycleError, TopologicalSorter
 from typing import Any, Final
 
-# Layer 7 DSL Cycle 2 fix: заменяем plain xml.etree.ElementTree на
+# Layer 7 DSL: заменяем plain xml.etree.ElementTree на
 # defusedxml.ElementTree (drop-in replacement) для XXE-protection.
 # defusedxml уже transitive dep (uv.lock). Устраняет security gap
 # (докстринг ранее обещал defusedxml, но реально использовался stdlib).
@@ -214,7 +214,7 @@ def _collect_elements(process: Any) -> dict[str, Any]:
     parallelGateway, inclusiveGateway, intermediateCatchEvent,
     intermediateThrowEvent. Игнорирует sequenceFlow (обрабатываются
     отдельно) и расширенные конструкции (subprocess, businessRule,
-    userTask — Sprint 5+).
+    userTask —).
     """
     supported_local_names = {
         "startEvent",
@@ -270,7 +270,7 @@ def _topological_order(
 ) -> list[str]:
     """Топологическая сортировка sequence-flow через :class:`graphlib.TopologicalSorter`.
 
-    Заменяет ручной DFS-обход (Sprint 4) на stdlib-реализацию с
+    Заменяет ручной DFS-обход на stdlib-реализацию с
     встроенной детекцией циклов — критично для production safety: цикл
     в sequence-flow приводил бы к бесконечному выполнению workflow.
 

@@ -1,4 +1,4 @@
-"""DSL processor ``integration_send`` (S203 W4).
+"""DSL processor ``integration_send``.
 
 Capability-gated отправка payload через :class:`IntegrationFacade`.::
 

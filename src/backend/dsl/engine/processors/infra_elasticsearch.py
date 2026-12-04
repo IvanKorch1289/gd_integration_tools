@@ -1,7 +1,7 @@
-"""DSL processor ``infra_elasticsearch_search`` (cycle 26, user-requested wrap of unused dep).
+"""DSL processor ``infra_elasticsearch_search`` (user-requested wrap of unused dep).
 
 Elasticsearch full-text search через facade. Pattern follows
-infra_mongodb_find (S170 M2) — thin wrapper around facade via DI.
+infra_mongodb_find — thin wrapper around facade via DI.
 
 YAML:
     - infra_elasticsearch_search:

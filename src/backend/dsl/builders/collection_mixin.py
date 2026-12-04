@@ -1,7 +1,7 @@
-"""K3 W1 — :class:`CollectionMixin`: 9 Groovy Collection DSL методов.
+"""class:`CollectionMixin`: 9 Groovy Collection DSL методов.
 
 Предоставляет 9 Groovy-style collection operations, чтобы закрыть
-Sprint 5+ Groovy DSL gap. Все методы pure (нет side-effects на inputs).
+Groovy DSL gap. Все методы pure (нет side-effects на inputs).
 
 Groovy → CollectionMixin mapping:
 - .collect{ it.field }    → .collect(field="name")

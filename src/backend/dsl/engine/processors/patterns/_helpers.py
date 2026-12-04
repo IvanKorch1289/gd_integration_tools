@@ -1,4 +1,4 @@
-"""S175 Phase 3: _SafeDict helper — restored from original patterns.py.
+"""_SafeDict helper — restored from original patterns.py.
 
 Parallel WIP создал patterns/ subpackage (Phase 2), но забыл добавить
 ``_SafeDict`` helper (функция используется в formatter.py для

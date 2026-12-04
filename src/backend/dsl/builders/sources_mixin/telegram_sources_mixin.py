@@ -1,4 +1,4 @@
-"""S97 W4 — Telegram Bot webhook source registration.
+"""Telegram Bot webhook source registration.
 
 Добавляет ``from_telegram`` метод в RouteBuilder — обёртка над
 :class:`TelegramWebhookSource` для регистрации Telegram webhook в DSL route.
@@ -35,7 +35,7 @@ class TelegramSourcesMixin:
     ) -> _T:
         """Telegram Bot webhook: регистрирует маршрут с Telegram-источником.
 
-        S97 W4: использует :class:`TelegramWebhookSource` для Bot API
+        использует :class:`TelegramWebhookSource` для Bot API
         webhook consumer. Каждое incoming update эмитится как DSL message.
 
         Args:

@@ -1,4 +1,4 @@
-"""TransactionalClient + ProcessManager EIP-процессоры (S63 W3).
+"""TransactionalClient + ProcessManager EIP-процессоры.
 
 Apache Camel EIP patterns, отсутствовавшие в V22:
 * :class:`TransactionalClientProcessor` — Transactional Client (exactly-once
@@ -12,7 +12,7 @@ Apache Camel EIP patterns, отсутствовавшие в V22:
   с включённой опцией ``persist_state=True`` (через WorkflowState SQLAlchemy
   repo из S21 K3 W3).
 
-S63 W3.0 — facade-only: 0 production-логики дублируется, только DSL-фасад
+facade-only: 0 production-логики дублируется, только DSL-фасад
 поверх уже существующих Saga + Outbox.
 
 Usage::

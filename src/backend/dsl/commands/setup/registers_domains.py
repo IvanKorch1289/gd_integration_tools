@@ -1,4 +1,4 @@
-"""S66 W2 — registers_domains.py part of setup.py decomp.
+"""registers_domains.py part of setup.py decomp.
 
 domain entity registrations (orders, files, dadata, admin, etc.).
 
@@ -13,9 +13,7 @@ from __future__ import annotations
 
 from src.backend.core.extension_registry import get_extension_resource
 from src.backend.dsl.commands.registry import ActionHandlerSpec, action_handler_registry
-from src.backend.dsl.commands.setup.helpers import (
-    _register_crud_actions,  # S66 W2: cross-import
-)
+from src.backend.dsl.commands.setup.helpers import _register_crud_actions
 
 
 def _register_orders() -> None:
@@ -228,7 +226,7 @@ def _register_servicedsl_auto_register() -> None:
 
     service_dsl_registry.register_all_actions()
 
-    # Волна 2026-11-20 (аудит prod-readiness, предложение P1): скан
+    # (аудит prod-readiness, предложение P1): скан
     # @register_action обходит 392 модуля src.backend.services и тянет
     # presidio_analyzer — 4.2 с на старте в прод-образе (14.6 с в dev-venv).
     # В production-коде @register_action-декораторов нет (скан регистрирует
@@ -249,7 +247,7 @@ def _register_servicedsl_auto_register() -> None:
 
 
 def _register_users() -> None:
-    """ITER 15 (Sprint 19) DSL-2 fix: register users CRUD actions.
+    """ITER 15 DSL-2 fix: register users CRUD actions.
 
     Previously missing — legacy_aliases calls users.get/users.add/etc.
     which returned 404 because no _register_users() existed in orchestrator.
@@ -260,7 +258,7 @@ def _register_users() -> None:
 
 
 def _register_orderkinds() -> None:
-    """ITER 15 (Sprint 19) DSL-2 fix: register orderkinds CRUD actions."""
+    """ITER 15 DSL-2 fix: register orderkinds CRUD actions."""
     get_order_kind_service = get_extension_resource(
         "orderkinds", "service", "orderkinds"
     )

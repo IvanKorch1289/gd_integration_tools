@@ -1,6 +1,6 @@
-"""AuditProcessor (Wave 11) — запись DSL-событий в immutable audit log.
+"""AuditProcessor — запись DSL-событий в immutable audit log.
 
-Использует :class:`ImmutableAuditStore` (Wave 5.1, IL-SEC2) — append-only
+Использует :class:`ImmutableAuditStore` (IL-SEC2) — append-only
 HMAC-chained лог в Postgres-таблице ``audit_log_immutable``. Каждое событие
 получает hash, связанный с предыдущим: tampering детектируется через
 ``ImmutableAuditStore.verify``.
@@ -192,14 +192,14 @@ class AuditProcessor(BaseProcessor):
     def _build_store() -> Any:
         """Лениво создаёт ``ImmutableAuditStore`` поверх main_session_manager.
 
-        S50 M2-#11 swarm audit (A4 DSL #1 / A2 Infra #7): inline imports
+        (A4 DSL #1 / A2 Infra #7): inline imports
         от infrastructure (line 155, 158) — layer rule violation
         (DSL → infrastructure напрямую). Sample 2/10 в Sprint 50.
 
         Proper fix: provider в core.di.providers.audit_store +
         use через DI. Tracking: docs/roadmap/PRODUCTION_READINESS.md M2-#11.
         """
-        # S79 M2-#11 batch 14: DI providers вместо inline infrastructure imports.
+        # DI providers вместо inline infrastructure imports.
         from src.backend.core.di.providers.cache import (
             get_immutable_audit_store_class_provider,
         )

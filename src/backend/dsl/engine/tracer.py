@@ -17,16 +17,16 @@ from dataclasses import dataclass
 from datetime import UTC, datetime
 from typing import Any
 
-from src.backend.dsl.engine.trace_storage import (  # Sprint 47 W1 (TD-026)
+from src.backend.dsl.engine.trace_storage import (  # (TD-026)
     InMemoryTraceStorage,
     TraceStorage,
 )
 
 __all__ = ("ExecutionTracer", "TraceEvent", "get_tracer")
 
-# Sprint 44 W1: in-memory ring buffer для replay API.
+# in-memory ring buffer для replay API.
 # Per route_id хранит maxlen=1000 последних end/error events.
-# Persistent storage = TD-026 (S45+ D).
+# Persistent storage = TD-026 (D).
 _TRACE_BUFFER_MAXLEN = 1000
 
 
@@ -70,11 +70,11 @@ class ExecutionTracer:
     """
 
     def __init__(self, storage: TraceStorage | None = None) -> None:
-        """S47 W1 (TD-026): storage param позволяет plug external storage.
+        """(TD-026): storage param позволяет plug external storage.
 
         Args:
             storage: TraceStorage impl (default InMemoryTraceStorage).
-                Production: pass JsonFileTraceStorage / Redis (S47+ D).
+                Production: pass JsonFileTraceStorage / Redis (D).
 
         """
         self._subscribers: dict[str, list[asyncio.Queue[TraceEvent]]] = {}
@@ -130,11 +130,11 @@ class ExecutionTracer:
     async def _emit(self, route_id: str, event: TraceEvent) -> None:
         """Отправляет событие подписчикам (lock-free, drop oldest при backpressure).
 
-        S44 W1: ring buffer append для end/error events.
-        S47 W1 (TD-026): также append в storage (in-memory по default,
+        ring buffer append для end/error events.
+        (TD-026): также append в storage (in-memory по default,
         pluggable: JsonFile / Redis / Postgres).
         """
-        # S44 W1 + S47 W1: storage append для end/error events.
+        # storage append для end/error events.
         if event.phase in ("end", "error"):
             await self._storage.append(event)
         for target in (route_id, "__all__"):
@@ -184,7 +184,7 @@ class ExecutionTracer:
     async def get_recent_traces(
         self, route_id: str, limit: int = 100
     ) -> list[TraceEvent]:
-        """S44 W1 + S47 W1 (TD-026): возвращает последние N events.
+        """(TD-026): возвращает последние N events.
 
         Args:
             route_id: ID маршрута.
@@ -195,7 +195,7 @@ class ExecutionTracer:
             Empty list если route_id не встречался или storage пуст.
 
         Notes:
-            - Backed by TraceStorage (S46 W3 abstraction).
+            - Backed by TraceStorage (abstraction).
             - InMemory: post-restart loses data.
             - JsonFile / Redis / Postgres: persistent.
             - Используется endpoint ``GET /admin/dsl-routes/{route_id}/traces``.
@@ -204,7 +204,7 @@ class ExecutionTracer:
         return await self._storage.read_recent(route_id, limit)
 
     def list_traced_routes(self) -> list[str]:
-        """S44 W1 + S47 W1: возвращает список route_id с events в storage."""
+        """возвращает список route_id с events в storage."""
         return self._storage.list_routes()
 
 

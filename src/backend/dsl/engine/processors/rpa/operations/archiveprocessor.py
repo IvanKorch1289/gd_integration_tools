@@ -1,4 +1,4 @@
-"""S65 W2 — ArchiveProcessor extracted from rpa/operations.py.
+"""ArchiveProcessor extracted from rpa/operations.py.
 
 Per-processor file split.
 

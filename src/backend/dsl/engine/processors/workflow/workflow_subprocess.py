@@ -1,4 +1,4 @@
-"""S171 M8 — WorkflowSubprocessProcessor.
+"""WorkflowSubprocessProcessor.
 
 Thin wrapper для запуска sub-workflow из текущего workflow.
 Запускает child workflow через orchestrator engine.
@@ -10,8 +10,8 @@ from __future__ import annotations
 
 from typing import TYPE_CHECKING, Any, ClassVar
 
-# S87 M2-#11 final batch: DI provider.
-# R1 fix (S95 PROGRESS_LEDGER): import-time call ломал pytest --collect-only
+# DI provider.
+# R1 fix (PROGRESS_LEDGER): import-time call ломал pytest --collect-only
 # (resolve_module("workflow") падает — нет ключа в module_registry).
 # Решение: lazy getter-функция — resolve в точке использования, не при импорте.
 from src.backend.core.di.providers.cache import get_workflow_factory_module_provider
@@ -22,9 +22,7 @@ from src.backend.core.di.providers.cache import get_workflow_factory_module_prov
 from src.backend.core.logging import get_logger
 from src.backend.core.workflow.backend import WorkflowBackend as _WorkflowBackend
 from src.backend.dsl.engine.processors.base import BaseProcessor
-from src.backend.dsl.registry import (
-    processor,  # B-1 fix (cycle 1): registry integration
-)
+from src.backend.dsl.registry import processor  # B-1 fix: registry integration
 
 
 def _wf_factory() -> Any:  # R1 fix: lazy (was module-level `_wf_factory = ...`)
@@ -127,7 +125,7 @@ async def run_workflow_by_id(
                 execution_timeout=timedelta(seconds=timeout),
             )
         else:
-            # Sprint 4 (audit 2026-08-19): standalone без parent linkage
+            # (audit 2026-08-19): standalone без parent linkage
             # может приводить к orphan workflows (Cancel/ContinueAsNew не
             # пропагируются в child). Fail-closed в production через
             # feature flag ``workflow_subprocess_require_parent`` (default
@@ -194,7 +192,7 @@ async def run_workflow_by_id(
         }
 
 
-# cycle-5/D-AUDIT-505 — register 4 workflow processors via @processor() decorator
+# D-AUDIT-505 — register 4 workflow processors via @processor decorator
 @processor(
     "workflow_subprocess",
     namespace="core",

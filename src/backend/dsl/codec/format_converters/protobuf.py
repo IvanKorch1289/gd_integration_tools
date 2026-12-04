@@ -1,4 +1,4 @@
-"""S58 W3 — protobuf.py part of format_converters decomp.
+"""protobuf.py part of format_converters decomp.
 
 Classes: ProtobufEncodeProcessor, ProtobufDecodeProcessor.
 

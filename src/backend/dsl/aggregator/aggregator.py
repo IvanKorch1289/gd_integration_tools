@@ -1,4 +1,4 @@
-"""EIP Aggregator — completion-based batching (Wave 4 P4.19).
+"""EIP Aggregator — completion-based batching (P4.19).
 
 Pure-Python implementation of Camel EIP Aggregator pattern.
 - correlation_key → groups messages into batches.

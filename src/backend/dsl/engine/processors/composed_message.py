@@ -1,4 +1,4 @@
-"""Wave 6.3 — Composed Message Processor (последний EIP, 30/30).
+"""Composed Message Processor (последний EIP, 30/30).
 
 Camel pattern: входное сообщение разбивается ``splitter`` на N частей,
 каждая часть обрабатывается одним и тем же sub-pipeline (``processors``),

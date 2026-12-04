@@ -59,20 +59,20 @@ class Pipeline:
             ``None`` — маршрут всегда доступен.
         tenant_aware: Если ``True`` — pipeline требует наличия
             ``tenant_id`` в RequestContext / TenantContext на момент
-            выполнения. K-ARCH-4 (S17): RouteLoader пробрасывает
+            выполнения. K-ARCH-4: RouteLoader пробрасывает
             значение из ``RouteManifest.tenant_aware`` через
             ``pipeline_registrar``. ExecutionEngine проверяет
             invariant в начале ``execute()`` и валит с
             :class:`TenantContextRequiredError` если tenant_id
             отсутствует.
-        route_overrides: S163 W15 — per-route override settings
+        route_overrides: — per-route override settings
             (``pool_size``, ``max_message_size``, ``message_timeout_s``).
             Устанавливаются через ``RouteBuilder.with_pool_size()`` и т.п.
             (см. ``dsl/builders/base/config_mixin.py``). Читаются handlers
             (ws_handler, grpc_server, graphql) для override стандартных
             settings (``WSSettings``, ``GRPCSettings``, ``GraphQLSettings``).
             Дефолт — пустой dict (handlers используют settings defaults).
-        security: K3 S19 W3 — кортеж ``requires_permission`` из
+        security: — кортеж ``requires_permission`` из
             ``route.toml [security]``. Непустое значение активирует
             enforcement в :class:`src.backend.dsl.service.DslService.dispatch`
             через :func:`src.backend.services.routes.route_authz.check_route_permission`.
@@ -89,10 +89,8 @@ class Pipeline:
     feature_flag: str | None = None
     tenant_aware: bool = False
     middlewares: list[Any] = field(default_factory=list)
-    route_overrides: dict[str, Any] = field(default_factory=dict)  # S163 W15
-    security: tuple[str, ...] | None = (
-        None  # K3 S19 W3: requires_permission enforcement
-    )
+    route_overrides: dict[str, Any] = field(default_factory=dict)
+    security: tuple[str, ...] | None = None  # requires_permission enforcement
     response: ResponseBinding | None = (
         None  # ADR-0349: response-binding. См. :class:`ResponseBinding`.
     )

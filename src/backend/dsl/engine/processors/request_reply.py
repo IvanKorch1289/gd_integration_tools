@@ -37,7 +37,7 @@ class RequestProcessor(BaseProcessor):
     @handle_processor_error
     async def process(self, exchange: Exchange[Any], context: ExecutionContext) -> None:
         """Метод process (см. signature)."""
-        # S73 M2-#11 batch 8: DI provider вместо inline infrastructure import.
+        # DI provider вместо inline infrastructure import.
         from src.backend.core.di.providers.cache import get_reply_channel_class_provider
 
         ReplyChannel = get_reply_channel_class_provider()
@@ -110,7 +110,7 @@ class ReplyProcessor(BaseProcessor):
         )
 
         bus = get_event_bus_facade_provider()
-        # CRIT-2 fix (cycle 31 retro): EventBusFacade stores underlying bus
+        # CRIT-2 fix (retro): EventBusFacade stores underlying bus
         # as ``self._bus``, NOT ``self._broker``. Accessing ``_broker``
         # returned None and ReplyProcessor failed with "EventBus broker not
         # available" in production. Navigate through facade → underlying bus.

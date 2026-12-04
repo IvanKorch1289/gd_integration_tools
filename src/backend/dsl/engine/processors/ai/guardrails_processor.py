@@ -16,8 +16,8 @@ class GuardrailsProcessor(BaseProcessor):
     """Проверяет LLM output на безопасность и соответствие ожиданиям.
 
     Валидации: max_length, blocklist regex, required dict keys,
-    + опциональные внешние провайдеры Lakera Guard / NeMo Guardrails (Sprint 11 K1 W2;
-    Rebuff удалён S172 — см. research/agent-framework/REPORT.md F4.2)
+    + опциональные внешние провайдеры Lakera Guard / NeMo Guardrails (;
+    Rebuff удалён — см. research/agent-framework/REPORT.md F4.2)
     с per-tenant конфигурацией через TenantContext.
 
     Активация внешних провайдеров: ``feature_flags.guardrails_per_tenant=True``;
@@ -68,11 +68,11 @@ class GuardrailsProcessor(BaseProcessor):
     async def _check_external_providers(
         self, exchange: Exchange[Any], text: str
     ) -> None:
-        """Запустить Lakera/Rebuff если активны (Sprint 11 K1 W2)."""
+        """Запустить Lakera/Rebuff если активны."""
         from src.backend.core.config.features import feature_flags
 
         if not feature_flags.guardrails_per_tenant:
-            # S227 cycle 14 (D433): warn so silent skip is visible — per-tenant
+            # (D433): warn so silent skip is visible — per-tenant
             # guardrails OFF means external provider checks (Lakera/NeMo) are
             # skipped without audit. Operators can correlate via processor name.
             logger.warning(
@@ -84,7 +84,7 @@ class GuardrailsProcessor(BaseProcessor):
             return
         config = self._resolve_config()
         if not config or not config.enabled_providers:
-            # S227 cycle 14 (D433): warn so silent skip is visible — no
+            # (D433): warn so silent skip is visible — no
             # providers configured for this tenant means external checks
             # are skipped without audit. Operators can correlate via
             # processor name + tenant id from context.
@@ -112,7 +112,7 @@ class GuardrailsProcessor(BaseProcessor):
                     )
                     return
             except Exception as exc:
-                # S227 cycle 14 (D433): warn so silent exception swallow is
+                # (D433): warn so silent exception swallow is
                 # visible. Without block_on_failure, the failure is hidden
                 # and the request continues — operators need visibility.
                 logger.warning(
@@ -127,7 +127,7 @@ class GuardrailsProcessor(BaseProcessor):
                     return
 
         if "rebuff" in config.enabled_providers:
-            # S172: Rebuff archived 2025-05-16 — see
+            # Rebuff archived 2025-05-16 — see
             # research/agent-framework/REPORT.md F4.2.
             # Provider removed; tenant-config retains legacy field
             # ``rebuff_threshold`` for audit back-compat but does not invoke.
@@ -146,10 +146,10 @@ class GuardrailsProcessor(BaseProcessor):
 
                 runtime = await get_nemo_guardrails_runtime()
                 if runtime is None:
-                    # Cycle 10 swarm (AI-5 hardening): log warning so
+                    # (AI-5 hardening): log warning so
                     # silent NeMo-unavailable is visible. Per Analyst #5,
                     # previous silent return was a fail-open risk.
-                    # Cycle 75: use module-level canonical logger.
+                    # use module-level canonical logger.
                     logger.warning(
                         "%s: NeMo guardrails runtime unavailable (GPU/FF); "
                         "skipping NeMo check (S227 cycle 10 hardening)",
@@ -164,7 +164,7 @@ class GuardrailsProcessor(BaseProcessor):
                     )
                     return
             except Exception as exc:
-                # S227 cycle 14 (D433): warn so silent exception swallow is
+                # (D433): warn so silent exception swallow is
                 # visible. Without block_on_failure, the failure is hidden
                 # and the request continues — operators need visibility.
                 logger.warning(

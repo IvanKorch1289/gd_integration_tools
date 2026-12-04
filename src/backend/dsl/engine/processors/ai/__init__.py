@@ -1,14 +1,14 @@
 """AI processors — reranker, cross-encoder pipeline + banking AI processors.
 
 Re-exports all processors from the per-class files in this package.
-Sibling's split (S77+) extracted each class to its own file; S81 W1
+Sibling's split extracted each class to its own file;
 completes the migration by switching __init__.py to import from the
 per-class files (not from ai_processors.py).
 """
 
-# Banking AI processors — migrated from ai/banking_processors/ (S59) to ai_banking/ (S50)
-# Duplicates resolved: CreditScoreProcessor≈CreditScoringRagProcessor (S50 kept),
-# FraudDetectionProcessor≈AntiFraudScoreProcessor (S50 kept).
+# Banking AI processors — migrated from ai/banking_processors/ to ai_banking/
+# Duplicates resolved: CreditScoreProcessor≈CreditScoringRagProcessor (kept),
+# FraudDetectionProcessor≈AntiFraudScoreProcessor (kept).
 # Per-class AI processors (extracted from ai_processors.py, ADR-0102)
 from src.backend.dsl.engine.processors.ai.cache_processor import CacheProcessor
 from src.backend.dsl.engine.processors.ai.cachewrite_processor import (

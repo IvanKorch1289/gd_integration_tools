@@ -1,4 +1,4 @@
-"""Sprint 16 P1-11: flow-control step compilers (saga, checkpoint, continue_as_new).
+"""flow-control step compilers (saga, checkpoint, continue_as_new).
 
 Phases: saga (forward + on-error compensate), checkpoint (state snapshot),
 continue_as_new (Temporal Event History reset).
@@ -38,7 +38,7 @@ async def compile_saga_step(decl: SagaDeclaration, ctx: dict[str, Any]) -> Any:
     падает — лог + продолжение (best-effort), исходный exception
     re-raise после завершения compensation.
 
-    Phase 6 fix (cycle 28): при наличии ``compensate_map`` используется
+    Phase 6 fix: при наличии ``compensate_map`` используется
     explicit name→step mapping вместо positional ``compensate[]``.
     ``compensate_map`` validated в ``validate_compensate_map`` (Pydantic
     model_validator); ошибки валидации → ValidationError на build().
@@ -46,7 +46,7 @@ async def compile_saga_step(decl: SagaDeclaration, ctx: dict[str, Any]) -> Any:
     from temporalio import workflow
 
     completed: list[ActivityDeclaration] = []
-    # Phase 6: resolve compensation step lookup. Prefer explicit
+    # resolve compensation step lookup. Prefer explicit
     # ``compensate_map`` (forward_name → compensate_step); fallback to
     # positional ``compensate[]`` (index-based).
     compensate_by_name: dict[str, ActivityDeclaration] = {}
@@ -78,9 +78,9 @@ async def compile_saga_step(decl: SagaDeclaration, ctx: dict[str, Any]) -> Any:
         # Запускаем compensation в reverse-порядке относительно ВЫПОЛНЕННЫХ
         # forward-шагов; compensate-цепочка декларации соответствует
         # forward индексам по позиции (best-effort при разной длине).
-        # Cycle 19 (meta-coord P1.2 fix): log WARNING when compensate count
+        # (meta-coord P1.2 fix): log WARNING when compensate count
         # does not match completed forward steps (silent skip was misleading).
-        # Phase 6: prefer explicit map when available.
+        # prefer explicit map when available.
         if not compensate_by_name and len(decl.compensate) < len(decl.forward):
             workflow.logger.warning(
                 "saga compensate count (%d) < forward count (%d); "
@@ -89,11 +89,11 @@ async def compile_saga_step(decl: SagaDeclaration, ctx: dict[str, Any]) -> Any:
                 len(decl.compensate),
                 len(decl.forward),
             )
-        # Cycle 27 W1+H2: collect all compensation errors and chain them
+        # +H2: collect all compensation errors and chain them
         # with the original via raise ... from ... so the original
         # exception is preserved. Previously, strict_compensate=True
         # re-raised comp_exc, swallowing the original cause.
-        # Phase 6: when compensate_map is present, look up compensate step
+        # when compensate_map is present, look up compensate step
         # by forward_name; otherwise fall back to positional compensate[].
         comp_errors: list[BaseException] = []
         for completed_step in reversed(completed):
@@ -131,7 +131,7 @@ async def compile_saga_step(decl: SagaDeclaration, ctx: dict[str, Any]) -> Any:
 async def compile_checkpoint_step(
     decl: CheckpointDeclaration, ctx: dict[str, Any]
 ) -> Any:
-    """Checkpoint-шаг: workflow state persistence (S28 W3 + S7).
+    """Checkpoint-шаг: workflow state persistence.
 
     В Temporal сохраняется через ``workflow.upsert_search_attributes``
     (для visibility) + activity для durable snapshot. Это позволяет
@@ -147,7 +147,7 @@ async def compile_checkpoint_step(
     """
     from temporalio import workflow
 
-    # Sprint 8 P1-2: use Temporal deterministic workflow.uuid4() instead of
+    # use Temporal deterministic workflow.uuid4 instead of
     # stdlib uuid.uuid4() — гарантирует одинаковый UUID при replay.
     # stdlib uuid даёт разные UUID при каждом replay → nondeterminism error.
     checkpoint_id = decl.checkpoint_id or str(workflow.uuid4())

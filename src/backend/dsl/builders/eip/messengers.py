@@ -1,7 +1,4 @@
-"""Messengers EIP-методы: Express BotX (7) + Telegram Bot API (8).
-
-Sprint 60 W4 — split из eip.py (1354 LOC).
-"""
+"""Messengers EIP-методы: Express BotX (7) + Telegram Bot API (8)."""
 
 from __future__ import annotations
 
@@ -18,7 +15,7 @@ __all__ = ("MessengersEIPsMixin",)
 class MessengersEIPsMixin(EIPMixinBase):
     """Express BotX (7 методов) + Telegram Bot API (8 методов)."""
 
-    # ── Express BotX (Wave 4.2) ──
+    # ── Express BotX ──
 
     def express_send(
         self,

@@ -1,7 +1,6 @@
 """Streaming EIP-методы: windowed_dedup / batch / windowed_collect /
 tumbling_window / sliding_window / session_window / group_by_key.
 
-Sprint 60 W4 — split из eip.py (1354 LOC).
 """
 
 from __future__ import annotations

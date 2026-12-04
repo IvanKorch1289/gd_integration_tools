@@ -64,7 +64,7 @@ class TelegramEditProcessor(BaseProcessor):
 
     async def process(self, exchange: Exchange[Any], context: ExecutionContext) -> None:
         """Редактирует сообщение через Bot API."""
-        # S85 M2-#11 accelerated batch: DI provider вместо inline infrastructure import.
+        # DI provider вместо inline infrastructure import.
         from src.backend.core.di.providers.cache import get_telegram_bot_provider
 
         _telegram_module = get_telegram_bot_provider()

@@ -1,4 +1,4 @@
-"""TemplateEngineMixin (S39 W3c) — synchronous Jinja2 templating для RouteBuilder.
+"""TemplateEngineMixin — synchronous Jinja2 templating для RouteBuilder.
 
 Methods:
 - render_template(template_str, context=...) → str
@@ -29,7 +29,7 @@ Context = dict[str, Any]
 
 
 class TemplateEngineMixin:
-    """Jinja2 templating utilities для ``RouteBuilder`` (S39 W3c).
+    """Jinja2 templating utilities для ``RouteBuilder``.
 
     Synchronous rendering API для email/document/etc. Custom filters via
     :meth:`register_filter`. Backed by a per-builder ``jinja2.Environment``

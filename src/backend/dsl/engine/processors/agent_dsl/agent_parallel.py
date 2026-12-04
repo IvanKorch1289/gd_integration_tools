@@ -1,4 +1,4 @@
-"""AgentParallelProcessor — параллельный fan-out агентских вызовов (S27 W1).
+"""AgentParallelProcessor — параллельный fan-out агентских вызовов.
 
 Запускает N агентов параллельно через :class:`asyncio.TaskGroup`,
 собирает результаты в dict под ``result_property`` exchange'а.
@@ -50,7 +50,7 @@ __all__ = ("AgentParallelProcessor",)
 
 _logger = get_logger(__name__)
 
-from src.backend.dsl.registry import processor  # D-AGENTS-P1-002 fix (cycle 26)
+from src.backend.dsl.registry import processor  # D-AGENTS-P1-002 fix
 
 
 @processor(

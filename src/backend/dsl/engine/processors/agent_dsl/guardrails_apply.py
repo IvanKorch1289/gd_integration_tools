@@ -1,4 +1,4 @@
-"""GuardrailsApplyProcessor — content safety через :class:`LLMGuardClient` (S27 W2).
+"""GuardrailsApplyProcessor — content safety через :class:`LLMGuardClient`.
 
 Декларативный шаг проверки prompt'а / completion'а через LLM Guard
 (:mod:`core.ai.guardrails.llm_guard_client`). Поддерживает 3 политики при unsafe:
@@ -45,7 +45,7 @@ _StageLiteral = Literal["input", "output"]
 _OnBlockLiteral = Literal["dlq", "fail", "warn"]
 
 
-from src.backend.dsl.registry import processor  # D-AGENTS-P1-002 fix (cycle 27)
+from src.backend.dsl.registry import processor  # D-AGENTS-P1-002 fix
 
 
 @processor(
@@ -199,7 +199,7 @@ class GuardrailsApplyProcessor(BaseAIProcessor):
     def _resolve_runtime() -> Any | None:
         """Lazy-резолв :class:`LlamaGuardRuntime` через DI provider.
 
-        cycle-6/D-AUDIT-605: ранее возвращал ``None`` hardcoded, из-за чего
+        D-AUDIT-605: ранее возвращал ``None`` hardcoded, из-за чего
         ``GuardrailsApplyProcessor._run`` всегда падал в pass-through
         (``runtime is None`` → L105-109), и pipeline с ``on_block="block"``
         молча пропускал unsafe content — **fail-open safety gate**.

@@ -87,13 +87,13 @@ def _default_http_fetcher() -> HTTPFetcher:
     async def fetcher(
         url: str, method: str, headers: dict[str, str], body: Any, timeout: float
     ) -> Any:
-        # D-AUDIT-11901 fix (cycle 119): canonical path
+        # D-AUDIT-11901 fix: canonical path
         # src.backend.infrastructure.clients.transport.http.factory
         # (НЕ src.backend.infrastructure.external_apis.http_client —
         # модуль НЕ существует). Реальная get_http_client в
         # src/backend/infrastructure/clients/transport/http/factory.py:46
         # (sync) или :27 (FastAPI dependency).
-        # S85 M2-#11 accelerated batch: DI provider вместо inline infrastructure import.
+        # DI provider вместо inline infrastructure import.
         from src.backend.core.di.providers.cache import get_http_client_typed_provider
 
         get_http_client_typed = get_http_client_typed_provider()

@@ -1,4 +1,4 @@
-"""S55 W2 — choice.py part of control_flow decomp.
+"""choice.py part of control_flow decomp.
 
 Classes: ChoiceBranch, ChoiceProcessor.
 Funcs: _normalize_choice_branches.

@@ -1,4 +1,4 @@
-"""S84 W3 — RedisLockProcessor: distributed lock guard для route.
+"""RedisLockProcessor: distributed lock guard для route.
 
 DSL шаг ``redis_lock``: приобретает distributed Redis lock с TTL на
 время выполнения route. Если lock не получен и ``fail_on_contention=True`` —
@@ -81,7 +81,7 @@ class RedisLockProcessor(BaseProcessor):
     async def process(self, exchange: Exchange[Any], context: ExecutionContext) -> None:
         """Приобретает Redis lock или fail'ит exchange."""
         try:
-            # S76 M2-#11 batch 11: DI provider вместо inline infrastructure import.
+            # DI provider вместо inline infrastructure import.
             from src.backend.core.di.providers.cache import (
                 get_redis_lock_class_provider,
             )

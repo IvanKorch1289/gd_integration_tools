@@ -29,14 +29,14 @@ class ExecutionContext:
         logger: Опциональный logger для трассировки выполнения.
         state: Общий изменяемый словарь для обмена данными между процессорами.
         route_id: Идентификатор текущего маршрута (для логирования).
-        principal: K3 S19 W3 / Sprint 1 — идентификатор текущего principal'а
+        principal: / — идентификатор текущего principal'а
             (user / plugin / service). Используется
             :func:`check_route_permission` для enforcement
             ``route.toml [security] requires_permission`` (через
             :class:`AuthorizationGateway`). По умолчанию пустая строка —
             ``check_route_permission`` трактует как ``"anonymous"``
             (fail-closed при включённом флаге).
-        permissions: K3 S19 W3 / Sprint 1 — кортеж permissions-principal'а
+        permissions: / — кортеж permissions-principal'а
             (формат ``"role:..."`` или ``"scope:..."``). По умолчанию
             пустой кортеж; должен выставляться auth-middleware'ю до
             вызова :meth:`DslService.dispatch`. Используется для
@@ -48,8 +48,8 @@ class ExecutionContext:
     logger: logging.Logger | None = None
     route_id: str = ""
     state: dict[str, Any] = field(default_factory=dict)
-    principal: str = ""  # K3 S19 W3
-    permissions: tuple[str, ...] = ()  # K3 S19 W3
+    principal: str = ""
+    permissions: tuple[str, ...] = ()
     properties: dict[str, Any] = field(default_factory=dict)
     """Sprint 226 (D-AUDIT-call_function_whitelist, 2026-10-06).
 
@@ -80,7 +80,7 @@ class ExecutionContext:
     ) -> ExecutionContext:
         """Собирает ``ExecutionContext`` из ``AuthContext``.
 
-        Sprint 1 / K3 S19 W3: проброс ``principal/permissions`` из
+        проброс ``principal/permissions`` из
         middleware auth в DSL pipeline для route-wide permission
         enforcement.
 

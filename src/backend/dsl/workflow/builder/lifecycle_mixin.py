@@ -10,7 +10,7 @@ if TYPE_CHECKING:
 
 
 class LifecycleMixin(_WorkflowBuilderProtocol):
-    """reflect + checkpoint + guardrail + pause + resume + escalate для WorkflowBuilder. S58 W4 extraction."""
+    """reflect + checkpoint + guardrail + pause + resume + escalate для WorkflowBuilder. extraction."""
 
     __slots__ = ()
 
@@ -24,7 +24,7 @@ class LifecycleMixin(_WorkflowBuilderProtocol):
         async_mode: bool = True,
         output_key: str | None = None,
     ) -> Self:
-        """Добавить reflect-шаг для procedural memory update (S28 W3).
+        """Добавить reflect-шаг для procedural memory update.
 
         Обновляет semantic/procedural memory на основе output предыдущего
         шага (``source_step``) или глобального workflow state (``trigger``).
@@ -63,7 +63,7 @@ class LifecycleMixin(_WorkflowBuilderProtocol):
         metadata: dict[str, Any] | None = None,
         output_key: str | None = None,
     ) -> Self:
-        """Добавить checkpoint-шаг для workflow state persistence (S28 W3).
+        """Добавить checkpoint-шаг для workflow state persistence.
 
         Сохраняет snapshot workflow state (outputs указанных шагов)
         для возможности resume/replay.
@@ -100,7 +100,7 @@ class LifecycleMixin(_WorkflowBuilderProtocol):
         target: str | None = None,
         output_key: str | None = None,
     ) -> Self:
-        """Добавить guardrail-шаг для лимитов доступа (S28 W3).
+        """Добавить guardrail-шаг для лимитов доступа.
 
         Проверяет что значение ``rule`` не превышает ``threshold``.
         При превышении — выполняется ``on_exceed`` действие.
@@ -131,7 +131,7 @@ class LifecycleMixin(_WorkflowBuilderProtocol):
         return self
 
     def pause(self, output_key: str | None = None) -> Self:
-        """Добавить pause-шаг для приостановки workflow (S35 GAP-DSL-2).
+        """Добавить pause-шаг для приостановки workflow (GAP-DSL-2).
 
         Вызывает ``workflow.pause()`` из Temporal SDK.
 
@@ -146,11 +146,11 @@ class LifecycleMixin(_WorkflowBuilderProtocol):
         return self
 
     def resume(self) -> Self:
-        """Добавить resume-шаг для возобновления paused workflow (S35 GAP-DSL-2).
+        """Добавить resume-шаг для возобновления paused workflow (GAP-DSL-2).
 
         Вызывает ``workflow.resume()`` из Temporal SDK.
 
-        Cycle-26: ``checkpoint_id`` параметр удалён (cycle-26 audit) — был dead
+        ``checkpoint_id`` параметр удалён (audit) — был dead
         contract, ``compile_resume_step`` его не использует.
 
         Returns:
@@ -168,7 +168,7 @@ class LifecycleMixin(_WorkflowBuilderProtocol):
         reason: str | None = None,
         output_key: str | None = None,
     ) -> Self:
-        """Добавить escalate-шаг для переключения на другого агента/модель (S28 W3).
+        """Добавить escalate-шаг для переключения на другого агента/модель.
 
         Применяется при достижении лимитов (guardrail ``on_exceed=escalate``)
         или при явном решении supervisor'а.

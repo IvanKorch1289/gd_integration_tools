@@ -1,6 +1,6 @@
-"""K3 S5 W8 — DSL-процессор ``db_call_procedure``: вызов stored procedure.
+"""DSL-процессор ``db_call_procedure``: вызов stored procedure.
 
-Wave ``[wave:s5/k3-w8-db-call-procedure]``.
+Wave ````.
 
 Выполняет stored procedure в БД через профиль из ``ExternalDatabaseRegistry``
 (asyncpg-совместимый). Поддерживает:
@@ -161,7 +161,7 @@ class DbCallProcedureProcessor(BaseProcessor):
         self._schema = schema
         self._params_from = params_from
         self._result_property = result_property
-        # Cycle 172 (HIGH-14): ``None`` означает «вывести диалект из типа СУБД
+        # (HIGH-14): ``None`` означает «вывести диалект из типа СУБД
         # профиля». Раньше дефолт был ``"postgres"`` для любого профиля, и
         # Oracle-профиль получал невалидный ``CALL``.
         self._dialect = dialect
@@ -288,7 +288,7 @@ class DbCallProcedureProcessor(BaseProcessor):
         try:
             return [dict(row) for row in result.mappings().all()]
         except (AttributeError, TypeError) as exc:
-            # D-AUDIT-14101 fix (cycle 141): narrow от bare
+            # D-AUDIT-14101 fix: narrow от bare
             # 'except Exception: _' (swallow'ил SystemExit/KeyboardInterrupt
             # + unexpected exceptions) до конкретных AttributeError/
             # TypeError. Soft-fail behavior сохранён (payload=None →

@@ -1,6 +1,6 @@
 """Desktop automation processor via pyautogui (Linux/macOS).
 
-Sprint 36: cross-platform desktop automation для dev-окружений.
+cross-platform desktop automation для dev-окружений.
 Windows использует dedicated windows-worker sidecar (desktop_rpa.py).
 
 Lazy-import ``pyautogui`` — отсутствие пакета даёт graceful degradation.
@@ -19,7 +19,7 @@ from src.backend.dsl.registry.processor import processor
 __all__ = ("DesktopPyAutoGUIProcessor",)
 
 _VALID_ACTIONS = frozenset({"screenshot", "click", "type_text", "press_key", "move"})
-# Round 14 fix: extract default into named constant для round-trip consistency
+# extract default into named constant для round-trip consistency
 # (раньше 0.25 был хардкожен в 2 местах — ``__init__`` default и ``to_spec``
 # skip-condition; смена одного без другого ломала YAML round-trip).
 DEFAULT_DURATION_S = 0.25

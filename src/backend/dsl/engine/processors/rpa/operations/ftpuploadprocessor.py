@@ -1,6 +1,6 @@
 # ruff: noqa: S321 — false positive (controlled pattern)
 
-"""S171 M6.1 — FtpUploadProcessor (gap fill).
+"""FtpUploadProcessor (gap fill).
 
 Async FTP/SFTP file upload via stdlib :mod:`ftplib` (SFTP requires paramiko).
 Capability: rpa.ftp.upload (medium risk — network).
@@ -155,7 +155,7 @@ class FtpUploadProcessor(BaseProcessor):
                     try:
                         ftp.quit()
                     except (OSError, ConnectionError, RuntimeError) as quit_exc:
-                        # cycle-9/D-AUDIT-949: narrow exceptions + observability.
+                        # D-AUDIT-949: narrow exceptions + observability.
                         # OSError/ConnectionError для FTP network, RuntimeError
                         # для server error. Bare `except Exception` маскировал
                         # unrelated runtime errors.
@@ -190,7 +190,7 @@ class FtpUploadProcessor(BaseProcessor):
                 try:
                     ftp.quit()
                 except (OSError, ConnectionError, RuntimeError) as tls_quit_exc:
-                    # cycle-9/D-AUDIT-950: см. D-AUDIT-949 — тот же narrow для
+                    # D-AUDIT-950: см. D-AUDIT-949 — тот же narrow для
                     # TLS path.
                     import logging
 

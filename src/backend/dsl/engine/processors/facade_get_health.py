@@ -1,4 +1,4 @@
-"""DSL processor ``facade_get_health`` (Sprint 170 M2 Phase 2).
+"""DSL processor ``facade_get_health``.
 
 Generic health probe через facade. Вызывает health_check любого
 инфраструктурного компонента, зарегистрированного в HealthAggregator::

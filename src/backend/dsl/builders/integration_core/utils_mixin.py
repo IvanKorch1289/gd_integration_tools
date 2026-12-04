@@ -12,7 +12,7 @@ if TYPE_CHECKING:
 
 
 class UtilsMixin:
-    """utilities (scan_file/call_function/get_setting/validate_response/evaluate_rules/render_docx/render_xlsx) для IntegrationCoreMixin. S62 W3 extraction."""
+    """utilities (scan_file/call_function/get_setting/validate_response/evaluate_rules/render_docx/render_xlsx) для IntegrationCoreMixin. extraction."""
 
     __slots__ = ()
 
@@ -24,7 +24,7 @@ class UtilsMixin:
         on_threat: str = "fail",
         result_property: str = "antivirus_scan_result",
     ) -> RouteBuilder:
-        """Сканировать файл AV-бэкендом (Wave 2.4)."""
+        """Сканировать файл AV-бэкендом."""
         from src.backend.dsl.engine.processors.scan_file import ScanFileProcessor
 
         return self._add(  # type: ignore[attr-defined]
@@ -124,7 +124,7 @@ class UtilsMixin:
     ) -> RouteBuilder:
         """Рендерит шаблон ``.docx`` со встроенными плейсхолдерами ``{{key}}``.
 
-        Wave: ``[wave:s5/doc-generation-dsl]``. Использует python-docx
+        Wave: ````. Использует python-docx
         (уже в зависимостях), без добавления docxtpl.
 
         Args:
@@ -157,7 +157,7 @@ class UtilsMixin:
     ) -> RouteBuilder:
         """Рендерит ``.xlsx`` (``replace`` placeholders или ``append_table``).
 
-        Wave: ``[wave:s5/doc-generation-dsl]``. Использует openpyxl
+        Wave: ````. Использует openpyxl
         (уже в зависимостях), без добавления xlsxwriter.
 
         Args:
@@ -194,7 +194,7 @@ class UtilsMixin:
     ) -> RouteBuilder:
         """First-match-wins rule engine поверх SimpleEval.
 
-        Wave: ``[wave:s8/rule-engine-scaffold]``. Безопасный
+        Wave: ````. Безопасный
         синхронный evaluator (без import/exec/eval-доступа к dunder'ам).
 
         Args:
@@ -401,7 +401,7 @@ class UtilsMixin:
     ) -> RouteBuilder:
         """Отправить payload через зарегистрированный Sink (capability-gated).
 
-        S203 W4: единая точка для DSL→extensions→IntegrationFacade→SinkRegistry.
+        единая точка для DSL→extensions→IntegrationFacade→SinkRegistry.
         Capability ``sink.send.<kind>`` проверяется в facade автоматически.
 
         Args:
@@ -427,7 +427,7 @@ class UtilsMixin:
         )
 
     def facade_get_health(self, name: str, *, to: str = "body.health") -> RouteBuilder:
-        """Ping инфраструктурного компонента через HealthAggregator (S203 W2).
+        """Ping инфраструктурного компонента через HealthAggregator.
 
         Args:
             name: Имя компонента (``"redis"``, ``"sink_http"``, ``"source_mq"`` и т.п.).

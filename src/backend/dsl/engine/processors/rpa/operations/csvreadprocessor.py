@@ -1,4 +1,4 @@
-"""S171 M6.1 — CsvReadProcessor (gap fill).
+"""CsvReadProcessor (gap fill).
 
 Async CSV read via :mod:`csv` + :func:`asyncio.to_thread`.
 Capability: rpa.file.csv.read (low risk, read-only).

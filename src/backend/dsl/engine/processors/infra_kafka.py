@@ -1,4 +1,4 @@
-"""DSL processor ``infra_kafka_produce`` (Sprint 170 M2 Phase 3).
+"""DSL processor ``infra_kafka_produce``.
 
 Kafka message production через facade::
 

@@ -1,4 +1,4 @@
-"""BindSkillProcessor — привязка skill pack к агенту/workflow step (S29 W2).
+"""BindSkillProcessor — привязка skill pack к агенту/workflow step.
 
 План Agent DSL + Memory Orchestration Layer, Phase 6.
 
@@ -40,7 +40,7 @@ __all__ = ("BindSkillProcessor",)
 _logger = get_logger("workflow.processors.bind_skill")
 
 
-from src.backend.dsl.registry import processor  # D-AGENTS-P1-002 fix (cycle 27)
+from src.backend.dsl.registry import processor  # D-AGENTS-P1-002 fix
 
 
 @processor(
@@ -55,7 +55,7 @@ from src.backend.dsl.registry import processor  # D-AGENTS-P1-002 fix (cycle 27)
     meta={"tier": 1, "category": "agent"},
 )
 class BindSkillProcessor(BaseAIProcessor):
-    """Привязка skill pack к агенту/workflow step (S29 W2).
+    """Привязка skill pack к агенту/workflow step.
 
     Позволяет динамически добавить набор skills к агенту без изменения
     AgentSpec в registry.

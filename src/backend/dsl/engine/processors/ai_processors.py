@@ -1,22 +1,22 @@
 """AI/ML DSL процессоры — LLM, RAG, PII, prompt composition.
 
-BACKWARDS-COMPAT SHIM (S81 W1, ADR-0102).
+BACKWARDS-COMPAT SHIM (ADR-0102).
 
 Реальные definitions переехали в ``src.backend.dsl.engine.processors.ai.*``
 (per-class files: ``cache_processor.py``, ``tokenbudget_processor.py``,
 ``llmcall_processor.py``, и т.д.). Этот модуль — 1-line shim, re-exporting
 из per-class files для backwards compatibility.
 
-S81 W1 = завершение sibling decomp: __init__.py в ``ai/`` package
+= завершение sibling decomp: __init__.py в ``ai/`` package
 теперь импортирует из per-class files, не из этого shim. Этот shim
 оставлен для backwards-compat со старым import path
 (``from src.backend.dsl.engine.processors.ai_processors import ...``).
 Удалить в S84+ после deprecation period.
 
 Migration timeline (per ADR-0102):
-  S77-S80: sibling created per-class files (15+ files in ai/)
-  S81 W1: __init__.py + this shim unified to per-class files
-  S84+:    shim удалён, остаётся только per-class import path
+  sibling created per-class files (15+ files in ai/)
+  __init__.py + this shim unified to per-class files
+  shim удалён, остаётся только per-class import path
 
 Recommended import path (new):
   from src.backend.dsl.engine.processors import CacheProcessor  # через ai/__init__.py

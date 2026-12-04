@@ -1,8 +1,8 @@
-"""S65 W2 — ImageOcrProcessor extracted from rpa/operations.py.
+"""ImageOcrProcessor extracted from rpa/operations.py.
 
 Per-processor file split.
 
-ADR-0393 (волна 18): добавлен предел ожидания OCR. ADR-0368 починил
+ADR-0393: добавлен предел ожидания OCR. ADR-0368 починил
 только ``services/rpa/ocr_processor.py`` — DSL-шаг ``ocr`` остался без
 таймаута: ``pytesseract.image_to_string`` hang'ит вызов маршрута навсегда
 (и держит worker). Теперь используется тот же двойной предел ожидания
@@ -74,7 +74,7 @@ class ImageOcrProcessor(BaseProcessor):
         # ``open_image`` гарантирует .close() даже при исключении в
         # pytesseract.image_to_string. PIL держит reference на underlying
         # file пока Image жив; без закрытия это приводит к
-        # file-descriptor leak (Sprint 83 W3).
+        # file-descriptor leak.
         try:
             with open_image(body) as img:
                 # ADR-0368/ADR-0393: двойной предел ожидания — процесс-

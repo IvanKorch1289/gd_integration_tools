@@ -20,7 +20,7 @@ if TYPE_CHECKING:
 
 
 class SinksMixin:
-    """Mixin: 10 sink_* методов для outbound публикации (S84 W2 B1 extraction)."""
+    """Mixin: 10 sink_* методов для outbound публикации (B1 extraction)."""
 
     __slots__ = ()
 
@@ -39,7 +39,7 @@ class SinksMixin:
         payload_property: str | None = None,
         result_property: str = "sink_publish_result",
     ) -> RouteBuilder:
-        """Camel-style fluent для SMTP-публикации (Sprint 3 W1 K3).
+        """Camel-style fluent для SMTP-публикации.
 
         Использует обобщённый :class:`GenericSinkPublishProcessor` —
         строит :class:`~src.backend.infrastructure.sinks.email_sink.EmailSink`
@@ -124,7 +124,7 @@ class SinksMixin:
         payload_property: str | None = None,
         result_property: str = "grpc_result",
     ) -> RouteBuilder:
-        """Camel-style fluent для gRPC unary-вызова (Sprint 3 W1 K3).
+        """Camel-style fluent для gRPC unary-вызова.
 
         Тонкий wrapper над :class:`GrpcCallProcessor` — публикует
         payload через :class:`~src.backend.infrastructure.sinks.grpc_sink.GrpcSink`.
@@ -272,7 +272,7 @@ class SinksMixin:
         """Camel-style fluent для выгрузки payload в S3/MinIO.
 
         См. :class:`~src.backend.infrastructure.sinks.s3_sink.S3Sink`
-        (Sprint 3 W1 K3, GAP-03 symmetry).
+        (GAP-03 symmetry).
         """
         from src.backend.dsl.engine.processors.sink_publish import (
             GenericSinkPublishProcessor,
@@ -304,7 +304,7 @@ class SinksMixin:
         payload_property: str | None = None,
         result_property: str = "soap_result",
     ) -> RouteBuilder:
-        """Camel-style fluent для SOAP/WSDL-вызова (Sprint 3 W1 K3).
+        """Camel-style fluent для SOAP/WSDL-вызова.
 
         См. :class:`SoapCallProcessor` и
         :class:`~src.backend.infrastructure.sinks.soap_sink.SoapSink`.
@@ -395,7 +395,7 @@ class SinksMixin:
         result_property: str = "ssh_result",
         continue_on_error: bool = False,
     ) -> RouteBuilder:
-        """SSH remote command execution (Sprint 35).
+        """SSH remote command execution.
 
         Args:
             host: SSH server address.

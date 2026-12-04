@@ -1,6 +1,6 @@
 # ruff: noqa: S310 — false positive (controlled pattern)
 
-"""EIPContentMixin — 4 EIP DSL methods for RouteBuilder (S39 W2).
+"""EIPContentMixin — 4 EIP DSL methods for RouteBuilder.
 
 Adds ``enrich`` / ``wire_tap`` / ``multicast`` / ``recipient_list``
 (Enterprise Integration Patterns) as chainable methods. Named
@@ -97,7 +97,7 @@ class EnrichEIPProcessor(BaseProcessor):
 class WireTapEIPProcessor(BaseProcessor):
     """Wire Tap EIP — record tap, fire-and-forget if async.
 
-    Cycle 45: REMOVED from this file. The shadowing implementations
+    REMOVED from this file. The shadowing implementations
     (WireTapEIPProcessor, MulticastEIPProcessor, RecipientListEIPProcessor)
     stored properties without dispatching, shadowing the working
     implementations in ContentMixin via MRO ordering.
@@ -116,7 +116,7 @@ class WireTapEIPProcessor(BaseProcessor):
 
 
 class EIPContentMixin:
-    """RouteBuilder mixin for 4 EIP DSL methods (S39 W2)."""
+    """RouteBuilder mixin for 4 EIP DSL methods."""
 
     __slots__ = ()
 
@@ -142,7 +142,7 @@ class EIPContentMixin:
             )
         )
 
-    # NOTE (cycle 45): wire_tap, multicast, recipient_list methods were
+    # NOTE: wire_tap, multicast, recipient_list methods were
     # REMOVED from this mixin. They shadowed the working implementations
     # in ContentMixin via MRO ordering (this EIP mixin is at MRO position 9,
     # ContentMixin at position 10). See content.py for the canonical

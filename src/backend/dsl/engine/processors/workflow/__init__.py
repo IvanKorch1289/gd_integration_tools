@@ -1,4 +1,4 @@
-"""Workflow domain processors (Cycle 31 S2: directory split step 2).
+"""Workflow domain processors (directory split step 2).
 
 Re-exports workflow processors from flat layout. New code should
 import from this package; old code continues to work via the flat

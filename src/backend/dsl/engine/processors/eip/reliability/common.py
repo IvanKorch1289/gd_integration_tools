@@ -1,8 +1,8 @@
 """EIP reliability subpackage: shared header constants и type aliases.
 
-S56 W3 S175 Phase 1: header constants + type aliases для reliability-
+header constants + type aliases для reliability
 процессоров (Redelivery, Expiration, Correlation Identifier, Return Address).
-S175 Phase 2: каждый Processor-класс вынесен в отдельный модуль
+каждый Processor-класс вынесен в отдельный модуль
 (``correlation_identifier``, ``message_expiration``, ``redelivery_policy``,
 ``return_address``); этот модуль содержит только то, что между ними общее.
 
@@ -28,7 +28,7 @@ Public API:
     - ``ExpirationResolver``
     - ``RedeliveryAttempt``
 
-W3 P0-4 Phase 2A (MINIMAX cycle 152): файл переименован из ``_legacy.py``
+Phase 2A: файл переименован из ``_legacy.py``
 в ``common.py`` — старое имя misleading (это не legacy, это shared module
 для 4 reliability-процессоров). См. ADR-0307.
 

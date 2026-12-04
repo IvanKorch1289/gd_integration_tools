@@ -1,4 +1,4 @@
-"""Vault DSL mixin для RouteBuilder (S83 W3).
+"""Vault DSL mixin для RouteBuilder.
 
 Добавляет chainable-метод ``vault_read()`` для чтения KV v2 secrets
 из Vault в ``exchange.properties``. Обёртка над

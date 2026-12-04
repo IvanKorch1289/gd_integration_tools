@@ -1,4 +1,4 @@
-"""S128 W2 — DSL-процессор Transform CDC Event: нормализация + фильтрация CDC payload.
+"""DSL-процессор Transform CDC Event: нормализация + фильтрация CDC payload.
 
 Используется в pipeline ПОСЛЕ :class:`CDCCaptureProcessor` для приведения
 событий к каноническому виду перед enrich / publish. До этого шага

@@ -1,4 +1,4 @@
-"""S128 W2 — :class:`DaskMixin`: fluent API для Dask compute в RouteBuilder.
+"""class:`DaskMixin`: fluent API для Dask compute в RouteBuilder.
 
 Предоставляет декларативный classmethod ``DaskMixin.dask_compute(...)`` /
 ``.dask_map(...)`` для создания :class:`RouteBuilder` с шагом
@@ -26,7 +26,7 @@ if TYPE_CHECKING:
 
 
 class DaskMixin:
-    """Dask compute fluent API для RouteBuilder. S128 W2 (TD-025)."""
+    """Dask compute fluent API для RouteBuilder. (TD-025)."""
 
     @classmethod
     def dask_compute(

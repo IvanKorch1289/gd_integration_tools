@@ -1,6 +1,6 @@
 r"""DSL processor ``render_docx`` / ``render_xlsx`` (S5 doc-generation).
 
-Wave: ``[wave:s5/doc-generation-dsl]``. Декларативная генерация отчётных
+Wave: ````. Декларативная генерация отчётных
 документов (Word/Excel) на основе шаблонов с подстановкой значений из
 текущего ``exchange.in_message.body``.
 

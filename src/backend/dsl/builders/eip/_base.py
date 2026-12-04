@@ -1,6 +1,6 @@
 """EIPMixinBase — общие импорты и базовый контракт для всех EIP-миксинов.
 
-Sprint 60 W4 — split god-file eip.py (1354 LOC) на 8 per-domain модулей:
+split god-file eip.py (1354 LOC) на 8 per-domain модулей:
   core / routing / sources / transformation / protocols / streaming / messaging / messengers
 """
 

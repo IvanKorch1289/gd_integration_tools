@@ -1,8 +1,8 @@
-"""S65 W1 — DatabaseQueryProcessor extracted from components.py.
+"""DatabaseQueryProcessor extracted from components.py.
 
 Per-processor file split.
 
-ADR-0393 (волна 18) — что закрывает этот модуль:
+ADR-0393 — что закрывает этот модуль:
 
 * **Capability-гейт.** ``required_capability`` = ``db.read`` / ``db.write``
   (по виду запроса) + ``auth_check`` → runtime-резолвер (ADR-0366).
@@ -18,7 +18,7 @@ ADR-0393 (волна 18) — что закрывает этот модуль:
   вытягивал в память весь результат;
 * **Audit-событие** доступа к данным (без значений данных).
 
-ADR-0418 (волна 24): лимит выборки применяется **до** материализации —
+ADR-0418: лимит выборки применяется **до** материализации
 ``fetchmany(limit + 1)`` вместо ``fetchall()``; «лишняя» строка —
 маркер усечения (``db_truncated`` в ``Exchange.properties``).
 """
@@ -79,7 +79,7 @@ class DatabaseQueryProcessor(BaseProcessor):
         super().__init__(name=name or f"db_query:{sql[:30]}")
         self._sql = sql
         self._params_from_body = params_from_body
-        # Cycle 172 (CRITICAL-08): явные bind-параметры. Раньше процессор
+        # (CRITICAL-08): явные bind-параметры. Раньше процессор
         # умел брать параметры только из тела exchange, поэтому
         # ``DbCrudProcessor`` — который строит ``:column``-плейсхолдеры —
         # выбрасывал сгенерированные параметры и получал StatementError.
@@ -97,7 +97,7 @@ class DatabaseQueryProcessor(BaseProcessor):
     def _validate_sql(sql: str) -> None:
         """Block dangerous SQL: multi-statement, DDL, privilege commands.
 
-        Delegated в общий helper (Wave 13/Q13) — канонизация копий
+        Delegated в общий helper (Q13) — канонизация копий
         ``_validate_sql`` из ``jdbc_query`` / ``databasequeryprocessor`` /
         ``infra_db`` в один модуль.
         """
@@ -121,7 +121,7 @@ class DatabaseQueryProcessor(BaseProcessor):
         """Выполняет параметризованный SQL-запрос с валидацией и пишет результат в exchange."""
         from sqlalchemy import text
 
-        # S86 M2-#11 accelerated batch: DI provider.
+        # DI provider.
         from src.backend.core.di.providers.cache import get_db_manager_provider
 
         get_db_manager = get_db_manager_provider()

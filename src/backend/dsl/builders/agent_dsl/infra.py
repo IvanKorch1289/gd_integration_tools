@@ -1,9 +1,9 @@
 # ruff: noqa: S107 — false positive (config field default, not a password)
 
-"""Agent DSL миксин для ``RouteBuilder`` (S27 W1-W3).
+"""Agent DSL миксин для ``RouteBuilder``.
 
 Группа: agent_run / ai_invoke / agent_branch / agent_loop / agent_parallel
-(W1, S27); guardrails_apply / pii_mask / pii_unmask (W2); skill_invoke /
+(W1); guardrails_apply / pii_mask / pii_unmask (W2); skill_invoke /
 ai_memory_recall / ai_memory_store (W3).
 
 Контракт миксина: stateless, без ``@dataclass``, ``__slots__ = ()`` —
@@ -21,7 +21,7 @@ if TYPE_CHECKING:
 
 
 class InfraMixin:
-    """Поведенческий миксин infra для :class:`RouteBuilder` (S51 W3)."""
+    """Поведенческий миксин infra для :class:`RouteBuilder`."""
 
     __slots__ = ()
 
@@ -35,7 +35,7 @@ class InfraMixin:
         on_block: str = "warn",
         categories: list[str] | None = None,
     ) -> RouteBuilder:
-        """Content safety через LLM Guard (S27 W2).
+        """Content safety через LLM Guard.
 
         Args:
             stage: ``"input"`` (проверка prompt) или ``"output"`` (completion).
@@ -70,7 +70,7 @@ class InfraMixin:
         target_property: str | None = None,
         language: str = "ru",
     ) -> RouteBuilder:
-        """Reversible PII tokenization через PIITokenizer (S27 W2, ADR-NEW-21).
+        """Reversible PII tokenization через PIITokenizer (ADR-NEW-21).
 
         Args:
             scope: Capability scope (``"banking"`` / ``"hr"`` / ``"medical"``).
@@ -105,7 +105,7 @@ class InfraMixin:
         scope: str = "default",
         strict: bool = False,
     ) -> RouteBuilder:
-        """Восстановить PII по ``token_map`` от ``pii_mask`` (S27 W2).
+        """Восстановить PII по ``token_map`` от ``pii_mask``.
 
         Args:
             source_property: Откуда взять masked-текст.
@@ -145,7 +145,7 @@ class InfraMixin:
         result_property: str = "agent_graph_result",
         isolated: bool = True,
     ) -> RouteBuilder:
-        """LangGraph execution as DSL step (S28 W4).
+        """LangGraph execution as DSL step.
 
         Two modes:
 
@@ -229,7 +229,7 @@ class InfraMixin:
                     severity="warning",
                 )
             except (ImportError, AttributeError, RuntimeError) as audit_exc:
-                # cycle-9/D-AUDIT-976: narrow exceptions + observability.
+                # D-AUDIT-976: narrow exceptions + observability.
                 # ImportError — audit facade missing, AttributeError —
                 # schema change, RuntimeError — backend unavailable.
                 # audit is best-effort.
@@ -261,7 +261,7 @@ class InfraMixin:
         params_property: str | None = "body",
         result_property: str = "skill_result",
     ) -> RouteBuilder:
-        """Вызов AI skill через :class:`SkillRegistry.invoke` (S27 W3, ADR-NEW-22).
+        """Вызов AI skill через :class:`SkillRegistry.invoke` (ADR-NEW-22).
 
         Args:
             skill_id: Идентификатор skill (``"credit.score.calculate"``).
@@ -294,7 +294,7 @@ class InfraMixin:
         k: int = 5,
         result_property: str = "memory_recall",
     ) -> RouteBuilder:
-        """RAG-style retrieval из :class:`MemoryProtocol` (S27 W3, ADR-NEW-18).
+        """RAG-style retrieval из :class:`MemoryProtocol` (ADR-NEW-18).
 
         Args:
             namespace: ``"<tenant_id>:<scope>"``. Поддерживает
@@ -336,7 +336,7 @@ class InfraMixin:
         value_property: str = "agent_result",
         ttl_s: int | None = None,
     ) -> RouteBuilder:
-        """Запись в :class:`MemoryProtocol` (S27 W3, ADR-NEW-18).
+        """Запись в :class:`MemoryProtocol` (ADR-NEW-18).
 
         Args:
             namespace: ``"<tenant_id>:<scope>"``.
@@ -379,7 +379,7 @@ class InfraMixin:
         temperature: float = 0.1,
         to: str = "property:rpa.ai_decision",
     ) -> RouteBuilder:
-        """AI-driven RPA action selection via LLM (S28 W5, wave:s8/k3-rpa-ai-decide).
+        """AI-driven RPA action selection via LLM (wave:s8/k3-rpa-ai-decide).
 
         Анализирует задачу (natural language) и UI-контекст (screenshot/dom_snapshot)
         через LLM и возвращает структурированный RPA action для последующего
@@ -425,7 +425,7 @@ class InfraMixin:
         result_property: str = "mcp_result",
         timeout_s: float = 30.0,
     ) -> RouteBuilder:
-        """Вызов MCP tool через FastMCP Client (S27 W3, S28 W5).
+        """Вызов MCP tool через FastMCP Client.
 
         Подключается к MCP-серверу по ``tool_uri`` и вызывает
         именованный tool с аргументами из ``arguments_property``.
@@ -476,7 +476,7 @@ class InfraMixin:
         model: str = "gpt-4o-mini",
         temperature: float = 0.0,
     ) -> RouteBuilder:
-        """LLM-orchestrated dispatch к одному tool из whitelist (S106 W4 / TD-009).
+        """LLM-orchestrated dispatch к одному tool из whitelist (TD-009).
 
         Упрощённый single-shot ReAct: LLM выбирает tool из
         ``available_tool_ids`` (whitelist) и автоматически вызывает
@@ -511,9 +511,9 @@ class InfraMixin:
             )
 
         Note:
-            S106 W4 = skeleton: DSL method + validation + capability gate
+            = skeleton: DSL method + validation + capability gate
             + audit emit. Real LLM-wiring (AIGateway.invoke + JSON-parse
-            + auto-dispatch) — S106+ W5+ (multi-wave scope).
+            + auto-dispatch) — (multi-wave scope).
 
         """
         from src.backend.dsl.engine.processors.agent_dsl.ai_tool_dispatch import (

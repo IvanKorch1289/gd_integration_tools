@@ -1,6 +1,6 @@
-"""RouteBuilder Protocol-контракты (S3-3 / M2-#21, W9 P2-13 split).
+"""RouteBuilder Protocol-контракты (S3-3 / M2-#21, split).
 
-Cycle 30 P4-#4: Protocol interfaces documenting RouteBuilder contract.
+P4-#4: Protocol interfaces documenting RouteBuilder contract.
 These are NOT the composition refactor (which would break 200+ tests
 and require multi-week migration), but they document the public API
 surface that a future CompositionRouteBuilder must satisfy.
@@ -15,7 +15,7 @@ S3-3 (ledger): вынесены из ``__init__.py`` (1422 LOC god-module) — �
 ~1080 LOC чистой декларации без логики. ``__init__`` ре-экспортирует все
 имена (back-compat: cycle_31 тесты импортируют их из ``base``).
 
-W9 P2-13 (ADR-0320): _protocols.py (1094 LOC) → _protocols/ package с 6 family
+(ADR-0320): _protocols.py (1094 LOC) → _protocols/ package с 6 family
 sub-modules:
 - _core.py (foundational contracts)
 - _data.py (entity CRUD / batch / SQL / templates)
@@ -24,7 +24,7 @@ sub-modules:
 - _ai.py (LLM/RAG / Temporal / agent DSL)
 - _support.py (converters / EIP content / collection / security / config)
 
-Cycle 244: 21 Protocol classes + _shares_prefix helper. Каждый Protocol
+21 Protocol classes + _shares_prefix helper. Каждый Protocol
 структурно (typing.Protocol) описывает 5-15 cohesive-методов из одного
 mixin/категории, чтобы:
 1) downstream code мог type-check против ``RouteBuilder`` через ``isinstance``

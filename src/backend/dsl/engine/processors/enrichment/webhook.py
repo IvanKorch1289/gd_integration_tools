@@ -1,4 +1,4 @@
-"""S61 W2 — webhook.py part of enrichment decomp.
+"""webhook.py part of enrichment decomp.
 
 Classes: WebhookSignProcessor, WebhookSignVerifyProcessor.
 
@@ -70,7 +70,7 @@ class WebhookSignProcessor(BaseProcessor):
 
 
 class WebhookSignVerifyProcessor(BaseProcessor):
-    """Verify HMAC-SHA256 / JWS подпись входящего webhook (Sprint 9 K3 W5).
+    """Verify HMAC-SHA256 / JWS подпись входящего webhook.
 
     Stripe-style: вычисляет HMAC и сравнивает с заголовком в
     constant-time. Поддерживает префикс ``sha256=`` в значении заголовка.

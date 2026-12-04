@@ -1,4 +1,4 @@
-"""S175 Phase 3: _resolve helper — restored from original entity.py.
+"""_resolve helper — restored from original entity.py.
 
 Parallel WIP создал entity/ subpackage (Phase 2), но забыл добавить
 ``_resolve`` helper (функция использовалась в audit.py и других местах).

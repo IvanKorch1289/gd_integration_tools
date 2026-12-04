@@ -1,4 +1,4 @@
-"""S175 Phase 2: EntityListProcessor (full implementation).
+"""EntityListProcessor (full implementation).
 
 Split из entity.py godfile.
 """

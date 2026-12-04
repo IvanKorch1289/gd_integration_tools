@@ -1,6 +1,6 @@
 """DSL-процессор ``pdf_template`` — генерация PDF из шаблона через reportlab.
 
-Wave ``[wave:s5/k3-w2-processor-pack-2]``.
+Wave ````.
 
 Минимальный сценарий: рендер текстового шаблона (с jinja2 substitutions)
 в PDF-документ (one-page A4) через ReportLab Canvas. Расширения (таблицы,
@@ -153,7 +153,7 @@ class PdfTemplateProcessor(BaseProcessor):
                 exchange.set_property("pdf_template_status", "skipped")
                 return
         except (ImportError, AttributeError, RuntimeError) as ff_exc:
-            # cycle-9/D-AUDIT-1716: narrow exceptions + observability (mirror
+            # D-AUDIT-1716: narrow exceptions + observability (mirror
             # D-AUDIT-1706..1715).
             import logging
 

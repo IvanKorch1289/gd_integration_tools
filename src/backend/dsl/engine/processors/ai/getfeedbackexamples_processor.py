@@ -143,7 +143,7 @@ class GetFeedbackExamplesProcessor(BaseProcessor):
             OSError,
             RuntimeError,
         ) as exc:
-            # D-AUDIT-13001 fix (cycle 130): narrow от bare
+            # D-AUDIT-13001 fix: narrow от bare
             # 'except Exception: _' (swallow'ил SystemExit/KeyboardInterrupt
             # + любые unexpected exceptions) до конкретных типов:
             # - ImportError: rag_service module unavailable

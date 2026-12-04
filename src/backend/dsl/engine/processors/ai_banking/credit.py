@@ -1,4 +1,4 @@
-"""AI-пайплайны для банковского домена (K4 S19 W3, S-L4-1).
+"""AI-пайплайны для банковского домена (S-L4-1).
 
 Каждый процессор выполняет:
 - LLM call с retry и rate-limit detection
@@ -22,13 +22,11 @@ from typing import Any
 import orjson
 from pydantic import BaseModel, Field
 
-from src.backend.core.audit.facade import (
-    emit_banking_audit,  # S109 W2: migrated to canonical facade
-)
+from src.backend.core.audit.facade import emit_banking_audit
 from src.backend.dsl.engine.context import ExecutionContext
 from src.backend.dsl.engine.exchange import Exchange
 from src.backend.dsl.engine.processors.ai_banking._base import (
-    _BankingAIProcessor,  # S50 W3: base class
+    _BankingAIProcessor,  # base class
 )
 from src.backend.dsl.engine.processors.base import BaseProcessor
 
@@ -126,7 +124,7 @@ class CreditScoringRagProcessor(_BankingAIProcessor):
     def _build_prompt(
         self, customer: dict[str, Any], amount: float, product: str, rag_context: str
     ) -> str:
-        # S227 cycle 14 (D432): bound customer JSON dump to 8000 chars to
+        # (D432): bound customer JSON dump to 8000 chars to
         # prevent prompt-injection via oversized customer blobs. Matches
         # document.py truncation style. RAG context is also bounded.
         if isinstance(customer, dict):
@@ -142,7 +140,7 @@ class CreditScoringRagProcessor(_BankingAIProcessor):
     async def _check_capability(
         self, exchange: Exchange[Any], context: ExecutionContext
     ) -> bool:
-        """Verify capability (S190 — unified facade pattern).
+        """Verify capability (unified facade pattern).
 
         Мигрировано с inline gate.check() на CapabilityFacade.check_or_raise()
         для unified capability semantics + plugin attribution.

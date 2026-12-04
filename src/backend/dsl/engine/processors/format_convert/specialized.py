@@ -1,16 +1,16 @@
-"""FormatConvertProcessor (S40 W1+W2+W3+W4 FINAL — format conversions для body).
+"""FormatConvertProcessor (FINAL — format conversions для body).
 
-S40 W1: 10 chainable методов (JSON/CSV/XML/YAML/Excel).
-S40 W2: +10 chainable методов (Parquet/MessagePack/TOML/INI/Base64).
-S40 W3: +10 chainable методов (URL/HTML/Markdown/UUID/JWT/Bencode).
-S40 W4 FINAL: +5 chainable методов (from_jwt/to_compact_json/to|from_protobuf_like/
+10 chainable методов (JSON/CSV/XML/YAML/Excel).
++10 chainable методов (Parquet/MessagePack/TOML/INI/Base64).
++10 chainable методов (URL/HTML/Markdown/UUID/JWT/Bencode).
++5 chainable методов (from_jwt/to_compact_json/to|from_protobuf_like/
                                     to_avro_like).
 Итого 40/40 converters.
 
 30 методов = 15 форматов × 2 направления (для большинства):
-    W1: JSON, CSV, XML, YAML, Excel.
-    W2: Parquet, MessagePack, TOML, INI, Base64.
-    W3: URL-encoding, HTML, Markdown, UUID*, JWT*, Bencode (* = to_ only).
+    JSON, CSV, XML, YAML, Excel.
+    Parquet, MessagePack, TOML, INI, Base64.
+    URL-encoding, HTML, Markdown, UUID*, JWT*, Bencode (* = to_ only).
 
 Зависимости (lazy-import, dev-friendly):
     * stdlib: ``json``, ``csv``, ``base64``,
@@ -32,7 +32,7 @@ from typing import TYPE_CHECKING, Any
 if TYPE_CHECKING:
     pass
 
-# cycle-4/D-AUDIT-103 — удалены dead XML helpers (``_dict_to_xml_stdlib``,
+# D-AUDIT-103 — удалены dead XML helpers (``_dict_to_xml_stdlib``,
 # ``_populate_xml``, ``_xml_to_dict_stdlib``, ``_el_to_dict``) и зависимость
 # от stdlib ``ET``: в этом модуле они не использовались.
 # defusedxml drop-in: см. data_formats.py для актуальных XML-операций.
@@ -48,7 +48,7 @@ from src.backend.dsl.engine.processors.format_convert._protocol import (
 
 
 class SpecializedFormatsMixin(_FormatConvertProtocol):
-    """Specialized formats (UUID, JWT, Bencode, compact JSON, Protobuf-like, Avro-like) для FormatConvertProcessor. S53 W1 extraction."""
+    """Specialized formats (UUID, JWT, Bencode, compact JSON, Protobuf-like, Avro-like) для FormatConvertProcessor. extraction."""
 
     __slots__ = ()
 

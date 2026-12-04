@@ -1,4 +1,4 @@
-"""WorkflowLauncher — S19 K3 W1: SemVer range resolution for workflow invocation.
+"""WorkflowLauncher —: SemVer range resolution for workflow invocation.
 
 Назначение:
     * Resolves workflow name + optional SemVer range to best matching version
@@ -160,7 +160,7 @@ class WorkflowLauncher:
                 if v in spec_set:
                     matching.append((v, version_str))
             except InvalidVersion as exc:
-                # D-AUDIT-12201 fix (cycle 122): narrow от broad
+                # D-AUDIT-12201 fix: narrow от broad
                 # 'except Exception: _' (которое swallow'ило ANY exception
                 # включая SystemExit, KeyboardInterrupt) до конкретного
                 # InvalidVersion от packaging. Debug-лог для observability

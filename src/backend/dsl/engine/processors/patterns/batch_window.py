@@ -1,4 +1,4 @@
-"""S175 Phase 2: BatchWindowProcessor (full implementation).
+"""BatchWindowProcessor (full implementation).
 
 Split из patterns.py godfile.
 """
@@ -18,7 +18,7 @@ __all__ = ("BatchWindowProcessor",)
 
 
 class BatchWindowProcessor(BaseProcessor):
-    """Benthos-style time-window batching c опциональной группировкой (S13 K3 W1).
+    """Benthos-style time-window batching c опциональной группировкой.
 
     Собирает сообщения в окно по времени ИЛИ размеру. С ``group_by`` flush
     выполняется per-group: разные correlation-keys собирают независимые окна.

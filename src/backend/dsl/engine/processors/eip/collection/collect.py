@@ -1,4 +1,4 @@
-"""S57 W3 — collect.py part of collection EIP decomp.
+"""collect.py part of collection EIP decomp.
 
 Classes: CollectProcessor, FindAllProcessor, GroupByProcessor.
 
@@ -117,7 +117,7 @@ class FindAllProcessor(BaseProcessor):
                     ValueError,
                     KeyError,
                 ) as eval_exc:
-                    # cycle-9/D-AUDIT-952: narrow exceptions + observability.
+                    # D-AUDIT-952: narrow exceptions + observability.
                     # NameError/SyntaxError для invalid condition,
                     # TypeError/ValueError для wrong arg, KeyError для
                     # missing key. Bare `except Exception` маскировал

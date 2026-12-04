@@ -1,4 +1,4 @@
-"""Sink publish processors package (S57 W4 decomp from sink_publish.py 561 LOC).
+"""Sink publish processors package.
 
 6 processor classes + 1 spec + 2 helpers decomposed в 3 files (per protocol family):
 - ``protocols.py``: GrpcCallProcessor, SoapCallProcessor (RPC)
@@ -11,19 +11,19 @@ Backward-compat: ``from src.backend.dsl.engine.processors.sink_publish import Gr
 from __future__ import annotations
 
 from src.backend.dsl.engine.processors.sink_publish.generic import (
-    GenericSinkPublishProcessor,  # S57 W4: re-export
-    _OutSpec,  # S57 W4: re-export
-    _resolve_payload,  # S57 W4: re-export
-    _store_result,  # S57 W4: re-export
+    GenericSinkPublishProcessor,
+    _OutSpec,
+    _resolve_payload,
+    _store_result,
 )
 from src.backend.dsl.engine.processors.sink_publish.messaging import (
-    MqPublishProcessor,  # S57 W4: re-export
-    MqttPublishProcessor,  # S57 W4: re-export
-    WsPublishProcessor,  # S57 W4: re-export
+    MqPublishProcessor,
+    MqttPublishProcessor,
+    WsPublishProcessor,
 )
 from src.backend.dsl.engine.processors.sink_publish.protocols import (
-    GrpcCallProcessor,  # S57 W4: re-export
-    SoapCallProcessor,  # S57 W4: re-export
+    GrpcCallProcessor,
+    SoapCallProcessor,
 )
 
 __all__ = (

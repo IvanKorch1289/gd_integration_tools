@@ -55,7 +55,7 @@ class VectorSearchProcessor(BaseProcessor):
 
 # Допустимые стратегии retrieval для :class:`RagQueryProcessor`.
 # ``dense`` — стандартный k-NN; остальные обрабатываются downstream
-# retriever'ом (см. RAG plan S11 K3) и активируются по namespace-config.
+# retriever'ом (см. RAG plan) и активируются по namespace-config.
 _RAG_STRATEGIES: tuple[str, ...] = (
     "dense",
     "hybrid",

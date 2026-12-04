@@ -1,4 +1,4 @@
-"""DSL processor ``rag_search`` (Sprint 170 S170 — agent layer).
+"""DSL processor ``rag_search`` (agent layer).
 
 Thin wrapper над :class:`src.backend.services.ai.hybrid_rag.HybridRAGSearch.search`.
 Ponytail: facade-isolated, BM25+vector+reranker hybrid.

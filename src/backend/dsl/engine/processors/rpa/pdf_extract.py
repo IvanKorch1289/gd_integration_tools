@@ -45,7 +45,7 @@ class PdfExtractProcessor:
                     ValueError,
                     RuntimeError,
                 ) as page_exc:
-                    # cycle-9/D-AUDIT-947: narrow exceptions + observability.
+                    # D-AUDIT-947: narrow exceptions + observability.
                     # AttributeError — page.extract_text API change,
                     # TypeError — wrong type, ValueError — invalid page,
                     # RuntimeError — parser failure. Bare `except Exception`

@@ -1,4 +1,4 @@
-"""S175 Phase 2: EntityGetProcessor (full implementation).
+"""EntityGetProcessor (full implementation).
 
 Split из entity.py godfile.
 """

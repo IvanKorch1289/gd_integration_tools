@@ -40,7 +40,7 @@ _VALID_STATES = frozenset(
 
 
 class SerializationMixin(_SagaLRAProcessorProtocol):
-    """step normalization + result publishing для SagaLRAProcessor. S58 W2 extraction."""
+    """step normalization + result publishing для SagaLRAProcessor. extraction."""
 
     __slots__ = ()
 

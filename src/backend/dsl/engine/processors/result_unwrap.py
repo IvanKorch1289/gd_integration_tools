@@ -1,6 +1,6 @@
-"""K3 S5 W12 — DSL-процессор ``result_unwrap`` (rust-style Result monad).
+"""DSL-процессор ``result_unwrap`` (rust-style Result monad).
 
-Wave ``[wave:s5/k3-w12-result-monad]``.
+Wave ````.
 
 Использует библиотеку ``result>=0.17`` (extra ``result-monad``). Lazy-import:
 если библиотека не установлена, процессор fail-завершается с понятной ошибкой.
@@ -119,7 +119,7 @@ class ResultUnwrapProcessor(BaseProcessor):
                 exchange.set_property("result_unwrap_status", "skipped")
                 return
         except (ImportError, AttributeError, RuntimeError) as ff_exc:
-            # cycle-9/D-AUDIT-1718: narrow exceptions + observability (mirror
+            # D-AUDIT-1718: narrow exceptions + observability (mirror
             # D-AUDIT-1706..1717).
             import logging
 

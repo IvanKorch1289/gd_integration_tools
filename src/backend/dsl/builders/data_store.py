@@ -13,7 +13,7 @@ if TYPE_CHECKING:
 
 
 class DataStoreStepMixin:
-    """Поведенческий миксин data-store операций для ``RouteBuilder`` (S22).
+    """Поведенческий миксин data-store операций для ``RouteBuilder``.
 
     Step-based variant: добавляет ``DataStoreSetProcessor``/Get/Delete в
     pipeline. Для n8n-style in-memory KV объекта см. :class:`DataStoreMixin`

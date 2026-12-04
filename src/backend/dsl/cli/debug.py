@@ -1,6 +1,5 @@
 """CLI debug command — инструменты отладки DSL маршрутов и процессоров.
 
-Wave [wave:h2-cli-debug]
 K-ARCH-2: CLI tooling for developer experience.
 """
 

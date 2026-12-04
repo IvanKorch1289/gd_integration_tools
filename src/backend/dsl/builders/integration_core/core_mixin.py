@@ -19,7 +19,7 @@ from src.backend.dsl.engine.processors.invoke import InvokeProcessor
 
 
 class CoreDispatchMixin:
-    """core dispatch (dispatch_action + invoke + to_route) для IntegrationCoreMixin. S62 W3 extraction."""
+    """core dispatch (dispatch_action + invoke + to_route) для IntegrationCoreMixin. extraction."""
 
     __slots__ = ()
 

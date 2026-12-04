@@ -1,4 +1,4 @@
-"""S94 W4 — Streaming SSE source registration.
+"""Streaming SSE source registration.
 
 Добавляет ``from_sse`` метод в RouteBuilder — обёртка над
 :class:`SSESource` для регистрации SSE-источника в DSL route.
@@ -37,7 +37,7 @@ class StreamingSSEMixin:
     ) -> _T:
         """SSE consumer: регистрирует маршрут с SSE-источником.
 
-        S94 W4: использует :class:`SSESource` для long-poll HTTP-stream.
+        использует :class:`SSESource` для long-poll HTTP-stream.
         Каждое SSE-сообщение эмитится как DSL message.
 
         Args:
@@ -80,7 +80,7 @@ class StreamingSSEMixin:
             reconnect_max_retries=reconnect_max_retries,
             parse_json=parse_json,
         )
-        # S97 W1: RouteBuilder.__init__ теперь принимает (route_id, source, description).
+        # RouteBuilder.__init__ теперь принимает (route_id, source, description).
         # Bind source через object.__setattr__ (slot declaration в __slots__).
         builder = cls.from_(
             route_id, source=f"sse:{route_id}", description=f"SSE stream: {url}"
@@ -101,7 +101,7 @@ class StreamingSSEMixin:
         reconnect_max_retries: int | None = None,
         parse_json: bool = True,
     ) -> _T:
-        """S96 W4: multi-stream SSE consumer — subscribe N URLs параллельно.
+        """multi-stream SSE consumer — subscribe N URLs параллельно.
 
         Каждый URL подписывается отдельно через :class:`SSESource`,
         события мерджатся согласно ``merge_strategy``:
@@ -177,7 +177,7 @@ class StreamingSSEMixin:
             f"{route_id}.multi" if not route_id.endswith(".multi") else route_id
         )
 
-        # S97 W1: same as from_sse — use cls.from_ (no-args cls() deprecated).
+        # same as from_sse — use cls.from_ (no-args cls deprecated).
         builder = cls.from_(
             multi_route_id,
             source=f"sse-multi:{multi_route_id}",

@@ -1,4 +1,4 @@
-"""FastMCPserver — MCP-native tool exposure (GAP-AI-1, S35).
+"""FastMCPserver — MCP-native tool exposure (GAP-AI-1).
 
 Wraps :class:`mcp.server.fastmcp.FastMCP` and exports:
 
@@ -18,7 +18,7 @@ Integration
 * :mod:`src.backend.entrypoints.fastmcp` creates a FastAPI app and mounts
   the ASGI app at ``/mcp``.
 
-S35 GAP-AI-1
+GAP-AI-1
 """
 
 from __future__ import annotations
@@ -37,7 +37,7 @@ from src.backend.core.logging import get_logger
 from src.backend.core.tenancy import current_tenant
 
 if TYPE_CHECKING:
-    # cycle-5/D-AUDIT-501: структурный Protocol из core/ вместо прямого
+    # D-AUDIT-501: структурный Protocol из core/ вместо прямого
     # импорта infrastructure.workflow.registry на module-level.
     from src.backend.core.ai.workflow_protocol import WorkflowDescriptorProtocol
 
@@ -195,7 +195,7 @@ class FastMCPserver:
         self._ensure_mcp()
         assert self._mcp is not None  # nosec
 
-        # cycle-5/D-AUDIT-501: lazy import — DSL-слой не должен держать
+        # D-AUDIT-501: lazy import — DSL-слой не должен держать
         # прямой module-level import infrastructure.workflow.registry.
         from src.backend.infrastructure.workflow.registry import workflow_registry
 

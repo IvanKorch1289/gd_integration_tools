@@ -1,10 +1,10 @@
-"""DSL processor ``invoke_workflow`` (Sprint 4 К3-B §6; Sprint 8A K3 W11).
+"""DSL processor ``invoke_workflow`` (К3-B §6; A K3 W11).
 
 Связывает DSL pipeline с :class:`WorkflowBackend` — запускает workflow
 по имени (название из реестра :data:`workflow_compiler_registry`) и
 возвращает ``workflow_id`` либо результат, в зависимости от режима.
 
-Режимы (контракт V15 + Sprint 8A K3 W11):
+Режимы (контракт V15 + A K3 W11):
 
 * ``sync`` — ждёт terminal-статуса, кладёт ``result`` в
   ``out_message.body`` и в ``exchange.property[result_property]``.
@@ -126,7 +126,7 @@ class InvokeWorkflowProcessor(BaseProcessor):
             return self._backend_override
         if self._backend_factory is not None:
             return await self._backend_factory()
-        # S77 M2-#11 batch 12: DI provider (reuses S69's
+        # DI provider (reuses 's
         # get_workflow_backend_factory_provider в workflow.py).
         from src.backend.core.di.providers.workflow import (
             get_workflow_backend_factory_provider,
@@ -149,7 +149,7 @@ class InvokeWorkflowProcessor(BaseProcessor):
             if not feature_flags.workflow_versioning_routes:
                 return self.workflow_name
         except ImportError as exc:
-            # D-AUDIT-14001 fix (cycle 140): narrow от bare
+            # D-AUDIT-14001 fix: narrow от bare
             # 'except Exception: _' (swallow'ил SystemExit/KeyboardInterrupt
             # + unexpected exceptions) до конкретного ImportError.
             # Soft-fail behavior сохранён (return workflow_name →
@@ -172,7 +172,7 @@ class InvokeWorkflowProcessor(BaseProcessor):
             resolved = launcher.resolve(self.workflow_name, self.version)
             return resolved.name
         except WorkflowResolutionError as exc:
-            # D-AUDIT-8501 fix (cycle 85): логируем silent fallback.
+            # D-AUDIT-8501 fix: логируем silent fallback.
             # Без warning'a audit-trail не покажет, что SemVer constraint
             # был нарушен — workflow запустится с default version, и
             # observability потеряет сигнал о mismatch (DOMAIN-WF-P1-001).
@@ -249,7 +249,7 @@ class InvokeWorkflowProcessor(BaseProcessor):
             return
 
         if self.mode == "async-reply":
-            # Sprint 8A K3 W11: fire-and-await с настраиваемым timeout.
+            # A K3 W11: fire-and-await с настраиваемым timeout.
             try:
                 result = await asyncio.wait_for(
                     backend.await_completion(handle=handle), timeout=reply_timeout

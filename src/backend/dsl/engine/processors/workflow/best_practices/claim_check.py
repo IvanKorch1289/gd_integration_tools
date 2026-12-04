@@ -1,6 +1,6 @@
 """WorkflowClaimCheckProcessor.
 
-S171 M9 final: имплементация Temporal best practice "Claim Check Pattern".
+имплементация Temporal best practice "Claim Check Pattern".
 
 Используется для передачи больших payloads (>2MB) в/из Workflows.
 Вместо передачи большого объекта — сохраняем его во внешнее хранилище
@@ -30,9 +30,7 @@ from typing import TYPE_CHECKING, Any, ClassVar
 
 from src.backend.core.logging import get_logger
 from src.backend.dsl.engine.processors.base import BaseProcessor
-from src.backend.dsl.registry import (
-    processor,  # B-1 fix (cycle 1): registry integration
-)
+from src.backend.dsl.registry import processor  # B-1 fix: registry integration
 
 if TYPE_CHECKING:
     from src.backend.dsl.engine.context import ExecutionContext
@@ -44,7 +42,7 @@ _logger = get_logger("dsl.workflow.claim_check")
 _DEFAULT_TTL_SECONDS: int = 3600
 
 
-# cycle-5/D-AUDIT-505 — register 4 workflow processors via @processor() decorator
+# D-AUDIT-505 — register 4 workflow processors via @processor decorator
 @processor(
     "workflow_claim_check",
     namespace="core",
@@ -195,7 +193,7 @@ class WorkflowClaimCheckProcessor(BaseProcessor):
             ConnectionError: при недоступности Redis (propagated to caller).
 
         """
-        # S87 M2-#11 final batch: DI provider (S60 added).
+        # DI provider (added).
         from src.backend.core.di.providers.cache import get_redis_client_provider
 
         redis_client = get_redis_client_provider()
@@ -213,7 +211,7 @@ class WorkflowClaimCheckProcessor(BaseProcessor):
             Exception: при ошибке S3 (propagated to caller).
 
         """
-        # S87 M2-#11 final batch: DI provider.
+        # DI provider.
         from src.backend.core.di.providers.storage import get_s3_client_provider
 
         get_s3_client = get_s3_client_provider()
@@ -255,7 +253,7 @@ class WorkflowClaimCheckProcessor(BaseProcessor):
 
     async def _load_redis(self, claim_id: str) -> bytes | None:
         """Чтение payload из Redis."""
-        # S87 M2-#11 final batch: DI provider (S60 added).
+        # DI provider (added).
         from src.backend.core.di.providers.cache import get_redis_client_provider
 
         redis_client = get_redis_client_provider()
@@ -264,7 +262,7 @@ class WorkflowClaimCheckProcessor(BaseProcessor):
 
     async def _load_s3(self, claim_id: str) -> bytes | None:
         """Чтение payload из S3/MinIO."""
-        # S87 M2-#11 final batch: DI provider.
+        # DI provider.
         from src.backend.core.di.providers.storage import get_s3_client_provider
 
         get_s3_client = get_s3_client_provider()

@@ -1,4 +1,4 @@
-"""S55 W2 — parallel.py part of control_flow decomp.
+"""parallel.py part of control_flow decomp.
 
 Classes: PipelineRefProcessor, ParallelProcessor.
 Funcs: .

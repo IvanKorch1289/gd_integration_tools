@@ -22,7 +22,7 @@ if TYPE_CHECKING:
 
 
 class BankingScriptsMixin:
-    """banking AI + script execution (kyc_aml / antifraud / credit / customer / appeal / tx / findoc + script_* методы) для ``RouteBuilder``. S52 W1 extraction."""
+    """banking AI + script execution (kyc_aml / antifraud / credit / customer / appeal / tx / findoc + script_* методы) для ``RouteBuilder``. extraction."""
 
     __slots__ = ()
 

@@ -16,7 +16,7 @@ structured JSON с:
 Output формат: ``RouteExplanation`` dataclass → ``to_dict()`` → JSON.
 
 Не выполняет route (нет side effects), только статический analysis.
-Для runtime simulation — см. ``simulate.py`` (Sprint 7 follow-up).
+Для runtime simulation — см. ``simulate.py``.
 """
 
 from __future__ import annotations

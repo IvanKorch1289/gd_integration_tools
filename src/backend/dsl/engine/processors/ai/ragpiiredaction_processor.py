@@ -10,7 +10,7 @@ from src.backend.dsl.engine.processors.base import BaseProcessor
 
 
 class RagPIIRedactionProcessor(BaseProcessor):
-    """PII-маскер для retrieved RAG chunks (Sprint 11 K1 W1).
+    """PII-маскер для retrieved RAG chunks.
 
     Применяется после :class:`RagQueryProcessor` к exchange property
     (``augment_result`` или указанному ``input_property``); маскирует

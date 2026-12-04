@@ -70,7 +70,7 @@ _get_smart_session_manager = None
 def _lazy_get_smart_session_manager():
     global _get_smart_session_manager
     if _get_smart_session_manager is None:
-        # S81 M2-#11 batch 16: DI provider вместо inline infrastructure import.
+        # DI provider вместо inline infrastructure import.
         from src.backend.core.di.providers.db import get_smart_session_manager_provider
 
         _get_smart_session_manager = get_smart_session_manager_provider
@@ -176,7 +176,7 @@ class SagaLRAProcessor(BaseProcessor):
         try:
             workflow_id = uuid.UUID(str(wf_id_str))
         except ValueError:
-            # Cycle 25 W4: when workflow_id is not a valid UUID, generate
+            # when workflow_id is not a valid UUID, generate
             # uuid5 from route_id + run_id so different runs of the same
             # route get distinct persistent keys (prevents silent
             # cross-execution state collision).
@@ -228,14 +228,14 @@ class SagaLRAProcessor(BaseProcessor):
                 exchange, context, repo, workflow_id, run_id, state_record
             )
 
-        # Cycle 19 P1.4 fix: if previous run left state in
+        # if previous run left state in
         # 'rolled_back'/'compensation_failed' (terminal-failure), do NOT
         # resume forward — would re-execute already-compensated side
         # effects. Fall through to in-memory (no persistent resume) which
         # will surface the error.
         terminal_states = {"rolled_back", "compensation_failed"}
         if state_record.state in terminal_states:  # type: ignore[union-attr]
-            # Cycle 75: use module-level canonical logger.
+            # use module-level canonical logger.
             _lra_logger.warning(
                 "SagaLRA persistent resume skipped: previous state=%r "
                 "(terminal/compensation state). Forwarding to in-memory "
@@ -434,14 +434,14 @@ class SagaLRAProcessor(BaseProcessor):
         """Lazy-load DB deps and return a ``_RepoProxy`` or ``None``."""
         try:
             sm = _lazy_get_smart_session_manager()()
-            # S81 M2-#11 batch 16: DI provider вместо inline infrastructure import.
+            # DI provider вместо inline infrastructure import.
             from src.backend.core.di.providers.workflow import (
                 get_workflow_state_repository_provider,
             )
 
             WorkflowStateRepository = get_workflow_state_repository_provider()
         except (ImportError, AttributeError, RuntimeError) as dep_exc:
-            # cycle-9/D-AUDIT-977: narrow exceptions + observability.
+            # D-AUDIT-977: narrow exceptions + observability.
             # ImportError — deps missing, AttributeError — API change,
             # RuntimeError — manager unavailable.
             import logging
@@ -621,7 +621,7 @@ class SagaLRAProcessor(BaseProcessor):
             # deadline_budget отсутствует — fallback к unbounded wait.
             pass
         try:
-            # P3-12: span шага живёт на всё выполнение (включая wait_for).
+            # span шага живёт на всё выполнение (включая wait_for).
             with _step_span(step_name, kind):
                 if effective_timeout is not None:
                     coro = asyncio.wait_for(coro, timeout=effective_timeout)

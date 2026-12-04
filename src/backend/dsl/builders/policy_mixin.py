@@ -1,6 +1,6 @@
-"""[wave:s19/k2-w3-adaptive-timeout-policy] K3 S5 W7 — :class:`PolicyMixin`: chainable .policy.* API в RouteBuilder.
+"""class:`PolicyMixin`: chainable .policy.* API в RouteBuilder.
 
-Wave ``[wave:s5/k3-w7-policy-chainable]``.
+Wave ````.
 
 Реализует chainable composable policy через property-объект ``.policy``,
 который возвращает proxy-объект :class:`PolicyChain`. Каждый метод
@@ -63,7 +63,7 @@ class PolicyChain:
     ) -> RouteBuilder:
         """Add cache policy (marker без реального кэша).
 
-        Cycle 170 (ADR-0355): этот метод был переименован из ``cache()``
+        (ADR-0355): этот метод был переименован из ``cache``
         чтобы избежать MRO collision с реальным
         :meth:`RouteBuilder.cache` (:class:`CacheProcessor`). Старое имя
         ``cache()`` остаётся как deprecated shim с ``DeprecationWarning``.
@@ -96,7 +96,7 @@ class PolicyChain:
     def cache(  # type: ignore[override]
         self, *, ttl_seconds: int = 60, key: str | None = None, backend: str = "redis"
     ) -> RouteBuilder:
-        """DEPRECATED (cycle 170, ADR-0355): use :meth:`cache_policy`.
+        """DEPRECATED (ADR-0355): use :meth:`cache_policy`.
 
         Этот метод — marker, который НЕ реализует cache логику. MRO
         collision с :meth:`RouteBuilder.cache` (реальный cache через
@@ -174,10 +174,10 @@ class PolicyChain:
     ) -> RouteBuilder:
         """Add timeout policy (через TimeoutProcessor).
 
-        S18 W6 (Gateway-centralization): расширенная сигнатура с 4-мя
+        (Gateway-centralization): расширенная сигнатура с 4-мя
         полями ``connect/read/write/total`` для unification с
         ``route.toml::[timeout]``. Legacy ``seconds`` сохранён как
-        alias для ``total`` (S5 W7 backward-compat).
+        alias для ``total`` (backward-compat).
 
         Args:
             seconds: Backward-compat alias для ``total``. Нельзя
@@ -204,7 +204,7 @@ class PolicyChain:
             )
         effective_total = total if total is not None else seconds
         if effective_total is None:
-            effective_total = 30.0  # default backward-compat (S5 W7)
+            effective_total = 30.0  # default backward-compat
         return self._add_policy_processor(
             "timeout",
             seconds=effective_total,
@@ -241,7 +241,7 @@ class PolicyChain:
         max_timeout: float = 60.0,
         window_size: int = 100,
     ) -> RouteBuilder:
-        """[wave:s19/k2-w3-adaptive-timeout-policy] Adaptive timeout policy.
+        """Adaptive timeout policy.
 
         Вычисляет таймаут динамически на основе historical latency percentile.
         Использует :class:`AdaptiveTimeoutPolicy` из
@@ -301,7 +301,7 @@ class PolicyChain:
                 self._builder._processors.append(marker)  # type: ignore[arg-type,attr-defined]
                 return self._builder
         except (ImportError, AttributeError, RuntimeError, TypeError) as marker_exc:
-            # cycle-9/D-AUDIT-1724: narrow exceptions + observability.
+            # D-AUDIT-1724: narrow exceptions + observability.
             # ImportError — PolicyMarkerProcessor missing, AttributeError
             # — API change, RuntimeError — DI unavailable, TypeError —
             # wrong kwargs.
@@ -321,7 +321,7 @@ class PolicyMarkerProcessor:
     """Лёгкий marker-процессор для policy chain.
 
     На исполнении делегирует работу в соответствующий ResilienceCoordinator-
-    backend по policy_name. В минимальной версии (Wave 7) — просто метаданные
+    backend по policy_name. В минимальной версии — просто метаданные
     в exchange.properties для downstream-инспекции и интеграции.
     """
 
@@ -344,7 +344,7 @@ class PolicyMarkerProcessor:
             if not feature_flags.policy_chainable_enabled:
                 return
         except (ImportError, AttributeError, RuntimeError) as ff_exc:
-            # cycle-9/D-AUDIT-1725: narrow exceptions + observability (mirror
+            # D-AUDIT-1725: narrow exceptions + observability (mirror
             # D-AUDIT-1724 для marker path).
             import logging
 

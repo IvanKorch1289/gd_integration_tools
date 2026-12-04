@@ -7,7 +7,7 @@ if TYPE_CHECKING:
 
 
 class CdcSourcesMixin:
-    """CDC (Change Data Capture) source registration для RouteBuilder. S57 W2 extraction."""
+    """CDC (Change Data Capture) source registration для RouteBuilder. extraction."""
 
     __slots__ = ()
 
@@ -73,7 +73,7 @@ class CdcSourcesMixin:
     def from_cdc_registry(
         cls, route_id: str, backend: str, **kwargs: Any
     ) -> RouteBuilder:
-        """S101 W1 — создать маршрут с CDC-source через :func:`get_cdc_source`.
+        """создать маршрут с CDC-source через :func:`get_cdc_source`.
 
         Preferred path: возвращает ``CDCSource`` Protocol (canonical
         в ``core/cdc/source.py``) вместо concrete
@@ -123,7 +123,7 @@ class CdcSourcesMixin:
         plugin: str = "pgoutput",
         **kwargs: Any,
     ) -> RouteBuilder:
-        """K3 S5 W5 — расширенный CDC через :class:`CdcPostgresLogicalSource`.
+        """расширенный CDC через :class:`CdcPostgresLogicalSource`.
 
         В отличие от :meth:`from_cdc`, поддерживает:
           * режимы ``full`` (snapshot+tail) и ``delta`` (только tail);

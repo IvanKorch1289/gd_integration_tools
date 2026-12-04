@@ -1,13 +1,13 @@
-"""Sprint 169 Phase B CL13-FIX: extract ``_build_retry_policy`` to break circular import.
+"""Phase B CL13-FIX: extract ``_build_retry_policy`` to break circular import.
 
 Refactoring history:
 - Originally defined в ``step_compilers/__init__.py``
-- Sprint 169 Phase B CL13 incorrectly added ``from step_compilers import
+- Phase B CL13 incorrectly added ``from step_compilers import
   _build_retry_policy`` в ``activity.py`` и ``flow.py`` для mypy CL12/CL13.
 - Создал circular import: ``__init__`` импортирует ``activity.py`` (→
   tries to import ``_build_retry_policy`` из частично-initialized
   ``step_compilers`` → ImportError при test collection).
-- Fix (S169 R-fix): extract function в sibling-module ``_retry.py``, которая
+- Fix (R-fix): extract function в sibling-module ``_retry.py``, которая
   не зависит от ``step_compilers`` submodules — both ``activity.py``,
   ``flow.py`` и ``__init__.py`` могут import без cyclic dependency.
 

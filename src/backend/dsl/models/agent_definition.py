@@ -1,4 +1,4 @@
-"""Pydantic-декларация AI-агента (S25-S27 AI Platform, Task 3 GAP G5).
+"""Pydantic-декларация AI-агента (AI Platform, Task 3 GAP G5).
 
 Модуль определяет декларативное YAML-описание AI-агента для unification
 runtime'ов (LangGraph, PydanticAI, DSPy). Соответствует контракту ADR-NEW-19
@@ -91,7 +91,7 @@ class ModelRouterSpec(BaseModel):
 class MemoryLayerSpec(BaseModel):
     """Описание одного memory layer'а (episodic / semantic / scratch).
 
-    Совместимо с :class:`MemoryProtocol` (ADR-NEW-18, S24 W3) и
+    Совместимо с :class:`MemoryProtocol` (ADR-NEW-18) и
     :class:`MemorySpec` в :mod:`core.ai.policy.spec`.
 
     Attributes:

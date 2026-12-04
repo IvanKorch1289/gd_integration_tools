@@ -1,6 +1,6 @@
-"""Mixin for transport data source methods (S50 W2 extraction, ADR-0107 B3-B5).
+"""Mixin for transport data source methods.
 
-Extracted from ``transport.py`` god-file (S84 B1).
+Extracted from ``transport.py`` god-file (B1).
 MRO composition: TransportMixin → SourcesMixin → ExternalMixin → ProxyMixin → PersistenceMixin → SinksMixin.
 """
 
@@ -32,7 +32,7 @@ class SourcesMixin(_RouteBuilderProtocol):
     ) -> Self:
         """Сканирует директорию и возвращает список файлов, подходящих под glob.
 
-        S35 GAP-INT-3: batch file processing.
+        GAP-INT-3: batch file processing.
 
         Args:
             path: Директория для сканирования.
@@ -78,7 +78,7 @@ class SourcesMixin(_RouteBuilderProtocol):
         :class:`~src.backend.infrastructure.sources.nats_jetstream.NATSJetStreamSource`.
 
         Под feature-flag ``nats_jetstream_dsl`` (default-OFF, K3 W2).
-        nats-py добавляется в pyproject.toml в S3 Wave 3 cutover.
+        nats-py добавляется в pyproject.toml в S3 cutover.
 
         Args:
             route_id: Уникальный ID маршрута.
@@ -124,7 +124,7 @@ class SourcesMixin(_RouteBuilderProtocol):
         marker_dedup: bool = True,
         description: str | None = None,
     ) -> Self:
-        """Точка входа: WebDAV polling-источник (S13 K3 W2, INF-2.8).
+        """Точка входа: WebDAV polling-источник (INF-2.8).
 
         Сканирует папку на WebDAV-сервере (Nextcloud / OwnCloud / любой
         RFC 4918) каждые ``poll_interval_seconds`` секунд и эмитит
@@ -198,7 +198,7 @@ class SourcesMixin(_RouteBuilderProtocol):
         через :class:`GenericSinkPublishProcessor`.
 
         Под feature-flag ``nats_jetstream_dsl`` (default-OFF, K3 W2).
-        nats-py добавляется в pyproject.toml в S3 Wave 3 cutover.
+        nats-py добавляется в pyproject.toml в S3 cutover.
 
         Args:
             subject: Целевой subject (тема) JetStream.
@@ -246,7 +246,7 @@ class SourcesMixin(_RouteBuilderProtocol):
         nats_url: str = "nats://localhost:4222",
         description: str | None = None,
     ) -> Self:
-        """Точка входа: маршрут из NATS core (sub, без JetStream) — S106 W4.
+        """Точка входа: маршрут из NATS core (sub, без JetStream).
 
         Создаёт :class:`RouteBuilder` с источником NATS core (без
         durability, без ack, fan-out всем подписчикам). Использует
@@ -256,8 +256,8 @@ class SourcesMixin(_RouteBuilderProtocol):
         metrics, notification fan-out, ephemeral-команды. Для durable
         delivery → :meth:`from_nats_js`.
 
-        Под feature-flag ``nats_core_dsl`` (default-OFF, S106+ W5+).
-        nats-py добавляется в pyproject.toml в S3 Wave 3 cutover.
+        Под feature-flag ``nats_core_dsl`` (default-OFF).
+        nats-py добавляется в pyproject.toml в S3 cutover.
 
         Args:
             route_id: Уникальный ID маршрута.
@@ -291,7 +291,7 @@ class SourcesMixin(_RouteBuilderProtocol):
         import importlib
 
         mod = importlib.import_module("src.backend.infrastructure.sources.nats")
-        # Smoke-валидация конструктора (S50 W2 pattern, как from_webdav).
+        # Smoke-валидация конструктора (pattern, как from_webdav).
         mod.NatsSource(subject=subject, nats_url=nats_url)
         return cls(route_id=route_id, source=f"nats:{subject}", description=description)  # type: ignore[call-arg]
 
@@ -307,50 +307,50 @@ class SourcesMixin(_RouteBuilderProtocol):
         pipeline: list[dict[str, Any]] | None = None,
         description: str | None = None,
     ) -> Self:
-        """Точка входа: маршрут из MongoDB change-streams — S106 W4.
+        """Точка входа: маршрут из MongoDB change-streams.
 
-        Создаёт :class:`RouteBuilder` с источником MongoDB change
-        streams (CDC pattern). Использует
-        :class:`~src.backend.infrastructure.sources.mongo.MongoSource`.
+                Создаёт :class:`RouteBuilder` с источником MongoDB change
+                streams (CDC pattern). Использует
+                :class:`~src.backend.infrastructure.sources.mongo.MongoSource`.
 
-        Требует MongoDB **replica set** (change streams не работают на
-        standalone). Реальный runtime-wiring (motor.watch() + resume
-        token) — S106+ W5+ (multi-wave scope).
+                Требует MongoDB **replica set** (change streams не работают на
+                standalone). Реальный runtime-wiring (motor.watch() + resume
+                token) — (multi-wave scope).
 
-        Под feature-flag ``mongo_change_streams_dsl`` (default-OFF,
-        S106+ W5+). motor>=3.0 добавляется в pyproject.toml в S3 cutover.
+                Под feature-flag ``mongo_change_streams_dsl`` (default-OFF,
+        ). motor>=3.0 добавляется в pyproject.toml в S3 cutover.
 
-        Args:
-            route_id: Уникальный ID маршрута.
-            connection_url: MongoDB connection string
-                (``mongodb://localhost:27017``).
-            database: Имя базы данных (обязательно).
-            collection: Имя коллекции (пустая строка = watch на уровне
-                database, все коллекции).
-            full_document_lookup: При ``True`` — для update-событий
-                подгружается полная версия документа
-                (``fullDocument=updateLookup``).
-            pipeline: Опц. MongoDB aggregation pipeline для server-side
-                фильтрации change events (до доставки клиенту).
-            description: Описание маршрута.
+                Args:
+                    route_id: Уникальный ID маршрута.
+                    connection_url: MongoDB connection string
+                        (``mongodb://localhost:27017``).
+                    database: Имя базы данных (обязательно).
+                    collection: Имя коллекции (пустая строка = watch на уровне
+                        database, все коллекции).
+                    full_document_lookup: При ``True`` — для update-событий
+                        подгружается полная версия документа
+                        (``fullDocument=updateLookup``).
+                    pipeline: Опц. MongoDB aggregation pipeline для server-side
+                        фильтрации change events (до доставки клиенту).
+                    description: Описание маршрута.
 
-        Returns:
-            :class:`RouteBuilder` с source ``mongo:<db>/<collection>``.
+                Returns:
+                    :class:`RouteBuilder` с source ``mongo:<db>/<collection>``.
 
-        Example::
+                Example::
 
-            route = (
-                RouteBuilder.from_mongo(
-                    "orders.changes",
-                    connection_url="mongodb://localhost:27017",
-                    database="shop",
-                    collection="orders",
-                    full_document_lookup=True,
-                )
-                .call_function("extensions.orders.cdc_handler:apply")
-                .dispatch_action("orders.ack")
-                .build()
-            )
+                    route = (
+                        RouteBuilder.from_mongo(
+                            "orders.changes",
+                            connection_url="mongodb://localhost:27017",
+                            database="shop",
+                            collection="orders",
+                            full_document_lookup=True,
+                        )
+                        .call_function("extensions.orders.cdc_handler:apply")
+                        .dispatch_action("orders.ack")
+                        .build()
+                    )
 
         """
         import importlib
@@ -363,7 +363,7 @@ class SourcesMixin(_RouteBuilderProtocol):
             full_document_lookup=full_document_lookup,
             pipeline=pipeline,
         )
-        # Smoke-валидация конструктора (S50 W2 pattern).
+        # Smoke-валидация конструктора (pattern).
         mod.MongoSource(cfg)
         return cls(  # type: ignore[call-arg]
             route_id=route_id,

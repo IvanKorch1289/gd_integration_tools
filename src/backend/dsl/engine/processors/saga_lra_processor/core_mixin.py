@@ -66,7 +66,7 @@ _VALID_STATES = frozenset(
 
 
 class CoreMixin(_SagaLRAProcessorProtocol):
-    """core lifecycle methods (state + invoke) для SagaLRAProcessor. S58 W2 extraction."""
+    """core lifecycle methods (state + invoke) для SagaLRAProcessor. extraction."""
 
     __slots__ = (
         "_fail_fast",
@@ -77,7 +77,7 @@ class CoreMixin(_SagaLRAProcessorProtocol):
         "_state_property",
         "_steps",
         "_timeout_seconds",
-        "name",  # S159 W4: added — BaseProcessor.__init__ sets self.name
+        "name",
     )
 
     def __init__(
@@ -102,7 +102,7 @@ class CoreMixin(_SagaLRAProcessorProtocol):
                 f"получено {per_step_timeout_seconds!r}"
             )
         normalized = self._normalize_steps(steps)
-        # S159 W4: BaseProcessor is NOT in MRO (Protocol chain),
+        # BaseProcessor is NOT in MRO (Protocol chain),
         # so super().__init__() never sets self.name. Set it here.
         self.name = name or f"saga_lra({len(normalized)} steps)"
         self._steps: list[SagaStepSpec] = normalized
@@ -134,7 +134,7 @@ class CoreMixin(_SagaLRAProcessorProtocol):
                 TypeError,
                 ValueError,
             ) as cb_exc:
-                # cycle-9/D-AUDIT-960: narrow exceptions + observability.
+                # D-AUDIT-960: narrow exceptions + observability.
                 # ImportError — callback dep missing, AttributeError — API
                 # change, RuntimeError — callback raised, TypeError/ValueError
                 # — wrong arg types/values.

@@ -1,4 +1,4 @@
-"""Pipes and Filters EIP processor (Sprint 56 W1).
+"""Pipes and Filters EIP processor.
 
 Apache Camel Pipes and Filters:
 https://camel.apache.org/components/latest/eips/pipes-and-filters.html
@@ -27,7 +27,7 @@ transformation steps (compile-time DSL).
         normalize_step,
     ]))
 
-Или через DSL builder (см. S56 W1.2)::
+Или через DSL builder (см.):
 
     .pipeline(parse_xml, validate, enrich, normalize)
 

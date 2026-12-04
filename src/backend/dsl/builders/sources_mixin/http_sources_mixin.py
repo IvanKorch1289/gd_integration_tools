@@ -7,7 +7,7 @@ if TYPE_CHECKING:
 
 
 class HttpSourcesMixin:
-    """HTTP-based source registration (WebDAV) для RouteBuilder. S57 W2 extraction."""
+    """HTTP-based source registration (WebDAV) для RouteBuilder. extraction."""
 
     __slots__ = ()
 
@@ -25,7 +25,7 @@ class HttpSourcesMixin:
         processed_marker_path: str | None = None,
         marker_dedup: bool = True,
     ) -> RouteBuilder:
-        """Создаёт маршрут с polling-источником WebDAV (S13 K3 W2, INF-2.8).
+        """Создаёт маршрут с polling-источником WebDAV (INF-2.8).
 
         Args:
             route_id: Уникальный ID маршрута.

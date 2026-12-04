@@ -1,4 +1,4 @@
-"""S175 Phase 2: MessageExpirationProcessor (full implementation).
+"""MessageExpirationProcessor (full implementation).
 
 Camel EIP: https://camel.apache.org/components/latest/eips/message-expiration.html
 

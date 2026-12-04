@@ -1,7 +1,7 @@
 # ruff: noqa: S107 — false positive (config field default, not a password)
 # ruff: noqa: S105 — false positive (config field name, not a password)
 
-"""PIIUnmaskProcessor — обратная операция к :class:`PIIMaskProcessor` (S27 W2).
+"""PIIUnmaskProcessor — обратная операция к :class:`PIIMaskProcessor`.
 
 Восстанавливает оригинальный PII из ``exchange.properties["pii_token_map"]``
 + masked text. Требует ``token_map`` в exchange — иначе raise (если
@@ -31,7 +31,7 @@ __all__ = ("PIIUnmaskProcessor",)
 _logger = get_logger(__name__)
 
 
-from src.backend.dsl.registry import processor  # D-AGENTS-P1-002 fix (cycle 27)
+from src.backend.dsl.registry import processor  # D-AGENTS-P1-002 fix
 
 
 @processor(
@@ -186,7 +186,7 @@ class PIIUnmaskProcessor(BaseAIProcessor):
     def _resolve_tokenizer() -> Any | None:
         """Lazy-резолв :class:`PIITokenizer` через DI provider.
 
-        cycle-6/D-AUDIT-604: ранее возвращал ``None`` hardcoded, из-за чего
+        D-AUDIT-604: ранее возвращал ``None`` hardcoded, из-за чего
         ``PIIUnmaskProcessor._run`` всегда падал в pass-through (masked PII
         оставалось masked → data leak / incorrect output). Теперь зеркалит
         ``PIIMaskProcessor._resolve_tokenizer`` через DI provider, что

@@ -69,7 +69,7 @@ class TenantScopeProcessor(BaseProcessor):
 
                 tenant_id = jmespath.search(self._body_path, exchange.in_message.body)
             except (jmespath.exceptions.JMESPathError, TypeError) as exc:
-                # D-AUDIT-12301 fix (cycle 123): narrow от broad
+                # D-AUDIT-12301 fix: narrow от broad
                 # 'except Exception: _' (которое swallow'ило ANY exception
                 # включая SystemExit, KeyboardInterrupt) до конкретных
                 # jmespath exceptions. Fallback tenant_id=None — sensible
@@ -222,7 +222,7 @@ class OutboxProcessor(BaseProcessor):
         headers = dict(exchange.in_message.headers)
         writer = self._writer
         if writer is None:
-            # S74 M2-#11 batch 9: DI provider вместо inline infrastructure import.
+            # DI provider вместо inline infrastructure import.
             from src.backend.core.di.providers.db import get_outbox_writer_provider
 
             writer = get_outbox_writer_provider()

@@ -125,7 +125,7 @@ class ShellExecProcessor(BaseProcessor):
                 },
                 headers=dict(exchange.in_message.headers),
             )
-            # W34: observability trace.
+            # observability trace.
             exchange.set_property("shell_exit_code", proc.returncode)
             exchange.set_property("shell_command", self._command)
             if proc.returncode != 0:
@@ -179,7 +179,7 @@ class EmailComposeProcessor(BaseProcessor):
         except KeyError, IndexError:
             email_body = self._body_template
         try:
-            # S86 M2-#11 accelerated batch: DI provider.
+            # DI provider.
             from src.backend.core.di.providers.cache import get_smtp_client_provider
 
             smtp_client = get_smtp_client_provider()
@@ -223,7 +223,7 @@ class TerminalExecProcessor(BaseProcessor):
         command: str,
         timeout: float = 30.0,
         to: str = "body.output",
-        # Cycle 20 P0-5: shell=False by default to deny shell metachar
+        # shell=False by default to deny shell metachar
         # injection. Operators must explicitly opt-in to shell=True
         # (still requires rpa.shell.exec capability).
         shell: bool = False,
@@ -243,11 +243,11 @@ class TerminalExecProcessor(BaseProcessor):
         """
         if not await self.auth_check(exchange, action="execute"):
             return
-        # Bug fix (cycle 33): shell=False contract was ignored —
+        # Bug fix: shell=False contract was ignored
         # always called create_subprocess_shell. Now respects
         # shell parameter via shlex.split + create_subprocess_exec.
         # See A1 in docs/audit/cycle33_report.md.
-        # S102 P2-5: парсим argv заранее (нужен для masked logging).
+        # парсим argv заранее (нужен для masked logging).
         import shlex
 
         # ADR-0305: narrow terminal timeout by remaining deadline budget.
@@ -300,7 +300,7 @@ class TerminalExecProcessor(BaseProcessor):
         if stderr:
             output += "\n[stderr]\n" + stderr.decode("utf-8", errors="replace")
 
-        # S102 P2-5: маскируем argv после первого аргумента — только argv[0]
+        # маскируем argv после первого аргумента — только argv[0]
         # (бинарь) логируется, остальные аргументы могут содержать PII /
         # credentials / sensitive paths. Полная команда остаётся в audit log
         # через exchange.set_property('shell_command').
@@ -387,7 +387,7 @@ class EmailReadProcessor(BaseProcessor):
                     RuntimeError,
                     AttributeError,
                 ) as logout_exc:
-                    # cycle-9/D-AUDIT-948: narrow exceptions + observability.
+                    # D-AUDIT-948: narrow exceptions + observability.
                     # OSError/ConnectionError для IMAP network, RuntimeError
                     # — server error, AttributeError — IMAP API change.
                     import logging

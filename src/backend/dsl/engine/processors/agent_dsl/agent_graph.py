@@ -1,4 +1,4 @@
-"""AgentGraphProcessor — LangGraph execution as DSL step (S28 W4).
+"""AgentGraphProcessor — LangGraph execution as DSL step.
 
 Wraps LangGraph as a first-class DSL processor. Two execution modes:
 
@@ -83,7 +83,7 @@ __all__ = ("AgentGraphProcessor",)
 
 _logger = get_logger(__name__)
 
-from src.backend.dsl.registry import processor  # D-AGENTS-P1-002 fix (cycle 26)
+from src.backend.dsl.registry import processor  # D-AGENTS-P1-002 fix
 
 # Supported graph types.
 GRAPH_TYPES = frozenset(("supervisor", "react"))
@@ -138,7 +138,7 @@ class AgentGraphProcessor(BaseAIProcessor):
         max_handoffs: int = 5,
         result_property: str = "agent_graph_result",
         sandbox: AgentSandbox | None = None,
-        isolated: bool = True,  # Cycle 30 P0-#6: ProcessPool default (was False)
+        isolated: bool = True,  # ProcessPool default (was False)
         name: str | None = None,
     ) -> None:
         if graph_type not in GRAPH_TYPES:
@@ -179,7 +179,7 @@ class AgentGraphProcessor(BaseAIProcessor):
         self.max_handoffs = max_handoffs
         self.result_property = result_property
         self._isolated = isolated
-        # S3 fix follow-up (S36-W15): explicit sandbox honoring ``isolated`` flag.
+        # S3 fix follow-up: explicit sandbox honoring ``isolated`` flag.
         # До этого fix line 148: ``sandbox or InProcessAgentSandbox()`` —
         # default-нулевая изоляция игнорировала ``isolated=True`` builder flag.
         # Семантика: caller-инжектированный ``sandbox`` имеет приоритет; иначе
@@ -312,7 +312,7 @@ class AgentGraphProcessor(BaseAIProcessor):
         return {"error": result.data.get("error", "unknown"), "graph_type": "react"}
 
     def _filter_tools_by_policy(self, tool_actions: list[str]) -> list[str]:
-        """Filter tool_actions через AgentToolPolicy (S170 P0-7, M2.1).
+        """Filter tool_actions через AgentToolPolicy.
 
         Fail-closed: если policy недоступна/не зарегистрирована/падает —
         возвращаем пустой список (запрет ВСЕХ tools). Это безопаснее
@@ -353,7 +353,7 @@ class AgentGraphProcessor(BaseAIProcessor):
                 return [] if not fail_open_env else list(tool_actions)
             policy = get_service(AgentToolPolicy)
         except (ImportError, AttributeError, RuntimeError, KeyError) as di_exc:
-            # cycle-9/D-AUDIT-964: narrow exceptions + observability.
+            # D-AUDIT-964: narrow exceptions + observability.
             # ImportError — DI module missing, AttributeError — policy
             # class change, RuntimeError — DI unavailable, KeyError —
             # policy not registered. Bare `except Exception` маскировал
@@ -372,7 +372,7 @@ class AgentGraphProcessor(BaseAIProcessor):
                 if policy.is_allowed(tool):
                     allowed.append(tool)
             except (AttributeError, TypeError, ValueError) as policy_exc:
-                # cycle-9/D-AUDIT-965: narrow exceptions + observability.
+                # D-AUDIT-965: narrow exceptions + observability.
                 # AttributeError — is_allowed API change, TypeError — wrong
                 # arg, ValueError — invalid tool name.
                 _logger.debug(
@@ -383,14 +383,14 @@ class AgentGraphProcessor(BaseAIProcessor):
                 continue
         return allowed
 
-    # Cycle 4 swarm (AI-5): cap prompt length to prevent prompt-injection
+    # (AI-5): cap prompt length to prevent prompt-injection
     # abuse via oversized or attacker-controlled exchange body values.
     _MAX_PROMPT_LEN = 4000
 
     def _extract_prompt(self, exchange: Exchange[Any]) -> str:
         """Extract prompt from exchange body or property.
 
-        Cycle 4 hardening: cap at _MAX_PROMPT_LEN chars.
+        hardening: cap at _MAX_PROMPT_LEN chars.
         """
         body = exchange.in_message.body
         prompt: str | None = None
@@ -406,7 +406,7 @@ class AgentGraphProcessor(BaseAIProcessor):
             else:
                 prompt = str(body or "")
         if len(prompt) > self._MAX_PROMPT_LEN:
-            # Cycle 77 L3: use module-level canonical logger.
+            # use module-level canonical logger.
             _logger.warning(
                 "%s: prompt truncated from %d to %d chars (S227 cycle 4 hardening)",
                 self.name,
@@ -419,7 +419,7 @@ class AgentGraphProcessor(BaseAIProcessor):
     def _prompt_with_context(self, exchange: Exchange[Any]) -> str:
         """Build prompt with exchange context for ReAct agent.
 
-        Cycle 4 hardening: cap total prompt at _MAX_PROMPT_LEN.
+        hardening: cap total prompt at _MAX_PROMPT_LEN.
         """
         prompt = self.prompt_inline or ""
         body = exchange.in_message.body
@@ -430,7 +430,7 @@ class AgentGraphProcessor(BaseAIProcessor):
             if user_input:
                 prompt = f"{prompt}\n\nContext: {user_input}"
         if len(prompt) > self._MAX_PROMPT_LEN:
-            # Cycle 77 L3: use module-level canonical logger.
+            # use module-level canonical logger.
             _logger.warning(
                 "%s: composed prompt truncated from %d to %d chars (S227 cycle 4 hardening)",
                 self.name,

@@ -1,6 +1,6 @@
 """Workflow gateways — XOR / AND / OR ветвление поверх Temporal.
 
-PLAN V17 [wave:s3/workflow-gateways], K3 W4.
+PLAN V17.
 
 Модуль предоставляет три типа gateway-элементов из нотации BPMN 2.0,
 транслируемых в декларативные примитивы Temporal-workflow:

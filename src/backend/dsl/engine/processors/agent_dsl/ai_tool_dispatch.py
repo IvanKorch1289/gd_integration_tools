@@ -1,6 +1,6 @@
-"""AIToolDispatchProcessor — DSL-шаг LLM-orchestrated tool dispatch (S106 W4).
+"""AIToolDispatchProcessor — DSL-шаг LLM-orchestrated tool dispatch.
 
-S106 W4 = TD-009 closure: LLM выбирает один tool из списка доступных
+= TD-009 closure: LLM выбирает один tool из списка доступных
 (:class:`ToolRegistry`) и автоматически вызывает его с сгенерированными
 аргументами. Это упрощённый single-shot вариант ReAct pattern — без
 цикла thought→action→observation, без LangGraph overhead.
@@ -17,9 +17,9 @@ S106 W4 = TD-009 closure: LLM выбирает один tool из списка �
 * Если LLM вернул валидный tool — ``result_property`` = ``{"dispatched":
   True, "tool_id": ..., "result": <tool_result>}``.
 
-S106 W4 scope: DSL skeleton + constructor + canonical DSL method
+scope: DSL skeleton + constructor + canonical DSL method
 ``RouteBuilder.ai_tool_dispatch(...)``. Real AIGateway wiring
-(LLM-вызов + JSON-парсинг + auto-dispatch) — S106+ W5+
+(LLM-вызов + JSON-парсинг + auto-dispatch)
 (multi-wave scope). Сейчас ``_run`` помечает exchange ошибкой
 ``NotImplementedError`` (scaffold) и эмитит audit ``ai.tool.dispatch``
 с outcome=scaffold.
@@ -44,7 +44,7 @@ __all__ = ("AIToolDispatchProcessor",)
 _logger = get_logger(__name__)
 
 
-from src.backend.dsl.registry import processor  # D-AGENTS-P1-002 fix (cycle 27)
+from src.backend.dsl.registry import processor  # D-AGENTS-P1-002 fix
 
 
 @processor(
@@ -62,7 +62,7 @@ from src.backend.dsl.registry import processor  # D-AGENTS-P1-002 fix (cycle 27)
     meta={"tier": 1, "category": "agent"},
 )
 class AIToolDispatchProcessor(BaseAIProcessor):
-    """LLM-orchestrated dispatch к одному tool из whitelist (S106 W4).
+    """LLM-orchestrated dispatch к одному tool из whitelist.
 
     Args:
         available_tool_ids: Список tool_id из :class:`ToolRegistry.list()`
@@ -114,7 +114,7 @@ class AIToolDispatchProcessor(BaseAIProcessor):
         return ",".join(sorted(self.available_tool_ids))
 
     async def _run(self, exchange: Exchange[Any], context: ExecutionContext) -> None:
-        """Real LLM-wiring (S107 W4): prompt LLM с available_tools → parse → dispatch.
+        """Real LLM-wiring: prompt LLM с available_tools → parse → dispatch.
 
         Алгоритм:
         1. Resolve query (static или из exchange property);
@@ -345,14 +345,14 @@ class AIToolDispatchProcessor(BaseAIProcessor):
             return None
         return parsed
 
-    # Cycle 4 swarm (AI-5): cap query length to prevent prompt-injection
+    # (AI-5): cap query length to prevent prompt-injection
     # abuse via oversized or attacker-controlled exchange property values.
     _MAX_QUERY_LEN = 2000
 
     def _resolve_query(self, exchange: Exchange[Any]) -> str | None:
         """Получить query: статичный → из property → None.
 
-        Cycle 4 hardening: cap query at _MAX_QUERY_LEN chars. Truncate
+        hardening: cap query at _MAX_QUERY_LEN chars. Truncate
         (not raise) so legitimate long queries still work; log
         warning for visibility.
         """
@@ -386,7 +386,7 @@ class AIToolDispatchProcessor(BaseAIProcessor):
 
             registry = get_tool_registry()
         except (ImportError, RuntimeError) as exc:
-            # D-AUDIT-13801 fix (cycle 138): narrow от bare
+            # D-AUDIT-13801 fix: narrow от bare
             # 'except Exception: _' (swallow'ил SystemExit/KeyboardInterrupt
             # + unexpected exceptions) до конкретного ImportError
             # от tools.registry module. Soft-fail behavior сохранён

@@ -1,4 +1,4 @@
-r"""DSL processor ``cancel_workflow`` (Sprint 12 K3 W7).
+r"""DSL processor ``cancel_workflow``.
 
 Связывает DSL pipeline с :class:`WorkflowBackend` — отменяет workflow
 по его ``workflow_id``. Запись об отмене эмитится в
@@ -131,7 +131,7 @@ class CancelWorkflowProcessor(BaseProcessor):
             return self._backend_override
         if self._backend_factory is not None:
             return await self._backend_factory()
-        # S71 M2-#11 batch 6: DI provider вместо inline infrastructure import.
+        # DI provider вместо inline infrastructure import.
         from src.backend.core.di.providers.workflow import (
             get_workflow_backend_factory_provider,
         )
@@ -147,7 +147,7 @@ class CancelWorkflowProcessor(BaseProcessor):
             )
 
         backend = await self._resolve_backend()
-        # D-A8-09 fix (cycle 24): run_id=None для cancel (cancels ALL runs).
+        # D-A8-09 fix: run_id=None для cancel (cancels ALL runs).
         # Раньше run_id=wf_id — semantic violation: Temporal различает
         # workflow_id vs run_id. С run_id=wf_id cancel может fail при
         # workflow с retry/replay → stale run_id.
@@ -174,7 +174,7 @@ class CancelWorkflowProcessor(BaseProcessor):
                     },
                 )
         except (ImportError, AttributeError, RuntimeError) as audit_exc:
-            # cycle-9/D-AUDIT-1715: narrow exceptions + observability.
+            # D-AUDIT-1715: narrow exceptions + observability.
             # ImportError — audit facade missing, AttributeError — API
             # change, RuntimeError — backend unavailable.
             import logging

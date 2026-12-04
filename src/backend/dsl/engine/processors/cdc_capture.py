@@ -1,4 +1,4 @@
-"""Wave 6.2 — DSL-процессор CDC Capture: читает изменения из внешней БД.
+"""DSL-процессор CDC Capture: читает изменения из внешней БД.
 
 Использует :class:`CDCClient` (через ``get_cdc_client``) для подписки на
 изменения таблиц. CDC-события стандартизованы::
@@ -32,7 +32,7 @@ from src.backend.dsl.engine.exchange import Exchange
 from src.backend.dsl.engine.processors.base import BaseProcessor, handle_processor_error
 
 try:
-    # S67 M2-#11 batch 2: DI provider вместо inline infrastructure import.
+    # DI provider вместо inline infrastructure import.
     # get_cdc_client_provider() сам handle'ит ImportError (resolve_module lazy).
     from src.backend.core.di.providers.db import get_cdc_client_provider
 except ImportError:
@@ -56,7 +56,7 @@ class CDCCaptureProcessor(BaseProcessor):
         strategy: Стратегия обнаружения — ``"polling"`` (любая БД),
             ``"listen_notify"`` (PostgreSQL LISTEN/NOTIFY),
             ``"logminer"`` (Oracle LogMiner),
-            ``"kafka"`` (Debezium через Kafka topic; S62 W2).
+            ``"kafka"`` (Debezium через Kafka topic).
         result_property: Ключ ``Exchange.properties``, в который записать
             список CDC-событий. Также пишется в ``out_message.body``.
         interval: Интервал polling в секундах (default 5.0).

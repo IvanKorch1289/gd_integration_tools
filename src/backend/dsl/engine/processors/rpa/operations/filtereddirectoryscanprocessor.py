@@ -1,4 +1,4 @@
-"""S171 M7 — DirectoryScanProcessor.
+"""DirectoryScanProcessor.
 
 Сканирует директорию по glob-паттерну → list файлов.
 

@@ -1,4 +1,4 @@
-"""S175 Phase 2: EntityUpdateProcessor (full implementation).
+"""EntityUpdateProcessor (full implementation).
 
 Split из entity.py godfile.
 """

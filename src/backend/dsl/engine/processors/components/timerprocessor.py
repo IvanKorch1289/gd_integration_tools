@@ -1,4 +1,4 @@
-"""S65 W1 — TimerProcessor extracted from components.py.
+"""TimerProcessor extracted from components.py.
 
 Per-processor file split.
 """

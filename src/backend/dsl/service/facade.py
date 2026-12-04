@@ -41,18 +41,18 @@ class DslService:
 
         Raises:
             RouteDisabledError: Маршрут заблокирован feature-флагом.
-            RoutePermissionDeniedError: K3 S19 W3 — маршрут декларирует
+            RoutePermissionDeniedError: — маршрут декларирует
                 ``requires_permission`` в ``route.toml [security]``, но
                 principal не прошёл :func:`check_route_permission`.
             KeyError: Маршрут не зарегистрирован.
             RoutePermissionDeniedError: principal не имеет требуемой
-                permission (V22 R-V15-1 / Sprint 1).
+                permission (V22 R-V15-1 /).
 
         """
         if context is None:
             context = ExecutionContext()
         pipeline = route_registry.get(route_id)
-        # K3 S19 W3: route-level authorization enforcement.
+        # route-level authorization enforcement.
         # Pipeline.security заполняется RouteLoader'ом из
         # ``manifest.security.requires_permission``. Непустой кортеж —
         # сигнал для вызова AuthorizationGateway через check_route_permission.
@@ -71,7 +71,7 @@ class DslService:
         required_permissions: tuple[str, ...],
         context: ExecutionContext | None,
     ) -> None:
-        """K3 S19 W3: вызывает ``check_route_permission`` и валит на deny.
+        """вызывает ``check_route_permission`` и валит на deny.
 
         Principal и фактические permissions берутся из
         :class:`ExecutionContext`; пустые значения трактуются как
@@ -123,7 +123,7 @@ class DslService:
 
     @staticmethod
     def get_route_overrides(route_id: str) -> dict[str, Any]:
-        """S163 W15: возвращает route_overrides из Pipeline (или {}).
+        """возвращает route_overrides из Pipeline (или {}).
 
         Используется handlers (ws_handler, grpc_server, graphql) для
         per-action override стандартных settings (timeout/pool/msg_size).

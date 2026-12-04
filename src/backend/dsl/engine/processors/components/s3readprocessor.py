@@ -1,4 +1,4 @@
-"""S65 W1 — S3ReadProcessor extracted from components.py.
+"""S3ReadProcessor extracted from components.py.
 
 Per-processor file split.
 """
@@ -33,7 +33,7 @@ class S3ReadProcessor(BaseProcessor):
 
     async def process(self, exchange: Exchange[Any], context: ExecutionContext) -> None:
         """Метод process (см. signature)."""
-        # S86 M2-#11 accelerated batch: DI provider.
+        # DI provider.
         from src.backend.core.di.providers.cache import get_s3_storage_client_provider
 
         storage_client = get_s3_storage_client_provider()

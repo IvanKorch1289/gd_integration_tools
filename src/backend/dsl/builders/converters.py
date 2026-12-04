@@ -6,7 +6,7 @@
 - :meth:`ConvertersMixin.compress` / :meth:`ConvertersMixin.decompress` —
   gzip/zlib/brotli.
 
-**Planned для Stage 2.1 продолжения (S37+; НЕ реализовано):**
+**Planned для Stage 2.1 продолжения (НЕ реализовано):**
 - convert / convert_units / parse_ics / jsonpath / regex
 - render_template / format_text / pdf_* / word_* / excel_* / ocr
 - image_resize / archive / dq_check / export / web_search

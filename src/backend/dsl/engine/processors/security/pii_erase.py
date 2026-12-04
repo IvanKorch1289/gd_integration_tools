@@ -1,6 +1,6 @@
 # ruff: noqa: S608 — false positive (controlled pattern)
 
-"""PII Erasure DSL processor — 152-ФЗ compliance (S183).
+"""PII Erasure DSL processor — 152-ФЗ compliance.
 
 ADR-152FZ: тенант имеет право требовать полного удаления всех PII данных
 (``Право на забвение``, ФЗ-152 ст. 21). Этот процессор реализует DSL-шаг
@@ -11,7 +11,7 @@ Capabilities:
 - ``pii.audit`` — для audit event emission
 - Сам erasure авторизуется на уровне DSL pipeline: наличие
   шага ``pii_erase`` в route уже подразумевает admin-авторизацию
-  на erasure operation (см. S183 ADR-152FZ). Отдельный
+  на erasure operation (см. ADR-152FZ). Отдельный
   ``pii.erase`` capability не требуется — erasure неделегируемый.
 
 Spec (YAML)::
@@ -172,7 +172,7 @@ class PiiEraseProcessor(BaseProcessor):
             else:
                 _logger.debug("vector deletion skipped: capability denied")
         except Exception as exc:
-            # cycle-8/D-AUDIT-804: PII erasure fail-CLOSED.
+            # D-AUDIT-804: PII erasure fail-CLOSED.
             # Bare `except Exception` ранее молча логировал warning и
             # exchange продолжал как "успешный" — PII оставался в vector
             # store (security regression, ADR-152FZ). Теперь: error +
@@ -198,7 +198,7 @@ class PiiEraseProcessor(BaseProcessor):
             if cap_facade.check("dsl", "pii.audit", scope=self._scope):
                 records_anonymized = await self._anonymize_db(erasure_id)
         except Exception as exc:
-            # cycle-8/D-AUDIT-804: см. выше — тот же fail-CLOSED pattern
+            # D-AUDIT-804: см. выше — тот же fail-CLOSED pattern
             # для DB anonymization (PII остался бы в таблице ``<entity>_pii``).
             _logger.error(
                 "DB anonymization failed: erasure_id=%s scope=%s error=%s",
@@ -270,7 +270,7 @@ class PiiEraseProcessor(BaseProcessor):
 
         """
         try:
-            # S87 M2-#11 final batch: DI provider.
+            # DI provider.
             from src.backend.core.di.providers.cache import get_vector_store_provider
 
             _vector_store_module = get_vector_store_provider()
@@ -289,7 +289,7 @@ class PiiEraseProcessor(BaseProcessor):
                 {"entity_type": entity_type, "entity_id": entity_id}
             )
         except Exception as exc:
-            # cycle-8/D-AUDIT-804: PII erasure fail-CLOSED.
+            # D-AUDIT-804: PII erasure fail-CLOSED.
             # Bare `except Exception` ранее молча возвращал 0 — PII оставался
             # в vector store (ADR-152FZ regression). Теперь: error + propagate
             # до outer process() который enqueue DLQ + re-raise (caller
@@ -325,7 +325,7 @@ class PiiEraseProcessor(BaseProcessor):
             # PostgresErasureAdapter — две реализации erasure расходиться
             # больше не могут (ADR-0347).
             table = pii_table_for_subject(self._scope)
-            # S87 M2-#11 final batch: DI provider.
+            # DI provider.
             from src.backend.core.di.providers.db import (
                 get_main_session_manager_provider,
             )
@@ -346,7 +346,7 @@ class PiiEraseProcessor(BaseProcessor):
                 await session.commit()
                 return int(result.rowcount or 0)
         except Exception as exc:
-            # cycle-8/D-AUDIT-804: PII erasure fail-CLOSED.
+            # D-AUDIT-804: PII erasure fail-CLOSED.
             # Bare `except Exception` ранее молча возвращал 0 — PII оставался
             # в таблице ``<entity>_pii`` (ADR-152FZ regression). Теперь: error
             # + propagate до outer process() который enqueue DLQ + re-raise
@@ -402,7 +402,7 @@ class PiiEraseProcessor(BaseProcessor):
     async def _enqueue_failure_to_dlq(
         self, *, erasure_id: str, step: str, exc: BaseException
     ) -> None:
-        """Persist PII erasure failure в DLQ для durable observability (cycle-8/D-AUDIT-804).
+        """Persist PII erasure failure в DLQ для durable observability (D-AUDIT-804).
 
         Использует :class:`InMemoryDLQWriter` как минимальный writer.
         Production должен переопределить через DI (composition root) —
@@ -411,7 +411,7 @@ class PiiEraseProcessor(BaseProcessor):
         fail-CLOSED caller path).
         """
         try:
-            # S87 M2-#11 final batch: DI provider.
+            # DI provider.
             from src.backend.core.di.providers.cache import (
                 get_dlq_envelope_class_provider,
             )
@@ -430,7 +430,7 @@ class PiiEraseProcessor(BaseProcessor):
                 error_message=str(exc),
                 reason=DLQReason.UNEXPECTED,
             )
-            # S87 M2-#11 final batch: DI provider.
+            # DI provider.
             from src.backend.core.di.providers.cache import (
                 get_dlq_memory_writer_module_provider,
             )

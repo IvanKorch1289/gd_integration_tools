@@ -1,7 +1,7 @@
-"""Agent DSL миксин для ``RouteBuilder`` (S27 W1-W3).
+"""Agent DSL миксин для ``RouteBuilder``.
 
 Группа: agent_run / ai_invoke / agent_branch / agent_loop / agent_parallel
-(W1, S27); guardrails_apply / pii_mask / pii_unmask (W2); skill_invoke /
+(W1); guardrails_apply / pii_mask / pii_unmask (W2); skill_invoke /
 ai_memory_recall / ai_memory_store (W3).
 
 Контракт миксина: stateless, без ``@dataclass``, ``__slots__ = ()`` —
@@ -20,7 +20,7 @@ if TYPE_CHECKING:
 
 
 class OrchestrationMixin:
-    """Поведенческий миксин orchestration для :class:`RouteBuilder` (S51 W3)."""
+    """Поведенческий миксин orchestration для :class:`RouteBuilder`."""
 
     __slots__ = ()
 
@@ -38,7 +38,7 @@ class OrchestrationMixin:
         timeout_s: float = 300.0,
         max_retries: int = 3,
     ) -> RouteBuilder:
-        """Вызов :class:`AIGateway.invoke` по ``workflow_id`` (S27 W1).
+        """Вызов :class:`AIGateway.invoke` по ``workflow_id``.
 
         Args:
             workflow_id: Идентификатор бизнес-операции
@@ -111,7 +111,7 @@ class OrchestrationMixin:
         branches: dict[str, list[BaseProcessor]],
         default: list[BaseProcessor] | None = None,
     ) -> RouteBuilder:
-        """Verdict-based routing по ``agent_result`` (S27 W1).
+        """Verdict-based routing по ``agent_result``.
 
         Args:
             source_property: Dot-path к значению-verdict
@@ -151,7 +151,7 @@ class OrchestrationMixin:
         budget_cost_usd: float | None = None,
         budget_tokens: int | None = None,
     ) -> RouteBuilder:
-        """Циклическое выполнение вложенного pipeline (S27 W1).
+        """Циклическое выполнение вложенного pipeline.
 
         Args:
             processors: Шаги, повторяемые на каждой итерации.
@@ -192,7 +192,7 @@ class OrchestrationMixin:
         timeout_s: float | None = None,
         continue_on_error: bool = True,
     ) -> RouteBuilder:
-        """Параллельный fan-out агентов через :class:`asyncio.TaskGroup` (S27 W1).
+        """Параллельный fan-out агентов через :class:`asyncio.TaskGroup`.
 
         Args:
             agents: Список dict с ``key`` + параметрами AgentRunProcessor.
@@ -235,7 +235,7 @@ class OrchestrationMixin:
         result_property: str = "plan_execute_result",
         timeout_s: float = 300.0,
     ) -> RouteBuilder:
-        """Plan-and-Execute agentic pattern с verification + replan (S39 W2).
+        """Plan-and-Execute agentic pattern с verification + replan.
 
         LLM генерирует план (список шагов) → каждый шаг выполняется через
         executor → verifier проверяет результат. При ``fail`` — replan
@@ -288,7 +288,7 @@ class OrchestrationMixin:
         history_property: str | None = "reflection_history",
         timeout_s: float = 300.0,
     ) -> RouteBuilder:
-        """Generate → Reflect → Refine agentic pattern via workflows (S39 W3).
+        """Generate → Reflect → Refine agentic pattern via workflows.
 
         LLM генерирует draft → reflector оценивает и возвращает
         ``verdict`` + ``critique`` → refiner улучшает draft.
@@ -342,7 +342,7 @@ class OrchestrationMixin:
         result_property: str = "hitl.decision",
         priority: str = "normal",
     ) -> RouteBuilder:
-        """Human-In-The-Loop approval с timeout и multi-approver support (S28 W5).
+        """Human-In-The-Loop approval с timeout и multi-approver support.
 
         Приостанавливает текущий pipeline, создаёт запрос на approval
         и ожидает ответа от человека. Результат записывается в

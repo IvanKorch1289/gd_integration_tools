@@ -1,4 +1,4 @@
-"""S175 Phase 2: SwitchProcessor (full implementation).
+"""SwitchProcessor (full implementation).
 
 Split из patterns.py godfile.
 """

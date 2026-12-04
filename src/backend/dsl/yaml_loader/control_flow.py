@@ -1,4 +1,4 @@
-"""S62 W4 — control_flow.py part of yaml_loader decomp.
+"""control_flow.py part of yaml_loader decomp.
 
 Funcs: _materialize_control_flow_params.
 

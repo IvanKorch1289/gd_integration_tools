@@ -114,7 +114,7 @@ class WindowedDedupProcessor(BaseProcessor):
     async def process(self, exchange: Exchange[Any], context: ExecutionContext) -> None:
         """Применяет оконную дедупликацию к входящему exchange."""
         try:
-            # S60 M2-#11: DI provider вместо inline infrastructure import
+            # DI provider вместо inline infrastructure import
             from src.backend.core.di.providers.cache import get_redis_client_provider
 
             redis_client = get_redis_client_provider()
@@ -204,7 +204,7 @@ class WindowedDedupProcessor(BaseProcessor):
 
         """
         try:
-            # S60 M2-#11: DI provider вместо inline infrastructure import
+            # DI provider вместо inline infrastructure import
             from src.backend.core.di.providers.cache import get_redis_client_provider
 
             redis_client = get_redis_client_provider()
@@ -272,7 +272,7 @@ class WindowedCollectProcessor(BaseProcessor):
     async def process(self, exchange: Exchange[Any], context: ExecutionContext) -> None:
         """Добавляет сообщение в буфер; при смене окна — инжектирует батч."""
         try:
-            # S60 M2-#11: DI provider вместо inline infrastructure import
+            # DI provider вместо inline infrastructure import
             from src.backend.core.di.providers.cache import get_redis_client_provider
 
             redis_client = get_redis_client_provider()
@@ -344,7 +344,7 @@ class WindowedCollectProcessor(BaseProcessor):
                 UnicodeDecodeError,
                 AttributeError,
             ) as parse_exc:
-                # cycle-9/D-AUDIT-951: narrow exceptions + observability.
+                # D-AUDIT-951: narrow exceptions + observability.
                 # ValueError для JSON parse, TypeError для wrong type,
                 # UnicodeDecodeError для bytes decode, AttributeError для
                 # API change. Bare `except Exception` маскировал unrelated
@@ -381,7 +381,7 @@ class WindowedCollectProcessor(BaseProcessor):
 
         """
         try:
-            # S60 M2-#11: DI provider вместо inline infrastructure import
+            # DI provider вместо inline infrastructure import
             from src.backend.core.di.providers.cache import get_redis_client_provider
 
             redis_client = get_redis_client_provider()
@@ -401,7 +401,7 @@ class WindowedCollectProcessor(BaseProcessor):
                     UnicodeDecodeError,
                     AttributeError,
                 ) as parse_exc:
-                    # cycle-9/D-AUDIT-951: см. выше — тот же narrow для get_current_batch.
+                    # D-AUDIT-951: см. выше — тот же narrow для get_current_batch.
                     import logging
 
                     logging.getLogger(__name__).debug(

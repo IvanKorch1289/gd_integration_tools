@@ -1,4 +1,4 @@
-"""DSL processor ``infra_log`` (Sprint 170 M2 Phase 2).
+"""DSL processor ``infra_log``.
 
 Log write через facade logger::
 
@@ -6,7 +6,7 @@ Log write через facade logger::
         level: info
         message: "Processing order ${properties.order_id}"
 
-Cycle 169 (DSL_AUDIT_CACHE_LOGGING_2026-10-20 §2.2): интерполяция
+(DSL_AUDIT_CACHE_LOGGING_2026-10-20 §2.2): интерполяция
 ``${body.x}`` / ``${properties.foo}`` / ``${result.bar}`` / ``${header.X-Foo}``
 через ``_resolve`` helper. Раньше ``message`` логировался literal-строкой
 без подстановки — противоречило документации.
@@ -45,7 +45,7 @@ class InfraLogWriteProcessor(BaseProcessor):
     Использует ``get_logger_factory`` facade для получения logger'а.
     Поддерживает стандартные уровни: debug, info, warning, error, critical.
 
-    Cycle 169: ``message`` поддерживает ``${...}`` интерполяцию через
+    ``message`` поддерживает ``${...}`` интерполяцию через
     ``_resolve`` (см. ``processors/entity/_resolve_helper.py``).
     Поддерживаемые namespaces: ``body.``, ``properties.``, ``result.``,
     ``header.``.
@@ -59,7 +59,7 @@ class InfraLogWriteProcessor(BaseProcessor):
         Args:
             level: Уровень логирования (``debug|info|warning|error|critical``).
             message: Текст сообщения; поддерживает ``${namespace.path}``
-                placeholders (cycle 169).
+                placeholders.
 
         Raises:
             ValueError: Если ``level`` не из допустимого набора.
@@ -74,7 +74,7 @@ class InfraLogWriteProcessor(BaseProcessor):
     async def process(self, exchange: Exchange[Any], context: ExecutionContext) -> None:
         """Записать сообщение в лог через facade logger.
 
-        Cycle 169: интерполирует ``${...}`` placeholders через
+        интерполирует ``${...}`` placeholders через
         ``_resolve`` helper (body/properties/result/header namespaces).
         Если placeholder не резолвится — остаётся literal ``${...}``
         (graceful degradation).

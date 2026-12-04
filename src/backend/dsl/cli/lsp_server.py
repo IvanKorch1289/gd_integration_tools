@@ -1,7 +1,7 @@
 # ruff: noqa: F401 — false positive (optional-import probe / re-export / availability check)
 """LSP-сервер для DSL route.toml + *.dsl.yaml через pygls.
 
-Wave ``[wave:s6/k3-dsl-linter-lsp]``.
+Wave ````.
 
 Назначение: язык-сервер (Language Server Protocol) для IDE-интеграции
 (VSCode/JetBrains/Neovim). Предоставляет:
@@ -137,7 +137,7 @@ def create_server() -> Any:
         """Автокомплит для route.toml + *.dsl.yaml ключей.
 
         Простой статический list — Tier 1 (роуты сверху + типы step-ов).
-        Tier 2 (контекстно-зависимый по cursor-line prefix) — carryover S17.
+        Tier 2 (контекстно-зависимый по cursor-line prefix) — carryover.
 
         Wiring: импортирует STEP_COMPLETIONS / ROUTE_COMPLETIONS из
         :mod:`tools.dsl_lsp.schema_completion` — централизованный источник

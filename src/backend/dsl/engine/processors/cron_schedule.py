@@ -1,14 +1,14 @@
-"""S103 W2 — ``CronScheduleProcessor`` (DSL skeleton).
+"""``CronScheduleProcessor`` (DSL skeleton).
 
 Temporal-style scheduled workflow. Регистрирует cron-расписание,
 при срабатывании запускает ``workflow_name`` с ``workflow_args``.
 
-S103 W2 scope: DSL skeleton + constructor + canonical DSL method
+scope: DSL skeleton + constructor + canonical DSL method
 ``RouteBuilder.cron_schedule(...)``. Real Temporal Schedule-to-Close
-wiring (apscheduler adapter + Temporal Schedule client) — S103+ W3+
+wiring (apscheduler adapter + Temporal Schedule client)
 (multi-wave scope, требует dedicated sprint).
 
-S103 W2 = "facade pattern": DSL method exists, real backend = future sprint.
+= "facade pattern": DSL method exists, real backend = future sprint.
 """
 
 from __future__ import annotations

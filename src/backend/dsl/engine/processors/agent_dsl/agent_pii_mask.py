@@ -1,4 +1,4 @@
-"""Agent-specific PII DSL processors (Sprint 170 S170 — user-requested feature).
+"""Agent-specific PII DSL processors (user-requested feature).
 
 User explicitly requested: "Дополнительный DSL-процессор для маскирования,
 если есть сомнения, что общий PII не справится".
@@ -93,7 +93,7 @@ def _write_dict_at_path(exchange: Any, path: str, value: Any) -> None:
             parent[parts[-1]] = value
 
 
-from src.backend.dsl.registry import processor  # D-AGENTS-P1-002 fix (cycle 27)
+from src.backend.dsl.registry import processor  # D-AGENTS-P1-002 fix
 
 
 @processor(

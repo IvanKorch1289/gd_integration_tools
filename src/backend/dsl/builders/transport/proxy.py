@@ -1,6 +1,6 @@
-"""Mixin for transport proxy/redirect methods (S50 W2 extraction, ADR-0107 B3-B5).
+"""Mixin for transport proxy/redirect methods.
 
-Extracted from ``transport.py`` god-file (S84 B1).
+Extracted from ``transport.py`` god-file (B1).
 MRO composition: TransportMixin → SourcesMixin → ExternalMixin → ProxyMixin → PersistenceMixin → SinksMixin.
 """
 

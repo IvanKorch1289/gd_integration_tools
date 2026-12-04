@@ -1,4 +1,4 @@
-"""S66 W1 — processor.py part of event_store decomp.
+"""processor.py part of event_store decomp.
 
 EventStoreProcessor (DSL pipeline integration).
 

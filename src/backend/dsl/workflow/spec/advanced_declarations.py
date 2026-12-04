@@ -1,4 +1,4 @@
-"""S56 W1 — advanced_declarations.py part of workflow spec decomp.
+"""advanced_declarations.py part of workflow spec decomp.
 
 Schemas: SensorDeclaration, AgentInvokeDeclaration, ReflectDeclaration, CheckpointDeclaration, GuardrailDeclaration, EscalateDeclaration, ContinueAsNewDeclaration.
 
@@ -38,7 +38,7 @@ class SensorDeclaration(BaseModel):
 
 
 class AgentInvokeDeclaration(BaseModel):
-    """Вызов AI-агента через AIGateway как Temporal activity (S27 W6, S28 W2).
+    """Вызов AI-агента через AIGateway как Temporal activity.
 
     Реализует R-V15-9 «AI-функции через Workflow DSL»:
     LangGraph multi-agent supervisor обёрнут в Temporal activity.
@@ -46,14 +46,14 @@ class AgentInvokeDeclaration(BaseModel):
     при ``durable=True`` — использует LangGraph Checkpointer
     (требует ``langgraph_postgres_checkpoint=True``, иначе fallback).
 
-    S28 W2 расширения: memory_scope, write_episode, namespace_template,
+    расширения: memory_scope, write_episode, namespace_template,
     inject_memory, recall_on.
 
-    **Return value (TD-011, S84 W1)**: ``compile_agent_invoke_step`` (и его
+    **Return value (TD-011)**: ``compile_agent_invoke_step`` (и его
     Temporal activity ``_agent_invoke``) возвращает :class:`AIResponse`
     объект, **не** ``str``. Caller извлекает ``.content`` для текста,
     ``.tokens_prompt``/``.tokens_completion`` для usage,
-    ``.model_used`` для observability. Backward-incompatible с pre-S83
+    ``.model_used`` для observability. Backward-incompatible с pre
     поведением (где возвращался ``str`` напрямую через legacy path).
     Митигация: ``gateway_adapter.invoke_via_gateway(return_full_response=True)``
     для selective adoption в non-workflow callers.
@@ -126,7 +126,7 @@ class AgentInvokeDeclaration(BaseModel):
         gt=0.0,
         description="Per-invocation timeout; None — использует workflow-default.",
     )
-    # S28 W2: Memory orchestration fields
+    # Memory orchestration fields
     memory_scope: MemoryScope | None = Field(
         default=None,
         description=(
@@ -167,7 +167,7 @@ class AgentInvokeDeclaration(BaseModel):
 
 
 class ReflectDeclaration(BaseModel):
-    """Reflect-шаг: procedural memory update на основе output (S28 W3).
+    """Reflect-шаг: procedural memory update на основе output.
 
     Используется после :class:`AgentInvokeDeclaration` для сохранения
     результатов агента в semantic/procedural memory.
@@ -212,7 +212,7 @@ class ReflectDeclaration(BaseModel):
 
 
 class CheckpointDeclaration(BaseModel):
-    """Checkpoint-шаг: workflow state persistence (S28 W3).
+    """Checkpoint-шаг: workflow state persistence.
 
     Сохраняет snapshot workflow state (outputs указанных шагов)
     для возможности resume/replay.
@@ -254,7 +254,7 @@ class CheckpointDeclaration(BaseModel):
 
 
 class GuardrailDeclaration(BaseModel):
-    """Guardrail-шаг: лимиты доступа для AI-вызовов (S28 W3).
+    """Guardrail-шаг: лимиты доступа для AI-вызовов.
 
     Проверяет что значение ``rule`` не превышает ``threshold``.
     При превышении — выполняется ``on_exceed`` действие.
@@ -300,7 +300,7 @@ class GuardrailDeclaration(BaseModel):
 
 
 class EscalateDeclaration(BaseModel):
-    """Escalate-шаг: переключение на другого агента/модель (S28 W3).
+    """Escalate-шаг: переключение на другого агента/модель.
 
     Применяется при достижении лимитов (guardrail ``on_exceed=escalate``)
     или при явном решении supervisor'а.

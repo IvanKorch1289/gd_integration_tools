@@ -12,7 +12,7 @@ if TYPE_CHECKING:
 
 
 class AiOpsMixin:
-    """AI (llm_structured + ml_predict) для IntegrationCoreMixin. S62 W3 extraction."""
+    """AI (llm_structured + ml_predict) для IntegrationCoreMixin. extraction."""
 
     __slots__ = ()
 
@@ -30,7 +30,7 @@ class AiOpsMixin:
     ) -> RouteBuilder:
         """LLM-вызов с гарантированным Pydantic-объектом.
 
-        Wave: ``[wave:s8/k4-llm-structured-finale]``. Обёртка над
+        Wave: ````. Обёртка над
         :class:`LLMStructuredProcessor` (instructor + litellm). Поддержка
         outer retry на network errors (через ``make_async_retry``) и
         inner — instructor ``max_retries`` для Pydantic-валидации.
@@ -79,7 +79,7 @@ class AiOpsMixin:
     ) -> RouteBuilder:
         """Выполняет ML-инференс через локальный filesystem model registry.
 
-        Wave: ``[wave:s29/local-models-repository]``. Использует
+        Wave: ````. Использует
         :class:`MLPredictProcessor` + :class:`MLModelLoader`.
 
         Модель ищется в ``${AI_WORKSPACE}/models/<model>/`` через

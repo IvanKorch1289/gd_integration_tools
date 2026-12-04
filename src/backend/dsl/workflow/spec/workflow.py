@@ -1,4 +1,4 @@
-"""S56 W1 — workflow.py part of workflow spec decomp.
+"""workflow.py part of workflow spec decomp.
 
 Schemas: WorkflowDeclaration.
 
@@ -24,7 +24,7 @@ from src.backend.dsl.workflow.spec.activity_declarations import (
 from src.backend.dsl.workflow.spec.advanced_declarations import (
     AgentInvokeDeclaration,
     CheckpointDeclaration,
-    ContinueAsNewDeclaration,  # Sprint 7 P0-1: wired (P1-W1 fix was incomplete — union missing)
+    ContinueAsNewDeclaration,
     EscalateDeclaration,
     GuardrailDeclaration,
     ReflectDeclaration,
@@ -46,7 +46,7 @@ WorkflowStep = Annotated[
     | CheckpointDeclaration
     | GuardrailDeclaration
     | EscalateDeclaration
-    | ContinueAsNewDeclaration,  # Sprint 7 P0-1: P1-W1 fix completion
+    | ContinueAsNewDeclaration,  # P1-W1 fix completion
     Field(discriminator="type"),
 ]
 
@@ -55,7 +55,7 @@ class WorkflowDeclaration(BaseModel):
     """Top-level декларация workflow.
 
     Компилируется в Temporal ``@workflow.defn`` через
-    :mod:`dsl.workflow.compiler` (Sprint 4 следующий шаг).
+    :mod:`dsl.workflow.compiler` (следующий шаг).
     """
 
     model_config = ConfigDict(extra="forbid")
@@ -146,7 +146,7 @@ class WorkflowDeclaration(BaseModel):
         data["steps"] = normalized
         return data
 
-    # Runtime path docstring (S36-W16):
+    # Runtime path docstring:
     #   WorkflowDeclaration.compile_workflow() → dynamic Temporal
     # @workflow.defn class → Temporal worker исполняет.
     #   WorkflowDeclaration НЕ drive'ит DSLStepExecutor напрямую — для

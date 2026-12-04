@@ -1,4 +1,4 @@
-"""S175 Phase 2: EntityDeleteProcessor (full implementation).
+"""EntityDeleteProcessor (full implementation).
 
 Split из entity.py godfile.
 """

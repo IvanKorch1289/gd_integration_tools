@@ -1,4 +1,4 @@
-"""DSL processor ``prompt_get`` (Sprint 170 S170 — agent layer).
+"""DSL processor ``prompt_get`` (agent layer).
 
 Thin wrapper над :func:`src.backend.services.ai.prompt_registry.get_prompt_registry`.
 Ponytail: возвращает template text по имени.
@@ -53,7 +53,7 @@ class PromptGetProcessor(BaseProcessor):
 
         registry = get_prompt_registry()
         # Ponytail: 1-2 LOC over registry interface
-        # P0 fix (S170 review): get() is async — must await
+        # P0 fix (review): get is async — must await
         # get_version() does NOT exist — version is kwarg to get()
         version_obj = await registry.get(
             self.prompt_name, version=self.version, label="production"

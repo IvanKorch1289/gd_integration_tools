@@ -1,4 +1,4 @@
-"""S62 W4 — resolve.py part of yaml_loader decomp.
+"""resolve.py part of yaml_loader decomp.
 
 Funcs: _is_route_composition_include_enabled, _resolve_include_extends.
 

@@ -1,4 +1,4 @@
-"""S171 M6 — FileWatchProcessor (gap fill).
+"""FileWatchProcessor (gap fill).
 
 File system watcher через ``watchdog``.
 Async wrapper: запускает Observer в thread, ждёт timeout.
@@ -24,7 +24,7 @@ _rpa_logger = get_logger("dsl.rpa")
 class _ChangeCollector:
     """Собирает file changes через watchdog Observer.
 
-    Cycle 34 audit (DS3): pattern was declared but never applied —
+    (DS3): pattern was declared but never applied
     handler added every changed file regardless of configured glob.
     Filter now applied at add() time via :func:`fnmatch.fnmatch`.
 
@@ -48,7 +48,7 @@ class _ChangeCollector:
             ``True`` если путь добавлен (новый + подходит под pattern).
 
         """
-        # Cycle 34: apply pattern filter to basename.
+        # apply pattern filter to basename.
         import os
 
         basename = os.path.basename(path)

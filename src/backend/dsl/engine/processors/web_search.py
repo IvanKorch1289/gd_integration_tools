@@ -1,6 +1,6 @@
-"""K3 S5 W9 — DSL-процессор ``web_search``: поиск через провайдер.
+"""DSL-процессор ``web_search``: поиск через провайдер.
 
-Wave ``[wave:s5/k3-w9-web-search-builder]``.
+Wave ````.
 
 Использует существующий :class:`WebSearchService` из
 ``src.backend.infrastructure.clients.external.search_providers`` (Tavily /
@@ -147,7 +147,7 @@ class WebSearchProcessor(BaseProcessor):
                 exchange.set_property("web_search_status", "skipped")
                 return
         except (ImportError, AttributeError, RuntimeError) as ff_exc:
-            # cycle-9/D-AUDIT-1708: narrow exceptions + observability (mirror
+            # D-AUDIT-1708: narrow exceptions + observability (mirror
             # D-AUDIT-1705/1706/1707).
             import logging
 
@@ -161,7 +161,7 @@ class WebSearchProcessor(BaseProcessor):
             return
 
         try:
-            # S70 M2-#11 batch 5: DI provider вместо inline infrastructure import.
+            # DI provider вместо inline infrastructure import.
             # get_web_search_provider() уже существовал в core/di/providers/web_search.py:22
             from src.backend.core.di.providers.web_search import get_web_search_provider
 

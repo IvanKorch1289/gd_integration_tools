@@ -1,7 +1,7 @@
-"""Glom-based EIP processors для declarative data shaping (S57 W4).
+"""Glom-based EIP processors для declarative data shaping.
 
 Apache Camel EIP / DSL extension: glom-style path access с Coalesce/Spec/Auto.
-Uses :mod:`glom` 25.x (Sprint 5 dep, S57 W4 activation) для declarative
+Uses :mod:`glom` 25.x (dep, activation) для declarative
 path traversal, type-safe extraction, и multi-fallback chains.
 
 Glom API primer (25.x):

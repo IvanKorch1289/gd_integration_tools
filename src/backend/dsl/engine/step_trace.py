@@ -1,4 +1,4 @@
-"""StepTrace — наблюдаемость по шагам DSL pipeline (S10 K3 W8, DSL-1.9).
+"""StepTrace — наблюдаемость по шагам DSL pipeline (DSL-1.9).
 
 Каждый шаг pipeline может записать ``StepTrace`` в Exchange,
 содержащую:

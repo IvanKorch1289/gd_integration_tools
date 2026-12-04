@@ -7,7 +7,7 @@ if TYPE_CHECKING:
 
 
 class MessagingSourcesMixin:
-    """messaging source registration (Kafka, Rabbit, MQTT) для RouteBuilder. S57 W2 extraction."""
+    """messaging source registration (Kafka, Rabbit, MQTT) для RouteBuilder. extraction."""
 
     __slots__ = ()
 

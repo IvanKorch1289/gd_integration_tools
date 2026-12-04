@@ -69,7 +69,7 @@ class ExpressSendProcessor(BaseProcessor):
 
     async def process(self, exchange: Exchange[Any], context: ExecutionContext) -> None:
         """Отправляет сообщение и сохраняет sync_id в exchange property."""
-        # S87 M2-#11 final batch: DI provider.
+        # DI provider.
         from src.backend.core.di.providers.cache import get_express_bot_module_provider
 
         _express_bot_module = get_express_bot_module_provider()
@@ -122,7 +122,7 @@ class ExpressSendProcessor(BaseProcessor):
                 sync_id=str(sync_id) if sync_id else None,
             )
             try:
-                # S87 M2-#11 final batch: DI provider.
+                # DI provider.
                 from src.backend.core.di.providers.cache import (
                     get_record_express_message_sent_provider,
                 )
@@ -131,7 +131,7 @@ class ExpressSendProcessor(BaseProcessor):
 
                 record_express_message_sent(self._bot, status="ok")
             except (ImportError, AttributeError, RuntimeError, OSError) as metrics_exc:
-                # cycle-9/D-AUDIT-974: narrow exceptions + observability.
+                # D-AUDIT-974: narrow exceptions + observability.
                 # ImportError — metrics missing, AttributeError — schema
                 # change, RuntimeError — metrics unavailable, OSError —
                 # backend failure.
@@ -144,7 +144,7 @@ class ExpressSendProcessor(BaseProcessor):
             _logger.warning("ExpressSend: ошибка отправки: %s", exc)
             exchange.set_property(f"{self._result_property}_error", str(exc))
             try:
-                # S87 M2-#11 final batch: DI provider.
+                # DI provider.
                 from src.backend.core.di.providers.cache import (
                     get_record_express_message_sent_provider,
                 )
@@ -158,7 +158,7 @@ class ExpressSendProcessor(BaseProcessor):
                 RuntimeError,
                 OSError,
             ) as err_metrics_exc:
-                # cycle-9/D-AUDIT-974: см. выше — тот же narrow для error path.
+                # D-AUDIT-974: см. выше — тот же narrow для error path.
                 import logging
 
                 logging.getLogger(__name__).debug(

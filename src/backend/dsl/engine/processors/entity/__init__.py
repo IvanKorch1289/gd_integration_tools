@@ -1,4 +1,4 @@
-"""S175: entity subpackage — split 370 LOC god-file.
+"""entity subpackage — split 370 LOC god-file.
 
 Разбивает :file:`entity.py` (370 LOC, 6 классов) на subpackage.
 5 Entity операций + 1 base class.
@@ -12,7 +12,7 @@ Modules:
 - :mod:`list` — :class:`EntityListProcessor`
 
 Ponytail: Phase 1 = re-export из legacy godfile (zero-risk).
-Phase 2 = физическое разделение в thematic files (S175.5+).
+Phase 2 = физическое разделение в thematic files.
 
 Backward-compat:
     ``from src.backend.dsl.engine.processors.entity import X``
@@ -26,7 +26,7 @@ from src.backend.dsl.engine.processors.entity._legacy import (
     _BaseEntityProcessor as _BaseEntityProcessor,
 )
 
-# S175: _resolve helper restored (parallel WIP forgot to migrate from
+# _resolve helper restored (parallel WIP forgot to migrate from
 # original entity.py). _resolve используется audit.py и другими
 # callers для namespace-path resolution.
 from src.backend.dsl.engine.processors.entity._resolve_helper import (

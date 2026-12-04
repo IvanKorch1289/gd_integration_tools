@@ -1,4 +1,4 @@
-"""S175 Phase 2: ReturnAddressProcessor (full implementation).
+"""ReturnAddressProcessor (full implementation).
 
 Camel EIP: https://camel.apache.org/components/latest/eips/return-address.html
 """

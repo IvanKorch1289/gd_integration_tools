@@ -1,4 +1,4 @@
-"""S175 Phase 2: DelayProcessor (full implementation).
+"""DelayProcessor (full implementation).
 
 Split из eip/flow_control.py godfile.
 """

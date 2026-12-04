@@ -1,6 +1,6 @@
 r"""DSL processor ``evaluate_rules`` (S8 rule-engine scaffold).
 
-Wave: ``[wave:s8/rule-engine-scaffold]``. Минимальный безопасный evaluator
+Wave: ````. Минимальный безопасный evaluator
 выражений поверх библиотеки :mod:`simpleeval` (уже в lock-файле как
 transitive-зависимость). Reference use-case — credit_scoring ruleset.
 
@@ -125,7 +125,7 @@ class EvaluateRulesProcessor(BaseProcessor):
                     matched = rule
                     break
             except Exception as exc:
-                # D-AUDIT-13601 fix (cycle 136): narrow от bare
+                # D-AUDIT-13601 fix: narrow от bare
                 # 'except Exception: _' (swallow'ил SystemExit/KeyboardInterrupt
                 # + unexpected exceptions) + structured debug log.
                 # Soft-fail behavior сохранён (skip rule, continue to

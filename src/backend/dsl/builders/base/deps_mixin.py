@@ -34,7 +34,7 @@ business-helpers (tenant_scope/cost_tracker/outbox/mask/compliance_labels),
 
 
 class DepsMixin(_RouteBuilderProtocol):
-    """dependencies (depends — BIG 45 LOC) для RouteBuilder. S57 W1 extraction."""
+    """dependencies (depends — BIG 45 LOC) для RouteBuilder. extraction."""
 
     __slots__ = ()
 

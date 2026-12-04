@@ -194,7 +194,7 @@ class ClaimCheckProcessor(BaseProcessor):
     S3-backend активируется при ``store="s3"`` или когда размер
     payload превышает ``threshold_bytes`` (по умолчанию 256 KB).
 
-    Capability-gate (P3 S172 W2): оба режима требуют capability
+    Capability-gate (P3): оба режима требуют capability
     ``message.claim_check.store`` (store) / ``message.claim_check.retrieve``
     (retrieve). Tenant-isolation обеспечивается context-aware
     :meth:`BaseProcessor.auth_check` (берёт tenant_id из ``exchange.meta``
@@ -256,7 +256,7 @@ class ClaimCheckProcessor(BaseProcessor):
         """
         import uuid
 
-        # Capability-gate (P3 S172 W2): tenant/context-safe auth check.
+        # Capability-gate (P3): tenant/context-safe auth check.
         if not await self.auth_check(exchange, action=self._mode):
             return
 
@@ -267,7 +267,7 @@ class ClaimCheckProcessor(BaseProcessor):
             if use_s3:
                 token = f"s3claim:{uuid.uuid4()}"
                 try:
-                    # S85 M2-#11 accelerated batch: DI provider вместо inline infrastructure import.
+                    # DI provider вместо inline infrastructure import.
                     from src.backend.core.di.providers.storage import (
                         get_s3_client_provider,
                     )
@@ -284,7 +284,7 @@ class ClaimCheckProcessor(BaseProcessor):
             else:
                 token = f"claim:{uuid.uuid4()}"
                 try:
-                    # S85 M2-#11 accelerated batch: DI provider (S60 added get_redis_client_provider).
+                    # DI provider (added get_redis_client_provider).
                     from src.backend.core.di.providers.cache import (
                         get_redis_client_provider,
                     )
@@ -316,7 +316,7 @@ class ClaimCheckProcessor(BaseProcessor):
 
             try:
                 if isinstance(token, str) and token.startswith("s3claim:"):
-                    # S85 M2-#11 accelerated batch: DI provider вместо inline infrastructure import.
+                    # DI provider вместо inline infrastructure import.
                     from src.backend.core.di.providers.storage import (
                         get_s3_client_provider,
                     )
@@ -330,7 +330,7 @@ class ClaimCheckProcessor(BaseProcessor):
                         return
                     restored = orjson.loads(raw_bytes)
                 else:
-                    # S85 M2-#11 accelerated batch: DI provider (S60 added get_redis_client_provider).
+                    # DI provider (added get_redis_client_provider).
                     from src.backend.core.di.providers.cache import (
                         get_redis_client_provider,
                     )

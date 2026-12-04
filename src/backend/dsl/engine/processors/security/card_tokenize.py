@@ -1,4 +1,4 @@
-"""Card PAN Tokenization DSL processor — PCI-DSS compliance (S183 I-10).
+"""Card PAN Tokenization DSL processor — PCI-DSS compliance (I-10).
 
 ADR-PCI-DSS: PAN (Primary Account Number) не должен храниться в открытом виде.
 Этот процессор реализует reversible tokenization для card numbers через
@@ -152,7 +152,7 @@ class CardTokenizeProcessor(BaseProcessor):
             exchange.fail(f"card_tokenize: unknown method: {self._method}")
             return
 
-        # Step 4: Store mapping (S183: lazy — production TokenRegistry)
+        # Step 4: Store mapping (lazy — production TokenRegistry)
         try:
             await self._store_mapping(token_id, pan, token)
         except Exception as exc:
@@ -223,10 +223,10 @@ class CardTokenizeProcessor(BaseProcessor):
 
     @staticmethod
     def _format_preserving_token(pan: str, bin_prefix: str) -> str:
-        """Format-preserving token (S183 stub).
+        """Format-preserving token.
 
         Production: заменить на PCI-DSS vault FF1/FF3 encryption.
-        S183: генерируем cryptographically secure digit string с BIN prefix.
+        генерируем cryptographically secure digit string с BIN prefix.
 
         S202 audit fix: использует ``secrets.randbelow(10)`` чтобы получить
         digits вместо hex chars (0-9 + a-f), которые ломали PAN validation
@@ -259,7 +259,7 @@ class CardTokenizeProcessor(BaseProcessor):
             token: FPE-токен для round-trip lookup.
 
         """
-        # S87 M2-#11 final batch: DI provider.
+        # DI provider.
         from src.backend.core.di.providers.cache import get_token_registry_provider
         from src.backend.core.security.pii_tokenizer import EncryptedValue, TokenMap
 

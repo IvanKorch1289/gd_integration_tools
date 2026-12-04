@@ -41,7 +41,7 @@ from src.backend.dsl.engine.processors import (
 
 
 class ValidationMixin(_RouteBuilderProtocol):
-    """logging + validation + property setters для RouteBuilder. S57 W1 extraction."""
+    """logging + validation + property setters для RouteBuilder. extraction."""
 
     __slots__ = ()
 
@@ -52,7 +52,7 @@ class ValidationMixin(_RouteBuilderProtocol):
     def log(self, level: str = "info", message: str = "") -> Self:
         """Логирование текущего состояния Exchange (для отладки).
 
-        Cycle 169 (DSL_AUDIT_CACHE_LOGGING_2026-10-20 §2.1): добавлен
+        (DSL_AUDIT_CACHE_LOGGING_2026-10-20 §2.1): добавлен
         опциональный ``message`` параметр. Раньше protocol
         (``base/_protocols/_core.py``) объявлял ``log(level, message)``,
         но реализация принимала только ``level`` — TypeError на втором

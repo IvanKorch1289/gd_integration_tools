@@ -26,7 +26,7 @@ class SecurityMixin:
         result_property: str = "auth",
         required: bool = True,
     ) -> RouteBuilder:
-        """Проверяет авторизацию запроса (Wave 8.1).
+        """Проверяет авторизацию запроса.
 
         Args:
             methods: Один или список разрешённых AuthMethod
@@ -211,7 +211,7 @@ class SecurityMixin:
         replacement: str = "***",
         patterns: list[str] | None = None,
     ) -> RouteBuilder:
-        """Маскировка PII в request/response (Sprint 8A K1 W4).
+        """Маскировка PII в request/response (A K1 W4).
 
         Применяет PII-маскировку к выбранным частям ``Exchange``: body,
         headers, query, path. См. :class:`MaskPiiProcessor`.

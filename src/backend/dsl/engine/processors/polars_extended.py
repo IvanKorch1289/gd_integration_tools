@@ -1,4 +1,4 @@
-"""Wave 7.2 — polars-extended DSL-процессоры (query/join/aggregate/pivot/window).
+"""polars-extended DSL-процессоры (query/join/aggregate/pivot/window).
 
 Назначение: дать DSL-route'ам возможность делать аналитические операции
 поверх ``exchange.in_message.body`` без выгрузки в SQL-движок. Polars
@@ -59,7 +59,7 @@ def _ensure_dataframe(body: Any) -> Any:
 
 
 class PolarsQueryProcessor(BaseProcessor):
-    """Wave 7.2 — выполнение polars-выражений (filter/select/with_columns).
+    """выполнение polars-выражений (filter/select/with_columns).
 
     Выражение задаётся как dict-операций (декларативно), а не как Python
     callable — для безопасной сериализации в YAML и в DSL-spec.
@@ -136,7 +136,7 @@ class PolarsQueryProcessor(BaseProcessor):
 
 
 class PolarsJoinProcessor(BaseProcessor):
-    """Wave 7.2 — join body с другим DataFrame.
+    """join body с другим DataFrame.
 
     Второй источник передаётся через ``other_path`` — точечный путь в
     exchange.headers / context.properties (например, ``headers.lookup_data``).
@@ -199,7 +199,7 @@ class PolarsJoinProcessor(BaseProcessor):
 
 
 class PolarsAggregateProcessor(BaseProcessor):
-    """Wave 7.2 — group_by + агрегаты.
+    """group_by + агрегаты.
 
     Args:
         group_by: Колонки группировки (одна или список).
@@ -243,7 +243,7 @@ class PolarsAggregateProcessor(BaseProcessor):
 
 
 class PolarsPivotProcessor(BaseProcessor):
-    """Wave 7.2 — pivot-таблица.
+    """pivot-таблица.
 
     Args:
         index: Колонки индекса (строки).
@@ -295,7 +295,7 @@ class PolarsPivotProcessor(BaseProcessor):
 
 
 class PolarsWindowProcessor(BaseProcessor):
-    """Wave 7.2 — window-функции (rank / cumsum / lag / ...).
+    """window-функции (rank / cumsum / lag / ...).
 
     Применяет агрегат по window'у (``partition_by``, опц. ``order_by``)
     как новую колонку.

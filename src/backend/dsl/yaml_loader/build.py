@@ -1,4 +1,4 @@
-"""S62 W4 — build.py part of yaml_loader decomp.
+"""build.py part of yaml_loader decomp.
 
 Funcs: _build_pipeline, _is_allowed_processor, _build_sub, _apply_processor.
 

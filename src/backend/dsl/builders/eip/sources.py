@@ -1,9 +1,7 @@
 """Source EIP-методы: from_interval / from_webhook / from_file / from_sql /
 from_http / from_s3 / sse_source.
 
-Sprint 60 W4 — split из eip.py (1354 LOC).
-
-Cycle 46: lazy task creation. The 4 sensor-based source methods
+lazy task creation. The 4 sensor-based source methods
 (from_file, from_sql, from_http, from_s3) previously called
 asyncio.create_task() at DSL build time — which fails outside a
 running event loop. Fix: defer task creation to when a loop is
@@ -27,7 +25,7 @@ __all__ = ("SourcesEIPsMixin",)
 
 
 def _create_or_defer_sensor_task(coro_factory: Callable[[], Any], *, name: str) -> Any:
-    """Cycle 46: create asyncio.Task if event loop is running, else defer.
+    """create asyncio.Task if event loop is running, else defer.
 
     Returns either:
     - The created :class:`asyncio.Task` (if event loop was running)
@@ -125,7 +123,7 @@ class SourcesEIPsMixin(EIPMixinBase):
         timezone_name: str = "UTC",
         payload: dict[str, Any] | None = None,
     ) -> RouteBuilder:
-        r"""Camel-style ``from(\"cron:*/5 * * * *\")`` — cron periodic trigger (S168 W10 P1-2).
+        r"""Camel-style ``from(\"cron:*/5 * * * *\")`` — cron periodic trigger.
 
         Real periodic dispatch (loop until stop) per ``cron_expr``.
         Отличие от ``RouteBuilder.schedule(cron=...)`` (который defers

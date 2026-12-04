@@ -1,4 +1,4 @@
-"""S57 W4 — protocols.py part of sink_publish decomp.
+"""protocols.py part of sink_publish decomp.
 
 Classes: GrpcCallProcessor, SoapCallProcessor.
 
@@ -51,7 +51,7 @@ class GrpcCallProcessor(BaseProcessor):
     @handle_processor_error
     async def process(self, exchange: Exchange[Any], context: ExecutionContext) -> None:
         """Конструирует :class:`GrpcSink` и публикует ``payload``."""
-        # S87 M2-#11 final batch: DI provider.
+        # DI provider.
         from src.backend.core.di.providers.cache import get_grpc_sink_class_provider
 
         GrpcSink = get_grpc_sink_class_provider()
@@ -117,7 +117,7 @@ class SoapCallProcessor(BaseProcessor):
     @handle_processor_error
     async def process(self, exchange: Exchange[Any], context: ExecutionContext) -> None:
         """Конструирует :class:`SoapSink` и вызывает SOAP-операцию."""
-        # S87 M2-#11 final batch: DI provider.
+        # DI provider.
         from src.backend.core.di.providers.cache import get_soap_sink_class_provider
 
         SoapSink = get_soap_sink_class_provider()

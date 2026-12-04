@@ -1,4 +1,4 @@
-"""BPMN Gateway DSL (cycle 33 restore, closes P0 #8 + #9)."""
+"""BPMN Gateway DSL (restore, closes P0 #8 + #9)."""
 
 from __future__ import annotations
 
@@ -21,13 +21,13 @@ class GatewayMixin(_WorkflowBuilderProtocol):
     Builder-методы пушат :class:`ActivityDeclaration` с
     ``args["gateway"]`` = :class:`~dsl.workflow.gateways.GatewaySpec`
     instance (или dict в BPMN-формате). Dispatch на
-    ``compile_xor/and/or`` — в :func:`compile_activity_step` (cycle 33).
+    ``compile_xor/and/or`` — в :func:`compile_activity_step`.
     """
 
     __slots__ = ()
 
     def gateway_xor(self, *branches: BranchSpec) -> Self:
-        """B-08/B-09 fix (cycle 33): добавить XOR (exclusive) gateway.
+        """B-08/B-09 fix: добавить XOR (exclusive) gateway.
 
         Семантика: из переданных веток выполняется **первая**, чьё
         ``condition`` истинно; ветка с ``condition=None`` — fallback
@@ -53,7 +53,7 @@ class GatewayMixin(_WorkflowBuilderProtocol):
         return self
 
     def gateway_and(self, *branches: BranchSpec) -> Self:
-        """B-08 fix (cycle 33): добавить AND (parallel) gateway — fan-out, join-all.
+        """B-08 fix: добавить AND (parallel) gateway — fan-out, join-all.
 
         Семантика: все ветки запускаются параллельно через
         ``asyncio.gather``; workflow продолжается только после
@@ -78,7 +78,7 @@ class GatewayMixin(_WorkflowBuilderProtocol):
         return self
 
     def gateway_or(self, *branches: BranchSpec) -> Self:
-        """B-09 fix (cycle 33): добавить OR (inclusive) gateway — race, cancel losers.
+        """B-09 fix: добавить OR (inclusive) gateway — race, cancel losers.
 
         Семантика: все ветки запускаются как ``asyncio.Task``; завершение
         после **первой** завершённой (race), остальные ``task.cancel()``.

@@ -1,11 +1,11 @@
 # ruff: noqa: S107 — false positive (config field default, not a password)
 
-"""InfrastructureDSL (S38 W4 → S175 #5 hybrid): 9 phantom-stub helper methods.
+"""InfrastructureDSL (→ hybrid): 9 phantom-stub helper methods.
 
 Stateless mixin для :class:`RouteBuilder`. Каждый wrapper — тонкая обёртка
 над placeholder-процессором, фиксирующим intent операции в pipeline.
 
-S175 #5 (lockjaw-vision-rocket.md): гибридный подход (resolution of
+(lockjaw-vision-rocket.md): гибридный подход (resolution of
 audit-warning vs deletion conflict с parallel WIP):
 - 7 stubs + их mixin methods **DELETED** (replaced by real implementations
   в :mod:`src.backend.dsl.engine.processors.infra_*` namespace):
@@ -16,7 +16,7 @@ audit-warning vs deletion conflict с parallel WIP):
   - ``S3DeleteProcessor`` / ``S3ListProcessor`` → те же в ``storage/s3.py``
   - ``SqlExecProcessor`` → ``InfraDbQueryProcessor``
 - 8 stubs **KEPT** as fallback (no real replacement yet, audit-warning
-  for observability per parallel WIP S175 M5.3):
+  for observability per parallel WIP):
   - ``RedisSetProcessor``, ``RedisDeleteProcessor``
   - ``ClickHouseInsertProcessor``
   - ``ElasticsearchIndexProcessor``, ``ElasticsearchSearchProcessor``
@@ -25,7 +25,7 @@ audit-warning vs deletion conflict с parallel WIP):
   - ``SftpGetProcessor``, ``SftpPutProcessor``
 
 Real implementations в :mod:`src.backend.dsl.engine.processors.infra_*`
-(parallel WIP, S170 Phase 2). Эти процессоры используют direct DI
+(parallel WIP). Эти процессоры используют direct DI
 через ``infrastructure_facade`` (без phantom stubs).
 
 Паттерн: копия :class:`EventBusMixin` (chainable, ``_add`` через MRO,
@@ -47,7 +47,7 @@ from src.backend.core.logging import get_logger
 from src.backend.core.types.side_effect import SideEffectKind
 from src.backend.dsl.engine.processors.base import BaseProcessor
 
-# S175: module-level logger for phantom-stub observability
+# module-level logger for phantom-stub observability
 _stub_logger = get_logger("dsl.infrastructure_dsl.stub")
 
 if TYPE_CHECKING:
@@ -70,7 +70,7 @@ __all__ = (
 
 
 class _InfraOp(BaseProcessor):
-    """Общий базовый placeholder для инфраструктурных операций (S38 W4).
+    """Общий базовый placeholder для инфраструктурных операций.
 
     Хранит ``op_name`` (имя операции в ``to_spec``) + ``params`` (dict).
     Наследники задают ``comp_`` флаг (compensatable) и опц. сторону эффекта.
@@ -96,12 +96,12 @@ class _InfraOp(BaseProcessor):
         return {self.op_name: dict(self.params)}
 
     async def process(self, exchange: Exchange[Any], context: ExecutionContext) -> None:
-        """S182: реальный backend wiring через DI-фасады (lazy import).
+        """реальный backend wiring через DI-фасады (lazy import).
 
         Каждый subclass переопределяет ``_execute()`` для конкретной операции.
         Fallback — логирование intent (для backward-compat).
         """
-        # Cycle 97 L3: emit intent log on EVERY stub execution (не только
+        # emit intent log on EVERY stub execution (не только
         # на exception). Default _execute не raise'ит — без этого лога
         # observability пустая. Audit-trail важнее для audit-секции.
         _stub_logger.warning(
@@ -140,7 +140,7 @@ class RedisSetProcessor(_InfraOp):
     async def _execute(
         self, exchange: Exchange[Any], context: ExecutionContext
     ) -> None:
-        """S182: реальный Redis backend через DI facade."""
+        """реальный Redis backend через DI facade."""
         from src.backend.infrastructure.clients.storage.redis import get_redis_client
 
         client = get_redis_client()
@@ -164,7 +164,7 @@ class RedisDeleteProcessor(_InfraOp):
     async def _execute(
         self, exchange: Exchange[Any], context: ExecutionContext
     ) -> None:
-        """S182: реальный Redis DELETE через DI facade."""
+        """реальный Redis DELETE через DI facade."""
         from src.backend.infrastructure.clients.storage.redis import get_redis_client
 
         client = get_redis_client()
@@ -179,8 +179,6 @@ class RedisDeleteProcessor(_InfraOp):
 
 class ClickHouseInsertProcessor(_InfraOp):
     """ClickHouse INSERT (batch). INSERT не имеет meaningful compensation.
-
-    Cycle 29 P2:
 
     * ``rows_from`` — выражение exchange-property (например ``"body.rows"``),
       откуда берётся список строк для INSERT. По умолчанию ``"body"`` —
@@ -197,7 +195,7 @@ class ClickHouseInsertProcessor(_InfraOp):
     async def _execute(
         self, exchange: Exchange[Any], context: ExecutionContext
     ) -> None:
-        """S182: реальный ClickHouse INSERT через DI facade."""
+        """реальный ClickHouse INSERT через DI facade."""
         from src.backend.infrastructure.clients.storage.clickhouse import (
             MAX_INSERT_ROWS,
             get_clickhouse_client,
@@ -277,7 +275,7 @@ class ElasticsearchIndexProcessor(_InfraOp):
     async def _execute(
         self, exchange: Exchange[Any], context: ExecutionContext
     ) -> None:
-        """S182: реальный Elasticsearch INDEX через DI facade."""
+        """реальный Elasticsearch INDEX через DI facade."""
         from src.backend.infrastructure.clients.storage.elasticsearch import (
             get_elasticsearch_client,
         )
@@ -298,7 +296,7 @@ class ElasticsearchSearchProcessor(_InfraOp):
     async def _execute(
         self, exchange: Exchange[Any], context: ExecutionContext
     ) -> None:
-        """S182: реальный Elasticsearch SEARCH через DI facade."""
+        """реальный Elasticsearch SEARCH через DI facade."""
         from src.backend.infrastructure.clients.storage.elasticsearch import (
             get_elasticsearch_client,
         )
@@ -327,7 +325,7 @@ class MongoFindProcessor(_InfraOp):
     compensatable: ClassVar[bool] = True
 
 
-# ── S3 (S181 I-3.1) — rewire удалён в cycle 271 (audit MEDIUM-04) ──
+# ── S3 (I-3.1) — rewire удалён (audit MEDIUM-04) ──
 # Прежние ``_get_real_s3_delete_processor`` / ``_get_real_s3_list_processor`` /
 # ``_get_real_s3_presign_processor`` не имели ни одного вызывающего (проверено
 # grep'ом по src/ и tests/). Реальные процессоры теперь подключаются напрямую
@@ -336,27 +334,27 @@ class MongoFindProcessor(_InfraOp):
 
 
 class SftpGetProcessor(_InfraOp):
-    """S104 W1 — SFTP GET processor (требует asyncssh)."""
+    """SFTP GET processor (требует asyncssh)."""
 
     op_name: ClassVar[str] = "sftp_get"
     compensatable: ClassVar[bool] = False
 
 
 class SftpPutProcessor(_InfraOp):
-    """S104 W1 — SFTP PUT processor (требует asyncssh)."""
+    """SFTP PUT processor (требует asyncssh)."""
 
     op_name: ClassVar[str] = "sftp_put"
     compensatable: ClassVar[bool] = True
 
 
-# ── SQL stub DELETED (S175 #5) — see infra_db.py for real impl ─────────
+# ── SQL stub DELETED — see infra_db.py for real impl ─────────
 
 
 # ── Mixin ──────────────────────────────────────────────────────────────
 
 
 class InfrastructureDSL:
-    """RouteBuilder mixin: 11 helper methods для инфраструктурных клиентов (S38 W4).
+    """RouteBuilder mixin: 11 helper methods для инфраструктурных клиентов.
 
     Все методы chainable (``return self``). Каждый wrapper создаёт
     placeholder-процессор и добавляет его в pipeline через
@@ -393,7 +391,7 @@ class InfrastructureDSL:
             RedisSetProcessor(key=key, value=value, ttl_seconds=ttl_seconds)
         )
 
-    # NOTE: redis_get DELETED (S175 #5) — use InfraRedisGetProcessor.
+    # NOTE: redis_get DELETED — use InfraRedisGetProcessor.
 
     def redis_delete(self, key: str) -> RouteBuilder:
         """``DEL key`` в Redis."""
@@ -408,8 +406,6 @@ class InfrastructureDSL:
     ) -> RouteBuilder:
         """Batch INSERT в ClickHouse ``table`` из exchange body.
 
-        Cycle 29 P2:
-
         * ``rows_from`` (default ``"body"``) — dotted-path выражение
           exchange-property, откуда берётся ``list[dict]``.
         * ``batch_size`` (default 1000) — chunking пробрасывается в
@@ -421,7 +417,7 @@ class InfrastructureDSL:
             )
         )
 
-    # NOTE: clickhouse_query DELETED (S175 #5) — use InfraClickHouseQueryProcessor.
+    # NOTE: clickhouse_query DELETED — use InfraClickHouseQueryProcessor.
 
     # ── Elasticsearch (2) ──
 
@@ -460,7 +456,7 @@ class InfrastructureDSL:
             )
         )
 
-    # ── S3 (cycle 271, audit HIGH-02 — восстановлены) ──
+    # ── S3 (audit HIGH-02 — восстановлены) ──
     # S175 #5 удалил эти методы, полагаясь на прямое использование процессоров.
     # Но YAML-loader резолвит шаг через ``getattr(builder, proc_name)``
     # (dsl/yaml_loader/build.py), поэтому декларативно вызвать object storage
@@ -547,7 +543,7 @@ class InfrastructureDSL:
             result_property=result_property,
         )
 
-    # ── SFTP (2) — S104 W1 ──
+    # ── SFTP (2) — ──
 
     def sftp_get(
         self,
@@ -560,7 +556,7 @@ class InfrastructureDSL:
         timeout: float = 30.0,
         result_property: str = "sftp_object",
     ) -> RouteBuilder:
-        """S104 W1 — GET файла с SFTP-сервера.
+        """GET файла с SFTP-сервера.
 
         Args:
             host: Адрес SFTP-сервера.
@@ -599,7 +595,7 @@ class InfrastructureDSL:
         timeout: float = 30.0,
         result_property: str = "sftp_result",
     ) -> RouteBuilder:
-        """S104 W1 — PUT файла на SFTP-сервер.
+        """PUT файла на SFTP-сервер.
 
         Args:
             host: Адрес SFTP-сервера.
@@ -630,4 +626,4 @@ class InfrastructureDSL:
 
     # ── SQL (1) ──
 
-    # NOTE: sql_exec DELETED (S175 #5) — use InfraDbQueryProcessor из infra_db.py.
+    # NOTE: sql_exec DELETED — use InfraDbQueryProcessor из infra_db.py.

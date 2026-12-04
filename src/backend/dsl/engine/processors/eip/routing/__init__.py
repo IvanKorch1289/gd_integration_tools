@@ -1,4 +1,4 @@
-"""EIP routing processors package (S63 W2 decomp from routing.py 496 LOC).
+"""EIP routing processors package.
 
 6 processor classes decomposed в 5 files (per routing pattern):
 - ``dynamic.py``: DynamicRouterProcessor
@@ -12,21 +12,19 @@ Backward-compat: ``from src.backend.dsl.engine.processors.eip.routing import Dyn
 
 from __future__ import annotations
 
-from src.backend.dsl.engine.processors.eip.routing.dynamic import (
-    DynamicRouterProcessor,  # S63 W2: re-export
-)
+from src.backend.dsl.engine.processors.eip.routing.dynamic import DynamicRouterProcessor
 from src.backend.dsl.engine.processors.eip.routing.load_balancer import (
-    LoadBalancerProcessor,  # S63 W2: re-export
+    LoadBalancerProcessor,
 )
 from src.backend.dsl.engine.processors.eip.routing.multicast import (
-    MulticastProcessor,  # S63 W2: re-export
-    MulticastRoutesProcessor,  # S63 W2: re-export
+    MulticastProcessor,
+    MulticastRoutesProcessor,
 )
 from src.backend.dsl.engine.processors.eip.routing.recipient_list import (
-    RecipientListProcessor,  # S63 W2: re-export
+    RecipientListProcessor,
 )
 from src.backend.dsl.engine.processors.eip.routing.scatter_gather import (
-    ScatterGatherProcessor,  # S63 W2: re-export
+    ScatterGatherProcessor,
 )
 
 __all__ = (

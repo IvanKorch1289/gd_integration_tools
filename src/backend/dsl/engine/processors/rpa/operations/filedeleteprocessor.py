@@ -1,4 +1,4 @@
-"""S171 M6 — FileDeleteProcessor (gap fill).
+"""FileDeleteProcessor (gap fill).
 
 Безопасное удаление файла/директории.
 Капабилити: rpa.file.delete (RCE-shaped).
@@ -58,7 +58,7 @@ class FileDeleteProcessor(BaseProcessor):
         path = self.path or (body.get("path") if isinstance(body, dict) else None)
         if not path:
             raise ValueError("FileDeleteProcessor: path обязателен")
-        # Bug fix (cycle 33): Path-traversal guard before deletion.
+        # Bug fix: Path-traversal guard before deletion.
         # Without this, a caller with capability ``rpa.file.delete`` could
         # delete arbitrary directories via ``../../etc`` payloads.
         from src.backend.dsl.engine.processors._path_safety import (

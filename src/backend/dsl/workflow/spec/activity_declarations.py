@@ -1,4 +1,4 @@
-"""S56 W1 — activity_declarations.py part of workflow spec decomp.
+"""activity_declarations.py part of workflow spec decomp.
 
 Schemas: ActivityDeclaration, SagaDeclaration, PauseDeclaration, ResumeDeclaration, SignalWaitDeclaration, SleepDeclaration.
 
@@ -73,7 +73,7 @@ class SagaDeclaration(BaseModel):
 
         .saga().forward(action, compensate=action_or_fn).step().step()
 
-    Phase 6 fix (cycle 28): добавлен ``compensate_map`` как explicit
+    Phase 6 fix: добавлен ``compensate_map`` как explicit
     mapping (alternative to positional ``compensate[]``). Если указан
     ``compensate_map``, компилятор использует его вместо ``compensate[]``;
     ошибки маппинга (unknown forward name) → ValueError на этапе
@@ -107,7 +107,7 @@ class SagaDeclaration(BaseModel):
 
     @model_validator(mode="after")
     def _validate_compensate_map(self) -> SagaDeclaration:
-        """Phase 6: validate ``compensate_map`` references known steps.
+        """validate ``compensate_map`` references known steps.
 
         Forward name must exist in ``forward[]``; compensate name must
         exist in ``compensate[]``. Errors raise ``ValueError`` at build time
@@ -211,7 +211,7 @@ class ResumeDeclaration(BaseModel):
     Фактическое возобновление выполняет зарегистрированный Temporal
     signal-handler; step очищает возможный дубликат сигнала.
 
-    Cycle-26: ``checkpoint_id`` поле удалено (cycle-26 audit) — было dead contract,
+    ``checkpoint_id`` поле удалено (audit) — было dead contract,
     compiler ``compile_resume_step`` его не использует.
 
     YAML::
@@ -236,11 +236,11 @@ class SignalWaitDeclaration(BaseModel):
 
         .wait_for_signal(signal_name, timeout=..., on_timeout=...)
 
-    Cycle 27 H1: added ``on_timeout`` to control failure mode.
+    H1: added ``on_timeout`` to control failure mode.
     - ``"raise"`` (default, fail-loud): raise TimeoutError when timeout
       elapses — workflow FAILS, surfaces the issue to operators.
     - ``"continue"`` (legacy, opt-in): return payload=None silently;
-      downstream steps MUST handle None. Cycle 19 default was this.
+      downstream steps MUST handle None. default was this.
     """
 
     model_config = ConfigDict(extra="forbid")

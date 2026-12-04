@@ -2,7 +2,7 @@
 
 """DSL-шаг ``graphql_query`` — execute GraphQL queries/mutations from DSL pipeline.
 
-Wave: ``[wave:net/graphql]``. Provides a Camel-style component for executing
+Wave: ````. Provides a Camel-style component for executing
 GraphQL queries against any GraphQL endpoint.
 
 Usage (Python builder)::
@@ -108,7 +108,7 @@ class GraphQLQueryProcessor(BaseProcessor):
             context: Контекст выполнения маршрута.
 
         """
-        # S72 M2-#11 batch 7: DI provider вместо inline infrastructure import.
+        # DI provider вместо inline infrastructure import.
         from src.backend.core.di.providers.cache import get_httpx_client_provider
 
         client = get_httpx_client_provider()()

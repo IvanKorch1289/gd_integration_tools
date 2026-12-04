@@ -1,6 +1,6 @@
 """DSL-процессор ``html_template`` — Jinja2-рендеринг HTML/text шаблонов.
 
-Wave ``[wave:s5/k3-w1-processor-pack-1]``.
+Wave ````.
 
 Поддерживает sandbox-окружение Jinja2 для безопасного рендеринга
 пользовательских шаблонов (без доступа к небезопасным атрибутам/функциям).
@@ -130,7 +130,7 @@ class HtmlTemplateProcessor(BaseProcessor):
                 exchange.set_property("html_template_status", "skipped")
                 return
         except (ImportError, AttributeError, RuntimeError) as ff_exc:
-            # cycle-9/D-AUDIT-1710: narrow exceptions + observability.
+            # D-AUDIT-1710: narrow exceptions + observability.
             # ImportError — features module missing, AttributeError —
             # config not initialized, RuntimeError — feature_flags
             # unavailable. feature flags недоступны — продолжаем работу (для unit-тестов).

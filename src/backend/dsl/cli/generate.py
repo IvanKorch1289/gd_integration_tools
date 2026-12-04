@@ -1,6 +1,5 @@
 """CLI generate command — генерация DSL кода, маршрутов и шаблонов.
 
-Wave [wave:h1-cli-generate]
 K-ARCH-2: CLI tooling for developer experience.
 
 Phase 3 fix: migrated from click to typer (click→typer migration).

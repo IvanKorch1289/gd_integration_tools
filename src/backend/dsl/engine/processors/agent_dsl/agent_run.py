@@ -1,4 +1,4 @@
-"""AgentRunProcessor — DSL-вызов :class:`AIGateway.invoke` (S27 W1).
+"""AgentRunProcessor — DSL-вызов :class:`AIGateway.invoke`.
 
 Декларативный шаг для вызова LLM-агента через :class:`AIGateway` (ADR-NEW-19).
 Caller указывает ``workflow_id``, ``prompt_ref`` (или ``prompt_inline``),
@@ -51,7 +51,7 @@ __all__ = ("AgentRunProcessor",)
 
 _logger = get_logger(__name__)
 
-from src.backend.dsl.registry import processor  # D-AGENTS-P1-002 fix (cycle 26)
+from src.backend.dsl.registry import processor  # D-AGENTS-P1-002 fix
 
 
 @processor(
@@ -119,7 +119,7 @@ class AgentRunProcessor(BaseAIProcessor):
         policy_ref: str | None = None,
         context_property: str | None = "body",
         result_property: str = "agent_result",
-        timeout_s: float = DEFAULT_AGENT_TIMEOUT_S,  # Cycle 13: externalized to _timeouts
+        timeout_s: float = DEFAULT_AGENT_TIMEOUT_S,
         max_retries: int = 3,
         name: str | None = None,
     ) -> None:

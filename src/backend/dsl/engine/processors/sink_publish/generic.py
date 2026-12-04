@@ -1,4 +1,4 @@
-"""S57 W4 — generic.py part of sink_publish decomp.
+"""generic.py part of sink_publish decomp.
 
 Classes: GenericSinkPublishProcessor, _OutSpec.
 
@@ -29,7 +29,7 @@ class GenericSinkPublishProcessor(BaseProcessor):
 
     Args:
         kind: Один из ``"http"`` / ``"webhook"`` / ``"file"`` /
-            ``"email"`` / ``"s3"`` (новые Sink-методы Sprint 3 W1 K3).
+            ``"email"`` / ``"s3"`` (новые Sink-методы).
         config: Конкретные параметры Sink-класса (без ``sink_id`` и
             ``kind`` — они выставляются автоматически).
         payload_property: Откуда брать payload (None → ``in_message.body``).
@@ -60,7 +60,7 @@ class GenericSinkPublishProcessor(BaseProcessor):
     @handle_processor_error
     async def process(self, exchange: Exchange[Any], context: ExecutionContext) -> None:
         """Конструирует Sink через factory и публикует ``payload``."""
-        # S87 M2-#11 final batch: DI provider.
+        # DI provider.
         from src.backend.core.di.providers.cache import get_sink_factory_provider
 
         build_sink = get_sink_factory_provider()

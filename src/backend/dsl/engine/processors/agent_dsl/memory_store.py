@@ -1,4 +1,4 @@
-"""MemoryStoreProcessor — DSL-обёртка :meth:`MemoryProtocol.store` (S27 W3).
+"""MemoryStoreProcessor — DSL-обёртка :meth:`MemoryProtocol.store`.
 
 Сохраняет произвольное значение в :class:`MemoryProtocol`-backend'е.
 
@@ -31,7 +31,7 @@ __all__ = ("MemoryStoreProcessor",)
 _logger = get_logger(__name__)
 
 
-from src.backend.dsl.registry import processor  # D-AGENTS-P1-002 fix (cycle 27)
+from src.backend.dsl.registry import processor  # D-AGENTS-P1-002 fix
 
 
 @processor(
@@ -46,7 +46,7 @@ from src.backend.dsl.registry import processor  # D-AGENTS-P1-002 fix (cycle 27)
     meta={"tier": 1, "category": "agent"},
 )
 class MemoryStoreProcessor(BaseAIProcessor):
-    """Сохранить запись в :class:`MemoryProtocol`-backend (S27 W3).
+    """Сохранить запись в :class:`MemoryProtocol`-backend.
 
     Args:
         namespace: ``"<tenant_id>:<scope>"``. Поддерживает
@@ -120,7 +120,7 @@ class MemoryStoreProcessor(BaseAIProcessor):
             )
             return
 
-        # Cycle 4 swarm (AI-5 hardening): warn if value contains PII-like
+        # (AI-5 hardening): warn if value contains PII-like
         # patterns. NOT a full scrubber (that's pii_mask processor's job) —
         # just a visibility log so operators can spot accidental PII
         # storage to long-term memory. Cheap regex check, no deps.
@@ -141,7 +141,7 @@ class MemoryStoreProcessor(BaseAIProcessor):
             )
 
         try:
-            # S202 fix: UnifiedMemoryGateway.save_fact uses keyword args.
+            # UnifiedMemoryGateway.save_fact uses keyword args.
             # The caller-provided key is preserved in ``tags`` (last tag) so
             # recall-side filters can scope to it. Content = value (gateway
             # generates its own fact_<uuid> identifier internally).

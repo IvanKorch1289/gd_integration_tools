@@ -1,4 +1,4 @@
-"""S171 M6 — FileListProcessor (gap fill).
+"""FileListProcessor (gap fill).
 
 Glob-поиск файлов. async via ``asyncio.to_thread``.
 Капабилити: rpa.file.list (read-only, low risk).

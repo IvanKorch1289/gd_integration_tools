@@ -1,22 +1,22 @@
-"""DSL-процессоры Agent DSL (Sprint 27 W1-W3, S28 W4-W5, S39 W2-W3).
+"""DSL-процессоры Agent DSL.
 
-Декларативная агентика поверх :class:`AIGateway` (ADR-NEW-19, S25 W1):
+Декларативная агентика поверх :class:`AIGateway` (ADR-NEW-19):
 
 * :class:`AgentRunProcessor` — вызов AIGateway.invoke;
 * :class:`AgentBranchProcessor` — verdict-based routing;
 * :class:`AgentLoopProcessor` — повтор до stop_condition / max_iterations;
 * :class:`AgentParallelProcessor` — fan-out агентов через TaskGroup;
-* :class:`AgentGraphProcessor` — LangGraph execution as DSL step (S28 W4).
+* :class:`AgentGraphProcessor` — LangGraph execution as DSL step.
   Supervisor mode (LLM-driven multi-agent handoff) и ReAct mode.
-* :class:`PlanExecuteProcessor` — Plan-and-Execute с verification + replan (S39 W2);
-* :class:`ReflectionLoopProcessor` — Generate → Reflect → Refine loop (S39 W3);
+* :class:`PlanExecuteProcessor` — Plan-and-Execute с verification + replan;
+* :class:`ReflectionLoopProcessor` — Generate → Reflect → Refine loop;
 * :class:`GuardrailsApplyProcessor` — Llama Guard input/output;
 * :class:`PIIMaskProcessor` / :class:`PIIUnmaskProcessor` — reversible PII
-  (S25 W4 ADR-NEW-21);
+  (ADR-NEW-21);
 * :class:`SkillInvokeProcessor` — TOML-skill invoke с capability gate;
 * :class:`MemoryRecallProcessor` / :class:`MemoryStoreProcessor` — RAG
-  / agent memory через :class:`MemoryProtocol` (S24 W3 + S27 W3).
-* :class:`MCPToolProcessor` — вызов MCP tool через FastMCP (S27 W3, S28 W5).
+  / agent memory через :class:`MemoryProtocol`.
+* :class:`MCPToolProcessor` — вызов MCP tool через FastMCP.
 
 Все процессоры наследуются от :class:`BaseAIProcessor` (см. :mod:`._base`),
 который инкапсулирует feature-flag + capability-gate + audit-event
@@ -51,7 +51,7 @@ from src.backend.dsl.engine.processors.agent_dsl.agent_run import (
     AgentRunProcessor as AgentRunProcessor,
 )
 
-# S187: export agent_security_check processor
+# export agent_security_check processor
 from src.backend.dsl.engine.processors.agent_dsl.agent_security_check import (
     AgentSecurityCheckProcessor,
 )
@@ -62,7 +62,7 @@ from src.backend.dsl.engine.processors.agent_dsl.guardrails_apply import (
     GuardrailsApplyProcessor,
 )
 
-# S202 fix: export LangGraphAgentProcessor (был orphaned — не в __all__)
+# export LangGraphAgentProcessor (был orphaned — не в __all__)
 from src.backend.dsl.engine.processors.agent_dsl.langgraph_agent import (
     LangGraphAgentProcessor,
 )

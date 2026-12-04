@@ -1,11 +1,11 @@
-"""Supporting RouteBuilder contracts (W9 P2-13 split).
+"""Supporting RouteBuilder contracts.
 
 Cross-cutting concerns семейство — format converters (to_*/from_*),
 EIP content ops (enrich/wire_tap/multicast), Groovy-style collection helpers,
 security (auth/JWT/webhook signing), config modifiers (with_*/set_header).
 
 ADR-0320: вынесено из ``_protocols.py`` (1094 LOC god-module) в отдельный
-sub-module ``_support.py`` как часть W9 P2-13 (god-object decomposition).
+sub-module ``_support.py`` как часть (god-object decomposition).
 """
 
 from __future__ import annotations

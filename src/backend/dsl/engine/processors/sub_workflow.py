@@ -1,4 +1,4 @@
-"""DSL processor ``sub_workflow`` (Sprint 106 W3 — TD-006).
+"""DSL processor ``sub_workflow`` (TD-006).
 
 Семантический сахар над :class:`InvokeWorkflowProcessor` (mode=``"async-api"``)
 для fire-and-forget запуска дочернего workflow в рамках parent workflow.
@@ -20,7 +20,7 @@
 
 Внутри ``SubWorkflowProcessor.process()`` делегирует на
 :class:`InvokeWorkflowProcessor` с принудительным ``mode="async-api"``,
-чтобы избежать дублирования бизнес-логики (S58 W1 LESSON: libraries >
+чтобы избежать дублирования бизнес-логики (LESSON: libraries >
 custom — не воспроизводим 200+ LOC backend.start_workflow, а
 переиспользуем InvokeWorkflowProcessor).
 """
@@ -123,7 +123,7 @@ class SubWorkflowProcessor(BaseProcessor):
             return self._backend_override
         if self._backend_factory is not None:
             return await self._backend_factory()
-        # S69 M2-#11 batch 4: DI provider вместо inline infrastructure import.
+        # DI provider вместо inline infrastructure import.
         from src.backend.core.di.providers.workflow import (
             get_workflow_backend_factory_provider,
         )

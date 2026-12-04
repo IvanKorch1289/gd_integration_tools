@@ -44,7 +44,7 @@ _VALIDATION_CACHE_MAX_SIZE = 512
 def _resolve_tenant_id() -> str | None:
     """Резолвит tenant_id из RequestContext или TenantContext.
 
-    K-ARCH-4 (S17): pipeline.tenant_aware=True требует хотя бы один из
+    K-ARCH-4: pipeline.tenant_aware=True требует хотя бы один из
     источников. Порядок приоритета:
 
     1. :class:`src.backend.core.request_context.RequestContext` →
@@ -77,7 +77,7 @@ def _default_middleware_factory() -> MiddlewareChain:
         [
             TimeoutMiddleware(default_timeout=30.0),
             ErrorNormalizerMiddleware(),
-            # P1-14: TracingMiddleware наследует core-Protocol (infrastructure
+            # TracingMiddleware наследует core-Protocol (infrastructure
             # не может импортировать dsl-ABC); сигнатуры before/after совпадают.
             cast("ProcessorMiddleware", TracingMiddleware()),
             MetricsMiddleware(),
@@ -343,7 +343,7 @@ class ExecutionEngine:
                 is_error=exchange.status == ExchangeStatus.failed,
             )
         except ImportError, AttributeError:
-            # Sprint 19 (analyst swarm iteration 4) Q-2: log instead of silent pass.
+            # (analyst swarm iteration 4) Q-2: log instead of silent pass.
             # SLO tracking dropped on registry unload → p99/latency/error metrics
             # disappear silently. Log warning so missing SLO data is observable.
             _logger.warning(

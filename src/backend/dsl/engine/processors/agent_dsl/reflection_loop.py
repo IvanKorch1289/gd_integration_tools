@@ -1,4 +1,4 @@
-"""ReflectionLoopProcessor — self-critique + refine agentic pattern (S39 W3).
+"""ReflectionLoopProcessor — self-critique + refine agentic pattern.
 
 Generate → Reflect → Refine loop:
 1. **Generate** — LLM создаёт начальный draft.
@@ -50,7 +50,7 @@ __all__ = ("ReflectionLoopProcessor",)
 _logger = get_logger(__name__)
 
 
-from src.backend.dsl.registry import processor  # D-AGENTS-P1-002 fix (cycle 27)
+from src.backend.dsl.registry import processor  # D-AGENTS-P1-002 fix
 
 
 @processor(
@@ -96,7 +96,7 @@ class ReflectionLoopProcessor(BaseAIProcessor):
         stop_verdict: str = "ok",
         result_property: str = "reflection_result",
         history_property: str | None = "reflection_history",
-        timeout_s: float = DEFAULT_AGENT_TIMEOUT_S,  # Cycle 13: externalized to _timeouts
+        timeout_s: float = DEFAULT_AGENT_TIMEOUT_S,
         name: str | None = None,
     ) -> None:
         if not generator_workflow_id:
@@ -348,7 +348,7 @@ class ReflectionLoopProcessor(BaseAIProcessor):
 
             return get_ai_gateway()
         except (ImportError, AttributeError, RuntimeError) as di_exc:
-            # cycle-9/D-AUDIT-967: narrow exceptions + observability (mirror
+            # D-AUDIT-967: narrow exceptions + observability (mirror
             # D-AUDIT-966 для plan_execute).
             import logging
 

@@ -1,4 +1,4 @@
-"""S68 W1 - scrape_and_store blueprint extracted from macros.py.
+"""scrape_and_store blueprint extracted from macros.py.
 
 web scrape + store to data store.
 """

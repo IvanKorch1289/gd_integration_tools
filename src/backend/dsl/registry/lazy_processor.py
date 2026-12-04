@@ -1,4 +1,4 @@
-"""Lazy processor registry (Sprint 9 K3 W3).
+"""Lazy processor registry.
 
 Цель DoD-7: startup time <3s через отложенный import процессоров.
 Базовый :class:`ProcessorRegistry` требует, чтобы класс был импортирован

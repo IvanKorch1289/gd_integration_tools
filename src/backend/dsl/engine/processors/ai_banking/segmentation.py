@@ -83,7 +83,7 @@ class CustomerSegmentationProcessor(_BankingAIProcessor):
         exchange.set_property("customer_segment", result.segment)
 
     def _build_prompt(self, body: dict[str, Any]) -> str:
-        # S227 cycle 14 (D432): per-field 1000-char truncation prevents
+        # (D432): per-field 1000-char truncation prevents
         # prompt-injection via oversized string fields. ``demographics`` /
         # ``account_activity`` are high-risk for PII leakage — bounded.
         def _t(v: Any) -> str:
@@ -108,7 +108,7 @@ class CustomerSegmentationProcessor(_BankingAIProcessor):
     async def _check_capability(
         self, exchange: Exchange[Any], context: ExecutionContext
     ) -> bool:
-        """Verify capability (S190 — unified facade pattern).
+        """Verify capability (unified facade pattern).
 
         Мигрировано с inline gate.check() на CapabilityFacade.check_or_raise()
         для unified capability semantics + plugin attribution.

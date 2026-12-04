@@ -1,4 +1,4 @@
-"""YAML-loader декларации :class:`AgentDefinition` (S25-S27, GAP G5).
+"""YAML-loader декларации :class:`AgentDefinition` (GAP G5).
 
 Назначение:
     Безопасный парсинг YAML-файлов вида ``<name>.agent.yaml`` в

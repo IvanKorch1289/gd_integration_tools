@@ -1,4 +1,4 @@
-"""S171 M6.1 — CsvWriteProcessor (gap fill).
+"""CsvWriteProcessor (gap fill).
 
 Async CSV write via :mod:`csv` + :func:`asyncio.to_thread`.
 Capability: rpa.file.csv.write (medium risk — file creation).

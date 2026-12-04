@@ -1,4 +1,4 @@
-"""IDPPipelineProcessor package (S65 W4 decomp from idp_pipeline_processor.py 472 LOC).
+"""IDPPipelineProcessor package.
 
 1 god-class (7 methods) + 2 small classes + 10 funcs → 4 mixins + state.py + helpers.py.
 
@@ -36,32 +36,32 @@ _CLASSIFY_KEYWORDS: dict[str, tuple[str, ...]] = {
 
 from src.backend.dsl.engine.processors.idp_pipeline_processor.helpers import (
     DEFAULT_EXTRACTORS,  # S124 W2: restored constant (lost in S65 W4 decomp)
-    _coerce_to_text,  # S65 W4: helper re-export
-    _contract_extractors,  # S65 W4: helper re-export
-    _default_extractors_for,  # S65 W4: helper re-export
-    _invoice_extractors,  # S65 W4: helper re-export
-    _receipt_extractors,  # S65 W4: helper re-export
-    _rule_required_present,  # S65 W4: helper re-export
-    _rule_total_positive,  # S65 W4: helper re-export
-    classify_document,  # S65 W4: helper re-export
-    extract_fields,  # S65 W4: helper re-export
-    validate_result,  # S65 W4: helper re-export
+    _coerce_to_text,
+    _contract_extractors,
+    _default_extractors_for,
+    _invoice_extractors,
+    _receipt_extractors,
+    _rule_required_present,
+    _rule_total_positive,
+    classify_document,
+    extract_fields,
+    validate_result,
 )
 from src.backend.dsl.engine.processors.idp_pipeline_processor.helpers_mixin import (
-    HelpersMixin,  # S65 W4: MRO
+    HelpersMixin,  # MRO
 )
 from src.backend.dsl.engine.processors.idp_pipeline_processor.pipeline_mixin import (
-    PipelineMixin,  # S65 W4: MRO
+    PipelineMixin,  # MRO
 )
 from src.backend.dsl.engine.processors.idp_pipeline_processor.routing_mixin import (
-    RoutingMixin,  # S65 W4: MRO
+    RoutingMixin,  # MRO
 )
 from src.backend.dsl.engine.processors.idp_pipeline_processor.serialization_mixin import (
-    SerializationMixin,  # S65 W4: MRO
+    SerializationMixin,  # MRO
 )
 from src.backend.dsl.engine.processors.idp_pipeline_processor.state import (
-    IDPResult,  # S65 W4: re-export
-    _FieldPattern,  # S65 W4: re-export
+    IDPResult,
+    _FieldPattern,
 )
 
 __all__ = (

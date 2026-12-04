@@ -1,4 +1,4 @@
-"""Notebook Execute Processor (Sprint 1).
+"""Notebook Execute Processor.
 
 Выполняет Jupyter notebook через :class:`NotebookExecutionService`.
 Input: Exchange с property ``notebook_cells`` (list[dict]) или body (JSON).
@@ -66,7 +66,7 @@ class NotebookExecuteProcessor(BaseProcessor):
         self._user_name = user_name
         self._notebook_path = notebook_path
         self._timeout = timeout_seconds
-        # S93 W1 C6: NotebookExecutionService теперь singleton через DI.
+        # NotebookExecutionService теперь singleton через DI.
         # __init__ хранит ТОЛЬКО config (без service instantiation).
         self._svc: NotebookExecutionService | None = None
 
@@ -84,7 +84,7 @@ class NotebookExecuteProcessor(BaseProcessor):
                 body = exchange.in_message.body
                 cells = body if isinstance(body, list) else []
             except (AttributeError, TypeError, ValueError) as body_exc:
-                # cycle-9/D-AUDIT-973: narrow exceptions + observability.
+                # D-AUDIT-973: narrow exceptions + observability.
                 # AttributeError — exchange missing body, TypeError — wrong
                 # type, ValueError — invalid body. Bare `except Exception`
                 # маскировал unrelated runtime errors.

@@ -1,6 +1,5 @@
 """Shim-модуль для backwards-compat импорта legacy DSL macros.
 
-Sprint 7 / K3 (``[wave:s7/k3-dsl-blueprints-migrate]``):
     Реальная реализация перенесена в
     ``src.backend.dsl.blueprints.macros``. Этот модуль сохранён для
     обратной совместимости импортов вида::
@@ -12,8 +11,8 @@ Sprint 7 / K3 (``[wave:s7/k3-dsl-blueprints-migrate]``):
     был ясен срок поддержки (1-2 sprint).
 
 Срок жизни:
-    Sprint 7-8 — shim активен, deprecation-warning при feature_flag=True.
-    Sprint 9+ — удаление после grep-чистки всех потребителей.
+    shim активен, deprecation-warning при feature_flag=True.
+    удаление после grep-чистки всех потребителей.
 """
 
 from __future__ import annotations
@@ -63,7 +62,7 @@ def _emit_deprecation_once() -> None:
                 stacklevel=3,
             )
     except (ImportError, AttributeError, RuntimeError) as dep_exc:
-        # cycle-9/D-AUDIT-959: narrow exceptions + observability.
+        # D-AUDIT-959: narrow exceptions + observability.
         # ImportError — settings module missing, AttributeError — config
         # not initialized, RuntimeError — bootstrap unavailable. Bare
         # `except Exception` маскировал unrelated runtime errors.

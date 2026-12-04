@@ -1,4 +1,4 @@
-"""Loader для R2 blueprint YAML-файлов (Wave [wave:s5/k3-w6-blueprints]).
+"""Loader для R2 blueprint YAML-файлов.
 
 Сканирует ``src/backend/dsl/blueprints/*.yaml``, парсит manifest каждого
 blueprint и возвращает list[BlueprintSpec] для регистрации в

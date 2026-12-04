@@ -1,4 +1,4 @@
-"""Storage DSL-процессоры (S61 W3).
+"""Storage DSL-процессоры.
 
 Использует :func:`src.backend.infrastructure.storage.factory.get_object_storage`
 для получения :class:`ObjectStorage` backend (S3/MinIO/LocalFS).

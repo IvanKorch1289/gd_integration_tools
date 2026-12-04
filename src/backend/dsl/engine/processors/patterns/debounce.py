@@ -1,4 +1,4 @@
-"""S175 Phase 2: DebounceProcessor (full implementation).
+"""DebounceProcessor (full implementation).
 
 Split из patterns.py godfile.
 """

@@ -1,4 +1,4 @@
-"""RouteBuilder package (S57 W1 decomp from base.py 648 LOC).
+"""RouteBuilder package.
 
 76 mixin-классов в MRO (36 top-level declared в class-decl ниже + 42
 sub-mixin'а от composite-mixin'ов: ``IntegrationMixin``, ``AgentDSLMixin``,
@@ -22,30 +22,20 @@ if TYPE_CHECKING:
     pass
 from src.backend.dsl.builders.agent_dsl import AgentDSLMixin as AgentDSLMixin
 from src.backend.dsl.builders.ai_rpa import AIRPAMixin as AIRPAMixin
-from src.backend.dsl.builders.base.compliance_mixin import (
-    ComplianceMixin,  # S57 W1: MRO
-)
+from src.backend.dsl.builders.base.compliance_mixin import ComplianceMixin  # MRO
 from src.backend.dsl.builders.base.config_mixin import (
-    ConfigMixin,  # S57 W1: MRO as ConfigMixin  # S57 W1: MRO
+    ConfigMixin,  # MRO as ConfigMixin # MRO
 )
-from src.backend.dsl.builders.base.deps_mixin import (
-    DepsMixin,  # S57 W1: MRO as DepsMixin  # S57 W1: MRO
-)
+from src.backend.dsl.builders.base.deps_mixin import DepsMixin  # MRO as DepsMixin # MRO
 from src.backend.dsl.builders.base.feature_mixin import (
-    FeatureMixin,  # S57 W1: MRO as FeatureMixin  # S57 W1: MRO
+    FeatureMixin,  # MRO as FeatureMixin # MRO
 )
 from src.backend.dsl.builders.base.fluent_mixin import (
-    FluentMixin,  # S57 W1: MRO as FluentMixin  # S57 W1: MRO
+    FluentMixin,  # MRO as FluentMixin # MRO
 )
-from src.backend.dsl.builders.base.middleware_mixin import (
-    MiddlewareMixin,  # S57 W1: MRO
-)
-from src.backend.dsl.builders.base.resilience_mixin import (
-    ResilienceMixin,  # S57 W1: MRO
-)
-from src.backend.dsl.builders.base.validation_mixin import (
-    ValidationMixin,  # S57 W1: MRO
-)
+from src.backend.dsl.builders.base.middleware_mixin import MiddlewareMixin  # MRO
+from src.backend.dsl.builders.base.resilience_mixin import ResilienceMixin  # MRO
+from src.backend.dsl.builders.base.validation_mixin import ValidationMixin  # MRO
 from src.backend.dsl.builders.batch import BatchMixin as BatchMixin
 from src.backend.dsl.builders.collection import CollectionMixin as CollectionMixin
 from src.backend.dsl.builders.content import ContentMixin as ContentMixin
@@ -79,7 +69,7 @@ from src.backend.dsl.builders.request_reply import (
 )
 from src.backend.dsl.builders.saga_lra import SagaLRAMixin as SagaLRAMixin
 from src.backend.dsl.builders.sources_mixin import (
-    SourcesMixin as TransportSourcesMixin,  # S97 W1: SSE, CDC, messaging, ...
+    SourcesMixin as TransportSourcesMixin,  # SSE, CDC, messaging, ...
 )
 from src.backend.dsl.builders.template_engine import (
     TemplateEngineChainMixin as TemplateEngineChainMixin,
@@ -128,14 +118,14 @@ class RouteBuilder(  # type: ignore[misc]
     PlanExecuteMixin,
     ReflectionLoopMixin,
     RouterSpecialistMixin,
-    NotebookMixin,  # S168 W9 P0-3: wired per ARCHITECTURAL_AUDIT_V2.md:102-117
-    VariableMixin,  # S168 W9 P0-3
-    PolicyMixin,  # S168 W9 P0-3
+    NotebookMixin,
+    VariableMixin,
+    PolicyMixin,
     FluentMixin,
     ConfigMixin,
     ValidationMixin,
     DepsMixin,
-    InfraLoggingMixin,  # S170 ADR-0356: infra_log_write processor integration
+    InfraLoggingMixin,  # ADR-0356: infra_log_write processor integration
     FeatureMixin,
     ResilienceMixin,
     ComplianceMixin,
@@ -156,7 +146,6 @@ class RouteBuilder(  # type: ignore[misc]
     FeatureMixin, ResilienceMixin, ComplianceMixin, MiddlewareMixin,
     IPRestrictionMixin, TransportSourcesMixin.
 
-    S168 W9 P0-3: added NotebookMixin, VariableMixin, PolicyMixin to MRO
     (per ARCHITECTURAL_AUDIT_V2.md:102-117). Раньше они были defined
     but not wired → fluent DSL chain ``route.notebook_execute()`` /
     ``route.set_variable()`` / ``route.policy.cache()`` выбрасывали
@@ -172,7 +161,7 @@ class RouteBuilder(  # type: ignore[misc]
         "_middlewares",
         "_processors",
         "_protocol",
-        "_route_overrides",  # S163 W14: dict for route-level overrides
+        "_route_overrides",  # dict for route-level overrides
         "_response",  # ADR-0349: ResponseBinding для финального out_message
         "_transport_config",
         "description",
@@ -183,9 +172,9 @@ class RouteBuilder(  # type: ignore[misc]
     def __init__(
         self, route_id: str = "", source: str = "", description: str | None = None
     ) -> None:
-        """S97 W1: explicit __init__ чтобы ``cls(route_id=..., ...)`` работал.
+        """explicit __init__ чтобы ``cls(route_id=..., ...)`` работал.
 
-        Pre-S97: ``RouteBuilder`` имел ``__slots__=()`` и **нет** ``__init__``,
+        Pre-: ``RouteBuilder`` имел ``__slots__=`` и **нет** ``__init__``,
         поэтому ``from_`` (``cls(route_id=..., source=..., description=...)``)
         → ``TypeError: RouteBuilder() takes no arguments``. Все 12+ ``from_*``
         builders (CDC, SSE, HTTP, messaging, ...) TypeError на instantiation.
@@ -208,10 +197,10 @@ class RouteBuilder(  # type: ignore[misc]
         object.__setattr__(self, "_feature_flag_default", True)
         object.__setattr__(self, "_feature_flag_stop_on_disabled", False)
         object.__setattr__(self, "_feature_flag_output_field", "_flag_enabled")
-        object.__setattr__(self, "_route_overrides", {})  # S163 W14
+        object.__setattr__(self, "_route_overrides", {})
         object.__setattr__(self, "_response", None)  # ADR-0349
 
-    # D-AUDIT-20402 (cycle 204 Tier 3): ``__getattr__`` fallback для missing
+    # D-AUDIT-20402 (Tier 3): ``__getattr__`` fallback для missing
     # attributes. Python invokes ``__getattr__`` только если normal lookup
     # fails (MRO + ``__slots__`` не нашли attr). Цель — **diagnostic**:
     # если разработчик вызывает ``route.foo()`` и ``foo`` нет — дать
@@ -220,9 +209,9 @@ class RouteBuilder(  # type: ignore[misc]
     # Perf impact: <0.1 us для *missing* attrs (Python check перед raise).
     # Для *existing* attrs overhead = 0 (Python never calls ``__getattr__``
     # если normal lookup succeeded). Поэтому 76-mixin MRO perf baseline
-    # (cycle 202) не меняется для hot paths.
+    # не меняется для hot paths.
     def __getattr__(self, name: str) -> Any:
-        """Diagnostic fallback для missing attributes (cycle 204 Tier 3).
+        """Diagnostic fallback для missing attributes (Tier 3).
 
         Raises informative ``AttributeError`` with:
         - имя запрошенного attr
@@ -356,7 +345,7 @@ class RouteBuilder(  # type: ignore[misc]
         """Собирает Pipeline из накопленных процессоров.
         Финальный вызов в fluent-chain.
 
-        S163 W15: копирует ``self._route_overrides`` в Pipeline для handlers
+        копирует ``self._route_overrides`` в Pipeline для handlers
         (ws_handler/grpc_server/graphql) — per-route override settings.
 
         ADR-0349: пробрасывает ``self._response`` в Pipeline, если
@@ -379,7 +368,7 @@ class RouteBuilder(  # type: ignore[misc]
             transport_config=self._transport_config,
             feature_flag=self._feature_flag,
             middlewares=list(self._middlewares),
-            route_overrides=dict(self._route_overrides),  # S163 W15
+            route_overrides=dict(self._route_overrides),
             response=self._response,  # ADR-0349
         )
 

@@ -1,4 +1,4 @@
-"""EIP marshal processors package (S63 W3 decomp from marshal.py 494 LOC).
+"""EIP marshal processors package.
 
 8 classes + 3 helpers decomposed в 3 files (per concern):
 - ``base.py``: DataFormat (base, 4 methods)
@@ -10,22 +10,20 @@ Backward-compat: ``from src.backend.dsl.engine.processors.eip.marshal import Mar
 
 from __future__ import annotations
 
-from src.backend.dsl.engine.processors.eip.marshal.base import (
-    DataFormat,  # S63 W3: re-export
-)
+from src.backend.dsl.engine.processors.eip.marshal.base import DataFormat
 from src.backend.dsl.engine.processors.eip.marshal.formats import (
-    CsvDataFormat,  # S63 W3: re-export
-    JsonDataFormat,  # S63 W3: re-export
-    MessagePackDataFormat,  # S63 W3: re-export
-    PickleDataFormat,  # S63 W3: re-export
-    XmlDataFormat,  # S63 W3: re-export
-    _dict_to_xml,  # S63 W3: helper re-export
-    _json_default,  # S63 W3: helper re-export
-    _xml_to_dict,  # S63 W3: helper re-export
+    CsvDataFormat,
+    JsonDataFormat,
+    MessagePackDataFormat,
+    PickleDataFormat,
+    XmlDataFormat,
+    _dict_to_xml,
+    _json_default,
+    _xml_to_dict,
 )
 from src.backend.dsl.engine.processors.eip.marshal.processors import (
-    MarshalProcessor,  # S63 W3: re-export
-    UnmarshalProcessor,  # S63 W3: re-export
+    MarshalProcessor,
+    UnmarshalProcessor,
 )
 
 __all__ = (

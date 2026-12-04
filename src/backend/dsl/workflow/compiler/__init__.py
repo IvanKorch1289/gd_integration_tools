@@ -1,6 +1,6 @@
 """DSL Workflow Compiler — материализация WorkflowDeclaration в Temporal-classes.
 
-План V16.1 §4 Sprint 4 (К3): декларативный workflow YAML/Python builder
+План V16.1 §4 (К3): декларативный workflow YAML/Python builder
 компилируется в Temporal ``@workflow.defn`` классы. Эти классы можно
 запустить через ``LiteTemporalBackend`` (dev_light) или реальный Temporal
 кластер (staging/prod) — поведение идентично.

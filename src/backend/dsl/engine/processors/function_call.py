@@ -104,11 +104,11 @@ class CallFunctionProcessor(BaseProcessor):
 
     @staticmethod
     def _is_strict_whitelist() -> bool:
-        """K-ARCH-5 (S17): strict-режим whitelist.
+        """K-ARCH-5: strict-режим whitelist.
 
         Источники (любой True → strict):
             * ENV ``ENVIRONMENT`` ∈ ``{"production", "prod", "staging", "dev_staging"}``
-              (D-AUDIT-#20 S183 W2: добавлен staging/dev_staging чтобы
+              (D-AUDIT-#20: добавлен staging/dev_staging чтобы
               staging-профиль не получал dev-bypass);
             * ``feature_flags.call_function_whitelist_strict == True``.
 
@@ -123,7 +123,7 @@ class CallFunctionProcessor(BaseProcessor):
 
             return bool(feature_flags.call_function_whitelist_strict)
         except ImportError as exc:
-            # D-AUDIT-12401 fix (cycle 124): narrow от bare
+            # D-AUDIT-12401 fix: narrow от bare
             # 'except Exception: _' (которое swallow'ило ВСЕ exceptions
             # включая SystemExit/KeyboardInterrupt) до конкретного
             # ImportError от feature_flags module. Fallback False
@@ -147,7 +147,7 @@ class CallFunctionProcessor(BaseProcessor):
     def register_active_whitelist(cls, modules: Iterable[str]) -> None:
         """Пополнить process-global whitelist ``call_function`` модулями.
 
-        Sprint 226 (D-AUDIT-call_function_whitelist, 2026-10-06).
+        (D-AUDIT-call_function_whitelist, 2026-10-06).
         PluginLoader вызывает на старте для каждого загруженного плагина
         с его ``manifest.call_function_modules``. Также используется
         миграционным авто-импортом (чтобы whitelist собирался даже при
@@ -162,7 +162,7 @@ class CallFunctionProcessor(BaseProcessor):
 
     @staticmethod
     def _validate_module_whitelist(module_name: str, context: ExecutionContext) -> None:
-        """V21 + K-ARCH-5 (S17): проверяет module в whitelist.
+        """V21 + K-ARCH-5: проверяет module в whitelist.
 
         Источники whitelist (в порядке приоритета, объединяются):
             1. ``context.properties.call_function_modules`` — route-scoped
@@ -200,7 +200,7 @@ class CallFunctionProcessor(BaseProcessor):
                 ValueError,
                 TypeError,
             ) as wl_exc:
-                # cycle-9/D-AUDIT-941: narrow exceptions + observability.
+                # D-AUDIT-941: narrow exceptions + observability.
                 # ImportError — settings missing, AttributeError — schema
                 # change, RuntimeError — settings unavailable, ValueError —
                 # invalid config, TypeError — wrong type. Bare `except
@@ -228,7 +228,7 @@ class CallFunctionProcessor(BaseProcessor):
 
     @staticmethod
     def _check_capability(module_name: str, context: ExecutionContext) -> None:
-        """K-ARCH-5 (S17): CapabilityGate.check(``function.call.<module>``).
+        """K-ARCH-5: CapabilityGate.check(``function.call.<module>``).
 
         Если gate доступен через ``context.capability_gate`` (или
         ``context.properties['capability_gate']``) — выполнить check.

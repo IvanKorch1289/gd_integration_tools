@@ -1,4 +1,4 @@
-"""DSL-шаги RPA Universal Stage 1 (Wave [wave:s8/k3-rpa-universal-stage1]).
+"""DSL-шаги RPA Universal Stage 1.
 
 Восемь стандартных browser-automation процессоров поверх
 :class:`PlaywrightBrowserPool`:

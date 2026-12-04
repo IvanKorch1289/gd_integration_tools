@@ -185,7 +185,7 @@ class ControlFlowMixin:
     ) -> RouteBuilder:
         """Fork-Join pattern: explicit join semantics поверх ``parallel``.
 
-        S93 W5: ``parallel`` сохраняет результаты в ``parallel_results``
+        ``parallel`` сохраняет результаты в ``parallel_results``
         property. ``fork_join`` — DSL-фасад с explicit join-aggregation:
         ``collect`` (default) → ``{branch_name: result}`` dict, ``merge``
         → merged body, ``first`` → первый не-None результат.
@@ -265,7 +265,7 @@ class ControlFlowMixin:
     ) -> RouteBuilder:
         """Circuit Breaker: fail-fast при повторных ошибках (CLOSED/OPEN/HALF_OPEN).
 
-        Wave 26.7: state-machine делегируется в shared ``breaker_registry``;
+        state-machine делегируется в shared ``breaker_registry``;
         ``breaker_name`` опционально переопределяет имя (по умолчанию —
         ``dsl.pipeline.<route_id>``), чтобы шарить один breaker между
         несколькими процессорами одного маршрута.

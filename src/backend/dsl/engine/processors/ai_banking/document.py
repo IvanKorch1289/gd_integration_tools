@@ -1,4 +1,4 @@
-"""AI-пайплайны для банковского домена (K4 S19 W3, S-L4-1).
+"""AI-пайплайны для банковского домена (S-L4-1).
 
 Каждый процессор выполняет:
 - LLM call с retry и rate-limit detection
@@ -21,13 +21,11 @@ from typing import Any
 
 from pydantic import BaseModel, Field
 
-from src.backend.core.audit.facade import (
-    emit_banking_audit,  # S109 W2: migrated to canonical facade
-)
+from src.backend.core.audit.facade import emit_banking_audit
 from src.backend.dsl.engine.context import ExecutionContext
 from src.backend.dsl.engine.exchange import Exchange
 from src.backend.dsl.engine.processors.ai_banking._base import (
-    _BankingAIProcessor,  # S50 W3: base class
+    _BankingAIProcessor,  # base class
 )
 from src.backend.dsl.engine.processors.base import BaseProcessor
 
@@ -118,7 +116,7 @@ class DocumentClassifierProcessor(_BankingAIProcessor):
     async def _check_capability(
         self, exchange: Exchange[Any], context: ExecutionContext
     ) -> bool:
-        """Verify capability (S190 — unified facade pattern).
+        """Verify capability (unified facade pattern).
 
         Мигрировано с inline gate.check() на CapabilityFacade.check_or_raise()
         для unified capability semantics + plugin attribution.
@@ -209,7 +207,7 @@ class FrancotypingProcessor(_BankingAIProcessor):
     async def _check_capability(
         self, exchange: Exchange[Any], context: ExecutionContext
     ) -> bool:
-        """Verify capability (S190 — unified facade pattern).
+        """Verify capability (unified facade pattern).
 
         Мигрировано с inline gate.check() на CapabilityFacade.check_or_raise()
         для unified capability semantics + plugin attribution.

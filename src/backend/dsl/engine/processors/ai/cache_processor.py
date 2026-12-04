@@ -22,18 +22,18 @@ class CacheProcessor(BaseProcessor):
     Проверяет кеш по ключу. При попадании — возвращает из кеша.
     При промахе — ставит property cached=False для downstream.
 
-    Cycle 170 (ADR-0354): процессор использует
+    (ADR-0354): процессор использует
     :func:`get_unified_cache_facade_provider` вместо прямого вызова
     ``redis_client.cache_get()``. Это обеспечивает:
 
-    - Tenant prefix через ``TenantCacheBackend`` (cycle 34 B-03 fix).
+    - Tenant prefix через ``TenantCacheBackend`` (B-03 fix).
     - Capability check (``cache.read`` / ``cache.write``).
     - Namespace isolation (``namespace="dsl_cache"`` отделяет от других
       cache users).
     - Layer rule preservation (core → services через DI provider,
       не через direct import).
 
-    Cycle 170 (ADR-0356): ``except`` расширен с ``(ConnectionError,
+    (ADR-0356): ``except`` расширен с ``(ConnectionError,
     TimeoutError, OSError)`` до ``(redis.exceptions.RedisError,
     ConnectionError, TimeoutError, OSError)`` для покрытия redis-specific
     exceptions + builtin network errors.
@@ -59,7 +59,7 @@ class CacheProcessor(BaseProcessor):
 
     async def process(self, exchange: Exchange[Any], context: ExecutionContext) -> None:
         """Метод process (см. signature)."""
-        # Cycle 170 (ADR-0354): key хранится в ``_cache_key`` property с
+        # (ADR-0354): key хранится в ``_cache_key`` property с
         # ``dsl:cache:`` prefix для backward-compat с tests и CacheWriteProcessor.
         # Facade применяет tenant prefix поверх нашего namespace prefix.
         raw_key = self._key_fn(exchange)
@@ -67,12 +67,12 @@ class CacheProcessor(BaseProcessor):
         exchange.set_property("_cache_key", full_key)
         exchange.set_property("_cache_ttl", self._ttl)
 
-        # Cycle 170 (ADR-0354): tenant-safe cache lookup через facade.
+        # (ADR-0354): tenant-safe cache lookup через facade.
         facade = self._get_facade()
         if facade is None:
             # Fallback: svcs registry не зарегистрирован (unit tests).
             # Используем прямую Redis-логику без tenant prefix.
-            # Wave 18: «кэш недоступен» = промах по определению → фиксируем
+            # «кэш недоступен» = промах по определению → фиксируем
             # признак ДО fallback'а, чтобы результат не зависел от того,
             # отвечает ли legacy-путь.
             exchange.set_property("cached", False)
@@ -91,7 +91,7 @@ class CacheProcessor(BaseProcessor):
         except redis.exceptions.RedisError, ConnectionError, TimeoutError, OSError:
             pass
         except Exception as exc:
-            # Wave 18 (ADR-0391), дефект 4: недоступность кэша = cache miss,
+            # (ADR-0391), дефект 4: недоступность кэша = cache miss,
             # а не падение DSL-роута (деградация как при недоступном Redis).
             _logger.warning(
                 "Cache read failed, деградация в cache miss: key=%s err=%s",
@@ -104,7 +104,7 @@ class CacheProcessor(BaseProcessor):
     def _get_facade(self) -> Any:
         """Получает ``UnifiedCacheFacade`` из svcs registry (lazy resolve).
 
-        Wave 18 (ADR-0391), дефект 4: ловится ЛЮБОЕ исключение провайдера
+        (ADR-0391), дефект 4: ловится ЛЮБОЕ исключение провайдера
         (``RuntimeError`` от ``create_cache_backend`` — например, «Memcached-
         бэкенд требует aiomcache» — не является ``ImportError``). Раньше
         такой exception пробивал обработчик и ронял DSL-роут.

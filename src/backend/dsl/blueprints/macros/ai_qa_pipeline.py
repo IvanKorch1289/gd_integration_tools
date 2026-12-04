@@ -1,4 +1,4 @@
-"""S68 W1 - ai_qa_pipeline blueprint extracted from macros.py.
+"""ai_qa_pipeline blueprint extracted from macros.py.
 
 AI Q&A pipeline (RAG-style retrieval + LLM answer).
 """

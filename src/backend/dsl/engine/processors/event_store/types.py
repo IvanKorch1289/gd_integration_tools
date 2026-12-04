@@ -1,4 +1,4 @@
-"""S66 W1 — types.py part of event_store decomp.
+"""types.py part of event_store decomp.
 
 core data types (EventStream + Event).
 

@@ -166,7 +166,7 @@ class ScrapeProcessor(BaseProcessor):
             return
 
         try:
-            # S83 M2-#11 batch 18: DI provider вместо inline infrastructure import.
+            # DI provider вместо inline infrastructure import.
             from src.backend.core.di.providers.cache import (
                 get_http_client_dependency_provider,
             )
@@ -262,7 +262,7 @@ class PaginateProcessor(BaseProcessor):
         """Crawl multiple pages and collect items."""
         if not await self.auth_check(exchange, action="read"):
             return
-        # S83 M2-#11 batch 18: DI provider вместо inline infrastructure import.
+        # DI provider вместо inline infrastructure import.
         from src.backend.core.di.providers.cache import (
             get_http_client_dependency_provider,
         )
@@ -411,7 +411,7 @@ class ApiProxyProcessor(BaseProcessor):
         """Forward exchange to external API with optional transformation."""
         if not await self.auth_check(exchange, action="execute"):
             return
-        # S83 M2-#11 batch 18: DI provider вместо inline infrastructure import.
+        # DI provider вместо inline infrastructure import.
         from src.backend.core.di.providers.cache import (
             get_http_client_dependency_provider,
         )

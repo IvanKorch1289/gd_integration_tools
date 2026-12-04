@@ -1,4 +1,4 @@
-"""S57 W3 — set_ops.py part of collection EIP decomp.
+"""set_ops.py part of collection EIP decomp.
 
 Classes: IntersectProcessor, DiffProcessor.
 

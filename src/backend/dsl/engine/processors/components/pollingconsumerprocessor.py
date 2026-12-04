@@ -1,4 +1,4 @@
-"""S65 W1 — PollingConsumerProcessor extracted from components.py.
+"""PollingConsumerProcessor extracted from components.py.
 
 Per-processor file split.
 """
@@ -37,7 +37,7 @@ class PollingConsumerProcessor(BaseProcessor):
     async def process(self, exchange: Exchange[Any], context: ExecutionContext) -> None:
         """Метод process (см. signature).
 
-        P0 (cycle 34, production-grade plan): пробрасываем principal/permissions
+        P0: пробрасываем principal/permissions
         из ExecutionContext в ActionCommandSchema.meta. Раньше DSL-routed
         actions через ``PollingConsumerProcessor`` получали anonymous
         principal/permissions → Tier-1/2 actions с permission checks теряли

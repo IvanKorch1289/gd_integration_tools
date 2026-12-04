@@ -1,7 +1,4 @@
-"""Protocols EIP-методы: protocol / transport / on_completion.
-
-Sprint 60 W4 — split из eip.py (1354 LOC).
-"""
+"""Protocols EIP-методы: protocol / transport / on_completion."""
 
 from __future__ import annotations
 

@@ -1,4 +1,4 @@
-"""DSL preprocessors (S10 K3 W7): Jinja2 macros over YAML."""
+"""DSL preprocessors: Jinja2 macros over YAML."""
 
 from __future__ import annotations
 

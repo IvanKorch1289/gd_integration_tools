@@ -1,4 +1,4 @@
-"""Backward-compat shim — re-exports из :mod:`core.codec.json` (Cycle 31 P1).
+"""Backward-compat shim — re-exports из :mod:`core.codec.json`.
 
 Содержимое было перемещено в ``core/codec/json.py`` для устранения 13
 layer-violation (infrastructure модули импортировали эту утилиту из dsl/).
@@ -11,7 +11,7 @@ layer-violation (infrastructure модули импортировали эту �
 
 ---
 
-Shared JSON utilities for DSL pipelines (Wave 7.4, S29 W2).
+Shared JSON utilities for DSL pipelines.
 
 Оборачивает :mod:`orjson` с поддержкой Pydantic-типов, dataclasses, UUID,
 datetime, Decimal, Enum, bytes. Используется в sinks/sources, observability,

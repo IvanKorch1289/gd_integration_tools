@@ -12,7 +12,7 @@ from src.backend.dsl.engine.context import ExecutionContext
 from src.backend.dsl.engine.exchange import Exchange
 from src.backend.dsl.engine.processors.base import BaseProcessor
 
-# S156 W8: fallback per-token cost table (litellm may not be installed,
+# fallback per-token cost table (litellm may not be installed,
 # or its API may change — we keep a simple model→rate table as fallback).
 # Test contract (test_llmcall_processor.py::test_gateway_enforce_uses_aigateway)
 # expects gpt-4-0613 at 2e-5 per token (input+output blended).
@@ -45,7 +45,7 @@ def _try_litellm_cost(
         TypeError,
         RuntimeError,
     ) as cost_exc:
-        # cycle-9/D-AUDIT-963: narrow exceptions + observability.
+        # D-AUDIT-963: narrow exceptions + observability.
         # ImportError — litellm missing, AttributeError — completion_cost
         # API change, ValueError — invalid cost value, TypeError — wrong
         # arg type, RuntimeError — model unknown. Bare `except Exception`
@@ -117,7 +117,7 @@ class LLMCallProcessor(BaseProcessor):
         """Выполняет LLM-вызов с retry, Circuit Breaker и учётом стоимости.
 
         При включённом ``feature_flags.ai_gateway_enforce`` запрос идёт через
-        единый :class:`AIGateway` (S30 closure). Иначе — legacy path через
+        единый :class:`AIGateway`. Иначе — legacy path через
         ``ai_agent_service`` с tenacity-retry и Circuit Breaker guard.
 
         Args:
@@ -139,12 +139,12 @@ class LLMCallProcessor(BaseProcessor):
                 else str(exchange.in_message.body)
             )
 
-        # S30 w4: сохраняем prompt для NeMo output guardrails
+        # сохраняем prompt для NeMo output guardrails
         exchange.set_property("llm.original_prompt", prompt)
 
         _log = get_logger("dsl.ai")
 
-        # S27 closure: при ai_gateway_enforce=True — все LLM-вызовы через AIGateway.
+        # при ai_gateway_enforce=True — все LLM-вызовы через AIGateway.
         try:
             from src.backend.core.config.features import feature_flags
         except ImportError:
@@ -174,7 +174,7 @@ class LLMCallProcessor(BaseProcessor):
 
             gateway = get_ai_gateway()
 
-            # S105 P2-3 fix: ручной retry-loop → tenacity make_async_retry
+            # ручной retry-loop → tenacity make_async_retry
             # (consistency с agent-path ниже). GatewayRateLimited —
             # non-retryable, пробрасывается как есть.
             from src.backend.core.resilience.retry import make_async_retry
@@ -252,9 +252,9 @@ class LLMCallProcessor(BaseProcessor):
 
         agent = get_ai_agent_service()
 
-        # K3 W1: замена custom retry-loop на tenacity через make_async_retry.
+        # замена custom retry-loop на tenacity через make_async_retry.
         # GatewayRateLimited — non-retryable, обрабатывается отдельно.
-        # S164 W1 (AI-R2): Circuit Breaker guard на _chat_with_retry —
+        # (AI-R2): Circuit Breaker guard на _chat_with_retry
         # repeated LLM failures не должны дойти до retry-loop (cost control).
         from src.backend.core.resilience.breaker import (
             BreakerSpec,
@@ -279,7 +279,7 @@ class LLMCallProcessor(BaseProcessor):
         async def _chat_with_retry() -> Any:
             """Выполняет один LLM-запрос; tenacity перехватывает transient ошибки.
 
-            S164 W1: wrapped в Circuit Breaker (CB открывается при 5
+            wrapped в Circuit Breaker (CB открывается при 5
             consecutive failures → CircuitOpen). Non-retryable errors
             (GatewayRateLimited, ValueError) пробрасываются как есть.
             """
@@ -304,7 +304,7 @@ class LLMCallProcessor(BaseProcessor):
             exchange.fail(f"LLM rate limit: {exc}")
             return
         except (TimeoutError, ConnectionError) as exc:
-            # S156 W5: detect rate-limit in wrapped ConnectionError
+            # detect rate-limit in wrapped ConnectionError
             # (RuntimeError("rate limit 429") is re-raised as ConnectionError
             # at line 193). Test contract expects "LLM rate limit" prefix.
             msg = str(exc)

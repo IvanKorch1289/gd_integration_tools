@@ -1,6 +1,6 @@
 r"""DSL-процессор ``regex_extractor`` — извлечение через регулярные выражения.
 
-Wave ``[wave:s5/k3-w1-processor-pack-1]``.
+Wave ````.
 
 Использует stdlib ``re`` (не требует extra-зависимостей). Поддерживает
 именованные группы (``(?P<name>...)``), множественные находки и три режима
@@ -145,7 +145,7 @@ class RegexExtractorProcessor(BaseProcessor):
                 exchange.set_property("regex_extractor_status", "skipped")
                 return
         except (ImportError, AttributeError, RuntimeError) as ff_exc:
-            # cycle-9/D-AUDIT-1717: narrow exceptions + observability (mirror
+            # D-AUDIT-1717: narrow exceptions + observability (mirror
             # D-AUDIT-1706..1716).
             import logging
 

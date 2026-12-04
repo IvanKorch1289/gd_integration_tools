@@ -1,4 +1,4 @@
-"""S175 Phase 2: RedeliveryPolicyProcessor (full implementation).
+"""RedeliveryPolicyProcessor (full implementation).
 
 Camel EIP: https://camel.apache.org/components/latest/eips/redelivery.html
 """
@@ -70,7 +70,7 @@ __all__ = (
 class RedeliveryPolicyProcessor(BaseProcessor):
     """Retry-with-backoff policy для failed message delivery (Camel Redelivery).
 
-    B-04 fix (cycle 38): registered через ``@processor`` декоратор —
+    B-04 fix: registered через ``@processor`` декоратор
     ``core:redelivery_policy``. Spec покрывает retry/backoff параметры;
     output описывает Exchange с обновлёнными redelivery headers.
 
@@ -143,9 +143,9 @@ class RedeliveryPolicyProcessor(BaseProcessor):
         else:
             try:
                 attempt = int(attempt_raw) + 1
-            # cycle-1/B-04 fix: Python-2 syntax `except TypeError, ValueError:`
+            # B-04 fix: Python-2 syntax `except TypeError, ValueError:`
             # заменён на Python-3 tuple form.
-            except TypeError, ValueError:  # D-AUDIT-14 fix (cycle 1)
+            except TypeError, ValueError:  # D-AUDIT-14 fix
                 attempt = 1
             exchange.in_message.set_header(self._header, attempt)
 

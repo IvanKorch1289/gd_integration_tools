@@ -1,4 +1,4 @@
-"""AgentBranchProcessor — verdict-based routing для агентов (S27 W1).
+"""AgentBranchProcessor — verdict-based routing для агентов.
 
 Условная развилка по результату :class:`AgentRunProcessor`. Получает
 verdict из exchange.properties и выполняет соответствующую ветку процессоров.
@@ -45,7 +45,7 @@ __all__ = ("AgentBranchProcessor",)
 
 _logger = get_logger(__name__)
 
-from src.backend.dsl.registry import processor  # D-AGENTS-P1-002 fix (cycle 26)
+from src.backend.dsl.registry import processor  # D-AGENTS-P1-002 fix
 
 
 @processor(

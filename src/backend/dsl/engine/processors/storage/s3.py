@@ -1,4 +1,4 @@
-"""S3 DSL-процессоры (S61 W3).
+"""S3 DSL-процессоры.
 
 Закрывает gap "storage operations в routes" — пользовательский DSL-flow
 может выгружать/загружать/перечислять S3-объекты без Python-кода::
@@ -56,7 +56,7 @@ _logger = get_logger("dsl.storage.s3")
 def _get_storage_facade(context: ExecutionContext) -> Any:
     """Lazy resolve StorageFacade (fallback на bare ObjectStorage для тестов).
 
-    S49 M1-#18 swarm audit (A4 DSL #3 / A2 Infra #7): line 75
+    (A4 DSL #3 / A2 Infra #7): line 75
     ``from src.backend.infrastructure.storage.factory import get_object_storage``
     — layer violation (DSL → infrastructure напрямую). Документировано
     как test fallback path. Proper fix требует DI provider
@@ -85,9 +85,9 @@ def _get_storage_facade(context: ExecutionContext) -> Any:
         pass
 
     # Test fallback path — задокументированное layer violation.
-    # S84 M2-#11: DI provider вместо inline infrastructure import.
+    # DI provider вместо inline infrastructure import.
     #
-    # Cycle 271 (audit HIGH-03): раньше здесь строился StorageFacade вообще без
+    # (audit HIGH-03): раньше здесь строился StorageFacade вообще без
     # capability_check, и ``StorageFacade._assert_*`` молча ничего не делал —
     # то есть DSL-шаг к S3 проходил мимо V11.1 capability-gate. Пытаемся
     # достать gate из реестра; если его нет — это осознанный skip, но о нём
@@ -166,7 +166,7 @@ class ToS3Processor(BaseProcessor):
             return
         try:
             storage = _get_storage_facade(context)
-            # S176 fix: для bytes >5MB используем upload_stream с multipart
+            # для bytes >5MB используем upload_stream с multipart
             if isinstance(data, (bytes, bytearray)) and len(data) > 5 * 1024 * 1024:
                 # Large file — delegate to upload_stream (multipart upload)
                 full_key = await storage.upload_stream(

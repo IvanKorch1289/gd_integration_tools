@@ -1,11 +1,11 @@
-"""Integration-layer RouteBuilder contracts (W9 P2-13 split).
+"""Integration-layer RouteBuilder contracts.
 
 Proxy + sinks + sources + integration core семейство — все операции
 взаимодействия с внешними системами: HTTP/GraphQL/LDAP proxy, 10 sink_*
 (outbound), 7 source-* (inbound), action dispatch/invoke/call_function.
 
 ADR-0320: вынесено из ``_protocols.py`` (1094 LOC god-module) в отдельный
-sub-module ``_integration.py`` как часть W9 P2-13 (god-object decomposition).
+sub-module ``_integration.py`` как часть (god-object decomposition).
 """
 
 from __future__ import annotations

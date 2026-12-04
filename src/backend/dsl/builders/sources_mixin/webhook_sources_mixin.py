@@ -7,7 +7,7 @@ if TYPE_CHECKING:
 
 
 class WebhookSourcesMixin:
-    """webhook source registration для RouteBuilder. S57 W2 extraction."""
+    """webhook source registration для RouteBuilder. extraction."""
 
     __slots__ = ()
 

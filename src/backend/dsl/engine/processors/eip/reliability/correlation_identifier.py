@@ -1,4 +1,4 @@
-"""S175 Phase 2: CorrelationIdentifierProcessor (full implementation).
+"""CorrelationIdentifierProcessor (full implementation).
 
 Camel EIP: https://camel.apache.org/components/latest/eips/correlation-identifier.html
 

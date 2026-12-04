@@ -1,4 +1,4 @@
-"""DeferredExecutionMixin (S39 W5 — Airflow-style deferred scheduling).
+"""DeferredExecutionMixin (Airflow-style deferred scheduling).
 
 Adds Apache-Airflow-style deferred execution primitives to
 :class:`RouteBuilder` DSL:
@@ -61,7 +61,7 @@ _CRON_FIELDS = (5, 6)
 # и возвращает bool.
 DeferCondition = Callable[[Any], bool]
 
-# X | Y для defer_until timestamp-аргумента (UP007 cycle-22).
+# X | Y для defer_until timestamp-аргумента (UP007).
 TimestampLike = datetime | str | int | float
 
 

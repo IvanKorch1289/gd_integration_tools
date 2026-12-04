@@ -1,4 +1,4 @@
-"""S68 W1 - polling_etl blueprint extracted from macros.py.
+"""polling_etl blueprint extracted from macros.py.
 
 polling-based ETL (interval trigger).
 """

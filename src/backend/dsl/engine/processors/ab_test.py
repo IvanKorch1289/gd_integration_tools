@@ -1,6 +1,6 @@
 # ruff: noqa: S311 — false positive (non-cryptographic random: backoff/load balancing/sampling)
 
-"""ABTestProcessor — A/B-эксперимент в DSL pipeline (S10 K3 W3, DSL-1.4).
+"""ABTestProcessor — A/B-эксперимент в DSL pipeline (DSL-1.4).
 
 Делит трафик между двумя ветками (variant A / variant B) по
 configurable split (например 0.7 / 0.3) и трекает выбранную ветку

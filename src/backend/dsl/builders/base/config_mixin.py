@@ -37,7 +37,7 @@ from src.backend.dsl.engine.processors import SetHeaderProcessor
 
 
 class ConfigMixin(_RouteBuilderProtocol):
-    """configuration (with_timeout, with_retries, with_headers, with_auth, with_pool_size, with_max_message_size, with_message_timeout, set_header) для RouteBuilder. S57 W1 extraction; S163 W14 — добавлены route-level override setters."""
+    """configuration (with_timeout, with_retries, with_headers, with_auth, with_pool_size, with_max_message_size, with_message_timeout, set_header) для RouteBuilder. extraction; — добавлены route-level override setters."""
 
     __slots__ = ()
 
@@ -104,7 +104,7 @@ class ConfigMixin(_RouteBuilderProtocol):
     def with_circuit_breaker(
         self, name: str, *, failure_threshold: int = 5, recovery_timeout: float = 30.0
     ) -> Self:
-        """Переопределяет Circuit Breaker для предыдущего step (S168 W10 P1-4).
+        """Переопределяет Circuit Breaker для предыдущего step.
 
         Symmetric с ``with_timeout``/``with_retries``: mutates
         ``_circuit_breaker`` / ``breaker_name`` / ``circuit_breaker_name``
@@ -233,7 +233,7 @@ class ConfigMixin(_RouteBuilderProtocol):
         """Устанавливает заголовок в in_message."""
         return self._add(SetHeaderProcessor(key=key, value=value))
 
-    # --- S163 W14: route-level override setters ---
+    # route-level override setters
     # Хранят значения в ``self._route_overrides`` (dict на RouteBuilder).
     # Используются per-step processors (через ``self.builder._route_overrides.get(...)``)
     # для override стандартных settings (timeout/pool/max_message_size/etc).

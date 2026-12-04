@@ -1,4 +1,4 @@
-"""Wave 7.3 — DuckDB DSL-процессор для аналитических SQL-запросов.
+"""DuckDB DSL-процессор для аналитических SQL-запросов.
 
 Мотивация: DuckDB — embedded analytical SQL engine (как SQLite, но с
 columnar-storage и vectorized executor). Идеален для in-process сложных
@@ -44,7 +44,7 @@ _logger = get_logger("dsl.duckdb")
 
 
 class DuckDbQueryProcessor(BaseProcessor):
-    """Wave 7.3 — выполнение DuckDB-SQL над body + lookup-таблицами.
+    """выполнение DuckDB-SQL над body + lookup-таблицами.
 
     Args:
         sql: SQL-запрос (ссылается на алиасы ``body`` и ``sources.*``).

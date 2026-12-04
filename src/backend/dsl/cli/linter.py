@@ -1,6 +1,6 @@
 """DSL Linter — расширенный валидатор route.toml + *.dsl.yaml.
 
-Wave ``[wave:s6/k3-dsl-linter-lsp]``.
+Wave ````.
 
 Назначение: статически проверить пару (``route.toml``, ``*.dsl.yaml``) и
 плагин-namespace ``extensions/<name>/dsl/`` на следующие классы ошибок:
@@ -747,7 +747,7 @@ def lint_path(path: Path, *, strict: bool = False) -> list[LintIssue]:
 def main(argv: list[str] | None = None) -> int:
     """CLI entrypoint: ``manage.py dsl lint <path>``.
 
-    Migrated S116 W2: argparse → typer + rich (S62 W3 batch 4 of 5).
+    Migrated: argparse → typer + rich (of 5).
     Backward compat: argv list support + typer-driven CLI mode.
     """
     console = Console(file=sys.stderr)
@@ -792,7 +792,7 @@ def main(argv: list[str] | None = None) -> int:
                 }
                 for iss in issues
             ]
-            # S121 W1: stdout write для CLI --json output (test_cli_json_output).
+            # stdout write для CLI --json output (test_cli_json_output).
             # Раньше payload silence'ился через ``_ = payload`` (запланирован
             # TODO в cycle 9), но test продолжал ждать stdout → fail.
             click.echo(json.dumps(payload, ensure_ascii=False, indent=2))

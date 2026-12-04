@@ -1,4 +1,4 @@
-"""S175 Phase 2: DeduplicateProcessor (full implementation).
+"""DeduplicateProcessor (full implementation).
 
 Split из patterns.py godfile.
 """

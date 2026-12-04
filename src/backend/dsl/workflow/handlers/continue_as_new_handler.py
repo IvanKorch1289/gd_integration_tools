@@ -1,4 +1,4 @@
-"""ContinueAsNew runtime handler (S171 M10 P0).
+"""ContinueAsNew runtime handler.
 
 Per https://docs.temporal.io/best-practices/worker#manage-event-history-growth,
 worker должен прочитать marker из exchange и вызвать
@@ -97,7 +97,7 @@ class ContinueAsNewHandler:
             list(args["input"].keys()) if isinstance(args["input"], dict) else "?",
             list(args["search_attributes"].keys()),
         )
-        # B-18 fix (cycle 37): separate upsert_search_attributes from continue_as_new
+        # B-18 fix: separate upsert_search_attributes from continue_as_new
         # to avoid TypeError: temporalio.workflow.continue_as_new() does NOT accept
         # ``search_attributes`` kwarg — это отдельный метод workflow.upsert_search_attributes().
         # Defensive skip: пустой {} mapping Temporal raises в некоторых версиях.

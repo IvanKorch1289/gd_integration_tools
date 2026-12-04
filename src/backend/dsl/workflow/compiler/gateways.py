@@ -1,6 +1,6 @@
-"""Async runtime compilers для BPMN gateways (cycle 33 restore, closes P0 #8 + #9).
+"""Async runtime compilers для BPMN gateways (restore, closes P0 #8 + #9).
 
-PLAN V17 [wave:s3/workflow-gateways], K3 W4 — runtime-часть.
+PLAN V17 — runtime-часть.
 
 Три компилятора соответствуют BPMN 2.0 gateway-элементам, сериализованным
 BPMN-импортёром в ``ActivityDeclaration.args["gateway"]`` (либо как

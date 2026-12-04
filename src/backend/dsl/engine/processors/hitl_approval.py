@@ -1,6 +1,6 @@
 """HITL-approval processor — human-in-the-loop через HitlService.
 
-Wave: ``[wave:s8/k4-hitl-approval]``. Этот процессор реализует паттерн
+Wave: ````. Этот процессор реализует паттерн
 Human-in-the-Loop для DSL pipeline с использованием HitlService:
 1. Приостанавливает pipeline, регистрирует pending signal в HitlService
 2. Ожидает решения от оператора (approve/reject/request_info)
@@ -247,7 +247,7 @@ class HitlApprovalProcessor(BaseProcessor):
             exchange.fail(f"Unknown HITL action: {action}")
 
     async def _wait_for_decision(self, signal_id: str):  # type: ignore[no-untyped-def]
-        """Ждёт решения через HitlService без polling (S133 W4).
+        """Ждёт решения через HitlService без polling.
 
         ponytail: event-driven wakeup вместо busy-wait. Для multi-instance
         production требуется Redis pub/sub backend.

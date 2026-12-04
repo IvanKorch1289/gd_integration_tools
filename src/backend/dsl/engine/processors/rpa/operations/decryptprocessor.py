@@ -1,4 +1,4 @@
-"""S65 W2 — DecryptProcessor extracted from rpa/operations.py.
+"""DecryptProcessor extracted from rpa/operations.py.
 
 Per-processor file split.
 """
@@ -54,7 +54,7 @@ class DecryptProcessor(BaseProcessor):
         except ImportError:
             exchange.fail("cryptography not installed: pip install cryptography")
             return
-        # W34: source resolution.
+        # source resolution.
         if self._source == "body":
             body = exchange.in_message.body
         else:
@@ -65,7 +65,7 @@ class DecryptProcessor(BaseProcessor):
         try:
             f = Fernet(self._key.encode() if isinstance(self._key, str) else self._key)
             decrypted = f.decrypt(body)
-            # W34: target resolution.
+            # target resolution.
             if self._target is None or self._target == "body":
                 exchange.set_out(
                     body=decrypted, headers=dict(exchange.in_message.headers)

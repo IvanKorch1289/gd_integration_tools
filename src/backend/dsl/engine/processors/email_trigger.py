@@ -1,4 +1,4 @@
-"""Sprint 3 (V16.1 P1) — :class:`EmailTriggerProcessor`.
+"""(V16.1 P1) — :class:`EmailTriggerProcessor`.
 
 Адаптер процессор для маршрутов, у которых ``from`` — IMAP-источник
 (``EmailSource`` или ``ImapMonitor``-совместимый payload).

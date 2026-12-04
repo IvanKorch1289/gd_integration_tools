@@ -1,7 +1,7 @@
 # ruff: noqa: F401 — false positive (optional-import probe / re-export / availability check)
 """ForwardToProcessor — outbound pass-through в backend-сервис.
 
-Wave 3.5. Полагается на уже существующие клиенты проекта:
+Полагается на уже существующие клиенты проекта:
 * HTTP → ``httpx.AsyncClient`` (как в ``HttpCallProcessor``).
 * SOAP → вызов поверх того же httpx (XML body raw-pass).
 * gRPC → generic bytes-pipe (unary) через ``grpc.aio`` (опционально).
@@ -205,7 +205,7 @@ class ForwardToProcessor(BaseProcessor):
     async def _forward_queue(
         self, protocol: str, body: Any, headers: dict[str, str], exchange: Exchange[Any]
     ) -> None:
-        # S86 M2-#11 accelerated batch: DI provider.
+        # DI provider.
         from src.backend.core.di.providers.cache import get_stream_client_provider
 
         get_stream_client = get_stream_client_provider()

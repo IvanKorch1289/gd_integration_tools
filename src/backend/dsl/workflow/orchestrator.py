@@ -1,4 +1,4 @@
-"""OrchestratorSpec — декларативная спецификация multi-agent оркестратора (S28 W4).
+"""OrchestratorSpec — декларативная спецификация multi-agent оркестратора.
 
 План Agent DSL + Memory Orchestration Layer, Phase 4.
 
@@ -77,7 +77,7 @@ class MemoryScopeSpec(BaseModel):
 
 
 class OrchestratorSpec(BaseModel):
-    """Декларативная спецификация multi-agent оркестратора (S28 W4).
+    """Декларативная спецификация multi-agent оркестратора.
 
     Интегрируется с :class:`WorkflowDeclaration` как top-level секция
     ``orchestrator``:

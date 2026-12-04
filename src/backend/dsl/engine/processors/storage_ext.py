@@ -106,7 +106,7 @@ class TimeSeriesWriteProcessor(BaseProcessor):
 
     Raises:
         ValueError: Если ``table``/``tags``/``field``/``timestamp_field`` —
-            не валидные SQL-идентификаторы (S-30, Wave 13 Q18).
+            не валидные SQL-идентификаторы (S-30, Q18).
 
     """
 
@@ -127,7 +127,7 @@ class TimeSeriesWriteProcessor(BaseProcessor):
         self._timestamp_field = timestamp_field
         self._backend = backend
 
-        # S-30 (Wave 13, Q18): table/tags/field/timestamp_field попадают
+        # S-30 (Q18): table/tags/field/timestamp_field попадают
         # в SQL как идентификаторы (bind-параметры применимы только к
         # значениям) → allowlist-валидация fail-fast в конструкторе.
         try:
@@ -174,7 +174,7 @@ class TimeSeriesWriteProcessor(BaseProcessor):
 
         from sqlalchemy import text
 
-        # S82 M2-#11 batch 17: DI provider вместо inline infrastructure import.
+        # DI provider вместо inline infrastructure import.
         from src.backend.core.di.providers.db import get_db_initializer_provider
 
         db_initializer = get_db_initializer_provider()
@@ -200,7 +200,7 @@ class TimeSeriesWriteProcessor(BaseProcessor):
             from influxdb_client import InfluxDBClient, Point
             from influxdb_client.client.write_api import SYNCHRONOUS
         except ImportError as exc:
-            # Round 14 fix: ``from exc`` сохраняет original ImportError traceback
+            # ``from exc`` сохраняет original ImportError traceback
             # (без него original exception скрыт отладчиком/логов).
             raise RuntimeError("influxdb-client not installed") from exc
 
@@ -276,7 +276,7 @@ class PriorityEnqueueProcessor(BaseProcessor):
         ).decode()
 
         try:
-            # S82 M2-#11 batch 17: DI provider (S60 added get_redis_client_provider).
+            # DI provider (added get_redis_client_provider).
             from src.backend.core.di.providers.cache import get_redis_client_provider
 
             redis_client = get_redis_client_provider()()

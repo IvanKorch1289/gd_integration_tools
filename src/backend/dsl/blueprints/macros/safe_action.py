@@ -1,4 +1,4 @@
-"""S68 W1 - safe_action blueprint extracted from macros.py.
+"""safe_action blueprint extracted from macros.py.
 
 safe action wrapper (retry + DLQ + audit).
 """

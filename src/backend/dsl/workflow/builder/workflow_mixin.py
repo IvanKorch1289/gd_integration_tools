@@ -10,7 +10,7 @@ if TYPE_CHECKING:
 
 
 class WorkflowMixin(_WorkflowBuilderProtocol):
-    """saga + final build для WorkflowBuilder. S58 W4 extraction."""
+    """saga + final build для WorkflowBuilder. extraction."""
 
     __slots__ = ()
 

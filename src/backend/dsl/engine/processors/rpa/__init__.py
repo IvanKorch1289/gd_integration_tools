@@ -1,4 +1,4 @@
-"""RPA (Robotic Process Automation) processors package (S50 W4 decomp).
+"""RPA (Robotic Process Automation) processors package.
 
 16 processor classes, decomposed в ``documents.py`` / ``operations.py`` / ``system.py``
 per domain.
@@ -9,14 +9,14 @@ works через re-exports ниже.
 
 from __future__ import annotations
 
-from src.backend.dsl.engine.processors.rpa.documents import (  # S50 W4: re-export
+from src.backend.dsl.engine.processors.rpa.documents import (
     ExcelReadProcessor,
     PdfMergeProcessor,
     PdfReadProcessor,
     WordReadProcessor,
     WordWriteProcessor,
 )
-from src.backend.dsl.engine.processors.rpa.operations import (  # S50 W4: re-export
+from src.backend.dsl.engine.processors.rpa.operations import (
     ArchiveProcessor,
     DecryptProcessor,
     EncryptProcessor,
@@ -27,7 +27,7 @@ from src.backend.dsl.engine.processors.rpa.operations import (  # S50 W4: re-exp
     RegexProcessor,
     TemplateRenderProcessor,
 )
-from src.backend.dsl.engine.processors.rpa.system import (  # S50 W4: re-export
+from src.backend.dsl.engine.processors.rpa.system import (
     EmailComposeProcessor,
     ShellExecProcessor,
 )

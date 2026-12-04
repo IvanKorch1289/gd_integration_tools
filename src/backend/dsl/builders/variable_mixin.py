@@ -1,4 +1,4 @@
-"""S127 W2 — VariableMixin for RouteBuilder.
+"""VariableMixin for RouteBuilder.
 
 Adds ``.variable(key, default, scope)`` chainable method to
 :class:`RouteBuilder` for inline variable resolution.

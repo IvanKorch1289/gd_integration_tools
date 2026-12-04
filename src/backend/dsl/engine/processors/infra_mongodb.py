@@ -1,4 +1,4 @@
-"""DSL processor ``infra_mongodb_find`` (Sprint 170 M2 Phase 3).
+"""DSL processor ``infra_mongodb_find``.
 
 MongoDB document queries через facade::
 

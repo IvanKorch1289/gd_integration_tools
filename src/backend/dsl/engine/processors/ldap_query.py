@@ -2,7 +2,7 @@
 
 """DSL-процессор ``ldap_query`` — LDAP search через ldap3.
 
-Wave ``[wave:s5/k3-w3-processor-pack-3]``.
+Wave ````.
 
 Lazy-import: ``ldap3`` через ``asyncio.to_thread`` (стабильный wheel
 для Python 3.14, soft-dep `dsl-extras-3`). Если не
@@ -160,7 +160,7 @@ class LdapQueryProcessor(BaseProcessor):
                 exchange.set_property("ldap_query_status", "skipped")
                 return
         except (ImportError, AttributeError, RuntimeError) as ff_exc:
-            # cycle-9/D-AUDIT-1707: narrow exceptions + observability (mirror
+            # D-AUDIT-1707: narrow exceptions + observability (mirror
             # D-AUDIT-1705/1706 pattern).
             import logging
 
@@ -189,13 +189,13 @@ class LdapQueryProcessor(BaseProcessor):
         }
         if self._bind_dn:
             spec["bind_dn"] = self._bind_dn
-        # Cycle 20 P1-3: to_spec() is security boundary — credentials
+        # to_spec is security boundary — credentials
         # are runtime secrets, never serialized. Operator should store
         # in Vault and reference via credential_ref.
         if self._password:
             # ``password`` here is a dict key in the YAML spec — the
             # value is the redacted placeholder string, never the
-            # runtime secret (Cycle 20 P1-3 contract).
+            # runtime secret (contract).
             spec["password"] = "<redacted: use credential_ref>"
         if self._attributes:
             spec["attributes"] = self._attributes

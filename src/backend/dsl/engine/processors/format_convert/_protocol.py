@@ -1,6 +1,6 @@
 """Structural protocol for FormatConvertProcessor mixins.
 
-Sprint 36 (tech-debt): объявляет cross-mixin атрибуты, чтобы mypy видел
+объявляет cross-mixin атрибуты, чтобы mypy видел
 ``self.secret``, ``self.algorithm``, ``self.claims``, ``self.schema``.
 """
 

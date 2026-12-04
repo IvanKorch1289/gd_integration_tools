@@ -1,6 +1,6 @@
 """WafCheckProcessor — DSL обёртка над core/net/waf.
 
-S171 M9 final: добавляет WAF в DSL workflow layer.
+добавляет WAF в DSL workflow layer.
 Использует build_default_policy из core/net/waf.py и принимает
 решение (allow/block/challenge) на основе payload.
 

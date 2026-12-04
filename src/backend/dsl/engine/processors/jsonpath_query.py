@@ -1,6 +1,6 @@
 """DSL-процессор ``jsonpath`` — извлечение значений через JSONPath.
 
-Wave ``[wave:s5/k3-w1-processor-pack-1]``.
+Wave ````.
 
 Использует библиотеку ``jsonpath-ng`` (из ``[dsl-extras]``). Lazy-import:
 если библиотека не установлена, процессор завершается с понятной ошибкой.
@@ -107,7 +107,7 @@ class JsonPathProcessor(BaseProcessor):
                 exchange.set_property("jsonpath_status", "skipped")
                 return
         except (ImportError, AttributeError, RuntimeError) as ff_exc:
-            # cycle-9/D-AUDIT-1714: narrow exceptions + observability (mirror
+            # D-AUDIT-1714: narrow exceptions + observability (mirror
             # D-AUDIT-1706..1713).
             import logging
 

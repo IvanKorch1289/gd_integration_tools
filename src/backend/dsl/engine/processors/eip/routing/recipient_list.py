@@ -1,4 +1,4 @@
-"""S63 W2 — recipient_list.py part of routing decomp.
+"""recipient_list.py part of routing decomp.
 
 Classes: RecipientListProcessor.
 

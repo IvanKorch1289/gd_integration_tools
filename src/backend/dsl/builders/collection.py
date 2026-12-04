@@ -99,7 +99,7 @@ class CollectionMixin:
             default=default,
         )
 
-    # ── Wave 1: Sprint 37 Foundation ──
+    # ──: Foundation ──
 
     def partition(
         self,

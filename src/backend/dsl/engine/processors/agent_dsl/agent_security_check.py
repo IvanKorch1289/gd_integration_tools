@@ -1,4 +1,4 @@
-"""Agent Security Check DSL processor (S187).
+"""Agent Security Check DSL processor.
 
 DSL wrapper для :class:`AgentSecurityFramework`. Позволяет declarative
 policy в route.yaml::
@@ -47,7 +47,7 @@ __all__ = ("AgentSecurityCheckProcessor",)
 
 _logger = get_logger("dsl.agent_security_check")
 
-from src.backend.dsl.registry import processor  # D-AGENTS-P1-002 fix (cycle 26)
+from src.backend.dsl.registry import processor  # D-AGENTS-P1-002 fix
 
 CheckType = Literal["prompt", "command", "sql", "file"]
 
@@ -67,7 +67,7 @@ CheckType = Literal["prompt", "command", "sql", "file"]
     meta={"tier": 1, "category": "agent"},
 )
 class AgentSecurityCheckProcessor(BaseProcessor):
-    """DSL processor для Agent Security Framework (S187).
+    """DSL processor для Agent Security Framework.
 
     Usage (Python)::
 
@@ -132,7 +132,7 @@ class AgentSecurityCheckProcessor(BaseProcessor):
         # is delegated to AgentSecurity facade; this is just a defensive
         # cap at the DSL boundary.
         if self._value and len(self._value) > 100_000:  # 100KB
-            # Cycle 77 L3: use module-level canonical logger.
+            # use module-level canonical logger.
             _logger.warning(
                 "%s: value truncated from %d to 100000 chars (S227 cycle 4 hardening)",
                 self.name,

@@ -1,4 +1,4 @@
-"""GAP-INT-1 S35 — JDBC Query Processor for arbitrary SQL against external JDBC-compatible DBs.
+"""GAP-INT-1 — JDBC Query Processor for arbitrary SQL against external JDBC-compatible DBs.
 
 Executes arbitrary SQL (SELECT / INSERT / UPDATE / DELETE) against an external
 database profile from ``ExternalDatabaseRegistry``. Similar to
@@ -20,11 +20,11 @@ DSL contract::
 SELECT → sets ``exchange.properties[result_property]`` to list[dict]
 INSERT/UPDATE/DELETE → sets ``exchange.properties[result_property]`` to int (affected count)
 
-ADR-0393 (волна 18): capability-гейт (``db.read`` / ``db.write``, scope —
+ADR-0393: capability-гейт (``db.read`` / ``db.write``, scope
 алиас профиля внешней БД), лимит выборки (``max_rows``) и audit-событие
 доступа к данным (без значений данных).
 
-ADR-0418 (волна 24): лимит выборки применяется **до** материализации
+ADR-0418: лимит выборки применяется **до** материализации
 результата (``fetchmany(limit + 1)`` вместо ``fetchall()``); «лишняя»
 строка — маркер усечения (``db_truncated`` в ``Exchange.properties``).
 """
@@ -142,7 +142,7 @@ class JdbcQueryProcessor(BaseProcessor):
     def _validate_sql(sql: str) -> None:
         """Block dangerous SQL: multi-statement, DDL, privilege commands.
 
-        Delegated в общий helper (Wave 13/Q13) — канонизация копий
+        Delegated в общий helper (Q13) — канонизация копий
         ``_validate_sql`` из ``jdbc_query`` / ``databasequeryprocessor`` /
         ``infra_db`` в один модуль.
         """

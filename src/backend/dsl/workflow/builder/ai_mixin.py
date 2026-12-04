@@ -7,7 +7,7 @@ from src.backend.dsl.workflow.spec import MemoryScope
 
 
 class AiAgentMixin(_WorkflowBuilderProtocol):
-    """AI agent invocation (BIG 66 LOC) для WorkflowBuilder. S58 W4 extraction."""
+    """AI agent invocation (BIG 66 LOC) для WorkflowBuilder. extraction."""
 
     __slots__ = ()
 
@@ -26,7 +26,7 @@ class AiAgentMixin(_WorkflowBuilderProtocol):
         inject_memory: bool = False,
         recall_on: str | None = None,
     ) -> Self:
-        """Добавить AI-агент как шаг workflow (S27 W6, S28 W2, R-V15-9).
+        """Добавить AI-агент как шаг workflow (R-V15-9).
 
         При ``durable=False``: stateless call через
         :meth:`AIGateway.invoke() <src.backend.core.ai.gateway.AIGateway.invoke>`.
@@ -34,7 +34,7 @@ class AiAgentMixin(_WorkflowBuilderProtocol):
         (требует ``feature_flags.langgraph_postgres_checkpoint=True``;
         fallback на stateless при отсутствии).
 
-        S28 W2 добавляет memory orchestration:
+        добавляет memory orchestration:
         * ``memory_scope`` — какие memory resources читать/писать;
         * ``write_episode`` — записать результат в episodic memory;
         * ``namespace_template`` — namespace для memory resources;
@@ -50,7 +50,7 @@ class AiAgentMixin(_WorkflowBuilderProtocol):
             output_key: Опц. имя property для сохранения результата.
             max_turns: Максимум turns в agent conversation (default 10).
             timeout_s: Per-invocation timeout (None → workflow-default).
-            memory_scope: Memory scope для агента (S28 W2).
+            memory_scope: Memory scope для агента.
             write_episode: При True — записать результат в episodic memory.
             namespace_template: Шаблон namespace для memory resources.
             inject_memory: При True — inject recalled facts в context.

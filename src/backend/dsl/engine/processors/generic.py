@@ -325,7 +325,7 @@ class FeatureFlagGuardProcessor(BaseProcessor):
             try:
                 enabled = bool(self._resolver(self.flag))
             except Exception as exc:
-                # D-AUDIT-14401 fix (cycle 144): narrow от bare
+                # D-AUDIT-14401 fix: narrow от bare
                 # 'except Exception: _' (swallow'ил exc_type/exc_msg) +
                 # structured warn log. Feature flag resolver — user
                 # callback, может fail с любым exception.

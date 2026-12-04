@@ -1,4 +1,4 @@
-"""S58 W3 — avro.py part of format_converters decomp.
+"""avro.py part of format_converters decomp.
 
 Classes: AvroEncodeProcessor, AvroDecodeProcessor.
 

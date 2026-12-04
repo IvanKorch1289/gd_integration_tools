@@ -7,7 +7,7 @@
 Используется из:
 * ``tools/dsl_export_schemas.py`` — CLI-точка входа;
 * ``make schemas`` — CI gate;
-* предкоммитный hook (Sprint 5, ADR-0058 §CI gates).
+* предкоммитный hook (ADR-0058 §CI gates).
 
 Пример::
 

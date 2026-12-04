@@ -1,6 +1,6 @@
 """External-integration processors (CDC only).
 
-D-AUDIT-04 fix (cycle 1): удалены дубликаты MCPToolProcessor и AgentGraphProcessor,
+D-AUDIT-04 fix: удалены дубликаты MCPToolProcessor и AgentGraphProcessor,
 которые shadoowed canonical классы в agent_dsl/mcp_tool.py и agent_dsl/agent_graph.py.
 
 Удалены:
@@ -63,7 +63,7 @@ class CDCProcessor(BaseProcessor):
     async def process(self, exchange: Exchange[Any], context: ExecutionContext) -> None:
         """Метод process (см. signature)."""
         if not self._subscribed:
-            # S67 M2-#11 batch 2: DI provider вместо inline infrastructure import
+            # DI provider вместо inline infrastructure import
             from src.backend.core.di.providers.db import get_cdc_client_provider
 
             client = get_cdc_client_provider()

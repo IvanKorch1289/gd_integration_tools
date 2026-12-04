@@ -1,4 +1,4 @@
-"""DSL search utilities (S10 K3 W5)."""
+"""DSL search utilities."""
 
 from __future__ import annotations
 

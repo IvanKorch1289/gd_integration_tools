@@ -1,4 +1,4 @@
-"""Codecs — единый фасад (C9 / Sprint 0 consolidation).
+"""Codecs — единый фасад (C9 / consolidation).
 
 Публичные подмодули:
 

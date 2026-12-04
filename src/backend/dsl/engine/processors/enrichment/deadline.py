@@ -1,4 +1,4 @@
-"""S61 W2 — deadline.py part of enrichment decomp.
+"""deadline.py part of enrichment decomp.
 
 Classes: DeadlineProcessor.
 

@@ -22,7 +22,7 @@ if TYPE_CHECKING:
 
 
 class SystemOpsMixin:
-    """system-level operations (shell / email / citrix / terminal / mobile / keystroke replay) для ``RouteBuilder``. S52 W1 extraction."""
+    """system-level operations (shell / email / citrix / terminal / mobile / keystroke replay) для ``RouteBuilder``. extraction."""
 
     __slots__ = ()
 

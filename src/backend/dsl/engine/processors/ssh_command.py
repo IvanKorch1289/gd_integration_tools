@@ -2,7 +2,7 @@
 
 """SshCommandProcessor — remote shell execution via SSH (asyncssh).
 
-Sprint 35 GAP-INT-2: добавляет возможность выполнения команд на удалённых
+GAP-INT-2: добавляет возможность выполнения команд на удалённых
 SSH-серверах из DSL-маршрутов.
 
 Usage::
@@ -49,7 +49,7 @@ class SshCommandProcessor(BaseProcessor):
     """Выполняет remote-команду через SSH (asyncssh).
 
     .. note::
-        P4-B (cycle 16, production-grade plan): добавлены ``required_capability``
+        P4-B: добавлены ``required_capability``
         и ``audit_event`` ClassVar для capability-gate parity с
         ``TerminalExecProcessor`` (``rpa.system.TerminalExecProcessor``).
         Defense-in-depth: 3-layer — HTTP role + DSL capability + audit event.
@@ -72,7 +72,7 @@ class SshCommandProcessor(BaseProcessor):
 
     """
 
-    # P4-B (cycle 16): capability + audit parity с TerminalExecProcessor.
+    # P4-B: capability + audit parity с TerminalExecProcessor.
     required_capability: ClassVar[str | None] = "rpa.shell.exec"
     audit_event: ClassVar[str | None] = "rpa.shell.exec"
 
@@ -112,7 +112,7 @@ class SshCommandProcessor(BaseProcessor):
 
     @staticmethod
     def _resolve_ssh_known_hosts() -> str | tuple[()] | None:
-        """Cycle 33 DS3: SSH-specific known_hosts resolver.
+        """DS3: SSH-specific known_hosts resolver.
 
         Reads ``TRANSPORT_SSH_KNOWN_HOSTS_PATH`` env var (separate from
         SFTP path). Behavior:
@@ -159,7 +159,7 @@ class SshCommandProcessor(BaseProcessor):
     async def process(self, exchange: Exchange[Any], context: ExecutionContext) -> None:
         """Выполняет команду на удалённом хосте через SSH и записывает результат в свойства exchange.
 
-        P4-B (cycle 16): ``auth_check`` теперь вызывается (parity с
+        P4-B: ``auth_check`` теперь вызывается (parity с
         TerminalExecProcessor.process:188) для capability-gate.
 
         Args:
@@ -178,7 +178,7 @@ class SshCommandProcessor(BaseProcessor):
             "timeout": self._timeout,
         }
 
-        # Cycle 33 DS3 fix: enforce known_hosts verification.
+        # DS3 fix: enforce known_hosts verification.
         # Previously asyncssh.connect defaulted to TOFU (warn-only) — a
         # MITM attack or DNS hijack would silently succeed. Now we use a
         # dedicated SSH resolver (separate from SFTP) that respects an

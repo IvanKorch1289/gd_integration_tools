@@ -1,4 +1,4 @@
-"""S175 Phase 2: ThrottlerProcessor (full implementation).
+"""ThrottlerProcessor (full implementation).
 
 Split из eip/flow_control.py godfile.
 """
@@ -52,10 +52,10 @@ class ThrottlerProcessor(BaseProcessor):
     Использует token bucket для контроля пропускной
     способности. При превышении — задержка.
 
-    B-04 fix (cycle 38): registered через ``@processor`` декоратор —
+    B-04 fix: registered через ``@processor`` декоратор
     ``core:throttler``. Spec покрывает ``rate`` + ``burst``; output
     схема описывает passthrough-Exchange. Reference pattern для
-    оставшихся 36 EIP процессоров (cycle 39).
+    оставшихся 36 EIP процессоров.
     """
 
     def __init__(self, rate: float, *, burst: int = 1, name: str | None = None) -> None:

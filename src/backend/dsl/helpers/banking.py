@@ -31,7 +31,7 @@ _SWIFT = re.compile(r"^[A-Z]{6}[A-Z0-9]{2}([A-Z0-9]{3})?$")
 def validate_inn(inn: str) -> bool:
     """Проверяет ИНН (10 или 12 цифр) по контрольной сумме.
 
-    cycle-9/D-AUDIT-904 fix: defensive check на None/не-строку → fail-CLOSED
+    D-AUDIT-904 fix: defensive check на None/не-строку → fail-CLOSED
     (return False). Раньше None поднимал TypeError → 500; теперь payload
     с None/мусорным ИНН корректно отклоняется как невалидный.
     """

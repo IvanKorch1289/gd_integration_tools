@@ -77,7 +77,7 @@ class WorkflowBuilder:
         metadata: Union[dict[str, Any], None] = ...,
         output_key: Union[str, None] = ...,
     ) -> Self:
-        """Добавить checkpoint-шаг для workflow state persistence (S28 W3)."""
+        """Добавить checkpoint-шаг для workflow state persistence."""
         ...
 
     def default_retry(self, policy: RetryPolicy) -> Self:
@@ -100,19 +100,19 @@ class WorkflowBuilder:
         reason: Union[str, None] = ...,
         output_key: Union[str, None] = ...,
     ) -> Self:
-        """Добавить escalate-шаг для переключения на другого агента/модель (S28 W3)."""
+        """Добавить escalate-шаг для переключения на другого агента/модель."""
         ...
 
     def gateway_and(self, *branches: BranchSpec) -> Self:
-        """B-08 fix (cycle 33): добавить AND (parallel) gateway — fan-out, join-all."""
+        """B-08 fix: добавить AND (parallel) gateway — fan-out, join-all."""
         ...
 
     def gateway_or(self, *branches: BranchSpec) -> Self:
-        """B-09 fix (cycle 33): добавить OR (inclusive) gateway — race, cancel losers."""
+        """B-09 fix: добавить OR (inclusive) gateway — race, cancel losers."""
         ...
 
     def gateway_xor(self, *branches: BranchSpec) -> Self:
-        """B-08/B-09 fix (cycle 33): добавить XOR (exclusive) gateway."""
+        """B-08/B-09 fix: добавить XOR (exclusive) gateway."""
         ...
 
     def guardrail(
@@ -124,7 +124,7 @@ class WorkflowBuilder:
         target: Union[str, None] = ...,
         output_key: Union[str, None] = ...,
     ) -> Self:
-        """Добавить guardrail-шаг для лимитов доступа (S28 W3)."""
+        """Добавить guardrail-шаг для лимитов доступа."""
         ...
 
     def human_approval(
@@ -135,7 +135,7 @@ class WorkflowBuilder:
         timeout_s: float = ...,
         output_key: Union[str, None] = ...,
     ) -> Self:
-        """HITL (Human-In-The-Loop) approval step (S168 W10 P1-3)."""
+        """HITL (Human-In-The-Loop) approval step."""
         ...
 
     def invoke_agent(
@@ -153,11 +153,11 @@ class WorkflowBuilder:
         inject_memory: bool = ...,
         recall_on: Union[str, None] = ...,
     ) -> Self:
-        """Добавить AI-агент как шаг workflow (S27 W6, S28 W2, R-V15-9)."""
+        """Добавить AI-агент как шаг workflow (R-V15-9)."""
         ...
 
     def pause(self, output_key: Union[str, None] = ...) -> Self:
-        """Добавить pause-шаг для приостановки workflow (S35 GAP-DSL-2)."""
+        """Добавить pause-шаг для приостановки workflow (GAP-DSL-2)."""
         ...
 
     def reflect(
@@ -170,11 +170,11 @@ class WorkflowBuilder:
         async_mode: bool = ...,
         output_key: Union[str, None] = ...,
     ) -> Self:
-        """Добавить reflect-шаг для procedural memory update (S28 W3)."""
+        """Добавить reflect-шаг для procedural memory update."""
         ...
 
     def resume(self) -> Self:
-        """Добавить resume-шаг для возобновления paused workflow (S35 GAP-DSL-2)."""
+        """Добавить resume-шаг для возобновления paused workflow (GAP-DSL-2)."""
         ...
 
     def saga(self) -> SagaBuilder:
@@ -200,7 +200,7 @@ class WorkflowBuilder:
         escalation_slack: Union[str, None] = ...,
         breach_action: str = ...,
     ) -> Self:
-        """Установить SLA-политику workflow (Sprint 9 K3 W10)."""
+        """Установить SLA-политику workflow."""
         ...
 
     def sleep(self, duration_s: float) -> Self:
@@ -229,7 +229,7 @@ class WorkflowBuilder:
             FieldInfo(annotation=NoneType, required=True, discriminator="type"),
         ],
     ) -> Self:
-        """D-AUDIT-A8-06 fix (cycle 1): добавить произвольный WorkflowStep в pipeline."""
+        """D-AUDIT-A8-06 fix: добавить произвольный WorkflowStep в pipeline."""
         ...
 
     def version(self, ver: str) -> Self:

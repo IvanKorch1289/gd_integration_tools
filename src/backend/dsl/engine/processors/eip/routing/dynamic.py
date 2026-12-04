@@ -1,4 +1,4 @@
-"""S63 W2 — dynamic.py part of routing decomp.
+"""dynamic.py part of routing decomp.
 
 Classes: DynamicRouterProcessor.
 

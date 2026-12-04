@@ -1,4 +1,4 @@
-"""S55 W2 — flow.py part of control_flow decomp.
+"""flow.py part of control_flow decomp.
 
 Classes: TryCatchProcessor, _RetryAbort, RetryProcessor.
 Funcs: .

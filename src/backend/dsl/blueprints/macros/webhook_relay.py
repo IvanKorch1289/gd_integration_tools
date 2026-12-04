@@ -1,4 +1,4 @@
-"""S68 W1 - webhook_relay blueprint extracted from macros.py.
+"""webhook_relay blueprint extracted from macros.py.
 
 webhook relay blueprint (source + sink).
 """

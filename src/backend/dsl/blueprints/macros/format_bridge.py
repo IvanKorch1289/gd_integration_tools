@@ -1,4 +1,4 @@
-"""S68 W1 - format_bridge blueprint extracted from macros.py.
+"""format_bridge blueprint extracted from macros.py.
 
 format conversion bridge (JSON/XML/CSV/...).
 """

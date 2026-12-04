@@ -1,4 +1,4 @@
-"""S83 W3 — VaultSecretProcessor: read Vault KV v2 secret into exchange.
+"""VaultSecretProcessor: read Vault KV v2 secret into exchange.
 
 DSL step ``vault_read``: при успехе кладёт ``SecretValue`` (или конкретный
 ``output_field`` со строкой) в ``exchange.properties``, при ошибке —
@@ -88,7 +88,7 @@ class VaultSecretProcessor(BaseProcessor):
         if not await self.auth_check(exchange, action="read"):
             return
         try:
-            # S82 M2-#11 batch 17: DI providers вместо inline infrastructure imports.
+            # DI providers вместо inline infrastructure imports.
             from src.backend.core.di.providers.cache import (
                 get_vault_backend_class_provider,
                 get_vault_config_class_provider,

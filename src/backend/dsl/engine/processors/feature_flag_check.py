@@ -1,4 +1,4 @@
-"""S84 W1 — FeatureFlagCheckProcessor: route-level feature flag gate.
+"""FeatureFlagCheckProcessor: route-level feature flag gate.
 
 DSL шаг ``feature_flag``: проверяет feature flag (через
 :class:`core.tenancy.feature_flag_scope.TenantFeatureFlagResolver`)

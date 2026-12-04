@@ -1,18 +1,18 @@
-"""EventBus DSL mixin (S18 W17, V22 NEW → S173 M-2 closeout): .to_eventbus()/.from_eventbus().
+"""EventBus DSL mixin (V22 NEW → closeout): .to_eventbus/.from_eventbus.
 
 Реализует chainable .to_eventbus(topic, payload_ref) и
 .from_eventbus(topic_pattern, ack_mode) методы RouteBuilder через
 маркер-процессоры. Реальная привязка к EventBus backend
 (Kafka/RabbitMQ/NATS) — через downstream EventBusFacade в lifespan.
 
-Sprint 173 M-2 closeout (Plan lockjaw-vision-rocket.md §Sprint 173 #2):
+closeout (Plan lockjaw-vision-rocket.md §):
 подключены :class:`EventBusFacade.publish` и
 :meth:`EventBusFacade.subscribe_with_lifecycle` через DI-fallback
 (``get_event_bus_facade()`` provider, безопасный no-op если facade
 не зарегистрирован). Direct import из ``core.messaging.event_bus``
 оставлен как fallback для backward compat.
 
-Feature-flag: ``feature_flags.eventbus_dsl_enabled`` (S18 W3 backbone,
+Feature-flag: ``feature_flags.eventbus_dsl_enabled`` (backbone,
 default-OFF). При OFF — маркер-процессор no-op (как policy_mixin
 pattern).
 """
@@ -49,10 +49,10 @@ def _resolve_event_bus_facade() -> Any:
 
 
 class EventBusPublishProcessor:
-    """Marker-процессор для ``.to_eventbus(topic, payload_ref)`` (S18 W17 → S173).
+    """Marker-процессор для ``.to_eventbus(topic, payload_ref)`` (→).
 
     На исполнении публикует событие в EventBus (Kafka/RabbitMQ/NATS) через
-    :meth:`EventBusFacade.publish` (Sprint 173 closeout) или fallback на
+    :meth:`EventBusFacade.publish` (closeout) или fallback на
     ``core.messaging.event_bus.GenericEvent`` для backward compat.
     При feature-flag OFF — no-op маркер.
     """
@@ -68,7 +68,7 @@ class EventBusPublishProcessor:
         self.payload_ref = payload_ref
 
     async def process(self, exchange: Any, context: Any) -> None:
-        """Опубликовать событие в EventBus (S133 W4 → S173).
+        """Опубликовать событие в EventBus (→).
 
         Если брокер не запущен или publish не удался — fallback к записи
         в ``exchange.properties["_eventbus_published"]`` для backward compat
@@ -80,7 +80,7 @@ class EventBusPublishProcessor:
             if not feature_flags.eventbus_dsl_enabled:
                 return
         except ImportError as exc:
-            # D-AUDIT-14201 fix (cycle 142): narrow от bare
+            # D-AUDIT-14201 fix: narrow от bare
             # 'except Exception: _' (swallow'ил SystemExit/KeyboardInterrupt)
             # до конкретного ImportError. Soft-fail behavior сохранён
             # (return → eventbus publish skipped в degraded env).
@@ -94,7 +94,7 @@ class EventBusPublishProcessor:
 
         payload = self._resolve_payload(exchange)
 
-        # S173 M-2: try EventBusFacade first (canonical, capability-checked),
+        # try EventBusFacade first (canonical, capability-checked),
         # fallback к direct ``core.messaging.event_bus`` для backward compat.
         facade = _resolve_event_bus_facade()
         if facade is not None:
@@ -178,9 +178,9 @@ class EventBusPublishProcessor:
 
 
 class EventBusSubscribeProcessor:
-    """Marker-процессор для ``.from_eventbus(topic_pattern, ack_mode)`` (S18 W17 → S173).
+    """Marker-процессор для ``.from_eventbus(topic_pattern, ack_mode)`` (→).
 
-    S173 M-2 closeout: реальный consumer wiring через
+    closeout: реальный consumer wiring через
     :meth:`EventBusFacade.subscribe_with_lifecycle` если facade
     доступен. Если нет — fallback к metadata-декларации (как в S18).
     """
@@ -198,7 +198,7 @@ class EventBusSubscribeProcessor:
     async def process(self, exchange: Any, context: Any) -> None:
         """Записать subscription декларацию в metadata + subscribe через facade.
 
-        S173 M-2: при наличии :class:`EventBusFacade` — реальная
+        при наличии :class:`EventBusFacade` — реальная
         подписка через ``subscribe_with_lifecycle``. При отсутствии —
         только metadata-декларация (backward compat для unit-тестов).
         """
@@ -208,7 +208,7 @@ class EventBusSubscribeProcessor:
             if not feature_flags.eventbus_dsl_enabled:
                 return
         except ImportError as exc:
-            # D-AUDIT-14201 fix (cycle 142): narrow от bare
+            # D-AUDIT-14201 fix: narrow от bare
             # 'except Exception: _' (swallow'ил SystemExit/KeyboardInterrupt)
             # до конкретного ImportError. Soft-fail behavior сохранён
             # (return → eventbus publish skipped в degraded env).
@@ -227,7 +227,7 @@ class EventBusSubscribeProcessor:
         )
         exchange.set_property("_eventbus_subscribed", subscriptions)
 
-        # S173 M-2: попытка реальной подписки через facade.
+        # попытка реальной подписки через facade.
         facade = _resolve_event_bus_facade()
         if facade is None:
             return
@@ -295,7 +295,7 @@ def _make_eventbus_handler(
 
 
 class EventBusMixin:
-    """RouteBuilder mixin для .to_eventbus()/.from_eventbus() (S18 W17).
+    """RouteBuilder mixin для .to_eventbus/.from_eventbus.
 
     Stateless: использует ``self._add`` через MRO. Контракт см. в
     :class:`RouteBuilder` base.

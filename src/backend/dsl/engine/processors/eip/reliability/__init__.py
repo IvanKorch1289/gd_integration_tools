@@ -1,4 +1,4 @@
-"""S175: eip/reliability subpackage — split 442 LOC god-file.
+"""eip/reliability subpackage — split 442 LOC god-file.
 
 Phase 2 done: все 4 класса вынесены в отдельные файлы.
 
@@ -8,7 +8,7 @@ Modules:
 - :mod:`redelivery_policy` — :class:`RedeliveryPolicyProcessor`
 - :mod:`return_address` — :class:`ReturnAddressProcessor`
 - :mod:`common` — header constants + type aliases (renamed from `_legacy` в
-  cycle 152: misleading имя — это shared module, не legacy)
+  misleading имя — это shared module, не legacy)
 
 Public API:
 - Header constants: ``HEADER_CORRELATION_ID``, ``HEADER_MESSAGE_ID``,

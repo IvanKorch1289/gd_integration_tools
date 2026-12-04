@@ -1,7 +1,7 @@
 # ruff: noqa: S608 — false positive (controlled pattern)
 # bandit: noqa: B608 — false positive (controlled pattern: identifiers quoted via
 #   _quote_identifier() whitelist [A-Za-z0-9_], values bound via :param placeholders)
-"""S95 W1 — DSL CRUD-процессоры: db_insert, db_update, db_upsert, db_delete.
+"""DSL CRUD-процессоры: db_insert, db_update, db_upsert, db_delete.
 
 Safe SQL-builder поверх существующего ``DatabaseQueryProcessor``. Генерирует
 parameterized SQL из dict-входа:
@@ -30,7 +30,7 @@ parameterized SQL из dict-входа:
 Использует :class:`DatabaseQueryProcessor` для actual execution (connection
 pool, retry policy, observability). В ``DbCrudProcessor`` только SQL build.
 
-ADR-0393 (волна 18):
+ADR-0393:
 
 * **Capability-гейт** — ``required_capability = "db.write"`` + ``auth_check``
   (раньше шаг не проверял capability вовсе: любой DSL-роут писал в любую
@@ -557,7 +557,7 @@ class DbCrudProcessor(BaseProcessor):
             return
 
         # 1. Build SQL
-        # Cycle 172 (CRITICAL-08): параметры больше не выбрасываются. Раньше
+        # (CRITICAL-08): параметры больше не выбрасываются. Раньше
         # они писались в ``_params`` и терялись, а ``DatabaseQueryProcessor``
         # брал параметры из тела exchange — то есть несвязанные ``:column``
         # плейсхолдеры доходили до СУБД и давали StatementError.

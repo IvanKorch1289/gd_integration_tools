@@ -1,11 +1,11 @@
-"""S132 W4 — external sources mixin: gRPC server-streaming source.
+"""external sources mixin: gRPC server-streaming source.
 
 1 method (TD-011 partial): ``from_grpc_stream``.
 
 .. note::
-    S132 W4 scope reduced from 3 to 1 after factcheck (S132 W1 + W4 self-review):
+    scope reduced from 3 to 1 after factcheck (self-review):
     - ``from_nats`` ALREADY EXISTS в ``src/backend/dsl/builders/transport/sources.py``
-      (S106 W4, feature-flag ``nats_core_dsl`` default-OFF) — не дублируем (R10).
+      (feature-flag ``nats_core_dsl`` default-OFF) — не дублируем (R10).
     - ``from_mongo`` ALREADY EXISTS в ``src/backend/dsl/builders/transport/sources.py``
       — не дублируем (R10).
     - ``from_grpc_stream`` is genuinely NEW (no prior implementation anywhere) — added.
@@ -25,7 +25,7 @@ if TYPE_CHECKING:
 class ExternalSourcesMixin:
     """External system sources (gRPC server-streaming) для RouteBuilder.
 
-    S132 W4 (TD-011, partial). 1 method total.
+    (TD-011, partial). 1 method total.
     """
 
     __slots__ = ()

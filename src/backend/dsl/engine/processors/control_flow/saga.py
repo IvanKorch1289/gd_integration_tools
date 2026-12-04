@@ -1,4 +1,4 @@
-"""S55 W2 — saga.py part of control_flow decomp.
+"""saga.py part of control_flow decomp.
 
 Classes: SagaStep, SagaProcessor.
 Funcs: _serialize_sub, _emit_saga_audit.
@@ -22,7 +22,7 @@ class SagaStep:
     """Шаг саги: forward-действие + компенсация при откате.
 
     .. note::
-        S137 W3 factcheck: added ``@dataclass`` decorator — 3 failing
+        factcheck: added ``@dataclass`` decorator — 3 failing
         tests in test_saga_lra_mixin.py (SagaStep() takes no arguments)
         root cause: class had type-annotated attrs but no ``__init__``.
     """
@@ -181,7 +181,7 @@ def _serialize_sub(procs: list[BaseProcessor]) -> list[dict[str, Any]] | None:
 async def _emit_saga_audit(
     *, event_type: str, workflow_id: str, payload: dict[str, Any]
 ) -> None:
-    """Sprint 12 K3 W6 — best-effort emit saga compensation events.
+    """best-effort emit saga compensation events.
 
     Никогда не пробрасывает исключения: пропадание audit-связи не
     должно ломать основной saga-flow.
@@ -207,7 +207,7 @@ async def _emit_saga_audit(
         AttributeError,
         TypeError,
     ) as emit_exc:
-        # cycle-9/D-AUDIT-1722: narrow exceptions + observability.
+        # D-AUDIT-1722: narrow exceptions + observability.
         # OSError/ConnectionError — sink transport failure, RuntimeError
         # — backend unavailable, AttributeError — sink API change,
         # TypeError — wrong payload type.

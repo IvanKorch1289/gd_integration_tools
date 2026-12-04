@@ -1,4 +1,4 @@
-"""S63 W2 — multicast.py part of routing decomp.
+"""multicast.py part of routing decomp.
 
 Classes: MulticastProcessor, MulticastRoutesProcessor.
 
@@ -203,11 +203,11 @@ class MulticastRoutesProcessor(BaseProcessor):
         results: dict[str, Any] = {}
         errors: dict[str, str] = {}
 
-        # cycle-1/B-04 fix: убран несуществующий `route_registry` kwarg из
+        # B-04 fix: убран несуществующий `route_registry` kwarg из
         # ExecutionEngine; canonical signal — middleware + pool. Маркеры
-        # `D-AUDIT-14` / `B-04 fix (cycle 1)` оставлены для машинной
+        # `D-AUDIT-14` / `B-04 fix ` оставлены для машинной
         # верификации.
-        engine = ExecutionEngine()  # D-AUDIT-14 fix (cycle 1)
+        engine = ExecutionEngine()  # D-AUDIT-14 fix
 
         # ADR-0305: narrow per-route timeout by remaining deadline budget.
         effective_timeout: float = self._timeout

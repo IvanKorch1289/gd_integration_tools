@@ -1,4 +1,4 @@
-"""LLMStructuredProcessor package (S65 W2 decomp from llm_structured.py 485 LOC).
+"""LLMStructuredProcessor package.
 
 10 methods decomposed в 4 mixin files:
 - ``resolve_mixin.py`` (3): _resolve_schema (72 LOC BIG), _resolve_prompt, _provider_name
@@ -29,16 +29,16 @@ _DEFAULT_RETRY: int = 3
 
 
 from src.backend.dsl.engine.processors.llm_structured.metrics_mixin import (
-    MetricsMixin,  # S65 W2: MRO
+    MetricsMixin,  # MRO
 )
 from src.backend.dsl.engine.processors.llm_structured.process_mixin import (
-    ProcessMixin,  # S65 W2: MRO
+    ProcessMixin,  # MRO
 )
 from src.backend.dsl.engine.processors.llm_structured.resolve_mixin import (
-    ResolveMixin,  # S65 W2: MRO
+    ResolveMixin,  # MRO
 )
 from src.backend.dsl.engine.processors.llm_structured.serialization_mixin import (
-    SerializationMixin,  # S65 W2: MRO
+    SerializationMixin,  # MRO
 )
 
 __all__ = ("LLMStructuredProcessor",)
@@ -74,7 +74,7 @@ class LLMStructuredProcessor(
     """LLM structured output processor (4 mixins + BaseProcessor = 9 methods + 1 core).
 
     .. note::
-        S132 W2 fix: ``BaseProcessor`` added to MRO at the END (after all
+        ``BaseProcessor`` added to MRO at the END (after all
         mixins). Originally the class inherited only from 4 mixins, so
         ``super().__init__(name=...)`` walked through mixins →
         ``object.__init__()`` and raised

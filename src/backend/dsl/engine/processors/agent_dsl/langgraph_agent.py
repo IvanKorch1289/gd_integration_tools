@@ -1,4 +1,4 @@
-"""DSL processor ``langgraph_agent`` (Sprint 170 S170 — agent layer).
+"""DSL processor ``langgraph_agent`` (agent layer).
 
 Thin wrapper над :func:`src.backend.services.ai.ai_graph.build_and_run_agent`
 (LangGraph-backed ReAct-агент с tools).
@@ -21,7 +21,7 @@ __all__ = ("LangGraphAgentProcessor",)
 _logger = get_logger(__name__)
 
 
-from src.backend.dsl.registry import processor  # D-AGENTS-P1-002 fix (cycle 27)
+from src.backend.dsl.registry import processor  # D-AGENTS-P1-002 fix
 
 
 @processor(
@@ -79,7 +79,7 @@ class LangGraphAgentProcessor(BaseAIProcessor):
         # Cycle 4c swarm (AI-5 hardening): cap query length to prevent
         # prompt-injection abuse via oversized query.
         if self.query and len(self.query) > 4000:
-            # Cycle 75: use module-level canonical logger.
+            # use module-level canonical logger.
             _logger.warning(
                 "%s: query truncated from %d to 4000 chars (S227 cycle 4)",
                 self.name,

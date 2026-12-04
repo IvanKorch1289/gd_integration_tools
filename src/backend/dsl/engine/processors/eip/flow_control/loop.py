@@ -1,4 +1,4 @@
-"""S175 Phase 2: LoopProcessor (full implementation).
+"""LoopProcessor (full implementation).
 
 Split из eip/flow_control.py godfile.
 """
@@ -64,7 +64,7 @@ class LoopProcessor(BaseProcessor):
                     if self._until(exchange):
                         break
                 except Exception as exc:
-                    # D-AUDIT-12901 fix (cycle 129): narrow от bare
+                    # D-AUDIT-12901 fix: narrow от bare
                     # 'except Exception: _' (swallow'ил SystemExit/
                     # KeyboardInterrupt от user callback) + structured
                     # warn log. Soft-fail behavior сохранён (bad user

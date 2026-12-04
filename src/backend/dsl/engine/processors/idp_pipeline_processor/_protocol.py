@@ -1,6 +1,6 @@
 """Structural protocol for IDPPipelineProcessor mixins.
 
-Sprint 36 (tech-debt): объявляет cross-mixin атрибуты и методы, чтобы
+объявляет cross-mixin атрибуты и методы, чтобы
 mypy видел ``self._doc_type``, ``self._threshold``, ``self._route`` и т.д.
 """
 

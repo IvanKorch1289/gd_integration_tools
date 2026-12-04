@@ -1,4 +1,4 @@
-"""Wave 6.2 — DSL-процессор для произвольного SQL во внешних БД.
+"""DSL-процессор для произвольного SQL во внешних БД.
 
 Использует :class:`ExternalDatabaseRegistry` (через DI-провайдер
 ``get_external_session_manager_provider``) для получения async-сессии
@@ -21,7 +21,7 @@
   откатывался (тихая потеря данных);
 * ``commit=True`` / ``commit=False`` — явный opt-in / opt-out.
 
-ADR-0393 (волна 18):
+ADR-0393:
 * **Capability-гейт** — ``required_capability`` = ``db.read`` / ``db.write``
   (по виду запроса) + ``auth_check``. Scope — алиас внешнего профиля БД
   (тот же convention, что у ``ExternalDatabaseFacade``: ``db.read`` +
@@ -29,7 +29,7 @@ ADR-0393 (волна 18):
 * **Лимит выборки** (``max_rows``) — ``mappings().all()`` без ограничения;
 * **Audit-событие** доступа к данным (без значений данных).
 
-ADR-0418 (волна 24): лимит выборки применяется **до** материализации
+ADR-0418: лимит выборки применяется **до** материализации
 результата (``fetchmany(limit + 1)`` вместо ``mappings().all()``);
 «лишняя» строка — маркер усечения (``db_truncated`` в
 ``Exchange.properties``).

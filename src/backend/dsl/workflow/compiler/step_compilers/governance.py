@@ -1,4 +1,4 @@
-"""Sprint 16 P1-11: governance step compilers (reflect, guardrail, escalate).
+"""governance step compilers (reflect, guardrail, escalate).
 
 Phases: reflect (procedural memory update), guardrail (PII/quality checks),
 escalate (raise severity + audit event).
@@ -6,7 +6,7 @@ escalate (raise severity + audit event).
 
 from __future__ import annotations
 
-# S44 W34: top-level ``from . import GuardrailValueTypeError`` causes
+# top-level ``from. import GuardrailValueTypeError`` causes
 # circular import (step_compilers.__init__ → emitter → step_compilers).
 # Use deferred (function-local) import instead.
 from datetime import timedelta
@@ -23,7 +23,7 @@ _logger = get_logger("dsl.workflow.step_compilers.governance")
 
 
 async def compile_reflect_step(decl: ReflectDeclaration, ctx: dict[str, Any]) -> Any:
-    """Reflect-шаг: procedural memory update (S28 W3 + S7).
+    """Reflect-шаг: procedural memory update.
 
     В Temporal выполняется как ``workflow.execute_activity`` (background
     activity для memory update). Async_mode=True → запускаем в фоне.
@@ -62,7 +62,7 @@ async def compile_reflect_step(decl: ReflectDeclaration, ctx: dict[str, Any]) ->
 async def compile_guardrail_step(
     decl: GuardrailDeclaration, ctx: dict[str, Any]
 ) -> Any:
-    """Guardrail-шаг: проверка лимита + action on exceed (S28 W3 + S7).
+    """Guardrail-шаг: проверка лимита + action on exceed.
 
     Семантика: читает значение ``target`` из ctx, сравнивает с threshold.
     При превышении — действие per ``on_exceed``:
@@ -71,7 +71,7 @@ async def compile_guardrail_step(
     - ``dlq`` → emit DLQ event + continue (не fail).
     - ``escalate`` → set ctx flag ``_escalate_requested`` для downstream.
 
-    D-A8-07 fix (cycle 1): fail-CLOSED при non-numeric value. Ранее
+    D-A8-07 fix: fail-CLOSED при non-numeric value. Ранее
     fallback к ``0.0`` для non-numeric (dict, str, None) — guardrail
     молча PASS, banking-context cost explosion без обнаружения.
     Теперь: raise GuardrailValueTypeError при non-numeric.
@@ -111,11 +111,11 @@ async def compile_guardrail_step(
     else:
         raw_value = outputs.get(target, 0)
 
-    # D-A8-07 fix (cycle 1): explicit fail-CLOSED при non-numeric.
+    # D-A8-07 fix: explicit fail-CLOSED при non-numeric.
     # Раньше: \`value = float(cur) if isinstance(cur, (int, float)) else 0.0\`
     # → silent fallback к 0.0 → guardrail PASS даже при cost explosion.
     if not isinstance(raw_value, (int, float)):
-        # S44 W34: function-local import to avoid circular import
+        # function-local import to avoid circular import
         # (step_compilers.__init__ → emitter → step_compilers).
         from src.backend.dsl.workflow.compiler.step_compilers import (
             GuardrailValueTypeError as _GuardrailValueTypeError,
@@ -157,7 +157,7 @@ async def compile_guardrail_step(
 
 
 async def compile_escalate_step(decl: EscalateDeclaration, ctx: dict[str, Any]) -> Any:
-    """Escalate-шаг: переключение на другого агента/модель (S28 W3 + S7).
+    """Escalate-шаг: переключение на другого агента/модель.
 
     Реализация: обновляет ctx['_active_agent'] / ctx['_active_model'] —
     downstream agent_invoke шаги подхватывают их. Логирует escalation

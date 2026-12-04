@@ -1,4 +1,4 @@
-"""W25.3 — DSL apiVersion + миграции спецификаций.
+"""DSL apiVersion + миграции спецификаций.
 
 Поддерживает auto-upgrade YAML-spec'ов при загрузке: если в файле
 ``apiVersion: v0``, перед сборкой Pipeline'а к нему применяется

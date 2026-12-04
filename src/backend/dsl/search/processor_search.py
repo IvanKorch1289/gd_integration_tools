@@ -1,4 +1,4 @@
-"""Semantic-style поиск по DSL processors (S10 K3 W5, DSL-1.6).
+"""Semantic-style поиск по DSL processors (DSL-1.6).
 
 Использует:
 

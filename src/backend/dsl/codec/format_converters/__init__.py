@@ -1,4 +1,4 @@
-"""Format converters package (S58 W3 decomp from format_converters.py 555 LOC).
+"""Format converters package.
 
 10 processor classes + 6 helpers decomposed в 5 files (per codec family):
 - ``avro.py``: AvroEncodeProcessor, AvroDecodeProcessor
@@ -13,30 +13,30 @@ Backward-compat: ``from src.backend.dsl.codec.format_converters import AvroEncod
 from __future__ import annotations
 
 from src.backend.dsl.codec.format_converters.avro import (
-    AvroDecodeProcessor,  # S58 W3: re-export
-    AvroEncodeProcessor,  # S58 W3: re-export
+    AvroDecodeProcessor,
+    AvroEncodeProcessor,
 )
 from src.backend.dsl.codec.format_converters.jsonlines import (
-    JsonLinesDecodeProcessor,  # S58 W3: re-export
-    JsonLinesEncodeProcessor,  # S58 W3: re-export
+    JsonLinesDecodeProcessor,
+    JsonLinesEncodeProcessor,
 )
 from src.backend.dsl.codec.format_converters.markdown import (
-    HtmlToMarkdownProcessor,  # S58 W3: re-export
-    MarkdownToHtmlProcessor,  # S58 W3: re-export
-    _simple_html_to_markdown,  # S58 W3: helper re-export
+    HtmlToMarkdownProcessor,
+    MarkdownToHtmlProcessor,
+    _simple_html_to_markdown,
 )
 from src.backend.dsl.codec.format_converters.protobuf import (
-    ProtobufDecodeProcessor,  # S58 W3: re-export
-    ProtobufEncodeProcessor,  # S58 W3: re-export
-    _resolve_protobuf_class,  # S58 W3: helper re-export
+    ProtobufDecodeProcessor,
+    ProtobufEncodeProcessor,
+    _resolve_protobuf_class,
 )
 from src.backend.dsl.codec.format_converters.toml import (
-    TomlDecodeProcessor,  # S58 W3: re-export
-    TomlEncodeProcessor,  # S58 W3: re-export
-    _toml_encode,  # S58 W3: helper re-export
-    _toml_encode_table,  # S58 W3: helper re-export
-    _toml_key,  # S58 W3: helper re-export
-    _toml_value,  # S58 W3: helper re-export
+    TomlDecodeProcessor,
+    TomlEncodeProcessor,
+    _toml_encode,
+    _toml_encode_table,
+    _toml_key,
+    _toml_value,
 )
 
 __all__ = (

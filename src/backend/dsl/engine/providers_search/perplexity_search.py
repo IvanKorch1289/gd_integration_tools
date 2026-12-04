@@ -1,4 +1,4 @@
-"""PerplexitySearchProcessor — dedicated DSL processor (S171 M19.2).
+"""PerplexitySearchProcessor — dedicated DSL processor.
 
 Per Perplexity API docs:
 - model: "sonar" | "sonar-pro" | "sonar-reasoning"

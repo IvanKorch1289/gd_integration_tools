@@ -1,4 +1,4 @@
-"""S171 M8 — WorkflowConvertProcessor.
+"""WorkflowConvertProcessor.
 
 Конвертация между типами: JSON ↔ YAML ↔ dict ↔ pydantic.
 Использует stdlib (json, yaml) + pydantic v2.
@@ -13,9 +13,7 @@ from typing import TYPE_CHECKING, Any, ClassVar
 
 from src.backend.core.logging import get_logger
 from src.backend.dsl.engine.processors.base import BaseProcessor
-from src.backend.dsl.registry import (
-    processor,  # B-1 fix (cycle 1): registry integration
-)
+from src.backend.dsl.registry import processor  # B-1 fix: registry integration
 
 if TYPE_CHECKING:
     from src.backend.dsl.engine.context import ExecutionContext
@@ -24,7 +22,7 @@ if TYPE_CHECKING:
 _logger = get_logger("dsl.workflow.convert")
 
 
-# cycle-5/D-AUDIT-505 — register 4 workflow processors via @processor() decorator
+# D-AUDIT-505 — register 4 workflow processors via @processor decorator
 @processor(
     "workflow_convert",
     namespace="core",
