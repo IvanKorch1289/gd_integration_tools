@@ -1,4 +1,4 @@
-"""S60 W3 — workflow_audit.py part of setup_infra decomp.
+"""workflow_audit.py part of setup_infra decomp.
 
 Funcs: _init_workflow_audit_sink, _close_workflow_audit_sink.
 
@@ -32,7 +32,7 @@ async def _init_workflow_audit_sink() -> None:
         set_workflow_audit_sink,
     )
 
-    app_logger = get_logger("application")  # S62 W5: was get_log_manager()
+    app_logger = get_logger("application")
     try:
         client = get_clickhouse_client()
         migrations_dir = (

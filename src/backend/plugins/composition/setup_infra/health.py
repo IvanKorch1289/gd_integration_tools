@@ -1,11 +1,10 @@
-"""S60 W3 — health.py part of setup_infra decomp.
+"""health.py part of setup_infra decomp.
 
 Funcs: _get_watcher_manager, _register_health_checks, _sink_registry_check,
 _sink_kind_check, _source_kind_check, _make_kind_health.
 
 health check registration (132 LOC main func + helper).
 
-S203 W2+W3: добавлены health-проверки для каждого зарегистрированного
 Sink/Source-kind через ``SinkRegistry`` и ``SourceRegistry``. Использует
 существующий ``HealthAggregator`` (а не ``HealthFacade`` из
 ``services/monitoring/`` — последний dead code, никем не вызывается).
@@ -226,10 +225,10 @@ async def _register_health_checks() -> None:
     aggregator.register("kafka", _kafka_health)
     aggregator.register("nats", _nats_health)
 
-    # Wave 1: auto-include all ConnectorRegistry clients in /health
+    # auto-include all ConnectorRegistry clients in /health
     aggregator.include_registry(True)
 
-    # S203 W3: register per-kind health checks для всех Sink/Source kinds.
+    # register per-kind health checks для всех Sink/Source kinds.
     # Каждая проверка пингует ОДИН зарегистрированный инстанс данного kind
     # (singleton-per-kind). Если ни одного — возвращает ``skipped``.
     _register_sink_source_checks(aggregator)
@@ -302,7 +301,7 @@ def _make_kind_health(kind_value: str, registry_attr: str) -> Callable[..., Any]
 
 
 def _register_sink_source_checks(aggregator: Any) -> None:
-    """S203 W3: зарегистрировать per-kind health checks для всех sink/source kinds.
+    """зарегистрировать per-kind health checks для всех sink/source kinds.
 
     Не падает, если ни одного инстанса не зарегистрировано — для каждого kind
     добавляется ``skipped``-проверка, чтобы /health сразу показывал

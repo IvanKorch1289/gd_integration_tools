@@ -1,4 +1,4 @@
-"""Composition root проекта (Wave 6).
+"""Composition root проекта.
 
 Здесь собирается граф зависимостей: FastAPI app, lifecycle, DI-биндинги,
 регистрация сервисов и инфраструктурный bootstrap. Модули в этом пакете

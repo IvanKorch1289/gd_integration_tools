@@ -87,17 +87,17 @@ def register_secrets_backend() -> None:
 def _register_capability_gate() -> None:
     """Регистрирует singleton ``CapabilityGate`` в svcs_registry.
 
-    Cycle 172 (Wave 7a). Без регистрации ``has_service(CapabilityGate)``
-    возвращал ``False``, и потребители, создававшие capability-checked
-    фасады (StorageFacade, DSL-шаги S3), получали ``capability_check=None``
-    → проверка capability **молча пропускалась**, то есть S3-шаги
-    работали в обход ADR-044/V11.1.
+    . Без регистрации ``has_service(CapabilityGate)``
+        возвращал ``False``, и потребители, создававшие capability-checked
+        фасады (StorageFacade, DSL-шаги S3), получали ``capability_check=None``
+        → проверка capability **молча пропускалась**, то есть S3-шаги
+        работали в обход ADR-044/V11.1.
 
-    Регистрируется именно ``get_capability_gate()`` — тот же
-    process-wide singleton, который используют ``agent_dsl``,
-    ``CapabilityFacade`` и ``plugin_loader``. Иначе декларации роутов
-    и плагинов попали бы в другой экземпляр гейта и снова стали бы
-    невидимы для runtime-проверок.
+        Регистрируется именно ``get_capability_gate()`` — тот же
+        process-wide singleton, который используют ``agent_dsl``,
+        ``CapabilityFacade`` и ``plugin_loader``. Иначе декларации роутов
+        и плагинов попали бы в другой экземпляр гейта и снова стали бы
+        невидимы для runtime-проверок.
     """
     from src.backend.core.security.capabilities.gate import CapabilityGate
     from src.backend.core.svcs_registry import has_service, register_factory
@@ -133,7 +133,7 @@ def _register_storage_facade() -> None:
             gate = get_service(CapabilityGate)
             capability_check = getattr(gate, "check", None)
 
-        # Cycle 271 (CRITICAL-02): quota-manager наконец подключён. Раньше
+        # (CRITICAL-02): quota-manager наконец подключён. Раньше
         # tenant_file_quota был полностью реализован, но не имел ни одного
         # вызывающего, поэтому ни один upload не проверялся. Enforcement
         # выключен (alert-only) — см. StorageFacade._check_quota.
@@ -180,7 +180,7 @@ def _register_cache_facade() -> None:
         )
 
         primary = create_cache_backend(cache_settings)
-        # Cycle 168 (PROD_READINESS §1.2): memory и disk fallback тоже
+        # (PROD_READINESS §1.2): memory и disk fallback тоже
         # оборачиваются в TenantCacheBackend для defense-in-depth против
         # cross-tenant data leak через shared L1/L3 fallback.
         #
@@ -190,8 +190,8 @@ def _register_cache_facade() -> None:
         # tag/pattern-инвалидация чистила только primary-тир, поэтому после
         # отказа Redis клиент получал stale-значения из L1/L3.
         #
-        # Cycle 163 audit fix: disk_fallback_path теперь в CacheSettings
-        # (cycle 162 audit found: getattr-fallback маскировал отсутствие
+        # disk_fallback_path теперь в CacheSettings
+        # (audit found: getattr-fallback маскировал отсутствие
         # поля). disk_fallback_enabled позволяет отключить L3 tier
         # (например, для in-cluster production, где диск — anti-pattern).
         memory, disk = create_cache_fallback_backends(
@@ -293,16 +293,16 @@ def register_all_services() -> None:
     # Wave A: SecretsBackend через svcs (env/vault dispatch).
     register_secrets_backend()
 
-    # P1: StorageFacade для extensions (S133 W4).
+    # StorageFacade для extensions.
     _register_storage_facade()
 
-    # P1: UnifiedCacheFacade (S133 W4).
+    # UnifiedCacheFacade.
     _register_cache_facade()
 
-    # P1: ExternalDatabaseFacade (S133 W4).
+    # ExternalDatabaseFacade.
     _register_external_database_facade()
 
-    # Cycle 172 (Wave 7a): CapabilityGate в svcs_registry.
+    # CapabilityGate в svcs_registry.
     #
     # Без этой регистрации ``has_service(CapabilityGate)`` → False, и
     # StorageFacade/DSL-шаги S3 создавались с ``capability_check=None``

@@ -1,16 +1,16 @@
-"""lifecycle - application lifespan + bootstrap (S66 W3 decomp).
+"""lifecycle - application lifespan + bootstrap.
 
 lifespan() 538 LOC extracted to lifespan.py. __init__.py is now thin re-exports.
 
-Sibling S82 already extracted: protocols (W1), bootstrap (W2), v11 (W3), watchers (W4).
-S66 W3: lifespan -> lifespan.py.
+Sibling already extracted: protocols (W1), bootstrap (W2), v11 (W3), watchers (W4).
+lifespan -> lifespan.py.
 """
 
 from __future__ import annotations
 
 from src.backend.plugins.composition.lifecycle import (
     bootstrap,
-    plugin_loader,  # S168 W15-17: renamed from v11.py → plugin_loader.py
+    plugin_loader,
     protocols,
     shutdown,
     signals,
@@ -36,7 +36,7 @@ __all__ = (
     "get_task_registry",
     "lifespan",
     "lifespan_module",
-    "plugin_loader",  # S168 W15-17: was v11
+    "plugin_loader",
     "protocols",
     "register_storage_singletons",
     "shutdown",

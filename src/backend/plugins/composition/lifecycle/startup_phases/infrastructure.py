@@ -1,9 +1,9 @@
-"""Sprint 15 P1-12: infrastructure startup phases.
+"""infrastructure startup phases.
 
 Phases:
-- :func:`phase_redis_cluster` — Redis cluster adapter (Sprint 3 K2 W1)
+- :func:`phase_redis_cluster` — Redis cluster adapter
 - :func:`phase_setup_infra` — Starting infrastructure (DB/cache/etc.)
-- :func:`phase_eventbus_startup` — EventBus (S133 W4)
+- :func:`phase_eventbus_startup` — EventBus
 """
 
 from __future__ import annotations
@@ -20,7 +20,7 @@ _logger = get_logger("application.startup.infrastructure")
 
 
 async def phase_redis_cluster(app: FastAPI) -> None:  # noqa: ARG001
-    """Redis cluster adapter (Sprint 3 K2 W1) — opt-in via env."""
+    """Redis cluster adapter — opt-in via env."""
     if os.environ.get("REDIS_CLUSTER_ENABLED", "false").lower() != "true":
         return
     try:
@@ -61,7 +61,7 @@ async def phase_setup_infra(app: FastAPI) -> None:  # noqa: ARG001
 
 
 async def phase_eventbus_startup(app: FastAPI) -> None:
-    """EventBus startup (S133 W4) — registers to app.state."""
+    """EventBus startup — registers to app.state."""
     from src.backend.plugins.composition.lifecycle.startup import _start_event_bus
 
     await _start_event_bus(app)

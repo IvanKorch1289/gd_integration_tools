@@ -1,12 +1,10 @@
-"""Sprint 15 P1-12: services startup phases.
-
-
+"""services startup phases.
 
 Phases:
 
 - :func:`phase_service_registration` — register_all_services
 
-- :func:`phase_ai_gateway_singleton` — AIGateway composition (Sprint 1.5 L5)
+- :func:`phase_ai_gateway_singleton` — AIGateway composition
 
 - :func:`phase_dsl_commands` — DSL commands/routes
 
@@ -70,7 +68,7 @@ async def phase_service_registration(app: FastAPI) -> None:  # noqa: ARG001
 async def phase_ai_safety_cleanup(app: FastAPI) -> None:
     """Запускает AI Safety cleanup-loop (R-V15-11: TTL + quota).
 
-    Cycle 171 audit (HIGH-10): ``stop_ai_safety`` был подключён в
+    (HIGH-10): ``stop_ai_safety`` был подключён в
     ``shutdown.py``, но ``start_ai_safety`` **не вызывался нигде** в
     production-коде — только из ``mutants/tests/``. В результате
     ``AIWorkspaceManager.cleanup_expired`` не запускался, и 7-дневный TTL
@@ -98,7 +96,7 @@ async def phase_ai_safety_cleanup(app: FastAPI) -> None:
 
 
 async def phase_ai_gateway_singleton(app: FastAPI) -> None:
-    """Проверяет наличие composition-singleton AIGateway (Sprint 1.5 L5).
+    """Проверяет наличие composition-singleton AIGateway.
 
     Раньше фаза импортировала ``register_ai_gateway_singleton`` из
     ``composition.workflow_setup`` — такой функции там нет (модуль
@@ -202,7 +200,7 @@ async def phase_watchers(app: FastAPI) -> None:
     )
 
     await start_dsl_yaml_watcher(app)
-    # Cycle 161 audit: логируем успешный старт watcher'а для operational
+    # логируем успешный старт watcher'а для operational
     # observability (без этого нет visibility в "watcher up" events).
     _logger.info(
         "startup.phase.watchers.completed",
@@ -221,7 +219,7 @@ async def phase_plugin_loader(app: FastAPI) -> None:
         await loader.discover_and_load()
 
         app.state.plugin_loader = loader
-        # Cycle 161 audit: успешный load плагинов — критический checkpoint.
+        # успешный load плагинов — критический checkpoint.
         # Раньше logging был только при исключении, успех был silent.
         _logger.info(
             "startup.phase.plugin_loader.completed",
@@ -305,7 +303,7 @@ async def phase_workflow_runtime(app: FastAPI) -> None:
 
 
 async def phase_schema_registry(app: FastAPI) -> None:  # noqa: ARG001
-    """ServiceSchemaRegistry populate (Wave S1/DSL Foundation, Step 6)."""
+    """ServiceSchemaRegistry populate (DSL Foundation, Step 6)."""
 
     try:
         from src.backend.services.schema_registry import (
@@ -335,7 +333,7 @@ async def phase_schema_registry(app: FastAPI) -> None:  # noqa: ARG001
 
 
 async def phase_feature_flag_broadcaster(app: FastAPI) -> None:  # noqa: ARG001
-    """FeatureFlag broadcaster (Sprint 17 K5 W1, D9) — multi-replica."""
+    """FeatureFlag broadcaster (D9) — multi-replica."""
 
     try:
         from src.backend.core.feature_flags.redis_broadcaster import (

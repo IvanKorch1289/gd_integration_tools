@@ -1,10 +1,10 @@
-"""Protocol provider registration (S82 W1, lifecycle decomposition).
+"""Protocol provider registration (lifecycle decomposition).
 
 Извлечён из ``src/backend/plugins/composition/lifecycle.py``
 (1142 LOC monolith). ADR-0105 plan: extract 5 concerns → 5 modules,
 keeping ``lifespan`` orchestrator в ``lifecycle/__init__.py``.
 
-S82 W1 scope: ТОЛЬКО ``_register_protocol_providers`` (175 LOC).
+scope: ТОЛЬКО ``_register_protocol_providers`` (175 LOC).
 Остальные concerns (storage, cache, resilience, v11, watchers) — W2+.
 """
 
@@ -71,7 +71,7 @@ async def register_protocol_providers() -> None:
     except Exception as exc:
         app_logger.debug("Exporter registration skipped: %s", exc)
 
-    # Agent memory (MongoDB-backed, Wave 0.10).
+    # Agent memory (MongoDB-backed).
     try:
         from src.backend.services.ai.agent_memory import get_agent_memory_service
 
@@ -81,7 +81,7 @@ async def register_protocol_providers() -> None:
     except Exception as exc:
         app_logger.debug("Memory backend registration skipped: %s", exc)
 
-    # Wave 9: ensure_indexes для остальных Mongo-коллекций.
+    # ensure_indexes для остальных Mongo-коллекций.
     try:
         from src.backend.services.notebooks import get_notebook_service
 
@@ -121,7 +121,7 @@ async def register_protocol_providers() -> None:
     except Exception as exc:
         app_logger.debug("express stores ensure_indexes skipped: %s", exc)
 
-    # Wave 9.3: индексы Elasticsearch для logs/orders.
+    # индексы Elasticsearch для logs/orders.
     try:
         from src.backend.services.io.indexers import get_log_indexer, get_order_indexer
 
@@ -130,7 +130,7 @@ async def register_protocol_providers() -> None:
     except Exception as exc:
         app_logger.debug("ES indexers ensure_index skipped: %s", exc)
 
-    # Wave 8.3: ensure 4 индексов для facets/aggregations API
+    # ensure 4 индексов для facets/aggregations API
     # (audit_logs / orders / documents / rag_chunks).
     try:
         from src.backend.infrastructure.clients.storage.elasticsearch import (
@@ -146,7 +146,7 @@ async def register_protocol_providers() -> None:
     # Notification channels — каждый канал отдельно через адаптер.
     try:
         from src.backend.infrastructure.notifications import (
-            get_gateway,  # Sprint 35 W1: removed `core.notifications` facade (ADR-0282 Phase B)
+            get_gateway,  # removed `core.notifications` facade (ADR-0282 Phase B)
         )
         from src.backend.services.ops.notification_adapters import (
             EmailNotificationAdapter,

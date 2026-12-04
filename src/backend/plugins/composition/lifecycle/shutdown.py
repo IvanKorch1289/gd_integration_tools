@@ -1,4 +1,4 @@
-"""S111 W2 — shutdown phase extracted from ``lifespan.py``.
+"""shutdown phase extracted from ``lifespan.py``.
 
 Contains the bulk of the FastAPI app's shutdown sequence (the
 ``finally`` block in the original lifespan context manager):
@@ -80,7 +80,7 @@ async def run_shutdown(app: FastAPI, task_registry: Any) -> None:
     except Exception as wf_stop_exc:
         _logger.warning("Workflow runtime shutdown error: %s", wf_stop_exc)
 
-    # ── 2. OutboxStuckMonitor (S74 W1) ──
+    # ── 2. OutboxStuckMonitor ──
     try:
         from src.backend.infrastructure.messaging.outbox.stuck_monitor import (
             stop_outbox_stuck_monitor,
@@ -97,7 +97,7 @@ async def run_shutdown(app: FastAPI, task_registry: Any) -> None:
         _logger.warning("DSL YAML watcher shutdown error: %s", watcher_exc)
 
     # ── 4. AI Safety cleanup-loop ──
-    # Wave 1.6 (S1): остановка ДО V11-loaders, плагины могут писать в
+    # (S1): остановка ДО V11-loaders, плагины могут писать в
     # workspace через AIFsFacade на shutdown.
     try:
         from src.backend.plugins.composition.ai_safety_setup import stop_ai_safety
@@ -136,7 +136,7 @@ async def run_shutdown(app: FastAPI, task_registry: Any) -> None:
             _logger.warning("Plugin shutdown error: %s", plugin_exc)
 
     # ── 7. EventBus lifecycle subscriptions cleanup ──
-    # S141: unsubscribe all lifecycle-tracked subscriptions before
+    # unsubscribe all lifecycle-tracked subscriptions before
     # infrastructure ending.
     try:
         event_bus_facade = getattr(app.state, "eventbus_facade", None)
@@ -158,7 +158,7 @@ async def run_shutdown(app: FastAPI, task_registry: Any) -> None:
         )
 
     # ── 8b. ObjectStorage: закрыть долгоживущий S3-клиент ──
-    # Cycle 172 (HIGH-01): S3-клиент теперь долгоживущий (пул соединений
+    # (HIGH-01): S3-клиент теперь долгоживущий (пул соединений
     # переиспользуется между операциями), поэтому его нужно закрыть явно —
     # иначе пул держит сокеты до принудительного завершения процесса.
     try:
@@ -186,7 +186,7 @@ async def run_shutdown(app: FastAPI, task_registry: Any) -> None:
     _logger.info("Приложение остановлено")
 
     # ── 9. LogSink final flush + close ──
-    # Wave 2.5: делается после ``ending()`` и финального лога, чтобы
+    # делается после ``ending`` и финального лога, чтобы
     # зафиксировать в sink-ах все события штатной остановки.
     try:
         from src.backend.core.logging import shutdown_log_sinks
@@ -196,7 +196,7 @@ async def run_shutdown(app: FastAPI, task_registry: Any) -> None:
         _logger.warning("LogSink shutdown error: %s", sink_exc)
 
     # ── 10. pyrate_limiter Leaker shutdown-hook ──
-    # Sprint 1 V16 Step 3.4: pyrate_limiter Leaker shutdown-hook.
+    # V16 Step 3.4: pyrate_limiter Leaker shutdown-hook.
     # Singleton Limiter из get_default_limiter() запускает фоновую
     # `_leaker.aio_leak_task`, которая течёт без явной остановки.
     try:
@@ -208,7 +208,7 @@ async def run_shutdown(app: FastAPI, task_registry: Any) -> None:
         _logger.warning("pyrate Leaker shutdown skipped: %s", leaker_exc)
 
     # ── 11. OTel metrics shutdown ──
-    # Sprint 16 K2 W3 (L3-P0-1): graceful shutdown OTel MeterProvider.
+    # (L3-P0-1): graceful shutdown OTel MeterProvider.
     try:
         from src.backend.infrastructure.observability.otel import shutdown_otel_metrics
 
@@ -224,7 +224,7 @@ async def run_shutdown(app: FastAPI, task_registry: Any) -> None:
         except Exception as rc_close_exc:
             _logger.warning("RedisClusterAdapter close error: %s", rc_close_exc)
 
-    # ── 12b. EventBus stop (S133 W4) ──
+    # ── 12b. EventBus stop ──
     bus = getattr(app.state, "event_bus", None)
     if bus is not None:
         try:
@@ -233,7 +233,7 @@ async def run_shutdown(app: FastAPI, task_registry: Any) -> None:
             _logger.warning("EventBus shutdown error: %s", bus_stop_exc)
 
     # ── 13. FeatureFlagBroadcaster stop ──
-    # Sprint 17 K5 W1 (D9): graceful stop ДО task_registry.shutdown_all,
+    # (D9): graceful stop ДО task_registry.shutdown_all,
     # чтобы subscriber-task успел отписаться от Redis pub/sub корректно
     # (а не быть отменённым).
     bcast = getattr(app.state, "feature_flag_broadcaster", None)
@@ -244,12 +244,12 @@ async def run_shutdown(app: FastAPI, task_registry: Any) -> None:
             _logger.warning("FeatureFlagBroadcaster shutdown error: %s", bcast_stop_exc)
 
     # ── 14. TaskRegistry graceful cancel ──
-    # Sprint 1 V16 (R-V15-11): graceful cancel всех зарегистрированных
+    # V16 (R-V15-11): graceful cancel всех зарегистрированных
     # фоновых задач. Делается ПОСЛЕ ending()/log shutdown, чтобы тех
     # задачи, которые ещё могли логировать остановку, успели завершиться.
     #
-    # cycle-9/D-AUDIT-901 fix: timeout вынесен в settings.app.graceful_shutdown_timeout
-    # (cycle-1 D-AUDIT-11-04, default 30s). Был hardcoded 10
+    # D-AUDIT-901 fix: timeout вынесен в settings.app.graceful_shutdown_timeout
+    # (D-AUDIT-11-04, default 30s). Был hardcoded 10
     # → k8s termination_grace_period_seconds=30 − preStop sleep=15
     # = 15s остаётся на cancel; hardcoded 10 "съедал" 2/3 окна.
     shutdown_timeout = 15.0  # безопасный fallback для unit-light

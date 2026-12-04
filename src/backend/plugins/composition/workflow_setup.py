@@ -1,4 +1,4 @@
-"""Bootstrap durable-workflow runtime (Sprint 4 К3-B).
+"""Bootstrap durable-workflow runtime (К3-B).
 
 Содержит:
     * :data:`workflow_compiler_registry` — module-level singleton
@@ -7,17 +7,16 @@
       плагинов/тестов, batch-регистрирует декларации в singleton'е;
     * :func:`start_workflow_runtime` — entrypoint для lifecycle-цепочки.
 
-D-AUDIT-A8-05 fix (cycle 1): ``_bootstrap_default_declarations`` удалена.
+D-AUDIT-A8-05 fix: ``_bootstrap_default_declarations`` удалена.
 Ранее функция импортировала ``extensions.core_entities.orders.workflows.orders_saga``
 и ``extensions.credit_pipeline.workflows.payments_saga`` — оба модуля удалены
-в коммите 9164a59 (S168 W14 "enable all feature flags + remove demos").
+в коммите 9164a59 ("enable all feature flags + remove demos").
 Default-OFF флаг WORKFLOW_BOOTSTRAP_DEFAULTS_ENABLED маскировал баг;
 flip → ModuleNotFoundError на startup.
 
 Domain-agnostic принцип (V11.1a, V15): ядро не диктует доменно-специфичные
 workflow — они подключаются через PluginLoader (``extensions/<name>/workflows/``).
 
-S124 W1: добавлена auto-load workflow YAML из EXTENSIONS_DIR
 (``extensions/<name>/workflows/*.workflow.yaml``) при compile step.
 Ранее workflow-register требовал отдельный hot-load (e.g. через
 tests или DSL console). Production-curl trigger ``POST /api/v1/admin/
@@ -100,7 +99,7 @@ def _resolve_extensions_dir() -> Path:
 
 
 def _register_workflow_declarations_from_filesystem() -> int:
-    """S124 W1: auto-load ``*.workflow.yaml`` из EXTENSIONS_DIR.
+    """auto-load ``*.workflow.yaml`` из EXTENSIONS_DIR.
 
     ADR-0395: в реестр descriptor'ов кладётся **WorkflowDescriptor**
     (а не ``WorkflowDeclaration``). Раньше в реестр попадала сама
@@ -233,7 +232,7 @@ def _register_descriptor(decl: WorkflowDeclaration, *, route_id: str) -> None:
     # заменяется новым, иначе register() бросил бы ValueError.
     workflow_registry.unregister(decl.name)
     workflow_registry.register(descriptor, route_id=route_id)
-    # P0-NEW-3 (cycle 242): register_spec обязателен после register
+    # P0-NEW-3: register_spec обязателен после register
     # (workflow/registry.py:103). Но spec-реестр принимает только
     # ``WorkflowSpec`` (pg-runner-модель) — YAML-декларации Temporal
     # исполняются worker'ом, а не DSLStepExecutor'ом, поэтому
@@ -287,7 +286,7 @@ async def start_workflow_runtime(app: Any) -> None:
     """Bootstrap workflow runtime в lifespan приложения.
 
     Steps:
-        1. S124 W1: auto-load workflow YAML файлов из EXTENSIONS_DIR
+        1.: auto-load workflow YAML файлов из EXTENSIONS_DIR
            (extensions/<name>/workflows/*.workflow.yaml) → workflow_registry
            (descriptor'ы) + workflow_compiler_registry (Temporal-классы).
         2. Размещает singleton compiler-реестра в ``app.state`` для
@@ -296,14 +295,14 @@ async def start_workflow_runtime(app: Any) -> None:
            ``register_workflow_declarations()`` ДО вызова этой функции
            (V11.1a PluginLoader contract).
 
-    D-AUDIT-A8-05 fix (cycle 1): вызов ``_bootstrap_default_declarations``
+    D-AUDIT-A8-05 fix: вызов ``_bootstrap_default_declarations``
     удалён — saga-демо модулей больше не существует.
 
     Args:
         app: FastAPI-приложение (с атрибутом ``state``).
 
     """
-    # S124 W1: auto-load workflow YAML файлов через
+    # auto-load workflow YAML файлов через
     # workflow_compiler_registry + workflow_registry (для admin trigger).
     auto_loaded = _register_workflow_declarations_from_filesystem()
     _logger.info(

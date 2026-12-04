@@ -1,9 +1,9 @@
-"""DSL YAML watcher (S82 W4, ADR-0105).
+"""DSL YAML watcher (ADR-0105).
 
 Извлечён из ``src/backend/plugins/composition/lifecycle/__init__.py``
 (621→??? LOC after W3). ADR-0105 plan.
 
-Scope (S82 W4):
+Scope:
 * ``_start_dsl_yaml_watcher`` — 29 LOC
 * ``_stop_dsl_yaml_watcher`` — 12 LOC
 Total: 41 LOC extracted.
@@ -21,7 +21,7 @@ __all__ = ("start_dsl_yaml_watcher", "stop_dsl_yaml_watcher")
 
 
 async def start_dsl_yaml_watcher(app: FastAPI) -> None:
-    """W25.1 — поднимает ``DSLYamlWatcher`` под флагом dsl.hot_reload_enabled.
+    """поднимает ``DSLYamlWatcher`` под флагом dsl.hot_reload_enabled.
 
     Watcher отслеживает ``dsl_routes/`` и атомарно перезагружает Pipeline'ы
     при изменении файлов. На dev_light/тестах флаг по умолчанию выключен —

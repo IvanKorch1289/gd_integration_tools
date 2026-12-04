@@ -1,4 +1,4 @@
-"""S111 W2 — startup phase extracted from ``lifespan.py``.
+"""startup phase extracted from ``lifespan.py``.
 
 Contains the bulk of the FastAPI app's startup sequence:
 
@@ -17,7 +17,7 @@ Each step is wrapped in ``try/except`` to ensure startup is **best-effort**:
 only hard failures (DI registry broken, etc.) propagate. Missing optional
 deps (aioboto3, asyncssh, OTel, Sentry) log a warning and continue.
 
-The original ``_register_outbox_dispatcher()`` (S64 W3 cutover) lives here
+The original ``_register_outbox_dispatcher`` (cutover) lives here
 and is re-exported from ``lifespan.py`` for backward compatibility
 (existing test ``test_outbox_dispatcher_cutover.py`` references it).
 """
@@ -43,16 +43,16 @@ __all__ = ("_register_outbox_dispatcher", "run_startup")
 
 
 # ─────────────────────────────────────────────────────────────────────────────
-# Outbox dispatcher cutover (S64 W3) — moved from lifespan.py
+# Outbox dispatcher cutover — moved from lifespan.py
 # ─────────────────────────────────────────────────────────────────────────────
 
 
 async def _start_event_bus(app: FastAPI) -> None:
-    """S133 W4 — стартует EventBus при включённом флаге.
+    """стартует EventBus при включённом флаге.
 
     ponytail: minimal wiring. Если Redis недоступен — log+continue,
     DSL-процессор fallback'ит на ``exchange.properties``.
-    S46 fix: bus.start() обёрнут в asyncio.timeout(5) — FastStream Redis
+    bus.start обёрнут в asyncio.timeout(5) — FastStream Redis
     broker падает с TimeoutError (BaseException) при недоступном Redis,
     штатный except Exception не ловит. Ловим BaseException.
     """
@@ -81,13 +81,13 @@ async def _start_event_bus(app: FastAPI) -> None:
 
 
 async def _register_outbox_dispatcher(app: FastAPI) -> None:
-    """S64 W3 — outbox dispatcher cutover: legacy worker ↔ new dispatcher.
+    """outbox dispatcher cutover: legacy worker ↔ new dispatcher.
 
     Под feature flag-ом ``outbox_settings.enabled`` (default OFF):
 
     * **False** (default) → ``start_outbox_worker()`` (legacy APScheduler,
       не multi-instance safe, см. ``outbox_worker.py``).
-    * **True** → ``start_outbox_dispatcher()`` (S64 W1+W3: multi-instance
+    * **True** → ``start_outbox_dispatcher`` (multi-instance
       safe через ``claim_pending`` с advisory lock + FOR UPDATE SKIP LOCKED).
 
     Adapter-ы (claim_pending → OutboxEvent, OutboxEvent → mark_sent)
@@ -101,7 +101,7 @@ async def _register_outbox_dispatcher(app: FastAPI) -> None:
         from src.backend.core.config.services.outbox import outbox_settings
 
         if outbox_settings.enabled:
-            # S64 W3: новый OutboxDispatcher path (multi-instance safe).
+            # новый OutboxDispatcher path (multi-instance safe).
             # Worker ID: HOSTNAME env (K8s pod name) → socket.gethostname()
             import os as _os
             import socket as _socket
@@ -128,7 +128,7 @@ async def _register_outbox_dispatcher(app: FastAPI) -> None:
             async def _pending_source(limit: int) -> _Sequence[OutboxEvent]:
                 """Adapter: claim_pending (W1) → OutboxEvent list.
 
-                Использует S64 W1 claim_pending (advisory lock +
+                Использует claim_pending (advisory lock +
                 FOR UPDATE SKIP LOCKED) → multi-instance safe.
                 Кодирует ``outbox_msg_id:<N>`` в ``correlation_id``
                 для последующего ack (OutboxEvent не имеет ``id``/``headers``).
@@ -169,7 +169,7 @@ async def _register_outbox_dispatcher(app: FastAPI) -> None:
                         return
 
             async def _deliverer(event: OutboxEvent) -> None:
-                """Adapter: reuse legacy ``_publish`` (K8/F2 Wave 2)."""
+                """Adapter: reuse legacy ``_publish`` (K8/F2)."""
                 await _publish(
                     event.action,
                     event.payload,
@@ -211,7 +211,7 @@ async def _register_outbox_dispatcher(app: FastAPI) -> None:
 
 
 async def run_startup(app: FastAPI, task_registry: object) -> None:
-    r"""Sprint 15 P1-12: thin orchestrator — iterates STARTUP_PHASES list.
+    r"""thin orchestrator — iterates STARTUP_PHASES list.
 
     Фазы выделены в :mod:\ (observability/infrastructure/services).
     Каждая фаза — async def _phase_*(app: FastAPI) -> None.

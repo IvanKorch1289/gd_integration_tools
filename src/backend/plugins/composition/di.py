@@ -28,7 +28,7 @@ if TYPE_CHECKING:
 
     from src.backend.core.interfaces.watermark_store import WatermarkStore
     from src.backend.core.security.authorization_gateway import (
-        AuthorizationGateway,  # Cycle-19 (D-AUDIT-1907): forward-ref для get_authorization_gateway
+        AuthorizationGateway,  # (D-AUDIT-1907): forward-ref для get_authorization_gateway
     )
     from src.backend.dsl.engine.plugin_registry import ProcessorPluginRegistry
     from src.backend.dsl.engine.tracer import ExecutionTracer
@@ -48,7 +48,7 @@ __all__ = (
     "_get_from_app_state",
     "app_state_singleton",
     "get_api_key_manager",
-    # Round 88: AuthorizationGateway Depends (Sprint 1 K5).
+    # AuthorizationGateway Depends.
     "get_authorization_gateway",
     "get_langfuse_client",
     "get_mqtt_handler",
@@ -100,10 +100,10 @@ def register_app_state(app: FastAPI) -> None:
     app.state.slo_tracker = SLOTracker()
     app.state.pool_monitor = PoolMonitor()
     app.state.langfuse_client = LangFuseClient()
-    # Sprint 1.3: единый security-wired AIGateway singleton (L5 Security Chain).
+    # единый security-wired AIGateway singleton (L5 Security Chain).
     # Регистрация в composition root гарантирует, что production
-    # AIGatewayProductionWiringError (S177 M2) никогда не сработает
-    # на composition-root singleton. См. SPRINT_PLAN_9_10.md Sprint 1.3.
+    # AIGatewayProductionWiringError никогда не сработает
+    # на composition-root singleton. См. SPRINT_PLAN_9_10.md.
     # Дубликат этого блока (он выполнялся дважды подряд) удалён.
     from src.backend.core.di.providers.ai import get_ai_gateway_provider
 
@@ -126,25 +126,25 @@ def register_app_state(app: FastAPI) -> None:
 
     app.state.vault_refresher = VaultSecretRefresher()
 
-    # Round 88: AuthorizationGateway singleton registration (Sprint 1 K5).
+    # AuthorizationGateway singleton registration.
     # До этого: app.state.authorization_gateway отсутствовал → PolicyMixin
     # _resolve_authz_gateway всегда возвращал None → LLM policy-gate работал
     # только в fail-closed режиме. Регистрация как lazy singleton:
     # создаётся один раз при старте, переиспользуется в каждом request.
-    # B-12 fix (cycle 37): production wiring OPA/Casbin в composition root.
+    # B-12 fix: production wiring OPA/Casbin в composition root.
     from src.backend.core.security.authorization_gateway import AuthorizationGateway
     from src.backend.services.admin._capability_adapter import FacadeCapabilityAdapter
     from src.backend.services.capabilities.facade import get_capability_facade
 
-    # B-12 fix (cycle 37): инстанциация OPA/Casbin только при явной активации
+    # B-12 fix: инстанциация OPA/Casbin только при явной активации
     # через ``policy_settings.engine_enabled`` (default OFF на dev/dev_light).
     # На prod-профиле YAML-overlay поднимает флаг → реальные движки подцепляются.
-    # B-20 fix (cycle 38): auth_policies fail-loud при engine_enabled=True
+    # B-20 fix: auth_policies fail-loud при engine_enabled=True
     # без сконфигурированных OPA/Casbin (fake-active security). До этого
     # silent skip log-warning при пустых URL приводил к регистрации
     # AuthorizationGateway с пустой policies chain → LLM policy-gate работал
     # только в fail-closed capability-check. На prod-профиле это становится
-    # P0: разрешает prod запуск с engine_enabled=True, но без фактически
+    # разрешает prod запуск с engine_enabled=True, но без фактически
     # работающих policy-движков. Каждый движок по-прежнему опционален
     # (OPA-only / Casbin-only — валидные конфигурации), но ОБА пустыми
     # быть не могут.
@@ -154,7 +154,7 @@ def register_app_state(app: FastAPI) -> None:
 
         if policy_settings.engine_enabled:
             if not policy_settings.opa_url and not policy_settings.casbin_model_path:
-                # B-20 fix (cycle 38): fail-loud — production-wiring с
+                # B-20 fix: fail-loud — production-wiring с
                 # engine_enabled=True обязан иметь хотя бы один policy-engine.
                 from src.backend.core.errors import ProductionWiringError
 
@@ -204,7 +204,7 @@ def register_app_state(app: FastAPI) -> None:
                 bool(policy_settings.casbin_model_path),
             )
     except ProductionWiringError:
-        # B-20 fix (cycle 38): production-wiring ошибки пробрасываются
+        # B-20 fix: production-wiring ошибки пробрасываются
         # наружу — fail-loud запрещает fake-active security.
         raise
     except Exception as _pol_exc:
@@ -223,7 +223,7 @@ def register_app_state(app: FastAPI) -> None:
         policies=tuple(auth_policies),
     )
 
-    # W14.5: durable WatermarkStore — выбор бэкенда (memory/postgres) по
+    # durable WatermarkStore — выбор бэкенда (memory/postgres) по
     # ``WatermarkSettings``. PG-вариант берёт главный session_manager;
     # memory не требует БД и пригоден для dev_light/тестов.
     from src.backend.core.config.services.watermark import (
@@ -245,8 +245,8 @@ def register_app_state(app: FastAPI) -> None:
         mqtt_settings = MqttSettings(enabled=False)
     app.state.mqtt_handler = MqttHandler(mqtt_settings)
 
-    # B-17 fix (cycle 37): production fail-loud DLQ wiring для CDCClient.
-    # До этого setter ``set_dlq_writer`` существовал (S176 cycle 33 B-02),
+    # B-17 fix: production fail-loud DLQ wiring для CDCClient.
+    # До этого setter ``set_dlq_writer`` существовал (B-02),
     # но никем не вызывался → silent event loss при сбое callback/dispatch.
     # Подключаем InboxDLQWriter к singleton CDCClient через тот же
     # session_factory, что и outbox DLQ handler.
@@ -330,7 +330,7 @@ async def get_mqtt_handler(request: Request) -> MqttHandler:
     return request.app.state.mqtt_handler
 
 
-# Round 88: FastAPI Depends wrapper для AuthorizationGateway (Sprint 1 K5).
+# FastAPI Depends wrapper для AuthorizationGateway.
 # Test requires asyncio.iscoroutinefunction(di.get_authorization_gateway) → True.
 async def get_authorization_gateway(request: Request) -> AuthorizationGateway:
     """Возвращает AuthorizationGateway из app.state (FastAPI Depends)."""
@@ -347,6 +347,6 @@ async def get_watermark_store(request: Request) -> WatermarkStore:
     return request.app.state.watermark_store
 
 
-# NOTE: Sprint 7 audit — удалена shadowed duplicate ``get_authorization_gateway``.
+# NOTE: audit — удалена shadowed duplicate ``get_authorization_gateway``.
 # Python "last wins" — actual behavior всегда uses 1st определение (line 320, FastAPI Depends wrapper).
 # Если нужен доступ с более детальным error handling — использовать :func:`src.backend.core.di.app_state.get_app_ref`.

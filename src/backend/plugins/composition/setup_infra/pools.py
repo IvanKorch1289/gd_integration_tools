@@ -1,5 +1,5 @@
 # ruff: noqa: F401 — false positive (optional-import probe / re-export / availability check)
-"""S60 W3 — pools.py part of setup_infra decomp.
+"""pools.py part of setup_infra decomp.
 
 Funcs: _register_pools_in_unified_manager, _warmup_connection_pools, _redis_enabled, _s3_enabled, _clickhouse_enabled.
 
@@ -25,7 +25,7 @@ app_logger = get_logger("application")
 
 
 async def _register_pools_in_unified_manager() -> None:
-    """S37.2: Register connection pools in UnifiedPoolManager.
+    """Register connection pools in UnifiedPoolManager.
 
     Provides centralised metrics and health-check aggregation for
     all backend pools.
@@ -102,7 +102,7 @@ async def _register_pools_in_unified_manager() -> None:
         except Exception as exc:
             app_logger.debug("UnifiedPoolManager clickhouse skipped: %s", exc)
 
-    # S90 W1: MongoDB (FINAL_REPORT_V3 #5).
+    # MongoDB (FINAL_REPORT_V3 #5).
     if _mongo_enabled():
         try:
             mongo_client = get_mongo_client()
@@ -116,7 +116,7 @@ async def _register_pools_in_unified_manager() -> None:
         except Exception as exc:
             app_logger.debug("UnifiedPoolManager mongodb skipped: %s", exc)
 
-    # S90 W2: Elasticsearch (FINAL_REPORT_V3 #5).
+    # Elasticsearch (FINAL_REPORT_V3 #5).
     if _es_enabled():
         try:
             es_client = get_elasticsearch_client()
@@ -130,14 +130,14 @@ async def _register_pools_in_unified_manager() -> None:
         except Exception as exc:
             app_logger.debug("UnifiedPoolManager elasticsearch skipped: %s", exc)
 
-    # S181: SMTP pool registration (was missing from registry).
+    # SMTP pool registration (was missing from registry).
     try:
         from src.backend.infrastructure.clients.transport.smtp import get_smtp_client
 
         smtp_client = get_smtp_client()
 
         async def _ping_smtp() -> None:
-            # S189 fix: НЕ вызываем test_connection() — он отправляет
+            # НЕ вызываем test_connection — он отправляет
             # реальное письмо (side-effect). Используем noop() чтобы избежать
             # spam при каждом health-check tick (обычно 10s interval).
             return None
@@ -146,7 +146,7 @@ async def _register_pools_in_unified_manager() -> None:
     except Exception as exc:
         app_logger.debug("UnifiedPoolManager smtp skipped: %s", exc)
 
-    # S181: IMAP pool registration.
+    # IMAP pool registration.
     try:
         from src.backend.infrastructure.clients.transport.imap_pool import (
             ImapConnectionPool,
@@ -161,7 +161,7 @@ async def _register_pools_in_unified_manager() -> None:
     except Exception as exc:
         app_logger.debug("UnifiedPoolManager imap skipped: %s", exc)
 
-    # S181: NATS pool registration.
+    # NATS pool registration.
     try:
         from src.backend.infrastructure.clients.transport.nats_pool import (
             NatsConnectionPool,
@@ -184,7 +184,7 @@ async def _register_pools_in_unified_manager() -> None:
     except Exception as exc:
         app_logger.debug("UnifiedPoolManager nats_main skipped: %s", exc)
 
-    # S181: EventBus pool registration.
+    # EventBus pool registration.
     try:
         from src.backend.infrastructure.clients.messaging.event_bus import get_event_bus
 
@@ -199,7 +199,7 @@ async def _register_pools_in_unified_manager() -> None:
     except Exception as exc:
         app_logger.debug("UnifiedPoolManager eventbus skipped: %s", exc)
 
-    # S80 W2: LiteLLM Gateway (FINAL_REPORT_V2 P1 #6).
+    # LiteLLM Gateway (FINAL_REPORT_V2 P1 #6).
     # LiteLLM SDK manages connections internally (no native pool),
     # so we register as LOGICAL pool with custom ping (model list
     # query as liveness check).
@@ -217,7 +217,7 @@ async def _register_pools_in_unified_manager() -> None:
     except Exception as exc:
         app_logger.debug("UnifiedPoolManager litellm skipped: %s", exc)
 
-    # S90 W3: Kafka producer (FINAL_REPORT_V3 #5) — DI-injected, optional.
+    # Kafka producer (FINAL_REPORT_V3 #5) — DI-injected, optional.
     # Deferred to S91+ — Kafka producer is a per-component dependency
     # (KafkaDLQWriter takes it via __init__), not a centralised singleton.
     # Central registration would require a new accessor (e.g. get_kafka_producer)
@@ -227,7 +227,7 @@ async def _register_pools_in_unified_manager() -> None:
     except ImportError:
         pass
 
-    # S181 I-1.2: Kafka pool registration через DI (best-effort).
+    # I-1.2: Kafka pool registration через DI (best-effort).
     # Регистрирует Kafka producer pool если доступен (через FastStream/aiokafka).
     # Pool registered как LOGICAL pool с custom ping_fn для liveness check.
     try:
@@ -242,7 +242,7 @@ async def _register_pools_in_unified_manager() -> None:
     except Exception as exc:
         app_logger.debug("UnifiedPoolManager kafka registration skipped: %s", exc)
 
-    # S191 fix: register missing pools — Browser, JupyterHub, Antivirus,
+    # register missing pools — Browser, JupyterHub, Antivirus,
     # Vault, SearchProviders. HttpUpstream profiles registered separately
     # via ConnectorRegistry (not UnifiedPoolManager).
 
@@ -366,7 +366,7 @@ async def _start_mongo_client() -> None:
 
 
 async def _warmup_connection_pools() -> None:
-    """Pre-spin connection pools после initialize-фазы (S9 K2 W3, wired S10).
+    """Pre-spin connection pools после initialize-фазы.
 
     Запускается после ``db_async_pool_main``/``db_async_pool_external``/
     ``redis``/``clickhouse_client`` — все пулы уже подключены, но физических
@@ -417,7 +417,7 @@ async def _warmup_connection_pools() -> None:
         timeout_seconds=5.0,
     ).warmup()
 
-    # Cycle 172 (MEDIUM-10): пулы **внешних** БД не прогревались вовсе —
+    # (MEDIUM-10): пулы **внешних** БД не прогревались вовсе
     # ``ExternalDatabaseRegistry.initialize_all_pools()`` существовал, но не
     # имел ни одного вызывающего. Теперь прогрев внешних профилей идёт
     # после основных пулов, чтобы cold-start первого запроса к внешней БД
@@ -479,7 +479,7 @@ def _clickhouse_enabled() -> bool:
 
 
 def _mongo_enabled() -> bool:
-    """S90 W1 — MongoDB integration enablement guard.
+    """MongoDB integration enablement guard.
 
     Управляется ``settings.mongo.enabled`` (default ``True`` для production).
     """
@@ -489,7 +489,7 @@ def _mongo_enabled() -> bool:
 
 
 def _es_enabled() -> bool:
-    """S90 W2 — Elasticsearch integration enablement guard.
+    """Elasticsearch integration enablement guard.
 
     Управляется ``settings.elasticsearch.enabled`` (default ``False``).
     """

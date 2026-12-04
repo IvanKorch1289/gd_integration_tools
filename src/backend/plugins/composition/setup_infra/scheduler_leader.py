@@ -1,7 +1,5 @@
-"""S71 W2 — extracted из ``setup_infra.py`` (orphan file).
-
-S64 W2 — distributed leader election для APScheduler.
-S71 W3 — TD-S64-W2 closure: lock auto-extend через background heartbeat.
+"""distributed leader election для APScheduler.
+TD-S64-W2 closure: lock auto-extend через background heartbeat.
 
 Используется в :func:`perform_infrastructure_operation` startup-фазе
 для multi-instance safety (только 1 инстанс становится scheduler leader'ом).
@@ -17,9 +15,9 @@ from src.backend.core.utils.task_registry import get_task_registry
 
 app_logger = get_logger("application")
 
-# S64 W2: distributed leader election для APScheduler.
+# distributed leader election для APScheduler.
 # TTL=300s (5 min) — leader-renewal window.
-# S71 W3: TTL auto-extends every TTL/5=60s через background heartbeat task
+# TTL auto-extends every TTL/5=60s через background heartbeat task
 # (TD-S64-W2 closure). Если leader dies → heartbeat dies → TTL expires
 # через ≤60s → другой instance берёт lock (best-case 60s downtime,
 # worst-case 5 min if lock acquired, no refresh).
@@ -38,9 +36,9 @@ _scheduler_lock_handle: Any = None  # RedisLock instance для extend()
 
 
 async def _start_scheduler_with_leader_election() -> None:
-    """S64 W2 — distributed leader election для APScheduler (multi-instance safe).
+    """distributed leader election для APScheduler (multi-instance safe).
 
-    S71 W3 update: lock удерживается **на всё время работы scheduler'а**
+    update: lock удерживается **на всё время работы scheduler'а**
     (не только на время ``start()``) — manual ``acquire()`` + background
     ``extend()`` heartbeat. ``distributed_lock`` context manager НЕ
     подходит (release при выходе из ``async with``).
@@ -55,7 +53,7 @@ async def _start_scheduler_with_leader_election() -> None:
     3. Если lock NOT acquired → log "skip" + return. APScheduler на
        этом инстансе НЕ стартует (no orphan jobs).
 
-    **Auto-extend гарантии** (S71 W3):
+    **Auto-extend гарантии**:
 
     * Heartbeat interval = TTL/5 = 60s. Lock TTL = 300s.
     * До 4 consecutive heartbeat failures tolerated (последняя renewal
@@ -66,10 +64,10 @@ async def _start_scheduler_with_leader_election() -> None:
     * Trade-off: race window ≤60s между leader death и detection
       (acceptable для cron-уровня, не для in-flight requests).
 
-    **Backward compat** (S64 W2 design): если Redis недоступен,
+    **Backward compat** (design): если Redis недоступен,
     ``RedisLock.acquire()`` возвращает ``True`` (fail-open, см.
     infra/clients/storage/redis_lock.py:48) → ВСЕ инстансы стартуют
-    scheduler. Prod fix (S65+) — fail-closed в RedisLock.
+    scheduler. Prod fix — fail-closed в RedisLock.
     """
     global _scheduler_leader_acquired, _scheduler_heartbeat_task
     global _scheduler_lock_handle
@@ -105,7 +103,7 @@ async def _start_scheduler_with_leader_election() -> None:
         get_scheduler_manager,
     )
 
-    # S71 W3: start heartbeat BEFORE scheduler, чтобы lock не expired
+    # start heartbeat BEFORE scheduler, чтобы lock не expired
     # до того, как scheduler начнёт работать.
     _scheduler_heartbeat_task = get_task_registry().create_task(
         _scheduler_heartbeat_loop(), name="scheduler-leader-heartbeat"
@@ -114,7 +112,7 @@ async def _start_scheduler_with_leader_election() -> None:
 
 
 async def _scheduler_heartbeat_loop() -> None:
-    """S71 W3 — background task, renews leader lock каждые TTL/5 секунд.
+    """background task, renews leader lock каждые TTL/5 секунд.
 
     Lifecycle: создаётся в :func:`_start_scheduler_with_leader_election`
     (только если этот инстанс — leader), отменяется в
@@ -168,14 +166,14 @@ async def _scheduler_heartbeat_loop() -> None:
 
 
 async def _stop_scheduler_if_leader() -> None:
-    """S64 W2 — symmetric shutdown: только leader вызывает ``scheduler.stop()``.
+    """symmetric shutdown: только leader вызывает ``scheduler.stop``.
 
     APScheduler бросает :class:`apscheduler.schedulers.SchedulerNotRunningError`
     при попытке ``stop()`` на уже остановленном (или никогда не
     стартовавшем) scheduler'е. Non-leader инстансы никогда не
     стартовали scheduler → должны skip stop.
 
-    S71 W3 update: отменяет heartbeat task и release'ит lock (если был
+    update: отменяет heartbeat task и release'ит lock (если был
     acquired). Lock release — best-effort, не raise на shutdown.
     """
     global _scheduler_leader_acquired, _scheduler_heartbeat_task

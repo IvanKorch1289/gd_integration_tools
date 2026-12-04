@@ -1,4 +1,4 @@
-"""S60 W3 — lifecycle.py part of setup_infra decomp.
+"""lifecycle.py part of setup_infra decomp.
 
 Funcs: _register_default_degradation_features, perform_infrastructure_operation, starting, ending.
 
@@ -59,7 +59,7 @@ def _register_default_degradation_features() -> None:
     )
 
     registry = get_graceful_degradation_registry()
-    app_logger = get_logger("application")  # S62 W5: was get_log_manager()
+    app_logger = get_logger("application")
 
     async def _unsupported_full(*_: Any, **__: Any) -> None:
         # Заглушка — owner feature'а обязан явно зарегистрировать
@@ -108,7 +108,7 @@ async def perform_infrastructure_operation(components: list[OperationItem]) -> N
     - при первой критической ошибке выполнение прерывается;
     - подробности ошибки логируются в app_logger.
     """
-    app_logger = get_logger("application")  # S62 W5: was get_log_manager()
+    app_logger = get_logger("application")
     for name, operation, enabled_check in components:
         if enabled_check is not None and not enabled_check():
             app_logger.info(
@@ -181,7 +181,7 @@ async def ending() -> None:
 
 
 async def _register_agent_security_workflow_hooks() -> None:
-    """S189: register AgentSecurityFramework workflow hooks.
+    """register AgentSecurityFramework workflow hooks.
 
     До этого hooks были определены, но никогда не регистрировались в
     production startup — только в тестах. Это значит banking/RPA/code/data_export
@@ -232,14 +232,13 @@ async def _register_agent_security_workflow_hooks() -> None:
 
 
 async def _start_pool_monitors() -> None:
-    """Запустить фоновые мониторы пулов (S173 P0 fix).
+    """Запустить фоновые мониторы пулов.
 
     Без этого вызова :class:`PoolHealthMonitor` не активен — health-check
     пулов работает только при первом get_metrics() вызове. После добавления
     мониторы стартуют при старте приложения и дают early-warning об исчерпании
     пулов / idle timeouts.
 
-    S173: добавлено как critical fix после Infrastructure audit (start_monitors
     не вызывался → health monitors оставались незапущенными).
     """
     from src.backend.infrastructure.clients.unified_pool_manager import (
@@ -252,7 +251,7 @@ async def _start_pool_monitors() -> None:
 
 
 async def _build_temporal_activities() -> list[Any]:
-    """D-AUDIT-704 fix (cycle 7): собрать Temporal activity-list для Worker.
+    """D-AUDIT-704 fix: собрать Temporal activity-list для Worker.
 
     ADR-0395:Worker должен получать **все** activity-функции, на которые
     ссылаются скомпилированные workflow-декларации, а не только две
@@ -379,7 +378,7 @@ def _load_workflow_declarations_for_worker() -> list[Any]:
 
 
 async def _start_temporal_worker_runtime_with_activities() -> None:
-    """D-AUDIT-704 fix (cycle 7): wire ActivityBridge в production lifespan.
+    """D-AUDIT-704 fix: wire ActivityBridge в production lifespan.
 
     Обёртка вокруг :func:`start_temporal_worker_runtime`, которая
     собирает activity-list (ActivityBridge + все activity шагов
@@ -405,7 +404,7 @@ async def _start_temporal_worker_runtime_with_activities() -> None:
 
 
 async def _start_config_hot_reload() -> None:
-    """D-AUDIT-A12-06 fix (cycle 1): wire ConfigHotReloader в production lifespan.
+    """D-AUDIT-A12-06 fix: wire ConfigHotReloader в production lifespan.
 
     Без этого вызова hot-reload оставался dead code — ConfigHotReloader
     никогда не вызывал watch()/start() в production. Операторы не могли
@@ -462,7 +461,7 @@ async def _start_config_hot_reload() -> None:
 
 
 async def _stop_config_hot_reload() -> None:
-    """D-AUDIT-A12-06 fix (cycle 1): stop ConfigHotReloader в lifespan shutdown."""
+    """D-AUDIT-A12-06 fix: stop ConfigHotReloader в lifespan shutdown."""
     from src.backend.core.config.hot_reload import get_hot_reloader
 
     reloader = get_hot_reloader()
@@ -548,22 +547,22 @@ starting_operations: list[OperationItem] = [
     ),
     ("register_health_checks", _register_health_checks, None),
     ("register_pools_in_unified_manager", _register_pools_in_unified_manager, None),
-    ("start_mongo_client", _start_mongo_client, None),  # P0: до ensure_indexes
+    ("start_mongo_client", _start_mongo_client, None),  # до ensure_indexes
     ("warmup_connection_pools", _warmup_connection_pools, None),
-    ("start_pool_monitors", _start_pool_monitors, None),  # S173: critical fix
-    # S189: register AgentSecurityFramework workflow hooks (banking/rpa/code/data)
+    ("start_pool_monitors", _start_pool_monitors, None),  # critical fix
+    # register AgentSecurityFramework workflow hooks (banking/rpa/code/data)
     (
         "register_agent_security_workflow_hooks",
         _register_agent_security_workflow_hooks,
         None,
     ),
-    # D-AUDIT-A12-06 fix (cycle 1): wire ConfigHotReloader в production lifespan
+    # D-AUDIT-A12-06 fix: wire ConfigHotReloader в production lifespan
     ("start_config_hot_reload", _start_config_hot_reload, None),
     # A2 (ADR-0385): wire VaultSecretRefresher — фоновая ротация секретов.
     ("start_vault_secret_refresher", _start_vault_secret_refresher, None),
     ("init_workflow_audit_sink", _init_workflow_audit_sink, _clickhouse_enabled),
-    # D-A8-04 fix (cycle 1): wire TemporalWorkerRuntime в production lifespan.
-    # D-AUDIT-704 fix (cycle 7): обёртка с activity-list (ActivityBridge +
+    # D-A8-04 fix: wire TemporalWorkerRuntime в production lifespan.
+    # D-AUDIT-704 fix: обёртка с activity-list (ActivityBridge +
     # register_langgraph_checkpoint_activities) — без этого Worker
     # стартовал с activities=[] и workflow.execute_activity падал с
     # ActivityNotRegisteredError.
@@ -584,11 +583,11 @@ starting_operations: list[OperationItem] = [
 ending_operations: list[OperationItem] = [
     ("close_workflow_audit_sink", _close_workflow_audit_sink, None),
     ("stop_scheduler_if_leader", _stop_scheduler_if_leader, None),
-    # D-AUDIT-A12-06 fix (cycle 1): stop ConfigHotReloader в shutdown
+    # D-AUDIT-A12-06 fix: stop ConfigHotReloader в shutdown
     ("stop_config_hot_reload", _stop_config_hot_reload, None),
     # A2 (ADR-0385): stop VaultSecretRefresher в shutdown
     ("stop_vault_secret_refresher", _stop_vault_secret_refresher, None),
-    # D-A8-04 fix (cycle 1): graceful stop TemporalWorkerRuntime.
+    # D-A8-04 fix: graceful stop TemporalWorkerRuntime.
     ("stop_temporal_worker_runtime", stop_temporal_worker_runtime, None),
 ]
 
@@ -645,7 +644,7 @@ def _build_infrastructure_operations() -> list[LifecycleOperation]:
             start=_register_pools_in_unified_manager,
         ),
         LifecycleOperation(
-            # P0: до warmup — Mongo поднимается раньше прогрева пулов.
+            # до warmup — Mongo поднимается раньше прогрева пулов.
             name="start_mongo_client",
             phase=_INFRASTRUCTURE_PHASE,
             start=_start_mongo_client,
@@ -657,14 +656,14 @@ def _build_infrastructure_operations() -> list[LifecycleOperation]:
             dependencies=("start_mongo_client",),
         ),
         LifecycleOperation(
-            # S173: мониторы пулов имеют смысл только после их регистрации.
+            # мониторы пулов имеют смысл только после их регистрации.
             name="start_pool_monitors",
             phase=_INFRASTRUCTURE_PHASE,
             start=_start_pool_monitors,
             dependencies=("register_pools_in_unified_manager",),
         ),
         LifecycleOperation(
-            # S189 / SECURITY-P0-004: banking/rpa/code/data_export hooks.
+            # SECURITY-P0-004: banking/rpa/code/data_export hooks.
             # REQUIRED: ранее сбой регистрации глотался, и приложение стартовало
             # без исполняемых security-хуков.
             name="register_agent_security_workflow_hooks",

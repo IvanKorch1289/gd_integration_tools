@@ -1,11 +1,11 @@
-"""Sprint 15 P1-12: observability startup phases.
+"""observability startup phases.
 
 Phases:
 - :func:`phase_otel_traces` — OTel TracerProvider baseline (OTEL_ENABLED env)
 - :func:`phase_otel_metrics` — OTel MeterProvider (OTLP_METRICS_ENABLED env)
-- :func:`phase_config_validator` — cross-settings ConfigValidator (Sprint 16 B-2)
+- :func:`phase_config_validator` — cross-settings ConfigValidator (B-2)
 - :func:`phase_sentry_init` — Sentry error tracking init (graceful)
-- :func:`phase_logsink_router` — LogSink router (Wave 2.5)
+- :func:`phase_logsink_router` — LogSink router
 - :func:`phase_audit_hmac_verify` — periodic Audit HMAC-chain verify (B-series FIX-H5)
 """
 
@@ -65,7 +65,7 @@ async def phase_otel_metrics(app: FastAPI) -> None:  # noqa: ARG001
 
 
 async def phase_config_validator(app: FastAPI) -> None:  # noqa: ARG001
-    """Cross-settings ConfigValidator (Sprint 16 Wave 3, CP-24, B-2, B-9).
+    """Cross-settings ConfigValidator (CP-24, B-2, B-9).
 
     Hard errors (ProductionConfigError) propagate; other exceptions log+continue.
     """
@@ -126,7 +126,7 @@ async def phase_sentry_init(app: FastAPI) -> None:  # noqa: ARG001
 
 
 async def phase_logsink_router(app: FastAPI) -> None:  # noqa: ARG001
-    """LogSink router (Wave 2.5) — multi-sink log routing."""
+    """LogSink router — multi-sink log routing."""
     try:
         from src.backend.infrastructure.observability.logsink import (  # type: ignore[import-not-found,import-untyped]
             init_logsink_router,

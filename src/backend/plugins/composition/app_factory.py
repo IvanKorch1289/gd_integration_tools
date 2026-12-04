@@ -53,7 +53,7 @@ def create_app() -> FastAPI:
         app = create_app()
         uvicorn.run(app)
     """
-    # Cycle 161 audit — централизованная инициализация logging-стека ДО
+    # централизованная инициализация logging-стека ДО
     # создания FastAPI app и middleware stack. Без этого:
     #  - structlog backend auto-detected, но SinkRouter НЕ активен →
     #    events НЕ доходят до ConsoleJson/DiskRotating/GraylogGelf.
@@ -61,7 +61,7 @@ def create_app() -> FastAPI:
     # После вызова: profile-based router активен, события fan-out'ятся
     # во все настроенные sink-и. См. ADR-0351 § Phase 2.
     #
-    # Cycle 162 fix: Settings-driven init — все параметры из settings.
+    # Settings-driven init — все параметры из settings.
     #  - level: settings.logging.level (LogStorageSettings.level).
     #  - environment: settings.app.environment ("development" / "production" / "staging").
     #  - profile: get_active_profile() (читает env APP_PROFILE) — НЕ
@@ -138,8 +138,8 @@ def _configure_application_components(app: FastAPI) -> None:
     # Middleware для обработки запросов
     setup_middlewares(app=app)
 
-    # D-AUDIT-20807 fix (cycle 216): mount MCP HTTP transport ВНУТРИ
-    # create_app() (а не module-level в main.py). Cycle 215 investigation
+    # D-AUDIT-20807 fix: mount MCP HTTP transport ВНУТРИ
+    # create_app (а не module-level в main.py). investigation
     # обнаружил что granian/uvicorn импортирует ТОЛЬКО атрибут `app`
     # (через "src.backend.main:app"), НЕ module body — поэтому
     # module-level _mount_mcp_http() вызов НЕ выполняется в runtime.
@@ -167,19 +167,19 @@ def _configure_application_components(app: FastAPI) -> None:
 
 
 def _mount_mcp_http(app: FastAPI) -> None:
-    """Mount FastMCP HTTP transport в FastAPI app (cycle 209-216, D-AUDIT-20803+).
+    """Mount FastMCP HTTP transport в FastAPI app (216, D-AUDIT-20803+).
 
     Вызывается из ``_configure_application_components()`` (НЕ module-level
     в main.py) потому что granian/uvicorn импортирует ТОЛЬКО атрибут
     ``app`` (через "src.backend.main:app"), НЕ module body — module-level
-    вызовы НЕ выполняются в runtime (D-AUDIT-20807, cycle 216).
+    вызовы НЕ выполняются в runtime (D-AUDIT-20807).
 
     Ponytail: 1 функция, 1 mount point. Skip если ``mcp_settings.http_enabled=False``.
     """
     # Логирование структурированное, а не print() — print() запрещён
     # правилами проекта и загрязнял stdout при каждом импорте.
     #
-    # Почему раньше стоял print (D-AUDIT-20810, cycle 217): казалось, что
+    # Почему раньше стоял print (D-AUDIT-20810): казалось, что
     # granian-воркеры фильтруют вызовы get_logger. Проверено пробой:
     # ``get_logger(...).warning(...)`` в этой точке ДОХОДИТ до stdout,
     # а ``.info(...)`` — нет (на момент вызова create_app уровень логирования
@@ -211,10 +211,10 @@ def _mount_mcp_http(app: FastAPI) -> None:
         )
         app.mount(mcp_settings.bind_path, mcp_asgi)
         log.info("MCP HTTP transport смонтирован на %s", mcp_settings.bind_path)
-        # D-AUDIT-20804 (cycle 210): disable redirect_slashes (см. main.py history).
+        # D-AUDIT-20804: disable redirect_slashes (см. main.py history).
         app.router.redirect_slashes = False
 
-        # D-AUDIT-20809 (cycle 217): REMOVED lifespan replace (combined
+        # D-AUDIT-20809: REMOVED lifespan replace (combined
         # lifespan raised RuntimeError → ASGI Lifespan errored → granian
         # warnings). Правильный fix требует research integration с
         # Starlette lifespan events. Пока mount проходит без lifespan
@@ -237,13 +237,13 @@ def _configure_business_routers(app: FastAPI) -> None:
 
     from src.backend.entrypoints.filewatcher.watcher_routes import watcher_router
 
-    # S27 Wave 3: admin-react API bridge — редирект /api/admin/* → /api/v1/admin/*
+    # admin-react API bridge — редирект /api/admin/* → /api/v1/admin/*
     # admin-react вызывает /api/admin/<path>, но реальное API на /api/v1/admin/<path>
     # 303 See Other: семантически корректен для temporary redirect, POST→GET
     # избегает риска повторной отправки body (307 сохраняет метод)
     _admin_bridge_router = APIRouter()
 
-    # Sprint 29: 5 separate functions to avoid duplicate Operation ID warning.
+    # 5 separate functions to avoid duplicate Operation ID warning.
     # Был 1 функция с api_route(methods=[...]) — FastAPI создаёт 1 op_id на все methods → conflict.
     @_admin_bridge_router.get(
         "/api/admin/{path:path}", operation_id="admin_legacy_redirect_get"
@@ -328,14 +328,14 @@ def _configure_business_routers(app: FastAPI) -> None:
     # Основное API приложения
     app.include_router(get_v1_routers(), prefix="/api/v1")
 
-    # Wave 1.2 (Roadmap V10): REST auto-loop. Регистрируем все
+    # (Roadmap V10): REST auto-loop. Регистрируем все
     # зарегистрированные action-handlers (через
     # ``action_handler_registry``), для которых ещё нет HTTP-роута,
     # как авто-эндпоинты на ``/api/v1/auto/<action>``. Идемпотентно —
     # повторный вызов не добавит дубликаты.
     _configure_auto_registered_actions(app)
 
-    # Wave 1.4 (Roadmap V10): GraphQL auto-schema на ``/api/v1/graphql``.
+    # (Roadmap V10): GraphQL auto-schema на ``/api/v1/graphql``.
     # Сосуществует с hand-written ``graphql_router`` на ``/graphql``,
     # покрывает Tier 1/2 actions, у которых ``"graphql"`` в transports.
     _configure_auto_graphql_schema(app)
@@ -381,7 +381,7 @@ def _configure_business_routers(app: FastAPI) -> None:
 
     app.include_router(cdc_router)
 
-    # Express BotX (Wave 4.2)
+    # Express BotX
     from src.backend.entrypoints.express import router as express_router
 
     app.include_router(express_router)
@@ -390,7 +390,7 @@ def _configure_business_routers(app: FastAPI) -> None:
 def _configure_auto_registered_actions(app: FastAPI) -> None:
     """Подключение авто-роутов для action-handlers без явного REST-маршрута.
 
-    Wave 1.2: после регистрации основных бизнес-роутов сканируем
+    после регистрации основных бизнес-роутов сканируем
     ``ActionHandlerRegistry.list_actions()`` и для каждого action без
     соответствующего FastAPI-роута создаём sane-default endpoint на
     ``/api/v1/auto/<action>``.
@@ -429,7 +429,7 @@ def _configure_auto_registered_actions(app: FastAPI) -> None:
             "Wave 1.2: авто-зарегистрировано %d REST-роутов для action-handlers", added
         )
 
-    # P0-2 (cycle 241) + P0-NEW-1 (cycle 242): legacy URL-алиасы для frontend contract.
+    # P0-2 + P0-NEW-1: legacy URL-алиасы для frontend contract.
     # Streamlit вызывает /api/v1/orders/all/, /api/v1/orders/create/ и т.д.
     # Без алиасов → 100% UI страниц получают 404. Подключаем после auto-router.
     try:
@@ -450,7 +450,7 @@ def _configure_auto_registered_actions(app: FastAPI) -> None:
 def _configure_auto_graphql_schema(app: FastAPI) -> None:
     """Подключить Strawberry auto-schema на ``/api/v1/graphql``.
 
-    Wave 1.4 (Roadmap V10): динамически собираем Query/Mutation из
+    (Roadmap V10): динамически собираем Query/Mutation из
     ``ActionMetadata`` (transports содержит ``"graphql"``). Не ломает
     существующий ``graphql_router`` (``/graphql`` остаётся живым).
     Любые ошибки сборки логгируются и не блокируют старт приложения.
@@ -510,7 +510,7 @@ def _configure_root_endpoint(app: FastAPI) -> None:
 
         report = await get_health_aggregator().check_all()
         ok = report.get("status") == "ok"
-        # Sprint 7 P0-6: missing return — function previously returned None, /ready → null.
+        # missing return — function previously returned None, /ready → null.
         # Dead return в readiness_alias (below) был mis-placed refactor artifact.
         return JSONResponse(status_code=200 if ok else 503, content=report)
 
@@ -519,7 +519,7 @@ def _configure_root_endpoint(app: FastAPI) -> None:
         """Alias for /ready (k8s readinessProbe convention)."""
         return await readiness()
 
-    # Sprint 7 P0-2: k8s probe aliases (allowlisted в auth_required.py:48-52
+    # k8s probe aliases (allowlisted в auth_required.py:48-52
     # с самого начала, но routes не были зарегистрированы — /healthz → 401
     # из-за catch-all). Теперь следуем k8s probe convention:
     #   /livez    → /health (liveness)

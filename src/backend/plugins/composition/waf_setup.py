@@ -1,4 +1,4 @@
-"""WAF wiring (Wave 1.4 / S1): глобальный :class:`WafPolicy` + фабрика
+"""WAF wiring: глобальный :class:`WafPolicy` + фабрика
 :class:`OutboundHttpClient` с capability-checked + audit-callback.
 
 Подключается в lifespan/composition root после :func:`register_secrets_backend`.
@@ -43,7 +43,7 @@ def waf_audit_callback(event: dict[str, Any]) -> None:
 def _build_waf_policy_from_settings() -> WafPolicy:
     """Сконструировать ``WafPolicy`` из ``waf_settings`` (lazy import).
 
-    Sprint 16 Wave 7 (B-3 finale wiring): подключает ClamAV scanner через
+    (B-3 finale wiring): подключает ClamAV scanner через
     :func:`build_clamav_scanner_if_enabled` если активирован feature-flag
     ``WAF_CLAMAV_ENABLED``. См. модуль ``infrastructure.antivirus.setup``.
     """

@@ -1,9 +1,9 @@
-"""V11 plugin/route loaders + hot reload (S82 W3, ADR-0105).
+"""V11 plugin/route loaders + hot reload (ADR-0105).
 
 Извлечён из ``src/backend/plugins/composition/lifecycle/__init__.py``
 (842→??? LOC after W2). ADR-0105 plan.
 
-Scope (S82 W3):
+Scope:
 * ``_bootstrap_v11_plugin_loader`` — 47 LOC
 * ``_bootstrap_v11_route_loader`` — 72 LOC
 * ``_shutdown_plugin_loaders`` — 25 LOC
@@ -131,25 +131,25 @@ async def bootstrap_v11_route_loader(app: FastAPI) -> None:
         ) -> None:
             """Делегирует загрузку pipeline-файла в ``route_registry``.
 
-            K-ARCH-4 (S17): пробрасывает ``manifest.tenant_aware`` в
+            K-ARCH-4: пробрасывает ``manifest.tenant_aware`` в
             ``Pipeline.tenant_aware``. ExecutionEngine на старте
             ``execute()`` валидирует наличие tenant_id в
             RequestContext / TenantContext и валит с
             :class:`TenantContextRequiredError`, если декларация не выполнена.
 
-            S163 W20: применяет ``route_overrides`` (из manifest.transport)
+            применяет ``route_overrides`` (из manifest.transport)
             к ``pipeline.route_overrides`` для per-route overrides handlers.
 
-            S163 W24: применяет ``manifest.timeout`` (из route.toml::[timeout])
+            применяет ``manifest.timeout`` (из route.toml:[timeout])
             к ``pipeline.transport_config`` для outbound httpx clients +
-            TimeoutMiddleware (S18 W6).
+            TimeoutMiddleware.
             """
             pipeline = load_pipeline_from_file(
                 pipeline_path, default_route_id=route_name
             )
             if bool(getattr(manifest, "tenant_aware", False)):
                 pipeline.tenant_aware = True
-            # K3 S19 W3: пробрасываем [security] requires_permission из
+            # пробрасываем [security] requires_permission из
             # manifest в pipeline.security — DslService.dispatch читает это
             # поле и вызывает AuthorizationGateway через check_route_permission.
             manifest_security = getattr(manifest, "security", None)
@@ -160,7 +160,7 @@ async def bootstrap_v11_route_loader(app: FastAPI) -> None:
             if route_overrides:
                 # Merge поверх существующих overrides (например, из DSL setters).
                 pipeline.route_overrides.update(route_overrides)
-            # W24: apply [timeout] from manifest to Pipeline.transport_config.
+            # apply [timeout] from manifest to Pipeline.transport_config.
             manifest_timeout = getattr(manifest, "timeout", None)
             if manifest_timeout is not None:
                 timeout_spec = manifest_timeout.to_spec()

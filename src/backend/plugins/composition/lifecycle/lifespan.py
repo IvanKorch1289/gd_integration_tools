@@ -1,4 +1,4 @@
-"""S111 W2 — FastAPI lifespan orchestrator (slim).
+"""FastAPI lifespan orchestrator (slim).
 
 Refactored from 718 LOC god-context-manager into per-phase handlers:
 
@@ -12,7 +12,7 @@ Refactored from 718 LOC god-context-manager into per-phase handlers:
 ``lifespan()`` is now a thin orchestrator: install signals → run startup →
 yield → run shutdown.
 
-**Backward compatibility:** ``_register_outbox_dispatcher()`` (S64 W3 cutover)
+**Backward compatibility:** ``_register_outbox_dispatcher`` (cutover)
 was moved to :mod:`startup` but is re-exported here so existing imports
 (``from .lifespan import _register_outbox_dispatcher``) and the test
 ``tests/unit/plugins/composition/lifecycle/test_outbox_dispatcher_cutover.py``
@@ -32,7 +32,7 @@ from src.backend.core.utils.task_registry import get_task_registry
 if TYPE_CHECKING:
     pass
 
-# Re-export for backward compat (S64 W3 cutover test references this).
+# Re-export for backward compat (cutover test references this).
 from src.backend.plugins.composition.lifecycle.startup import (
     _register_outbox_dispatcher,
 )
@@ -58,7 +58,7 @@ async def lifespan(app: FastAPI):  # type: ignore[no-untyped-def]
     """
     app_logger.info("Запуск приложения...")
 
-    # Sprint 1 V16 (R-V15-11): TaskRegistry singleton — все asyncio.create_task
+    # V16 (R-V15-11): TaskRegistry singleton — все asyncio.create_task
     # в проекте проходят через него для graceful shutdown и correlation_id
     # propagation. Выносится ДО try, чтобы finally-блок мог корректно вызвать
     # shutdown_all даже при падении в startup.

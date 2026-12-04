@@ -1,6 +1,6 @@
-"""S111 W2 — signal handlers for graceful shutdown.
+"""signal handlers for graceful shutdown.
 
-Per S111 W2 plan: ``signals.py`` extracted from ``lifespan.py`` to keep
+P plan: ``signals.py`` extracted from ``lifespan.py`` to keep
 lifespan orchestrator slim. Installs SIGTERM/SIGINT handlers that
 trigger graceful shutdown (FastAPI sends SIGTERM on K8s pod stop).
 

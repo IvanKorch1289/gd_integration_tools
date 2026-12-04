@@ -1,4 +1,4 @@
-"""AI Safety wiring (Wave 1.6, V15 R-V15-4).
+"""AI Safety wiring (V15 R-V15-4).
 
 Регистрирует :class:`AIWorkspaceManager` и :class:`AIFsFacade` в svcs;
 запускает cleanup-loop в lifespan startup, корректно останавливает

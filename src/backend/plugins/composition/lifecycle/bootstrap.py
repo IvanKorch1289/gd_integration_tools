@@ -1,9 +1,9 @@
-"""Bootstrap helpers — storage, cache, snapshot, resilience (S82 W2).
+"""Bootstrap helpers — storage, cache, snapshot, resilience.
 
 Извлечён из ``src/backend/plugins/composition/lifecycle/__init__.py``
 (1142→970 LOC after W1). ADR-0105 plan.
 
-Scope (S82 W2):
+Scope:
 * ``_register_storage_singletons`` — 48 LOC
 * ``_validate_cache_layers`` — 22 LOC
 * ``_bootstrap_snapshot_job`` — 40 LOC
@@ -98,7 +98,7 @@ def validate_cache_layers() -> None:
 
 
 def bootstrap_snapshot_job(app: FastAPI) -> None:
-    """W26.8 — initial PG → SQLite sync + регистрация interval-job'а.
+    """initial PG → SQLite sync + регистрация interval-job'а.
 
     Initial sync необходим для холодного старта (snapshot-файл ещё
     отсутствует), interval-job — для последующего регулярного refresh'а.
@@ -138,7 +138,7 @@ def bootstrap_snapshot_job(app: FastAPI) -> None:
 
 
 def bootstrap_resilience_coordinator(app: FastAPI) -> None:
-    """W26.1/W26.2 — регистрирует 11 компонентов в ``ResilienceCoordinator``
+    """регистрирует 11 компонентов в ``ResilienceCoordinator``
     и подключает их к ``HealthAggregator``.
 
     На этапе W26.1 backend'ы — stubs (``NotImplementedError``); цель —

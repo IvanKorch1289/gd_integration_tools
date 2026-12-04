@@ -1,4 +1,4 @@
-"""Setup infrastructure package (S60 W3 decomp from setup_infra.py 534 LOC).
+"""Setup infrastructure package.
 
 13 top-level funcs decomposed в 4 files (per concern):
 - ``health.py`` (2): _get_watcher_manager, _register_health_checks
@@ -12,30 +12,30 @@ Backward-compat: ``from src.backend.plugins.composition.setup_infra import perfo
 from __future__ import annotations
 
 from src.backend.plugins.composition.setup_infra.health import (
-    _get_watcher_manager,  # S60 W3: re-export
-    _register_health_checks,  # S60 W3: re-export
+    _get_watcher_manager,
+    _register_health_checks,
 )
 from src.backend.plugins.composition.setup_infra.lifecycle import (
-    _register_default_degradation_features,  # S60 W3: re-export
-    ending,  # S60 W3: re-export
-    perform_infrastructure_operation,  # S60 W3: re-export
-    starting,  # S60 W3: re-export
+    _register_default_degradation_features,
+    ending,
+    perform_infrastructure_operation,
+    starting,
 )
 from src.backend.plugins.composition.setup_infra.pools import (
-    _clickhouse_enabled,  # S60 W3: re-export
-    _redis_enabled,  # S60 W3: re-export
-    _register_pools_in_unified_manager,  # S60 W3: re-export
-    _s3_enabled,  # S60 W3: re-export
-    _warmup_connection_pools,  # S60 W3: re-export
+    _clickhouse_enabled,
+    _redis_enabled,
+    _register_pools_in_unified_manager,
+    _s3_enabled,
+    _warmup_connection_pools,
 )
-from src.backend.plugins.composition.setup_infra.scheduler_leader import (  # S71 W2: extracted из setup_infra.py orphan
-    _scheduler_heartbeat_loop,  # S71 W3: TD-S64-W2 closure, lock auto-extend
-    _start_scheduler_with_leader_election,  # S64 W2: leader election
-    _stop_scheduler_if_leader,  # S64 W2: symmetric shutdown
+from src.backend.plugins.composition.setup_infra.scheduler_leader import (
+    _scheduler_heartbeat_loop,  # TD-S64-W2 closure, lock auto-extend
+    _start_scheduler_with_leader_election,  # leader election
+    _stop_scheduler_if_leader,  # symmetric shutdown
 )
 from src.backend.plugins.composition.setup_infra.workflow_audit import (
-    _close_workflow_audit_sink,  # S60 W3: re-export
-    _init_workflow_audit_sink,  # S60 W3: re-export
+    _close_workflow_audit_sink,
+    _init_workflow_audit_sink,
 )
 
 __all__ = (
@@ -48,9 +48,9 @@ __all__ = (
     "_register_health_checks",
     "_register_pools_in_unified_manager",
     "_s3_enabled",
-    "_scheduler_heartbeat_loop",  # S71 W3
-    "_start_scheduler_with_leader_election",  # S71 W2
-    "_stop_scheduler_if_leader",  # S71 W2
+    "_scheduler_heartbeat_loop",
+    "_start_scheduler_with_leader_election",
+    "_stop_scheduler_if_leader",
     "_warmup_connection_pools",
     "ending",
     "perform_infrastructure_operation",

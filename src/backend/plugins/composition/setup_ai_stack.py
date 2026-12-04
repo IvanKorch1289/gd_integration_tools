@@ -34,7 +34,7 @@ async def register_ai_stack_providers() -> None:
             from src.backend.services.ai.gateway.client import LiteLLMGateway
             from src.backend.services.ai.model_registry import LocalFSModelRegistry
 
-            # W2: Model Registry для dynamic routing
+            # Model Registry для dynamic routing
             model_registry = LocalFSModelRegistry()
             gateway = LiteLLMGateway(model_registry=model_registry)
             if app is not None:
@@ -138,7 +138,7 @@ async def register_ai_stack_providers() -> None:
         except Exception as exc:
             logger.debug("LangMemService registration skipped: %s", exc)
 
-    # ─── PII Tokenizer (Wave S25 W4, ADR-0068) ───
+    # ─── PII Tokenizer (ADR-0068) ───
     try:
         from src.backend.core.config.features import feature_flags
 

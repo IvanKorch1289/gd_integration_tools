@@ -1,4 +1,4 @@
-"""S64 W3 / S111 W2+ — outbox dispatcher registration extracted from startup.py.
+"""outbox dispatcher registration extracted from startup.py.
 
 Содержит ``register_outbox_dispatcher()`` — feature-flag-gated cutover между
 legacy APScheduler worker и новым multi-instance safe OutboxDispatcher.
@@ -81,7 +81,7 @@ def _get_outbox_dlq_session_factory() -> Any:
 
     @asynccontextmanager
     async def _factory() -> AsyncIterator[AsyncSession]:
-        # Round 5 Sprint 5.2: использовали mgr.get_session() (async generator),
+        # использовали mgr.get_session (async generator),
         # но `async with` требует context manager. Используем mgr.create_session()
         # (он @asynccontextmanager) — даёт auto-commit/rollback через circuit breaker.
         async with mgr.create_session() as session:
@@ -91,13 +91,13 @@ def _get_outbox_dlq_session_factory() -> Any:
 
 
 async def register_outbox_dispatcher(app: FastAPI) -> None:
-    """S64 W3 — outbox dispatcher cutover: legacy worker ↔ new dispatcher.
+    """outbox dispatcher cutover: legacy worker ↔ new dispatcher.
 
     Под feature flag-ом ``outbox_settings.enabled`` (default OFF):
 
     * **False** (default) → ``start_outbox_worker()`` (legacy APScheduler,
       не multi-instance safe, см. ``outbox_worker.py``).
-    * **True** → ``start_outbox_dispatcher()`` (S64 W1+W3: multi-instance
+    * **True** → ``start_outbox_dispatcher`` (multi-instance
       safe через ``claim_pending`` с advisory lock + FOR UPDATE SKIP LOCKED).
 
     Adapter-ы (claim_pending → OutboxEvent, OutboxEvent → mark_sent)
@@ -111,7 +111,7 @@ async def register_outbox_dispatcher(app: FastAPI) -> None:
         from src.backend.core.config.services.outbox import outbox_settings
 
         if outbox_settings.enabled:
-            # S64 W3: новый OutboxDispatcher path (multi-instance safe).
+            # новый OutboxDispatcher path (multi-instance safe).
             # Worker ID: HOSTNAME env (K8s pod name) → socket.gethostname()
             import os as _os
             import socket as _socket
@@ -147,7 +147,7 @@ async def register_outbox_dispatcher(app: FastAPI) -> None:
             async def _pending_source(limit: int) -> _Sequence[OutboxEvent]:
                 """Adapter: claim_pending (W1) → OutboxEvent list.
 
-                Использует S64 W1 claim_pending (advisory lock +
+                Использует claim_pending (advisory lock +
                 FOR UPDATE SKIP LOCKED) → multi-instance safe.
                 Кодирует ``outbox_msg_id:<N>`` в ``correlation_id``
                 для последующего ack (OutboxEvent не имеет ``id``/``headers``).
@@ -190,7 +190,7 @@ async def register_outbox_dispatcher(app: FastAPI) -> None:
                     await outbox_repo.mark_sent(row_id)
 
             async def _deliverer(event: OutboxEvent) -> None:
-                """Adapter: reuse legacy ``_publish`` (K8/F2 Wave 2)."""
+                """Adapter: reuse legacy ``_publish`` (K8/F2)."""
                 await _publish(
                     event.action,
                     event.payload,
