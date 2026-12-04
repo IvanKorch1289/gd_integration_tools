@@ -5,7 +5,7 @@
 обязателен для всех backend-clients, включая WS.
 
 DSL override (per-route): ``route.toml::[transport.ws] max_message_size``,
-``heartbeat_interval_s``, ``message_timeout_s`` — реализуется в S163 W14
+``heartbeat_interval_s``, ``message_timeout_s`` — применяются в ws_handler
 (wire route.toml → WS handler).
 
 Pattern: ``MailSettings`` / ``CacheSettings`` — BaseSettingsWithLoader +
@@ -33,7 +33,7 @@ class WSSettings(BaseSettingsWithLoader):
         * heartbeat interval (auto-ping для keepalive)
         * max message size (защита от OOM)
 
-    Per-route override через ``route.toml:[transport.ws]``.
+    Per-route override через ``route.toml::[transport.ws]``.
     """
 
     yaml_group: ClassVar[str] = "websocket"
@@ -77,7 +77,7 @@ class WSSettings(BaseSettingsWithLoader):
     rate_limit_burst: int = Field(
         default=10,
         gt=0,
-        description="DEPRECATED S168 W11 P1-3 follow-up: legacy token-bucket burst, "
+        description="DEPRECATED follow-up: legacy token-bucket burst, "
         "ignored после миграции на Redis fixed-window. Оставлен для "
         "backward-compat. Для управления rate limit используйте "
         "rate_limit_per_minute.",
@@ -91,7 +91,7 @@ class WSSettings(BaseSettingsWithLoader):
             "Требовать валидный credential на WS handshake. "
             "True (production) — connection без credential закрывается с "
             "close code 1008. False (dev/test) — connection принимается без "
-            "проверки (как до S172)."
+            "проверки (как)."
         ),
     )
     allow_query_token: bool = Field(

@@ -1,6 +1,6 @@
 """Unit-тесты ``services.auth.ad_directory_client`` — coverage ratchet (Post-Plan A).
 
-core/auth/ad_directory_client subpackage:
+core/auth/ad_directory_client subpackage (decomp from 457 LOC → 2 files):
 re-exports 4 symbols (AdAuthError, AdDirectoryClient, AdSearchEntry, AdServerConfig).
 ~8 stmts, 0% coverage.
 

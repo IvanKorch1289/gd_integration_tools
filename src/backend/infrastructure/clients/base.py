@@ -11,7 +11,7 @@ Usage (пример) — с обязательными pool + timeout::
 
     class RedisClient(ManagedAsyncClient):
         async def _create_connection(self):
-            # обязательно указывать pool/timeout.
+            # Обязательно указывать pool/timeout.
             # aioredis без них — анти-паттерн (блокирующий handshake,
             # unbounded connection growth).
             return await aioredis.from_url(

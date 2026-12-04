@@ -166,7 +166,7 @@ class ToS3Processor(BaseProcessor):
             return
         try:
             storage = _get_storage_facade(context)
-            # для bytes >5MB используем upload_stream с multipart
+            # Для bytes >5MB используем upload_stream с multipart
             if isinstance(data, (bytes, bytearray)) and len(data) > 5 * 1024 * 1024:
                 # Large file — delegate to upload_stream (multipart upload)
                 full_key = await storage.upload_stream(

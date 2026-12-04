@@ -1,4 +1,4 @@
-"""unit-тесты NATSJetStreamSource.
+"""Unit-тесты NATSJetStreamSource.
 
 Покрывают:
 
@@ -77,7 +77,7 @@ def _install_fake_nats(monkeypatch: pytest.MonkeyPatch, msgs: list[MagicMock]) -
 
     monkeypatch.setitem(sys.modules, "nats", fake_nats)
 
-    # mock check_source_capability → True (default-allow).
+    # Mock check_source_capability → True (default-allow).
     # Тесты не должны падать на capability_gate pre-existing default-deny.
     async def _always_allowed(*_args: object, **_kwargs: object) -> bool:
         return True

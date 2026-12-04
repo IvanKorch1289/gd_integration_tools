@@ -1,4 +1,4 @@
-"""Regression-блокировка для cycle 194: ``__getattr__`` fallback на servicer classes.
+"""Regression-блокировка: ``__getattr__`` fallback на servicer classes.
 
 ``_patch_rpc_methods()`` (NEW-12) устанавливает ``__getattr__`` fallback
 на ``InvokerGRPCServicer``/``OrderGRPCServicer``/``FileStreamGRPCServicer``

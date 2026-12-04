@@ -1,4 +1,4 @@
-"""Unit-тесты для S209 fail-closed tool policy (security fix).
+"""Unit-тесты для fail-closed tool policy (security fix).
 
 Проверяет:
 * Empty whitelist+blacklist + allow_all_tools=False (default) → fail-closed.

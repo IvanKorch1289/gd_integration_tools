@@ -1,4 +1,4 @@
-"""YAML loader package.
+"""YAML loader package (decomp from yaml_loader.py 495 LOC).
 
 10 top-level funcs decomposed в 4 files (per concern):
 - ``resolve.py`` (2): _is_route_composition_include_enabled, _resolve_include_extends (153 LOC BIG)

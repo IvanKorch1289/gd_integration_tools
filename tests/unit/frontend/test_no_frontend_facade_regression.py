@@ -1,5 +1,5 @@
 """Regression-блокировка: 17 мигрированных файлов НЕ должны импортировать
-``src.backend.core.frontend_facade`` (после cycles 207-209).
+``src.backend.core.frontend_facade``.
 
 Это enforcement-тест для FRONTEND_FACADE_MIGRATION_FINAL.md
 : все 17 файлов мигрированы. Если кто-то случайно
@@ -35,10 +35,10 @@ import re
 from pathlib import Path
 
 # 10 файлов которые НЕ ДОЛЖНЫ импортировать frontend_facade
-# (HTTP migration only — эти файлы мигрированы на HTTP clients-208).
+# (HTTP migration only — эти файлы мигрированы на HTTP clients).
 #
 # NOTE: 3 inlined pure utility файла (_editor/yaml_sync.py, properties.py,
-# visual/tab_canvas.py) БЫЛИ инлайнены в cycle 209, НО commit 5df08e40
+# visual/tab_canvas.py) БЫЛИ инлайнены, НО commit 5df08e40
 # ("migrate _editor/ direct dsl imports to facade") их re-вёртнул обратно
 # к facade импортам (per layer-rule reapply). Поэтому они не в списке
 # forbidden — это текущее state of the art, защищённое layer-checker'ом.
@@ -81,7 +81,7 @@ _FACADE_IMPORT_RE = re.compile(
     re.MULTILINE,
 )
 
-# Symbols which have HTTP equivalents (208) — MUST NOT be imported via facade
+# Symbols which have HTTP equivalents (-208) — MUST NOT be imported via facade
 # 2 symbols removed (no actual HTTP endpoint exists):
 #   - list_audit_records (no /audit/capability endpoint registered)
 #   - list_recent_trace_events (no /workflow-audit/events endpoint registered)
@@ -92,7 +92,7 @@ _SYMBOLS_WITH_HTTP_EQUIVALENT = frozenset(
         "list_workflow_templates",  # /admin/workflow-templates/
         "get_ai_cost_snapshot",  # /admin/ai-costs
         "get_global_registry",  # /admin/workflow-versioning/{id}/history
-        "list_route_ids",  # /dsl-routes (208)
+        "list_route_ids",  # /dsl-routes (-208)
     }
 )
 
@@ -169,9 +169,9 @@ def test_total_migrated_files_count() -> None:
     NS-3: +13 core-only файлов мигрированы на ``core.api``
     (1 dsl_portal file — ``import_tab.py`` — excluded: stays on facade
     with documented-intentional comment).
-    Итого: 10 HTTP (208) + 13 core-only = 23 файла.
+    Итого: 10 HTTP (-208) + 13 core-only = 23 файла.
     """
-    # 10 HTTP (208) + 13 core-only (NS-3) = 23
+    # 10 HTTP (-208) + 13 core-only (NS-3) = 23
     assert len(_FORBIDDEN_FACADE_FILES) == 23, (
         f"Expected 23 forbidden files (10 HTTP + 13 core-only), "
         f"got {len(_FORBIDDEN_FACADE_FILES)}. "

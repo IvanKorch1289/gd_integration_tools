@@ -1,7 +1,5 @@
 """Unit-тесты для DSL Linter (``src.backend.dsl.cli.linter``).
 
-Wave ````.
-
 Покрытие 6 классов ошибок:
 
 1. MISSING_ROUTE_TOML — отсутствует route.toml.

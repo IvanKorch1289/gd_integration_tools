@@ -1,7 +1,7 @@
 """Unit tests for AppStateRegistry (B016 encapsulation).
 
 Original test target: module-level ``_app_ref`` + ``_DECORATOR_CACHES``.
-B016: инкапсулировано в :class:`AppStateRegistry`.
+Инкапсулировано в :class:`AppStateRegistry`.
 Public API module-level функций (set_app_ref, get_app_ref, reset_app_state,
 app_state_singleton) — не изменился, тесты проверяют both layer:
 1. Module-level facade поведение (back-compat).

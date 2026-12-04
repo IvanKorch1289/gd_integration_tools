@@ -26,7 +26,7 @@ pytest.importorskip("croniter", reason="croniter не установлен")
 
 @pytest.fixture
 def client_app() -> TestClient:
-    # auth middleware — bypass require_admin via injected
+    # Auth middleware — bypass require_admin() via injected
     # super_admin role (same pattern as test_admin_scheduler_dlq.py,
     # test_admin_model_registry.py, test_admin_ip_restriction.py).
     app = FastAPI()

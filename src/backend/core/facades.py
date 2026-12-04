@@ -1,7 +1,7 @@
-"""backward-compat shim → ``core.api`` (canonical facade).
+"""Backward-compat shim → ``core.api`` (canonical facade).
 
 Per docs/PROJECT_PLAN.md V22-2 (D102, D187), 16/17 capability-checked
-facades были в ``core/facades.py``. После cycle 29 (Master Prompt P1-#1)
+facades были в ``core/facades.py``. Теперь
 facade переехал в ``core/api/__init__.py`` (canonical location per
 boundary rule: extensions import ТОЛЬКО ``src.backend.sdk`` +
 ``src.backend.core.api``).
@@ -15,7 +15,7 @@ Ponytail: minimum shim (4 LOC). Re-exports everything from canonical
 ``core.api``. Lazy ``__getattr__`` preserved (через wildcard + explicit
 ``__all__``/``__getattr__`` imports).
 
-DEPRECATED: import этого модуля эмитит
+DEPRECATED (MINIMAX): import этого модуля эмитит
 ``DeprecationWarning`` при загрузке. Removal запланирован на релиз
 после audit импортёров (target: / 1 релиз после telemetry).
 Для нового кода: ``from src.backend.core.api import X``.

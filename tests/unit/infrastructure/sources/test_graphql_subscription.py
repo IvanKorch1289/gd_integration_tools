@@ -1,4 +1,4 @@
-"""Unit-тесты GraphQLSubscriptionSource (K3 W5b S3)."""
+"""Unit-тесты GraphQLSubscriptionSource (b S3)."""
 
 from __future__ import annotations
 

@@ -15,7 +15,7 @@ import pytest
 
 
 class TestEmitRaisesOnCallbackError:
-    """_emit must raise on_event failure (was: log+swallow)."""
+    """_emit() must raise on_event failure (was: log+swallow)."""
 
     def test_emit_raises(self):
         """Simulate _emit() logic: calls on_event; if it raises, propagates."""
@@ -25,7 +25,7 @@ class TestEmitRaisesOnCallbackError:
             try:
                 await on_event(msg)
             except Exception as exc:
-                # must RAISE, not log+swallow.
+                # Must RAISE, not log+swallow.
                 received_calls.append(("error", str(exc)))
                 raise
             received_calls.append(("ok",))

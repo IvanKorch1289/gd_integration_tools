@@ -1,4 +1,4 @@
-"""Focused tests: factory auto-detect structlog.
+"""Focused tests: factory auto-detect structlog (MINIMAX).
 
 Verifies that :func:`infrastructure.logging.factory.get_logger` (cold-start
 fallback) prefers :class:`StructlogGraylogBackend` over StdlibLogger when
@@ -105,9 +105,9 @@ class TestStructlogBackendLazyImport:
     def test_structlog_backend_configure_uses_lazy_processor(self) -> None:
         """``StructlogGraylogBackend.configure()`` использует lazy processor вместо eager import.
 
-        До W5 P1-7: ``from router import route_to_sinks`` в top-level configure()
+        Раньше ``from router import route_to_sinks`` в top-level configure()
         → circular import при cold-start (router → core.interfaces → get_logger → configure).
-        После W5 P1-7: lazy import через ``_route_to_sinks_lazy`` processor.
+        Теперь lazy import через ``_route_to_sinks_lazy`` processor.
         """
         import inspect
 
@@ -126,7 +126,7 @@ class TestStructlogBackendLazyImport:
     def test_structlog_logger_works_after_cold_start(self) -> None:
         """Cold-start get_logger → StructlogLogger — можно сразу логировать.
 
-        До W5 P1-7 fix circular import мешал configure() в первый раз.
+        Раньше circular import мешал configure() в первый раз.
         """
         log = factory.get_logger("test.w5_p1_7.cold_start_works")
         # kwargs API работает.

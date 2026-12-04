@@ -54,7 +54,7 @@ logger = get_logger(__name__)
 
 
 class AuthFacade(AuthTokenMixin, AuthVerifyMixin, AuthCoreMixin):
-    """центральный фасад для auth-операций.
+    """Центральный фасад для auth-операций.
 
     MVP: агрегирует JWT, SAML, API key, admin role, RBAC.
     Каждый endpoint должен использовать facade вместо прямого импорта
@@ -62,7 +62,7 @@ class AuthFacade(AuthTokenMixin, AuthVerifyMixin, AuthCoreMixin):
 
     Создаётся через :func:`get_auth_facade` singleton.
 
-    split: composition root + AuthTokenMixin
+    Split: composition root + AuthTokenMixin
     (issue_token + revoke_token в :mod:`facade_token_mixin`).
     Класс содержит 11 methods (verify_*, check_permission,
     get_tenant, properties).
@@ -118,7 +118,7 @@ _auth_facade: AuthFacade | None = None
 
 
 def get_auth_facade() -> AuthFacade:
-    """singleton accessor для AuthFacade.
+    """Singleton accessor для AuthFacade.
 
     Returns:
         Module-level :class:`AuthFacade` instance.

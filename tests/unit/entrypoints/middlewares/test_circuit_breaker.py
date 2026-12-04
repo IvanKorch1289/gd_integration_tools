@@ -1,7 +1,7 @@
-"""tests для CircuitBreakerMiddleware (P1 направление #16 closure).
+"""Tests для CircuitBreakerMiddleware (P1 направление #16 closure).
 
 FINAL_REPORT_V2 P1 #8 closure: 'Вернуть CircuitBreakerMiddleware'.
-design: per-route state, sliding window, BreakerPolicy config.
+Design: per-route state, sliding window, BreakerPolicy config.
 """
 
 from __future__ import annotations
@@ -53,13 +53,14 @@ def test_breaker_policy_custom() -> None:
 async def test_open_circuit_returns_503() -> None:
     """OPEN circuit — return 503 immediately (no upstream call).
 
+    Migrated from legacy deque path to registry-backed
     path. __call__ now uses adapter (BreakerPolicyAdapter → BreakerRegistry)
     when use_breaker_registry=True. Mocked adapter simulates OPEN state
     (since purgatory Breaker.record_failure() doesn't expose direct state
     mutation — see ADR-0273 §purgatory-limitation).
     """
     policy = BreakerPolicy(failure_threshold=1)
-    # registry-backed path with explicit use_breaker_registry=True
+    # Registry-backed path with explicit use_breaker_registry=True
     m = _make_middleware(default_policy=policy, use_breaker_registry=True)
     # Mock adapter to simulate OPEN state for any route
     mock_adapter = MagicMock()
@@ -106,7 +107,7 @@ async def test_open_circuit_returns_503() -> None:
 async def test_registry_path_records_success() -> None:
     """Successful request → adapter.record_success called.
 
-    verifies the new __call__ registry dispatch path.
+    Verifies the new __call__ registry dispatch path.
     """
 
     policy = BreakerPolicy(failure_threshold=1)
@@ -138,7 +139,7 @@ async def test_registry_path_records_success() -> None:
 async def test_registry_path_records_failure_on_exception() -> None:
     """Exception in upstream → adapter.record_failure called.
 
-    verifies failure recording in registry dispatch.
+    Verifies failure recording in registry dispatch.
     """
     policy = BreakerPolicy(failure_threshold=1)
     m = _make_middleware(default_policy=policy, use_breaker_registry=True)
@@ -179,11 +180,12 @@ def _make_middleware(
 ) -> CircuitBreakerMiddleware:
     """Create CircuitBreakerMiddleware для unit testing.
 
-    default ``use_sliding_window_breaker=False`` — unit
+    Default ``use_sliding_window_breaker=False`` — unit
     tests manipulate the legacy deque state directly (state.state,
     state.failures). Production uses sliding_window=True (default in
     __init__), tests must opt out.
 
+    Added ``use_breaker_registry`` param (passed through).
     """
     app_mock = MagicMock()
     return CircuitBreakerMiddleware(

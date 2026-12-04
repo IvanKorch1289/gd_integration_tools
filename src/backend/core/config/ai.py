@@ -343,7 +343,7 @@ class AIWorkspaceSettings(BaseSettingsWithLoader):
 
 
 class MarkitdownSettings(BaseSettingsWithLoader):
-    """Настройки markitdown-engine для document_parsers (Sprint S5 hotfix).
+    """Настройки markitdown-engine для document_parsers (hotfix).
 
     Markitdown — Microsoft-овская конвертация PDF/DOCX/PPTX/XLSX/HTML/CSV/JSON
     в Markdown с сохранением структуры (заголовки, таблицы, списки). Включён

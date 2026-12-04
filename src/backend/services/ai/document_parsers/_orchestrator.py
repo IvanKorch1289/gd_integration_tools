@@ -1,6 +1,6 @@
 """Маршрутизатор парсеров: primary (markitdown) → fallback (legacy).
 
-S5: ``parse_document(content, mime)`` — единая точка
+``parse_document(content, mime)`` — единая точка
 извлечения текста из загруженного файла. Возвращает кортеж
 ``(text, parse_meta)``:
 
@@ -8,7 +8,7 @@ S5: ``parse_document(content, mime)`` — единая точка
 * ``parse_meta`` — ``mime``, ``size_bytes``, ``warnings``, ``filename``,
   ``engine``, ``markdown`` (bool).
 
-Поддерживаемые MIME (расширенный список Sprint S5):
+Поддерживаемые MIME (расширенный список):
 
 * ``application/pdf``;
 * ``application/vnd.openxmlformats-officedocument.wordprocessingml.document``
@@ -85,7 +85,7 @@ async def parse_document(
 ) -> tuple[str, dict[str, Any]]:
     """Извлекает текст + meta из загруженного документа.
 
-    Маршрутизация (Sprint S5):
+    Маршрутизация:
 
     1. plain-text MIME → UTF-8 (markitdown избыточен);
     2. иначе markitdown-engine → Markdown;

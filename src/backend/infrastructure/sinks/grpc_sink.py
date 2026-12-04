@@ -93,7 +93,7 @@ class GrpcSink(Sink):
         except ImportError:
             # ImportError is non-retryable: surface as SinkResult(ok=False).
             return SinkResult(ok=False, details={"error": "grpcio not installed"})
-        # let transport exceptions propagate so the
+        # Let transport exceptions propagate so the
         # @with_retry / @with_breaker decorators on send() can see them.
         # Previously, except Exception returned SinkResult(ok=False) which
         # bypassed retry/breaker entirely.

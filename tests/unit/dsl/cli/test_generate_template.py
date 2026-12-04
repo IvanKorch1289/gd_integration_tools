@@ -1,6 +1,6 @@
 """TODO closure: DSL codegen template updated.
 
-Pre-: ``dsl/cli/generate.py:304`` имел TODO ``TODO: Implement
+Раньше: ``dsl/cli/generate.py:304`` имел TODO ``TODO: Implement
 {name} — audit found placeholder``. Шаблон process() body подставляет
 ``{name}`` корректно (f-string substitution в `'''...'''`).
 

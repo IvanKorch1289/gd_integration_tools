@@ -233,7 +233,7 @@ class TestTemporalWorkerPoolProductionWire:
     DOMAIN-WF-P0-002: ``TemporalWorkerPool`` (94 LOC) был
     defined but never instantiated в production — Worker создавался
     напрямую через ``runtime.start(client=...)`` (D-A8-04).
-    verify: добавить explicit ``TemporalWorkerPool.register_worker``
+    Verify: добавить explicit ``TemporalWorkerPool.register_worker``
     в ``start_temporal_worker_runtime`` lifespan fn.
     """
 
@@ -241,7 +241,7 @@ class TestTemporalWorkerPoolProductionWire:
     async def test_pool_actually_instantiated_in_lifespan(self) -> None:
         """Production lifespan создаёт TemporalWorkerPool + register_worker.
 
-        До cycle-8: pool не создавался. После: pool.register_worker() вызван,
+        Раньше: pool не создавался. После: pool.register_worker() вызван,
         runtime.bind_pool() связан, runtime._pool is not None.
 
         F-AT3 (re-audit 2026-10-01): вызову передан непустой список

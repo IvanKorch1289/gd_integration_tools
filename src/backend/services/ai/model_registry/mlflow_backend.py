@@ -1,6 +1,6 @@
 """MLflow Tracking Server backend для AI Model Registry.
 
-Wave: ````. Lazy-import ``mlflow``: модуль
+Lazy-import ``mlflow``: модуль
 импортируется без ``ai-model-registry`` extra; ImportError возникает
 при первом использовании adapter'а.
 """

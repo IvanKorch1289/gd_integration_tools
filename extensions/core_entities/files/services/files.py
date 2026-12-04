@@ -1,4 +1,4 @@
-"""Сервис File (миграция из ядра —, R-V15-16).
+"""Сервис File (миграция из ядра, R-V15-16).
 
 Каноническое расположение в V11 plugin layout. Старый модуль
 ``src.backend.services.io.files`` сохраняется как backward-compat shim

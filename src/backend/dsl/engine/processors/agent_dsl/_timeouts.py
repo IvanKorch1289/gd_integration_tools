@@ -1,4 +1,4 @@
-"""default agent timeouts (centralized constants).
+"""Default agent timeouts (centralized constants).
 
 Per D421, hardcoded timeouts in agent_dsl processors previously
 duplicated the same magic numbers across files. Single source of

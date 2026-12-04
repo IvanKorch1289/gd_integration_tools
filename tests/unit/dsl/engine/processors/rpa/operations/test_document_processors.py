@@ -30,7 +30,7 @@ class TestPdfReadProcessor:
 
     @pytest.mark.asyncio
     async def test_process_extracts_text(self) -> None:
-        # mock actual read_pdf utility (не _read_pdf instance method).
+        # Mock actual read_pdf utility (не _read_pdf instance method).
         processor = PdfReadProcessor()
         _allow(processor)
         exchange = MagicMock(spec=Exchange)
@@ -53,7 +53,7 @@ class TestPdfMergeProcessor:
 
     @pytest.mark.asyncio
     async def test_process_merges_pdfs(self) -> None:
-        # mock both PdfWriter and PdfReader (pypdf integration).
+        # Mock both PdfWriter and PdfReader (pypdf integration).
         processor = PdfMergeProcessor()
         _allow(processor)
         exchange = MagicMock(spec=Exchange)
@@ -81,7 +81,7 @@ class TestWordReadProcessor:
 
     @pytest.mark.asyncio
     async def test_process_extracts_text(self) -> None:
-        # mock python-docx Document парсер.
+        # Mock python-docx Document парсер.
         processor = WordReadProcessor()
         _allow(processor)
         exchange = MagicMock(spec=Exchange)
@@ -103,7 +103,7 @@ class TestWordWriteProcessor:
 
     @pytest.mark.asyncio
     async def test_process_writes_text(self) -> None:
-        # mock actual python-docx Document для word write.
+        # Mock actual python-docx Document для word write.
         processor = WordWriteProcessor()
         _allow(processor)
         exchange = MagicMock(spec=Exchange)
@@ -124,7 +124,7 @@ class TestExcelReadProcessor:
 
     @pytest.mark.asyncio
     async def test_process_reads_excel(self) -> None:
-        # mock actual openpyxl для excel read.
+        # Mock actual openpyxl для excel read.
         processor = ExcelReadProcessor()
         _allow(processor)
         exchange = MagicMock(spec=Exchange)

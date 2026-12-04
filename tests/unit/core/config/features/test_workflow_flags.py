@@ -1,4 +1,4 @@
-"""Unit tests for cycle-3/D-AUDIT-07 — WorkflowFlags defaults lie fix.
+"""Unit tests for D-AUDIT-07 — WorkflowFlags defaults lie fix.
 
 Проверяет, что 4 флага (workflow_legacy_disabled, workflow_yaml_round_trip,
 workflow_bpmn_import, workflow_gateways_enabled) имеют ``default=False`` —

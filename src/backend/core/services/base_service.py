@@ -2,6 +2,7 @@
 
 ADR-0207: extensions/* services импортируют ``BaseService``.
 
+Refactor: convert direct re-export to ``__getattr__``-based lazy
 proxy. Устраняет layer-violation ``core → services``.
 """
 

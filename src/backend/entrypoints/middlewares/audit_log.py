@@ -1,4 +1,4 @@
-"""Расширенный аудит-лог: WHO / WHAT / WHERE / WHEN.
+"""Расширенный аудит-лог: WHO / WHAT / WHERE / WHEN (pure ASGI).
 
 Записывает в структурированном формате:
 - WHO: client_id (из API key), IP-адрес
@@ -12,7 +12,7 @@
 - ClickHouse ``audit_log`` — для долгосрочной аналитики и compliance.
 - Graylog — для централизованного логирования.
 
-critical: body buffering + body re-injection (аналог
+Critical: body buffering + body re-injection (аналог
 pattern). Audit middleware читает body для
 payload_hash, затем re-inject для downstream.
 """
@@ -100,7 +100,7 @@ class AuditLogMiddleware:
             # Дальше — настоящий receive. Фабриковать http.disconnect нельзя:
             # Starlette (StreamingResponse.listen_for_disconnect) трактует его
             # как «клиент отвалился» и отменяет поток ответа — SSE/streaming
-            # обрывался после первого чанка..
+            # обрывался после первого чанка.
             return await receive()
 
         # Capture response status для audit.

@@ -3,7 +3,7 @@
 Не требует ``aiomcache`` (не установлен в main venv); проверяет только
 семантику pattern-delete, contract-protocol ABC обязательной реализации.
 
-silent warning → ``NotImplementedError`` (fail-loud).
+Silent warning → ``NotImplementedError`` (fail-loud).
 """
 
 from __future__ import annotations

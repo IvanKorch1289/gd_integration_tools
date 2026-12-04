@@ -76,7 +76,7 @@ def _make_receive(body: bytes):
 
 
 class TestAIToolWhitelistMiddlewarePureASGI:
-    """pure ASGI regression-тесты для AIToolWhitelistMiddleware."""
+    """Pure ASGI regression-тесты для AIToolWhitelistMiddleware."""
 
     @pytest.mark.asyncio
     async def test_passes_through_non_http_scope(self) -> None:
@@ -318,7 +318,7 @@ class TestAIToolWhitelistMiddlewarePureASGI:
 
     @pytest.mark.asyncio
     async def test_downstream_consumes_replayed_body(self) -> None:
-        """invariant: downstream прочитывает body через replay_receive."""
+        """Invariant: downstream прочитывает body через replay_receive."""
         captured_body = {}
 
         async def downstream(scope, receive, send):
@@ -374,7 +374,7 @@ class TestAIToolWhitelistMiddlewarePureASGI:
 
     @pytest.mark.asyncio
     async def test_does_not_call_downstream_when_blocked(self) -> None:
-        """invariant: при 403 downstream НЕ вызывается."""
+        """Invariant: при 403 downstream НЕ вызывается."""
         app = AsyncMock()
 
         async def downstream(scope, receive, send):

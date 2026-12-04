@@ -1,4 +1,4 @@
-"""Unit-тесты для cycle 25 batch 2 фиксов (F1, F2).
+"""Unit-тесты для batch 2 фиксов (F1, F2).
 
 Self-contained — does NOT import streamlit (heavy dep).
 Tests the manifest content and config function behavior.

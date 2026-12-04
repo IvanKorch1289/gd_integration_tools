@@ -96,7 +96,7 @@ def resilient(
 
                     return await _inner()
             except Exception as exc:
-                # ponytail: excluded_exceptions removed.
+                # ponytail: excluded_exceptions removed (was silently ignored).
                 # If re-added: restore excluded param + retry_if_not_exception_type.
                 _logger.debug("resilient.%s failed: %s", name, exc)
                 raise
@@ -120,7 +120,7 @@ class ResilientConnectorMixin:
 
     Note:
         ``__init_subclass__`` оборачивает методы перечисленные в
-        ``_resilient_methods`` (refactor).
+        ``_resilient_methods``.
 
     """
 

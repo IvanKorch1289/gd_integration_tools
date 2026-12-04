@@ -11,7 +11,7 @@ Backends:
 * :class:`DebeziumEventsCDCBackend` — Kafka topic с Debezium-сообщениями.
   **Status: PRODUCTION READY (CB)** — реальный
   ``aiokafka.AIOKafkaConsumer`` с subscribe/ack/replay loop + Circuit Breaker
-. Полная реализация завершена, см. ``debezium_events_backend.py``.
+Полная реализация завершена, см. ``debezium_events_backend.py``.
 
 Включение CDC в runtime: через feature-flag
 ``feature_flags.cdc_enabled`` (default-OFF).

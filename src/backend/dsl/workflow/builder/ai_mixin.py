@@ -34,7 +34,7 @@ class AiAgentMixin(_WorkflowBuilderProtocol):
         (требует ``feature_flags.langgraph_postgres_checkpoint=True``;
         fallback на stateless при отсутствии).
 
-        добавляет memory orchestration:
+        Добавляет memory orchestration:
         * ``memory_scope`` — какие memory resources читать/писать;
         * ``write_episode`` — записать результат в episodic memory;
         * ``namespace_template`` — namespace для memory resources;

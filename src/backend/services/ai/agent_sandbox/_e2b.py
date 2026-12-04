@@ -1,5 +1,6 @@
 """E2BAgentSandbox — cloud sandbox через e2b_code_interpreter.
 
+Извлечено из ``services/ai/agent_sandbox.py``
 (601 LOC god-module). Оптимальный backend для untrusted-code workflows:
 customer data processing, user-submitted notebooks. Sandbox destroyed после
 каждого invocation → zero state-leakage между sessions.

@@ -225,7 +225,7 @@ async def test_capability_gate_called_with_workflow_id(
 ) -> None:
     """CapabilityGate.check получает 3-arg ``(plugin, capability, scope)``.
 
-    pipeline переключён на canonical signature, чтобы
+    Pipeline переключён на canonical signature, чтобы
     ``CapabilityGate.check`` не падал с ``TypeError`` и не глушил deny.
     """
     gate = MagicMock()

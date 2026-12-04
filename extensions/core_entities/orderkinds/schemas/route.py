@@ -1,5 +1,6 @@
 """route_schemas для OrderKind.
 
+Moved from src/backend/schemas/route_schemas/orderkinds.py
 to extensions/core_entities/orderkinds/schemas/route.py per master prompt v8 P2-10.
 """
 

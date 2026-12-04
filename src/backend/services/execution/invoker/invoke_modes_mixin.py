@@ -71,8 +71,8 @@ class InvokeModesMixin:
             command = ActionCommandSchema(
                 action=request.action,
                 payload=request.payload,
-                # пробрасываем principal/permissions из
-                # InvocationRequest (parity с cycle 24/34 fix).
+                # Пробрасываем principal/permissions из
+                # InvocationRequest.
                 meta=ActionCommandMetaSchema(
                     principal=request.principal, permissions=list(request.permissions)
                 ),

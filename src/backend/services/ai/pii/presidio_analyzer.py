@@ -149,7 +149,7 @@ class PresidioSanitizerAdapter:
         от main module-load (lazy-pattern).
 
         INN, СНИЛС, паспорт, кредитное дело (4).
-        адрес, банковский счёт, водительское удостоверение (+3 = 7).
+        Адрес, банковский счёт, водительское удостоверение (+3 = 7).
         """
         from src.backend.services.ai.pii.recognizers import (
             AddressRuRecognizer,

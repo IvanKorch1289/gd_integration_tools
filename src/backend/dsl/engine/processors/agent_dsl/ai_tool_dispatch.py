@@ -17,7 +17,7 @@
 * Если LLM вернул валидный tool — ``result_property`` = ``{"dispatched":
   True, "tool_id": ..., "result": <tool_result>}``.
 
-scope: DSL skeleton + constructor + canonical DSL method
+Scope: DSL skeleton + constructor + canonical DSL method
 ``RouteBuilder.ai_tool_dispatch(...)``. Real AIGateway wiring
 (LLM-вызов + JSON-парсинг + auto-dispatch)
 (multi-wave scope). Сейчас ``_run`` помечает exchange ошибкой
@@ -352,7 +352,7 @@ class AIToolDispatchProcessor(BaseAIProcessor):
     def _resolve_query(self, exchange: Exchange[Any]) -> str | None:
         """Получить query: статичный → из property → None.
 
-        hardening: cap query at _MAX_QUERY_LEN chars. Truncate
+        Hardening: cap query at _MAX_QUERY_LEN chars. Truncate
         (not raise) so legitimate long queries still work; log
         warning for visibility.
         """

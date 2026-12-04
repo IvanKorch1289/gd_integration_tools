@@ -1,4 +1,4 @@
-"""coverage — tests for YAMLStore (yaml_store.py, 31.1% → 90%+).
+"""Coverage — tests for YAMLStore (yaml_store.py, 31.1% → 90%+).
 
 Helper functions tested:
 - _route_to_filename
@@ -36,7 +36,7 @@ class TestRouteFilename:
         assert _filename_to_route("orders__v2__create.yaml") == "orders.v2.create"
 
     def test_roundtrip_slash(self) -> None:
-        # honest catch: roundtrip loss — single slash replaced with single dot
+        # Honest catch: roundtrip loss — single slash replaced with single dot
         # (not double underscore). This is actual behavior of current implementation.
         route_id = "api/v1/health"
         result = _filename_to_route(_route_to_filename(route_id))
@@ -76,7 +76,7 @@ class TestYAMLStoreLifecycle:
 
 
 class TestYAMLStoreDiff:
-    """diff method."""
+    """diff() method."""
 
     def test_diff_same_pipeline(self, tmp_path: Path) -> None:
         store = YAMLStore(tmp_path)

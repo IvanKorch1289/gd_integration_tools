@@ -13,7 +13,7 @@ Production deployment требует:
 - ``cosign`` CLI для keyless verification.
 - Vault-stored ключ для key-based verification.
 
-structure + capability gate. Cosign integration — stub.
+Structure + capability gate. Cosign integration — stub.
 """
 
 from __future__ import annotations

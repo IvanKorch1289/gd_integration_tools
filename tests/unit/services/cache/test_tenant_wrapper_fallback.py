@@ -1,4 +1,4 @@
-"""tests: ``TenantCacheBackend`` обёртка для L1/L3 fallback.
+"""Tests: ``TenantCacheBackend`` обёртка для L1/L3 fallback.
 
 PROD_READINESS_LOGGING_CACHE_2026-10-20 §1.2: ``memory_fallback`` и
 ``disk_fallback`` НЕ оборачивались в ``TenantCacheBackend`` (только primary).

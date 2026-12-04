@@ -4,7 +4,7 @@
 ``from src.backend.dsl.builder import RouteBuilder``.
 
 Реальный класс живёт в :mod:`src.backend.dsl.builders.base`; декомпозиция
-по миксинам сделана в Wave S1/DSL Foundation (Stage 2.2-2.6).
+по миксинам.
 """
 
 from __future__ import annotations

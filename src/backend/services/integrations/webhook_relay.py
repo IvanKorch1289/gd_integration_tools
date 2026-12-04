@@ -255,7 +255,7 @@ class WebhookRelay:
             build_signature_headers = get_signature_builder_provider()
             headers.update(build_signature_headers(payload, rule.secret))
 
-        # замена custom retry-loop на tenacity через make_async_retry.
+        # Замена custom retry-loop на tenacity через make_async_retry.
         # Non-success HTTP-ответы превращаются в ValueError, чтобы tenacity
         # мог их поймать и выполнить retry.
         class _HTTPError(Exception):

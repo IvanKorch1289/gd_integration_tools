@@ -1,6 +1,6 @@
 """Tests for ``src.backend.entrypoints.middlewares._body_hash``.
 
-shared body-hash helper (централизация для 4 middleware).
+Shared body-hash helper (централизация для 4 middleware).
 """
 
 from __future__ import annotations

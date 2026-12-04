@@ -1,4 +1,4 @@
-"""тесты per-tenant SLO модуля.
+"""Тесты per-tenant SLO модуля.
 
 Проверяет:
 - TenantSLO.default() — production baseline values
@@ -16,7 +16,7 @@ from src.backend.core.tenancy import TenantSLO
 
 
 class TestTenantSLODefault:
-    """production baseline SLO."""
+    """Production baseline SLO."""
 
     def test_default_values(self) -> None:
         """Default = 500ms p99, 99.9% availability, 1% error rate."""
@@ -42,10 +42,10 @@ class TestTenantSLODefault:
 
 
 class TestTenantSLOForTenant:
-    """TenantSLO.for_tenant — backward-compat."""
+    """TenantSLO.for_tenant() — backward-compat."""
 
     def test_for_tenant_with_id_returns_default(self) -> None:
-        """per-tenant override не реализован → всегда default."""
+        """Per-tenant override не реализован → всегда default."""
         slo = TenantSLO.for_tenant("tenant-42")
         assert slo == TenantSLO.default()
 
@@ -61,7 +61,7 @@ class TestTenantSLOForTenant:
 
 
 class TestEvaluateAllMetrics:
-    """evaluate все 3 метрики одновременно."""
+    """evaluate() все 3 метрики одновременно."""
 
     def test_all_within_slo(self) -> None:
         """Все метрики within budget → within_slo=True."""
@@ -113,7 +113,7 @@ class TestEvaluateAllMetrics:
 
 
 class TestEvaluatePartial:
-    """evaluate с partial metrics (None = не замеряли)."""
+    """evaluate() с partial metrics (None = не замеряли)."""
 
     def test_no_metrics_returns_true(self) -> None:
         """Нет метрик → within_slo=True (vacuously)."""
@@ -138,7 +138,7 @@ class TestEvaluatePartial:
 
 
 class TestToLogDict:
-    """structured log integration."""
+    """Structured log integration."""
 
     def test_to_log_dict_keys(self) -> None:
         """Все slo.* keys присутствуют."""
@@ -183,7 +183,7 @@ class TestToLogDict:
 
 
 class TestSLOEvaluationImport:
-    """S178 #4: re-export из src.backend.core.tenancy."""
+    """Re-export из src.backend.core.tenancy."""
 
     def test_slo_evaluation_importable_from_tenancy(self) -> None:
         """``from src.backend.core.tenancy import SLOEvaluation, TenantSLO``."""

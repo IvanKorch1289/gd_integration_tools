@@ -1,4 +1,4 @@
-"""Unit tests for src.backend.dsl.builders.template_engine_mixin (K3 W3c).
+"""Unit tests for src.backend.dsl.builders.template_engine_mixin (c).
 
 Subagent #2 created template_engine_mixin.py but timed out before test creation.
 Orchestrator завершил.

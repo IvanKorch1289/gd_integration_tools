@@ -9,7 +9,7 @@
     uv run python tools/import_postman.py --file collection.json --connector myapi [--write]
     uv run python tools/import_postman.py --help  # auto-generated typer help
 
-MINIMAX: мигрирован с ``argparse`` на
+Мигрирован с ``argparse`` на
 ``typer`` + ``rich`` (libraries > custom, per ADR-0084). Pattern из
 ADR-0318 (Phase 1 pilot для import_wsdl.py).
 """

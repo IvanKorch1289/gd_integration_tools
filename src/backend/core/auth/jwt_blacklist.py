@@ -16,7 +16,7 @@ gate.
   rotation barrier). Multi-tenant вариант (per-tenant prefix) — carryover
   (см. KNOWN_ISSUES.md).
 
-Wave [s2/k1-2-jwt-jwks] +.
+
 """
 
 from __future__ import annotations
@@ -34,11 +34,11 @@ _logger = get_logger(__name__)
 class JwtBlacklistProtocol(Protocol):
     """Контракт blacklist'а: per-jti revoke + batch revoke-before.
 
-        Notes:
-            :meth:`revoke_before_time` и :meth:`is_iat_revoked` — расширение
-    . В :class:`JwtBackend.decode` вызов :meth:`is_iat_revoked`
-            защищён ``hasattr``-guard для backward-compat с реализациями,
-            которые ещё не реализуют batch-revoke.
+    Notes:
+        :meth:`revoke_before_time` и :meth:`is_iat_revoked` — расширение
+        В :class:`JwtBackend.decode` вызов :meth:`is_iat_revoked`
+        защищён ``hasattr``-guard для backward-compat с реализациями,
+        которые ещё не реализуют batch-revoke.
 
     """
 

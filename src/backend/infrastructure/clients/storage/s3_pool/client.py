@@ -100,9 +100,9 @@ class S3Client(BaseS3Client):
         ):
             return
 
-        # carryover: aiobotocore — optional dependency. На dev-light
+        # Carryover: aiobotocore — optional dependency. На dev-light
         # без extras `[sources-cdc,...]` модуль отсутствует — graceful
-        # skip без crash (тесты unrelated продолжают собираться).
+        # skip без crash (тесты unrelated до S3 продолжают собираться).
         try:
             from aiobotocore.config import AioConfig
             from aiobotocore.session import get_session
@@ -439,7 +439,7 @@ class S3Client(BaseS3Client):
                 self.logger.error(
                     f"Ошибка при копировании объекта: {exc!s}", exc_info=True
                 )
-                # C2: silent error audit (consistent with
+                # Silent error audit (consistent with
                 # put_object/delete_object/delete_objects — same pattern).
                 self._emit_s3_silent_error_audit("copy_object", exc)
                 return {"status": "error", "message": str(exc)}
@@ -485,7 +485,7 @@ class S3Client(BaseS3Client):
                 self.logger.error(
                     f"Ошибка при массовом удалении: {exc!s}", exc_info=True
                 )
-                # silent error audit.
+                # Silent error audit.
                 self._emit_s3_silent_error_audit("delete_objects", exc)
                 return {"status": "error", "message": str(exc)}
 
@@ -503,7 +503,7 @@ class S3Client(BaseS3Client):
                 self.logger.error(
                     f"Ошибка при удалении объекта: {exc!s}", exc_info=True
                 )
-                # silent error audit.
+                # Silent error audit.
                 self._emit_s3_silent_error_audit("delete_object", exc)
                 return {"status": "error", "message": str(exc)}
 

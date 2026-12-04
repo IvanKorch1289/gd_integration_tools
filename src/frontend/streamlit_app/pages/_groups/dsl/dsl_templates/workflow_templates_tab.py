@@ -19,7 +19,6 @@ YAML/Mermaid sub-tabs + Deploy-as-new-workflow flow.
 * :class:`WorkflowDeclaration`, :func:`to_mermaid` — импортируются
   module-level (требуются для type checks и contract'а; cycle-safe).
 
-**Wave**: ````.
 """
 
 from __future__ import annotations
@@ -38,14 +37,14 @@ __all__ = ("render_workflow_templates",)
 
 
 def render_workflow_templates(client: APIClient) -> None:
-    """workflow templates с Mermaid preview.
+    """Workflow templates с Mermaid preview.
 
     Args:
         client: API client (для Deploy POST). Семантика идентична
             оригинальному ``_render_workflow_templates``.
 
     Flow:
-        1. ``get_template_registry.load_all`` — registry.
+        1. ``get_template_registry().load_all()`` — registry.
         2. Опционально — semantic search по query (``registry.search_semantic``).
         3. Per template — expander с ``_render_template_card`` (YAML tab +
            Mermaid tab + Deploy input + Deploy button).

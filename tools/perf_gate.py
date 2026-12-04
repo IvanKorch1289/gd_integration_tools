@@ -21,7 +21,7 @@
         --p99-max-ms 500 \\
         --report tests/perf/reports/perf_$(date +%s).json
 
-Использование (baseline-режим, warn-only):
+Использование (baseline-режим, warn-only)::
 
     python tools/perf_gate.py \\
         --scenario tests/perf/locust_baseline.py \\
@@ -34,7 +34,7 @@ Exit-codes:
 * ``1`` — нарушен хотя бы один порог при включённом ``perf_gate_strict``;
 * ``2`` — error (нет locust / нет сценария / locust-fail).
 
-миграция argparse → typer+rich. CLI interface (имена флагов,
+Миграция argparse → typer+rich. CLI interface (имена флагов,
 exit-коды, формат вывода) preserved для backward compat.
 """
 
@@ -314,7 +314,7 @@ def main(
         _err_console.print(f"ERROR: {metrics['error']}")
         raise typer.Exit(code=EXIT_ERROR)
 
-    # baseline-режим переопределяет CLI-пороги.
+    # Baseline-режим переопределяет CLI-пороги.
     if args.baseline is not None:
         baseline_data = _load_baseline(args.baseline)
         if not baseline_data:

@@ -1,7 +1,4 @@
-"""Тесты: LocalFSModelRegistry — filesystem-based model registry.
-
-Wave: ````.
-"""
+"""Тесты: LocalFSModelRegistry — filesystem-based model registry."""
 
 from __future__ import annotations
 

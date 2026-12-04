@@ -1,13 +1,13 @@
 """Refresh token rotation store.
 
-Per ADR-0267: mobile JWT refresh endpoint should rotate
+Per ADR-0267 (plan): mobile JWT refresh endpoint should rotate
 refresh tokens — when issuing a new pair, revoke the old refresh token
 to prevent reuse attacks.
 
 Provides:
 - ``RefreshTokenStore`` Protocol
 - ``InMemoryRefreshTokenStore`` implementation (test/dev)
-- Integration with existing ``RevocationStore`` from S47 W1
+- Integration with existing ``RevocationStore``
 
 Phase 2c ships the foundation; Phase 3 implements rotation.
 
@@ -247,7 +247,7 @@ _default_store: RefreshTokenStore | None = None
 def get_refresh_token_store() -> RefreshTokenStore:
     """Lazy singleton for refresh token store.
 
-    factory selects Redis-backed impl when ``REDIS_ENABLED=true``
+    Factory selects Redis-backed impl when ``REDIS_ENABLED=true``
     in environment, otherwise returns in-memory store (single-pod dev/test).
     Both impls satisfy the same Protocol interface, so callers don't need
     to know which one is in use.

@@ -1,5 +1,6 @@
 """ProcessPoolAgentSandbox — separate process pool execution.
 
+Извлечено из ``services/ai/agent_sandbox.py``
 (601 LOC god-module). Default-OFF-safe (ARC-008) backend для
 untrusted code — process isolation без cloud latency.
 

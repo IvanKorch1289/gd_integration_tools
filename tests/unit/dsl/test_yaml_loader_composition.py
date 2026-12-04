@@ -12,7 +12,7 @@ from src.backend.dsl.yaml_loader import load_pipeline_from_yaml
 
 
 class TestIncludeExtends:
-    """route composition via include:/extends: with cycle detection."""
+    """Route composition via include:/extends: with cycle detection."""
 
     def test_cycle_detection_extends_raises_runtime_error(self) -> None:
         """Cycle in extends chain should raise RuntimeError."""

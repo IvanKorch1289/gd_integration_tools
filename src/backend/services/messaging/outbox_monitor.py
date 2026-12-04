@@ -4,6 +4,7 @@ Single entry-point для in-memory read ``default_stuck_monitor`` из frontend
 (Streamlit developer portal). Re-export canonical
 ``infrastructure.messaging.outbox.stuck_monitor`` symbols.
 
+Refactor: convert direct re-export to ``__getattr__``-based lazy
 proxy (ponytail: thin proxy). Устраняет layer-violation
 ``services → infrastructure``.
 

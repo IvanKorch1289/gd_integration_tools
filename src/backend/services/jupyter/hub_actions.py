@@ -1,4 +1,4 @@
-# ruff: noqa: F821 — `ActionHandlerSpec` resolved via module-level __getattr__ proxy (Sprint 226)
+# ruff: noqa: F821 — `ActionHandlerSpec` resolved via module-level __getattr__ proxy
 """Jupyter Hub actions для DSL (NEW).
 
 Регистрирует action ``jupyter.hub_run`` в :class:`ActionHandlerRegistry`.
@@ -153,7 +153,7 @@ def register_jupyter_hub_actions(registry: Any) -> list[str]:
 __all__ = ("get_jupyter_hub_run_service", "register_jupyter_hub_actions")
 
 
-# lazy __getattr__ proxy for ActionHandlerSpec
+# Lazy __getattr__ proxy for ActionHandlerSpec
 _LAZY_MAP: dict[str, tuple[str, str]] = {
     "ActionHandlerSpec": (
         "src.backend.dsl.commands.action_registry",

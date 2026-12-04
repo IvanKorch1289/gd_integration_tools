@@ -1,4 +1,4 @@
-"""Unit-тесты HyDERetriever (wave:s19/k4-w6-adaptive-rag-strategy-finale).
+"""Unit-тесты HyDERetriever.
 
 Проверяет:
 1. retrieve() с валидным query возвращает HyDEResult.

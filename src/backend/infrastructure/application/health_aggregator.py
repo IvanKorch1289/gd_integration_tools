@@ -69,7 +69,7 @@ class HealthAggregator:
         #: Legacy-timeout. Для режимных probes используется `_TIMEOUT_BY_MODE`.
         self._timeout = timeout_seconds
         self._include_registry: bool = False
-        #: предыдущий overall-статус для детекции переходов.
+        #: Предыдущий overall-статус для детекции переходов.
         self._last_overall: str | None = None
 
     def register(self, name: str, health_fn: HealthCheckFn) -> None:
@@ -178,7 +178,7 @@ class HealthAggregator:
     async def check_all(self, *, mode: HealthMode = "fast") -> dict[str, Any]:
         """Параллельный опрос всех зарегистрированных компонентов.
 
-        A K3 W10: TaskGroup вместо asyncio.gather для structured
+        TaskGroup вместо asyncio.gather для structured
         concurrency. ``_safe_check`` и ``_collect_registry_components``
         самостоятельно ловят exceptions — TaskGroup безопасно их собирает.
         """
@@ -217,7 +217,7 @@ class HealthAggregator:
             elif status in ("degraded", "unknown") and overall == "ok":
                 overall = "degraded"
 
-        # публикация перехода overall-статуса в EventBus.
+        # Публикация перехода overall-статуса в EventBus.
         await self._maybe_publish_transition(overall, components)
 
         return {

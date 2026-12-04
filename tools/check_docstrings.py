@@ -5,7 +5,7 @@ Docstring coverage analyzer for Python codebases.
 Scans Python files for public functions/classes without docstrings.
 Supports --summary, --path, and --json output modes.
 
-MINIMAX: мигрирован с ``argparse`` на ``typer`` +
+Мигрирован с ``argparse`` на ``typer`` +
 ``rich`` (libraries > custom, per ADR-0084). Сохранены: typer-native entry +
 legacy ``main()`` callback для backward-compat с pre-existing scripts.
 """
@@ -72,7 +72,7 @@ class DocstringVisitor(ast.NodeVisitor):
     def _get_signature(self, node: ast.FunctionDef | ast.AsyncFunctionDef) -> str:
         """Extract function signature as string.
 
-        оригинал использовал ``args.args[len(args.args):]``
+        Оригинал использовал ``args.args[len(args.args):]``
         — пустой slice, regular args выпадали из signature. Теперь явно
         пропускаем ``self/cls`` (если это instance/class method) и
         добавляем все regular args, defaults, *args, kwonly, **kwargs.
@@ -150,7 +150,7 @@ class DocstringVisitor(ast.NodeVisitor):
             return
 
         # Skip __init__ ONLY if body is exactly ``super().__init__()``
-        # (with optional ``pass``).: оригинал использовал
+        # (with optional ``pass``). Оригинал использовал
         # ``isinstance(stmt, ast.Expr)`` который матчил ЛЮБОЕ выражение,
         # не только super().__init__().
         if node.name == '__init__':
@@ -190,7 +190,7 @@ class DocstringVisitor(ast.NodeVisitor):
     def _check_class(self, node: ast.ClassDef) -> None:
         """Check if a class needs a docstring.
 
-        оригинал НЕ вызывал generic_visit, поэтому
+        Оригинал НЕ вызывал generic_visit, поэтому
         методы классов не посещались. ``visit_FunctionDef`` /
         ``visit_AsyncFunctionDef`` срабатывали только на module-level
         functions. Теперь рекурсивно обходим тело класса.

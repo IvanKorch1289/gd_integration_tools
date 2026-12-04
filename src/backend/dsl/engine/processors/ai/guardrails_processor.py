@@ -16,7 +16,7 @@ class GuardrailsProcessor(BaseProcessor):
     """Проверяет LLM output на безопасность и соответствие ожиданиям.
 
     Валидации: max_length, blocklist regex, required dict keys,
-    + опциональные внешние провайдеры Lakera Guard / NeMo Guardrails (;
+    + опциональные внешние провайдеры Lakera Guard / NeMo Guardrails (
     Rebuff удалён — см. research/agent-framework/REPORT.md F4.2)
     с per-tenant конфигурацией через TenantContext.
 
@@ -149,7 +149,7 @@ class GuardrailsProcessor(BaseProcessor):
                     # (AI-5 hardening): log warning so
                     # silent NeMo-unavailable is visible. Per Analyst #5,
                     # previous silent return was a fail-open risk.
-                    # use module-level canonical logger.
+                    # Use module-level canonical logger.
                     logger.warning(
                         "%s: NeMo guardrails runtime unavailable (GPU/FF); "
                         "skipping NeMo check (S227 cycle 10 hardening)",

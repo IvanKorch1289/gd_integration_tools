@@ -124,14 +124,14 @@ class UtilsMixin:
     ) -> RouteBuilder:
         """Рендерит шаблон ``.docx`` со встроенными плейсхолдерами ``{{key}}``.
 
-        Wave: ````. Использует python-docx
-        (уже в зависимостях), без добавления docxtpl.
+        Использует python-docx
+                (уже в зависимостях), без добавления docxtpl.
 
-        Args:
-            template: Путь к шаблону ``.docx``.
-            context_from: dotted-path в ``exchange.body`` к словарю
-                подстановок. ``None`` — весь body.
-            output_to: dotted-path для записи пути созданного файла.
+                Args:
+                    template: Путь к шаблону ``.docx``.
+                    context_from: dotted-path в ``exchange.body`` к словарю
+                        подстановок. ``None`` — весь body.
+                    output_to: dotted-path для записи пути созданного файла.
 
         """
         from src.backend.dsl.engine.processors.documents import (
@@ -157,15 +157,15 @@ class UtilsMixin:
     ) -> RouteBuilder:
         """Рендерит ``.xlsx`` (``replace`` placeholders или ``append_table``).
 
-        Wave: ````. Использует openpyxl
-        (уже в зависимостях), без добавления xlsxwriter.
+        Использует openpyxl
+                (уже в зависимостях), без добавления xlsxwriter.
 
-        Args:
-            template: Путь к существующему ``.xlsx`` (``None`` — новая книга).
-            context_from: dotted-path к данным (dict или list[dict]).
-            output_to: dotted-path для пути результата.
-            mode: ``replace`` — подстановка ``{{key}}``; ``append_table`` —
-                добавление list[dict] как таблицы.
+                Args:
+                    template: Путь к существующему ``.xlsx`` (``None`` — новая книга).
+                    context_from: dotted-path к данным (dict или list[dict]).
+                    output_to: dotted-path для пути результата.
+                    mode: ``replace`` — подстановка ``{{key}}``; ``append_table`` —
+                        добавление list[dict] как таблицы.
 
         """
         from src.backend.dsl.engine.processors.documents import (
@@ -194,14 +194,14 @@ class UtilsMixin:
     ) -> RouteBuilder:
         """First-match-wins rule engine поверх SimpleEval.
 
-        Wave: ````. Безопасный
-        синхронный evaluator (без import/exec/eval-доступа к dunder'ам).
+        Безопасный
+                синхронный evaluator (без import/exec/eval-доступа к dunder'ам).
 
-        Args:
-            rules: Список ``Rule`` или dict с полями ``name``/``expr``/``decision``.
-            context_from: dotted-path к словарю переменных.
-            decision_to: dotted-path для записи решения.
-            default_decision: Значение, если ни одно правило не сработало.
+                Args:
+                    rules: Список ``Rule`` или dict с полями ``name``/``expr``/``decision``.
+                    context_from: dotted-path к словарю переменных.
+                    decision_to: dotted-path для записи решения.
+                    default_decision: Значение, если ни одно правило не сработало.
 
         """
         from src.backend.dsl.engine.processors.rule_engine import (
@@ -401,7 +401,7 @@ class UtilsMixin:
     ) -> RouteBuilder:
         """Отправить payload через зарегистрированный Sink (capability-gated).
 
-        единая точка для DSL→extensions→IntegrationFacade→SinkRegistry.
+        Единая точка для DSL→extensions→IntegrationFacade→SinkRegistry.
         Capability ``sink.send.<kind>`` проверяется в facade автоматически.
 
         Args:

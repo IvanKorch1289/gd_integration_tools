@@ -1,5 +1,6 @@
 """FAISS in-memory vector store (RE_AUDIT_2026-08-25 split).
 
+Extracted from vector_store.py (god-object refactor 1/5).
 In-memory FAISS — for dev/tests, no external dependencies.
 Production should use QdrantVectorStore.
 

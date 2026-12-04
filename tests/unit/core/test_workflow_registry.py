@@ -1,6 +1,6 @@
 """Unit-тесты для ``core.workflow_registry.WorkflowRegistry``.
 
-coverage ratchet first slice: поднимает coverage на
+Coverage ratchet first slice: поднимает coverage на
 ``src/backend/core/workflow_registry.py`` (baseline: 0%).
 Singleton класс с thread-safe методами: register/get/all/names/clear/
 __contains__/__len__ + статические _is_workflow_class/_extract_name.

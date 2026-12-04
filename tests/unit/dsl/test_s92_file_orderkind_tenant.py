@@ -88,7 +88,7 @@ def test_orderkind_tenant_id_column_present() -> None:
 
 @pytest.mark.unit
 def test_files_migration_chain() -> None:
-    """files migration має правильні revision/down_revision."""
+    """Files migration має правильні revision/down_revision."""
     import importlib.util
     from pathlib import Path
 

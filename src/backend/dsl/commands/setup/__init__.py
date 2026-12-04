@@ -1,4 +1,4 @@
-"""Action handler registration package.
+"""Action handler registration package (decomp from setup.py 854 LOC).
 
 26 funcs (1 helper + 25 registers + 1 orchestrator) → 5 files (per-concern):
 - ``helpers.py``: _register_crud_actions (shared helper)

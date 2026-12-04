@@ -1,4 +1,4 @@
-"""Config base classes.
+"""Config base classes (decomp from base.py 485 LOC).
 
 2 classes → 2 files (per-class file split):
 - app_base.py: AppBaseSettings

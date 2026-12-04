@@ -70,7 +70,7 @@ class ClickHouseAuditService:
         Args:
             client: Готовый async-клиент ClickHouse (для тестов/инъекции).
                 Если None — будет создан лениво при первом вызове.
-            dlq_path: [DEPRECATED, ] Путь к JSONL-файлу для DLQ-fallback.
+            dlq_path: [DEPRECATED,] Путь к JSONL-файлу для DLQ-fallback.
                 Использовать ``set_dlq_writer(DLQWriter)`` для canonical path.
                 Сохранён для backward-compat — для prod-migration переключиться
                 на InboxDLQWriter / KafkaDLQWriter через composition root.
@@ -91,7 +91,7 @@ class ClickHouseAuditService:
     def set_dlq_writer(self, writer: DLQWriter | None) -> None:
         """Установить/сбросить canonical DLQWriter (composition root wiring).
 
-        позволяет composer установить writer после init.
+        Позволяет composer установить writer после init.
         Тот же паттерн, что и ``CDCClient.set_dlq_writer``
         singleton-friendly.
         """
@@ -208,7 +208,7 @@ class ClickHouseAuditService:
                     )
                     await self._dlq_writer.write(envelope)
             except Exception as dlq_exc:
-                # same fire-and-forget semantics as legacy path.
+                # Same fire-and-forget semantics as legacy path.
                 _logger.error(
                     "DLQWriter fallback failed (count=%d, transport=clickhouse_audit) error=%s",
                     len(targets),

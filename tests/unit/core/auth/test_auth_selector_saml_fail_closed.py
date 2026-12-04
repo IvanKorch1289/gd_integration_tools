@@ -5,7 +5,7 @@
 ``X-SAML-Session-ID`` как валидный principal.
 
 Реальная CVE-уязвимость (audit):
-    ``auth_selector.py:147-167`` (до cycle-6 fix) принимал ЛЮБОЕ
+    ``auth_selector.py:147-167`` (до исправления) принимал ЛЮБОЕ
     значение cookie / header и строил ``AuthContext(AuthMethod.SAML,
     principal=<attacker_value>, metadata={"session_id": <attacker_value>})``.
     Через ``AuthRequiredMiddleware`` это проходило до downstream-handler'а

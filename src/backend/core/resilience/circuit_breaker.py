@@ -10,7 +10,7 @@
 через ``try/except`` (см. ``HAS_PURGATORY``) — backend не падает, если модуль
 ещё не подключён в окружении.
 
-реализованы обёртки:
+Реализованы обёртки:
 - :class:`SlidingWindowBreaker` — per-route CB поверх purgatory с time-window semantics
   (deque timestamps + listener purgatory)
 - :class:`ReplicaFailoverBreaker` — read-replica failover CB поверх purgatory
@@ -76,7 +76,7 @@ class BreakerLike(Protocol):
 class SlidingWindowBreaker:
     """Per-route CB через purgatory с time-window semantics.
 
-    Реализация:
+    Реализация (done):
     - Purgatory-управляемая state-машина (closed/open/half_open)
     - Sliding window через ``deque[timestamp]`` последних failures
     - При превышении threshold внутри ``window_seconds`` → manual open через purgatory guard
@@ -174,7 +174,7 @@ class SlidingWindowBreaker:
 class ReplicaFailoverBreaker:
     """Adapter поверх purgatory для read-replica failover.
 
-    Реализация:
+    Реализация (done):
     - Counter-based consecutive failures
     - При превышении threshold → breaker открывается
     - На ``on_success()`` → сброс counter + закрытие breaker

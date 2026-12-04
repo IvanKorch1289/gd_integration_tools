@@ -1,4 +1,4 @@
-"""Unit-tests for EmbeddingVectorCache.
+"""Unit-tests for EmbeddingVectorCache (P3-01).
 
 Покрывает:
 - базовые get/set/miss;

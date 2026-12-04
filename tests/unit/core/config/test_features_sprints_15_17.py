@@ -1,4 +1,4 @@
-"""Unit tests for src.backend.core.config.features.sprints_15_17 (T1.3.19 split).
+"""Unit tests for src.backend.core.config.features.sprints_15_17 (split).
 
 Subagent #1 (17) created sprints_15_17.py but timed out
 before test creation. Orchestrator завершил.

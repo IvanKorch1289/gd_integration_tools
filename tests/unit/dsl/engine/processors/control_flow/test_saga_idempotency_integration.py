@@ -1,4 +1,4 @@
-"""integration test — idempotency key coverage на critical saga paths.
+"""Integration test — idempotency key coverage на critical saga paths.
 
 Verifies что saga compensation steps имеют idempotency protection
 (через correlation_id) для защиты от partial-failure recovery.
@@ -12,7 +12,7 @@ from src.backend.dsl.engine.exchange import Exchange, ExchangeMeta
 
 
 class TestSagaIdempotencyKeys:
-    """critical saga paths require idempotency keys."""
+    """Critical saga paths require idempotency keys."""
 
     def test_exchange_has_idempotency_key_field(self) -> None:
         """Exchange должен иметь correlation_id (M5-#6)."""
@@ -23,7 +23,7 @@ class TestSagaIdempotencyKeys:
     def test_saga_compensation_uses_unique_ids(self) -> None:
         """Compensation steps используют unique correlation_id.
 
-        saga compensation шаги (особенно при partial failure)
+        Saga compensation шаги (особенно при partial failure)
         должны иметь unique idempotency keys → `correlation_id`.
         """
         meta1 = ExchangeMeta()
@@ -32,7 +32,7 @@ class TestSagaIdempotencyKeys:
         assert meta1.correlation_id != meta2.correlation_id
 
     def test_async_idempotency_concurrent_runs(self) -> None:
-        """concurrent saga steps — разные correlation_ids."""
+        """Concurrent saga steps — разные correlation_ids."""
 
         async def create_exchange(idx: int) -> Exchange:
             return Exchange()

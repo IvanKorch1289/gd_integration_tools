@@ -1,7 +1,5 @@
 """Unit-тесты GlobalRateLimitMiddleware (scaffold).
 
-Wave: ````.
-
 Покрытие:
 * feature_enabled=False → pass-through без вызова checker.
 * allowed=True → next app вызывается.
@@ -86,7 +84,7 @@ async def test_blocked_returns_429() -> None:
     """allowed=False → 429 + Retry-After header."""
     inner = _RecordingApp()
     checker = FakeRateLimitChecker(max_per_window=1, window_seconds=60)
-    # default `feature_enabled` теперь читает feature-flag
+    # Default `feature_enabled` теперь читает feature-flag
     # `multi_tenant_rate_limit_enabled` (default-OFF). Тест требует
     # активное middleware — указываем явный enable.
     middleware = GlobalRateLimitMiddleware(

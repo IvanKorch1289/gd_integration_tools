@@ -223,7 +223,7 @@ async def run_hub_notebook(
             )
 
         # Сохраняем во временный файл и передаём как path.
-        # помечаем ``is_temp_file=True`` для post-execute cleanup
+        # Помечаем ``is_temp_file=True`` для post-execute cleanup
         # (раньше temp файл оставался в /tmp → утечка диска).
         actual_path = await _save_inline_notebook(
             notebook_name=notebook_name,
@@ -266,7 +266,7 @@ async def run_hub_notebook(
         _logger.error("Hub run failed: notebook=%s err=%s", notebook_name, exc)
         raise
     finally:
-        # best-effort cleanup inline temp файла (защита от /tmp
+        # Best-effort cleanup inline temp файла (защита от /tmp
         # leak). Делаем unlink с поглощением OSError (файл уже мог быть
         # удалён или доступен только-read).
         if is_temp_file:

@@ -1,4 +1,4 @@
-"""Unit tests for S172 M3 ARC-006 — Extension DI infrastructure-module registry.
+"""Unit tests for ARC-006 — Extension DI infrastructure-module registry.
 
 Тесты:
 

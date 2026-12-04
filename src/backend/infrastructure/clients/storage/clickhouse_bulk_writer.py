@@ -61,7 +61,7 @@ class BulkWriterStats:
         self.rows_flushed = 0
         self.flush_count = 0
         self.flush_failures = 0
-        # track permanently-failed rows separately from
+        # Track permanently-failed rows separately from
         # ``flush_failures`` (which counts ATTEMPTS, not rows).
         self.rows_lost = 0
         self.last_flush_at: float | None = None
@@ -182,7 +182,7 @@ class ClickHouseBulkWriter:
                 try:
                     await self._on_failure(batch, exc)
                 except Exception as cb_exc:
-                    # requeue batch on callback failure to
+                    # Requeue batch on callback failure to
                     # avoid data loss. If requeue also fails (queue full),
                     # data is lost — ERROR log with batch contents count.
                     logger.exception(
@@ -194,7 +194,7 @@ class ClickHouseBulkWriter:
                         for row in batch:
                             await self._queue.put(row)
                     except Exception as requeue_exc:
-                        # track permanently-failed rows in metrics.
+                        # Track permanently-failed rows in metrics.
                         # Pre-M5: только ERROR-лог (трудно алёртить).
                         # Post-M5: ``self.stats.rows_lost`` мониторим через
                         # Prometheus; >0 → алёрт в Grafana.

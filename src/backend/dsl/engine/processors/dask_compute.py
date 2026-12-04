@@ -49,7 +49,7 @@ def _resolve_callable(dotted: str) -> Callable[..., Any]:
 
 
 class DaskComputeProcessor(BaseProcessor):
-    """выполнение dask-graph над ``body``.
+    """Выполнение dask-graph над ``body``.
 
     Args:
         graph: Список шагов. Каждый шаг — dict вида ``{"op": "...", "fn": "..."}``.

@@ -12,7 +12,7 @@ from src.backend.entrypoints.middlewares.admin_audit import AdminAuditMiddleware
 
 
 def _audit_fields(record: logging.LogRecord) -> dict[str, Any]:
-    """structlog-пайплайн рендерит audit-поля в JSON-строку сообщения
+    """Structlog-пайплайн рендерит audit-поля в JSON-строку сообщения
     (под ключом ``extra``). Возвращает плоский словарь полей аудита.
     """
     import ast
@@ -80,7 +80,7 @@ def _make_receive(body: bytes = b""):
 
 
 class TestAdminAuditMiddlewarePureASGI:
-    """pure ASGI regression-тесты для AdminAuditMiddleware."""
+    """Pure ASGI regression-тесты для AdminAuditMiddleware."""
 
     @pytest.mark.asyncio
     async def test_passes_through_non_http_scope(
@@ -320,7 +320,7 @@ class TestAdminAuditMiddlewarePureASGI:
     async def test_downstream_consumes_replayed_body(
         self, caplog: pytest.LogCaptureFixture
     ) -> None:
-        """invariant: downstream прочитывает body через replay_receive."""
+        """Invariant: downstream прочитывает body через replay_receive."""
         caplog.set_level(logging.INFO, logger="audit_log.admin")
         captured_body = {}
 

@@ -5,6 +5,7 @@ _sink_kind_check, _source_kind_check, _make_kind_health.
 
 health check registration (132 LOC main func + helper).
 
+Добавлены health-проверки для каждого зарегистрированного
 Sink/Source-kind через ``SinkRegistry`` и ``SourceRegistry``. Использует
 существующий ``HealthAggregator`` (а не ``HealthFacade`` из
 ``services/monitoring/`` — последний dead code, никем не вызывается).
@@ -225,10 +226,10 @@ async def _register_health_checks() -> None:
     aggregator.register("kafka", _kafka_health)
     aggregator.register("nats", _nats_health)
 
-    # auto-include all ConnectorRegistry clients in /health
+    # Auto-include all ConnectorRegistry clients in /health
     aggregator.include_registry(True)
 
-    # register per-kind health checks для всех Sink/Source kinds.
+    # Register per-kind health checks для всех Sink/Source kinds.
     # Каждая проверка пингует ОДИН зарегистрированный инстанс данного kind
     # (singleton-per-kind). Если ни одного — возвращает ``skipped``.
     _register_sink_source_checks(aggregator)
@@ -301,7 +302,7 @@ def _make_kind_health(kind_value: str, registry_attr: str) -> Callable[..., Any]
 
 
 def _register_sink_source_checks(aggregator: Any) -> None:
-    """зарегистрировать per-kind health checks для всех sink/source kinds.
+    """Зарегистрировать per-kind health checks для всех sink/source kinds.
 
     Не падает, если ни одного инстанса не зарегистрировано — для каждого kind
     добавляется ``skipped``-проверка, чтобы /health сразу показывал

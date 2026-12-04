@@ -1,4 +1,4 @@
-r"""RedisClient package.
+r"""RedisClient package (decomp from redis.py 647 LOC).
 
 32 methods decomposed в 4 mixin files:
 - ``connection_mixin.py`` (6): _build_client, get_client, reset_client, close, ensure_connected, check_connection
@@ -65,8 +65,8 @@ __all__ = (
 class RedisClient(ConnectionMixin, CacheMixin, HelpersMixin, StreamMixin):
     """Redis client (4 mixins = 25 methods + 4 core)."""
 
-    # declare slots matching ``__init__`` instance attributes.
-    # ``__slots__ = ()`` declared in S43-45 refactor (commit 58f4d73) left
+    # Declare slots matching ``__init__`` instance attributes.
+    # ``__slots__ = ()`` declared (commit 58f4d73) left
     # the class with no ``__dict__`` AND no slot names — so ``__init__``
     # raised ``AttributeError: 'RedisClient' object has no attribute
     # 'settings' and no __dict__ for setting new attributes`` on the very
@@ -111,7 +111,7 @@ class RedisClient(ConnectionMixin, CacheMixin, HelpersMixin, StreamMixin):
         except Exception as exc:
             return {"status": "down", "error": str(exc)[:200]}
 
-    # D-AUDIT-20815 fix: public ``pubsub`` for HITL signal store.
+    # D-AUDIT-20815 fix: public ``pubsub()`` for HITL signal store.
     # Caller: ``src/backend/services/workflows/hitl_signal_store_redis.py:328``
     #   \`pubsub = client.pubsub()\`
     # но RedisClient не expose'ил \`pubsub\` (только StreamMixin для
@@ -178,7 +178,7 @@ class RedisClient(ConnectionMixin, CacheMixin, HelpersMixin, StreamMixin):
     def client(self) -> RedisClient:
         """Self-reference для backward-compat ``redis_client.client.*``.
 
-        некоторые caller'ы (ai_sanitizer, cache/factory) ожидают
+        Некоторые caller'ы (ai_sanitizer, cache/factory) ожидают
         доступ к RedisClient через ``.client``. Возвращаем ``self``.
         """
         return self

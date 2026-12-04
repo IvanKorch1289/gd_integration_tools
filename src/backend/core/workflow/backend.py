@@ -157,7 +157,7 @@ class WorkflowBackend(Protocol):
         """
         ...
 
-    # child workflow support (REPORT.md gap #4).
+    # Child workflow support (REPORT.md gap #4).
     # ``start_child_workflow`` запускает workflow как дочерний по
     # отношению к parent. Backend обязан прокинуть parent-context
     # (Temporal: ``parent_workflow_id`` / ``parent_run_id``) чтобы

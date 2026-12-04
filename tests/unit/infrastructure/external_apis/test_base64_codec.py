@@ -1,6 +1,6 @@
 """Tests for ``src.backend.infrastructure.external_apis._base64_codec``.
 
-local base64 codec для S3 infrastructure (recursive walk по
+Local base64 codec для S3 infrastructure (recursive walk по
 dict/list/tuple + base64 stdlib).
 """
 

@@ -100,7 +100,7 @@ class TestRowsFromBody:
 @pytest.mark.asyncio
 class TestBatchSizeReachesClient:
     async def test_batch_size_passed_through(self) -> None:
-        """``batch_size`` реально доходит до client.insert."""
+        """``batch_size`` реально доходит до client.insert()."""
         rows = [{"a": i} for i in range(3)]
         exchange = _Exchange(body=rows)
         mock_client = AsyncMock()
@@ -132,7 +132,7 @@ class TestBatchSizeReachesClient:
 @pytest.mark.asyncio
 class TestFailFastOnOversized:
     async def test_oversized_body_fails_fast(self) -> None:
-        """len(rows) > MAX_INSERT_ROWS → exchange.fail без HTTP."""
+        """len(rows) > MAX_INSERT_ROWS → exchange.fail() без HTTP."""
         rows = [{"a": i} for i in range(MAX_INSERT_ROWS + 1)]
         exchange = _Exchange(body=rows)
         mock_client = AsyncMock()

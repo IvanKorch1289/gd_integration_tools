@@ -1,6 +1,6 @@
 """Regression-тесты enforcement ``route.toml [security] requires_permission`` в DslService.dispatch.
 
-проверяет, что canonical dispatch path (``DslService.dispatch``)
+Проверяет, что canonical dispatch path (``DslService.dispatch``)
 вызывает :func:`src.backend.services.routes.route_authz.check_route_permission`,
 когда у :class:`Pipeline` задан атрибут ``security`` (кортеж
 ``requires_permission`` из route.toml).

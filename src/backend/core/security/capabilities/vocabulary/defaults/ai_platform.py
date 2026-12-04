@@ -1,4 +1,4 @@
-"""AI Platform capabilities registration.
+"""AI Platform capabilities registration (split).
 
 Извлечено из defaults.py. AI Platform Layer
 (ADR-NEW-19/20/21/22/23, ADR-0070).
@@ -24,7 +24,7 @@ def register(vocab: CapabilityVocabulary) -> None:
             description=(
                 "Вызов LLM через единую точку входа AIGateway (ADR-NEW-19). "
                 "Проверяется на каждый AIGateway.invoke(request.workflow_id); "
-                "scope = workflow_id pattern или '*' (S25 W1)."
+                "scope = workflow_id pattern или '*'."
             ),
         )
     )
@@ -35,7 +35,7 @@ def register(vocab: CapabilityVocabulary) -> None:
             description=(
                 "Чтение AIPolicySpec из ai_policies/*.policy.yaml через "
                 "PolicyResolver (ADR-NEW-20); scope = policy-name pattern "
-                "или '*' (S25 W2)."
+                "или '*'."
             ),
         )
     )
@@ -47,7 +47,7 @@ def register(vocab: CapabilityVocabulary) -> None:
                 "Reversible PII-токенизация через PIITokenizer (Presidio + "
                 "AES-GCM TokenRegistry); обязательна для unmask round-trip "
                 "(ADR-NEW-21). scope = domain-id (banking, hr, medical) или '*' "
-                "(S25 W4)."
+                "."
             ),
         )
     )
@@ -58,7 +58,7 @@ def register(vocab: CapabilityVocabulary) -> None:
             description=(
                 "PII-токенизация параметров tool/action-вызовов агента "
                 "(AgentDictPIIMaskProcessor в режиме agent_actions); scope = "
-                "domain-id (banking, hr, medical) или '*' (Cycle 172, Wave 5)."
+                "domain-id (banking, hr, medical) или '*'."
             ),
         )
     )
@@ -69,7 +69,7 @@ def register(vocab: CapabilityVocabulary) -> None:
             description=(
                 "PII-токенизация аргументов tool-вызовов агента "
                 "(AgentDictPIIMaskProcessor в режиме agent_tools); scope = "
-                "domain-id (banking, hr, medical) или '*' (Cycle 172, Wave 5)."
+                "domain-id (banking, hr, medical) или '*'."
             ),
         )
     )
@@ -80,7 +80,7 @@ def register(vocab: CapabilityVocabulary) -> None:
             description=(
                 "Вызов tool через MCPGateway namespace (credit/analytics/"
                 "system) с auth + WAF (ADR-NEW-23); scope = namespace-name "
-                "или '*' (S27 W4)."
+                "или '*'."
             ),
         )
     )
@@ -101,9 +101,9 @@ def register(vocab: CapabilityVocabulary) -> None:
             name="skill.invoke",
             matcher=dot_glob,
             description=(
-                "Вызов AI skill через SkillRegistry (ADR-NEW-22, S26 W5); "
+                "Вызов AI skill через SkillRegistry (ADR-NEW-22); "
                 "scope = skill-id pattern (``credit.score.calculate``, "
-                "``credit.*``) или '*' (S27 W3 DSL .skill_invoke())."
+                "``credit.*``) или '*' (DSL .skill_invoke())."
             ),
         )
     )

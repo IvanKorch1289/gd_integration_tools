@@ -6,9 +6,9 @@ Endpoints (mount /api/v1/admin/cron):
 * ``POST /schedule`` — зарегистрировать новый cron-job;
 * ``DELETE /{id}`` — снять с расписания;
 * ``POST /{id}/pause`` / ``POST /{id}/resume`` — пауза/возобновление;
-* ``POST /{id}/run-now`` — немедленный запуск (K5 W3);
+* ``POST /{id}/run-now`` — немедленный запуск;
 * ``POST /validate`` — preview Next N executions (без регистрации);
-* ``GET /dashboard`` — сводка для page 14 (K5 W3).
+* ``GET /dashboard`` — сводка для page 14.
 """
 
 from __future__ import annotations
@@ -201,7 +201,7 @@ async def resume_cron_job(job_id: str) -> dict[str, Any]:
 
 @router.post("/{job_id}/run-now", status_code=status.HTTP_200_OK)
 async def run_cron_job_now(job_id: str) -> dict[str, Any]:
-    """немедленный запуск job (modify next_run_time)."""
+    """Немедленный запуск job (modify next_run_time)."""
     from src.backend.core.scheduler import get_scheduler_manager
 
     ok = get_scheduler_manager().run_job_now(job_id)
@@ -238,7 +238,7 @@ async def validate_cron(request: CronValidationRequest) -> CronValidationRespons
 
 @router.get("/dashboard", response_model=CronDashboardSummary)
 async def cron_dashboard() -> CronDashboardSummary:
-    """сводка для page 14."""
+    """Сводка для page 14."""
     from src.backend.core.scheduler import get_scheduler_manager
 
     jobs_raw = get_scheduler_manager().list_jobs()

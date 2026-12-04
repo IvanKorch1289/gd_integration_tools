@@ -12,8 +12,8 @@ The actual ``graphql_router`` lives in :mod:`auto_schema`.
 This module exists for backward compat with existing callers
 (``from src.backend.entrypoints.graphql.schema import OrderType``).
 
-Migration history (8):
-  - 7: claimed 825-LOC god-object in schema.py
+Migration history:
+  -: Claimed 825-LOC god-object in schema.py
   - (parallel): schema.py reduced to 75 LOC
   - (this): added types.py + clean facade
 
@@ -227,11 +227,8 @@ class Mutation:
         return cast("JSON", _serialize_exchange(exchange))
 
 
-# L5 Security Chain — 4 helpers restored (pre-R8 verbatim port
-# from commit 93a19638, implementation). These functions used
-# to live inside the 825-LOC god-object schema.py before R8 facade
-# refactor (RE_AUDIT_2026-08-27). Tests in test_schema_auth_propagation.py
-# (19 cases) were skipxfail'd in R12; this commit un-blocks them.
+# Helpers авторизации DSL-диспетча из GraphQL — вынесены из schema.py
+# (RE_AUDIT_2026-08-27). Тесты — test_schema_auth_propagation.py.
 
 
 def _context_getter(info: Any) -> Any:

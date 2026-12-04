@@ -155,7 +155,7 @@ class AIGatewayProductionWiringError(AIGatewayEnforcementRequiredError):
     Защищает от silent fail-open: bare ``AIGateway()`` без DI не должен
     проходить policy/capability/budget проверки в production.
 
-    subclass ``AIGatewayEnforcementRequiredError`` для unified
+    Subclass ``AIGatewayEnforcementRequiredError`` для unified
     catch в endpoint layer (503 mapping для enforcement errors).
     """
 

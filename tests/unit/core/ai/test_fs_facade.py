@@ -129,7 +129,7 @@ async def test_create_new_symlink_escape(
 
 @pytest.mark.asyncio
 async def test_create_new_unified_capability(manager: AIWorkspaceManager) -> None:
-    """unified fs.write.workspace.<session_id> capability."""
+    """Unified fs.write.workspace.<session_id> capability."""
     seen: list[tuple[str, str, str | None]] = []
 
     def fake_check(plugin: str, capability: str, scope: str | None) -> None:

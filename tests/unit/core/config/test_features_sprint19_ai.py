@@ -1,6 +1,6 @@
-"""Unit tests for src.backend.core.config.features.sprint19_ai (T1.3.24 split).
+"""Unit tests for src.backend.core.config.features._ai (split).
 
-Subagent #3 (second half) created sprint19_ai.py but
+Subagent #3 (second half) created _ai.py but
 timeout prevented test creation. Orchestrator завершил.
 """
 
@@ -67,6 +67,6 @@ class TestSprint19AIFlagsComposition:
         from src.backend.core.config.features import FeatureFlags
 
         mro_names = [c.__name__ for c in FeatureFlags.__mro__]
-        # 24 mixins в MRO after T1.3.24
+        # 24 mixins в MRO
         for cls in ("Sprint5K2Flags", "Sprint19DXFlags", "Sprint19AIFlags"):
             assert cls in mro_names, f"{cls} missing в MRO"

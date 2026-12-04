@@ -1,7 +1,4 @@
-"""Тесты: MLModelLoader — универсальный lazy-loading ML models.
-
-Wave: ````.
-"""
+"""Тесты: MLModelLoader — универсальный lazy-loading ML models."""
 
 from __future__ import annotations
 

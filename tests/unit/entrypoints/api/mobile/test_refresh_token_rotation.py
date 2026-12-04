@@ -1,6 +1,6 @@
-"""tests: refresh token rotation store.
+"""Tests: refresh token rotation store.
 
-Per ADR-0267: mobile JWT refresh endpoint should rotate
+Per ADR-0267 (plan): mobile JWT refresh endpoint should rotate
 refresh tokens via this store. Tests verify rotation tracking.
 """
 

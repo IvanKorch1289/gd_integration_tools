@@ -1,8 +1,8 @@
 """S6: RouteBuilder composition — verifiable Protocol contracts.
 
-Per next-sprint plan S6: begin gradual migration from mixin MRO
-to Protocol composition. This test verifies the Protocol definitions
-from cycle 30 P4-#4 are importable and structurally correct.
+Постепенная миграция с mixin MRO к Protocol composition:
+тест проверяет, что Protocol-определения импортируемы
+и структурно корректны.
 
 Full composition migration is deferred (multi-week work), but the
 Protocol surface is now testable.

@@ -19,7 +19,7 @@ import warnings
 from typing import TYPE_CHECKING, Any
 
 if TYPE_CHECKING:
-    # type-only declarations for the top-10 most-used providers
+    # Type-only declarations for the top-10 most-used providers
     # (см. tests/unit/core/di/providers/test_top10_providers_typing.py).
     # Runtime-резолв остаётся через ``__getattr__`` (generic re-export shim),
     # но mypy/IDE видят конкретные сигнатуры для самых частых имён.

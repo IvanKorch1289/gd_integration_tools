@@ -1,4 +1,4 @@
-"""Recognizer российских адресов с context-бустингом (refactor).
+"""Recognizer российских адресов с context-бустингом.
 
 Russian address patterns detected via regex + contextual signals:
 

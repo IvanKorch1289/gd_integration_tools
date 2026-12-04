@@ -12,7 +12,7 @@
     - ``entrypoints/api/generator/auto_register.py`` (REST)
     - ``entrypoints/graphql/auto_schema.py`` (GraphQL)
     - ``entrypoints/grpc/auto_servicer.py`` (gRPC)
-    - ``mcp_server.register_mcp_tools`` (MCP)
+    - ``mcp_server.register_mcp_tools()`` (MCP)
 
     Без cross-check: добавление action в registry без распространения
     на все протоколы — silent. Этот gate ловит такие ситуации.
@@ -245,7 +245,7 @@ def _coverage_report(actions: set[str]) -> dict[str, dict[str, bool]]:
 def main(argv: list[str] | None = None) -> int:
     parser = argparse.ArgumentParser(
         prog="check_protocol_sync",
-        description="Protocol coverage sync gate (D-AUDIT-1505, cycle-15)",
+        description="Protocol coverage sync gate (D-AUDIT-1505)",
     )
     parser.add_argument(
         "--format",

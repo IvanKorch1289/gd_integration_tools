@@ -40,7 +40,7 @@ async def log_outgoing_message(
     if not session_id:
         return
     try:
-        # DI provider.
+        # Batch: DI provider.
         from src.backend.core.di.providers.cache import (
             get_express_dialogs_mongo_provider,
         )
@@ -124,7 +124,7 @@ def get_express_client(bot_name: str = "main_bot") -> ExpressBotClient:
     from src.backend.core.config.express import express_settings
     from src.backend.core.config.secret import secret_value
 
-    # DI provider.
+    # Batch: DI provider.
     from src.backend.core.di.providers.cache import get_express_bot_module_provider
 
     _express_bot_module = get_express_bot_module_provider()

@@ -223,7 +223,7 @@ def test_supports_presigned_true(storage: S3ObjectStorage) -> None:
 async def test_healthcheck_true_when_bucket_accessible(
     storage: S3ObjectStorage,
 ) -> None:
-    # тест был написан против несуществующего ``healthcheck`` и
+    # Тест был написан против несуществующего ``healthcheck()`` и
     # потому 100% скипался — дефект был невидим. Реальный контракт —
     # ``health()`` → ``HealthResult`` (см. ``HealthCheckable``).
     result = await storage.health()
@@ -275,8 +275,8 @@ async def test_key_with_double_slash_rejected(storage: S3ObjectStorage) -> None:
 async def test_factory_uses_s3_when_provider_not_local(moto_server: Any) -> None:
     """``get_object_storage`` возвращает S3-цепочку при provider != local.
 
-    утверждение было написано против ``S3ObjectStorage`` напрямую,
-    но с cycle 171 (CRITICAL-03) фабрика оборачивает цепочку в
+    Утверждение было написано против ``S3ObjectStorage`` напрямую,
+    но фабрика оборачивает цепочку в
     ``TenantObjectStorage(FallbackObjectStorage(S3, LocalFS))``. Тест 100%
     скипался, поэтому устарел незамеченным.
     """
@@ -328,7 +328,7 @@ async def test_factory_returns_local_when_provider_local() -> None:
 async def test_client_is_reused_across_operations(storage: S3ObjectStorage) -> None:
     """Клиент создаётся один раз и переиспользуется между операциями.
 
-    До cycle 172 клиент создавался и закрывался на каждую операцию, поэтому
+    Раньше клиент создавался и закрывался на каждую операцию, поэтому
     ``max_pool_connections`` применялся к пулу, который умирал сразу, а
     каждое обращение платило полный TCP+TLS handshake.
     """
@@ -350,7 +350,7 @@ async def test_operations_reuse_single_http_session(
     """N операций → одна HTTP-сессия с одним пулом (доказательство HIGH-01).
 
     В aiobotocore пул соединений живёт в ``aiohttp.ClientSession``, а она
-    создаётся **на клиента**. До cycle 172 клиент создавался на каждую
+    создаётся **на клиента**. Раньше клиент создавался на каждую
     операцию — то есть на каждую операцию создавался свой ``ClientSession``
     со своим ``TCPConnector`` и пулом, и ``max_pool_connections`` был
     мёртвой настройкой.

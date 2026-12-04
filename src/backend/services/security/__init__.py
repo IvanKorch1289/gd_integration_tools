@@ -3,6 +3,7 @@
 Single entry-point для security primitives (HMAC signature verification)
 из entrypoints. Re-export canonical ``infrastructure.security.signatures``.
 
+Refactor: convert direct re-export to ``__getattr__``-based lazy
 proxy (ponytail: thin proxy). Устраняет layer-violation
 ``services → infrastructure`` (allowlist entry #1) — infrastructure
 импортируется только при первом lookup атрибута, не при import модуля.

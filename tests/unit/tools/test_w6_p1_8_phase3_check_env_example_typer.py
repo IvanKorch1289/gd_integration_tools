@@ -51,7 +51,7 @@ class TestCheckEnvExampleTyperMigration:
     def test_no_stdout_write(self) -> None:
         """sys.stdout.write допустим только для JSON output (machine-readable).
 
-        json использует sys.stdout.write для piping в jq;
+        --json использует sys.stdout.write для piping в jq;
         human-readable output остаётся на rich.console (stderr).
         """
         source = open(_TOOLS_PATH).read()

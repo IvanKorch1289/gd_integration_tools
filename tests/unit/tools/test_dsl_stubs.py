@@ -1,4 +1,4 @@
-"""unit-тесты ``tools.gen_dsl_stubs``."""
+"""Unit-тесты ``tools.gen_dsl_stubs``."""
 
 from __future__ import annotations
 
@@ -69,7 +69,7 @@ def test_generate_stub_for_workflow_builder() -> None:
 
 
 def test_coverage_route_builder_at_least_10_methods() -> None:
-    """DoD §: 100% public methods; smoke-проверим что собрали хотя бы 10."""
+    """DoD: 100% public methods; smoke-проверим что собрали хотя бы 10."""
     import importlib
 
     sys.path.insert(0, str(Path(__file__).resolve().parents[3]))

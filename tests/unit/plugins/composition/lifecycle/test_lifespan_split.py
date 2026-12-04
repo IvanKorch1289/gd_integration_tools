@@ -1,4 +1,4 @@
-"""тесты для декомпозиции lifespan.py на startup/shutdown/signals.
+"""Тесты для декомпозиции lifespan.py на startup/shutdown/signals.
 
 Покрывают (5 NEW tests):
 1. ``lifespan._register_outbox_dispatcher`` ре-экспортируется из ``startup``
@@ -136,7 +136,7 @@ def test_lifespan_reexports_startup_function(
     """``lifespan._register_outbox_dispatcher`` ре-экспортируется из startup.
 
     Backward compat: test (``test_outbox_dispatcher_cutover.py``)
-    импортирует функцию из ``lifespan``. После S111 W2 рефактора функция
+    импортирует функцию из ``lifespan``. После рефактора функция
     переехала в ``startup``, но lifespan.py должен её ре-экспортировать.
     """
     assert hasattr(lifespan_module, "_register_outbox_dispatcher")
@@ -153,7 +153,7 @@ def test_startup_exposes_run_startup(startup_module: ModuleType) -> None:
     assert hasattr(startup_module, "run_startup")
     assert callable(startup_module.run_startup)
     # Проверяем signature через inspect.
-    # signature ``(app, task_registry)`` — task_registry reserved
+    # Signature ``(app, task_registry)`` — task_registry reserved
     # for future use (correlating startup tasks to registry for graceful shutdown).
     import inspect
 

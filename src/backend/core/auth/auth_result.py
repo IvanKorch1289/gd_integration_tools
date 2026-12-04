@@ -1,4 +1,4 @@
-"""AuthResult — auth verification result data class.
+"""AuthResult — auth verification result data class (split).
 
 Extracted из :mod:`facade` (615 LOC god-object → split into data class
 + behavior class). AuthResult — pure data model, no methods, no I/O.
@@ -14,7 +14,7 @@ from typing import Any
 
 @dataclass(slots=True, frozen=True)
 class AuthResult:
-    """нормализованный результат auth-проверки.
+    """Нормализованный результат auth-проверки.
 
     Attributes:
         is_authenticated: True если JWT/SAML/API-key валиден.

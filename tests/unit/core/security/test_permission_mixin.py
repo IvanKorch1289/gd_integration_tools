@@ -2,7 +2,7 @@
 
 TDD: tests для core/security/authorization_gateway/permission_mixin.py.
 
-permission_mixin.py coverage baseline: 17% (per analysis).
+permission_mixin.py coverage baseline: 17%.
 Target: 90%+ via these tests.
 
 Coverage targets:

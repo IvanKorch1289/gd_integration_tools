@@ -21,7 +21,7 @@ import sys
 
 import pytest
 
-# 17 entrypoint protocols (per docs/adr/0260-dsl-external-lib-usage-map-.md)
+# 17 entrypoint protocols
 PROTOCOL_DIRS = (
     "api",
     "asyncapi",

@@ -1,7 +1,5 @@
 """DSL-процессор ``pdf_template`` — генерация PDF из шаблона через reportlab.
 
-Wave ````.
-
 Минимальный сценарий: рендер текстового шаблона (с jinja2 substitutions)
 в PDF-документ (one-page A4) через ReportLab Canvas. Расширения (таблицы,
 картинки) добавляются в payload.

@@ -20,18 +20,17 @@ __all__ = ("AggregatorProcessor",)
 class AggregatorProcessor(BaseProcessor):
     """Собирает N Exchange по correlation_id.
 
-        Накапливает результаты в shared state (context.state) и выдаёт
-        агрегированный результат по достижении ``batch_size``.
+    Накапливает результаты в shared state (context.state) и выдаёт
+    агрегированный результат по достижении ``batch_size``.
 
-        **Поведение timeout** (исправлено / 2026-08-27):
-        timeout — это eviction (защита от memory leak для незавершённых
-        correlation groups), НЕ flush. Просроченные буферы молча
-        удаляются и инкрементируют счётчик ``evicted_batches`` (видно в
-        observability). Это — documented tradeoff (ponytail/YAGNI): полный
-        time-based flush требует background task, что нарушает
-        stateless-контракт процессора. Если нужен strict timeout semantics
-        (partial-emit), используй :class:`SlidingWindowAggregator` (planned
-    ).
+    **Поведение timeout** (исправлено 2026-08-27):
+    timeout — это eviction (защита от memory leak для незавершённых
+    correlation groups), НЕ flush. Просроченные буферы молча
+    удаляются и инкрементируют счётчик ``evicted_batches`` (видно в
+    observability). Это — documented tradeoff (ponytail/YAGNI): полный
+    time-based flush требует background task, что нарушает
+    stateless-контракт процессора. Если нужен strict timeout semantics
+    (partial-emit), используй :class:`SlidingWindowAggregator` (planned
     """
 
     _MAX_CORRELATION_KEYS = 10000

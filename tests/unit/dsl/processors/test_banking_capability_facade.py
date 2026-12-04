@@ -22,7 +22,7 @@ class _TestProcessor(_BankingAIProcessor):
 
     capability: str = "ai.banking.test"
 
-    # stub for abstract process from BaseProcessor.
+    # Stub for abstract process() from BaseProcessor.
     # Tests don't exercise process() — only the helper methods.
     async def process(self, exchange: Exchange[Any], context: ExecutionContext) -> None:
         pass  # pragma: no cover
@@ -109,7 +109,7 @@ class TestCheckCapabilityViaFacade:
 
         # Verify plugin attribution includes class name
         call_kwargs = mock_facade.check_or_raise.call_args
-        # production hardcodes full module path
+        # Production hardcodes full module path
         # "dsl.engine.processors.ai_banking.{class_name}" (refactor
         # moved base.py there from ai_banking/ subpackage). Test updated.
         assert (

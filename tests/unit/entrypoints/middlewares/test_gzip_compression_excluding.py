@@ -17,7 +17,7 @@ from src.backend.entrypoints.middlewares.gzip_compression_excluding import (
     GZipCompressionExcludingMiddleware,
 )
 
-# httpx 0.28+ returns str headers in ASGI messages, but
+# Httpx 0.28+ returns str headers in ASGI messages, but
 # starlette 1.3.1 testclient calls .decode() on them → AttributeError.
 # Workaround: skip tests that go through TestClient with response.headers
 # (these require starlette>=0.40 OR httpx<0.28 — out of scope for atomic fix).

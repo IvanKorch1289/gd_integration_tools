@@ -87,7 +87,7 @@ def test_route_builder_mro_size() -> None:
 def test_route_builder_own_dict_size() -> None:
     """Own attrs (slots) — proxy для instance state.
 
-    Pre-: ``__slots__=`` + missing __init__ → TypeError.
+    Раньше: ``__slots__=()`` + missing __init__ → TypeError.
     8 slots (route_id, source, description, _description,
     _middlewares, _processors, _protocol, _transport_config,
     _feature_flag, _route_overrides, _status, _name, _value, _kind,

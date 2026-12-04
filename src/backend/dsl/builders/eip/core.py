@@ -1,4 +1,7 @@
-"""Core EIP-методы: transform / filter."""
+"""Core EIP-методы: transform / filter.
+
+Split из eip.py (1354 LOC).
+"""
 
 from __future__ import annotations
 

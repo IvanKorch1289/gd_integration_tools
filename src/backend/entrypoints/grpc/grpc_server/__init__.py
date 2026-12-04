@@ -1,4 +1,4 @@
-"""gRPC server package.
+"""gRPC server package (decomp from grpc_server.py 480 LOC).
 
 3 servicers + 1 interceptor + 3 funcs → 5 files (per-concern):
 - ``base.py``: BaseGRPCServicer (abstract base)
@@ -21,7 +21,7 @@ from src.backend.entrypoints.grpc.grpc_server.base import BaseGRPCServicer
 # KeyError → continue → никогда не patchит subclass methods →
 # 3 pre-existing test failures.
 from src.backend.entrypoints.grpc.grpc_server.file_stream import (
-    FileStreamGRPCServicer,  # S128 W3: re-export  # noqa: F401
+    FileStreamGRPCServicer,  # re-export  # noqa: F401
 )
 from src.backend.entrypoints.grpc.grpc_server.interceptor import AuthInterceptor
 from src.backend.entrypoints.grpc.grpc_server.invoker import InvokerGRPCServicer
@@ -116,7 +116,7 @@ def _patch_rpc_methods() -> None:
                 _method.response_streaming = False  # type: ignore[attr-defined]
 
     # NEW-10 fix (2026-08-14): brute-force patch ALL grpc.* callables
-    # that lack ``request_streaming`` attribute. fix was incomplete
+    # that lack ``request_streaming`` attribute. Fix was incomplete
     # patched only known method names, but gRPC framework internals access
     # ``request_streaming`` on many internal callables. Found 199 missing
     # attributes in grpc.* modules (during RPC handling). This broad patch
@@ -327,7 +327,7 @@ def _patch_rpc_methods() -> None:
                     _patch_method_with_attr(_m, "response_streaming", False)
 
 
-# D-AUDIT-20201 fix: call _patch_rpc_methods at MODULE
+# D-AUDIT-20201 fix: call _patch_rpc_methods() at MODULE
 # LEVEL (0 indent). Pre-20201 the call was inside the function body
 # (4 spaces indent) → infinite recursion never triggered → patches
 # никогда не применялись на import (fixes broken).

@@ -1,4 +1,4 @@
-"""Team T5 — Flagsmith OpenFeature provider.
+"""Flagsmith OpenFeature provider.
 
 Назначение:
     OpenFeature-compatible adapter для Flagsmith. Покрывает 4 типа

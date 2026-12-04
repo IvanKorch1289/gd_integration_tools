@@ -1,7 +1,7 @@
 """B-17 fix: DLQ-writer wiring guard для CDCClient singleton.
 
 ``CDCClient`` (singleton, ``get_cdc_client()``) принимает ``DLQWriter`` через
-:meth:`set_dlq_writer`, но до cycle 37 в production-стенде этот setter
+:meth:`set_dlq_writer`, но раньше в production-стенде этот setter
 никем не вызывался — ``_send_to_dlq`` делал ``return`` при ``writer is None``
 и событие тихо терялось.
 

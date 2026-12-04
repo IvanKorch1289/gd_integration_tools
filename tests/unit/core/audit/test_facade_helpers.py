@@ -1,4 +1,4 @@
-"""Tests for S106 W2 Audit facade per-domain helpers (Path A).
+"""Tests for Audit facade per-domain helpers (Path A).
 
 Subagent обнаружил 7 distinct patterns в legacy `_emit_audit`
 callsites. Path A = additive helpers в ``core/audit/facade.py`` для

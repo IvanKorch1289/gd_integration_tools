@@ -1,4 +1,4 @@
-"""DLQ Replay — тонкий shim для render_dlq_replay (refactor).
+"""DLQ Replay — тонкий shim для render_dlq_replay().
 
 Helpers и UI logic вынесены в ``_groups/replay/``.
 """

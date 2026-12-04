@@ -14,9 +14,9 @@ BACKWARDS-COMPAT SHIM (ADR-0102).
 Подлежит удалению после deprecation period.
 
 Migration timeline (per ADR-0102):
-  sibling created per-class files (15+ files in ai/)
+  Sibling created per-class files (15+ files in ai/)
   __init__.py + this shim unified to per-class files
-  shim удалён, остаётся только per-class import path
+  Shim удалён, остаётся только per-class import path
 
 Recommended import path (new):
   from src.backend.dsl.engine.processors import CacheProcessor  # через ai/__init__.py

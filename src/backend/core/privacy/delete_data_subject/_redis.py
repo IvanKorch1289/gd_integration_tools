@@ -1,5 +1,6 @@
 """Redis ErasureAdapter — SCAN + UNLINK для subject-related cache keys.
 
+Извлечено из ``core/privacy/delete_data_subject.py``
 (691 LOC god-module).
 
 Реальная имплементация: SCAN match по tenant-scoped паттернам

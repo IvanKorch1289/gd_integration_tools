@@ -1,4 +1,4 @@
-"""tests для DSN builder MSSQL / MySQL / DB2 (DEEP-RESEARCH D19).
+"""Tests для DSN builder MSSQL / MySQL / DB2 (DEEP-RESEARCH D19).
 
 Verifies DSN format для новых database types в ``DatabaseConnectionSettings``.
 

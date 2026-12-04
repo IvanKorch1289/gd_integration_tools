@@ -63,7 +63,7 @@ def parse_debezium_event(
     :param kafka_offset: смещение message в partition (для cursor).
     :param kafka_partition: номер partition.
     :param topic: полное имя Kafka topic (``<prefix>.<table>``).
-        cursor теперь сохраняет topic для корректного
+        Cursor теперь сохраняет topic для корректного
         ``TopicPartition`` в ``ack()``/``replay()``. Раньше использовался
         ``backend="debezium"`` как topic — ломалось для tables с разными prefixes.
     :returns: ``CDCEvent`` или ``None`` если payload не Debezium-формат.
@@ -157,7 +157,7 @@ class DebeziumEventsCDCBackend(CDCSource):
     async def _ensure_consumer(self, topics: list[str]) -> Any:
         """Lazy-init ``AIOKafkaConsumer`` и подписка на topics.
 
-        создаётся per ``subscribe`` call, закрывается в
+        Создаётся per ``subscribe()`` call, закрывается в
         ``close()``. Reuse на несколько subscribe cycles не
         поддерживается (Kafka best practice — 1 consumer = 1 lifetime).
         """
@@ -259,7 +259,7 @@ class DebeziumEventsCDCBackend(CDCSource):
             )
 
             partition_str, offset_str = cursor.value.split(":")
-            # use cursor.topic (actual Kafka topic), not cursor.backend
+            # Use cursor.topic (actual Kafka topic), not cursor.backend
             # (which is just "debezium" identifier). Fallback to cursor.backend
             # for backward-compat с cursor'ами до fix.
             topic = cursor.topic or cursor.backend
@@ -279,7 +279,7 @@ class DebeziumEventsCDCBackend(CDCSource):
         Note: требует что consumer ещё активен. Используется для
         recovery после сбоя downstream-обработчика.
 
-        replay reset'ит ``_stopped`` event (иначе после
+        Replay reset'ит ``_stopped`` event (иначе после
         ``close()`` main loop сразу выходит). Replay может быть
         вызван только если consumer ещё жив (не closed).
         """
@@ -294,7 +294,7 @@ class DebeziumEventsCDCBackend(CDCSource):
             from aiokafka import TopicPartition  # type: ignore[import-not-found]
 
             partition_str, offset_str = start_cursor.value.split(":")
-            # use cursor.topic (actual Kafka topic), not cursor.backend.
+            # Use cursor.topic (actual Kafka topic), not cursor.backend.
             topic = start_cursor.topic or start_cursor.backend
             tp = TopicPartition(topic, int(partition_str))
             self._consumer.seek(tp, int(offset_str))
@@ -335,7 +335,7 @@ class DebeziumEventsCDCBackend(CDCSource):
     async def close(self) -> None:
         """Закрыть Kafka consumer (graceful shutdown).
 
-        оставляем ``self._consumer`` instance для post-mortem
+        Оставляем ``self._consumer`` instance для post-mortem
         (verify commits/seeks в tests). Реальный ``consumer.stop()``
         вызывается, но instance не None — caller может проверить
         ``.stopped`` флаг. Для полной reset — explicit

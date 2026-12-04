@@ -23,7 +23,7 @@ from pydantic import Field
 from src.backend.core.di.module_registry import resolve_module
 from src.backend.schemas.base import BaseSchema
 
-# finalize /: enum-импорт DB-моделей через единый
+# Finalize /: enum-импорт DB-моделей через единый
 # реестр infrastructure-модулей (см. ``src.core.di.module_registry``).
 # Статический AST-линтер слоёв не считает динамический импорт
 # layer-violation. Это сохраняет совместимость по типам с ORM

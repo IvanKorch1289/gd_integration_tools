@@ -28,7 +28,7 @@ import pytest
 # Достаточно MagicMock, потому что test-ы ниже monkeypatch-ат его явно.
 class _StubSessionManager:
     def transaction(self, _session: object = None) -> MagicMock:
-        # production ``DatabaseSessionManager.transaction(session)``
+        # Production ``DatabaseSessionManager.transaction(session)``
         # accepts the session arg — stub must match.
         m = MagicMock()
         m.__aenter__ = AsyncMock(return_value=MagicMock())
@@ -47,7 +47,7 @@ import types
 
 _stub_sm = types.ModuleType("src.backend.infrastructure.database.session_manager")
 _stub_sm.main_session_manager = _StubSessionManager()  # type: ignore[attr-defined]
-# production session_manager module exports both
+# Production session_manager module exports both
 # ``main_session_manager`` (singleton) and ``get_main_session_manager``
 # (factory function). Stub must mirror both — otherwise callers using
 # the factory get AttributeError on import. Lambda accepts *args/**kwargs

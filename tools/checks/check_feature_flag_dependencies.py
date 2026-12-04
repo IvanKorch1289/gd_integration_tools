@@ -9,8 +9,7 @@
 
     Парсит features.py (или все .py в features/ package) через AST и
     сверяет с validator.py константами. Соответствует Фаза D.
-    Package-aware с S38 T1.3.0 (Sprint 38 разделил monolithic features.py
-    в features/ package с per-domain sub-modules).
+    Package-aware: ``features`` — package с per-domain sub-modules.
 
 Использование:
     python tools/checks/check_feature_flag_dependencies.py
@@ -89,7 +88,7 @@ def _find_features_source() -> tuple[dict[str, int], str] | None:
 def _parse_declared_dependencies(validator_py: str) -> tuple[set[str], set[str]]:
     """Парсит validator.py и возвращает множества declared dependencies.
 
-    regex сделан robust к type annotation между name и `=`,
+    Regex сделан robust к type annotation между name и `=`,
     плюс extraction всех quoted-keys внутри dict body (не только последнего).
     """
     warning_deps = set()

@@ -390,7 +390,7 @@ class AgentGraphProcessor(BaseAIProcessor):
     def _extract_prompt(self, exchange: Exchange[Any]) -> str:
         """Extract prompt from exchange body or property.
 
-        hardening: cap at _MAX_PROMPT_LEN chars.
+        Hardening: cap at _MAX_PROMPT_LEN chars.
         """
         body = exchange.in_message.body
         prompt: str | None = None
@@ -406,7 +406,7 @@ class AgentGraphProcessor(BaseAIProcessor):
             else:
                 prompt = str(body or "")
         if len(prompt) > self._MAX_PROMPT_LEN:
-            # use module-level canonical logger.
+            # Use module-level canonical logger.
             _logger.warning(
                 "%s: prompt truncated from %d to %d chars (S227 cycle 4 hardening)",
                 self.name,
@@ -419,7 +419,7 @@ class AgentGraphProcessor(BaseAIProcessor):
     def _prompt_with_context(self, exchange: Exchange[Any]) -> str:
         """Build prompt with exchange context for ReAct agent.
 
-        hardening: cap total prompt at _MAX_PROMPT_LEN.
+        Hardening: cap total prompt at _MAX_PROMPT_LEN.
         """
         prompt = self.prompt_inline or ""
         body = exchange.in_message.body
@@ -430,7 +430,7 @@ class AgentGraphProcessor(BaseAIProcessor):
             if user_input:
                 prompt = f"{prompt}\n\nContext: {user_input}"
         if len(prompt) > self._MAX_PROMPT_LEN:
-            # use module-level canonical logger.
+            # Use module-level canonical logger.
             _logger.warning(
                 "%s: composed prompt truncated from %d to %d chars (S227 cycle 4 hardening)",
                 self.name,

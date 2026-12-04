@@ -1,6 +1,6 @@
 """Shared fixtures для тестов в tests/unit/dsl/.
 
-расширил scope conftest из tests/unit/dsl/commands/ до
+Расширил scope conftest из tests/unit/dsl/commands/ до
 tests/unit/dsl/ (parent dir) — позволяет использовать fixtures
 в tests/unit/dsl/engine/processors/ и других subdirs.
 

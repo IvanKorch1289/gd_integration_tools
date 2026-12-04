@@ -68,7 +68,7 @@ class TestRequireAdmin:
     @pytest.mark.asyncio
     async def test_has_role(self) -> None:
         dep = require_admin((AdminRole.OPERATOR,))
-        # production reads request.state.auth FIRST, then
+        # Production reads request.state.auth FIRST, then
         # auth_context. MagicMock auto-creates attributes → getattr returns
         # MagicMock, not None, breaking fallback chain. Use SimpleNamespace.
         from types import SimpleNamespace

@@ -1,4 +1,4 @@
-"""Unit tests for src.backend.core.config.features.dsl (T1.3.8 split)."""
+"""Unit tests for src.backend.core.config.features.dsl (split)."""
 
 from __future__ import annotations
 

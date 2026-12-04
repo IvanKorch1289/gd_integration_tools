@@ -1,5 +1,6 @@
 """route_schemas для User.
 
+Moved from src/backend/schemas/route_schemas/users.py
 to extensions/core_entities/users/schemas/route.py per master prompt v8 P2-10.
 """
 

@@ -55,7 +55,7 @@ class LiteLLMGateway:
         self._litellm: Any = None
         self._cost_callback = CostTrackingCallback()
         self._fallback_callback = FallbackTrackingCallback()
-        # ──: model registry для dynamic routing ───────────────────────────
+        # ── model registry для dynamic routing ───────────────────────────
         self._model_registry = model_registry
 
     @property
@@ -97,10 +97,9 @@ class LiteLLMGateway:
                         return f"{rec.tags.get('provider', 'openai')}/{rec.name}"
             return self._default_model
         except (AttributeError, KeyError, TypeError, RuntimeError) as model_resolve_exc:  # noqa: F821
-            # S44 W43: added RuntimeError (test_find_model_by_capabilities_registry_error_returns_default
-            # mocks list_models to raise RuntimeError("network") — production must fall back
-            # to default model in that case too, not propagate).
-            # D-A1-04 fix: narrow exceptions + observability.
+            # RuntimeError тоже ловится: упавший ``list_models`` ("network") не должен
+            # прерывать выбор модели — берём модель по умолчанию.
+            # D-A1-04: узкие исключения вместо ``except Exception``.
             # Bare `except Exception` маскировал malformed model registry
             # (corrupted metadata, missing tags). Fallback: default model.
             from src.backend.core.logging import get_logger

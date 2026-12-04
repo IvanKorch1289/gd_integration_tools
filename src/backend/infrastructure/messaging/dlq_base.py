@@ -1,8 +1,8 @@
-"""Unified DLQ envelope schema.
+"""Unified DLQ envelope schema (scaffold).
 
 Цель: единый ``DLQEnvelope`` для всех 4 транспортов (HTTP/SOAP/gRPC/Webhook)
 и общий ``DLQWriter`` protocol. Реальная интеграция с транспортами и
-DLQ-таблицей — carryover (K2 W3).
+DLQ-таблицей — carryover.
 
 V15 R-V15-1: универсальный envelope сохраняет trace_id + payload + error
 для корреляции с outbox/audit + ручного re-publish из admin-панели.

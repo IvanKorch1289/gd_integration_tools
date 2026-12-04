@@ -12,7 +12,7 @@ from src.backend.entrypoints.api.v1.endpoints.rag_cache_admin import (
 
 
 def _make_app() -> FastAPI:
-    # auth middleware — bypass require_admin (sibling pattern).
+    # Auth middleware — bypass require_admin() (sibling pattern).
     app = FastAPI()
     app.include_router(router, prefix="/api/v1/admin")
 

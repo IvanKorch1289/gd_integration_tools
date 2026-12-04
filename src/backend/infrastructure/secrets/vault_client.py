@@ -420,7 +420,7 @@ class VaultClient:
                 "VAULT_ROLE_ID + VAULT_SECRET_ID"
             )
 
-        # schedule token renewal if TTL is short.
+        # Schedule token renewal if TTL is short.
         # AppRole tokens typically have 32-day max TTL. Without auto-renewal,
         # the system silently fails after expiry (32 days for AppRole).
         await self._maybe_renew_token(client)
@@ -430,7 +430,7 @@ class VaultClient:
     async def _maybe_renew_token(
         self, client: Any, *, threshold_seconds: int = 86400 * 7
     ) -> None:
-        """auto-renew Vault token if TTL below threshold.
+        """Auto-renew Vault token if TTL below threshold.
 
         Threshold default: 7 days. If token has less than 7 days of life
         remaining, call ``auth.token.renew_self()`` to extend it.

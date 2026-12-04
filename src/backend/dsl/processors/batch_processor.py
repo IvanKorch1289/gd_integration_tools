@@ -7,8 +7,8 @@ Canonical: ``src.backend.dsl.engine.processors.batch_processor``.
 не могли отследить оставшиеся обращения к legacy-пути.
 
 Теперь при импорте испускается :class:`DeprecationWarning` с owner/replacement/
-remove-date, как требует политика compatibility-shim'ов (ADR-0313, migration
-window до cycle 156).
+remove-date, как требует политика compatibility-shim'ов (ADR-0313).
+).
 
 Warning испускается только при ПЕРВОМ импорте модуля (top-level), поэтому для
 повторной проверки в тестах нужен ``importlib.reload``.

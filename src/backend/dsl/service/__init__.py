@@ -1,6 +1,6 @@
 """DSL service-level: декларативная регистрация сервисов через service.toml.
 
-консолидация бывшего ``dsl/service.py`` (DslService
+Консолидация бывшего ``dsl/service.py`` (DslService
 facade) с пакетом ``dsl/service/`` (ServiceDSLRegistry). Раньше Python
 делал shadowing — теперь обе вещи в одном пакете.
 """

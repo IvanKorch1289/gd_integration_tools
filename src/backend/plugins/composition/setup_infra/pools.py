@@ -137,7 +137,7 @@ async def _register_pools_in_unified_manager() -> None:
         smtp_client = get_smtp_client()
 
         async def _ping_smtp() -> None:
-            # НЕ вызываем test_connection — он отправляет
+            # НЕ вызываем test_connection() — он отправляет
             # реальное письмо (side-effect). Используем noop() чтобы избежать
             # spam при каждом health-check tick (обычно 10s interval).
             return None
@@ -221,7 +221,7 @@ async def _register_pools_in_unified_manager() -> None:
     # Deferred — Kafka producer is a per-component dependency
     # (KafkaDLQWriter takes it via __init__), not a centralised singleton.
     # Central registration would require a new accessor (e.g. get_kafka_producer)
-    # which is out of scope for S90. See ADR-0172.
+    # which is out of scope. See ADR-0172.
     try:
         from src.backend.infrastructure.messaging.dlq.kafka_writer import KafkaDLQWriter
     except ImportError:
@@ -242,7 +242,7 @@ async def _register_pools_in_unified_manager() -> None:
     except Exception as exc:
         app_logger.debug("UnifiedPoolManager kafka registration skipped: %s", exc)
 
-    # register missing pools — Browser, JupyterHub, Antivirus,
+    # Register missing pools — Browser, JupyterHub, Antivirus,
     # Vault, SearchProviders. HttpUpstream profiles registered separately
     # via ConnectorRegistry (not UnifiedPoolManager).
 

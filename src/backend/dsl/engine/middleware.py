@@ -32,7 +32,7 @@ ProcessFn = Any
 class ProcessorMiddleware(ABC):
     """Middleware для DSL-процессоров.
 
-    теперь thin wrapper вокруг :class:`core.interfaces.middleware.ProcessorMiddleware` Protocol.
+    Теперь thin wrapper вокруг :class:`core.interfaces.middleware.ProcessorMiddleware` Protocol.
     Generic Protocol живёт в core (Ponytail D-rule: dependencies point inward);
     DSL layer расширяет с DSL-типами (Exchange, ExecutionContext) для type safety.
     """

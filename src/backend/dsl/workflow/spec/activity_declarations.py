@@ -107,7 +107,7 @@ class SagaDeclaration(BaseModel):
 
     @model_validator(mode="after")
     def _validate_compensate_map(self) -> SagaDeclaration:
-        """validate ``compensate_map`` references known steps.
+        """Phase 6: validate ``compensate_map`` references known steps.
 
         Forward name must exist in ``forward[]``; compensate name must
         exist in ``compensate[]``. Errors raise ``ValueError`` at build time
@@ -240,7 +240,7 @@ class SignalWaitDeclaration(BaseModel):
     - ``"raise"`` (default, fail-loud): raise TimeoutError when timeout
       elapses — workflow FAILS, surfaces the issue to operators.
     - ``"continue"`` (legacy, opt-in): return payload=None silently;
-      downstream steps MUST handle None. default was this.
+      downstream steps MUST handle None. Default was this.
     """
 
     model_config = ConfigDict(extra="forbid")
@@ -253,7 +253,7 @@ class SignalWaitDeclaration(BaseModel):
     on_timeout: Literal["raise", "continue"] = Field(
         default="raise",
         description=(
-            "Поведение при timeout: 'raise' (Cycle 27 default, fail-loud) "
+            "Поведение при timeout: 'raise' (default, fail-loud) "
             "или 'continue' (legacy: вернуть None, продолжить workflow)."
         ),
     )

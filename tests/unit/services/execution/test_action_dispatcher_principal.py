@@ -1,7 +1,7 @@
 """P0 regression test.
 
 ``action_dispatcher._terminal_handler`` пробрасывает principal/permissions
-из DispatchContext в ActionCommandSchema.meta (parity с cycle 24/34/35).
+из DispatchContext в ActionCommandSchema.meta.
 
 Pre-fix: ActionCommandSchema создавался без principal/permissions → Tier-1/2
 action handlers получали anonymous principal для всех middleware-chain paths.

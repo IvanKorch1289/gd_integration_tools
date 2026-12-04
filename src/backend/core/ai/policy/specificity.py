@@ -5,7 +5,7 @@ FINAL_REPORT_V2 P0-C improvement: current :meth:`PolicyResolver.resolve`
 specific policy (e.g. ``tenant_pattern="premium*"``) может быть
 override'нут общей (``tenant_pattern="*"``) если общая в roots первая.
 
-meth:`PolicyResolver.resolve_specific` — выбирает MOST
+:meth:`PolicyResolver.resolve_specific` — выбирает MOST
 specific match по specificity score.
 
 **Specificity** (higher = more specific):
@@ -17,7 +17,7 @@ specific match по specificity score.
 Plus: ties resolved by workflow_pattern specificity (same logic).
 
 **Backward-compat**:
-* ``resolve`` unchanged (first match wins) — pre- callers
+* ``resolve()`` unchanged (first match wins) — pre-S77 callers
   unaffected.
 * ``resolve_specific()`` NEW — opt-in для callers которым важна
   precedence (multi-tenant deployments).

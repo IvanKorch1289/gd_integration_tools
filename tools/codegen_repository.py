@@ -22,7 +22,7 @@ ROOT = Path(__file__).resolve().parents[1]
 
 def main(argv: list[str] | None = None) -> int:
     """Точка входа CLI."""
-    parser = argparse.ArgumentParser(description="Codegen repository (Wave 5.2).")
+    parser = argparse.ArgumentParser(description="Codegen repository.")
     parser.add_argument("--name", required=True, help="snake_case имя (мн.ч.)")
     parser.add_argument(
         "--backend",

@@ -13,7 +13,7 @@ import csv
 import io
 import json
 import pickle  # nosec B403 — internal cache serialization (controlled data)
-import xml.etree.ElementTree as _ET_Builder  # nosec B405 — read-only well-formed XML parsing (no external feeds) # defusedxml has no Element/SubElement/indent/tostring (only safe-parsing helpers). Use stdlib for XML construction.
+import xml.etree.ElementTree as _ET_Builder  # nosec B405 — read-only well-formed XML parsing (no external feeds)  # defusedxml has no Element/SubElement/indent/tostring (only safe-parsing helpers). Use stdlib for XML construction.
 from typing import Any
 
 # P0-S6 (audit 2026-08-19): B314 fix — defusedxml для защиты от XXE.
@@ -319,7 +319,7 @@ def _json_default(obj: Any) -> Any:
 
 
 def _dict_to_xml(obj: Any, parent: _ET_Builder.Element, key: str) -> None:  # type: ignore[name-defined]  # noqa: F821
-    """S44 W30: type annotation updated to stdlib Element (defusedxml has no Element)."""
+    """Тип аннотирован stdlib ``Element`` (в defusedxml нет ``Element``)."""
     if isinstance(obj, dict):
         for k, v in obj.items():
             child = _ET_Builder.SubElement(parent, str(k))
@@ -333,7 +333,7 @@ def _dict_to_xml(obj: Any, parent: _ET_Builder.Element, key: str) -> None:  # ty
 
 
 def _xml_to_dict(elem: _ET_Builder.Element) -> Any:  # type: ignore[name-defined]  # noqa: F821
-    """S44 W30: type annotation updated to stdlib Element (defusedxml has no Element)."""
+    """Тип аннотирован stdlib ``Element`` (в defusedxml нет ``Element``)."""
     children = list(elem)
     if not children:
         return elem.text

@@ -1,4 +1,4 @@
-"""ConfigValidator package.
+"""ConfigValidator package (decomp from validator.py 760 LOC).
 
 14 _check_* methods decomposed в 3 mixin files:
 - ``security_checks.py`` (6): WAF / ClamAV / Vault / CORS / JWT

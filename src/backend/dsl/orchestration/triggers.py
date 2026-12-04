@@ -40,7 +40,7 @@ class FileSensorTaskWrapper:
 
     Имплементирует Trigger Protocol для совместимости с TriggerRegistry.
 
-    supports lazy task creation. If DSL is built outside an
+    Supports lazy task creation. If DSL is built outside an
     event loop (sync context), pass ``task_factory`` instead of ``task``.
     The task is then created when :meth:`start` is called from an async
     context (e.g., during app startup).
@@ -67,7 +67,7 @@ class FileSensorTaskWrapper:
         return self._task
 
     async def start(self) -> None:
-        """create task lazily if not already created.
+        """Create task lazily if not already created.
 
         If task was created at DSL build time (running event loop),
         this is no-op. Otherwise, create task now using ``task_factory``.
@@ -145,7 +145,7 @@ class IntervalTrigger:
     async def start(self) -> None:
         """Запускает background loop: dispatch payload с interval_s, опционально immediate.
 
-        Layer 9 RPA: idempotent guard — если start вызван
+        Layer 9 RPA: idempotent guard — если start() вызван
         повторно без stop(), возвращаемся без создания нового task
         (предотвращает утечку asyncio.Task).
         """
@@ -217,7 +217,7 @@ class IntervalTrigger:
     async def tick(self) -> bool:
         """Manual tick — возвращает True если trigger должен dispatch'ить сейчас.
 
-        helper для CronTrigger. APScheduler CronTrigger
+        Helper для CronTrigger. APScheduler CronTrigger
         сам вычисляет next_fire_time; мы используем её для проверки.
         """
         return True

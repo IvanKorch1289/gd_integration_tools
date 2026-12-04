@@ -1,4 +1,4 @@
-"""Unit tests for src.backend.core.config.features.resilience (T1.3.10 split)."""
+"""Unit tests for src.backend.core.config.features.resilience (split)."""
 
 from __future__ import annotations
 
@@ -39,7 +39,7 @@ class TestResilienceFlagsClass:
         fields = ResilienceFlags.model_fields
         names = list(fields.keys())
         # 6 K3 Resilience + K8 Storage fields + 1 flag = 7
-        # S49 W2 (cycle 274): added circuit_breaker_use_registry flag
+        # Added circuit_breaker_use_registry flag
         assert len(names) == 7
 
 

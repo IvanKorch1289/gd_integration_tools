@@ -1,6 +1,6 @@
 """File Watch Processor — сканирование директории с фильтрацией по паттерну.
 
-добавляет возможность мониторинга директорий в DSL-маршрутах.
+Добавляет возможность мониторинга директорий в DSL-маршрутах.
 Использует ``watchdog`` для отслеживания изменений (lazy-import).
 
 (lockjaw-vision-rocket.md): blocking ``os.walk`` /
@@ -49,7 +49,7 @@ class FileWatchProcessor(BaseProcessor):
 
         builder.watch_files("/data/incoming", pattern="*.csv")
 
-        # multiple patterns + directories + max_results
+        # Multiple patterns + directories + max_results
         builder.watch_files(
             patterns=("*.csv", "*.json", "*.parquet"),
             directories=("/data/incoming", "/data/archive"),
@@ -64,7 +64,7 @@ class FileWatchProcessor(BaseProcessor):
             pattern: "*.csv"
             result_property: "matched_files"
 
-        # alternative: multi-pattern + multi-directory
+        # Alternative: multi-pattern + multi-directory
         - file_watch:
             directories: ["/data/incoming", "/data/archive"]
             patterns: ["*.csv", "*.json"]
@@ -117,7 +117,7 @@ class FileWatchProcessor(BaseProcessor):
                 или одновременно pattern и patterns.
 
         """
-        # validation — нужен хотя бы один pattern и одна directory.
+        # Validation — нужен хотя бы один pattern и одна directory.
         if pattern is not None and patterns is not None:
             raise ValueError(
                 "FileWatchProcessor: specify either `pattern` or `patterns`, not both"
@@ -150,8 +150,8 @@ class FileWatchProcessor(BaseProcessor):
     async def process(self, exchange: Exchange[Any], context: ExecutionContext) -> None:
         """Сканирует директории и возвращает файлы по glob-patterns.
 
-        поддерживает multi-directory + multi-pattern + max_results.
-        blocking filesystem I/O (isdir/listdir/walk/stat) обёрнуты
+        Поддерживает multi-directory + multi-pattern + max_results.
+        Blocking filesystem I/O (isdir/listdir/walk/stat) обёрнуты
         в ``asyncio.to_thread`` чтобы не блокировать event loop.
         Q7 (A): каждый сканируемый каталог проверяется
         ``validate_path`` — вне allowlist → ``exchange.fail``.
@@ -162,7 +162,7 @@ class FileWatchProcessor(BaseProcessor):
             context: Контекст выполнения маршрута.
 
         """
-        # support exchange-property overrides для dirs/patterns/max_results.
+        # Support exchange-property overrides для dirs/patterns/max_results.
         prop_dir = exchange.get_property("watch_directory")
         prop_patterns = exchange.get_property("watch_patterns")
         prop_max_results = exchange.get_property("watch_max_results")
@@ -181,7 +181,7 @@ class FileWatchProcessor(BaseProcessor):
             prop_max_results if prop_max_results is not None else self._max_results
         )
 
-        # scan all directories, aggregate results.
+        # Scan all directories, aggregate results.
         all_matched: list[dict[str, Any]] = []
         for directory in effective_dirs:
             if directory is None:
@@ -193,7 +193,7 @@ class FileWatchProcessor(BaseProcessor):
             except PathTraversalError as exc:
                 exchange.fail(f"file_watch blocked: {exc}")
                 return
-            # isdir — blocking, переносим в thread.
+            # isdir() — blocking, переносим в thread.
             try:
                 exists = await asyncio.to_thread(os.path.isdir, directory)  # type: ignore[arg-type]  # R2.MYPY: directory is Any|str|None, to_thread expects PathLike
             except OSError as exc:
@@ -204,7 +204,7 @@ class FileWatchProcessor(BaseProcessor):
                 exchange.fail(f"file_watch: directory does not exist: {directory}")
                 return
 
-            # walk/listdir/stat — все blocking, делаем в thread pool.
+            # Walk/listdir/stat — все blocking, делаем в thread pool.
             try:
                 if self._include_subdirs:
                     raw_paths: list[tuple[str, os.stat_result]] = []
@@ -241,7 +241,7 @@ class FileWatchProcessor(BaseProcessor):
                         "mtime": stat.st_mtime,
                     }
                 )
-                # short-circuit при достижении max_results.
+                # Short-circuit при достижении max_results.
                 if effective_max is not None and len(all_matched) >= effective_max:
                     break
             if effective_max is not None and len(all_matched) >= effective_max:
@@ -259,7 +259,7 @@ class FileWatchProcessor(BaseProcessor):
     def to_spec(self) -> dict[str, Any] | None:
         """Метод to_spec (см. signature)."""
         spec: dict[str, Any] = {"result_property": self._result_property}
-        # emit multi-form при наличии extensions.
+        # Emit multi-form при наличии extensions.
         if len(self._directories) == 1 and self._pattern is not None:
             # Backward-compat: single dir + single pattern.
             spec["directory"] = self._directories[0]

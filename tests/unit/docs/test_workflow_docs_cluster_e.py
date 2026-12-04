@@ -16,7 +16,7 @@
 4. туториалы 04/05 — неверный REST-контракт (``/api/v1/invocations``
    требует ``action``+``payload``; ``mode: "async"`` не существует);
 5. нет схемы состояний и раздела «как отладить»;
-6. ``docs/explanation/tenancy_model.md`` — устаревшее «RLS — в Sprint 7+»;
+6. ``docs/explanation/tenancy_model.md`` — устаревшая пометка RLS как отложенной работы;
 7. ``docs/explanation/capability_runtime.md`` — нет ADR-0366 и db-гейта;
 8. ``docs/rpa/RPA_GUIDE.md`` — нет prod-политики ADR-0393;
 9. не документирован capability-гейт workflow-активити
@@ -490,7 +490,7 @@ def test_hitl_runbook_matches_real_feature_flag() -> None:
 def test_hitl_runbook_marks_sla_alerting_implemented_via_metric() -> None:
     """(10) SLA-алертинг описан как метрика + alert-рул (ADR-0408).
 
-    В волне 21 трекер удалён как мёртвый код; в волне 22 gap закрыт
+    Трекер удалён как мёртвый код; gap закрыт
     эмиссией метрики и alert-рулом. Runbook обязан отражать фактическое
     состояние и не утверждать, что SLA/DLQ не реализованы.
     """

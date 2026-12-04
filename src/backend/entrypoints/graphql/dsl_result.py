@@ -49,7 +49,9 @@ class ActionResult:
 async def dispatch_action(
     action: str, payload: dict[str, Any] | None = None
 ) -> ActionResult:
-    """Диспетчеризует action через общий ``dispatch_action()``.
+    """Extracted _dispatch_action → public dispatch_action.
+
+    Диспетчеризует action через общий ``dispatch_action()``.
 
     IL-CRIT1.5: inline ActionCommandSchema-сборка → ``dispatch_action``
     с ``source="graphql"``. Meta и correlation_id — автоматически.

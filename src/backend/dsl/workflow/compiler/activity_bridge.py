@@ -308,7 +308,7 @@ def bridge_action_handler(
     """
 
     async def _activity_impl(payload: dict[str, Any]) -> Any:
-        # explicit system
+        # Explicit system
         # principal для Temporal activity (background worker, no user context).
         command = ActionCommandSchema(
             action=action_id,
@@ -483,7 +483,7 @@ class ActivityBridge:
                 wrapper = _agent_invoke_activity
                 wrapper.__activity_name__ = action_id  # type: ignore[attr-defined]
             elif action_id == LANGGRAPH_CHECKPOINT_GET_ACTIVITY:
-                # direct binding, чтобы cache identity match
+                # Direct binding, чтобы cache identity match
                 # ``is _langgraph_checkpoint_get_activity`` (тесты).
                 wrapper = _langgraph_checkpoint_get_activity
                 wrapper.__activity_name__ = action_id  # type: ignore[attr-defined]

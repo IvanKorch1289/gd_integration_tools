@@ -1,7 +1,5 @@
 """APSchedulerBackend — реализация :class:`SchedulerBackend` поверх APScheduler.
 
-Wave ````.
-
 Тонкий wrapper над существующим :class:`SchedulerManager` (см.
 ``infrastructure/scheduler/scheduler_manager.py``), который инкапсулирует
 APScheduler API. Не дублирует функциональность — делегирует методам

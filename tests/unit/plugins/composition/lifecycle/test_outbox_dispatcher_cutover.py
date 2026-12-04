@@ -1,4 +1,4 @@
-"""Unit-тесты для S64 W3 — outbox dispatcher cutover.
+"""Unit-тесты для outbox dispatcher cutover.
 
 Проверяет ``_register_outbox_dispatcher()`` в lifespan.py:
 
@@ -11,7 +11,7 @@
 тестируем функцию ``_register_outbox_dispatcher`` через monkeypatching
 outbox_settings + worker functions (не импортируем lifespan.py напрямую).
 
-lesson: function-local import → patch source module, not consumer.
+Lesson: function-local import → patch source module, not consumer.
 """
 
 from __future__ import annotations

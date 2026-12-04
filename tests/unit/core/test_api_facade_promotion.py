@@ -1,4 +1,4 @@
-"""regression tests for facade promotion.
+"""Regression tests for facade promotion.
 
 Validates that the 11 newly promoted base classes are accessible
 via ``from src.backend.core.api import X`` and resolve to the same

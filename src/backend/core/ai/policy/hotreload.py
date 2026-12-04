@@ -1,10 +1,8 @@
 """Policy hot-reload через watchfiles (P0-C closure, ADR-0067).
 
-До S77: :meth:`PolicyResolver.reload` существовал, но caller
-(administration endpoint / Wave B watcher) должен был вручную
-вызвать его.: добавляет :func:`watch_policy_files` async
-generator, который использует :func:`watchfiles.awatch` для
-real-time file watching и автоматически call'ит ``resolver.reload()``.
+Добавляет :func:`watch_policy_files` async generator, который использует
+:func:`watchfiles.awatch` для real-time file watching и автоматически
+вызывает ``resolver.reload()`` (раньше вызывающий код делал это вручную).
 
 **Design**:
 * Async generator yields :class:`PolicyReloadEvent` для каждого
@@ -49,7 +47,7 @@ __all__ = ("PolicyReloadAction", "PolicyReloadEvent", "watch_policy_files")
 
 
 class PolicyReloadAction(StrEnum):
-    """тип change event для policy files."""
+    """Тип change event для policy files."""
 
     ADDED = "added"
     MODIFIED = "modified"
@@ -58,7 +56,7 @@ class PolicyReloadAction(StrEnum):
 
 @dataclass(frozen=True)
 class PolicyReloadEvent:
-    """file change event для policy hot-reload.
+    """File change event для policy hot-reload.
 
     Attributes:
         path: абсолютный path к изменившемуся файлу.
@@ -153,7 +151,7 @@ async def watch_policy_files(
                 _logger.debug("Skipping unknown change: %s", change_type)
                 continue
 
-            # reload resolver (clears cache + re-loads on next resolve)
+            # Reload resolver (clears cache + re-loads on next resolve)
             try:
                 resolver.reload()
             except Exception as exc:

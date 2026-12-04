@@ -14,7 +14,7 @@ def _build_client_with_flags(
 ) -> Any:
     """Build TestClient with given feature flag configuration.
 
-    also call ``reset_mobile_state`` before yielding the
+    Also call ``reset_mobile_state()`` before yielding the
     client to ensure clean rotation store state. Without this, JWT
     tests using hardcoded ``VALID_JWT_CLAIMS["jti"]`` would leak
     state across tests and trigger false reuse-detection 401s.

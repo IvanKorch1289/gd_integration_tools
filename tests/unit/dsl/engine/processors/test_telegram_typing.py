@@ -1,6 +1,6 @@
 """Tests for src.backend.dsl.engine.processors.telegram.typing.
 
-T3 coverage sprint: TelegramTypingProcessor (chat-action: typing).
+TelegramTypingProcessor (chat-action: typing).
 """
 
 from __future__ import annotations

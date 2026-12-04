@@ -12,7 +12,7 @@ EXPRESS_JWT). Альтернатива fragile regex-bypass в :class:`APIKeyMid
   ``scope['state']['auth']``;
 * при провале отправляет 401 через send (no-raise).
 
-design:
+Design:
 - Public-path check в __call__ (читает scope['path']).
 - Auth-вызов через ``verify_request`` (read из scope['headers']/method).
 - AuthContext записывается в ``scope['state']['auth']`` (вместо
@@ -20,10 +20,10 @@ design:
   ``request.state.auth`` алиасом.
 - 401 отправляется через send (no-raise pattern).
 
-critical: scope['state'] модифицируется в __call__
+Critical: scope['state'] модифицируется в __call__
 (до downstream) — auth context доступен downstream-обработчикам
-через request.state.auth. Это отличается от cycle 37
-(AuthMethodHeader), где state читал из downstream.
+через request.state.auth. Это отличается от
+AuthMethodHeader, где state читал из downstream.
 """
 
 from __future__ import annotations
@@ -155,7 +155,7 @@ class AuthRequiredMiddleware:
             return
 
         # Authenticate.
-        # если предыдущий middleware (api_key, jwt, etc.) уже
+        # Если предыдущий middleware (api_key, jwt, etc.) уже
         # установил scope['state']['auth'], не переписываем — это
         # ломало admin_roles и группы от API-ключа.
         existing_auth = (
@@ -203,9 +203,9 @@ class AuthRequiredMiddleware:
 
         verify_request имеет signature ``(Request, methods)``.
         Конструируем Starlette Request из scope+receive для совместимости
-        с public API auth_selector (refactor).
+        с public API auth_selector.
         """
-        # public verify_request вместо private _VERIFIERS access.
+        # Public verify_request вместо private _VERIFIERS access.
         from src.backend.core.auth.auth_selector import verify_request
 
         request = Request(scope, receive=receive)

@@ -27,11 +27,11 @@ async def test_client_factory_aclose_idempotent() -> None:
     await factory.aclose()  # double-close — no error
 
 
-# ───: Worker Versioning wiring ────────────────────────────────
+# ─── Worker Versioning wiring ────────────────────────────────
 
 
 def test_client_factory_default_versioning_disabled() -> None:
-    """default factory не использует Worker Versioning.
+    """Default factory не использует Worker Versioning.
 
     Это backward-compat: все существующие deployment'ы продолжают
     работать с build_id-only kwargs без deployment_config.
@@ -43,7 +43,7 @@ def test_client_factory_default_versioning_disabled() -> None:
 
 
 def test_client_factory_versioning_opt_in() -> None:
-    """explicit use_versioning=True пробрасывается."""
+    """Explicit use_versioning=True пробрасывается."""
     factory = TemporalClientFactory(
         deployment_name="my-deploy", build_id="1.2.3", use_versioning=True
     )
@@ -53,7 +53,7 @@ def test_client_factory_versioning_opt_in() -> None:
 
 
 def test_worker_pool_propagates_use_versioning() -> None:
-    """register_worker пробрасывает use_versioning в helper.
+    """register_worker() пробрасывает use_versioning в helper.
 
     Проверяет что WorkerVersioningHelper получает use_versioning из
     factory, не из hard-coded default=False (исторический drift).

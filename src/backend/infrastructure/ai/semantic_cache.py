@@ -157,12 +157,12 @@ class TierRouter:
     """3-tier cache router с write-through promotion.
 
     Args:
-        In-process LRU кэш (обязателен). По умолчанию — пустой
+        l1: In-process LRU кэш (обязателен). По умолчанию — пустой
             :class:`LruMemoryCache` с дефолтным TTL/max_size.
-        Redis-кэш (произвольный объект с async ``get``/``set``);
+        l2: Redis-кэш (произвольный объект с async ``get``/``set``);
             обычно :class:`SemanticCache` или wrapper над redis_client.
             ``None`` → tier выключен.
-        Semantic кэш (тот же тип, что и L2, либо специализированный
+        l3: Semantic кэш (тот же тип, что и L2, либо специализированный
             backend). Пишется только при наличии ``semantic_key`` в
             :meth:`set`. ``None`` → tier выключен.
 

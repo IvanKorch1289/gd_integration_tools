@@ -7,7 +7,7 @@ Bug fixed (retro):
   in invoke() — budget was documented but not enforced.
 - Tests below verify the wire-up is real (not just stored).
 
-invariant: tests below catch regressions where someone
+Invariant: tests below catch regressions where someone
 removes the budget enforcement call from invoke() pipeline.
 """
 
@@ -45,7 +45,7 @@ def test_aigateway_no_budget_default() -> None:
 def test_aigateway_public_api_includes_token_budget_param() -> None:
     """Public AIGateway API документирует token_budget parameter.
 
-    invariant: public API contract.
+    Invariant: public API contract.
     """
     from src.backend.core.ai.gateway import AIGateway
 
@@ -59,7 +59,7 @@ def test_aigateway_public_api_includes_token_budget_param() -> None:
 def test_aigateway_enforced_invoke_has_budget_methods() -> None:
     """EnforcedInvokeMixin определяет _enforce_token_budget_* methods.
 
-    invariant: budget enforcement methods are defined
+    Invariant: budget enforcement methods are defined
     (we can call them from invoke() pipeline).
 
     (agent audit cleanup follow-up): EnforcedInvokeMixin
@@ -80,7 +80,7 @@ def test_aigateway_enforced_invoke_has_budget_methods() -> None:
 def test_aigateway_enforced_invoke_exists() -> None:
     """EnforcedInvokeMixin._enforced_invoke is the invoke pipeline.
 
-    invariant: pipeline method exists.
+    Invariant: pipeline method exists.
     """
     from src.backend.core.ai.gateway_orchestrator_mixin import EnforcedInvokeMixin
 

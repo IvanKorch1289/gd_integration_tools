@@ -1,6 +1,6 @@
 """Structural protocol for NotebookExecutionService mixins.
 
-объявляет cross-mixin атрибуты и методы, чтобы
+Объявляет cross-mixin атрибуты и методы, чтобы
 mypy видел ``self._settings``, ``self._hub``, ``self._execute_cell`` и т.д.
 """
 

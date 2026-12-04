@@ -1,6 +1,6 @@
 """P0 regression test.
 
-admin роли для API key holder configurable через
+Admin роли для API key holder configurable через
 ``settings.secure.api_key_admin_roles``. Раньше — hardcoded
 ``["operator", "super_admin"]`` в ``api_key.py:107-115``.
 

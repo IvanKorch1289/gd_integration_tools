@@ -44,8 +44,8 @@ def test_test_plug_plugin_module_resolves_base_plugin_via_core_api() -> None:
 def test_plugin_wizard_default_requires_core_matches_project() -> None:
     """plugin_wizard runtime output синхронизирован с pyproject.toml 0.20.x.
 
-    проверяем RUNTIME output через ``_build_toml``, а не
-    исходник (потому что ввёл ``_default_requires_core`` helper,
+    Проверяем RUNTIME output через ``_build_toml()``, а не
+    исходник (потому что ввёл ``_default_requires_core()`` helper,
     который динамически вычисляет constraint из ``pyproject.toml`` —
     literal string ``">=0.20,<0.21"`` в source не появляется, но runtime
     output его содержит).
@@ -70,7 +70,7 @@ def test_plugin_wizard_default_requires_core_matches_project() -> None:
 def test_route_wizard_default_requires_core_matches_project() -> None:
     """route_wizard runtime output синхронизирован с pyproject.toml 0.20.x.
 
-    проверяем RUNTIME output аналогично plugin_wizard
+    Проверяем RUNTIME output аналогично plugin_wizard
     (см. comment в ``test_plugin_wizard_default_requires_core_matches_project``).
     """
     import importlib.util

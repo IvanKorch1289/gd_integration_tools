@@ -178,7 +178,7 @@ class S3CacheAdapter:
     def _tenant_prefix(self) -> str:
         """Возвращает tenant prefix для cache keys (B-03 storage fix).
 
-        при ``feature_flags.tenant_cache_prefix_enabled=True``
+        При ``feature_flags.tenant_cache_prefix_enabled=True``
         ключи получают ``tenant:{id}:`` префикс. Без tenant context —
         ``tenant:_unscoped_``:`` (изолированный namespace, не смешивается
         с tenant-scoped keys). При flag=False — пустая строка (no-op).

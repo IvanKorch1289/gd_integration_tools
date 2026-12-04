@@ -1,5 +1,6 @@
 """Chroma vector store — gated by CVE protection (RE_AUDIT_2026-08-25 split).
 
+Extracted from vector_store.py (god-object refactor 1/5).
 ChromaDB has a pre-auth code injection CVE (no upstream fix as of
 2026-07-27) — gated by env override ``CHROMADB_ALLOW_CVE=true``
 in production profiles. For prod RAG prefer Qdrant.

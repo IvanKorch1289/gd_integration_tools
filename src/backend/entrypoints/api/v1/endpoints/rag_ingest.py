@@ -58,7 +58,7 @@ async def list_recent_ingests(
     return {"items": items, "count": len(items)}
 
 
-# ───: Bulk RAG ingest ──────────────────────────────────────────────
+# ─── Bulk RAG ingest ──────────────────────────────────────────────
 
 
 class BulkDocument(BaseModel):
@@ -81,7 +81,7 @@ class BulkIngestRequest(BaseModel):
 
 @router.post(
     "/bulk-ingest",
-    summary="Bulk ingest документов в RAG (S19 K4 W1)",
+    summary="Bulk ingest документов в RAG",
     responses={
         200: {"description": "Bulk ingest запущен, результаты returned sync"},
         400: {"description": "Пустой список документов"},

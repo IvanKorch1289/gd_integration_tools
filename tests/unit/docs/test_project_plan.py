@@ -53,7 +53,7 @@ def test_project_plan_declares_v22_frozen() -> None:
 
 
 def test_project_plan_sprint_1_to_8_status() -> None:
-    """status matrix присутствует."""
+    """Status matrix присутствует."""
     content = _PROJECT_PLAN.read_text(encoding="utf-8")
     # Все 8 спринтов должны быть упомянуты.
     required_sprints = [f"**Sprint {i}**" for i in range(1, 9)]

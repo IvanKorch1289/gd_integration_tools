@@ -1,6 +1,6 @@
 """Unit-тесты ``AuditService.emit`` — coverage ratchet slice 2.
 
-baseline: ``src/backend/core/audit/facade/audit_service.py`` — 35%.
+Baseline: ``src/backend/core/audit/facade/audit_service.py`` — 35%.
 Цель slice: поднять до ≥85%, покрывая:
 * ``emit()`` со всеми параметрами контракта;
 * lazy-resolve backend через DI-аргумент;
@@ -106,7 +106,7 @@ class TestAuditServiceEmit:
 
     @pytest.mark.asyncio
     async def test_emit_actor_user_prefix_extracts_user_id(self) -> None:
-        """``actor='user:42'`` → ``user_id='42'`` в audit_event (per spec)."""
+        """``actor='user:42'`` → ``user_id='42'`` в audit_event."""
         await self.service.emit(event="test.user_extract", actor="user:42")
         assert self.backend.emit.call_count == 1
 

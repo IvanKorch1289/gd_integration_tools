@@ -21,7 +21,7 @@ from src.backend.dsl.engine.processors.eip.content_enricher import (
 
 
 class TestEnrichProcessorEipReExport:
-    """Cycle 20: EnrichProcessor re-export из eip/ namespace."""
+    """EnrichProcessor re-export из eip/ namespace."""
 
     def test_eip_re_export_is_canonical_class(self) -> None:
         """``eip.EnrichProcessor is core.EnrichProcessor``."""

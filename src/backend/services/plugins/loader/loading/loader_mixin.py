@@ -163,7 +163,7 @@ class LoaderMixin(_LoadingProtocol):
 
         # V15 GAP Gap 4: tenant-aware declarations (после declare, до import).
         # Backward compat (KIMI Q2): пустой tenants + tenant_aware=false —
-        # silent fallback к system tenant (pre-sprint-36 поведение).
+        # silent fallback к system tenant (поведение).
         # Пустой tenants + tenant_aware=true → warning (вероятно misconfig).
         #
         # Slice 1 caveat (KIMI risk §"CapabilityRef requires scope"): все

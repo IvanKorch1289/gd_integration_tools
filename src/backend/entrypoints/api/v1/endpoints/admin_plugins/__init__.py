@@ -1,4 +1,4 @@
-"""Admin plugins API endpoints.
+"""Admin plugins API endpoints (decomp from admin_plugins.py 514 LOC).
 
 11 schemas + 13 funcs decomposed в 3 files:
 - ``schemas.py``: 11 Pydantic schemas

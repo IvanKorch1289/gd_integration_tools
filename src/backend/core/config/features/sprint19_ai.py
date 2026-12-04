@@ -1,26 +1,26 @@
-"""AI/Resilience/UI feature-flags (T1.3.24 split from core.config.features.__init__).
+"""Флаги функциональности: resilience, AI safety и frontend/DX.
 
-Извлечено 11 flags — вторая половина
-(после T1.3.23 взял первые 12 K3/K4/K5 DSL+AI+DX, эта порция — оставшиеся
-AI/Resilience/UI/security из K1/K2/K4/K5):
+Поля — default-OFF; переменная окружения = ``FEATURE_<ИМЯ_ПОЛЯ>``.
+Миксин ``Sprint19AIFlags`` входит в :class:`FeatureFlags` через множественное наследование.
 
-- K1 Security (4):
-  - vault_zero_downtime_rotation
-  - current_frames_fallback
-  - ai_safety_capability_unify
-  - prod_hot_reload_disable
-- K2 Resilience (3):
-  - multi_replica_failover
-  - manage_py_diagnose
-  - adaptive_timeout_enabled
-- K4 AI/RAG (1):
-  - adaptive_rag_strategy_enabled
-- K5 Frontend/DX (3):
-  - quick_wins_pack
-  - admin_react_mvp
-  - dsl_usage_audit_enabled # владение K3 DSL, но → group
+Security:
+- ``vault_zero_downtime_rotation``
+- ``current_frames_fallback``
+- ``ai_safety_capability_unify``
+- ``prod_hot_reload_disable``
 
-Итого: 11 flags.
+Resilience:
+- ``multi_replica_failover``
+- ``manage_py_diagnose``
+- ``adaptive_timeout_enabled``
+
+AI/RAG:
+- ``adaptive_rag_strategy_enabled``
+
+Frontend/DX:
+- ``quick_wins_pack``
+- ``admin_react_mvp``
+- ``dsl_usage_audit_enabled``
 """
 
 from __future__ import annotations
@@ -30,28 +30,16 @@ from pydantic_settings import BaseSettings, SettingsConfigDict
 
 
 class Sprint19AIFlags(BaseSettings):
-    """вторая половина: AI/Resilience/UI/security (K1+K2+K4+K5).
-
-    P, извлечено из monolithic ``core.config.features.FeatureFlags``.
-    Первая половина (12 flags, K3/K4/K5 DSL+AI+DX waves) — отдельный split
-    (T1.3.22/T1.3.23); здесь — оставшиеся 11 (adaptive_timeout ... quick_wins).
-
-    Re-export в ``__init__.py``:
-        from src.backend.core.config.features.sprint19_ai import Sprint19AIFlags
-        class FeatureFlags(..., Sprint19AIFlags, ...):
-            ...
-
-    Env-var prefix: ``FEATURE_``.
-    """
+    """Resilience, AI safety и frontend/DX — mixin :class:`FeatureFlags`."""
 
     model_config = SettingsConfigDict(env_prefix="FEATURE_", extra="forbid")
 
     # ─── Resilience (2) ─────────────────────────────────────
     multi_replica_failover: bool = Field(
         default=True,
-        title="K2 S19 W1: SmartSessionManager multi-replica failover (S-L6-4)",
+        title="SmartSessionManager multi-replica failover (S-L6-4)",
         description=(
-            "K2 Sprint 19 Wave 1 (PLAN.md V22 §S19 W10, S-L6-4). Owner: K2 Resilience. "
+            "(PLAN.md V22, S-L6-4). "
             "При True SmartSessionManager поддерживает multi-replica failover: "
             "replication-lag monitoring через pg_stat_replication + auto-routing по lag-budget. "
             "Chaos test (kill replica) должен проходить. "
@@ -61,9 +49,9 @@ class Sprint19AIFlags(BaseSettings):
 
     manage_py_diagnose: bool = Field(
         default=True,
-        title="K2 S19 W2: manage.py diagnose aggregator JSON output для CI",
+        title="manage.py diagnose aggregator JSON output для CI",
         description=(
-            "K2 Sprint 19 Wave 2 (PLAN.md V22 §S19 W16). Owner: K2 DevOps. "
+            "(PLAN.md V22). "
             "При True manage.py diagnose выводит JSON со status всех subsystems: "
             "db/redis/kafka/vault/llm-gateway/health/endpoints. "
             "CI-gate: diagnose JSON exit 0 только при all-healthy. "
@@ -74,9 +62,9 @@ class Sprint19AIFlags(BaseSettings):
     # ─── Security (4) ──────────────────────────────────────
     vault_zero_downtime_rotation: bool = Field(
         default=True,
-        title="K1 S19 W1: Vault zero-downtime secret rotation (S-L6-6)",
+        title="Vault zero-downtime secret rotation (S-L6-6)",
         description=(
-            "K1 Sprint 19 Wave 1 (PLAN.md V22 §S19 W10, S-L6-6). Owner: K1 Security. "
+            "(PLAN.md V22, S-L6-6). "
             "При True graceful Vault reconnect: сохранение старого secret N минут drift-toleration + "
             "validation новых credentials ДО активации. "
             "default-OFF до rotation smoke-test."
@@ -85,9 +73,9 @@ class Sprint19AIFlags(BaseSettings):
 
     current_frames_fallback: bool = Field(
         default=True,
-        title="K1 S19 W2: sys._current_frames() graceful fallback для PyPy/Jython (F-6)",
+        title="sys._current_frames() graceful fallback для PyPy/Jython (F-6)",
         description=(
-            "K1 Sprint 19 Wave 2 (PLAN.md V22 §S19 W17, F-6 carryover). Owner: K1 Security. "
+            "(PLAN.md V22, F-6 carryover). "
             "При True tools/checks/check_deadlock.py использует sys._current_frames() "
             "с graceful fallback на PyPy/Jython (где отсутствует). "
             "default-OFF до fallback smoke-test на PyPy."
@@ -96,9 +84,9 @@ class Sprint19AIFlags(BaseSettings):
 
     ai_safety_capability_unify: bool = Field(
         default=True,
-        title="K1 S19 W5: AI Safety fs.write.<scope> unified capability (ADR-NEW-16/17/18 closure)",
+        title="AI Safety fs.write.<scope> unified capability (ADR-NEW-16/17/18 closure)",
         description=(
-            "K1 Sprint 19 Wave 5 (PLAN.md V22 §S19 W19). Owner: K1 Security/AI Safety. "
+            "(PLAN.md V22). "
             "При True AI workspace fs.write.<scope> унифицирован: все write-operations "
             "проходят через AIWorkspaceManager с capability-checked scopes. "
             "fs.write.artifact / fs.write.session / fs.write.tenant. "
@@ -108,9 +96,9 @@ class Sprint19AIFlags(BaseSettings):
 
     prod_hot_reload_disable: bool = Field(
         default=True,
-        title="K1 S19 W6: APP_PROFILE=prod hot-reload disabled",
+        title="APP_PROFILE=prod hot-reload disabled",
         description=(
-            "K1 Sprint 19 Wave 6 (PLAN.md V22 §S19 W20). Owner: K1 Security/DevOps. "
+            "(PLAN.md V22). "
             "При True hot-reload деактивируется при APP_PROFILE=prod "
             "(settings.app.profile == 'prod'). "
             "default-OFF до prod hot-reload validation."
@@ -120,9 +108,9 @@ class Sprint19AIFlags(BaseSettings):
     # ─── Frontend/DX + K3 DSL (2) ──────────────────────────
     quick_wins_pack: bool = Field(
         default=True,
-        title="K5 S19 W4: make new-adr + completions + release-notes + D3.js arch map",
+        title="Make new-adr + completions + release-notes + D3.js arch map",
         description=(
-            "K5 Sprint 19 Wave 4 (PLAN.md V22 §S19 W16). Owner: K5 DX. "
+            "(PLAN.md V22). "
             'При True: make new-adr TITLE="..." + manage.py completions install + '
             "make release-notes + frontend/streamlit_app/pages/05_Architecture_Map.py (D3.js). "
             "default-OFF до quick-wins review."
@@ -131,9 +119,9 @@ class Sprint19AIFlags(BaseSettings):
 
     dsl_usage_audit_enabled: bool = Field(
         default=True,
-        title="K3 S19 W6: DSL usage audit tools/audit/dsl_usage_audit.py",
+        title="DSL usage audit tools/audit/dsl_usage_audit.py",
         description=(
-            "K3 Sprint 19 Wave 6 (PLAN.md V22 §S19 W21). Owner: K3 DSL. "
+            "(PLAN.md V22). "
             "При True tools/audit/dsl_usage_audit.py собирает статистику использования "
             "DSL процессоров: top-20 steps, avg latency, error rate per step type. "
             "default-OFF до audit dashboard integration."
@@ -142,9 +130,9 @@ class Sprint19AIFlags(BaseSettings):
 
     adaptive_timeout_enabled: bool = Field(
         default=True,
-        title="K2 S19 W15: Adaptive timeout per (endpoint, client_region, traffic_class)",
+        title="Adaptive timeout per (endpoint, client_region, traffic_class)",
         description=(
-            "K2 Sprint 19 Wave 15 (PLAN.md V22 §S19 W15, F-4 closure). Owner: K2 Resilience. "
+            "(PLAN.md V22, F-4 closure). "
             "При True HTTP timeout вычисляется per-request на основе: "
             "endpoint historical p99 + client_region latency profile + traffic_class SLA. "
             "Replacement для fixed-timeout config. default-OFF до "
@@ -154,9 +142,9 @@ class Sprint19AIFlags(BaseSettings):
 
     admin_react_mvp: bool = Field(
         default=True,
-        title="K3 S19 W3: Admin UI React MVP (replace Streamlit 13_Cron_Builder + 14_Cron_Dashboard)",
+        title="Admin UI React MVP (replace Streamlit 13_Cron_Builder + 14_Cron_Dashboard)",
         description=(
-            "K3 Sprint 19 Wave 3 (PLAN.md V22 §S19 W3, S-L4-2). Owner: K3 Frontend/Ops. "
+            "(PLAN.md V22, S-L4-2). "
             "При True Streamlit pages 13_Cron_Builder + 14_Cron_Dashboard "
             "redirect на new React admin at /admin/cron/* (separate SPA). "
             "default-OFF до React SPA deployment + 100% Streamlit feature parity."
@@ -165,9 +153,9 @@ class Sprint19AIFlags(BaseSettings):
 
     adaptive_rag_strategy_enabled: bool = Field(
         default=True,
-        title="K4 S19 W4: Adaptive RAG strategy (HyDE + query-decomposition fallback)",
+        title="Adaptive RAG strategy (HyDE + query-decomposition fallback)",
         description=(
-            "K4 Sprint 19 Wave 4 (PLAN.md V22 §S19 W4, S-L4-4). Owner: K4 AI. "
+            "(PLAN.md V22, S-L4-4). "
             "При True RAGService выбирает strategy per-query: simple lookup, "
             "HyDE (hypothetical doc embeddings), или query-decomposition для "
             "multi-hop questions. selection = classifier-based. "

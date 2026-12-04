@@ -1,11 +1,11 @@
 """Unit-тесты ``core.config.settings.Settings`` — coverage ratchet.
 
-обнаружили что ``core/config/settings.py``
+Batch-fix обнаружили что ``core/config/settings.py``
 Pydantic aggregator (185 LOC, ~30 sub-settings) — **0% coverage** (72 stmts
 untouched). При этом Settings используется в production повсеместно
 (test_app_factory_smoke и др.).
 
-После S48 W5 batch-fix (10 Pydantic model_validator self-ref NameError) все
+После batch-fix (10 Pydantic model_validator self-ref NameError) все
 imports внутри settings.py работают, и Settings() инстанциируется без ошибок
 (при наличии credentials для всех external_databases profiles в env).
 

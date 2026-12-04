@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 """G10 nav-debt — atomic fixer for 5 safe-deletes.
 
-Per `deliverables/g10-nav-debt/INVENTORY.md:`:
+Per `deliverables/g10-nav-debt/INVENTORY.md::`:
   A1. Confirm `core/services/base_external_api.py` dubль already removed.
   B1. `src/backend/dsl/setup.py` (DELETE_CANDIDATE; 0 prod imports).
   B2. `src/backend/dsl/audit_versioning.py` (DEPRECATE; 0 prod imports).
@@ -90,7 +90,7 @@ def check_mutants_references(target: Path) -> list[str]:
 
 
 def main() -> int:
-    parser = argparse.ArgumentParser(description="G10 Wave 1 safe-deletes")
+    parser = argparse.ArgumentParser(description="G10 safe-deletes")
     parser.add_argument("--check", action="store_true", help="dry-run; verify state, no writes")
     parser.add_argument("--delete", action="store_true", help="apply: delete files / verify absent")
     parser.add_argument("--fix", type=str, help="comma-separated fix IDs (default: all)")

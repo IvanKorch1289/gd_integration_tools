@@ -1,16 +1,7 @@
-"""Security feature-flags (T1.3.2 split from core.config.features.__init__).
+"""Флаги функциональности: секреты, десериализация, PII.
 
-Извлечено 1 K1 — Secrets & Vault flag (epic, T1.3.2 PR).
-Pattern: each domain имеет свой ``<Domain>Flags(BaseSettings)`` subclass.
-``__init__.py`` композит их через multiple inheritance в единый ``FeatureFlags``.
-
-Future T1.3.2.5+ extensions (deferred):
-- ai_pii_tokenizer_enabled (PII adjacent)
-- supply_chain_ci_gate (K1 Auth/Secrets, S3-W3)
-- Security fields (~10)
-- per-tenant billing/quotas (3)
-- OpenFeature provider (1)
-- Plugin semver (1)
+Поля — default-OFF; переменная окружения = ``FEATURE_<ИМЯ_ПОЛЯ>``.
+Миксин ``SecurityFlags`` входит в :class:`FeatureFlags` через множественное наследование.
 """
 
 from __future__ import annotations
@@ -20,18 +11,7 @@ from pydantic_settings import BaseSettings, SettingsConfigDict
 
 
 class SecurityFlags(BaseSettings):
-    """Secrets & Vault. Owner: K1 Auth/Secrets.
-
-    P, извлечено из monolithic ``core.config.features.FeatureFlags``
-    для eventual multi-inheritance split (9 доменов, 10 PRs).
-
-    Re-export в ``__init__.py``:
-        from src.backend.core.config.features.security import SecurityFlags
-        class FeatureFlags(AuthFlags, SecurityFlags, ...):
-            ...
-
-    Env-var prefix: ``FEATURE_`` (inherited from parent pydantic-settings config).
-    """
+    """Секреты, десериализация, PII — mixin :class:`FeatureFlags`."""
 
     model_config = SettingsConfigDict(env_prefix="FEATURE_", extra="forbid")
 
@@ -48,14 +28,14 @@ class SecurityFlags(BaseSettings):
 
     restricted_unpickler_enabled: bool = Field(
         default=False,
-        title="P2.1 — RestrictedUnpickler для pickle-десериализации (S47 W1)",
+        title="RestrictedUnpickler для pickle-десериализации",
         description=(
-            "S47 W1 (P2.1 close-out). Когда True — новые pickle-вызовы "
+            "(P2.1 close-out). Когда True — новые pickle-вызовы "
             "должны использовать ``safe_loads`` из core.security.restricted_unpickler. "
             "Legacy ``pickle.loads`` остаётся в trusted-only местах "
             "(MemoryBackend, EIP marshal c explicit provenance check). "
             "default-OFF: активация отложена до добавления network cache backend "
-            "(Sprint 45+ roadmap). Fail-closed по дизайну: неизвестные модули "
+            "(roadmap). Fail-closed по дизайну: неизвестные модули "
             "→ ``pickle.UnpicklingError``."
         ),
     )
@@ -64,7 +44,7 @@ class SecurityFlags(BaseSettings):
         default=False,
         title="PII-redaction в SSE-потоках: fail-closed вместо best-effort",
         description=(
-            "Локализация волны 36: в SSE-обработчике при сбое PII-редирекции "
+            "Локализация: в SSE-обработчике при сбое PII-редирекции "
             "чunks прокидывались БЕЗ редактирования (fail-open), а в логе "
             "указывалось «Set FEATURE_PII_STREAMING_FAIL_CLOSED=true» — такого "
             "флага в реестре не было, escape-hatch молча ничего не делал. "

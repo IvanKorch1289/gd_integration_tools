@@ -69,7 +69,7 @@ class ExpressSendProcessor(BaseProcessor):
 
     async def process(self, exchange: Exchange[Any], context: ExecutionContext) -> None:
         """Отправляет сообщение и сохраняет sync_id в exchange property."""
-        # DI provider.
+        # Batch: DI provider.
         from src.backend.core.di.providers.cache import get_express_bot_module_provider
 
         _express_bot_module = get_express_bot_module_provider()
@@ -122,7 +122,7 @@ class ExpressSendProcessor(BaseProcessor):
                 sync_id=str(sync_id) if sync_id else None,
             )
             try:
-                # DI provider.
+                # Batch: DI provider.
                 from src.backend.core.di.providers.cache import (
                     get_record_express_message_sent_provider,
                 )
@@ -144,7 +144,7 @@ class ExpressSendProcessor(BaseProcessor):
             _logger.warning("ExpressSend: ошибка отправки: %s", exc)
             exchange.set_property(f"{self._result_property}_error", str(exc))
             try:
-                # DI provider.
+                # Batch: DI provider.
                 from src.backend.core.di.providers.cache import (
                     get_record_express_message_sent_provider,
                 )

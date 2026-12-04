@@ -119,7 +119,7 @@ class TestLayerViolationsCountReduction:
         assert roadmap.exists(), f"Roadmap file not found: {roadmap}"
 
         content = roadmap.read_text()
-        # target: 167 → 140
+        # Target: 167 → 140
         assert "167" in content, (
             "MULTI_SPRINT_2026-08-17.md не содержит baseline reference (167)"
         )

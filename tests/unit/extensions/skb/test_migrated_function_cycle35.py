@@ -1,4 +1,4 @@
-"""B2: регрессионные тесты для мигрированной ``resolve_waf_route``.
+"""Регрессионные тесты для ``resolve_waf_route``.
 
 Контракт:
 
@@ -87,7 +87,7 @@ def test_shim_delegates_to_canonical() -> None:
 
 
 def test_shim_and_canonical_are_same_object() -> None:
-    """B2: shim не дублирует логику — он переиспользует реализацию."""
+    """Shim не дублирует логику — переиспользует реализацию."""
     # canonical exports `resolve_waf_route`
     # legacy shim wraps it via DeprecationWarning but same callable underlying
     with warnings.catch_warnings():

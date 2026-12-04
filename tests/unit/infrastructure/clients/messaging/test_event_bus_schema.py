@@ -55,7 +55,7 @@ def test_register_default_event_schemas() -> None:
 @pytest.mark.asyncio
 async def test_event_bus_no_registry_no_validation() -> None:
     bus = EventBus()
-    # publish now raises ``EventBusNotStartedError`` when called
+    # Publish now raises ``EventBusNotStartedError`` when called
     # before ``start()`` (was: silent warning + drop). Caller must
     # opt-in to fire-and-forget if needed.
     with pytest.raises(EventBusNotStartedError, match="events.orders"):

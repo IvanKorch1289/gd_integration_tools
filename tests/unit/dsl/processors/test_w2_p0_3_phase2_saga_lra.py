@@ -1,6 +1,6 @@
 """Focused tests: — SagaLRAProcessor migration (mixin-based).
 
-SagaLRA — **другая реализация**,
+(MINIMAX): SagaLRA — **другая реализация**,
 не дубликат. ADR-0316 (Variant A) — migrate legacy subpackage
 (4 mixins + state + _protocol) в canonical `engine.processors.saga_lra_processor`,
 превратить legacy в re-export shim.

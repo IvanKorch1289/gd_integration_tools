@@ -27,7 +27,7 @@ class TestInsertManyBatch:
 
         result = await client.insert_many("test", [])
 
-        # production early-returns on empty list (no db access).
+        # Production early-returns on empty list (no db access).
         # Was: client.db.__getitem__.assert_not_called() — relied on
         # monkeypatched client.db, which is no longer needed (production
         # never accesses db on empty path).

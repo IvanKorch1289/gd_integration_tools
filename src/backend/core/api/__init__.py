@@ -1,8 +1,8 @@
-"""Canonical public API facade for extensions (Master Prompt P1-#1).
+"""Canonical public API facade for extensions.
 
 Этот модуль — **рекомендуемая** точка входа для ``extensions/`` разработчиков.
-Большинство экспортов re-exported из ``src.backend.sdk`` (single entry point
-p). Этот facade дополняет SDK явными
+Большинство экспортов re-exported из ``src.backend.sdk`` (single entry point).
+Этот facade дополняет SDK явными
 ``__all__``-управляемыми импортами для:
 
 * DI providers (``get_scheduler_provider``, ``get_redis_client_class``)
@@ -342,9 +342,8 @@ def __getattr__(name: str) -> Any:
 
         return get_feature_flag_service
     if name == "ServiceError":
-        # P2-13: добавлен в facade после migration extensions
-        # сломалась (orderkinds/services/orderkinds.py использовал ServiceError
-        # с core.errors, но мигрировано на facade).
+        # ``ServiceError`` в фасаде: extensions (например,
+        # ``orderkinds/services/orderkinds.py``) импортируют его из ``core.api``.
         from src.backend.core.errors import ServiceError
 
         return ServiceError
@@ -375,7 +374,7 @@ def __dir__() -> list[str]:
             "get_cache_facade",
             "emit_audit_safe",
             "feature_flags",
-            # promoted base classes
+            # Promoted base classes
             "BasePlugin",
             "ActionRegistryProtocol",
             "RepositoryRegistryProtocol",

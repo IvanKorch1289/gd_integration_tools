@@ -1,12 +1,12 @@
 """Windows worker — FastAPI app для COM + desktop RPA операций.
 
-Wave ```` (rename ``windows-sidecar`` →
+(rename ``windows-sidecar`` →
 ``windows_worker``: AUDIT-3, 2026-05-15).
 
 Назначение: запускается ТОЛЬКО на Windows-worker (docker-compose
 ``windows-worker`` service). Принимает HTTP-запросы от основного backend
 (см. ``services/rpa/com_sidecar_client.py``) и через ``pywin32`` /
-``comtypes`` / ``pywinauto`` (B) вызывает COM-объекты и
+``comtypes`` / ``pywinauto`` вызывает COM-объекты и
 desktop-RPA-сценарии.
 
 Архитектура:
@@ -50,7 +50,7 @@ def create_app() -> FastAPI:
         title="GD Integration Tools — Windows Worker",
         description=(
             "REST-фасад для COM-операций (pywin32 + comtypes) и desktop "
-            "RPA (pywinauto, Sprint 8B). Запускается ТОЛЬКО на Windows-host."
+            "RPA (pywinauto). Запускается ТОЛЬКО на Windows-host."
         ),
         version="0.1.0",
     )

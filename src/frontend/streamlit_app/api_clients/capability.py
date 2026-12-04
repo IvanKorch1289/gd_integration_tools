@@ -16,7 +16,7 @@ class CapabilityClient(BaseAPIClient):
     """Клиент для capability catalog + plugin ecosystem."""
 
     def get_capability_catalog(self) -> dict[str, Any]:
-        """pre-K5 — GET /api/v1/admin/capabilities."""
+        """GET /api/v1/admin/capabilities."""
         try:
             return self._request("GET", "/api/v1/admin/capabilities")
         except Exception as exc:

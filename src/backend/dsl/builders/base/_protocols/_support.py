@@ -1,4 +1,4 @@
-"""Supporting RouteBuilder contracts.
+"""Supporting RouteBuilder contracts (split).
 
 Cross-cutting concerns семейство — format converters (to_*/from_*),
 EIP content ops (enrich/wire_tap/multicast), Groovy-style collection helpers,

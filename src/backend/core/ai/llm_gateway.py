@@ -18,7 +18,7 @@ Layer policy: extensions → only core. Этот facade — единственн
 services. Публичный путь ``src.backend.services.ai.gateway.client``
 сохранён re-export шимом.
 
-goal: закрыть extensions violation в
+Goal: закрыть extensions violation в
 ``extensions/osint_agent/functions/osint_workflow.py:292``.
 """
 

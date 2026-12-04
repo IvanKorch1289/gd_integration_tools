@@ -381,7 +381,7 @@ class TestRunHubNotebookInline:
 
 
 class TestRunHubNotebookActionService:
-    """EXT: _RunHubNotebookService.run — multi-source notebook."""
+    """EXT: _RunHubNotebookService.run() — multi-source notebook."""
 
     async def test_action_with_base64_content(self) -> None:
         """Action service принимает base64-encoded notebook."""

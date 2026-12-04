@@ -239,7 +239,7 @@ class PgRunnerWorkflowBackend(WorkflowBackend):
         ``poll_max_interval_s``. При истечении timeout возвращается
         ``status="timed_out"`` с failure-payload и текущим snapshot.
 
-        .. deprecated: -D
+        .. deprecated:: pg_runner backend
             pg_runner backend deprecated; production callers
             должны мигрировать на ``TemporalWorkflowBackend``. Этот метод
             эмитит ``DeprecationWarning`` на каждом вызове.
@@ -305,7 +305,7 @@ class PgRunnerWorkflowBackend(WorkflowBackend):
             DEPRECATED (2026-08-17). pg-runner backend
             deprecated entirely — production callers must migrate to
             :class:`TemporalWorkflowBackend`. This method will be removed
-            in Sprint 220+.
+            in a future release.
 
         Raises:
             ValueError: ``history`` не разбирается как DLQ-запись либо
@@ -390,7 +390,7 @@ class PgRunnerWorkflowBackend(WorkflowBackend):
         signal_name: str,
         timeout: timedelta | None = None,
     ) -> dict[str, Any]:
-        """polling-реализация для pg-runner backend.
+        """Polling-реализация для pg-runner backend.
 
         ADR-031 pg-runner не имеет LISTEN/NOTIFY wait-queue (carryover, см.
         ADR-NEW-21). Реализация через polling ``workflow_events`` table:
@@ -399,7 +399,7 @@ class PgRunnerWorkflowBackend(WorkflowBackend):
         При таймауте возвращаем ``{"timed_out": True}`` (semantics совпадает
         с :class:`FakeWorkflowBackend.await_external_signal`).
 
-        .. deprecated: -D
+        .. deprecated:: pg_runner backend
             pg_runner backend deprecated; production callers
             должны мигрировать на ``TemporalWorkflowBackend``. Этот метод
             эмитит ``DeprecationWarning`` на каждом вызове.
@@ -466,7 +466,7 @@ class PgRunnerWorkflowBackend(WorkflowBackend):
         task_queue: str,
         execution_timeout: timedelta | None = None,
     ) -> WorkflowHandle:
-        """запуск child workflow для pg-runner.
+        """Запуск child workflow для pg-runner.
 
         Pg-runner не имеет parent-child cascade через Temporal API.
         Используем тот же ``state_store.create`` path, но помечаем

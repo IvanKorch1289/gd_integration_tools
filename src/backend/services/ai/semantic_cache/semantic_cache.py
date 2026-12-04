@@ -178,7 +178,7 @@ class SemanticCache:
         # наполнялся.
         try:
             if hasattr(rag, "ingest"):
-                # mask PII в query перед
+                # Mask PII в query перед
                 # сохранением в vector store — чтобы запросы с персональными
                 # данными не оседали в vector store навсегда. Future queries
                 # тоже маскируются при lookup (round-trip consistency).

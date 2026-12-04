@@ -85,7 +85,9 @@ def _build_loader(
         manifest: Any,
         route_overrides: dict[str, Any] | None = None,
     ) -> None:
-        """PipelineRegistrar signature extended в S163 W20 до
+        """Добавлен 4-й параметр route_overrides (optional).
+
+        Сигнатура ``PipelineRegistrar``:
         Callable[[str, Path, RouteManifest, dict[str, Any] | None], None].
         Test helper обновлён для backward-compat.
         """

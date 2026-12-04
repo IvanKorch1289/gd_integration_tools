@@ -1,5 +1,6 @@
 """Event Bus через FastStream — async pub/sub поверх Redis.
 
+Добавлен опциональный schema-validation hook через
 :class:`ServiceSchemaRegistry`. Если зарегистрирована схема для канала —
 publish() валидирует payload через ``jsonschema``; на fail — поднимает
 :class:`EventSchemaValidationError`.
@@ -209,7 +210,7 @@ class EventBus:
             QuotaExceeded: — если rate limit exceeded (1000 msg/min per channel).
 
         """
-        # rate limit check
+        # Rate limit check
         quota_result = await self._quota.consume(
             tenant_id=channel,
             resource="publish",
@@ -226,7 +227,7 @@ class EventBus:
         self._validate_event(channel, event)
 
         if not self._broker or not self._started:
-            # fail loudly instead of silently dropping the event.
+            # Fail loudly instead of silently dropping the event.
             # Callers must invoke ``start()`` during application lifespan
             # (see ``plugins/composition/lifespan.py``).
             raise EventBusNotStartedError(
@@ -300,7 +301,7 @@ class EventBus:
         )
 
     async def subscribe(self, channel: str, handler: Any) -> Any:
-        """generic subscribe для reactive triggers.
+        """Generic subscribe для reactive triggers.
 
         Args:
             channel: pattern / точный channel.

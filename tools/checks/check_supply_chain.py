@@ -1,7 +1,7 @@
 """Supply-chain полный CI gate (orchestrates SBOM + pip-audit + cosign + bandit-TLS).
 
 Назначение:
-    Единая точка входа для supply-chain проверок в Sprint 6 К1.
+    Единая точка входа для supply-chain проверок.
     Оркестрирует существующие проверки:
         1. ``generate_sbom.py`` — CycloneDX JSON+XML
         2. ``run_pip_audit.py`` — pip-audit (ERROR-level)

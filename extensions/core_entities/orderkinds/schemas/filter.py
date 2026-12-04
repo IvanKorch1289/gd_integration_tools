@@ -1,12 +1,13 @@
 """filter_schemas для Orderkinds.
 
+Moved from src/backend/schemas/filter_schemas/orderkinds.py
 to extensions/core_entities/orderkinds/schemas/filter.py per master prompt v8 P2-10.
 """
 
 from fastapi_filter.contrib.sqlalchemy import Filter
 
 # OrderKind model migrated to extensions/core_entities/orderkinds/domain/models/.
-# updated from legacy src.backend.core.domain.models.orderkinds.
+# Updated from legacy src.backend.core.domain.models.orderkinds.
 from extensions.core_entities.orderkinds.domain.models import (  # noqa: E402,F401
     OrderKind,
 )

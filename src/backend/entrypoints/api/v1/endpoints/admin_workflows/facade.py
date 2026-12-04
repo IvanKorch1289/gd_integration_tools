@@ -34,7 +34,7 @@ from fastapi import HTTPException
 from src.backend.core.domain.models.workflow_event import WorkflowEventType
 from src.backend.core.logging import get_logger
 
-# типы для type-hints импортируются через TYPE_CHECKING, чтобы
+# Типы для type-hints импортируются через TYPE_CHECKING, чтобы
 # не нарушать layer policy (entrypoints → infrastructure запрещено).
 # Runtime-доступ к классам — через core.di.providers (lazy importlib).
 from src.backend.entrypoints.api.v1.endpoints.admin_workflows import helpers

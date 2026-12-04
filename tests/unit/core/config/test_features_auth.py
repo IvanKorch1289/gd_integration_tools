@@ -1,11 +1,11 @@
-"""Unit tests for src.backend.core.config.features.auth (T1.3.1 split).
+"""Unit tests for src.backend.core.config.features.auth (split).
 
 Verifies:
 1. AuthFlags class imports и instantiates
 2. K1 — Auth field (auth_mtls_client) доступен
 3. FeatureFlags composition (multiple inheritance) работает
 4. feature_flags singleton имеет все auth-поля
-5.: ``auth_joserfc`` field полностью удалён (TD-S67-feature-flag-deprecation)
+5. ``auth_joserfc`` field полностью удалён (TD-S67-feature-flag-deprecation)
 """
 
 from __future__ import annotations
@@ -44,7 +44,7 @@ class TestAuthFlagsClass:
         assert "auth_joserfc" not in auth_field_names
         # auth_mtls_client оставлен (ТОЛЬКО auth_joserfc в scope cleanup)
         assert "auth_mtls_client" in auth_field_names
-        # 1 K1 — Auth field (auth_mtls_client) после S68 W1 cleanup
+        # 1 K1 — Auth field (auth_mtls_client) после cleanup
         assert len(auth_field_names) == 1
 
 

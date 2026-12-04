@@ -1,6 +1,6 @@
 """Pure ASGI regression-тесты для RpaPolicyMiddleware.
 
-Middleware deny-by-default для ``/api/v1/rpa/*`` endpoints.:
+Middleware deny-by-default для ``/api/v1/rpa/*`` endpoints.
 переписано с BaseHTTPMiddleware на pure ASGI — 403 response
 отправляется напрямую через ``send()`` (НЕ raise, как).
 """
@@ -217,7 +217,7 @@ async def test_passes_through_non_http_scope() -> None:
 
 @pytest.mark.asyncio
 async def test_does_not_call_downstream_when_blocked() -> None:
-    """critical: при blocked path downstream НЕ вызывается.
+    """Critical: при blocked path downstream НЕ вызывается.
 
     Если бы downstream был вызван, AssertionError пробросился бы.
     Тест прошёл = downstream не вызывался.

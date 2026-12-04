@@ -1,5 +1,6 @@
 """LangMem ErasureAdapter — delete episodic + procedural AI memory.
 
+Извлечено из ``core/privacy/delete_data_subject.py``
 (691 LOC god-module).
 
 Использует SQLAlchemy для удаления LangMem records. Если models отсутствуют

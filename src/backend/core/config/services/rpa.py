@@ -37,7 +37,7 @@ class RPASettings(BaseSettingsWithLoader):
         * ``entrypoints/websocket/ws_handler.py`` (PlaywrightBrowserPool)
         * ``services/rpa/browser_pool.py`` (pool size / headless / retry)
 
-    Per-route override через ``route.toml:[transport]``.
+    Per-route override через ``route.toml::[transport]``.
     """
 
     yaml_group: ClassVar[str] = "rpa"

@@ -1,4 +1,4 @@
-"""regression-блокировка для auth_selector relocation.
+"""Regression-блокировка для auth_selector relocation.
 
 Гарантирует:
 

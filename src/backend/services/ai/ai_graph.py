@@ -68,7 +68,7 @@ def _make_action_tool(action_name: str) -> Any:
         command = ActionCommandSchema(
             action=action_name,
             payload=kwargs,
-            # explicit system
+            # Explicit system
             # principal для AI agent-driven actions. Agent caller
             # не имеет user-context напрямую — system маркирует source
             # для audit-trail.
@@ -195,7 +195,7 @@ async def build_and_run_agent(
     )
     from src.backend.services.ai.gateway_adapter import get_ai_gateway
 
-    # pre-flight enforcement check.
+    # Pre-flight enforcement check.
     if not feature_flags.ai_gateway_enforce:
         from src.backend.core.ai.errors import AIGatewayEnforcementRequiredError
 
@@ -294,7 +294,7 @@ async def build_and_run_agent(
         return {"error": str(exc)}
 
 
-# lazy __getattr__ proxy for action_handler_registry
+# Lazy __getattr__ proxy for action_handler_registry
 _LAZY_MAP: dict[str, tuple[str, str]] = {
     "action_handler_registry": (
         "src.backend.dsl.commands.registry",

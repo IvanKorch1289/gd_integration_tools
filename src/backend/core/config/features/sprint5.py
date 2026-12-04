@@ -1,12 +1,15 @@
-"""security feature-flags (T1.3.12 split from core.config.features.__init__).
+"""Флаги функциональности: security и DLQ.
 
-Извлечено 4 flags:
-- Security (3):
-  - supply_chain_ci_gate
-  - dlq_replay_rbac
-  - inbox_audit_pii_mask
-- Resilience+Perf (1):
-  - dlq_unified_enabled
+Поля — default-OFF; переменная окружения = ``FEATURE_<ИМЯ_ПОЛЯ>``.
+Миксин ``Sprint5Flags`` входит в :class:`FeatureFlags` через множественное наследование.
+
+Security:
+- ``supply_chain_ci_gate``
+- ``dlq_replay_rbac``
+- ``inbox_audit_pii_mask``
+
+Resilience+Perf:
+- ``dlq_unified_enabled``
 """
 
 from __future__ import annotations
@@ -16,35 +19,25 @@ from pydantic_settings import BaseSettings, SettingsConfigDict
 
 
 class Sprint5Flags(BaseSettings):
-    """Security + K2 Resilience. Owner: K1 Security, K2 Resilience.
-
-    P, извлечено из monolithic ``core.config.features.FeatureFlags``.
-
-    Re-export в ``__init__.py``:
-        from src.backend.core.config.features.sprint5 import Sprint5Flags
-        class FeatureFlags(..., Sprint5Flags, ...):
-            ...
-
-    Env-var prefix: ``FEATURE_``.
-    """
+    """Security и DLQ — mixin :class:`FeatureFlags`."""
 
     model_config = SettingsConfigDict(env_prefix="FEATURE_", extra="forbid")
 
     supply_chain_ci_gate: bool = Field(
         default=True,
-        title="K1: Supply-chain CI gate (SBOM + pip-audit + cosign)",
+        title="Supply-chain CI gate (SBOM + pip-audit + cosign)",
         description=(
             "K1 Wave 3. Owner: K1 Auth/Secrets. ETA: S3-W3. "
             "Активирует обязательные supply-chain проверки в release pipeline: "
             "CycloneDX SBOM генерация, pip-audit vulnerability scan, "
             "cosign artifact signing. При False — gates пропускаются (warn-only). "
-            "default-OFF до Sprint 4 release-pipeline интеграции (BLOCKER #4)."
+            "default-OFF (BLOCKER #4)."
         ),
     )
 
     dlq_replay_rbac: bool = Field(
         default=True,
-        title="K1 S5 W4: DLQ replay endpoint @require_role admin + audit-event",
+        title="DLQ replay endpoint @require_role admin + audit-event",
         description=(
             "K1 Sprint 5 Wave 4. Owner: K1 Security. ETA: S5-W4. "
             "Активирует RBAC-проверку для /api/v1/admin/dlq/replay endpoint: "
@@ -55,7 +48,7 @@ class Sprint5Flags(BaseSettings):
 
     inbox_audit_pii_mask: bool = Field(
         default=True,
-        title="K1 S5 W5: Inbox dedup audit с PII masking через presidio",
+        title="Inbox dedup audit с PII masking через presidio",
         description=(
             "K1 Sprint 5 Wave 5. Owner: K1 Security. ETA: S5-W5. "
             "Активирует PII-маскировку (presidio) для audit-записей Inbox dedup. "
@@ -65,7 +58,7 @@ class Sprint5Flags(BaseSettings):
 
     dlq_unified_enabled: bool = Field(
         default=True,
-        title="K2 S5 W2: DLQ transport-agnostic facade + Postgres dlq_events",
+        title="DLQ transport-agnostic facade + Postgres dlq_events",
         description=(
             "K2 Sprint 5 Wave 2. Owner: K2 Resilience. ETA: S5-W2. "
             "Активирует UnifiedDeadLetterQueue (core/messaging/dlq.py) + "

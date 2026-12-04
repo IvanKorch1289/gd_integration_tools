@@ -1,4 +1,4 @@
-"""tests для E2BExecutionBackend + KernelSpecDiscovery
+"""Tests для E2BExecutionBackend + KernelSpecDiscovery
 (FINAL_REPORT_V2 #2 + направление #1 multi-kernels closure).
 """
 

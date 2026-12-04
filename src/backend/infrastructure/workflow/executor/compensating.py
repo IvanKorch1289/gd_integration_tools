@@ -1,6 +1,6 @@
 """ADR-0396 — Saga-компенсации в pg-runner-пути (кластер C).
 
-До wave 19 компенсации в pg-runner НЕ исполнялись: ``kind="compensate"``
+Раньше компенсации в pg-runner НЕ исполнялись: ``kind="compensate"``
 был no-op в dispatch'е, а runner при ``FAILED`` только записывал статус —
 откат терялся (дефект ревью «[high] Компенсации в pg-runner-пути НЕ
 исполняются»).

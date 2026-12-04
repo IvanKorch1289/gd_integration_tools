@@ -1,4 +1,4 @@
-"""тесты GranianTuning (ADR-0059)."""
+"""Тесты GranianTuning (ADR-0059)."""
 
 from __future__ import annotations
 

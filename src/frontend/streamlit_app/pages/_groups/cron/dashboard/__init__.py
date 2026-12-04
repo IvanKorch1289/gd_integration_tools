@@ -19,7 +19,6 @@ sub-package:
 Streamlit-discoverable entry-point'ом, теперь thin wrapper, делегирующий
 в :func:`render` ниже.
 
-**Wave**: ````.
 """
 
 from __future__ import annotations

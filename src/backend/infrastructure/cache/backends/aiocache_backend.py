@@ -1,6 +1,6 @@
 """AiocacheBackend — ``CacheBackend`` ABC реализация поверх ``aiocache``.
 
-): opt-in backend для тех, кто хочет
+(MINIMAX plan):): opt-in backend для тех, кто хочет
 использовать ``aiocache`` API напрямую (memory backend с TTL + декоратор
 ``@cached``/``@cached_stampede``).
 

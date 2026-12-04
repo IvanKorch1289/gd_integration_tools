@@ -1,6 +1,7 @@
 """Wiki — full-text поиск + Diátaxis-фильтры + live DSL examples.
 
-Wave: ````. Расширяет первоначальный
+Расширяет первоначальный
+Scaffold:
 * Diátaxis-фильтр (5 квадрантов + DSL-примеры + другое).
 * Live DSL examples из ``docs/dsl/*.yaml`` с подсветкой.
 * Опц. кнопка "Проверить грамматику" (ru-proofreader, fail-soft).
@@ -47,7 +48,7 @@ setup_page()
 st.title("Wiki — поиск по документации")
 
 # Lazy-import чтобы set_page_config был первым st-вызовом.
-# facade import через dsl_portal (R3.10d /).
+# Facade import через dsl_portal (R3.10d /).
 from src.backend.core.frontend_facade import get_whoosh_index
 
 # The facade deliberately returns ``Any`` to keep optional Whoosh imports lazy;

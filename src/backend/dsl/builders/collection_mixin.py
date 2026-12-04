@@ -1,4 +1,4 @@
-"""class:`CollectionMixin`: 9 Groovy Collection DSL методов.
+""":class:`CollectionMixin`: 9 Groovy Collection DSL методов.
 
 Предоставляет 9 Groovy-style collection operations, чтобы закрыть
 Groovy DSL gap. Все методы pure (нет side-effects на inputs).

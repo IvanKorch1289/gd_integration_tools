@@ -1,7 +1,5 @@
 """Protocol :class:`SchedulerBackend` — абстракция над APScheduler/Temporal.
 
-Wave ````.
-
 Назначение: явный контракт между application-кодом (admin REST,
 DSL-процессоры, scheduled-tasks) и конкретной реализацией планировщика.
 Позволяет переключать backend (APScheduler default → Temporal в будущем)

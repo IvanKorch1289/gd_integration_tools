@@ -39,7 +39,7 @@ if str(ROOT) not in sys.path:
 
 from tools.wizards.route_templates import build_route_toml  # noqa: E402
 
-# импортируем shared helper для синхронизации с pyproject.toml.
+# Импортируем shared helper для синхронизации с pyproject.toml.
 # Аналогично (plugin_wizard.py) — избегаем дублирования.
 
 SOURCE_DESCRIPTIONS: dict[str, str] = {

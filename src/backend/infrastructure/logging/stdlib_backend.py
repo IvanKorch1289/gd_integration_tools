@@ -27,6 +27,7 @@ __all__ = ("StdlibLoggingBackend",)
 class StdlibLogger(LoggerProtocol):
     """Обёртка stdlib logging.Logger под LoggerProtocol.
 
+    Добавлен ``.name`` property для обратной совместимости
     с callers, которые обращаются к ``logger.name`` напрямую (ожидая
     stdlib ``logging.Logger.name``). Также добавлены ``.level``/``.handlers``
     /``.parent``/propagation controls — минимальный API surface для

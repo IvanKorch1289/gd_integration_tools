@@ -1,4 +1,4 @@
-"""unit-тесты ``ComposedMessageProcessor`` (последний EIP, 30/30).
+"""Unit-тесты ``ComposedMessageProcessor`` (последний EIP, 30/30).
 
 Покрывает:
 * split + 1 sub-processor (smoke-проверка пути через все этапы);

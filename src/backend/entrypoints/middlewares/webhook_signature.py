@@ -12,7 +12,7 @@ Wave [s2/k1-4-webhook-sig]: консолидирует верификацию п
 
 Пути вне prefix-allowlist обрабатываются без проверки.
 
-critical: body buffering. Webhook signature verify требует
+Critical: body buffering. Webhook signature verify требует
 ПОЛНОГО body ДО передачи в downstream (HMAC нужен все байты). В
 BaseHTTPMiddleware body уже buffered. В pure ASGI body приходит
 через receive() chunks — middleware буферизует, верифицирует, и
@@ -66,7 +66,7 @@ _WEBHOOK_ALLOW_ENV = "WEBHOOK_ALLOW_MISSING_SECRET"
 
 
 class WebhookSignatureMiddleware:
-    """V9 Stripe-style HMAC верификация для входящих webhooks.
+    """V9 Stripe-style HMAC верификация для входящих webhooks (pure ASGI).
 
     Args:
         app: ASGI-приложение.
@@ -202,7 +202,7 @@ class WebhookSignatureMiddleware:
             await self._send_401(send, detail="Invalid timestamp header")
             return
 
-        # critical: буферизуем body полностью (HMAC нужен все байты).
+        # Critical: буферизуем body полностью (HMAC нужен все байты).
         # В pure ASGI body приходит через receive() chunks — собираем их.
         body_chunks: list[bytes] = []
         more_body = True

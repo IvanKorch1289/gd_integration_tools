@@ -172,7 +172,7 @@ def _reset_otel_tracer_provider() -> Iterator[None]:
 def _dlq_write_allowed(monkeypatch: pytest.MonkeyPatch) -> None:
     """Bypass ``@require_capability("dlq.write")`` для unit-тестов.
 
-    Auth-фасад в Sprint 4 dev_light не имеет зарегистрированных
+    Auth-фасад в dev_light не имеет зарегистрированных
     capability — decorator fail-closed. Mock'аем ``check_principal`` →
     ``allowed=True`` чтобы дойти до runtime-блока.
     """

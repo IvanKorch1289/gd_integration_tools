@@ -1,4 +1,4 @@
-"""FormatConvertProcessor package.
+"""FormatConvertProcessor package (decomp from format_convert.py 744 LOC).
 
 38 methods decomposed в 3 mixin files:
 - ``data_formats.py`` (16): CSV, XML, YAML, Excel, Parquet, Msgpack, TOML, INI
@@ -48,7 +48,7 @@ class FormatConvertProcessor(
         ``super().__init__(name=...)`` walked through mixins →
         ``object.__init__()`` and raised
         ``TypeError: object.__init__() takes exactly one argument``
-        (confirmed in ``test_converters_mixin.py:TestToJson:test_to_json_basic``).
+        (confirmed in ``test_converters_mixin.py::TestToJson::test_to_json_basic``).
         Same pattern as ``LLMStructuredProcessor`` MRO fix.
     """
 
@@ -161,7 +161,7 @@ class FormatConvertProcessor(
             return self._to_base64(data)
         if self.direction == "from_base64":
             return self._from_base64(data)
-        # ──: URL / HTML / Markdown / UUID / JWT / Bencode ──
+        # ── URL / HTML / Markdown / UUID / JWT / Bencode ──
         if self.direction == "to_url_encoded":
             return self._to_url_encoded(data)  # type: ignore[attr-defined]
         if self.direction == "from_url_encoded":
@@ -182,7 +182,7 @@ class FormatConvertProcessor(
             return self._to_bencode(data)  # type: ignore[attr-defined]
         if self.direction == "from_bencode":
             return self._from_bencode(data)  # type: ignore[attr-defined]
-        # ──: from_jwt / to_compact_json / to|from_protobuf_like / to_avro_like ──
+        # ── from_jwt / to_compact_json / to|from_protobuf_like / to_avro_like ──
         if self.direction == "from_jwt":
             return self._from_jwt(data)  # type: ignore[attr-defined]
         if self.direction == "to_compact_json":

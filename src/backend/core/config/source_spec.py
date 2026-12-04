@@ -1,4 +1,4 @@
-"""pydantic-модели описания Source в YAML.
+"""Pydantic-модели описания Source в YAML.
 
 YAML-spec (``config_profiles/sources.yml`` или секция ``sources:``
 в основном профиле):

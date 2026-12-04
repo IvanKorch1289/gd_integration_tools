@@ -1,4 +1,4 @@
-"""iteration 10: startup_phases smoke test.
+"""Iteration 10: startup_phases smoke test.
 
 Verifies:
 * STARTUP_PHASES list has 19 phases in correct order
@@ -25,7 +25,7 @@ from src.backend.plugins.composition.lifecycle.startup_phases import (
 def test_startup_phases_count() -> None:
     """STARTUP_PHASES: 21 фаза (6 obs + 3 infra + 1 extensions + 11 services).
 
-    добавляется ``services.phase_ai_safety_cleanup`` — cleanup-loop
+    Добавляется ``services.phase_ai_safety_cleanup`` — cleanup-loop
     для AI-workspace (R-V15-11) больше не остаётся незапущенным.
 
     (P2-1): добавлена фаза ``extensions.phase_extension_resources``

@@ -1,5 +1,6 @@
 """Logger providers — app/grpc/stream + correlation setter.
 
+Извлечено из ``core/di/providers/workflow.py``
 (602 LOC god-module). Содержит structured logger providers + correlation context
 setter.
 

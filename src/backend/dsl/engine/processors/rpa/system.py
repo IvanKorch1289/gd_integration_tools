@@ -125,7 +125,7 @@ class ShellExecProcessor(BaseProcessor):
                 },
                 headers=dict(exchange.in_message.headers),
             )
-            # observability trace.
+            # Observability trace.
             exchange.set_property("shell_exit_code", proc.returncode)
             exchange.set_property("shell_command", self._command)
             if proc.returncode != 0:
@@ -179,7 +179,7 @@ class EmailComposeProcessor(BaseProcessor):
         except KeyError, IndexError:
             email_body = self._body_template
         try:
-            # DI provider.
+            # Accelerated batch: DI provider.
             from src.backend.core.di.providers.cache import get_smtp_client_provider
 
             smtp_client = get_smtp_client_provider()
@@ -247,7 +247,7 @@ class TerminalExecProcessor(BaseProcessor):
         # always called create_subprocess_shell. Now respects
         # shell parameter via shlex.split + create_subprocess_exec.
         # See A1 in docs/audit/cycle33_report.md.
-        # парсим argv заранее (нужен для masked logging).
+        # Парсим argv заранее (нужен для masked logging).
         import shlex
 
         # ADR-0305: narrow terminal timeout by remaining deadline budget.
@@ -300,7 +300,7 @@ class TerminalExecProcessor(BaseProcessor):
         if stderr:
             output += "\n[stderr]\n" + stderr.decode("utf-8", errors="replace")
 
-        # маскируем argv после первого аргумента — только argv[0]
+        # Маскируем argv после первого аргумента — только argv[0]
         # (бинарь) логируется, остальные аргументы могут содержать PII /
         # credentials / sensitive paths. Полная команда остаётся в audit log
         # через exchange.set_property('shell_command').

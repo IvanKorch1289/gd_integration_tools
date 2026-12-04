@@ -10,7 +10,7 @@ from __future__ import annotations
 
 from typing import TYPE_CHECKING, Any, ClassVar
 
-# DI provider.
+# Batch: DI provider.
 # R1 fix (PROGRESS_LEDGER): import-time call ломал pytest --collect-only
 # (resolve_module("workflow") падает — нет ключа в module_registry).
 # Решение: lazy getter-функция — resolve в точке использования, не при импорте.
@@ -192,7 +192,7 @@ async def run_workflow_by_id(
         }
 
 
-# D-AUDIT-505 — register 4 workflow processors via @processor decorator
+# D-AUDIT-505 — register 4 workflow processors via @processor() decorator
 @processor(
     "workflow_subprocess",
     namespace="core",

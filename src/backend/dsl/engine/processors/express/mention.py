@@ -76,7 +76,7 @@ class ExpressMentionProcessor(BaseProcessor):
 
     async def process(self, exchange: Exchange[Any], context: ExecutionContext) -> None:
         """Формирует BotxMention и добавляет в exchange-property списком."""
-        # DI provider.
+        # Batch: DI provider.
         from src.backend.core.di.providers.cache import get_express_bot_module_provider
 
         _express_bot_module = get_express_bot_module_provider()

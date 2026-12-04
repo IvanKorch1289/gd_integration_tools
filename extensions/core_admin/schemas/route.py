@@ -1,5 +1,6 @@
 """route_schemas для core_admin.
 
+Moved from src/backend/schemas/route_schemas/admin.py
 to extensions/core_admin/schemas/route.py per master prompt v8 P2-10.
 core_admin is cross-cutting (admin operations on system: cache, feature
 flags, route toggles) — own extension.

@@ -69,7 +69,7 @@ class AuthClient(BaseAPIClient):
         """``POST /auth/login`` — аутентификация по username/password.
 
         Args:
-            method: ``"password"`` или ``"ldap"`` (per).
+            method: ``"password"`` или ``"ldap"``.
             username: Имя пользователя.
             password: Пароль.
 

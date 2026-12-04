@@ -1,4 +1,4 @@
-"""class:`WebhookSource`.
+""":class:`WebhookSource`.
 
 HTTP-source с проверкой HMAC и timestamp-window против replay-атак.
 Не привязывается к FastAPI напрямую: предоставляет
@@ -175,7 +175,7 @@ class WebhookSource:
             )
         self._verify_hmac(raw_body, headers)
         ts = self._verify_timestamp(headers)
-        # in-process dedup via Delivery-Id header.
+        # In-process dedup via Delivery-Id header.
         # GitHub/Stripe send this header on retries. If we've seen the
         # same id within the last 10 minutes, drop the duplicate.
         delivery_id = self._extract_delivery_id(headers)
@@ -198,7 +198,7 @@ class WebhookSource:
         )
         await self._on_event(event)
 
-    # in-process dedup cache (LRU, 10min TTL).
+    # In-process dedup cache (LRU, 10min TTL).
     _DEDUP_MAX = 10_000
     _DEDUP_TTL_S = 600.0
     _dedup_cache: OrderedDict[str, float] = OrderedDict()

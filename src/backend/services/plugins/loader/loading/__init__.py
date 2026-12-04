@@ -1,4 +1,4 @@
-"""LoadingMixin package.
+"""LoadingMixin package (decomp from loading.py 496 LOC).
 
 5 methods decomposed в 2 mixin files + state.py:
 - ``loader_mixin.py`` (2): _load_one (BIG 253 LOC), _instantiate

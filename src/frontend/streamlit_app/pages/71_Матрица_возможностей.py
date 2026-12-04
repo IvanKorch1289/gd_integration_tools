@@ -7,6 +7,7 @@
 * ``GET /api/v1/admin/capabilities/graph`` — граф;
 * ``GET /api/v1/plugins/inventory`` — plugin × capability матрица.
 
+Добавлены вкладки **Capability Graph** (Mermaid)
 и **Audit Log** (grant/deny события).
 """
 

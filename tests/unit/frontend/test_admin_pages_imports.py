@@ -1,4 +1,4 @@
-"""Smoke-тесты импорта Streamlit-страниц Team T4.
+"""Smoke-тесты импорта Streamlit-страниц.
 
 Проверяют что AST-syntax трёх новых страниц корректен и они могут быть
 загружены через ``importlib.util.spec_from_file_location``. Полное

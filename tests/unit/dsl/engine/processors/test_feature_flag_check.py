@@ -1,4 +1,4 @@
-"""тесты FeatureFlagCheckProcessor.
+"""Тесты FeatureFlagCheckProcessor.
 
 Сценарии:
     * Flag enabled + stop_on_disabled=True → pipeline продолжается,

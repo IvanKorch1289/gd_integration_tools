@@ -31,7 +31,7 @@ from typing import NamedTuple
 
 _ROOT = Path(__file__).resolve().parents[1]
 
-# directory allowlist (NE scan in venvs/build artifacts).
+# Directory allowlist (NE scan in venvs/build artifacts).
 _SCAN_DIRS: tuple[str, ...] = ("src", "tests", "tools")
 
 # 2026-10-16: allowlist опубликованных вендорами демо-значений.
@@ -39,7 +39,7 @@ _SCAN_DIRS: tuple[str, ...] = ("src", "tests", "tools")
 # проверена вручную (см. обоснование в самом файле).
 _ALLOWLIST_FILE = _ROOT / "tools" / "check_secrets_simple_allowlist.txt"
 
-# high-confidence secret patterns.
+# High-confidence secret patterns.
 _PATTERNS: tuple[tuple[str, re.Pattern[str]], ...] = (
     ("aws_access_key", re.compile(r"AKIA[0-9A-Z]{16}")),
     (
@@ -181,7 +181,7 @@ def _apply_allowlist(findings: list[Finding]) -> list[Finding]:
 
 def main(argv: list[str] | None = None) -> int:
     parser = argparse.ArgumentParser(
-        description="S173 M8.4 / S176 M11.3 — simple secret-leakage detector"
+        description="Simple secret-leakage detector"
     )
     parser.add_argument(
         "--strict",

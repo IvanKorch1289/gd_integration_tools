@@ -27,7 +27,7 @@ from src.backend.infrastructure.workflow.pg_runner_internals.rows import (
 # ─────────────────────────────── DTO ───────────────────────────────
 
 
-# убран @dataclass — custom __init__ + slots/frozen → super TypeError
+# Убран @dataclass — custom __init__ + slots/frozen → super() TypeError
 class WorkflowEventStore:
     """Append-only event store для durable workflows."""
 

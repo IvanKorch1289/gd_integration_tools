@@ -1,4 +1,4 @@
-"""Tests for S166 W2 sandbox integration in AIGateway."""
+"""Tests for sandbox integration in AIGateway."""
 
 from __future__ import annotations
 
@@ -11,7 +11,7 @@ from src.backend.core.ai.sandbox import SandboxResult
 
 @pytest.mark.asyncio
 async def test_run_agent_code_uses_attached_sandbox() -> None:
-    """attached sandbox.run is called."""
+    """Attached sandbox.run() is called."""
     from src.backend.core.ai.gateway import AIGateway
 
     mock_sandbox = AsyncMock()
@@ -28,7 +28,7 @@ async def test_run_agent_code_uses_attached_sandbox() -> None:
 
 @pytest.mark.asyncio
 async def test_run_agent_code_fallback_to_noop_raises() -> None:
-    """without attached sandbox, NoOpSandbox raises RuntimeError
+    """Without attached sandbox, NoOpSandbox raises RuntimeError
     (explicit refusal to execute in main loop per V15 R-V15-4).
     """
     from src.backend.core.ai.gateway import AIGateway

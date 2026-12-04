@@ -21,7 +21,7 @@ from src.backend.core.serialization.msgspec_hotpath import encode_json
 
 
 def _register_document_tools(mcp: Any) -> None:
-    """Tools для работы с файловыми документами (Sprint S5 hotfix).
+    """Tools для работы с файловыми документами (hotfix).
 
     ``documents_to_markdown`` — конвертирует файл (PDF/DOCX/PPTX/XLSX/
     HTML/CSV/JSON) в Markdown через markitdown-engine (с legacy

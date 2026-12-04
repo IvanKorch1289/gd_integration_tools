@@ -163,7 +163,7 @@ class AIRLMProcessor(BaseProcessor):
             else:
                 result = await self._execute_direct(ctx, query)
         except Exception as exc:
-            # include ``exc`` в log message (stdlib idiom:
+            # Include ``exc`` в log message (stdlib idiom:
             # format-args style; traceback добавлен автоматически через
             # ``logger.exception`` + ``exc_info=True``).
             logger.exception("ai_rlm execution failed: %s", exc)
@@ -314,7 +314,7 @@ class AIRLMProcessor(BaseProcessor):
     def _estimate_tokens(self, text: str) -> int:
         """Token estimation via heuristic (4 chars per token).
 
-        removed tiktoken try/except — tiktoken's BPE
+        Removed tiktoken try/except — tiktoken's BPE
         significantly underestimates for repeated-character text
         ('a' * 400 → 50 tokens, but test contract expects 100 via
         ~4 chars/token heuristic). Use the simpler formula for

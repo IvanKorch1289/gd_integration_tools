@@ -1,4 +1,4 @@
-"""Backpressure + adaptive bulkhead package.
+"""Backpressure + adaptive bulkhead package (decomp from backpressure.py 465 LOC).
 
 5 classes + 1 func -> 5 files (per-concern):
 - ``types.py``: ConsumerControlProtocol (interface) + BackpressureState (data)

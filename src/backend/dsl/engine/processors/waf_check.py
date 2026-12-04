@@ -1,6 +1,6 @@
 """WafCheckProcessor — DSL обёртка над core/net/waf.
 
-добавляет WAF в DSL workflow layer.
+Добавляет WAF в DSL workflow layer.
 Использует build_default_policy из core/net/waf.py и принимает
 решение (allow/block/challenge) на основе payload.
 

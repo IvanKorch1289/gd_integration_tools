@@ -98,6 +98,7 @@ class ComponentState:
 class DegradationManager:
     """Управляет graceful degradation при недоступности компонентов.
 
+    Добавлен manual switch (set_mode) + история переключений +
     опциональная persistence через :class:`DegradationStateStore`.
     """
 

@@ -152,10 +152,11 @@ def grpc_serve(
 def run_frontend(port: int = typer.Option(8501, help="Streamlit port")) -> None:
     """Запуск Streamlit dashboard.
 
+    Добавлен PYTHONPATH=$(pwd) для sys.path, чтобы убрать
     хаки sys.path.insert в 3 page-файлах. Запускать из project root.
     """
     project_root = Path.cwd().resolve()
-    # streamlit installed in .venv (uv python 3.14), but
+    # Streamlit installed in .venv (uv python 3.14), but
     # manage.py may run under system python (sys.executable != .venv python).
     # Use .venv/bin/python explicitly for streamlit subprocess.
     venv_python = project_root / ".venv" / "bin" / "python"
@@ -201,7 +202,7 @@ def run_all(
             f"Starting backend on :{backend_port} + frontend on :{frontend_port}..."
         )
 
-        # streamlit in .venv, backend in sys.executable
+        # Streamlit in .venv, backend in sys.executable
         venv_python = Path(__file__).parent / ".venv" / "bin" / "python"
         if not venv_python.exists():
             typer.echo(

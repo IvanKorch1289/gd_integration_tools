@@ -1,6 +1,6 @@
 """Пакет infrastructure.logging — backends + router + factory.
 
-вводит ``LogSink``-стек поверх structlog.
+Вводит ``LogSink``-стек поверх structlog.
 Совместимость со старыми точками входа (``get_logger``, ``configure_logging``,
 ``logging.getLogger``) сохранена.
 """

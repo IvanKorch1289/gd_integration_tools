@@ -1,4 +1,4 @@
-"""Unit tests for src.backend.core.config.features.billing (T1.3.11 split)."""
+"""Unit tests for src.backend.core.config.features.billing (split)."""
 
 from __future__ import annotations
 

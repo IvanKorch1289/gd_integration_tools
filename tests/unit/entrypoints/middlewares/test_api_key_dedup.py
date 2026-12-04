@@ -4,7 +4,7 @@
 ``request.state.auth``, APIKeyMiddleware пропускает повторную
 валидацию без обращения к ``settings.secure.api_key``.
 
-pure ASGI rewrite — middleware использует scope['state']
+Pure ASGI rewrite — middleware использует scope['state']
 вместо request.state для pure ASGI compatibility.
 """
 
@@ -54,7 +54,7 @@ def _make_receive():
 
 
 class TestAPIKeyMiddlewareDedup:
-    """Tests for M-1 dedup."""
+    """Tests for M-1 dedup (pure ASGI)."""
 
     @pytest.mark.asyncio
     async def test_api_key_middleware_skips_when_auth_already_set(self) -> None:
@@ -98,7 +98,7 @@ class TestAPIKeyMiddlewareDedup:
 
 
 class TestAPIKeyMiddlewarePureASGI:
-    """pure ASGI regression-тесты для APIKeyMiddleware."""
+    """Pure ASGI regression-тесты для APIKeyMiddleware."""
 
     @pytest.mark.asyncio
     async def test_passes_through_non_http_scope(self) -> None:
@@ -225,7 +225,7 @@ class TestAPIKeyMiddlewarePureASGI:
 
     @pytest.mark.asyncio
     async def test_does_not_call_downstream_when_unauthenticated(self) -> None:
-        """invariant: при 401 downstream НЕ вызывается."""
+        """Invariant: при 401 downstream НЕ вызывается."""
         from src.backend.entrypoints.middlewares.api_key import APIKeyMiddleware
 
         app = AsyncMock()

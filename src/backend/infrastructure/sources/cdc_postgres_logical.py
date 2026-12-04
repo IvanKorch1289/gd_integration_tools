@@ -1,6 +1,4 @@
-"""class:`CdcPostgresLogicalSource`: расширенный CDC-источник.
-
-Wave ````.
+""":class:`CdcPostgresLogicalSource`: расширенный CDC-источник.
 
 Дополнение к существующему :class:`src.backend.infrastructure.sources.cdc.CDCSource`:
 

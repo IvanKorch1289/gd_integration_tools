@@ -2,7 +2,7 @@
 
 TDD: tests для core/ai/policy/enforcer/output_guard_mixin.py.
 
-output_guard_mixin.py coverage baseline: 82% (per).
+output_guard_mixin.py coverage baseline: 82%.
 Target: 95%+ via these tests.
 
 Coverage targets:

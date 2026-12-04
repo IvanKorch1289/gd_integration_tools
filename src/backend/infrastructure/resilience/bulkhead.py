@@ -9,7 +9,7 @@ Bulkhead-паттерн предотвращает «заливание» все
 кластерной координации используется RateLimiter на Redis
 (``rate_limiter.py``).
 
-A K2 W6 — стандартные defaults:data:`BULKHEAD_DEFAULTS` хранит
+Стандартные defaults: :data:`BULKHEAD_DEFAULTS` хранит
 sensible HighWatermark/LowWatermark для трёх типовых pool'ов (HTTP, DB,
 Redis). См. :func:`get_default_bulkhead`.
 """
@@ -86,7 +86,7 @@ class Bulkhead:
 
 @dataclass(frozen=True, slots=True)
 class BulkheadDefaults:
-    """Sensible defaults для типовых backend-pool'ов (A K2 W6).
+    """Sensible defaults для типовых backend-pool'ов.
 
     Attributes:
         max_concurrent: HighWatermark — порог, выше которого новые
@@ -109,7 +109,7 @@ class BulkheadDefaults:
             raise ValueError("low_watermark должен быть в пределах [1, max_concurrent]")
 
 
-# A K2 W6 — стандартные defaults для backend-pool'ов:
+# Стандартные defaults для backend-pool'ов:
 #   * http   — внешние HTTP-вызовы (httpx pool).
 #   * db     — SQLAlchemy AsyncEngine sessions.
 #   * redis  — redis.asyncio Redis connections.
@@ -183,7 +183,7 @@ def get_bulkhead_registry() -> BulkheadRegistry:
 
 
 async def get_default_bulkhead(preset: str) -> Bulkhead:
-    """Возвращает Bulkhead для типового preset'а (A K2 W6).
+    """Возвращает Bulkhead для типового preset'а.
 
     Логическое имя ресурса совпадает с preset'ом (``"http"`` / ``"db"`` /
     ``"redis"``); повторный вызов возвращает singleton.

@@ -1,4 +1,4 @@
-"""Unit-тесты для [OutboxDispatcher] (S8A K2 W2, L-scope).
+"""Unit-тесты для [OutboxDispatcher] (S8A, L-scope).
 
 Покрытые сценарии:
 

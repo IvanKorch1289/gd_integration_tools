@@ -77,7 +77,7 @@ def _serialize_decimal(value: Decimal) -> str:
     response_model=CostEstimateResponse,
     summary="Pre-run cost estimation для workflow",
     description=(
-        "Sprint 12 K3 W3 — оценивает стоимость выполнения workflow "
+        "Оценивает стоимость выполнения workflow "
         "на основе historical samples. Body: workflow_id, version, "
         "input_size_bytes, sample_period_days. Возвращает p50/p95 duration, "
         "estimated LLM tokens + cost, compute seconds, storage bytes. "
@@ -91,7 +91,7 @@ def _serialize_decimal(value: Decimal) -> str:
     },
 )
 async def estimate_workflow_cost(request: CostEstimateRequest) -> CostEstimateResponse:
-    """pre-run estimation для workflow."""
+    """Pre-run estimation для workflow."""
     from src.backend.services.workflows.cost_estimator import WorkflowCostEstimator
 
     estimator = WorkflowCostEstimator()
@@ -148,8 +148,8 @@ async def get_workflow_cost_history(
     from datetime import datetime, timedelta
 
     try:
-        # singleton ClickHouse client через DI (вместо inline get_async_client)
-        # импорт через facade ``services.admin.clickhouse_admin``
+        # Singleton ClickHouse client через DI (вместо inline get_async_client)
+        # Импорт через facade ``services.admin.clickhouse_admin``
         # вместо прямого infrastructure (single-entry per concern).
         from src.backend.services.admin.clickhouse_admin import (
             get_admin_clickhouse_client,

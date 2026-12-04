@@ -1,4 +1,4 @@
-"""tests: Redis-backed family revocation parity.
+"""Tests: Redis-backed family revocation parity.
 
 Tests for RedisRefreshTokenStore family revocation:
 - Generation tracking via gen key (INCR)

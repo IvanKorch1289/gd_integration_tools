@@ -34,7 +34,7 @@ class LLMSettings(BaseSettingsWithLoader):
         * ``services/ai/gateway/client.py`` (LiteLLMGateway facade)
         * ``dsl/engine/processors/ai/llmcall_processor.py`` (call_llm DSL)
 
-    Per-route override через ``route.toml:[transport]``.
+    Per-route override через ``route.toml::[transport]``.
     """
 
     yaml_group: ClassVar[str] = "llm"

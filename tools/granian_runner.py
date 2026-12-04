@@ -1,4 +1,4 @@
-"""единая точка входа для запуска Granian в production.
+"""Единая точка входа для запуска Granian в production.
 
 Использование::
 
@@ -27,7 +27,7 @@ def _parse_args() -> argparse.Namespace:
     """Разбирает argv в Namespace."""
     parser = argparse.ArgumentParser(
         description=(
-            "Sprint 6 K2: запуск Granian с production-tuning из "
+            "Запуск Granian с production-tuning из "
             "core/scaling/granian_tuning.py (ADR-0059)."
         )
     )

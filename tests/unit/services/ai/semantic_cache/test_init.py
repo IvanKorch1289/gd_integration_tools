@@ -1,6 +1,6 @@
 """Unit-тесты ``services.ai.semantic_cache`` — coverage ratchet (Post-Plan A).
 
-core/ai/semantic_cache subpackage:
+core/ai/semantic_cache subpackage (decomp from 461 LOC → 3 files per-class):
 re-exports 5 symbols (SemanticCache + L3RetrievalGraphCache classes +
 get_semantic_cache/get_l3_retrieval_cache singletons + RAG_CACHE_INVALIDATE_CHANNEL
 constant). ~10 stmts, 0% coverage.

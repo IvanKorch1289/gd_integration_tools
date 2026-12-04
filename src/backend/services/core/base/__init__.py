@@ -1,4 +1,4 @@
-"""BaseService package.
+"""BaseService package (decomp from base.py 526 LOC).
 
 16 methods decomposed в 3 mixin files + helpers.py:
 - ``cache_mixin.py`` (1): _invalidate_entity_cache
@@ -36,10 +36,10 @@ def _is_orm_model(instance: Any) -> bool:
 
 
 from src.backend.services.core.base.cache_mixin import (
-    CacheMixin,  # MRO as CacheMixin # MRO
+    CacheMixin,  # MRO as CacheMixin  # MRO
 )
 from src.backend.services.core.base.crud_mixin import (
-    CrudMixin,  # MRO as CrudMixin # MRO
+    CrudMixin,  # MRO as CrudMixin  # MRO
 )
 from src.backend.services.core.base.helpers import (
     _is_orm_model,
@@ -112,7 +112,7 @@ class BaseService[
     class ServiceHelper:
         """Преобразование ORM-моделей в схемы + вызов repo-методов по имени.
 
-        Восстановлен из pre- BaseService (2026-09-14): CrudMixin и
+        Восстановлен из pre-S61 BaseService (2026-09-14): CrudMixin и
         VersioningMixin вызывают helper._process_and_transfer/_transfer.
         """
 

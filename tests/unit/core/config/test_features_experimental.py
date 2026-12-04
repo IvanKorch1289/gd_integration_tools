@@ -1,4 +1,4 @@
-"""Unit tests for src.backend.core.config.features.experimental (T1.3.9 split)."""
+"""Unit tests for src.backend.core.config.features.experimental (split)."""
 
 from __future__ import annotations
 
@@ -20,7 +20,7 @@ class TestExperimentalFlagsClass:
             "activity_capability_gate_enabled",
             "ai_workflow_activity_enabled",
             # openfeature_external переведён в default=False в D-AUDIT-FIX-184-2
-            # ; иначе он появлялся в production при default=True
+            # иначе он появлялся в production при default=True
             # и ломал closed-by-default контракт. Тест default-True:
             # "plugin_semver_strict",
             "frontend_plugin_marketplace",
@@ -41,7 +41,7 @@ class TestExperimentalFlagsClass:
     def test_experimental_field_count(self) -> None:
         fields = ExperimentalFlags.model_fields
         names = list(fields.keys())
-        # 7 experimental fields (T1.3.9 scope)
+        # 7 experimental fields (scope)
         # (workflow_exchange_wrapping): +1 → 8. Hardcode → lower bound.
         assert len(names) >= 7  # allow additions, not removals
 
@@ -75,23 +75,23 @@ class TestExperimentalFlagsComposition:
             "ExperimentalFlags",
         ):
             assert cls in mro_names, f"{cls} missing в MRO"
-        # ВСЕ 9 ORIGINAL DOMAINS extracted (T1.3.1 — T1.3.9 = 8 mixins, 9th is the experimental)
+        # ВСЕ 9 ORIGINAL DOMAINS extracted (= 8 mixins, 9th is the experimental)
 
     def test_t1_3_plan_complete(self) -> None:
-        """Verify that all 9 T1.3.x PRs из плана extracted (8 mixins + experimental in same)."""
+        """Verify that all 9.x PRs из плана extracted (8 mixins + experimental in same)."""
         from src.backend.core.config.features import FeatureFlags
 
         mro_names = [c.__name__ for c in FeatureFlags.__mro__]
-        # 8 mixins от T1.3.1 до T1.3.9 (8th = ExperimentalFlags)
+        # 8 mixins (8th = ExperimentalFlags)
         expected_mixins = [
-            "AuthFlags",  # T1.3.1
-            "SecurityFlags",  # T1.3.2
-            "ObservabilityFlags",  # T1.3.4
-            "NetFlags",  # T1.3.5
-            "WorkflowFlags",  # T1.3.6
-            "AIFlags",  # T1.3.7
-            "DSLFlags",  # T1.3.8
-            "ExperimentalFlags",  # T1.3.9
+            "AuthFlags",
+            "SecurityFlags",
+            "ObservabilityFlags",
+            "NetFlags",
+            "WorkflowFlags",
+            "AIFlags",
+            "DSLFlags",
+            "ExperimentalFlags",
         ]
         for cls in expected_mixins:
             assert cls in mro_names, f"T1.3 split {cls} missing"

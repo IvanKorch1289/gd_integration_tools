@@ -1,6 +1,6 @@
 """Долгосрочная память агентов (conversation/scratchpad/facts) на MongoDB.
 
-бэкенд переехал из Redis в MongoDB — Redis не подходит для
+Бэкенд переехал из Redis в MongoDB — Redis не подходит для
 постоянной памяти агентов (теряется при flush, нет аудита истории).
 Публичный API ``AgentMemoryService`` сохранён для совместимости с
 DSL-actions (``src/dsl/commands/setup.py``).
@@ -70,7 +70,7 @@ class AgentMemoryService:
         self._max_messages = max_short_term_messages
         self._short_ttl = short_term_ttl_seconds
         self._long_ttl = long_term_ttl_seconds
-        # lazy-провайдер вместо direct infrastructure import.
+        # Lazy-провайдер вместо direct infrastructure import.
         # Реальная фабрика резолвится в момент первого вызова `_client()`.
         self._client_factory = client_factory
         # Periodic trim: avoid O(N) count+find+delete on every add_message.

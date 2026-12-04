@@ -13,7 +13,7 @@ from src.backend.dsl.registry import processor
 # infrastructure (line 111, 180, 230, etc.) внутри _dlq_push fallback
 # chain — layer rule violation (DSL → infrastructure напрямую).
 #
-# Sample size 1/10 в Sprint 50. Остальные 9 processors:
+# Sample size 1/10. Остальные 9 processors:
 # audit.py, scan_file.py, storage_ext.py, business.py, rpa/system.py,
 # external.py, cdc_capture.py, web.py, rpa_browser.py
 # → explicit deferral (roadmap M2-#11, full 73-file migration deferred).
@@ -310,7 +310,7 @@ class _SubPipelineFailure(Exception):
 class CircuitBreakerProcessor(BaseProcessor):
     """Camel Circuit Breaker EIP — fail-fast pattern inside DSL pipeline.
 
-    делегирует state-machine в общий ``breaker_registry``
+    Делегирует state-machine в общий ``breaker_registry``
     (purgatory-based). Метрика ``infra_client_circuit_state`` публикуется
     автоматически. Локальное состояние не хранится — единый источник
     правды на процесс.

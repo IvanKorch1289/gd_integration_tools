@@ -98,7 +98,7 @@ def validate_cache_layers() -> None:
 
 
 def bootstrap_snapshot_job(app: FastAPI) -> None:
-    """initial PG → SQLite sync + регистрация interval-job'а.
+    """Initial PG → SQLite sync + регистрация interval-job'а.
 
     Initial sync необходим для холодного старта (snapshot-файл ещё
     отсутствует), interval-job — для последующего регулярного refresh'а.
@@ -138,7 +138,7 @@ def bootstrap_snapshot_job(app: FastAPI) -> None:
 
 
 def bootstrap_resilience_coordinator(app: FastAPI) -> None:
-    """регистрирует 11 компонентов в ``ResilienceCoordinator``
+    """Регистрирует 11 компонентов в ``ResilienceCoordinator``
     и подключает их к ``HealthAggregator``.
 
     На этапе W26.1 backend'ы — stubs (``NotImplementedError``); цель —

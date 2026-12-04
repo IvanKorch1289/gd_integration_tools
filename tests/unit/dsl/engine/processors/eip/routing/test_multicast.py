@@ -76,7 +76,7 @@ def _build_registry_with_routes(
 def test_execution_engine_init_signature_has_no_route_registry_kwarg() -> None:
     """Regression: ``ExecutionEngine.__init__`` НЕ принимает ``route_registry``.
 
-    До фикса /B-04 ``multicast.py:172`` вызывал
+    До фикса B-04 ``multicast.py:172`` вызывал
     ``ExecutionEngine(route_registry=...)`` — kwarg отсутствовал, на
     Python 3.14 падало с TypeError в production. Тест фиксирует канон.
     """

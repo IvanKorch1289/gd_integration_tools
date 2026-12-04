@@ -17,6 +17,7 @@ flip → ModuleNotFoundError на startup.
 Domain-agnostic принцип (V11.1a, V15): ядро не диктует доменно-специфичные
 workflow — они подключаются через PluginLoader (``extensions/<name>/workflows/``).
 
+Добавлена auto-load workflow YAML из EXTENSIONS_DIR
 (``extensions/<name>/workflows/*.workflow.yaml``) при compile step.
 Ранее workflow-register требовал отдельный hot-load (e.g. через
 tests или DSL console). Production-curl trigger ``POST /api/v1/admin/
@@ -99,7 +100,7 @@ def _resolve_extensions_dir() -> Path:
 
 
 def _register_workflow_declarations_from_filesystem() -> int:
-    """auto-load ``*.workflow.yaml`` из EXTENSIONS_DIR.
+    """Auto-load ``*.workflow.yaml`` из EXTENSIONS_DIR.
 
     ADR-0395: в реестр descriptor'ов кладётся **WorkflowDescriptor**
     (а не ``WorkflowDeclaration``). Раньше в реестр попадала сама
@@ -286,7 +287,7 @@ async def start_workflow_runtime(app: Any) -> None:
     """Bootstrap workflow runtime в lifespan приложения.
 
     Steps:
-        1.: auto-load workflow YAML файлов из EXTENSIONS_DIR
+        1. Auto-load workflow YAML файлов из EXTENSIONS_DIR
            (extensions/<name>/workflows/*.workflow.yaml) → workflow_registry
            (descriptor'ы) + workflow_compiler_registry (Temporal-классы).
         2. Размещает singleton compiler-реестра в ``app.state`` для
@@ -302,7 +303,7 @@ async def start_workflow_runtime(app: Any) -> None:
         app: FastAPI-приложение (с атрибутом ``state``).
 
     """
-    # auto-load workflow YAML файлов через
+    # Auto-load workflow YAML файлов через
     # workflow_compiler_registry + workflow_registry (для admin trigger).
     auto_loaded = _register_workflow_declarations_from_filesystem()
     _logger.info(

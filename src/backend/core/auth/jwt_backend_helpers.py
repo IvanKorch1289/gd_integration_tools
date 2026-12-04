@@ -1,4 +1,4 @@
-"""JWT backend helpers — shared low-level utilities.
+"""JWT backend helpers — shared low-level utilities (split).
 
 Извлечено из :mod:`jwt_backend` для устранения circular import после
 split (jwt_backend_class не может import from jwt_backend, который
@@ -23,6 +23,7 @@ from typing import Any
 class JwtVerificationError(Exception):
     """Ошибка верификации JWT (expired/bad-sig/wrong-claims/revoked).
 
+    Moved из :mod:`jwt_backend` сюда для устранения circular
     import chain. Определена как standalone exception без зависимостей
     от JwtBackend / JwtClaims.
     """
@@ -138,15 +139,15 @@ def _parse_header_unsafe(token: str) -> dict[str, Any]:
     return header
 
 
-# ──: weak-HS-secret detector (lightweight) ──────────────────────
+# ── weak-HS-secret detector (lightweight) ──────────────────────
 
 
-# minimum acceptable length для HS256/384/512 secret.
+# Minimum acceptable length для HS256/384/512 secret.
 # Per RFC 7518: 256-bit secret (32 bytes / 256-bit) минимум для HS256.
 # Reject < 32 chars per production hardening convention.
 _MIN_JWT_SECRET_LENGTH: int = 32
 
-# blacklist trivially-weak HS secrets.
+# Blacklist trivially-weak HS secrets.
 _WEAK_JWT_SECRETS: frozenset[str] = frozenset(
     {
         "",
@@ -165,7 +166,7 @@ _WEAK_JWT_SECRETS: frozenset[str] = frozenset(
 
 @dataclass(frozen=True, slots=True)
 class JwtSecretStrengthReport:
-    """result of :func:`_validate_jwt_secret_strength`."""
+    """Result of :func:`_validate_jwt_secret_strength`."""
 
     is_acceptable: bool
     issues: tuple[str, ...]
@@ -176,7 +177,7 @@ class JwtSecretStrengthReport:
 def _validate_jwt_secret_strength(secret: str) -> JwtSecretStrengthReport:
     """Heuristic: length + blacklist + entropy.
 
-    P lightweight scope: NOT zxcvbn-level analysis.
+    Per S174 M9.3 lightweight scope: NOT zxcvbn-level analysis.
     Production-grade HS256 secret: 32+ chars random bytes
     (``secrets.token_urlsafe(32)``).
     """
@@ -193,7 +194,7 @@ def _validate_jwt_secret_strength(secret: str) -> JwtSecretStrengthReport:
     entropy_bits = (
         (unique.bit_length() if unique else 0) * len(secret) if secret else 0.0
     )
-    # heuristic — не strict RFC 7518 enforcement.
+    # Heuristic — не strict RFC 7518 enforcement.
     # Length ≥ 32 chars — primary gate (RFC 7518). Entropy check —
     # только warning-level (если unique chars < 8, flag для явных
     # patterns). RFC 7518 min entropy 256 — теоретически max bound

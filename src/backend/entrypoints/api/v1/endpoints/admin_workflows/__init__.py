@@ -1,4 +1,4 @@
-"""admin_workflows endpoint package.
+"""admin_workflows endpoint package (decomp from admin_workflows.py 639 LOC).
 
 5 schemas + 1 facade + 9 helpers decomposed в 4 files:
 - ``schemas.py``: 6 Pydantic schemas (path/query/body)

@@ -95,7 +95,7 @@ class SmsSink(Sink):
     async def send(  # type: ignore[override]  # R2.MYPY: Sink.send signature mismatch,
         self, payload: Any
     ) -> SinkResult:
-        """отправить SMS через httpx POST.
+        """Отправить SMS через httpx POST.
 
         Поддерживает payload dict ``{"to": ..., "body": ..., "from": ...}``
         либо строку (→ отправляется на ``default_to``).

@@ -1,4 +1,4 @@
-"""regression-тесты для Telegram webhook source + DSL builder.
+"""Regression-тесты для Telegram webhook source + DSL builder.
 
 Покрывает:
 

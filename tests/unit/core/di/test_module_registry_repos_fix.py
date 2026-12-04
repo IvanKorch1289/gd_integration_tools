@@ -24,7 +24,7 @@ from __future__ import annotations
 def test_repos_files_mapping_points_to_extension() -> None:
     """``repos.files`` НЕ зарегистрирован (инвертированный контракт).
 
-    мигрировал extensions → infrastructure, но модуль
+    Мигрировал extensions → infrastructure, но модуль
     ``repositories/files`` физически не существует (verified S102, 2026-09-04:
     repositories/ содержит только *mongo.py/connector/notebooks/outbox).
     Мёртвый ключ удалён; вернуть только вместе с реальным модулем.

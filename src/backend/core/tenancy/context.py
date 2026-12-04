@@ -2,7 +2,7 @@
 
 Зачем
 ----
-До волны 35 в проекте существовало **три** несовместимых tenant-контекста:
+Раньше в проекте существовало **три** несовместимых tenant-контекста:
 
 * ``core.tenancy.TenantContext`` — ``tenant_id`` / ``plan`` / ``region`` /
   ``rate_limit`` (ядро: ORM-фильтр, Redis-префикс, RLS, feature-flag traits);

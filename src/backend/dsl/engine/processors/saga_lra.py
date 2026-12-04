@@ -176,7 +176,7 @@ class SagaLRAProcessor(BaseProcessor):
         try:
             workflow_id = uuid.UUID(str(wf_id_str))
         except ValueError:
-            # when workflow_id is not a valid UUID, generate
+            # When workflow_id is not a valid UUID, generate
             # uuid5 from route_id + run_id so different runs of the same
             # route get distinct persistent keys (prevents silent
             # cross-execution state collision).
@@ -228,14 +228,14 @@ class SagaLRAProcessor(BaseProcessor):
                 exchange, context, repo, workflow_id, run_id, state_record
             )
 
-        # if previous run left state in
+        # If previous run left state in
         # 'rolled_back'/'compensation_failed' (terminal-failure), do NOT
         # resume forward — would re-execute already-compensated side
         # effects. Fall through to in-memory (no persistent resume) which
         # will surface the error.
         terminal_states = {"rolled_back", "compensation_failed"}
         if state_record.state in terminal_states:  # type: ignore[union-attr]
-            # use module-level canonical logger.
+            # Use module-level canonical logger.
             _lra_logger.warning(
                 "SagaLRA persistent resume skipped: previous state=%r "
                 "(terminal/compensation state). Forwarding to in-memory "
@@ -579,7 +579,7 @@ class SagaLRAProcessor(BaseProcessor):
             exchange: Current exchange.
             context: Execution context.
             step_name: For logging/error messages.
-            kind: ``"action"```` or ``"compensation"```` for logging only.
+            kind: ``"action" or ``"compensation" for logging only.
 
         Returns:
             Result of ``step.process(exchange, context)``.
@@ -621,7 +621,7 @@ class SagaLRAProcessor(BaseProcessor):
             # deadline_budget отсутствует — fallback к unbounded wait.
             pass
         try:
-            # span шага живёт на всё выполнение (включая wait_for).
+            # Span шага живёт на всё выполнение (включая wait_for).
             with _step_span(step_name, kind):
                 if effective_timeout is not None:
                     coro = asyncio.wait_for(coro, timeout=effective_timeout)

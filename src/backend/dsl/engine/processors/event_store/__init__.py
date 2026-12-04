@@ -1,4 +1,4 @@
-"""Event store + CQRS package.
+"""Event store + CQRS package (decomp from event_store.py 468 LOC).
 
 9 classes + 3 funcs → 5 files (per-concern):
 - ``types.py``: EventStream, Event (2 data types)

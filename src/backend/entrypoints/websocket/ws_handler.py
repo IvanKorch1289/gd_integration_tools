@@ -6,9 +6,10 @@
 ``USE_ACTION_DISPATCHER_FOR_WS`` включён и action зарегистрирован),
 затем fallback на DSL-маршрут (Tier 3).
 
+Добавлены max_connections check и per-message timeout
 через :class:`WSSettings`. Раньше WS не имел settings вообще.
 
-option (A) bind at handshake — extract ``action_id`` из
+Option (A) bind at handshake — extract ``action_id`` из
 ``?action_id=xxx`` query param при connect, enforce per-route
 ``pool_size`` через :func:`get_dsl_service().get_route_overrides``.
 
@@ -51,7 +52,7 @@ logger = get_logger(__name__)
 async def _ws_heartbeat_loop(
     websocket: WebSocket, *, client_id: str, interval_s: float
 ) -> None:
-    """периодический ping для keepalive WS connection.
+    """Периодический ping для keepalive WS connection.
 
     Отправляет ``{"action": "ping"}`` каждые ``interval_s`` секунд.
     Клиент должен ответить ``{"action": "pong"}`` — main loop
@@ -75,7 +76,7 @@ async def _ws_heartbeat_loop(
 
 
 def _resolve_pool_limit(action_id: str | None) -> int | None:
-    """resolve effective pool limit для action_id.
+    """Resolve effective pool limit для action_id.
 
     Returns:
         ``pool_size`` override из ``DslService.get_route_overrides()``
@@ -235,11 +236,11 @@ async def websocket_endpoint(websocket: WebSocket) -> None:
     При переполнении — отказ до accept (``close(1008)``; клиент получает
     HTTP 403 на handshake).
 
-    per-action pool enforcement через ``?action_id=xxx`` query
+    Per-action pool enforcement через ``?action_id=xxx`` query
     param. Если action_id передан, проверяется route_overrides["pool_size"]
     и текущий count в ws_manager. При переполнении — тот же отказ до accept.
 
-    обязательная auth на handshake (если ``require_auth=True``
+    Обязательная auth на handshake (если ``require_auth=True``
     в :class:`WSSettings`). Отказ до accept — клиент получает HTTP 403
     на handshake (``close(1008)`` до accept не доходит как close-кадр).
 
@@ -253,7 +254,7 @@ async def websocket_endpoint(websocket: WebSocket) -> None:
         Без action_id — попадает в DEFAULT pool (limited by
         ``ws_settings.max_connections`` только).
     """
-    # опциональная auth на handshake. Можно отключить
+    # Опциональная auth на handshake. Можно отключить
     # ``WSSettings.require_auth=False`` для dev/test режима.
     #
     # Prod-fix 2026-09-09 (M6-#3): pre-auth ``websocket.accept()`` УДАЛЁН —
@@ -269,10 +270,10 @@ async def websocket_endpoint(websocket: WebSocket) -> None:
         if not await _authenticate_handshake(websocket):
             return
 
-    # extract action_id из query params (option A bind at handshake).
+    # Extract action_id из query params (option A bind at handshake).
     action_id_param = websocket.query_params.get("action_id") or None
 
-    # pool-overflow protection (global, R-V15-14 connection pool).
+    # Pool-overflow protection (global, R-V15-14 connection pool).
     if ws_manager.active_count >= ws_settings.max_connections:
         await websocket.close(code=1008, reason="WS pool full")
         logger.warning(
@@ -282,7 +283,7 @@ async def websocket_endpoint(websocket: WebSocket) -> None:
         )
         return
 
-    # per-action pool enforcement.
+    # Per-action pool enforcement.
     bound_action: str = action_id_param or DEFAULT_ACTION_ID
     pool_limit = _resolve_pool_limit(action_id_param)
     if pool_limit is not None:
@@ -301,7 +302,7 @@ async def websocket_endpoint(websocket: WebSocket) -> None:
     client_id = uuid4().hex
     await ws_manager.connect(websocket, client_id, action_id=action_id_param)
 
-    # heartbeat task (background ping per connection).
+    # Heartbeat task (background ping per connection).
     # Отправляет {"action": "ping"} каждые heartbeat_interval_s секунд.
     # Клиент должен ответить {"action": "pong"} в течение message_timeout_s.
     heartbeat_task: asyncio.Task[None] | None = None
@@ -320,7 +321,7 @@ async def websocket_endpoint(websocket: WebSocket) -> None:
 
     try:
         while True:
-            # per-message timeout (защита от slow clients).
+            # Per-message timeout (защита от slow clients).
 
             try:
                 data = await asyncio.wait_for(
@@ -409,6 +410,6 @@ async def websocket_endpoint(websocket: WebSocket) -> None:
         logger.exception("WS ошибка: %s", exc)
         ws_manager.disconnect(client_id, action_id=bound_action)
     finally:
-        # cancel heartbeat task при закрытии connection.
+        # Cancel heartbeat task при закрытии connection.
         if heartbeat_task is not None and not heartbeat_task.done():
             heartbeat_task.cancel()

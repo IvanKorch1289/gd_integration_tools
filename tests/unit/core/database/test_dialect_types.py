@@ -1,6 +1,6 @@
 """Tests for ``src.backend.core.database.dialect_types``.
 
-dialect-aware SQLAlchemy column types (json_b, uuid_t)
+Dialect-aware SQLAlchemy column types (json_b, uuid_t)
 с автоматическим fallback'ом на портативные аналоги для SQLite.
 """
 

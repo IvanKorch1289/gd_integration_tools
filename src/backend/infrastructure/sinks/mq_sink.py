@@ -4,7 +4,7 @@
 см. ``infrastructure/messaging/``). Lazy-импорт конкретного broker'а
 по полю :attr:`broker`.
 
-поднимает FastStream до ``>=0.6.7`` (см. pyproject.toml)
+Поднимает FastStream до ``>=0.6.7`` (см. pyproject.toml)
 breaking changes в 0.6 затрагивают `RabbitRouter.max_consumers`
 default; здесь используется только `Broker.publish(...)`, который
 стабилен между 0.5/0.6.

@@ -1,6 +1,6 @@
 """Unit-тесты ``services.ai.ai_providers`` — coverage ratchet (Post-Plan A).
 
-core/ai/ai_providers service package facade:
+core/ai/ai_providers service package facade (decomp from 443 LOC → 5 files per-provider):
 re-exports 5 symbols (ClaudeProvider + GeminiProvider + OllamaProvider +
 OpenAIProvider classes + register_extended_providers helper). ~10 stmts, 0%.
 

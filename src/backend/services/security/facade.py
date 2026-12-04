@@ -1,6 +1,6 @@
 """SecurityFacade — unified capability-checked facade для security primitives.
 
-Sprint (Security domain): закрывает критический gap — ранее
+(Security domain): закрывает критический gap — ранее
 ``services/security/`` содержал только signatures re-export.
 Теперь — единая точка входа для extensions / DSL:
 

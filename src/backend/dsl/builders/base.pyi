@@ -197,7 +197,7 @@ class RouteBuilder:
         temperature: float = ...,
         to: str = ...,
     ) -> RouteBuilder:
-        """AI-driven RPA action selection via LLM (wave:s8/k3-rpa-ai-decide)."""
+        """AI-driven RPA action selection via LLM."""
         ...
 
     def ai_tool_dispatch(
@@ -641,7 +641,7 @@ class RouteBuilder:
         result_property: str = ...,
         dialect: Union[str, None] = ...,
     ) -> RouteBuilder:
-        """вызвать stored procedure через ExternalDatabaseRegistry."""
+        """Вызвать stored procedure через ExternalDatabaseRegistry."""
         ...
 
     def db_delete(
@@ -1229,13 +1229,13 @@ class RouteBuilder:
         plugin: str = ...,
         **kwargs: Any,
     ) -> RouteBuilder:
-        """расширенный CDC через :class:`CdcPostgresLogicalSource`."""
+        """Расширенный CDC через :class:`CdcPostgresLogicalSource`."""
         ...
 
     def from_cdc_registry(
         cls: Any, route_id: str, backend: str, **kwargs: Any
     ) -> RouteBuilder:
-        """создать маршрут с CDC-source через :func:`get_cdc_source`."""
+        """Создать маршрут с CDC-source через :func:`get_cdc_source`."""
         ...
 
     def from_cron(
@@ -1345,7 +1345,7 @@ class RouteBuilder:
         from_filter: Union[str, None] = ...,
         **kwargs: Any,
     ) -> RouteBuilder:
-        """Фабричный метод: маршрут с источником IMAP IDLE (K3 W5)."""
+        """Фабричный метод: маршрут с источником IMAP IDLE."""
         ...
 
     def from_ini(self, ini_string: Union[str, None] = ...) -> RouteBuilder:
@@ -1517,7 +1517,7 @@ class RouteBuilder:
         reconnect_max_retries: Union[int, None] = ...,
         parse_json: bool = ...,
     ) -> _T:
-        """multi-stream SSE consumer — subscribe N URLs параллельно."""
+        """Multi-stream SSE consumer — subscribe N URLs параллельно."""
         ...
 
     def from_telegram(
@@ -1984,7 +1984,7 @@ class RouteBuilder:
         replacement: str = ...,
         patterns: Union[list[str], None] = ...,
     ) -> RouteBuilder:
-        """Маскировка PII в request/response (A K1 W4)."""
+        """Маскировка PII в request/response."""
         ...
 
     def max_by(self, field: str) -> RouteBuilder:
@@ -2122,7 +2122,7 @@ class RouteBuilder:
         body_format: str = ...,
         result_property: str = ...,
     ) -> RouteBuilder:
-        """Отправка уведомления через Apprise (S3 K3 W1, 100+ backends)."""
+        """Отправка уведомления через Apprise (S3, 100+ backends)."""
         ...
 
     def notify_cascade(
@@ -2146,7 +2146,7 @@ class RouteBuilder:
         body_format: str = ...,
         result_property: str = ...,
     ) -> RouteBuilder:
-        """Отправка уведомления в несколько Apprise-каналов одновременно (S3 K3 W1)."""
+        """Отправка уведомления в несколько Apprise-каналов одновременно (S3)."""
         ...
 
     def ocr(self, *, lang: str = ...) -> RouteBuilder:
@@ -3511,7 +3511,7 @@ class RouteBuilder:
         to: str = ...,
         deep_research: bool = ...,
     ) -> RouteBuilder:
-        """web-поиск через WebSearchService (Tavily/Perplexity/SearXNG)."""
+        """Web-поиск через WebSearchService (Tavily/Perplexity/SearXNG)."""
         ...
 
     def webdav(

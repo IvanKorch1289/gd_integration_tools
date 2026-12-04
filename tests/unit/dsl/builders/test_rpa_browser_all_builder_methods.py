@@ -74,9 +74,9 @@ class TestRpaBrowserBuilderMethods:
     def test_rpa_screenshot_default_property_namespace(
         self, builder: RouteBuilder
     ) -> None:
-        """default property namespace = ``rpa.screenshot`` (NOT ``screenshot``).
+        """Default property namespace = ``rpa.screenshot`` (NOT ``screenshot``).
 
-        Regression: migrated rpa.screenshot от web.ScreenshotProcessor
+        Regression: migrated rpa.screenshot() от web.ScreenshotProcessor
         (default ``output_property='screenshot'``) к rpa_browser.ScreenshotProcessor
         (default ``to='property:rpa.screenshot'``). Downstream routes,
         читающие ``exchange.properties.get("screenshot")``, должны использовать

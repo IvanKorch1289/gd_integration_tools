@@ -1,6 +1,6 @@
 """Structural protocol for AIGateway PipelineStepsMixin family.
 
-объявляет cross-mixin атрибуты и хелперы, чтобы
+Объявляет cross-mixin атрибуты и хелперы, чтобы
 mypy видел ``self._policy_resolver``, ``self._resolve_sanitizer()`` и т.д.
 внутри каждого миксина.
 """

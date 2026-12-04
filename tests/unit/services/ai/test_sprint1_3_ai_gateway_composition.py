@@ -1,4 +1,4 @@
-"""composition root и resolver для AIGateway (L5 Security Chain).
+"""Composition root и resolver для AIGateway (L5 Security Chain).
 
 Проверяет, что ``AIGateway`` строится через composition root
 (``app.state.ai_gateway``) с обязательными DI, а все указанные callsite

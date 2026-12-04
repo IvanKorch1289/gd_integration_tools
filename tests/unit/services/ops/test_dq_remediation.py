@@ -1,6 +1,6 @@
 """Unit tests для DataQualityMonitor.remediate() и dq_remediation strategies.
 
-auto-remediation для data quality violations.
+Auto-remediation для data quality violations.
 """
 
 from __future__ import annotations

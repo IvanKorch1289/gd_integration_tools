@@ -1,4 +1,4 @@
-"""Unit tests for ResponseCacheMiddleware."""
+"""Unit tests for ResponseCacheMiddleware (pure ASGI)."""
 
 from __future__ import annotations
 
@@ -84,7 +84,7 @@ def _make_receive():
 
 
 class TestResponseCacheMiddleware:
-    """Tests for :class:`ResponseCacheMiddleware`."""
+    """Tests for :class:`ResponseCacheMiddleware` (pure ASGI)."""
 
     @pytest.fixture
     def middleware(self) -> ResponseCacheMiddleware:
@@ -253,7 +253,7 @@ class TestResponseCacheMiddleware:
 
 
 class TestResponseCacheMiddlewarePureASGI:
-    """pure ASGI regression-тесты для ResponseCacheMiddleware."""
+    """Pure ASGI regression-тесты для ResponseCacheMiddleware."""
 
     @pytest.fixture
     def middleware(self) -> ResponseCacheMiddleware:
@@ -284,7 +284,7 @@ class TestResponseCacheMiddlewarePureASGI:
     async def test_etag_deterministic_for_same_body(
         self, middleware: ResponseCacheMiddleware
     ) -> None:
-        """invariant: ETag deterministic для одного body."""
+        """Invariant: ETag deterministic для одного body."""
         app = AsyncMock()
         app.side_effect = _downstream_json(b'{"x":1}')
         middleware.app = app
@@ -304,7 +304,7 @@ class TestResponseCacheMiddlewarePureASGI:
     async def test_etag_different_for_different_body(
         self, middleware: ResponseCacheMiddleware
     ) -> None:
-        """invariant: different body → different ETag."""
+        """Invariant: different body → different ETag."""
         app1 = AsyncMock()
         app1.side_effect = _downstream_json(b'{"x":1}')
         app2 = AsyncMock()
@@ -328,7 +328,7 @@ class TestResponseCacheMiddlewarePureASGI:
     async def test_does_not_call_downstream_after_caching(
         self, middleware: ResponseCacheMiddleware
     ) -> None:
-        """invariant: downstream вызван ОДИН раз."""
+        """Invariant: downstream вызван ОДИН раз."""
         call_count = 0
 
         async def downstream(scope, receive, send):

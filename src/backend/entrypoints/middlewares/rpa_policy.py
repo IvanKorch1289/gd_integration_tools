@@ -1,4 +1,4 @@
-"""RpaPolicyMiddleware — security middleware.
+"""RpaPolicyMiddleware (pure ASGI) — security middleware.
 
 Deny-by-default policy для ``/api/v1/rpa/*`` endpoints.
 
@@ -12,13 +12,13 @@ Layer 1 (early exit) — блокирует malicious RCE-shaped requests до �
 
 Defense in depth: 2 layers (HTTP role + DSL capability).
 
-retrospective: auth context устанавливается в
+Retrospective: auth context устанавливается в
 ``scope['state']['auth']`` UPSTREAM auth middleware (rpa_policy
 идёт ПОСЛЕ auth в middleware chain). Поэтому resolution может
 происходить в ``__call__`` напрямую — не нужен send-wrapper
 pattern (как).
 
-critical: как и (BlockedRoutes), pure ASGI
+Critical: как и (BlockedRoutes), pure ASGI
 НЕ МОЖЕТ return JSONResponse из __call__ — exception не
 обрабатывается. Поэтому 403 отправляется напрямую через send.
 """

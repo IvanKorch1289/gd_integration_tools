@@ -1,4 +1,4 @@
-"""regression тесты для ``check_tool_allowed`` glob semantics.
+"""Regression тесты для ``check_tool_allowed`` glob semantics.
 
 Подтверждает, что whitelist/blacklist поддерживают case-sensitive glob
 через :func:`fnmatch.fnmatchcase`. До фикса: ``whitelist=["db.*"]`` л

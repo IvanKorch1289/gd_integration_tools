@@ -1,10 +1,10 @@
-"""regression-блокировка для RouteBuilder.__init__ fix.
+"""Regression-блокировка для RouteBuilder.__init__ fix.
 
-Pre-: ``RouteBuilder`` имел ``__slots__=`` и **нет** ``__init__``,
+Раньше: ``RouteBuilder`` имел ``__slots__=()`` и **нет** ``__init__``,
 поэтому ``from_`` (``cls(route_id=..., source=..., description=...)``)
 → ``TypeError: RouteBuilder() takes no arguments``.
 
-explicit ``__init__(route_id, source, description)`` + 8 slots
+Explicit ``__init__(route_id, source, description)`` + 8 slots
 для instance attrs (route_id, source, description, _description, processors,
 _protocol, _transport_config, _feature_flag).
 

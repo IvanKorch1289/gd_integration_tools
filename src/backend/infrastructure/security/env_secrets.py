@@ -96,7 +96,7 @@ class EnvSecretsBackend(SecretsBackend):
     async def _async_flush(self) -> None:
         """Async-обёртка для sync ``_flush`` через ``asyncio.to_thread``.
 
-        sync ``mkdir`` + ``write_text`` блокировали event loop
+        Sync ``mkdir`` + ``write_text`` блокировали event loop
         при большом cache (>100 secrets). Теперь offloaded в thread pool.
         """
         await asyncio.to_thread(self._flush)
@@ -104,7 +104,7 @@ class EnvSecretsBackend(SecretsBackend):
     def _flush(self) -> None:
         """Сохраняет cache в JSON, если задан ``persistence_path``.
 
-        вызывается только из ``_async_flush`` через ``asyncio.to_thread``
+        Вызывается только из ``_async_flush`` через ``asyncio.to_thread``
         или напрямую из sync-context (init/teardown). Не вызывайте напрямую
         из async-методов — используйте ``await self._async_flush()``.
         """

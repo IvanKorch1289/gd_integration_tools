@@ -379,7 +379,7 @@ class InfraMixin:
         temperature: float = 0.1,
         to: str = "property:rpa.ai_decision",
     ) -> RouteBuilder:
-        """AI-driven RPA action selection via LLM (wave:s8/k3-rpa-ai-decide).
+        """AI-driven RPA action selection via LLM.
 
         Анализирует задачу (natural language) и UI-контекст (screenshot/dom_snapshot)
         через LLM и возвращает структурированный RPA action для последующего

@@ -1,4 +1,4 @@
-"""Unit tests for RequestBodyCacheMiddleware."""
+"""Unit tests for RequestBodyCacheMiddleware (pure ASGI)."""
 
 from __future__ import annotations
 
@@ -61,7 +61,7 @@ def _make_receive(body: bytes = b""):
 
 
 class TestRequestBodyCacheMiddleware:
-    """Tests for :class:`RequestBodyCacheMiddleware`."""
+    """Tests for :class:`RequestBodyCacheMiddleware` (pure ASGI)."""
 
     @pytest.fixture
     def middleware(self) -> RequestBodyCacheMiddleware:
@@ -262,7 +262,7 @@ class TestCachedBodyHelper:
 
 
 class TestRequestBodyCacheMiddlewarePureASGI:
-    """pure ASGI regression-тесты для RequestBodyCacheMiddleware."""
+    """Pure ASGI regression-тесты для RequestBodyCacheMiddleware."""
 
     @pytest.fixture
     def middleware(self) -> RequestBodyCacheMiddleware:
@@ -293,7 +293,7 @@ class TestRequestBodyCacheMiddlewarePureASGI:
     async def test_body_cached_in_state_dict(
         self, middleware: RequestBodyCacheMiddleware
     ) -> None:
-        """cached body в state['body'] (не в request.state)."""
+        """Cached body в state['body'] (не в request.state)."""
         app = AsyncMock()
         app.side_effect = _downstream_ok()
         middleware.app = app

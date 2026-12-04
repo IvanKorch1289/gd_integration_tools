@@ -130,9 +130,9 @@ class NatsConnectionPool:
     ) -> Any:
         """Publish to NATS JetStream via pooled connection.
 
-        rate-limited через QuotaTracker (2000 msg/min per client).
+        Rate-limited через QuotaTracker (2000 msg/min per client).
         """
-        # rate limit check
+        # Rate limit check
         quota_result = await self._quota.consume(
             tenant_id=self._name,
             resource="publish",

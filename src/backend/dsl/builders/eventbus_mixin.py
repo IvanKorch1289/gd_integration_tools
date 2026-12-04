@@ -1,11 +1,11 @@
-"""EventBus DSL mixin (V22 NEW → closeout): .to_eventbus/.from_eventbus.
+"""EventBus DSL mixin (V22 NEW → closeout): .to_eventbus()/.from_eventbus().
 
 Реализует chainable .to_eventbus(topic, payload_ref) и
 .from_eventbus(topic_pattern, ack_mode) методы RouteBuilder через
 маркер-процессоры. Реальная привязка к EventBus backend
 (Kafka/RabbitMQ/NATS) — через downstream EventBusFacade в lifespan.
 
-closeout (Plan lockjaw-vision-rocket.md §):
+Closeout (Plan lockjaw-vision-rocket.md):
 подключены :class:`EventBusFacade.publish` и
 :meth:`EventBusFacade.subscribe_with_lifecycle` через DI-fallback
 (``get_event_bus_facade()`` provider, безопасный no-op если facade
@@ -94,7 +94,7 @@ class EventBusPublishProcessor:
 
         payload = self._resolve_payload(exchange)
 
-        # try EventBusFacade first (canonical, capability-checked),
+        # Try EventBusFacade first (canonical, capability-checked),
         # fallback к direct ``core.messaging.event_bus`` для backward compat.
         facade = _resolve_event_bus_facade()
         if facade is not None:
@@ -180,7 +180,7 @@ class EventBusPublishProcessor:
 class EventBusSubscribeProcessor:
     """Marker-процессор для ``.from_eventbus(topic_pattern, ack_mode)`` (→).
 
-    closeout: реальный consumer wiring через
+    Closeout: реальный consumer wiring через
     :meth:`EventBusFacade.subscribe_with_lifecycle` если facade
     доступен. Если нет — fallback к metadata-декларации (как).
     """
@@ -198,7 +198,7 @@ class EventBusSubscribeProcessor:
     async def process(self, exchange: Any, context: Any) -> None:
         """Записать subscription декларацию в metadata + subscribe через facade.
 
-        при наличии :class:`EventBusFacade` — реальная
+        При наличии :class:`EventBusFacade` — реальная
         подписка через ``subscribe_with_lifecycle``. При отсутствии —
         только metadata-декларация (backward compat для unit-тестов).
         """
@@ -227,7 +227,7 @@ class EventBusSubscribeProcessor:
         )
         exchange.set_property("_eventbus_subscribed", subscriptions)
 
-        # попытка реальной подписки через facade.
+        # Попытка реальной подписки через facade.
         facade = _resolve_event_bus_facade()
         if facade is None:
             return
@@ -295,7 +295,7 @@ def _make_eventbus_handler(
 
 
 class EventBusMixin:
-    """RouteBuilder mixin для .to_eventbus/.from_eventbus.
+    """RouteBuilder mixin для .to_eventbus()/.from_eventbus().
 
     Stateless: использует ``self._add`` через MRO. Контракт см. в
     :class:`RouteBuilder` base.

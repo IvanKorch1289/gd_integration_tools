@@ -47,7 +47,7 @@ class JudgeVerdict:
 class _JudgeResponse(BaseModel):
     """Pydantic schema для LLM-judge JSON response.
 
-    замена кастомного ``parsed.get(key, default)`` extraction на
+    Замена кастомного ``parsed.get(key, default)`` extraction на
     Pydantic ``model_validate_json``. Преимущества:
 
     - Type coercion: ``"0.5"`` (string) → ``0.5`` (float) автоматически;
@@ -130,8 +130,8 @@ class LLMJudge:
             else:
                 content = str(result)
 
-            # M7: Pydantic ``model_validate_json`` вместо custom extraction
-            # (замена кастома на библиотеку). Fallback chain для malformed
+            # Pydantic ``model_validate_json`` вместо custom extraction;
+            # fallback chain для malformed
             # JSON сохранён: сначала пробуем full content, затем —
             # extract first {...} object. Markdown fence stripping —
             # без изменений.
@@ -185,7 +185,7 @@ class LLMJudge:
 
     async def _publish_metrics(self, verdict: JudgeVerdict) -> None:
         """Публикует scores в Prometheus + Redis для dashboard."""
-        # метрики и Redis-клиент — через core/di.providers,
+        # Метрики и Redis-клиент — через core/di.providers,
         # без прямого импорта infrastructure/*.
         from src.backend.core.di.providers import (
             get_llm_judge_metrics_provider,

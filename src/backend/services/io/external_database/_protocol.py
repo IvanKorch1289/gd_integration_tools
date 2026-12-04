@@ -1,6 +1,6 @@
 """Structural protocol for ExternalDatabaseService mixins.
 
-объявляет cross-mixin атрибуты и методы, чтобы
+Объявляет cross-mixin атрибуты и методы, чтобы
 mypy видел ``self.logger``, ``self._validate_identifier`` и т.д.
 """
 

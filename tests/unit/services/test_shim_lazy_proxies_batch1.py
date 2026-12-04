@@ -1,4 +1,4 @@
-"""TDD characterization tests для Sprint 224 Candidates #2-#6 (5 re-export shims).
+"""TDD characterization tests для Candidates #2-#6 (5 re-export shims).
 
 BEFORE refactor — verify current behavior:
 - Symbol identity preserved (proxy returns original)

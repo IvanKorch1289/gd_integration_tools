@@ -17,7 +17,7 @@ Background (ratchet):
     python tools/audit_stdlib_logging.py          # human-readable report
     python tools/audit_stdlib_logging.py --ci     # CI mode (exit 1 on new)
 
-Используется в pre-push gate (per `` plan``) — блокирует случайный
+Используется в pre-push gate — блокирует случайный
 import stdlib logging в новых файлах.
 """
 from __future__ import annotations
@@ -88,7 +88,7 @@ def audit(root: Path = Path(".")) -> list[Path]:
 
 def main(argv: list[str] | None = None) -> int:
     parser = argparse.ArgumentParser(
-        description="Audit stdlib logging uses в src/backend (S100 W4)"
+        description="Audit stdlib logging uses в src/backend"
     )
     parser.add_argument(
         "--ci",

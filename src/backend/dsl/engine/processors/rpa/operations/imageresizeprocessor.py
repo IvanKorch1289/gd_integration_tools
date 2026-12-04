@@ -92,7 +92,7 @@ class ImageResizeProcessor(BaseProcessor):
             exchange.fail("Pillow not installed: pip install Pillow")
             return
         exchange.set_out(body=result, headers=dict(exchange.in_message.headers))
-        # observability trace.
+        # Observability trace.
         exchange.set_property("image_resized", True)
         exchange.set_property("image_format", self._format)
 

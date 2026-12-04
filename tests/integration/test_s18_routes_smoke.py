@@ -1,4 +1,4 @@
-"""verify-routes-integration smoke test.
+"""Verify-routes-integration smoke test.
 
 Покрытие (DoD: 5+ assertion checkpoints):
     1. routes/health_proxy_demo/route.toml загружается через
@@ -32,7 +32,7 @@ class TestS18ComponentsSmoke:
     """Все ключевые компоненты импортируются и базово функциональны."""
 
     def test_metrics_registry_has_tenant_id_label(self) -> None:
-        """verification: tenant_id в DEFAULT_LABELS."""
+        """Verification: tenant_id в DEFAULT_LABELS."""
         from src.backend.core.utils.metrics_registry import DEFAULT_LABELS
 
         assert "tenant_id" in DEFAULT_LABELS

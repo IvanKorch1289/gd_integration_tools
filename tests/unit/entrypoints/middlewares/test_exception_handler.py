@@ -1,4 +1,4 @@
-"""Unit tests for ExceptionHandlerMiddleware."""
+"""Unit tests for ExceptionHandlerMiddleware (pure ASGI)."""
 
 from __future__ import annotations
 
@@ -66,7 +66,7 @@ def _make_receive():
 
 
 class TestExceptionHandlerMiddleware:
-    """Tests for :class:`ExceptionHandlerMiddleware`."""
+    """Tests for :class:`ExceptionHandlerMiddleware` (pure ASGI)."""
 
     @pytest.fixture
     def middleware(self) -> ExceptionHandlerMiddleware:
@@ -213,7 +213,7 @@ class TestExceptionHandlerMiddleware:
     async def test_does_not_call_downstream_after_exception(
         self, middleware: ExceptionHandlerMiddleware
     ) -> None:
-        """invariant: после exception downstream НЕ вызывается повторно.
+        """Invariant: после exception downstream НЕ вызывается повторно.
 
         Exception уже произошла — повторный call downstream мог бы
         привести к двойной обработке или утечке ресурсов.
@@ -263,7 +263,7 @@ class TestExceptionHandlerMiddleware:
     async def test_does_not_modify_normal_response(
         self, middleware: ExceptionHandlerMiddleware
     ) -> None:
-        """invariant: normal response пробрасывается без modification."""
+        """Invariant: normal response пробрасывается без modification."""
         app = AsyncMock()
 
         async def downstream(scope, receive, send):

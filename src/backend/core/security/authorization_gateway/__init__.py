@@ -1,4 +1,4 @@
-"""Authorization gateway package.
+"""Authorization gateway package (decomp from authorization_gateway.py 530 LOC).
 
 9 methods decomposed в 4 mixin files + state.py:
 - ``audit_mixin.py`` (1): _emit_audit
@@ -51,7 +51,7 @@ __all__ = (
     "AuthorizationGateway",
     "AuthorizationReason",
     "PolicyDecider",
-    # lazy resolver для non-Request контекста.
+    # Lazy resolver для non-Request контекста.
     # Использует app-state singleton из composition root + fallback на None
     # (если app не зарегистрирован, при ошибках доступа).
     "get_authorization_gateway",
@@ -118,7 +118,7 @@ class AuthorizationGateway(AuditMixin, CasbinMixin, OpaMixin, PermissionMixin):
         self._policies: tuple[PolicyDecider, ...] = tuple(policies)
         self._audit = audit_callback
         self._enabled = enabled  # None → читать feature-flag в authorize()
-        # in-memory policy storage для sync check/add_policy/remove_policy.
+        # In-memory policy storage для sync check/add_policy/remove_policy.
         # Используется как fallback когда нет OPA/Casbin backend.
         self._in_memory_policies: dict[tuple[str, str, str], bool] = {}
 
@@ -254,7 +254,7 @@ class AuthorizationGateway(AuditMixin, CasbinMixin, OpaMixin, PermissionMixin):
             action=action,
         )
 
-    # sync policy API for AuthorizationFacade compatibility.
+    # Sync policy API for AuthorizationFacade compatibility.
     # Был silent AttributeError → facade вызывал nonexistent methods.
     # Теперь: fallback to in-memory policy storage + check additional mixins.
     def check(

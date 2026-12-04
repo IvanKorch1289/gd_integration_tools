@@ -1,4 +1,4 @@
-"""tests для audit facade canonical re-export.
+"""Tests для audit facade canonical re-export.
 
 Verifies:
 * ``core.audit.facade`` re-exports ``AuditService`` и ``get_unified_audit_service``.

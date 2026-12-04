@@ -1,5 +1,6 @@
-r"""(TD-026): TraceStorage abstraction + JSON file implementation.
+r"""TraceStorage abstraction + JSON file implementation (TD-026).
 
+Добавил in-memory ring buffer (maxlen=1000 per route) в
 ``ExecutionTracer``. Buffer теряется при restart. Этот модуль добавляет
 ``TraceStorage`` Protocol с двумя impl:
 
@@ -20,7 +21,7 @@ r"""(TD-026): TraceStorage abstraction + JSON file implementation.
     # emit → write to both in-memory buffer AND storage
     events = storage.read_recent(route_id, limit=100)
 
-scope: abstraction + JSON impl + tests. Redis/PG impl = D.
+Scope: abstraction + JSON impl + tests. Redis/PG impl = D.
 """
 
 from __future__ import annotations
@@ -64,12 +65,12 @@ class TraceStorage(Protocol):
 class InMemoryTraceStorage:
     """Re-export ``_trace_buffer`` из ExecutionTracer (zero overhead).
 
-    Используется default — backward compat с S44 W1. После restart —
+    Используется default — backward compat. После restart
     buffer пуст (no persistence).
     """
 
     def __init__(self, *, maxlen: int = 1000) -> None:
-        # maxlen parameter теперь используется (был micro-bug,
+        # Maxlen parameter теперь используется (был micro-bug,
         # hardcoded 1000 в deque init игнорировал parameter).
         self._maxlen = maxlen
         self._buffer: dict[str, deque[TraceEvent]] = {}
@@ -110,7 +111,7 @@ class JsonFileTraceStorage:
 
     def _file_for(self, route_id: str) -> Path:
         # Sanitize route_id: drop NUL bytes, replace path separators
-        # and parent-dir references ("..") with "_".
+        # and parent-dir references (".") with "_".
         safe = (
             route_id.replace("\x00", "")
             .replace("..", "_")
@@ -150,7 +151,7 @@ class JsonFileTraceStorage:
         except OSError:
             return []
         tail = lines[-min(limit, 1000) :]
-        # lazy import to avoid circular dep (tracer → trace_storage).
+        # Lazy import to avoid circular dep (tracer → trace_storage).
         from src.backend.dsl.engine.tracer import TraceEvent
 
         events: list[TraceEvent] = []

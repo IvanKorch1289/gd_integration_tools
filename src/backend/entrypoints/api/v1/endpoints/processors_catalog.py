@@ -1,6 +1,6 @@
 """DX-3: Processor introspection API.
 
-маршруты регистрируются декларативно через ActionSpec.
+Маршруты регистрируются декларативно через ActionSpec.
 
 Возвращает JSON-каталог всех DSL-процессоров с signatures и docstrings.
 Используется:
@@ -196,9 +196,9 @@ class _ProcessorsCatalogFacade:
     async def search(
         self, *, q: str = "", namespace: str | None = None, limit: int = 25
     ) -> dict[str, Any]:
-        """fuzzy search через rapidfuzz.
+        """Fuzzy search через rapidfuzz.
 
-        Latency требование DoD §: < 200ms (rapidfuzz это даёт
+        Latency требование DoD: < 200ms (rapidfuzz это даёт
         на каталоге ≤ 200 процессоров).
         """
         processors = _collect_processors()
@@ -296,7 +296,7 @@ builder.add_actions(
             name="processor_search",
             method="GET",
             path="/processors/search",
-            summary="Sprint 14 K3 W1: fuzzy search в каталоге процессоров",
+            summary="Fuzzy search в каталоге процессоров",
             service_getter=_get_facade,
             service_method="search",
             query_model=ProcessorSearchQuery,

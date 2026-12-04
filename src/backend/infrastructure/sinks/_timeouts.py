@@ -1,4 +1,4 @@
-"""default HTTP/network timeouts for sink operations.
+"""Default HTTP/network timeouts for sink operations.
 
 Centralizes hardcoded numeric defaults previously scattered across
 8 sink modules. Per D421 (constants module for timeouts), this

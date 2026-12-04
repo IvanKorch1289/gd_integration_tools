@@ -1,4 +1,4 @@
-"""Tests for S127 W4 — Anthropic Prompt Cache (TD-022 partial).
+"""Tests for Anthropic Prompt Cache (TD-022 partial).
 
 Covers:
 - is_anthropic_cacheable: model detection (cacheable vs not)

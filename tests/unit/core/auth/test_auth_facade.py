@@ -96,7 +96,7 @@ class TestAuthFacadeSAML:
         result = await facade.verify_request("raw-assertion", method="saml")
 
         assert result.is_authenticated is False
-        # subset check (same fix as) — production
+        # Subset check (same fix as) — production
         # metadata includes assertion_len debug info.
         assert result.metadata["error"] == "saml_requires_acs_flow"
         assert "assertion_len" in result.metadata
@@ -118,7 +118,7 @@ class TestAuthFacadePermissions:
         facade = AuthFacade()
         from src.backend.core.auth.facade import AuthResult
 
-        # production calls extract_admin_roles(auth) which
+        # Production calls extract_admin_roles(auth) which
         # reads auth.metadata. AuthResult (not AuthContext) is the correct
         # type — it has is_authenticated attribute that check_permission
         # checks first. Per: AdminRole enum, not "admin" string.
@@ -185,7 +185,7 @@ class TestAuthFacadeHelpers:
             mock_facade.is_token_blacklisted = AsyncMock(return_value=True)
             mock_get_facade.return_value = mock_facade
 
-            # await the async call.
+            # Await the async call.
             import asyncio
 
             result = asyncio.run(facade._is_blacklisted("jti-123"))

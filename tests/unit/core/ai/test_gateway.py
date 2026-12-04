@@ -178,7 +178,7 @@ async def test_input_sanitizers_handles_unexpected_exception_gracefully(
 ) -> None:
     """Любая иная ошибка sanitizer'а не ломает шаг (логируется, возврат исходного).
 
-    same P0-S5 follow-up. Disable ai_policy_enforce to test legacy path.
+    Same P0-S5 follow-up. Disable ai_policy_enforce to test legacy path.
     """
     import src.backend.core.config.features as _features_mod
 

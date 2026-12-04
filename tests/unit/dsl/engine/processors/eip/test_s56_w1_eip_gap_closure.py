@@ -320,6 +320,6 @@ class TestMarshalUnmarshal:
         u = UnmarshalProcessor(JsonDataFormat())
         ex = _exchange(b"{not-valid-json")
         await u.process(ex, _ctx())
-        # p pattern: tests check exchange.error, not pytest.raises
+        # Паттерн: tests check exchange.error, not pytest.raises
         assert ex.error is not None
         assert "marshal" in ex.error or "json" in ex.error.lower()

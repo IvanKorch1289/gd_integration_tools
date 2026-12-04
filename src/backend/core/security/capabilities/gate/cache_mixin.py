@@ -89,7 +89,7 @@ class CacheMixin(_CapabilityGateProtocol):
     def _invalidate_plugin(self, plugin: str) -> None:
         """Удалить из кэша все granted-записи для плагина.
 
-        D-AUDIT-98 fix: serialize items-based rebuild.
+        D-AUDIT-98 fix: serialize items()-based rebuild.
         """
         with self._lock:  # D-AUDIT-98 fix
             cache: dict[tuple[str, str, str | None], bool] = self._cache  # type: ignore[has-type]
@@ -100,7 +100,7 @@ class CacheMixin(_CapabilityGateProtocol):
 
         Если ``principal=None`` — удаляются все записи для tenant'а.
 
-        D-AUDIT-98 fix: serialize items-based rebuild.
+        D-AUDIT-98 fix: serialize items()-based rebuild.
         """
         with self._lock:  # D-AUDIT-98 fix
             tenant_cache: dict[tuple[str, str, str, str | None], bool] = (

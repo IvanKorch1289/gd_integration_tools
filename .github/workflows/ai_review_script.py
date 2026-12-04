@@ -1,6 +1,6 @@
 """AI PR Review script - called by ai-pr-review.yml workflow.
 
-K4 S19 W5: Provides AI review via Claude Code API with:
+Provides AI review via Claude Code API with:
     - Prompt caching via consistent system prompt
     - Cost ≤$0.10/PR using haiku model
     - Layer policy, security scan, coverage, perf regression summary

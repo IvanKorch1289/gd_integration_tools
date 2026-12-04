@@ -153,7 +153,7 @@ def _check_mcp_tool_authz(action_name: str) -> str | None:
     except Exception as exc:
         # fail-CLOSED. Settings import error means we cannot
         # verify policy — deny by default rather than grant.
-        # use module-level canonical logger.
+        # Use module-level canonical logger.
         logger.warning("MCP authz fail-CLOSED: cannot import mcp_settings (%s)", exc)
         return f"mcp_settings unavailable: {type(exc).__name__}"
     if not mcp_settings.tool_authz_enabled:
@@ -172,7 +172,7 @@ def _check_mcp_tool_authz(action_name: str) -> str | None:
         from src.backend.core.security.capabilities import CapabilityDeniedError
         from src.backend.entrypoints.mcp.namespaces import get_namespace_for_action
 
-        # use CapabilityFacade instead of direct CapabilityGate
+        # Use CapabilityFacade instead of direct CapabilityGate()
         from src.backend.services.capabilities.facade import get_capability_facade
 
         ns = get_namespace_for_action(action_name)

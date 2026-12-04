@@ -46,7 +46,7 @@ async def test_mark_false_positive() -> None:
 
 @pytest.mark.asyncio
 async def test_mark_false_positive_creates_tenant_entry() -> None:
-    """документирует контракт ``setdefault`` для unknown tenant.
+    """Документирует контракт ``setdefault`` для unknown tenant.
 
     ``mark_false_positive`` использует ``setdefault`` (через ``_tenant_metrics``
     dict), поэтому для tenant'а без предыдущих guardrail calls молча создаёт

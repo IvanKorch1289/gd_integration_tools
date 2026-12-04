@@ -1,4 +1,7 @@
-"""Messengers EIP-методы: Express BotX (7) + Telegram Bot API (8)."""
+"""Messengers EIP-методы: Express BotX (7) + Telegram Bot API (8).
+
+Split из eip.py (1354 LOC).
+"""
 
 from __future__ import annotations
 

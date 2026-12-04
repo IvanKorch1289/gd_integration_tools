@@ -44,7 +44,7 @@ def _restore_streamlit() -> Iterator[None]:
 
 
 def test_registry_has_71_pages() -> None:
-    """PAGE_METADATA должна содержать все 71 pages (Home переехал в entry-point;: +90_Реестр_Маршрутов, +91_Операционные_Затраты)."""
+    """PAGE_METADATA должна содержать все 71 pages (Home переехал в entry-point; +90_Реестр_Маршрутов, +91_Операционные_Затраты)."""
     assert len(PAGE_METADATA) == 71, f"Expected 71 pages, got {len(PAGE_METADATA)}"
 
 

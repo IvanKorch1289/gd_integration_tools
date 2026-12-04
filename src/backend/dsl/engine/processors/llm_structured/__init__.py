@@ -1,4 +1,4 @@
-"""LLMStructuredProcessor package.
+"""LLMStructuredProcessor package (decomp from llm_structured.py 485 LOC).
 
 10 methods decomposed в 4 mixin files:
 - ``resolve_mixin.py`` (3): _resolve_schema (72 LOC BIG), _resolve_prompt, _provider_name

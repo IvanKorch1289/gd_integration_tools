@@ -148,7 +148,7 @@ def _patch_capability_gate(
 
 @pytest.fixture(autouse=True)
 def _allow_claim_check_capability(monkeypatch):
-    """claim-check требует capability (default-deny).
+    """Claim-check требует capability (default-deny).
 
     Подменяются оба seam'а capability-гейта (legacy + runtime-резолвер
     ADR-0366), чтобы auth_check возвращал True независимо от feature-флага
@@ -310,7 +310,7 @@ def test_claim_check_builder_methods_wire_to_processor() -> None:
 
 
 def test_claim_check_class_declares_required_capability() -> None:
-    """capability-gate объявлен на уровне класса (Ponytail: ClassVar)."""
+    """Capability-gate объявлен на уровне класса (Ponytail: ClassVar)."""
     assert ClaimCheckProcessor.required_capability == "message.claim_check.store"
     assert ClaimCheckProcessor.audit_event == "message.claim_check.store"
 
@@ -416,7 +416,7 @@ async def test_translate_csv_to_dict() -> None:
     proc = MessageTranslatorProcessor(from_format="csv", to_format="dict")
     e = _ex(body="a,b\n1,2\n")
     await proc.process(e, AsyncMock())
-    # production CSV reader returns ints (после round of csv-parser
+    # Production CSV reader returns ints (после round of csv-parser
     # change). Was: assert == [{"a": "1", "b": "2"}] — failed because
     # actual is [{"a": 1, "b": 2}]. Test bug, not production bug.
     # D-WALKNESS-004 fix: типы исправлены на int (было '1' / '2').

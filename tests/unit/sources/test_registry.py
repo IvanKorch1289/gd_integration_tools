@@ -1,4 +1,4 @@
-"""операции SourceRegistry / SinkRegistry."""
+"""Операции SourceRegistry / SinkRegistry."""
 
 from __future__ import annotations
 

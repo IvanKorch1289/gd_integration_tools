@@ -78,7 +78,7 @@ def test_dsl_get_express_client_still_works() -> None:
 def test_dsl_processors_unaffected() -> None:
     """8 DSL processor files still use `from ._common import get_express_client`.
 
-    These imports work unchanged after Sprint 37 W1 (DSL helper preserved).
+    These imports work unchanged (DSL helper preserved).
     """
     processor_files = [
         "src/backend/dsl/engine/processors/express/typing.py",

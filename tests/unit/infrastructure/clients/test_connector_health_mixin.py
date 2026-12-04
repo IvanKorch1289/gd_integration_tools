@@ -20,7 +20,7 @@ class _Harness(ConnectorHealthMixin):
 
 
 class TestConnectorHealthMixin:
-    """единый _timed_health для sink/source health."""
+    """Единый _timed_health для sink/source health()."""
 
     async def test_timed_health_ok(self) -> None:
         """Успешный probe → ok с latency_ms > 0."""
@@ -50,7 +50,7 @@ class TestConnectorHealthMixin:
 
 @pytest.mark.asyncio
 class TestMakeKindHealth:
-    """per-kind health helper для HealthAggregator."""
+    """Per-kind health helper для HealthAggregator."""
 
     async def test_skipped_when_no_sinks(self) -> None:
         from src.backend.plugins.composition.setup_infra.health import _make_kind_health

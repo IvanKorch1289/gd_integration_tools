@@ -13,7 +13,7 @@ from src.backend.infrastructure.clients.storage.redis._protocol import (
 redis_logger = get_logger("redis")
 
 
-# limit для bulk_get/bulk_set (anti-misuse protection).
+# Batch limit для bulk_get/bulk_set (anti-misuse protection).
 # 1000 keys — достаточно для большинства use-cases, защищает pipeline от
 # blocking при случайном misuse (например, list comprehension с
 # неправильной размерностью).
@@ -174,6 +174,7 @@ class CacheMixin(_RedisClientProtocol):
         с cluster-режимом (pipeline разносит команды по нодам). Для
         пустого ``keys`` возвращает пустой список без обращения к Redis.
 
+        Добавлен batch limit (default 1000) для защиты от
         случайного misuse — слишком большой батч блокирует pipeline
         и может вызвать timeout у других Redis-клиентов.
 
@@ -213,6 +214,8 @@ class CacheMixin(_RedisClientProtocol):
         Используется ``SET`` (а не ``MSET``), чтобы поддержать опциональный
         ``expire`` единым вызовом и быть совместимым с cluster-режимом
         (``MSET`` требует общего hash-tag для всех ключей).
+
+        Добавлен batch limit (default 1000) — см. ``bulk_get``.
 
         Args:
             items: словарь ``{key: value}``.

@@ -4,7 +4,7 @@
 Подходит для fire-and-forget pub/sub-паттернов: LLM-events, metrics,
 notification fan-out, ephemeral-команды.
 
-real runtime — ``stream`` async-iterator с subscribe +
+Real runtime — ``stream()`` async-iterator с subscribe +
 reconnect-loop (max-attempts настраивается), ``start()`` callback-
 обёртка для Source-контракта, ``health()`` для liveness-проб.
 
@@ -132,7 +132,7 @@ class NatsSource:
                 "(S3 Wave 3 cutover). For now: pip install nats-py."
             ) from exc
 
-        # capability check на старте stream-сессии.
+        # Capability check на старте stream-сессии.
         if not await check_source_capability(
             "nats.read",
             action="read",

@@ -1,4 +1,4 @@
-"""Unit tests for src.backend.core.config.features.workflow (T1.3.6 split)."""
+"""Unit tests for src.backend.core.config.features.workflow (split)."""
 
 from __future__ import annotations
 

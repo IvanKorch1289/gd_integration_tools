@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 """pip-audit CI gate — exits non-zero if unignored vulnerabilities found.
 
-pip-audit 2.10.0 always exits 0 even with vulnerabilities.
+Pip-audit 2.10.0 always exits 0 even with vulnerabilities.
 This wrapper parses JSON output and enforces the gate properly.
 
 D-AUDIT-10301 fix (DEPENDENCIES-P0-001): canonical allowlist

@@ -1,4 +1,4 @@
-"""sample refactor: local base64 codec для S3 infrastructure.
+"""Sample refactor: local base64 codec для S3 infrastructure.
 
 TD-S65-W4 violation (1 из 122 remaining):
 ``src/backend/infrastructure/external_apis/s3.py:7`` →
@@ -9,7 +9,7 @@ architecture smell (R3.10d). ``encode_base64`` / ``decode_base64`` — это
 trivial helpers (recursive walk по dict/list/tuple + base64 stdlib),
 zero internal deps. Trivially moveable в local helper.
 
-После S69 W1: S3 infrastructure имеет свой local base64 codec, ZERO
+Теперь: S3 infrastructure имеет свой local base64 codec, ZERO
 зависимости от dsl. ``dsl/codec/base64.py`` сохраняет свой API для
 workflow use-cases (unrelated to storage).
 

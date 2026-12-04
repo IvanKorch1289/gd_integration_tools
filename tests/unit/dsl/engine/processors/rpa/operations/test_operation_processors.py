@@ -39,7 +39,7 @@ class TestFileMoveProcessor:
     async def test_process_moves_file(
         self, tmp_path: Path, monkeypatch: pytest.MonkeyPatch
     ) -> None:
-        # updated to match actual FileMoveProcessor API (src/dst/mode).
+        # Updated to match actual FileMoveProcessor API (src/dst/mode).
         # Q7: src/dst проверяются по path-allowlist → пути внутри tmp_path.
         monkeypatch.setenv("DSL_ALLOWED_PATHS", str(tmp_path))
         processor = FileMoveProcessor(

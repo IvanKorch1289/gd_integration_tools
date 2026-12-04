@@ -1,7 +1,5 @@
 # ruff: noqa: S101
-"""Unit-тесты функций нормализации credit_pipeline (Team T3).
-
-Wave: ````.
+"""Unit-тесты функций нормализации credit_pipeline.
 
 Покрытие:
 * apply_rules: normalize score + risk_class + decision-cast;

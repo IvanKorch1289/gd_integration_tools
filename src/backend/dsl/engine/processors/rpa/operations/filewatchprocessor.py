@@ -48,7 +48,7 @@ class _ChangeCollector:
             ``True`` если путь добавлен (новый + подходит под pattern).
 
         """
-        # apply pattern filter to basename.
+        # Apply pattern filter to basename.
         import os
 
         basename = os.path.basename(path)

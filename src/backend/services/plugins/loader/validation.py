@@ -3,7 +3,7 @@
 Discovery + lifecycle для V11-плагинов: scan каталога ``extensions/``,
 parse ``plugin.toml``, проверка ``requires_core`` + capability-allocation
 **до** ``import_module(entry_class)``, затем lifecycle-хуки
-:class:`BasePlugin`. Параллельно с Wave 4.4 :mod:`loader` (entry_points),
+:class:`BasePlugin`. Параллельно с :mod:`loader` (entry_points),
 который остаётся deprecated-shim'ом.
 
 V11.1 фиксирует: плагины поставляются ТОЛЬКО in-tree
@@ -51,6 +51,7 @@ class LoadedPlugin:
     def to_dict(self) -> dict[str, Any]:
         """Сериализация для ``/api/v1/plugins/inventory``.
 
+        Добавлены ``requires_core``, ``tenant_aware``,
         ``capabilities`` и ``provides`` — нужны marketplace-UI для
         отображения детализации плагина без отдельных endpoint'ов.
         """

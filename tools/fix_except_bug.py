@@ -1,4 +1,4 @@
-"""codemod: 'except A, B:' → 'except (A, B):' (COSMETIC, см. ADR-0304).
+"""Codemod: 'except A, B:' → 'except (A, B):' (COSMETIC, см. ADR-0304).
 
 !! DEPRECATED ПО ПРЕМПОЗЫЦИИ !!
 

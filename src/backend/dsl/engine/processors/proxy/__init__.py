@@ -1,4 +1,4 @@
-"""Proxy pass-through и redirect процессоры (3.6 / ADR-014).
+"""Proxy pass-through и redirect процессоры (-3.6 / ADR-014).
 
 Публичный re-export:
 

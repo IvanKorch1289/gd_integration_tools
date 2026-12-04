@@ -65,7 +65,7 @@ class QuotaTracker:
             QuotaExceeded: если после инкремента счётчик превысил ``limit``.
 
         """
-        # use module-attr lookup (not local binding) so that
+        # Use module-attr lookup (not local binding) so that
         # monkeypatching storage.redis.get_redis_client in tests takes
         # effect. Was 'from ... import get_redis_client as redis_client'
         # which used local binding and ignored patches.

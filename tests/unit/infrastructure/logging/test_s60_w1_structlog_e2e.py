@@ -222,7 +222,7 @@ async def test_compat_shim_with_positional_args_in_gelf(
 
 
 @pytest.mark.skipif(
-    # psutil not in pyproject deps; defer to integration env.
+    # Psutil not in pyproject deps; defer to integration env.
     not __import__("importlib").util.find_spec("psutil"),
     reason="psutil not installed (defer to integration env)",
 )

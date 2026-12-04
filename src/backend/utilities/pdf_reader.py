@@ -1,7 +1,5 @@
 """Тонкий facade для чтения PDF: текст из файла → строка.
 
-Wave ````.
-
 Назначение: точечная вспомогательная функция там, где не нужны
 multimodal-чанки PDFIngester'а (см. :mod:`src.backend.services.ai.rag.
 multimodal.pdf_ingester`), а только текст «как есть» — например, для

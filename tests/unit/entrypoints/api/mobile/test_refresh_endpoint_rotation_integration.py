@@ -1,4 +1,4 @@
-"""tests: refresh endpoint rotation integration.
+"""Tests: refresh endpoint rotation integration.
 
 Verifies that the /auth/login and /auth/refresh endpoints are wired
 to the InMemoryRefreshTokenStore for rotation tracking:

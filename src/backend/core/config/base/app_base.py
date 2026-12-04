@@ -91,7 +91,7 @@ class AppBaseSettings(BaseSettingsWithLoader):
         examples=[1, 4, 8],
     )
 
-    # performance tuning ASGI-сервера.
+    # Performance tuning ASGI-сервера.
     listen_backlog: int = Field(
         default=2048,
         title="Listen backlog",

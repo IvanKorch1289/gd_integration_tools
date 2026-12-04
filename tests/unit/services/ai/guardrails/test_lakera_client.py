@@ -15,7 +15,7 @@ class TestLakeraClientFailClosed:
     def test_no_api_key_raises_unavailable(
         self, monkeypatch: pytest.MonkeyPatch
     ) -> None:
-        """construction without API key → raises LakeraGuardrailUnavailableError."""
+        """Construction without API key → raises LakeraGuardrailUnavailableError."""
         monkeypatch.delenv("LAKERA_API_KEY", raising=False)
 
         from src.backend.services.ai.guardrails.lakera_client import (

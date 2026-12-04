@@ -1,4 +1,4 @@
-"""smoke-тесты FileWatcherSource.
+"""Smoke-тесты FileWatcherSource.
 
 Покрывают:
 * эмиссию события ``added`` при создании файла;

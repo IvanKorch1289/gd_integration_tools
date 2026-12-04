@@ -1,4 +1,4 @@
-"""Team T5 — unit-тесты TenantFeatureFlagResolver.
+"""Unit-тесты TenantFeatureFlagResolver.
 
 Покрывает:
     1. Без provider → fallback на локальный feature_flags.

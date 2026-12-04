@@ -2,7 +2,7 @@
 
 Управляет включением V11-loader'ов (PluginLoader / RouteLoader) и
 hot-reload-каталогами для них. По умолчанию **выключены** — приложение
-продолжает работать на Wave 4.4 PluginLoader (entry_points / plugin.yaml)
+продолжает работать на PluginLoader (entry_points / plugin.yaml)
 и плоских ``dsl_routes/*.yaml``. Это позволяет включать V11-путь
 постепенно, не ломая существующее поведение.
 
@@ -87,7 +87,7 @@ class PluginLoaderSettings(BaseSettingsWithLoader):
         title="Включить PluginLoader",
         description=(
             "Если True — на startup сканируется extensions/<name>/plugin.toml. "
-            "По умолчанию выключено (продолжает работать Wave 4.4 PluginLoader)."
+            "По умолчанию выключено (продолжает работать PluginLoader)."
         ),
     )
     route_loader_enabled: bool = Field(

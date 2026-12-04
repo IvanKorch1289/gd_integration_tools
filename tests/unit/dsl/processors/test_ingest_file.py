@@ -1,4 +1,4 @@
-"""Тесты IngestFileProcessor (Sprint S5)."""
+"""Тесты IngestFileProcessor."""
 
 from __future__ import annotations
 

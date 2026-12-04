@@ -35,7 +35,7 @@ async def test_create_new_emits_audit_event(
 ) -> None:
     """create_new эмитит audit-event через canonical facade.emit_ai_workspace.
 
-    после TD-004 migration домена AI legacy `audit=callback`
+    После TD-004 migration домена AI legacy `audit=callback`
     параметр удалён. Тест мокает ``emit_ai_workspace`` напрямую через
     monkeypatch — новый паттерн для audit-tests.
     """

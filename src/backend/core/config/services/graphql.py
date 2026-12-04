@@ -5,7 +5,7 @@
 timeout.
 
 DSL override (per-route): ``route.toml::[transport.graphql] query_timeout_s``,
-``max_query_depth`` — реализуется в S163 W14.
+``max_query_depth`` — объявлен, но пока не применяется (лимит глубины не реализован).
 
 Pattern: ``MailSettings`` / ``CacheSettings`` — BaseSettingsWithLoader +
 yaml_group + env_prefix.
@@ -31,7 +31,7 @@ class GraphQLSettings(BaseSettingsWithLoader):
         * max query depth (защита от deeply-nested queries)
         * max query complexity (защита от expensive queries)
 
-    Per-route override через ``route.toml:[transport.graphql]``.
+    Per-route override через ``route.toml::[transport.graphql]``.
     """
 
     yaml_group: ClassVar[str] = "graphql"

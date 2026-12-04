@@ -95,7 +95,7 @@ class PolicyMixin(_PipelineStepsProtocol):
                 вместо silent allow-all.
 
         Notes:
-            вызов идёт через canonical 3-arg signature
+            Вызов идёт через canonical 3-arg signature
             ``check(plugin, capability, scope)``. Ранее был 1-arg
             (``check(capability)``), который для :class:`CapabilityGate`
             поднимал :class:`TypeError` и попадал в silent ``except``

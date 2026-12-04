@@ -1,6 +1,6 @@
 """DSL-шаг ``desktop_rpa`` — Windows desktop UI automation через worker.
 
-Wave: ````. Делегирует выполнение в
+Делегирует выполнение в
 ``DesktopRpaClient``, который вызывает windows-worker sidecar.
 
 Использование (Python builder)::

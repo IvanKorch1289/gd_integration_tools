@@ -93,7 +93,7 @@ def _default_http_fetcher() -> HTTPFetcher:
         # модуль НЕ существует). Реальная get_http_client в
         # src/backend/infrastructure/clients/transport/http/factory.py:46
         # (sync) или :27 (FastAPI dependency).
-        # DI provider вместо inline infrastructure import.
+        # Accelerated batch: DI provider вместо inline infrastructure import.
         from src.backend.core.di.providers.cache import get_http_client_typed_provider
 
         get_http_client_typed = get_http_client_typed_provider()

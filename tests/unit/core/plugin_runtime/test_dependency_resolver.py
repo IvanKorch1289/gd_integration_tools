@@ -1,4 +1,4 @@
-"""unit-тесты ``PluginGraphResolver``.
+"""Unit-тесты ``PluginGraphResolver``.
 
 Покрытие:
     1. Линейная цепочка A → B → C — topo-порядок [A, B, C].

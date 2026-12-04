@@ -1,4 +1,4 @@
-"""Lifecycle hooks для :class:`OutboxDispatcher` (S8A K2 W2).
+"""Lifecycle hooks для :class:`OutboxDispatcher` (S8A).
 
 Hooks предназначены к подключению координатором в
 ``plugins/composition/lifecycle.py`` через named-block. В рамках текущей
@@ -15,7 +15,6 @@ wave файл создаётся, но **не** trigger'ится — этим з
 Обе функции идемпотентны: повторный вызов без изменения настроек —
 no-op (диспетчер уже запущен / уже остановлен).
 
-Wave: ````.
 """
 
 from __future__ import annotations

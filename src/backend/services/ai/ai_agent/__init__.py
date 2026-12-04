@@ -1,4 +1,4 @@
-"""AIAgentService package.
+"""AIAgentService package (decomp from ai_agent.py 703 LOC).
 
 19 methods decomposed в 5 mixin files:
 - ``http_providers_mixin.py`` (6): HTTP/auth + AI provider integrations
@@ -36,9 +36,11 @@ from src.backend.services.ai.ai_agent.http_providers_mixin import (
     HttpProvidersMixin,  # MRO
 )
 from src.backend.services.ai.ai_agent.policy_mixin import (
-    PolicyMixin,  # MRO as PolicyMixin # MRO
+    PolicyMixin,  # MRO as PolicyMixin  # MRO
 )
-from src.backend.services.ai.ai_agent.rag_mixin import RagMixin  # MRO as RagMixin # MRO
+from src.backend.services.ai.ai_agent.rag_mixin import (
+    RagMixin,  # MRO as RagMixin  # MRO
+)
 from src.backend.services.ai.ai_agent.web_methods_mixin import WebMethodsMixin  # MRO
 
 __all__ = ("AIAgentService", "get_ai_agent_service")
@@ -77,7 +79,7 @@ class AIAgentService(
         self._open_webui = OpenWebUISettings()
         self._ai_cfg = AIProvidersSettings()
 
-        # lazy-провайдер sanitizer + http-клиент через core/di.
+        # Lazy-провайдер sanitizer + http-клиент через core/di.
         self._sanitizer: AISanitizerProtocol = get_ai_sanitizer_provider()
 
         self._providers = {
@@ -87,7 +89,7 @@ class AIAgentService(
         }
 
     def _get_http_client(self) -> HttpClientProtocol:
-        # lazy-резолв через core/di.providers — без прямого
+        # Lazy-резолв через core/di.providers — без прямого
         # импорта infrastructure/*.
         return get_http_client_provider()
 
@@ -136,11 +138,11 @@ def get_ai_agent_service() -> AIAgentService:
             if instance is not None:
                 return instance
     except ImportError, AttributeError, RuntimeError:  # noqa: violation-check — DI-lookup narrow failure modes
-        # S44 W42: added RuntimeError (cycle-5/D-AUDIT-501 was too narrow —
-        # missed get_app_ref's "not in app context" RuntimeError).
+        # RuntimeError добавлен: ``get_app_ref`` вне app context поднимает его
+        # (D-AUDIT-501 было слишком узко).
         # D-AUDIT-501 fix: narrowed from broad `except Exception: pass`
         # to concrete DI-lookup failure modes; bare Exception was silent
-        # fail-OPEN (per critic).
+        # fail-OPEN.
         pass
 
     try:

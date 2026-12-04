@@ -9,9 +9,8 @@ Allowlist в ``tools/check_docstrings_allowlist.txt`` (1372+ entries)
   docstring уже написан (или удалён целевой symbol). Entry
   больше не покрывает никакой violation → dead weight.
 
-Без prune'a allowlist растёт монотонно (Agent 87 audit:
-  80% stale rate из-за cycle-30 recursive methods visit +
-  batch2 swarm merges). Каждый refactor добавляет
+Без prune'a allowlist растёт монотонно: в одном из аудитов
+80% записей оказались устаревшими. Каждый refactor добавляет
   drift, делает allowlist всё менее полезным как reference.
 
 **Использование**:
@@ -38,7 +37,7 @@ full correctness нужен AST-based matcher с qualified-name tracking,
 - ``--write``: writes trimmed allowlist; exit 0 если entries удалены,
   exit 1 если ни одной entry не удалено (no-op).
 
-initial release. Покрыто 6 unit-тестами в
+Initial release. Покрыто 6 unit-тестами в
 ``tests/unit/tools/test_check_docstrings_prune.py``.
 """
 

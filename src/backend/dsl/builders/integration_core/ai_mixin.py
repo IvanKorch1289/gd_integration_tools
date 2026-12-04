@@ -30,25 +30,25 @@ class AiOpsMixin:
     ) -> RouteBuilder:
         """LLM-вызов с гарантированным Pydantic-объектом.
 
-        Wave: ````. Обёртка над
-        :class:`LLMStructuredProcessor` (instructor + litellm). Поддержка
-        outer retry на network errors (через ``make_async_retry``) и
-        inner — instructor ``max_retries`` для Pydantic-валидации.
+        Обёртка над
+                :class:`LLMStructuredProcessor` (instructor + litellm). Поддержка
+                outer retry на network errors (через ``make_async_retry``) и
+                inner — instructor ``max_retries`` для Pydantic-валидации.
 
-        Args:
-            model: Идентификатор в формате ``<provider>/<model>``
-                (``anthropic/claude-sonnet-4-6``, ``openai/gpt-4o``).
-            output_schema: ``type[BaseModel]`` или ``"module:Class"`` /
-                имя класса в ``ServiceSchemaRegistry``.
-            prompt: Шаблон промпта; ``${body.x}`` / ``${properties.y}``
-                подставляются из exchange.
-            retry: instructor inner ``max_retries`` (Pydantic-валидация).
-            temperature: Sampling-temperature; для structured output
-                0.0 (детерминизм) по умолчанию.
-            cost_budget_usd: Опц. бюджет; превышение → ``exchange.fail``.
-            to: Путь записи результата (``body.<field>`` / ``body`` /
-                ``property:<name>``).
-            name: Имя процессора в трейсах/метриках.
+                Args:
+                    model: Идентификатор в формате ``<provider>/<model>``
+                        (``anthropic/claude-sonnet-4-6``, ``openai/gpt-4o``).
+                    output_schema: ``type[BaseModel]`` или ``"module:Class"`` /
+                        имя класса в ``ServiceSchemaRegistry``.
+                    prompt: Шаблон промпта; ``${body.x}`` / ``${properties.y}``
+                        подставляются из exchange.
+                    retry: instructor inner ``max_retries`` (Pydantic-валидация).
+                    temperature: Sampling-temperature; для structured output
+                        0.0 (детерминизм) по умолчанию.
+                    cost_budget_usd: Опц. бюджет; превышение → ``exchange.fail``.
+                    to: Путь записи результата (``body.<field>`` / ``body`` /
+                        ``property:<name>``).
+                    name: Имя процессора в трейсах/метриках.
 
         """
         from src.backend.dsl.engine.processors.llm_structured import (
@@ -79,19 +79,19 @@ class AiOpsMixin:
     ) -> RouteBuilder:
         """Выполняет ML-инференс через локальный filesystem model registry.
 
-        Wave: ````. Использует
-        :class:`MLPredictProcessor` + :class:`MLModelLoader`.
+        Использует
+                :class:`MLPredictProcessor` + :class:`MLModelLoader`.
 
-        Модель ищется в ``${AI_WORKSPACE}/models/<model>/`` через
-        :class:`LocalFSModelRegistry`. Поддерживает torch, onnx, sklearn,
-        catboost, lightgbm.
+                Модель ищется в ``${AI_WORKSPACE}/models/<model>/`` через
+                :class:`LocalFSModelRegistry`. Поддерживает torch, onnx, sklearn,
+                catboost, lightgbm.
 
-        Args:
-            model: Имя модели в LocalFSModelRegistry.
-            input_field: dotted-path к входным данным (default ``body.features``).
-            output_property: Куда положить результат инференса.
-            model_type: Явный тип модели (default — по расширению файла).
-            name: Имя процессора в трейсах.
+                Args:
+                    model: Имя модели в LocalFSModelRegistry.
+                    input_field: dotted-path к входным данным (default ``body.features``).
+                    output_property: Куда положить результат инференса.
+                    model_type: Явный тип модели (default — по расширению файла).
+                    name: Имя процессора в трейсах.
 
         """
         from src.backend.dsl.engine.processors.ml_predict import MLPredictProcessor

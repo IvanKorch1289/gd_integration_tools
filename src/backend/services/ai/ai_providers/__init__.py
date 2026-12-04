@@ -1,4 +1,4 @@
-"""AI providers package.
+"""AI providers package (decomp from ai_providers.py 443 LOC).
 
 4 provider classes + 1 func -> 5 files (per-provider split):
 - ``claude.py``: ClaudeProvider (Anthropic)

@@ -1,7 +1,7 @@
 """Temporal Activity Adapter (post-TaskIQ removal).
 
 Адаптер для ``Invoker.ASYNC_QUEUE``-callsites. Все callsites идут через
-``wrap_as_temporal_activity`` (TaskIQ полностью удалён).
+``wrap_as_temporal_activity()`` (TaskIQ полностью удалён).
 
 Контракт минимальный: callable (sync или async) оборачивается в
 Temporal-совместимую activity-обёртку, возвращает ``Awaitable[Any]``.

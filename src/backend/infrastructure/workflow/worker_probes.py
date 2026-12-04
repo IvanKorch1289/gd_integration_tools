@@ -1,5 +1,6 @@
 """Мини-HTTP сервер K8s-probes для standalone workflow worker-а (IL-WF1.4).
 
+Moved from src/backend/workflows/worker_probes.py to
 src/backend/infrastructure/workflow/worker_probes.py per master
 prompt v8 P2-7: "Delete src/backend/workflows/; merge into
 infrastructure/workflow/{runner,outbox,registry}/".

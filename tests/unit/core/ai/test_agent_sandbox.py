@@ -69,7 +69,7 @@ async def test_in_process_delegates_to_build_and_run_agent(
 async def test_in_process_reports_error(monkeypatch: pytest.MonkeyPatch) -> None:
     """Если build_and_run_agent вернул error — success=False.
 
-    override new fallback-blocked flag to exercise in-process path.
+    Override new fallback-blocked flag to exercise in-process path.
     """
     # Override new default-blocked flag for this test.
     import src.backend.core.config.features as _features_mod

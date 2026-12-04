@@ -83,7 +83,7 @@ class ExpressSendFileProcessor(BaseProcessor):
 
     async def process(self, exchange: Exchange[Any], context: ExecutionContext) -> None:
         """Загружает файл в BotX и отправляет сообщение со ссылкой."""
-        # DI provider.
+        # Batch: DI provider.
         from src.backend.core.di.providers.cache import get_express_bot_module_provider
 
         _express_bot_module = get_express_bot_module_provider()
@@ -152,7 +152,7 @@ class ExpressSendFileProcessor(BaseProcessor):
         if self._s3_key_from:
             key = resolve_value(exchange, self._s3_key_from)
             if key:
-                # DI provider (added).
+                # Batch: DI provider (added).
                 from src.backend.core.di.providers.storage import get_s3_client_provider
 
                 s3_client = get_s3_client_provider()()

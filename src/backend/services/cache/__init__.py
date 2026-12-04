@@ -5,7 +5,7 @@ Canonical entry point: ``src.backend.services.cache.UnifiedCacheFacade``
 
 (ADR-0352) Stage 4: core ABC остаётся canonical interface;
 production facade в services. (ADR-0354) добавил
-``get_unified_cache_facade_provider`` в core DI; — этот helper
+``get_unified_cache_facade_provider()`` в core DI; — этот helper
 возвращает production facade из svcs registry или создаёт новый для
 non-default plugin.
 

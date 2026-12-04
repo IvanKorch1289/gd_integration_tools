@@ -1,4 +1,4 @@
-"""локальный dev-server для одного плагина.
+"""Локальный dev-server для одного плагина.
 
 Назначение:
     Запустить `src.backend.main` в профиле ``dev_light`` так, чтобы
@@ -75,7 +75,7 @@ async def _watch_loop(plugin: str, plugin_dir: Path) -> None:
 
 def main(argv: list[str] | None = None) -> int:
     parser = argparse.ArgumentParser(
-        description="Local dev-server for a single in-tree plugin (S14 K5 W4)."
+        description="Local dev-server for a single in-tree plugin."
     )
     parser.add_argument("--name", required=True, help="Имя плагина (extensions/<name>)")
     parser.add_argument("--port", type=int, default=8001)

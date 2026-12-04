@@ -10,7 +10,7 @@ production dependency).
 - Slot DDL idempotency (re-run tolerates "slot already exists").
 - CursorStore durability (last_lsn read/write roundtrip).
 - mode='full' → marker event only (snapshot dump — out of scope, см.
-  doc fix).
+  Doc fix).
 
 Запуск::
 
@@ -148,7 +148,7 @@ class TestCdcPostgresSourceFactory:
         assert source.mode == "delta"
 
     def test_mode_full_marker_only(self, source: CdcPostgresLogicalSource) -> None:
-        """mode='full' — marker-only (см. doc fix).
+        """mode='full' — marker-only (см. Doc fix).
 
         Реальный row-dump не реализован (Ponytail: explicit doc-only fix).
         """

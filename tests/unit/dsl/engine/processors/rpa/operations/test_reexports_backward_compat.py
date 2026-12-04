@@ -13,9 +13,9 @@ from __future__ import annotations
 
 import pytest
 
-# Все 17 публично доступных processors (после S180 P0-5 fix).
+# Все 17 публично доступных processors (после fix).
 EXPECTED_PROCESSORS = [
-    # original 9:
+    # Original 9:
     "ArchiveProcessor",
     "FileMoveProcessor",
     "ImageOcrProcessor",
@@ -25,7 +25,7 @@ EXPECTED_PROCESSORS = [
     "HashProcessor",
     "EncryptProcessor",
     "DecryptProcessor",
-    # S171/S180 added 8:
+    # Added 8:
     "CsvReadProcessor",
     "CsvWriteProcessor",
     "FileDeleteProcessor",
@@ -73,8 +73,8 @@ def test_reexport_count_matches_files() -> None:
 def test_file_delete_processor_uses_validate_path() -> None:
     """Проверяет что FileDeleteProcessor — реальный processor (не stub).
 
-    восстановил public-path; сам класс использует
-    core.rpa.path_safety.validate_path() для cycle 33 fix.
+    Public-path восстановлен; сам класс использует
+    core.rpa.path_safety.validate_path().
     """
     from src.backend.dsl.engine.processors.rpa.operations import FileDeleteProcessor
 

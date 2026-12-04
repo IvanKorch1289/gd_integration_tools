@@ -30,7 +30,7 @@ st.caption(
 
 
 def _service():
-    # facade через dsl_portal (R3.10d /). Возвращаемый
+    # Facade через dsl_portal (R3.10d /). Возвращаемый
     # тип — :class:`services.dsl.builder_service.DSLBuilderService` (re-export
     # через dsl_portal, signature-compatible).
     return get_dsl_builder_service()

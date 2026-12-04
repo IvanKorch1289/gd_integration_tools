@@ -1,6 +1,6 @@
 """P0-NEW-4: WF-4 documentation test.
 
-WF-4 finding from cycle 242 audit: feature flag disabled route → 404 (not 503).
+WF-4 finding from audit: feature flag disabled route → 404 (not 503).
 
 Current behavior (verified, intentional):
 - Route loader skips registration when manifest.feature_flag is False
@@ -18,7 +18,7 @@ This test documents the current behavior. To change to 503:
 def test_wf4_disabled_route_returns_404_not_503_documented() -> None:
     """DSL routes with feature_flag=False are NOT registered → 404 (not 503).
 
-    This is INTENTIONAL behavior. Documented for cycle 242 audit.
+    This is INTENTIONAL behavior. Documented for audit.
     """
     # No live test — documented via comments
     assert True, "See test docstring for current behavior"

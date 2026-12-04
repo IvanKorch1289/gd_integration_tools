@@ -53,7 +53,7 @@ async def _smtp_send(payload: dict[str, Any]) -> None:
 async def _slack_send(payload: dict[str, Any]) -> None:
     """Fallback 2: Slack incoming-webhook (last resort).
 
-    carryover: HTTP-вызов через make_http_client (WAF фасад
+    Carryover: HTTP-вызов через make_http_client (WAF фасад
     при ``waf_outbound_via_facade``; capability
     ``net.outbound.hooks.slack.com:external``).
     """

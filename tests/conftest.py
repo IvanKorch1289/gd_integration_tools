@@ -18,7 +18,7 @@ import pytest
 
 
 def pytest_configure(config: pytest.Config) -> None:
-    """set DB env vars before any test module is imported.
+    """Set DB env vars before any test module is imported.
 
     pydantic_settings auto-loads from config_profiles/{profile}.yml.
     YAML has type=postgresql and no username — fails at module-level
@@ -48,14 +48,14 @@ def pytest_configure(config: pytest.Config) -> None:
         os.environ.setdefault(key, value)
 
 
-# маркеры принадлежности к комплекту (suite), коррелирующие с директорией.
+# Маркеры принадлежности к комплекту (suite), коррелирующие с директорией.
 # Только их наличие блокирует авто-маркировку, чтобы побочные маркеры
 # (parametrize, usefixtures, xfail, slow, ...) не мешали выводить категорию.
 _SUITE_MARKERS = frozenset({"unit", "integration"})
 
 
 def pytest_collection_modifyitems(items: list[pytest.Item]) -> None:
-    """авто-маркировка тестов по директории.
+    """Авто-маркировка тестов по директории.
 
     Без этого хука ``pytest -m unit`` молча пропускает каждый unit-тест без
     явного ``@pytest.mark.unit`` (1192 из 1273 файлов под ``tests/unit/``).

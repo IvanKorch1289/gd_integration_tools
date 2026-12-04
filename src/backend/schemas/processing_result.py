@@ -1,5 +1,6 @@
 """Workflow TypedDict definitions (partial).
 
+Moved from src/backend/workflows/dicts.py per master
 prompt v8 P2-7: "Delete src/backend/workflows/; merge into
 infrastructure/workflow/{runner,outbox,registry}/".
 

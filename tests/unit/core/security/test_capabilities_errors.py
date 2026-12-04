@@ -1,7 +1,7 @@
 """(B): tests for src/backend/core/security/capabilities/errors.py.
 
 This module defines capability-related exceptions used by the capability
-gate (P0-S4). Coverage was 0% before Sprint 30.
+gate (P0-S4).
 """
 
 from __future__ import annotations

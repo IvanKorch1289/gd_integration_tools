@@ -1,6 +1,6 @@
 """Tests for src.backend.dsl.engine.processors.express.edit.
 
-T3 coverage sprint: тесты для ``ExpressEditProcessor.__init__``
+Тесты для ``ExpressEditProcessor.__init__``
 (validation/deps) и ``process()`` (HTTP edit через client).
 """
 

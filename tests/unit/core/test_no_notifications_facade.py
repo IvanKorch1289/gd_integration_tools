@@ -75,8 +75,8 @@ def test_all_callers_migrated_to_infrastructure_notifications() -> None:
     5. tests/unit/dsl/engine/processors/test_notify.py — mock target
     6. tests/unit/dsl/engine/processors/test_notify_processor.py — mock target
 
-    inventory MISSED extension + test mocks (4 of 6 callers).
-    updates all references + expands regression coverage.
+    Inventory MISSED extension + test mocks (4 of 6 callers).
+    Updates all references + expands regression coverage.
     """
     # Caller 1: services/ops/notification_hub.py
     # Has 2 imports: module-level (line 16) + lazy in method (line 99).
@@ -115,7 +115,7 @@ def test_all_callers_migrated_to_infrastructure_notifications() -> None:
     assert "get_gateway" in text
     assert "from src.backend.core.notifications" not in text
 
-    # Caller 4: extension orders_dsl.py (fix — missed this)
+    # Caller 4: extension orders_dsl.py (35 missed this)
     # extensions/ — separate repo, not Python package importable как `src.backend.*`.
     # Используем path-based read.
     from pathlib import Path
@@ -129,7 +129,7 @@ def test_all_callers_migrated_to_infrastructure_notifications() -> None:
     )
     assert "from src.backend.core.notifications" not in ext_text
 
-    # Caller 5+6: test mocks (fix — missed these)
+    # Caller 5+6: test mocks (35 missed these)
     for test_file in [
         "tests/unit/dsl/engine/processors/test_notify.py",
         "tests/unit/dsl/engine/processors/test_notify_processor.py",

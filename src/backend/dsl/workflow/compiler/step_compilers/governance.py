@@ -1,4 +1,4 @@
-"""governance step compilers (reflect, guardrail, escalate).
+"""Governance step compilers (reflect, guardrail, escalate).
 
 Phases: reflect (procedural memory update), guardrail (PII/quality checks),
 escalate (raise severity + audit event).
@@ -6,7 +6,7 @@ escalate (raise severity + audit event).
 
 from __future__ import annotations
 
-# top-level ``from. import GuardrailValueTypeError`` causes
+# Top-level ``from . import GuardrailValueTypeError`` causes
 # circular import (step_compilers.__init__ → emitter → step_compilers).
 # Use deferred (function-local) import instead.
 from datetime import timedelta
@@ -115,7 +115,7 @@ async def compile_guardrail_step(
     # Раньше: \`value = float(cur) if isinstance(cur, (int, float)) else 0.0\`
     # → silent fallback к 0.0 → guardrail PASS даже при cost explosion.
     if not isinstance(raw_value, (int, float)):
-        # function-local import to avoid circular import
+        # Function-local import to avoid circular import
         # (step_compilers.__init__ → emitter → step_compilers).
         from src.backend.dsl.workflow.compiler.step_compilers import (
             GuardrailValueTypeError as _GuardrailValueTypeError,

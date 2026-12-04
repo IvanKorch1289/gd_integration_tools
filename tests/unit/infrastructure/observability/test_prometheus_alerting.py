@@ -92,7 +92,7 @@ class TestPrometheusAlertManager:
     def test_circuit_breaker_open_alert_registered_s60_w1(self) -> None:
         """D-XXX-6: alert rule for circuit_breaker_state == 2 (OPEN).
 
-        After S58 W2 wired record_circuit_breaker_state, the metric had
+        After wiring record_circuit_breaker_state, the metric had
         no consumer. D-XXX-6 closes the loop: PrometheusAlertManager
         registers a critical-severity alert for sustained OPEN state.
         """

@@ -1,4 +1,4 @@
-"""CSRF Protection Middleware.
+"""CSRF Protection Middleware (pure ASGI).
 
 B-04 fix: default cookie ужесточен — ``httponly=True``,
 ``samesite=strict``, ``secure=settings.app.environment == "production"``.
@@ -18,8 +18,8 @@ cross-origin запрос с cookie.
 3. API key auth (Bearer/ApiKey headers) — exempt (не использует cookies)
 4. JWT auth (Authorization: Bearer) — exempt
 
-design: CSRF check в ``__call__`` (no-raise pattern,
-). На safe methods auto-issue CSRF cookie через
+Design: CSRF check в ``__call__`` (no-raise pattern).
+На safe methods auto-issue CSRF cookie через
 send-wrapper. На state-changing проверяется cookie vs header token.
 """
 
@@ -90,7 +90,7 @@ class CSRFMiddleware:
         self._body_field = body_field
 
     async def __call__(self, scope: Scope, receive: Receive, send: Send) -> None:
-        """Обрабатывает request с CSRF check."""
+        """Обрабатывает request с CSRF check (pure ASGI)."""
         if scope["type"] != "http":
             await self.app(scope, receive, send)
             return
@@ -154,7 +154,7 @@ class CSRFMiddleware:
 
     async def _process_safe(self, scope: Scope, receive: Receive, send: Send) -> None:
         """Обработка safe method (helper)."""
-        # critical: collect body chunks через send-wrapper
+        # Critical: collect body chunks через send-wrapper
         # (для правильного downstream body). При auto-issue CSRF cookie
         # добавляем Set-Cookie в response headers через send-wrapper.
         cookie_already_present = self._has_cookie(scope, self._cookie_name)
@@ -211,7 +211,7 @@ class CSRFMiddleware:
     def _is_token_auth(scope: Scope) -> bool:
         """Check — request uses token-based auth (not cookie).
 
-        case-insensitive prefix check (RFC 7235 allows lowercase).
+        Case-insensitive prefix check (RFC 7235 allows lowercase).
         """
         for header_name, header_value in scope.get("headers", []):
             try:

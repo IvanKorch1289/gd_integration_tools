@@ -57,7 +57,7 @@ class AuditMixin(_CapabilityGateProtocol):
     ) -> None:
         """Вызвать audit-callback, если задан.
 
-        дополнительно вызывает
+        Дополнительно вызывает
         ``emit_capability_check`` helper из ``core.audit.facade`` (
         Path A) для dual-emission: callback для backward compat + unified
         audit service для новых консумеров. 17 inherited callsites
@@ -83,7 +83,7 @@ class AuditMixin(_CapabilityGateProtocol):
                 payload["reason"] = reason
             self._audit(payload)
 
-        # dual emission через unified audit service.
+        # Dual emission через unified audit service.
         # Lazy import для избежания circular dep (facade → services/audit).
         from src.backend.core.audit.facade import emit_capability_check
 

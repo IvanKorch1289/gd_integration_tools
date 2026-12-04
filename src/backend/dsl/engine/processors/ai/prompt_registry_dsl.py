@@ -53,7 +53,7 @@ class PromptGetProcessor(BaseProcessor):
 
         registry = get_prompt_registry()
         # Ponytail: 1-2 LOC over registry interface
-        # P0 fix (review): get is async — must await
+        # P0 fix (review): get() is async — must await
         # get_version() does NOT exist — version is kwarg to get()
         version_obj = await registry.get(
             self.prompt_name, version=self.version, label="production"

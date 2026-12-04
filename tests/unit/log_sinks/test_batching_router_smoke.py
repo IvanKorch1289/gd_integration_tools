@@ -1,4 +1,4 @@
-"""tail smoke: BatchingSinkRouter — dispatch/drain, batch, overflow.
+"""Tail smoke: BatchingSinkRouter — dispatch/drain, batch, overflow.
 
 Стандартные smoke-проверки без реальных sink-backends. Inner router —
 подкласс :class:`SinkRouter` с in-memory списком вместо реальных sink'ов.

@@ -1,6 +1,6 @@
 """Unit-тесты ``services.ai.rag.multimodal`` — coverage ratchet (Post-Plan A).
 
-core/ai/rag/multimodal subpackage (K4 W1 multimodal RAG): re-exports
+core/ai/rag/multimodal subpackage (multimodal RAG): re-exports
 10 symbols (MultimodalRAGService + 2 Ingesters PDF/Image + 2 Embedders
 CLIP/Colpali + ChunkDoc + IngestResult + SearchResult + MultimodalEntry
 + get_multimodal_rag singleton). ~15 stmts, 0% coverage.
@@ -60,7 +60,7 @@ class TestMultimodalFacadeAllExports:
         assert len(multimodal.__all__) == 11
 
     def test_module_docstring_present(self) -> None:
-        """Module docstring описывает MultimodalRAG (K4 W1)."""
+        """Module docstring описывает MultimodalRAG."""
         assert multimodal.__doc__ is not None
         assert (
             "Multimodal" in multimodal.__doc__

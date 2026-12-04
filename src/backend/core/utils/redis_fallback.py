@@ -1,6 +1,5 @@
 """Graceful degrade Redis → in-memory TTLCache (cachetools).
 
-Wave: ```` — DoD partial
 (resilience). При недоступности Redis (ConnectionError/TimeoutError)
 автоматически переключаемся на ``cachetools.TTLCache`` локально, чтобы
 основные операции get/set продолжали работать.

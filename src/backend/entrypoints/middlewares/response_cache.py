@@ -1,10 +1,10 @@
-"""Middleware для HTTP-кэширования GET-ответов.
+"""Middleware для HTTP-кэширования GET-ответов (pure ASGI).
 
 Добавляет заголовки ETag и Cache-Control к GET-ответам
 с Content-Type: application/json. Поддерживает условные
 запросы через If-None-Match.
 
-design: response headers modification через send-wrapper.
+Design: response headers modification через send-wrapper.
 3 headers: ETag, Cache-Control, и conditional If-None-Match → 304.
 
 В BaseHTTPMiddleware версии middleware использовал

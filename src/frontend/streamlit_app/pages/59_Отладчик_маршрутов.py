@@ -3,7 +3,7 @@
 Показывает timeline процессоров с timing, status, input/output snapshot
 через ``GET /api/v1/admin/dsl-routes/{route_id}/traces``.
 
-backend integration:
+Backend integration:
 - ``src/backend/dsl/engine/tracer.py::ExecutionTracer.get_recent_traces()``
   возвращает последние N end/error events из in-memory ring buffer
   (maxlen=1000 per route).
@@ -35,7 +35,7 @@ from src.frontend.streamlit_app.shared.components import (
 )
 
 setup_page(layout="wide", initial_sidebar_state="expanded")
-# используем DSLRoutesClient напрямую — APIClient generic
+# Используем DSLRoutesClient напрямую — APIClient generic
 # wrapper не expose get_dsl_route_traces (lazy domain dispatch).
 client = DSLRoutesClient()  # type: ignore[abstract]
 _ = get_api_client()  # warm-up singleton init (back-compat)

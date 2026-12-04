@@ -27,7 +27,7 @@ class _FakeSink:
 
 
 class TestIntegrationFacadeSendToSink:
-    """capability-gated отправка в Sink."""
+    """Capability-gated отправка в Sink."""
 
     async def test_send_allowed(self, monkeypatch) -> None:
         """Если capability granted → sink.send() вызывается."""
@@ -76,7 +76,7 @@ class TestIntegrationFacadeSendToSink:
 
 
 class TestIntegrationFacadeHealth:
-    """read-only health checks (no capability)."""
+    """Read-only health checks (no capability)."""
 
     async def test_check_sink_health(self) -> None:
         sink = _FakeSink("alerts.http", SinkKind.HTTP)

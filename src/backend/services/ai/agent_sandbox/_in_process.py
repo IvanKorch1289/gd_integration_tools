@@ -1,6 +1,7 @@
 """InProcessAgentSandbox — zero-isolation in-process execution.
 
-(601 LOC god-module). DEPRECATED в production (per ARC-008).
+Извлечено из ``services/ai/agent_sandbox.py``
+(601 LOC god-module). DEPRECATED в production.
 
 Production gate: hard-fail при ``GD_INTEGRATION_PRODUCTION=1`` или
 ``feature_flags.ai_in_process_sandbox_disabled=True`` (default ON).

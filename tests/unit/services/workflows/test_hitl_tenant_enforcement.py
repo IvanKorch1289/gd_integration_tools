@@ -3,7 +3,7 @@
 Per v4 §10 P1 '0 importers + migration window + contract test':
 contract tests verify Option A implementation is fail-closed.
 
-implementation: добавлен ``tenant_id`` parameter в
+Implementation: добавлен ``tenant_id`` parameter в
 Protocol + 2 impls + Service. Per v4 §3 evidence-first, these tests
 verify actual behavior (NOT just compile-clean).
 """

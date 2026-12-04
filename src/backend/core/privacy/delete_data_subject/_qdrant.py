@@ -1,5 +1,6 @@
 """Qdrant ErasureAdapter — delete vectors по subject_id filter.
 
+Извлечено из ``core/privacy/delete_data_subject.py``
 (691 LOC god-module).
 
 Требует ``qdrant-client``. Если lib не установлена, adapter возвращает SKIPPED.

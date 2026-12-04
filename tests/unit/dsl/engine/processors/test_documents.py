@@ -1,6 +1,6 @@
 """Unit-тесты для DSL ``render_docx`` / ``render_xlsx`` процессоров.
 
-Wave ````. Покрытие:
+Покрытие:
 
 * render_docx: подставляет ``{{key}}`` в paragraph runs и tables.
 * render_xlsx replace: подставляет ``{{key}}`` в строковые ячейки.

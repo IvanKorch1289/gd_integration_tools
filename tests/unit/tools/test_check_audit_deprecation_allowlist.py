@@ -1,4 +1,4 @@
-"""тесты для ``tools/check_audit_deprecation.py`` (TD-004 allowlist).
+"""Тесты для ``tools/check_audit_deprecation.py`` (TD-004 allowlist).
 
 Покрывают:
 1. ``LEGITIMATE_MIXIN_FILES`` существует и содержит 8 файлов.
@@ -41,7 +41,7 @@ def _load_module():
 def test_legitimate_mixin_files_constant_exists() -> None:
     """``LEGITIMATE_MIXIN_FILES`` — constant с 14 mixin/stub файлами.
 
-    расширен 5 class-internal dual-emit (observability middleware,
+    Расширен 5 class-internal dual-emit (observability middleware,
     card_tokenize/pii_erase DSL processors, pii/facade service, hitl_service
     workflow service).
     """
@@ -50,7 +50,7 @@ def test_legitimate_mixin_files_constant_exists() -> None:
     assert isinstance(mod.LEGITIMATE_MIXIN_FILES, tuple)
     assert len(mod.LEGITIMATE_MIXIN_FILES) == 14
 
-    # файлы могут быть в core/security, core/net, или
+    # Файлы могут быть в core/security, core/net, или
     # class-internal dual-emit (middleware/dsl/services).
     allowed_prefixes = (
         "src/backend/core/",
@@ -68,7 +68,7 @@ def test_legitimate_mixin_files_constant_exists() -> None:
 def test_legitimate_mixin_files_contain_expected_dual_emit_files() -> None:
     """Allowlist содержит известные dual-emit файлы (TD-004 audit).
 
-    расширен 5 классов с class-internal dual-emit pattern
+    Расширен 5 классов с class-internal dual-emit pattern
     (self._emit_audit внутри собственного class):
     - observability.py — middleware
     - card_tokenize.py + pii_erase.py — DSL processors
@@ -166,7 +166,7 @@ def test_audit_deprecation_checker_excludes_allowlisted_files() -> None:
 
 
 def test_audit_deprecation_checker_scan_returns_zero_results() -> None:
-    """``scan()`` после S111 W3 allowlist даёт 0 files / 0 callsites."""
+    """``scan()`` после allowlist даёт 0 files / 0 callsites."""
     mod = _load_module()
     checker = mod.AuditDeprecationChecker(root=_REPO_ROOT)
     results = checker.scan()

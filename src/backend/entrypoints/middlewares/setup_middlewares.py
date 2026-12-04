@@ -133,7 +133,7 @@ def build_default_registry() -> MiddlewareRegistry:
         order=250,
     )
     registry.register_builtin("request_id", RequestIDMiddleware, order=260)
-    # correlation-id propagation (X-Correlation-ID header).
+    # Correlation-id propagation (X-Correlation-ID header).
     registry.register_builtin("correlation_id", CorrelationIdMiddleware, order=280)
     # V16: tenant_id propagation (X-Tenant-ID → contextvar).
     registry.register_builtin("tenant", TenantMiddleware, order=300)
@@ -177,7 +177,7 @@ def build_default_registry() -> MiddlewareRegistry:
         {"backend": build_idempotency_backend()},
         order=340,
     )
-    # блокирует POST/PUT/PATCH/DELETE при degraded db_main.
+    # Блокирует POST/PUT/PATCH/DELETE при degraded db_main.
     registry.register_builtin("degradation", DegradationMiddleware, order=360)
     # IL-OBS1 (ADR-032): кэш body для downstream middleware.
     registry.register_builtin(
@@ -187,7 +187,7 @@ def build_default_registry() -> MiddlewareRegistry:
 
     # Layer 3: body / auth (500-749) --------------------------------------- #
     registry.register_builtin("data_masking", DataMaskingMiddleware, order=580)
-    # маркер успешной аутентификации в response.
+    # Маркер успешной аутентификации в response.
     registry.register_builtin(
         "auth_method_header", AuthMethodHeaderMiddleware, order=600
     )

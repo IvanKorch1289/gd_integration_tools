@@ -12,7 +12,7 @@ Per v6 W1: различает 4 exit codes:
 - ``3`` — environment failure (subprocess не запустился: python missing,
   mypy не установлен, sys.executable неверный).
 
-Idea: budget уменьшается со временем (S9: 30,: 25,: 15,: 0).
+Idea: budget уменьшается со временем (S9: 30, 25, 15, 0).
 """
 
 from __future__ import annotations

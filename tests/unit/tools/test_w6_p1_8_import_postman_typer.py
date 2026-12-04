@@ -1,6 +1,6 @@
 """Focused tests: — import_postman argparse → typer migration.
 
-второй pilot (после import_wsdl.py).
+(MINIMAX): второй pilot (после import_wsdl.py).
 Pattern повторяется — тот же `app.callback(invoke_without_command=True)`
 + `CliRunner` для тестов + `app()` для CLI invocation.
 """

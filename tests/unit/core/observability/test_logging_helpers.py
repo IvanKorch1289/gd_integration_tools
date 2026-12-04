@@ -1,4 +1,4 @@
-"""Unit tests for S173 M8.2 observability helpers (logging_helpers.py)."""
+"""Unit tests for observability helpers (logging_helpers.py)."""
 
 from __future__ import annotations
 

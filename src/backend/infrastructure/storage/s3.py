@@ -1,4 +1,4 @@
-"""S3/MinIO/AWS реализация :class:`ObjectStorage` (refactor).
+"""S3/MinIO/AWS реализация :class:`ObjectStorage`.
 
 Закрывает stub из :mod:`src.backend.infrastructure.storage.factory`,
 который при ``provider != "local"`` падал в LocalFS-fallback.

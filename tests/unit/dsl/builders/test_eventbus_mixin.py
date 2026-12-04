@@ -1,4 +1,4 @@
-"""Unit-тесты EventBusMixin (V22 NEW): .to_eventbus/.from_eventbus.
+"""Unit-тесты EventBusMixin (V22 NEW): .to_eventbus()/.from_eventbus().
 
 Покрытие:
     * .to_eventbus(topic, payload_ref) добавляет EventBusPublishProcessor.

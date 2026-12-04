@@ -115,7 +115,7 @@ async def get_capability_audit_events(limit: int = 100) -> dict[str, Any]:
 
 @router.get(
     "/capabilities/graph",
-    summary="Sprint 14 K5 W5: граф плагин↔capability↔ресурс",
+    summary="Граф плагин↔capability↔ресурс",
     description="Mermaid-ready набор узлов/рёбер на основе plugin.toml::capabilities.",
     tags=["Admin · Capabilities"],
 )
@@ -145,7 +145,7 @@ async def get_capability_graph() -> dict[str, Any]:
     except ImportError:
         return {"nodes": [], "edges": []}
 
-    # манифесты лежат и во ВЛОЖЕННЫХ расширениях
+    # Манифесты лежат и во ВЛОЖЕННЫХ расширениях
     # (extensions/core_entities/<domain>/plugin.toml) — прежний обход по
     # верхнему уровню их не видел, и в графе capability отсутствовали
     # декларации вложенных плагинов (core_entities: db.read/db.write,

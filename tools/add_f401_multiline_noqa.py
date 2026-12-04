@@ -25,7 +25,7 @@ Usage:
     # Apply changes (requires explicit --apply):
     python tools/add_f401_multiline_noqa.py --root src/ --apply
 
-MINIMAX: мигрирован с ``argparse`` на ``typer`` +
+Мигрирован с ``argparse`` на ``typer`` +
 ``rich`` (libraries > custom, per ADR-0084). Сохранены: typer-native entry +
 legacy ``main()`` callback для backward-compat с pre-existing scripts.
 

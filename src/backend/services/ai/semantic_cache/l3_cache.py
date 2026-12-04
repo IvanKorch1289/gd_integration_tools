@@ -1,4 +1,4 @@
-"""_cache.py part of semantic_cache decomp.
+"""l3_cache.py part of semantic_cache decomp.
 
 Per-class file split.
 

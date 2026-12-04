@@ -3,16 +3,16 @@
 Pre-run estimation для workflow:
 
 * Historical p50/p95 duration_ms из workflow_audit ClickHouse table;
-* LLM tokens × model price (K4 W2 — _estimate_llm_cost);
+* LLM tokens × model price (_estimate_llm_cost);
 * Compute seconds (= p95 duration / 1000);
 * Storage bytes (приближение через avg payload size).
 
 Точность ±20% относительно фактического run после ≥10 historical
-executions (см. DoD K3 W3).
+executions (см. DoD).
 
 API:
     * :class:`CostEstimate` — frozen pydantic дataclass.
-    * :class:`LLMCostBreakdown` — детализация по моделям (K4 W2).
+    * :class:`LLMCostBreakdown` — детализация по моделям.
     * :class:`WorkflowCostEstimator.estimate(workflow_id, version, input_size_bytes)`.
 """
 
@@ -190,7 +190,7 @@ class WorkflowCostEstimator:
 
     @staticmethod
     def _estimate_llm_cost(decl: Any, *, sample_size: int) -> LLMCostBreakdown | None:
-        """оценка LLM-стоимости на основе activity-types.
+        """Оценка LLM-стоимости на основе activity-types.
 
         Сканирует ``decl.steps`` на activity с ``args.model_id`` (или
         ``function`` начинающийся с ``services.ai.``) и умножает на

@@ -1,4 +1,4 @@
-"""Base capabilities registration.
+"""Base capabilities registration (split).
 
 Извлечено из defaults.py (single-file → sub-package split).
 """
@@ -177,7 +177,7 @@ def register(vocab: CapabilityVocabulary) -> None:
             description=(
                 "Наблюдение за файловой системой (watchdog) через "
                 "FSFacade / FileWatchProcessor; scope = glob по пути "
-                "наблюдаемого каталога (Cycle 172, Wave 5)."
+                "наблюдаемого каталога."
             ),
         )
     )
@@ -186,7 +186,7 @@ def register(vocab: CapabilityVocabulary) -> None:
             name="storage.read",
             matcher=path_glob,
             description="Чтение из объектного хранилища через StorageFacade (key/prefix).",
-            # public по аналогии с net.outbound /
+            # Public по аналогии с net.outbound /
             # audit.write (решение владельца 2026-10-06). StorageFacade —
             # core-фича S3-шагов DSL; без public роут не может объявить
             # capability в route.toml, а check_capabilities_subset отклоняет
@@ -204,7 +204,7 @@ def register(vocab: CapabilityVocabulary) -> None:
             name="storage.write",
             matcher=path_glob,
             description="Запись/удаление в объектное хранилище через StorageFacade (key).",
-            # public по аналогии с storage.read.
+            # Public по аналогии с storage.read.
             public=True,
         )
     )
@@ -277,7 +277,7 @@ def register(vocab: CapabilityVocabulary) -> None:
             description="Сигнал workflow через WorkflowFacade.",
         )
     )
-    # message-level claim-check capability (EIP ClaimCheckProcessor).
+    # Message-level claim-check capability (EIP ClaimCheckProcessor).
     vocab.register(
         CapabilityDef(
             name="message.claim_check.store",

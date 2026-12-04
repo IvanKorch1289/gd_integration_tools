@@ -1,5 +1,6 @@
 """AgentSandboxSelector — runtime sandbox selector.
 
+Извлечено из ``services/ai/agent_sandbox.py``
 (601 LOC god-module).
 
 (ARC-008): runtime sandbox selector. Returns :class:`AgentSandbox`

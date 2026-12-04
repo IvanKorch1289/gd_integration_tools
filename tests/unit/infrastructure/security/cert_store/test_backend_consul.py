@@ -1,4 +1,4 @@
-"""Tests for S128 W1 — ConsulCertBackend (TD-024).
+"""Tests for ConsulCertBackend (TD-024).
 
 Covers:
 - Literal enum в CertStoreSettings включает "consul"

@@ -77,7 +77,7 @@ class SoapSink(Sink):
         try:
             result = await asyncio.to_thread(self._invoke_sync, client, kwargs)
         except Exception:
-            # re-raise transport exception so
+            # Re-raise transport exception so
             # @with_retry / @with_breaker decorators can see it.
             raise
 

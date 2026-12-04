@@ -1,5 +1,6 @@
 """Протоколы для инфраструктурных клиентов и сервисов.
 
+Создано для устранения layer-violations в
 ``services/{io,ops,integrations,execution}/*``, которые ранее напрямую
 импортировали ``infrastructure.*``.
 
@@ -254,7 +255,7 @@ class ExternalSessionManagerProtocol(Protocol):
 
     Реализация: ``infrastructure.database.session_manager.DatabaseSessionManager``.
 
-    протокол объявлял **только** ``create_session``,
+    Протокол объявлял **только** ``create_session()``,
     хотя реализация даёт заметно больше, и эти методы реально
     используются внешним контуром:
 

@@ -1,4 +1,4 @@
-"""tests для tools/check_streamlit_security.py (P0-D closure)."""
+"""Tests для tools/check_streamlit_security.py (P0-D closure)."""
 
 from __future__ import annotations
 

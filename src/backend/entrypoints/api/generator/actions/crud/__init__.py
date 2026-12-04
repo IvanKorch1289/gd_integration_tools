@@ -1,4 +1,4 @@
-"""CrudMixin package.
+"""CrudMixin package (decomp from crud.py 669 LOC).
 
 14 methods decomposed в 4 mixin files:
 - ``read_mixin.py`` (4): _register_route, _register_get_all, _register_get_by_id, _register_get_first_or_last
@@ -50,7 +50,7 @@ class CrudMixin(ReadMixin, WriteMixin, VersioningMixin, QueryMixin):
 
     # Маппинг CRUD-глагол → имя метода на сервисе.
     # Используется в ``_register_crud_action_metadata`` для регистрации
-    # handler в ``action_handler_registry``.: восстановлено
+    # handler в ``action_handler_registry``. восстановлено
     # (потеряно decomp).
     _CRUD_VERB_TO_SERVICE_METHOD: dict[str, str] = {
         "list": "list",

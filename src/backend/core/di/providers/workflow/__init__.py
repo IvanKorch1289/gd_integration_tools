@@ -1,5 +1,6 @@
 """Workflow providers subpackage.
 
+(MINIMAX plan): извлечено из
 ``core/di/providers/workflow.py`` (602 LOC god-module) в package с 6 cohesion
 submodules (см. ADR-0331).
 

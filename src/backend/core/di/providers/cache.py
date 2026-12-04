@@ -1,10 +1,10 @@
 """Cache domain providers — invalidation, response/RAG/redis caches.
 
-сокращён с 868 LOC до ~370 LOC.
-History: → 114 funcs; .2c → 6 domain files; → + storage.
+(MINIMAX plan): сокращён с 868 LOC до ~370 LOC.
+History: → 114 funcs; → 6 domain files; → + storage.
 - M2-#11 batch 7-19: providers добавлялись в cache.py вместо proper domain
   files → drift до 89 funcs в 26 concerns (god-module anti-pattern).
-****: misattributed providers перенесены в proper domains
+- ****: misattributed providers перенесены в proper domains
   (``observability``, ``security``, ``db``, ``ai``, ``workflow``); cache.py
   стал thin back-compat shim. См. ADR-0321.
 
@@ -284,7 +284,7 @@ def set_response_cache_provider(decorator: Any) -> None:
     _overrides["response_cache"] = decorator
 
 
-# ───────────────: ThreeTierRagCache provider ───────────────
+# ─────────────── ThreeTierRagCache provider ───────────────
 
 
 def get_rag_cache_provider() -> Any:
@@ -326,7 +326,7 @@ def set_redis_kv_client_provider(client: Any) -> None:
     _overrides["redis_kv_client"] = client
 
 
-# ───────────────: high-level redis_client provider ───────────────
+# ─────────────── high-level redis_client provider ───────────────
 
 
 def get_redis_client_provider() -> Any:
@@ -355,13 +355,13 @@ def set_redis_stream_client_provider(client: Any) -> None:
     _overrides["redis_stream_client"] = client
 
 
-# ───: RedisLock class provider ──────────────
+# ─── RedisLock class provider ──────────────
 
 
 def get_redis_lock_class_provider() -> Any:
     r"""Возвращает :class:\`RedisLock\` (distributed lock guard).
 
-    lazy resolve для dsl/processors/redis_lock_processor.py.
+    Lazy resolve для dsl/processors/redis_lock_processor.py.
     Был inline: ``from src.backend.infrastructure.clients.storage.redis_lock
     import RedisLock`` (lazy inside method body).
 

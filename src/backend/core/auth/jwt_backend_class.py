@@ -1,4 +1,4 @@
-"""JwtBackend class — high-level JWT verifier поверх ``joserfc``.
+"""JwtBackend class — high-level JWT verifier поверх ``joserfc`` (split).
 
 Extracted из :mod:`jwt_backend` (single-file 461 LOC → sub-package split)
 для single-responsibility:
@@ -110,7 +110,7 @@ class JwtBackend:
                 "JwtBackend: для асимметричных алгоритмов требуется jwks-кеш "
                 "или публичный ключ (public_key)"
             )
-        # weak-secret gate для HS256/384/512 (per
+        # Weak-secret gate для HS256/384/512 (per
         # pattern extension). 256-bit secret (32 bytes / 256-bit) минимум
         # для HS256 — RFC 7518. 32+ chars обеспечивают ≥ 256 бит entropy
         # при random-bytes secret. Reject trivially weak secrets.
@@ -172,7 +172,7 @@ class JwtBackend:
         При ``feature_flags.auth_joserfc = True`` (DEPRECATED)
         ранее делегировал в :mod:`jwt_backend_joserfc`. Shim удалён,
         feature flag — no-op. Используется canonical реализация.
-        feature flag полностью удалён.
+        Feature flag полностью удалён.
 
         Raises:
             JwtVerificationError: При любой ошибке валидации.
@@ -259,7 +259,7 @@ class JwtBackend:
     async def verify(self, request: Any) -> AuthContext | None:
         """Адаптер для FastAPI: извлекает ``Authorization: Bearer *** и верифицирует.
 
-        dead branch (``auth_joserfc`` delegation в удалённый
+        Dead branch (``auth_joserfc`` delegation в удалённый
         ``jwt_backend_joserfc`` shim) убран. Используется canonical
         реализация всегда.
 

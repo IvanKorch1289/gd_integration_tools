@@ -185,10 +185,10 @@ def test_order_service_servicer_methods_have_streaming_attrs(
     """OrderServiceServicer 7 RPC methods (per orders.proto) receive
     request_streaming/response_streaming=False after _patch_rpc_methods().
 
-    patches InvokerServiceServicer и
+    Patches InvokerServiceServicer и
     FileServiceServicer, но OrderServiceServicer был MISSING →
     gRPC server падал с ``'OrderService' object has no attribute
-    'HelperMethods'`` при Invoke. closes the gap.
+    'HelperMethods'`` при Invoke. Closes the gap.
     """
     from src.backend.entrypoints.grpc.protobuf import orders_pb2_grpc
 
@@ -220,7 +220,7 @@ def test_order_service_stub_methods_have_streaming_attrs(grpc_server_module) -> 
 
     Stub методы назначаются в ``__init__`` (после class definition),
     поэтому D-AUDIT-18801 wrap __init__ патчит их post-assignment.
-    добавляет OrderServiceStub в _stub_method_map.
+    Добавляет OrderServiceStub в _stub_method_map.
     """
     from src.backend.entrypoints.grpc.protobuf import orders_pb2_grpc
 

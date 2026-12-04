@@ -1,6 +1,6 @@
 """Unit-тесты :class:`ProcessorRegistry` — Stage 3, V15.
 
-Включает тесты задачи K5 W3:
+Включает тесты задачи:
 * ``test_decorator_registers_processor`` — @processor помещает в registry;
 * ``test_registry_export_schemas_pydantic_model`` — Pydantic model → JSON-Schema;
 * ``test_registry_export_schemas_no_model`` — graceful empty schema;
@@ -12,10 +12,10 @@
     → ``settings`` → ``DatabaseConnectionSettings()`` — module-level init,
     требующий полного env-окружения. В юнит-тестах этот env недоступен.
 
-    Решение: K5 W3 тесты используют изолированный ``_StubProcessor`` без
+    Решение: тесты используют изолированный ``_StubProcessor`` без
     зависимости на processors package. Оригинальные тесты Stage 3 сохраняют
     импорт BaseProcessor (работали до cutover codec) — они помечены xfail
-    при ImportError, не блокируя K5 W3.
+    при ImportError, не блокируя.
 """
 
 from __future__ import annotations
@@ -46,7 +46,7 @@ from src.backend.dsl.registry import (
 class _StubBase:
     """Минимальная заглушка для BaseProcessor (без DB-зависимых импортов).
 
-    Используется в тестах K5 W3.  ProcessorSpec.cls требует только тип,
+    Используется в тестах.  ProcessorSpec.cls требует только тип,
     а не экземпляр, поэтому достаточно любого класса.
     """
 
@@ -261,7 +261,7 @@ class TestDecoratorRegistersProcessor:
 
 
 class TestRegistryExportSchemasPydanticModel:
-    """export_schemas через Pydantic reflection."""
+    """export_schemas() через Pydantic reflection."""
 
     def setup_method(self) -> None:
         """Создаёт изолированный реестр + регистрирует тестовый процессор."""
@@ -310,7 +310,7 @@ class TestRegistryExportSchemasPydanticModel:
 
 
 class TestRegistryExportSchemasNoModel:
-    """export_schemas graceful при отсутствии model и spec_schema."""
+    """export_schemas() graceful при отсутствии model и spec_schema."""
 
     def test_registry_export_schemas_no_model(self) -> None:
         """Процессор без model и spec_schema получает минимальную open-schema."""
@@ -333,7 +333,7 @@ class TestRegistryExportSchemasNoModel:
 
 
 class TestSingletonIdempotent:
-    """повторная регистрация не дублирует запись."""
+    """Повторная регистрация не дублирует запись."""
 
     def teardown_method(self) -> None:
         """Очистка singleton после теста."""
@@ -370,7 +370,7 @@ class TestSingletonIdempotent:
 
 
 class TestExportProcessorsSchemaToFiles:
-    """export_processors_schema пишет файлы на диск."""
+    """export_processors_schema() пишет файлы на диск."""
 
     def test_export_creates_files(self) -> None:
         """export_processors_schema() создаёт .schema.json и index.json."""

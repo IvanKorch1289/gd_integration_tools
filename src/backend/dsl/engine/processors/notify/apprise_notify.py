@@ -55,7 +55,7 @@ class AppriseNotifyParams(BaseModel):
 
 
 class AppriseNotifyProcessor(BaseProcessor):
-    """Процессор DSL-шага ``notify_apprise`` (S3 K3 W1).
+    """Процессор DSL-шага ``notify_apprise`` (S3).
 
     Обёртка над :class:`~src.backend.services.notifications.AppriseNotificationService`.
     Поддерживает single-channel через :attr:`channel`. Для multi-channel

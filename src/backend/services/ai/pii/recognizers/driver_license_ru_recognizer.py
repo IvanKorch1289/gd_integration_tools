@@ -1,4 +1,4 @@
-"""Recognizer водительских удостоверений РФ (refactor).
+"""Recognizer водительских удостоверений РФ.
 
 Russian driver license format (национальные права):
 

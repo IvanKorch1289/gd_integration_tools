@@ -1,8 +1,8 @@
-"""security checks для Streamlit deployment.
+"""Security checks для Streamlit deployment.
 
 FINAL_REPORT_V2 P0-D closure: Streamlit config.toml не валидируется
-на insecure defaults. Pre-: enableCORS=false, enableXsrfProtection=false
-(unsafe для production).: validation helper для CI/pre-deploy.
+на insecure defaults. Pre-S78: enableCORS=false, enableXsrfProtection=false
+(unsafe для production). Validation helper для CI/pre-deploy.
 
 **Checks**:
 * ``enableXsrfProtection`` must be True (CSRF protection ON).
@@ -203,7 +203,7 @@ def main() -> int:
     Returns:
         Exit code: 0 = all passed, 1 = some failed.
     """
-    # read module attribute at call time (testability)
+    # Read module attribute at call time (testability)
     result = check_streamlit_config(DEFAULT_CONFIG_PATH)
     print(f"Streamlit security check: {result.config_path}")
     print()

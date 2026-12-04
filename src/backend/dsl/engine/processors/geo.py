@@ -1,7 +1,5 @@
 """DSL-процессор ``geo`` — геокодинг и distance через geopy (sync via thread).
 
-Wave ````.
-
 Использует библиотеку ``geopy`` (lazy). Поддерживает 3 операции:
 
 * ``geocode`` — address → (lat, lon);

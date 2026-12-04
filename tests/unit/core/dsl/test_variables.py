@@ -1,4 +1,4 @@
-"""Tests for S127 W2 — DSL Variable Store (TD-020).
+"""Tests for DSL Variable Store (TD-020).
 
 Covers:
 - InMemoryVariableBackend: get/set/delete/list_keys + TTL expiry

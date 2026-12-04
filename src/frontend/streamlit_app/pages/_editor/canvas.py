@@ -1,4 +1,4 @@
-"""Drag-drop pipeline canvas renderer.
+"""Drag-drop pipeline canvas renderer (extraction).
 
 Бывший ``_render_drag_drop_pipeline()`` из 31_DSL_Visual_Editor.py.
 """

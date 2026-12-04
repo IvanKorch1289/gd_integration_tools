@@ -2,7 +2,7 @@
 
 Каноническое расположение OrderKindRepository в V11 plugin layout.
 Shim ``src.backend.infrastructure.repositories.orderkinds`` удалён
-в Sprint 110 (R-V110-01) — был помечен устаревшим и больше не нужен.
+(R-V110-01).
 """
 
 from __future__ import annotations

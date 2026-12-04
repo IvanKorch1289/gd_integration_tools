@@ -1,4 +1,4 @@
-"""PluginLoader package.
+"""PluginLoader package (decomp from loader.py 724 LOC).
 
 14 methods decomposed в 3 mixin files:
 - ``discovery.py`` (2): _topo_sort_non_blocked, _reorder_manifest_paths
@@ -39,7 +39,7 @@ from src.backend.services.plugins.loader.discovery import (
     PluginInventoryConflictError,
 )
 from src.backend.services.plugins.loader.loading import (
-    LoadingMixin,  # MRO as LoadingMixin # MRO
+    LoadingMixin,  # MRO as LoadingMixin  # MRO
 )
 from src.backend.services.plugins.loader.models_discovery import (  # D-AUDIT-1502
     ManifestWithPath,
@@ -126,7 +126,7 @@ class PluginLoader(DiscoveryMixin, ValidationMixin, LoadingMixin):  # type: igno
     async def discover_and_load(self) -> tuple[LoadedPlugin, ...]:
         """Сканировать ``extensions/`` и загрузить все ``plugin.toml``.
 
-        перед `_load_one` собирает все валидные манифесты
+        Перед `_load_one` собирает все валидные манифесты
         и прогоняет через :func:`check_compatibility`. Плагины с
         нарушениями compatibility-матрицы помечаются ``status="failed"``
         ещё до import_module.
@@ -289,7 +289,7 @@ class PluginLoader(DiscoveryMixin, ValidationMixin, LoadingMixin):  # type: igno
                 if owner_name == plugin_name:
                     kind_map.pop(owner_key, None)
 
-        # emit audit event для security observability.
+        # Emit audit event для security observability.
         # hot_swap часто вызывается из admin-endpoint'а — операторам
         # нужно видеть, какие плагины были выгружены и в каком
         # контексте (per-plugin shutdown vs full unload).

@@ -1,4 +1,4 @@
-"""тесты ProcessorHealthService (services/ops/health.py)."""
+"""Тесты ProcessorHealthService (services/ops/health.py)."""
 
 from __future__ import annotations
 

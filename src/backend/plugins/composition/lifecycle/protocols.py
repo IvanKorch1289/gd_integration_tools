@@ -4,7 +4,7 @@
 (1142 LOC monolith). ADR-0105 plan: extract 5 concerns → 5 modules,
 keeping ``lifespan`` orchestrator в ``lifecycle/__init__.py``.
 
-scope: ТОЛЬКО ``_register_protocol_providers`` (175 LOC).
+Scope: ТОЛЬКО ``_register_protocol_providers`` (175 LOC).
 Остальные concerns (storage, cache, resilience, v11, watchers) — W2+.
 """
 
@@ -121,7 +121,7 @@ async def register_protocol_providers() -> None:
     except Exception as exc:
         app_logger.debug("express stores ensure_indexes skipped: %s", exc)
 
-    # индексы Elasticsearch для logs/orders.
+    # Индексы Elasticsearch для logs/orders.
     try:
         from src.backend.services.io.indexers import get_log_indexer, get_order_indexer
 
@@ -130,7 +130,7 @@ async def register_protocol_providers() -> None:
     except Exception as exc:
         app_logger.debug("ES indexers ensure_index skipped: %s", exc)
 
-    # ensure 4 индексов для facets/aggregations API
+    # Ensure 4 индексов для facets/aggregations API
     # (audit_logs / orders / documents / rag_chunks).
     try:
         from src.backend.infrastructure.clients.storage.elasticsearch import (
@@ -184,7 +184,7 @@ async def register_protocol_providers() -> None:
     except Exception as exc:
         app_logger.debug("Prompt store registration skipped: %s", exc)
 
-    # К4 MVP (Sprint S5): AI Stack 2026 single-hook регистрация.
+    # К4 MVP: AI Stack 2026 single-hook регистрация.
     try:
         from src.backend.plugins.composition.setup_ai_stack import (
             register_ai_stack_providers,

@@ -44,7 +44,7 @@ _logger = get_logger("dsl.duckdb")
 
 
 class DuckDbQueryProcessor(BaseProcessor):
-    """выполнение DuckDB-SQL над body + lookup-таблицами.
+    """Выполнение DuckDB-SQL над body + lookup-таблицами.
 
     Args:
         sql: SQL-запрос (ссылается на алиасы ``body`` и ``sources.*``).

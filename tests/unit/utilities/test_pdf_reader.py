@@ -1,4 +1,4 @@
-"""Unit-тесты PDF reader facade — ````."""
+"""Unit-тесты PDF reader facade."""
 
 from __future__ import annotations
 

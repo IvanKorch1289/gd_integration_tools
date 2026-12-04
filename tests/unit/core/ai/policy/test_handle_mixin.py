@@ -2,7 +2,7 @@
 
 TDD: tests для core/ai/policy/enforcer/handle_mixin.py.
 
-handle_mixin.py coverage baseline: 69% (per).
+handle_mixin.py coverage baseline: 69%.
 Target: 95%+ via these tests.
 
 Coverage targets:

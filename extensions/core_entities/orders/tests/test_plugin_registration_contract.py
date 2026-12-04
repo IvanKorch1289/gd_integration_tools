@@ -1,7 +1,7 @@
 # ruff: noqa: S101
 """Регресс-тест: plugin-hook не затирает payload-модель, объявленную ядром.
 
-каждый из core_entities-плагинов дублировал регистрацию
+Каждый из core_entities-плагинов дублировал регистрацию
 CRUD/actions, которую уже делает ядро
 (``src.backend.dsl.commands.setup.registers_domains`` — ADR-0457).
 Дублирование было не бесплатным: ``ActionRegistryAdapter`` (ядро)

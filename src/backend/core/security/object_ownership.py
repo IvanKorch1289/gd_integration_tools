@@ -43,7 +43,7 @@ from typing import Any
 
 from src.backend.core.errors import AuthorizationError, NotFoundError
 
-# stub (audit 2026-09-22 P0): get_logger deferred до integration с TenantContext.
+# Stub (audit 2026-09-22 P0): get_logger deferred до integration с TenantContext.
 logger = logging.getLogger(__name__)
 
 

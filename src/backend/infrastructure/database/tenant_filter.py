@@ -1,4 +1,4 @@
-"""shim: ``infrastructure.database.tenant_filter`` → ``core.tenancy.sqlalchemy_filter``.
+"""Shim: ``infrastructure.database.tenant_filter`` → ``core.tenancy.sqlalchemy_filter``.
 
 DEPRECATED (TD-002 residual): canonical path
 :mod:`src.backend.core.tenancy.sqlalchemy_filter`. Этот shim остаётся
@@ -38,7 +38,7 @@ __all__ = (
     "get_tenant_id",
 )
 
-# emit DeprecationWarning ONCE per process instead of on every
+# Emit DeprecationWarning ONCE per process instead of on every
 # import. Without one-shot, every test that imports tenant_filter (even
 # transitively via SqlAlchemy session) emits the warning, polluting logs.
 # Use module-level flag + warning_once pattern.

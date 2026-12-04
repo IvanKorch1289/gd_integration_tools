@@ -158,7 +158,7 @@ async def test_missing_object_returns_none_and_does_not_cache() -> None:
 def _disable_tenant_cache_prefix(monkeypatch: pytest.MonkeyPatch) -> None:
     """Existing тесты НЕ ожидают tenant prefix (autouse = backward-compat).
 
-    feature flag default = True (production). Для существующих
+    Feature flag default = True (production). Для существующих
     тестов отключаем префикс — поведение идентично pre-fix.
     """
     from src.backend.core.config.features import feature_flags
@@ -214,7 +214,7 @@ def test_cache_key_uses_unscoped_prefix_when_flag_on_but_no_tenant(
 def test_cache_key_no_prefix_when_flag_off() -> None:
     """B-03: при flag=OFF (autouse fixture) — backward-compat поведение.
 
-    pre-fix формат ``{key_prefix}{key}`` сохраняется когда
+    Pre-fix формат ``{key_prefix}{key}`` сохраняется когда
     feature flag выключен (test override / opt-out в production).
     """
     s3, cache = _FakeS3(), _FakeCache()
@@ -230,7 +230,7 @@ def test_cache_key_separates_tenants_under_same_key(
 ) -> None:
     """B-03: разные tenants — разные Redis keys (cache isolation).
 
-    без tenant prefix, tenant A и tenant B могут
+    Без tenant prefix, tenant A и tenant B могут
     перезаписывать друг друга в shared Redis cache. С prefix —
     ключи полностью изолированы.
     """

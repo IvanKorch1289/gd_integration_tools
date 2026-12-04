@@ -75,7 +75,7 @@ class CertStoreSettings(BaseSettingsWithLoader):
     watch_enabled: bool = Field(
         default=False,
         description=(
-            "Включить file-watcher для cert директории (S171 M16, D245). "
+            "Включить file-watcher для cert директории (D245). "
             "При изменении/добавлении/удалении .pem/.crt файла CertStore "
             "автоматически обновляется + уведомляет подписчиков."
         ),

@@ -1,4 +1,4 @@
-"""ExternalDatabaseService package.
+"""ExternalDatabaseService package (decomp from external_database.py 492 LOC).
 
 15 methods decomposed в 5 mixin files + state.py:
 - ``core_mixin.py`` (3): execute (59 LOC, BIG), _validate_request, _build_db_params

@@ -1,4 +1,4 @@
-"""unit-тест fuzzy-search каталога процессоров.
+"""Unit-тест fuzzy-search каталога процессоров.
 
 План §C T-3: ``_ProcessorsCatalogFacade.search`` имела только smoke,
 без проверки rapidfuzz-логики. Здесь вызываем facade напрямую и

@@ -1,4 +1,4 @@
-"""Performance invariants for Sprint 170 M2 Phase 4.
+"""Performance invariants.
 
 Codifies:
 1. No blocking I/O in async context (requests, psycopg sync, time.sleep)

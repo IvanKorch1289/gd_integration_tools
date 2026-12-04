@@ -23,7 +23,7 @@ from src.backend.core.di import providers
 from src.backend.entrypoints.api.v1.endpoints import rag as rag_mod
 from src.backend.services.ai.rag_ingest_service import RagIngestService
 
-# forward-looking тесты RAG endpoint PII masking (Security).
+# Forward-looking тесты RAG endpoint PII masking (Security).
 _XFAIL_RAG_PII = pytest.mark.xfail(
     reason=(
         "RAG endpoint PII masking: forward-looking TDD для enhanced masking на endpoint level. Дефолтное _maybe_mask_pii (Round 7) применяется на ingest, но response path может требовать отдельной маскировки (DEFER scope)."
@@ -134,7 +134,7 @@ class TestIngestRoutesThroughRagIngestService:
     ) -> None:
         """При включённом PII-флаге текст в RAGService уходит замаскированным.
 
-        Regression для Sprint 2.2: раньше ``/ingest`` вызывал
+        Regression: раньше ``/ingest`` вызывал
         ``RAGService.ingest()`` напрямую и не маскировал PII.
         """
         _enable_rag(monkeypatch)
@@ -253,7 +253,7 @@ class TestUploadRoutesThroughRagIngestService:
     ) -> None:
         """При включённом PII-флаге текст из multipart-файла маскируется до RAG.
 
-        Regression для Sprint 2.2: раньше ``/upload`` слал текст в RAG
+        Regression: раньше ``/upload`` слал текст в RAG
         без маскирования.
         """
         _enable_rag(monkeypatch)

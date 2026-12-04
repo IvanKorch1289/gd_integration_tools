@@ -1,4 +1,4 @@
-"""sample refactor: ``RetryPolicy`` moved в core/ai/.
+"""Sample refactor: ``RetryPolicy`` moved в core/ai/.
 
 TD-S65-W2 violations (35 core → other layers):
 - ``core/ai/agent_registry.py:113``: lazy ``from src.backend.dsl.workflow.spec import RetryPolicy``
@@ -26,6 +26,7 @@ class RetryPolicy(BaseModel):
     """Retry-настройки activity-шага (Temporal-совместимые).
 
     Originally из ``src/backend/dsl/workflow/spec/policies.py``.
+    Moved в ``core/ai/`` для устранения core→dsl reverse import
     violation (TD-S65-W2). dsl/workflow/spec/policies.py re-export'ит для
     backward compat.
     """

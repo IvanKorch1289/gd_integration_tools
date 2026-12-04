@@ -35,7 +35,7 @@ class CacheError(Exception):
 class CacheInvalidationPolicy(BaseModel):
     """Стратегия инвалидации кэша (Rule 12).
 
-    ttl + invalidation tag + namespace strategy.
+    Ttl + invalidation tag + namespace strategy.
     """
 
     default_ttl_seconds: int = Field(default=3600, ge=1, description="TTL по умолчанию")
@@ -50,7 +50,7 @@ class UnifiedCacheFacade(ABC):
     """Абстрактный фасад cache (Rule 1).
 
     Canonical interface для всего проекта. Production impl:
-    :class:`src.backend.services.cache.UnifiedCacheFacade` (,
+    :class:`src.backend.services.cache.UnifiedCacheFacade` (
     ADR-0352 Stage 2). Dev/test helper:
     :func:`src.backend.core.di.providers.cache.get_cache_facade`.
 

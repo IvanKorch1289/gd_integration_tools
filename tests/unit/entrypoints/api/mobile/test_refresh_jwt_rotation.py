@@ -1,4 +1,4 @@
-"""tests: JWT path refresh rotation integration.
+"""Tests: JWT path refresh rotation integration.
 
 Verifies that /auth/refresh in JWT mode enforces single-use of JWT jti:
 

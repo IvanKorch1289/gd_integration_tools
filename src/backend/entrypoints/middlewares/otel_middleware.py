@@ -1,4 +1,4 @@
-"""FastAPI OpenTelemetry middleware для auto-tracing HTTP-запросов.
+"""FastAPI OpenTelemetry middleware для auto-tracing HTTP-запросов (pure ASGI).
 
 Создаёт span `http.{METHOD} {path}` на каждый входящий HTTP-запрос,
 насыщает его стандартными HTTP- и app-атрибутами и распространяет
@@ -17,7 +17,7 @@
       чтобы downstream hops (webhook consumers, SSE clients) видели
       единый trace.
 
-design: OTEL tracing wrap через ``start_as_current_span``
+Design: OTEL tracing wrap через ``start_as_current_span``
 context manager. Span создаётся при start, response при finish. В
 pure ASGI — НЕ try/finally с response.return (нельзя в pure ASGI),
 а через send-wrapper, который injects traceparent в
@@ -219,7 +219,7 @@ class OtelMiddleware:
     def _inject_traceparent_to_headers(
         self, headers: list[tuple[bytes, bytes]]
     ) -> None:
-        """injects traceparent в список headers (in-place)."""
+        """Injects traceparent в список headers (in-place)."""
         if self._propagator is None:
             return
         carrier: dict[str, str] = {}
@@ -310,7 +310,7 @@ class OtelMiddleware:
 
     @staticmethod
     def _mark_error(span: Any, exc: BaseException) -> None:
-        """помечает span как error + records exception."""
+        """Помечает span как error + records exception."""
         try:
             from opentelemetry.trace import Status, StatusCode
 

@@ -1,4 +1,4 @@
-# ruff: noqa: F821 — `action_handler_registry` resolved via module-level __getattr__ proxy (Sprint 226)
+# ruff: noqa: F821 — `action_handler_registry` resolved via module-level __getattr__ proxy
 """Scheduled Reports Service — cron → action → export → deliver.
 
 Планирование отчётов: выполнить action, экспортировать результат
@@ -18,7 +18,7 @@ from src.backend.core.di.app_state import app_state_singleton
 from src.backend.core.logging import get_logger
 
 if TYPE_CHECKING:
-    # имя резолвится в runtime через module-level __getattr__
+    # Имя резолвится в runtime через module-level __getattr__
     # (_LAZY_MAP внизу файла); TYPE_CHECKING-импорт — статика для mypy.
     pass
 
@@ -137,7 +137,7 @@ class ScheduledReportsService:
             command = ActionCommandSchema(
                 action=report.action,
                 payload=report.payload,
-                # explicit system principal
+                # Explicit system principal
                 # для scheduler-driven actions (no user context — background
                 # scheduler triggered). Tier-1/2 actions теперь видят
                 # непустой principal для audit-trail.
@@ -235,7 +235,7 @@ def get_reports_service() -> ScheduledReportsService:
     raise NotImplementedError  # заменяется декоратором
 
 
-# lazy __getattr__ proxy for action_handler_registry
+# Lazy __getattr__ proxy for action_handler_registry
 _LAZY_MAP: dict[str, tuple[str, str]] = {
     "action_handler_registry": (
         "src.backend.dsl.commands.registry",

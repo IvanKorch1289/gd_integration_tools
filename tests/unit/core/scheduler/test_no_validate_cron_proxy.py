@@ -24,7 +24,7 @@ import pytest
 def test_validate_cron_expression_raises_attribute_error() -> None:
     """`core.scheduler.validate_cron_expression` raises AttributeError.
 
-    removed `__getattr__` block → `validate_cron_expression`
+    Removed `__getattr__` block → `validate_cron_expression`
     no longer accessible через core facade.
     """
     sys.modules.pop("src.backend.core.scheduler", None)
@@ -65,7 +65,7 @@ def test_caller_inline_imports_infrastructure() -> None:
     """`entrypoints/admin_cron.py` (1 caller) inline-imports
     `validate_cron_expression` напрямую из infrastructure.
 
-    removed core.scheduler __getattr__ → caller migrated.
+    Removed core.scheduler __getattr__ → caller migrated.
     """
     text = Path("src/backend/entrypoints/api/v1/endpoints/admin_cron.py").read_text(
         encoding="utf-8"

@@ -1,6 +1,6 @@
 """Tests for src.backend.dsl.engine.processors.express.reply.
 
-T3 coverage sprint: тесты для ``ExpressReplyProcessor.__init__``
+Тесты для ``ExpressReplyProcessor.__init__``
 (validation) и ``process()`` (reply via BotxMessage).
 """
 

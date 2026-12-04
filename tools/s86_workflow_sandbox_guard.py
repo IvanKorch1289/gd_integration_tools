@@ -21,7 +21,7 @@ Exit codes:
   1 — найдены violations (CI gate fail)
   2 — internal error
 
-MINIMAX: мигрирован с ``argparse`` на ``typer`` +
+Мигрирован с ``argparse`` на ``typer`` +
 ``rich`` (libraries > custom, per ADR-0084). Сохранены: typer-native entry +
 legacy ``main()`` callback для backward-compat с pre-existing scripts.
 """
@@ -155,7 +155,7 @@ def _main(
         help="Print scanned files.",
     ),
 ) -> None:
-    """workflow sandbox guard (Temporal CI gate)."""
+    """Workflow sandbox guard (Temporal CI gate)."""
     if ctx.invoked_subcommand is not None:
         return
 

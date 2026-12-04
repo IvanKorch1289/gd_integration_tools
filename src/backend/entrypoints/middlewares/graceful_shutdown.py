@@ -1,5 +1,6 @@
 """Graceful shutdown middleware (W1+W2, ledger REOPENED M5-#2).
 
+Создал BaseHTTPMiddleware-версию с тремя дефектами:
 1. не была зарегистрирована в ``MiddlewareRegistry`` (drain не работал);
 2. in-flight счётчик был инстанс-локальным и не инкрементировался —
    ``get_in_flight_count()`` всегда возвращал 0;
@@ -8,7 +9,7 @@
 
 pure-ASGI реализация (BaseHTTPMiddleware несовместим с проектным
 chain'ом на /docs, /redoc, /metrics — см. gzip_compression_excluding).
-единый глобальный ``_INFLIGHT_COUNTER`` (инкремент в ``__call__``).
+Единый глобальный ``_INFLIGHT_COUNTER`` (инкремент в ``__call__``).
 
 Drain вызывается из ``plugins/composition/lifecycle/shutdown.py``
 (step 0) — in-flight HTTP завершаются, пока подсистемы ещё живы.

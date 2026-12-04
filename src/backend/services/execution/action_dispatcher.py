@@ -1,4 +1,4 @@
-# ruff: noqa: F821 — `action_handler_registry` resolved via module-level __getattr__ proxy (Sprint 226)
+# ruff: noqa: F821 — `action_handler_registry` resolved via module-level __getattr__ proxy
 """Реализация ActionDispatcher / ActionGatewayDispatcher (W14.1, W14.1.C).
 
 Двойной контракт:
@@ -67,7 +67,7 @@ def __getattr__(name: str) -> Any:
     raise AttributeError(f"module {__name__!r} has no attribute {name!r}")
 
 
-# explicit eager import to fix proxy not firing in pytest context.
+# Explicit eager import to fix proxy not firing in pytest context.
 # The __getattr__ proxy works for direct attribute access (module.attr) but
 # NOT for free-variable references in method bodies (def __init__: self._x = bar)
 # when the module is loaded via pytest's importlib mode. The proxy caching
@@ -245,8 +245,8 @@ class DefaultActionDispatcher(ActionDispatcher, ActionGatewayDispatcher):
         command = ActionCommandSchema(
             action=action,
             payload=dict(payload),
-            # пробрасываем principal/permissions из DispatchContext
-            # в ActionCommandSchema.meta (parity с cycle 24/34/35).
+            # Пробрасываем principal/permissions из DispatchContext
+            # в ActionCommandSchema.meta.
             meta=ActionCommandMetaSchema(
                 principal=context.principal, permissions=list(context.permissions)
             ),

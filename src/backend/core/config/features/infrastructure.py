@@ -1,35 +1,42 @@
-"""Mixed-domain feature-flags (T1.3.17 split from core.config.features.__init__).
+"""Флаги функциональности: смешанный домен — AI/RAG-инфраструктура, ingest, sandbox, frontend, rule engine.
 
-Извлечено 25 flags:
-- AI+RAG (8):
-  - rag_cache_l3_retrieval_invalidation
-  - multipart_rag_ingest
-  - multimodal_rag_docling
-  - langgraph_postgres_checkpoint
-  - dsl_expose_mcp
-  - rlm_hierarchical_memory
-  - unmask_pii_enabled
-  - langfuse_mcp_prompt
-- Frontend (3):
-  - frontend_workflow_logs_page
-- Rule Engine persistence (1):
-  - rule_engine_hot_reload (Rule Engine finale)
-- HTTP/3 + WebTransport (1):
-  - http3_enabled (HTTP/3 opt-in)
-- GAP closure (7):
-  - route_loader_hot_reload (GAP-DSL-1)
-  - streamlit_page_renumber (GAP-DSL-2)
-  - hitl_panel_enabled (GAP-WF-4.5)
-  - tenant_token_budget_enabled (GAP-3.2)
-  - saml_sp_initiated_enabled (GAP-1.5)
-  - lazy_processor_loading (GAP-PERF-6.3)
-  - clickhouse_bulk_writer_enabled (GAP-INF-2.3)
-- DSL Blueprint + DX Wizards (5):
-  - compression_brotli
-  - dsl_complexity_check_blocking
-  - mock_llm_enabled
-  - dsl_jinja_macros
-  - dsl_step_trace
+Поля — default-OFF; переменная окружения = ``FEATURE_<ИМЯ_ПОЛЯ>``.
+Миксин ``InfrastructureFlags`` входит в :class:`FeatureFlags` через множественное наследование.
+
+AI+RAG:
+- ``rag_cache_l3_retrieval_invalidation``
+- ``multipart_rag_ingest``
+- ``multimodal_rag_docling``
+- ``langgraph_postgres_checkpoint``
+- ``dsl_expose_mcp``
+- ``rlm_hierarchical_memory``
+- ``unmask_pii_enabled``
+- ``langfuse_mcp_prompt``
+
+Frontend:
+- ``frontend_workflow_logs_page``
+
+Rule Engine persistence:
+- ``rule_engine_hot_reload`` (Rule Engine finale)
+
+HTTP/3 + WebTransport:
+- ``http3_enabled`` (HTTP/3 opt-in)
+
+GAP closure:
+- ``route_loader_hot_reload`` (GAP-DSL-1)
+- ``streamlit_page_renumber`` (GAP-DSL-2)
+- ``hitl_panel_enabled`` (GAP-WF-4.5)
+- ``tenant_token_budget_enabled`` (GAP-3.2)
+- ``saml_sp_initiated_enabled`` (GAP-1.5)
+- ``lazy_processor_loading`` (GAP-PERF-6.3)
+- ``clickhouse_bulk_writer_enabled`` (GAP-INF-2.3)
+
+DSL Blueprint + DX Wizards:
+- ``compression_brotli``
+- ``dsl_complexity_check_blocking``
+- ``mock_llm_enabled``
+- ``dsl_jinja_macros``
+- ``dsl_step_trace``
 """
 
 from __future__ import annotations
@@ -39,27 +46,14 @@ from pydantic_settings import BaseSettings, SettingsConfigDict
 
 
 class InfrastructureFlags(BaseSettings):
-    """Mixed-domain feature-flags: AI+RAG + K5 Frontend +
-    Rule Engine + HTTP/3 + GAP closure +
-    DSL Blueprint + DX Wizards. Owner: K3 DSL/Workflow,
-    K4 AI/RAG, K5 Frontend, K1 Security, K2 Infra.
-
-    P, извлечено из monolithic ``core.config.features.FeatureFlags``.
-
-    Re-export в ``__init__.py``:
-        from src.backend.core.config.features.infrastructure import InfrastructureFlags
-        class FeatureFlags(..., InfrastructureFlags, ...):
-            ...
-
-    Env-var prefix: ``FEATURE_``.
-    """
+    """Смешанный домен — AI/RAG-инфраструктура, ingest, sandbox, frontend, rule engine — mixin :class:`FeatureFlags`."""
 
     model_config = SettingsConfigDict(env_prefix="FEATURE_", extra="forbid")
 
-    # ─── — К4 AI+RAG ─────────────────────────────────────────────
+    # ─── К4 AI+RAG ─────────────────────────────────────────────
     rag_cache_l3_retrieval_invalidation: bool = Field(
         default=True,
-        title="K4 S5 W1: L3 retrieval cache + Redis pub/sub invalidation",
+        title="L3 retrieval cache + Redis pub/sub invalidation",
         description=(
             "K4 Sprint 5 Wave 1. Owner: K4 AI/RAG. ETA: S5-W1. "
             "Активирует L3 retrieval-graph cache + cross-instance invalidation "
@@ -69,7 +63,7 @@ class InfrastructureFlags(BaseSettings):
 
     multipart_rag_ingest: bool = Field(
         default=True,
-        title="K4 W1: Bulk RAG ingest endpoint + Streamlit UI (multipart/form-data)",
+        title="Bulk RAG ingest endpoint + Streamlit UI (multipart/form-data)",
         description=(
             "S19 K4 W1. Owner: K4 AI/RAG. "
             "Активирует POST /api/v1/rag/bulk-ingest endpoint, который принимает "
@@ -82,7 +76,7 @@ class InfrastructureFlags(BaseSettings):
 
     multimodal_rag_docling: bool = Field(
         default=True,
-        title="K4 S5 W3: Multimodal RAG (docling + PaddleOCR/EasyOCR)",
+        title="Multimodal RAG (docling + PaddleOCR/EasyOCR)",
         description=(
             "K4 Sprint 5 Wave 3. Owner: K4 AI/RAG. ETA: S5-W3. "
             "Активирует MultimodalRAGService с docling document parsing и "
@@ -92,7 +86,7 @@ class InfrastructureFlags(BaseSettings):
 
     langgraph_postgres_checkpoint: bool = Field(
         default=False,
-        title="K4 S5 W2: LangGraph Postgres checkpoints (AsyncPostgresSaver)",
+        title="LangGraph Postgres checkpoints (AsyncPostgresSaver)",
         description=(
             "P0 fix (2026-10-14): AsyncPostgresSaver удалён (Proposal 3, commit 00cba5a71). "
             "Flag default=False — checkpoint functionality недоступен. "
@@ -105,7 +99,7 @@ class InfrastructureFlags(BaseSettings):
 
     dsl_expose_mcp: bool = Field(
         default=True,
-        title="K4 S5 W8: DSL expose_mcp = true в route.toml + MCP auto-registration",
+        title="DSL expose_mcp = true в route.toml + MCP auto-registration",
         description=(
             "K4 Sprint 5 Wave 8. Owner: K4 AI/RAG. ETA: S5-W8. "
             "Активирует expose_mcp директиву в route.toml для автоматической "
@@ -115,7 +109,7 @@ class InfrastructureFlags(BaseSettings):
 
     rlm_hierarchical_memory: bool = Field(
         default=True,
-        title="K4 S5 W4: RLM-toolkit MemGPT-style hierarchical memory",
+        title="RLM-toolkit MemGPT-style hierarchical memory",
         description=(
             "K4 Sprint 5 Wave 4. Owner: K4 AI/RAG. ETA: S5-W4. "
             "Активирует RLM hierarchical memory (working/recall/archival tiers)."
@@ -124,7 +118,7 @@ class InfrastructureFlags(BaseSettings):
 
     unmask_pii_enabled: bool = Field(
         default=True,
-        title="K4 S5 W6: .unmask_pii (vault-key restore) processor",
+        title=".unmask_pii (vault-key restore) processor",
         description=(
             "K4 Sprint 5 Wave 6. Owner: K4 AI/RAG. ETA: S5-W6. "
             "Активирует UnmaskPiiProcessor — обратная операция к mask_pii через vault-key."
@@ -133,7 +127,7 @@ class InfrastructureFlags(BaseSettings):
 
     langfuse_mcp_prompt: bool = Field(
         default=True,
-        title="K4 S5 W8: LangFuse prompts → @mcp.prompt auto-registration",
+        title="LangFuse prompts → @mcp.prompt auto-registration",
         description=(
             "K4 Sprint 5 Wave 8. Owner: K4 AI/RAG. ETA: S5-W8. "
             "Активирует автоматическую регистрацию LangFuse prompts как MCP prompts."
@@ -143,9 +137,9 @@ class InfrastructureFlags(BaseSettings):
     # ─── AI2 — Sandbox safety ───────────────────────────────────
     ai_in_process_sandbox_disabled: bool = Field(
         default=True,
-        title="S33: Block InProcessAgentSandbox (zero isolation) by default",
+        title="Block InProcessAgentSandbox (zero isolation) by default",
         description=(
-            "Cycle 33 AI2: process_pool/E2B should be the only available "
+            "AI2: process_pool/E2B should be the only available "
             "sandbox backends in production. InProcessAgentSandbox runs in "
             "the parent process with same memory + file descriptors — a "
             "compromised agent = full host access. This flag is checked at "
@@ -155,12 +149,12 @@ class InfrastructureFlags(BaseSettings):
         ),
     )
 
-    # ─── — Mobile BFF demo-auth security gate ────────────────
+    # ─── Mobile BFF demo-auth security gate ────────────────
     mobile_demo_auth_enabled: bool = Field(
         default=False,
-        title="S91: Mobile BFF demo-auth (mobile:<user_id>:<token> format) — default OFF for prod safety",
+        title="Mobile BFF demo-auth (mobile:<user_id>:<token> format) — default OFF for prod safety",
         description=(
-            "D-AUDIT-9101 fix (cycle 91, API-P0-005): Mobile BFF "
+            "D-AUDIT-9101 fix (API-P0-005): Mobile BFF "
             "(_verify_mobile_token в entrypoints/api/mobile/router.py) "
             "принимает ЛЮБОЙ bearer token формата 'mobile:<user_id>:<token>' "
             "без валидации — fail-OPEN auth. Production трафик: любой "
@@ -169,17 +163,17 @@ class InfrastructureFlags(BaseSettings):
             "dev_light / dev / staging могут включить через "
             "FEATURE_MOBILE_DEMO_AUTH_ENABLED=true. JWT-validation "
             "with mobile-specific claims (device_id, tenant_id) "
-            "implemented in S46 W1 (MobileJwtVerifier) — enable "
+            "(MobileJwtVerifier) — enable "
             "with FEATURE_MOBILE_JWT_ENABLED=true."
         ),
     )
 
-    # ─── — Token budget fail-closed safety ─────────────────────
+    # ─── Token budget fail-closed safety ─────────────────────
     token_budget_fail_closed: bool = Field(
         default=False,
-        title="S36: Force TokenBudget to fail-closed on backend errors",
+        title="Force TokenBudget to fail-closed on backend errors",
         description=(
-            "Cycle 36: when enabled, overrides per-tenant fail_mode='open' "
+            "When enabled, overrides per-tenant fail_mode='open' "
             "and forces TokenBudget.reserve() to raise BudgetBackendUnavailable "
             "on Redis outage instead of silently skipping. Use this in "
             "production to prevent unbounded LLM spend when budget backend "
@@ -188,12 +182,12 @@ class InfrastructureFlags(BaseSettings):
         ),
     )
 
-    # ─── — Mobile JWT revocation fail-closed (M1-#2) ──────────
+    # ─── Mobile JWT revocation fail-closed (M1-#2) ──────────
     mobile_jwt_revoc_fail_closed: bool = Field(
         default=True,
-        title="S49 M1-#2: Mobile JWT revocation fail-CLOSED on Redis outage",
+        title="Mobile JWT revocation fail-CLOSED on Redis outage",
         description=(
-            "S49 M1-#2 swarm audit (A9 Security #2 / A1 Core #1): default "
+            "(A9 Security #2 / A1 Core #1): default "
             "fail-CLOSED для mobile_jwt revocation check при недоступности "
             "Redis. True (production) — JwtVerificationError raised, "
             "отозванный JWT остаётся невалидным. False (explicit dev/test "
@@ -203,10 +197,10 @@ class InfrastructureFlags(BaseSettings):
         ),
     )
 
-    # ─── — К5 Frontend ───────────────────────────────────────────
+    # ─── К5 Frontend ───────────────────────────────────────────
     frontend_workflow_logs_page: bool = Field(
         default=True,
-        title="K5 S5 W1: Streamlit 50_Workflow_Logs.py + APIClient list_step_logs",
+        title="Streamlit 50_Workflow_Logs.py + APIClient list_step_logs",
         description=(
             "K5 Sprint 5 Wave 1. Owner: K5 Frontend. ETA: S5-W1. "
             "Активирует страницу 50_Workflow_Logs.py — фильтр workflow/tenant/date "
@@ -216,10 +210,10 @@ class InfrastructureFlags(BaseSettings):
 
     rpa_ocr_enabled: bool = Field(
         default=True,
-        title="S18 W0: pytesseract OCR processor (services/rpa/ocr_processor)",
+        title="Pytesseract OCR processor (services/rpa/ocr_processor)",
         description=(
             "Sprint 18 W0 [wave:s18/w0-goal-driven-sweep-2-ocr]. "
-            "Owner: K3 RPA. Активирует OCRProcessor поверх pytesseract "
+            "Активирует OCRProcessor поверх pytesseract "
             "(extras [rpa-ocr], требует Tesseract на хосте). При False — "
             "OCRProcessor.from_environment() возвращает NoOpOCRProcessor. "
             "NB: описание раньше утверждало «Default-OFF до staging-smoke», "
@@ -230,20 +224,20 @@ class InfrastructureFlags(BaseSettings):
 
     cdc_enabled: bool = Field(
         default=True,
-        title="S18 W0: включить CDC backends (Poll/Listen-Notify/Debezium)",
+        title="Включить CDC backends (Poll/Listen-Notify/Debezium)",
         description=(
             "Sprint 18 W0 [wave:s18/w0-goal-driven-sweep-7-cdc-status-doc]. "
-            "Owner: K2 Platform. При False CDC-source'ы не активируются в "
+            "При False CDC-source'ы не активируются в "
             "lifespan. PollCDCBackend, ListenNotifyCDCBackend, "
             "DebeziumEventsCDCBackend (aiokafka) готовы к production. "
             "Default-OFF до явного staging-smoke."
         ),
     )
 
-    # ─── — DSL Blueprint Expansion + DX Wizards ─────────────────
+    # ─── DSL Blueprint Expansion + DX Wizards ─────────────────
     compression_brotli: bool = Field(
         default=True,
-        title="K2 S10 W2: BrotliCompressionMiddleware (Accept-Encoding: br)",
+        title="BrotliCompressionMiddleware (Accept-Encoding: br)",
         description=(
             "K2 Sprint 10 Wave 2 (wave:s10/k2-w2-brotli-compression). "
             "Owner: K2 Resilience+Perf. ETA: S10-W2. "
@@ -255,7 +249,7 @@ class InfrastructureFlags(BaseSettings):
 
     dsl_complexity_check_blocking: bool = Field(
         default=True,
-        title="K3 S10 W2: dsl-complexity-check blocking gate в CI",
+        title="Dsl-complexity-check blocking gate в CI",
         description=(
             "K3 Sprint 10 Wave 2 (wave:s10/k3-w2-dsl-complexity-budget). "
             "Owner: K3 DSL+Workflow. ETA: S10-W2. "
@@ -268,7 +262,7 @@ class InfrastructureFlags(BaseSettings):
 
     mock_llm_enabled: bool = Field(
         default=True,
-        title="K4 S10 W1: Mock-LLM provider (deterministic, cost=0)",
+        title="Mock-LLM provider (deterministic, cost=0)",
         description=(
             "K4 Sprint 10 Wave 1 (wave:s10/k4-w1-mock-llm-provider). "
             "Owner: K4 AI+RAG. ETA: S10-W1. "
@@ -281,7 +275,7 @@ class InfrastructureFlags(BaseSettings):
 
     dsl_jinja_macros: bool = Field(
         default=True,
-        title="K3 S10 W7: Jinja2-over-YAML loader (macros + include)",
+        title="Jinja2-over-YAML loader (macros + include)",
         description=(
             "K3 Sprint 10 Wave 7 (wave:s10/k3-w7-dsl-jinja-macros). "
             "Owner: K3 DSL+Workflow. ETA: S10-W7. "
@@ -295,7 +289,7 @@ class InfrastructureFlags(BaseSettings):
 
     dsl_step_trace: bool = Field(
         default=True,
-        title="K3 S10 W8: StepTrace + OTel span attributes для processors",
+        title="StepTrace + OTel span attributes для processors",
         description=(
             "K3 Sprint 10 Wave 8 (wave:s10/k3-w8-dsl-step-tracing). "
             "Owner: K3 DSL+Workflow. ETA: S10-W8. "
@@ -306,10 +300,10 @@ class InfrastructureFlags(BaseSettings):
         ),
     )
 
-    # ─── — Rule Engine persistence ───────────────────────────────
+    # ─── Rule Engine persistence ───────────────────────────────
     rule_engine_hot_reload: bool = Field(
         default=True,
-        title="K3 S8: hot-reload ruleset из БД через rule-engine registry",
+        title="Hot-reload ruleset из БД через rule-engine registry",
         description=(
             "K3 Sprint 8 (wave:s8/k3-rule-engine-finale). Owner: K3 DSL/Workflow. "
             "Активирует периодическую инвалидацию кэша RuleEngineRegistry "
@@ -319,10 +313,10 @@ class InfrastructureFlags(BaseSettings):
         ),
     )
 
-    # ─── — HTTP/3 + WebTransport opt-in ──────────────────────────
+    # ─── HTTP/3 + WebTransport opt-in ──────────────────────────
     http3_enabled: bool = Field(
         default=True,
-        title="K3 S8: HTTP/3 + WebTransport entrypoint (aioquic)",
+        title="HTTP/3 + WebTransport entrypoint (aioquic)",
         description=(
             "K3 Sprint 8 (wave:s8/k3-http3-opt-in). Owner: K3 DSL/Workflow. "
             "Запускает дополнительный HTTP/3 endpoint поверх QUIC через "
@@ -333,13 +327,13 @@ class InfrastructureFlags(BaseSettings):
         ),
     )
 
-    # ─── — GAP closure feature flags ─────────────────────────────
+    # ─── GAP closure feature flags ─────────────────────────────
     route_loader_hot_reload: bool = Field(
         default=True,
-        title="K3 S9 W1: RouteLoader hot-reload full-cycle (GAP-DSL-1)",
+        title="RouteLoader hot-reload full-cycle (GAP-DSL-1)",
         description=(
             "K3 Sprint 9 Wave 1 (wave:s9/k3-w1-route-loader-hot-reload). "
-            "Owner: K3 DSL+Workflow. ETA: S9 W1. Активирует watchfiles-driven "
+            "Активирует watchfiles-driven "
             "перезагрузку routes/<name>/*.dsl.yaml без рестарта процесса. "
             "DoD: `make verify-hot-reload` < 3000ms для 50 routes. "
             "default-OFF в prod; включён в dev_light profile. GAP-DSL-1."
@@ -348,10 +342,10 @@ class InfrastructureFlags(BaseSettings):
 
     streamlit_page_renumber: bool = Field(
         default=True,
-        title="K5 S9 W2: Streamlit pages renumbering (GAP-DSL-2)",
+        title="Streamlit pages renumbering (GAP-DSL-2)",
         description=(
             "K5 Sprint 9 Wave 2 (wave:s9/k5-w2-streamlit-page-renumber). "
-            "Owner: K5 Frontend. Активирует новую схему нумерации Streamlit "
+            "Активирует новую схему нумерации Streamlit "
             "pages: DSL 30-39 / AI 40-49 / Ops 50-59 / Admin 60-69. "
             "Включается после rollout документации routing-guide. GAP-DSL-2."
         ),
@@ -359,7 +353,7 @@ class InfrastructureFlags(BaseSettings):
 
     hitl_panel_enabled: bool = Field(
         default=True,
-        title="K3 S9: HITL (Human-in-the-Loop) panel для workflow (GAP-WF-4.5)",
+        title="HITL (Human-in-the-Loop) panel для workflow (GAP-WF-4.5)",
         description=(
             "K3 Sprint 9 (wave:s9/k3-hitl-panel). Owner: K3 DSL+Workflow. "
             "Активирует Streamlit-страницу для approval/reject ручных шагов "
@@ -370,7 +364,7 @@ class InfrastructureFlags(BaseSettings):
 
     tenant_token_budget_enabled: bool = Field(
         default=True,
-        title="K4 S9: Token budget per tenant для AI/LLM (GAP-3.2)",
+        title="Token budget per tenant для AI/LLM (GAP-3.2)",
         description=(
             "K4 Sprint 9 (wave:s9/k4-tenant-token-budget). Owner: K4 AI/Data. "
             "Активирует per-tenant квоты на токены LLM (prompt+completion) "
@@ -381,7 +375,7 @@ class InfrastructureFlags(BaseSettings):
 
     saml_sp_initiated_enabled: bool = Field(
         default=True,
-        title="K1 S9: SAML SP-initiated SSO (GAP-1.5)",
+        title="SAML SP-initiated SSO (GAP-1.5)",
         description=(
             "K1 Sprint 9 (wave:s9/k1-saml-sp-initiated). Owner: K1 Security. "
             "Активирует /saml/login endpoint (SP-initiated flow) дополнительно "
@@ -392,7 +386,7 @@ class InfrastructureFlags(BaseSettings):
 
     lazy_processor_loading: bool = Field(
         default=True,
-        title="K3 S9: Lazy processor loading (GAP-PERF-6.3)",
+        title="Lazy processor loading (GAP-PERF-6.3)",
         description=(
             "K3 Sprint 9 (wave:s9/k3-lazy-processor-loading). Owner: K3 DSL. "
             "Активирует lazy-import процессоров через ProcessorRegistry (только "
@@ -403,7 +397,7 @@ class InfrastructureFlags(BaseSettings):
 
     clickhouse_bulk_writer_enabled: bool = Field(
         default=True,
-        title="K2 S9: ClickHouse bulk writer (GAP-INF-2.3)",
+        title="ClickHouse bulk writer (GAP-INF-2.3)",
         description=(
             "K2 Sprint 9 (wave:s9/k2-clickhouse-bulk-writer). Owner: K2 Infra. "
             "Активирует batch-аккумулятор для ClickHouse INSERT (5000 rows / "
@@ -412,12 +406,12 @@ class InfrastructureFlags(BaseSettings):
         ),
     )
 
-    # ───: missing flags referenced in production ────────
+    # ─── missing flags referenced in production ────────
     httpx_unified_transport: bool = Field(
         default=False,
         title="K-Infrastructure: единый httpx transport (outbound HTTP)",
         description=(
-            "Cycle 101 L4: production http_httpx.py читает "
+            "Production http_httpx.py читает "
             "``httpx_unified_transport`` (default-OFF — legacy aiohttp transport). "
             "Default False — backward compat с существующими httpx-клиентами."
         ),
@@ -426,7 +420,7 @@ class InfrastructureFlags(BaseSettings):
         default=False,
         title="K-Infrastructure: outbox-stuck monitor (worker deadlock detection)",
         description=(
-            "Cycle 101 L4: production stuck_monitor.py + startup.py читают "
+            "Production stuck_monitor.py + startup.py читают "
             "``stuck_monitor_enabled`` (default-OFF). Deadlock-detection для "
             "outbox workers — алертит если worker не отвечает N секунд."
         ),
@@ -437,7 +431,7 @@ class InfrastructureFlags(BaseSettings):
         default=False,
         title="K-Workflow: Temporal Worker runtime в production lifespan (D-A8-04)",
         description=(
-            "D-A8-04 fix (cycle 1): wire TemporalWorkerRuntime в "
+            "D-A8-04 fix: wire TemporalWorkerRuntime в "
             "setup_infra/lifecycle.starting_operations. Default-OFF — "
             "production продолжает использовать pg-runner path до "
             "staging-smoke Temporal-кластера. При True — стартует "
@@ -446,12 +440,12 @@ class InfrastructureFlags(BaseSettings):
         ),
     )
 
-    # ─── — Temporal Worker Versioning (D172) ────────
+    # ─── Temporal Worker Versioning (D172) ────────
     temporal_worker_versioning_enabled: bool = Field(
         default=False,
         title="K-Workflow: Temporal Worker Versioning (deployment_config)",
         description=(
-            "S180 P0-4 (S36 multi-agent audit). Worker Versioning helper "
+            "(multi-agent audit). Worker Versioning helper "
             "exists (infrastructure/workflow/versioning/worker_versioning.py) "
             "but WorkerVersioningHelper всегда создавался с use_versioning=False "
             "(default) — production scaffolding без behavior. Этот флаг "

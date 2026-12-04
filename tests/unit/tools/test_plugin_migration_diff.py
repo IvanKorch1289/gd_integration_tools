@@ -1,4 +1,4 @@
-"""unit-тесты ``MigrationDiffer`` + render_guide."""
+"""Unit-тесты ``MigrationDiffer`` + render_guide."""
 
 from __future__ import annotations
 

@@ -34,7 +34,7 @@ router = APIRouter(prefix="/admin/routes", tags=["Admin / DSL Parallelism"])
 )
 async def parallelism_report(name: str) -> dict[str, Any]:
     """Возвращает :class:`ParallelismReport` для указанного маршрута."""
-    # S260 re-audit: previous import was BROKEN (line 37:
+    # Previous import was BROKEN (line 37:
     # `from ...extensions import # NOTE: ...` — syntax error: import
     # statement with comment-only, no actual names). Sprint D.3-D.4
     # refactor (1bb76b0a) added extensions facade but missed this

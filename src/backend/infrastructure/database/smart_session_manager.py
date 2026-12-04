@@ -112,7 +112,7 @@ class SmartSessionManager:
         # Состояние circuit-breaker для replica.
         self._consecutive_failures = 0
         self._breaker_open_until: float = 0.0
-        # lag-budget routing.
+        # Lag-budget routing.
         self._lag_budget_bytes = lag_budget_bytes
         self._lag_check_interval = lag_check_interval_seconds
         self._last_lag_check: float = 0.0
@@ -208,7 +208,7 @@ class SmartSessionManager:
         if self.replica_breaker_open:
             _logger.debug("smart_session.replica_breaker_open: fallback to primary")
             return self._primary, False
-        # lag-budget routing — проверяем lag при multi_replica_failover.
+        # Lag-budget routing — проверяем lag при multi_replica_failover.
         if await self._should_check_lag():
             await self._update_lag_status()
         if self._lag_exceeded:

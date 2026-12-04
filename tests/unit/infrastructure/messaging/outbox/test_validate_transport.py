@@ -96,7 +96,7 @@ async def _write_inline(
 async def test_write_within_session_default_transport(
     session_factory: async_sessionmaker[AsyncSession],
 ) -> None:
-    """Default transport = 'other' (backwards compat с S80 W3)."""
+    """Default transport = 'other' (backwards compat)."""
     async with session_factory() as session:
         msg_id = await _write_inline(session, topic="test.topic")
         await session.commit()

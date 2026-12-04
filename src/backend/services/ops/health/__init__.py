@@ -1,5 +1,6 @@
 """Processor health-check subpackage.
 
+(MINIMAX plan): извлечено из
 ``services/ops/health.py`` (609 LOC god-module) в package с 4 cohesion
 submodules (см. ADR-0329).
 

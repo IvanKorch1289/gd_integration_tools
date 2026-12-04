@@ -1,7 +1,5 @@
 """DSL Linter — расширенный валидатор route.toml + *.dsl.yaml.
 
-Wave ````.
-
 Назначение: статически проверить пару (``route.toml``, ``*.dsl.yaml``) и
 плагин-namespace ``extensions/<name>/dsl/`` на следующие классы ошибок:
 
@@ -747,7 +745,7 @@ def lint_path(path: Path, *, strict: bool = False) -> list[LintIssue]:
 def main(argv: list[str] | None = None) -> int:
     """CLI entrypoint: ``manage.py dsl lint <path>``.
 
-    Migrated: argparse → typer + rich (of 5).
+    Migrated: argparse → typer + rich.
     Backward compat: argv list support + typer-driven CLI mode.
     """
     console = Console(file=sys.stderr)
@@ -792,9 +790,9 @@ def main(argv: list[str] | None = None) -> int:
                 }
                 for iss in issues
             ]
-            # stdout write для CLI --json output (test_cli_json_output).
+            # Stdout write для CLI --json output (test_cli_json_output).
             # Раньше payload silence'ился через ``_ = payload`` (запланирован
-            # TODO в cycle 9), но test продолжал ждать stdout → fail.
+            # TODO), но test продолжал ждать stdout → fail.
             click.echo(json.dumps(payload, ensure_ascii=False, indent=2))
         else:
             for iss in issues:
@@ -815,7 +813,7 @@ def main(argv: list[str] | None = None) -> int:
 
     # Programmatic API (для `manage.py dsl lint <path>` + тестов).
     if argv is not None:
-        # Backward compat path: parse argv list (для S62 W3 batch 3 call sites).
+        # Backward compat path: parse argv list (для программных вызовов).
         path_arg = Path(argv[0]) if argv else None
         strict = "--strict" in argv
         as_json = "--json" in argv

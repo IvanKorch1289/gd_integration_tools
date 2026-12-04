@@ -21,7 +21,7 @@ __all__ = ("start_dsl_yaml_watcher", "stop_dsl_yaml_watcher")
 
 
 async def start_dsl_yaml_watcher(app: FastAPI) -> None:
-    """поднимает ``DSLYamlWatcher`` под флагом dsl.hot_reload_enabled.
+    """Поднимает ``DSLYamlWatcher`` под флагом dsl.hot_reload_enabled.
 
     Watcher отслеживает ``dsl_routes/`` и атомарно перезагружает Pipeline'ы
     при изменении файлов. На dev_light/тестах флаг по умолчанию выключен —

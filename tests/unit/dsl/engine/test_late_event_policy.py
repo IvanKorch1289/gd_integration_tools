@@ -1,4 +1,4 @@
-"""Unit-тесты для apply_late_policy (W14.3,
+"""Unit-тесты для apply_late_policy (W14.3).
 
 ``late_event_policy.py`` — 69-LOC модуль, реализующий 3 стратегии
 обработки late events в DSL watermark pipeline:

@@ -1,4 +1,4 @@
-"""Unit tests for S172 M1.1 WS auth facade.
+"""Unit tests for WS auth facade.
 
 Tests:
 - ``extract_credential`` semantics (subprotocol / cookie / query / no credential).

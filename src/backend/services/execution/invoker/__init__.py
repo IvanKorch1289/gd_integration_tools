@@ -1,4 +1,4 @@
-"""Invoker package.
+"""Invoker package (decomp from invoker/__init__.py 446 LOC).
 
 2 classes + 7 funcs -> 3 files (per-concern):
 - ``types.py``: InvocationMode (enum-like)

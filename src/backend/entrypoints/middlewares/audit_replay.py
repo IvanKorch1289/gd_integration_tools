@@ -1,6 +1,6 @@
 # ruff: noqa: S311 — false positive (non-cryptographic random: backoff/load balancing/sampling)
 
-"""Audit Replay Middleware — record request/response в Redis stream.
+"""Audit Replay Middleware — record request/response в Redis stream (pure ASGI).
 
 Используется для:
 - Debug production incidents (re-run historical requests)
@@ -12,7 +12,7 @@ Multi-instance safe: все данные пишутся в Redis (centralized st
 Storage: Redis stream "audit:requests" с TTL retention.
 Replay UI: Streamlit page (планируется).
 
-critical: body buffering + body re-injection.
+Critical: body buffering + body re-injection.
 Audit middleware должен:
 1. Прочитать body (через receive() chunks в pure ASGI).
 2. Передать downstream (handler может читать body повторно).
@@ -123,7 +123,7 @@ class AuditReplayMiddleware:
             # После replay — настоящий receive. Повторять «http.request» по
             # кругу нельзя: Starlette ждёт disconnect в цикле и без реального
             # события крутится без await-точки, блокируя event loop; а
-            # фабрикованный disconnect обрывает поток ответа..
+            # фабрикованный disconnect обрывает поток ответа.
             return await receive()
 
         # Capture response для audit record.
@@ -149,7 +149,7 @@ class AuditReplayMiddleware:
 
     @staticmethod
     async def _collect_body(receive: Receive) -> bytes:
-        """Collect body chunks через receive (helper).
+        """Collect body chunks через receive() (helper).
 
         Prod-fix 2026-09-09 (M6-#3): каждый chunk ждём с bounded timeout.
         Если body уже потреблён выше по цепочке (например, промежуточным

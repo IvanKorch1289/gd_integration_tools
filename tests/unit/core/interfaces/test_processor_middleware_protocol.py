@@ -1,4 +1,4 @@
-"""iteration 10: P1-14 Protocol conformance test.
+"""Iteration 10: P1-14 Protocol conformance test.
 
 Verifies that :class:`core.interfaces.middleware.ProcessorMiddleware` is
 correctly implemented by both DSL and observability middlewares. This is an

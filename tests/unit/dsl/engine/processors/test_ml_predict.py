@@ -1,7 +1,4 @@
-"""Тесты: MLPredictProcessor — DSL step для ML-инференса.
-
-Wave: ````.
-"""
+"""Тесты: MLPredictProcessor — DSL step для ML-инференса."""
 
 from __future__ import annotations
 

@@ -68,7 +68,7 @@ class CredentialProvider:
     async def get(self, name: str, *, actor: str = "system") -> ResolvedCredential:
         """Получить credentials с caching + audit-emit.
 
-        docstring claim "Audit-emit события при каждом обращении"
+        Docstring claim "Audit-emit события при каждом обращении"
         теперь выполнен — emit'им ``secret.access`` audit event на cache hit,
         cache miss и failure. Содержимое секрета НИКОГДА не включается в
         payload (только метаданные: имя, ref, actor, cache_status).

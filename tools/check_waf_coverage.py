@@ -20,7 +20,7 @@ Allowlist живёт в ``tools/check_waf_coverage_allowlist.txt`` —
 * exit-code 1 если найдены violations не из allowlist;
 * ``--strict`` игнорирует allowlist (CI/release-gate).
 
-миграция argparse → typer+rich. CLI interface (имена флагов,
+Миграция argparse → typer+rich. CLI interface (имена флагов,
 exit-коды) preserved для backward compat.
 """
 

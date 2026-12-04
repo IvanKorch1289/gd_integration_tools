@@ -7,7 +7,7 @@
 ``core/audit/facade → services/audit`` layer violation (2 violations:
 ``__init__.py`` + ``_base.py``).
 
-переносим класс сюда, в ``core/audit/facade/`` (канонический домен
+Переносим класс сюда, в ``core/audit/facade/`` (канонический домен
 по ADR-0190 + design). ``services/audit/audit_service.py`` остаётся
 как thin backward-compat re-export — не ломает 14 существующих consumers.
 

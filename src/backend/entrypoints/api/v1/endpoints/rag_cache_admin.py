@@ -36,7 +36,7 @@ def record_invalidation_event(event: dict[str, Any]) -> None:
     _EVENTS_RING.append({"ts": datetime.now(UTC).isoformat(), **event})
 
 
-# прямой вызов канонического resolver'а из core/di/app_state.
+# Прямой вызов канонического resolver'а из core/di/app_state.
 _get_three_tier_cache = get_three_tier_rag_cache_from_state
 
 

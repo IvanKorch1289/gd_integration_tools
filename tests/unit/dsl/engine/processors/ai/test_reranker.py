@@ -22,7 +22,7 @@ class TestRerankerProcessor:
         exchange.properties = {}
         exchange.set_property = MagicMock()
 
-        # patch the feature_flags module attribute directly
+        # Patch the feature_flags module attribute directly
         # (lazy import + module side_effect unreliable across pytest versions).
         with patch(
             "src.backend.core.config.features.feature_flags.reranking_pipeline_enabled",

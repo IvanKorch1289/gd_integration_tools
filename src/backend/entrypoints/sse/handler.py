@@ -171,7 +171,7 @@ async def sse_stream(request: Request) -> StreamingResponse:
             async for chunk in stream_filter(_raw_generator(), policy):
                 yield chunk
         except Exception as exc:
-            # log warning при fail-OPEN fallback — раньше
+            # Log warning при fail-OPEN fallback — раньше
             # проглатывалось silently, что маскировало баги в PII pipeline.
             #
             # Локализация: упомянутый в логе флаг
@@ -256,7 +256,7 @@ def _extract_auth_from_request(request: Request) -> tuple[str, tuple[str, ...]]:
     "/invoke",
     summary="SSE invoke: однократный action → SSE response",
     description=(
-        "Wave 1.5: вызывает action через ActionDispatcher (Tier 1/2) или "
+        "Вызывает action через ActionDispatcher (Tier 1/2) или "
         "DSL-маршрут (Tier 3) и стримит результат как SSE-события "
         "``start``, ``result``/``error``, ``end``."
     ),

@@ -64,7 +64,7 @@ class AdminService:
                 FacadeCapabilityAdapter,
             )
 
-            # use CapabilityFacade singleton + adapter
+            # Use CapabilityFacade singleton + adapter
             # вместо direct CapabilityGate() (минуя facade pattern).
             from src.backend.services.capabilities.facade import get_capability_facade
 

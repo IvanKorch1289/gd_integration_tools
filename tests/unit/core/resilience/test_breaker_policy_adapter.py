@@ -1,6 +1,6 @@
 """Unit tests for BreakerPolicyAdapter.
 
-tests updated for WRAPPER-based adapter. Manual state machine
+Tests updated for WRAPPER-based adapter. Manual state machine
 on top of core.Breaker._state/_set_state API.
 
 Tests cover:

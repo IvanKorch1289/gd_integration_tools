@@ -3,7 +3,7 @@
 Per v4 §10 P1 '0 importers + migration window + contract test':
 contract tests verify fail-closed behavior в MongoNotebookRepository.
 
-implementation: добавлен ``tenant_id`` parameter в
+Implementation: добавлен ``tenant_id`` parameter в
 ``MongoNotebookRepository.get()``. Per v4 §3 evidence-first, эти tests
 verify behavior с mock Mongo client (no real Mongo infrastructure).
 

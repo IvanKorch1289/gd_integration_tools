@@ -1,4 +1,4 @@
-"""Helper-модули для DSL Visual Editor.
+"""Helper-модули для DSL Visual Editor (split).
 
 Streamlit page ``31_DSL_Visual_Editor.py`` был 1269 LOC god-file
 (backlog от v28 ro-аудита). Чистая логика вынесена сюда:

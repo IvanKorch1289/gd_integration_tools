@@ -1,4 +1,4 @@
-"""bootstrap-интеграция call_function whitelist.
+"""Bootstrap-интеграция call_function whitelist.
 
 Контракт: при вызове :func:`register_action_handlers` (cold-path на startup)
 орchestrator ОБЯЗАН поднять whitelist ``call_function`` модулей

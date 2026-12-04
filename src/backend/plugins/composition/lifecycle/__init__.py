@@ -3,7 +3,7 @@
 lifespan() 538 LOC extracted to lifespan.py. __init__.py is now thin re-exports.
 
 Sibling already extracted: protocols (W1), bootstrap (W2), v11 (W3), watchers (W4).
-lifespan -> lifespan.py.
+Lifespan -> lifespan.py.
 """
 
 from __future__ import annotations

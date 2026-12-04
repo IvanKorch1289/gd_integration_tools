@@ -10,7 +10,7 @@ collision-slots → завести -v2 суффикс или -a/-b, обнови
 
 Per Ponytail minimum, текущий commit:
 - ADD check script
-- Не делает rename существующих collisions (по плану)
+- Не делает rename существующих collisions
 - Per ADR-0243 migration plan
 
 Usage:

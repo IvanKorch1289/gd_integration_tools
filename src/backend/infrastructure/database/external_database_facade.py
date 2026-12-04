@@ -1,6 +1,6 @@
 """ExternalDatabaseFacade — capability-checked facade для внешних БД.
 
-единый вход для extensions/DSL-процессоров к Oracle/MSSQL/
+Единый вход для extensions/DSL-процессоров к Oracle/MSSQL/
 PostgreSQL/MySQL/DB2 через ``DatabaseSessionManager``.
 
 Контракт capability (ADR-044):

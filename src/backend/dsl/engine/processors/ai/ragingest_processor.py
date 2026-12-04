@@ -17,7 +17,7 @@ class RagIngestProcessor(BaseProcessor):
     сохраняется в metadata как ``modal`` для downstream-консьюмеров
     мультимодального индекса (text/image/audio/video).
 
-    применяет PII-masking через
+    Применяет PII-masking через
     :func:`src.backend.services.ai.rag_ingest_service._maybe_mask_pii`
     перед записью в vector store. Раньше DSL-путь обходил
     RagIngestService и писал raw content (security gap).
@@ -59,7 +59,7 @@ class RagIngestProcessor(BaseProcessor):
             return
         text = content if isinstance(content, str) else str(content)
 
-        # apply PII masking перед записью в
+        # Apply PII masking перед записью в
         # vector store — DSL-path обходил canonical RagIngestService
         # и писал raw content. Теперь parity с bulk-ingest.
         from src.backend.services.ai.rag_ingest_service import _maybe_mask_pii

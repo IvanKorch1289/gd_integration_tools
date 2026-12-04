@@ -237,7 +237,7 @@ def get_object_storage() -> ObjectStorage:
         )
         return TenantObjectStorage(get_local_fs_storage())
 
-    # wrap S3 → FallbackObjectStorage с LocalFS secondary.
+    # Wrap S3 → FallbackObjectStorage с LocalFS secondary.
     # Runtime try-S3-then-fallback согласован с
     # resilience.fallbacks.minio: {chain: ["local_fs"]} (W26).
     # ADR-0390: LocalFS здесь — secondary (буфер runtime-fallback), а не

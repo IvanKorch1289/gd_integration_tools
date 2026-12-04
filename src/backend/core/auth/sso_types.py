@@ -14,7 +14,7 @@ Public API (экспортируется из ``core.auth``):
 * :class:`IdpConfig` — per-tenant IdP config (Pydantic model).
 * :class:`GroupsToCapabilities` — IdP groups → capability-scope'ы.
 
-extensions (не):
+Extensions (не):
 
 * Refresh token (cookie-based).
 * OIDC stub → impl.
@@ -120,7 +120,7 @@ class IdpConfig(BaseModel):
 class SSOUserInfo:
     """Данные аутентифицированного пользователя из SSO.
 
-    Создаётся в S125 W3 (require_sso_auth decorator) при успешной
+    Создаётся декоратором ``require_sso_auth`` при успешной
     SAML AuthnResponse. Содержит ``sub`` (IdP subject), email, name,
     groups, roles.
 

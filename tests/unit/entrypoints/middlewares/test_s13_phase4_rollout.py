@@ -1,9 +1,9 @@
-"""tests: staging rollout scenarios.
+"""Tests: staging rollout scenarios.
 
 Verifies behavior expected during phased rollout:
--: Dev rollout (3-day soak)
--: Staging rollout (5-day soak)
--: Prod canary (10% → 50% → 100%)
+- Phase 1: Dev rollout (3-day soak)
+- Phase 2: Staging rollout (5-day soak)
+- Phase 3: Prod canary (10% → 50% → 100%)
 
 Tests cover:
 1. Flag toggle: enable → adapter path; disable → legacy path

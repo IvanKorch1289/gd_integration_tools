@@ -43,7 +43,7 @@ __all__ = (
     "fetch_stuck_pending",
     "mark_failed",
     "mark_sent",
-    "reset_stuck_processing",  # , TD-S64-W1 sweeper
+    "reset_stuck_processing",  # TD-S64-W1 sweeper
     "validate_transport",
     "write",
     "write_within_session",
@@ -186,7 +186,7 @@ async def claim_pending(
     """Multi-instance safe атомарный claim batch pending outbox-сообщений.
 
     История:
-    * per-call advisory lock + SELECT-FOR-UPDATE-SKIP-LOCKED +
+    * Per-call advisory lock + SELECT-FOR-UPDATE-SKIP-LOCKED +
       ``retry_count++`` (batch-level coordination).
     * **** (TD-S64-W1, ADR-0087) — per-row claim с
       ``status='processing'`` + ``claimed_by``/``claimed_at``/
@@ -236,7 +236,7 @@ async def claim_pending(
     * **Advisory lock НЕ auto-extends** (TD-S64-W2 был для scheduler,
       outbox не критичен). Если worker держит lock > lease → другой
       worker попробует на следующем tick.
-    * **Backward compat**: existing rows (pre- migration) имеют
+    * **Backward compat**: existing rows (pre-S72 migration) имеют
       ``claimed_by=NULL`` и ``status='pending'`` — claim SQL filter
       ``WHERE status='pending'`` остаётся валидным.
 
@@ -278,7 +278,7 @@ async def claim_pending(
             if not got_lock:
                 return []
 
-            # 2.: per-row claim с status='processing' + claimed_by +
+            # 2. Per-row claim с status='processing' + claimed_by +
             # claimed_at + claimed_until.
             # D-AUDIT-16001 fix: detect DB backend и use
             # appropriate lock syntax. PostgreSQL: FOR UPDATE SKIP
@@ -392,14 +392,14 @@ async def reset_stuck_processing(
       Dead worker (lease expired) → row освобождается → другой
       worker пере-заберёт на следующем ``claim_pending`` tick.
     * **Sweeper должен run'иться ТОЛЬКО на 1 инстансе** (не
-      multi-leader). Achieved via S71 W3 leader election
+      multi-leader). Achieved via leader election
       (``_start_scheduler_with_leader_election`` в
       ``setup_infra/scheduler_leader.py``) — sweeper wired
       ТОЛЬКО в leader's startup path.
     * **Worker_id не сохраняется** (reset clears ``claimed_by``) —
       новый worker может быть другим инстансом. Audit trail в
       ``retry_count++`` + ``last_error`` от предыдущей попытки.
-    * **Backward compat**: existing rows (pre- migration) с
+    * **Backward compat**: existing rows (pre-S72 migration) с
       ``claimed_until=NULL`` НЕ затрагиваются (filter requires
       ``status='processing'``, pre-migration rows имеют ``status='pending'``).
 
@@ -529,7 +529,7 @@ async def count_stuck_pending_by_transport(*, threshold_seconds: int) -> dict[st
 async def mark_sent(message_id: int) -> None:
     """Помечает сообщение как успешно опубликованное.
 
-    дополнительно clears ``claimed_by``/``claimed_at``/
+    Дополнительно clears ``claimed_by``/``claimed_at``/
     ``claimed_until`` (release lease) — row теперь в финальном
     ``status='sent'``, claim metadata не нужен.
     """
@@ -572,7 +572,7 @@ async def mark_failed(
 
             msg.retry_count += 1
             msg.last_error = error[:1024]
-            # release claim lease (row освобождается для sweeper/retry).
+            # Release claim lease (row освобождается для sweeper/retry).
             msg.claimed_by = None
             msg.claimed_at = None
             msg.claimed_until = None

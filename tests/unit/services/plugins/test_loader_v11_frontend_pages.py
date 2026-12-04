@@ -1,4 +1,4 @@
-"""unit-тесты frontend pages auto-discovery в PluginLoader.
+"""Unit-тесты frontend pages auto-discovery в PluginLoader.
 
 Проверяют:
 

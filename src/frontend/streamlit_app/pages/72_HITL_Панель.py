@@ -111,7 +111,7 @@ def _resolve(signal_id: str, action: str, operator: str, comment: str) -> None:
 render_pending_table()
 
 
-# ────────────────────────: History ─────────────
+# ──────────────────────── History ─────────────
 st.divider()
 st.subheader("📜 HITL History")
 st.caption(

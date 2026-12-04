@@ -139,7 +139,7 @@ class TelegramSendFileProcessor(BaseProcessor):
         if self._s3_key_from:
             key = resolve_value(exchange, self._s3_key_from)
             if key:
-                # DI provider вместо inline infrastructure import.
+                # Accelerated batch: DI provider вместо inline infrastructure import.
                 from src.backend.core.di.providers.storage import get_s3_client_provider
 
                 s3_client = get_s3_client_provider()()

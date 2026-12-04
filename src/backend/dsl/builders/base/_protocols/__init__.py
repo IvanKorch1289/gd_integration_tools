@@ -1,6 +1,6 @@
 """RouteBuilder Protocol-контракты (S3-3 / M2-#21, split).
 
-P4-#4: Protocol interfaces documenting RouteBuilder contract.
+Protocol interfaces documenting RouteBuilder contract.
 These are NOT the composition refactor (which would break 200+ tests
 and require multi-week migration), but they document the public API
 surface that a future CompositionRouteBuilder must satisfy.

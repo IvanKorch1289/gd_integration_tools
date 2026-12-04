@@ -1,17 +1,7 @@
-"""AI feature-flags (T1.3.7 split from core.config.features.__init__).
+"""Флаги функциональности: AI — gateway, LLM, memory, RAG-кэш.
 
-Извлечено 9 K6 — AI flags (epic, T1.3.7 PR):
-- search_provider_searxng
-- langmem_enabled
-- mcp_tools_input_schema_strict
-- langfuse_v3
-- rag_cache_l2_semantic
-- rag_cache_l3_retrieval
-- ai_workspace_ttl_cleanup
-- prompt_registry_langfuse
-- multimodal_rag_enabled
-
-Future T1.3.7.5+ extensions (7 K4 AI sections, ~60 fields).
+Поля — default-OFF; переменная окружения = ``FEATURE_<ИМЯ_ПОЛЯ>``.
+Миксин ``AIFlags`` входит в :class:`FeatureFlags` через множественное наследование.
 """
 
 from __future__ import annotations
@@ -21,18 +11,7 @@ from pydantic_settings import BaseSettings, SettingsConfigDict
 
 
 class AIFlags(BaseSettings):
-    """AI + K4 AI/Data. Owner: K4 AI/Data, K6 AI/RAG.
-
-    P, извлечено из monolithic ``core.config.features.FeatureFlags``
-    для eventual multi-inheritance split (9 доменов, 10 PRs).
-
-    Re-export в ``__init__.py``:
-        from src.backend.core.config.features.ai import AIFlags
-        class FeatureFlags(..., AIFlags, ...):
-            ...
-
-    Env-var prefix: ``FEATURE_`` (inherited from parent pydantic-settings config).
-    """
+    """AI — gateway, LLM, memory, RAG-кэш — mixin :class:`FeatureFlags`."""
 
     model_config = SettingsConfigDict(env_prefix="FEATURE_", extra="forbid")
 
@@ -40,7 +19,7 @@ class AIFlags(BaseSettings):
         default=True,
         title="Search: SearXNGProvider в WebSearchService fallback chain",
         description=(
-            "K4 Wave 4 (PLAN #5). Owner: K4 AI/Data. ETA: S3-W3. "
+            "(PLAN #5). "
             "Активирует SearXNGProvider в fallback chain WebSearchService — "
             "self-hosted privacy-first meta-search. Требует SEARXNG_BASE_URL env. "
             "default-OFF до развёртывания SearXNG instance в staging."
@@ -51,7 +30,7 @@ class AIFlags(BaseSettings):
         default=True,
         title="AI: LangMem long-term memory (episodic/semantic/procedural)",
         description=(
-            "K6 Wave 1 (K4 LangMem baseline). Owner: K4 AI/Data. ETA: S3-W1. "
+            "(K4 LangMem baseline). "
             "Активирует LangMemService в src/backend/services/ai/memory/. "
             "При False все вызовы remember_*/recall возвращают пустые результаты "
             "без записи. default-OFF до staging-smoke с Postgres + Qdrant."
@@ -86,7 +65,7 @@ class AIFlags(BaseSettings):
             "K6 Wave 3. Owner: K6 AI/RAG. ETA: S2-W3. "
             "Активирует L2 semantic cache layer (L1 LRU уже работает). "
             "Требует sentence-transformers (или fallback-эмбеддер) в окружении. "
-            "default-ON начиная с Sprint 86; при отсутствии зависимостей "
+            "default-ON начиная; при отсутствии зависимостей "
             "кэш gracefully отключается."
         ),
     )
@@ -105,11 +84,11 @@ class AIFlags(BaseSettings):
         default=False,
         title="Jupyter Hub: notifier/action endpoints для HubActionService",
         description=(
-            "K4 AI. Owner: JupyterHub. S172 W11 closure. "
+            "K4 AI. Owner: JupyterHub. closure. "
             "Активирует HubRunNotebookAction + HubListNotebooks. "
             "production reads via getattr(flags, 'jupyter_hub_enabled', False) "
             "(safe fallback если flag отсутствует — but explicit declaration "
-            "is canonical per S172 P1)."
+            "is canonical per)."
         ),
     )
     # P0-NEW-2: routes/* feature flags declared.
@@ -118,7 +97,7 @@ class AIFlags(BaseSettings):
     ai_chat_enabled: bool = Field(
         default=False,
         title="AI Chat: routes/hello_route uses this for LLM-gated endpoint",
-        description="P0-NEW-2 cycle 242. DSL-3 fix.",
+        description="P0-NEW-2. DSL-3 fix.",
     )
     ai_workspace_ttl_cleanup: bool = Field(
         default=True,
@@ -145,7 +124,7 @@ class AIFlags(BaseSettings):
 
     prompt_registry_gateway_wiring: bool = Field(
         default=True,
-        title="AI: PromptRegistry → AIGateway wiring (Sprint 86)",
+        title="AI: PromptRegistry → AIGateway wiring",
         description=(
             "При True AIGateway шаг 5 (render prompt) вызывает "
             "PromptRegistry.get_compiled() по prompt_ref до инвокации LLM. "
@@ -158,7 +137,7 @@ class AIFlags(BaseSettings):
         default=True,
         title="AI: MultimodalRAG (text + image + audio embeddings и retrieval)",
         description=(
-            "K6 Wave 4 (K4 W4 early scaffold). Owner: K4 AI/Data. ETA: S3-W4. "
+            "(early scaffold). "
             "Активирует MultimodalRAGService: ingestion трёх модальностей "
             "(text/image/audio) и семантический retrieval с modality filter. "
             "В scaffold-версии: dummy 384-dim embeddings + in-memory store. "

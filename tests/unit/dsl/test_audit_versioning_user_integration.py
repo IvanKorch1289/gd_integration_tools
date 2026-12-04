@@ -1,6 +1,6 @@
 """Integration tests для Versioning DSL + continuum end-to-end с проектным User.
 
-доказательство, что ``Versioning`` facade работает с
+Доказательство, что ``Versioning`` facade работает с
 проектной ``User`` моделью (НЕ runtime-defined), через
 проектный ``BaseModel`` / ``mapper_registry`` / init migration
 version tables (users_version, transaction).

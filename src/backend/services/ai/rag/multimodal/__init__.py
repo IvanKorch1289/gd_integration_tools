@@ -1,6 +1,6 @@
 """Пакет MultimodalRAG — text/image/PDF/audio embeddings и retrieval.
 
-Структура (K4 W1):
+Структура:
     * ``_legacy.py`` — scaffold-версия (dummy embeddings, in-memory store).
     * ``types.py`` — общие типы (``ChunkDoc``, ``IngestResult``, ``SearchResult``).
     * ``protocols.py`` — Protocol-контракты (``EmbedderProtocol``, ``IngesterProtocol``).

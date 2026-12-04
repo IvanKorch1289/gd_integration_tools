@@ -1,4 +1,4 @@
-"""HttpClient package.
+"""HttpClient package (decomp from http.py 514 LOC).
 
 17 methods decomposed в 4 mixin files + base.py + factory.py:
 - ``session_mixin.py`` (5): _ensure_session, _create_new_session, _start_purger_if_needed, _close_session, _connection_purger

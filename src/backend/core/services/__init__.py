@@ -3,6 +3,7 @@
 ADR-0207: extensions/* используют ``BaseExternalAPIClient`` для HTTP-интеграций
 со внешними API (SKB, DaData, WebAutomation).
 
+Refactor: convert direct re-export to ``__getattr__``-based lazy
 proxy. Устраняет layer-violation ``core → services`` — services
 импортируются только при lookup атрибута.
 """

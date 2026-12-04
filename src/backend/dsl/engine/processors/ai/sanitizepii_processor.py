@@ -21,7 +21,7 @@ class SanitizePIIProcessor(BaseProcessor):
         body = exchange.in_message.body
         if not isinstance(body, str):
             body = str(body)
-        # DI provider.
+        # Accelerated batch: DI provider.
         from src.backend.core.di.providers.cache import get_ai_sanitizer_provider
 
         sanitizer = get_ai_sanitizer_provider()  # instance (fix 2026-09-23)

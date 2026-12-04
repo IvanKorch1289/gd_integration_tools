@@ -1,5 +1,6 @@
-"""regression test — _KafkaDebeziumStrategy must be wired into CDCClient._STRATEGIES.
+"""Regression test — _KafkaDebeziumStrategy must be wired into CDCClient._STRATEGIES.
 
+Added _KafkaDebeziumStrategy to cdc/kafka_strategy.py but forgot to register
 it in CDCClient._STRATEGIES dict (client.py:47-51). Result: subscribe(strategy="kafka")
 raised ValueError("Unknown CDC strategy 'kafka'").
 

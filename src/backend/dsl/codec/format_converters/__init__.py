@@ -1,4 +1,4 @@
-"""Format converters package.
+"""Format converters package (decomp from format_converters.py 555 LOC).
 
 10 processor classes + 6 helpers decomposed в 5 files (per codec family):
 - ``avro.py``: AvroEncodeProcessor, AvroDecodeProcessor

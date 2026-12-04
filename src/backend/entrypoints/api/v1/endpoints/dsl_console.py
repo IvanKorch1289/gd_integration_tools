@@ -1,6 +1,6 @@
 """DSL Console — inline pipeline execution для отладки.
 
-маршрут регистрируется декларативно через ActionSpec.
+Маршрут регистрируется декларативно через ActionSpec.
 
 Позволяет отправить YAML-определение pipeline + payload и получить
 результат с трейсом процессоров.
@@ -23,7 +23,7 @@ _logger = get_logger(__name__)
 
 __all__ = ("router",)
 
-# sanitize processor-set exchange.error before returning to
+# Sanitize processor-set exchange.error before returning to
 # the public client. Backend exceptions (S3, ML, SMTP, etc.) can leak
 # hostnames, bucket paths, SQL fragments, provider URLs.
 _SANITIZE_RE = re.compile(
@@ -211,10 +211,10 @@ class _DSLConsoleFacade:
             )
 
         except Exception as exc:
-            # S232/S202 audit fix (swarm): do not leak raw exception
+            # Do not leak raw exception
             # string to public client. Log full trace server-side, return
             # generic message with exception class only.
-            # use module-level canonical logger.
+            # Use module-level canonical logger.
             _logger.exception(
                 "DSL console inline execute failed: route_id=%s", route_id
             )
@@ -255,8 +255,8 @@ class _DSLConsoleFacade:
                 trace=trace,
             )
         except Exception as exc:
-            # do not leak raw exception string to public client.
-            # use module-level canonical logger.
+            # Do not leak raw exception string to public client.
+            # Use module-level canonical logger.
             _logger.exception(
                 "DSL console execute_registered_route failed: route_id=%s", route_id
             )
@@ -280,8 +280,8 @@ class _DSLConsoleFacade:
                 waterfall=waterfall_lines(result, width=40),
             )
         except Exception as exc:
-            # do not leak raw exception string to public client.
-            # use module-level canonical logger.
+            # Do not leak raw exception string to public client.
+            # Use module-level canonical logger.
             _logger.exception("DSL console dry_run failed")
             return DryRunResponse(
                 error=f"{type(exc).__name__}: internal error (see server logs)"

@@ -6,6 +6,7 @@
 Human-like: random delays, viewport randomization.
 Anti-detection: stealth mode, user-agent rotation.
 
+Добавлен per-instance Circuit Breaker (canonical pattern из smtp.py).
 Каждая network-операция (navigate/extract/click/screenshot/fill_form/
 run_scenario) обёрнута в ``async with self._breaker.guard():``.
 Lifecycle-методы (start/stop) — без обёртки.
@@ -41,7 +42,7 @@ _logger = get_logger("transport.browser")
 class BrowserClient:
     """Async browser automation через Playwright.
 
-    per-instance Circuit Breaker через ``get_breaker_registry``.
+    Per-instance Circuit Breaker через ``get_breaker_registry()``.
     Дефолт: failure_threshold=5, recovery_timeout=60s.
     """
 
@@ -64,7 +65,7 @@ class BrowserClient:
         self._allow_private = allow_private
         self._playwright: Any = None
         self._browser: Any = None
-        # per-instance Circuit Breaker (canonical pattern из smtp.py).
+        # Per-instance Circuit Breaker (canonical pattern из smtp.py).
         self._breaker = get_breaker_registry().get_or_create(
             "browser",
             BreakerSpec(name="browser", failure_threshold=5, recovery_timeout=60.0),

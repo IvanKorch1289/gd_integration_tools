@@ -1,4 +1,4 @@
-"""реестры/адаптеры для plugin-системы.
+"""Реестры/адаптеры для plugin-системы.
 
 Содержит:
 
@@ -34,7 +34,7 @@ if TYPE_CHECKING:
     from src.backend.dsl.engine.plugin_registry import ProcessorPluginRegistry
     from src.backend.dsl.engine.processors import BaseProcessor
 
-# Runtime imports — вынесены из function-local для S70 W3 style cleanup.
+# Runtime imports — вынесены из function-local.
 # ActionHandlerSpec нужен в ActionRegistryAdapter.register() для построения
 # handler_spec; BaseProcessor нужен в ProcessorRegistryAdapter.register_class()
 # для issubclass-проверки. Type-only импорты выше в TYPE_CHECKING остаются —

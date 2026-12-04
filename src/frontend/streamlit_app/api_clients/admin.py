@@ -1,5 +1,6 @@
 """Admin API клиент.
 
+Refactor — AdminClient теперь composition facade
 над domain clients (FlagsClient, MetricsClient, ConfigClient) +
 admin-only methods inline. Удалено 8 дублирующихся методов (50% от
 общего объёма AdminClient). Публичный API НЕ изменился — все 16
@@ -234,9 +235,7 @@ class AdminClient(BaseAPIClient):
         """GET /api/v1/admin/workflow-templates/ — список DSL-шаблонов.
 
         Backend endpoint существует и смонтирован
-        (``entrypoints/api/v1/routers.py`` → ``admin_workflow_templates``),
-        но frontend-метод отсутствовал: контракт из cycle-208 покрывался
-        тестом, который падал с ``AttributeError``.
+        (``entrypoints/api/v1/routers.py`` → ``admin_workflow_templates``).
 
         ADR-0422: путь с trailing slash — сервер регистрирует именно
         ``/admin/workflow-templates/``; без слэша клиент получал 307-редирект,

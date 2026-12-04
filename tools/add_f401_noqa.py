@@ -249,7 +249,7 @@ def _is_reexport(
 def main(argv: list[str] | None = None) -> int:
     parser = argparse.ArgumentParser(
         prog="add_f401_noqa",
-        description="Silence F401 for optional-import probes + re-exports (D-AUDIT-3020 cycle-47)",
+        description="Silence F401 for optional-import probes + re-exports (D-AUDIT-3020)",
     )
     parser.add_argument("--root", default="src/backend", help="Root dir to walk")
     parser.add_argument("--verbose", action="store_true")

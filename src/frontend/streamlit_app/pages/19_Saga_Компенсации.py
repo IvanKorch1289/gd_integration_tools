@@ -4,7 +4,7 @@
 aggregated stats.
 
 Источник: ``/api/v1/admin/workflows/{id}/saga-history`` (HTTP client,
-close-out) для drill-down + ClickHouse ``workflow_audit``
+Close-out) для drill-down + ClickHouse ``workflow_audit``
 для aggregated stats (``aggregate_saga_stats``).
 """
 
@@ -58,8 +58,7 @@ def _fetch_stats(tenant: str, days: int) -> dict:
 @user_scoped_cache_data(ttl=60)
 def _fetch_history(wf_id: str) -> list:
     # (HTTP-migration close-out): use WorkflowsClient
-    # instead of ``get_saga_history`` facade direct import. HTTP
-    # endpoint already exists from cycle 207-208.
+    # instead of ``get_saga_history`` facade direct import.
     if not wf_id:
         return []
     return _client.workflows.get_saga_history(wf_id, limit=100)

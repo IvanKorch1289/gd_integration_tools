@@ -1,9 +1,10 @@
-"""Tenant middleware — извлекает tenant_id из запроса.
+"""Tenant middleware — извлекает tenant_id из запроса (pure ASGI).
 
 ``set_correlation_context`` резолвится через DI provider
 (``core.di.providers.get_correlation_context_setter_provider``), что
 снимает entrypoints → infrastructure layer-violation.
 
+Переписано с ``BaseHTTPMiddleware`` на pure ASGI для
 архитектурной консистентности с другими middleware (
 SecurityHeaders, RequestID, AuthMethodHeader).
 
@@ -199,11 +200,11 @@ class TenantMiddleware:
         Non-HTTP scope (``websocket`` / ``lifespan``) пробрасывается
         downstream-приложению без модификации state.
 
-        retrospective: tenant_id resolution делается
+        Retrospective: tenant_id resolution делается
         INSIDE send-wrapper, а не в __call__ — потому что inner
         auth middleware может установить ``state['tenant_id']``
         ПОСЛЕ того, как наш __call__ уже отработал (ASGI outer-to-inner
-        ordering). Этот же lesson был в cycle 37 AuthMethodHeader.
+        ordering). Этот же lesson был в AuthMethodHeader.
         """
         if scope["type"] != "http":
             await self.app(scope, receive, send)

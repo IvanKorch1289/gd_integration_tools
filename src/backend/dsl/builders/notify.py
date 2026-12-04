@@ -67,7 +67,7 @@ class NotifyMixin:
         body_format: str = "text",
         result_property: str = "notify_apprise_result",
     ) -> RouteBuilder:
-        """Отправка уведомления через Apprise (S3 K3 W1, 100+ backends).
+        """Отправка уведомления через Apprise (S3, 100+ backends).
 
         Делегирует в :class:`AppriseNotifyProcessor`, который использует
         :class:`~src.backend.services.notifications.AppriseNotificationService`.
@@ -107,7 +107,7 @@ class NotifyMixin:
         body_format: str = "text",
         result_property: str = "notify_multi_result",
     ) -> RouteBuilder:
-        """Отправка уведомления в несколько Apprise-каналов одновременно (S3 K3 W1).
+        """Отправка уведомления в несколько Apprise-каналов одновременно (S3).
 
         Использует :meth:`~AppriseNotificationService.notify_multi` для
         параллельной доставки. Результат — словарь ``{channel: bool}``
@@ -181,7 +181,7 @@ class NotifyMixin:
         from_filter: str | None = None,
         **kwargs: Any,
     ) -> RouteBuilder:
-        """Фабричный метод: маршрут с источником IMAP IDLE (K3 W5).
+        """Фабричный метод: маршрут с источником IMAP IDLE.
 
         Создаёт :class:`RouteBuilder` с source-описанием IMAP и добавляет
         :class:`~src.backend.dsl.engine.processors.email_trigger.EmailTriggerProcessor`
@@ -255,39 +255,39 @@ class NotifyMixin:
     ) -> RouteBuilder:
         """Выполняет remote-команду через SSH (asyncssh).
 
-        Wave: ````. Использует
-        :class:`SshCommandProcessor` для выполнения команд на удалённых
-        SSH-серверах из DSL-маршрутов.
+        Использует
+                :class:`SshCommandProcessor` для выполнения команд на удалённых
+                SSH-серверах из DSL-маршрутов.
 
-        Args:
-            host: Адрес SSH-сервера.
-            command: Команда для выполнения.
-            username: Имя пользователя для SSH (None — используется
-                системный username).
-            password_from: Источник пароля: ``"body"``, ``"properties"``
-                или ``"none"`` (для key-based auth).
-            key_file: Путь к private key-файлу для key-based auth.
-            timeout: Таймаут выполнения команды в секундах (default 30.0).
-            result_property: Имя property для записи результата
-                (``{stdout, stderr, exit_code}``).
-            continue_on_error: Если True, не бросает исключение при
-                ненулевом exit_code.
+                Args:
+                    host: Адрес SSH-сервера.
+                    command: Команда для выполнения.
+                    username: Имя пользователя для SSH (None — используется
+                        системный username).
+                    password_from: Источник пароля: ``"body"``, ``"properties"``
+                        или ``"none"`` (для key-based auth).
+                    key_file: Путь к private key-файлу для key-based auth.
+                    timeout: Таймаут выполнения команды в секундах (default 30.0).
+                    result_property: Имя property для записи результата
+                        (``{stdout, stderr, exit_code}``).
+                    continue_on_error: Если True, не бросает исключение при
+                        ненулевом exit_code.
 
-        Returns:
-            Тот же :class:`RouteBuilder` для продолжения fluent-chain.
+                Returns:
+                    Тот же :class:`RouteBuilder` для продолжения fluent-chain.
 
-        Example::
+                Example::
 
-            route = (
-                RouteBuilder.from_("remote_exec", source="timer:interval=60")
-                .ssh_exec(
-                    "192.168.1.10",
-                    "ls -la /data",
-                    username="robot",
-                    key_file="/secrets/id_rsa",
-                )
-                .build()
-            )
+                    route = (
+                        RouteBuilder.from_("remote_exec", source="timer:interval=60")
+                        .ssh_exec(
+                            "192.168.1.10",
+                            "ls -la /data",
+                            username="robot",
+                            key_file="/secrets/id_rsa",
+                        )
+                        .build()
+                    )
 
         """
         from src.backend.dsl.engine.processors.ssh_command import SshCommandProcessor

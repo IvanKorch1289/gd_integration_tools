@@ -1,4 +1,4 @@
-"""unit-тесты ``CapabilityAuditEvent``."""
+"""Unit-тесты ``CapabilityAuditEvent``."""
 
 from __future__ import annotations
 

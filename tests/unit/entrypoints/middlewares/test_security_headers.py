@@ -5,7 +5,7 @@ Strict-Transport-Security, CSP, Permissions-Policy) are injected into every
 HTTP response, override conflicting downstream headers, and that non-HTTP
 scopes (e.g. WebSocket) pass through unmodified.
 
-rewritten for pure ASGI middleware API. Previous version used
+Rewritten for pure ASGI middleware API. Previous version used
 ``mw.dispatch(request, call_next)`` (BaseHTTPMiddleware pattern) — but the
 middleware is pure ASGI with ``__call__(scope, receive, send)``, so all
 6 tests failed with AttributeError. Now uses ASGI triple directly.

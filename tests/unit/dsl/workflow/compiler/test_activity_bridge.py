@@ -151,7 +151,7 @@ def test_get_activity_callables_with_shared_bridge() -> None:
     assert list_a[0] is list_b[0]  # cache shared
 
 
-# _agent_invoke direct binding ------
+# ----------: _agent_invoke direct binding ----------
 
 
 def test_activity_bridge_returns_agent_invoke_activity_directly() -> None:
@@ -180,7 +180,7 @@ def test_activity_bridge_collects_agent_invoke_from_invoke_agent_step() -> None:
 
 
 def test_activity_bridge_mixes_activity_and_agent_invoke() -> None:
-    """workflow со смешанными activity- и invoke_agent-шагами
+    """Workflow со смешанными activity- и invoke_agent-шагами
     собирает оба типа в ``collect_activities``.
     """
     bridge = ActivityBridge()

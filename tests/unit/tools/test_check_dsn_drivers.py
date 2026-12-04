@@ -32,9 +32,8 @@ render_human = _check_mod.render_human
 def test_dsn_map_covers_all_types() -> None:
     """DSN_DRIVER_MAP покрывает все DatabaseTypeChoices.
 
-    M2.4 review baseline-tag: pre-existing failure (failing
-    import of ``async_chunk_iterator`` unrelated to M3).
-    NOT new regression.
+    Pre-existing failure: падает импорт ``async_chunk_iterator``
+    (не связано с предметом теста). Не новая регрессия.
     """
     # Импортируем через sys.path (V22 layout)
     from src.backend.core.enums.database import DatabaseTypeChoices
@@ -59,7 +58,7 @@ def test_dsn_map_has_sync_async_pair() -> None:
 
 
 def test_dsn_map_specific_entries() -> None:
-    """Конкретные entries для S104 W3 added types (mssql/mysql/db2)."""
+    """Конкретные entries для added types (mssql/mysql/db2)."""
     assert DSN_DRIVER_MAP["mssql"] == ("pyodbc", "aioodbc")
     assert DSN_DRIVER_MAP["mysql"] == ("pymysql", "aiomysql")
     assert DSN_DRIVER_MAP["db2"] == ("ibm_db_sa", "ibm_db")

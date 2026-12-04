@@ -186,7 +186,7 @@ async def rollback_workflow_version(workflow_id: str) -> RollbackResponse:
     response_model=RunningCountResponse,
     summary="Running executions per workflow version",
     description=(
-        "Sprint 12 K3 W8 — count running executions per version. "
+        "Count running executions per version. "
         "Под капотом обращается к Temporal Client (lazy import; при отсутствии "
         "SDK или connection возвращает пустой dict). Используется для "
         "rollback safety check."
@@ -198,7 +198,7 @@ async def rollback_workflow_version(workflow_id: str) -> RollbackResponse:
     },
 )
 async def get_running_count(workflow_id: str) -> RunningCountResponse:
-    """count running executions per version.
+    """Count running executions per version.
 
     Под капотом обращается к Temporal Client (lazy import; при отсутствии
     SDK или connection возвращает пустой dict).

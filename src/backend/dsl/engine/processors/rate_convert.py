@@ -1,7 +1,5 @@
 """DSL-процессор ``rate_convert`` — конвертация валют через external HTTP.
 
-Wave ````.
-
 Обращается к внешнему provider курсов валют (по умолчанию — open.er-api.com)
 через :class:`OutboundHttpClient` (R-V15-5: WAF-обязателен для всех external).
 

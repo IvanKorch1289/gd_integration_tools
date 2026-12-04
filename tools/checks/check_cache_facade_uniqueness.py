@@ -47,7 +47,7 @@ ALLOWED_DEFINITION_FILES: frozenset[str] = frozenset(
     }
 )
 
-# consolidation (ADR-0352): DiskCacheFacade (core) удалена как
+# Consolidation (ADR-0352): DiskCacheFacade (core) удалена как
 # dead code. Только DiskCacheBackend (infrastructure) допустим для disk-tier.
 ALLOWED_DISK_CACHE_DEFINITIONS: frozenset[str] = frozenset(
     {

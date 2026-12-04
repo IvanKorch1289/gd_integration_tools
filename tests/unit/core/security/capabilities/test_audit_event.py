@@ -2,7 +2,7 @@
 
 TDD: tests для core/security/capabilities/audit.py.
 
-capabilities/audit.py coverage baseline: 15% (per).
+capabilities/audit.py coverage baseline: 15%.
 Target: 90%+ via these tests.
 
 Coverage targets:

@@ -1,4 +1,4 @@
-"""Unit tests for OtelMiddleware."""
+"""Unit tests for OtelMiddleware (pure ASGI)."""
 
 from __future__ import annotations
 
@@ -57,7 +57,7 @@ def _make_receive():
 
 
 class TestOtelMiddleware:
-    """Tests for :class:`OtelMiddleware`."""
+    """Tests for :class:`OtelMiddleware` (pure ASGI)."""
 
     @pytest.fixture
     def middleware_no_tracer(self) -> OtelMiddleware:
@@ -192,7 +192,7 @@ class TestOtelMiddleware:
             )
 
         # 502 status set as http.status_code OR span marked as error.
-        # invariant: status >= 500 -> _mark_error called.
+        # Invariant: status >= 500 -> _mark_error called.
         all_calls_str = (
             " ".join(str(call) for call in span_mock.set_attribute.call_args_list)
             + " "
@@ -215,7 +215,7 @@ class TestOtelMiddleware:
 
 
 class TestOtelMiddlewarePureASGI:
-    """pure ASGI regression-тесты для OtelMiddleware."""
+    """Pure ASGI regression-тесты для OtelMiddleware."""
 
     @pytest.fixture
     def middleware_with_tracer(self) -> OtelMiddleware:
@@ -287,7 +287,7 @@ class TestOtelMiddlewarePureASGI:
     async def test_does_not_call_downstream_after_exception(
         self, middleware_with_tracer: OtelMiddleware
     ) -> None:
-        """invariant: downstream вызван ОДИН раз даже при exception."""
+        """Invariant: downstream вызван ОДИН раз даже при exception."""
         call_count = 0
 
         async def downstream(scope, receive, send):
@@ -416,7 +416,7 @@ class TestOtelMiddlewarePureASGI:
     async def test_incoming_traceparent_forwarded_to_span_context(
         self, middleware_with_tracer: OtelMiddleware
     ) -> None:
-        """входящий `traceparent` header извлекается
+        """Входящий `traceparent` header извлекается
         из scope и пробрасывается в downstream trace-context через
         ``start_as_current_span(context=...)``.
 
@@ -492,7 +492,7 @@ class TestOtelMiddlewarePureASGI:
 
         middleware_with_tracer.app = downstream
 
-        # Sanity: pre-Sprint-1.5 атрибут не должен существовать на middleware.
+        # Sanity:.5 атрибут не должен существовать на middleware.
         assert not hasattr(middleware_with_tracer, "_cycle56_status"), (
             "Sprint 1.5 race-fix regression: shared self._cycle56_status "
             "must be replaced by per-request closure (status_holder)."

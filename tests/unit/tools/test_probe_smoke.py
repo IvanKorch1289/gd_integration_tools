@@ -1,11 +1,11 @@
-"""iteration 12: probe_smoke.py harness test (improved).
+"""Iteration 12: probe_smoke.py harness test (improved).
 
 Test quality audit found 14 issues — fixed in this commit:
-*: real HTTP calls → mocked with respx-free httpx.MockTransport
-*: trivial isinstance assertions → proper exit code check
+*: Real HTTP calls → mocked with respx-free httpx.MockTransport
+*: Trivial isinstance assertions → proper exit code check
 *: probe_get/probe_post untested → dedicated test class
-*: dead-code tautology removed (N/A in this file)
-*: docstring breakdown corrected
+*: Dead-code tautology removed (N/A in this file)
+*: Docstring breakdown corrected
 """
 
 from __future__ import annotations

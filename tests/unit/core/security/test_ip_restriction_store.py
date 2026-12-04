@@ -143,13 +143,13 @@ routes:
         assert store.is_allowed("/api/v1/admin/users", "192.168.1.1") is False
 
     def test_per_route_empty_ips_fail_closed(self) -> None:
-        """per-route rule с пустым allowed_ips → fail-closed."""
+        """Per-route rule с пустым allowed_ips → fail-closed."""
         store = get_ip_restriction_store()
         store.set_route_rule("/api/v1/secret/*", set())
         assert store.is_allowed("/api/v1/secret/foo", "127.0.0.1") is False
 
     def test_per_route_matches_nested_path(self) -> None:
-        """per-route rule ``/foo/*`` матчит ``/api/v1/foo/bar``."""
+        """Per-route rule ``/foo/*`` матчит ``/api/v1/foo/bar``."""
         store = get_ip_restriction_store()
         store.set_route_rule("/foo/*", ["127.0.0.1"])
         assert store.is_allowed("/api/v1/foo/bar", "127.0.0.1") is True

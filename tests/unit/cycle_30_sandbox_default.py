@@ -1,4 +1,4 @@
-"""Unit-тесты для cycle 30 P0-#6: ProcessPool default sandbox.
+"""Unit-тесты: ProcessPool default sandbox.
 
 Master Prompt P0-#6: «Убери возможность isolated=False →
 InProcessAgentSandbox вне env-флага — сделай ProcessPoolAgentSandbox

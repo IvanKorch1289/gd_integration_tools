@@ -1,6 +1,6 @@
-"""tests: ``MemoryBackend`` per-key TTL через entry wrapper.
+"""Tests: ``MemoryBackend`` per-key TTL через entry wrapper.
 
-PROD_READINESS_LOGGING_CACHE_2026-10-20 §1.3: до cycle 168 ``set()``
+PROD_READINESS_LOGGING_CACHE_2026-10-20 §1.3: раньше ``set()``
 игнорировал ``ttl`` параметр (использовал global ``TTLCache.ttl``),
 что нарушало cache stampede protection (ADR-0051).
 """

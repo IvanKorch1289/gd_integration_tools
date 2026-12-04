@@ -3,7 +3,7 @@
 Stream E.7 — procedural memory: "как делать" — named sequence
 of steps (playbook / SOP / runbook) stored в Postgres.
 
-invariant: tests catch regressions in procedural storage
+Invariant: tests catch regressions in procedural storage
 that could lead to silent SOP corruption в banking AI agents.
 """
 

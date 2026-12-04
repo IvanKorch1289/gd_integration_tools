@@ -1,8 +1,6 @@
 # ruff: noqa: F401 — false positive (optional-import probe / re-export / availability check)
 """LSP-сервер для DSL route.toml + *.dsl.yaml через pygls.
 
-Wave ````.
-
 Назначение: язык-сервер (Language Server Protocol) для IDE-интеграции
 (VSCode/JetBrains/Neovim). Предоставляет:
 

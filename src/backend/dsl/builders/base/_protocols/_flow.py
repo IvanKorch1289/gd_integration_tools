@@ -1,4 +1,4 @@
-"""Control-flow RouteBuilder contracts.
+"""Control-flow RouteBuilder contracts (split).
 
 Control-flow + concurrency + time/resilience семейство — все операции
 управления потоком исполнения: choice/switch/try/retry/fallback/DLQ/saga,

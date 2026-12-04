@@ -126,7 +126,7 @@ class PIITokenizer:
                 автоматически персистится в Redis (TTL = ``policy.ttl_s``).
             audit: :class:`AuditService` для эмиссии
                 ``ai.pii.tokenize.{mask,unmask}``; при ``None`` — no-op.
-            presidio_analyzer:class:`PresidioSanitizerAdapter`.
+            presidio_analyzer: :class:`PresidioSanitizerAdapter`.
                 Обязателен для ``mask_*`` методов; при ``None`` они поднимают
                 ``RuntimeError``.
             capability_gate: Опц. :class:`CapabilityGate` для проверки

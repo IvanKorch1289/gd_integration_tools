@@ -23,7 +23,7 @@
 * удаление файлов;
 * прямой ``subprocess.run`` (только sandboxed e2b/pyodide);
 * прямые вызовы ``litellm.completion()`` / ``agent.run()`` в обход
-  :class:`AIGateway` (после S27 closure, проверяется
+  :class:`AIGateway` (проверяется
   ``tools/checks/check_ai_gateway_coverage.py``).
 """
 

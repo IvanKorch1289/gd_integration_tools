@@ -1,4 +1,4 @@
-"""schemathesis API fuzzing runner.
+"""Schemathesis API fuzzing runner.
 
 Назначение:
     Wrapper над ``schemathesis run`` для CI integration. Запускает
@@ -45,7 +45,7 @@ def _parse_args() -> argparse.Namespace:
     """Разбирает argv."""
     parser = argparse.ArgumentParser(
         description=(
-            "Sprint 6 K2: schemathesis API fuzzing runner. "
+            "Schemathesis API fuzzing runner. "
             "Warn-only до Sprint 7 (feature_flag schemathesis_gate_enabled)."
         )
     )

@@ -1,4 +1,4 @@
-"""Unit tests for src.backend.core.config.features.ai (T1.3.7 split)."""
+"""Unit tests for src.backend.core.config.features.ai (split)."""
 
 from __future__ import annotations
 
@@ -20,7 +20,7 @@ class TestAIFlagsClass:
             "langmem_enabled",
             "mcp_tools_input_schema_strict",
             "langfuse_v3",
-            # "rag_cache_l2_semantic", # default changed to True
+            # "rag_cache_l2_semantic",  # default changed to True
             "rag_cache_l3_retrieval",
             "ai_workspace_ttl_cleanup",
             "prompt_registry_langfuse",
@@ -42,7 +42,7 @@ class TestAIFlagsClass:
     def test_ai_field_count(self) -> None:
         fields = AIFlags.model_fields
         names = list(fields.keys())
-        # S162 W2: was 9, sibling Sprint 1 added a field (now 10).
+        # Was 9, sibling added a field (now 10).
         # (jupyter_hub_enabled): +1 → 11. Hardcode → count from class.
         assert len(names) >= 10  # allow additions, not removals
         assert "search_provider_searxng" in names

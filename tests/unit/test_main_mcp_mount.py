@@ -1,4 +1,4 @@
-"""Regression tests for cycle 210-216 MCP routing fixes.
+"""Regression tests for MCP routing fixes.
 
 D-AUDIT-20804: redirect_slashes=False.
 D-AUDIT-20805: combined lifespan.
@@ -8,12 +8,13 @@ imports only `app` attr, НЕ module body).
 Pure AST checks — NO runtime side-effects (avoid importing main.py
 которое triggers full app init).
 
-Verifies (213 behavior — main.py context):
+Verifies (-213 behavior — main.py context):
 1. Mount logic exists (now in app_factory.py, NOT main.py)
 2. Function has `app.router.redirect_slashes = False` assignment
 3. Assignment happens AFTER `app.mount(...)` call
 4. `return` guard for http_enabled=False present
 
+Added: mount location verification (app_factory, not main).
 """
 
 from __future__ import annotations
@@ -54,13 +55,13 @@ def _get_mount_mcp_http() -> "ast.FunctionDef | None":
     return None
 
 
-# ──: mount moved from main.py to app_factory.py ──────────
+# ── mount moved from main.py to app_factory.py ──────────
 
 
 def test_mount_mcp_http_in_app_factory() -> None:
     """D-AUDIT-20807: _mount_mcp_http moved to app_factory.
 
-    investigation: granian/uvicorn импортирует ТОЛЬКО ``app`` attr,
+    Investigation: granian/uvicorn импортирует ТОЛЬКО ``app`` attr,
     НЕ module body → module-level call не выполняется. Решение: move
     mount в ``_configure_application_components()`` внутри create_app().
     """

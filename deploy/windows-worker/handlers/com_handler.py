@@ -1,7 +1,5 @@
 """Windows COM Router — FastAPI router для COM-операций.
 
-Wave ````.
-
 Endpoints:
 
 * ``POST /com/call`` — вызвать метод COM-объекта (``Dispatch(worker)``,

@@ -46,7 +46,7 @@ class TestTypesFacadeAllExports:
         assert len(core_types.__all__) == 4
 
     def test_module_docstring_present(self) -> None:
-        """Module docstring описывает core DTO types (refactor)."""
+        """Module docstring описывает core DTO types."""
         assert core_types.__doc__ is not None
         assert "DTO" in core_types.__doc__ or "core" in core_types.__doc__
 

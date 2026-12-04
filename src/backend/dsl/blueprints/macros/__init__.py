@@ -1,4 +1,4 @@
-"""DSL blueprint macros package.
+"""DSL blueprint macros package (decomp from macros.py 458 LOC).
 
 8 top-level macro blueprint funcs -> 8 files (per-macro file split):
 - etl_pipeline, webhook_relay, ai_qa_pipeline, safe_action

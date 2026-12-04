@@ -1,4 +1,4 @@
-"""Tests for S172 M5 ARC-008 — Multi-process sandbox backends + deprecation.
+"""Tests for ARC-008 — Multi-process sandbox backends + deprecation.
 
 Tests:
 
@@ -138,7 +138,7 @@ class TestProcessPoolAgentSandboxUnchanged:
 
 
 class TestInProcessAgentSandboxFeatureFlagGate:
-    """feature-flag fail-closed regression tests (P0-1 second layer).
+    """Feature-flag fail-closed regression tests (P0-1 second layer).
 
     Дополнительно к production hard-gate (тест выше): при
     ``feature_flags.ai_in_process_sandbox_disabled=True`` (default ON)
@@ -196,7 +196,7 @@ class TestInProcessAgentSandboxFeatureFlagGate:
         Защита от ситуации, когда feature_flags сломан/не установлен
         и default ON пропускается. Безопасный fallback — блокировать.
 
-        review: предыдущая версия использовала manual
+        Review: предыдущая версия использовала manual
         try/finally с importlib.reload в cleanup — fragile (если
         assert fail до finally, sys.modules остаётся broken и
         ломает ВСЕ последующие тесты в pytest run). Текущая

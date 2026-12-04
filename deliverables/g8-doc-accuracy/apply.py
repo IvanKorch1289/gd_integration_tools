@@ -146,7 +146,7 @@ FIXES: list[tuple[str, Path, str, str]] = [
         "| `docs/migration/` vs `docs/migrations/` | Два документа об одном WAF Phase-2 (`waf-phase-2.md` vs `waf-phase2.md`). Nav — `migration/` | **CONSOLIDATE** |",
         "| `docs/migration/` vs `docs/migrations/` | Два документа об одном WAF Phase-2 (`waf-phase-2.md` vs `waf-phase2.md`). Nav — `migration/` | **CONSOLIDATE** (Sprint 47 принял singular; см. 9cf3429ba) |",
     ),
-    # === Q6.4: sprint-171-summary.md:43 ===
+    # === Q6.4: -summary.md:43 ===
     (
         "Q6.4",
         REPO / "docs/sprints/sprint-171-summary.md",

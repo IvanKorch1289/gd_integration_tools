@@ -1,4 +1,4 @@
-"""обработка late events в DSL-процессорах.
+"""Обработка late events в DSL-процессорах.
 
 Применение :class:`LatePolicy` к одному ``Exchange``:
 

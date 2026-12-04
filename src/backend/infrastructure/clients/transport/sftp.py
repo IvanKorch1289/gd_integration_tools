@@ -7,6 +7,7 @@
 :func:`_resolve_known_hosts` — strict-mode для production (требуется путь
 до ``known_hosts``), skip только в ``dev_light`` (V1 security constraint).
 
+Добавлен per-instance Circuit Breaker (canonical pattern из smtp.py).
 Каждая network-операция (upload/download/list_dir/download_bytes) обёрнута в
 ``async with self._breaker.guard():``.
 """
@@ -29,7 +30,7 @@ __all__ = ("BaseSftpClient", "SftpClient", "_resolve_known_hosts", "get_sftp_cli
 
 logger = get_logger(__name__)
 
-# retry helper для data-transfer operations (см. ftp.py W8).
+# Retry helper для data-transfer operations (см. ftp.py W8).
 # Module-level decorator (pattern W10).
 try:
     from src.backend.core.resilience.retry import make_async_retry
@@ -102,7 +103,7 @@ class BaseSftpClient(ABC):
 class SftpClient(BaseSftpClient):
     """Асинхронный SFTP-клиент.
 
-    per-instance Circuit Breaker через ``get_breaker_registry``.
+    Per-instance Circuit Breaker через ``get_breaker_registry()``.
     Дефолт: failure_threshold=5, recovery_timeout=60s.
 
     Attrs:
@@ -119,7 +120,7 @@ class SftpClient(BaseSftpClient):
         self.port = port
         self.username = username
         self.password = password
-        # per-instance Circuit Breaker (canonical pattern из smtp.py).
+        # Per-instance Circuit Breaker (canonical pattern из smtp.py).
         self._breaker = get_breaker_registry().get_or_create(
             "sftp", BreakerSpec(name="sftp", failure_threshold=5, recovery_timeout=60.0)
         )

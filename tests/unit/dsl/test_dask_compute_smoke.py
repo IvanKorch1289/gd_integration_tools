@@ -1,4 +1,4 @@
-"""tail smoke: DaskComputeProcessor — конструктор + валидация ввода.
+"""Tail smoke: DaskComputeProcessor — конструктор + валидация ввода.
 
 Не запускаем dask compute (LocalCluster — heavy), проверяем только
 контракт конструктора и предусловий валидации.

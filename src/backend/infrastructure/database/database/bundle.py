@@ -49,7 +49,7 @@ class DatabaseBundle:
     async_session_maker: async_sessionmaker[AsyncSession]
     sync_engine: Engine | None
     sync_session_maker: sessionmaker | None
-    # wire-up: опц. read-replica engine/sessionmaker. Если
+    # Wire-up: опц. read-replica engine/sessionmaker. Если
     # ``settings.replica_dsn`` не задан — поля остаются ``None`` и
     # ``SmartSessionManager`` работает в single-primary режиме.
     replica_engine: AsyncEngine | None = None

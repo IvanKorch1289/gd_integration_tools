@@ -216,7 +216,7 @@ def _format_report(report: DoctorReport) -> str:
 
 
 def main(argv: list[str] | None = None) -> int:
-    parser = argparse.ArgumentParser(description="make doctor (S10 K5 W1)")
+    parser = argparse.ArgumentParser(description="make doctor")
     parser.add_argument(
         "--quick", action="store_true", help="пропустить network healthcheck (для CI)"
     )

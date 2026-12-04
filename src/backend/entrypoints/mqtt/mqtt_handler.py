@@ -130,11 +130,11 @@ class MqttHandler:
                     for topic in self._settings.topics:
                         await client.subscribe(topic, qos=self._settings.qos)
 
-                    # конкурентная обработка с ограничением — медленный
+                    # Конкурентная обработка с ограничением — медленный
                     # action не блокирует цикл подписки (head-of-line blocking).
                     self._message_tasks = set()
                     in_flight = self._message_tasks
-                    # payload size-guard — отбрасываем гигантские
+                    # Payload size-guard — отбрасываем гигантские
                     # сообщения ДО создания task (защита от OOM при враждебных
                     # publisher'ах). max_payload_bytes — настройка MQTTHandlerSettings.
                     max_payload = getattr(

@@ -1,4 +1,4 @@
-"""regression tests для Order + TenantMixin integration.
+"""Regression tests для Order + TenantMixin integration.
 
 (V2 P0 #6): verify that:
 1. Order успадковує TenantMixin (MRO check)
@@ -77,7 +77,7 @@ def test_order_mro_order() -> None:
 
 
 def test_order_existing_fields_preserved() -> None:
-    """не видалив жодне з існуючих полів Order."""
+    """Не видалив жодне з існуючих полів Order."""
     expected_fields = {
         "order_kind_id",
         "pledge_gd_id",
@@ -89,7 +89,7 @@ def test_order_existing_fields_preserved() -> None:
         "object_uuid",
         "response_data",
         "email_for_answer",
-        "tenant_id",  # New in S89 W2
+        "tenant_id",  # New
     }
     # Check that all expected fields are in __table__.columns
     actual_columns = set(Order.__table__.columns.keys())

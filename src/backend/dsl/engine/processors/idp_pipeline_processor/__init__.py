@@ -1,4 +1,4 @@
-"""IDPPipelineProcessor package.
+"""IDPPipelineProcessor package (decomp from idp_pipeline_processor.py 472 LOC).
 
 1 god-class (7 methods) + 2 small classes + 10 funcs → 4 mixins + state.py + helpers.py.
 

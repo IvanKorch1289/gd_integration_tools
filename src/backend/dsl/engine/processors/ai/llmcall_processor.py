@@ -12,7 +12,7 @@ from src.backend.dsl.engine.context import ExecutionContext
 from src.backend.dsl.engine.exchange import Exchange
 from src.backend.dsl.engine.processors.base import BaseProcessor
 
-# fallback per-token cost table (litellm may not be installed,
+# Fallback per-token cost table (litellm may not be installed,
 # or its API may change — we keep a simple model→rate table as fallback).
 # Test contract (test_llmcall_processor.py::test_gateway_enforce_uses_aigateway)
 # expects gpt-4-0613 at 2e-5 per token (input+output blended).
@@ -139,12 +139,12 @@ class LLMCallProcessor(BaseProcessor):
                 else str(exchange.in_message.body)
             )
 
-        # сохраняем prompt для NeMo output guardrails
+        # Сохраняем prompt для NeMo output guardrails
         exchange.set_property("llm.original_prompt", prompt)
 
         _log = get_logger("dsl.ai")
 
-        # при ai_gateway_enforce=True — все LLM-вызовы через AIGateway.
+        # При ai_gateway_enforce=True — все LLM-вызовы через AIGateway.
         try:
             from src.backend.core.config.features import feature_flags
         except ImportError:
@@ -174,7 +174,7 @@ class LLMCallProcessor(BaseProcessor):
 
             gateway = get_ai_gateway()
 
-            # ручной retry-loop → tenacity make_async_retry
+            # Ручной retry-loop → tenacity make_async_retry
             # (consistency с agent-path ниже). GatewayRateLimited —
             # non-retryable, пробрасывается как есть.
             from src.backend.core.resilience.retry import make_async_retry
@@ -252,7 +252,7 @@ class LLMCallProcessor(BaseProcessor):
 
         agent = get_ai_agent_service()
 
-        # замена custom retry-loop на tenacity через make_async_retry.
+        # Замена custom retry-loop на tenacity через make_async_retry.
         # GatewayRateLimited — non-retryable, обрабатывается отдельно.
         # (AI-R2): Circuit Breaker guard на _chat_with_retry
         # repeated LLM failures не должны дойти до retry-loop (cost control).
@@ -279,7 +279,7 @@ class LLMCallProcessor(BaseProcessor):
         async def _chat_with_retry() -> Any:
             """Выполняет один LLM-запрос; tenacity перехватывает transient ошибки.
 
-            wrapped в Circuit Breaker (CB открывается при 5
+            Wrapped в Circuit Breaker (CB открывается при 5
             consecutive failures → CircuitOpen). Non-retryable errors
             (GatewayRateLimited, ValueError) пробрасываются как есть.
             """
@@ -304,7 +304,7 @@ class LLMCallProcessor(BaseProcessor):
             exchange.fail(f"LLM rate limit: {exc}")
             return
         except (TimeoutError, ConnectionError) as exc:
-            # detect rate-limit in wrapped ConnectionError
+            # Detect rate-limit in wrapped ConnectionError
             # (RuntimeError("rate limit 429") is re-raised as ConnectionError
             # at line 193). Test contract expects "LLM rate limit" prefix.
             msg = str(exc)

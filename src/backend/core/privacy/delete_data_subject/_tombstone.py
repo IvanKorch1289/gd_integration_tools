@@ -1,5 +1,6 @@
 """TombstonePublisher — publishes tombstone event для downstream consumers.
 
+Извлечено из ``core/privacy/delete_data_subject.py``
 (691 LOC god-module).
 
 Back-compat: ``core/privacy/delete_data_subject.py`` продолжает re-export

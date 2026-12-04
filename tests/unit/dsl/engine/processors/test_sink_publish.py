@@ -344,7 +344,7 @@ class TestMqttPublishProcessor:
         assert spec["qos"] == 1
         assert spec["retain"] is True
         assert spec["username"] == "u"
-        # runtime password is never serialized — replaced
+        # Runtime password is never serialized — replaced
         # with a redacted placeholder so the YAML spec cannot leak secrets.
         assert spec["password"] == "<redacted: use credential_ref>"
 

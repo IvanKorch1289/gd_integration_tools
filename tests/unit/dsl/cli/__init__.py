@@ -1,4 +1,1 @@
-"""Тесты DSL CLI: Linter + LSP server.
-
-Wave ````.
-"""
+"""Тесты DSL CLI: Linter + LSP server."""

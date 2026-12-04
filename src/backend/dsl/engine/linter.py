@@ -81,7 +81,7 @@ class DSLLinter:
         return issues
 
     def _check_dead_code(self, pipeline: Pipeline, issues: list[LintIssue]) -> None:
-        """процессоры после stop/fail — dead code."""
+        """W001: процессоры после stop/fail — dead code."""
         stop_idx = None
         for i, p in enumerate(pipeline.processors):
             type_name = type(p).__name__
@@ -138,7 +138,7 @@ class DSLLinter:
                     )
 
     def _check_pii_order(self, pipeline: Pipeline, issues: list[LintIssue]) -> None:
-        """LLM вызов без sanitize_pii до него."""
+        """W002: LLM вызов без sanitize_pii до него."""
         sanitize_idx = None
         for i, p in enumerate(pipeline.processors):
             name = type(p).__name__
@@ -179,7 +179,7 @@ class DSLLinter:
     def _check_property_usage(
         self, pipeline: Pipeline, issues: list[LintIssue]
     ) -> None:
-        """set_property результаты не используются."""
+        """W003: set_property результаты не используются."""
         # Собираем все установленные свойства: key -> processor_index
         set_props: dict[str, int] = {}
         for i, p in enumerate(pipeline.processors):

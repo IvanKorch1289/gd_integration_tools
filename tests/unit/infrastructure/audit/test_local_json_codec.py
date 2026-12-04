@@ -1,4 +1,4 @@
-"""tests для local audit JSON codec.
+"""Tests для local audit JSON codec.
 
 Проверяют:
 1. dumps_str (orjson backend) корректно сериализует basic types

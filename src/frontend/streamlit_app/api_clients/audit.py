@@ -4,7 +4,7 @@
 endpoint. Используется UI page 34 (DSL Отладчик → Аудит Replay) для
 drill-down на конкретные HTTP requests в Redis audit stream.
 
-заменяет ``list_audit_records`` facade direct import.
+Заменяет ``list_audit_records`` facade direct import.
 
 ADR-0422: путь выровнен с роутером сервера (канон) — audit-replay
  смонтирован как ``/audit/capability`` (без ``/admin``).

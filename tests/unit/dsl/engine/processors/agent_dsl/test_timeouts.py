@@ -1,6 +1,6 @@
 """Tests for ``src.backend.dsl.engine.processors.agent_dsl._timeouts``.
 
-centralized default timeouts for agent execution.
+Centralized default timeouts for agent execution.
 """
 
 from __future__ import annotations

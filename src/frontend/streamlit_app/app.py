@@ -11,8 +11,8 @@ Backwards-compat URL: Streamlit выводит URL из filename через rege
 Запасной legacy entry: ``Главная.py`` (deprecated, оставлен для rollback).
 
 → миграция:
-*: entry-point был ``Главная.py`` (filename-stem label).
-*: entry-point ``app.py`` + ``st.navigation`` с sections + явные titles/icons.
+*: Entry-point был ``Главная.py`` (filename-stem label).
+*: Entry-point ``app.py`` + ``st.navigation()`` с sections + явные titles/icons.
 """
 
 from __future__ import annotations
@@ -69,7 +69,7 @@ def _render_sidebar_search() -> None:
 
 
 def _emit_page_render_event(*, page_key: str, render_start: float) -> None:
-    """emit ``frontend.page.rendered`` audit-event.
+    """Emit ``frontend.page.rendered`` audit-event.
 
     Lightweight observability — non-blocking. Lazy-import
     ``emit_audit_safe`` (dev-environments без full DI stack не
@@ -124,7 +124,7 @@ def render_dashboard() -> None:
     Вызывается как ``StreamlitPage`` callback (см. ``_build_navigation``).
     Streamlit передаёт сюда rerun-state автоматически.
 
-    render-telemetry — structured audit-event при page render.
+    Render-telemetry — structured audit-event при page render.
     Emits ``frontend.page.rendered`` event with metrics snapshot для
     observability. Lazy-import (dev-environments без full DI stack
     не сломаются).
@@ -134,7 +134,7 @@ def render_dashboard() -> None:
     render_start = _time.monotonic()
     _render_dashboard_sidebar()
 
-    # page-render audit-event.
+    # Page-render audit-event.
     _emit_page_render_event(page_key="00_Вход", render_start=render_start)
 
     # Header с логотипом
@@ -352,7 +352,7 @@ def _build_navigation() -> StreamlitPage:
     """Собрать sections dict и вернуть ``st.navigation``.
 
     Missing page-keys логируются в stderr (НЕ крашат boot — fallback to flat).
-    structured audit-event emit вместо bare print — observability
+    Structured audit-event emit вместо bare print — observability
     через ClickHouse / Redis stream (через ``emit_audit_safe`` facade,
     lazy-import для dev-environments).
     """
@@ -385,7 +385,7 @@ def _build_navigation() -> StreamlitPage:
     if missing:
         import sys
 
-        # structured audit-event вместо bare print. Lazy-import
+        # Structured audit-event вместо bare print. Lazy-import
         # для dev-environments без full DI stack.
         warning_payload = {
             "missing_count": len(missing),
@@ -409,7 +409,7 @@ def _build_navigation() -> StreamlitPage:
                 file=sys.stderr,
             )
 
-    # navigation-built summary event (success path).
+    # Navigation-built summary event (success path).
     # Emit on success even if no missing — observability для cold-start
     # duration + section count.
     try:

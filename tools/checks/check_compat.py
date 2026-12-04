@@ -57,7 +57,7 @@ def _collect_manifests(plugins_dir: Path) -> list[PluginManifest]:
 def main(argv: list[str] | None = None) -> int:
     """CLI entrypoint."""
     parser = argparse.ArgumentParser(
-        description="Проверка матрицы совместимости плагинов (S14 W1)."
+        description="Проверка матрицы совместимости плагинов."
     )
     parser.add_argument(
         "--plugins-dir",

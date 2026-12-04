@@ -1,4 +1,4 @@
-"""unit-тесты ``PluginSandboxAdapter`` (resource-limits смысл)."""
+"""Unit-тесты ``PluginSandboxAdapter`` (resource-limits смысл)."""
 
 from __future__ import annotations
 

@@ -1,4 +1,4 @@
-"""тесты AIGateway split completion (move gateway.py → subpackage).
+"""Тесты AIGateway split completion (move gateway.py → subpackage).
 
 Проверяет:
 - AIGateway теперь живёт в src.backend.core.ai.gateway.gateway
@@ -110,7 +110,7 @@ class TestAIGatewaySplit:
 
 
 class TestAIGatewayInstantiation:
-    """AIGateway — минимальный smoke test без DI."""
+    """AIGateway() — минимальный smoke test без DI."""
 
     def test_instantiate_without_args(self) -> None:
         """AIGateway() — все DI-args optional (backward-compat)."""

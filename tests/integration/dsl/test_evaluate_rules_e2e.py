@@ -1,4 +1,4 @@
-"""E2E тест .evaluate_rules.
+"""E2E тест .evaluate_rules().
 
 Проверяет полный путь: пример ruleset из docs/dsl/rule-engine-example.yaml
 → парсинг → передача в processor → корректный action для типичных

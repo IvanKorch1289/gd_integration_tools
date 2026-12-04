@@ -59,11 +59,11 @@ class TenantSLO:
 
         Returns:
             :class:`TenantSLO` для тенанта. В текущей версии — всегда
-            default; в S179+ будет lookup из ``TenantSettings.tenant_slo``
+            default; TODO: lookup из ``TenantSettings.tenant_slo``
             или Redis (per-tenant overrides).
 
         """
-        # только default. Per-tenant overrides — extension.
+        # Только default. Per-tenant overrides — extension.
         return cls.default()
 
     def evaluate(

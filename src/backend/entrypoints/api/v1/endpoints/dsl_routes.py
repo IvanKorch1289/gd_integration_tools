@@ -1,6 +1,6 @@
 """Admin REST API для управления DSL-маршрутами через YAMLStore.
 
-маршруты регистрируются декларативно — ActionSpec для JSON
+Маршруты регистрируются декларативно — ActionSpec для JSON-
 эндпоинтов и ``router.add_api_route`` для text/plain (Python-код).
 
 Endpoints (под ``/api/v1/admin/dsl-routes``):
@@ -229,7 +229,7 @@ class _DSLRoutesFacade:
     async def get_route_traces(
         self, *, route_id: str, limit: int = 100
     ) -> list[dict[str, object]]:
-        """возвращает последние N trace events из in-memory ring buffer.
+        """Возвращает последние N trace events из in-memory ring buffer.
 
         Args:
             route_id: ID маршрута (path param).
@@ -404,7 +404,7 @@ builder.add_actions(
             name="get_dsl_route_traces",
             method="GET",
             path="/dsl-routes/{route_id}/traces",
-            summary="Последние N trace events для маршрута (S44 W1)",
+            summary="Последние N trace events для маршрута",
             description=(
                 "Возвращает последние N end/error events из in-memory ring buffer "
                 "ExecutionTracer. Empty list если маршрут ещё не выполнялся или "

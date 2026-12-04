@@ -86,13 +86,13 @@ ALLOWED: dict[str, set[str]] = {
     # Фактически могут импортировать любой слой (DSL строится поверх всего).
     "dsl": {"core", "infrastructure", "services", "entrypoints", "schemas"},
     "workflows": {"core", "infrastructure", "services", "entrypoints", "schemas"},
-    # extensions — meta-layer, импортируют ТОЛЬКО core.
+    # Extensions — meta-layer, импортируют ТОЛЬКО core.
     # Корневая причина D5 split-brain: SQLAlchemy models живут в
     # infrastructure/, а extensions обязаны импортировать их для ORM.
     # Planned fix: переместить models в core/domain/models/
-    # (DONE-W3).
+    # (сделано).
     #
-    # framework base classes (SQLAlchemyRepository,
+    # Framework base classes (SQLAlchemyRepository,
     # main_session_manager, BaseService) — легитимное исключение.
     # Эти 3 класса являются framework primitives, которые extensions
     # обязаны наследовать/использовать для ORM/Service-логики.
@@ -111,7 +111,7 @@ ALLOWED: dict[str, set[str]] = {
     # ``plugins/`` — legacy Wave-4.4 дистрибуция in-tree плагинов.
     "plugins": {"core", "schemas", "infrastructure", "dsl"},
 }
-# точечные исключения для framework base classes.
+# Точечные исключения для framework base classes.
 # Применяется после основного ALLOWED check, только для extensions.
 EXTENSIONS_FRAMEWORK_EXCEPTIONS: set[str] = {
     "src.backend.infrastructure.repositories.base",  # SQLAlchemyRepository
@@ -121,7 +121,7 @@ EXTENSIONS_FRAMEWORK_EXCEPTIONS: set[str] = {
     "src.backend.schemas.base",  # BaseSchema (Pydantic base)
     "src.backend.services.core.base_external_api",  # BaseExternalAPIClient
     "src.backend.services.auth.ad_directory_client",  # AdDirectoryClient
-    # per-entity route schemas — extensions владеют
+    # Per-entity route schemas — extensions владеют
     # соответствующими сущностями, схемы должны быть доступны.
     "src.backend.schemas.route_schemas.orders",
     "src.backend.schemas.route_schemas.users",
@@ -137,19 +137,18 @@ EXTENSIONS_FRAMEWORK_EXCEPTIONS: set[str] = {
 }
 
 # (2026-08-19): core → services lazy proxy exceptions.
-# Sprint 224-226 добавил 7 файлов с ``__getattr__``-based lazy proxies
+# Добавил 7 файлов с ``__getattr__``-based lazy proxies
 # чтобы избежать циклических imports между core/* и services/*. Layer
 # checker их флагует (lazy импорт — это всё равно import). Ponytail
 # decision: легитимный архитектурный pattern (services не должны
 # импортироваться напрямую в core init из-за circular deps).
 # Полная миграция в canonical ``core/services/*`` home — REWRITE-AS-NEW
-# (при feature-flag cleanup).
 CORE_LAZY_PROXY_EXCEPTIONS: set[str] = {
     "src.backend.services.auth",  # core/auth/ad_directory.py → services.auth.ad_directory_client
     "src.backend.services.integrations",  # core/integrations/skb.py → services.integrations.skb
     "src.backend.services.io",  # core/io/__init__.py + core/io/indexers.py
     "src.backend.services.core",  # core/services/__init__.py + base.py + base_service.py
-    # core/api/extensions.py facade — re-exports dsl.* symbols
+    # Core/api/extensions.py facade — re-exports dsl.* symbols
     # для entrypoints. Это INTENTIONAL (facade pattern, not lazy proxy).
     # Entry points должны импортировать отсюда, не из dsl.* напрямую.
     "src.backend.core.api.extensions",
@@ -227,13 +226,13 @@ def _file_layer(path: Path, root: Path) -> str | None:
     Поддерживает layout ``src/backend/<layer>/...`` (R3.10+),
     ``src/frontend/...``, ``extensions/...`` и legacy ``src/<layer>/...``.
 
-    extensions layer detection — поддерживает 2 режима:
+    Extensions layer detection — поддерживает 2 режима:
     1. ``--root extensions`` → rel path = "core_entities/...", нужно
        проверять ``root.name == EXTENSIONS_LAYER``.
     2. ``--root .`` → rel path = "extensions/...", нужно проверять
        ``rel.parts[0] == EXTENSIONS_LAYER``.
 
-    infrastructure/workflow/* → workflows layer (sub-layer detection).
+    Infrastructure/workflow/* → workflows layer (sub-layer detection).
     """
     try:
         rel = path.relative_to(root)
@@ -247,7 +246,7 @@ def _file_layer(path: Path, root: Path) -> str | None:
         candidate = rel.parts[1]
     else:
         candidate = rel.parts[0]
-    # src/backend/infrastructure/workflow/* → workflows layer
+    # Src/backend/infrastructure/workflow/* → workflows layer
     # (historical workflow package теперь workflow под in infrastructure).
     if (
         rel.parts[0] == "backend"
@@ -258,7 +257,7 @@ def _file_layer(path: Path, root: Path) -> str | None:
         return "workflows"
     if candidate in LAYERS or candidate == PLUGINS_LAYER:
         return candidate
-    # extensions — отдельный layer (root.name OR rel.parts[0])
+    # Extensions — отдельный layer (root.name OR rel.parts[0])
     if root.name == EXTENSIONS_LAYER or rel.parts[0] == EXTENSIONS_LAYER:
         return EXTENSIONS_LAYER
     return None
@@ -268,7 +267,7 @@ def _imports(tree: ast.AST) -> Iterable[tuple[str, int, bool]]:
     """Yield (module, lineno, is_lazy) for each import.
 
     ``is_lazy`` = True if import is inside a function body (not at module level).
-    lazy imports inside functions are not checked (they resolve at runtime).
+    Lazy imports inside functions are not checked (they resolve at runtime).
     """
     for node in ast.walk(tree):
         if not isinstance(node, (ast.Import, ast.ImportFrom)):
@@ -284,12 +283,11 @@ def _imports(tree: ast.AST) -> Iterable[tuple[str, int, bool]]:
 def _is_lazy_import(tree: ast.AST, import_node: ast.AST) -> bool:
     """Проверяет, является ли import lazy (внутри тела функции).
 
-        QW1: добавлена проверка ``ast.AsyncFunctionDef`` — ранее
-        lazy-imports внутри ``async def`` функций ошибочно классифицировались
-        как top-level и проходили через allowlist вместо того чтобы считаться
-        lazy. Это позволяло extensions импортировать из infrastructure/services/
-        entrypoints через async def без CI-провала. См. deep-audit-2026-06-22.md
-    .
+    QW1: добавлена проверка ``ast.AsyncFunctionDef`` — ранее
+    lazy-imports внутри ``async def`` функций ошибочно классифицировались
+    как top-level и проходили через allowlist вместо того чтобы считаться
+    lazy. Это позволяло extensions импортировать из infrastructure/services/
+    entrypoints через async def без CI-провала. См. deep-audit-2026-06-22.md
     """
     for node in ast.walk(tree):
         if not isinstance(node, (ast.FunctionDef, ast.AsyncFunctionDef)):
@@ -377,7 +375,7 @@ def _check_file(path: Path, root: Path) -> list[tuple[str, str, str]]:
         return []
     if layer is None or layer == PLUGINS_LAYER:
         return []
-    # test files inside extensions/ are allowed to import
+    # Test files inside extensions/ are allowed to import
     # from any layer (they test internals — fixture/manifest loaders
     # live in services/ for example). Production extension code still
     # must follow core-only rule.
@@ -399,7 +397,7 @@ def _check_file(path: Path, root: Path) -> list[tuple[str, str, str]]:
 
     allowed = ALLOWED.get(layer, set())
     for module, lineno, is_lazy in _imports(tree):
-        # marker удалён: lazy imports ДОЛЖНЫ проверяться
+        # Marker удалён: lazy imports ДОЛЖНЫ проверяться
         # (раньше их skip'ал, создавая blind spot). Теперь они
         # проходят через allowlist/fail-CI как обычные нарушения.
         # TYPE_CHECKING импорты не считаются нарушениями
@@ -413,13 +411,13 @@ def _check_file(path: Path, root: Path) -> list[tuple[str, str, str]]:
         if target is None or target == layer or target == PLUGINS_LAYER:
             continue
         if target not in allowed:
-            # framework base classes — легитимное исключение
+            # Framework base classes — легитимное исключение
             # для extensions (SQLAlchemyRepository, main_session_manager,
             # BaseService). См. EXTENSIONS_FRAMEWORK_EXCEPTIONS ниже.
             if layer == EXTENSIONS_LAYER and module in EXTENSIONS_FRAMEWORK_EXCEPTIONS:
                 continue
             # (audit 2026-08-19): core → services lazy proxy
-            # exception. добавил __getattr__-based lazy
+            # exception. Добавил __getattr__-based lazy
             # proxies (avoid circular imports). Полная миграция.
             if layer == "core" and module in CORE_LAZY_PROXY_EXCEPTIONS:
                 continue
@@ -474,10 +472,10 @@ def _save_allowlist(keys: Iterable[str]) -> None:
     """MERGE new violations with existing allowlist (was REPLACE).
 
     Раньше ``--update-allowlist`` ПЕРЕЗАПИСЫВАЛ весь файл только новыми
-    violations, теряя legacy 200+ entries из S103-S106 baseline.
+    violations, теряя legacy 200+ entries из baseline.
     Теперь MERGE: existing + new = union, deduped, sorted.
 
-    эта функция только MERGE'ит. Для удаления stale entries
+    Эта функция только MERGE'ит. Для удаления stale entries
     (allowlist entries, чьи violations больше не в коде) используй
     ``--prune-allowlist`` (вызывает :func:`_prune_allowlist`).
     """
@@ -531,7 +529,7 @@ def _prune_allowlist(keys: Iterable[str]) -> int:
 
 
 def _collect_all_violations() -> set[str]:
-    """scan full repo (src/ + extensions/) для root-agnostic prune.
+    """Scan full repo (src/ + extensions/) для root-agnostic prune.
 
     Returns:
         set of all current violation keys across both src/ and extensions/.
@@ -578,7 +576,7 @@ def main(argv: list[str] | None = None) -> int:
         return 0
 
     if prune:
-        # prune-allowlist removes stale entries.
+        # --prune-allowlist removes stale entries.
         # Используем FULL repo scan (src/ + extensions/) для root-agnostic
         # pruning, т.к. allowlist содержит mixed entries из обоих roots.
         all_keys = _collect_all_violations()
@@ -599,7 +597,7 @@ def main(argv: list[str] | None = None) -> int:
         allowlist, contract = _load_baselines()
     baseline = allowlist | contract
     new_violations = sorted(keys - baseline)
-    # стейл-проверка должна покрывать FULL repo (src/ + extensions/),
+    # Стейл-проверка должна покрывать FULL repo (src/ + extensions/),
     # а не только текущий root — иначе src/ entries выглядят "стейл" при
     # ``--root extensions`` (false positive).
     if not strict:

@@ -1,4 +1,4 @@
-"""tests: verify audit log format matches OWASP evidence document.
+"""Tests: verify audit log format matches OWASP evidence document.
 
 The OWASP_V35_MOBILE_AUTH_EVIDENCE.md document claims specific log message
 formats for refresh reuse detection events. These tests verify the actual

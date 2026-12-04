@@ -1,6 +1,6 @@
 """Coverage tests для APIClient (generic.py) back-compat facade.
 
-test all 46 thin wrapper methods → 12 domain clients.
+Test all 46 thin wrapper methods → 12 domain clients.
 
 APIClient — back-compat facade с 46 wrapper методами,
 делегирующими в 12 domain clients. Эти тесты verify что delegation
@@ -229,7 +229,7 @@ class TestAPIClientFactory:
 
 
 class TestAPIClientRegressionS46W4:
-    """Regression checks для S46 W4 refactor (composition facade)."""
+    """Regression checks для refactor (composition facade)."""
 
     def test_get_metrics_delegates_not_implements(self) -> None:
         """APIClient.get_metrics не имеет try/except, делегирует в MetricsClient."""

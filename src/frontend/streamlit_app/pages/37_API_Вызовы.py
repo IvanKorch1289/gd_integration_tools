@@ -86,7 +86,7 @@ if st.button("Отправить", type="primary"):
             )
             st.session_state["api_history"] = st.session_state["api_history"][:20]
         except httpx.HTTPError as exc:
-            # network/timeout; ошибки JSON-парса ответа обработаны
+            # Network/timeout; ошибки JSON-парса ответа обработаны
             # вложенным except (ValueError, TypeError) выше.
             st.error(str(exc))
 

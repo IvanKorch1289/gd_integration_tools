@@ -13,10 +13,7 @@ if TYPE_CHECKING:
 class GatewayMixin(_WorkflowBuilderProtocol):
     """BPMN Gateway DSL (XOR/AND/OR) для WorkflowBuilder.
 
-    Cycle 33 restore: методы удалёны в cycle 3 (Layer 6 refactor 53bf6c3c)
-    вместе с :class:`~dsl.workflow.gateways.GatewayCompiler`. Восстановлены
-    для cycle 33, runtime-компиляция — в
-    :mod:`src.backend.dsl.workflow.compiler.gateways`.
+    Runtime-компиляция — в :mod:`src.backend.dsl.workflow.compiler.gateways`.
 
     Builder-методы пушат :class:`ActivityDeclaration` с
     ``args["gateway"]`` = :class:`~dsl.workflow.gateways.GatewaySpec`

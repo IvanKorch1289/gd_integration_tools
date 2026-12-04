@@ -1,4 +1,4 @@
-"""tail smoke: DuckDbQueryProcessor — конструктор + валидация ввода.
+"""Tail smoke: DuckDbQueryProcessor — конструктор + валидация ввода.
 
 DuckDB-движок не запускается (требует runtime установки duckdb), но
 конструкторские контракты и валидация SQL должны работать без deps.

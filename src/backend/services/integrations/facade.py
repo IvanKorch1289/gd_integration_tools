@@ -1,6 +1,6 @@
 """IntegrationFacade — единая точка входа для extensions к sink/source.
 
-закрывает gap Master Prompt §3.3 — у Integration не было facade.
+Закрывает gap Master Prompt §3.3 — у Integration не было facade.
 Extension'ы раньше импортировали ``infrastructure.sinks.factory.build_sink``
 напрямую. Теперь — единый ``IntegrationFacade`` с capability-gating.
 
@@ -41,7 +41,7 @@ _logger = get_logger("services.integrations.facade")
 
 
 class IntegrationFacade:
-    """единая точка доступа к Sink/Source для extensions.
+    """Единая точка доступа к Sink/Source для extensions.
 
     Methods:
         send_to_sink: capability-gated отправка payload через зарегистрированный Sink.
@@ -72,7 +72,7 @@ class IntegrationFacade:
     async def _check_capability(
         self, capability: str, *, context: dict[str, Any] | None = None
     ) -> bool:
-        """проверка capability через AuthorizationFacade.
+        """Проверка capability через AuthorizationFacade.
 
         Args:
             capability: Полное имя capability (e.g., ``"sink.send.http"``).
@@ -209,7 +209,7 @@ class IntegrationFacade:
 
 @app_state_singleton("integration_facade", factory=IntegrationFacade)
 def get_integration_facade() -> IntegrationFacade:
-    """lazy singleton-аксессор :class:`IntegrationFacade`.
+    """Lazy singleton-аксессор :class:`IntegrationFacade`.
 
     Lazy-инициализация через ``@app_state_singleton`` — фабрика создаёт
     пустой facade, sinks/sources подтягиваются через свойства при первом

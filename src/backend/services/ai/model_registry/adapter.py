@@ -1,7 +1,5 @@
 """Protocol + Pydantic domain-модель для AI Model Registry.
 
-Wave: ````.
-
 Контракт: backend-агностичный доступ к версионированному реестру моделей.
 Поддерживаемые backends — MLflow (см. ``mlflow_backend.py``) и
 Hugging Face Hub (см. ``hf_hub_backend.py``).
@@ -43,7 +41,7 @@ class ModelRecord(BaseModel):
     updated_at: datetime | None = None
     extra: dict[str, Any] = Field(default_factory=dict)
 
-    # ──: capability-tags для dynamic routing ──────────────────────────
+    # ── capability-tags для dynamic routing ──────────────────────────
     capability_tags: dict[str, bool] = Field(default_factory=dict)
     latency_tier: Literal["fast", "standard", "slow"] = Field(default="standard")
     max_tokens: int = Field(default=4096)

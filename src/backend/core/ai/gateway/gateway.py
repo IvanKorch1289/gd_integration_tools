@@ -1,7 +1,7 @@
 """AIGateway — единая точка входа в AI (ADR-NEW-19).
 
 Перенесено из :mod:`src.backend.core.ai.gateway` (1091 LOC god-file)
-в (ARC-009) → split completion.
+(ARC-009) → split completion.
 
 Архитектура subpackage ``gateway/``:
 - :mod:`src.backend.core.ai.gateway.gateway` — :class:`AIGateway` facade
@@ -144,10 +144,10 @@ class AIGateway(EnforcedInvokeMixin, PipelineStepsMixin):
         )
 
     # ponytail: duplicate, фактический active def — на L228 ниже
-    # (Python last-def-wins). Оставлено для backward-trace к Sprint 1.3
+    # (Python last-def-wins). Оставлено для обратной совместимости
     # версии — этот shadowed-method реально unreachable runtime.
     def _enforce_production_wiring(self) -> None:
-        """production-wiring guard.
+        """Production-wiring guard.
 
         Проверяет, что в production все три обязательных DI инжектированы:
         ``policy_resolver``, ``capability_gate``, ``token_budget``.
@@ -198,13 +198,13 @@ class AIGateway(EnforcedInvokeMixin, PipelineStepsMixin):
                 ``required=True``.
             AIGatewayEnforcementRequiredError: При
                 :data:`feature_flags.ai_gateway_enforce = False` (scaffold-режим).
-                enforcement ВСЕГДА включён — silent pass-through запрещён.
+                Enforcement ВСЕГДА включён — silent pass-through запрещён.
 
         Notes:
             (V2 P0 #1): _legacy_invoke удалён. Enforcement обязателен.
 
         """
-        # production-wiring guard ПЕРЕД enforcement
+        # Production-wiring guard ПЕРЕД enforcement
         # (чтобы production с broken composition упала сразу с понятной ошибкой,
         # а не с ProviderLookupError из policy_resolver/capability_gate).
         self._enforce_production_wiring()
@@ -218,7 +218,7 @@ class AIGateway(EnforcedInvokeMixin, PipelineStepsMixin):
                 "ai_gateway_enforce=False is no longer supported (S85). "
                 "Set feature_flags.ai_gateway_enforce=True."
             )
-        # на production require обязательные DI-инъекции
+        # На production require обязательные DI-инъекции
         # (policy_resolver, capability_gate, token_budget). Без них pipeline
         # выполнил бы LLM-вызов без policy/capability/budget проверок —
         # silent fail-open. Backward-compat: development/staging без
@@ -257,7 +257,7 @@ class AIGateway(EnforcedInvokeMixin, PipelineStepsMixin):
         if missing:
             from src.backend.core.ai.errors import AIGatewayProductionWiringError
 
-            # pass tuple (NOT pre-formatted string).
+            # Pass tuple (NOT pre-formatted string).
             # Error class formats the missing list internally — passing
             # a string causes ``list(string)`` to iterate character-by-character
             # producing ``['A', 'I', 'G', ...]`` instead of
@@ -269,7 +269,7 @@ class AIGateway(EnforcedInvokeMixin, PipelineStepsMixin):
     # tools that execute agent-generated code (e.g. via tool dispatch),
     # delegate to self._sandbox.run() instead of executing in main loop.
     async def run_agent_code(self, code: str, *, timeout_seconds: float = 30.0) -> Any:
-        """execute AI-generated code in sandbox (Rule 10).
+        """Execute AI-generated code in sandbox (Rule 10).
 
         Returns:
             SandboxResult с stdout/stderr/exit_code/artifacts.
@@ -285,7 +285,7 @@ class AIGateway(EnforcedInvokeMixin, PipelineStepsMixin):
         return await sandbox.run(code, timeout_s=timeout_seconds)
 
     def attach_sandbox(self, sandbox: Any) -> None:
-        """attach CodeSandbox implementation (Rule 10).
+        """Attach CodeSandbox implementation (Rule 10).
 
         Usage:
             from src.backend.core.di.providers.infrastructure_locator import (

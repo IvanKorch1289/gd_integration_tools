@@ -1,4 +1,4 @@
-"""Semantic cache package.
+"""Semantic cache package (decomp from semantic_cache.py 461 LOC).
 
 2 classes + 2 funcs -> 3 files (per-class):
 - ``semantic_cache.py``: SemanticCache (8 methods)

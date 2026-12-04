@@ -1,14 +1,14 @@
 """pg_runner_backend.replay deprecation tests (TDD, 2026-08-17).
 
 Phase 0 verification (2026-08-17) подтвердил что ``PgRunnerWorkflowBackend.
-replay`` всегда raise NotImplementedError — README заявлял
+replay()`` всегда raise NotImplementedError — README заявлял
 «pg_runner replay (P2) closed», но это FALSE_CLAIM.
 
-decision (per MULTI_SPRINT_2026-08-17.md, candidate):
+Decision:
 deprecate pg_runner backend entirely. Backend deprecated, production →
 TemporalWorkflowBackend.
 
-(ADR-0408): ``replay`` заменён на **реализацию** — переигровку
+(ADR-0408): ``replay()`` заменён на **реализацию** — переигровку
 исчерпанного шага по DLQ-записи (``history`` — JSON DLQ-записи): сброс
 retry-бюджета инстанса + перевод в ``pending``. Инвариант «не молчать»
 (``TestPgRunnerRejectsFalseClaim``) сохранён: некорректный вход →
@@ -35,7 +35,7 @@ import pytest
 class TestPgRunnerReplayImplemented:
     """replay() реализован как DLQ-replay исчерпанного шага (ADR-0408).
 
-    До волны 22 метод всегда бросал ``NotImplementedError`` — DLQ-поступление
+    Раньше метод всегда бросал ``NotImplementedError`` — DLQ-поступление
     для workflow не было реализовано, и переигровывать было нечего.
     Теперь ``history`` — JSON DLQ-записи, а ``replay()`` сбрасывает
     retry-бюджет инстанса и переводит его в ``pending``.
@@ -163,7 +163,7 @@ class TestPgRunnerRejectsFalseClaim:
 
 
 class TestPgRunnerDeprecationWarning:
-    """target: при import модуля emit DeprecationWarning (с
+    """Target: при import модуля emit DeprecationWarning (с
     warnings.simplefilter('default') или явным DeprecationWarning вызовом).
 
     Это явно отмечает callers что backend deprecated."""

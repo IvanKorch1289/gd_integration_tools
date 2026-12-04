@@ -50,7 +50,7 @@ class TestCallerMigration:
         """`infrastructure/audit/event_log.py` (1 caller) inline-imports
         `get_log_indexer` напрямую из `services.io.indexers.log_indexer`.
 
-        removed core.observability.log_indexer proxy → caller migrated.
+        Removed core.observability.log_indexer proxy → caller migrated.
         """
         text = Path("src/backend/infrastructure/audit/event_log.py").read_text(
             encoding="utf-8"

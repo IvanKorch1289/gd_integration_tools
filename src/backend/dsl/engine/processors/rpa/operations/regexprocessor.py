@@ -60,7 +60,7 @@ class RegexProcessor(BaseProcessor):
             return
         import re
 
-        # source resolution.
+        # Source resolution.
         if self._source == "body":
             body = exchange.in_message.body
         else:

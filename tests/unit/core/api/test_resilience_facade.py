@@ -2,7 +2,7 @@
 
 core/api/resilience.py — R13 FIX facade: re-exports canonical
 resilience primitives (CircuitBreaker, RateLimiter, Bulkhead,
-unified_rate_limiter) после S44 W3 layer migration. 6 statements,
+unified_rate_limiter) после layer migration. 6 statements,
 0% coverage.
 
 Цель slice: 0% → 100% через __all__ audit + type/callable identity.

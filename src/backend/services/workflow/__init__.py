@@ -3,6 +3,7 @@
 Single entry-point для WorkflowRegistry access из entrypoints layer.
 Re-export canonical ``infrastructure.workflow.registry`` symbols.
 
+Refactor: convert direct re-export to ``__getattr__``-based lazy
 proxy (ponytail: thin proxy). Устраняет layer-violation
 ``services → infrastructure``.
 

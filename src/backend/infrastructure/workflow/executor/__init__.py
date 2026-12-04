@@ -1,4 +1,4 @@
-"""DSLStepExecutor package.
+"""DSLStepExecutor package (decomp from executor.py 514 LOC).
 
 4 classes decomposed в 4 mixin files + state.py:
 - ``sequential_mixin.py`` (1): _exec_sequential
@@ -147,8 +147,7 @@ _STEP_KIND_DISPATCH: dict[str, Callable[..., Any]] = {
 class DSLStepExecutor(SequentialMixin, ControlFlowMixin, SubFlowMixin, EvalMixin):
     """DSL step executor (4 mixins = 8 methods + 2 core)."""
 
-    # S146 W2: decomp создал атрибуты в __init__, но __slots__ = ()
-    # блокировал их. Убрано __slots__ как в других post-decomp фиксах.
+    # Без ``__slots__``: атрибуты создаются в ``__init__``.
 
     def __init__(
         self, spec_loader: SpecLoader, *, timeout_per_step_s: float = 300.0

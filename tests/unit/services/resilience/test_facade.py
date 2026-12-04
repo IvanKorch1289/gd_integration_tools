@@ -49,7 +49,7 @@ async def test_check_rate_limit_returns_disallowed_flag() -> None:
     def _factory(**_kwargs: Any) -> Any:
         return fake_limiter
 
-    # production imports ``get_rate_limiter`` from
+    # Production imports ``get_rate_limiter`` from
     # ``src.backend.core.resilience`` (a __getattr__ delegating to
     # infrastructure_locator). Patch the local import.
     from src.backend.core import resilience as _core_resilience

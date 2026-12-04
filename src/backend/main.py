@@ -74,7 +74,7 @@ _auto_register_workflows_fallback()
 def _run_uvicorn() -> None:
     """Запустить приложение через uvicorn (dev по умолчанию).
 
-    backlog/keep-alive/loop конфигурируются через
+    Backlog/keep-alive/loop конфигурируются через
     ``settings.app`` (listen_backlog, keep_alive_timeout). uvloop —
     активный event-loop для production-pofилей.
 
@@ -131,8 +131,8 @@ def _run_granian() -> None:
         # которая нужна для ``start_workflow_runtime`` (auto-load
         # workflow YAML из EXTENSIONS_DIR). ASGINL bypass lifespan —
         # workflow runtime не стартует, workflows не регистрируются.
-        # причина выбора ASGINL: «lifespan errored в light
-        # stack» — fix был workaround. С cycle 188+ workflow_setup
+        # Причина выбора ASGINL: «lifespan errored в light
+        # stack» — fix был workaround. С workflow_setup
         # стабилен, возвращаемся на ASGI.
         "interface": Interfaces.ASGI,
         "workers": settings.app.workers,

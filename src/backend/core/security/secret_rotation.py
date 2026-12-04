@@ -1,7 +1,5 @@
 """Secret rotation Protocol + audit hooks.
 
-Wave: ```` — DoD-8.
-
 Назначение: единый контракт для rotation-сервисов (Vault/AWS Secrets
 Manager/HCP/...). Реальная имплементация поверх ``hvac`` живёт в
 ``infrastructure/secrets/`` (защищённая директория). Этот модуль —
@@ -17,7 +15,7 @@ domain-agnostic API в ``core/security/``, который можно безоп�
    задачу с deadline_seconds (см. infrastructure/observability/watchdog).
 4. Default-OFF feature-flag ``secrets_rotation_enabled`` (rollout).
 
-Carryover:
+Незакрытое:
 * Реальный wire с ``hvac`` Vault client (capability secrets.rotate).
 * Подключение CronCreate-job для periodic-rotation по schedule.
 * Подключение audit-sink в [AuditService] (К2 W8 finale).

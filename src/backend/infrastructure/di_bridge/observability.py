@@ -156,7 +156,7 @@ def get_logger_factory() -> Any:
 def get_default_labels_attr(name: str) -> Any:
     """Возвращает атрибут ``core.utils.metrics_registry.<name>`` (DEFAULT_LABELS).
 
-    retrospective fix: was importing from
+    Retrospective fix: was importing from
     ``infrastructure.observability`` (removed commit f02f1f34).
     Now imports from canonical core source.
 

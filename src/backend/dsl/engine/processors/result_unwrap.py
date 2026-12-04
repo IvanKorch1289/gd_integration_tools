@@ -1,7 +1,5 @@
 """DSL-процессор ``result_unwrap`` (rust-style Result monad).
 
-Wave ````.
-
 Использует библиотеку ``result>=0.17`` (extra ``result-monad``). Lazy-import:
 если библиотека не установлена, процессор fail-завершается с понятной ошибкой.
 

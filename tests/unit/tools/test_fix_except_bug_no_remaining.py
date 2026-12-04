@@ -48,9 +48,9 @@ def test_no_legacy_except_a_b_in_src() -> None:
     """Final REPORT_V2 P0-A: 0 файлов с ``except A, B:`` semantic bug.
 
     Базовый count = 83 файла (по FINAL_REPORT_V2 fact-check 2026-06-12).
-    После S73 W1 batch codemod должно быть 0.
+    После batch codemod должно быть 0.
 
-    M2.3 review O-4: pre-existing baseline failure (audit).
+    Pre-existing baseline failure (audit).
     NOT new regression — streamlit ``render.py:106`` содержит
     legacy ``except ValueError, AttributeError:``.
     """

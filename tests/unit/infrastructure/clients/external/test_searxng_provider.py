@@ -15,7 +15,7 @@ from src.backend.infrastructure.clients.external.search_providers import (
 )
 
 
-# production uses ``make_http_client`` from
+# Production uses ``make_http_client`` from
 # ``src.backend.core.net.migration_helper``, which checks feature flag
 # ``waf_outbound_via_facade`` (default True). When True, returns
 # ``OutboundHttpClient`` — NOT ``httpx.AsyncClient``. The patch

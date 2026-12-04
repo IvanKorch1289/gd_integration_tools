@@ -1,4 +1,4 @@
-"""Unit tests for src.backend.core.config.features.sprint19_dx (T1.3.23 split)."""
+"""Unit tests for src.backend.core.config.features._dx (split)."""
 
 from __future__ import annotations
 
@@ -80,8 +80,8 @@ class TestSprint19DXFlagsComposition:
         from src.backend.core.config.features import FeatureFlags
 
         mro_names = [c.__name__ for c in FeatureFlags.__mro__]
-        # Sprint19DXFlags must be in MRO alongside its parallel siblings
-        # (sprint5_k2, sprint19_ai) and earlier splits.
+        # 9DXFlags must be in MRO alongside its parallel siblings
+        # (_k2, _ai) and earlier splits.
         for cls in (
             "Sprint19DXFlags",
             "Sprint19AIFlags",  # parallel split, second half

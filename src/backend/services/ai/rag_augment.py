@@ -4,7 +4,7 @@
 ``services/ai/rag_service.py``; теперь живёт отдельным модулем без
 циклической зависимости.
 
-Дополнительно (K4 W3): :class:`FreshnessLabel` — метка ``fresh/stale/expired``
+Дополнительно: :class:`FreshnessLabel` — метка ``fresh/stale/expired``
 для отображения в UI и для отбрасывания результатов старше TTL.
 """
 

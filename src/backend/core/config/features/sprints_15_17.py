@@ -1,26 +1,28 @@
-"""DX Tooling + Innovation + GAP P0 Closure feature-flags
-(T1.3.19 split from core.config.features.__init__).
+"""Флаги функциональности: DX tooling, innovation и закрытие GAP.
 
-Извлечено 17 flags:
-- DX Tooling + Innovation (5):
-  - sandbox_amortised_psutil (F-2 closure)
-  - arch_map_llm_search_enabled (page 83)
-  - ai_pr_review_enabled
-  - dsl_visual_editor_drag_drop (page 31)
-  - changelog_autogen_enabled (make release-notes)
-- GAP P0 Closure + Centralization Hardening (12):
-  - config_validator_enabled (D14)
-  - metrics_registry_strict (D11)
-  - task_registry_strict (D13a)
-  - apscheduler_metrics (D13b)
-  - authz_gateway_enabled (ADR-NEW-1+ADR-NEW-4, K-ARCH-1+K-ARCH-2)
-  - audit_correlation_required (D12)
-  - tenant_feature_flag_ui (D9)
-  - resilience_coordinator_enabled
-  - routes_capability_gate_strict (K-ARCH-3)
-  - routes_tenant_aware_strict (K-ARCH-4)
-  - call_function_whitelist_strict (K-ARCH-5)
-  - saga_state_persistence_enabled (K-OPS-1)
+Поля — default-OFF; переменная окружения = ``FEATURE_<ИМЯ_ПОЛЯ>``.
+Миксин ``Sprints1517Flags`` входит в :class:`FeatureFlags` через множественное наследование.
+
+DX Tooling + Innovation:
+- ``sandbox_amortised_psutil`` (F-2 closure)
+- ``arch_map_llm_search_enabled`` (page 83)
+- ``ai_pr_review_enabled``
+- ``dsl_visual_editor_drag_drop`` (page 31)
+- ``changelog_autogen_enabled`` (make release-notes)
+
+GAP P0 Closure + Centralization Hardening:
+- ``config_validator_enabled`` (D14)
+- ``metrics_registry_strict`` (D11)
+- ``task_registry_strict`` (D13a)
+- ``apscheduler_metrics`` (D13b)
+- ``authz_gateway_enabled`` (ADR-NEW-1+ADR-NEW-4, K-ARCH-1+K-ARCH-2)
+- ``audit_correlation_required`` (D12)
+- ``tenant_feature_flag_ui`` (D9)
+- ``resilience_coordinator_enabled``
+- ``routes_capability_gate_strict`` (K-ARCH-3)
+- ``routes_tenant_aware_strict`` (K-ARCH-4)
+- ``call_function_whitelist_strict`` (K-ARCH-5)
+- ``saga_state_persistence_enabled`` (K-OPS-1)
 """
 
 from __future__ import annotations
@@ -30,28 +32,17 @@ from pydantic_settings import BaseSettings, SettingsConfigDict
 
 
 class Sprints1517Flags(BaseSettings):
-    """DX Tooling + Innovation + GAP P0 Closure +
-    Centralization Hardening. Owner: K1/K2/K3/K4/K5 teams.
-
-    P, извлечено из monolithic ``core.config.features.FeatureFlags``.
-
-    Re-export в ``__init__.py``:
-        from src.backend.core.config.features.sprints_15_17 import Sprints1517Flags
-        class FeatureFlags(..., Sprints1517Flags, ...):
-            ...
-
-    Env-var prefix: ``FEATURE_``.
-    """
+    """DX tooling, innovation и закрытие GAP — mixin :class:`FeatureFlags`."""
 
     model_config = SettingsConfigDict(env_prefix="FEATURE_", extra="forbid")
 
-    # ─── — DX Tooling + Innovation ──────────────────────────────
+    # ─── DX Tooling + Innovation ──────────────────────────────
     sandbox_amortised_psutil: bool = Field(
         default=True,
-        title="K1 S15 W2: amortised psutil snapshots в PluginSandboxAdapter (F-2)",
+        title="Amortised psutil snapshots в PluginSandboxAdapter (F-2)",
         description=(
             "K1 Sprint 15 Wave 2 (wave:s15/k1-w3-sandbox-overhead-reduction). "
-            "Owner: K1 Security. Активирует ленивые psutil snapshots в "
+            "Активирует ленивые psutil snapshots в "
             "_with_resource_limits — пропуск enforcement при max_memory_mb==0, "
             "кэшируемый psutil.Process(), fire-and-forget cleanup через "
             "TaskRegistry. Снимает F-2 carryover (overhead 137% → <5%). "
@@ -61,7 +52,7 @@ class Sprints1517Flags(BaseSettings):
 
     arch_map_llm_search_enabled: bool = Field(
         default=True,
-        title="K5 S15 W4: Architecture map LLM-search (semantic code navigation)",
+        title="Architecture map LLM-search (semantic code navigation)",
         description=(
             "K5 Sprint 15 Wave 4 (wave:s15/k5-w4-arch-map-llm). Owner: K5 DX. "
             "Активирует LLM-powered search по ArchitectureMap (ADR-0142) — "
@@ -73,7 +64,7 @@ class Sprints1517Flags(BaseSettings):
 
     ai_pr_review_enabled: bool = Field(
         default=True,
-        title="K4 S15 W6: AI PR-review (CI gate, code-suggestion diff comments)",
+        title="AI PR-review (CI gate, code-suggestion diff comments)",
         description=(
             "K4 Sprint 15 Wave 6 (wave:s15/k4-w6-ai-pr-review). Owner: K4 AI. "
             "При True `make ai-pr-review` запускает LLM PR-review через "
@@ -86,10 +77,10 @@ class Sprints1517Flags(BaseSettings):
 
     dsl_visual_editor_drag_drop: bool = Field(
         default=True,
-        title="K3 S15 W10: DSL Visual Editor drag-drop + BPMN export (page 31)",
+        title="DSL Visual Editor drag-drop + BPMN export (page 31)",
         description=(
             "K3 Sprint 15 Wave 10 (wave:s15/k3-w2-dsl-visual-editor-finale). "
-            "Owner: K3 DSL/LSP. Активирует drag-drop через streamlit-elements "
+            "Активирует drag-drop через streamlit-elements "
             "+ BPMN 2.0 export через lxml + undo/redo stack в session_state. "
             "При False — page 31 в read-only режиме. "
             "default-OFF до staging-smoke с reference workflow."
@@ -98,23 +89,23 @@ class Sprints1517Flags(BaseSettings):
 
     changelog_autogen_enabled: bool = Field(
         default=True,
-        title="K5 S15 W15: changelog autogen из wave-tags (make release-notes)",
+        title="Changelog autogen из wave-tags (make release-notes)",
         description=(
             "K5 Sprint 15 Wave 15 (wave:s15/k5-w4-changelog-autogen). "
-            "Owner: K5 DX/Docs. Активирует tools/changelog_autogen.py — "
-            "парсинг [wave:sXX/...] тегов из git log + группировка по "
+            "Активирует tools/changelog_autogen.py "
+            "парсинг тегов из git log + группировка по "
             "спринтам/командам + Conventional Commits. При False — "
             "make release-notes возвращает no-op. "
             "default-OFF до calibration на S0-S14 истории."
         ),
     )
 
-    # ─── — GAP P0 Closure + Centralization Hardening ────────────
+    # ─── GAP P0 Closure + Centralization Hardening ────────────
     config_validator_enabled: bool = Field(
         default=True,
-        title="K1 S17 W4: ConfigValidator startup-fail при production-unsafe конфиге",
+        title="ConfigValidator startup-fail при production-unsafe конфиге",
         description=(
-            "K1 Sprint 17 Wave W4 (D14). Owner: K1 Security. ETA: S17. "
+            "(D14). "
             "Активирует core/config/validator.py::ConfigValidator в lifespan: "
             "11 правил cross-settings (WAF strict/allow_hosts/clamav, swagger/redoc, "
             "admin IPs, vault, CORS, DEBUG+PROD, JWT_SECRET ≥32, feature-flag deps). "
@@ -125,9 +116,9 @@ class Sprints1517Flags(BaseSettings):
 
     metrics_registry_strict: bool = Field(
         default=True,
-        title="K2 S17 W1: MetricsRegistry strict (отказ при inline Counter/Histogram/Gauge)",
+        title="MetricsRegistry strict (отказ при inline Counter/Histogram/Gauge)",
         description=(
-            "K2 Sprint 17 Wave W1+W2 (D11). Owner: K2 Observability. ETA: S17. "
+            "(D11). "
             "Активирует strict-режим core/utils/metrics_registry.py — "
             "Counter/Histogram/Gauge регистрируются ТОЛЬКО через MetricsRegistry "
             "с обязательными labels {tenant_id, route_id, component, env}. "
@@ -137,9 +128,9 @@ class Sprints1517Flags(BaseSettings):
 
     task_registry_strict: bool = Field(
         default=True,
-        title="K2 S17 W3: TaskRegistry obligatory (CI gate fail-on-orphans)",
+        title="TaskRegistry obligatory (CI gate fail-on-orphans)",
         description=(
-            "K2 Sprint 17 Wave W3 (D13a). Owner: K2 Observability. ETA: S17. "
+            "(D13a). "
             "Активирует strict-режим TaskRegistry: все asyncio.create_task через "
             "registry + copy_context() propagation. CI gate "
             "tools/checks/check_task_registry.py --fail-on-orphans. "
@@ -149,9 +140,9 @@ class Sprints1517Flags(BaseSettings):
 
     authz_gateway_enabled: bool = Field(
         default=True,
-        title="K1 S17 W2: AuthorizationGateway единый фасад (Casbin+OPA+CapabilityGate)",
+        title="AuthorizationGateway единый фасад (Casbin+OPA+CapabilityGate)",
         description=(
-            "K1 Sprint 17 Wave W2 (ADR-NEW-1+ADR-NEW-4, K-ARCH-1+K-ARCH-2). "
+            "(ADR-NEW-1+ADR-NEW-4, K-ARCH-1+K-ARCH-2). "
             "Owner: K1 Security. ETA: S17. "
             "Активирует core/security/authorization_gateway.py::AuthorizationGateway "
             "+ core/interfaces/capability_gateway.py::CapabilityGatewayProtocol. "
@@ -163,7 +154,7 @@ class Sprints1517Flags(BaseSettings):
 
     audit_correlation_required: bool = Field(
         default=True,
-        title="K3 S17 W3: audit_correlation_id required for all write-events (D12)",
+        title="audit_correlation_id required for all write-events (D12)",
         description=(
             "K3 Sprint 17 Wave 3 (wave:s17/k3-w3-audit-correlation). Owner: K3 Observability. "
             "При True любой write-операция требует correlation_id в audit-event. "
@@ -175,7 +166,7 @@ class Sprints1517Flags(BaseSettings):
 
     apscheduler_metrics: bool = Field(
         default=True,
-        title="K2 S17 W4: APScheduler Prometheus metrics (D13b)",
+        title="APScheduler Prometheus metrics (D13b)",
         description=(
             "K2 Sprint 17 Wave 4 (wave:s17/k2-w4-apscheduler-metrics). Owner: K2 Workflow. "
             "При True экспортирует APScheduler job execution metrics "
@@ -187,9 +178,9 @@ class Sprints1517Flags(BaseSettings):
 
     tenant_feature_flag_ui: bool = Field(
         default=True,
-        title="K5 S17 W1: per-tenant feature-flag toggle REST + Streamlit UI (D9)",
+        title="Per-tenant feature-flag toggle REST + Streamlit UI (D9)",
         description=(
-            "K5 Sprint 17 Wave W1 (D9). Owner: K5 Frontend. ETA: S17. "
+            "(D9). "
             "Активирует endpoint POST /admin/feature-flags/<flag>/tenant/<id> + "
             "Redis pub/sub broadcast (<100ms) + audit + Streamlit page. "
             "default-OFF до интеграции с TenantFeatureFlagService и smoke."
@@ -198,7 +189,7 @@ class Sprints1517Flags(BaseSettings):
 
     resilience_coordinator_enabled: bool = Field(
         default=True,
-        title="K2 S17 W5: ResilienceCoordinator class (12 fallback chains в lifespan)",
+        title="ResilienceCoordinator class (12 fallback chains в lifespan)",
         description=(
             "K2 Sprint 17 Wave W5. Owner: K2 Resilience. ETA: S17. "
             "Активирует core/resilience/coordinator.py::ResilienceCoordinator — "
@@ -209,9 +200,9 @@ class Sprints1517Flags(BaseSettings):
 
     routes_capability_gate_strict: bool = Field(
         default=True,
-        title="K3 S17 W0: routes capability-gate strict (K-ARCH-3)",
+        title="Routes capability-gate strict (K-ARCH-3)",
         description=(
-            "K3 Sprint 17 Wave W0 (K-ARCH-3). Owner: K3 Routes. ETA: S17. "
+            "(K-ARCH-3). "
             "Активирует strict-режим в services/routes/loader.py:70 — "
             "capability_gate.declare(route.capabilities) ДО pipeline_registrar. "
             "Route без declared capabilities → RouteRegistrationError. "
@@ -222,9 +213,9 @@ class Sprints1517Flags(BaseSettings):
 
     routes_tenant_aware_strict: bool = Field(
         default=True,
-        title="K3 S17 W0: RouteManifest.tenant_aware строгий (K-ARCH-4)",
+        title="RouteManifest.tenant_aware строгий (K-ARCH-4)",
         description=(
-            "K3 Sprint 17 Wave W0 (K-ARCH-4). Owner: K3 Routes. ETA: S17. "
+            "(K-ARCH-4). "
             "Активирует пробрасывание RouteManifest.tenant_aware в "
             "TenantContext.current_tenant() через RouteLoader. DSL шаги "
             "crud_* / proxy / dispatch_action получают tenant-фильтр. "
@@ -235,9 +226,9 @@ class Sprints1517Flags(BaseSettings):
 
     call_function_whitelist_strict: bool = Field(
         default=True,
-        title="K1 S17 W3: call_function whitelist обязателен в production (K-ARCH-5)",
+        title="call_function whitelist обязателен в production (K-ARCH-5)",
         description=(
-            "K1 Sprint 17 Wave W3 (K-ARCH-5). Owner: K1 Security. ETA: S17. "
+            "(K-ARCH-5). "
             "При True dsl/engine/processors/function_call.py убирает dev fallback: "
             "if ENVIRONMENT == 'production' and not whitelist → PermissionError. "
             "CapabilityGate.check(`function.call.<module>`) обязательно. "
@@ -247,9 +238,9 @@ class Sprints1517Flags(BaseSettings):
 
     saga_state_persistence_enabled: bool = Field(
         default=True,
-        title="K3 S17 W4: Saga state persistence в PostgreSQL (K-OPS-1)",
+        title="Saga state persistence в PostgreSQL (K-OPS-1)",
         description=(
-            "K3 Sprint 17 Wave W4 (K-OPS-1). Owner: K3 Routes. ETA: S17. "
+            "(K-OPS-1). "
             "Активирует infrastructure/workflow/saga_state.py::SagaStateModel "
             "(PostgreSQL table) — checkpoints / compensations / rollback-events. "
             "CRUD repository + интеграция с Temporal Workflow signal_event. "

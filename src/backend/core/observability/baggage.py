@@ -61,7 +61,7 @@ __all__ = (
     "with_baggage",
 )
 
-# Ключи обязательных baggage-полей (K1 W2)
+# Ключи обязательных baggage-полей
 _KEY_ROUTE_NAME = "route_name"
 _KEY_TENANT_ID = "tenant_id"
 _KEY_BUSINESS_OP = "business_op"

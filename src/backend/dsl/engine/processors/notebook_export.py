@@ -68,7 +68,7 @@ class NotebookExportProcessor(BaseProcessor):
         self._notebook_path = notebook_path
         self._fmt = fmt
         self._timeout = timeout_seconds
-        # singleton via DI (lazy).
+        # Singleton via DI (lazy).
         self._svc: NotebookExecutionService | None = None
 
     def _get_service(self) -> NotebookExecutionService:

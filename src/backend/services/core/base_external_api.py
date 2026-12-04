@@ -57,7 +57,7 @@ class BaseExternalAPIClient:
         name: str | None = None,
         outbound_http_client: Any | None = None,
     ) -> None:
-        # finalize: HTTP-клиент резолвится через DI-провайдер
+        # Finalize: HTTP-клиент резолвится через DI-провайдер
         # (см. ``core.di.providers.get_http_client_provider``) — это
         # снимает прямой импорт ``infrastructure.clients.transport.http``
         # из services-слоя.

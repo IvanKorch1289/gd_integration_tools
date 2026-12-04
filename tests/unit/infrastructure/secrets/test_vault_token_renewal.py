@@ -1,4 +1,4 @@
-"""Tests for Cycle 38 Vault token auto-renewal.
+"""Tests for Vault token auto-renewal.
 
 Validates that _maybe_renew_token:
 - Calls renew_self() when TTL < 7 days AND renewable=True
@@ -53,7 +53,7 @@ def _vc() -> Any:
 
 
 class TestVaultTokenAutoRenewal:
-    """token renewal to prevent silent 32-day failure."""
+    """Token renewal to prevent silent 32-day failure."""
 
     @pytest.mark.asyncio
     async def test_renew_token_when_ttl_below_threshold(self) -> None:

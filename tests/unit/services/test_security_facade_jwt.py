@@ -118,7 +118,7 @@ class TestJWTBlacklistFallback:
 
 
 class TestInMemoryJwtBlacklistTTLCache:
-    """S210 regression: TTLCache + Lock correctness."""
+    """Регрессия: TTLCache + Lock correctness."""
 
     @pytest.mark.asyncio
     async def test_revoke_unrevoke_is_revoked(self) -> None:

@@ -1,4 +1,4 @@
-"""Capability vocabulary package.
+"""Capability vocabulary package (decomp from vocabulary.py 509 LOC).
 
 2 classes + 1 BIG function → 3 files:
 - ``models.py``: CapabilityDef (data class)

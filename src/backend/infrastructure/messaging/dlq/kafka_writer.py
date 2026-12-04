@@ -67,7 +67,7 @@ class KafkaDLQWriter:
         Key = ``dlq_id`` (для idempotent-семантики с idempotent producer).
         """
         topic = f"{self._topic_prefix}{envelope.transport}"
-        # wrap Kafka send with Purgatory CB (Rule 6).
+        # Wrap Kafka send with Purgatory CB (Rule 6).
         breaker = _get_kafka_dlq_breaker()
         async with breaker.guard():
             try:

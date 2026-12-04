@@ -51,7 +51,7 @@ from src.backend.dsl.engine.processors.agent_dsl.agent_run import (
     AgentRunProcessor as AgentRunProcessor,
 )
 
-# export agent_security_check processor
+# Export agent_security_check processor
 from src.backend.dsl.engine.processors.agent_dsl.agent_security_check import (
     AgentSecurityCheckProcessor,
 )
@@ -62,7 +62,7 @@ from src.backend.dsl.engine.processors.agent_dsl.guardrails_apply import (
     GuardrailsApplyProcessor,
 )
 
-# export LangGraphAgentProcessor (был orphaned — не в __all__)
+# Export LangGraphAgentProcessor (был orphaned — не в __all__)
 from src.backend.dsl.engine.processors.agent_dsl.langgraph_agent import (
     LangGraphAgentProcessor,
 )

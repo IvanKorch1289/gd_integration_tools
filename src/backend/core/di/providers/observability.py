@@ -1,5 +1,6 @@
 """Observability providers — SLO tracker, health aggregator, audit store, metrics emitters.
 
+(MINIMAX plan): извлечено из
 ``core/di/providers/cache.py`` (868 LOC god-module, misattributed during
 M2-#11 batch 7-19). Cache.py содержал 89 funcs в 26 concerns; observability-
 related providers (SLO/health/audit/metrics emitters) логически отдельный
@@ -54,13 +55,13 @@ def set_health_aggregator_provider(aggregator: Any) -> None:
     _overrides["health_aggregator"] = aggregator
 
 
-# ───: observability providers (ImmutableAuditStore) ──
+# ─── observability providers (ImmutableAuditStore) ──
 
 
 def get_immutable_audit_store_class_provider() -> Any:
     r"""Возвращает :class:\`ImmutableAuditStore\` (audit store).
 
-    lazy resolve для dsl/processors/audit.py.
+    Lazy resolve для dsl/processors/audit.py.
     """
     if "immutable_audit_store_class" in _overrides:
         return _overrides["immutable_audit_store_class"]
@@ -73,13 +74,13 @@ def set_immutable_audit_store_class_provider(aclass: Any) -> None:
     _overrides["immutable_audit_store_class"] = aclass
 
 
-# ───: record_antivirus_scan metrics emitter ───────────
+# ─── record_antivirus_scan metrics emitter ───────────
 
 
 def get_record_antivirus_scan_provider() -> Any:
     r"""Возвращает :func:\`record_antivirus_scan\` (metrics emitter).
 
-    lazy resolve для dsl/processors/scan_file.py.
+    Lazy resolve для dsl/processors/scan_file.py.
     """
     if "record_antivirus_scan" in _overrides:
         return _overrides["record_antivirus_scan"]
@@ -92,13 +93,13 @@ def set_record_antivirus_scan_provider(emitter: Any) -> None:
     _overrides["record_antivirus_scan"] = emitter
 
 
-# ─── final batch: record_express_message_sent metrics emitter ──────────
+# ─── batch: record_express_message_sent metrics emitter ──────────
 
 
 def get_record_express_message_sent_provider() -> Any:
     r"""Возвращает \`record_express_message_sent\` (metric emitter).
 
-    lazy resolve для express/send.py.
+    Batch: lazy resolve для express/send.py.
     """
     if "record_express_message_sent" in _overrides:
         return _overrides["record_express_message_sent"]

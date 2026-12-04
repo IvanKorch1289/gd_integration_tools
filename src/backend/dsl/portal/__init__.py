@@ -1,6 +1,6 @@
 """Узкий публичный фасад DSL-портала для frontend (R3.10d → 0 violations; ADR-0348: канон переехал в dsl/portal).
 
-Wave ````. Streamlit developer-portal
+Streamlit developer-portal
 ранее напрямую импортировал DSL engine, registry, tracer, yaml_loader,
 entrypoints middleware — это нарушение слойного контракта (frontend →
 backend-services-only, см. ``tools/check_layers.py`` R3.10d).

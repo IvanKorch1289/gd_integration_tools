@@ -1,4 +1,4 @@
-"""class:`FileStreamGRPCServicer`: gRPC streaming для Files (TD-026).
+""":class:`FileStreamGRPCServicer`: gRPC streaming для Files (TD-026).
 
 Реализует 2 streaming RPC для :class:`FileService`:
 - ``DownloadFile`` (server streaming) — отдаёт файл чанками по 64KB
@@ -63,7 +63,7 @@ class FileStreamGRPCServicer(BaseGRPCServicer, FileServiceServicer):
     - ``async UploadFile(request_iterator, context) -> FileUploadResponse``
 
     Multiple inheritance (``BaseGRPCServicer, FileServiceServicer``) —
-    завершает wire-up, начатый. ``FileServiceServicer``
+    Завершает wire-up, начатый. ``FileServiceServicer``
     сгенерирован из ``files.proto`` (``make grpc-codegen`` regen):
     ``src/backend/entrypoints/grpc/protobuf/files_pb2_grpc.py``.
 

@@ -1,7 +1,5 @@
 """Smoke-тесты для LSP-сервера DSL.
 
-Wave ````.
-
 Покрытие:
 
 * импортируется модуль ``lsp_server`` без pygls (graceful);

@@ -1,4 +1,4 @@
-"""Unit tests for S174 M9.3 — JWT secret strength validator."""
+"""Unit tests for JWT secret strength validator."""
 
 from __future__ import annotations
 

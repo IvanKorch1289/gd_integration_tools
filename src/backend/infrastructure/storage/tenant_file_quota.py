@@ -48,7 +48,7 @@ Redis key schema:
 Refs:
     - D-AUDIT-1507 — tenant file quotas;
     - ADR-NEW-7 — Redis-counter quota pattern;
-    - multi-tenant resource limits design.
+    - Multi-tenant resource limits design.
 """
 
 from __future__ import annotations

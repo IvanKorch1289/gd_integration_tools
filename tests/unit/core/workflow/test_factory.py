@@ -27,7 +27,7 @@ class TestCreateWorkflowBackend:
         backend = await create_workflow_backend(kind="auto", profile="dev_light")
         assert isinstance(backend, WorkflowBackend)
         # dev_light resolves to lite_temporal; pg_runner deprecated
-        # since Sprint 217 (CLAUDE.md V22 — "Lite в dev_light").
+        # CLAUDE.md V22: "Lite в dev_light".
         from src.backend.infrastructure.workflow.lite_temporal_backend import (
             LiteTemporalBackend,
         )

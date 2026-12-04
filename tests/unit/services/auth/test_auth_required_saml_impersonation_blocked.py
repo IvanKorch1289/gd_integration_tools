@@ -5,7 +5,7 @@ End-to-end тест на уровне сервиса: подделка ``saml_se
 проходит как валидный principal.
 
 Реальная CVE-уязвимость (audit):
-    ``auth_selector._verify_saml`` (до cycle-6 fix) принимал ЛЮБОЕ
+    ``auth_selector._verify_saml`` (до исправления) принимал ЛЮБОЕ
     значение cookie/header как валидный principal → impersonation.
 
 Fix: fail-CLOSED — ``_verify_saml`` raises ``NotImplementedError`` →

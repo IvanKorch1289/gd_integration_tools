@@ -1,4 +1,4 @@
-"""tests для pydantic_ai_client top-level gateway exceptions.
+"""Tests для pydantic_ai_client top-level gateway exceptions.
 
 Проверяют:
 1. GatewayRateLimited raised при "rate" + "limit" в message
@@ -56,7 +56,7 @@ def test_pydantic_ai_client_reraise_rate_limit_case_insensitive() -> None:
 def test_no_lazy_imports_in_methods() -> None:
     """AST-based verify: zero `from src.backend.services.ai.gateway` imports inside functions.
 
-    До S69 W2: 2 lazy imports (lines 360, 363) ВНУТРИ _normalize_litellm_exception.
+    Раньше: 2 lazy imports (lines 360, 363) ВНУТРИ _normalize_litellm_exception.
     После: top-level imports, methods чистые.
     """
     source = Path("src/backend/core/ai/pydantic_ai_client.py").read_text()
@@ -86,7 +86,7 @@ def test_top_level_gateway_imports() -> None:
     source = Path("src/backend/core/ai/pydantic_ai_client.py").read_text()
     # Module-level (lines 1-50 approx, before any class def)
     first_50_lines = "\n".join(source.split("\n")[:50])
-    # imports migrated from services.ai.gateway.exceptions → core.ai.errors
+    # Imports migrated from services.ai.gateway.exceptions → core.ai.errors
     # (layer violation fix, C1 sprint)
     assert "GatewayRateLimited" in first_50_lines
     assert "GatewayUnavailable" in first_50_lines

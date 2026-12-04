@@ -1,4 +1,4 @@
-"""async non-blocking тесты для ArchiveProcessor (zipfile/tarfile).
+"""Async non-blocking тесты для ArchiveProcessor (zipfile/tarfile).
 
 Проверяем, что sync archive I/O (zipfile.ZipFile, tarfile.open) внутри
 ``ArchiveProcessor`` выполняется в executor thread, а НЕ блокирует event loop.

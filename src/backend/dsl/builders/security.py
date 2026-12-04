@@ -211,7 +211,7 @@ class SecurityMixin:
         replacement: str = "***",
         patterns: list[str] | None = None,
     ) -> RouteBuilder:
-        """Маскировка PII в request/response (A K1 W4).
+        """Маскировка PII в request/response.
 
         Применяет PII-маскировку к выбранным частям ``Exchange``: body,
         headers, query, path. См. :class:`MaskPiiProcessor`.

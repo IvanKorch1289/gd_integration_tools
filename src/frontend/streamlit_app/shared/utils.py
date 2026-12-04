@@ -37,7 +37,7 @@ def format_duration(ms: int) -> str:
 def chunked(iterable: list[Any], size: int) -> list[list[Any]]:
     """Разбить список на чанки заданного размера.
 
-    использует ``itertools.batched`` (Python 3.12+) для
+    Использует ``itertools.batched`` (Python 3.12+) для
     chunking. Сохранена сигнатура и return type для backward-compat
     (callers ожидают ``list[list[Any]]``). itertools.batched
     возвращает tuples — оборачиваем в ``list(...)`` для стабильного API.

@@ -1,4 +1,4 @@
-"""Tests for Cycle 39 banking_transaction_hook implementation.
+"""Tests for banking_transaction_hook implementation.
 
 Validates the previously no-op stub now actively blocks:
 - Raw SQL mutations (without call_procedure whitelist)

@@ -53,7 +53,7 @@ def _human_report(report_dict: dict) -> str:
 def _build_demo_manifest(plugin_name: str) -> ConnectorManifest:
     """Build demo :class:`ConnectorManifest` for plugin (MVP — real parsing TBD).
 
-    Для Sprint 7 follow-up: parse ``extensions/<plugin>/plugin.toml`` +
+    TODO: parse ``extensions/<plugin>/plugin.toml`` +
     connector-specific fields из ``connector.toml`` (когда schema определена).
     """
     from src.backend.core.plugin_runtime.manifest_toml import PluginManifest

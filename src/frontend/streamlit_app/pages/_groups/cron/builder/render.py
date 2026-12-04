@@ -1,4 +1,4 @@
-"""Render logic для ``13_Cron_Builder``.
+"""Render logic для ``13_Cron_Builder`` (extraction).
 
 Visual builder для cron-выражений + live preview ``Next 5 executions``
 + timezone-aware (Europe/Moscow default) + dry-run simulation +

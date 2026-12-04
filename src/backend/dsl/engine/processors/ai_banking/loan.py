@@ -1,4 +1,4 @@
-"""Loan eligibility processor — мигрирован из S59 banking_processors на S50 base."""
+"""Loan eligibility processor."""
 
 from __future__ import annotations
 

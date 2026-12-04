@@ -70,7 +70,7 @@ class ExternalDatabasesSettings(BaseSettingsWithLoader):
         default=True,
         title="Pool pre-ping (default)",
         description=(
-            "Sprint 6 K2: SQLAlchemy ``pool_pre_ping`` default для всех "
+            "SQLAlchemy ``pool_pre_ping`` default для всех "
             "external_databases connections. Может переопределяться "
             "per-connection через ExternalDatabaseItemSettings."
         ),

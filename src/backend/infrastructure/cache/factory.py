@@ -84,7 +84,7 @@ def register_backend_in_invalidator(backend: CacheBackend) -> None:
 
     ADR-0401: функция сделана публичной, потому что регистрировать
     backend'ы должен не только primary (Redis), но и fallback-уровни
-    иначе tag-инвалидация очищала только primary-тир, и после
+    L1/L3 — иначе tag-инвалидация очищала только primary-тир, и после
     отказа Redis клиент получал stale-значения из fallback'а.
 
     Args:

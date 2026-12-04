@@ -1,7 +1,7 @@
 """Workflow Cost Estimation.
 
 Pre-run cost estimation для workflow по historical данным workflow_audit
-ClickHouse + LLM breakdown по моделям (K4 W2).
+ClickHouse + LLM breakdown по моделям.
 
 Источник правды: ``WorkflowCostEstimator`` через
 ``POST /admin/workflow-cost/estimate``.

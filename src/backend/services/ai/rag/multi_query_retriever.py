@@ -1,4 +1,4 @@
-"""Block K4 W6 (wave:s19/k4-w6-adaptive-rag-strategy-finale): Multi-Query Retriever.
+"""Multi-Query Retriever.
 
 Query expansion: генерация нескольких альтернативных формулировок запроса
 и объединение результатов через RRF.

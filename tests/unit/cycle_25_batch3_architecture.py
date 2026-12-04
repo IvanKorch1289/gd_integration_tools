@@ -1,4 +1,4 @@
-"""Unit-тесты для cycle 25 batch 3 (architecture consolidation).
+"""Unit-тесты для batch 3 (architecture consolidation).
 
 Self-contained — does NOT import application modules.
 """
@@ -31,7 +31,8 @@ class TestLayerCheckAllowlist:
     def test_allowlist_has_recent_entries(self):
         """Allowlist should have 100+ entries documenting legacy debt.
 
-        cleanup waves. Lower bound to 100 (still meaningful
+        Was 200+ but allowlist shrank to 169 after
+        Cleanup waves. Lower bound to 100 (still meaningful
         catches catastrophic shrink, but allows gradual cleanup).
         """
         path = "tools/check_layers_allowlist.txt"

@@ -1,4 +1,4 @@
-"""Mixin for transport external service methods.
+"""Mixin for transport external service methods (extraction, ADR-0107 B3-B5).
 
 Extracted from ``transport.py`` god-file (B1).
 MRO composition: TransportMixin → SourcesMixin → ExternalMixin → ProxyMixin → PersistenceMixin → SinksMixin.
@@ -99,7 +99,7 @@ class ExternalMixin:
         to: str = "body.search_results",
         deep_research: bool = False,
     ) -> RouteBuilder:
-        """web-поиск через WebSearchService (Tavily/Perplexity/SearXNG).
+        """Web-поиск через WebSearchService (Tavily/Perplexity/SearXNG).
 
         Args:
             engine: ``tavily`` / ``perplexity`` / ``searxng`` / ``auto`` (fallback).

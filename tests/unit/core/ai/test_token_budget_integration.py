@@ -1,4 +1,4 @@
-"""Integration tests for S172 M4 ARC-007 — Token budget enforcement in
+"""Integration tests for ARC-007 — Token budget enforcement in
 AIGateway pipeline.
 
 Tests the integration of :class:`TokenBudget` enforcement into the
@@ -11,7 +11,7 @@ Key paths:
   (backward-compat with callers that don't wire budget).
 * Empty ``tenant_id`` → skip (current ARC-007 design).
 * :class:`BudgetExceeded` → :class:`BudgetEnforcementError` raised.
-* (P0-15):class:`BudgetBackendUnavailable` (production
+* (P0-15): :class:`BudgetBackendUnavailable` (production
   fail-closed + Redis-outage) → :class:`BudgetEnforcementError` with
   503 body (per :func:`render_503`).
 
@@ -370,7 +370,7 @@ class TestBudgetBackendUnavailableFailClosed:
     отличал hard_limit breach (429) от infrastructure outage (503 +
     Retry-After).
 
-    До Sprint 1.6: ``BudgetBackendUnavailable`` прорастал raw через
+    Раньше: ``BudgetBackendUnavailable`` прорастал raw через
     pipeline → caller endpoint получал неподготовленный ``Exception``
     с потерей error-envelope.
     """
@@ -448,7 +448,7 @@ class TestBudgetBackendUnavailableFailClosed:
 
         Реальный сценарий: pre-call прошёл (Redis ещё жил), LLM ответил
         с большим actual_tokens, post-call пытается дорезервировать diff —
-        и тут Redis умирает. Без Sprint 1.6 — exception прорастал bare.
+        и тут Redis умирает. Раньше exception прорастал bare.
         """
 
         class _Gateway(EnforcedInvokeMixin, _StubPipeline):

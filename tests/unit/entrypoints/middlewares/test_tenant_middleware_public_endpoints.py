@@ -1,4 +1,4 @@
-"""public/system endpoints exemption перевірка.
+"""Public/system endpoints exemption перевірка (pure ASGI).
 
 (V2 P0 #6): public/system endpoints мають працювати БЕЗ tenant context.
 Перевіряємо що:
@@ -93,7 +93,7 @@ async def test_tenant_middleware_uses_header() -> None:
 async def test_tenant_middleware_uses_state() -> None:
     """Без header, но с request.state.tenant_id → middleware использует state.
 
-    inner auth middleware (downstream) устанавливает
+    Inner auth middleware (downstream) устанавливает
     state['tenant_id'] ПЕРЕД нашим send-wrapper, поэтому resolution
     в send-wrapper видит актуальное значение.
     """
@@ -122,7 +122,7 @@ async def test_tenant_middleware_uses_state() -> None:
 def test_tenant_middleware_does_not_break_on_init() -> None:
     """TenantMiddleware __init__ не ломается без app.
 
-    middleware больше не имеет .dispatch.
+    Middleware больше не имеет .dispatch (pure ASGI).
     """
     middleware = TenantMiddleware(app=AsyncMock(), default_tenant="default")
     assert middleware._default == "default"

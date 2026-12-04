@@ -1,4 +1,4 @@
-"""tests для TD-002 residual (tenant_filter + _compat moves).
+"""Tests для TD-002 residual (tenant_filter + _compat moves).
 
 Покрытие:
 
@@ -52,7 +52,7 @@ def test_canonical_tenant_mixin_adds_tenant_id_column() -> None:
 
 
 def test_canonical_apply_tenant_filter_is_idempotent() -> None:
-    """Повторный вызов ``apply_tenant_filter`` — no-op (per)."""
+    """Повторный вызов ``apply_tenant_filter`` — no-op."""
     from src.backend.core.tenancy.sqlalchemy_filter import apply_tenant_filter
 
     # Просто проверяем что повторный вызов не raise'ит
@@ -214,6 +214,6 @@ def test_tenant_mixin_consumers_still_work_via_canonical() -> None:
 def test_dialect_types_consumers_still_work_via_canonical() -> None:
     """Domain models + saga_state импортируют json_b/uuid_t из canonical.
 
-    missing import block restored (left orphan body
+    Missing import block restored (left orphan body
     function body без ``from ... import (...)`` блока, syntax error).
     """

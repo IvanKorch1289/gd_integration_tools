@@ -11,7 +11,7 @@ Public API:
       которые emit'ят только ``logger.warning(...)`` без full audit
       facade integration.
 
-Use case (per audit-trail lessons):
+Use case:
 * service вызывает ``log_audit_event_lite(severity='warning',
   event='cache.invalidate', key=...)`` вместо bare
   ``logger.warning('cache invalidated %s', key)``.
@@ -30,7 +30,7 @@ from typing import Any
 
 __all__ = ("log_audit_event_lite", "log_with_context")
 
-# standard field names (audit-event schema convention).
+# Standard field names (audit-event schema convention).
 _LOG_FIELD_CORRELATION = "correlation_id"
 _LOG_FIELD_TENANT = "tenant_id"
 _LOG_FIELD_WORKFLOW = "workflow_id"

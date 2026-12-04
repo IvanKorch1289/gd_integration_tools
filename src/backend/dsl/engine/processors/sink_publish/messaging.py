@@ -58,7 +58,7 @@ class MqPublishProcessor(BaseProcessor):
     @handle_processor_error
     async def process(self, exchange: Exchange[Any], context: ExecutionContext) -> None:
         """Конструирует :class:`MqSink` и публикует ``payload``."""
-        # DI provider.
+        # Batch: DI provider.
         from src.backend.core.di.providers.cache import get_mq_sink_class_provider
 
         MqSink = get_mq_sink_class_provider()
@@ -121,7 +121,7 @@ class WsPublishProcessor(BaseProcessor):
     @handle_processor_error
     async def process(self, exchange: Exchange[Any], context: ExecutionContext) -> None:
         """Конструирует :class:`WsSink` и публикует payload."""
-        # DI provider.
+        # Batch: DI provider.
         from src.backend.core.di.providers.cache import get_ws_sink_class_provider
 
         WsSink = get_ws_sink_class_provider()
@@ -242,7 +242,7 @@ class MqttPublishProcessor(BaseProcessor):
         }
         if self._username is not None:
             spec["username"] = self._username
-        # never serialize runtime password.
+        # Never serialize runtime password.
         if self._password is not None:
             # ``password`` dict key; value is the redacted placeholder
             # string, runtime secret is never serialized.

@@ -15,7 +15,7 @@ wrong role»:
 * wrong role (``"guest"`` с пустым permissions) на protected route →
   ``check_route_permission`` возвращает deny → 403;
 * backward-compat: ``_dispatch_dsl`` без ``principal``/``permissions``
-  ведёт себя как до Sprint 1.1 (``"anonymous"`` / ``()``,
+  ведёт себя как раньше (``"anonymous"`` / ``()``,
   fail-closed для protected routes).
 
 Запуск::
@@ -169,7 +169,7 @@ class TestHttpBridgeAuthContextPropagation:
         """Без ``principal``/``permissions`` → ``"anonymous"`` → fail-closed.
 
         Backward-compat: callers, которые не передают principal (как
-        до Sprint 1.1), получают ту же семантику — fail-closed для
+        раньше), получают ту же семантику — fail-closed для
         protected routes.
         """
         pipeline = _make_pipeline("r1", security=("role:admin",))

@@ -22,7 +22,7 @@ class SagaStep:
     """Шаг саги: forward-действие + компенсация при откате.
 
     .. note::
-        factcheck: added ``@dataclass`` decorator — 3 failing
+        Factcheck: added ``@dataclass`` decorator — 3 failing
         tests in test_saga_lra_mixin.py (SagaStep() takes no arguments)
         root cause: class had type-annotated attrs but no ``__init__``.
     """
@@ -181,7 +181,7 @@ def _serialize_sub(procs: list[BaseProcessor]) -> list[dict[str, Any]] | None:
 async def _emit_saga_audit(
     *, event_type: str, workflow_id: str, payload: dict[str, Any]
 ) -> None:
-    """best-effort emit saga compensation events.
+    """Best-effort emit saga compensation events.
 
     Никогда не пробрасывает исключения: пропадание audit-связи не
     должно ломать основной saga-flow.

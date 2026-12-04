@@ -140,7 +140,7 @@ def test_poc_yaml_loads_into_spec() -> None:
     assert policy.name == "credit_check_strict"
     assert policy.required is True
     assert policy.workflow_pattern == "credit_check*"
-    # version bumped to 2 (removed orphan rebuff/llama_guard refs).
+    # Version bumped to 2 (removed orphan rebuff/llama_guard refs).
     assert policy.version == 2
     assert policy.budget.max_cost_usd == 0.25
     assert policy.audit.extra_attrs["compliance"] == "152-FZ"

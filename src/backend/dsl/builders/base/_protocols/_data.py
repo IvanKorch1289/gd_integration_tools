@@ -1,4 +1,4 @@
-"""Data-layer RouteBuilder contracts.
+"""Data-layer RouteBuilder contracts (split).
 
 CRUD/batch/SQL/templates семейство — все операции над структурированными
 данными: entity CRUD (entity_*/crud_*), batch-DB + in-memory KV

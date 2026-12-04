@@ -1,7 +1,5 @@
 """DSL-процессор ``db_call_procedure``: вызов stored procedure.
 
-Wave ````.
-
 Выполняет stored procedure в БД через профиль из ``ExternalDatabaseRegistry``
 (asyncpg-совместимый). Поддерживает:
 

@@ -64,7 +64,7 @@ class TestCallerMigration:
         """`entrypoints/asyncapi/exporter.py:48` (1 prod caller) inline-imports
         `get_stream_client` напрямую из `infrastructure.clients.messaging.stream`.
 
-        removed core.messaging.stream_facade facade → caller migrated.
+        Removed core.messaging.stream_facade facade → caller migrated.
         """
         import importlib.resources
 

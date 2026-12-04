@@ -13,7 +13,7 @@ if TYPE_CHECKING:
 
 
 class InvocationMode(StrEnum):
-    """Режимы вызова через Invoker.
+    """Режимы вызова через Invoker (decomp + InvocationMode enum defined).
 
     Атрибуты:
         SYNC: блокирующий вызов через ActionDispatcher.

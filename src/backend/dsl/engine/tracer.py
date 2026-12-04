@@ -24,7 +24,7 @@ from src.backend.dsl.engine.trace_storage import (  # (TD-026)
 
 __all__ = ("ExecutionTracer", "TraceEvent", "get_tracer")
 
-# in-memory ring buffer для replay API.
+# In-memory ring buffer для replay API.
 # Per route_id хранит maxlen=1000 последних end/error events.
 # Persistent storage = TD-026 (D).
 _TRACE_BUFFER_MAXLEN = 1000
@@ -130,11 +130,11 @@ class ExecutionTracer:
     async def _emit(self, route_id: str, event: TraceEvent) -> None:
         """Отправляет событие подписчикам (lock-free, drop oldest при backpressure).
 
-        ring buffer append для end/error events.
+        Ring buffer append для end/error events.
         (TD-026): также append в storage (in-memory по default,
         pluggable: JsonFile / Redis / Postgres).
         """
-        # storage append для end/error events.
+        # Storage append для end/error events.
         if event.phase in ("end", "error"):
             await self._storage.append(event)
         for target in (route_id, "__all__"):
@@ -204,7 +204,7 @@ class ExecutionTracer:
         return await self._storage.read_recent(route_id, limit)
 
     def list_traced_routes(self) -> list[str]:
-        """возвращает список route_id с events в storage."""
+        """Возвращает список route_id с events в storage."""
         return self._storage.list_routes()
 
 

@@ -61,7 +61,7 @@ class RateLimitExceeded(Exception):
 class RateLimit:
     """Описание rate limit policy.
 
-    Параметр ``tenant_aware`` (V19 K2 W7): когда True, к Redis-ключу
+    Параметр ``tenant_aware`` (V19): когда True, к Redis-ключу
     добавляется сегмент ``tenant:<id>``, где ``<id>`` берётся из
     ``core.tenancy.current_tenant()`` (или ``_default_`` если контекст
     не установлен). Изолирует счётчики между арендаторами без изменения

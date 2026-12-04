@@ -13,7 +13,7 @@ extra"``, ``"loaders.py: NameError pre-existing"``). При matching
 failing test'а с allowlist — failure классифицируется как
 ``PRE_EXISTING``, не считается регрессией.
 
-scope: baseline establishment + skeleton. Расширенная
+Scope: baseline establishment + skeleton. Расширенная
 интеграция с junit-xml и parallel-mode — (multi-wave).
 
 Использование::
@@ -130,7 +130,7 @@ def parse_failures(output: str) -> list[str]:
 
 def main() -> int:
     """Точка входа: парсинг args, run pytest, классификация, exit code."""
-    parser = argparse.ArgumentParser(description="Test baseline gate (S106 W5).")
+    parser = argparse.ArgumentParser(description="Test baseline gate.")
     parser.add_argument(
         "--run",
         action="store_true",

@@ -268,7 +268,7 @@ async def test_close_stops_consumer(mock_aiokafka: Any, fake_message: Any) -> No
 
     async for _ in backend.subscribe(tables=["users"]):
         await backend.close()
-    # close leaves consumer instance for post-mortem, sets stopped=True
+    # close() leaves consumer instance for post-mortem, sets stopped=True
     assert backend._consumer is not None
     assert backend._consumer.stopped is True
 

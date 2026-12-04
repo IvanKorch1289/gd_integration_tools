@@ -10,6 +10,7 @@ auth context.
 Post-fix: context.principal/context.permissions → cmd.meta.principal /
 cmd.meta.permissions (parity с SOAP ActionHandler path).
 
+Refactored to use shared ``captured_action_command`` fixture
  вместо inline monkeypatch — убрано ~10 LOC boilerplate.
 
 Запуск::

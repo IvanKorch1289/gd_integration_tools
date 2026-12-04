@@ -31,7 +31,7 @@ __all__ = ("FTPClient", "get_ftp_client")
 
 logger = get_logger(__name__)
 
-# retry для data-transfer operations (upload/download). Pattern из
+# Retry для data-transfer operations (upload/download). Pattern из
 # smtp.py:233-241. list_dir/delete/rename/exists/ping — без retry (control
 # operations, retry может маскировать реальные ошибки).
 # Exceptions: aioftp использует OSError для connection issues, asyncio
@@ -68,7 +68,7 @@ class FTPClient:
     - Directory listing
     - Delete/rename
 
-    Circuit Breaker через ``get_breaker_registry`` — canonical pattern.
+    Circuit Breaker через ``get_breaker_registry()`` — canonical pattern.
     Дефолтные параметры: failure_threshold=5, recovery_timeout=60s.
     """
 

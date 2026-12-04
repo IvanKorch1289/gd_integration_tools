@@ -7,7 +7,7 @@
 3. Cross-encoder rerank — финальная оценка (query, document) pairs
 
 Компоненты:
-- BM25 через rank_bm25 (установлен в [project].dependencies —)
+- BM25 через rank_bm25 (установлен в [project].dependencies)
 - Cross-encoder через sentence-transformers (установлен в [project].optional-dependencies].rag)
 
 Multi-instance safety:
@@ -57,7 +57,7 @@ class HybridRAGSearch:
 
     def _try_init(self) -> None:
         """Lazy-init BM25 + BGE FlagReranker (gap-ai-3.1, ADR-0074)."""
-        # BM25 — lexical (rank_bm25 в core deps с S172, ImportError теперь не ожидается,
+        # BM25 — lexical (rank_bm25 в core deps, ImportError теперь не ожидается,
         # но проверка остаётся для dev_light стендов без numpy).
         try:
             from rank_bm25 import BM25Okapi

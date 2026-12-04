@@ -20,7 +20,7 @@ from src.backend.core.resilience.retry import make_async_retry
 __all__ = ("TgiBatchClient",)
 
 
-# shared Circuit Breaker (lazy-init, module-level).
+# Shared Circuit Breaker (lazy-init, module-level).
 def _get_tgi_breaker():
     """Module-level CB singleton per purge pattern (smtp.py)."""
     return get_breaker_registry().get_or_create(

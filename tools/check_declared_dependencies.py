@@ -379,7 +379,7 @@ def save_allowlist(path: Path, names: set[str]) -> None:
 def _build_parser() -> argparse.ArgumentParser:
     """Собирает CLI-парсер гейта."""
     parser = argparse.ArgumentParser(
-        description="Wave 13 Q8 — гейт объявленных third-party зависимостей."
+        description="Q8 — гейт объявленных third-party зависимостей."
     )
     parser.add_argument(
         "--root",

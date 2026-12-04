@@ -1,8 +1,8 @@
-"""regression-тест что ``FileWatchProcessor.process`` не блокирует event loop.
+"""Regression-тест что ``FileWatchProcessor.process()`` не блокирует event loop.
 
 Подтверждает: ``os.walk`` обёрнут в ``asyncio.to_thread`` через
 sync helper ``_walk_matching_files`` (вызывается на ``file_watch.py:198-201``).
-Audit CURRENT_STATE_2026-08-27.md (WAVE 1) flag'ал P2.12 как PARTIAL — на
+Audit CURRENT_STATE_2026-08-27.md flag'ал P2.12 как PARTIAL — на
 самом деле fix уже был сделан в ``7d8d8836`` (m-st-fix), но без явного
 неблокирующего теста под нагрузкой. Этот файл — недостающий regression gate.
 
@@ -64,7 +64,7 @@ def _create_deep_tree(root: str, depth: int = 5, files_per_dir: int = 30) -> int
 
 
 class TestOsWalkIsAsync:
-    """``os.walk`` НЕ блокирует event loop в ``FileWatchProcessor.process``."""
+    """``os.walk`` НЕ блокирует event loop в ``FileWatchProcessor.process()``."""
 
     async def test_heartbeat_runs_during_walk(self) -> None:
         """Heartbeat coroutine делает ticks пока scan идёт (event loop не заблокирован)."""
@@ -160,7 +160,7 @@ class TestOsWalkIsAsync:
 
 
 class TestOsWalkWrappingDirect:
-    """прямые structural checks на обёртку ``os.walk``."""
+    """Прямые structural checks на обёртку ``os.walk``."""
 
     def test_walk_matching_files_is_called_via_to_thread(self) -> None:
         """``_walk_matching_files`` вызывается через ``asyncio.to_thread`` в process()."""

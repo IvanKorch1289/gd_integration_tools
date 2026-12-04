@@ -1,6 +1,6 @@
 """Smoke-тесты LangMemService: default-OFF + canonical API.
 
-tests переписаны с legacy API на
+Tests переписаны с legacy API на
 canonical API: ``remember_episode``, ``remember_fact``,
 ``recall``. Тесты больше не зависят от нереализованных методов
 (``add_episodic``, ``add_semantic``).
@@ -80,10 +80,10 @@ async def test_recall_returns_entries_after_remember() -> None:
     assert result[0].content == "event 1"
 
 
-# ──: tests marked as forward-looking TDD (not yet implemented) ───
+# ── tests marked as forward-looking TDD (not yet implemented) ───
 #
 # Recall-unknown-kind raises ValueError и add_episodic semantic memory
-# variants — планируются в Sprint 1.5 L5 Security Chain migration
+# variants — планируются в Security Chain migration
 # (per SPRINT_PLAN_9_10.md::DEFER-2 PIITokenizer + LangMem scope).
 # Помечаем xfail чтобы CI проходил.
 _XFAIL_LANGMEM_FORWARD = pytest.mark.xfail(

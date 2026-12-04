@@ -1,4 +1,4 @@
-"""outbox dispatcher registration extracted from startup.py.
+"""Outbox dispatcher registration extracted from startup.py.
 
 Содержит ``register_outbox_dispatcher()`` — feature-flag-gated cutover между
 legacy APScheduler worker и новым multi-instance safe OutboxDispatcher.
@@ -81,7 +81,7 @@ def _get_outbox_dlq_session_factory() -> Any:
 
     @asynccontextmanager
     async def _factory() -> AsyncIterator[AsyncSession]:
-        # использовали mgr.get_session (async generator),
+        # Использовали mgr.get_session() (async generator),
         # но `async with` требует context manager. Используем mgr.create_session()
         # (он @asynccontextmanager) — даёт auto-commit/rollback через circuit breaker.
         async with mgr.create_session() as session:
@@ -91,13 +91,13 @@ def _get_outbox_dlq_session_factory() -> Any:
 
 
 async def register_outbox_dispatcher(app: FastAPI) -> None:
-    """outbox dispatcher cutover: legacy worker ↔ new dispatcher.
+    """Outbox dispatcher cutover: legacy worker ↔ new dispatcher.
 
     Под feature flag-ом ``outbox_settings.enabled`` (default OFF):
 
     * **False** (default) → ``start_outbox_worker()`` (legacy APScheduler,
       не multi-instance safe, см. ``outbox_worker.py``).
-    * **True** → ``start_outbox_dispatcher`` (multi-instance
+    * **True** → ``start_outbox_dispatcher()`` (multi-instance
       safe через ``claim_pending`` с advisory lock + FOR UPDATE SKIP LOCKED).
 
     Adapter-ы (claim_pending → OutboxEvent, OutboxEvent → mark_sent)
@@ -111,7 +111,7 @@ async def register_outbox_dispatcher(app: FastAPI) -> None:
         from src.backend.core.config.services.outbox import outbox_settings
 
         if outbox_settings.enabled:
-            # новый OutboxDispatcher path (multi-instance safe).
+            # Новый OutboxDispatcher path (multi-instance safe).
             # Worker ID: HOSTNAME env (K8s pod name) → socket.gethostname()
             import os as _os
             import socket as _socket

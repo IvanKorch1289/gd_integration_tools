@@ -1,7 +1,5 @@
 """Transactional Outbox Repository — atomic INSERT в одной транзакции с бизнес-данными.
 
-Wave: ```` — DoD-4.
-
 Главный инвариант: запись `outbox_messages` происходит **в той же сессии**,
 что и бизнес-данные. Если процесс падает между INSERT-ами и commit() —
 обе записи откатываются вместе (atomic rollback). Если commit прошёл —

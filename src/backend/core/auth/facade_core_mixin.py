@@ -45,7 +45,7 @@ class AuthCoreMixin:
     __slots__ = ()
 
     async def verify_request(self, token: str, *, method: str = "jwt") -> AuthResult:
-        """verify request token (JWT/SAML/API-key).
+        """Verify request token (JWT/SAML/API-key).
 
         Args:
             token: Encoded token (JWT) или API key.
@@ -153,7 +153,9 @@ class AuthCoreMixin:
         )
 
     async def _verify_mtls(self, cert_pem: str) -> AuthResult:
-        """SECURITY: certificate chain validation is performed by the TLS
+        """mTLS client cert identity extraction.
+
+        SECURITY: certificate chain validation is performed by the TLS
         terminator. This method ONLY extracts identity (CN).
         """
         from src.backend.core.auth.facade import logger
@@ -181,7 +183,7 @@ class AuthCoreMixin:
             return AuthResult(is_authenticated=False)
 
     async def _is_blacklisted(self, jti: str) -> bool:
-        """check JWT blacklist (fail-closed)."""
+        """Check JWT blacklist (fail-closed)."""
         from src.backend.core.auth.facade import logger
 
         try:
@@ -194,7 +196,7 @@ class AuthCoreMixin:
             return True
 
     def check_permission(self, auth: AuthResult, required_capability: str) -> bool:
-        """check capability + SUPER_ADMIN role."""
+        """Check capability + SUPER_ADMIN role."""
         if not auth.is_authenticated:
             return False
         try:
@@ -221,7 +223,7 @@ class AuthCoreMixin:
         return False
 
     def get_tenant(self, auth: AuthResult) -> str | None:
-        """extract tenant_id from AuthResult."""
+        """Extract tenant_id from AuthResult."""
         from src.backend.core.auth.auth_context_helpers import extract_tenant_id
 
         return extract_tenant_id(auth)

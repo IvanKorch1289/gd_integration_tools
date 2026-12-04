@@ -1,6 +1,6 @@
 """Coverage gate CLI.
 
-Wave ```` + ````.
++.
 
 (libraries > custom, v22 п.5): мигрирован с ``argparse`` на
 ``typer`` + ``rich``.

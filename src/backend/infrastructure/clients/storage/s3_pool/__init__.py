@@ -1,4 +1,4 @@
-"""S3 client pool package.
+"""S3 client pool package (decomp from s3_pool.py 591 LOC).
 
 2 classes decomposed в 2 files:
 - ``base.py``: BaseS3Client (15 methods, abstract)

@@ -99,7 +99,7 @@ def _process_file(path: Path) -> tuple[int, str]:
 def main(argv: list[str] | None = None) -> int:
     parser = argparse.ArgumentParser(
         prog="add_f401_reexport_aliases",
-        description="Silence F401 in __init__.py via explicit aliases (D-AUDIT-3022 cycle-48)",
+        description="Silence F401 in __init__.py via explicit aliases (D-AUDIT-3022)",
     )
     parser.add_argument("--root", default="src/backend", help="Root dir to walk")
     parser.add_argument("--verbose", action="store_true")

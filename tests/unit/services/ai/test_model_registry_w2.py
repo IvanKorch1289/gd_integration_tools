@@ -1,7 +1,4 @@
-"""Тесты: ModelRecord capability-tags + LiteLLMGateway dynamic routing.
-
-Wave: ````.
-"""
+"""Тесты: ModelRecord capability-tags + LiteLLMGateway dynamic routing."""
 
 from __future__ import annotations
 

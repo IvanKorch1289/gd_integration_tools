@@ -116,7 +116,7 @@ async def test_nemo_engine_deferred_returns_none_when_warn() -> None:
     ref = GuardRef(name="nemo:colang:topics", on_block="warn")
 
     result = await enforcer._guard_input_one(prompt="test prompt", ref=ref)
-    # nemo deferred + warn → None (per audit F4.1)
+    # nemo deferred + warn → None
     assert result is None
 
 

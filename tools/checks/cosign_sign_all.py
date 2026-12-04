@@ -4,7 +4,6 @@
     Подписывает все release-артефакты единым проходом через ``cosign sign-blob``
     (для файловых артефактов) и ``cosign sign`` (для OCI container images).
     Используется в release-pipeline для финального supply-chain gate
-.
 
     Покрываемые артефакты:
 
@@ -383,7 +382,7 @@ def main(argv: list[str] | None = None) -> int:
         0 — все blocking стадии прошли; 1 — есть FAIL; 2 — cosign не найден.
     """
     parser = argparse.ArgumentParser(
-        description="Multi-artifact cosign signing (S7 K1 supply-chain finale)"
+        description="Multi-artifact cosign signing (supply-chain finale)"
     )
     parser.add_argument("--key", required=True, help="cosign приватный ключ (PEM)")
     parser.add_argument(

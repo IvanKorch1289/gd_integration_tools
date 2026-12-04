@@ -1,4 +1,4 @@
-"""Setup infrastructure package.
+"""Setup infrastructure package (decomp from setup_infra.py 534 LOC).
 
 13 top-level funcs decomposed в 4 files (per concern):
 - ``health.py`` (2): _get_watcher_manager, _register_health_checks

@@ -1,6 +1,6 @@
 """Tests for CacheSettings.disk_fallback_path + disk_fallback_enabled.
 
-cache audit found: ``service_setup.py:_register_cache_facade``
+Cache audit found: ``service_setup.py::_register_cache_facade``
 resolved ``disk_fallback_path`` via ``getattr(cache_settings, ..., None)`` —
 a field that didn't exist in ``CacheSettings``. This hid the gap and
 DEFP-вred hardcoded ``Path("var/cache/disk_fallback")`` in composition root.
@@ -44,7 +44,7 @@ class TestDiskFallbackDefaults:
     def test_disk_fallback_enabled_default_true(self) -> None:
         """Pydantic default ``disk_fallback_enabled`` is True (backward-compat).
 
-        проверка через ``model_fields[...]`` — runtime значение
+        Проверка через ``model_fields[...]`` — runtime значение
         может быть переопределено через ``config_profiles/base.yml`` (для
         in-cluster production disk=off). См. ``TestSingletonExposesFields``
         для проверки runtime значения.

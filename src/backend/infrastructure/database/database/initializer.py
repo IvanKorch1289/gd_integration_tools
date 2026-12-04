@@ -80,7 +80,7 @@ class DatabaseInitializer:
             bind=self.async_engine, autoflush=False, expire_on_commit=False
         )
 
-        # опциональная read-replica. ``replica_dsn`` определён
+        # Опциональная read-replica. ``replica_dsn`` определён
         # в :class:`DatabaseConnectionSettings`; для external БД поля нет
         # → ``getattr`` отдаёт ``None`` и replica-роутинг выключен.
         # ADR-0381: DSN реплики — секрет (SecretStr); движок получает

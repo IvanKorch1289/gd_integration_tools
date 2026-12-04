@@ -191,7 +191,7 @@ def write_scaffold(
 
 
 def main(argv: list[str] | None = None) -> int:
-    parser = argparse.ArgumentParser(description="scaffold-route wizard (S10 K5 W2)")
+    parser = argparse.ArgumentParser(description="scaffold-route wizard")
     parser.add_argument("--name", default=None, help="snake_case имя route")
     parser.add_argument("--source", default=None, choices=SOURCE_CHOICES)
     parser.add_argument("--sink", default=None, choices=SINK_CHOICES)

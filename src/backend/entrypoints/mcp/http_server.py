@@ -104,7 +104,7 @@ def create_mcp_http_app() -> tuple[Any, Any]:
     # AND wrapped app (с auth middleware). Caller wire'ит inner_app.lifespan_context
     # в основной app lifespan. Без этого request_streaming RuntimeError.
     #
-    # use `lifespan_context` (not `lifespan`) — `lifespan` is
+    # Use `lifespan_context` (not `lifespan`) — `lifespan` is
     # a Starlette `method` object on Router (descriptor, requires router
     # instance binding), `lifespan_context` is the actual context-manager
     # function with signature `(app: Starlette) -> AsyncGenerator[None, None]`.

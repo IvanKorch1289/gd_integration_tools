@@ -3,6 +3,7 @@
 Single entry-point для scheduler DLQ + manager access из admin endpoints.
 Re-export canonical ``infrastructure.scheduler.dlq`` + ``scheduler_manager``.
 
+Refactor: convert direct re-export to ``__getattr__``-based lazy
 proxy (ponytail: thin proxy). Устраняет layer-violation
 ``services → infrastructure``.
 

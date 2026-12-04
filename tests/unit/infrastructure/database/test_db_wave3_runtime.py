@@ -381,7 +381,7 @@ def test_external_session_manager_is_cached() -> None:
     в общем реестре: счётчики отказов обнулялись и breaker не накапливал
     историю сбоев.
 
-    патчится **пакетный** экспорт
+    Патчится **пакетный** экспорт
     ``src.backend.infrastructure.database.database.get_external_db_registry``,
     а не ``session_manager.get_external_db_registry``. Прямой импорт
     привязывал функцию к конкретному объекту модуля, и в батчевом прогоне

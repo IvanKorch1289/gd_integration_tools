@@ -1,6 +1,6 @@
 """Unit-тесты для connector_resilience (`@resilient` decorator).
 
-Sprint — tests для `core/resilience/connector_resilience.py`.
+Tests для `core/resilience/connector_resilience.py`.
 
 Coverage:
 - `resilient()` decorator оборачивает async method с CB + Retry

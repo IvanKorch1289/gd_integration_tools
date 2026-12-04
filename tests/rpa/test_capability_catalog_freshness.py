@@ -2,7 +2,7 @@
 
 ``docs/reference/capabilities.md`` — генерируемый артефакт
 (``make capability-catalog`` → ``tools/export_v11_artefacts.py``).
-До cycle 172 файл отставал на 57 строк (51 capability из 108), и
+Раньше файл отставал на 57 строк (51 capability из 108), и
 расхождение ловил только pre-commit hook, которого нет в CI-гейтах.
 
 Тест регенерирует каталог во временный каталог и сравнивает с

@@ -14,7 +14,7 @@ Security (OWASP 2026 baseline):
 Миграция:
 1. (этот коммит): dual-verify path (Argon2 primary,
    SHA-256 fallback). ``create_client_key`` пишет Argon2.
-2.: standalone migration script
+2. Standalone migration script
    ``tools/migrations/migrate_api_keys_to_argon2.py`` —
    batch-upgrade Redis-stored hashes (с поддержкой grace period).
 3. (после migration): удалить SHA-256 fallback path +
@@ -188,7 +188,7 @@ class APIKeyAuth:
             warn-only.
 
         Notes:
-            Lightweight heuristic (per lightweight scope):
+            Lightweight heuristic:
             entropy estimate через unique-chars + length. NOT a full
             password-strength library (no zxcvbn). Sufficient для
             pre-creation gate.
@@ -293,16 +293,16 @@ class APIKeyAuth:
         return await asyncio.to_thread(self.verify, raw, expected_hash)
 
 
-# ───: weak-secret detector (lightweight) ────────────────────
+# ─── weak-secret detector (lightweight) ────────────────────
 
 
-# minimum acceptable length для API key.
+# Minimum acceptable length для API key.
 _MIN_API_KEY_LENGTH: int = 24
 
-# minimum acceptable entropy bits (rough estimate).
+# Minimum acceptable entropy bits (rough estimate).
 _MIN_ENTROPY_BITS: int = 80.0
 
-# blacklist trivially-weak secrets (NOT exhaustive — только
+# Blacklist trivially-weak secrets (NOT exhaustive — только
 # "default/empty" patterns).
 _WEAK_SECRETS: frozenset[str] = frozenset(
     {
@@ -324,7 +324,7 @@ _WEAK_SECRETS: frozenset[str] = frozenset(
 
 @dataclass(slots=True, frozen=True)
 class StrengthReport:
-    """result of :func:`APIKeyAuth.validate_strength`."""
+    """Result of :func:`APIKeyAuth.validate_strength`."""
 
     is_acceptable: bool
     issues: tuple[str, ...]
@@ -348,7 +348,7 @@ def _evaluate_strength(raw: str) -> StrengthReport:
     # Sequential chars detection.
     if raw and len(set(raw)) == 1:
         issues.append("all_same_character")
-    # detect sequential runs (e.g., "abcd", "1234") — common weak pattern
+    # Detect sequential runs (e.g., "abcd", "1234") — common weak pattern
     if raw and len(raw) >= 4:
         # Check ascending/descending sequence in ASCII chars
         is_sequential = all(

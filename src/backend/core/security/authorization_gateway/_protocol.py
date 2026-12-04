@@ -1,6 +1,6 @@
 """Structural protocol for AuthorizationGateway mixins.
 
-объявляет cross-mixin атрибуты, чтобы mypy видел
+Объявляет cross-mixin атрибуты, чтобы mypy видел
 ``self._audit`` внутри AuditMixin.
 """
 

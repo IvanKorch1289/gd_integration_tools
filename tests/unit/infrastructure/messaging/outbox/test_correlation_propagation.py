@@ -1,4 +1,4 @@
-"""Регрессионный тест для T4.12: correlation-id propagation в outbox.
+"""Регрессионный тест: correlation-id propagation в outbox.
 
 Контекст:
     :class:`OutboxRepository` должен автоматически inject ``correlation_id``
@@ -7,7 +7,6 @@
     correlation-id e2e для асинхронных consumers (Kafka/RabbitMQ workers
     читают headers и восстанавливают bind в свой RequestContext).
 
-Wave: ````.
 """
 
 from __future__ import annotations

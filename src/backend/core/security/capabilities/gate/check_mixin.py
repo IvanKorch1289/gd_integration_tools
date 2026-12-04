@@ -50,7 +50,7 @@ _DEFAULT_LRU_SIZE: Final[int] = 1024
 
 
 class CheckMixin(_CapabilityGateProtocol):
-    """main capability check.
+    """main capability check (extraction).
 
     Single responsibility: raises on deny. Tenant-aware check (returns bool)
     extracted в :class:`CheckTenantMixin`.
@@ -162,7 +162,7 @@ class CheckMixin(_CapabilityGateProtocol):
             return
 
         if requested_scope is None:
-            # scope не указан, но capability объявлена
+            # Scope не указан, но capability объявлена
             # с wildcard-scope (``**`` = «любой scope»). Раньше этот случай
             # доходил сюда только через fail-open баг (agent_dsl-гейт не
             # резолвился → проверка пропускалась). Теперь проверка
@@ -229,7 +229,7 @@ class CheckMixin(_CapabilityGateProtocol):
     def check_tenant(
         self, capability: str, tenant: str, principal: str, scope: str | None = None
     ) -> bool:
-        """Tenant-aware check.
+        """Tenant-aware check (split).
 
         DELEGATED to :class:`CheckTenantMixin` (extracted в отдельный
         mixin для single-responsibility). Метод остаётся здесь для

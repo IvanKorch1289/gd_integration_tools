@@ -1,6 +1,6 @@
 """Core interfaces — ABC-контракты для инфраструктурных абстракций.
 
-монолитный ``core/interfaces.py`` разбит на тематические модули:
+Монолитный ``core/interfaces.py`` разбит на тематические модули:
 
 * :mod:`core.interfaces.cache` — :class:`CacheBackend` (Redis / KeyDB / Memcached / Memory).
 * :mod:`core.interfaces.storage` — :class:`ObjectStorage` (S3 / Azure / GCS / LocalFS).
@@ -16,6 +16,7 @@ CircuitBreaker вынесен в ``core.resilience.breaker`` (canonical, purgato
 Публичный API сохранён: ``from src.backend.core.interfaces import X`` продолжает
 работать для всех ранее экспортируемых имён.
 
+Backward-compat re-exports для
 ``CircuitBreakerConfig`` / ``CircuitState`` / ``CircuitBreaker`` /
 ``CircuitBreakerOpenError`` реализованы через module-level
 ``__getattr__`` (lazy import), чтобы разорвать circular chain:
@@ -48,7 +49,7 @@ from src.backend.core.logging import get_logger as get_logger
 
 logger = get_logger(__name__)
 
-# Sprint 173 M2.4: backward-compat re-exports — lazy через __getattr__,
+# Backward-compat re-exports — lazy через __getattr__,
 # чтобы разорвать circular import (см. docstring).
 # Eager import этих имён ломает collection: breaker.py импортирует
 # core.logging, что триггерит infrastructure.logging.factory → … →
@@ -113,7 +114,7 @@ __all__ = (
     "AsyncBatcher",
     # Lifecycle
     "AsyncLifecycle",
-    # fallback contracts
+    # Fallback contracts
     "AuditBackend",
     "AuditRecord",
     # Auth

@@ -126,7 +126,7 @@ class ExchangeMeta(BaseModel):
     correlation_id: str = Field(
         default_factory=lambda: _make_correlation_id(),
         description=(
-            "S92 M5-#8: идентификатор цепочки вызовов. Default factory — "
+            "Идентификатор цепочки вызовов. Default factory "
             "asgi_correlation_id context (если доступен через "
             "ASGI middleware) ИЛИ fallback UUIDv4. Обеспечивает propagation "
             "HTTP correlation_id → Exchange."

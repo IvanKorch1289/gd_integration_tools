@@ -2,8 +2,6 @@
 
 """DSL-процессор ``ldap_query`` — LDAP search через ldap3.
 
-Wave ````.
-
 Lazy-import: ``ldap3`` через ``asyncio.to_thread`` (стабильный wheel
 для Python 3.14, soft-dep `dsl-extras-3`). Если не
 доступен — ``exchange.fail()``.
@@ -189,7 +187,7 @@ class LdapQueryProcessor(BaseProcessor):
         }
         if self._bind_dn:
             spec["bind_dn"] = self._bind_dn
-        # to_spec is security boundary — credentials
+        # to_spec() is security boundary — credentials
         # are runtime secrets, never serialized. Operator should store
         # in Vault and reference via credential_ref.
         if self._password:

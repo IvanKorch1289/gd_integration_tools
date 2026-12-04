@@ -1,4 +1,4 @@
-"""Unit-тесты для cycle 29 P1-#4: metrics_registry deduplication.
+"""Unit-тесты: metrics_registry deduplication.
 
 Per Master Prompt P1-#4: удали дублирующий metrics_registry из
 infrastructure/observability, оставь только core/utils/metrics_registry.
@@ -127,7 +127,7 @@ class TestMigrationCompleteness:
             )
 
     def test_observability_bridge_no_infrastructure_metrics_registry(self):
-        """retrospective fix: observability_bridge must NOT
+        """Retrospective fix: observability_bridge must NOT
         import the removed infrastructure.observability.metrics_registry.
 
         The bridge runs at DI init time (no try/except protection),
@@ -152,7 +152,7 @@ class TestMigrationCompleteness:
             )
 
     def test_snapshot_job_patch_target_updated(self):
-        """retrospective: test_snapshot_job.py must patch
+        """Retrospective: test_snapshot_job.py must patch
         the canonical core path, not the removed infrastructure path.
         """
         path = "tests/unit/infrastructure/resilience/test_snapshot_job.py"

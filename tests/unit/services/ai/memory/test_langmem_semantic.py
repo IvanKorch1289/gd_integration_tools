@@ -13,7 +13,7 @@ Coverage:
 - add() returns point_id (uuid format)
 - add() with custom collection name → uses it for upsert
 
-invariant: tests catch regressions in Qdrant vector storage
+Invariant: tests catch regressions in Qdrant vector storage
 that could lead to silent memory corruption in AI agents.
 """
 
@@ -247,7 +247,7 @@ class TestSemanticMemoryAddErrors:
 
         mem = SemanticMemory(qdrant_client=qdrant, embedder=embedder)
 
-        # invariant: embedder errors propagate, qdrant not called.
+        # Invariant: embedder errors propagate, qdrant not called.
         with pytest.raises(RuntimeError, match="embed failed"):
             await mem.add(text="x")
 
@@ -284,7 +284,7 @@ class TestSemanticMemoryMissingClientMethod:
     async def test_add_silently_no_op_if_upsert_missing(self) -> None:
         """add() returns point_id even if qdrant.upsert doesn't exist.
 
-        invariant: graceful degradation if qdrant_client
+        Invariant: graceful degradation if qdrant_client
         is misconfigured (no upsert method). Returns point_id but
         doesn't actually store (logs warning, continues).
         """

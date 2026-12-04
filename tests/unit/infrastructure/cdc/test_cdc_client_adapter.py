@@ -75,7 +75,7 @@ async def test_adapter_subscribe_yields_events() -> None:
     client.unsubscribe.assert_awaited_once_with("sub-123")
 
 
-# ──: CDC adapter DLQ handoff on overflow ──────────────────────────
+# ── CDC adapter DLQ handoff on overflow ──────────────────────────
 
 
 class _FakeDLQ:
@@ -115,7 +115,7 @@ async def test_dlq_writer_satisfies_protocol() -> None:
 
 @pytest.mark.asyncio
 async def test_on_overflow_forwards_to_dlq() -> None:
-    """overflow event сериализуется в DLQEnvelope и уходит в DLQ."""
+    """Overflow event сериализуется в DLQEnvelope и уходит в DLQ."""
     from src.backend.infrastructure.messaging.dlq_base import DLQReason
 
     fake = _FakeDLQ()
@@ -134,7 +134,7 @@ async def test_on_overflow_forwards_to_dlq() -> None:
 
 @pytest.mark.asyncio
 async def test_on_overflow_without_dlq_does_not_raise(caplog: Any) -> None:
-    """без dlq_writer — pre-M5 поведение (ERROR log + drop)."""
+    """Без dlq_writer — pre-M5 поведение (ERROR log + drop)."""
     import logging
 
     caplog.set_level(logging.ERROR, logger="cdc.cdc_client_adapter")
@@ -146,7 +146,7 @@ async def test_on_overflow_without_dlq_does_not_raise(caplog: Any) -> None:
 
 @pytest.mark.asyncio
 async def test_on_overflow_dlq_failure_does_not_propagate() -> None:
-    """если DLQ сам упал — consumer loop не должен падать."""
+    """Если DLQ сам упал — consumer loop не должен падать."""
 
     class _FailingDLQ:
         async def send(self, envelope: Any) -> None:

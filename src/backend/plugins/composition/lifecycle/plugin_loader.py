@@ -39,7 +39,7 @@ async def bootstrap_v11_plugin_loader(app: FastAPI) -> None:
     По умолчанию выключено (``v11.plugin_loader_enabled=False``). При
     включении сканирует ``extensions/<name>/plugin.toml``, выделяет
     capabilities в ``CapabilityGate`` до import и запускает lifecycle.
-    Параллельно с Wave 4.4 PluginLoader (``app.state.plugin_loader``);
+    Параллельно с PluginLoader (``app.state.plugin_loader``);
     падение V11-loader не валит startup.
     """
     from src.backend.core.config.settings import settings as app_settings
@@ -137,10 +137,10 @@ async def bootstrap_v11_route_loader(app: FastAPI) -> None:
             RequestContext / TenantContext и валит с
             :class:`TenantContextRequiredError`, если декларация не выполнена.
 
-            применяет ``route_overrides`` (из manifest.transport)
+            Применяет ``route_overrides`` (из manifest.transport)
             к ``pipeline.route_overrides`` для per-route overrides handlers.
 
-            применяет ``manifest.timeout`` (из route.toml:[timeout])
+            Применяет ``manifest.timeout`` (из route.toml::[timeout])
             к ``pipeline.transport_config`` для outbound httpx clients +
             TimeoutMiddleware.
             """
@@ -149,7 +149,7 @@ async def bootstrap_v11_route_loader(app: FastAPI) -> None:
             )
             if bool(getattr(manifest, "tenant_aware", False)):
                 pipeline.tenant_aware = True
-            # пробрасываем [security] requires_permission из
+            # Пробрасываем [security] requires_permission из
             # manifest в pipeline.security — DslService.dispatch читает это
             # поле и вызывает AuthorizationGateway через check_route_permission.
             manifest_security = getattr(manifest, "security", None)
@@ -160,7 +160,7 @@ async def bootstrap_v11_route_loader(app: FastAPI) -> None:
             if route_overrides:
                 # Merge поверх существующих overrides (например, из DSL setters).
                 pipeline.route_overrides.update(route_overrides)
-            # apply [timeout] from manifest to Pipeline.transport_config.
+            # Apply [timeout] from manifest to Pipeline.transport_config.
             manifest_timeout = getattr(manifest, "timeout", None)
             if manifest_timeout is not None:
                 timeout_spec = manifest_timeout.to_spec()

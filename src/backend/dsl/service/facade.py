@@ -52,7 +52,7 @@ class DslService:
         if context is None:
             context = ExecutionContext()
         pipeline = route_registry.get(route_id)
-        # route-level authorization enforcement.
+        # Route-level authorization enforcement.
         # Pipeline.security заполняется RouteLoader'ом из
         # ``manifest.security.requires_permission``. Непустой кортеж —
         # сигнал для вызова AuthorizationGateway через check_route_permission.
@@ -71,7 +71,7 @@ class DslService:
         required_permissions: tuple[str, ...],
         context: ExecutionContext | None,
     ) -> None:
-        """вызывает ``check_route_permission`` и валит на deny.
+        """Вызывает ``check_route_permission`` и валит на deny.
 
         Principal и фактические permissions берутся из
         :class:`ExecutionContext`; пустые значения трактуются как
@@ -123,7 +123,7 @@ class DslService:
 
     @staticmethod
     def get_route_overrides(route_id: str) -> dict[str, Any]:
-        """возвращает route_overrides из Pipeline (или {}).
+        """Возвращает route_overrides из Pipeline (или {}).
 
         Используется handlers (ws_handler, grpc_server, graphql) для
         per-action override стандартных settings (timeout/pool/msg_size).

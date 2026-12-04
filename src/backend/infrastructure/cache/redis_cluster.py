@@ -26,7 +26,7 @@ from src.backend.core.logging import get_logger
 
 __all__ = ("RedisClusterAdapter",)
 
-# batch limit для mget_batch/mset_batch
+# Batch limit для mget_batch/mset_batch
 # (anti-OOM protection). 5000 keys — параллельный паттерн с cache_mixin.py
 # (1000) и backends/redis.py (10 000). Cluster fan-out дороже per-shard
 # round-trip, поэтому меньший лимит достаточен.
@@ -119,7 +119,7 @@ class RedisClusterAdapter:
             logger.warning("RedisClusterAdapter.close error: %s", exc)
         self._closed = True
 
-    # ────────────────: pipelining + batch ops ────────────────
+    # ──────────────── pipelining + batch ops ────────────────
 
     def pipeline(self, *, routing_key: str | None = None) -> Any:
         """Возвращает RedisCluster pipeline.

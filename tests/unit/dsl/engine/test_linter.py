@@ -1,7 +1,4 @@
-"""Unit-тесты для DSL Linter — W003 (unused property) и E002 (unknown action).
-
-Wave ````.
-"""
+"""Unit-тесты для DSL Linter — W003 (unused property) и E002 (unknown action)."""
 
 from __future__ import annotations
 
@@ -132,7 +129,7 @@ class _AIRpaProcessor(BaseProcessor):
         pass
 
 
-# ──: Unused property detection ─────────────────────────────────────────────
+# ── W003: Unused property detection ─────────────────────────────────────────────
 
 
 class TestW003UnusedProperty:

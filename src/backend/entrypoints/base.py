@@ -68,7 +68,7 @@ async def dispatch_action(
     meta: dict[str, Any] = {"source": source, "correlation_id": cid}
     if tenant_id is not None:
         meta["tenant_id"] = tenant_id
-    # проброс principal/permissions в meta для Tier-1/2
+    # Проброс principal/permissions в meta для Tier-1/2
     # actions, проверяющих ``permissions`` внутри handler'а. Backward-compat:
     # default пустые значения сохраняют pre-fix семантику.
     if principal:
@@ -108,7 +108,7 @@ class BaseEntrypoint(ABC):
     - metrics collection (latency, success/error count)
     - correlation ID propagation
 
-    .. deprecated:
+    .. deprecated:: вместо класса используйте ``dispatch_action()``
         BaseEntrypoint определён, но НЕ наследуется ни одним протоколом.
         Реальная унификация идёт через свободную функцию ``dispatch_action()``.
         Класс сохранён для backward-compat (внешние интеграции могут импортировать).

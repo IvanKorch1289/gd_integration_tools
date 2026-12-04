@@ -1,6 +1,6 @@
 """Unit-тесты для ScriptRunnerProcessor (D-AUDIT-602).
 
-D-AUDIT-602: процессор DISABLED (RCE fix). ``process`` всегда
+D-AUDIT-602: процессор DISABLED (RCE fix). ``process()`` всегда
 поднимает :class:`NotImplementedError` и логирует RCE-warning. Builder
 methods и ``to_spec`` сохранены для backward-compat.
 

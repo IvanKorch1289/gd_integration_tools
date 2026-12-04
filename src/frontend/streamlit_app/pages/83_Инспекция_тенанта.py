@@ -13,7 +13,7 @@
     * ``GET /metrics`` — Prometheus stats (cache hit-rate / RPA pool).
     * ``current_setting('app.tenant_id')`` — RLS-state (W1).
 
-номер 83 потому что 81/82 уже заняты Adaptive RAG + AI Feedback.
+Номер 83 потому что 81/82 уже заняты Adaptive RAG + AI Feedback.
 """
 
 from __future__ import annotations

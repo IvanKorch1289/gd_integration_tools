@@ -1,4 +1,4 @@
-"""class:`GrpcSource` (gRPC server-streaming клиент).
+""":class:`GrpcSource` (gRPC server-streaming клиент).
 
 Подключается к удалённому gRPC-сервису, вызывает указанный server-streaming
 метод и эмитит ``SourceEvent`` на каждое сообщение из стрима. Оборачивает

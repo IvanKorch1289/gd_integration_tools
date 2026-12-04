@@ -1,4 +1,4 @@
-"""Unit tests for DegradationMiddleware."""
+"""Unit tests for DegradationMiddleware (pure ASGI)."""
 
 from __future__ import annotations
 
@@ -63,7 +63,7 @@ def _make_scope(method: str = "POST", path: str = "/api/v1/users") -> dict:
 
 
 class TestDegradationMiddleware:
-    """Tests for :class:`DegradationMiddleware`."""
+    """Tests for :class:`DegradationMiddleware` (pure ASGI)."""
 
     @pytest.fixture
     def middleware(self) -> DegradationMiddleware:
@@ -334,7 +334,7 @@ class TestDegradationMiddleware:
 
 
 class TestDegradationMiddlewarePureASGI:
-    """pure ASGI regression-тесты для DegradationMiddleware."""
+    """Pure ASGI regression-тесты для DegradationMiddleware."""
 
     @pytest.mark.asyncio
     async def test_passes_through_non_http_scope(self) -> None:

@@ -1,7 +1,7 @@
-"""Smoke tests for cycle-244 Protocol classes in ``dsl/builders/base``.
+"""Smoke tests for Protocol classes in ``dsl/builders/base``.
 
 Verifies:
-1. All 22 Protocol classes from cycle 244 importable from
+1. All 22 Protocol classes importable from
    ``src.backend.dsl.builders.base``.
 2. Each Protocol is ``@_runtime_checkable`` so ``isinstance(builder, Proto)`` works.
 3. A real ``RouteBuilder`` instance satisfies ALL 22 Protocols (locks in
@@ -68,7 +68,7 @@ def builder() -> Any:
 
 
 def test_all_22_protocols_importable() -> None:
-    """All 22 Protocol classes from cycle 244 are importable."""
+    """All 22 Protocol classes are importable."""
     from src.backend.dsl.builders import base
 
     for proto_name in CYCLE_244_PROTOCOLS:

@@ -40,7 +40,7 @@ class RedisLock:
     async def _client(self) -> Redis | None:
         """Достаёт raw redis.asyncio.Redis-клиент из ``RedisClient``.
 
-        ``get_client(kind)`` вызывает ``await client.ping`` при
+        ``get_client(kind)`` вызывает ``await client.ping()`` при
         создании — это hang при недоступном Redis. Оборачиваем в
         ``asyncio.wait_for()`` с коротким timeout (2s), при ошибке
         возвращаем None → ``acquire()`` делает fail-open (return True),
@@ -49,7 +49,7 @@ class RedisLock:
         Также ловим ``ConnectionError`` / ``OSError`` / ``TimeoutError`` —
         любой из них означает что Redis недоступен.
 
-        design: "если Redis недоступен, ``RedisLock.acquire``
+        Design: "если Redis недоступен, ``RedisLock.acquire()``
         возвращает True (fail-open)".
         """
         import asyncio
@@ -81,7 +81,7 @@ class RedisLock:
         except ImportError:
             logger.warning("Redis unavailable, lock not enforced: %s", self._key)
             return True
-        # _client возвращает None при недоступном Redis
+        # _client() возвращает None при недоступном Redis
         # (timeout 2s, connection error). Fail-open — запускаем без lock.
         if raw is None:
             logger.debug(

@@ -1,6 +1,6 @@
-"""Domain-модели credit_pipeline (Team T3).
+"""Domain-модели credit_pipeline.
 
-Wave: ````. Pydantic-модели
+Pydantic-модели
 для credit-bus pipeline (заявка → отчёты → итоговое решение).
 """
 

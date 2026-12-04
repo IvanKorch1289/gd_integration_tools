@@ -10,9 +10,9 @@ Apache Camel EIP patterns, отсутствовавшие в V22:
   orchestration с state-persist). Реализован как thin facade над
   :class:`src.backend.dsl.engine.processors.control_flow.SagaProcessor`
   с включённой опцией ``persist_state=True`` (через WorkflowState SQLAlchemy
-  repo из S21 K3 W3).
+  repo).
 
-facade-only: 0 production-логики дублируется, только DSL-фасад
+Facade-only: 0 production-логики дублируется, только DSL-фасад
 поверх уже существующих Saga + Outbox.
 
 Usage::

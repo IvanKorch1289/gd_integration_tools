@@ -1,4 +1,4 @@
-"""Unit-тесты для cycle 26 A2 fix (ResumeDeclaration.checkpoint_id dead field).
+"""Unit-тесты для A2 fix (ResumeDeclaration.checkpoint_id dead field).
 
 Self-contained — does NOT import modules with chain deps.
 Tests the fix: dead field removed, no callers use it.

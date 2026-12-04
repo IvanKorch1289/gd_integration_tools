@@ -1,13 +1,13 @@
 """Tests for OutboxSettings and OutboxDispatcher behavior contract.
 
-This module covers the production Outbox dispatcher (V15 K2 W2, L-scope)
+This module covers the production Outbox dispatcher (V15, L-scope)
 configuration layer: ``OutboxSettings`` is a Pydantic-Settings container
 whose fields drive the polling/delivery/retry/DLQ cycle of the real
 :class:`OutboxDispatcher` (not imported here — covered by integration tests
 in ``tests/integration/services/outbox/``). The unit-level contract we lock
 down here is:
 
-* field defaults match the documented V15 K2 W2 spec (default-OFF feature
+* field defaults match the documented V15 spec (default-OFF feature
   flag, exponential backoff, 5 retries, 10s shutdown drain);
 * all numeric fields enforce their declared ge/le bounds;
 * the YAML ``outbox:`` section is loaded with ``yaml_group="outbox"``;
@@ -122,13 +122,13 @@ class _OutboxStateMachine:
 
 
 class TestOutboxSettingsDefaults:
-    """Documented V15 K2 W2 spec values."""
+    """Documented V15 spec values."""
 
     def test_defaults(self) -> None:
         s = OutboxSettings()
         assert (
             s.enabled is True
-        )  # default=True per code (sync) # default-OFF feature flag
+        )  # default=True per code (sync)  # default-OFF feature flag
         assert s.poll_interval_seconds == 1.0
         assert s.batch_size == 100
         assert s.max_retries == 5
@@ -154,7 +154,7 @@ class TestOutboxSettingsDefaults:
         assert isinstance(outbox_settings, OutboxSettings)
         assert (
             outbox_settings.enabled is True
-        )  # default=True per code (sync) # default-OFF feature flag
+        )  # default=True per code (sync)  # default-OFF feature flag
         assert outbox_settings.batch_size == 100
 
     def test_all_fields_have_descriptions(self) -> None:

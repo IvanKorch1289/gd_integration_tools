@@ -6,7 +6,7 @@ DEEP-RESEARCH D15 finding: split-brain между R2.1 scaffold
 DSL-миксины напрямую импортировали ``infrastructure.sources.cdc.CDCSource``
 (concrete), что bypass'ило Protocol-контракт.
 
-consolidation: единый factory ``get_cdc_source`` возвращает
+Consolidation: единый factory ``get_cdc_source()`` возвращает
 :data:`CDCSource` Protocol (canonical в ``core/cdc/source.py``). Все
 backend'ы (R2.1 + legacy adapter) подключаются через registry.
 

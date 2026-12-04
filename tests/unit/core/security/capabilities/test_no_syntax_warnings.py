@@ -1,4 +1,4 @@
-"""regression-блокировка против SyntaxWarning от invalid escape sequences.
+"""Regression-блокировка против SyntaxWarning от invalid escape sequences.
 
 Гарантирует что модули собираются БЕЗ ``SyntaxWarning: invalid escape sequence``.
 

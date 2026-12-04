@@ -210,7 +210,7 @@ def multi_cached(
     Returns:
         Декоратор. Для простоты текущая реализация использует **минимальный**
         TTL из ``ttls`` (стандартный multi-layer fallback). Полная per-slot
-        семантика — follow-up в S2 K2.
+        семантика — в backlog.
 
     """
     if not ttls:

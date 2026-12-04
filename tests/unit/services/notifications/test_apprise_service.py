@@ -1,4 +1,4 @@
-"""Юнит-тесты AppriseNotificationService (S3 K3 W1).
+"""Юнит-тесты AppriseNotificationService (S3).
 
 Проверяют:
     1. Пропуск (False) если ``feature_flags.notification_dsl_enabled = False``.

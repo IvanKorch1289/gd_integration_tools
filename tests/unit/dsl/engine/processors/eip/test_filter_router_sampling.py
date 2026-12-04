@@ -1,4 +1,4 @@
-"""Unit tests для ContentBasedRouter, SamplingProcessor.
+"""Unit tests для ContentBasedRouter,  SamplingProcessor.
 
 Apache Camel references:
 - Content-Based Router: contentBasedRouter.html

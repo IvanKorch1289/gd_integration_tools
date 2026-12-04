@@ -1,7 +1,7 @@
 """ExecutionBackendFactory: единая точка выбора backend.
 
 FINAL_REPORT_V2 направление #1 #3: интегрировать NbClientExecutionBackend
-через фабрику. До S74 backends создавались ad-hoc в caller'ах
+через фабрику. Раньше backends создавались ad-hoc в caller'ах
 (``NotebookExecutionService(settings)``, ``NbClientExecutionBackend()``).
 Нет single source of truth → сложно enforce security policy, test
 isolation, и runtime substitution (для mock'ов).
@@ -17,7 +17,7 @@ isolation, и runtime substitution (для mock'ов).
 * ``ExecutionBackendFactory.from_config(backend_kind=None)`` —
   auto-detect from settings (env: ``JUPYTER_BACKEND``)
 
-**Security policy**:
+**Security policy** (stub):
 * ``"hub"`` — production default (JupyterHub auth, isolated kernels)
 * ``"papermill"`` — opt-in local (developer machines, CI)
 * ``"e2b"`` — для untrusted code execution (sandboxed cloud)
@@ -50,7 +50,7 @@ __all__ = ("BackendKind", "ExecutionBackendFactory")
 
 
 class BackendKind(StrEnum):
-    """enum для type-safe backend selection."""
+    """Enum для type-safe backend selection."""
 
     HUB = "hub"
     PAPERMILL = "papermill"
@@ -59,7 +59,7 @@ class BackendKind(StrEnum):
 
 
 class ExecutionBackendFactory:
-    """single source of truth для notebook execution backends.
+    """Single source of truth для notebook execution backends.
 
     Singleton (singleton pattern через instance, не module-level) —
     multiple instances OK, но ``default_factory()`` возвращает
@@ -126,8 +126,8 @@ class ExecutionBackendFactory:
 
             return NbClientExecutionBackend(**kwargs)
         if kind == BackendKind.E2B:
-            # E2BExecutionBackend integration (was NotImplementedError
-            # в S74 W2 stub). e2b_code_interpreter opt-in dep ([ai] extra).
+            # E2BExecutionBackend integration.
+            # e2b_code_interpreter opt-in dep ([ai] extra).
             from src.backend.services.jupyter.execution_service import (
                 E2BExecutionBackend,
             )

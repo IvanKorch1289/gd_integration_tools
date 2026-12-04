@@ -5,7 +5,7 @@ X-Request-ID и X-Correlation-ID в каждый request/response. От
 корректности этих заголовков зависит observability всех downstream
 компонентов (логи, audit-events, gRPC metadata, message queues).
 
-middleware переписан с BaseHTTPMiddleware на pure ASGI.
+Middleware переписан с BaseHTTPMiddleware на pure ASGI.
 Без тестов — регрессии в API (например, headers не применяются
 для streaming responses, race condition в send-order) не были бы
 пойманы.

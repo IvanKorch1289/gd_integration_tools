@@ -1,4 +1,4 @@
-"""MCP server package.
+"""MCP server package (decomp from mcp_server.py 706 LOC).
 
 11 functions split into 7 files:
 - ``helpers.py`` (3): _action_input_schema_json, _check_mcp_tool_authz, _register_single_tool

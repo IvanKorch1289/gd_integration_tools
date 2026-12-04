@@ -13,7 +13,7 @@ Pattern:
 In-memory backend для dev_light; production реализует
 :class:`HitlSignalStore` через Redis hash или Postgres table.
 
-(HITL-1 ARC-010 closeout):meth:`HitlService.resolve`
+(HITL-1 ARC-010 closeout): :meth:`HitlService.resolve`
 дополнительно publishes в Redis pub/sub (per-tenant channel
 ``hitl:resolved:{tenant_id}`` через :mod:`hitl_pubsub`). Это
 **additive notification** для cross-instance consumers
@@ -46,7 +46,7 @@ __all__ = (
 )
 
 
-# module-level canonical logger (was: inline
+# Module-level canonical logger (was: inline
 # logging.getLogger(...)/get_logger(...) scattered).
 _logger = get_logger("services.workflows.hitl")
 

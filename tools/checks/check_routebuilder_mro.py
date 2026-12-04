@@ -25,11 +25,11 @@ from __future__ import annotations
 import argparse
 import sys
 
-# budget поднят с 50 → 100.
+# Budget поднят с 50 → 100.
 # Фактический MRO RouteBuilder = 82 (measurement). Старый budget=50
 # завалил бы gate немедленно без CompositionRouteBuilder migration, который
 # multi-cycle refactor. Ponytail-YAGNI: не делать refactor ради метрики
-# которая уже работает (MRO=82 стабильно с S172 M7). ADR-deferred:
+# которая уже работает (MRO=82 стабильно). ADR-deferred:
 # "CompositionRouteBuilder migration → ". До тех пор — soft gate.
 DEFAULT_MAX_MRO_DEPTH = 100
 

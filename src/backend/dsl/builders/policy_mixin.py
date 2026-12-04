@@ -1,6 +1,4 @@
-"""class:`PolicyMixin`: chainable .policy.* API в RouteBuilder.
-
-Wave ````.
+""":class:`PolicyMixin`: chainable .policy.* API в RouteBuilder.
 
 Реализует chainable composable policy через property-объект ``.policy``,
 который возвращает proxy-объект :class:`PolicyChain`. Каждый метод
@@ -63,7 +61,7 @@ class PolicyChain:
     ) -> RouteBuilder:
         """Add cache policy (marker без реального кэша).
 
-        (ADR-0355): этот метод был переименован из ``cache``
+        (ADR-0355): этот метод был переименован из ``cache()``
         чтобы избежать MRO collision с реальным
         :meth:`RouteBuilder.cache` (:class:`CacheProcessor`). Старое имя
         ``cache()`` остаётся как deprecated shim с ``DeprecationWarning``.
@@ -108,7 +106,7 @@ class PolicyChain:
         - ``builder.cache(key_fn=..., ttl=...)`` — реальный cache
           через :class:`CacheProcessor` (RAG/LLM cache).
 
-        Этот shim сохранён до cycle 175 для backward-compat. После —
+        Этот shim сохранён для backward-compat. Далее —
         удаляется (см. ADR-0355 followup).
         """
         import warnings

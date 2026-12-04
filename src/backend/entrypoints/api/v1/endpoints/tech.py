@@ -1,6 +1,6 @@
 """Tech-эндпоинты: HTML-редиректы на инфраструктурные UI + healthchecks.
 
-маршруты регистрируются декларативно — ActionSpec для healthcheck
+Маршруты регистрируются декларативно — ActionSpec для healthcheck
 и `add_api_route` для HTML-редиректов / multipart upload (последние не
 вписываются в ActionSpec из-за нестандартного response_class и
 ``UploadFile``). Прямых ``@router.get/.post`` нет.
@@ -29,7 +29,7 @@ from src.backend.services.core.tech import get_tech_service
 
 
 def get_model_enum() -> Any:
-    """thin-wrapper над DI provider.
+    """Thin-wrapper над DI provider.
 
     FastAPI ``Depends(get_model_enum)`` ожидает callable с правильной
     сигнатурой — сохраняем имя для совместимости с старыми вызовами.
@@ -113,7 +113,7 @@ router.add_api_route(
     status_code=status.HTTP_200_OK,
     summary="Загрузить Excel-файл для массового создания объектов",
     name="upload_excel_for_mass_create",
-    # mass-create state-changing endpoint → admin role required.
+    # Mass-create state-changing endpoint → admin role required.
     dependencies=[Depends(require_admin((AdminRole.OPERATOR, AdminRole.SUPER_ADMIN)))],
 )
 
@@ -130,7 +130,7 @@ builder.add_actions(
             summary="Проверить состояние базы данных",
             service_getter=get_tech_service,
             service_method="check_database",
-            # post-sprint-2: пилотная группа Gateway-миграции.
+            # Пилотная группа Gateway-миграции.
             # ``action_id`` связывает HTTP-роут с handler в
             # ``action_handler_registry`` (см. ``dsl/commands/setup.py``).
             # ``use_dispatcher=True`` — всегда через middleware-цепочку
@@ -209,7 +209,7 @@ builder.add_actions(
             service_method="get_degradation_snapshot",
             action_id="tech.degradation_snapshot",
             use_dispatcher=True,
-            # требует admin role (sensitive state info).
+            # Требует admin role (sensitive state info).
             dependencies=[
                 Depends(
                     require_admin(
@@ -247,7 +247,7 @@ builder.add_actions(
             # через invocation.event.
             service_method="get_log_storage_link",
             body_model=EmailSchema,
-            # state-changing endpoint (publishes to Redis
+            # State-changing endpoint (publishes to Redis
             # stream), требует admin role (без admin — любой API key holder
             # мог отправить email).
             dependencies=[

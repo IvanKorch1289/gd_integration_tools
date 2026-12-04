@@ -178,7 +178,7 @@ async def test_staging_no_di_does_not_raise(monkeypatch: pytest.MonkeyPatch) -> 
 def test_production_wiring_error_str_lists_all_missing() -> None:
     """Текст ошибки содержит все три обязательных имени.
 
-    тест использует canonical API ``missing=tuple[str, ...]``
+    Тест использует canonical API ``missing=tuple[str, ...]``
     (вместо ошибочного single-string как в original forward-looking design).
     ``__str__`` форматирует ``missing ['policy_resolver', ...]``.
     """

@@ -6,7 +6,7 @@ Project context:
   humanize (``dt.diff_for_humans()``), period arithmetic.
 
 Strategy:
-* **New code** (новые файлы) — prefer ``pendulum.now`` / ``pendulum.parse``.
+* **New code** (новые файлы) — prefer ``pendulum.now()`` / ``pendulum.parse()``.
 * **Old code** — gradual migration; ``pendulum.DateTime`` IS ``datetime.datetime``
   (subclass), поэтому ``isinstance(dt, datetime.datetime)`` continues to work.
 * **No-mass-refactor** — 193 импортов datetime мигрируем точечно (hot paths, audit,

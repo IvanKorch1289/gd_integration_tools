@@ -102,7 +102,7 @@ def _eval_condition(condition: str | None, ctx: dict[str, Any]) -> bool:
     namespace из ``ctx['_outputs']``: ключи outputs становятся
     переменными выражения. Eval-failure → ``False`` (защита от typos).
 
-    NOTE: full JMESPath-поддержка — out of scope для cycle 33; достаточно
+    NOTE: full JMESPath-поддержка — out of scope; достаточно
     для простых boolean expressions (``flag_a``, ``score > 0.8``).
     """
     if condition is None:

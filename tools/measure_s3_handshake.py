@@ -1,5 +1,5 @@
 #!/usr/bin/env python
-"""S3 connection-handshake measurement — evidence for cycle 172 / HIGH-01.
+"""S3 connection-handshake measurement — evidence for HIGH-01.
 
 Measures how many ``aiohttp.ClientSession`` objects (i.e. connection pools)
 are created for N S3 operations, comparing the two regimes:

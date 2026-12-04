@@ -55,7 +55,7 @@ class ExpressReplyProcessor(BaseProcessor):
 
     async def process(self, exchange: Exchange[Any], context: ExecutionContext) -> None:
         """Отправляет reply на исходное сообщение."""
-        # DI provider.
+        # Batch: DI provider.
         from src.backend.core.di.providers.cache import get_express_bot_module_provider
 
         _express_bot_module = get_express_bot_module_provider()

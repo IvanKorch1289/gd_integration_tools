@@ -1,4 +1,4 @@
-"""topo-sort bootstrap-порядка плагинов.
+"""Topo-sort bootstrap-порядка плагинов.
 
 Назначение:
     Дополняет :mod:`compat_checker` (попарные конфликты + missing-deps)

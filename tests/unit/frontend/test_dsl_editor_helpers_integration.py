@@ -8,7 +8,6 @@
 Pattern: monkeypatch инжектит mock ``streamlit`` модуль в ``sys.modules``
 → lazy ``import streamlit as st`` внутри функций возвращает mock.
 
-Wave: ````.
 """
 
 from __future__ import annotations

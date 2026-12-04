@@ -81,7 +81,7 @@ async def test_auth_method_header_no_auth() -> None:
 
 @pytest.mark.asyncio
 async def test_blocked_routes_blocked() -> None:
-    # pure ASGI — 403 отправляется напрямую через send,
+    # Pure ASGI — 403 отправляется напрямую через send,
     # НЕ raise (в pure ASGI exceptions не обрабатываются автоматически).
     from src.backend.core.state.runtime import blocked_routes
 
@@ -122,7 +122,7 @@ async def test_blocked_routes_blocked() -> None:
 
 @pytest.mark.asyncio
 async def test_blocked_routes_allowed() -> None:
-    # pure ASGI — allowed path пробрасывается downstream.
+    # Pure ASGI — allowed path пробрасывается downstream.
     async def downstream(scope, receive, send):
         await send({"type": "http.response.start", "status": 200, "headers": []})
         await send({"type": "http.response.body", "body": b"ok"})
@@ -147,7 +147,7 @@ async def test_blocked_routes_allowed() -> None:
 
 @pytest.mark.asyncio
 async def test_blocked_routes_glob_pattern() -> None:
-    # pure ASGI — glob matching с ``*``.
+    # Pure ASGI — glob matching с ``*``.
     from src.backend.core.state.runtime import blocked_routes
 
     async def downstream(scope, receive, send):
@@ -229,7 +229,7 @@ async def test_request_id_generates_ids() -> None:
 
 @pytest.mark.asyncio
 async def test_request_id_preserves_existing() -> None:
-    # incoming X-Request-ID / X-Correlation-ID пробрасываются.
+    # Incoming X-Request-ID / X-Correlation-ID пробрасываются.
     app = AsyncMock()
 
     async def downstream(scope, receive, send):
@@ -268,7 +268,7 @@ async def test_request_id_preserves_existing() -> None:
 
 @pytest.mark.asyncio
 async def test_security_headers() -> None:
-    # middleware is pure ASGI (not BaseHTTPMiddleware),
+    # Middleware is pure ASGI (not BaseHTTPMiddleware),
     # call via __call__(scope, receive, send) and inspect http.response.start.
     app = AsyncMock()
 

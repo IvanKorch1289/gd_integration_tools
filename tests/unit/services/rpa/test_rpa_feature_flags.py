@@ -7,7 +7,7 @@
 значение по умолчанию.
 
 Гейт ловит возврат к противоречию для любого RPA-флага в
-``core/config/features/{sprints_18_21,sprint19_dx,experimental,infrastructure}.py``.
+``core/config/features/{sprints_18_21,_dx,experimental,infrastructure}.py``.
 """
 
 from __future__ import annotations

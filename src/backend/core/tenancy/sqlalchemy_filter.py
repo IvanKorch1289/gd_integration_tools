@@ -2,7 +2,7 @@
 
 Multi-tenancy mixin + SQLAlchemy event listener для auto-filter queries
 по ``tenant_id``. Перемещено из
-:mod:`src.backend.infrastructure.database.tenant_filter` (,
+:mod:`src.backend.infrastructure.database.tenant_filter` (
 TD-002 residual) для устранения layer violation: domain models
 импортировали ``TenantMixin`` из ``infrastructure/``, что нарушает
 V22 layer policy (extensions/core должны импортировать ТОЛЬКО

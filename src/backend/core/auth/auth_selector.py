@@ -10,7 +10,7 @@
   re-exports из ``core.auth.auth_selector`` (для backward compat).
   Подлежит удалению.
 
-уже экспонировал public ``verify_request`` в entrypoints;
+Уже экспонировал public ``verify_request`` в entrypoints;
 создал ``core.auth.gateway`` фасад; — переносит РЕАЛЬНУЮ
 implementation в core (избежание downward layer violation:
 ``core/ → entrypoints/``).
@@ -109,7 +109,7 @@ async def _verify_api_key(request: Request) -> AuthContext | None:
             return None
         # APIKeyInfo has client_id + key_hash, not key_id.
         # Use client_id as key_id fallback (compatible с auth.context).
-        # S124 W3: добавлен admin_roles=['operator','super_admin'] для admin endpoints
+        # admin_roles задан для admin endpoints
         # (require_admin.extract_admin_roles читает metadata['admin_roles']).
         # Production roles должны быть в APIKeyManager (per-tenant),
         # но dev/test default = full admin (config простой).
@@ -267,7 +267,8 @@ async def verify_request(
     """Public single entry-point для verify-flow (relocate).
 
     Раньше middleware (auth_required) лез в private ``_VERIFIERS`` dict
-    напрямую — нарушение инкапсуляции. экспонировал public API.
+    напрямую — нарушение инкапсуляции. Экспонировал public API.
+    Перенёс implementation в ``core/auth/auth_selector.py``
     (избежание downward layer violation).
 
     Args:

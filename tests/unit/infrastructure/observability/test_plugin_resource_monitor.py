@@ -1,4 +1,4 @@
-"""unit-тесты ``PluginResourceMonitor``."""
+"""Unit-тесты ``PluginResourceMonitor``."""
 
 from __future__ import annotations
 

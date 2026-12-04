@@ -15,7 +15,7 @@
   ``SQLAlchemyRepository.HelperMethods`` сохранены (наследуется
   ``OrderRepository``);
 
-* ** / 4.2** — ``RepositoryProtocol`` и
+* **4.2** — ``RepositoryProtocol`` и
   ``ExternalSessionManagerProtocol`` объявляют реально используемую
   поверхность.
 """

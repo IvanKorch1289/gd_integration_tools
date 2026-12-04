@@ -30,7 +30,7 @@ from src.backend.infrastructure.workflow.pg_runner_internals.rows import (
 # ─────────────────────────────── DTO ───────────────────────────────
 
 
-# убран @dataclass — класс имеет custom __init__ + slots/frozen
+# Убран @dataclass — класс имеет custom __init__ + slots/frozen
 # конфликтуют с custom __init__ (TypeError: super() obj not instance of type)
 class WorkflowInstanceStore:
     """CRUD для header-таблицы ``workflow_instances``."""

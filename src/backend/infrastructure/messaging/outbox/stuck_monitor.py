@@ -15,8 +15,6 @@
       через :func:`stop_outbox_stuck_monitor`.
     * Никаких ``time.sleep`` — только ``asyncio.sleep``.
 
-Wave: ````.
-
 Использование::
 
     from src.backend.infrastructure.messaging.outbox.stuck_monitor import (
@@ -179,7 +177,7 @@ class OutboxStuckMonitor:
         (not 'all' или 'total') чтобы избежать collision с реальными
         transport names.
         """
-        # 1. Aggregate count (backwards compat с S72 W2 single-value gauge)
+        # 1. Aggregate count (backwards compat single-value gauge)
         total = await count_stuck_pending(threshold_seconds=self._threshold)
         self._last_count = total
         if _STUCK_PENDING_GAUGE is not None:

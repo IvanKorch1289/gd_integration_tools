@@ -1,4 +1,4 @@
-"""статическая проверка покрытия action унифицированным dispatch.
+"""Статическая проверка покрытия action унифицированным dispatch.
 
 Цель: подтвердить, что entrypoint-адаптеры WS / SSE / Webhook / Express
 проходят через единый мост ``src/entrypoints/_action_bridge.py``,

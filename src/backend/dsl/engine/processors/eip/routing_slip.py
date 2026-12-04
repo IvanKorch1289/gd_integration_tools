@@ -18,7 +18,7 @@ names, через которые message должен пройти. Порядо
         registry=processor_registry,  # map name → processor instance
     ))
 
-Или через DSL builder:
+Или через DSL builder::
 
     .routing_slip(header="routing_slip", registry=processor_registry)
 

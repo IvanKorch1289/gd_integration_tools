@@ -1,6 +1,6 @@
 """RedisHitlSignalStore — Redis-backed реализация :class:`HitlSignalStore` (S207).
 
-Закрывает Gap#2: HITL cross-instance coordination. До S207 единственной
+Закрывает Gap#2: HITL cross-instance coordination. Раньше единственной
 реализацией был :class:`InMemoryHitlSignalStore` — работал только в
 одном процессе. Production с несколькими worker'ами не мог разделять
 state между instance'ами.
@@ -342,8 +342,8 @@ class RedisHitlSignalStore:
         # Subscribe на ВСЕ tenant channels (pattern subscribe), фильтруем
         # по signal_id в payload. Это покрывает cross-tenant listener use case
         # без необходимости знать tenant_id.
-        # D-AUDIT-20816: \`await\` — RedisClient.pubsub is async
-        # . Caller должен await coroutine.
+        # D-AUDIT-20816: \`await\` — RedisClient.pubsub() is async
+        # (fix). Caller должен await coroutine.
         pubsub = await client.pubsub()
         await pubsub.psubscribe("hitl:resolved:*")
         try:

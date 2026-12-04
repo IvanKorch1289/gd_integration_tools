@@ -270,7 +270,7 @@ class PiiEraseProcessor(BaseProcessor):
 
         """
         try:
-            # DI provider.
+            # Batch: DI provider.
             from src.backend.core.di.providers.cache import get_vector_store_provider
 
             _vector_store_module = get_vector_store_provider()
@@ -325,7 +325,7 @@ class PiiEraseProcessor(BaseProcessor):
             # PostgresErasureAdapter — две реализации erasure расходиться
             # больше не могут (ADR-0347).
             table = pii_table_for_subject(self._scope)
-            # DI provider.
+            # Batch: DI provider.
             from src.backend.core.di.providers.db import (
                 get_main_session_manager_provider,
             )
@@ -411,7 +411,7 @@ class PiiEraseProcessor(BaseProcessor):
         fail-CLOSED caller path).
         """
         try:
-            # DI provider.
+            # Batch: DI provider.
             from src.backend.core.di.providers.cache import (
                 get_dlq_envelope_class_provider,
             )
@@ -430,7 +430,7 @@ class PiiEraseProcessor(BaseProcessor):
                 error_message=str(exc),
                 reason=DLQReason.UNEXPECTED,
             )
-            # DI provider.
+            # Batch: DI provider.
             from src.backend.core.di.providers.cache import (
                 get_dlq_memory_writer_module_provider,
             )

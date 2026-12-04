@@ -1,4 +1,4 @@
-"""unit-тесты декларативного ``PluginSandbox`` профиля.
+"""Unit-тесты декларативного ``PluginSandbox`` профиля.
 
 Покрывает Pydantic-валидацию полей и интеграцию через
 :class:`PluginSandboxAdapter`. e2b backend замокан — реальный e2b

@@ -1,4 +1,4 @@
-"""Regression test для S93 W1 C6: NotebookExecutionService singleton via DI.
+"""Regression test: NotebookExecutionService singleton via DI.
 
 Покрывает:
 - AST scan: ни одного NotebookExecutionService( в __init__ 3 процессоров

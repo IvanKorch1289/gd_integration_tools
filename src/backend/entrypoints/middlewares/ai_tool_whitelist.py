@@ -1,4 +1,4 @@
-"""AI Tool Whitelist Middleware.
+"""AI Tool Whitelist Middleware (pure ASGI).
 
 ADR-NEW-20 + AGENTS.md: skill whitelist enforcement для AI agent tools.
 
@@ -222,7 +222,7 @@ def _default_whitelist_check(tenant_id: str, tool_name: str) -> bool:
         True если tool разрешён для tenant, False иначе.
 
     Note:
-        простая implementation через CapabilityGate.
+        Простая implementation через CapabilityGate.
         Production может использовать более сложный policy resolver.
 
     """

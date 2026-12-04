@@ -1,4 +1,4 @@
-"""MemcachedBackend на ``aiomcache``.
+"""MemcachedBackend на ``aiomcache`` (stub).
 
 Реализует :class:`core.interfaces.CacheBackend` через ``aiomcache.Client``.
 Зависимость ``aiomcache`` опциональная — если она не установлена,

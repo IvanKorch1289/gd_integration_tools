@@ -1,5 +1,6 @@
 """Edge case tests for Prometheus metrics emission in circuit breaker.
 
+Wired Prometheus metrics into circuit breaker. These tests verify
 additional edge cases not covered in test_circuit_breaker_metrics.py:
 
 - Per-kind state isolation (cache/queue/limits metrics don't mix)
@@ -148,7 +149,7 @@ async def test_rapid_state_transitions_emit_metrics() -> None:
 def test_record_breaker_metric_helper_importable() -> None:
     """_record_breaker_metric helper exists and is importable from middleware.
 
-    helper is called from middleware, should be accessible for
+    Phase 4: helper is called from middleware, should be accessible for
     testing.
     """
     from src.backend.entrypoints.middlewares.circuit_breaker import (

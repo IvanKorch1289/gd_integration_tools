@@ -1,7 +1,5 @@
 """Banking-namespace conftest: env-vars fallback для worktree без .env.
 
-Wave ````.
-
 В worktree без ``.env`` импорт DSL-процессоров триггерит загрузку
 ``DatabaseConnectionSettings`` / ``DadataAPISettings`` через side-effect
 импорт в module-loader, что приводит к ValidationError.

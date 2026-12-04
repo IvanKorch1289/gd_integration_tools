@@ -67,7 +67,7 @@ class QueueSettings(BaseSettingsWithLoader):
         description="Максимальное количество экземпляров потребителей",
         json_schema_extra={"example": 10},
     )
-    # backpressure на очередях (RabbitMQ/Kafka prefetch).
+    # Backpressure на очередях (RabbitMQ/Kafka prefetch).
     # Без явного prefetch count потребители могут «высасывать» все сообщения
     # из очереди в один worker → OOM/backpressure failure. Explicit limit.
     consumer_max_prefetch: int = Field(
@@ -75,7 +75,7 @@ class QueueSettings(BaseSettingsWithLoader):
         ge=1,
         le=10000,
         description=(
-            "S90 M5-#5: Max prefetch count per consumer (RabbitMQ prefetch_count / "
+            "Max prefetch count per consumer (RabbitMQ prefetch_count / "
             "Kafka max_poll_records). Default 10 для backpressure на high-load."
         ),
         json_schema_extra={"example": 10},
@@ -231,8 +231,8 @@ class GRPCSettings(BaseSettingsWithLoader):
 
     Этот класс содержит параметры для настройки пути к сокету и максимального количества воркеров.
 
-    расширен per-call timeout, message_size, keepalive (R-V15-14).
-    DSL override (per-method): ``route.toml:[transport.grpc.<method>]``.
+    Расширен per-call timeout, message_size, keepalive (R-V15-14).
+    DSL override (per-method): ``route.toml::[transport.grpc.<method>]``.
     """
 
     yaml_group: ClassVar[str] = "grpc"
@@ -246,7 +246,7 @@ class GRPCSettings(BaseSettingsWithLoader):
         json_schema_extra={"example": 10},
     )
 
-    # connection-pool/timing settings (R-V15-14, R-V15-6).
+    # Connection-pool/timing settings (R-V15-14, R-V15-6).
     default_timeout_s: float = Field(
         default=30.0,
         gt=0,
@@ -288,7 +288,7 @@ class GRPCSettings(BaseSettingsWithLoader):
     require_client_auth: bool = Field(
         default=True,  # changed from False
         description=(
-            "Sprint 34 P0 fix (per multi-sprint plan): gRPC AuthInterceptor was "
+            "(per multi-sprint plan): gRPC AuthInterceptor was "
             "OPT-IN (default=False), meaning gRPC server in production could "
             "be reached WITHOUT auth tokens. Now default=True — production-safe. "
             "For trusted dev networks, set GD_INTEGRATION__GRPC__REQUIRE_CLIENT_AUTH=false."

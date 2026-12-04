@@ -1,7 +1,7 @@
 """ADR-NEW-3: унифицированный :class:`RequestContext`.
 
 Контекст:
-    До S17 поля запроса (``correlation_id``, ``request_id``, ``trace_id``,
+    Раньше поля запроса (``correlation_id``, ``request_id``, ``trace_id``,
     ``tenant_id``, ``auth``) хранились разрозненно:
 
     * ``asgi_correlation_id`` ContextVar для correlation_id;

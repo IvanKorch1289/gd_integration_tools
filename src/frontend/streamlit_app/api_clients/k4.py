@@ -11,7 +11,7 @@
 или список — Streamlit-страница рендерит empty-state. Backend failures
 логируются на уровне WARNING (видны в production без DEBUG).
 
-log level повышен с DEBUG до WARNING — backend failures
+Log level повышен с DEBUG до WARNING — backend failures
 должны быть visible by default, не только при DEBUG mode. Также fix
 ``getattr(f, "name", "file")`` edge case для file-like объектов без
 ``name`` атрибута (используем index-based fallback ``file_{i}``).

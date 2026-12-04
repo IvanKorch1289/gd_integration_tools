@@ -1,4 +1,4 @@
-"""tests для ``RouteBuilder.sub_workflow`` + ``SubWorkflowProcessor``.
+"""Tests для ``RouteBuilder.sub_workflow()`` + ``SubWorkflowProcessor``.
 
 Покрытие:
 

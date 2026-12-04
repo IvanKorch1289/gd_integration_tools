@@ -18,7 +18,7 @@ class TestShellExecProcessor:
 
     @pytest.mark.asyncio
     async def test_process_executes_shell(self) -> None:
-        # updated to match actual ShellExecProcessor API.
+        # Updated to match actual ShellExecProcessor API.
         processor = ShellExecProcessor(command="echo", allowed_commands=["echo"])
         processor.auth_check = AsyncMock(return_value=True)
         exchange = MagicMock(spec=Exchange)
@@ -43,7 +43,7 @@ class TestEmailComposeProcessor:
 
     @pytest.mark.asyncio
     async def test_process_composes_email(self) -> None:
-        # updated to match actual EmailComposeProcessor API
+        # Updated to match actual EmailComposeProcessor API
         # (uses body_template, не body). Mock smtp_client to avoid
         # network dependency в test environment.
         from src.backend.infrastructure.clients.transport import smtp as smtp_mod

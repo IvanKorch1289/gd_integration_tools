@@ -1,4 +1,4 @@
-"""tests для hot-reload + JSON-Schema + specificity-based resolution
+"""Tests для hot-reload + JSON-Schema + specificity-based resolution
 (FINAL_REPORT_V2 P0-C closure, ADR-0067).
 """
 

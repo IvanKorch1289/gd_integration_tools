@@ -1,4 +1,4 @@
-"""тесты path traversal защиты JsonFileTraceStorage._file_for.
+"""Тесты path traversal защиты JsonFileTraceStorage._file_for.
 
 Проверяет, что ``_file_for``:
     * Безопасно санитизирует ``..`` (parent dir reference).

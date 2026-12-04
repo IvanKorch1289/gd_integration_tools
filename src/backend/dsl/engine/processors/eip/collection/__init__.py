@@ -1,4 +1,4 @@
-"""Collection EIP processors package.
+"""Collection EIP processors package (decomp from collection.py 569 LOC).
 
 13 processor classes + 1 helper decomposed в 4 files (per collection concept):
 - ``collect.py``: CollectProcessor, FindAllProcessor, GroupByProcessor + _resolve_field

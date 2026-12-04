@@ -9,7 +9,7 @@
 Раньше: gate использовал hardcoded (пустой) allowlist, поэтому все 27
 allowlist entries не работали — fail-OPEN.
 
-Фикс: _load_allowlist читает .security/pip-audit-allowlist.txt
+Фикс: _load_allowlist() читает .security/pip-audit-allowlist.txt
 at runtime, gate использует loaded IDs.
 
 История prune-ов (ADR-0290, 2026-09-11): 22 stale CVE удалены,

@@ -27,7 +27,7 @@ transformation steps (compile-time DSL).
         normalize_step,
     ]))
 
-Или через DSL builder (см.):
+Или через DSL builder (см.)::
 
     .pipeline(parse_xml, validate, enrich, normalize)
 

@@ -276,7 +276,7 @@ def _build_auto_endpoint(
         # Тело может быть как dict, так и пустым (для GET/DELETE).
         payload, body_kind = await _read_payload(request)
 
-        # пробрасываем
+        # Пробрасываем
         # principal/permissions из auth middleware (request.state.auth)
         # в ActionCommandSchema.meta. Auto-endpoints наследуют тот же
         # auth context что и явные routes (auth middleware ставит
@@ -388,7 +388,7 @@ def auto_register_unrouted_actions(
 
         method = _infer_method_for_action(action)
         endpoint = _build_auto_endpoint(action=action, registry=reg)
-        # use ``app.add_api_route`` directly (NOT
+        # Use ``app.add_api_route`` directly (NOT
         # ``APIRouter.add_api_route`` + ``app.include_router``) — in
         # FastAPI 0.141.1 routes added to separate APIRouter via
         # include_router do NOT appear in ``app.routes`` (bug or

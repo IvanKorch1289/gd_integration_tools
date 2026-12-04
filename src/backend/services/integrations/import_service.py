@@ -1,4 +1,4 @@
-"""class:`ImportService` orchestration над ImportGateway.
+""":class:`ImportService` orchestration над ImportGateway.
 
 Шаги import_and_register:
 

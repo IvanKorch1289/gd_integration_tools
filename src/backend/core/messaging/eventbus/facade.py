@@ -32,7 +32,7 @@ CapabilityChecker = Callable[[str, str, str | None], None]
 
 
 def get_event_bus_facade() -> EventBusFacade:
-    """lazy singleton-аксессор :class:`EventBusFacade`.
+    """Lazy singleton-аксессор :class:`EventBusFacade`.
 
     Returns:
         EventBusFacade инстанс, инициализированный через ``get_event_bus()``.

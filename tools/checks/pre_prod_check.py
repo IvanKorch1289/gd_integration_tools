@@ -52,7 +52,8 @@
 37. mypy --strict (replaces #02 ratchet)
 38. p95 perf-blocking (replaces #29 warn-only)
 
-режиме (partial=PASS), полное enforcement —. ``--dry-run`` режим
+Scaffold (DoD #13): новые gates #21-#30 запускаются в warn-only
+режиме (partial=PASS), полное enforcement. ``--dry-run`` режим
 явно выводит WARN/SKIP вместо FAIL для несозревших чеков.
 """
 
@@ -144,7 +145,7 @@ def _check_warning(name: str, reason: str) -> CheckResult:
     """K-OPS-3: scaffold-чек, partial=PASS с warning-flag.
 
     Используется для новых gates #21-#30, которые ещё не имеют полной
-    реализации в S17. В normal-run отображаются как WARN (не валят
+    реализации. В normal-run отображаются как WARN (не валят
     pipeline). В ``--dry-run`` — отображаются явно для diagnostics.
     """
     return CheckResult(
@@ -202,7 +203,7 @@ def _check_config_validator() -> CheckResult:
 def _check_task_registry_orphans() -> CheckResult:
     """#22 TaskRegistry orphans count (K-OPS-1; leak prevention).
 
-    Реальная проверка orphaned-tasks в runtime — в S20 через
+    Реальная проверка orphaned-tasks в runtime — через
     make memory-leak-check (psutil snapshot + asyncio.all_tasks diff).
     """
     return _check_warning(
@@ -370,7 +371,7 @@ def _check_adr_freshness() -> CheckResult:
     """#34 ADR freshness.
 
     Проверяет что все ADR в ``docs/adr/`` обновлены за последние
-    90 дней. ADRs старше 90 дней → warning (не блокирует в S36, но
+    90 дней. ADRs старше 90 дней → warning (пока не блокирует, но
     репортится как freshness-метрика).
     """
     start = time.monotonic()
@@ -482,7 +483,7 @@ def _check_semantic_cache_hit_rate() -> CheckResult:
 
     Проверяет hit-rate TierRouter (L1 in-proc LRU → L2 Redis exact →
     L3 semantic). Если hit-rate ≥ 30% (или ещё нет данных) → OK.
-    Порог 30% согласован с S24 KPI для semantic cache.
+    Порог 30% согласован с KPI для semantic cache.
     """
     start = time.monotonic()
     try:
@@ -590,10 +591,10 @@ def _check_rca_coverage() -> CheckResult:
 def _check_capability_gate_coverage() -> CheckResult:
     """#36 capability-gate full coverage.
 
-        Проверяет наличие ``CapabilityGatewayProtocol`` (или
-        ``CapabilityGateway`` concrete impl) с методом ``check()``.
-        Полная проверка (AST analysis всех sensitive calls) — расширение
-    ; сейчас — smoke test наличия protocol + check method.
+    Проверяет наличие ``CapabilityGatewayProtocol`` (или
+    ``CapabilityGateway`` concrete impl) с методом ``check()``.
+    Полная проверка (AST analysis всех sensitive calls) — расширение
+    Сейчас — smoke test наличия protocol + check() method.
     """
     start = time.monotonic()
     candidates = (
@@ -807,11 +808,11 @@ def define_checks() -> list[tuple[str, Callable[[], CheckResult]]]:
         ("27 FF default-OFF", _check_feature_flags_default_off),
         ("28 Numeric perf p95", _check_numeric_perf),
         ("30 DR backup fresh", _check_dr_backup_freshness),
-        # gap closure (K1): +3 gates (Batch 2)
+        # Gap closure (K1): +3 gates (Batch 2)
         ("31 chaos-suite", _check_chaos_suite_integration),
         ("32 ADR freshness", _check_adr_freshness),
         ("33 plugin trust-tier", _check_plugin_trust_tier),
-        # gap closure (K1): +5 gates (Batch 3)
+        # Gap closure (K1): +5 gates (Batch 3)
         ("34 semantic-cache hit-rate", _check_semantic_cache_hit_rate),
         ("35 RCA coverage", _check_rca_coverage),
         ("36 capability-gate coverage", _check_capability_gate_coverage),
@@ -871,7 +872,7 @@ def main() -> int:
         if result.skipped:
             print(f"SKIP   ({result.skip_reason})")
         elif result.warning and not result.ok:
-            # Warn-only gate: partial=PASS, не валит pipeline.
+            # Warn-only gate: partial=PASS, не валит pipeline (scaffold).
             print(f"WARN   ({result.duration_s:.1f}s) — {result.skip_reason}")
             result.ok = True
         elif result.warning:

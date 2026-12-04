@@ -1,4 +1,4 @@
-"""style-guard для ``src.backend.services.plugins.registries``.
+"""Style-guard для ``src.backend.services.plugins.registries``.
 
 Защищаем инвариант:
 

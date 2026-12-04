@@ -1,4 +1,4 @@
-"""per-plugin resource monitor для Prometheus.
+"""Per-plugin resource monitor для Prometheus.
 
 Назначение:
     Периодически (interval=30s по default) снимает CPU/RSS-метрики
@@ -231,7 +231,7 @@ class PluginResourceMonitor:
         graceful fallback на ``{}`` для альтернативных runtime'ов).
         См. ``.claude/KNOWN_ISSUES.md`` (carryover F-6).
 
-        graceful fallback
+        Graceful fallback
         реализован здесь (absorbed into backbone at 154dc52e).
         """
         import sys

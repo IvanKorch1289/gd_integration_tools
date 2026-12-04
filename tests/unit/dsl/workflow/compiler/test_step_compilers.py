@@ -415,7 +415,7 @@ def test_build_retry_policy_includes_max_interval_and_non_retryable(
     assert rp.kwargs["non_retryable_error_types"] == ["ValidationError", "AuthError"]
 
 
-# ---------- compile_agent_invoke_step (Temporal activity wrapper) ------
+# ---------- compile_agent_invoke_step (Temporal activity wrapper) ----------
 
 
 def _mock_ai_response(content: str) -> SimpleNamespace:
@@ -427,7 +427,7 @@ def _mock_ai_response(content: str) -> SimpleNamespace:
 async def test_agent_invoke_step_stateless_via_temporal_activity(
     monkeypatch: pytest.MonkeyPatch,
 ) -> None:
-    """stateless agent_invoke вызывает ``_agent_invoke`` Temporal activity."""
+    """Stateless agent_invoke вызывает ``_agent_invoke`` Temporal activity."""
     fake_response = _mock_ai_response("Credit approved")
     fake_wf, recorder = _make_fake_temporal(execute_activity_return=fake_response)
     monkeypatch.setitem(
@@ -466,7 +466,7 @@ async def test_agent_invoke_step_stateless_via_temporal_activity(
 async def test_agent_invoke_step_durable_falls_back_to_stateless(
     monkeypatch: pytest.MonkeyPatch,
 ) -> None:
-    """durable agent_invoke → fallback на stateless activity при недоступности checkpointer."""
+    """Durable agent_invoke → fallback на stateless activity при недоступности checkpointer."""
     fake_response = _mock_ai_response("Approved")
     fake_wf, _recorder = _make_fake_temporal(execute_activity_return=fake_response)
     monkeypatch.setitem(

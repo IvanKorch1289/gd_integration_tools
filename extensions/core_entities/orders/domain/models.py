@@ -1,6 +1,6 @@
 """ORM-модель Order.
 
-actual Order SQLAlchemy model moved from
+Actual Order SQLAlchemy model moved from
 src/backend/core/domain/models/orders.py to this location per
 master prompt v8 P2-10.
 

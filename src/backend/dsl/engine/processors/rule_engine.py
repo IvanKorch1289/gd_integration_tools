@@ -1,6 +1,6 @@
 r"""DSL processor ``evaluate_rules`` (S8 rule-engine scaffold).
 
-Wave: ````. Минимальный безопасный evaluator
+Минимальный безопасный evaluator
 выражений поверх библиотеки :mod:`simpleeval` (уже в lock-файле как
 transitive-зависимость). Reference use-case — credit_scoring ruleset.
 

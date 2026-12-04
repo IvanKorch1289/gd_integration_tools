@@ -46,9 +46,9 @@ def test_http_httpx_keeps_stdlib_for_DEBUG_constant() -> None:
     ).read_text()
     assert "import logging" in src
     assert "logging.DEBUG" in src
-    # factory path migrated to core.logging.get_logger
-    # в S84 W1 — fix stale test path. Production imports from core.
+    # Factory path migrated to core.logging.get_logger
+    # Production imports from core.
     assert "from src.backend.core.logging import get_logger" in src
-    # narrow-excepts: stdlib logging.getLogger допустим ТОЛЬКО
+    # Narrow-excepts: stdlib logging.getLogger допустим ТОЛЬКО
     # в debug-fallback ветках except; основной logger — из core.logging.
     assert "logger = get_logger(" in src

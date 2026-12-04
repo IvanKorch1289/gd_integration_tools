@@ -1,4 +1,4 @@
-"""iteration 15: core/facades.py shim regression test.
+"""Iteration 15: core/facades.py shim regression test.
 
 P1-18 closed by creating `src/backend/core/facades.py` as a thin
 backward-compat shim (4 LOC re-export from `core/api/__init__.py`).

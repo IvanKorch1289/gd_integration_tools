@@ -1,6 +1,6 @@
 """Structural protocol for RAGService mixins.
 
-объявляет cross-mixin атрибуты и методы,
+Объявляет cross-mixin атрибуты и методы,
 чтобы mypy видел ``self._cache`` / ``self.search`` и т.д. внутри миксинов.
 """
 

@@ -69,7 +69,7 @@ class TelegramSendProcessor(BaseProcessor):
 
     async def process(self, exchange: Exchange[Any], context: ExecutionContext) -> None:
         """Отправляет сообщение и сохраняет message_id в exchange-property."""
-        # DI provider вместо inline infrastructure import.
+        # Accelerated batch: DI provider вместо inline infrastructure import.
         from src.backend.core.di.providers.cache import get_telegram_bot_provider
 
         _telegram_module = get_telegram_bot_provider()

@@ -140,7 +140,7 @@ def _is_gate_enabled() -> bool:
 def _emit_audit(context: CapabilityContext | None, event: dict[str, object]) -> None:
     """Записать audit-событие через callback контекста + canonical facade.
 
-    dual-emit — callback для backward compat +
+    Dual-emit — callback для backward compat +
     :func:`emit_audit` из ``core.audit.facade`` (canonical Path A
     helper) для unified audit service. Callback-only путь сохранён
     для callers, которым нужен sync ``dict`` payload (legacy testkit).
@@ -151,7 +151,7 @@ def _emit_audit(context: CapabilityContext | None, event: dict[str, object]) -> 
         except Exception as _:
             _logger.exception("Audit callback raised; suppressing")
 
-    # dual-emit через unified audit service.
+    # Dual-emit через unified audit service.
     # Lazy import для избежания circular dep (facade → services/audit).
     # ``emit_audit`` возвращает coroutine — fire-and-forget через
     # ``asyncio.create_task`` если event loop активен, иначе drop.
@@ -233,7 +233,7 @@ def capability_guarded_activity(capabilities: tuple[str, ...]) -> Callable[[F], 
                     "deny (fail-closed)",
                     fn.__name__,
                 )
-                # kwarg names aligned with CapabilityDeniedError
+                # Kwarg names aligned with CapabilityDeniedError
                 # signature (plugin, requested_scope, declared_scope). Prior
                 # call used plugin_name/scope/reason → TypeError masked the
                 # deny intent and likely propagated as a generic exception.

@@ -7,8 +7,8 @@ ADR-NEW-21 / ADR-0068.
 * ``mask_reversible`` → ``unmask`` round-trip: 500/500 exact-match;
 * ``mask_irreversible``: generic placeholders ``<PERSON>``, ``<INN>``;
 * audit-emit для ``ai.pii.tokenize.{mask,unmask}``;
-* capability check — optional (W4 не выполняет gate; интеграция с
-  ``CapabilityGate`` — carry-over в S25 closure);
+* capability check — optional (gate не выполняется; интеграция с
+  ``CapabilityGate`` не реализована);
 * cleanup_expired delegate в ``token_registry``.
 
 Mock Presidio

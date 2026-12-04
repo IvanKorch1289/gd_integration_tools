@@ -64,7 +64,7 @@ def _make_receive():
 
 
 class TestTimeoutMiddlewarePureASGI:
-    """pure ASGI regression-тесты для TimeoutMiddleware."""
+    """Pure ASGI regression-тесты для TimeoutMiddleware."""
 
     @pytest.mark.asyncio
     async def test_passes_through_non_http_scope(self) -> None:
@@ -266,7 +266,7 @@ class TestTimeoutMiddlewarePureASGI:
 
     @pytest.mark.asyncio
     async def test_408_does_not_break_downstream(self) -> None:
-        """invariant: при 408 downstream cancellation graceful.
+        """Invariant: при 408 downstream cancellation graceful.
 
         wait_for cancels downstream coroutine при timeout (это
         ожидаемое поведение asyncio.wait_for). Главный invariant:

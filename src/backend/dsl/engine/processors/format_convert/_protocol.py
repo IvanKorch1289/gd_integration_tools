@@ -1,6 +1,6 @@
 """Structural protocol for FormatConvertProcessor mixins.
 
-объявляет cross-mixin атрибуты, чтобы mypy видел
+Объявляет cross-mixin атрибуты, чтобы mypy видел
 ``self.secret``, ``self.algorithm``, ``self.claims``, ``self.schema``.
 """
 

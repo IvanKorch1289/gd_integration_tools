@@ -5,7 +5,7 @@
 - Repository доступен через core.repositories.base
 - Паттерн изолирован в extensions/
 
-(T52.4): coverage для repository layer.
+Coverage для repository layer.
 """
 
 # ruff: noqa: S101

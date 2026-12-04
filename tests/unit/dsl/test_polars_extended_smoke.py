@@ -1,4 +1,4 @@
-"""tail smoke: 5 polars-extended процессоров — конструктор.
+"""Tail smoke: 5 polars-extended процессоров — конструктор.
 
 polars импортируется внутри `process()` (lazy), поэтому конструкторы
 не зависят от наличия polars в среде. Smoke проверяет только контракт

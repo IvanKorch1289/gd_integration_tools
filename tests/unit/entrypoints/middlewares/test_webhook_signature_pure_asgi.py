@@ -1,7 +1,7 @@
 """Pure ASGI regression-тесты для WebhookSignatureMiddleware.
 
 HMAC-SHA256 signature verification для входящих webhooks
-(Stripe-style).: переписано с BaseHTTPMiddleware на pure
+(Stripe-style). Переписано с BaseHTTPMiddleware на pure
 ASGI — body буферизуется в middleware, re-injected для downstream.
 """
 
@@ -74,7 +74,7 @@ def _make_receive(body: bytes):
 
 
 class TestWebhookSignatureMiddlewarePureASGI:
-    """pure ASGI regression-тесты для WebhookSignatureMiddleware."""
+    """Pure ASGI regression-тесты для WebhookSignatureMiddleware."""
 
     @pytest.mark.asyncio
     async def test_unprotected_path_passes_through(self) -> None:
@@ -228,7 +228,7 @@ class TestWebhookSignatureMiddlewarePureASGI:
         Используется явный ``fail_closed=False`` (dev/test opt-out).
         Request passes through to downstream (which returns 200).
 
-        original test referenced ``downstream`` which was defined
+        Original test referenced ``downstream`` which was defined
         in the previous test method scope (test_protected_prefix_without_secret_returns_503).
         Define ``downstream`` locally to fix NameError. Also fix the
         downstream to actually send a 200 response (production behavior:
@@ -359,7 +359,7 @@ class TestWebhookSignatureMiddlewarePureASGI:
 
     @pytest.mark.asyncio
     async def test_does_not_call_downstream_when_invalid(self) -> None:
-        """invariant: при 401 downstream НЕ вызывается."""
+        """Invariant: при 401 downstream НЕ вызывается."""
         app = AsyncMock()
 
         async def downstream(scope, receive, send):

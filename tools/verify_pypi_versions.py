@@ -19,7 +19,7 @@ BEFORE applying patches.**
     uv run python tools/verify_pypi_versions.py --strict  # exit 1 on warnings
     uv run python tools/verify_pypi_versions.py --package chromadb
 
-scope: PyPI only (npm deferred D). Network access required
+Scope: PyPI only (npm deferred D). Network access required
 (PyPI JSON API). При отсутствии сети → graceful warning, не fatal.
 
 NOT a full security audit — это **sanity check** для предотвращения

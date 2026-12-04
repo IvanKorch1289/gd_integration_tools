@@ -7,7 +7,7 @@
     JSON+HTML отчёты в ``artifacts/zap/<date>/``.
 
     Warn-only по решению пользователя — exit 0 при наличии findings,
-    blocking откладывается до Sprint 9 pre-prod gate.
+    blocking откладывается до pre-prod gate.
 
 Использование:
     python tools/checks/check_owasp_zap.py --base-url http://localhost:8000
@@ -163,7 +163,7 @@ def main() -> int:
     )
     if args.strict and total_high > 0:
         return 1
-    return 0  # warn-only до Sprint 9
+    return 0  # warn-only до pre-prod gate
 
 
 if __name__ == "__main__":

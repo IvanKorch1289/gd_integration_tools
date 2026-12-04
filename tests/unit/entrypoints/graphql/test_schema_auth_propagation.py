@@ -2,7 +2,7 @@
 principal/permissions из GraphQL ``info.context["auth"]`` в
 ``_dispatch_dsl`` → ``DslService.dispatch``.
 
-добавляет ``context_getter=_graphql_context_getter`` в
+Добавляет ``context_getter=_graphql_context_getter`` в
 ``graphql_router``, чтобы strawberry-резолверы могли читать
 ``info.context["auth"]`` (= ``request.state.auth`` выставленный
 ``require_auth`` dependency). Без этого resolvers ``dsl_query`` /
@@ -44,7 +44,7 @@ from src.backend.dsl.engine.processors.base import BaseProcessor
 from src.backend.dsl.registry import route_registry
 from src.backend.entrypoints.graphql import schema as graphql_schema
 
-# L5 Security Chain restored (4 helpers + _dispatch_dsl wrapper).
+# Восстановлены 4 helpers + _dispatch_dsl wrapper.
 # Pre-R8 verbatim port from commit 93a19638 (implementation).
 # 19 tests now ACTIVE — see ADR-0255.
 

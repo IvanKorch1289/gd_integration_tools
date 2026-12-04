@@ -1,4 +1,4 @@
-"""Unit tests for IPRestrictionMiddleware."""
+"""Unit tests for IPRestrictionMiddleware (pure ASGI)."""
 
 from __future__ import annotations
 
@@ -20,7 +20,7 @@ def _start_message(send: AsyncMock) -> dict | None:
 
 
 class TestIPRestrictionMiddleware:
-    """Tests for :class:`IPRestrictionMiddleware`."""
+    """Tests for :class:`IPRestrictionMiddleware` (pure ASGI)."""
 
     @pytest.fixture
     def middleware(self) -> IPRestrictionMiddleware:
@@ -168,7 +168,7 @@ class TestIPRestrictionMiddleware:
 
 
 class TestIPRestrictionMiddlewarePureASGI:
-    """pure ASGI regression-тесты для IPRestrictionMiddleware."""
+    """Pure ASGI regression-тесты для IPRestrictionMiddleware."""
 
     @pytest.fixture
     def middleware(self) -> IPRestrictionMiddleware:
@@ -279,9 +279,9 @@ class TestIPRestrictionMiddlewarePureASGI:
     async def test_no_client_info_denies_by_default(
         self, middleware: IPRestrictionMiddleware
     ) -> None:
-        """если client IP отсутствует (anonymous) → 403.
+        """Если client IP отсутствует (anonymous) → 403.
 
-        invariant (security default): is_allowed возвращает
+        Invariant (security default): is_allowed возвращает
         False если client_ip is None. Без client info доступ
         запрещён по умолчанию.
         """

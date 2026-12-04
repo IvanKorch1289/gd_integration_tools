@@ -84,7 +84,7 @@ async def test_list_recent_returns_newest_first() -> None:
     assert recent[0]["status"] == "completed"
 
 
-# --- ingest_text (single-doc для /ingest и /upload) ------
+# --- ingest_text (single-doc для /ingest и /upload) ----------
 
 
 @pytest.mark.asyncio
@@ -150,7 +150,7 @@ async def test_ingest_text_propagates_filename_and_provenance() -> None:
 async def test_ingest_text_masks_pii_when_flag_on(
     monkeypatch: pytest.MonkeyPatch,
 ) -> None:
-    """при pii_mask_on_ingest=True single-doc ingest маскирует PII.
+    """При pii_mask_on_ingest=True single-doc ingest маскирует PII.
 
     Доказывает, что /ingest и /upload (через RagIngestService.ingest_text)
     проходят через тот же _maybe_mask_pii, что и bulk ingest.

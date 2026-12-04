@@ -1,4 +1,4 @@
-"""Components processors package.
+"""Components processors package (decomp from components.py 479 LOC).
 
 8 processor classes → 8 files (per-processor file split).
 

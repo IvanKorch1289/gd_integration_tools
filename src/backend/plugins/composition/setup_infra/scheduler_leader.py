@@ -1,4 +1,6 @@
-"""distributed leader election для APScheduler.
+"""Extracted из ``setup_infra.py`` (orphan file).
+
+Distributed leader election для APScheduler.
 TD-S64-W2 closure: lock auto-extend через background heartbeat.
 
 Используется в :func:`perform_infrastructure_operation` startup-фазе
@@ -15,7 +17,7 @@ from src.backend.core.utils.task_registry import get_task_registry
 
 app_logger = get_logger("application")
 
-# distributed leader election для APScheduler.
+# Distributed leader election для APScheduler.
 # TTL=300s (5 min) — leader-renewal window.
 # TTL auto-extends every TTL/5=60s через background heartbeat task
 # (TD-S64-W2 closure). Если leader dies → heartbeat dies → TTL expires
@@ -36,9 +38,9 @@ _scheduler_lock_handle: Any = None  # RedisLock instance для extend()
 
 
 async def _start_scheduler_with_leader_election() -> None:
-    """distributed leader election для APScheduler (multi-instance safe).
+    """Distributed leader election для APScheduler (multi-instance safe).
 
-    update: lock удерживается **на всё время работы scheduler'а**
+    Update: lock удерживается **на всё время работы scheduler'а**
     (не только на время ``start()``) — manual ``acquire()`` + background
     ``extend()`` heartbeat. ``distributed_lock`` context manager НЕ
     подходит (release при выходе из ``async with``).
@@ -103,7 +105,7 @@ async def _start_scheduler_with_leader_election() -> None:
         get_scheduler_manager,
     )
 
-    # start heartbeat BEFORE scheduler, чтобы lock не expired
+    # Start heartbeat BEFORE scheduler, чтобы lock не expired
     # до того, как scheduler начнёт работать.
     _scheduler_heartbeat_task = get_task_registry().create_task(
         _scheduler_heartbeat_loop(), name="scheduler-leader-heartbeat"
@@ -112,7 +114,7 @@ async def _start_scheduler_with_leader_election() -> None:
 
 
 async def _scheduler_heartbeat_loop() -> None:
-    """background task, renews leader lock каждые TTL/5 секунд.
+    """Background task, renews leader lock каждые TTL/5 секунд.
 
     Lifecycle: создаётся в :func:`_start_scheduler_with_leader_election`
     (только если этот инстанс — leader), отменяется в
@@ -123,7 +125,7 @@ async def _scheduler_heartbeat_loop() -> None:
     2. ``lock.extend(additional_seconds=ttl)`` — Redis ``PEXPIRE`` на
        тот же TTL (300s). Если возвращает ``False`` (lock уже не наш) →
        log error + cancel scheduler (через ``_scheduler_leader_acquired = False``
-      , который ``_stop_scheduler_if_leader`` подхватит при shutdown).
+      который ``_stop_scheduler_if_leader`` подхватит при shutdown).
     """
     app_logger.info(
         "Scheduler heartbeat loop started (interval=%.1fs, ttl=%ds)",
@@ -166,14 +168,14 @@ async def _scheduler_heartbeat_loop() -> None:
 
 
 async def _stop_scheduler_if_leader() -> None:
-    """symmetric shutdown: только leader вызывает ``scheduler.stop``.
+    """Symmetric shutdown: только leader вызывает ``scheduler.stop()``.
 
     APScheduler бросает :class:`apscheduler.schedulers.SchedulerNotRunningError`
     при попытке ``stop()`` на уже остановленном (или никогда не
     стартовавшем) scheduler'е. Non-leader инстансы никогда не
     стартовали scheduler → должны skip stop.
 
-    update: отменяет heartbeat task и release'ит lock (если был
+    Update: отменяет heartbeat task и release'ит lock (если был
     acquired). Lock release — best-effort, не raise на shutdown.
     """
     global _scheduler_leader_acquired, _scheduler_heartbeat_task

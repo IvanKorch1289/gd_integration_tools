@@ -1,7 +1,7 @@
 """MultimodalRAG legacy scaffold — dummy-embedding фолбэк.
 
 Содержит scaffold-версию ``MultimodalRAGService`` (PLAN V18)
-с dummy 384-dim sha-embeddings и in-memory store. K4 W1 расширил
+с dummy 384-dim sha-embeddings и in-memory store. расширил
 функционал через ``service.MultimodalRAGService`` (наследует этот класс
 и добавляет ``ingest_document`` / ``search``).
 

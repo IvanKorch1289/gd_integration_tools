@@ -1,7 +1,5 @@
 """MLPredictProcessor — DSL step для локального ML-инференса.
 
-Wave: ````.
-
 Использует :class:`MLModelLoader` для lazy-loading модели и выполняет
 инференс. Результат кладётся в ``exchange.set_property(output_property, ...)``.
 

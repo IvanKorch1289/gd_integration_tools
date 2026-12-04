@@ -1,4 +1,4 @@
-"""tests: Prometheus metric wiring for circuit breaker.
+"""Tests: Prometheus metric wiring for circuit breaker.
 
 Per `docs/security/S13_PHASE4_STAGING_ROLLOUT_RUNBOOK.md`, the runbook
 references Prometheus metrics for Grafana dashboards. These tests verify

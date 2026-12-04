@@ -204,7 +204,7 @@ class SecureSettings(BaseSettingsWithLoader):
 
     @model_validator(mode="after")
     def _forbid_wildcard_with_credentials(self) -> SecureSettings:
-        """never allow wildcard origin WITH credentials enabled.
+        """Never allow wildcard origin WITH credentials enabled.
 
         Browsers reject this combination, but misconfiguration can leak
         credentials via CSRF. Block at model-level (not just diagnostic).
@@ -232,7 +232,7 @@ class SecureSettings(BaseSettingsWithLoader):
         description="Эндпоинты, доступные только для администраторов",
         examples=["/admin/users", "/admin/logs"],
     )
-    # admin роли для API key holder.
+    # Admin роли для API key holder.
     # Раньше был hardcoded в api_key.py:107-115. Сейчас configurable per-deployment
     # (default сохранён для backward-compat). Позволяет тонко настраивать
     # security model (например, в production только super_admin, в dev — все).

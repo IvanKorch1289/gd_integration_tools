@@ -1,10 +1,10 @@
-"""Глобальный middleware обработки исключений.
+"""Глобальный middleware обработки исключений (pure ASGI).
 
 Перехватывает все необработанные исключения и формирует
 структурированный JSON-ответ с correlation_id для
 сквозной трассировки.
 
-critical: catch + send response (no-raise pattern).
+Critical: catch + send response (no-raise pattern).
 В pure ASGI middleware должен:
 1. Поймать exception в try/except (аналог BaseHTTPMiddleware).
 2. Send error response через send (не return JSONResponse).
@@ -58,7 +58,7 @@ class ExceptionHandlerMiddleware:
 
         """
         if scope["type"] != "http":
-            # critical: non-HTTP scope (websocket/lifespan)
+            # Critical: non-HTTP scope (websocket/lifespan)
             # НЕ ловим exceptions (ASGI protocol: они пробрасываются
             # для обработки в ASGI server). Только HTTP requests.
             await self.app(scope, receive, send)
@@ -67,7 +67,7 @@ class ExceptionHandlerMiddleware:
         try:
             await self.app(scope, receive, send)
         except Exception as exc:
-            # critical: extract state (correlation_id, request_id)
+            # Critical: extract state (correlation_id, request_id)
             # из ASGI scope (не из request.state).
             state = scope.get("state", {}) if "state" in scope else {}
             correlation_id = (
@@ -132,7 +132,7 @@ class ExceptionHandlerMiddleware:
                     exc,
                 )
 
-            # critical: send error response через send (no-raise,
+            # Critical: send error response через send (no-raise,
             # pattern). НЕ return JSONResponse (нельзя в pure ASGI).
             await self._send_error(send, status_code=status_code, data=error_data)
 

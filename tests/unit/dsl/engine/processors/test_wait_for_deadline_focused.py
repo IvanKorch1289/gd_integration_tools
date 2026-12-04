@@ -1,6 +1,6 @@
 """Focused tests для newly-integrated DSL processors × DeadlineBudget.
 
-Покрывает 8 процессоров, интегрированных с ADR-0305 в cycle 139:
+Покрывает 8 процессоров, интегрированных с ADR-0305:
 1. ``BulkheadProcessor`` (generic.py) — narrow `timeout` + admission.
 2. ``TimeoutProcessor`` (eip/resilience.py) — narrow `seconds` + admission.
 3. ``InvokeWorkflowProcessor`` (invoke_workflow.py) — narrow `reply_timeout` + admission.

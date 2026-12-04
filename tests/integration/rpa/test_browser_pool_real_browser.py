@@ -157,12 +157,12 @@ async def test_exception_in_body_closes_and_releases_context(
     Audit P1 пункт 2: «Exception освобождает/закрывает context».
     Проверяем через ``ctx.is_closed()`` — реальный browser-side flag.
     """
-    # trigger exception в body
+    # Phase 1: trigger exception в body
     with pytest.raises(RuntimeError, match="test-exception"):
         async with real_browser_pool.acquire() as ctx:
             assert not ctx.is_closed(), "Context must be open inside acquire() body"
             raise RuntimeError("test-exception")
-    # pool остался с size=2 — оба context снова доступны
+    # Phase 2: pool остался с size=2 — оба context снова доступны
     assert len(real_browser_pool._contexts) == 2, (
         f"Pool contexts count changed: {len(real_browser_pool._contexts)} "
         "(expected: 2 — exception in body should NOT remove context)"
@@ -171,7 +171,7 @@ async def test_exception_in_body_closes_and_releases_context(
     for i, p in enumerate(real_browser_pool._contexts):
         assert p.in_use is False, f"Context {i} still in_use after exception"
 
-    # можем acquire'ить снова — slot реально свободен
+    # Phase 3: можем acquire'ить снова — slot реально свободен
     async with real_browser_pool.acquire() as ctx2:
         assert not ctx2.is_closed(), (
             "Re-acquired context should be open (real context, not a zombie/closed one)"

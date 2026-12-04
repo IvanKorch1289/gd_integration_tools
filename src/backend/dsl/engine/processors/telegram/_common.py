@@ -38,7 +38,7 @@ def get_telegram_client(bot_name: str = "main_bot") -> TelegramBotClient:
     from src.backend.core.config.secret import secret_value
     from src.backend.core.config.telegram import telegram_bot_settings
 
-    # DI provider вместо inline infrastructure import.
+    # Accelerated batch: DI provider вместо inline infrastructure import.
     from src.backend.core.di.providers.cache import get_telegram_bot_provider
 
     _telegram_module = get_telegram_bot_provider()

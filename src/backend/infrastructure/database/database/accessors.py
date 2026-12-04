@@ -383,14 +383,14 @@ def get_smart_session_manager() -> Any:
     без replica и работает в single-primary режиме, что эквивалентно
     прежнему поведению ``get_main_session_manager``.
 
-    используем module-level lookup для ``get_db_initializer``
+    Используем module-level lookup для ``get_db_initializer``
     иначе ``monkeypatch.setattr`` в tests/ не сможет подменить функцию
     (импорт binds name в accessors.__dict__, не в database.__dict__).
 
     ADR-0420: кэш менеджера сбрасывается при ротации кредов — иначе он
     держал бы ``async_sessionmaker`` закрытого engine'а.
     """
-    # use module-level lookup для monkeypatch-friendly access.
+    # Use module-level lookup для monkeypatch-friendly access.
     # ``from .initializer import get_db_initializer`` binds the name в
     # accessors.__dict__ — ``monkeypatch.setattr(database, ...)`` patches
     # database.__dict__, а не accessors.__dict__. Module-level lookup

@@ -1,4 +1,4 @@
-"""smoke-тесты для ``ExternalDbQueryProcessor``.
+"""Smoke-тесты для ``ExternalDbQueryProcessor``.
 
 Использует mock-провайдер ``get_external_session_manager_provider``, чтобы
 не подниматься в реальную внешнюю БД. Проверяется:

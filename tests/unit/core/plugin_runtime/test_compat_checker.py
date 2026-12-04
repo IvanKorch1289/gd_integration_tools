@@ -1,4 +1,4 @@
-"""marker-тест для ``core.plugin_runtime.compat_checker``.
+"""Marker-тест для ``core.plugin_runtime.compat_checker``.
 
 Полный набор кейсов покрыт в
 :mod:`tests/unit/services/plugins/test_compatibility_matrix.py`; этот

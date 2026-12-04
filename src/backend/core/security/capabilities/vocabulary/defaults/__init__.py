@@ -1,4 +1,4 @@
-"""Defaults package — composition root + sub-modules.
+"""Defaults package — composition root + sub-modules (split).
 
 Извлечено из defaults.py (single-file 545 LOC → sub-package):
 - base.py — base capabilities (db, net, fs, mq, cache, workflow, llm)
@@ -26,7 +26,7 @@ from src.backend.core.security.capabilities.vocabulary.vocabulary import (
 def build_default_vocabulary() -> CapabilityVocabulary:
     """Собирает CapabilityVocabulary с v0-каталогом из ADR-044.
 
-    composition root. Вызывает 4 sub-module register
+    Composition root. Вызывает 4 sub-module register()
     функции (base, ai_rag, ai_safety, ai_platform).
 
     D fix: убраны dead-code matcher variables (dot_glob, path_glob,

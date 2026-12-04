@@ -1,4 +1,4 @@
-"""resilience facade — re-exports canonical resilience primitives.
+"""Resilience facade — re-exports canonical resilience primitives.
 
 R13 FIX (2026-08-30): route resilience primitives to canonical locations.
 
@@ -21,7 +21,7 @@ Three changes vs the pre-R13 version:
    direct services → infrastructure import (which violates layer policy).
 
 (A1 Core #7): кастомный CB → purgatory migration
-ALREADY DONE в S168 W9 (commit 94960cf4 area). Сейчас CircuitBreaker
+Уже сделано (commit 94960cf4). Сейчас CircuitBreaker
 re-exported из `core.resilience.breaker` который использует
 ``from purgatory import AsyncCircuitBreakerFactory`` (line 30). Net effect:
 M2-#14 closed via existing migration. Tracking + verification comment

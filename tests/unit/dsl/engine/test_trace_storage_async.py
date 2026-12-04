@@ -1,4 +1,4 @@
-"""async non-blocking тесты для TraceStorage.
+"""Async non-blocking тесты для TraceStorage.
 
 Проверяем, что sync file I/O (open/read/write) внутри ``JsonFileTraceStorage``
 выполняется в executor thread, а НЕ блокирует event loop.

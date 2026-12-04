@@ -13,7 +13,6 @@
 DLQ-store API; dispatcher использует его для handoff неуспешно
 доставленных событий через ``enqueue`` с ``status=DLQ``.
 
-Wave: ````.
 """
 
 from __future__ import annotations

@@ -1,6 +1,6 @@
-"""compat-shims для ``correlation.py``.
+"""Compat-shims для ``correlation.py``.
 
-Покрывает 2 compat-функции, добавленные в Round 5:
+Покрывает 2 compat-функции:
 
 * :func:`set_correlation_id` — alias для :func:`set_correlation_context`,
   нужен callers, которые хотят установить только correlation_id.

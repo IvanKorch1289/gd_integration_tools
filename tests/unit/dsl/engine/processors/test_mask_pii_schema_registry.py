@@ -1,4 +1,4 @@
-"""Тест интеграции ``mask_pii`` с ServiceSchemaRegistry (A K1 W4).
+"""Тест интеграции ``mask_pii`` с ServiceSchemaRegistry.
 
 Проверяет, что после авто-импорта processor зарегистрирован в
 ProcessorRegistry и попадает в Schema Registry через

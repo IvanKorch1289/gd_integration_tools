@@ -1,4 +1,4 @@
-"""D11:class:`MetricsRegistry` — единая фабрика метрик.
+"""D11: :class:`MetricsRegistry` — единая фабрика метрик.
 
 Перенесён из ``infrastructure/observability/metrics_registry.py`` (tech-debt).
 Причина: ``services`` не имеет права импортировать ``infrastructure`` напрямую;
@@ -7,7 +7,7 @@ metrics_registry нужен как общий ресурс для обоих с�
 без нарушения архитектурных правил.
 
 Оригинальная документация:
-    До S17 в проекте насчитывалось ~52 inline-сайтов
+    Раньше в проекте насчитывалось ~52 inline-сайтов
     ``Counter(...)`` / ``Histogram(...)`` / ``Gauge(...)`` из
     ``prometheus_client``. Проблемы:
     * Дублирование имён (``Duplicated timeseries in CollectorRegistry``);
@@ -194,7 +194,7 @@ class MetricsRegistry:
 
 
 # Глобальный singleton для миграции inline-callsites из 16 файлов
-# (D11 sweep). ``default_labels=`` сохраняет совместимость
+# (D11 sweep). ``default_labels=()`` сохраняет совместимость
 # с существующими callsites, которые не подготовлены к добавлению
 # tenant_id/route_id/component/env в ``.labels(...)``. Сервисы, которым
 # нужны default-labels из ``DEFAULT_LABELS``, могут создавать локальный

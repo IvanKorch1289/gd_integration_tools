@@ -96,7 +96,7 @@ def test_get_cdc_source_debezium_constructs() -> None:
 def test_get_cdc_source_adapter_constructs() -> None:
     """``get_cdc_source("adapter", ...)`` — construction OK через legacy CDCClient.
 
-    bug fixed — ``_cdc_instance`` теперь module-level, locked.
+    Bug fixed — ``_cdc_instance`` теперь module-level, locked.
     """
     src = get_cdc_source("adapter", profile="dev", strategy="polling")
     assert isinstance(src, CDCSource)

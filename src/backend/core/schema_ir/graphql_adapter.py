@@ -17,7 +17,7 @@ Generates GraphQL SDL (Schema Definition Language) из CanonicalActionIR.
     sdl = adapter.to_sdl(ir)
     # type Mutation { order_create(input: OrderCreateInput!): OrderCreateResponse! }
 
-foundation. Production: Strawberry integration с schema-first.
+Foundation. Production: Strawberry integration с schema-first.
 """
 
 from __future__ import annotations

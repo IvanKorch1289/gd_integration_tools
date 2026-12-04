@@ -1,4 +1,4 @@
-"""tests для services/dsl/builder_service.py dsl imports.
+"""Tests для services/dsl/builder_service.py dsl imports.
 
 TD-S65-W4 sample refactor — закрепляет стиль consolidated top-level dsl
 imports + ``Pipeline`` в TYPE_CHECKING (services ↔ dsl reverse-dep cleanup).
@@ -61,7 +61,7 @@ def _top_level_import_froms(tree: ast.Module) -> list[ast.ImportFrom]:
 def test_top_level_dsl_imports() -> None:
     """``route_registry`` + ``YAMLStore`` — оба в top-level first-party блоке.
 
-    До S70 W1: было вразброс (включая TYPE_CHECKING-секцию), но
+    Раньше: было вразброс (включая TYPE_CHECKING-секцию), но
     top-level-блок уже был. Тест закрепляет структуру.
     """
     source = Path(_TARGET_FILE).read_text()

@@ -1,11 +1,11 @@
-"""tests для ``RouteBuilder.ai_tool_dispatch`` + ``AIToolDispatchProcessor``.
+"""Tests для ``RouteBuilder.ai_tool_dispatch()`` + ``AIToolDispatchProcessor``.
 
 Покрытие:
 
 * DSL registration (chainable, single processor instance);
 * Validation: empty available_tool_ids / no query → ValueError;
 * Capability scope = sorted joined tool_ids (whitelist fingerprint);
-* Result property заполняется skeleton-hint (для real LLM);
+* Result property заполняется skeleton-hint;
 * Lazy ToolRegistry resolve — graceful fallback при DI=None;
 * to_spec round-trip (через pipeline.to_dict).
 """
@@ -119,7 +119,7 @@ def test_ai_tool_dispatch_inherits_base_ai_processor() -> None:
 
 @pytest.mark.asyncio
 async def test_ai_tool_dispatch_skeleton_writes_scaffold_result() -> None:
-    """real LLM-wiring: при LLM unavailable → reason='no_selection'."""
+    """Real LLM-wiring: при LLM unavailable → reason='no_selection'."""
     p = AIToolDispatchProcessor(
         available_tool_ids=["order.get", "order.list"], query="get order 123"
     )
@@ -222,7 +222,7 @@ def test_ai_tool_dispatch_omits_default_query_in_spec() -> None:
     assert p.query_property == "body.q"
 
 
-# ──: End-to-end real LLM-wiring tests (plugin discovery + dispatch) ──
+# ── End-to-end real LLM-wiring tests (plugin discovery + dispatch) ──
 
 
 @pytest.mark.asyncio
@@ -236,7 +236,7 @@ async def test_ai_tool_dispatch_end_to_end_happy_path(
     verify tool.callable was awaited with parsed args + result_property
     has {dispatched: True, tool_id, args, result}.
     """
-    # lru_cache reset между тестами — без cache_clear
+    # lru_cache reset между тестами — без cache_clear()
     # _build_ai_gateway_singleton возвращает cached instance и mock
     # AIGateway class НЕ применяется. Также сбрасываем feature_flag override
     # от других тестов (test_gateway_adapter.py ставит True).
@@ -257,7 +257,7 @@ async def test_ai_tool_dispatch_end_to_end_happy_path(
 
     mock_gateway_instance = MagicMock()
     mock_gateway_instance.invoke = _mock_invoke
-    # код идёт через ``get_ai_gateway`` resolver — патчим
+    # Код идёт через ``get_ai_gateway()`` resolver — патчим
     # symbol в модуле ``services.ai.gateway_adapter`` (импортируется
     # внутри ``_ask_llm_for_tool_selection``).
     monkeypatch.setattr(
@@ -310,7 +310,7 @@ async def test_ai_tool_dispatch_end_to_end_happy_path(
 async def test_ai_tool_dispatch_end_to_end_blocks_tool_outside_whitelist(
     monkeypatch: pytest.MonkeyPatch,
 ) -> None:
-    """defense-in-depth — даже если LLM вернёт tool_id вне whitelist, dispatch blocked.
+    """Defense-in-depth — даже если LLM вернёт tool_id вне whitelist, dispatch blocked.
 
     Mock AIGateway returns ``{"tool_id": "rogue_tool", ...}`` but
     processor's whitelist only contains ``["safe_tool"]``. The dispatch
@@ -332,7 +332,7 @@ async def test_ai_tool_dispatch_end_to_end_blocks_tool_outside_whitelist(
 
     mock_gateway_instance = MagicMock()
     mock_gateway_instance.invoke = _mock_invoke
-    # код идёт через ``get_ai_gateway`` resolver — патчим
+    # Код идёт через ``get_ai_gateway()`` resolver — патчим
     # symbol в модуле ``services.ai.gateway_adapter`` (импортируется
     # внутри ``_ask_llm_for_tool_selection``).
     monkeypatch.setattr(
@@ -367,7 +367,7 @@ async def test_ai_tool_dispatch_end_to_end_blocks_tool_outside_whitelist(
     assert mock_registry.get.call_args[0][0] == "safe_tool"
 
 
-# ──: Real LLM-wiring tests ──
+# ── Real LLM-wiring tests ──
 
 
 @pytest.mark.asyncio

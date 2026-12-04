@@ -25,7 +25,7 @@ class InMemoryJwtBlacklist:
     ``revoke(jti, expires_at)``, ``unrevoke(jti)``, ``is_revoked(jti)``,
     ``clear()``, ``is_iat_revoked(iat)`` (no-op), ``revoke_before_time(t)`` (no-op).
 
-    S210 Ponytail fix (Layer 2): ручной ``dict + threading.Lock +
+    Ponytail fix (Layer 2): ручной ``dict + threading.Lock +
     time.time()`` заменён на ``cachetools.TTLCache`` (уже в pyproject.toml).
     - TTL-expiry встроен → не нужно вручную проверять ``exp < time.time()``.
     - maxsize=10_000 защита от unbounded growth.
@@ -33,7 +33,7 @@ class InMemoryJwtBlacklist:
       expires_at, но хранится фиксированный 24h max). Для JWT OK —
       реальные TTL < 24h.
 
-    S210 review fix: ``cachetools.TTLCache`` **не thread-safe** по
+    Review fix: ``cachetools.TTLCache`` **не thread-safe** по
     дизайну (см. cachetools upstream docs). Защита — ``threading.Lock``:
     критическая секция синхронная (операции с dict), поэтому блокировка
     event loop минимальна, а объект остаётся пригодным **из любого** event
@@ -42,7 +42,7 @@ class InMemoryJwtBlacklist:
     loop ожидание блокировки **зависало навсегда** (воспроизведено полной
     регрессией: тест на thread-safety падал по таймауту 600 s).
 
-    S210 review fix: ``expires_at`` clamped to 24h; для longer-running
+    Review fix: ``expires_at`` clamped to 24h; для longer-running
     tokens (e.g. service-to-service > 24h) предпочитать RedisJwtBlacklist
     (production). In-memory fallback — single-process only.
     """
@@ -99,7 +99,7 @@ class JwtBlacklistMixin:
     """JWT-blacklist операции facade (logout/invalidation)."""
 
     async def init_jwt_blacklist(self) -> None:
-        """lazy-init Redis-backed JWT blacklist.
+        """Lazy-init Redis-backed JWT blacklist.
 
         Без этого метода blacklist инициализируется как ``None`` — все
         blacklist_token/unblacklist/is_blacklisted будут no-op.

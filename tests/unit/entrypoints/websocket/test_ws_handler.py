@@ -228,7 +228,7 @@ class TestWebsocketEndpoint:
     async def test_sprint_1_1_no_session_backward_compat(
         self, websocket: MagicMock
     ) -> None:
-        """без ``ws.state.ws_session`` → anonymous (backward-compat).
+        """Без ``ws.state.ws_session`` → anonymous (backward-compat).
 
         Если auth не проставил WSSession (например, dev/test режим с
         ``require_auth=False``), WS-handler не падает на MagicMock —
@@ -270,7 +270,7 @@ class TestWebsocketEndpoint:
 
 
 class TestWebsocketAuthGate:
-    """Tests for S172 M1.1 auth-closed gaps."""
+    """Tests for auth-closed gaps."""
 
     @pytest.fixture(autouse=True)
     def reset_ws_manager(self) -> None:

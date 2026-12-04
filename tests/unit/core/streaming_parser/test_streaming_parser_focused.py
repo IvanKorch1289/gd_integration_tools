@@ -317,7 +317,7 @@ class TestRealisticExample:
 
 
 class TestStreamingCSVGzip:
-    """gzip auto-detection для CSV."""
+    """Gzip auto-detection для CSV."""
 
     def test_gzip_csv_detected_by_extension(self, tmp_path: Path) -> None:
         """CSV.gz files auto-detected and decompressed on-the-fly."""

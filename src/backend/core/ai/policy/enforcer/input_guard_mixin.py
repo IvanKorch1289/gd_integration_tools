@@ -60,7 +60,7 @@ class InputGuardMixin:
         name = ref.name.lower()
         on_block = ref.on_block
 
-        # nemo runtime call deferred — requires architecturally clean
+        # Nemo runtime call deferred — requires architecturally clean
         # integration path. See research/agent-framework/REPORT.md F4.1.
         # P0-S3 fix (audit 2026-08-18): fail-closed — guard не выполняется,
         # но если политика требует ``on_block="fail"``, raise GuardrailViolationError

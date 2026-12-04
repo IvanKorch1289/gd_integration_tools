@@ -1,6 +1,6 @@
 """Настройки AI Stack 2026 (К4 MVP).
 
-Каркас новых блоков для Sprint 1/3/4/5/7:
+Каркас новых блоков:
 
 * :class:`LiteLLMGatewaySettings` — единый шлюз LLM-провайдеров
   (litellm.acompletion / aembedding) с native streaming и cost callback;
@@ -154,7 +154,7 @@ class RagIngestSettings(BaseSettingsWithLoader):
     pii_fail_open: bool = Field(
         default=False,
         description=(
-            "D-A9-01 fix (cycle 1): PII fail-CLOSED contract. False (default, "
+            "D-A9-01 fix: PII fail-CLOSED contract. False (default, "
             "production) — sanitizer failure → PIIFailClosedError → HTTPException(503). "
             "True (только dev_light через RAG_INGEST_PII_FAIL_OPEN=true) — "
             "log warning + audit event + raw text в vector store. Production MUST False."

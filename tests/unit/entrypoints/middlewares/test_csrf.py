@@ -1,4 +1,4 @@
-"""Unit tests for CSRFMiddleware."""
+"""Unit tests for CSRFMiddleware (pure ASGI)."""
 
 from __future__ import annotations
 
@@ -61,7 +61,7 @@ def _make_receive():
 
 
 class TestCSRFMiddleware:
-    """Tests for :class:`CSRFMiddleware`."""
+    """Tests for :class:`CSRFMiddleware` (pure ASGI)."""
 
     @pytest.fixture
     def middleware(self) -> CSRFMiddleware:
@@ -348,7 +348,7 @@ class TestCSRFMiddleware:
 
 
 class TestCSRFMiddlewarePureASGI:
-    """pure ASGI regression-тесты для CSRFMiddleware."""
+    """Pure ASGI regression-тесты для CSRFMiddleware."""
 
     @pytest.fixture
     def middleware(self) -> CSRFMiddleware:
@@ -379,7 +379,7 @@ class TestCSRFMiddlewarePureASGI:
     async def test_does_not_call_downstream_when_csrf_invalid(
         self, middleware: CSRFMiddleware
     ) -> None:
-        """invariant: при CSRF invalid downstream НЕ вызывается."""
+        """Invariant: при CSRF invalid downstream НЕ вызывается."""
         call_count = 0
 
         async def downstream(scope, receive, send):
@@ -427,7 +427,7 @@ class TestCSRFMiddlewarePureASGI:
     async def test_body_unchanged_in_safe_method(
         self, middleware: CSRFMiddleware
     ) -> None:
-        """invariant: body не модифицируется в safe method pass-through."""
+        """Invariant: body не модифицируется в safe method pass-through."""
         app = AsyncMock()
         app.side_effect = _downstream_ok(body=b"original")
         middleware.app = app

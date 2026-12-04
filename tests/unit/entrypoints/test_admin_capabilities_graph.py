@@ -1,4 +1,4 @@
-"""smoke на ``GET /admin/capabilities/graph``.
+"""Smoke на ``GET /admin/capabilities/graph``.
 
 План §C T-2: эндпоинт ранее не покрывался тестами. Проверяет
 два сценария:
@@ -21,7 +21,7 @@ def _build_app() -> FastAPI:
     app = FastAPI()
     app.include_router(router, prefix="/api/v1/admin")
 
-    # auth middleware to bypass require_admin (same
+    # Auth middleware to bypass require_admin() (same
     # pattern as test_admin_* siblings).
     @app.middleware("http")
     async def _add_auth_context(request, call_next):

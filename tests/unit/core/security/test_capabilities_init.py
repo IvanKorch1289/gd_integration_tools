@@ -45,7 +45,7 @@ def test_capabilities_dunder_all_specific_names() -> None:
         "URISchemeMatcher",
         "build_default_vocabulary",
         "check_capabilities_subset",
-        # единый process-wide гейт.
+        # Единый process-wide гейт.
         "get_capability_gate",
         "log_capability_event",
     )

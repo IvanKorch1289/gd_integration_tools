@@ -378,7 +378,7 @@ def save_allowlist(path: Path, declarations: Iterable[DecorativeDeclaration]) ->
 def _build_parser() -> argparse.ArgumentParser:
     """Собирает CLI-парсер гейта."""
     parser = argparse.ArgumentParser(
-        description="Wave 13 Q15 — гейт декоративных capability-деклараций."
+        description="Q15 — гейт декоративных capability-деклараций."
     )
     parser.add_argument(
         "--root",

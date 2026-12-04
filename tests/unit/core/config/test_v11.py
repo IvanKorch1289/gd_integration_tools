@@ -38,7 +38,7 @@ class TestPluginLoaderSettings:
         assert s.core_version == _installed_version()
         assert s.core_version != "0.2.0"
         # pybreaker_enabled was removed from PluginLoaderSettings (sibling
-        # cleanup). Canonical location is canonical CB module.
+        # Cleanup). Canonical location is canonical CB module.
 
     def test_custom_values(self) -> None:
         s = PluginLoaderSettings(plugin_loader_enabled=True, core_version="1.0.0")

@@ -1,6 +1,6 @@
 """WorkflowClaimCheckProcessor.
 
-имплементация Temporal best practice "Claim Check Pattern".
+Имплементация Temporal best practice "Claim Check Pattern".
 
 Используется для передачи больших payloads (>2MB) в/из Workflows.
 Вместо передачи большого объекта — сохраняем его во внешнее хранилище
@@ -42,7 +42,7 @@ _logger = get_logger("dsl.workflow.claim_check")
 _DEFAULT_TTL_SECONDS: int = 3600
 
 
-# D-AUDIT-505 — register 4 workflow processors via @processor decorator
+# D-AUDIT-505 — register 4 workflow processors via @processor() decorator
 @processor(
     "workflow_claim_check",
     namespace="core",
@@ -193,7 +193,7 @@ class WorkflowClaimCheckProcessor(BaseProcessor):
             ConnectionError: при недоступности Redis (propagated to caller).
 
         """
-        # DI provider (added).
+        # Batch: DI provider (added).
         from src.backend.core.di.providers.cache import get_redis_client_provider
 
         redis_client = get_redis_client_provider()
@@ -211,7 +211,7 @@ class WorkflowClaimCheckProcessor(BaseProcessor):
             Exception: при ошибке S3 (propagated to caller).
 
         """
-        # DI provider.
+        # Batch: DI provider.
         from src.backend.core.di.providers.storage import get_s3_client_provider
 
         get_s3_client = get_s3_client_provider()
@@ -253,7 +253,7 @@ class WorkflowClaimCheckProcessor(BaseProcessor):
 
     async def _load_redis(self, claim_id: str) -> bytes | None:
         """Чтение payload из Redis."""
-        # DI provider (added).
+        # Batch: DI provider (added).
         from src.backend.core.di.providers.cache import get_redis_client_provider
 
         redis_client = get_redis_client_provider()
@@ -262,7 +262,7 @@ class WorkflowClaimCheckProcessor(BaseProcessor):
 
     async def _load_s3(self, claim_id: str) -> bytes | None:
         """Чтение payload из S3/MinIO."""
-        # DI provider.
+        # Batch: DI provider.
         from src.backend.core.di.providers.storage import get_s3_client_provider
 
         get_s3_client = get_s3_client_provider()

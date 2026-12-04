@@ -117,7 +117,7 @@ class TestSettingsDrivenInitFailureTolerant:
     def test_init_with_settings_not_available_uses_defaults(self) -> None:
         """Если settings module не загружен — использует явные defaults.
 
-        design: use_settings=True пытается загрузить settings
+        Design: use_settings=True пытается загрузить settings
         внутри try/except. Если settings не доступны (например, в
         минимальном unit-test окружении), использует явные defaults
         из параметров сигнатуры.

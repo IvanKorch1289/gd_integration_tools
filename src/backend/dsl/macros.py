@@ -1,5 +1,6 @@
 """Shim-модуль для backwards-compat импорта legacy DSL macros.
 
+():
     Реальная реализация перенесена в
     ``src.backend.dsl.blueprints.macros``. Этот модуль сохранён для
     обратной совместимости импортов вида::
@@ -11,8 +12,8 @@
     был ясен срок поддержки (1-2 sprint).
 
 Срок жизни:
-    shim активен, deprecation-warning при feature_flag=True.
-    удаление после grep-чистки всех потребителей.
+    Shim активен, deprecation-warning при feature_flag=True.
+    Удаление после grep-чистки всех потребителей.
 """
 
 from __future__ import annotations

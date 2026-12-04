@@ -169,7 +169,7 @@ class SmtpClient(BaseSmtpClient):
     async def get_connection(self) -> AsyncGenerator[SMTP]:  # type: ignore[override]
         """Контекстный менеджер для получения SMTP-соединения с поддержкой отказоустойчивости.
 
-        Использует canonical ``Breaker.guard`` — ранее
+        Использует canonical ``Breaker.guard()`` — ранее
         ``core.utils.circuit_breaker.check_state`` + ``record_success/failure``.
         При open breaker purgatory бросает ``CircuitOpen``; мы re-raise как
         ``ConnectionError`` для сохранения back-compat контракта.
@@ -218,7 +218,7 @@ class SmtpClient(BaseSmtpClient):
     async def _acquire_connection(self) -> SMTP:
         """Получает SMTP-соединение из пула с повторными попытками через tenacity.
 
-        замена custom retry-loop (range(3) + sleep) на make_async_retry.
+        Замена custom retry-loop (range(3) + sleep) на make_async_retry.
         Retry выполняется при SMTPException / TimeoutError / ConnectionError / OSError
         с линейным backoff 1s → 2s → 3s (3 попытки суммарно).
 

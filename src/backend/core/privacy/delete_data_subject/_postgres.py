@@ -1,5 +1,6 @@
 """PostgreSQL ErasureAdapter — DELETE/anonymize в основной БД.
 
+Извлечено из ``core/privacy/delete_data_subject.py``
 (691 LOC god-module).
 
 ADR-0347 — исправление несуществующей схемы

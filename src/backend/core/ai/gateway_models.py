@@ -1,4 +1,4 @@
-"""AIRequest/AIResponse dataclasses для AIGateway (.1b circular fix).
+"""AIRequest/AIResponse dataclasses для AIGateway (circular fix).
 
 Извлечено из ``core/ai/gateway.py`` для разрыва circular import:
 - gateway.py → gateway_pipeline_mixin.py (PipelineStepsMixin)

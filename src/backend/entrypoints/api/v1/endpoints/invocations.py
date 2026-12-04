@@ -9,7 +9,7 @@
 
 Streaming через WebSocket — в отдельном эндпоинте ``/ws/invocations``.
 
-маршруты регистрируются через ``router.add_api_route`` без
+Маршруты регистрируются через ``router.add_api_route`` без
 ``@router``-декораторов. ``ActionSpec`` не используется, так как обоим
 endpoint'ам нужен FastAPI ``Depends`` для DI Invoker/ReplyRegistry, что
 не вписывается в ``service_getter``-контракт ActionRouterBuilder.

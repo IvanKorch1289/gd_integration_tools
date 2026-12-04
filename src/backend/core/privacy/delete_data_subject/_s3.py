@@ -1,5 +1,6 @@
 """S3 ErasureAdapter — delete objects + versions.
 
+Извлечено из ``core/privacy/delete_data_subject.py``
 (691 LOC god-module).
 
 Требует ``aiobotocore``. Если lib не установлена, adapter

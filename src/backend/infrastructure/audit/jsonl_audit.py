@@ -18,7 +18,7 @@ import orjson
 
 from src.backend.core.interfaces.audit import AuditBackend, AuditRecord
 
-# local JSON codec (replaces dsl.codec import — TD-S65-W4).
+# Local JSON codec (replaces dsl.codec import — TD-S65-W4).
 from src.backend.infrastructure.audit._json_codec import dumps_str
 
 __all__ = ("JsonlAuditBackend",)

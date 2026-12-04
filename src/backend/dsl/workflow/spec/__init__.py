@@ -1,4 +1,4 @@
-"""Workflow spec package.
+"""Workflow spec package (decomp from spec.py 636 LOC).
 
 15 Pydantic schemas decomposed в 4 files (per declaration category):
 - ``policies.py``: RetryPolicy, SlaPolicy, MemoryScope

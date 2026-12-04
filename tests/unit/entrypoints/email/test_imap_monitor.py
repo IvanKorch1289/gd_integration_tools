@@ -1,6 +1,6 @@
 """Smoke tests for IMAP monitor (entrypoints/email/imap_monitor.py).
 
-добавляем ``@pytest.mark.unit`` ко всем существующим
+Добавляем ``@pytest.mark.unit`` ко всем существующим
 smoke-тестам и расширяем покрытие lifecycle / fetch / dispatch / IDLE-loop
 методами ``ImapMonitor``.
 
@@ -300,7 +300,7 @@ async def test_connect_live_server() -> None:
 
 
 # ══════════════════════════════════════════════════════════════════════
-# coverage push — new unit tests
+# Coverage push — new unit tests
 # ══════════════════════════════════════════════════════════════════════
 
 

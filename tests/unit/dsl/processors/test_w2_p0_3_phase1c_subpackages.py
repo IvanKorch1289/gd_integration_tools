@@ -1,6 +1,6 @@
 """Focused tests: Phase 1C — event_store + idp_pipeline_processor subpackage migration.
 
-2 subpackages мигрированы из legacy
+(MINIMAX): 2 subpackages мигрированы из legacy
 ``dsl/processors/`` в canonical ``dsl/engine/processors/``. Каждый legacy
 subpackage → re-export shim с ``__getattr__`` lazy proxy pattern.
 

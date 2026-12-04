@@ -1,4 +1,4 @@
-"""Tests for Cycle 36 TokenBudget fail-closed feature_flag override.
+"""Tests for TokenBudget fail-closed feature_flag override.
 
 Validates:
 - Default behavior (flag OFF): fail-open on backend errors (preserved)

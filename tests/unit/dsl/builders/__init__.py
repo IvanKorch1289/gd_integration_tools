@@ -1,1 +1,1 @@
-"""Тесты builders DSL (K3 W5 — SourcesMixin и др.)."""
+"""Тесты builders DSL (SourcesMixin и др.)."""

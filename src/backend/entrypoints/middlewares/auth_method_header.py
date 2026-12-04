@@ -7,10 +7,11 @@
 ``require_auth`` в ``auth_selector.py``). Если auth-контекст не
 найден — header не добавляется.
 
+Переписано с ``BaseHTTPMiddleware`` на pure ASGI для
 архитектурной консистентности с другими middleware (
 SecurityHeaders, RequestIDMiddleware).
 
-по умолчанию middleware ВЫКЛЮЧЕН — header leaks auth
+По умолчанию middleware ВЫКЛЮЧЕН — header leaks auth
 method (information disclosure для attackers — позволяет probe
 endpoints для определения auth scheme). Включение через явное
 ``enabled=True`` в конструкторе.
@@ -35,7 +36,7 @@ class AuthMethodHeaderMiddleware:
     send-wrapper — гарантирует корректное применение до любого body
     chunk и для streaming/SSE responses.
 
-    retrospective: auth context устанавливается
+    Retrospective: auth context устанавливается
     downstream-приложением (auth middleware пишет в ``scope['state']``
     ПОСЛЕ того, как наш __call__ уже отработал). Поэтому header value
     вычисляется INSIDE send-wrapper (после downstream), а не в __call__.

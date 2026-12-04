@@ -57,7 +57,7 @@ logger = get_logger(__name__)
 
 # DeprecationWarning на import — напоминает мигрировать на Gateway.
 # (A3 Services #7): hard sunset date passed
-# (2026-07-01+). Tracking: docs/roadmap/PRODUCTION_READINESS.md M1 W17.
+# (2026-07-01+). Tracking: docs/roadmap/PRODUCTION_READINESS.md.
 # 5 consumers (anomaly_detector, scheduled_reports, notify_actions,
 # plugins/composition/lifecycle/protocols, dsl/commands/setup/
 # registers_workflow) ещё не мигрировали → multi-file 4h task.
@@ -122,10 +122,10 @@ class NotificationHub:
     ) -> dict[str, Any]:
         """Универсальная отправка: channel + recipient.
 
-        thin wrapper — translation ``{channel, to, subject, message}``
+        Thin wrapper — translation ``{channel, to, subject, message}``
         в Gateway ``send(channel, template_key, recipient, context)``.
 
-        limitation: Gateway требует ``template_key`` — для legacy
+        Limitation: Gateway требует ``template_key`` — для legacy
         shim используем auto-derived key ``legacy:<channel>:<subject-slug>``.
         Если template не зарегистрирован — Gateway возвращает failure
         (для email/webhook это expected: они принимают raw content).
@@ -287,5 +287,5 @@ def _slug(text: str, max_len: int = 32) -> str:
 
 @app_state_singleton("notification_hub", factory=NotificationHub)
 def get_notification_hub() -> NotificationHub:
-    """thin adapter singleton (delegates to NotificationGateway)."""
+    """Thin adapter singleton (delegates to NotificationGateway)."""
     raise NotImplementedError  # заменяется декоратором

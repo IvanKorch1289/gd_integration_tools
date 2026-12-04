@@ -91,7 +91,7 @@ class RouteHotReloader:
         self._stop = asyncio.Event()
         # Per-route locks
         self._locks: dict[str, asyncio.Lock] = {}
-        # content-hash cache для skip no-op reload
+        # Content-hash cache для skip no-op reload
         # (file changed event но содержимое идентично → не reload)
         self._content_hashes: dict[str, str] = {}
 
@@ -184,7 +184,7 @@ class RouteHotReloader:
     async def _do_reload(self, route_name: str) -> ReloadEvent:
         """Реальная логика reload через loader.
 
-        skip no-op reload через content-hash cache — если
+        Skip no-op reload через content-hash cache — если
         содержимое manifest не изменилось (touch event или editor
         save без изменений), не делаем unload+load cycle.
         """
@@ -208,7 +208,7 @@ class RouteHotReloader:
                     error=str(exc),
                 )
 
-        # content-hash check (code-review fix: hashlib на module level)
+        # Content-hash check (code-review fix: hashlib на module level)
         try:
             content_hash = hashlib.sha256(manifest_path.read_bytes()).hexdigest()
         except OSError:

@@ -120,7 +120,7 @@ def _detect_canonical_target(path: Path) -> str:
 
     Приоритеты:
     1. Lazy `__getattr__` proxy → canonical module via importlib.
-       (Образец: single-file shim из ADR-0313/0314).
+       (Образец: single-file shim  из ADR-0313/0314).
     2. Docstring-Deprecation + canonical reference → deprecation shim с
        migration window (DEPRECATED + Removal запланирован/Removal gate).
     3. Literal `from ...engine.processors.X import ...` line.
@@ -356,7 +356,7 @@ def render_table(rows: list[LegacyProcessorRow]) -> str:
 
 def main(argv: list[str] | None = None) -> int:
     parser = argparse.ArgumentParser(
-        description="Legacy DSL processors inventory (W2 P1-2 / ADR-0341)"
+        description="Legacy DSL processors inventory (ADR-0341)"
     )
     parser.add_argument(
         "--json",

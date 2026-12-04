@@ -58,7 +58,7 @@ class PoolCapacityError(RuntimeError):
     """
 
 
-# shared Circuit Breaker для pool (lazy-init для
+# Shared Circuit Breaker для pool (lazy-init для
 # избежания side-effects при module-load).
 def _get_pool_breaker():
     """Module-level CB singleton per purge pattern."""
@@ -285,7 +285,7 @@ class DesktopRPASessionPool:
             raise
 
     async def healthcheck(self, app_name: str = "default") -> bool:
-        """lightweight healthcheck via sidecar ``GET /health``.
+        """Lightweight healthcheck via sidecar ``GET /health``.
 
         Args:
             app_name: app для проверки (default = первый в pool или

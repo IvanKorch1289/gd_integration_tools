@@ -1,6 +1,6 @@
 """NotificationsFacade — unified umbrella над MessagingFacade + AppriseService.
 
-объединяет два параллельных notification-стека:
+Объединяет два параллельных notification-стека:
 - ``services.messaging.facade.MessagingFacade`` — Email/Telegram/Webhook/Express
 - ``services.notifications.apprise_service`` — multi-channel через apprise
 

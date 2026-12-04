@@ -1,5 +1,6 @@
 """FileAdmin + OrderFileAdmin для моделей.
 
+Moved from src/backend/utilities/admin_panel/files.py
 to extensions/core_entities/files/admin.py per master prompt v8 P2-10.
 
 delta-2026-06-19: OrderFileAdmin re-added (was missing after migration).

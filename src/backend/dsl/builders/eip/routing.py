@@ -1,6 +1,7 @@
 """Routing EIP-методы: dynamic_route / scatter_gather / routing_slip /
 content_based_router / sampling / load_balance / multicast_routes.
 
+Split из eip.py (1354 LOC).
 """
 
 from __future__ import annotations
@@ -29,7 +30,7 @@ class RoutingEIPsMixin(EIPMixinBase):
         """Format conversion: JSON↔XML↔CSV↔Protobuf via MarshalProcessor (DSL-4 fix).
 
         Реализация была объявлена DEPRECATED alias'ом ``translate()`` без самой функции
-        (DSL-4 audit). Теперь convert — полноценная реализация.
+        (DSL-4 audit). Теперь convert() — полноценная реализация.
         """
         from src.backend.dsl.engine.processors.eip.marshal.processors import (
             MarshalProcessor,

@@ -1,5 +1,6 @@
 """Протоколы для observability-компонентов.
 
+Вынесено из `infrastructure/application/...`, чтобы services-слой
 мог зависеть только от ABC/Protocol, не нарушая layer policy
 (services → core, schemas).
 
@@ -128,7 +129,7 @@ class HealthCheckProtocol(Protocol):
 class CircuitBreakerMetricsRecorder(Protocol):
     """Контракт recorder'а для circuit breaker state changes.
 
-    BreakerRegistry._publish_metric вызывает этот protocol
+    BreakerRegistry._publish_metric() вызывает этот protocol
     вместо прямого импорта ``infrastructure.observability.client_metrics``.
     Реализация по умолчанию — ``record_circuit_state`` в client_metrics.py.
     """
@@ -149,7 +150,7 @@ class CircuitBreakerMetricsRecorder(Protocol):
 class CorrelationIdProvider(Protocol):
     """Контракт для получения correlation_id из внешнего контекста.
 
-    OutboundHttpClient._inject_correlation_id вызывает этот protocol
+    OutboundHttpClient._inject_correlation_id() вызывает этот protocol
     вместо прямого импорта ``infrastructure.observability.correlation``.
     Реализация по умолчанию — ``get_correlation_id`` в correlation.py
     (contextvars-based).

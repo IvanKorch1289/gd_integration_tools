@@ -1,5 +1,6 @@
 """Resilience providers — coordinator, components_report, rate_limiter.
 
+Извлечено из ``core/di/providers/workflow.py``
 (602 LOC god-module). Содержит ResilienceCoordinator + components_report +
 rate_limiter/classes.
 

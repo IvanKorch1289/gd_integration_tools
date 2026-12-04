@@ -110,7 +110,7 @@ with tab_python:
 
     render_python_tab()
 
-# ──: Workflow Diff ──
+# ── Workflow Diff ──
 with tab_diff:
     render_workflow_diff()
 

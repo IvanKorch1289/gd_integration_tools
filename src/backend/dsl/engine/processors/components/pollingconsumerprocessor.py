@@ -37,11 +37,11 @@ class PollingConsumerProcessor(BaseProcessor):
     async def process(self, exchange: Exchange[Any], context: ExecutionContext) -> None:
         """Метод process (см. signature).
 
-        пробрасываем principal/permissions
+        Пробрасываем principal/permissions
         из ExecutionContext в ActionCommandSchema.meta. Раньше DSL-routed
         actions через ``PollingConsumerProcessor`` получали anonymous
         principal/permissions → Tier-1/2 actions с permission checks теряли
-        auth context (parity с cycle 24 fix для DispatchActionProcessor).
+        auth context (как в DispatchActionProcessor).
         """
         from src.backend.schemas.invocation import (
             ActionCommandMetaSchema,

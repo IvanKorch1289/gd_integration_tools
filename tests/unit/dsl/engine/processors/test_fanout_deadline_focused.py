@@ -1,6 +1,6 @@
 """Focused tests для 5 fanout processors × DeadlineBudget.
 
-Покрывает processor, интегрированные с ADR-0305 в cycle 142:
+Покрывает processor, интегрированные с ADR-0305:
 
 1. ``ForkJoinProcessor`` (eip/fork_join.py) — narrow ``timeout_seconds`` + admission.
 2. ``APICompositionProcessor`` (eip/api_composition.py) — narrow ``self._timeout`` + admission.

@@ -29,7 +29,7 @@ class TestGetFeedbackExamplesProcessor:
 
     @pytest.mark.asyncio
     async def test_process_returns_empty_when_no_examples(self) -> None:
-        # mock actual _search method (not _fetch_examples which
+        # Mock actual _search method (not _fetch_examples which
         # doesn't exist).
         processor = GetFeedbackExamplesProcessor()
         exchange = MagicMock(spec=Exchange)
@@ -44,7 +44,7 @@ class TestGetFeedbackExamplesProcessor:
         exchange.set_property.assert_called()
 
     def test_to_spec(self) -> None:
-        # updated to match actual GetFeedbackExamplesProcessor API
+        # Updated to match actual GetFeedbackExamplesProcessor API
         # (uses positive_k/negative_k, not top_k).
         processor = GetFeedbackExamplesProcessor(positive_k=3, negative_k=2)
         spec = processor.to_spec()

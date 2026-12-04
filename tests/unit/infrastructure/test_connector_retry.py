@@ -49,7 +49,7 @@ async def test_retry_gives_up_after_max_attempts() -> None:
 
 @pytest.mark.unit
 async def test_retry_does_not_retry_on_unmatched_exception() -> None:
-    """после миграции на canonical, narrow retry_on нужно передавать
+    """После миграции на canonical, narrow retry_on нужно передавать
     явно (canonical default = ``(Exception,)``). Тест проверяет, что
     ``retry_on=(ConnectionError,)`` исключает ``ValueError``.
     """

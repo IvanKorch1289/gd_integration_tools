@@ -1,4 +1,4 @@
-"""Тесты AIFsFacade.read_as_markdown (Sprint S5)."""
+"""Тесты AIFsFacade.read_as_markdown."""
 
 from __future__ import annotations
 

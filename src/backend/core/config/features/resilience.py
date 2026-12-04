@@ -1,14 +1,7 @@
-"""Resilience feature-flags (T1.3.10 split from core.config.features.__init__).
+"""Флаги функциональности: устойчивость и масштабирование.
 
-Извлечено 6 flags из K3 — Resilience & Scaling section:
-- auto_scaler_process_level
-- auto_scaler_task_level
-- k8s_hpa_exporter
-- otel_asyncpg
-- task_watchdog_deadline
-- pool_health_monitor (K8 Storage sub-section, kept here для cohesion)
-
-Extension to original 9-domain T1.3.x plan.
+Поля — default-OFF; переменная окружения = ``FEATURE_<ИМЯ_ПОЛЯ>``.
+Миксин ``ResilienceFlags`` входит в :class:`FeatureFlags` через множественное наследование.
 """
 
 from __future__ import annotations
@@ -18,24 +11,13 @@ from pydantic_settings import BaseSettings, SettingsConfigDict
 
 
 class ResilienceFlags(BaseSettings):
-    """Resilience + K8 Storage. Owner: K3 Resilience, K8 Storage, K2 Net&WAF.
-
-    P, извлечено из monolithic ``core.config.features.FeatureFlags``
-    для eventual multi-inheritance split (continues T1.3.1-T1.3.9 pattern).
-
-    Re-export в ``__init__.py``:
-        from src.backend.core.config.features.resilience import ResilienceFlags
-        class FeatureFlags(..., ResilienceFlags, ...):
-            ...
-
-    Env-var prefix: ``FEATURE_`` (inherited from parent pydantic-settings config).
-    """
+    """Устойчивость и масштабирование — mixin :class:`FeatureFlags`."""
 
     model_config = SettingsConfigDict(env_prefix="FEATURE_", extra="forbid")
 
     k8s_hpa_exporter: bool = Field(
         default=True,
-        title="K2: Prometheus k8s HPA exporter (container-level auto-scaler)",
+        title="Prometheus k8s HPA exporter (container-level auto-scaler)",
         description=(
             "K2 Wave 4. Owner: K2 Net&WAF. ETA: S3-W4. "
             "Активирует K8sHPAMetricsExporter — уровень 3 auto-scaler (R-V15-10). "
@@ -106,14 +88,14 @@ class ResilienceFlags(BaseSettings):
     # Default OFF — gradual rollout per ADR-0268 §1 Phase 2b.
     circuit_breaker_use_registry: bool = Field(
         default=False,
-        title="S13 Phase 2b: middleware → BreakerRegistry via adapter",
+        title="Phase 2b: middleware → BreakerRegistry via adapter",
         description=(
             "When ON, CircuitBreakerMiddleware records failures via "
             "BreakerPolicyAdapter → BreakerRegistry (multi-pod safe when "
-            "registry uses Redis UOW per cycle 270). When OFF, middleware "
+            "registry uses Redis UOW per). When OFF, middleware "
             "keeps its own _legacy_states dict (single-process, current "
             "behavior). Default OFF — gradual rollout via env flag. "
-            "Plan: S50 W1 dev → S50 W2 staging → S50 W3 prod."
+            "Plan: dev → staging → prod."
         ),
     )
 

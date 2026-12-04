@@ -91,7 +91,7 @@ class TestWorkflowVersionRegistry:
 
     def test_all_workflow_ids(self) -> None:
         reg = WorkflowVersionRegistry()
-        # use same major (1.x.x) for "a" second registration
+        # Use same major (1.x.x) for "a" second registration
         # production strict-mode rejects different majors (v1.0.0 vs v2.0.0
         # raises ValueError). Test purpose: verify unique workflow IDs
         # returned by all_workflow_ids().

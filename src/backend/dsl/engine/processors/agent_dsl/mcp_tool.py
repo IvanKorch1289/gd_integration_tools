@@ -98,7 +98,7 @@ class MCPToolProcessor(BaseAIProcessor):
             raise ValueError("MCPToolProcessor: tool_uri обязателен")
         if not tool_name:
             raise ValueError("MCPToolProcessor: tool_name обязателен")
-        # file:// transport bypasses network policy and
+        # File:// transport bypasses network policy and
         # enables arbitrary code execution via Python stdlib. Deny at
         # construction time; only http(s) is policy-approved.
         if tool_uri.startswith("file:"):

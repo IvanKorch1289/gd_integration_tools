@@ -96,7 +96,7 @@ class BpmnImportNotAvailableError(RuntimeError):
 
     Текущая реализация использует stdlib :mod:`xml.etree.ElementTree`,
     поэтому данное исключение никогда не возбуждается. Оставлено в
-    публичном API для совместимости с задачей K3 W3 и для
+    публичном API для совместимости с задачей и для
     альтернативного пути через SpiffWorkflow в будущем.
     """
 
@@ -214,7 +214,7 @@ def _collect_elements(process: Any) -> dict[str, Any]:
     parallelGateway, inclusiveGateway, intermediateCatchEvent,
     intermediateThrowEvent. Игнорирует sequenceFlow (обрабатываются
     отдельно) и расширенные конструкции (subprocess, businessRule,
-    userTask —).
+    userTask).
     """
     supported_local_names = {
         "startEvent",
@@ -282,8 +282,8 @@ def _topological_order(
     ``endEvent``. ``CycleError`` (в т.ч. self-loop, A→A) оборачивается в
     :class:`BpmnImportError`.
 
-    BPMN допускает множественные startEvent (race-start). В Sprint 4
-    поддерживается ровно один startEvent — иначе :class:`BpmnImportError`.
+    BPMN допускает множественные startEvent (race-start).
+    Поддерживается ровно один startEvent — иначе :class:`BpmnImportError`.
 
     Raises:
         BpmnImportError: Отсутствует или более одного startEvent, либо

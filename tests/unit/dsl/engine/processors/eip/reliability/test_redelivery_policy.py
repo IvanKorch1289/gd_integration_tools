@@ -66,7 +66,7 @@ async def test_string_attempt_value_increments() -> None:
 async def test_unconvertible_string_resets_to_one() -> None:
     """``attempt_raw`` = ``"abc"`` → ``ValueError`` → attempt=1 (reset path).
 
-    Regression /B-04: до фикса ``except TypeError, ValueError:``
+    Regression B-04: до фикса ``except TypeError, ValueError:``
     SyntaxError на Python 3.14. После фикса — ``except (TypeError, ValueError):``
     корректно ловит ValueError из ``int("abc")`` и сбрасывает attempt=1.
     """
@@ -82,7 +82,7 @@ async def test_unconvertible_string_resets_to_one() -> None:
 async def test_list_header_raises_type_error_and_resets() -> None:
     """``attempt_raw`` = ``[]`` → ``TypeError`` из ``int([])`` → attempt=1.
 
-    Regression /B-04: ``except (TypeError, ValueError):`` ловит
+    Regression B-04: ``except (TypeError, ValueError):`` ловит
     оба типа исключений. До фикса — ``except TypeError, ValueError`` —
     SyntaxError, модуль не импортируется.
     """

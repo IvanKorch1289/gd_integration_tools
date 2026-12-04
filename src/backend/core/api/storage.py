@@ -1,4 +1,4 @@
-"""storage facade — re-exports infrastructure.clients.storage.
+"""Storage facade — re-exports infrastructure.clients.storage.
 
 Ponytail fix: services/* импортируют через core.api.storage
 (not infrastructure.clients.storage directly).

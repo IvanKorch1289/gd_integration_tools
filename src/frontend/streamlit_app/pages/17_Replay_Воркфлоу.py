@@ -180,7 +180,7 @@ def main() -> None:
 main()
 
 
-# ────────────────────────: Saga Compensation ─────────────
+# ──────────────────────── Saga Compensation ─────────────
 st.divider()
 st.subheader("🔄 Saga Compensation")
 st.caption(
@@ -194,7 +194,7 @@ if _wf_id_compens:
     try:
         # (HTTP-migration close-out): use WorkflowsClient
         # instead of ``get_saga_history`` facade direct import.
-        # HTTP endpoint already exists from cycle 207-208.
+        # HTTP endpoint уже существует.
         _client = get_api_client()
         records = _client.workflows.get_saga_history(_wf_id_compens, limit=50)
     except Exception as exc:

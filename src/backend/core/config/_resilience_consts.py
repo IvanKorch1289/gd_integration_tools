@@ -22,14 +22,14 @@ __all__ = (
     "DEFAULT_RETRY_MAX_BACKOFF",
 )
 
-# дефолты circuit-breaker'а для инфраструктурных зависимостей
+# Дефолты circuit-breaker'а для инфраструктурных зависимостей
 # (используются, если в соответствующих *_settings нет своего значения).
 DEFAULT_CB_FAILURE_THRESHOLD: int = 5
 DEFAULT_CB_RECOVERY_SECONDS: float = 30.0
 DEFAULT_CB_FAST_FAILURE_THRESHOLD: int = 3
 DEFAULT_CB_FAST_RECOVERY_SECONDS: float = 15.0
 
-# дефолты retry-политики (используются, если callsite не
+# Дефолты retry-политики (используются, если callsite не
 # переопределил RetryPolicy полями).
 DEFAULT_RETRY_MAX_ATTEMPTS: int = 3
 DEFAULT_RETRY_INITIAL_BACKOFF: float = 0.5

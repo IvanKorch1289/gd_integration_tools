@@ -1,10 +1,10 @@
-"""DSL-процессоры (K3 W3d — agentic patterns, v17 §2.1).
+"""DSL-процессоры (d — agentic patterns, v17 §2.1).
 
 Domain-specific standalone processors (не engine-processors). Каждый
 процессор наследует :class:`BaseProcessor` из engine.processors и
 предоставляет fluent-цепочку через :mod:`builders.base`.
 
-single-file + subpackage processors мигрированы в
+Single-file + subpackage processors мигрированы в
 ``src.backend.dsl.engine.processors``. Этот модуль — re-export hub,
 импортирующий напрямую из canonical location (НЕ через legacy shim),
 чтобы избежать DeprecationWarning при импорте :mod:`dsl.processors`
@@ -13,7 +13,7 @@ single-file + subpackage processors мигрированы в
 * :class:`BatchProcessor` — bulk insert/update/delete с chunking.
 * :class:`PlanExecuteProcessor` — Plan-and-Execute agentic pattern (v17 §2.1 #2).
 * :class:`SagaLRAProcessor` (legacy, mixin-based) — Saga LRA coordinator
-. Это **другая реализация**, не дубликат — Phase 2 ADR pending.
+Это **другая реализация**, не дубликат — Phase 2 ADR pending.
 
 .. deprecated::
     :class:`ClaimCheckProcessor` more полно реализован в
@@ -26,7 +26,7 @@ Refs: ADR-0313 (Phase 1A pilot), ADR-0314 (Phase 1B), ADR-0315 (Phase 1C).
 
 from __future__ import annotations
 
-# импортируем напрямую из canonical location (НЕ через legacy shim)
+# Импортируем напрямую из canonical location (НЕ через legacy shim)
 # чтобы избежать DeprecationWarning на каждом import :mod:`dsl.processors`.
 from src.backend.dsl.engine.processors.batch_processor import BatchProcessor
 from src.backend.dsl.engine.processors.data_lineage import DataLineageProcessor

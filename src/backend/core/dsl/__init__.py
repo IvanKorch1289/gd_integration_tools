@@ -1,4 +1,4 @@
-"""core/dsl package: Protocol-базированная инверсия зависимостей.
+"""Core/dsl package: Protocol-базированная инверсия зависимостей.
 
 Содержит :mod:`core.dsl.protocols` с минимальными контрактами для DSL
 (CommandRegistry, Pipeline, ExecutionEngine). Core/services/entrypoints

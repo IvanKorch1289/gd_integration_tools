@@ -51,14 +51,14 @@ _logger = get_logger("workflow.executor")
 def _is_exchange_wrapping_enabled() -> bool:
     """Feature-flag для dict→Exchange wrapping.
 
-    default изменён на True — bug A-2 fix. Все BaseProcessor-наследники
+    Default изменён на True — bug A-2 fix. Все BaseProcessor-наследники
     ожидают ``Exchange[Any]`` в ``process(self, exchange, context)``. Передача
     dict ломает контракт (380+ процессоров). При True — Exchange wrapping
     активен по умолчанию.
 
     Для backward-compat с legacy processors, ожидающими dict, можно отключить
     через feature-flag ``workflow_exchange_wrapping=False``. Но это deprecated —
-    все процессоры должны быть мигрированы на Exchange API.
+    Все процессоры должны быть мигрированы на Exchange API.
 
     ponytail: ceiling — Exchange wrapping добавляет ~10% overhead на каждый
     proc call; upgrade path — мигрировать legacy processors на native
@@ -79,7 +79,7 @@ def _is_exchange_wrapping_enabled() -> bool:
             "sequential_mixin.workflow_exchange_wrapping_fallback",
             extra={"error": str(ff_exc)},
         )
-        # fallback default — True (безопасный путь через Exchange)
+        # Fallback default — True (безопасный путь через Exchange)
         return True
 
 

@@ -66,7 +66,7 @@ class TestBackwardCompat:
         assert rc == 0
 
     def test_main_dry_run(self) -> None:
-        """main(['--dry-run']) → exit 0 (idempotent после W5 P1-7 migration)."""
+        """main(['--dry-run']) → exit 0 (idempotent)."""
         rc = main(["--dry-run"])
         assert rc == 0
 

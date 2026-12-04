@@ -73,7 +73,7 @@ class TemporalMixin:
         TaskIQ полностью удалён. Все ASYNC_QUEUE-callsite
         идут через :func:`wrap_as_temporal_activity` — direct-async-execution
         обёрнутого action. Full-blown Temporal workflow с durable replay
-        подключается в Sprint 6 (R-V15-7).
+        — отдельная задача (R-V15-7).
         """
         return await self._invoke_via_temporal_adapter(request)
 
@@ -84,7 +84,7 @@ class TemporalMixin:
 
         Wrap'ит SYNC-invoke в TemporalActivityWrapper и выполняет.
         Reply-channel публикация остаётся синхронной — full-blown
-        Temporal workflow с durable replay добавится в Sprint 6.
+        Temporal workflow с durable replay — отдельная задача.
         """
         from src.backend.core.orchestration.temporal_activity_adapter import (
             wrap_as_temporal_activity,

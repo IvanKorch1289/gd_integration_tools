@@ -2,7 +2,7 @@
 
 Назначение — параллельный с :mod:`services.ai.ai_providers` каркас
 unified-клиента поверх ``litellm`` с native streaming, cost-callback и
-fallback-цепочкой. доводит до production: на этом этапе
+fallback-цепочкой. Доводит до production: на этом этапе
 живой shim, default-OFF.
 """
 

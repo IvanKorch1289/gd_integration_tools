@@ -1,4 +1,4 @@
-"""K3 Sprint-3 — unit-тесты EmailIMAPSource.
+"""Unit-тесты EmailIMAPSource.
 
 Покрывают:
 

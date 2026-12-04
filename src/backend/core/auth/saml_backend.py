@@ -15,8 +15,7 @@ C-extension). Lazy-import гарантирует, что ядро остаётс
 * :meth:`process_saml_response` — валидирует SAMLResponse от IdP,
   возвращает principal + attributes;
 * :meth:`build_logout_redirect_url` — SLO redirect;
-* :meth:`parse_idp_metadata` — staticmethod, разбирает IdP-XML metadata
-.
+* :meth:`parse_idp_metadata` — staticmethod, разбирает IdP-XML metadata.
 
 Защита от replay-атак: каждый ``InResponseTo`` сматчится с in-memory
 session-store (RelayState/RequestID); повтор не принимается.

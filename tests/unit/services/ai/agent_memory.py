@@ -1,4 +1,4 @@
-"""Unit test для cycle-6/D-AUDIT-606.
+"""Unit test для D-AUDIT-606.
 
 Проверяет multi-tenant isolation для :class:`AgentMemoryService`:
 

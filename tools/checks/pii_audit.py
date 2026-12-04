@@ -277,7 +277,7 @@ def _precision_recall(
 
 def main(argv: Sequence[str] | None = None) -> int:
     """CLI entry-point."""
-    parser = argparse.ArgumentParser(description="PII audit gate (S24 W1)")
+    parser = argparse.ArgumentParser(description="PII audit gate")
     parser.add_argument("--mode", choices=("smoke", "full"), default="full")
     parser.add_argument("--threshold", type=float, default=0.9)
     parser.add_argument("--report", type=Path, default=None)

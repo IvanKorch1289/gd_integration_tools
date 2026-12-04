@@ -1,4 +1,4 @@
-"""Render logic для ``14_Cron_Dashboard``.
+"""Render logic для ``14_Cron_Dashboard`` (extraction).
 
 Cron Schedule Dashboard.
 

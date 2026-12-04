@@ -225,7 +225,7 @@ async def _verify_mobile_token(authorization: str | None) -> str:
 # ── Endpoints ────────────────────────────────────────────────────────
 
 
-# refresh token TTL — controls how long issued
+# Refresh token TTL — controls how long issued
 # refresh tokens remain valid for rotation. Per OWASP, refresh tokens
 # should outlive access tokens (15 min) by enough margin to allow
 # legitimate re-auth but short enough to limit attack window.
@@ -264,7 +264,7 @@ async def login(
     Token format: ``mobile:<user_id>:<token>`` (colon-separated, no
     underscore ambiguity in user_id).
 
-    refresh token tracked в ``InMemoryRefreshTokenStore``
+    Refresh token tracked в ``InMemoryRefreshTokenStore``
     для rotation. Login → ``store.issue(user_id, device_id, jti, ttl)``.
     Refresh endpoint rotates: revoke old + issue new (reuse detection).
     """
@@ -323,7 +323,7 @@ async def refresh_token(
         HTTPException 400 if device_id doesn't match refresh token binding.
 
     """
-    # if JWT path enabled, verify Authorization header first
+    # If JWT path enabled, verify Authorization header first
     try:
         from src.backend.core.config.features import feature_flags
 
@@ -422,7 +422,7 @@ async def refresh_token(
             detail="Device ID does not match refresh token binding",
         )
 
-    # refresh token rotation via store.
+    # Refresh token rotation via store.
     # Reuse detection: if old refresh token was already revoked (rotated),
     # attacker reusing stolen token → 401. This narrows the attack window
     # from "token lifetime" (30 days) to "rotation interval" (~15 min).
@@ -559,7 +559,7 @@ def reset_mobile_state() -> None:
     _notifications.clear()
     _push_tokens.clear()
     _sync_states.clear()
-    # also reset refresh token rotation store
+    # Also reset refresh token rotation store
     # to avoid test cross-contamination (issue/revoke state).
     from src.backend.entrypoints.api.mobile import refresh_token_store
 

@@ -1,4 +1,4 @@
-"""durable WatermarkStore.
+"""Durable WatermarkStore.
 
 Покрывает:
 

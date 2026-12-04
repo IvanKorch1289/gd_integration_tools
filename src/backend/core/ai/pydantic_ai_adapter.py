@@ -1,6 +1,6 @@
 """pydantic_ai LiteLLMModelAdapter — extracted (RE_AUDIT_2026-08-26 god-object 2/5).
 
-full pydantic_ai.models.Model Protocol implementation.
+Full pydantic_ai.models.Model Protocol implementation.
 Wraps existing LiteLLMGateway. Default-OFF — instantiates only when
 pydantic_ai is installed AND user explicitly creates the adapter.
 
@@ -29,7 +29,7 @@ __all__ = ("LiteLLMModelAdapter", "_SimpleStreamedResponse")
 
 # ── LiteLLMModelAdapter ────────────────────────────────────
 #
-# full pydantic_ai.models.Model Protocol implementation.
+# Full pydantic_ai.models.Model Protocol implementation.
 # Wraps existing LiteLLMGateway. Default-OFF — instantiates only when
 # pydantic_ai is installed И user explicitly creates the adapter.
 # ────────────────────────────────────────────────────────────────────────────

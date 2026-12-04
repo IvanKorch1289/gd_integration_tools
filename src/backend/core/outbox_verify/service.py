@@ -75,7 +75,7 @@ class OutboxPublishService:
             :class:`OutboxPublishResult` с outcome + broker_offset.
 
         """
-        # Lock.
+        # Phase 1: Lock.
         state, entry = await self._store.begin(event_id)
 
         if state == OutboxPublishState.DELIVERED:
@@ -112,7 +112,7 @@ class OutboxPublishService:
                 outcome=OutboxPublishOutcome.FAILED, entry=failed_entry, error=str(exc)
             )
 
-        # Confirm.
+        # Phase 2: Confirm.
         await self._store.confirm(event_id, broker, broker_offset)
         confirmed_entry = await self._store.get(event_id)
         return OutboxPublishResult(

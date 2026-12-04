@@ -1,7 +1,7 @@
 """Unit-тесты ``core.ai.guardrails`` — coverage ratchet.
 
 core/ai/guardrails/__init__.py — safety runtime facade для AI-агентов.
-убран broken import ``llamaguard`` (submodule не существует
+Убран broken import ``llamaguard`` (submodule не существует
 в этой ревизии — TODO для реализации LlamaGuardRuntime). Facade остаётся
 importable с пустым ``__all__``.
 
@@ -20,7 +20,7 @@ class TestGuardrailsFacadeEmpty:
     """Empty facade после fix broken import."""
 
     def test_module_importable(self) -> None:
-        """``core.ai.guardrails`` importable (после S48 W33 broken import fix)."""
+        """``core.ai.guardrails`` importable (после broken import fix)."""
         import src.backend.core.ai.guardrails as g  # noqa: F401
 
         assert g is not None
@@ -41,7 +41,7 @@ class TestGuardrailsFacadeEmpty:
     def test_llamaguard_submodule_not_yet_implemented(self) -> None:
         """``llamaguard`` submodule отсутствует — TODO для будущей реализации.
 
-        Это документированный gap (см. retro + module docstring).
+        Это документированный gap (см. Retro + module docstring).
         """
         import importlib.util
 

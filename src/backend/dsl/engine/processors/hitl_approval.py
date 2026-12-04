@@ -1,6 +1,6 @@
 """HITL-approval processor — human-in-the-loop через HitlService.
 
-Wave: ````. Этот процессор реализует паттерн
+Этот процессор реализует паттерн
 Human-in-the-Loop для DSL pipeline с использованием HitlService:
 1. Приостанавливает pipeline, регистрирует pending signal в HitlService
 2. Ожидает решения от оператора (approve/reject/request_info)

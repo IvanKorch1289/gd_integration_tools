@@ -7,7 +7,7 @@ LiteLLM gateway:
 * :func:`enforce_post_call` — корректирует фактическим usage'ом из ответа;
 * :func:`render_429` — стандартный JSON для 429 ответа.
 
-SAML handoff (K1 W2): :func:`tenant_from_saml_attributes` — резолвер
+SAML handoff: :func:`tenant_from_saml_attributes` — резолвер
 TenantContext из SAML атрибутов.
 """
 
@@ -100,7 +100,7 @@ def render_503(exc: BudgetBackendUnavailable) -> dict[str, Any]:
     }
 
 
-# --- SAML handoff (K1 W2) ---
+# --- SAML handoff ---
 
 _SAML_TENANT_ATTR = "tenant_id"
 _SAML_PLAN_ATTR = "subscription_plan"

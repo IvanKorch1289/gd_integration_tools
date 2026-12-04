@@ -1,4 +1,4 @@
-"""документирующий test для ListenNotifyCDCBackend.replay contract.
+"""Документирующий test для ListenNotifyCDCBackend.replay contract.
 
 API contract:
 - ``replay()`` — **allways returns empty async iterator** (no events).

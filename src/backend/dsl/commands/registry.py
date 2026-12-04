@@ -87,7 +87,7 @@ class RouteRegistry:
         return route_id in self._routes
 
     def get_route_overrides(self, route_id: str) -> dict[str, Any]:
-        """возвращает route_overrides из Pipeline (или {}).
+        """Возвращает route_overrides из Pipeline (или {}).
 
         Используется handlers (ws_handler, grpc_server, graphql) для
         override стандартных settings per-action/per-method.

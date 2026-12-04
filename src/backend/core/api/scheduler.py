@@ -1,4 +1,4 @@
-"""scheduler facade — re-exports canonical scheduler primitives.
+"""Scheduler facade — re-exports canonical scheduler primitives.
 
 R13 FIX (2026-08-30): expose ``dlq`` and ``scheduler_manager`` sub-modules
 through this facade so the lazy proxy in

@@ -1,4 +1,4 @@
-# ruff: noqa: F821 — `action_handler_registry` resolved via module-level __getattr__ proxy (Sprint 226)
+# ruff: noqa: F821 — `action_handler_registry` resolved via module-level __getattr__ proxy
 """Message Replay Service — запись и воспроизведение inbound сообщений.
 
 Снижает MTTR: все inbound сообщения (webhook/MQTT/email/gRPC)
@@ -122,7 +122,7 @@ class MessageReplayService:
             command = ActionCommandSchema(
                 action=msg.action,
                 payload=msg.payload,
-                # explicit system
+                # Explicit system
                 # principal для replay-driven actions (no user context —
                 # background replay triggered). Tier-1/2 actions теперь
                 # видят непустой principal для audit (replay source + id).
@@ -202,7 +202,7 @@ def get_replay_service() -> MessageReplayService:
     raise NotImplementedError  # заменяется декоратором
 
 
-# lazy __getattr__ proxy for action_handler_registry
+# Lazy __getattr__ proxy for action_handler_registry
 _LAZY_MAP: dict[str, tuple[str, str]] = {
     "action_handler_registry": (
         "src.backend.dsl.commands.registry",

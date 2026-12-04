@@ -1,6 +1,6 @@
 """ObservabilityFacade — unified facade для metrics/tracing/logging.
 
-новый umbrella facade поверх ``core/observability/*`` модулей.
+Новый umbrella facade поверх ``core/observability/*`` модулей.
 Скрывает детали реализации (metrics.py, correlation.py, baggage.py)
 за единым API для extensions и DSL.
 

@@ -3,6 +3,7 @@
 Provides capability-checked access to circuit breaker, rate limiter,
 bulkhead, and retry for extensions and DSL processors.
 
+Добавлены методы ``bulkhead()`` и ``with_retry()`` для полноты
 resilience-API. Раньше были только ``check_rate_limit()`` и ``get_breaker()``.
 """
 
@@ -141,7 +142,7 @@ class ResilienceFacade:
             registry = get_breaker_registry()
             return registry.get_or_create(name)
         except Exception as exc:
-            # structured log (audit-event-type field).
+            # Structured log (audit-event-type field).
             log_audit_event_lite(
                 _logger,
                 severity="warning",

@@ -143,7 +143,7 @@ def _make_like_status(commands: list[str], env: dict[str, str]) -> int:
     return status
 
 
-# ────────────────────────────: mypy crash → exit 0 ────────────────────
+# ──────────────────────────── mypy crash → exit 0 ────────────────────
 
 
 @pytest.mark.parametrize(
@@ -199,7 +199,7 @@ def test_ci_type_stage_is_fail_stop_for_every_nonzero_mypy_code() -> None:
         )
 
 
-# ──────────────────────: CVE-гейт не подключён к make ci ──────────────
+# ────────────────────── CVE-гейт не подключён к make ci ──────────────
 
 
 def _all_targets(mk_path: Path) -> set[str]:
@@ -274,7 +274,7 @@ def test_pip_audit_failures_are_not_silently_discarded_in_ci_path() -> None:
     )
 
 
-# ──────────────: устаревший отчёт = «зелёный» CVE-гейт ───────────────
+# ────────────── устаревший отчёт = «зелёный» CVE-гейт ───────────────
 
 
 def test_audit_deps_does_not_suppress_pip_audit_failure() -> None:

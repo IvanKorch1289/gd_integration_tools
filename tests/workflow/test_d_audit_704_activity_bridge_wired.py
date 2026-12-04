@@ -7,7 +7,7 @@ dead code (определена в ``activity_bridge.py``, но 0 call-sites в
 ``register_langgraph_checkpoint_activities`` → ``bridge.decorate()``
 → передаёт activities в ``start_temporal_worker_runtime``.
 
-Подход: тесты разнесены на 3 уровня (как требует brief):
+Подход: тесты разнесены на 3 уровня:
     1. ``_build_temporal_activities`` собирает checkpoint activities.
     2. Wrapper в ``starting_operations`` форвардит activities в Worker.
     3. ``start_temporal_worker_runtime`` принимает kw-only ``activities``

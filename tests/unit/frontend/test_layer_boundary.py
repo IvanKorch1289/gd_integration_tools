@@ -1,4 +1,4 @@
-"""Unit-тесты для cycle 29 P1-#3: Streamlit frontend layer boundary lint.
+"""Unit-тесты: Streamlit frontend layer boundary lint.
 
 Per Master Prompt P1-#3: 'замени 35+ прямых импортов src.backend.* на
 вызовы через существующие 12 доменных API-клиентов. Создай lint-правило
@@ -75,7 +75,7 @@ class TestFrontendNoUpperLayerImports:
 
 
 class TestPyprojectLintConfig:
-    """pyproject.toml has flake8-tidy-imports config for cycle 29 P1-#3."""
+    """pyproject.toml has flake8-tidy-imports config."""
 
     def test_tidy_imports_section_exists(self):
         with open("pyproject.toml") as f:
@@ -158,7 +158,7 @@ class TestBoundaryConsistency:
         assert not violations, f"Frontend violations: {violations[:5]}"
 
 
-# ratchet for thin API-client boundary.
+# Ratchet for thin API-client boundary.
 # api_clients/ имеет особенно строгий контракт: только HTTP-клиенты,
 # facade-импорты (frontend_facade / core.api) и api-stdlib. Любой import
 # который обходит facade → немедленная blocking-failure.

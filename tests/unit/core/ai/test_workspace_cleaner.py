@@ -1,4 +1,4 @@
-"""Unit-тесты AIWorkspaceCleaner (V15 R-V15-11, task K3 Sprint-2)."""
+"""Unit-тесты AIWorkspaceCleaner (V15 R-V15-11, task)."""
 
 from __future__ import annotations
 
@@ -103,7 +103,7 @@ def test_enforce_size_quota_evicts_oldest(tmp_path: Path) -> None:
 async def test_stop_before_start_is_safe(tmp_path: Path) -> None:
     """``stop`` безопасно вызывается до ``start``.
 
-    original assertion ``assert cleaner._task is not None``
+    Original assertion ``assert cleaner._task is not None``
     contradicted the test's stated intent ("stop безопасно вызывается до
     start"). Per R2 design, ``_task`` is ``None`` until ``start``
     is called, and ``stop`` is idempotent on that state. Removed

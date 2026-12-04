@@ -80,7 +80,7 @@ class BaseConnector(ABC):
         """
 
     def validate_config(self, config: dict[str, Any]) -> tuple[bool, str | None]:
-        """Validate config against ``config_schema``.
+        """Validate config against ``config_schema()``.
 
         Pure-stdlib implementation: only checks required fields and types
         (no nested validation). For full JSON Schema validation (Draft 7),

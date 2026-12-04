@@ -1,7 +1,7 @@
 """Pure ASGI regression-тесты для AuthRequiredMiddleware.
 
 Auth-guard middleware, требующий аутентификацию для non-public
-endpoints.: переписано с BaseHTTPMiddleware на pure ASGI
+endpoints. Переписано с BaseHTTPMiddleware на pure ASGI
 — 401 отправляется через send (no-raise).
 """
 
@@ -49,7 +49,7 @@ def _make_scope(method: str = "GET", path: str = "/api/v1/protected") -> dict:
 
 
 class TestAuthRequiredMiddlewarePureASGI:
-    """pure ASGI regression-тесты для AuthRequiredMiddleware."""
+    """Pure ASGI regression-тесты для AuthRequiredMiddleware."""
 
     def test_default_methods_exclude_unverified_credentials(self) -> None:
         """Глобальный guard не предлагает неподтверждённые Basic/SAML/mTLS."""
@@ -145,7 +145,7 @@ class TestAuthRequiredMiddlewarePureASGI:
     ) -> None:
         """Non-public + valid AuthContext → пробрасывает downstream.
 
-        critical: monkeypatch.setattr с string path
+        Critical: monkeypatch.setattr с string path
         иногда НЕ перехватывает module-level re-exports (deps_mod
         vs auth_mod identity mismatch). Fix: patch'уем ОБА пути
         + проверяем что middleware действительно вызвал mock.
@@ -261,7 +261,7 @@ class TestAuthRequiredMiddlewarePureASGI:
     ) -> None:
         """accepted_methods constructor arg → пробрасывается в verify_request.
 
-        retrospective: изначально тест создавал
+        Retrospective: изначально тест создавал
         ``mock_verify = AsyncMock(...)`` и патчил через
         ``monkeypatch.setattr(...)``. Из-за test pollution
         (mock_verify reference corruption) `assert_awaited_once()`

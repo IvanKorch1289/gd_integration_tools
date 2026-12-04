@@ -1,4 +1,4 @@
-"""tests для ``RouteBuilder.from_nats`` + ``RouteBuilder.from_mongo``.
+"""Tests для ``RouteBuilder.from_nats()`` + ``RouteBuilder.from_mongo()``.
 
 Покрытие:
 

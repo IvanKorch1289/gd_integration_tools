@@ -223,10 +223,10 @@ class CardTokenizeProcessor(BaseProcessor):
 
     @staticmethod
     def _format_preserving_token(pan: str, bin_prefix: str) -> str:
-        """Format-preserving token.
+        """Format-preserving token (stub).
 
         Production: заменить на PCI-DSS vault FF1/FF3 encryption.
-        генерируем cryptographically secure digit string с BIN prefix.
+        Генерируем cryptographically secure digit string с BIN prefix.
 
         S202 audit fix: использует ``secrets.randbelow(10)`` чтобы получить
         digits вместо hex chars (0-9 + a-f), которые ломали PAN validation
@@ -259,7 +259,7 @@ class CardTokenizeProcessor(BaseProcessor):
             token: FPE-токен для round-trip lookup.
 
         """
-        # DI provider.
+        # Batch: DI provider.
         from src.backend.core.di.providers.cache import get_token_registry_provider
         from src.backend.core.security.pii_tokenizer import EncryptedValue, TokenMap
 

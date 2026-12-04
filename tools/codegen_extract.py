@@ -1,4 +1,4 @@
-"""round-trip extract: Service-class → YAML.
+"""Round-trip extract: Service-class → YAML.
 
 Реверс-codegen: читает существующий ``services/<domain>/<name>_service.py``
 через :mod:`libcst`, восстанавливает high-level YAML-описание сервиса.
@@ -86,7 +86,7 @@ def _extract_methods(
 
 def main(argv: list[str] | None = None) -> int:
     """Точка входа CLI."""
-    parser = argparse.ArgumentParser(description="Service → YAML (Wave 5.5).")
+    parser = argparse.ArgumentParser(description="Service → YAML.")
     parser.add_argument("--service", required=True, help="путь к service .py")
     parser.add_argument(
         "--output", default="-", help="путь YAML; '-' (default) — stdout"

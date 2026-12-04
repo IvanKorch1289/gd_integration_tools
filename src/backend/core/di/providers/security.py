@@ -1,5 +1,6 @@
 """Security providers — HMAC signature builder, antivirus, Vault.
 
+(MINIMAX plan): извлечено из
 ``core/di/providers/cache.py`` (868 LOC god-module, misattributed during
 M2-#11 batch 13, 17). Cache.py содержал signature_builder (HMAC),
 antivirus_backend_factory (AV scanning) и Vault secrets — все три логически
@@ -37,13 +38,13 @@ def set_signature_builder_provider(builder: Any) -> None:
     _overrides["signature_builder"] = builder
 
 
-# ───: antivirus backend factory ───────────
+# ─── antivirus backend factory ───────────
 
 
 def get_antivirus_backend_factory_provider() -> Any:
     r"""Возвращает :func:\`create_antivirus_backend\` factory.
 
-    lazy resolve для dsl/processors/scan_file.py.
+    Lazy resolve для dsl/processors/scan_file.py.
     """
     if "antivirus_backend_factory" in _overrides:
         return _overrides["antivirus_backend_factory"]
@@ -56,13 +57,13 @@ def set_antivirus_backend_factory_provider(factory: Any) -> None:
     _overrides["antivirus_backend_factory"] = factory
 
 
-# ───: Vault providers ─────────────────────
+# ─── Vault providers ─────────────────────
 
 
 def get_vault_backend_class_provider() -> Any:
     r"""Возвращает :class:\`VaultBackend\` (secrets).
 
-    lazy resolve для dsl/processors/vault_secret.py.
+    Lazy resolve для dsl/processors/vault_secret.py.
     """
     if "vault_backend_class" in _overrides:
         return _overrides["vault_backend_class"]
@@ -78,7 +79,7 @@ def set_vault_backend_class_provider(aclass: Any) -> None:
 def get_vault_config_class_provider() -> Any:
     r"""Возвращает :class:\`VaultConfig\` (secrets config).
 
-    lazy resolve для dsl/processors/vault_secret.py.
+    Lazy resolve для dsl/processors/vault_secret.py.
     """
     if "vault_config_class" in _overrides:
         return _overrides["vault_config_class"]

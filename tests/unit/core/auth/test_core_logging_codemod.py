@@ -12,7 +12,7 @@ import pytest
 
 PROJECT_ROOT = Path(__file__).resolve().parents[4]
 
-# 5 files, переведённых в S93 W4 codemod.
+# 5 files, переведённых в codemod.
 TARGETS = (
     "src/backend/core/auth/jwt_backend.py",
     "src/backend/core/auth/jwt_blacklist.py",

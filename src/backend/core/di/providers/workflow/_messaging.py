@@ -1,5 +1,6 @@
 """Messaging providers — reply_channel + sinks.
 
+Извлечено из ``core/di/providers/workflow.py``
 (602 LOC god-module). Содержит ReplyChannel + Sink factory + 4 sink classes
 (MQ, WS, gRPC, SOAP).
 
@@ -20,16 +21,17 @@ _overrides: dict[str, Any] = {}
 register(_overrides)  # aggregate back-compat (providers.workflow._overrides)
 
 
-# ───: sinks + DLQ + reply_channel providers (migrated from cache.py) ──────────
+# ─── sinks + DLQ + reply_channel providers (migrated from cache.py) ──────────
 
 
 def get_reply_channel_class_provider() -> Any:
     r"""Возвращает :class:\`ReplyChannel\` class (singleton via \`instance()\`).
 
-    lazy resolve для dsl/processors/request_reply.py.
+    Lazy resolve для dsl/processors/request_reply.py.
     ReplyChannel — class с classmethod \`instance()\` (singleton).
     Caller делает \`ReplyChannel.instance()\` для получения singleton.
 
+    Перенесено в workflow/_messaging.py (messaging = workflow concern).
     """
     if "reply_channel_class" in _overrides:
         return _overrides["reply_channel_class"]
@@ -45,7 +47,8 @@ def set_reply_channel_class_provider(channel_class: Any) -> None:
 def get_sink_factory_provider() -> Any:
     r"""Возвращает \`build_sink\` (sink factory).
 
-    lazy resolve для sink_publish/generic.py.
+    (legacy): lazy resolve для sink_publish/generic.py.
+    Перенесено в workflow/_messaging.py.
     """
     if "sink_factory" in _overrides:
         return _overrides["sink_factory"]
@@ -61,7 +64,8 @@ def set_sink_factory_provider(factory: Any) -> None:
 def get_mq_sink_class_provider() -> Any:
     r"""Возвращает :class:\`MqSink\` (messaging queue sink).
 
-    lazy resolve для sink_publish/messaging.py.
+    (legacy): lazy resolve для sink_publish/messaging.py.
+    Перенесено в workflow/_messaging.py.
     """
     if "mq_sink_class" in _overrides:
         return _overrides["mq_sink_class"]

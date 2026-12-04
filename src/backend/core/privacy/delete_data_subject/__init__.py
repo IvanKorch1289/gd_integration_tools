@@ -1,5 +1,6 @@
 """Privacy/data-subject erasure subpackage.
 
+(MINIMAX plan): извлечено из
 ``core/privacy/delete_data_subject.py`` (691 LOC god-module) в package
 с 8 cohesion-focused submodules (см. ADR-0328).
 

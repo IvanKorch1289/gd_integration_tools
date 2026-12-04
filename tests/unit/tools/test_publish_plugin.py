@@ -1,4 +1,4 @@
-"""unit-тесты ``tools.publish_plugin``.
+"""Unit-тесты ``tools.publish_plugin``.
 
 Покрывает:
 

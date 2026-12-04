@@ -15,7 +15,7 @@ def _make_app() -> FastAPI:
     app = FastAPI()
     app.include_router(mod.router, prefix="/api/v1")
 
-    # auth middleware to inject super_admin role
+    # Auth middleware to inject super_admin role
     # otherwise require_admin() returns 403 before tests can mock
     # the registry.
     @app.middleware("http")

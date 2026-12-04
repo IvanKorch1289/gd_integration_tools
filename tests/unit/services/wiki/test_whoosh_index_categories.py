@@ -74,6 +74,5 @@ def test_yaml_files_are_indexed() -> None:
         idx.build(force=True)
         dsl_hits = idx.search("rule-engine", top=10, category="dsl")
 
-    # rule-engine-example.yaml должен найтись (создан в commit
-    # ).
+    # rule-engine-example.yaml должен найтись (создан в commit).
     assert any(h.path.endswith(".yaml") for h in dsl_hits), "DSL .yaml не индексируется"

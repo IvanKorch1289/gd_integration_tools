@@ -1,4 +1,4 @@
-"""Integration-layer RouteBuilder contracts.
+"""Integration-layer RouteBuilder contracts (split).
 
 Proxy + sinks + sources + integration core семейство — все операции
 взаимодействия с внешними системами: HTTP/GraphQL/LDAP proxy, 10 sink_*

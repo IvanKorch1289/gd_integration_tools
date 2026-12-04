@@ -10,7 +10,7 @@ Middleware для проверки API-ключа в заголовках зап
 M-1 dedup: если AuthRequiredMiddleware уже аутентифицировал запрос
 (state.auth установлен) — пропускаем повторную валидацию.
 
-critical: dedup с AuthRequiredMiddleware.
+Critical: dedup с AuthRequiredMiddleware.
 В BaseHTTPMiddleware версии state.auth читался в dispatch. В pure
 ASGI state.auth живёт в scope['state']['auth'] — нужно читать
 оттуда (для совместимости с FastAPI request.state.auth алиасом).
@@ -97,7 +97,7 @@ class APIKeyMiddleware:
         # Извлекаем X-API-Key header (case-insensitive).
         api_key = _get_header_value(scope, b"x-api-key")
         if api_key is None:
-            # логируем failed auth для SOC / SIEM audit.
+            # Логируем failed auth для SOC / SIEM audit.
             # Не логируем само значение ключа (даже частично) — PII/PHI risk.
             _logger.warning(
                 "auth.api_key.missing",
@@ -114,7 +114,7 @@ class APIKeyMiddleware:
         import secrets as _secrets
 
         if not _secrets.compare_digest(api_key, secret_value(settings.secure.api_key)):
-            # invalid API-key попытки должны логироваться для
+            # Invalid API-key попытки должны логироваться для
             # brute-force detection. Логируем только первые 8 символов для
             # корреляции + ничего больше.
             _logger.warning(
@@ -133,7 +133,7 @@ class APIKeyMiddleware:
         # для interop с audit_log/rpa_policy (audit_log читает
         # scope['state']['auth'].principal, rpa_policy — .roles через
         # duck-typed fallback). Без этого audit_log видел anonymous.
-        # S124 W2: добавлены admin роли (operator, super_admin) для доступа
+        # admin роли (operator, super_admin) для доступа
         # к POST /api/v1/admin/workflows/trigger (require_admin.extract_admin_roles
         # читает metadata['admin_roles'] НЕ groups, поэтому нужно дублировать).
         auth_ctx = AuthContext(
@@ -142,15 +142,15 @@ class APIKeyMiddleware:
             metadata={
                 "tenant_id": "default",
                 "groups": ("api_key_consumer",),
-                # configurable через settings.secure.api_key_admin_roles
+                # Configurable через settings.secure.api_key_admin_roles
                 # вместо hardcoded ["operator", "super_admin"]. Default сохранён
                 # для backward-compat.
                 "admin_roles": list(settings.secure.api_key_admin_roles),
             },
         )
         scope.setdefault("state", {})["auth"] = auth_ctx
-        # debug log для trace auth flow.
-        # используем canonical facade вместо inline stdlib.
+        # Debug log для trace auth flow.
+        # Используем canonical facade вместо inline stdlib.
         _logger.debug(
             "auth.api_key.set",
             extra={

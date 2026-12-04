@@ -39,7 +39,7 @@ ResponseHandler = Callable[[Any, dict[str, Any]], Any | Awaitable[Any]]
 class ActionSpec:
     """Декларативное описание action-роута.
 
-    (post-sprint-2 техдолг #6): расширение полями
+    (техдолг #6): расширение полями
     Gateway-метаданных. ``ActionSpec`` остаётся декларативным
     описанием HTTP-роута; адаптер ``core/actions/spec_to_metadata.py``
     переносит расширения в :class:`ActionMetadata` для регистрации

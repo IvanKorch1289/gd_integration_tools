@@ -1,6 +1,6 @@
-"""regression tests для ``jwt_backend.encode`` (canonical).
+"""Regression tests для ``jwt_backend.encode()`` (canonical).
 
-``encode`` переехал из shim в ``jwt_backend.py`` (canonical).
+``encode()`` переехал из shim в ``jwt_backend.py`` (canonical).
 Раньше ``auth_login.py:173`` использовал shim's ``encode(claims, ...)``
 НЕ совместимую с call signature ``encode(subject=..., claims=...)``
 → TypeError маскировался ``try/except``, mock token fallback.
@@ -113,7 +113,7 @@ def test_decode_raises_on_bad_signature() -> None:
 def test_auth_login_call_signature_works() -> None:
     """Regression: auth_login.py:173 использует ``encode(subject=, claims=)``.
 
-    Canonical encode() поддерживает эту сигнатуру. До S67 W2 — shim's
+    Canonical encode() поддерживает эту сигнатуру. Раньше — shim's
     encode(claims, ...) падал с TypeError → try/except fallback на
     mock token.
     """

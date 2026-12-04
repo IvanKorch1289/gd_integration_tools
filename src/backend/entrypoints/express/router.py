@@ -39,7 +39,7 @@ router = APIRouter(prefix="/express", tags=["express"])
 
 
 async def _log_incoming(payload: dict[str, Any], *, sync_id: str) -> None:
-    """запись входящего сообщения в ExpressDialogStore + ping сессии.
+    """Запись входящего сообщения в ExpressDialogStore + ping сессии.
 
     Best-effort — Mongo-сбой не должен срывать обработку команды.
     """
@@ -136,7 +136,7 @@ async def receive_command(request: Request) -> JSONResponse:
             "express_router.metrics_recorder_failed", extra={"error": str(rec_exc)}
         )
 
-    # лог входящего сообщения в ExpressDialogStore.
+    # Лог входящего сообщения в ExpressDialogStore.
     await _log_incoming(payload, sync_id=sync_id)
 
     route_id = f"express.command.{command_name}"
@@ -163,7 +163,7 @@ async def receive_callback(request: Request) -> JSONResponse:
     sync_id = payload.get("sync_id", "")
     _logger.info("Express callback: sync_id=%s", sync_id)
 
-    # ping сессии при получении callback'а.
+    # Ping сессии при получении callback'а.
     if sync_id:
         try:
             from src.backend.core.di.providers import get_express_session_store_provider

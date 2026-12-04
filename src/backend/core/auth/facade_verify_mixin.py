@@ -1,4 +1,4 @@
-"""AuthVerifyMixin — SAML/LDAP verify method mixin.
+"""AuthVerifyMixin — SAML/LDAP verify method mixin (split).
 
 Extracted из :mod:`facade` (615 LOC god-object → split per
 single-responsibility):

@@ -23,7 +23,7 @@ import pytest
 def test_lifespan_calls_ending_in_finally() -> None:
     """Drain-цепочка: lifespan finally -> run_shutdown -> ``await ending()``.
 
-    lifespan отрефакторен в slim-оркестратор — ``await ending``
+    Lifespan отрефакторен в slim-оркестратор — ``await ending()``
     переехал в ``lifecycle.shutdown.run_shutdown``. Guard проверяет оба
     звена цепочки.
     """
@@ -92,7 +92,7 @@ def test_v2_p0_10_closure_documented() -> None:
 
     Сводка:
     * uvicorn handles SIGTERM → triggers lifespan shutdown → finally block
-      в ``lifespan`` → ``await ending`` (verified).
+      в ``lifespan()`` → ``await ending()`` (verified).
     * HTTP/3: ``serve_http3()`` finally → ``server.close()``.
     * Worker drain: был closed ранее.
     """

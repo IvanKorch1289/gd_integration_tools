@@ -1,6 +1,6 @@
-"""iteration 13: hot-path import smoke test.
+"""Iteration 13: hot-path import smoke test.
 
-After cycle 121 cleanup (commit 7ab73047), 35 files were bulk-merged with
+After cleanup (commit 7ab73047), 35 files were bulk-merged with
 git conflict resolution. This test verifies the **9 critical runtime
 hot-path modules** still import cleanly post-cleanup.
 
@@ -41,7 +41,7 @@ HOT_PATH_MODULES = [
 def test_hot_path_module_imports(module_name: str) -> None:
     """Each hot-path module must import без ImportError / SyntaxError.
 
-    cleanup verified all 9 modules are
+    Cleanup verified all 9 modules are
     importable. This test prevents future regressions.
     """
     __import__(module_name)

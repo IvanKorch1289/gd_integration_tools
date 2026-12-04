@@ -1,4 +1,4 @@
-"""tests для graphql/schema.py top-level dsl imports.
+"""Tests для graphql/schema.py top-level dsl imports.
 
 ``test_top_level_dsl_imports`` skip после R8 facade refactor
 (graphql 825→31 LOC). Facade не имеет top-level dsl imports —
@@ -28,7 +28,7 @@ def _parse_schema() -> ast.Module:
 def test_no_lazy_dsl_imports_in_resolvers() -> None:
     """AST verify: zero `from src.backend.dsl` imports inside functions.
 
-    До S69 W3: 4 lazy imports (lines 306, 313, 429, 446) ВНУТРИ resolver methods.
+    Раньше: 4 lazy imports (lines 306, 313, 429, 446) ВНУТРИ resolver methods.
     После: top-level imports only.
     """
     tree = _parse_schema()
@@ -61,7 +61,7 @@ def test_top_level_dsl_imports() -> None:
     P2-4 DECISION block ~30 lines). Тест больше не привязан к "first
     30 lines"; проверяет наличие 4 canonical dsl imports в любом месте
     top-level (module-level) источника. Lazy imports в функциях НЕ
-    считаются (refactor).
+    считаются.
     """
     import ast
 

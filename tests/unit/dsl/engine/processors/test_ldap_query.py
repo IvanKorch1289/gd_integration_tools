@@ -93,7 +93,7 @@ class TestLdapQueryProcessor:
         }
 
     def test_to_spec_full(self) -> None:
-        # to_spec must never serialize the runtime password.
+        # to_spec() must never serialize the runtime password.
         # The placeholder is identical for every processor so downstream
         # tooling can pattern-match it.
         proc = LdapQueryProcessor(

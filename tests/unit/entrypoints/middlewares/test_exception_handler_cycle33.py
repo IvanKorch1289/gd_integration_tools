@@ -1,4 +1,4 @@
-"""Regression-тесты для cycle 33 P1A: exception envelope.
+"""Regression-тесты: exception envelope.
 
 Покрывает B-12 fix: non-BaseError → 500 c error_id
 (uuid4) в envelope + propagation correlation_id из ASGI scope.

@@ -1,4 +1,4 @@
-"""AD directory client package.
+"""AD directory client package (decomp from ad_directory_client.py 457 LOC).
 
 4 classes -> 2 files (per-concern):
 - ``state.py``: AdAuthError + AdServerConfig + AdSearchEntry (3 data classes)

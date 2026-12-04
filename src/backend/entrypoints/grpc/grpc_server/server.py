@@ -121,7 +121,7 @@ async def serve() -> None:
     # для streaming DownloadFile/UploadFile RPCs.
     add_FileServiceServicer_to_server(FileStreamGRPCServicer(), grpc_server)
 
-    # M6-#3 prod-fix (2026-09-09): auto-servicers (порядка 130
+    # Auto-servicers (порядка 130
     # auto-actions → gRPC) регистрируются через add_generic_rpc_handlers
     # с proper method_handler'ами (bare-функции падали с
     # AttributeError request_streaming при dispatch).

@@ -3,7 +3,7 @@
 Stream E.7 — episodic memory: episodes of dialog/sessions
 (role + content + meta + timestamp) stored в Postgres.
 
-invariant: tests catch regressions in episodic storage
+Invariant: tests catch regressions in episodic storage
 that could lead to silent conversation history corruption.
 """
 

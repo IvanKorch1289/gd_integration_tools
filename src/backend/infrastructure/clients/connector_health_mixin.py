@@ -1,6 +1,6 @@
 """ConnectorHealthMixin — единый timing/exception helper для health().
 
-консолидация ``SinkHealthMixin`` + ``SourceHealthMixin`` в один
+Консолидация ``SinkHealthMixin`` + ``SourceHealthMixin`` в один
 mixin (раньше — две почти идентичные копии по 41 строке).
 
 Использование::

@@ -1,8 +1,7 @@
 """Unit-тесты ``entrypoints.mcp.http_server`` — McpAuthMiddleware wrap restoration.
 
-(A5 Entrypoints #1): defense-in-depth потерян — McpAuthMiddleware
-wrap был REMOVED из ``create_mcp_http_app()`` в cycle 217. S49 W1 fix восстановил
-wrap (P0 swarm-48 backlog #19).
+Defense-in-depth: ``McpAuthMiddleware`` wrap когда-то был удалён
+из ``create_mcp_http_app()`` по ошибке; тест фиксирует, что wrap восстановлен.
 
 Этот тест проверяет:
 1. ``create_mcp_http_app()`` возвращает (wrapped_app, lifespan) pair
@@ -21,7 +20,7 @@ from src.backend.entrypoints.mcp.http_server import create_mcp_http_app
 
 @pytest.mark.unit
 class TestCreateMcpHttpAppReturnsWrappedPair:
-    """``create_mcp_http_app`` возвращает (wrapped, lifespan) pair."""
+    """``create_mcp_http_app()`` возвращает (wrapped, lifespan) pair."""
 
     def test_returns_tuple_of_two_elements(self) -> None:
         """Returns 2-element tuple (wrapped_app, lifespan)."""

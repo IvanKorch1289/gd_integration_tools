@@ -1,5 +1,6 @@
 """ABC ``BaseVectorStore`` — контракт vector-store бэкендов RAG.
 
+Вынесено из ``infrastructure/clients/storage/vector_store.py``,
 чтобы services могли импортировать только контракт без зависимости
 от конкретных реализаций (Qdrant/Chroma/FAISS).
 """

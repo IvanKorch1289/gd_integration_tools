@@ -1,4 +1,4 @@
-"""YAML ↔ steps синхронизация для DSL Visual Editor.
+"""YAML ↔ steps синхронизация для DSL Visual Editor (split).
 
 Извлечено из ``31_DSL_Visual_Editor.py``. Pure-функции ``yaml_to_steps``
 и ``build_yaml_from_steps`` не зависят от Streamlit; ``sync_yaml``
@@ -9,7 +9,6 @@ API backward-compatible: private имена из оригинала
 (``_default_yaml``, ``_sync_yaml``, ``_try_load``, ``_yaml_to_steps``,
 ``_build_yaml_from_steps``) → public без underscore для unit-тестов.
 
-Wave: ````.
 """
 
 from __future__ import annotations

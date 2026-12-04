@@ -3,10 +3,10 @@
 Auth-схема СКБ — query-параметр ``api-key``, поэтому подкласс подмешивает его
 во все запросы через override ``_request``.
 
-B2: чистая логика WAF-маршрутизации вынесена в
+Чистая логика WAF-маршрутизации вынесена в
 ``extensions.skb.services.waf_route.resolve_waf_route``. Старый
 shim-символ ``resolve_waf_route`` оставлен здесь для backward-compat
-с ``DeprecationWarning`` (Подлежит удалению).
+с ``DeprecationWarning`` (подлежит удалению).
 
 ADR-0457: резолвер берётся из core-реестра ресурсов расширений — статической
 зависимости ``src/ → extensions`` не остаётся (``tools/check_layers.py``).
@@ -52,7 +52,7 @@ class APISKBService(BaseExternalAPIClient):
         """Возвращает (waf_url, use_waf) для production-маршрутизации.
 
         Используется только в эндпоинте справочника видов запросов.
-        B2: чистая логика делегирована
+        Чистая логика делегирована
         ``extensions.skb.services.waf_route.resolve_waf_route``.
         """
         resolver = get_extension_resource("skb", "service", "resolve_waf_route")
@@ -155,7 +155,7 @@ def get_skb_service() -> APISKBService:
     return _skb_service_instance
 
 
-# B2: backward-compat shim для ранее приватного WAF-решателя.
+# Backward-compat shim для ранее приватного WAF-решателя.
 # Функция была приватным методом ``APISKBService._waf_route``, но в тестах и
 # DSL-роутах иногда использовалась как ``from skb import resolve_waf_route``.
 # Оставляем модульный символ с DeprecationWarning на одну мажорную версию.

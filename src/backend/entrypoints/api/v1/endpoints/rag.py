@@ -1,6 +1,6 @@
 """RAG API — публичный CRUD к ``RAGService``.
 
-маршруты регистрируются декларативно через ActionSpec.
+Маршруты регистрируются декларативно через ActionSpec.
 
 * ``POST /ingest``    — загрузить документ (chunking + embedding + upsert).
 * ``POST /search``    — семантический поиск top-k.

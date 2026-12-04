@@ -157,7 +157,7 @@ class TestSaveAndRestore:
         assert "failed" in caplog.text
 
     async def test_dedup_skips_redis_set_when_unchanged(self) -> None:
-        """when cookies unchanged from last save, skip Redis.set.
+        """When cookies unchanged from last save, skip Redis.set.
 
         Saves one Redis write per navigation event in browser_pool.
         Critical for high-traffic RPA scenarios (e.g. scraping many pages).

@@ -361,11 +361,11 @@ class TestAttachSchedulerDLQ:
         assert "DLQ listener failed" in caplog.text
 
 
-# ─── regression: SchedulerManager.start wires DLQ listener ─────
+# ─── regression: SchedulerManager.start() wires DLQ listener ─────
 
 
 class TestSchedulerManagerDLQAttach:
-    """regression: SchedulerManager.start должна вызывать
+    """Regression: SchedulerManager.start() должна вызывать
     attach_scheduler_dlq чтобы /admin/scheduler/dlq endpoint работал.
 
     Без wire admin endpoint всегда возвращает 503 (default store stays None),

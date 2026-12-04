@@ -31,7 +31,7 @@ class AILlMMixin:
 
     __slots__ = ()
 
-    # --- AI / LLM methods
+    # --- AI / LLM methods (extraction) ---
 
     def mcp_tool(
         self, uri: str, tool: str, *, result_property: str = "mcp_result"

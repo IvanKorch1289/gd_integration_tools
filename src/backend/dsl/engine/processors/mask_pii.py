@@ -1,7 +1,5 @@
 r"""DSL processor ``mask_pii`` — явная маскировка PII в request/response.
 
-Wave ````.
-
 Используется автором маршрута, когда требуется отдать данные внешнему
 сервису / логгеру / DLQ без чувствительной информации. В отличие от
 :func:`mask_pii` из ``infrastructure/observability/pii_filter.py``

@@ -8,7 +8,7 @@ PR review / sprint closure report.
 Output: human-readable table + JSON. Exit code 0 если все signals
 green, 1 если warning (degraded), 2 если critical failure.
 
-P lightweight scope: НЕ заменяет make-цели
+Per S175 M10.4 lightweight scope: НЕ заменяет make-цели
 (make test / make lint / make check-secrets-simple). Complement
 для pre-PR quick check (~5 sec).
 
@@ -67,7 +67,7 @@ class HealthReport:
 
 
 def _check_audit_event_wiring() -> HealthSignal:
-    """count emit_audit_safe usages как observability signal.
+    """Count emit_audit_safe usages как observability signal.
 
     Не perfect metric (false positives possible), но quick signal
     audit-event coverage.
@@ -99,7 +99,7 @@ def _check_audit_event_wiring() -> HealthSignal:
 
 
 def _check_pre_commit_hooks() -> HealthSignal:
-    """verify M9.1 hook check-secrets-simple present."""
+    """Verify M9.1 hook check-secrets-simple present."""
     config = _REPO_ROOT / ".pre-commit-config.yaml"
     if not config.exists():
         return HealthSignal(
@@ -122,7 +122,7 @@ def _check_pre_commit_hooks() -> HealthSignal:
 
 
 def _check_secret_detector() -> HealthSignal:
-    """verify M8.4 tool exists and is executable."""
+    """Verify M8.4 tool exists and is executable."""
     tool = _REPO_ROOT / "tools" / "check_secrets_simple.py"
     if not tool.exists():
         return HealthSignal(
@@ -138,7 +138,7 @@ def _check_secret_detector() -> HealthSignal:
 
 
 def _check_strength_validator() -> HealthSignal:
-    """verify M8.3 / M10.3 strength validators shipped."""
+    """Verify M8.3 / M10.3 strength validators shipped."""
     api_key = _REPO_ROOT / "src" / "backend" / "core" / "auth" / "api_key_backend.py"
     jwt = _REPO_ROOT / "src" / "backend" / "core" / "auth" / "jwt_backend.py"
     if not api_key.exists() or not jwt.exists():
@@ -168,7 +168,7 @@ def _check_strength_validator() -> HealthSignal:
 
 
 def _check_workspace_isolation() -> HealthSignal:
-    """parallel-agents workspace isolation check.
+    """Parallel-agents workspace isolation check.
 
     Workspace НЕ должен содержать uncommitted modifications от чужих
     agents (per D121 binding rule). Это signal — НЕ strict check
@@ -212,7 +212,7 @@ def _check_workspace_isolation() -> HealthSignal:
 
 def main(argv: list[str] | None = None) -> int:
     parser = argparse.ArgumentParser(
-        description="S175 M10.4 — quick sprint health check"
+        description="Quick sprint health check"
     )
     parser.add_argument(
         "--json", action="store_true",

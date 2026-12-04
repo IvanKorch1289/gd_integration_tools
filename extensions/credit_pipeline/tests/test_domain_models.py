@@ -1,8 +1,5 @@
 # ruff: noqa: S101
-"""Unit-тесты Pydantic-моделей credit_pipeline (Team T3).
-
-Wave: ````.
-"""
+"""Unit-тесты Pydantic-моделей credit_pipeline."""
 
 from __future__ import annotations
 

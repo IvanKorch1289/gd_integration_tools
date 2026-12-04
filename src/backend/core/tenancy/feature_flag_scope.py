@@ -1,4 +1,4 @@
-"""Team T5 — per-tenant scope helper для feature-flags.
+"""Per-tenant scope helper для feature-flags.
 
 Назначение:
     Резолвит feature-flag с учётом текущего ``TenantContext``. Если

@@ -1,4 +1,4 @@
-"""Tests for S173 M8.3 + S178 ST-4 — APIKeyAuth.validate_strength.
+"""Tests for ``APIKeyAuth.validate_strength``.
 
 Validates that the lightweight strength validator per the refactoring
 master plan's ST-4 (test coverage 50% → 65%) entry. Tests the

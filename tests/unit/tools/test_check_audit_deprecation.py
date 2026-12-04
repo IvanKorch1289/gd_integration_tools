@@ -148,7 +148,7 @@ def test_real_codebase_finds_legacy_callsites() -> None:
     checker = AuditDeprecationChecker(root=repo_root)
     checker.scan()
 
-    # все legacy callsites мигрированы; остаются только allowlisted
+    # Все legacy callsites мигрированы; остаются только allowlisted
     # mixin-internal stubs / Protocol declarations.
     assert checker.total_callsites == 0, (
         f"Expected 0 non-allowlisted callsites, got {checker.total_callsites}. "

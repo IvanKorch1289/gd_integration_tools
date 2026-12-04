@@ -23,7 +23,7 @@ Decisions (advisor 2026-05-25)
 * Ключ из :class:`SecretsBackend` приходит в **base64-string**; raw 32 bytes
   после :func:`base64.b64decode`. Env-вариант — ``PII_AES_KEY_V{version}``.
 * ``retrieve(key)`` реализован defensive — каллер для cross-process unmask
-  появится в S25 W4+ (DSL ``pii_unmask`` процессор).
+  появится позже (TODO; DSL ``pii_unmask`` процессор).
 
 См. также
 ---------

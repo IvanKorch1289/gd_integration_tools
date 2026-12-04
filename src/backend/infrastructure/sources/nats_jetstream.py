@@ -100,7 +100,7 @@ class NATSJetStreamSource:
                 "(S3 Wave 3 cutover). Временно используйте pytest.importorskip('nats')."
             ) from exc
 
-        # capability check на старте stream-сессии.
+        # Capability check на старте stream-сессии.
         if not await check_source_capability(
             "nats.read",
             action="read",

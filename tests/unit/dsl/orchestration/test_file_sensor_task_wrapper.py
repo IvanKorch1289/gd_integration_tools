@@ -1,6 +1,6 @@
 """Tests for FileSensorTaskWrapper lazy task creation.
 
-sensor source builders (from_file, from_sql, from_http,
+Sensor source builders (from_file, from_sql, from_http,
 from_s3) previously called asyncio.create_task() at DSL build time —
 which fails with RuntimeError when called outside a running event loop.
 

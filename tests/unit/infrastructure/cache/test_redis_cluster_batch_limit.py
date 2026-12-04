@@ -28,7 +28,7 @@ from src.backend.infrastructure.cache.redis_cluster import (
 
 
 class TestRedisClusterBatchLimits:
-    """batch size guards в mget_batch / mset_batch."""
+    """Batch size guards в mget_batch / mset_batch."""
 
     @pytest.fixture
     def adapter(self) -> RedisClusterAdapter:

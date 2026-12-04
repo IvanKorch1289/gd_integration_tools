@@ -1,4 +1,4 @@
-"""Unit tests for src.backend.core.config.features.ai_rag (T1.3.18 split)."""
+"""Unit tests for src.backend.core.config.features.ai_rag (split)."""
 
 from __future__ import annotations
 
@@ -120,7 +120,7 @@ class TestAIRAGFlagsComposition:
         from src.backend.core.config.features import FeatureFlags
 
         mro_names = [c.__name__ for c in FeatureFlags.__mro__]
-        # 17 mixins в MRO (после T1.3.17 infrastructure + T1.3.18 ai_rag)
+        # 17 mixins в MRO
         for cls in (
             "AuthFlags",
             "SecurityFlags",

@@ -1,4 +1,4 @@
-"""Unit tests for src.backend.core.config.features.infrastructure (T1.3.17 split).
+"""Unit tests for src.backend.core.config.features.infrastructure (split).
 
 Subagent #2 (9+10) created infrastructure.py
 но timeout prevented test file creation. Orchestrator завершил.

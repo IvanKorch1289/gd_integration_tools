@@ -63,7 +63,7 @@ async def _dispatch_with(
         # action_handler_registry — singleton instance
         registry = action_handler_registry
 
-        # пробрасываем
+        # Пробрасываем
         # principal/permissions из auth middleware (request.state.auth)
         # в ActionCommandSchema.meta. Legacy aliases — auto-generated
         # CRUD endpoints; наследуют тот же auth context что и явные routes.

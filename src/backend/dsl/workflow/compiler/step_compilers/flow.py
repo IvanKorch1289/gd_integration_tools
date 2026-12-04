@@ -1,4 +1,4 @@
-"""flow-control step compilers (saga, checkpoint, continue_as_new).
+"""Flow-control step compilers (saga, checkpoint, continue_as_new).
 
 Phases: saga (forward + on-error compensate), checkpoint (state snapshot),
 continue_as_new (Temporal Event History reset).
@@ -46,7 +46,7 @@ async def compile_saga_step(decl: SagaDeclaration, ctx: dict[str, Any]) -> Any:
     from temporalio import workflow
 
     completed: list[ActivityDeclaration] = []
-    # resolve compensation step lookup. Prefer explicit
+    # Phase 6: resolve compensation step lookup. Prefer explicit
     # ``compensate_map`` (forward_name → compensate_step); fallback to
     # positional ``compensate[]`` (index-based).
     compensate_by_name: dict[str, ActivityDeclaration] = {}
@@ -80,7 +80,7 @@ async def compile_saga_step(decl: SagaDeclaration, ctx: dict[str, Any]) -> Any:
         # forward индексам по позиции (best-effort при разной длине).
         # (meta-coord P1.2 fix): log WARNING when compensate count
         # does not match completed forward steps (silent skip was misleading).
-        # prefer explicit map when available.
+        # Phase 6: prefer explicit map when available.
         if not compensate_by_name and len(decl.compensate) < len(decl.forward):
             workflow.logger.warning(
                 "saga compensate count (%d) < forward count (%d); "
@@ -93,7 +93,7 @@ async def compile_saga_step(decl: SagaDeclaration, ctx: dict[str, Any]) -> Any:
         # with the original via raise ... from ... so the original
         # exception is preserved. Previously, strict_compensate=True
         # re-raised comp_exc, swallowing the original cause.
-        # when compensate_map is present, look up compensate step
+        # Phase 6: when compensate_map is present, look up compensate step
         # by forward_name; otherwise fall back to positional compensate[].
         comp_errors: list[BaseException] = []
         for completed_step in reversed(completed):
@@ -147,7 +147,7 @@ async def compile_checkpoint_step(
     """
     from temporalio import workflow
 
-    # use Temporal deterministic workflow.uuid4 instead of
+    # Use Temporal deterministic workflow.uuid4() instead of
     # stdlib uuid.uuid4() — гарантирует одинаковый UUID при replay.
     # stdlib uuid даёт разные UUID при каждом replay → nondeterminism error.
     checkpoint_id = decl.checkpoint_id or str(workflow.uuid4())

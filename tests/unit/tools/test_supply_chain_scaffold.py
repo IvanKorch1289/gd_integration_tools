@@ -1,6 +1,6 @@
 """Smoke-тесты для supply-chain CI gate scaffold.
 
-K1 Sprint-3: подтверждает базовую работоспособность трёх скриптов
+Подтверждает базовую работоспособность трёх скриптов
 (generate_sbom, run_pip_audit, cosign_sign) и наличие Makefile targets.
 
 Тесты не запускают реальный cyclonedx/pip-audit/cosign — только

@@ -99,7 +99,7 @@ class CollectionMixin:
             default=default,
         )
 
-    # ──: Foundation ──
+    # ── Foundation ──
 
     def partition(
         self,

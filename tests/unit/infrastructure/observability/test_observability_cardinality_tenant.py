@@ -2,7 +2,7 @@
 
 Покрытие:
     * MetricsRegistry.DEFAULT_LABELS включает ``tenant_id`` (S-L7-5
-      verified, фактически закрыто в S17 W11 D11 backbone).
+      verified, фактически закрыто в D11 backbone).
     * MetricsRegistry.counter с default labels требует tenant_id при
       .labels() — компилирует cardinality discipline.
     * mq_trace_propagator.inject_into_headers / extract_from_headers
@@ -14,7 +14,7 @@
 Note (S-L7-5 scope):
     Настоящий файл покрывает только propagator-модуль. Wiring в
     Kafka/RabbitMQ producer/consumer (см. mq_trace_propagator.py:42-43
-    "carryover ") — out-of-cycle; regression-локи на
+    "carryover ") — out-of-; regression-локи на
     текущий gap см. в test_mq_trace_propagator_wiring.py.
 """
 

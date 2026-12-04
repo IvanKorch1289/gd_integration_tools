@@ -117,7 +117,7 @@ async def _get_user_service() -> Any:
 
 
 async def _get_jwt_backend() -> Any:
-    """Lazy import JWT encode (избегаем circular).: canonical.
+    """Lazy import JWT encode (избегаем circular). canonical.
 
     ADR-0411: возвращает выпуск токена, который сам разрешает алгоритм и
     ключ из ``security`` (симметричный — ``secret_key``, асимметричный —
@@ -149,7 +149,7 @@ async def login(payload: LoginRequest) -> LoginResponse:
     * per-IP (5/min) — анти-brute-force на IP-level (FastAPI dependency);
     * per-username (3/5min) — анти-targeted attacks (вызов в handler).
     """
-    # per-username rate limit (вызываем ПОСЛЕ парсинга body).
+    # Per-username rate limit (вызываем ПОСЛЕ парсинга body).
     await check_username_rate_limit(payload.username)
 
     service = await _get_user_service()

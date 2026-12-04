@@ -2,8 +2,6 @@
 
 """Local filesystem Model Registry backend.
 
-Wave: ````.
-
 Читает модели из ``${AI_WORKSPACE}/models/`` — каталог с subfolders
 по имени модели (кредитная модель → ``credit_scoring/``), каждый
 содержит ``.model_manifest.json`` + бинарный файл модели (``.pt``,
@@ -90,7 +88,7 @@ class LocalFSModelRegistry(ModelRegistryAdapter):
 
     def _model_dir(self, name: str) -> Path:
         """Каталог конкретной модели (без trailing slash)."""
-        # явная валидация против path traversal
+        # Явная валидация против path traversal
         # Категорически запрещаем любые path separator и ".."
         if ".." in name or "/" in name or "\\" in name or name.startswith("."):
             raise ValueError(f"Invalid model name (path traversal attempt): {name!r}")

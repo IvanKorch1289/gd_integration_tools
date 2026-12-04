@@ -1,6 +1,6 @@
 """Unit-тесты eip/transactional.py: TransactionalClient + ProcessManager.
 
-facade-only EIP-patterns. TransactionalClient — outbox via
+Facade-only EIP-patterns. TransactionalClient — outbox via
 OutboxBackend.enqueue. ProcessManager — facade над SagaProcessor с
 опциональной persist_state.
 """

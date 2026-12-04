@@ -950,10 +950,10 @@ import threading
 
 
 class SnapshotJob:
-    """thin class wrapper around module-level state.
+    """Thin class wrapper around module-level state.
 
     Per Ponytail minimum, current implementation:
-    - module-level state (per) maintained для backward-compat
+    - module-level state maintained для backward-compat
     - class holds reference to global state via read-only properties
     - ``run_once()`` метод delegates to module-level ``run_snapshot_now()``
 

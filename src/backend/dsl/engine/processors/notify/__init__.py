@@ -2,9 +2,9 @@
 
 Содержит два независимых процессора:
 
-    NotifyProcessor — процессор для NotificationGateway,
+    NotifyProcessor         — процессор для NotificationGateway,
                               мигрирован из плоского notify.py → notify/__init__.py.
-    AppriseNotifyProcessor  — процессор для Apprise multi-channel (S3 K3 W1),
+    AppriseNotifyProcessor  — процессор для Apprise multi-channel (S3),
                               default-OFF под feature_flag.notification_dsl_enabled.
 """
 
@@ -61,7 +61,7 @@ class NotifyProcessor(BaseProcessor):
 
     async def process(self, exchange: Exchange[Any], context: ExecutionContext) -> None:
         """Выполняет отправку уведомления через NotificationGateway."""
-        # DI provider.
+        # Batch: DI provider.
         # ruff: noqa: I001 (out-of-order import — local import for lazy init)
         from src.backend.core.di.providers.cache import (
             get_notifications_module_provider,

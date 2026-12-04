@@ -1,8 +1,8 @@
 """Group ``cron`` — Cron management pages.
 
 Pages (Streamlit file → sub-package):
-* 13_Cron_Builder.py → builder/ [: TD-013 extraction]
-* 14_Cron_Dashboard.py → dashboard/ [: TD-013 extraction]
+* 13_Cron_Builder.py        → builder/      [: TD-013 extraction]
+* 14_Cron_Dashboard.py      → dashboard/    [: TD-013 extraction]
 """
 
 from __future__ import annotations

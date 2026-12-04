@@ -1,11 +1,7 @@
-"""Net feature-flags (T1.3.5 split from core.config.features.__init__).
+"""Флаги функциональности: сеть и WAF.
 
-Извлечено 2 K2 — Net & WAF flags (epic, T1.3.5 PR):
-- metering_per_host
-- waf_outbound_via_facade
-
-не реализован, S204 retro-audit B21; idle-ping перенесён в
-``infrastructure/clients/clickhouse.py`` и ``pool_health.py``).
+Поля — default-OFF; переменная окружения = ``FEATURE_<ИМЯ_ПОЛЯ>``.
+Миксин ``NetFlags`` входит в :class:`FeatureFlags` через множественное наследование.
 """
 
 from __future__ import annotations
@@ -15,24 +11,13 @@ from pydantic_settings import BaseSettings, SettingsConfigDict
 
 
 class NetFlags(BaseSettings):
-    """Net & WAF. Owner: K2 Net&WAF, K2 Resilience.
-
-    P, извлечено из monolithic ``core.config.features.FeatureFlags``
-    для eventual multi-inheritance split (9 доменов, 10 PRs).
-
-    Re-export в ``__init__.py``:
-        from src.backend.core.config.features.net import NetFlags
-        class FeatureFlags(AuthFlags, SecurityFlags, ObservabilityFlags, NetFlags, ...):
-            ...
-
-    Env-var prefix: ``FEATURE_`` (inherited from parent pydantic-settings config).
-    """
+    """Сеть и WAF — mixin :class:`FeatureFlags`."""
 
     model_config = SettingsConfigDict(env_prefix="FEATURE_", extra="forbid")
 
     metering_per_host: bool = Field(
         default=True,
-        title="K2: per-host outbound metering (request_count, error_rate, p50/p95)",
+        title="Per-host outbound metering (request_count, error_rate, p50/p95)",
         description=(
             "K2 Wave 1. Owner: K2 Net&WAF. ETA: S3-W1. "
             "Активирует PerHostMeter — rolling-window (1000 obs) метрики "

@@ -276,7 +276,7 @@ def _iter_yaml_files(paths: list[Path]):
 
 def main(argv: list[str] | None = None) -> int:
     """CLI entry-point."""
-    parser = argparse.ArgumentParser(description="DSL complexity gate (S10 K3 W2)")
+    parser = argparse.ArgumentParser(description="DSL complexity gate")
     parser.add_argument("paths", nargs="+", type=Path)
     parser.add_argument("--max-cyclomatic", type=int, default=MAX_CYCLOMATIC)
     parser.add_argument("--max-nesting", type=int, default=MAX_NESTING)

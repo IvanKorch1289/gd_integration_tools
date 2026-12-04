@@ -265,7 +265,7 @@ class ControlFlowMixin:
     ) -> RouteBuilder:
         """Circuit Breaker: fail-fast при повторных ошибках (CLOSED/OPEN/HALF_OPEN).
 
-        state-machine делегируется в shared ``breaker_registry``;
+        State-machine делегируется в shared ``breaker_registry``;
         ``breaker_name`` опционально переопределяет имя (по умолчанию —
         ``dsl.pipeline.<route_id>``), чтобы шарить один breaker между
         несколькими процессорами одного маршрута.

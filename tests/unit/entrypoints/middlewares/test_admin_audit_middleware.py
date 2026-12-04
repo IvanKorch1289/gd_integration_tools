@@ -15,7 +15,7 @@ from src.backend.entrypoints.middlewares.admin_audit import AdminAuditMiddleware
 
 
 def _audit_fields(record: logging.LogRecord) -> dict[str, Any]:
-    """structlog-пайплайн рендерит audit-поля в repr-строку сообщения
+    """Structlog-пайплайн рендерит audit-поля в repr-строку сообщения
     (под ключом ``extra``). Возвращает плоский словарь полей аудита.
     """
     import ast

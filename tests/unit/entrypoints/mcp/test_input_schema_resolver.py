@@ -1,4 +1,4 @@
-"""Smoke-тесты для модуля input_schema_resolver (K4 Sprint-3).
+"""Smoke-тесты для модуля input_schema_resolver.
 
 Проверяет:
     - resolve_input_schema генерирует JSON-Schema из Pydantic-модели;

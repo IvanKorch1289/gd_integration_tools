@@ -1,10 +1,10 @@
-"""K9 Extensions plugins feature-flags (T1.3.13 split from core.config.features.__init__).
+"""Флаги функциональности: расширения (plugins).
 
-Извлечено 2 flags:
-- (1):
-  - extensions_credit_workflow (credit_workflow первый reference plugin)
-- T3 (1):
-  - credit_pipeline_v2 (T3 S7, credit_pipeline plugin (SKB/НБКИ) — V11 layout)
+Поля — default-OFF; переменная окружения = ``FEATURE_<ИМЯ_ПОЛЯ>``.
+Миксин ``PluginsFlags`` входит в :class:`FeatureFlags` через множественное наследование.
+
+T3:
+- ``credit_pipeline_v2`` (T3 S7, credit_pipeline plugin (SKB/НБКИ) — V11 layout)
 """
 
 from __future__ import annotations
@@ -14,17 +14,7 @@ from pydantic_settings import BaseSettings, SettingsConfigDict
 
 
 class PluginsFlags(BaseSettings):
-    """K9 Extensions + T3 plugins. Owner: K9 Frontend&Ext, T3.
-
-    P, извлечено из monolithic ``core.config.features.FeatureFlags``.
-
-    Re-export в ``__init__.py``:
-        from src.backend.core.config.features.plugins import PluginsFlags
-        class FeatureFlags(..., PluginsFlags, ...):
-            ...
-
-    Env-var prefix: ``FEATURE_``.
-    """
+    """Расширения (plugins) — mixin :class:`FeatureFlags`."""
 
     model_config = SettingsConfigDict(env_prefix="FEATURE_", extra="forbid")
 
@@ -42,12 +32,12 @@ class PluginsFlags(BaseSettings):
         default=False,
         title="T3 S7: credit_pipeline plugin (SKB/НБКИ) — V11 layout",
         description=(
-            "Sprint 7 Team T3. Owner: T3. Активирует "
+            "Активирует "
             "extensions/credit_pipeline/* как канонический credit-bus "
             "(SKB-Техно клиент через BaseExternalAPIClient + WAF) + "
             "Workflow DSL credit_assessment + DSL routes. "
             "При False — используется legacy services/integrations/skb.py. "
-            "default-OFF до завершения миграции (Sprint 8 flip ON)."
+            "default-OFF до завершения миграции (flip ON)."
         ),
     )
 

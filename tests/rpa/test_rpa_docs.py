@@ -1,6 +1,6 @@
 """Гейт актуальности RPA-документации (ADR-0370).
 
-До cycle 172 ``docs/rpa/RPA_GUIDE.md`` содержал выдуманную
+Раньше ``docs/rpa/RPA_GUIDE.md`` содержал выдуманную
 capability-таблицу: 16 из 33 имён отсутствовали в vocabulary
 (``rpa.file.archive``, ``rpa.doc.pdf.read``, ``rpa.banking.citrix`` …),
 а ``ImageConvertProcessor`` не существует в коде. ``docs/rpa/DSL_AUDIT.md``

@@ -3,11 +3,11 @@ from datetime import timedelta, timezone
 from pathlib import Path
 from typing import Any
 
-# aiohttp → httpx. RETRY_EXCEPTIONS использует только
+# Aiohttp → httpx. RETRY_EXCEPTIONS использует только
 # httpx, что покрывает все non-deprecated клиенты проекта. Сам httpx
 # импортируется лениво (см. Constants.__getattr__) — eager-импорт тянул
 # ~75ms в каждую startup-цепочку (гейт pre-prod #19 startup-time).
-# per-domain extraction. CB + retry defaults
+# Per-domain extraction. CB + retry defaults
 # re-exported from _resilience_consts.py для backward-compat.
 from src.backend.core.config._resilience_consts import (
     DEFAULT_CB_FAILURE_THRESHOLD,

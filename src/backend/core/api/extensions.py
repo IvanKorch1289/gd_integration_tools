@@ -4,7 +4,7 @@ Ponytail fix: re-exports dsl.* symbols через core.api.extensions,
 чтобы entrypoints могли соблюдать boundary rule
 (extensions → core only, never dsl.*).
 
-До Sprint 33: 42 entrypoints → dsl.* violations.
+Раньше: 42 entrypoints → dsl.* violations.
 После: 0 (после migration в Sprint D.2).
 """
 

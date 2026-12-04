@@ -94,7 +94,7 @@ class InputMixin(_PipelineStepsProtocol):
             logger.warning("AIGateway: sanitize_async недоступен (%s)", exc)
             return prompt
         except Exception as exc:
-            # P0-: то же самое для general Exception.
+            # P0-S5 fix: то же самое для general Exception.
             if self._is_ai_policy_enforce():
                 logger.error(
                     "AIGateway: input sanitize failed — fail-closed: %s",
@@ -160,7 +160,7 @@ class InputMixin(_PipelineStepsProtocol):
     def _is_ai_policy_enforce(self) -> bool:
         """Проверить feature flag ``ai_policy_enforce``.
 
-        используется для fail-closed решения в sanitizers / guards.
+        Используется для fail-closed решения в sanitizers / guards.
         Default — ``True`` (fail-closed) если feature_flags недоступен.
         """
         try:

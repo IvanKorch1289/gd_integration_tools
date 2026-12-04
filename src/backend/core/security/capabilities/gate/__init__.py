@@ -1,4 +1,4 @@
-"""CapabilityGate package.
+"""CapabilityGate package (decomp from gate.py 629 LOC).
 
 17 methods decomposed в 4 mixin files:
 - ``declaration_mixin.py`` (5): declare, revoke, declare_tenant, revoke_tenant, list_allocated_tenant
@@ -57,7 +57,7 @@ __all__ = (
 )
 
 
-# --- Module-level constants
+# --- Module-level constants (decomp: preserve original constants) ---
 AuditCallback = Callable[[dict[str, object]], None]
 
 _DEFAULT_LRU_SIZE: Final[int] = 1024
@@ -68,6 +68,7 @@ _DEFAULT_LRU_SIZE: Final[int] = 1024
 class CapabilityGate(DeclarationMixin, CheckMixin, CacheMixin, AuditMixin):
     """Capability Gate (4 mixins = 14 methods + 3 core).
 
+    Removed ``__slots__ = ()`` (decomp forgot про
     instance attrs ``_vocabulary`` etc). Same pattern as
     NotebookExecutionService / AIPolicyEnforcer / fix.
     """
@@ -136,7 +137,7 @@ class CapabilityGate(DeclarationMixin, CheckMixin, CacheMixin, AuditMixin):
 def get_capability_gate() -> CapabilityGate:
     """Вернуть process-wide singleton :class:`CapabilityGate`.
 
-    функцию импортировал
+    Функцию импортировал
     ``src/backend/dsl/engine/processors/agent_dsl/_base.py:207``, но её
     **не существовало** → ``ImportError`` → ``_resolve_capability_gate()``
     возвращал ``None`` → ``_check_capability()`` молча пропускал
@@ -172,7 +173,7 @@ def get_capability_gate() -> CapabilityGate:
     gate = CapabilityGate(vocabulary=build_default_vocabulary())
     # "core" — namespace ядра (DSL-процессоры + platform core-сервисы).
     gate.declare("core", core_capability_refs())
-    # production StorageFacade создаётся с
+    # Production StorageFacade создаётся с
     # plugin="system" (composition root, service_setup._register_storage_facade),
     # а DSL-шаги S3 — с plugin=route_id.
     #

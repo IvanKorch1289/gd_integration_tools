@@ -1,4 +1,4 @@
-"""Unit tests for src.backend.core.config.features.security (T1.3.2 split)."""
+"""Unit tests for src.backend.core.config.features.security (split)."""
 
 from __future__ import annotations
 
@@ -16,7 +16,7 @@ class TestSecurityFlagsClass:
         flags = SecurityFlags()
         assert (
             flags.vault_rotation_enabled is True
-        )  # default=True per code (sync) # default-OFF feature flag
+        )  # default=True per code (sync)  # default-OFF feature flag
 
     def test_vault_rotation_via_env_var(self) -> None:
         os.environ["FEATURE_VAULT_ROTATION_ENABLED"] = "true"
@@ -30,7 +30,7 @@ class TestSecurityFlagsClass:
         fields = SecurityFlags.model_fields
         security_names = [n for n in fields if n.startswith("vault_")]
         assert "vault_rotation_enabled" in security_names
-        # 1 field only (T1.3.2 scope)
+        # 1 field only (scope)
         assert len(security_names) == 1
 
 
@@ -39,7 +39,7 @@ class TestSecurityFlagsComposition:
         assert hasattr(feature_flags, "vault_rotation_enabled")
         assert (
             feature_flags.vault_rotation_enabled is True
-        )  # default=True per code (sync) # default-OFF feature flag
+        )  # default=True per code (sync)  # default-OFF feature flag
 
     def test_feature_flags_class_mro(self) -> None:
         from src.backend.core.config.features import FeatureFlags

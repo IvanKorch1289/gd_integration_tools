@@ -5,9 +5,9 @@ Provides:
 - ``DeviceRateLimiter`` for per-device throttling
 - Integration into ``MobileJwtVerifier.verify()`` (optional, off by default)
 
-skeleton + tests. Redis-backed implementation
+Phase 2: skeleton + tests. Redis-backed implementation
 deferred to ``infrastructure/redis_revocation_store.py`` when RedisSettings
-is available .
+is available.
 
 Usage::
 
@@ -283,7 +283,7 @@ class _WrappedMobileJwtVerifier:
 
         ctx = await self._inner.verify(token)
 
-        # revocation check
+        # Phase 2: revocation check
         if self._revocation_store is not None:
             try:
                 is_revoked = await self._revocation_store.is_revoked(ctx.jti)
@@ -294,7 +294,7 @@ class _WrappedMobileJwtVerifier:
             if is_revoked:
                 raise JwtVerificationError(f"JWT {ctx.jti!r} is revoked")
 
-        # rate limit per device_id.
+        # Phase 2: rate limit per device_id.
         # C2-review fix (2026-09-05): limiter'ы НЕ бросают при превышении —
         # возвращают решение (DeviceRateLimiter → RateLimitDecision;
         # RedisRateLimiter → tuple[bool, int]). Раньше возвращаемое значение

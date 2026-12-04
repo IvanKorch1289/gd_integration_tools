@@ -1,4 +1,4 @@
-"""PII masking response middleware.
+"""PII masking response middleware (pure ASGI).
 
 Глобальный wrapper, применяющий :class:`core.security.pii_masker.PIIMasker`
 к JSON-телам ответов на configurable path patterns. В отличие от
@@ -15,7 +15,7 @@ legacy, локальные regex), этот middleware использует ед
     * Применяется только к ответам с ``Content-Type: application/json``.
     * Используется :meth:`PIIMasker.mask_dict` (rekursive).
 
-critical: response body modification.
+Critical: response body modification.
 В pure ASGI нельзя модифицировать body ПОСЛЕ отправки downstream.
 Нужно: suppress original body messages, send new http.response.start
 (with updated content-length) + http.response.body с masked body.
@@ -102,7 +102,7 @@ class PIIMaskingResponseMiddleware:
             await self.app(scope, receive, send)
             return
 
-        # critical: collect body chunks через send-wrapper.
+        # Critical: collect body chunks через send-wrapper.
         # Pure ASGI: buffer body messages, apply mask, re-send.
         state: dict = {"should_mask": True, "content_type": ""}
         body_chunks: list[bytes] = []
@@ -173,8 +173,8 @@ class PIIMaskingResponseMiddleware:
         try:
             masked = self._mask_json_bytes(body)
         except Exception as exc:
-            # Fail-closed (тот же инвариант, что в DataMaskingMiddleware,
-            # ): неотмаскированное тело наружу не отдаём.
+            # Fail-closed (тот же инвариант, что в DataMaskingMiddleware)
+            # Неотмаскированное тело наружу не отдаём.
             # Раньше здесь был ``return`` без ответа — клиент получал
             # 500/обрыв вместо результата, а PII-контур был непрозрачен.
             _logger.warning(
@@ -185,7 +185,7 @@ class PIIMaskingResponseMiddleware:
             )
             masked = self._masking_failed_body()
 
-        # critical: send new response (start + body) с masked body.
+        # Critical: send new response (start + body) с masked body.
         # Update content-length в headers.
         new_headers: list[tuple[bytes, bytes]] = []
         for k, v in original_headers:

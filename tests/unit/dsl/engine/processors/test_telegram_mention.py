@@ -1,6 +1,6 @@
 """Tests for src.backend.dsl.engine.processors.telegram.mention.
 
-T3 coverage sprint: TelegramMentionProcessor (inline mention fragment).
+TelegramMentionProcessor (inline mention fragment).
 """
 
 from __future__ import annotations

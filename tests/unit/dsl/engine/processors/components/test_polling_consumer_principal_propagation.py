@@ -1,8 +1,8 @@
 """P0 regression test.
 
 ``PollingConsumerProcessor.process`` пробрасывает principal/permissions из
-ExecutionContext в ActionCommandSchema.meta (parity с cycle 24 fix
-для DispatchActionProcessor).
+ExecutionContext в ActionCommandSchema.meta (parity
+с DispatchActionProcessor).
 
 Pre-fix: PollingConsumerProcessor создавал ActionCommandSchema без
 principal/permissions → Tier-1/2 actions с permission checks теряли

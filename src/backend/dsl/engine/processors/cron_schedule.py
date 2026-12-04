@@ -3,7 +3,7 @@
 Temporal-style scheduled workflow. Регистрирует cron-расписание,
 при срабатывании запускает ``workflow_name`` с ``workflow_args``.
 
-scope: DSL skeleton + constructor + canonical DSL method
+Scope: DSL skeleton + constructor + canonical DSL method
 ``RouteBuilder.cron_schedule(...)``. Real Temporal Schedule-to-Close
 wiring (apscheduler adapter + Temporal Schedule client)
 (multi-wave scope, требует dedicated sprint).

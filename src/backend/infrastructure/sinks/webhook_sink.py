@@ -56,7 +56,7 @@ class WebhookSink(Sink):
     async def send(self, payload: Any) -> SinkResult:  # type: ignore[override]
         """Подписывает и отправляет ``payload`` на ``url``.
 
-        при включённом ``webhook_resilience_policy_enabled`` и
+        При включённом ``webhook_resilience_policy_enabled`` и
         наличии глобальной :class:`RPACallPolicy` — POST оборачивается через
         ``policy.call(...)`` (retry + CB + DLQ). При выключении/отсутствии
         policy поведение остаётся прежним (legacy ad-hoc try/except).

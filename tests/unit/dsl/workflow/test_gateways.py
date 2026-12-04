@@ -1,4 +1,4 @@
-"""Smoke-тесты workflow gateways (K3 W4).
+"""Smoke-тесты workflow gateways.
 
 Покрывает:
     * Компиляция XOR-gateway в exclusive-branching IR.

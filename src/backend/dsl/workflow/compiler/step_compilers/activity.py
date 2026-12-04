@@ -1,4 +1,4 @@
-"""activity-related step compilers.
+"""Activity-related step compilers.
 
 Phases: activity, signal_wait, sleep, pause, resume, sensor, agent_invoke.
 """
@@ -6,7 +6,7 @@ Phases: activity, signal_wait, sleep, pause, resume, sensor, agent_invoke.
 from __future__ import annotations
 
 # ruff: noqa: F821 — shared symbols (exceptions, _build_retry_policy) defined in __init__.py
-# timedelta was missing — added top-level import.
+# Timedelta was missing — added top-level import.
 from datetime import timedelta
 from typing import Any
 
@@ -46,9 +46,9 @@ async def compile_activity_step(decl: ActivityDeclaration, ctx: dict[str, Any]) 
         Результат выполнения activity (Any).
 
     """
-    # restore: BPMN gateway markers (XOR/AND/OR) приходят как
+    # Restore: BPMN gateway markers (XOR/AND/OR) приходят как
     # ActivityDeclaration с args["gateway"] = GatewaySpec (live or dict).
-    # fail-fast (NotImplementedError) заменён на dispatch в
+    # Fail-fast (NotImplementedError) заменён на dispatch в
     # runtime-компиляторы compile_xor/and/or из :mod:`.gateways`.
     # Проверяем ДО temporalio import — fail-fast для неподдерживаемых kind.
     #
@@ -68,7 +68,7 @@ async def compile_activity_step(decl: ActivityDeclaration, ctx: dict[str, Any]) 
             return await compile_or(decl, ctx)
         # Unknown kind → fall through to normal activity compile (will fail
         # at Temporal layer with "activity not found"). This preserves the
-        # pre- behavior of treating non-gateway activity args as
+        # Прежнее поведение: non-gateway activity args трактуются как
         # regular activity payloads.
 
     from temporalio import workflow
@@ -234,7 +234,7 @@ async def compile_sensor_step(decl: SensorDeclaration, ctx: dict[str, Any]) -> A
 
     # D-A8-10 fix: validation guards.
     if decl.timeout_s is None:
-        # function-local import to avoid circular import
+        # Function-local import to avoid circular import
         # (same pattern as W34 governance.py fix).
         from src.backend.dsl.workflow.compiler.step_compilers import (
             SensorTimeoutRequiredError as _SensorTimeoutRequiredError,
@@ -253,7 +253,7 @@ async def compile_sensor_step(decl: SensorDeclaration, ctx: dict[str, Any]) -> A
             f"sensor {decl.predicate!r} poll_interval_s={decl.poll_interval_s} "
             f"must be > 0 (D-A8-10 cycle 1 — иначе tight loop DoS)."
         )
-    # function-local imports to avoid circular import
+    # Function-local imports to avoid circular import
     from src.backend.dsl.workflow.compiler.step_compilers import (
         _SENSOR_MAX_ITERATIONS_DEFAULT as _MAX_ITER,
     )
@@ -354,7 +354,7 @@ async def compile_agent_invoke_step(
         correlation_id = ctx.get("_correlation_id", "n/a")
         thread_id = f"{decl.agent_id}:{correlation_id}"
 
-        # function-local imports to avoid circular import
+        # Function-local imports to avoid circular import
         # (same pattern as W34 governance.py, W35 sensor polling).
         from src.backend.dsl.workflow.compiler.step_compilers import (
             LANGGRAPH_CHECKPOINT_GET_ACTIVITY as _GET_ACT,
@@ -409,9 +409,9 @@ async def compile_agent_invoke_step(
     return result
 
 
-# S7 fix: добавлены 4 step-compilers для advanced declarations
+# Step-compilers для advanced declarations
 # (ReflectDeclaration, CheckpointDeclaration, GuardrailDeclaration,
-# EscalateDeclaration). До этого dispatch_step_compile() выбрасывал
-# TypeError при попытке скомпилировать эти шаги — они были declared
-# в advanced_declarations.py и accepted by WorkflowDeclaration (через
-# Annotated union), но не имели компиляторов.
+# EscalateDeclaration): без них dispatch_step_compile() падал
+# с TypeError — шаги были объявлены в advanced_declarations.py
+# и принимались WorkflowDeclaration (через Annotated union),
+# но не имели компиляторов.

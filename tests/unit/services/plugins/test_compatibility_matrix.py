@@ -1,4 +1,4 @@
-"""unit-тесты ``PluginCompatibility`` и ``check_compatibility``.
+"""Unit-тесты ``PluginCompatibility`` и ``check_compatibility``.
 
 Покрывает 4 ключевых кейса:
 

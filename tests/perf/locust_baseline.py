@@ -1,4 +1,4 @@
-"""locust baseline (1000 RPS sustained + 5000 RPS spike).
+"""Locust baseline (1000 RPS sustained + 5000 RPS spike).
 
 Расширение `tests/perf/k6_baseline.js` для команд без k6 в окружении.
 Скрипт работает на 3 reference endpoints (PLAN.md V18.2 §6):

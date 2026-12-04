@@ -1,4 +1,4 @@
-"""regression-тесты на ``Any``-leak cleanup в top-10 most-used providers.
+"""Regression-тесты на ``Any``-leak cleanup в top-10 most-used providers.
 
 Цель: убедиться, что narrowed return types (1) присутствуют в исходниках
 на статическом уровне (TYPE_CHECKING / runtime annotations), и (2) runtime
@@ -259,7 +259,7 @@ class TestTop10StaticAnnotations:
 
 
 class TestTop10RuntimeBehavior:
-    """runtime semantics top-10 не сломаны после narrowing."""
+    """Runtime semantics top-10 не сломаны после narrowing."""
 
     @pytest.mark.unit
     def test_get_correlation_id_returns_str(self) -> None:
@@ -322,7 +322,7 @@ class TestTop10RuntimeBehavior:
 
 
 class TestPublicApiUnchanged:
-    """public API не сломан — никаких новых kwarg, переименований."""
+    """Public API не сломан — никаких новых kwarg, переименований."""
 
     @pytest.mark.unit
     def test_session_manager_exports_unchanged(self) -> None:
@@ -360,11 +360,11 @@ class TestPublicApiUnchanged:
 
 
 class TestTypeAnnotationShape:
-    """structural smoke-test на форму narrowed annotations."""
+    """Structural smoke-test на форму narrowed annotations."""
 
     @pytest.mark.unit
     def test_any_not_used_in_narrowed_runtime_annotations(self) -> None:
-        """S3.5 narrowed runtime-функции не возвращают ``Any``."""
+        """Narrowed runtime-функции не возвращают ``Any``."""
         from src.backend.core.observability import correlation
 
         with warnings.catch_warnings():

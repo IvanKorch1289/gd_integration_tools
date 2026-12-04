@@ -2,7 +2,7 @@
 
 HierarchicalStrategy зарегистрирована в ``_STRATEGIES`` dict
 (context_strategy.py:383) и используется через ``ContextStrategyType.HIERARCHICAL``,
-но до Round 44 не было ни одного теста.
+но раньше не было ни одного теста.
 
 Тесты проверяют базовые контракты (smoke-level):
 - ``HierarchicalStrategy().apply(messages, budget)`` возвращает list[Message]
@@ -34,7 +34,7 @@ def _budget(limit: int = 1000) -> TokenBudget:
 
 
 def test_hierarchical_strategy_apply_smoke() -> None:
-    """R44-5: ``HierarchicalStrategy.apply(messages, budget)`` возвращает list[ContextMessage].
+    """R44-5: ``HierarchicalStrategy().apply(messages, budget)`` возвращает list[ContextMessage].
 
     Smoke test — проверяем что apply() не падает и возвращает
     непустой список (recent messages kept verbatim + older summarized).

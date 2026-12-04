@@ -67,7 +67,7 @@ async def websocket_invocations(websocket: WebSocket) -> None:
     ``websocket.app.state`` (composition root в
     :func:`src.plugins.composition.di.register_app_state`).
     """
-    # опциональная auth (отключается для dev/test).
+    # Опциональная auth (отключается для dev/test).
     require_auth = getattr(ws_settings, "require_auth", True)
     if require_auth:
         try:

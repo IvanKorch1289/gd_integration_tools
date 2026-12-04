@@ -1,4 +1,4 @@
-"""Step palette renderer.
+"""Step palette renderer (extraction).
 
 Бывший ``_render_step_palette()`` из 31_DSL_Visual_Editor.py.
 """

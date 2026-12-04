@@ -111,7 +111,7 @@ class TestDecoratorUsesCacheSettings:
         assert decorator_path.exists()
         source = decorator_path.read_text(encoding="utf-8")
 
-        # decorator reads from settings.cache (canonical).
+        # Decorator reads from settings.cache (canonical).
         assert "settings.cache.cache_expire_seconds" in source, (
             "Cycle 164 regression: decorator.py must read "
             "settings.cache.cache_expire_seconds (canonical)."

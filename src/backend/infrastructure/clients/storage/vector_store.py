@@ -1,6 +1,6 @@
 """Vector store backends — facade module (RE_AUDIT_2026-08-25 split).
 
-god-object refactor 1/5. Original 599-LOC file split into:
+God-object refactor 1/5. Original 599-LOC file split into:
 * :mod:`qdrant` — QdrantVectorStore (default prod backend, no CVE)
 * :mod:`chroma` — ChromaVectorStore (gated by CVE protection)
 * :mod:`faiss` — FAISSVectorStore (in-memory, dev/tests)

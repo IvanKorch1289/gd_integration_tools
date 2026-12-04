@@ -1,7 +1,5 @@
 """12 banking-domain unit-тестов для DSL-процессоров.
 
-Wave ````.
-
 Покрытие banking-namespace ≥85%:
 
 1. ``document_parsers`` (``ingest_file``) — парсинг банковского документа.

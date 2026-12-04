@@ -59,7 +59,7 @@ class TestExtensionStructure:
                 assert os.path.exists(path), f"{path} missing (reference ext)"
 
     def test_extensions_listed(self):
-        """tracking: list of expected extensions."""
+        """Tracking: list of expected extensions."""
         for ext in self.EXTENSIONS:
             assert os.path.isdir(f"extensions/{ext}"), (
                 f"Extension directory missing: {ext}"

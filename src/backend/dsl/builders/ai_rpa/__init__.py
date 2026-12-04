@@ -16,14 +16,16 @@ from typing import TYPE_CHECKING as TYPE_CHECKING
 if TYPE_CHECKING:
     from src.backend.dsl.builder import RouteBuilder  # forward ref only
 
-from src.backend.dsl.builders.ai_rpa.ai_llm import AILlMMixin  # MRO as AILlMMixin # MRO
+from src.backend.dsl.builders.ai_rpa.ai_llm import (
+    AILlMMixin,  # MRO as AILlMMixin  # MRO
+)
 from src.backend.dsl.builders.ai_rpa.banking_scripts import BankingScriptsMixin  # MRO
-from src.backend.dsl.builders.ai_rpa.rpa import RPAMixin  # MRO as RPAMixin # MRO
+from src.backend.dsl.builders.ai_rpa.rpa import RPAMixin  # MRO as RPAMixin  # MRO
 from src.backend.dsl.builders.ai_rpa.system_ops import (
-    SystemOpsMixin,  # MRO as SystemOpsMixin # MRO
+    SystemOpsMixin,  # MRO as SystemOpsMixin  # MRO
 )
 from src.backend.dsl.builders.ai_rpa.text_ops import (
-    TextOpsMixin,  # MRO as TextOpsMixin # MRO
+    TextOpsMixin,  # MRO as TextOpsMixin  # MRO
 )
 
 

@@ -12,7 +12,6 @@ sandbox-исполнителя и supervisor-диспетчеризации в �
 * ADR-0099 — v28 reconciliation (closeout context);
 * ADR-0409 — e2b-sandbox / supervisor-агенты.
 
-Wave: ````.
 """
 
 from __future__ import annotations

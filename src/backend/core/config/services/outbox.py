@@ -1,4 +1,4 @@
-"""Настройки Outbox dispatcher (V15 K2 W2, L-scope).
+"""Настройки Outbox dispatcher (V15, L-scope).
 
 Pydantic-Settings контейнер для production polling/delivery/retry/DLQ
 цикла :class:`OutboxDispatcher`. Default-OFF feature-flag: на dev_light
@@ -8,7 +8,6 @@ YAML-секция: ``outbox:`` в ``config_profiles/base.yml`` (опционал
 все поля имеют default, поэтому отсутствие секции не валит загрузку).
 ENV-prefix: ``OUTBOX_`` (например ``OUTBOX_ENABLED=true``).
 
-Wave: ````.
 """
 
 from __future__ import annotations
@@ -55,7 +54,7 @@ class OutboxSettings(BaseSettingsWithLoader):
     use_redis_dedupe: bool = Field(
         default=True,
         description=(
-            "S64 W4: feature-flag для cross-instance dedup store. "
+            "Feature-flag для cross-instance dedup store. "
             "``False`` (default) → MemoryDedupeStore (in-process, "
             "TTLCache + asyncio.Lock — single-instance only). "
             "``True`` → RedisDedupeStore (atomic SET NX EX, "

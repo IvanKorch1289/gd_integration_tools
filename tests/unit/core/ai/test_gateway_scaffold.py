@@ -5,7 +5,7 @@
 * импорт :class:`AIGateway` / :class:`AIRequest` / :class:`AIResponse`;
 * pass-through при ``feature_flags.ai_gateway_enforce = False``;
 * enforced-pipeline поднимает ``NotImplementedError`` на первом шаге
-  (не интегрирован до Wave S25 W2).
+  (не интегрирован).
 """
 
 from __future__ import annotations
@@ -54,7 +54,7 @@ def test_ai_response_dataclass_defaults() -> None:
 async def test_invoke_pass_through_when_flag_off(
     monkeypatch: pytest.MonkeyPatch,
 ) -> None:
-    """deprecated post-. Kept as xfail for traceability."""
+    """Deprecated post-S85. Kept as xfail for traceability."""
     from src.backend.core.config import features as features_module
 
     monkeypatch.setattr(features_module.feature_flags, "ai_gateway_enforce", False)

@@ -29,7 +29,7 @@ from typing import Any
 
 from pydantic import TypeAdapter
 
-# типы для type-hints импортируются через TYPE_CHECKING, чтобы
+# Типы для type-hints импортируются через TYPE_CHECKING, чтобы
 # не нарушать layer policy (entrypoints → infrastructure запрещено).
 # Runtime-доступ к классам — через core.di.providers (lazy importlib).
 

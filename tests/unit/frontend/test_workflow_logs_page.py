@@ -6,7 +6,7 @@
 - :func:`APIClient.get_step_detail` — drill-down endpoint;
 - AST-валидация модуля страницы (Streamlit runtime в unit-тестах не поднимается).
 
-NOTE: K3 W11 stub-fallback удалён — backend errors теперь поднимают RuntimeError.
+NOTE: stub-fallback удалён — backend errors теперь поднимают RuntimeError.
 """
 
 from __future__ import annotations

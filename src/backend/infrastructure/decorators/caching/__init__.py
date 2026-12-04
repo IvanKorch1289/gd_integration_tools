@@ -5,7 +5,7 @@
     metadata_cache — кэш метаданных S3 (expire=300, memory only).
     existence_cache — кэш проверки существования S3 (expire=60).
 
-instances создаются лениво (через ``functools.lru_cache``).
+Instances создаются лениво (через ``functools.lru_cache``).
 Module-level ``__getattr__`` возвращает их по имени для backward
 совместимости — `from infrastructure.decorators.caching import
 response_cache` остаётся рабочим.

@@ -1,4 +1,6 @@
-"""Цель: поднять coverage двух <30%-файлов до ≥60%:
+"""Regression-тесты re-export фасадов ``core/observability``.
+
+Цель: поднять coverage двух <30%-файлов до ≥60%:
 
 * :mod:`core.observability.metrics` — DI-provider facade с
   ``DEFAULT_LABELS`` / :class:`MetricsRegistry` / singleton.

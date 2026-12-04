@@ -3,7 +3,7 @@
 core/cdc/source.py — R2.1 CDC primitives: Pydantic models
 (CDCCursor, CDCEvent, CDCOperation Literal) + CDCSource Protocol
 (subscribe/ack/replay/close) + FakeCDCSource concrete impl.
-164 LOC, 0% coverage (после S48 W23 facade coverage).
+164 LOC, 0% coverage (после facade coverage).
 
 Цель slice: поднять coverage на Pydantic models + FakeCDCSource (concrete
 impl с async generators для subscribe/replay).

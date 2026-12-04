@@ -1,5 +1,6 @@
 """OrderAdmin для модели Order.
 
+Moved from src/backend/utilities/admin_panel/orders.py
 to extensions/core_entities/orders/admin.py per master prompt v8 P2-10.
 """
 

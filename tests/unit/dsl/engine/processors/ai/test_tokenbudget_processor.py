@@ -67,7 +67,7 @@ class TestTokenBudgetProcessor:
     async def test_fallback_char_truncation(self) -> None:
         exchange = _Exchange(body="x" * 5000)
         proc = TokenBudgetProcessor(max_tokens=100)
-        # force fallback path. Was 'proc._encoder = None' which
+        # Force fallback path. Was 'proc._encoder = None' which
         # got overwritten by _get_encoder() auto-importing tiktoken.
         proc._get_encoder = lambda: None  # type: ignore[method-assign]
 

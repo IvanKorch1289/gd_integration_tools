@@ -1,7 +1,7 @@
 """Резолвер input_schema для MCP tools на основе ActionSpec reflection.
 
 Назначение:
-    K4 Sprint-3 (PLAN.md V17/V18).
+    (PLAN.md V17/V18).
     Параметризация input_schema для FastMCP tools через Pydantic reflection:
     для каждого ActionSpec (Tier 1+2) генерирует JSON-Schema из Pydantic
     params model и предоставляет scaffold для регистрации как FastMCP tool.

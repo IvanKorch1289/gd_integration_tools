@@ -1,6 +1,6 @@
 """Backward-compat shim — ``health`` стал package.
 
-``health.py`` (609 LOC god-module)
+(MINIMAX plan): ``health.py`` (609 LOC god-module)
 → ``health/`` package с 4 cohesion submodules (см. ADR-0329). Этот модуль —
 thin re-export shim для backward-compat: ``from services.ops.health import X``
 продолжает работать для всех публичных имён.

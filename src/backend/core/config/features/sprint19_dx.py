@@ -1,24 +1,25 @@
-"""DSL+DX (T1.3.23 split) — first 12 of 23 fields.
+"""Флаги функциональности: DSL/DX, маршруты, RAG, RPA и banking-AI.
 
-Извлечено 12 flags (part 1 of 2):
-- DSL/Workflow (3):
-  - workflow_versioning_routes
-  - route_composition_include
-  - route_authz_requires_permission
-- AI/RAG (5):
-  - rag_multipart_ingest
-  - reranking_pipeline_enabled
-  - banking_ai_processors_impl (S-L4-1 closure)
-  - banking_ai_processors_enabled (S-L4-1 closure)
-  - langmem_consolidation_impl (S-L4-3 closure)
-- RPA/DX (4):
-  - rpa_session_persistence (S-L5-2 closure)
-  - vscode_extension_published
-  - lsp_server_strict
-  - testkit_public_api (S-L10-1)
+Поля — default-OFF; переменная окружения = ``FEATURE_<ИМЯ_ПОЛЯ>``.
+Миксин ``Sprint19DXFlags`` входит в :class:`FeatureFlags` через множественное наследование.
 
-Remaining 11 fields stay в
-``core.config.features.__init__.py`` до T1.3.24+ follow-up split.
+DSL/Workflow:
+- ``workflow_versioning_routes``
+- ``route_composition_include``
+- ``route_authz_requires_permission``
+
+AI/RAG:
+- ``rag_multipart_ingest``
+- ``reranking_pipeline_enabled``
+- ``banking_ai_processors_impl``
+- ``banking_ai_processors_enabled``
+- ``langmem_consolidation_impl``
+
+RPA/DX:
+- ``rpa_session_persistence``
+- ``vscode_extension_published``
+- ``lsp_server_strict``
+- ``testkit_public_api``
 """
 
 from __future__ import annotations
@@ -28,25 +29,15 @@ from pydantic_settings import BaseSettings, SettingsConfigDict
 
 
 class Sprint19DXFlags(BaseSettings):
-    """first half: DSL routes + AI/RAG + LSP/IDE/DX.
-
-    P, извлечено из monolithic ``core.config.features.FeatureFlags``.
-
-    Re-export в ``__init__.py``:
-        from src.backend.core.config.features.sprint19_dx import Sprint19DXFlags
-        class FeatureFlags(..., Sprint19DXFlags, ...):
-            ...
-
-    Env-var prefix: ``FEATURE_``.
-    """
+    """DSL/DX, маршруты, RAG, RPA и banking-AI — mixin :class:`FeatureFlags`."""
 
     model_config = SettingsConfigDict(env_prefix="FEATURE_", extra="forbid")
 
     workflow_versioning_routes: bool = Field(
         default=True,
-        title="K3 S19 W1: workflow SemVer versioning in route.toml [requires_workflows]",
+        title="Workflow SemVer versioning in route.toml [requires_workflows]",
         description=(
-            "K3 Sprint 19 Wave 1 (PLAN.md V22 §S19 W1, Func-rec #1). Owner: K3 DSL/Workflow. "
+            "(PLAN.md V22, Func-rec #1). "
             'При True route.toml поддерживает секцию [requires_workflows] = { wf_name = ">=1.0,<2.0" }. '
             "RouteLoader.load() проверяет совместимость версий workflow при загрузке. "
             "RouteBuilder.invoke_workflow(name, version=...) принимает SemVer-range. "
@@ -57,7 +48,7 @@ class Sprint19DXFlags(BaseSettings):
 
     routes_v11_1a_discovery: bool = Field(
         default=True,
-        title="K3 S19: регистрация reference-роутов routes/<name>/ (V11.1a)",
+        title="Регистрация reference-роутов routes/<name>/ (V11.1a)",
         description=(
             "При True reference-роуты (echo_demo, health_proxy_demo) проходят "
             "проверку feature_flag в RouteLoader. Флаг был объявлен только в "
@@ -72,9 +63,9 @@ class Sprint19DXFlags(BaseSettings):
 
     route_composition_include: bool = Field(
         default=True,
-        title="K3 S19 W2: route composition via include:/extends: с cycle detection",
+        title="Route composition via include:/extends: с cycle detection",
         description=(
-            "K3 Sprint 19 Wave 2 (PLAN.md V22 §S19 W2, Func-rec #2). Owner: K3 DSL. "
+            "(PLAN.md V22, Func-rec #2). "
             'При True *.dsl.yaml поддерживает include: ["./common-steps.yaml"] (один уровень) '
             'и extends: "./base-route.yaml". YAML-loader разрешает дерево включений '
             "с cycle detection (RuntimeError при цикле). JSON-Schema каталог обновляется. "
@@ -84,11 +75,11 @@ class Sprint19DXFlags(BaseSettings):
 
     route_authz_requires_permission: bool = Field(
         default=True,
-        title="K3 S19 W3: AuthorizationGateway route-level requires_permission",
+        title="AuthorizationGateway route-level requires_permission",
         description=(
-            "K3 Sprint 19 Wave 3 (PLAN.md V22 §S19 W3, Func-rec #3). Owner: K3 DSL/Security. "
+            "(PLAN.md V22, Func-rec #3). "
             'При True route.toml поддерживает [security] requires_permission = ["role:admin", "scope:credit.read"]. '
-            "AuthorizationGateway (S17 ADR-NEW-1) проверяет permissions перед dispatch на route. "
+            "AuthorizationGateway (ADR-NEW-1) проверяет permissions перед dispatch на route. "
             "Capability-gate в RouteLoader.load() валидирует синтаксис permission-string. "
             "default-OFF до integration-test с AuthorizationGateway."
         ),
@@ -96,9 +87,9 @@ class Sprint19DXFlags(BaseSettings):
 
     rag_multipart_ingest: bool = Field(
         default=True,
-        title="K4 S19 W1: RAG bulk-ingest multipart endpoint + Streamlit UI",
+        title="RAG bulk-ingest multipart endpoint + Streamlit UI",
         description=(
-            "K4 Sprint 19 Wave 1 (PLAN.md V22 §S19 W4, Func-rec #4). Owner: K4 AI/RAG. "
+            "(PLAN.md V22, Func-rec #4). "
             "При True активирует POST /api/v1/ai/rag/bulk-ingest multipart endpoint "
             "для bulk document upload (PDF/DOCX/TXT) + Streamlit page bulk-ingest UI. "
             "Capability rag.ingest.<collection> обязательна. "
@@ -108,9 +99,9 @@ class Sprint19DXFlags(BaseSettings):
 
     reranking_pipeline_enabled: bool = Field(
         default=True,
-        title="K4 S19 W2: RerankerProcessor cross-encoder reranking pipeline",
+        title="RerankerProcessor cross-encoder reranking pipeline",
         description=(
-            "K4 Sprint 19 Wave 2 (PLAN.md V22 §S19 W5, Func-rec #5). Owner: K4 AI/RAG. "
+            "(PLAN.md V22, Func-rec #5). "
             "При True RerankerProcessor интегрируется в RagQueryProcessor (default-OFF). "
             "Поддержка cross-encoder моделей (BAAI/bge-reranker-v1.5, cohere-rerank-v3). "
             "Latency budget tracking. "
@@ -120,10 +111,10 @@ class Sprint19DXFlags(BaseSettings):
 
     rpa_session_persistence: bool = Field(
         default=True,
-        title="K5 S19 W1: RPA browser session persistence via Redis (S-L5-2 closure)",
+        title="RPA browser session persistence via Redis (S-L5-2 closure)",
         description=(
-            "K5 Sprint 19 Wave 1 (PLAN.md V22 §S19 W6, Func-rec #6, S-L5-2 closure). Owner: K5 RPA. "
-            "При True BrowserCookieStore (S21 W7) интегрируется в BrowserLaunchProcessor "
+            "(PLAN.md V22, Func-rec #6, S-L5-2 closure). "
+            "При True BrowserCookieStore интегрируется в BrowserLaunchProcessor "
             "с lazy-restore. Redis-backed session-store key = tenant_id:session_id с cookies/auth/local-storage. "
             "TTL configurable. RPA-route routes/banking_legacy_session_demo/ как reference. "
             "NB: описание раньше утверждало «default-OFF до smoke-test session "
@@ -134,9 +125,9 @@ class Sprint19DXFlags(BaseSettings):
 
     banking_ai_processors_enabled: bool = Field(
         default=True,
-        title="K4 S19 W3: Banking AI processors - CreditScore, FraudDetection, RiskAssessment, CustomerSegmentation, LoanEligibility",
+        title="Banking AI processors - CreditScore, FraudDetection, RiskAssessment, CustomerSegmentation, LoanEligibility",
         description=(
-            "K4 Sprint 19 Wave 3 (S-L4-1 closure). Owner: K4 AI. "
+            "(S-L4-1 closure). "
             "При True активирует 5 AI-процессоров в dsl/engine/processors/ai_banking/: "
             "CreditScoreProcessor / FraudDetectionProcessor / RiskAssessmentProcessor / "
             "CustomerSegmentationProcessor / LoanEligibilityProcessor — LLM call через "
@@ -147,9 +138,9 @@ class Sprint19DXFlags(BaseSettings):
 
     banking_ai_processors_impl: bool = Field(
         default=True,
-        title="K4 S19 W3: Banking AI processors - implementation layer (impl vs interface)",
+        title="Banking AI processors - implementation layer (impl vs interface)",
         description=(
-            "K4 Sprint 19 Wave 3 (S-L4-1 closure, sibling to banking_ai_processors_enabled). "
+            "(S-L4-1 closure, sibling to banking_ai_processors_enabled). "
             "Owner: K4 AI. "
             "При True указывает, что implementation-слой (LLM calls, structured output, "
             "instructor/litellm binding) активирован, в отличие от interface-флага "
@@ -161,9 +152,9 @@ class Sprint19DXFlags(BaseSettings):
 
     langmem_consolidation_impl: bool = Field(
         default=True,
-        title="K4 S19 W4: LangMemService.consolidate() implementation (S-L4-3 closure)",
+        title="LangMemService.consolidate() implementation (S-L4-3 closure)",
         description=(
-            "K4 Sprint 19 Wave 4 (PLAN.md V22 §S19 W9, S-L4-3 closure). Owner: K4 AI/RAG. "
+            "(PLAN.md V22, S-L4-3 closure). "
             "При True реализует LangMemService.consolidate(): episodic → semantic compaction "
             "через LLM-summarisation. Интеграция с langmem package. Запуск через APScheduler "
             "daily + admin-trigger. Metrics: consolidation_count + token_usage. "
@@ -173,9 +164,9 @@ class Sprint19DXFlags(BaseSettings):
 
     vscode_extension_published: bool = Field(
         default=True,
-        title="K5 S19 W2: VSCode extension .vsix published (ADR R1.14)",
+        title="VSCode extension .vsix published (ADR R1.14)",
         description=(
-            "K5 Sprint 19 Wave 2 (PLAN.md V22 §S19 W10). Owner: K5 Frontend/DX. "
+            "(PLAN.md V22). "
             "При True tools/vscode-extension/ содержит готовый .vsix: syntax highlighting + "
             "hover docs + 'Run step' CodeLens + LSP client. Private marketplace publish. "
             "default-OFF до VSCode team validation."
@@ -184,9 +175,9 @@ class Sprint19DXFlags(BaseSettings):
 
     lsp_server_strict: bool = Field(
         default=True,
-        title="K3 S19 W4: DSL LSP server YAML schema completion + diagnostics",
+        title="DSL LSP server YAML schema completion + diagnostics",
         description=(
-            "K3 Sprint 19 Wave 4 (PLAN.md V22 §S19 W11). Owner: K3 DSL/LSP. "
+            "(PLAN.md V22). "
             "При True tools/dsl_lsp/server.py расширяется: YAML schema completion + "
             "diagnostics через DSL Linter. Integration test pygls test-client. "
             "default-OFF до LSP smoke-test."
@@ -195,9 +186,9 @@ class Sprint19DXFlags(BaseSettings):
 
     testkit_public_api: bool = Field(
         default=True,
-        title="K5 S19 W3: src/testkit/ public API для extensions/plugin authors (S-L10-1)",
+        title="Src/testkit/ public API для extensions/plugin authors (S-L10-1)",
         description=(
-            "K5 Sprint 19 Wave 3 (PLAN.md V22 §S19 W14, S-L10-1). Owner: K5 DX. "
+            "(PLAN.md V22, S-L10-1). "
             "При True src/testkit/ (NEW) предоставляет public API: RouteRunner, WorkflowRunner, "
             "MockCapabilityGateway, FakeWorkflowBackend, recorder/replay fixtures, "
             "assert_audit_event, assert_metric_recorded. Документация в docs/testkit/. "

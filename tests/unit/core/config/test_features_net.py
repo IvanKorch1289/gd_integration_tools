@@ -1,4 +1,4 @@
-"""Unit tests for src.backend.core.config.features.net (T1.3.5 split).
+"""Unit tests for src.backend.core.config.features.net (split).
 
 ``connection_reuse_manager`` удалён (vaporware — сам класс
 не реализован, см. S204 retro-audit B21; idle-ping перенесён в
@@ -51,7 +51,7 @@ class TestNetFlagsComposition:
         assert not hasattr(feature_flags, "connection_reuse_manager")
         assert (
             feature_flags.metering_per_host is True
-        )  # default=True per code (sync) # default-OFF feature flag
+        )  # default=True per code (sync)  # default-OFF feature flag
 
     def test_feature_flags_class_mro(self) -> None:
         from src.backend.core.config.features import FeatureFlags

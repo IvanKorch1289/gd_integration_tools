@@ -1,8 +1,9 @@
-"""regression-тесты для ``from_sse``/``from_sse_multi`` builders.
+"""Regression-тесты для ``from_sse``/``from_sse_multi`` builders.
 
+Создал ``from_sse`` builder — но **broken** (использовал
 ``_source_obj=`` kwarg, который ``RouteBuilder.__init__`` не принимал;
 ``cls(route_id, source=..., _source_obj=...)`` → TypeError на runtime).
-фикс через ``object.__setattr__`` (поскольку ``__slots__=``),
+Фикс через ``object.__setattr__`` (поскольку ``__slots__=()``),
 + новый ``from_sse_multi`` для subscribe N SSE streams параллельно.
 
 Что тестируем:
@@ -15,7 +16,7 @@
 
 NB: integration с ``RouteBuilder`` не тестируется намеренно, т.к.
 ``RouteBuilder.__init__`` имеет pre-existing bug (TypeError on cls()).
-отдельная задача фикс ``RouteBuilder``.
+Отдельная задача фикс ``RouteBuilder``.
 """
 
 from __future__ import annotations

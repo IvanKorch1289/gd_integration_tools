@@ -21,7 +21,7 @@ calls ``enforce_tool_policy(tool_name, current_policy)`` before invoke.
 
 **Backward compat** (P0-NEW-5): если ``spec.tools.whitelist`` и
 ``spec.tools.blacklist`` оба empty → **deny-all** per ``spec.allow_all_tools``
-(default ``False``). backward compat: pre-S209 policies должны
+(default ``False``). Backward compat: pre-S209 policies должны
 явно установить ``allow_all_tools=True`` для opt-in allow-all.
 """
 

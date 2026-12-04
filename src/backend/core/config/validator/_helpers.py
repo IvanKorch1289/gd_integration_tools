@@ -1,4 +1,4 @@
-"""Shared helpers для validator package.
+"""Shared helpers для validator package (extraction).
 
 Original validator.py defined эти symbols inline before the ConfigValidator
 class. После decomp в 3 mixin files, shared symbols должны быть в

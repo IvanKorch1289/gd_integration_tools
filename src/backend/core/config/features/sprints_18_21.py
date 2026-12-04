@@ -1,26 +1,29 @@
-"""feature-flags (T1.3.20 split from core.config.features.__init__).
+"""Флаги функциональности: security, multi-tenancy, observability и sandbox.
 
-Извлечено 18 flags:
-- Operational + Security GAP Carryover (10):
-  - waf_strict_zero_allowlist
-  - failing_tests_quarantined_off
-  - sandbox_amortised_final (ADR-NEW-6 / B-4)
-  - core_entities_legacy_off
-  - eventbus_dsl_enabled (V22 NEW)
-  - langfuse_production_wired
-  - opa_runtime_query_enabled (S-L8-1/S-L8-2)
-  - multi_tenant_rate_limit_enabled (Gateway-centralization)
-  - pii_response_middleware_enabled (S-L8-4)
-  - per_route_timeout_enabled (Gateway-centralization gap)
-- Resilience & Multi-tenancy (8):
-  - rls_postgres_enforce (B-03/G-08, ADR-NEW-12)
-  - tenant_cache_prefix_enabled (B-03 closure)
-  - rpa_resilience_wrapper_enabled (B-02 closure, ADR-NEW-13)
-  - scheduler_dlq_enabled (G-09 closure)
-  - webhook_resilience_policy_enabled (G-07 closure)
-  - desktop_rpa_session_pool_enabled (F-12/B-09 closure)
-  - browser_cookies_redis_persist (G-06 closure)
-  - workflow_state_sqlite_persist (B-05 closure, ADR-NEW-14)
+Поля — default-OFF; переменная окружения = ``FEATURE_<ИМЯ_ПОЛЯ>``.
+Миксин ``Sprints1821Flags`` входит в :class:`FeatureFlags` через множественное наследование.
+
+Operational + Security GAP Carryover:
+- ``waf_strict_zero_allowlist``
+- ``failing_tests_quarantined_off``
+- ``sandbox_amortised_final`` (ADR-NEW-6 / B-4)
+- ``core_entities_legacy_off``
+- ``eventbus_dsl_enabled`` (V22 NEW)
+- ``langfuse_production_wired``
+- ``opa_runtime_query_enabled``
+- ``multi_tenant_rate_limit_enabled`` (Gateway-centralization)
+- ``pii_response_middleware_enabled``
+- ``per_route_timeout_enabled`` (Gateway-centralization gap)
+
+Resilience & Multi-tenancy:
+- ``rls_postgres_enforce`` (B-03/G-08, ADR-NEW-12)
+- ``tenant_cache_prefix_enabled`` (B-03 closure)
+- ``rpa_resilience_wrapper_enabled`` (B-02 closure, ADR-NEW-13)
+- ``scheduler_dlq_enabled`` (G-09 closure)
+- ``webhook_resilience_policy_enabled`` (G-07 closure)
+- ``desktop_rpa_session_pool_enabled`` (F-12/B-09 closure)
+- ``browser_cookies_redis_persist`` (G-06 closure)
+- ``workflow_state_sqlite_persist`` (B-05 closure, ADR-NEW-14)
 """
 
 from __future__ import annotations
@@ -30,20 +33,7 @@ from pydantic_settings import BaseSettings, SettingsConfigDict
 
 
 class Sprints1821Flags(BaseSettings):
-    """Operational+Security GAP Carryover + Resilience & Multi-tenancy.
-
-    Owner: K1 Security, K2 Resilience+Quality, K3 DSL/Routes/RPA/Workflow,
-    K4 AI/Data, K5 Frontend/Ops.
-
-    P, извлечено из monolithic ``core.config.features.FeatureFlags``.
-
-    Re-export в ``__init__.py``:
-        from src.backend.core.config.features.sprints_18_21 import Sprints1821Flags
-        class FeatureFlags(..., Sprints1821Flags, ...):
-            ...
-
-    Env-var prefix: ``FEATURE_``.
-    """
+    """Security, multi-tenancy, observability и sandbox — mixin :class:`FeatureFlags`."""
 
     model_config = SettingsConfigDict(env_prefix="FEATURE_", extra="forbid")
 
@@ -82,12 +72,12 @@ class Sprints1821Flags(BaseSettings):
             return not prod_value
         return prod_value if app_env == "production" else not prod_value
 
-    # ─── — Operational + Security GAP Carryover (backbone) ──────
+    # ─── Operational + Security GAP Carryover (backbone) ──────
     waf_strict_zero_allowlist: bool = Field(
         default=True,
-        title="K1 S18 W1: WAF strict — нулевой allowlist (все :external через make_http_client)",
+        title="WAF strict — нулевой allowlist (все :external через make_http_client)",
         description=(
-            "K1 Sprint 18 Wave 1 (PLAN.md V22 §S18). Owner: K1 Security. "
+            "(PLAN.md V22). "
             "При True tools/check_waf_coverage.py требует пустой allowlist; "
             "23 callsites из tools/check_waf_coverage_allowlist.txt должны быть "
             "мигрированы на OutboundHttpClient через core.net.make_http_client(). "
@@ -99,9 +89,9 @@ class Sprints1821Flags(BaseSettings):
 
     failing_tests_quarantined_off: bool = Field(
         default=True,
-        title="K2 S18 W2: failing tests quarantine off (~91 pre-existing tests triage)",
+        title="Failing tests quarantine off (~91 pre-existing tests triage)",
         description=(
-            "K2 Sprint 18 Wave 2 (PLAN.md V22 §S18). Owner: K2 Resilience+Quality. "
+            "(PLAN.md V22). "
             "При True CI требует zero quarantined pre-existing failing tests; "
             "каждый тест должен быть либо fix / либо xfail-с-ADR / либо skip-под-FF. "
             "default-OFF до завершения triage ~91 теста (coverage ratchet 50→70%)."
@@ -110,9 +100,9 @@ class Sprints1821Flags(BaseSettings):
 
     sandbox_amortised_final: bool = Field(
         default=True,
-        title="K1 S18 W5: plugin trust 2-tier (Tier-A signed / Tier-B sandboxed) — ADR-NEW-6",
+        title="Plugin trust 2-tier (Tier-A signed / Tier-B sandboxed) — ADR-NEW-6",
         description=(
-            "K1 Sprint 18 Wave 5 (ADR-NEW-6 / B-4, PLAN.md V22 §S18). Owner: K1 Security. "
+            "(ADR-NEW-6 / B-4, PLAN.md V22). "
             "При True plugin.toml::trust_tier = 'A' | 'B' обязателен. Tier-A (signed by "
             "org-CA cosign) — runtime sandbox disabled; isolation через capability-gate "
             "+ code-review CI + supply-chain. Tier-B (untrusted/external) — strict e2b/"
@@ -123,31 +113,31 @@ class Sprints1821Flags(BaseSettings):
 
     core_entities_legacy_off: bool = Field(
         default=True,
-        title="K3 S18 W3: core_entities legacy removal (users/orders/orderkinds final cleanup)",
+        title="core_entities legacy removal (users/orders/orderkinds final cleanup)",
         description=(
-            "K3 Sprint 18 Wave 3 (PLAN.md V22 §S18). Owner: K3 Routes. "
+            "(PLAN.md V22). "
             "При True services/core/{users.py,orders.py,orderkinds.py} удаляются; "
-            "все импортёры переключены на extensions/core_entities/ (S17 W3 carryover). "
+            "все импортёры переключены на extensions/core_entities/ (carryover). "
             "default-OFF до 0 импортов legacy путей в src/backend/."
         ),
     )
 
     eventbus_dsl_enabled: bool = Field(
         default=True,
-        title="K3 S18 W4: RouteBuilder .to_eventbus()/.from_eventbus() DSL",
+        title="RouteBuilder .to_eventbus()/.from_eventbus() DSL",
         description=(
-            "K3 Sprint 18 Wave 4 (V22 NEW, PLAN.md §S18). Owner: K3 DSL. "
+            "(V22 NEW, PLAN.md). "
             "При True активирует RouteBuilder.to_eventbus(topic, payload_ref) + "
             ".from_eventbus(topic_pattern, ack_mode) + 2 step-type (eventbus_publish / "
-            "eventbus_subscribe). EventBus production backend — S19 W12 (R1.8)."
+            "eventbus_subscribe). EventBus production backend — (R1.8)."
         ),
     )
 
     langfuse_production_wired: bool = Field(
         default=True,
-        title="K4 S18 W1: LangFuse production wiring + cost dashboard",
+        title="LangFuse production wiring + cost dashboard",
         description=(
-            "K4 Sprint 18 Wave 1 (PLAN.md V22 §S18). Owner: K4 AI/Data. "
+            "(PLAN.md V22). "
             "При True LangFuse callbacks v3 подключены в production (ai_workflow_handlers "
             "rag_query/multi_agent_supervisor/e2b_execute); AI cost dashboard собирает "
             "tokens × cost_usd per tenant/workflow. default-OFF до staging-smoke "
@@ -157,9 +147,9 @@ class Sprints1821Flags(BaseSettings):
 
     opa_runtime_query_enabled: bool = Field(
         default=True,
-        title="K1 S18 W3: OPA runtime-query + Casbin tenant-scoped enforcer (S-L8-1/S-L8-2)",
+        title="OPA runtime-query + Casbin tenant-scoped enforcer (S-L8-1/S-L8-2)",
         description=(
-            "K1 Sprint 18 Wave 3 (PLAN.md V22 §S18, S-L8-1, S-L8-2). Owner: K1 Security. "
+            "(PLAN.md V22, S-L8-1, S-L8-2). "
             "При True CapabilityPolicy интегрирован с Casbin tenant-scoped enforcer; "
             "AuthorizationGateway.opa_step() выполняет runtime-query к OPA-серверу; "
             "политики живут в infrastructure/policy/opa/policies/*.rego. "
@@ -171,13 +161,13 @@ class Sprints1821Flags(BaseSettings):
         default_factory=lambda: Sprints1821Flags._env_aware_default(
             env_var_name="FEATURE_MULTI_TENANT_RATE_LIMIT_ENABLED", prod_value=True
         ),
-        title="K5 S18 W1: global rate-limit middleware (fastapi-limiter + per-tenant)",
+        title="Global rate-limit middleware (fastapi-limiter + per-tenant)",
         description=(
-            "K5 Sprint 18 Wave 1 (PLAN.md V22 §S18, P0 Gateway-centralization). "
-            "Owner: K5 Frontend/Ops. При True entrypoints/middlewares/global_rate_limit.py "
+            "(PLAN.md V22  Gateway-centralization). "
+            "При True entrypoints/middlewares/global_rate_limit.py "
             "RateLimitMiddleware активна: global default + per-route override + per-tenant "
             "namespace через Casbin/OPA. Базируется на fastapi-limiter (Redis backend). "
-            "S88 W1 (V2 P0 #5 HIGH): env-aware default — production → True, "
+            "(V2 P0 #5 HIGH): env-aware default — production → True, "
             "development/staging → False. Override через "
             "FEATURE_MULTI_TENANT_RATE_LIMIT_ENABLED env var."
         ),
@@ -185,14 +175,14 @@ class Sprints1821Flags(BaseSettings):
 
     pii_response_middleware_enabled: bool = Field(
         default=True,
-        title="K3 S18 W1: PIIMaskingResponseMiddleware (S-L8-4) — глобальная маскировка JSON-ответов",
+        title="PIIMaskingResponseMiddleware (S-L8-4) — глобальная маскировка JSON-ответов",
         description=(
-            "K3 Sprint 18 Wave 1 (PLAN.md V22 §S18 W5, S-L8-4). Owner: K3 DSL/Routes. "
+            "(PLAN.md V22, S-L8-4). "
             "При True entrypoints/middlewares/pii_masking_response.py применяет "
             "core.security.pii_masker.default_masker к JSON-телам ответов на "
             "configurable path patterns (8 типов PII: jwt/iban/snils/card/passport/"
             "email/inn/phone). Унифицирует с DSL processor mask_pii и audit PII "
-            "masking (foundation для S22 W1 A-07 PII Masker Unification). "
+            "masking (foundation для A-07 PII Masker Unification). "
             "default-OFF до интеграции с RequestContext + smoke-test на realistic "
             "API path matrix."
         ),
@@ -200,10 +190,10 @@ class Sprints1821Flags(BaseSettings):
 
     per_route_timeout_enabled: bool = Field(
         default=True,
-        title="K3 S18 W2: per-route timeout (route.toml [timeout] + DSL .policy.timeout)",
+        title="Per-route timeout (route.toml [timeout] + DSL .policy.timeout)",
         description=(
-            "K3 Sprint 18 Wave 2 (PLAN.md V22 §S18 W6, P0 Gateway-centralization gap). "
-            "Owner: K3 DSL/Routes. При True TimeoutMiddleware читает per-route "
+            "(PLAN.md V22  Gateway-centralization gap). "
+            "При True TimeoutMiddleware читает per-route "
             "registry (path-prefix → total seconds) и применяет route-specific cap "
             "вместо global settings.secure.request_timeout. Fallback на global "
             "default при отсутствии match. Source-of-truth: "
@@ -214,12 +204,12 @@ class Sprints1821Flags(BaseSettings):
         ),
     )
 
-    # ─── — Resilience & Multi-tenancy ───────────────────────────
+    # ─── Resilience & Multi-tenancy ───────────────────────────
     rls_postgres_enforce: bool = Field(
         default=True,
-        title="K1 S21 W1: PostgreSQL Row-Level Security + SET LOCAL tenant_id",
+        title="PostgreSQL Row-Level Security + SET LOCAL tenant_id",
         description=(
-            "K1 Sprint 21 Wave 1 (B-03/G-08, ADR-NEW-12). Owner: K1 Security. "
+            "(B-03/G-08, ADR-NEW-12). "
             "Активирует Alembic-policy ENABLE ROW LEVEL SECURITY на tenant-aware "
             "таблицах (начало: workflow_instance) + SQLAlchemy event listener "
             "SET LOCAL app.tenant_id из current_tenant() ContextVar на каждом "
@@ -231,9 +221,9 @@ class Sprints1821Flags(BaseSettings):
 
     tenant_cache_prefix_enabled: bool = Field(
         default=True,
-        title="K1 S21 W2: TenantCacheBackend wrapper с auto-prefix tenant:{id}:",
+        title="TenantCacheBackend wrapper с auto-prefix tenant:{id}:",
         description=(
-            "K1 Sprint 21 Wave 2 (B-03 closure). Owner: K1 Security. "
+            "(B-03 closure). "
             "Активирует infrastructure/cache/tenant_wrapper.py::TenantCacheBackend — "
             "auto-prefix всех cache-keys через tenant ContextVar. "
             "При False — wrapping no-op (прямая делегация в underlying backend)."
@@ -246,9 +236,9 @@ class Sprints1821Flags(BaseSettings):
 
     rpa_resilience_wrapper_enabled: bool = Field(
         default=True,
-        title="K2 S21 W3: RPACallPolicy единый resilience-фасад для RPA/CDC/FileWatcher",
+        title="RPACallPolicy единый resilience-фасад для RPA/CDC/FileWatcher",
         description=(
-            "K2 Sprint 21 Wave 3 (B-02 closure, ADR-NEW-13). Owner: K2 Resilience. "
+            "(B-02 closure, ADR-NEW-13). "
             "Активирует core/resilience/rpa_policy.py::RPACallPolicy — композиция "
             "tenacity retry + circuit breaker + DLQ для browser_pool/cdc/file_watcher/"
             "webhook_scheduler/desktop_rpa_client. При False — call-сайты используют "
@@ -262,9 +252,9 @@ class Sprints1821Flags(BaseSettings):
 
     scheduler_dlq_enabled: bool = Field(
         default=True,
-        title="K2 S21 W4: APScheduler EVENT_JOB_ERROR → DLQ writer (G-09)",
+        title="APScheduler EVENT_JOB_ERROR → DLQ writer (G-09)",
         description=(
-            "K2 Sprint 21 Wave 4 (G-09 closure). Owner: K2 Resilience. "
+            "(G-09 closure). "
             "Активирует infrastructure/scheduler/dlq.py — listener для "
             "EVENT_JOB_ERROR пишет failed job в DLQWriter с kind='scheduler_job'. "
             "Admin endpoint /admin/scheduler/dlq (list/retry/delete) — RBAC OPERATOR/SUPER_ADMIN. "
@@ -274,9 +264,9 @@ class Sprints1821Flags(BaseSettings):
 
     webhook_resilience_policy_enabled: bool = Field(
         default=True,
-        title="K2 S21 W5: WebhookSink + webhook_scheduler через RPACallPolicy (G-07)",
+        title="WebhookSink + webhook_scheduler через RPACallPolicy (G-07)",
         description=(
-            "K2 Sprint 21 Wave 5 (G-07 closure). Owner: K2 Resilience. "
+            "(G-07 closure). "
             "Активирует обёртку send()/execute_webhook() через RPACallPolicy — "
             "tenacity retry + circuit breaker per-host + DLQ при исчерпании budget. "
             "При False — webhook вызовы используют legacy try/except (события теряются). "
@@ -286,9 +276,9 @@ class Sprints1821Flags(BaseSettings):
 
     desktop_rpa_session_pool_enabled: bool = Field(
         default=True,
-        title="K3 S21 W6: DesktopRPASessionPool persistent httpx-AsyncClient (F-12/B-09)",
+        title="DesktopRPASessionPool persistent httpx-AsyncClient (F-12/B-09)",
         description=(
-            "K3 Sprint 21 Wave 6 (F-12 + B-09 closure). Owner: K3 RPA. "
+            "(F-12 + B-09 closure). "
             "Активирует services/rpa/desktop_session_pool.py — pool persistent "
             "httpx-clients с session affinity по app_name, auto-reconnect на stale "
             "handle, TTL 30 min через TaskRegistry. При False — DesktopRpaClient "
@@ -301,9 +291,9 @@ class Sprints1821Flags(BaseSettings):
 
     browser_cookies_redis_persist: bool = Field(
         default=True,
-        title="K3 S21 W7: Browser session cookies persistence через Redis hash (G-06)",
+        title="Browser session cookies persistence через Redis hash (G-06)",
         description=(
-            "K3 Sprint 21 Wave 7 (G-06 closure). Owner: K3 RPA. "
+            "(G-06 closure). "
             "Активирует services/rpa/browser_pool.py::save_cookies/restore_cookies "
             "через Redis hash 'browser:session:{tenant}:{user}:{domain}' c TTL 24h. "
             "При False — каждый acquire() = новый login (S-L5-2). "
@@ -315,9 +305,9 @@ class Sprints1821Flags(BaseSettings):
 
     workflow_state_sqlite_persist: bool = Field(
         default=True,
-        title="K3 S21 W8: WorkflowState SQLAlchemy + saga compensating persistence (ADR-NEW-14)",
+        title="WorkflowState SQLAlchemy + saga compensating persistence (ADR-NEW-14)",
         description=(
-            "K3 Sprint 21 Wave 8 (B-05 closure, ADR-NEW-14, carryover S17 K-OPS-1). "
+            "(B-05 closure, ADR-NEW-14, carryover K-OPS-1). "
             "Owner: K3 Workflow. "
             "Активирует infrastructure/workflow/saga_state.py::WorkflowState SQLAlchemy "
             "model + WorkflowStateRepository (save/load/list_compensating) + alembic "

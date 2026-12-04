@@ -1,4 +1,4 @@
-"""Tests для ForkJoinProcessor + DSL builder fork_join."""
+"""Tests для ForkJoinProcessor + DSL builder fork_join()."""
 
 from __future__ import annotations
 

@@ -1,8 +1,8 @@
 """EmbeddingProviderRegistry — параллельный реестр без правки фабрики.
 
-рефакторит ``services/ai/embedding_providers.py`` целиком; до того
+Рефакторит ``services/ai/embedding_providers.py`` целиком; до того
 момента BGE-провайдер и любые новые провайдеры регистрируются здесь.
-Существующая фабрика ``get_embedding_provider`` НЕ правится (
+Существующая фабрика ``get_embedding_provider()`` НЕ правится (
 ``fallback_factory()`` staticmethod удалён — мёртвый код, 0 callers).
 """
 

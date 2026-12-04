@@ -151,7 +151,7 @@ class PolicyResolver:
     async def resolve_specific(
         self, workflow_id: str, tenant_id: str
     ) -> AIPolicySpec | None:
-        """specificity-based resolver (P0-C improvement).
+        """Specificity-based resolver (P0-C improvement).
 
         В отличие от :meth:`resolve` (first match wins), этот method
         выбирает MOST specific match по pattern specificity:

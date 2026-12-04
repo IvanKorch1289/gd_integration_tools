@@ -1,6 +1,6 @@
 """WorkflowContinueAsNewProcessor.
 
-имплементация Temporal best practice "Continue-As-New".
+Имплементация Temporal best practice "Continue-As-New".
 
 Используется для предотвращения роста Event History в долгоживущих workflow.
 Рекомендация Temporal: не превышать несколько тысяч событий в одном Execution.
@@ -28,7 +28,7 @@ if TYPE_CHECKING:
 _logger = get_logger("dsl.workflow.continue_as_new")
 
 
-# D-AUDIT-505 — register 4 workflow processors via @processor decorator
+# D-AUDIT-505 — register 4 workflow processors via @processor() decorator
 @processor(
     "workflow_continue_as_new",
     namespace="core",

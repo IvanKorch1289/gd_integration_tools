@@ -3,13 +3,14 @@
 Sub-modules:
 - redis: re-export of infrastructure.clients.storage.redis.get_redis_client
 
+Добавлены single entry points для объектного хранилища
 через DI providers — extensions могут получать ``StorageFacade``
 без прямого импорта из ``services.storage.facade`` (boundary rule).
 """
 
 from __future__ import annotations
 
-# S36-W23: re-export DI providers для single entry point
+# Re-export DI providers для single entry point
 from src.backend.core.di.providers import (
     get_object_storage_provider,
     get_storage_facade_provider,

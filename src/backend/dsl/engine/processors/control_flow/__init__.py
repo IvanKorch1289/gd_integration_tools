@@ -1,4 +1,4 @@
-"""Control-flow processors package.
+"""Control-flow processors package (decomp from control_flow.py 628 LOC).
 
 8 classes + 4 helpers decomposed в 4 files (per control-flow concept):
 - ``choice.py``: ChoiceBranch, ChoiceProcessor, _normalize_choice_branches

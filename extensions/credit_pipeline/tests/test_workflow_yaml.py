@@ -1,7 +1,5 @@
 # ruff: noqa: S101
-"""Smoke-тест YAML workflow credit_assessment (Team T3).
-
-Wave: ````.
+"""Smoke-тест YAML workflow credit_assessment.
 
 Тест проверяет наличие YAML, корректность парсинга, обязательные секции
 (steps[] per B-101 schema fix) и правильность wave-связки.

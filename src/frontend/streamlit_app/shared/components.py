@@ -1,6 +1,6 @@
 """Общие UI components и helpers для Streamlit pages.
 
-Consolidates patterns repeated across 66+ pages (per audit):
+Consolidates patterns repeated across 66+ pages:
 - setup_page(): replaces 5-line st.set_page_config boilerplate
 - metric_row(): replaces 3-column st.metric pattern (36 pages)
 - dataframe_view(): replaces st.dataframe with consistent styling

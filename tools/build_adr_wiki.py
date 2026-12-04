@@ -56,7 +56,7 @@ def _parse_adr(path: Path) -> dict[str, str] | None:
     date_m = _DATE_RE.search(src)
     date_str = date_m.group(1) if date_m else "—"
 
-    # Sprint: первое "S## W##" в status line (e.g., "" или "")
+    # Спринт: первое «S## W##» в status line (например, «S40 W1» или «Sprint NN W1»).
     sprint_m = _SPRINT_RE.search(status)
     sprint = f"S{sprint_m.group(1)} W{sprint_m.group(2)}" if sprint_m else "—"
 

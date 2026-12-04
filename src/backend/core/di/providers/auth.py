@@ -23,7 +23,7 @@ if TYPE_CHECKING:
 _overrides: dict[str, Any] = {}
 
 
-# ───────────────: entrypoints/api/dependencies — auth ───────────────
+# ─────────────── entrypoints/api/dependencies — auth ───────────────
 
 
 def get_api_key_manager_provider() -> Any:
@@ -240,7 +240,7 @@ __all__ = (
 )
 
 
-# ───────────────: AD/LDAP directory client provider ────────────
+# ─────────────── AD/LDAP directory client provider ────────────
 
 
 def get_ad_directory_client_provider() -> Any:
@@ -273,7 +273,7 @@ def set_ad_directory_client_provider(factory: Any) -> None:
         _overrides["ad_directory_client_factory"] = factory
 
 
-# ───────────────: core → services.security layer bridge ──────────────
+# ─────────────── core → services.security layer bridge ──────────────
 
 
 def get_security_facade_provider() -> Any:

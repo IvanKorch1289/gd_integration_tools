@@ -1,6 +1,6 @@
 """Web Automation DSL процессоры — navigate, click, fill, extract, screenshot.
 
-.. deprecated: P4-A
+.. deprecated:: legacy-модуль; каноническая реализация — rpa_browser
     Этот модуль deprecated. Playwright-based canonical implementation —
     ``src.backend.dsl.engine.processors.rpa_browser`` (импортируется
     из ``processors.__init__`` под именами NavigateProcessor,
@@ -37,7 +37,7 @@ _warn_logger.warning(
 # (например через transitive import chain). Перенесён в __init__
 # классов NavigateProcessor/ClickProcessor/ExtractProcessor/ScreenshotProcessor
 # — emit только при реальной инстанциировании. FillFormProcessor и
-# RunScenarioProcessor остаются до Sprint 180+ (см. модульный docstring).
+# RunScenarioProcessor остаются (см. модульный docstring).
 _DEPRECATION_MSG = (
     "dsl.engine.processors.web module is deprecated; "
     "use dsl.engine.processors.rpa_browser for Playwright-based web automation. "

@@ -1,4 +1,4 @@
-"""Unit-тесты для S64 W2 — scheduler leader election.
+"""Unit-тесты для scheduler leader election.
 
 Проверяет:
 
@@ -19,7 +19,7 @@ Integration test с реальным Redis — manual через ``make test-int
 
 TD-0247: тест stubs ``redis_lock`` через importlib hack, но
 ``redis_lock.acquire`` теперь — это ``@asynccontextmanager`` decorated
-function (refactor), и его mock через ``redis_lock.lock`` стал
+function, и его mock через ``redis_lock.lock`` стал
 invalid. Чтобы починить, нужно либо (a) переписать test без
 importlib-hack и использовать ``patch.object(redis_lock, 'acquire')``, либо
 (b) обновить ``_load_setup_infra_isolated`` чтобы не подменять
@@ -166,7 +166,7 @@ def mock_distributed_lock() -> object:  # type: ignore[valid-type]
     """Подменяет ``distributed_lock`` в исходном модуле redis_lock на stub.
 
     ВАЖНО: ``distributed_lock`` импортируется function-local внутри
-    ``_start_scheduler_with_leader_election`` (lesson
+    ``_start_scheduler_with_leader_election()`` (lesson
     function-local import → patch must target source module, not
     consumer). Patch на ``src.backend.infrastructure.clients.storage.redis_lock.distributed_lock``.
     """
@@ -182,7 +182,7 @@ def mock_distributed_lock() -> object:  # type: ignore[valid-type]
 def mock_scheduler_manager(monkeypatch: pytest.MonkeyPatch) -> object:  # type: ignore[valid-type]
     """Подменяет ``get_scheduler_manager()`` на mock с start/stop.
 
-    scheduler декомпозирован в setup_infra/scheduler_leader.py,
+    Scheduler декомпозирован в setup_infra/scheduler_leader.py,
     который импортирует ``get_scheduler_manager`` напрямую из
     ``infrastructure.scheduler.scheduler_manager`` (не через setup_infra
     re-export). Поэтому patch'им source-of-truth, а не setup_infra.

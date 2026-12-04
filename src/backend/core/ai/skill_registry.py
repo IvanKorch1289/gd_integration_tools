@@ -96,8 +96,8 @@ class SkillRegistry:
     diff (old vs new) и unregister/register changes (target ≤ 2s reload).
 
     Notes:
-        Scaffold-методы поднимают ``NotImplementedError`` до полной
-        реализации в S26 W5.
+        Scaffold-методы поднимают ``NotImplementedError`` (полная
+        реализации.
 
     """
 

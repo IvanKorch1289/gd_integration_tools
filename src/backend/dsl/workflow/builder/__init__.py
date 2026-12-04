@@ -1,10 +1,10 @@
-"""WorkflowBuilder package.
+"""WorkflowBuilder package (decomp from builder.py 554 LOC).
 
 21 methods decomposed в 6 mixin files (restore):
 - ``sla_mixin.py`` (2): sla, activity
 - ``workflow_mixin.py`` (2): saga, build
 - ``wait_mixin.py`` (3): wait_for_signal, sleep, sensor
-- ``gateway_mixin.py`` (3): gateway_xor, gateway_and, gateway_or [ restore]
+- ``gateway_mixin.py`` (3): gateway_xor, gateway_and, gateway_or  [ restore]
 - ``ai_mixin.py`` (1): invoke_agent (BIG 66 LOC)
 - ``lifecycle_mixin.py`` (6): reflect, checkpoint, guardrail, pause, resume, escalate
 
@@ -40,18 +40,20 @@ if TYPE_CHECKING:
     pass
 
 from src.backend.dsl.workflow.builder.ai_mixin import (
-    AiAgentMixin,  # MRO as AiAgentMixin # MRO
+    AiAgentMixin,  # MRO as AiAgentMixin  # MRO
 )
 from src.backend.dsl.workflow.builder.gateway_mixin import (
     GatewayMixin,  # restore: BPMN gateway DSL (P0 #8 + #9)
 )
 from src.backend.dsl.workflow.builder.lifecycle_mixin import LifecycleMixin  # MRO
-from src.backend.dsl.workflow.builder.sla_mixin import SlaMixin  # MRO as SlaMixin # MRO
+from src.backend.dsl.workflow.builder.sla_mixin import (
+    SlaMixin,  # MRO as SlaMixin  # MRO
+)
 from src.backend.dsl.workflow.builder.wait_mixin import (
-    WaitMixin,  # MRO as WaitMixin # MRO
+    WaitMixin,  # MRO as WaitMixin  # MRO
 )
 from src.backend.dsl.workflow.builder.workflow_mixin import (
-    WorkflowMixin,  # MRO as WorkflowMixin # MRO
+    WorkflowMixin,  # MRO as WorkflowMixin  # MRO
 )
 
 __all__ = ("SagaBuilder", "WorkflowBuilder")
@@ -122,7 +124,7 @@ class WorkflowBuilder(
     def version(self, ver: str) -> Self:
         """Установить semver-версию workflow (например, ``"2.1"``).
 
-        builder now пробрасывает user-supplied version в
+        Builder now пробрасывает user-supplied version в
         ``WorkflowDeclaration.version`` через ``build()``. Без этого
         вызова версия всегда была default ``"1.0"``.
         """

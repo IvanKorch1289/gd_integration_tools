@@ -22,7 +22,7 @@ def reset_store():
 
 @pytest.fixture
 def client():
-    # inject super_admin role via HTTP middleware to bypass
+    # Inject super_admin role via HTTP middleware to bypass
     # require_admin() (same pattern as test_admin_scheduler_dlq.py,
     # test_admin_model_registry.py).
     app = FastAPI()

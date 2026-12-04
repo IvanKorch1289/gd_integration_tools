@@ -1,1 +1,1 @@
-"""Unit-тесты YAML-blueprints (Team T4)."""
+"""Unit-тесты YAML-blueprints."""

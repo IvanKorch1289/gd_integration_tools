@@ -188,7 +188,7 @@ class ExternalDatabaseItemSettings(BaseModel):
         default=None,
         title="Pool pre-ping override",
         description=(
-            "Sprint 6 K2: переопределение SQLAlchemy ``pool_pre_ping`` для "
+            "Переопределение SQLAlchemy ``pool_pre_ping`` для "
             "конкретного external connection. None — используется defaults "
             "из registry. True/False — explicit override."
         ),

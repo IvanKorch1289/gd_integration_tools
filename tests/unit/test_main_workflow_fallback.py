@@ -1,6 +1,6 @@
 """Regression-блокировка для app-side workflow auto-register fallback.
 
-NEW-9 fix (2026-08-14) добавил ``_auto_register_workflows_fallback``
+NEW-9 fix (2026-08-14) добавил ``_auto_register_workflows_fallback()``
 в ``src/backend/main.py`` — синхронный fallback на случай, когда lifespan
 bootstrap не вызвал ``start_workflow_runtime()`` (PluginLoader не bootstrap'нут).
 

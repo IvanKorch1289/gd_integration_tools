@@ -1,4 +1,4 @@
-"""Unit tests for :class:`PipelineStepsMixin` (.1b).
+"""Unit tests for :class:`PipelineStepsMixin`.
 
 Эти тесты фокусируются на mixin-методах напрямую, без участия фасада
 :class:`AIGateway`. (``test_gateway_pipeline.py``) уже покрыл
@@ -261,7 +261,7 @@ async def test_check_capability_no_gate_fails_closed_in_production() -> None:
 async def test_check_capability_no_gate_allows_in_dev(
     monkeypatch: pytest.MonkeyPatch,
 ) -> None:
-    """dev (ai_policy_enforce=False) → backward-compat silent allow."""
+    """Dev (ai_policy_enforce=False) → backward-compat silent allow."""
     mixin = _make_mixin()
     req = AIRequest(
         workflow_id="wf", tenant_id="t", correlation_id="c", prompt_inline="hi"
@@ -332,7 +332,7 @@ async def test_input_sanitizers_no_sanitizer_returns_prompt(
 
     Тест патчит presidio-резолв чтобы вернуть None (имитация «Presidio недоступен»).
 
-    patch target moved from
+    (follow-up): patch target moved from
     ``src.backend.services.ai.pii.presidio_analyzer.get_presidio_sanitizer_adapter``
     to ``src.backend.core.api.extensions.get_presidio_sanitizer_adapter``
     after the facade consolidation.
@@ -393,7 +393,7 @@ async def test_input_sanitizers_runtime_error_failsoft_in_dev(
     caplog: pytest.LogCaptureFixture,
     monkeypatch: pytest.MonkeyPatch,
 ) -> None:
-    """dev (ai_policy_enforce=False) → fail-soft (original prompt)."""
+    """Dev (ai_policy_enforce=False) → fail-soft (original prompt)."""
     sanitizer = _FakeSanitizer(fail=True)
     mixin = _make_mixin(_sanitizer=sanitizer)
     monkeypatch.setattr(
@@ -430,7 +430,7 @@ async def test_input_sanitizers_generic_exception_fails_closed_in_production(
 async def test_input_sanitizers_generic_exception_failsoft_in_dev(
     basic_request: AIRequest, monkeypatch: pytest.MonkeyPatch
 ) -> None:
-    """dev (ai_policy_enforce=False) → fail-soft на original prompt."""
+    """Dev (ai_policy_enforce=False) → fail-soft на original prompt."""
 
     class _BadSanitizer:
         async def sanitize_async(self, text: str, **kwargs: Any) -> Any:
@@ -741,7 +741,7 @@ async def test_output_sanitizers_no_sanitizer_passthrough() -> None:
 
     Тест патчит presidio-резолв чтобы вернуть None (имитация «Presidio недоступен»).
 
-    S44 W27: patch target moved to ``core.api.extensions`` after S44 W2.
+    Patch target: ``core.api.extensions``.
     """
     mixin = _make_mixin()
     response = AIResponse(content="hello world")

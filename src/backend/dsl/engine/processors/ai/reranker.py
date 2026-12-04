@@ -5,7 +5,7 @@ Uses feature flag ``reranking_pipeline_enabled`` (default-OFF).
 
 Model: cross-encoder/ms-marco-MiniLM-L-12-v2 (HuggingFace).
 
-latency budget tracking — model.predict is timed and stored in
+Latency budget tracking — model.predict() is timed and stored in
 ``rerank_latency_ms`` exchange property; if it exceeds ``latency_budget_ms``
 (default 50 ms) a warning is logged and the budget is recorded in
 ``rerank_budget_exceeded``.
@@ -130,7 +130,7 @@ class RerankerProcessor(BaseProcessor):
             for doc in candidates
         ]
 
-        # latency budget tracking
+        # Latency budget tracking
         t0 = time.perf_counter()
         try:
             scores = model.predict(pairs)

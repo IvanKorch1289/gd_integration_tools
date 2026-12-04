@@ -98,7 +98,7 @@ class SchedulerManager:
         except Exception as exc:
             self.logger.warning("Scheduler observability bootstrap skipped: %s", exc)
 
-        # wire DLQ listener — without this, /admin/scheduler/dlq
+        # Wire DLQ listener — without this, /admin/scheduler/dlq
         # is unreachable (default store stays None).
         try:
             from src.backend.infrastructure.scheduler.dlq import attach_scheduler_dlq
@@ -174,7 +174,7 @@ class SchedulerManager:
                 except Exception as exc:
                     self.logger.error(f"Ошибка при удалении задачи '{job.id}': {exc!s}")
 
-    # ──: cron API для UI / admin REST ──
+    # ── cron API для UI / admin REST ──
 
     def schedule_cron(
         self,

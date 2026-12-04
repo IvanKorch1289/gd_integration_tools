@@ -1,4 +1,4 @@
-"""tests для 90_Реестр_Маршрутов.py (Registry Explorer page).
+"""Tests для 90_Реестр_Маршрутов.py (Registry Explorer page).
 
 Проверяем:
 - Файл существует.

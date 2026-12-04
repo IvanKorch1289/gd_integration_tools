@@ -1,4 +1,4 @@
-"""regression тесты для canonical ``DLQWriter`` path.
+"""Regression тесты для canonical ``DLQWriter`` path.
 
 Проверяет, что ``ClickHouseAuditService`` использует canonical
 :class:`DLQWriter` Protocol (через :meth:`set_dlq_writer` или

@@ -1,4 +1,4 @@
-"""тесты для VaultSecretProcessor (vault_read DSL step).
+"""Тесты для VaultSecretProcessor (vault_read DSL step).
 
 Сценарии:
     * Happy path: backend возвращает SecretValue → exchange.properties

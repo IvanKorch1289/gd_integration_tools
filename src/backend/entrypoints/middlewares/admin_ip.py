@@ -1,11 +1,11 @@
-"""Middleware для проверки IP-адреса пользователя.
+"""Middleware для проверки IP-адреса пользователя (pure ASGI).
 
 Поддерживает:
 * глобальные административные роуты (``secure.admin_ips`` / ``admin_routes``);
 * per-route IP-ограничения из :class:`IPRestrictionStore`;
 * runtime hot-reload через store (без рестарта приложения).
 
-использует no-raise pattern — 403
+Использует no-raise pattern — 403
 отправляется через send напрямую, не через raise HTTPException.
 """
 

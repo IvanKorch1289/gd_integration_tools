@@ -5,7 +5,7 @@
 ``Depends(get_default_rate_limiter())``. Identifier и callback — общие из
 ``core.decorators.limiting_callbacks``.
 
-миграция с ``pyrate_limiter.Limiter`` (in-memory, per-process)
+Миграция с ``pyrate_limiter.Limiter`` (in-memory, per-process)
 на ``unified_rate_limiter.RedisRateLimiter`` (multi-instance via Redis).
 Ponytail minimum: ``RedisLimiterAdapter`` реализует только ``try_acquire_async``
 для совместимости с ``fastapi_limiter.depends.RateLimiter``. ``get_rate_limiter``

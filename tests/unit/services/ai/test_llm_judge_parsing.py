@@ -1,4 +1,4 @@
-"""tests для Pydantic-based LLM-judge JSON parsing (замена кастомного extraction).
+"""Tests для Pydantic-based LLM-judge JSON parsing (замена кастомного extraction).
 
 Покрывает ``_JudgeResponse.model_validate_json`` — type-safe parsing
 с permissive defaults (отсутствующие поля → тихий default, как раньше).

@@ -1,7 +1,7 @@
 """Pure ASGI regression-тесты для BlockedRoutesMiddleware.
 
 Middleware блокирует запросы к путям, совпадающим с glob-паттернами
-в runtime_state ``blocked_routes``.: pure ASGI — 403
+в runtime_state ``blocked_routes``. Pure ASGI — 403
 отправляется напрямую через ``send()`` (НЕ raise, как было в
 BaseHTTPMiddleware версии).
 """
@@ -182,7 +182,7 @@ async def test_passes_through_non_http_scope() -> None:
 
 @pytest.mark.asyncio
 async def test_does_not_call_downstream_when_blocked() -> None:
-    """critical: при blocked path downstream НЕ вызывается."""
+    """Critical: при blocked path downstream НЕ вызывается."""
     app = AsyncMock()
 
     async def downstream(scope, receive, send):

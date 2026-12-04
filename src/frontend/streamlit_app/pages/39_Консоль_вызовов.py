@@ -81,7 +81,7 @@ async def _stream_invocation(
                 except json.JSONDecodeError:
                     chunks.append({"raw": raw})
     except (websockets.exceptions.WebSocketException, OSError) as exc:
-        # handshake/соединение/DNS/SSL; остальное (timeout,
+        # Handshake/соединение/DNS/SSL; остальное (timeout,
         # ConnectionClosedOK, JSONDecodeError) обработано выше.
         return chunks, f"{type(exc).__name__}: {exc}"
 

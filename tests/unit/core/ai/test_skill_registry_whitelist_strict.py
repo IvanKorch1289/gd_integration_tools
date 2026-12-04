@@ -1,4 +1,4 @@
-"""тесты strict whitelist enforcement в SkillRegistry.invoke.
+"""Тесты strict whitelist enforcement в SkillRegistry.invoke().
 
 Проверяет:
 - whitelist=None + call_function_whitelist_strict=True (default) → PermissionError
@@ -8,7 +8,7 @@
 - whitelist={"mod.*"} glob match → ok для sub-modules
 
 Этот файл дополняет существующий tests/unit/core/ai/test_skill_registry.py
-новыми тестами на S177 #5 enforcement.
+новыми тестами на enforcement.
 """
 
 from __future__ import annotations
@@ -21,7 +21,7 @@ from src.backend.core.ai.skill_registry import SkillRegistry, SkillSpec
 
 
 class TestWhitelistStrictEnforcement:
-    """enforce whitelist через call_function_whitelist_strict flag."""
+    """Enforce whitelist через call_function_whitelist_strict flag."""
 
     @pytest.mark.asyncio
     async def test_strict_default_raises_without_whitelist(self) -> None:

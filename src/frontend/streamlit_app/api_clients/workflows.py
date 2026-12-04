@@ -210,8 +210,7 @@ class WorkflowsClient(BaseAPIClient):
     def get_workflow_versioning_history(self, workflow_id: str) -> list[dict[str, Any]]:
         """GET /api/v1/admin/workflow-versioning/{id}/history — все версии.
 
-        public method (replaces ``client._request(...)`` pattern
-        from Sprint 33 W1 commit `6dc77c87` — review-agent S-34.1 warning).
+        public method (replaces ``client._request(...)`` pattern).
         Парный к ``list_workflow_versioning_ids`` для symmetry.
         """
         try:

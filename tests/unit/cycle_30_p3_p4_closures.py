@@ -1,4 +1,4 @@
-"""Unit-тесты для cycle 30 P3 + P4 closures.
+"""Unit-тесты для P3 + P4 closures.
 
 Browser RPA full DSL builder methods (browser_launch, wait_for_selector, print_pdf)
 P4-#3: vulture CI gate target exists in Makefile

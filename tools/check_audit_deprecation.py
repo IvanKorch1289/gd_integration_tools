@@ -58,7 +58,7 @@ EXCLUDE_PATH_SUBSTRINGS = (
     "/tools/check_audit_deprecation.py",
 )
 
-# allowlist для mixin-internal callsites (TD-004 closure).
+# Allowlist для mixin-internal callsites (TD-004 closure).
 # Эти 8 файлов содержат ``self._emit_audit(...)`` / ``_emit_audit_safe(...)``
 # вызовы, которые ЯВЛЯЮТСЯ частью dual-emit pattern: миксины
 # дополнительно пишут через canonical facade (``emit_audit``), но ВНУТРИ
@@ -80,7 +80,7 @@ LEGITIMATE_MIXIN_FILES = (
     "src/backend/core/security/capabilities/gate/audit_mixin.py",
     "src/backend/core/security/capabilities/gate/check_mixin.py",
     "src/backend/core/security/capabilities/gate/declaration_mixin.py",
-    # class-internal dual-emit pattern (self._emit_audit внутри
+    # Class-internal dual-emit pattern (self._emit_audit внутри
     # собственного class — class определяет _emit_audit helper и зовёт
     # его из своих методов; НЕ legacy callsite, а standard pattern).
     "src/backend/entrypoints/middlewares/observability.py",
@@ -237,7 +237,7 @@ class AuditDeprecationChecker:
                             (line_no, line.strip(), pattern_name)
                         )
 
-        # вызов ``self._emit_audit(...)``, резолвящийся в УНАСЛЕДОВАННЫЙ
+        # Вызов ``self._emit_audit(...)``, резолвящийся в УНАСЛЕДОВАННЫЙ
         # dual-emit миксин, не является legacy-callsite — regex сработал только на
         # имени. Вызовы вне классов и определения методов остаются legacy.
         for rel_path, items in candidates.items():
@@ -387,7 +387,7 @@ def main() -> int:
         2 — error.
     """
     parser = argparse.ArgumentParser(
-        description="Audit callsite deprecation checker (S105 W2)."
+        description="Audit callsite deprecation checker."
     )
     parser.add_argument(
         "--strict",

@@ -75,7 +75,7 @@ class UnifiedPoolManager:
 
     @property
     def is_started(self) -> bool:
-        """public read-only accessor для ``start_monitors`` lifecycle.
+        """Public read-only accessor для ``start_monitors()`` lifecycle.
 
         Используется в ``lifecycle.py:_start_pool_monitors()`` для guard
         от повторного запуска мониторов. Раньше код ссылался на этот

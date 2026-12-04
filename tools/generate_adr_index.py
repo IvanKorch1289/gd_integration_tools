@@ -5,7 +5,7 @@
 и записывает сводку в ``docs/adr/INDEX.md``. Может использоваться
 локально (``make adr-index``) или в CI (``.github/workflows/adr-sync.yml``).
 
-MINIMAX: мигрирован с ``argparse`` на ``typer`` +
+Мигрирован с ``argparse`` на ``typer`` +
 ``rich`` (libraries > custom, per ADR-0084). Сохранены: typer-native entry +
 legacy ``main()`` callback для backward-compat с pre-existing scripts.
 """

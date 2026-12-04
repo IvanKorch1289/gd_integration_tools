@@ -1,6 +1,6 @@
-"""Unit tests for src.backend.dsl.builders.infrastructure_dsl (K3 W4, → hybrid).
+"""Unit tests for src.backend.dsl.builders.infrastructure_dsl (→ hybrid).
 
-hybrid resolution of audit-warning vs deletion conflict.
+Hybrid resolution of audit-warning vs deletion conflict.
 - 7 phantom stubs DELETED (replaced by infra_* / storage/s3.py).
 - 8 phantom stubs KEPT with audit-warning observability
   (no real replacement yet for: Redis Set/Delete, ClickHouse Insert,
@@ -51,8 +51,9 @@ class TestInfrastructureDSLInMRO:
         assert InfrastructureDSL.__slots__ == ()
 
     def test_method_count_s175_hybrid(self) -> None:
-        """hybrid +: S3-семейство восстановлено.
+        """Hybrid +: S3-семейство восстановлено.
 
+        Удалил пять S3-методов как «дубли процессоров». Для
         ``redis_get``/``clickhouse_query``/``sql_exec`` это верно — у них нет
         ``@processor`` op_name. Но ``to_s3``/``s3_get``/``s3_presign``/
         ``s3_delete``/``s3_list`` зарегистрированы как публичные processor'ы
@@ -64,7 +65,7 @@ class TestInfrastructureDSLInMRO:
         Поэтому S3-семейство возвращено; остальные удаления сохраняются.
         """
         methods = [m for m in dir(InfrastructureDSL) if not m.startswith("_")]
-        # KEPT methods (после S175 #5 hybrid).
+        # KEPT methods (hybrid).
         expected_kept = {
             "redis_set",
             "redis_delete",
@@ -79,7 +80,7 @@ class TestInfrastructureDSLInMRO:
         for m in expected_kept:
             assert m in methods, f"Missing kept method: {m}"
 
-        # Восстановлены в cycle 271 (HIGH-02) — см. docstring.
+        # Восстановлены (HIGH-02) — см. docstring.
         restored = {"to_s3", "s3_get", "s3_presign", "s3_delete", "s3_list"}
         for m in restored:
             assert m in methods, f"Restored S3 method missing: {m}"
@@ -220,7 +221,7 @@ class TestKeptSFTPMethods:
 
 
 class TestKeptStubsAuditWarning:
-    """kept stubs emit audit-warning через _stub_logger."""
+    """Kept stubs emit audit-warning через _stub_logger."""
 
     @pytest.mark.asyncio
     async def test_redis_set_emits_warning_on_execute(self) -> None:

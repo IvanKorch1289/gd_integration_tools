@@ -1,4 +1,4 @@
-"""Regression test для S93 W2-C11: sys.path.insert хаки в Streamlit удалены.
+"""Regression test: sys.path.insert хаки в Streamlit удалены.
 
 Покрывает:
 - AST scan: НЕТ sys.path.insert в 3 streamlit-файлах

@@ -188,7 +188,7 @@ class CrudMixin(_BaseServiceProtocol):
     ) -> list[Any]:
         """Возвращает список объектов с пагинацией.
 
-        S108 NEW: метод list обещан в docstring, но не был реализован
+        Метод list() обещан в docstring, но не был реализован
         → AttributeError при обращении. Fix: delegate to repo.get_paginated
         и вернуть items (как ожидает test_crud_mixin_list).
         """

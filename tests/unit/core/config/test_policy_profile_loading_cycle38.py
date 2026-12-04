@@ -1,4 +1,4 @@
-"""prod/staging enable ``policy.engine_enabled``.
+"""Prod/staging enable ``policy.engine_enabled``.
 
 Задача: гарантировать, что overlay-файлы ``config_profiles/prod.yml`` и
 ``config_profiles/staging.yml`` явно выставляют ``policy.engine_enabled=true``
@@ -38,7 +38,7 @@ def _read_merged_yaml(profile: str) -> dict:
 
 
 class TestPolicyEngineEnabledInProductionProfiles:
-    """prod/staging обязаны включать policy engine."""
+    """Prod/staging обязаны включать policy engine."""
 
     @pytest.mark.parametrize("profile", ["prod", "staging"])
     def test_engine_enabled_true(self, profile: str) -> None:
@@ -72,7 +72,7 @@ class TestPolicyEngineEnabledInProductionProfiles:
 
 
 class TestPolicyEngineDisabledInDevProfiles:
-    """dev/dev_light обязаны оставаться с default OFF."""
+    """Dev/dev_light обязаны оставаться с default OFF."""
 
     @pytest.mark.parametrize("profile", ["dev", "dev_light"])
     def test_engine_enabled_default_off(self, profile: str) -> None:

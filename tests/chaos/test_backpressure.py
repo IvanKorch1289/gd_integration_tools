@@ -1,4 +1,4 @@
-"""chaos-test: no OOM при 10× spike с backpressure.
+"""Chaos-test: no OOM при 10× spike с backpressure.
 
 Сценарий:
     1. Создать StreamingBackpressureController + AdaptiveBulkhead.

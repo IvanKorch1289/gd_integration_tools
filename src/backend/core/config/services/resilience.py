@@ -140,7 +140,7 @@ class ResilienceSettings(BaseSettingsWithLoader):
     new_resilience_v2: bool = Field(
         default=True,
         description=(
-            "Sprint 1 V16 Single-Entry feature-flag. ``True`` включает миграцию "
+            "V16 Single-Entry feature-flag. ``True`` включает миграцию "
             "callsite'ов на canonical-импорты ``core.resilience.{breaker,retry,"
             "rate_limiter}`` (Step 3.3). Default OFF — backward-compat shim'ы "
             "из ``infrastructure.resilience`` остаются рабочими. Полностью "
@@ -150,7 +150,7 @@ class ResilienceSettings(BaseSettingsWithLoader):
     rate_limit_fail_mode: ResilienceFailMode = Field(
         default="closed",
         description=(
-            "B-05 fix (cycle 33): режим fail-mode для rate-limit checks. "
+            "B-05 fix: режим fail-mode для rate-limit checks. "
             "``closed`` (default) — при ошибке limiter'а возвращаем False "
             "(deny-by-default), что предотвращает abuse при Redis-outage. "
             "``open`` — pass-through при ошибке (сохраняет обратную "

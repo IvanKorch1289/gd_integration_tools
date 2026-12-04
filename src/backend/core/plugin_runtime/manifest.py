@@ -7,6 +7,7 @@ ADR-0207 +: extensions/* и internal callers импортируют
 Этот модуль — thin re-export, который легитимизирует cross-layer access
 для plugin authoring / testing use-cases.
 
+Re-export source migrated from
 ``services.plugins.manifest_toml`` to the canonical
 ``core.plugin_runtime.manifest_toml`` (which contains identical
 content). This fixes the layer-boundary violation noted by the
@@ -29,7 +30,7 @@ Related:
 
 from __future__ import annotations
 
-# import from canonical core location, not services.
+# Import from canonical core location, not services.
 # This fixes core→services boundary violation (Layer 3 re-analyzer finding).
 from src.backend.core.plugin_runtime.manifest_toml import (
     PluginCompatibility,

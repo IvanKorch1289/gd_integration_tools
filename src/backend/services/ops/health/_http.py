@@ -1,5 +1,6 @@
 """Low-level probes для processor health checks.
 
+Извлечено из ``services/ops/health.py``
 (609 LOC god-module). Содержит ``_http_get`` и ``_tcp_connect`` utilities —
 async probes для HTTP/TCP-level checks.
 

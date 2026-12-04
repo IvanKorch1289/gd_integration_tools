@@ -10,8 +10,10 @@
 а ``services → entrypoints`` для агрегатора audit-стрима — узкое
 ис­ключение, оформленное allowlist'ом ``check_layers``).
 
+Добавлены символы для миграции 12 frontend→dsl imports (deep-audit S2):
 - get_global_registry, WorkflowDeclaration, to_mermaid, compute_step_diff,
   to_graphviz, dry_run_route, waterfall_lines.
+Добавлены импорты WorkflowDeclaration, compute_step_diff,
   to_graphviz, to_mermaid, dry_run_route, waterfall_lines,
   get_global_registry, load_workflow_from_yaml, load_pipeline_from_yaml.
 """
@@ -106,7 +108,7 @@ def __getattr__(name: str) -> Any:
     raise AttributeError(f"module {__name__!r} has no attribute {name!r}")
 
 
-# фикс-дополнение (2026-09-14): symbols, используемые в function
+# Фикс-дополнение (2026-09-14): symbols, используемые в function
 # bodies как bare globals — PEP 562 __getattr__ не срабатывает на free-variable
 # lookup. Eager import добавляет их в module globals.
 from src.backend.dsl.engine.dry_run import dry_run_route as dry_run_route  # noqa: E402
@@ -129,7 +131,7 @@ from src.backend.dsl.yaml_loader.loaders import (  # noqa: E402
 
 
 def list_workflow_templates() -> list[Any]:
-    """тонкая facade-обёртка над :func:`services.workflows.template_registry.get_template_registry`.
+    """Тонкая facade-обёртка над :func:`services.workflows.template_registry.get_template_registry`.
 
     Возвращает список зарегистрированных workflow-шаблонов. Заменяет
     прямой импорт ``src.backend.services.workflows.template_registry``
@@ -144,7 +146,7 @@ def list_workflow_templates() -> list[Any]:
 
 
 def search_workflow_templates(query: str, top_k: int = 10) -> list[Any]:
-    """семантический поиск по workflow templates."""
+    """Семантический поиск по workflow templates."""
     registry = get_template_registry()
     return registry.search_semantic(query, top_k=top_k)
 
@@ -157,7 +159,7 @@ def get_ai_cost_snapshot(
     pipeline_filter: str | None = None,
     top_n: int = 50,
 ) -> dict[str, Any]:
-    """snapshot AI cost через :class:`AICostDashboard`.
+    """Snapshot AI cost через :class:`AICostDashboard`.
 
     Маппинг соответствует :meth:`DashboardSnapshot.to_dict()` —
     frontend получает готовый ``dict[str, Any]`` (no runtime regression).
@@ -180,21 +182,21 @@ def get_ai_cost_snapshot(
 
 
 def get_default_stuck_monitor() -> Any:
-    """facade для ``services.messaging.outbox_monitor``."""
+    """Facade для ``services.messaging.outbox_monitor``."""
     from src.backend.services.messaging.outbox_monitor import default_stuck_monitor
 
     return default_stuck_monitor
 
 
 def get_whoosh_index() -> Any:
-    """facade для ``services.wiki.whoosh_index``."""
+    """Facade для ``services.wiki.whoosh_index``."""
     from src.backend.services.wiki.whoosh_index import WhooshIndex
 
     return WhooshIndex
 
 
 def get_saga_history(workflow_id: str, *, limit: int = 50) -> list[SagaHistoryRecord]:
-    """facade для saga history service."""
+    """Facade для saga history service."""
     import asyncio as _asyncio
 
     from src.backend.services.workflows.saga_history import get_saga_history
@@ -205,7 +207,7 @@ def get_saga_history(workflow_id: str, *, limit: int = 50) -> list[SagaHistoryRe
 def get_saga_stats(
     tenant_id: str | None = None, *, from_dt: Any = None, to_dt: Any = None
 ) -> dict[str, Any]:
-    """aggregate saga statistics."""
+    """Aggregate saga statistics."""
     import asyncio as _asyncio
 
     from src.backend.services.workflows.saga_history import aggregate_saga_stats
@@ -216,14 +218,14 @@ def get_saga_stats(
 
 
 def get_import_service() -> Any:
-    """facade для ``services.integrations.get_import_service``."""
+    """Facade для ``services.integrations.get_import_service``."""
     from src.backend.services.integrations import get_import_service
 
     return get_import_service()
 
 
 def get_dsl_builder_service() -> Any:
-    """facade для ``services.dsl.builder_service``."""
+    """Facade для ``services.dsl.builder_service``."""
     from src.backend.services.dsl.builder_service import (
         get_dsl_builder_service as _get_dsl_builder_service,
     )

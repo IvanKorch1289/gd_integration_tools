@@ -76,7 +76,7 @@ HELM_SERVICEMONITOR_FILE: Path = (
 )
 
 # Устаревшие пути, которые в любых deploy-манифестах считаем deployment-blocker.
-# Зафиксированы в Sprint 171 K-OPS-4 audit (2026-08-03): оба модуля реально
+# Зафиксированы в K-OPS-4 audit (2026-08-03): оба модуля реально
 # отсутствуют, контейнер падает в CrashLoopBackOff.
 DEPRECATED_WORKER_PATHS: frozenset[str] = frozenset(
     {"src.workflows.worker", "src.backend.workflows.worker"}

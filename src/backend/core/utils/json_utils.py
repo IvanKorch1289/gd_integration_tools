@@ -28,7 +28,7 @@ import orjson
 
 __all__ = ("dumps_bytes", "dumps_str", "loads")
 
-# Default options для S57+ adoption:
+# Default options:
 # - OPT_NON_STR_KEYS: serial non-string dict keys as their str() (orjson rejects by default).
 # - OPT_NAIVE_UTC: treat naive datetimes as UTC.
 _BASE_OPTIONS = orjson.OPT_NON_STR_KEYS | orjson.OPT_NAIVE_UTC

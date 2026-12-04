@@ -18,7 +18,7 @@ from typing import Any, Literal
 
 from pydantic import BaseModel, ConfigDict, Field, model_validator
 
-# единый class-config для strict validation.
+# Единый class-config для strict validation.
 _STRICT_CONFIG = ConfigDict(extra="forbid", validate_assignment=True)
 
 
@@ -292,9 +292,9 @@ class AIPolicySpec(BaseModel):
         memory: :class:`MemorySpec` — memory layers (опционально).
         budget: :class:`BudgetSpec` — токены / стоимость / TTL.
         audit: :class:`AuditSpec` — audit-event extra attrs.
-        tools:class:`ToolsSpec` — (FINAL_REPORT_V2 P0-B)
+        tools: :class:`ToolsSpec` — (FINAL_REPORT_V2 P0-B)
             whitelist/blacklist для agent tool invocations. Default
-            empty = no restriction (backward-compat с pre-).
+            empty = no restriction (backward-compat с pre-S76).
         required: Если ``True`` — :class:`AIGateway` падает с
             :exc:`PolicyNotResolvedError` если resolver не нашёл подходящую
             политику. ``False`` — fallback default-pass-through.

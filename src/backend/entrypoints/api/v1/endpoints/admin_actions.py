@@ -236,8 +236,8 @@ async def invoke_action(body: ActionInvokeRequest) -> ActionInvokeResponse:
 
     registry = _get_registry()
     if registry is None:
-        # S202 re-audit fix (FIX-MOCK):
-        # Fail-closed — ActionHandlerRegistry недоступен → 503, не silent 200 + mock.
+        # Fail-closed: ActionHandlerRegistry недоступен → 503, не silent 200 + mock.
+        #
         logger.warning(
             "action_invoke_registry_unavailable action=%s mode=%s", body.name, body.mode
         )

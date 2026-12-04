@@ -1,14 +1,14 @@
 """AIPolicySpec.tools integration с CapabilityGate (P0-B follow-up).
 
 FINAL_REPORT_V2 направление #4: "CapabilityGate не ограничивает
-конкретные инструменты". До S79: :class:`AIPolicySpec.tools`
- — whitelist/blacklist существует, но :class:`CapabilityGate`
-его НЕ consult'ил.: integration layer, который checks
+конкретные инструменты". Раньше :class:`AIPolicySpec.tools`
+— whitelist/blacklist существовал, но :class:`CapabilityGate`
+его НЕ consult'ил. Теперь — integration layer, который checks
 tool call against BOTH layers (capability declaration + AIPolicySpec).
 
 **Two-layer enforcement**:
 1. **CapabilityGate.check(plugin, capability, scope)** — existing
-. Validates plugin declared capability, scope coverage,
+Validates plugin declared capability, scope coverage,
    policy consultation. Failure → :exc:`CapabilityDeniedError`.
 2. **AIPolicySpec.tools whitelist/blacklist**. Validates
    tool name against per-policy allowlist/denylist. Failure →
@@ -31,10 +31,10 @@ Use case: agent хочет invoke ``db.read.orders``:
 * :func:`check_tool_with_policy` is NEW, opt-in.
 * :class:`CapabilityGate.check` unchanged.
 * :func:`enforce_tool_policy` unchanged.
-* Pre- callers (capability only OR tools only) continue to work.
+* Older callers (capability only OR tools only) continue to work.
 
 **Migration path**:
-*: add :func:`check_tool_with_policy` to :class:`AIGateway`
+* Phase 1: add :func:`check_tool_with_policy` to :class:`AIGateway`
   invoke path.
 * Phase 2 (future): plugin authors migrate to
   :func:`check_tool_with_policy` for both-layer enforcement.
@@ -67,7 +67,7 @@ __all__ = (
 
 
 class ToolCapabilityCheckError(PermissionError):
-    """combined error для tool call failures.
+    """Combined error для tool call failures.
 
     Distinct от :exc:`CapabilityDeniedError` (capability layer only)
     and :exc:`ToolPolicyViolationError` (policy layer only). This
@@ -144,7 +144,7 @@ def filter_tools_with_gate(
     scope: str | None,
     policy: ToolsSpec,
 ) -> list[str]:
-    """pre-init filter tool list через two-layer enforcement.
+    """Pre-init filter tool list через two-layer enforcement.
 
     Combines :class:`CapabilityGate.check` (capability declared) +
     :func:`check_tool_allowed` (AIPolicySpec.tools whitelist/blacklist).

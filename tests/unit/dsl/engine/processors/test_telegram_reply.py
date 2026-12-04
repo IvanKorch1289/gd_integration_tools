@@ -1,6 +1,6 @@
 """Tests for src.backend.dsl.engine.processors.telegram.reply.
 
-T3 coverage sprint: TelegramReplyProcessor (reply на сообщение).
+TelegramReplyProcessor (reply на сообщение).
 """
 
 from __future__ import annotations

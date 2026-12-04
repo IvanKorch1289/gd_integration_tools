@@ -31,7 +31,7 @@ Real implementations в :mod:`src.backend.dsl.engine.processors.infra_*`
 Паттерн: копия :class:`EventBusMixin` (chainable, ``_add`` через MRO,
 ``__slots__ = ()``, ``to_spec()`` для сериализации).
 
-9 методов (после S175 #5 hybrid):
+9 методов:
     * Redis (2): ``redis_set``, ``redis_delete``
     * ClickHouse (1): ``clickhouse_insert``
     * Elasticsearch (2): ``es_index``, ``es_search``
@@ -47,7 +47,7 @@ from src.backend.core.logging import get_logger
 from src.backend.core.types.side_effect import SideEffectKind
 from src.backend.dsl.engine.processors.base import BaseProcessor
 
-# module-level logger for phantom-stub observability
+# Module-level logger for phantom-stub observability
 _stub_logger = get_logger("dsl.infrastructure_dsl.stub")
 
 if TYPE_CHECKING:
@@ -96,12 +96,12 @@ class _InfraOp(BaseProcessor):
         return {self.op_name: dict(self.params)}
 
     async def process(self, exchange: Exchange[Any], context: ExecutionContext) -> None:
-        """реальный backend wiring через DI-фасады (lazy import).
+        """Реальный backend wiring через DI-фасады (lazy import).
 
         Каждый subclass переопределяет ``_execute()`` для конкретной операции.
         Fallback — логирование intent (для backward-compat).
         """
-        # emit intent log on EVERY stub execution (не только
+        # Emit intent log on EVERY stub execution (не только
         # на exception). Default _execute не raise'ит — без этого лога
         # observability пустая. Audit-trail важнее для audit-секции.
         _stub_logger.warning(
@@ -140,7 +140,7 @@ class RedisSetProcessor(_InfraOp):
     async def _execute(
         self, exchange: Exchange[Any], context: ExecutionContext
     ) -> None:
-        """реальный Redis backend через DI facade."""
+        """Реальный Redis backend через DI facade."""
         from src.backend.infrastructure.clients.storage.redis import get_redis_client
 
         client = get_redis_client()
@@ -164,7 +164,7 @@ class RedisDeleteProcessor(_InfraOp):
     async def _execute(
         self, exchange: Exchange[Any], context: ExecutionContext
     ) -> None:
-        """реальный Redis DELETE через DI facade."""
+        """Реальный Redis DELETE через DI facade."""
         from src.backend.infrastructure.clients.storage.redis import get_redis_client
 
         client = get_redis_client()
@@ -195,7 +195,7 @@ class ClickHouseInsertProcessor(_InfraOp):
     async def _execute(
         self, exchange: Exchange[Any], context: ExecutionContext
     ) -> None:
-        """реальный ClickHouse INSERT через DI facade."""
+        """Реальный ClickHouse INSERT через DI facade."""
         from src.backend.infrastructure.clients.storage.clickhouse import (
             MAX_INSERT_ROWS,
             get_clickhouse_client,
@@ -275,7 +275,7 @@ class ElasticsearchIndexProcessor(_InfraOp):
     async def _execute(
         self, exchange: Exchange[Any], context: ExecutionContext
     ) -> None:
-        """реальный Elasticsearch INDEX через DI facade."""
+        """Реальный Elasticsearch INDEX через DI facade."""
         from src.backend.infrastructure.clients.storage.elasticsearch import (
             get_elasticsearch_client,
         )
@@ -296,7 +296,7 @@ class ElasticsearchSearchProcessor(_InfraOp):
     async def _execute(
         self, exchange: Exchange[Any], context: ExecutionContext
     ) -> None:
-        """реальный Elasticsearch SEARCH через DI facade."""
+        """Реальный Elasticsearch SEARCH через DI facade."""
         from src.backend.infrastructure.clients.storage.elasticsearch import (
             get_elasticsearch_client,
         )
@@ -457,7 +457,7 @@ class InfrastructureDSL:
         )
 
     # ── S3 (audit HIGH-02 — восстановлены) ──
-    # S175 #5 удалил эти методы, полагаясь на прямое использование процессоров.
+    # Методы были удалены (предполагалось звать процессоры напрямую).
     # Но YAML-loader резолвит шаг через ``getattr(builder, proc_name)``
     # (dsl/yaml_loader/build.py), поэтому декларативно вызвать object storage
     # стало невозможно: пять процессоров существовали и были недостижимы.

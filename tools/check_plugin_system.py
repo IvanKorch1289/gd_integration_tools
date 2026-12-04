@@ -1,4 +1,4 @@
-"""smoke-проверка plugin-системы.
+"""Smoke-проверка plugin-системы.
 
 Загружает `plugins/example_plugin` через `PluginLoader.load_from_path`
 и проверяет:

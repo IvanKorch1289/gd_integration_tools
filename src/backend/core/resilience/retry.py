@@ -108,7 +108,7 @@ def with_retry(
     пробрасывается без задержки. ``RetryError`` оборачивает финальное
     исключение через стандартный tenacity.
 
-    дополнительные kwargs (``max_attempts``, ``initial_backoff``,
+    Дополнительные kwargs (``max_attempts``, ``initial_backoff``,
     ``max_backoff``, ``backoff_multiplier``, ``jitter``, ``retry_on``)
     позволяют мигрировать sink'и с ``core.resilience.connector_retry`` без
     потери семантики (GCP-style jitter + max_backoff cap). Параметр

@@ -81,7 +81,6 @@ class TestMixinRegistration:
             "from_ini",
             "to_base64",
             "from_base64",
-            # S40 W3
             "to_url_encoded",
             "from_url_encoded",
             "to_html_escape",
@@ -92,7 +91,7 @@ class TestMixinRegistration:
             "to_jwt",
             "to_bencode",
             "from_bencode",
-            # (5 → 40/40)
+            # FINAL (5 → 40/40)
             "from_jwt",
             "to_compact_json",
             "to_protobuf_like",
@@ -484,7 +483,6 @@ class TestChaining:
             .from_ini()
             .to_base64()
             .from_base64()
-            # S40 W3
             .to_url_encoded()
             .from_url_encoded()
             .to_html_escape()
@@ -824,7 +822,7 @@ class TestFromBase64:
         assert ex2.out_message.body == original
 
 
-# ───: URL-encoding / HTML / Markdown / UUID / JWT / Bencode ───
+# ─── URL-encoding / HTML / Markdown / UUID / JWT / Bencode ───
 
 
 class TestToUrlEncoded:
@@ -1188,7 +1186,7 @@ class TestFromBencode:
         }
 
 
-# ───: from_jwt / to_compact_json / to|from_protobuf_like / to_avro_like ──
+# ─── from_jwt / to_compact_json / to|from_protobuf_like / to_avro_like ──
 
 
 class TestFromJwt:

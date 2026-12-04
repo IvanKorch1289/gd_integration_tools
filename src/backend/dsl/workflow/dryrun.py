@@ -1,6 +1,4 @@
-"""workflow dryrun: симуляция execution без Temporal.
-
-Wave ````.
+"""Workflow dryrun: симуляция execution без Temporal.
 
 Принимает :class:`WorkflowDeclaration` и input_data, проходит по шагам
 последовательно, генерирует JSON-отчёт со списком activities + signals +

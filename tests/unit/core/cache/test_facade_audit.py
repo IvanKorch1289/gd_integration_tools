@@ -1,7 +1,7 @@
 """Smoke tests for cache facade (→).
 
-cache audit found two ``UnifiedCacheFacade`` classes. After
-ADR-0352 Stages 1-4 (167), canonical ABC остаётся в core,
+Cache audit found two ``UnifiedCacheFacade`` classes. After
+ADR-0352 Stages 1-4 (-167), canonical ABC остаётся в core,
 production impl — в services (extends ABC).
 
 (Stage 4): core-facade concrete impls (MemoryCacheFacade,

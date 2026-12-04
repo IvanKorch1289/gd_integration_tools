@@ -22,7 +22,7 @@
     9. ``test_start_is_idempotent`` — повторный ``start()`` на running
        scheduler — no-op, не плодит дополнительных задач.
 
-4.6 (style audit):
+4.6 (-style audit):
    10. ``test_audit_hmac_verify_default_off_regardless_of_environment`` —
        ``APP_ENVIRONMENT=production`` НЕ auto-flips ``audit_hmac_verify_enabled``:
        флаг остаётся ``False`` без явного ``FEATURE_AUDIT_HMAC_VERIFY_ENABLED=true``
@@ -299,7 +299,7 @@ async def test_start_is_idempotent() -> None:
     assert first_task is second_task
 
 
-# ─── .4.6 — production / env-var regression ──────────────────────
+# ───.4.6 — production / env-var regression ──────────────────────
 
 
 @pytest.mark.asyncio

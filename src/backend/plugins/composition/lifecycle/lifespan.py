@@ -12,7 +12,7 @@ Refactored from 718 LOC god-context-manager into per-phase handlers:
 ``lifespan()`` is now a thin orchestrator: install signals → run startup →
 yield → run shutdown.
 
-**Backward compatibility:** ``_register_outbox_dispatcher`` (cutover)
+**Backward compatibility:** ``_register_outbox_dispatcher()`` (cutover)
 was moved to :mod:`startup` but is re-exported here so existing imports
 (``from .lifespan import _register_outbox_dispatcher``) and the test
 ``tests/unit/plugins/composition/lifecycle/test_outbox_dispatcher_cutover.py``

@@ -60,7 +60,7 @@ class GenericSinkPublishProcessor(BaseProcessor):
     @handle_processor_error
     async def process(self, exchange: Exchange[Any], context: ExecutionContext) -> None:
         """Конструирует Sink через factory и публикует ``payload``."""
-        # DI provider.
+        # Batch: DI provider.
         from src.backend.core.di.providers.cache import get_sink_factory_provider
 
         build_sink = get_sink_factory_provider()
@@ -118,7 +118,7 @@ def _store_result(exchange: Exchange[Any], spec: _OutSpec, result: Any) -> None:
 
     ADR-0429: неуспешная отправка (``ok=False``) — это **провал шага**, а не
     «успех с флагом в свойствах». Раньше маршрут завершался успешно, и
-    сообщение (событие в MQ, файл, вебхук) терялось без DLQ и без
+    сообщение (событие в MQ, файл в S3, вебхук) терялось без DLQ и без
     компенсации. Теперь exchange проваливается явно — workflow-шаг уходит в
     retry/DLQ.
     """

@@ -29,7 +29,7 @@ _DEFAULT_BASE = "https://api.lakera.ai/v2"
 class LakeraGuardrailUnavailableError(RuntimeError):
     """Lakera provider недоступен (нет API key, network down, 5xx).
 
-    при отсутствии API key — клиент raise эту ошибку вместо
+    При отсутствии API key — клиент raise эту ошибку вместо
     no-op return, чтобы upstream guard_mixin fail-closed блокировал prompt.
     """
 
@@ -69,7 +69,7 @@ class LakeraClient:
         base_url: str = _DEFAULT_BASE,
         timeout: float = 5.0,
     ) -> None:
-        # actually raise on missing key (
+        # Actually raise on missing key (
         # fix was incomplete — docstring claimed fail-closed but init
         # just stored None silently).
         resolved_key = api_key or os.environ.get("LAKERA_API_KEY")

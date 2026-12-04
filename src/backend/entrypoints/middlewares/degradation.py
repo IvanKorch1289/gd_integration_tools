@@ -1,4 +1,4 @@
-"""DegradationMiddleware (W26.5) — блокирует writes при degraded-инфраструктуре.
+"""DegradationMiddleware (W26.5) — блокирует writes при degraded-инфраструктуре (pure ASGI).
 
 Если ``ResilienceCoordinator`` сообщает, что компонент ``db_main``
 переключён на ``sqlite_ro`` (или другой read-only fallback), все
@@ -10,7 +10,7 @@ Service Unavailable** с заголовком ``Retry-After: <seconds>``.
     * write-методы проверяют degradation_mode компонента ``db_main``;
     * 503 содержит JSON-payload ``{status: 'degraded', reason: ..., retry_after: ...}``.
 
-critical: как и -41, pure ASGI не может raise
+Critical: как и -41, pure ASGI не может raise
 для response. 503 отправляется через send напрямую.
 """
 
@@ -77,7 +77,7 @@ def _build_503_json(
 class DegradationMiddleware:
     """Pure ASGI middleware: блокирует writes в degraded-режиме.
 
-    design:
+    Design:
     - Mode check в __call__ (читает scope['path'] и scope['method']).
     - Restrictive mode → отправляет 503 через send (no-raise).
     - Allowed path → оборачивает send чтобы инжектить X-Degradation-Mode
@@ -215,7 +215,7 @@ class DegradationMiddleware:
     async def _send_503(self, send: Send, *, reason: str, header: str) -> None:
         """503 sender (instance method, использует self._retry_after).
 
-        instance method (не static) — нужен self._retry_after.
+        Instance method (не static) — нужен self._retry_after.
         Pure ASGI: 503 отправляется через send явно (no-raise).
         """
         body, headers = _build_503_json(reason, self._retry_after, header)
@@ -226,8 +226,7 @@ class DegradationMiddleware:
     def _make_mode_header_wrapper(send: Send, mode_value: str) -> Send:
         """Создаёт send-wrapper который инжектит X-Degradation-Mode header.
 
-        pattern: send-wrapper для добавления response header
-        (как RequestID, AuthMethodHeader).
+        Pattern: send-wrapper для добавления response header
         """
 
         async def send_wrapper(message: Message) -> None:

@@ -77,7 +77,7 @@ async def test_invalidate(monkeypatch: pytest.MonkeyPatch) -> None:
 
 @pytest.mark.unit
 async def test_get_unknown_spec_raises_keyerror() -> None:
-    """cache-hit path no longer crashes with KeyError on
+    """Cache-hit path no longer crashes with KeyError on
     unknown spec; raises clear KeyError listing available specs.
     """
     provider = CredentialProvider()
@@ -87,7 +87,7 @@ async def test_get_unknown_spec_raises_keyerror() -> None:
 
 @pytest.mark.unit
 async def test_resolve_unsupported_ref_format_raises_value_error() -> None:
-    """unknown secret_ref format now raises ValueError
+    """Unknown secret_ref format now raises ValueError
     (was silently returning {} → connectors connected with no auth).
     """
     provider = CredentialProvider()
@@ -100,7 +100,7 @@ async def test_resolve_unsupported_ref_format_raises_value_error() -> None:
 async def test_resolve_missing_env_var_raises_keyerror(
     monkeypatch: pytest.MonkeyPatch,
 ) -> None:
-    """missing env var raises KeyError (was returning '')."""
+    """Missing env var raises KeyError (was returning '')."""
     monkeypatch.delenv("DEFINITELY_NOT_SET", raising=False)
     provider = CredentialProvider()
     provider.register_spec(
@@ -110,7 +110,7 @@ async def test_resolve_missing_env_var_raises_keyerror(
         await provider.get("missing")
 
 
-# ──: audit-emit regression tests ──────────────────────────────
+# ── audit-emit regression tests ──────────────────────────────
 
 
 @pytest.mark.unit

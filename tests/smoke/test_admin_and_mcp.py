@@ -102,7 +102,7 @@ def test_mcp_http_app_routes_exist() -> None:
     from src.backend.entrypoints.mcp.http_server import create_mcp_http_app
 
     app, _lifespan = create_mcp_http_app()
-    # create_mcp_http_app возвращает McpAuthMiddleware, обёрнутый
+    # create_mcp_http_app() возвращает McpAuthMiddleware, обёрнутый
     # вокруг ASGI-приложения FastMCP, а не сам FastAPI/Starlette app —
     # поэтому ``.routes`` есть только у внутреннего приложения.
     inner = getattr(app, "_app", app)

@@ -1,4 +1,4 @@
-"""CDC client package.
+"""CDC client package (decomp from cdc.py 538 LOC).
 
 7 classes + 1 helper decomposed в 3 files (per concern):
 - ``events.py``: CDCEvent, CDCSubscription (data classes)

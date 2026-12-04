@@ -1,7 +1,5 @@
 """Banking-namespace unit-тесты для DSL-процессоров.
 
-Wave ````.
-
 Содержит 12 unit-тестов на banking-domain процессоры:
 
 * ``document_parsers`` (markitdown через ``ingest_file``)

@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 """AST-checker cross-layer imports для extensions/ (V15 GAP capability-gate).
 
-мигрирован с ``argparse`` на ``typer`` + ``rich`` (libraries > custom
+Мигрирован с ``argparse`` на ``typer`` + ``rich`` (libraries > custom
 per v22 п.5 — "rich/typer/click не используются"). Сохранены:
 * exit codes (0/1/2);
 * TOML override;

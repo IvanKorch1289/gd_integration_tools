@@ -51,7 +51,7 @@ class PIIFacade:
         return self._tokenizer
 
     def mask(self, text: str) -> str:
-        """Irreversible PII masking (regex-based,: audit emit).
+        """Irreversible PII masking (regex-based, audit emit).
 
         Args:
             text: Текст с PII (email, phone, INN, SNILS, card, etc.).
@@ -125,7 +125,7 @@ class PIIFacade:
         return text
 
     def _emit_audit(self, event: str, payload: str) -> None:
-        """emit PII audit event для compliance tracking."""
+        """Emit PII audit event для compliance tracking."""
         try:
             from src.backend.core.observability.logging_helpers import (
                 log_audit_event_lite,

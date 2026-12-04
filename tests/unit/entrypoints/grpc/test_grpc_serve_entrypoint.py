@@ -1,4 +1,4 @@
-"""Regression tests for cycle 208 gRPC-server entrypoint (D-AUDIT-20801).
+"""Regression tests for gRPC-server entrypoint (D-AUDIT-20801).
 
 Verifies:
 1. ``__init__.py`` properly invokes ``_patch_rpc_methods()`` at module level.
@@ -7,7 +7,7 @@ Verifies:
 4. Subclass method list contains all 7 OrderService methods.
 
 Примечание: runtime functional test (real gRPC RPC over unix socket)
-требует image rebuild с cycle 202 patches. Этот файл проверяет
+требует image rebuild с patches. Этот файл проверяет
 только CONFIG invariants — что блок не сломал fix.
 """
 
@@ -17,8 +17,8 @@ from __future__ import annotations
 def test_patch_rpc_methods_call_is_at_module_level() -> None:
     """``_patch_rpc_methods()`` вызывается на module level (0 indent).
 
-    dedent (была 4 spaces → recursive call never fired).
-    Cycle 208 smoke check: убеждаемся, что в cycle 208 не откатили назад.
+    Dedent (была 4 spaces → recursive call never fired).
+       Smoke check: убеждаемся, что фикс не откатили назад.
     """
     import ast
 
@@ -93,7 +93,7 @@ def test_order_service_subclass_has_streaming_attrs() -> None:
 def test_grpc_serve_entrypoint_exit_guard() -> None:
     """server.py: ``if __name__ == "__main__"`` блок вызывает serve().
 
-    без этой строки ``python -m <module>`` загружает
+    Без этой строки ``python -m <module>`` загружает
     module без вызова serve() → socket не создаётся → graceful hang.
     """
     import ast

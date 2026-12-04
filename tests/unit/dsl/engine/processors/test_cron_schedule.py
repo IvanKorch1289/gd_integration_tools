@@ -1,4 +1,4 @@
-"""tests для ``RouteBuilder.cron_schedule`` + ``CronScheduleProcessor``.
+"""Tests для ``RouteBuilder.cron_schedule`` + ``CronScheduleProcessor``.
 
 DSL skeleton: validates registration, validation, chainable.
 """

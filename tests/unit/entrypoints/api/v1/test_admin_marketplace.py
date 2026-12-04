@@ -1,4 +1,4 @@
-"""Smoke-тесты для Admin Action-Bus + Plugin-Marketplace endpoints (K5 W4).
+"""Smoke-тесты для Admin Action-Bus + Plugin-Marketplace endpoints.
 
 Проверяет:
     - 503 при выключенном feature_flag.admin_marketplace_endpoints;

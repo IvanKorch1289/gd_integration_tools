@@ -1,6 +1,6 @@
-"""tests: adapter accepts actual exception parameter.
+"""Tests: adapter accepts actual exception parameter.
 
-Per ADR-0267: adapter refactored to pass actual exception
+Per ADR-0267 (plan): adapter refactored to pass actual exception
 to record_failure. Tests verify exception is logged but doesn't change
 state machine behavior.
 """

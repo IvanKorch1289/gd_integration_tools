@@ -1,4 +1,4 @@
-"""tests для LiteLLM pool registration в PoolHealthMonitor
+"""Tests для LiteLLM pool registration в PoolHealthMonitor
 (FINAL_REPORT_V2 P1 #6 closure: 'Добавить connection pool для LiteLLM Gateway').
 """
 

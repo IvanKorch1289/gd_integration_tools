@@ -1,4 +1,4 @@
-"""docs coverage gate.
+"""Docs coverage gate.
 
 Объединяет 2 проверки:
 
@@ -100,7 +100,7 @@ def _check_html_targets() -> tuple[int, int]:
 
 
 def main() -> int:
-    parser = argparse.ArgumentParser(description="Wave 10.8 docs coverage")
+    parser = argparse.ArgumentParser(description="Docs coverage")
     parser.add_argument(
         "--strict", action="store_true", help="Любое расхождение → exit 1."
     )

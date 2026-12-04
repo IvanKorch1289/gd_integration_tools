@@ -190,7 +190,7 @@ def test_register_app_state_authorization_gateway_is_real_instance(
 def test_register_app_state_authorization_gateway_has_capability_adapter(
     fresh_app: FastAPI, stub_constructors: dict[str, MagicMock]
 ) -> None:
-    """Gateway сконструирован с ``FacadeCapabilityAdapter`` (per pattern)."""
+    """Gateway сконструирован с ``FacadeCapabilityAdapter``."""
     from src.backend.services.admin._capability_adapter import FacadeCapabilityAdapter
 
     di.register_app_state(fresh_app)
@@ -379,7 +379,7 @@ async def test_resolved_gateway_authorize_returns_decision(
 class TestBackwardCompatRouteAuthz:
     """Patches ``_resolve_authz_gateway`` в ``route_authz.py`` продолжают работать.
 
-    НЕ модифицирует ``services/routes/route_authz.py:_resolve_authz_gateway``
+    НЕ модифицирует ``services/routes/route_authz.py::_resolve_authz_gateway``
     — он по-прежнему читает ``agent._authz_gateway``. Существующие тесты
     патчат эту private-функцию через ``unittest.mock.patch`` и должны
     продолжать работать как раньше.

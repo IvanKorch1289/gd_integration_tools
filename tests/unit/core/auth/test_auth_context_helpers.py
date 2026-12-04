@@ -1,6 +1,6 @@
 """Tests for ``src.backend.core.auth.auth_context_helpers``.
 
-utility functions для извлечения tenant_id / groups /
+Utility functions для извлечения tenant_id / groups /
 permissions из AuthContext.metadata.
 
 Покрывает 3 функции:

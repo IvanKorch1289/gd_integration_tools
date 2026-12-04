@@ -186,7 +186,7 @@ async def route_loadtest(
 
 def main() -> None:
     parser = argparse.ArgumentParser(
-        description="DSL route load test (S55 W5 smoke perf harness)"
+        description="DSL route load test (smoke perf harness)"
     )
     parser.add_argument("--route-id", required=True, help="DSL route ID")
     parser.add_argument("--rps", type=float, default=100.0)

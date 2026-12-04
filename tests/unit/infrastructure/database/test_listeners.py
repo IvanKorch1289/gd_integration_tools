@@ -55,7 +55,7 @@ def _make_context(
 def captured_handlers() -> list[tuple[str, object]]:
     """Перехватывает вызовы ``event.listens_for`` и возвращает зарегистрированные handlers.
 
-    предыдущая версия теста пыталась mock'ать
+    Предыдущая версия теста пыталась mock'ать
     ``engine.sync_engine.event.listens_for`` — но в реальном коде
     ``event.listens_for`` это module-level функция из ``sqlalchemy.event``,
     а не атрибут engine'а. Этот fixture patch'ит module-level функцию

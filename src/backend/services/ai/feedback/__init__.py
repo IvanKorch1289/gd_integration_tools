@@ -3,8 +3,8 @@
 Пакет собирает полный цикл обратной связи по ответам AI:
   * ``AIFeedbackDoc`` — модель документа ответа (Pydantic);
   * ``FeedbackRepository`` — протокол хранилища (абстракция над БД);
-  * ``InMemoryFeedbackRepository`` — реализация для Wave 4 (in-memory,
-    будет заменена на MongoDB/Postgres в Wave 9);
+  * ``InMemoryFeedbackRepository`` — переходная реализация (in-memory,
+    заменяется на MongoDB/Postgres);
   * ``AIFeedbackService`` — сервис разметки ответов оператором;
   * ``FeedbackIndexer`` — оркестратор перевода размеченных ответов
     в RAG-индекс (через ``RAGService``).

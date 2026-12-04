@@ -1,4 +1,4 @@
-"""Shared helpers для format_convert package."""
+"""Shared helpers для format_convert package (extraction)."""
 
 from __future__ import annotations
 

@@ -15,7 +15,7 @@ Feature-flag путь:
 Feature-flag активации DSL-процессора:
     Отдельный флаг ``rag_pii_retrieval_mask`` контролирует, вызывается ли
     маскер в `RagPIIRedactionProcessor` (рекомендуется default-ON в
-    production-config после S24 W1 closure).
+    production-config).
 """
 
 from __future__ import annotations

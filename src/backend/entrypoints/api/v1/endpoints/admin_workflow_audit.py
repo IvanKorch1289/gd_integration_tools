@@ -102,11 +102,11 @@ class WorkflowAuditInventoryResponse(BaseModel):
 async def _get_clickhouse_client() -> _ClickHouseClient:
     """Получает singleton ClickHouse-клиент через DI.
 
-    было inline ``clickhouse_connect.get_async_client`` на каждый
+    Было inline ``clickhouse_connect.get_async_client()`` на каждый
     вызов (bypass pool). Теперь singleton через :func:`get_admin_clickhouse_client` —
     переиспользует HTTPX connection pool между requests.
 
-    импорт через facade ``services.admin.clickhouse_admin``
+    Импорт через facade ``services.admin.clickhouse_admin``
     вместо прямого infrastructure (single-entry per concern).
     """
     from src.backend.services.admin.clickhouse_admin import get_admin_clickhouse_client

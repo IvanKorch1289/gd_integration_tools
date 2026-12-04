@@ -118,7 +118,7 @@ def json_loads(payload: bytes | bytearray | memoryview | str) -> Any:
 
 
 def dumps_bytes(value: Any, *, sort_keys: bool = False, indent: bool = False) -> bytes:
-    """быстрый orjson sweep helper, возвращает bytes.
+    """Быстрый orjson sweep helper, возвращает bytes.
 
     ``default=str`` (стандартный fallback в проектных вызовах) встроен
     как стратегия конверсии: для типов без orjson-обработки используется
@@ -145,7 +145,7 @@ def dumps_str(value: Any, *, sort_keys: bool = False, indent: bool = False) -> s
 
 
 def loads(payload: bytes | bytearray | memoryview | str) -> Any:
-    """простой orjson loader без богатой реконструкции типов."""
+    """Простой orjson loader без богатой реконструкции типов."""
     if isinstance(payload, str):
         payload = payload.encode("utf-8")
     return orjson.loads(payload)

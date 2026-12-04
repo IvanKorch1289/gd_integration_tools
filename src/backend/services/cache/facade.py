@@ -153,7 +153,7 @@ class UnifiedCacheFacade(_CoreUnifiedCacheFacade):
         self._disk = disk_fallback
         self._check = capability_check
         self._plugin = plugin
-        # namespace-scoped tag index для backends без native tag.
+        # Namespace-scoped tag index для backends без native tag.
         # _tag_index[namespace][tag] = set[key]
         self._tag_index: dict[str, dict[str, set[str]]] = {}
 

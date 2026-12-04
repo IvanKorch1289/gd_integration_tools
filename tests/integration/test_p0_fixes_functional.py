@@ -45,9 +45,9 @@ def test_p0_s1_ip_restriction_matches_nested_api_path() -> bool:
 
 
 def test_p0_s2_lakera_fail_closed_without_api_key() -> bool:
-    """без LAKERA_API_KEY → raise LakeraGuardrailUnavailableError.
+    """Без LAKERA_API_KEY → raise LakeraGuardrailUnavailableError.
 
-    actual raise now happens at __init__ (not at screen), so
+    Actual raise now happens at __init__ (not at screen), so
     both calls (LakeraClient + screen) are wrapped in try.
     """
     os.environ.pop("LAKERA_API_KEY", None)
@@ -88,7 +88,7 @@ def test_p0_s3_nemo_guards_fail_closed_when_fail() -> bool:
 
 
 def test_p0_s4_capability_gate_fail_closed() -> bool:
-    """no capability_gate + ai_policy_enforce=True → CapabilityDeniedError."""
+    """No capability_gate + ai_policy_enforce=True → CapabilityDeniedError."""
     from src.backend.core.ai.gateway_models import AIRequest
     from src.backend.core.ai.gateway_pipeline_mixin.policy_mixin import PolicyMixin
     from src.backend.core.security.capabilities.errors import CapabilityDeniedError

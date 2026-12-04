@@ -9,7 +9,7 @@
   ``workflow_sla_compliance_total{level}`` (используется дашбордом
   ``infrastructure/observability/grafana/workflow_sla_compliance.json``).
 
-Состояние после волны 22 (ADR-0408)
+Состояние (ADR-0408)
 -----------------------------------
 **Gap GAP-WF-4.5 закрыт метрикой + alert-рулом.** Метрика больше не
 мёртвая: pg-runner runner' (``infrastructure/workflow/runner.py``)

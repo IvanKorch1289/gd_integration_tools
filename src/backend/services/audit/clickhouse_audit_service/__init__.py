@@ -1,4 +1,4 @@
-"""ClickHouse audit service package.
+"""ClickHouse audit service package (decomp from clickhouse_audit_service.py 455 LOC).
 
 2 classes + 4 funcs -> 3 files (per-concern):
 - ``state.py``: AuditEvent (1 method)

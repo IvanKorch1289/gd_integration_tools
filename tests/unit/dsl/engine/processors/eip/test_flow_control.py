@@ -244,7 +244,7 @@ async def test_aggregator_waits_for_batch() -> None:
 async def test_aggregator_evicts_expired() -> None:
     """Просроченные буферы evict'ятся (НЕ emit).
 
-    WAVE 2 / 2026-08-27: timeout — eviction, не flush. После истечения
+    2026-08-27: timeout — eviction, не flush. После истечения
     timeout буфер молча удаляется, инкрементируется ``evicted_batches``,
     новый буфер стартует с текущего сообщения.
     """

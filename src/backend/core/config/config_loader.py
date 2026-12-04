@@ -58,7 +58,7 @@ def _resolve_repo_root() -> Path:
     текущего файла; при провале возвращается родитель ``ROOT_DIR`` как
     лучший доступный fallback.
 
-    поддержка ``GD_REPO_ROOT`` env-override для инструментов,
+    Поддержка ``GD_REPO_ROOT`` env-override для инструментов,
     запускающих тесты из поддиректории (mutmut использует ``mutants/``).
     """
     if env_root := os.environ.get("GD_REPO_ROOT"):
@@ -526,7 +526,7 @@ class FilteredSettingsSource(PydanticBaseSettingsSource, ABC):
 
     def _handle_error(self, error: Exception) -> None:
         """Handle errors during data loading."""
-        # lazy import hoisted to module-level (no circular import).
+        # Lazy import hoisted to module-level (no circular import).
         _logger().error("Ошибка в %s: %s", self.__class__.__name__, error)
 
 
@@ -715,7 +715,7 @@ class VaultConfigSettingsSource(FilteredSettingsSource):
         if _VAULT_UNREACHABLE:
             return {}
 
-        # skip Vault если hvac модуль отсутствует.
+        # Skip Vault если hvac модуль отсутствует.
         # Раньше пытались ``from hvac import Client`` — ImportError поднимался,
         # ловился ``except Exception`` в ``__call__``, error логировался per-class
         # (17+ дубликатов при cold import 17 Settings-классов).
@@ -775,7 +775,7 @@ class VaultConfigSettingsSource(FilteredSettingsSource):
     @staticmethod
     def _log_vault_unreachable(detail: str) -> None:
         """Один warning на процесс при недоступности Vault."""
-        # lazy import hoisted to module-level.
+        # Lazy import hoisted to module-level.
         _logger().warning(
             "Vault недоступен (%s) — secrets-источник пропущен. "
             "Установите vault.enabled=false или поднимите Vault, "

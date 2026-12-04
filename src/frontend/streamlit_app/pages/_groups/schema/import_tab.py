@@ -51,7 +51,7 @@ def render_import_tab() -> None:
         return "wsdl"
 
     if uploaded and st.button("Импортировать", key="imp_btn"):
-        # миграция с core.frontend_facade на canonical layer-compliant пути.
+        # Миграция с core.frontend_facade на canonical layer-compliant пути.
         # ImportSource/Kind живут в core.interfaces (frontend→core ALLOWED per layer policy);
         # get_import_service — в services.dsl_portal (frontend→services ALLOWED).
         # См. ADR-0296 для миграционного паттерна.

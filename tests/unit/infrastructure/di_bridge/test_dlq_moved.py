@@ -71,15 +71,15 @@ class TestPiiEraseMigrated:
     def test_pii_erase_imports_from_new_path(self) -> None:
         """pii_erase ходит в dlq через DI-провайдер.
 
-        Прямой импорт заменён на ``get_dlq_envelope_class_provider``. Провайдер
-        доступен через публичный фасад ``core.di.providers.cache``, а его
-        определение переехало в ``core/di/providers/workflow/_dlq.py``
-         — ``cache.py`` теперь только реэкспортирует его.
+               Прямой импорт заменён на ``get_dlq_envelope_class_provider``. Провайдер
+               доступен через публичный фасад ``core.di.providers.cache``, а его
+               определение переехало в ``core/di/providers/workflow/_dlq.py``
+        — ``cache.py`` теперь только реэкспортирует его.
 
-        Раньше тест матчил строку ``resolve_module("di_bridge.dlq")`` именно в
-        ``cache.py``, что ломалось на каждом переезсе провайдера. Теперь
-        проверяется сам контракт: символ доступен через фасад, определение
-        резолвит нужный модуль, и модуль отдаёт accessor-функции.
+               Раньше тест матчил строку ``resolve_module("di_bridge.dlq")`` именно в
+               ``cache.py``, что ломалось на каждом переезсе провайдера. Теперь
+               проверяется сам контракт: символ доступен через фасад, определение
+               резолвит нужный модуль, и модуль отдаёт accessor-функции.
         """
         text = Path(
             "src/backend/dsl/engine/processors/security/pii_erase.py"

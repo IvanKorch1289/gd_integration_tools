@@ -1,9 +1,9 @@
-"""Unit-тесты для cycle 27: deferred items closed.
+"""Unit-тесты: deferred items closed.
 
 Coverage:
 -: Saga strict_compensate re-raises original exc with chained cause
 - H1: wait_signal on_timeout="raise" raises TimeoutError
--: WorkflowBuilder.version propagates to WorkflowDeclaration
+-: WorkflowBuilder.version() propagates to WorkflowDeclaration
 
 Self-contained — does NOT import modules with chain deps (workflow.compiler
 uses Temporal). Tests via AST inspection + behavior simulation.
@@ -23,7 +23,7 @@ class TestSagaStrictCompensate:
         path = "src/backend/dsl/workflow/compiler/step_compilers.py"
         with open(path) as f:
             content = f.read()
-        # chain original exc with compensation errors
+        # Chain original exc with compensation errors
         assert "raise exc from comp_errors[-1]" in content, (
             "compile_saga_step must chain original exc with comp_errors"
         )
@@ -78,7 +78,7 @@ class TestWaitSignalOnTimeout:
 
 
 class TestWorkflowBuilderVersion:
-    """WorkflowBuilder.version propagates to WorkflowDeclaration."""
+    """WorkflowBuilder.version() propagates to WorkflowDeclaration."""
 
     def test_protocol_has_version(self):
         path = "src/backend/dsl/workflow/builder/_protocol.py"

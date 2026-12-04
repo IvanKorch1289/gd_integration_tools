@@ -44,7 +44,7 @@ class TestQuotaTracker:
         raw = _make_raw()
         raw.incrby = AsyncMock(return_value=11)
         raw.expire = AsyncMock()
-        # patch infrastructure_locator (canonical), not deprecated facade.
+        # Patch infrastructure_locator (canonical), not deprecated facade.
         monkeypatch.setattr(
             "src.backend.core.di.providers.infrastructure_locator.get_redis_client_factory",
             lambda: lambda: raw,

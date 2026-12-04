@@ -7,10 +7,10 @@ Phase 2a (ADR-0269): foundation for migrating
 CORRECTED integration with core.Breaker WRAPPER.
 
 History of failed attempts (all fixed):
--: graceful no-op (assumed `breaker.record_failure`)
--: partial ContextManager (`breaker.context.handle_exception`)
+-: Graceful no-op (assumed `breaker.record_failure()`)
+-: Partial ContextManager (`breaker.context.handle_exception()`)
   — but Breaker is a WRAPPER, not raw purgatory
--: correctly uses WRAPPER's `_state`/`_set_state` API
+-: Correctly uses WRAPPER's `_state`/`_set_state` API
 
 This adapter provides:
 - ``get_state(route)`` — returns middleware-compatible ``RouteBreakerState``
@@ -20,7 +20,7 @@ This adapter provides:
 
 **Backward compatibility:**
 - Default ``BreakerRegistry()`` = in-memory state (single-process)
-- Optional ``redis_url`` = multi-pod shared state (per Phase 1)
+- Optional ``redis_url`` = multi-pod shared state
 - ``RouteBreakerState`` instance is recreated on each ``get_state()`` call
   (read-only view; do not mutate the returned object directly).
 """
@@ -71,7 +71,7 @@ class BreakerPolicy:
 class BreakerPolicyAdapter:
     """Bridge between middleware-style API and BreakerRegistry.
 
-    uses core.Breaker WRAPPER's `_state`/`_set_state`
+    Uses core.Breaker WRAPPER's `_state`/`_set_state`
     methods. Manual sliding window for failure counting.
 
     Args:
@@ -107,6 +107,7 @@ class BreakerPolicyAdapter:
     ) -> None:
         """Record a failure for the given route.
 
+        Added optional ``exception`` parameter.
         Production callers should pass the actual exception from upstream
         (used for future filter logic). Adapter currently uses wrapper
         interface (manual sliding window), exception is logged for
@@ -151,7 +152,7 @@ class BreakerPolicyAdapter:
     def record_success(self, route: str) -> None:
         """Record a success for the given route.
 
-        reset failure count; transition HALF_OPEN → CLOSED.
+        Reset failure count; transition HALF_OPEN → CLOSED.
         """
         breaker = self._registry.get_or_create(route)
         try:
@@ -169,7 +170,7 @@ class BreakerPolicyAdapter:
     def should_allow(self, route: str, policy: BreakerPolicy) -> bool:
         """Check if request should be allowed (breaker not open).
 
-        simply reads wrapper's `_state` attribute.
+        Simply reads wrapper's `_state` attribute.
         """
         breaker = self._registry.get_or_create(route)
         return self._get_breaker_state(breaker) != BreakerState.OPEN

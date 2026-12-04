@@ -1,5 +1,6 @@
 """Re-export BaseExternalAPIClient for capability-checked access (lazy proxy).
 
+Refactor: convert direct re-export to ``__getattr__``-based lazy
 proxy.
 """
 

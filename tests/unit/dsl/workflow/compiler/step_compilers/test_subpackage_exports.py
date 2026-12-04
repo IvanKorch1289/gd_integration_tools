@@ -1,4 +1,4 @@
-"""iteration 17: step_compilers subpackage exports test.
+"""Iteration 17: step_compilers subpackage exports test.
 
 After P1-11 split step_compilers.py into 4 files
 (__init__.py + activity.py + flow.py + governance.py), verify that:

@@ -18,7 +18,7 @@ CLI contract (preserved 100%):
   — отменить running workflow.
 
 Typer sub-app pattern (consistent с W5 scaffold):
-- ``workflow_app = typer.Typer(help="Workflow DSL management .")``
+- ``workflow_app = typer.Typer(help="Workflow DSL management.")``
 - ``app.add_typer(workflow_app, name="workflow")`` в manage.py
 - Команды регистрируются через ``@workflow_app.command("name")``
 """
@@ -108,7 +108,7 @@ def workflow_dryrun(
         None, "--out", help="Сохранить JSON-отчёт в файл (default — stdout)."
     ),
 ) -> None:
-    """workflow dryrun: симуляция выполнения без подключения к Temporal.
+    """Workflow dryrun: симуляция выполнения без подключения к Temporal.
 
     Возвращает JSON-отчёт со списком activities + signals + timer-fires + state
     transitions. Поддерживает три режима:
@@ -210,7 +210,7 @@ def workflow_version(
         False, "--all", help="Показать все workflow_id в реестре."
     ),
 ) -> None:
-    """current + history workflow версий из WorkflowVersionRegistry.
+    """Current + history workflow версий из WorkflowVersionRegistry.
 
     Выводит default-версию (current) и полную history по semver. Реестр
     заполняется через декоратор ``@workflow_versioned("X.Y.Z")`` при
@@ -261,7 +261,7 @@ def workflow_cancel(
     reason: str = typer.Option("", "--reason", help="Причина отмены."),
     namespace: str = typer.Option("default", "--namespace", help="Workflow namespace."),
 ) -> None:
-    """отменить running workflow по ID.
+    """Отменить running workflow по ID.
 
     Использует :class:`WorkflowBackend.cancel_workflow` и эмитит
     audit-event ``workflow.cancel`` через

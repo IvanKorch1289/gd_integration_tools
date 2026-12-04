@@ -1,4 +1,4 @@
-"""Smoke-тесты MultimodalRAGService (K4 W4 scaffold).
+"""Smoke-тесты MultimodalRAGService (scaffold).
 
 Проверяет:
     - feature-flag OFF → ingest не записывает в store, retrieve возвращает [];

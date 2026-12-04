@@ -5,7 +5,6 @@ delete_objects`` возвращали ``{"status": "error"}`` dict при BotoCl
 без observability → callers могли проигнорировать → потерянные данные/удаления.
 
 3 из 4 sites добавили ``self._emit_s3_silent_error_audit(...)``.
-C2 fix:
 1. ``copy_object`` — добавил аудит-emit (missing ранее).
 2. ``delete_object`` — удалён dead-code duplicate ``except BotoClientError``
    блок (Python unreachable после первого except).
@@ -52,7 +51,7 @@ def _patch_is_connected(pool: S3Client) -> MagicMock:
 
 @pytest.mark.unit
 class TestS3SilentErrorAuditEmission:
-    """каждый silent-error site должен emit audit-event."""
+    """Каждый silent-error site должен emit audit-event."""
 
     def test_put_object_method_has_audit_emit(self) -> None:
         """``put_object`` вызывает ``_emit_s3_silent_error_audit`` в except."""
@@ -111,7 +110,7 @@ class TestS3SilentErrorAuditHelper:
 
 @pytest.mark.unit
 class TestS3DeleteObjectDeadCodeRemoval:
-    """C2: dead-code duplicate ``except BotoClientError`` block удалён."""
+    """Dead-code duplicate ``except BotoClientError`` block удалён."""
 
     def test_delete_object_has_single_except_block(self) -> None:
         """``delete_object`` имеет ровно один ``except BotoClientError`` block."""

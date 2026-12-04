@@ -8,7 +8,7 @@
 
 from __future__ import annotations
 
-# graceful shutdown middleware export
+# Graceful shutdown middleware export
 from src.backend.entrypoints.middlewares.graceful_shutdown import (
     GracefulShutdownMiddleware,
     get_in_flight_count,

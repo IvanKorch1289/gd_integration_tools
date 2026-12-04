@@ -1,9 +1,9 @@
-"""regression tests для apply_tenant_filter wire-up (DEPRECATED).
+"""Regression tests для apply_tenant_filter wire-up (DEPRECATED).
 
 (TD-002): ``infrastructure.database.tenant_filter`` заменён на
 ``core.tenancy.sqlalchemy_filter``. Тесты для deprecated shim'а — skip.
 
-(V2 P0 #6 HIGH): apply_tenant_filter був dead code з .:
+(V2 P0 #6 HIGH): apply_tenant_filter був dead code з.
 apply_tenant_filter() викликається з DatabaseSessionManager.__init__ и
 реєструє listeners на класі Session (SessionEvents).
 

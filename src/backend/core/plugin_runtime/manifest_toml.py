@@ -1,7 +1,7 @@
 """ADR-042 (R1.2) — `plugin.toml` манифест V11.
 
 Pydantic-модель + TOML-loader для V11-манифеста плагина. Параллельно
-с Wave 4.4 :mod:`src.services.plugins.manifest` (`plugin.yaml`),
+с :mod:`src.services.plugins.manifest` (`plugin.yaml`),
 который остаётся deprecated-shim'ом на ≥ 1 minor-цикл (см. ADR-042
 Migration path).
 
@@ -106,7 +106,7 @@ class PluginEndpoint(BaseModel):
 
 
 class PluginCompatibility(BaseModel):
-    """декларация совместимости плагина.
+    """Декларация совместимости плагина.
 
     Расширяет ``requires_core`` (минимальный диапазон ядра) полем
     ``incompatible_with`` для конфликта с конкретными плагинами и
@@ -164,7 +164,7 @@ class PluginCompatibility(BaseModel):
 
 
 class PluginSandbox(BaseModel):
-    """декларация sandbox-профиля плагина.
+    """Декларация sandbox-профиля плагина.
 
     Активирует изолированное исполнение через ``e2b`` backend
     (см. :mod:`infrastructure.ai.e2b_sandbox`). Совместно с

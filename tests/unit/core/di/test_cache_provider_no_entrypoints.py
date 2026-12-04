@@ -1,4 +1,4 @@
-"""Regression test для S93 W1 C1: core/di/providers/cache.py не импортирует из entrypoints.
+"""Regression test: core/di/providers/cache.py не импортирует из entrypoints.
 
 Покрывает:
 - AST scan: ни одного from-import из 'src.backend.entrypoints' в cache.py

@@ -19,7 +19,7 @@ from src.backend.core.auth.admin_roles import AdminRole, require_admin
 
 __all__ = ("router",)
 
-# read-only cost telemetry теперь
+# Read-only cost telemetry теперь
 # требует admin role (READ_ONLY — минимум). Ранее любой authenticated
 # principal мог читать cost-данные (sensitive financial).
 router = APIRouter(

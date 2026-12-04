@@ -1,4 +1,5 @@
-"""src/backend/infrastructure/workflow/outbox_worker.py per master prompt v8 P2-7.
+"""Moved from src/backend/workflows/outbox_worker.py to
+src/backend/infrastructure/workflow/outbox_worker.py per master prompt v8 P2-7.
 
 Outbox worker — периодический publisher для transactional messaging.
 
@@ -27,7 +28,7 @@ __all__ = (
     "run_once",
     "start_outbox_worker",
     "stop_outbox_worker",
-    "sweep_stuck_once",  # , TD-S64-W1 sweeper
+    "sweep_stuck_once",  # TD-S64-W1 sweeper
 )
 
 logger = get_logger("workflows.outbox")
@@ -173,7 +174,7 @@ async def sweep_stuck_once(*, threshold_seconds: int = 300, limit: int = 1000) -
 
     **Multi-leader protection**: sweeper SHOULD run ТОЛЬКО на
     1 инстансе (иначе дублирующие resets + overhead). Achieved
-    via S71 W3 leader election — sweeper registration guard'ится
+    via leader election — sweeper registration guard'ится
     на стороне caller'а (см. ``setup_infra/scheduler_leader.py``).
     Default ``threshold_seconds=300`` синхронизирован с
     ``claim_pending.lease_seconds`` default.

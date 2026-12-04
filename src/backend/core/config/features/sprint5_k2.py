@@ -1,16 +1,14 @@
-"""Resilience+Perf feature-flags (T1.3.22 split from core.config.features.__init__).
+"""Флаги функциональности: resilience и производительность.
 
-Извлечено 5 flags:
-- Resilience+Perf (5):
-  - inbox_fail_closed
-  - tenacity_finalized
-  - per_tenant_rate_limit
-  - graylog_chain_enabled
-  - genai_chain_enabled
+Поля — default-OFF; переменная окружения = ``FEATURE_<ИМЯ_ПОЛЯ>``.
+Миксин ``Sprint5K2Flags`` входит в :class:`FeatureFlags` через множественное наследование.
 
-NB: ``scheduler_backend: Literal["apscheduler", "temporal"]`` is NOT extracted
-— это config type (выбор SchedulerBackend impl), а не feature-flag, и остаётся
-inline в ``features/__init__.py`` между Sprint5Flags и Sprint5DSLFlags в MRO.
+Resilience+Perf:
+- ``inbox_fail_closed``
+- ``tenacity_finalized``
+- ``per_tenant_rate_limit``
+- ``graylog_chain_enabled``
+- ``genai_chain_enabled``
 """
 
 from __future__ import annotations
@@ -20,24 +18,14 @@ from pydantic_settings import BaseSettings, SettingsConfigDict
 
 
 class Sprint5K2Flags(BaseSettings):
-    """Resilience+Perf. Owner: K2 Resilience.
-
-    P, извлечено из monolithic ``core.config.features.FeatureFlags``.
-
-    Re-export в ``__init__.py``:
-        from src.backend.core.config.features.sprint5_k2 import Sprint5K2Flags
-        class FeatureFlags(..., Sprint5Flags, Sprint5K2Flags, Sprint5DSLFlags, ...):
-            ...
-
-    Env-var prefix: ``FEATURE_``.
-    """
+    """Resilience и производительность — mixin :class:`FeatureFlags`."""
 
     model_config = SettingsConfigDict(env_prefix="FEATURE_", extra="forbid")
 
-    # ─── — К2 Resilience+Perf ────────────────────────────────────
+    # ─── К2 Resilience+Perf ────────────────────────────────────
     inbox_fail_closed: bool = Field(
         default=True,
-        title="K2 S5 W3: Inbox dedup fail-closed (Redis-error → InboxUnavailable)",
+        title="Inbox dedup fail-closed (Redis-error → InboxUnavailable)",
         description=(
             "K2 Sprint 5 Wave 3. Owner: K2 Resilience. ETA: S5-W3. "
             "При True seen_or_mark() поднимает InboxUnavailable при Redis-error "
@@ -47,7 +35,7 @@ class Sprint5K2Flags(BaseSettings):
 
     tenacity_finalized: bool = Field(
         default=True,
-        title="K2 S5 W6: Tenacity unification финал (RetryPolicy/Budget → make_async_retry)",
+        title="Tenacity unification финал (RetryPolicy/Budget → make_async_retry)",
         description=(
             "K2 Sprint 5 Wave 6. Owner: K2 Resilience. ETA: S5-W6. "
             "Активирует строгий режим: legacy RetryPolicy/RetryBudget classes "
@@ -57,7 +45,7 @@ class Sprint5K2Flags(BaseSettings):
 
     per_tenant_rate_limit: bool = Field(
         default=True,
-        title="K2 S5 W7: per-tenant namespace в RateLimiter (scope=tenant)",
+        title="Per-tenant namespace в RateLimiter (scope=tenant)",
         description=(
             "K2 Sprint 5 Wave 7. Owner: K2 Resilience. ETA: S5-W7. "
             "Активирует scope=tenant key prefix в RateLimiter ключах. "
@@ -67,7 +55,7 @@ class Sprint5K2Flags(BaseSettings):
 
     graylog_chain_enabled: bool = Field(
         default=True,
-        title="K2 S5 W5: Graylog fallback chain (TCP→HTTPS→disk)",
+        title="Graylog fallback chain (TCP→HTTPS→disk)",
         description=(
             "K2 Sprint 5 Wave 5. Owner: K2 Resilience. ETA: S5-W5. "
             "Активирует graylog_chain.py — fallback при недоступности Graylog: "
@@ -78,7 +66,7 @@ class Sprint5K2Flags(BaseSettings):
 
     genai_chain_enabled: bool = Field(
         default=True,
-        title="K2 S5 W5: GenAI provider fallback chain (primary→secondary→degraded)",
+        title="GenAI provider fallback chain (primary→secondary→degraded)",
         description=(
             "K2 Sprint 5 Wave 5. Owner: K2 Resilience. ETA: S5-W5. "
             "Активирует genai_chain.py — fallback при недоступности primary "

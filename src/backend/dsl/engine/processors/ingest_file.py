@@ -1,4 +1,4 @@
-"""IngestFileProcessor (Sprint S5) — конвертация файла в Markdown через markitdown.
+"""IngestFileProcessor — конвертация файла в Markdown через markitdown.
 
 Подгружает байты файла (S3 или exchange-property), парсит через
 ``services.ai.document_parsers.parse_document`` и сохраняет результат
@@ -55,7 +55,7 @@ class IngestFileProcessor(BaseProcessor):
             поддержки; ``warn`` — записать warning, оставить text=None.
         engine: ``auto`` (default) — markitdown→legacy; ``markitdown``
             форсирует markitdown (fail на провале); ``legacy`` — только
-            legacy (через disabled markitdown). Sprint S5: ``auto``
+            legacy (через disabled markitdown). ``auto``
             покрывает 95% случаев.
 
     """

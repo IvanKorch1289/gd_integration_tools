@@ -92,7 +92,7 @@ class SanitizeMixin:
         try:
             result = await tokenizer(response.content, language=language)
         except Exception as exc:
-            # P0-: fail-closed в production для output sanitizers.
+            # P0-S5 fix: fail-closed в production для output sanitizers.
             if self._is_ai_policy_enforce():
                 logger.error("sanitize_output failed — fail-closed: %s", exc)
                 raise
@@ -120,7 +120,7 @@ class SanitizeMixin:
     def _is_ai_policy_enforce(self: _AIPolicyEnforcerProtocol) -> bool:
         """Проверить feature flag ``ai_policy_enforce``.
 
-        используется для fail-closed решения в sanitizers.
+        Используется для fail-closed решения в sanitizers.
         Default — ``True`` (fail-closed) если feature_flags недоступен.
         """
         try:

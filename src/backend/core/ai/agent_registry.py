@@ -77,7 +77,7 @@ class AgentRegistry:
 
     Notes:
         Scaffold-методы поднимают ``NotImplementedError`` до полной
-        реализации в S28 W2 (TOML loader) и S28 W4 (hot-reload).
+        реализации: TOML loader и hot-reload.
 
     """
 

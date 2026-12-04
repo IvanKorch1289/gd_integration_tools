@@ -1,4 +1,4 @@
-"""Variable Backend Protocol + 3 implementations.
+"""Variable Backend Protocol + 3 implementations (split).
 
 Extracted из :mod:`dsl.variables` (567 LOC god-module → split per
 single-responsibility):
@@ -22,7 +22,7 @@ from typing import TYPE_CHECKING, Any, Protocol, runtime_checkable
 from src.backend.core.logging import get_logger
 
 if TYPE_CHECKING:
-    # circular dep avoidance — VariableScope imported in TYPE_CHECKING
+    # Circular dep avoidance — VariableScope imported in TYPE_CHECKING
     # block для forward references в method signatures.
     from src.backend.core.dsl.variables import VariableScope
 
@@ -59,7 +59,7 @@ class VariableBackend(Protocol):
 
     async def get(self, key: str, scope: VariableScope) -> Any | None:
         """Получить значение по ``key`` в ``scope``; None если отсутствует."""
-        # lazy import to break circular dep с variables.py
+        # Lazy import to break circular dep с variables.py
 
         ...
 
@@ -71,13 +71,13 @@ class VariableBackend(Protocol):
 
     async def delete(self, key: str, scope: VariableScope) -> bool:
         """Удалить ``key`` из ``scope``; вернуть True если существовал."""
-        # lazy import to break circular dep с variables.py
+        # Lazy import to break circular dep с variables.py
 
         ...
 
     async def list_keys(self, scope: VariableScope) -> list[str]:
         """Вернуть список ключей в ``scope``."""
-        # lazy import to break circular dep с variables.py
+        # Lazy import to break circular dep с variables.py
 
         ...
 
@@ -163,7 +163,7 @@ class ConsulVariableBackend:
 
     async def get(self, key: str, scope: VariableScope) -> Any | None:
         """Читает переменную из Consul с in-process кэшем и TTL."""
-        # lazy import to break circular dep с variables.py
+        # Lazy import to break circular dep с variables.py
 
         path = self._key_path(key, scope)
         # Cache hit + not expired → return cached.

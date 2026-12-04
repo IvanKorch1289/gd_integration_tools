@@ -1,4 +1,4 @@
-"""CertStore package.
+"""CertStore package (decomp from cert_store.py 628 LOC).
 
 7 classes decomposed в 7 files:
 - ``models.py``: CertEntry (data class)
@@ -49,7 +49,7 @@ __all__ = (
 )
 
 
-# --- Top-level re-exports
+# --- Top-level re-exports (decomp: preserve original public surface) ---
 
 
 def create_cert_store() -> CertStore:
@@ -57,7 +57,7 @@ def create_cert_store() -> CertStore:
     return CertStore.from_settings(cert_store_settings)
 
 
-# file watcher для cert hot-reload (D245)
+# File watcher для cert hot-reload (D245)
 from src.backend.infrastructure.security.cert_store.hot_reload import (
     CertFileWatcher as CertFileWatcher,
 )

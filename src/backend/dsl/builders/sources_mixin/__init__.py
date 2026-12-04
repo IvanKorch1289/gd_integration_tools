@@ -1,4 +1,4 @@
-"""SourcesMixin package.
+"""SourcesMixin package (decomp from sources_mixin.py 590 LOC).
 
 11 methods decomposed в 7 mixin files:
 - http_sources_mixin.py (1): from_webdav
@@ -9,6 +9,9 @@
 - webhook_sources_mixin.py (1): from_webhook
 - schedule_sources_mixin.py (1): from_schedule
 
+Добавлен 8-й mixin — sse_sources_mixin.py (1): from_sse.
+Добавлен 9-й mixin — telegram_sources_mixin.py (1): from_telegram.
+Добавлен 10-й mixin — external_sources_mixin.py (1): from_grpc_stream
   (TD-011 PARTIAL closure). from_nats/from_mongo — ALREADY EXIST в
   transport/sources.py (feature-flag default-OFF) — не дублируем
   per R10 (no parallel versions).

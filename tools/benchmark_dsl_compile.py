@@ -106,7 +106,7 @@ def _bench_compile_workflows_bulk(iterations: int, batch_size: int = 5) -> dict[
 
 def _main(argv: list[str] | None = None) -> int:
     parser = argparse.ArgumentParser(
-        description="S172 M7.3 — DSL workflow compile-stage benchmark"
+        description="DSL workflow compile-stage benchmark"
     )
     parser.add_argument(
         "--iterations", type=int, default=20,

@@ -19,11 +19,11 @@ import pytest
 
 pytestmark = pytest.mark.unit
 
-# Round 17 fix: forward-looking TDD для Sprint 1.5 L5 Security Chain
+# TDD (тесты написаны до реализации) для Security Chain
 # (capability_gate adaptation). Функция ``adapt_capability_gate`` ещё
 # не реализована в ``gateway_adapter.py`` (planned, carryover).
 # Помечаем 4 failing теста как xfail — verification post-implementation.
-# removed strict=True (was failing on XPASS in current production
+# Removed strict=True (was failing on XPASS in current production
 # where the capability check now works). Converted to skip since the
 # 3-mock DI setup still requires dedicated sprint.
 _SKIP_ADAPT_CAPABILITY = pytest.mark.skip(
@@ -73,7 +73,7 @@ def _enforced(monkeypatch: pytest.MonkeyPatch) -> None:
 def _reset_aigateway_provider() -> None:
     """Сбрасывает override + lru_cache + ``app.state.ai_gateway`` между тестами.
 
-    ввёл ``@lru_cache(maxsize=1)`` в ``get_ai_gateway_provider`` и
+    Ввёл ``@lru_cache(maxsize=1)`` в ``get_ai_gateway_provider`` и
     app.state-binding в composition root. Без reset-фикстуры
     ``test_get_ai_gateway_returns_registered_singleton`` получает устаревший
     ``app.state.ai_gateway`` от предыдущего теста и фейлится на
@@ -189,7 +189,7 @@ async def test_aigateway_pipeline_propagates_capability_denied(
 ) -> None:
     """Pipeline не глушит CapabilityDeniedError → caller получает 403.
 
-    pre-вызов был ``check(capability)`` с
+    pre-Sprint 1.5 вызов был ``check(capability)`` с
     try/except, и реальный gate-исключения терялись → silent fail-open.
     Адаптер через 3-arg signature ловит real deny.
     """

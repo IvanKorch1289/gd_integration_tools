@@ -1,6 +1,6 @@
-"""regression gate на удаление BatchingStructlogWrapper (YAGNI).
+"""Regression gate на удаление BatchingStructlogWrapper (YAGNI).
 
-нашёл: BatchingStructlogWrapper мёртвый — ``bind_inner``
+Нашёл: BatchingStructlogWrapper мёртвый — ``bind_inner``
 вызывался только из tests/, 0 production-caller'ов. решил
 удалить целиком (wrapper + flag + migration-tool entries).
 

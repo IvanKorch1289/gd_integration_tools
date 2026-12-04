@@ -1,4 +1,4 @@
-"""Тесты MIME-sniff'инга для расширений Sprint S5."""
+"""Тесты MIME-sniff'инга для расширений."""
 
 from __future__ import annotations
 

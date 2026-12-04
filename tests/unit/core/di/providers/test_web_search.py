@@ -1,6 +1,6 @@
 """Tests for ``src.backend.core.di.providers.web_search``.
 
-web search domain provider.
+NEW — web search domain provider.
 """
 
 from __future__ import annotations

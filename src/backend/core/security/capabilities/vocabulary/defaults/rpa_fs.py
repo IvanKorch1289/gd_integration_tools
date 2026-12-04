@@ -15,8 +15,7 @@ Audit 2026-10-22 (HIGH-16) обнаружил, что ``rpa.directory.scan`` н�
 и проверять её в рантайме.
 
 Naming: ``<namespace>.<resource>.<verb>`` — например ``rpa.file.list``.
-Грамматика capability расширена в ``models.py`` до 2+ сегментов
-.
+Грамматика capability расширена в ``models.py`` до 2+ сегментов.
 
 Scope: для ``rpa.*`` scope — glob по пути/цели операции (например
 ``/data/incoming/*.csv``); для коннекторов — ресурс/топик. Матчер

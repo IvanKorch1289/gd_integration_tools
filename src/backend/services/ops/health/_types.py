@@ -1,5 +1,6 @@
 """Shared types для processor health checks.
 
+Извлечено из ``services/ops/health.py`` (609 LOC
 god-module). Содержит ``ProcessorHealthResult`` dataclass.
 
 Back-compat: ``services/ops/health.py`` (file) продолжает re-export через

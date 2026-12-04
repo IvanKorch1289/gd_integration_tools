@@ -27,7 +27,9 @@ logger = get_logger(__name__)
 
 
 class RegionHealthChecker:
-    """Monitors region health via synthetic requests (default: TCP connect
+    """Extracted from region_routing.py.
+
+    Monitors region health via synthetic requests (default: TCP connect
     to region.primary_url).
 
     Usage::

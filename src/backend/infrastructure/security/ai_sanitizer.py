@@ -23,7 +23,7 @@ from src.backend.core.logging import get_logger
 logger = get_logger(__name__)
 
 # Re-export `MaskingEvent` / `SanitizationResult` для backward-compat:
-# callers ожидают этот модуль источником DTO. Canonical source
+# Callers ожидают этот модуль источником DTO. Canonical source
 # теперь `core.interfaces.sanitization` (ADR-NEW-16).
 __all__ = ("AIDataSanitizer", "MaskingEvent", "SanitizationResult")
 

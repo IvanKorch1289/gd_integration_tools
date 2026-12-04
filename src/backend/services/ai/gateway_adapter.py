@@ -14,7 +14,7 @@
   :meth:`AIGateway.invoke`, возвращается ``response.content``.
 * При :data:`feature_flags.ai_gateway_enforce = False` (default) —
   делегируется ``legacy_callable(*legacy_args, **legacy_kwargs)``;
-  поведение полностью совпадает с pre- кодопутями.
+  поведение полностью совпадает с pre-S25 W3 кодопутями.
 
 Это позволяет постепенно мигрировать callers без single-cut breaking change:
 
@@ -27,7 +27,7 @@
 (L5 Security Chain) — добавлен :func:`adapt_capability_gate` и
 :func:`get_ai_gateway`. Canonical ``CapabilityGate`` ожидает сигнатуру
 ``(plugin, capability, scope)``, а AIGateway читает ``_capability_gate.check``
-с теми же 3 аргументами. До Sprint 1.5 pipeline вызывал ``check(capability)``
+с теми же 3 аргументами. Раньше pipeline вызывал ``check(capability)``
 с одним аргументом — :class:`TypeError` ловился silent ``except`` →
 fail-open. Адаптер делает связь явной, и используется composition root'ом
 для регистрации AIGateway в ``app.state.ai_gateway`` (см.
@@ -74,7 +74,7 @@ __all__ = (
 
 
 class _CapabilityGateAdapter:
-    """thin pass-through adapter для canonical ``CheckMixin`` signature.
+    """Thin pass-through adapter для canonical ``CheckMixin`` signature.
 
     Canonical ``gate.check(plugin, capability, requested_scope)`` уже matches
     AIGateway expectations. Этот adapter нужен только для testing contract

@@ -191,7 +191,7 @@ __all__ = ("{ep["operation_id"]}_metadata",)
 
 def main(argv: list[str] | None = None) -> int:
     """Точка входа CLI."""
-    parser = argparse.ArgumentParser(description="Swagger → actions (S33 W4).")
+    parser = argparse.ArgumentParser(description="Swagger → actions.")
     parser.add_argument(
         "--url", required=True, help="URL или путь к swagger.json/.yaml"
     )

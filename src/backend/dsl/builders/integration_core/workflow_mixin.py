@@ -41,7 +41,7 @@ class WorkflowOpsMixin:
                 * ``"sync"`` — ждёт terminal-статуса (без timeout).
                 * ``"async-api"`` — возвращает handle сразу (default).
                 * ``"async-reply"`` — fire-and-await с
-                  ``reply_timeout_seconds`` timeout (A K3 W11).
+                  ``reply_timeout_seconds`` timeout.
 
             args: Базовые аргументы (если ``None`` — берётся
                 ``in_message.body`` если dict).
@@ -258,7 +258,7 @@ class WorkflowOpsMixin:
         Returns:
             RouteBuilder с добавленным ``CronScheduleProcessor`` в pipeline.
 
-        scope: DSL skeleton + processor class. Real Temporal
+        Scope: DSL skeleton + processor class. Real Temporal
         Schedule-to-Close wiring — (требует apscheduler adapter +
         Temporal Schedule client, multi-wave scope).
 

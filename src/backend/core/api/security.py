@@ -1,4 +1,4 @@
-"""security facade — re-exports infrastructure.security.
+"""Security facade — re-exports infrastructure.security.
 
 Ponytail fix: services/* должен импортировать через core.api.security
 (not infrastructure.security directly). Это eliminates

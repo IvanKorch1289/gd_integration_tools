@@ -1,4 +1,4 @@
-"""regression test для ai_gateway_enforce default = True.
+"""Regression test для ai_gateway_enforce default = True.
 
 V2 P0 #1 reports default=False, но уже выставил default=True.
 CI guard: если default изменится на False → test fail.
@@ -14,7 +14,7 @@ pytestmark = pytest.mark.unit
 def test_ai_gateway_enforce_default_is_true() -> None:
     """V2 P0 #1 regression guard: ai_gateway_enforce default = True.
 
-    установил default=True (ADR-NEW-19). Если кто-то изменит
+    Установил default=True (ADR-NEW-19). Если кто-то изменит
     на False — silent pass-through вернётся → bypass paths работают.
     """
     from src.backend.core.config.features.sprints_24_27 import Sprints2427Flags

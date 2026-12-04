@@ -1,6 +1,6 @@
 """Tests for ``src.backend.core.resilience.backpressure.helpers``.
 
-singleton ``get_streaming_controller`` для доступа
+Singleton ``get_streaming_controller()`` для доступа
 к глобальному :class:`StreamingBackpressureController`.
 """
 

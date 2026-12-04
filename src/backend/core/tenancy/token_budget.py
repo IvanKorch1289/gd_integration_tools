@@ -4,7 +4,7 @@
 
 * ``soft_limit`` — при превышении логируется warning + Grafana-alert;
 * ``hard_limit`` — при превышении вызывается ``BudgetExceeded`` и
-  LLM-gateway возвращает 429 (см. K4 W2 integration).
+  LLM-gateway возвращает 429 (см. integration).
 
 Сам счётчик — Redis ``INCRBY`` с прецизионным TTL (``EXPIRE`` на reset-окно).
 Reset-окно по умолчанию — ``daily`` (UTC midnight), но настраивается через
@@ -51,7 +51,7 @@ class BudgetExceeded(Exception):
 
 
 class BudgetBackendUnavailable(Exception):
-    """backend (Redis) unavailable under fail-closed policy.
+    """Backend (Redis) unavailable under fail-closed policy.
 
     Raised by :meth:`TokenBudget.reserve` when:
     - ``fail_mode='closed'`` in :class:`TokenBudgetConfig`, OR
@@ -332,7 +332,7 @@ class TokenBudget:
             )
         except Exception as _:
             if effective_fail_mode == "closed":
-                # raise typed exception so callers can distinguish
+                # Raise typed exception so callers can distinguish
                 # from BudgetExceeded (which signals hard_limit breach).
                 from src.backend.core.tenancy.token_budget import (
                     BudgetBackendUnavailable,

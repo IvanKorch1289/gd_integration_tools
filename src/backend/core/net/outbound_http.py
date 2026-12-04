@@ -329,7 +329,7 @@ class OutboundHttpClient:
     def _emit_audit(self, decision: WafDecision, method: str, url: str) -> None:
         """Вызвать audit-callback, если задан.
 
-        dual-emit — callback для backward compat +
+        Dual-emit — callback для backward compat +
         :func:`emit_waf_evaluation` из ``core.audit.facade`` (canonical
         Path A helper) для unified audit service. Callback-only путь
         сохранён для callers, которым нужен sync ``dict`` payload
@@ -347,7 +347,7 @@ class OutboundHttpClient:
                     "reason": decision.reason,
                 }
             )
-        # dual-emit через unified audit service.
+        # Dual-emit через unified audit service.
         # Lazy import для избежания circular dep (facade → services/audit).
         # ``emit_waf_evaluation`` возвращает coroutine — fire-and-forget через
         # ``asyncio.create_task`` если event loop активен, иначе sync close.

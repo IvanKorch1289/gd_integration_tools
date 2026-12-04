@@ -1,6 +1,6 @@
 """Per-client circuit breaker для infrastructure-клиентов.
 
-backend переведён с ``aiocircuitbreaker`` на ``purgatory`` через
+Backend переведён с ``aiocircuitbreaker`` на ``purgatory`` через
 единый фасад ``infrastructure.resilience.breaker.BreakerRegistry``.
 
 Класс ``ClientCircuitBreaker`` сохраняет публичный API (``guard()``,

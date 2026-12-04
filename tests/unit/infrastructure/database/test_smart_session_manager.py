@@ -32,7 +32,7 @@ class _FakeSession:
 
 @pytest.fixture(autouse=True)
 def _disable_lag_probe(monkeypatch: pytest.MonkeyPatch) -> None:
-    """lag-probe трогает primary на первом read — отключаем flag.
+    """Lag-probe трогает primary на первом read — отключаем flag.
 
     Эти тесты проверяют routing/breaker в изоляции; lag-budget path
     (``_update_lag_status`` открывает primary-сессию) здесь не тестируется.

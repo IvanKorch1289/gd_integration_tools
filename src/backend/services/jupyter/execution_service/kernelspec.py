@@ -1,6 +1,6 @@
 """KernelSpec discovery: multiple kernels support.
 
-FINAL_REPORT_V2 направление #1: «Множественные kernels — ⚠️». До S75
+FINAL_REPORT_V2 направление #1: «Множественные kernels — ⚠️». Раньше
 поддерживался только ``settings.default_kernel`` (один kernel). Real
 deployments имеют multiple kernels: ``python3``, ``python2``,
 ``ir`` (R), ``julia-1.6``, ``sas``, etc.
@@ -47,7 +47,7 @@ __all__ = ("DEFAULT_FALLBACK_SPECS", "KernelSpecDiscovery")
 
 
 # Default fallback если jupyter_client не установлен — single python3
-# spec для backward compat с pre- кодом.
+# spec для backward compat с pre-S75 кодом.
 DEFAULT_FALLBACK_SPECS: dict[str, dict[str, Any]] = {
     "python3": {
         "resource_dir": "",
@@ -59,7 +59,7 @@ DEFAULT_FALLBACK_SPECS: dict[str, dict[str, Any]] = {
 
 
 class KernelSpecDiscovery:
-    """multi-kernel discovery wrapper.
+    """Multi-kernel discovery wrapper.
 
     Singleton (singleton pattern via instance, не module-level) — caller
     can hold reference и share across requests.

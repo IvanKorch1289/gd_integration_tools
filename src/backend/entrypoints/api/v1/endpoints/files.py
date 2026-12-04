@@ -210,7 +210,7 @@ crud_builder.add_crud_resource(
 
 
 # --- Storage API (storage_router) ---
-# instances инфраструктурных сервисов резолвятся через
+# Instances инфраструктурных сервисов резолвятся через
 # core.di.providers (lazy importlib), что снимает entrypoints → infra.
 
 
@@ -335,7 +335,7 @@ storage_router.add_api_route(
     endpoint=upload_stream_handler,
     methods=["POST"],
     status_code=status.HTTP_201_CREATED,
-    summary="Streaming upload больших файлов через S3 multipart (S13 K2 W1)",
+    summary="Streaming upload больших файлов через S3 multipart",
     operation_id="uploadFileStreamS3MultipartUnique",
     dependencies=common_dependencies,
     tags=["Storage"],

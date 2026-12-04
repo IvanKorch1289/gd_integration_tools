@@ -45,18 +45,17 @@ class WaitMixin(_WorkflowBuilderProtocol):
     ) -> Self:
         """HITL (Human-In-The-Loop) approval step.
 
-                Semantic alias для ``wait_for_signal`` с naming convention для
-                human approval pattern. Использует ``SignalWaitDeclaration``
-                с signal_name="approval.{approvers_group}.decided" — same
-                payload contract что ``infrastructure.workflow.builder.human_approval``
-        .
+        Semantic alias для ``wait_for_signal`` с naming convention для
+        human approval pattern. Использует ``SignalWaitDeclaration``
+        с signal_name="approval.{approvers_group}.decided" — same
+        payload contract что ``infrastructure.workflow.builder.human_approval``.
 
-                Args:
-                    name: имя шага (уникальное в workflow).
-                    approvers_group: имя группы аппруверов (per RBAC + HitlService).
-                    timeout_s: hard timeout (default 1h).
-                    output_key: ключ в workflow state для payload решения
-                        (approve/reject + комментарий).
+        Args:
+            name: имя шага (уникальное в workflow).
+            approvers_group: имя группы аппруверов (per RBAC + HitlService).
+            timeout_s: hard timeout (default 1h).
+            output_key: ключ в workflow state для payload решения
+                (approve/reject + комментарий).
 
         """
         self._steps.append(

@@ -74,7 +74,7 @@ class InfraLogWriteProcessor(BaseProcessor):
     async def process(self, exchange: Exchange[Any], context: ExecutionContext) -> None:
         """Записать сообщение в лог через facade logger.
 
-        интерполирует ``${...}`` placeholders через
+        Интерполирует ``${...}`` placeholders через
         ``_resolve`` helper (body/properties/result/header namespaces).
         Если placeholder не резолвится — остаётся literal ``${...}``
         (graceful degradation).

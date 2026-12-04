@@ -1,8 +1,8 @@
 """Репозиторий AI Feedback — абстракция над хранилищем.
 
 Определяет протокол ``FeedbackRepository`` для записи, чтения
-и обновления ответов AI-агентов. В Wave 4 реализация — in-memory
-(``InMemoryFeedbackRepository``); в Wave 9 подключается MongoDB.
+и обновления ответов AI-агентов. Сейчас реализация — in-memory
+(``InMemoryFeedbackRepository``); MongoDB — в backlog.
 
 Singleton-accessor ``get_feedback_repository()`` использует
 ``app_state_singleton``, что позволяет внедрять конкретную
@@ -144,10 +144,10 @@ class FeedbackRepository(Protocol):
 class InMemoryFeedbackRepository:
     """In-memory реализация ``FeedbackRepository``.
 
-    Используется в Wave 4 как переходный вариант. Хранит
+    Переходный вариант. Хранит
     документы в словаре под asyncio-lock для потокобезопасности
     в рамках одного процесса. Не подходит для multi-instance
-    deployment — в Wave 9 будет заменён MongoDB.
+    deployment — замена на MongoDB в backlog.
 
     Атрибуты:
         _docs: Словарь ``{id: AIFeedbackDoc}``.

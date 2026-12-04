@@ -1,4 +1,4 @@
-"""PipelineStepsMixin package.
+"""PipelineStepsMixin package (decomp from gateway_pipeline_mixin.py 620 LOC).
 
 15 methods decomposed в 5 mixin files:
 - ``policy_mixin.py`` (3): policy + capability checks
@@ -65,7 +65,7 @@ class PipelineStepsMixin(
 ):
     """AI Gateway Pipeline Steps (5 mixins = 15 methods)."""
 
-    # declared so tests can instantiate PipelineStepsMixin
+    # Declared so tests can instantiate PipelineStepsMixin()
     # directly and set facade-provided attrs (mixin files use
     # __slots__ = () which forbids instance attrs by default).
     __slots__ = (

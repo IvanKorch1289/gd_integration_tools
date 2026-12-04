@@ -1,7 +1,6 @@
-"""Deadlock detection via sys._current_frames.
+"""Deadlock detection via sys._current_frames().
 
-(PLAN.md V22 §, F-6 carryover).
-Owner: K1 Security.
+(PLAN.md V22, F-6 carryover).
 
 Использование::
 

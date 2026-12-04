@@ -33,7 +33,7 @@ def _run_gate(args: list[str]) -> subprocess.CompletedProcess[str]:
 def test_strict_gate_honest_on_unclassified_findings() -> None:
     """Audit W3.5: --strict behavior.
 
-    State: 100% allowlist coverage (0 unclassified as of round 12).
+    State: 100% allowlist coverage (0 unclassified).
     --strict now PASSES since there are no unclassified findings.
 
     До W3.5 fix: --strict exit 0 при 1966 candidates (false PASS).

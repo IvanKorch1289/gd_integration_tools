@@ -73,7 +73,7 @@ class CdcSourcesMixin:
     def from_cdc_registry(
         cls, route_id: str, backend: str, **kwargs: Any
     ) -> RouteBuilder:
-        """создать маршрут с CDC-source через :func:`get_cdc_source`.
+        """Создать маршрут с CDC-source через :func:`get_cdc_source`.
 
         Preferred path: возвращает ``CDCSource`` Protocol (canonical
         в ``core/cdc/source.py``) вместо concrete
@@ -123,7 +123,7 @@ class CdcSourcesMixin:
         plugin: str = "pgoutput",
         **kwargs: Any,
     ) -> RouteBuilder:
-        """расширенный CDC через :class:`CdcPostgresLogicalSource`.
+        """Расширенный CDC через :class:`CdcPostgresLogicalSource`.
 
         В отличие от :meth:`from_cdc`, поддерживает:
           * режимы ``full`` (snapshot+tail) и ``delta`` (только tail);

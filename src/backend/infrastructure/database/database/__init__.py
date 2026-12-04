@@ -1,4 +1,4 @@
-"""Database package.
+"""Database package (decomp from database.py 489 LOC).
 
 3 classes + 4 funcs → 4 files (per concern):
 - ``bundle.py``: DatabaseBundle

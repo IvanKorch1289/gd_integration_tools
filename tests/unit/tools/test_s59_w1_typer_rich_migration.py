@@ -1,4 +1,4 @@
-"""Tests для S59 W1 — typer+rich migration batch 2 (5 tools).
+"""Tests для typer+rich migration batch 2 (5 tools).
 
 Coverage:
 * check_feature_flags: clean case, violations, --allow-non-off;

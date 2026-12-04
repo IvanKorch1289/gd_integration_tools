@@ -18,7 +18,7 @@ Response::
     }
 
 Source:
-* ``feature_flags.saml_ad_login_enabled`` (sprint6 settings) — controls
+* ``feature_flags.saml_ad_login_enabled`` (settings) — controls
   ``ldap_enabled`` (глобальный toggle per design);
 * ``password_enabled`` — всегда True (пока не удалим, per
   "не убирай авторизацию по паролю" — kept for backward compat);
@@ -56,7 +56,7 @@ class AuthMethodsResponse(BaseModel):
     )
     password_enabled: bool = Field(
         ...,
-        description="True пока password auth НЕ удалён (всегда True per S58 W6 backward compat).",
+        description="True пока password auth НЕ удалён (всегда True per backward compat).",
     )
     default_method: str = Field(
         ...,
@@ -82,7 +82,7 @@ async def get_auth_methods() -> AuthMethodsResponse:
 
     Читает:
     * ``feature_flags.saml_ad_login_enabled``;
-    * ``ldap_settings.is_configured``.
+    * ``ldap_settings.is_configured()``.
 
     Returns:
         AuthMethodsResponse с актуальным состоянием.

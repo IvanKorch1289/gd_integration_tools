@@ -1,6 +1,6 @@
 """TDD: auth_selector shim — verify_request public API (M12 R4 refactor).
 
-P: src.backend.entrypoints.api.dependencies.auth_selector
+src.backend.entrypoints.api.dependencies.auth_selector
 это DEPRECATED shim, который re-export'ит canonical реализацию из
 ``core.auth.auth_selector``. Тест проверяет что shim корректно
 экспортирует verify_request (а не определяет его — DRY).

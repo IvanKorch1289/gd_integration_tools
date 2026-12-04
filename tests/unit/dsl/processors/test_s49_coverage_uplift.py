@@ -1,4 +1,4 @@
-"""Additional coverage tests for S49 modules (push 92% → 98%+)."""
+"""Additional coverage tests for modules (push 92% → 98%+)."""
 
 from __future__ import annotations
 

@@ -13,7 +13,7 @@
     2. Если ВКЛЮЧЕН — сначала опрашивается external provider; при
        отсутствии ключа / ошибке возвращается локальное значение.
 
-A K1 W6: добавлены lightweight REST-клиент Flagsmith Edge API +
+Добавлены lightweight REST-клиент Flagsmith Edge API +
 backend-selection factory без жёсткой зависимости от external SDK.
 
 Экспортирует:

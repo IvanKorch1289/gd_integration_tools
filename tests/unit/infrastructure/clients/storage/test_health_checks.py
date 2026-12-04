@@ -1,6 +1,6 @@
 """Tests for health_check methods on infra storage/messaging/cdc/antivirus clients.
 
-ensure all infra components have health probes.
+Ensure all infra components have health probes.
 """
 
 from __future__ import annotations

@@ -130,7 +130,7 @@ class TestWebhookSignatureMissingSecret:
     async def test_webhook_signature_missing_secret_does_not_call_downstream(
         self, monkeypatch: pytest.MonkeyPatch
     ) -> None:
-        """invariant: при 503 downstream НЕ вызывается."""
+        """Invariant: при 503 downstream НЕ вызывается."""
         monkeypatch.delenv("APP_ENVIRONMENT", raising=False)
         monkeypatch.delenv("WEBHOOK_ALLOW_MISSING_SECRET", raising=False)
 

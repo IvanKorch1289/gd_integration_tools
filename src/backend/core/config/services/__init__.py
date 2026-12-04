@@ -5,7 +5,7 @@ Public API: каждый ``Settings``-класс и singleton-instance (e.g.,
 Сохранена обратная совместимость для всех 38 public symbols через
 ``__all__``.
 
-lazy ``__getattr__`` proxy (per STARTUP_BOTTLENECK Option A).
+Lazy ``__getattr__`` proxy (per STARTUP_BOTTLENECK Option A).
 Original design eagerly импортировал 15 submodules + 38 symbols, что costило
 ~1.374s cold-import time. После fix — ~0.01s.
 """

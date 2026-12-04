@@ -26,7 +26,7 @@ from src.backend.core.logging import get_logger
 
 logger = get_logger("services.workflows.hitl_pubsub")
 
-# pub/sub channel name pattern.
+# Pub/sub channel name pattern.
 HITL_CHANNEL_PREFIX = "hitl:resolved"
 
 

@@ -45,6 +45,7 @@ class LoadedPlugin:
     def to_dict(self) -> dict[str, Any]:
         """Сериализация для ``/api/v1/plugins/inventory``.
 
+        Добавлены ``requires_core``, ``tenant_aware``,
         ``capabilities`` и ``provides`` — нужны marketplace-UI для
         отображения детализации плагина без отдельных endpoint'ов.
         """

@@ -1,6 +1,6 @@
 """Pipeline diff — структурное сравнение двух YAML-определений pipeline.
 
-мигрирован с ``argparse`` на ``typer`` + ``rich`` (libraries > custom,
+Мигрирован с ``argparse`` на ``typer`` + ``rich`` (libraries > custom,
 per v22 п.5). Сохранены: typer-native entry ``app_main`` + legacy
 ``main()`` callback для backward-compat.
 

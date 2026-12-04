@@ -41,15 +41,15 @@ async def _reset_singleton() -> Any:
     import src.backend.services.integrations.dadata as _mod
 
     _mod._dadata_service_instance = None
-    # clear response cache memory backend between tests
+    # Clear response cache memory backend between tests
     # (decorator instance is module-level, memory persists across tests)
     cache = _mod._response_cache
     inner = getattr(cache, "_decorator", cache)  # unwrap provider
     mem = getattr(inner, "memory_cache", None)
     if mem is not None:
-        # TTLCache doesn't have clear, reset internal dict
+        # TTLCache doesn't have clear(), reset internal dict
         mem._cache.clear()
-    # also clear disk cache (persists across test runs in .cache/)
+    # Also clear disk cache (persists across test runs in .cache/)
     disk = getattr(inner, "disk_cache", None)
     if disk is not None:
         await disk.delete_pattern("cache:*")

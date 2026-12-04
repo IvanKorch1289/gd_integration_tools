@@ -61,7 +61,7 @@ class TestConfigDirFix:
 
 
 class TestClassDetection:
-    """detect Settings via env_prefix в model_config, не только BaseSettings."""
+    """Detect Settings via env_prefix в model_config, не только BaseSettings."""
 
     def _make_tmp_settings(self, tmp_path: Path, body: str) -> Path:
         f = tmp_path / "test_settings.py"
@@ -123,7 +123,7 @@ class NotSettings(BaseModel):
 
 
 class TestRequiredFieldTracking:
-    """track is_required per field via Field(...) pattern."""
+    """Track is_required per field via Field(...) pattern."""
 
     def _make_tmp_settings(self, tmp_path: Path, body: str) -> Path:
         f = tmp_path / "test_settings.py"

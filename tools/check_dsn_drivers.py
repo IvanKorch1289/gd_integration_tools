@@ -1,5 +1,6 @@
 """DSN driver availability + declaration check (= Sprint B W2).
 
+Added MSSQL/MySQL/DB2 DSN types (DEEP-RESEARCH D19). Drivers
 (``pyodbc``, ``aioodbc``, ``aiomysql``, ``pymysql``, ``ibm_db_sa``) are
 **optional deps** — не в ``[project.dependencies]``, только в
 ``[project.optional-dependencies]`` (или вообще не включены в dev).
@@ -37,7 +38,7 @@ Exit code 0 — все drivers available и объявлены;
 Exit code 1 — хотя бы один type requires missing driver или есть gap
 в объявлении драйверов.
 
-MINIMAX: мигрирован с ``argparse`` на ``typer`` +
+Мигрирован с ``argparse`` на ``typer`` +
 ``rich`` (libraries > custom, per ADR-0084). Сохранены: typer-native entry +
 legacy ``main()`` callback для backward-compat с pre-existing scripts.
 """
@@ -61,7 +62,7 @@ if str(PROJECT_ROOT) not in sys.path:
 
 from src.backend.core.config.db_drivers import DB_DRIVER_DECLARATIONS  # noqa: E402
 
-# маппинг DSN type → (sync_driver, async_driver) modules.
+# Маппинг DSN type → (sync_driver, async_driver) modules.
 # Должно mirror то, что ``DatabaseConnectionSettings._build_dsn()`` использует
 # (см. ``src/backend/core/config/database.py``).
 DSN_DRIVER_MAP: dict[str, tuple[str, str]] = {
@@ -71,7 +72,7 @@ DSN_DRIVER_MAP: dict[str, tuple[str, str]] = {
     "mysql": ("pymysql", "aiomysql"),
     "db2": ("ibm_db_sa", "ibm_db"),  # ibm_db — async редкий, sync primary
     "oracle": ("oracledb", "oracledb"),
-    # S121 W1: добавлен clickhouse (S168 W10 P1-8 — analytics path).
+    # Добавлен clickhouse (analytics path).
     # Sync driver: clickhouse-driver (official). Async: asynch.
     "clickhouse": ("clickhouse_driver", "asynch"),
 }

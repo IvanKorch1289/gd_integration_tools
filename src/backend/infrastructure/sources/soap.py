@@ -1,4 +1,4 @@
-"""class:`SoapSource` (SOAP polling-клиент через zeep).
+""":class:`SoapSource` (SOAP polling-клиент через zeep).
 
 Периодически вызывает указанный SOAP-метод и эмитит ``SourceEvent`` при
 изменении ответа (по hash). По сути — :class:`PollingSource` для SOAP:

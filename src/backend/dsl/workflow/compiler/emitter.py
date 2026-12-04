@@ -1,6 +1,6 @@
 """Emitter — динамическая генерация Temporal workflow-классов через ``type()``.
 
-План V16.1 §4 (К3):class:`WorkflowDeclaration` →
+План V16.1 §4 (К3): :class:`WorkflowDeclaration` →
 динамически собранный класс с ``@workflow.defn``, ``@workflow.run``
 методом и signal-handler'ами для всех :class:`SignalWaitDeclaration`
 шагов в декларации.

@@ -73,7 +73,7 @@ class BreakerSpec:
     budget), ``excluded_exceptions`` (tuple exception-классов, НЕ
     считающихся failures). Эти поля ранее жили в
     :class:`core.resilience.circuit_breaker.CircuitBreakerSpec` (DEPRECATED
-    shim, Подлежит удалению).
+    shim, подлежит удалению).
     """
 
     name: str = "default"

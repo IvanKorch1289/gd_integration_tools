@@ -233,21 +233,21 @@ def get_v1_routers() -> APIRouter:
     api_router_v1.include_router(
         admin_workflow_audit_router, tags=["Admin · Workflow Audit"]
     )
-    # replay records (Phase C HTTP-migration close-out).
+    # Audit-replay records (Phase C HTTP-migration close-out).
     api_router_v1.include_router(
         admin_audit_replay_router, tags=["Admin · Audit Replay"]
     )
-    # cron management (validate / schedule / dashboard).
+    # Cron management (validate / schedule / dashboard).
     api_router_v1.include_router(admin_cron_router, tags=["Admin · Scheduler"])
-    # workflow template library inventory + semantic search.
+    # Workflow template library inventory + semantic search.
     api_router_v1.include_router(
         admin_workflow_templates_router, tags=["Admin · Workflow Templates"]
     )
-    # workflow cost estimator + AI breakdown.
+    # Workflow cost estimator + AI breakdown.
     api_router_v1.include_router(
         admin_workflow_cost_router, tags=["Admin · Workflow Cost"]
     )
-    # workflow versioning UI (pin/rollback/running-count).
+    # Workflow versioning UI (pin/rollback/running-count).
     api_router_v1.include_router(
         admin_workflow_versioning_router, tags=["Admin · Workflow Versioning"]
     )
@@ -297,7 +297,7 @@ def get_v1_routers() -> APIRouter:
         imports_router, prefix="/import", tags=["Импорт схем и объектов"]
     )
     api_router_v1.include_router(ai_tools_router, prefix="/ai", tags=["AI · Tools"])
-    # специализированные AI-агенты (analytics, search).
+    # Специализированные AI-агенты (analytics, search).
     api_router_v1.include_router(ai_agents_router, prefix="/ai", tags=["AI · Agents"])
     api_router_v1.include_router(
         ai_feedback_router, prefix="/ai/feedback", tags=["AI · Feedback"]
@@ -319,7 +319,7 @@ def get_v1_routers() -> APIRouter:
     api_router_v1.include_router(
         notebooks_router, prefix="/notebooks", tags=["Notebooks"]
     )
-    # единый поисковый API поверх Elasticsearch.
+    # Единый поисковый API поверх Elasticsearch.
     api_router_v1.include_router(search_router, prefix="/search", tags=["Search"])
     # Retrieval-Augmented Generation.
     api_router_v1.include_router(rag_router, prefix="/rag", tags=["RAG"])
@@ -336,7 +336,7 @@ def get_v1_routers() -> APIRouter:
     api_router_v1.include_router(
         invocations_router, prefix="/invocations", tags=["Invocations"]
     )
-    # E: Action Inventory API — каталог зарегистрированных
+    # Action Inventory API — каталог зарегистрированных
     # actions для Streamlit Action Console / MCP / OpenAPI enrichment.
     api_router_v1.include_router(
         actions_inventory_router, prefix="/actions", tags=["Actions Inventory"]
@@ -349,7 +349,7 @@ def get_v1_routers() -> APIRouter:
         v11_routes_router, prefix="/routes", tags=["V11 · Routes"]
     )
     # Layer 5 Entrypoints: admin_plugins router был orphan
-    # (8 endpoints возвращали 404 в проде). decomp — router перенесён
+    # (8 endpoints возвращали 404 в проде). Decomp — router перенесён
     # в admin_plugins/ package. Регистрируем явно.
     # ADR-0421: роутер сам несёт prefix="/admin/plugins" — дописывать
     # "/admin/plugins" здесь нельзя, иначе путь становится

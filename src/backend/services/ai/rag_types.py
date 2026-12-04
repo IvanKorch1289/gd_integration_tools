@@ -1,6 +1,6 @@
 """Shared RAG dataclasses/types.
 
-tech-debt: вынесено из ``rag_augment.py`` и ``rag_service/state.py``,
+Tech-debt: вынесено из ``rag_augment.py`` и ``rag_service/state.py``,
 чтобы разорвать circular import между ``rag_augment`` и пакетом ``rag_service``.
 Этот модуль не импортирует ``rag_service``.
 """

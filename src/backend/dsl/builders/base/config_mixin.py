@@ -233,7 +233,7 @@ class ConfigMixin(_RouteBuilderProtocol):
         """Устанавливает заголовок в in_message."""
         return self._add(SetHeaderProcessor(key=key, value=value))
 
-    # route-level override setters
+    # ---: route-level override setters ---
     # Хранят значения в ``self._route_overrides`` (dict на RouteBuilder).
     # Используются per-step processors (через ``self.builder._route_overrides.get(...)``)
     # для override стандартных settings (timeout/pool/max_message_size/etc).

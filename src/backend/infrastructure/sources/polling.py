@@ -1,4 +1,4 @@
-"""class:`PollingSource` (cron + HTTP + diff).
+""":class:`PollingSource` (cron + HTTP + diff).
 
 Периодически опрашивает HTTP-эндпоинт и эмитит ``SourceEvent`` только
 при изменении ответа (по hash). Без зависимости от APScheduler — внутри

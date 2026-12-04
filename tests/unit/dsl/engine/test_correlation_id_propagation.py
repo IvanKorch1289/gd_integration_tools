@@ -1,4 +1,4 @@
-"""tests for correlation_id propagation in DSL Exchange.
+"""Tests for correlation_id propagation in DSL Exchange.
 
 Verifies:
 - Default UUID4 fallback (when ASGI context unavailable)
@@ -19,7 +19,7 @@ UUID4_RE = re.compile(
 
 
 class TestCorrelationIdFallback:
-    """fallback to UUID4 when ASGI context unavailable."""
+    """Fallback to UUID4 when ASGI context unavailable."""
 
     def test_fallback_returns_valid_uuid4(self) -> None:
         """No ASGI context → UUID4."""

@@ -4,7 +4,7 @@
 ``admin_workflow_audit.py`` и ``admin_workflow_cost.py`` создавали
 новый ``clickhouse_connect.get_async_client()`` на каждый вызов.
 
-singleton через :func:`app_state_singleton` decorator — переиспользует
+Singleton через :func:`app_state_singleton` decorator — переиспользует
 HTTPX connection pool между requests.
 """
 

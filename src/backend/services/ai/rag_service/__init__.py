@@ -1,4 +1,4 @@
-"""RAGService package.
+"""RAGService package (decomp from rag_service.py 478 LOC).
 
 14 methods decomposed в 4 mixin files + state.py:
 - ``ingest_mixin.py`` (5): _cache_key, chunk_text, _embed, ingest, _invalidate_namespace
@@ -32,7 +32,7 @@ if TYPE_CHECKING:  # pragma: no cover
 from src.backend.services.ai.rag_service.augment_mixin import AugmentMixin  # MRO
 from src.backend.services.ai.rag_service.collection_mixin import CollectionMixin  # MRO
 from src.backend.services.ai.rag_service.ingest_mixin import (
-    IngestMixin,  # MRO as IngestMixin # MRO
+    IngestMixin,  # MRO as IngestMixin  # MRO
 )
 from src.backend.services.ai.rag_service.search_mixin import (
     SearchMixin,  # MRO
@@ -60,13 +60,13 @@ __all__ = (
 
 @app_state_singleton("rag_service")
 def get_rag_service() -> RAGService:
-    """восстановлено.
+    """Восстановлено.
 
     Singleton-factory для RAGService через app_state_singleton.
     Используется lazy-импортом из hybrid_rag / semantic_cache /
     feedback_indexer / ai_agent.rag_mixin.
     """
-    # default store — memory-backed vector store для non-request
+    # Default store — memory-backed vector store для non-request
     # контекстов (tests / DSL без зарегистрированного app.state).
     from src.backend.core.vector_store.memory import (  # type: ignore[import-not-found,import-untyped]
         InMemoryVectorStore,

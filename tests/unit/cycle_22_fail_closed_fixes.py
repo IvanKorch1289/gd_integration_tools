@@ -115,7 +115,7 @@ class TestRPAShellDefault:
 
 
 class TestPasswordRedaction:
-    """to_spec redacts runtime passwords."""
+    """to_spec() redacts runtime passwords."""
 
     def test_ldap_password_redacted(self):
         @dataclass

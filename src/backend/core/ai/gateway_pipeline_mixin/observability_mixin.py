@@ -117,18 +117,18 @@ class ObservabilityMixin(_PipelineStepsProtocol):
         уже подписан на ``litellm.success_callback`` через
         :class:`CostTrackingCallback`.
 
-        enforce ``policy.budget.max_cost_usd`` (spec).
+        Enforce ``policy.budget.max_cost_usd`` (spec).
         Раньше BudgetSpec был declared, но _cost_track только record'ил
         метрики без сравнения. Теперь при превышении — raise
         BudgetExceeded.
 
         Args:
             request: AIRequest.
-            policy: Resolved AIPolicySpec (для budget enforce —).
+            policy: Resolved AIPolicySpec.
             response: AIResponse с tokens + cost_usd.
 
         """
-        # enforce max_cost_usd BEFORE recording metrics.
+        # Enforce max_cost_usd BEFORE recording metrics.
         # Default BudgetSpec.max_cost_usd=0.50 (ge=0); if 0 → no cap.
         budget = getattr(policy, "budget", None) if policy is not None else None
         if budget is not None and budget.max_cost_usd > 0:

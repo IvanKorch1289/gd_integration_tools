@@ -430,7 +430,7 @@ class TestAwaitCompletion:
 class TestReplay:
     """ADR-0408: ``replay()`` реализован как DLQ-replay исчерпанного шага.
 
-    До волны 22 метод был fail-loud ``NotImplementedError`` (DLQ для
+    Раньше метод был fail-loud ``NotImplementedError`` (DLQ для
     workflow не было). Теперь ``history`` — JSON DLQ-записи: метод
     сбрасывает retry-бюджет инстанса и возвращает его в ``pending``.
     Инвариант «не молчать» сохранён: некорректный вход → ``ValueError``.

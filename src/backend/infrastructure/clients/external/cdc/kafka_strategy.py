@@ -133,7 +133,7 @@ class _KafkaDebeziumStrategy(_CDCStrategy):
         except ImportError:
             logger.error("CDC Kafka: aiokafka not installed")
             raise
-        # CB guards consumer.start — if Kafka unreachable
+        # CB guards consumer.start() — if Kafka unreachable
         # too many times, open circuit, fail fast instead of hanging.
         async with self._breaker.guard():
             consumer = AIOKafkaConsumer(
@@ -218,7 +218,7 @@ class _KafkaDebeziumStrategy(_CDCStrategy):
     ) -> None:
         """Consume Kafka topic и dispatch CDCEvent.
 
-        per audit recommendation, real aiokafka consumer.
+        Per audit recommendation, real aiokafka consumer.
         Offset committed after successful dispatch (at-least-once).
         ADR-0384: poison-сообщение уходит в DLQ и только после этого
         коммитится (иначе — бесконечный retry на одном offset).

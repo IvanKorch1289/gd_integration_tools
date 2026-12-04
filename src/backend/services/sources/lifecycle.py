@@ -42,7 +42,7 @@ logger = get_logger("services.sources.lifecycle")
 
 
 async def make_dedupe_store() -> DedupeStore:
-    """factory для cross-instance safe :class:`DedupeStore`.
+    """Factory для cross-instance safe :class:`DedupeStore`.
 
     Под feature flag-ом ``outbox_settings.use_redis_dedupe`` (default OFF):
 

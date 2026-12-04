@@ -31,7 +31,7 @@ _logger = get_logger("infrastructure.cache.disk")
 class DiskCacheBackend(CacheBackend):
     """Файловый CacheBackend для tiered-fallback (L3 disk).
 
-    per-key TTL через sidecar ``.expires`` файл.
+    Per-key TTL через sidecar ``.expires`` файл.
     ``set(key, value, ttl=60)`` записывает ``expires_at`` рядом с данными;
     ``get(key)`` проверяет sidecar и удаляет просроченное значение.
 
@@ -69,7 +69,7 @@ class DiskCacheBackend(CacheBackend):
     async def _is_expired(self, key: str) -> bool:
         """True если sidecar указывает на прошедшее время.
 
-        Отсутствие sidecar = no expiry (для backward-compat с pre
+        Отсутствие sidecar = no expiry (для backward-compat с pre-cycle-168
         файлами).
         """
         ep = self._expiry_path(key)
@@ -100,7 +100,7 @@ class DiskCacheBackend(CacheBackend):
     async def get(self, key: str) -> bytes | None:
         """Get value from disk cache.
 
-        проверяет expiry sidecar. Возвращает ``None`` и удаляет
+        Проверяет expiry sidecar. Возвращает ``None`` и удаляет
         data+sidecar при истечении TTL.
 
         Args:
@@ -162,7 +162,7 @@ class DiskCacheBackend(CacheBackend):
     async def delete(self, *keys: str) -> None:
         """Delete values from disk cache (включая expiry sidecar).
 
-        удаляет data + ``.expires`` sidecar (TTL).
+        Удаляет data + ``.expires`` sidecar (TTL).
 
         Args:
             keys: Cache keys.

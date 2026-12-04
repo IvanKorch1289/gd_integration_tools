@@ -288,7 +288,7 @@ async def test_set_dlq_required_toggle(
 async def test_dlq_envelope_succeeds_through_async_batch_path(
     fresh_audit_log: AuditEventLog, fake_clickhouse: MagicMock, fake_correlation: None
 ) -> None:
-    """B-25 fix: end-to-end через ``emit`` + ``stop``.
+    """B-25 fix: end-to-end через ``emit()`` + ``stop()``.
 
     Доказываем что DLQ-routing работает через полный AsyncBatcher
     pipeline (не только прямой вызов ``_flush_to_clickhouse``).

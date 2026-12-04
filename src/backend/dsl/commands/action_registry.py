@@ -4,7 +4,7 @@
 action-команд. Каждый action привязан к сервису и методу,
 которые вызываются при поступлении ``ActionCommandSchema``.
 
-B (Phase B) — расширение реестра под Gateway-функциональность:
+(Phase B) — расширение реестра под Gateway-функциональность:
 
 * parallel storage метаданных (:class:`ActionMetadata`) рядом с
   существующим хранилищем :class:`ActionHandlerSpec`;
@@ -258,7 +258,7 @@ class ActionHandlerRegistry:
     единый ``dispatch()`` для вызова из любого entrypoint
     (HTTP, stream, gRPC, DSL pipeline).
 
-    B: дополнительно хранит ``action_name`` ->
+    Дополнительно хранит ``action_name`` ->
     :class:`ActionMetadata` (parallel storage) и упорядоченный
     список middleware. Метаданные используются Gateway-слоем
     (W14.1.A контракт :class:`ActionGatewayDispatcher`) и developer
@@ -374,7 +374,7 @@ class ActionHandlerRegistry:
                 f"metadata.action={metadata.action!r} != action={action!r}"
             )
 
-        # atomic re-registration conflict check (BEFORE any
+        # Atomic re-registration conflict check (BEFORE any
         # mutation — ensures ``test_conflict_does_not_mutate_registry``
         # passes with state intact on raise).
         #
@@ -575,7 +575,7 @@ class ActionHandlerRegistry:
         method = getattr(service, spec.service_method)
 
         if spec.payload_model is not None:
-            # validate even on empty payload (previously
+            # Validate even on empty payload (previously
             # ``and command.payload`` skipped validation on falsy
             # dict, which masked required-field violations on
             # empty commands).

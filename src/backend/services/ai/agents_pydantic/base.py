@@ -115,7 +115,7 @@ class BasePydanticAgent[ResultT: BaseModel]:
             ``fallback`` (попытаться через fallback_model). ``warn`` —
             залогировать и вернуть результат как есть.
 
-    уберёт adapter-shim ``LiteLLMModel`` и привяжет
+    Уберёт adapter-shim ``LiteLLMModel`` и привяжет
     ``pydantic_ai_litellm`` напрямую.
 
     """

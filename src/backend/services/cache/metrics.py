@@ -4,6 +4,7 @@ Single entry-point для cache metrics access из admin endpoints.
 Re-export canonical ``infrastructure.cache.metrics_collector`` +
 ``infrastructure.cache.rag.metrics``.
 
+Refactor: convert direct re-export to ``__getattr__``-based lazy
 proxy (ponytail: thin proxy). Устраняет layer-violation
 ``services → infrastructure`` (allowlist entries).
 

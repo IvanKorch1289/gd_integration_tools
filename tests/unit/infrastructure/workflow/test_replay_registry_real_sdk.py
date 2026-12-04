@@ -113,7 +113,7 @@ def test_temporal_sdk_locked_version_is_1_34() -> None:
     """Per audit: «закрыть тестом на locked version» — temporalio 1.34.x.
 
     Если SDK upgrade меняет marker name, contract-test ловит breakage.
-    Версия обновлена в волне 14 (ADR-0374): temporalio 1.32.0 → 1.34.0
+    Версия обновлена (ADR-0374): temporalio 1.32.0 → 1.34.0
     (minor-обновление без CVE; pyproject: ``temporalio>=1.27.0,<2.0.0``).
     """
     assert temporalio.__version__.startswith("1.34"), (

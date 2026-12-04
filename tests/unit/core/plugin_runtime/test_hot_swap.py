@@ -1,4 +1,4 @@
-"""Team T5 — unit-тесты hot_swap API.
+"""Unit-тесты hot_swap API.
 
 Покрывает:
     1. hot_swap(unknown_plugin) → HotSwapError.
@@ -342,7 +342,7 @@ async def test_hot_swap_shutdown_one_failure_wraps_with_specific_reason() -> Non
 async def test_hot_swap_falls_back_to_shutdown_all_when_loader_lacks_method() -> None:
     """B-04 backward-compat: legacy loader без shutdown_one → fallback на shutdown_all.
 
-    Старые test-double и legacy PluginLoader (до S176) не имеют
+    Старые test-double и legacy PluginLoader не имеют
     ``shutdown_one``. hot_swap детектирует это через ``hasattr`` и
     идёт по legacy-пути, логируя WARNING для observability.
     """

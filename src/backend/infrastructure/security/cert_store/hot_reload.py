@@ -66,7 +66,7 @@ class CertFileWatcher:
     async def _on_file_event(self, file_path: Path, event_type: str) -> None:
         """Обработать событие файла (add/modify/delete).
 
-        sync FS read обёрнут в ``asyncio.to_thread`` чтобы не блокировать
+        Sync FS read обёрнут в ``asyncio.to_thread`` чтобы не блокировать
         event loop при больших cert-файлах (>10KB).
         """
         if not self._should_handle(file_path):

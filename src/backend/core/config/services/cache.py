@@ -212,7 +212,7 @@ class RedisSettings(BaseSettingsWithLoader):
     cluster_mode: bool = Field(
         default=False,
         description=(
-            "D-A12-04 fix (cycle 25): default-OFF (single Redis instance). "
+            "D-A12-04 fix: default-OFF (single Redis instance). "
             "Включить кластерный режим Redis "
             "(``redis.asyncio.cluster.RedisCluster``). При ``true`` стартовые "
             "ноды берутся из ``cluster_nodes`` (НЕПУСТОГО списка — enforced "
@@ -237,7 +237,7 @@ class RedisSettings(BaseSettingsWithLoader):
     sentinel_mode: bool = Field(
         default=False,
         description=(
-            "S59 W2: включить Sentinel режим для HA failover. При ``true`` "
+            "Включить Sentinel режим для HA failover. При ``true`` "
             "Sentinel-ноды берутся из ``sentinel_nodes`` (НЕПУСТОГО списка), "
             "клиенты получаются через ``Sentinel.master_for(sentinel_service_name)``. "
             "Параметры ``db_*`` сохраняются (Sentinel проксирует на master). "
@@ -248,7 +248,7 @@ class RedisSettings(BaseSettingsWithLoader):
     sentinel_nodes: list[str] = Field(
         default_factory=list,
         description=(
-            "S59 W2: список Sentinel-нод в формате ``host:port``. "
+            "Список Sentinel-нод в формате ``host:port``. "
             "Рекомендуется минимум 3 Sentinel-ноды для quorum "
             "(принятие решения о failover). Используется только при "
             "``sentinel_mode=true``."
@@ -260,7 +260,7 @@ class RedisSettings(BaseSettingsWithLoader):
     sentinel_service_name: str = Field(
         default="mymaster",
         description=(
-            "S59 W2: имя master-группы в Sentinel. "
+            "Имя master-группы в Sentinel. "
             "Sentinel отслеживает master/replicas под этим именем. "
             "При failover клиент автоматически переключается на новый master."
         ),
@@ -269,7 +269,7 @@ class RedisSettings(BaseSettingsWithLoader):
     sentinel_password: SecretStr | None = Field(
         default=None,
         description=(
-            "S59 W2: пароль для аутентификации в Sentinel (если требуется). "
+            "Пароль для аутентификации в Sentinel (если требуется). "
             "Часто совпадает с основным Redis-паролем, но может отличаться."
         ),
         json_schema_extra={"example": "sentinel-secure-password"},
@@ -338,7 +338,7 @@ class RedisSettings(BaseSettingsWithLoader):
     @field_validator("sentinel_nodes")
     @classmethod
     def _validate_sentinel_nodes(cls, v: list[str]) -> list[str]:
-        """проверяет формат ``host:port`` для каждой Sentinel-ноды."""
+        """Проверяет формат ``host:port`` для каждой Sentinel-ноды."""
         for node in v:
             if ":" not in node:
                 raise ValueError(
@@ -353,6 +353,7 @@ class RedisSettings(BaseSettingsWithLoader):
     def _check_cluster_consistency(self) -> RedisSettings:
         """D-A12-04 fix: cluster_mode=True требует непустого cluster_nodes.
 
+        Добавлена проверка Sentinel consistency + взаимоисключение
         cluster_mode vs sentinel_mode.
 
         Раньше был только field_validator на формат — но cross-field check
@@ -500,7 +501,7 @@ class CacheSettings(BaseSettingsWithLoader):
         default=300,
         ge=60,
         description=(
-            "Cycle 164 миграция (из RedisSettings): TTL по умолчанию для "
+            "Миграция (из RedisSettings): TTL по умолчанию для "
             "cache-операций. Раньше это поле было в RedisSettings, что было "
             "misleading (это CACHE concern, не redis-специфичный). Используется "
             "в :class:`infrastructure.decorators.caching.decorator` для "
@@ -513,7 +514,7 @@ class CacheSettings(BaseSettingsWithLoader):
     disk_fallback_path: str = Field(
         default="var/cache/disk_fallback",
         description=(
-            "Cycle 163 audit fix: путь L3 disk-fallback для "
+            "Путь L3 disk-fallback для "
             ":class:`services.cache.UnifiedCacheFacade`. Используется при "
             "недоступности primary + memory-fallback. Относительные пути "
             "резолвятся относительно CWD; абсолютные — as-is. Директория "
@@ -524,7 +525,7 @@ class CacheSettings(BaseSettingsWithLoader):
     disk_fallback_enabled: bool = Field(
         default=True,
         description=(
-            "Cycle 163 audit fix: включить L3 disk-fallback. Если ``False`` — "
+            "Включить L3 disk-fallback. Если ``False`` "
             "только primary + memory (2-tier), без диска."
         ),
     )
@@ -533,7 +534,7 @@ class CacheSettings(BaseSettingsWithLoader):
         ge=1024,
         le=100_000_000,
         description=(
-            "Wave 18 (ADR-0391), дефект 7: лимит размера одного cache-значения "
+            "(ADR-0391), дефект 7: лимит размера одного cache-значения "
             "в байтах. Значения больше лимита отклоняются с понятной ошибкой "
             "(ValueError) и не пишутся ни в один tier — иначе произвольный "
             "orjson-дамп (например, большой ответ LLM) забивал Redis."

@@ -1,5 +1,5 @@
 """Admin Console — управление плагинами, пользователями и
-feature-flags (Team T4).
+feature-flags.
 
 Объединяет три admin-функции в одной странице через REST к backend:
 

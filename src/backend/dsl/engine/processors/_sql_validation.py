@@ -2,7 +2,7 @@
 
 Каноническая реализация правила «никаких multi-statement, DDL/PRIVILEGE и
 файловых команд»: раньше копия этого паттерна жила в трёх местах
-(``jdbc_query.py``, ``components/databasequeryprocessor.py`` и — после Wave 13 —
+(``jdbc_query.py``, ``components/databasequeryprocessor.py`` и
 ``infra_db.py``). Теперь реализация одна, а процессоры используют её через
 ``validate_sql``.
 

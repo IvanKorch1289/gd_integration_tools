@@ -1,7 +1,7 @@
 """Smoke-тесты scaffold :class:`PolicyResolver` (ADR-NEW-20).
 
 В scaffold-фазе resolver всегда возвращает ``None`` (полная реализация —
-после accept ADR-NEW-20). Тесты проверяют API-контракт и
+После accept ADR-NEW-20). Тесты проверяют API-контракт и
 glob-matcher логику.
 """
 

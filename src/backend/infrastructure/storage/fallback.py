@@ -40,7 +40,7 @@ __all__ = ("DEFAULT_FALLBACK_EXCEPTIONS", "FallbackObjectStorage", "QuarantineEn
 _logger = get_logger("storage.fallback")
 
 #: Исключения, означающие **отказ инфраструктуры** primary-backend'а, а не
-#: ошибку в коде вызывающего. Значение по умолчанию изменено в cycle 171:
+#: ошибку в коде вызывающего. Значение по умолчанию изменено:
 #: прежний ``(Exception,)`` глушил в том числе ``ValueError``/``TypeError``,
 #: поэтому баг в вызывающем коде маскировался под «успешную» запись на диск.
 #:
@@ -102,7 +102,7 @@ class FallbackObjectStorage(ObjectStorage):
         fallback_exceptions: Какие exceptions от primary триггерят fallback.
             Default — ``DEFAULT_FALLBACK_EXCEPTIONS`` (``ServiceError`` +
             ``OSError``), то есть **только отказ инфраструктуры**. До
-            дефолтом был ``(Exception)``, из-за чего баг
+            дефолтом был ``(Exception,)``, из-за чего баг
             вызывающего кода (``ValueError``/``TypeError``) маскировался
             под успешную запись в secondary. Расширить дефолт осознанно:
             ``fallback_exceptions=DEFAULT_FALLBACK_EXCEPTIONS + (MyErr,)``.

@@ -1,4 +1,4 @@
-"""Reusable PII masker для DSL/audit/streaming контекстов (A K1 W4).
+"""Reusable PII masker для DSL/audit/streaming контекстов.
 
 Универсальный движок маскировки PII в строках и структурах данных.
 В отличие от ``infrastructure/observability/pii_filter.py`` (узкий
@@ -71,7 +71,7 @@ _IBAN = re.compile(r"\b[A-Z]{2}\d{2}[A-Z0-9]{11,30}\b")
 # SSN (US Social Security Number) — 3-2-4 через дефис (M2.1).
 _SSN = re.compile(r"\b\d{3}-\d{2}-\d{4}\b")
 
-# дополнительные patterns для критичных PII в банковской шине.
+# Дополнительные patterns для критичных PII в банковской шине.
 # Russian surnames (с заглавной буквы + окончания): Иванов, Петрова, Сидоров.
 _RU_SURNAMES = re.compile(r"\b[А-ЯЁ][а-яё]+(ов|ова|ев|ева|ин|ина|ский|ская)\b")
 # Russian given names (отчество): Иванович, Петровна.
@@ -100,7 +100,7 @@ _DEFAULT_ORDER: tuple[str, ...] = (
     "email",
     "inn",
     "phone",
-    # дополнительные patterns для banking
+    # Дополнительные patterns для banking
     "ru_surnames",
     "ru_patronymics",
     "bik",
@@ -129,7 +129,7 @@ def build_default_patterns() -> dict[str, re.Pattern[str]]:
         "email": _EMAIL,
         "inn": _INN,
         "phone": _PHONE,
-        # дополнительные banking patterns
+        # Дополнительные banking patterns
         "ru_surnames": _RU_SURNAMES,
         "ru_patronymics": _RU_PATRONYMICS,
         "bik": _BIK,

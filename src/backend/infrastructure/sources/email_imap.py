@@ -1,5 +1,5 @@
 # ruff: noqa: F401 — false positive (optional-import probe / re-export / availability check)
-"""K3 Sprint-3 — :class:`EmailIMAPSource` + :class:`EmailMessage`.
+""":class:`EmailIMAPSource` + :class:`EmailMessage`.
 
 Предоставляет потоковый итератор писем через IMAP IDLE (aioimaplib).
 Отличие от :class:`~infrastructure.sources.email.EmailSource`:

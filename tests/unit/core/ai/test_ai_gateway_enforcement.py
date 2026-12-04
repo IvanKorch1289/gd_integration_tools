@@ -1,4 +1,4 @@
-"""full test suite для AIGateway enforcement (V2 P0 #1).
+"""Full test suite для AIGateway enforcement (V2 P0 #1).
 
 Tests:
 1. AIGateway.invoke() бросает AIGatewayEnforcementRequiredError
@@ -37,7 +37,7 @@ def test_enforcement_required_error_exported() -> None:
 
 @pytest.mark.asyncio
 async def test_aigateway_invoke_blocks_when_enforce_false() -> None:
-    """AIGateway.invoke бросает enforcement error при enforce=False.
+    """AIGateway.invoke() бросает enforcement error при enforce=False.
 
     Используем mock для feature_flags.ai_gateway_enforce=False.
     """

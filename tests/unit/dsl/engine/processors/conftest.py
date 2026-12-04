@@ -1,7 +1,7 @@
 """+22: autouse fixtures для сброса state между DSL-тестами.
 
 Зеркало :mod:`tests.unit.services.ai.conftest` (improvement #5)
-расширенное с Round 22:
+расширенное:
 
 1. AIGateway composition root reset (``_overrides``, ``lru_cache``).
 2. Svcs registry reset (``clear_registry()``) — закрывает
@@ -40,7 +40,7 @@ def _reset_ai_gateway_singleton_for_dsl() -> None:
 
 @pytest.fixture(autouse=True)
 def _reset_svcs_registry_for_dsl() -> None:
-    """clear svcs registry между DSL-тестами.
+    """Clear svcs registry между DSL-тестами.
 
     ``test_agent_graph_tool_policy.py`` вызывает ``clear_registry()``
     внутри test bodies без proper teardown — следующий тест в

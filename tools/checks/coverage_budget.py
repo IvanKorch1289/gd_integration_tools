@@ -51,7 +51,7 @@ def _read_current_coverage() -> float | None:
 
 def main() -> int:
     parser = argparse.ArgumentParser(
-        description="Coverage budget ratchet (Wave 4 P3.16)"
+        description="Coverage budget ratchet"
     )
     parser.add_argument(
         "--min",

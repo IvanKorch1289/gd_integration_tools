@@ -1,6 +1,6 @@
 """Async ClickHouse client — batch insert, query, aggregations.
 
-Wave (V16, ClickHouse pool hotfix):
+Клиент ClickHouse (V16):
 
 * Один singleton ``ClickHouseClient`` на процесс через ``app_state_singleton``.
 * Persistent HTTP connection pool на базе ``httpx.AsyncClient`` +
@@ -145,7 +145,7 @@ class ClickHouseClient:
             write=float(self._send_receive_timeout),
             pool=float(self._connect_timeout),
         )
-        # carryover: WAF-coverage gate. make_http_client при flag-ON
+        # Carryover: WAF-coverage gate. make_http_client при flag-ON
         # уходит в OutboundHttpClient (capability net.outbound.clickhouse:internal);
         # при OFF — обычный httpx.AsyncClient с теми же параметрами.
         return make_http_client(
@@ -355,7 +355,7 @@ class ClickHouseClient:
                 Файл может содержать одно или несколько DDL-statement'ов
                 разделённых ``;``.
 
-        sync ``Path.read_text`` обёрнут в ``asyncio.to_thread`` чтобы не
+        Sync ``Path.read_text`` обёрнут в ``asyncio.to_thread`` чтобы не
         блокировать event loop при больших DDL-файлах (>100KB).
 
         """

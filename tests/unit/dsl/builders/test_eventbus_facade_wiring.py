@@ -1,4 +1,4 @@
-"""closeout: runtime-тесты для EventBusFacade wiring.
+"""Closeout: runtime-тесты для EventBusFacade wiring.
 
 Изолированные unit-тесты для ``EventBusPublishProcessor.process()`` и
 ``EventBusSubscribeProcessor.process()`` через mock ``Exchange`` (без
@@ -55,7 +55,7 @@ class TestResolveEventBusFacade:
         self, monkeypatch: pytest.MonkeyPatch
     ) -> None:
         """Без DI-provider — fallback к None (dev_light / unit-tests)."""
-        # use string-path patch (matches sibling test
+        # Use string-path patch (matches sibling test
         # test_publishes_via_facade_when_available pattern). Direct
         # `monkeypatch.setattr(mod, "_resolve_event_bus_facade", ...)`
         # patches the module attribute but NOT the local reference in

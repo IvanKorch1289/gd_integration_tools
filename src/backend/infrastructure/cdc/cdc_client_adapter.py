@@ -4,7 +4,7 @@
 logminer) как ``CDCSource`` для DSL-процессоров и других consumers,
 ожидающих AsyncIterator[CDCEvent].
 
-на overflow (queue FULL после 5s backpressure) — ранее event
+На overflow (queue FULL после 5s backpressure) — ранее event
 терялся с ERROR-логом. Теперь при наличии ``dlq_writer`` event
 сериализуется в :class:`DLQEnvelope` (reason=``"queue_overflow"``,
 class=``"operational"``) и записывается в DLQ (per ``DLQWriter.send``).
@@ -102,7 +102,7 @@ class CDCClientAdapter(CDCSource):
         self._queue: asyncio.Queue[CDCEvent] | None = None
         self._sub_id: str | None = None
         self._stopped = False
-        # optional DLQ handoff on overflow. If ``None`` — pre-M5
+        # Optional DLQ handoff on overflow. If ``None`` — pre-M5
         # behavior (ERROR log + drop). See ``_enqueue_or_dlq``.
         self._dlq_writer = dlq_writer
 
@@ -194,7 +194,7 @@ class CDCClientAdapter(CDCSource):
             self._sub_id = None
 
     async def _on_overflow(self, event: CDCEvent) -> None:
-        """handle queue overflow with optional DLQ handoff.
+        """Handle queue overflow with optional DLQ handoff.
 
         Pre-M5: ERROR log + drop (data loss).
         Post-M5: serialize ``event`` to :class:`DLQEnvelope` and forward

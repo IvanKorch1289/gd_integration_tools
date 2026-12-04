@@ -1,6 +1,6 @@
 """Unit-тесты ``core.infrastructure.workflow.registry`` — coverage ratchet.
 
-retro identified ``src/backend/infrastructure/workflow/registry.py`` (182 LOC,
+Retro identified ``src/backend/infrastructure/workflow/registry.py`` (182 LOC,
 9 публичных методов + dataclass ``WorkflowDescriptor``) как следующий coverage
 target — production используется в Admin API, MCP auto-export, WorkflowBuilder,
 но dedicated test-файла не было.
@@ -21,7 +21,7 @@ target — production используется в Admin API, MCP auto-export, Wo
 Test-env note: import chain ``infrastructure.workflow.__init__`` →
 ``pg_runner_internals.event_store`` → ``core.domain.models`` → ``extensions.*``
 → ``core.utils.metrics_registry`` (prometheus_client) — недоступен.
-Используем sys.modules stub-injection (per lesson), чтобы избежать
+Используем sys.modules stub-injection, чтобы избежать
 collection-time ModuleNotFoundError. Импорт registry делаем внутри тестов
 после активации autouse fixture.
 """

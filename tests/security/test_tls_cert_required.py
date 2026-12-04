@@ -1,4 +1,4 @@
-"""Регрессионный тест для T4.9: K-TLS-1..3.
+"""Регрессионный тест: K-TLS-1..3.
 
 Контекст:
     Согласно V15 Security Constraints (V1, hotfix): в проде
@@ -6,7 +6,6 @@
     Все клиенты ДОЛЖНЫ использовать ``ssl.create_default_context()`` +
     ``verify_mode=CERT_REQUIRED`` для защиты от MITM-атак.
 
-Wave: ````.
 """
 
 from __future__ import annotations

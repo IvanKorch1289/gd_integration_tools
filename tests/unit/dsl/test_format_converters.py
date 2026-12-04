@@ -1,4 +1,4 @@
-"""unit-тесты конвертеров формата (Avro / TOML / Markdown / JSONL).
+"""Unit-тесты конвертеров формата (Avro / TOML / Markdown / JSONL).
 
 Каждый тест выполняет обработку реального payload через ``BaseProcessor``
 и проверяет содержимое ``out_message.body``. ``protobuf`` тестируется

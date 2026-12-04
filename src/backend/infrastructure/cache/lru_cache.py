@@ -1,4 +1,4 @@
-"""L1 in-process LRU cache на ``cachetools.TTLCache`` (К4).
+"""L1 in-process LRU cache на ``cachetools.TTLCache``.
 
 Реализует tier L1 для 3-tier router (L1 in-proc → L2 redis → L3 semantic).
 Поддерживает TTL, max_size, async API и Prometheus-метрики hit/miss/set

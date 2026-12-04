@@ -72,7 +72,7 @@ class TestCallerMigration:
         """`admin_workflow_versioning.py` (1 caller) inline-imports
         `create_workflow_backend` напрямую из `infrastructure.workflow.factory`.
 
-        removed core.workflow facade → caller мигрирован.
+        Removed core.workflow facade → caller мигрирован.
         """
         text = (
             importlib.resources.files("src.backend.entrypoints.api.v1.endpoints")

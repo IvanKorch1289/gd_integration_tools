@@ -1,4 +1,4 @@
-"""тесты ``entrypoints.webhook.sources_router``.
+"""Тесты ``entrypoints.webhook.sources_router``.
 
 Минимальное FastAPI-приложение с подключённым только ``sources_router``;
 проверяем 200/401/404/400 без поднятия полного app/lifespan.
@@ -60,7 +60,7 @@ async def client(app: FastAPI) -> httpx.AsyncClient:
 
 @pytest.fixture(autouse=True)
 def _mock_authz_for_capability_check() -> Iterator[None]:
-    """mock AuthorizationFacade for all router tests.
+    """Mock AuthorizationFacade for all router tests.
 
     WebhookSource.verify_and_dispatch has @require_capability("webhook.read").
     Without this fixture, every router call fails with ConnectorAuthError

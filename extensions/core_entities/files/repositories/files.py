@@ -2,7 +2,7 @@
 
 Каноническое расположение в V11 plugin layout. Shim
 ``src.backend.infrastructure.repositories.files`` удалён
-в Sprint 110 (R-V110-01).
+(R-V110-01).
 """
 
 from __future__ import annotations

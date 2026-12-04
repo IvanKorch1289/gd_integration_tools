@@ -51,9 +51,9 @@ MAX_BATCH_SIZE = 10_000
 MAX_INTERVAL_SECONDS = 3600.0
 
 
-# module-level singleton holder. До этого момента
+# Module-level singleton holder. До этого момента
 # ``get_cdc_client()`` падал с NameError на ``_cdc_instance``
-# (pre-existing bug с S60 W2 — был определён в client.py, но
+# (pre-existing bug — был определён в client.py, но
 # потерян при decomp из monolithic cdc.py). Lock добавляет
 # thread-safety для concurrent first-call.
 import threading
@@ -72,7 +72,7 @@ class CDCClient:
         "polling": _PollingStrategy,
         "listen_notify": _ListenNotifyStrategy,
         "logminer": _LogMinerStrategy,
-        "kafka": _KafkaDebeziumStrategy,  # re
+        "kafka": _KafkaDebeziumStrategy,  # re-
     }
 
     def __init__(
@@ -362,7 +362,7 @@ class CDCClient:
             command = ActionCommandSchema(
                 action=sub.target_action,
                 payload=event_dict,
-                # explicit system
+                # Explicit system
                 # principal для CDC-driven actions (no user context — CDC
                 # callback runs in background subscription).
                 meta=ActionCommandMetaSchema(
@@ -478,6 +478,7 @@ class CDCClient:
 def get_cdc_client() -> CDCClient:
     """Фабрика CDC-клиента (singleton, thread-safe).
 
+    Добавлен ``_cdc_lock`` (threading.Lock) для concurrent
     first-call safety. ``_cdc_instance`` теперь явно объявлен на
     module level (раньше — NameError, см. ADR-0186).
     """
@@ -491,7 +492,7 @@ def get_cdc_client() -> CDCClient:
 
 
 def reset_cdc_client() -> None:
-    """Сбрасывает singleton (для tests).."""
+    """Сбрасывает singleton (для tests)."""
     global _cdc_instance
     with _cdc_lock:
         _cdc_instance = None

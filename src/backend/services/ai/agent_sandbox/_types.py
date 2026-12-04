@@ -1,5 +1,6 @@
 """Exceptions для AgentSandbox.
 
+Извлечено из ``services/ai/agent_sandbox.py``
 (601 LOC god-module). Содержит кастомные exceptions для sandbox errors.
 
 Back-compat: ``services/ai/agent_sandbox.py`` (file) продолжает re-export

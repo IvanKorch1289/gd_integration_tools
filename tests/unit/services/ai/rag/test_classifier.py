@@ -1,7 +1,5 @@
 """Unit-тесты QueryClassifier + benchmark accuracy.
 
-Wave: ```` — DoD-6.
-
 Покрытие:
 * classify() с heuristic-only — возвращает source='heuristic'.
 * classify() с mock LLM — возвращает source='llm'.

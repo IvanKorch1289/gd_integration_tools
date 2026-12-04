@@ -1,4 +1,4 @@
-"""ADR-NEW-3:class:`RequestContextMiddleware` — pure ASGI.
+"""ADR-NEW-3: :class:`RequestContextMiddleware` — pure ASGI.
 
 Назначение:
     Один раз, в начале обработки запроса, собирает поля

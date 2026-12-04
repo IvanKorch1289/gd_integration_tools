@@ -1,11 +1,10 @@
-"""Middleware для маскировки персональных данных (PII) в ответах (pure ASGI, ФИНАЛЬНАЯ L1).
+"""Middleware для маскировки персональных данных (PII) в ответах (pure ASGI).
 
 Маскирует email, телефон, пароль и другие чувствительные поля
 в JSON-ответах перед отправкой клиенту. Применяется только
 к ответам с Content-Type: application/json.
 
-архитектурной консистентности с cycle 33-57 (L1 middlewares).
-ЭТО ФИНАЛЬНАЯ большая L1 миграция (после cycle 57 CSRF).
+Переписано с ``BaseHTTPMiddleware`` на pure ASGI.
 
 design: response body modification через suppress+resend
 pattern (аналог PIIMaskingResponse, но с body modification).
@@ -28,7 +27,7 @@ from starlette.types import ASGIApp, Receive, Scope, Send
 
 from src.backend.core.logging import get_logger
 
-# паттерны PII берутся из канонического single source of truth
+# Паттерны PII берутся из канонического single source of truth
 # (core.security.pii_patterns), а не дублируются здесь. Локальные копии
 # разъехались с каноном: приватный ``_PHONE_RE`` матчил ISO-8601 дату, и
 # ``/ready`` отдавал ``"timestamp":"+***0928T15:12:46.355395+00:00"`` —
@@ -131,7 +130,7 @@ class DataMaskingMiddleware:
             return
 
         # Collect body chunks через send-wrapper.
-        # critical: pure ASGI send-wrapper pattern для body modification.
+        # Critical: pure ASGI send-wrapper pattern для body modification.
         body_chunks: list[bytes] = []
         content_type: dict[str, str] = {"value": ""}
         response_status: dict[str, int] = {"status": 0}
@@ -225,7 +224,7 @@ class DataMaskingMiddleware:
             )
             masked = self._mask_bytes_fallback()
 
-        # send new response с masked body + updated headers.
+        # Send new response с masked body + updated headers.
         new_headers: list[tuple[bytes, bytes]] = []
         for k, v in original_headers:
             if k.lower() == b"content-length":

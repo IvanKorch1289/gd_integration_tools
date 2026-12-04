@@ -1,5 +1,6 @@
 """AgentSandbox subpackage.
 
+(MINIMAX plan): извлечено из
 ``services/ai/agent_sandbox.py`` (601 LOC god-module) в package с 5 cohesion
 submodules (см. ADR-0330).
 

@@ -12,7 +12,7 @@ if TYPE_CHECKING:
         ClickHouseAuditService,
     )
 
-# S114 W1: module-level singleton state (missing since S68 W2 decomp).
+# Состояние синглтона — на уровне модуля.
 # `_service_instance` + `_service_lock` должны жить в module scope,
 # иначе `global` declaration в `get_audit_service` падает с NameError.
 _service_instance: ClickHouseAuditService | None = None

@@ -1,4 +1,4 @@
-"""Unit tests for src.backend.core.config.features.sprint5_k2 (T1.3.22 split)."""
+"""Unit tests for src.backend.core.config.features._k2 (split)."""
 
 from __future__ import annotations
 
@@ -60,7 +60,7 @@ class TestSprint5K2FlagsComposition:
         from src.backend.core.config.features import FeatureFlags
 
         mro_names = [c.__name__ for c in FeatureFlags.__mro__]
-        # Sprint5K2Flags must be in MRO (T1.3.22)
+        # 2Flags must be in MRO
         assert "Sprint5K2Flags" in mro_names, "Sprint5K2Flags missing в MRO"
         # Sanity: должна стоять между Sprint5Flags и Sprint5DSLFlags
         assert (

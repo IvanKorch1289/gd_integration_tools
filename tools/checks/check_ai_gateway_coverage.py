@@ -23,7 +23,7 @@ AST-checker, аналогичный ``check_grep_violations.py``. Ищет
 
 .. code-block:: bash
 
-    # Warn-only (default ..):
+    # Warn-only (default.):
     python tools/checks/check_ai_gateway_coverage.py
 
     # Strict:

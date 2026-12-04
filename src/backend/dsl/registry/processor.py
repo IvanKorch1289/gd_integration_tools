@@ -187,7 +187,7 @@ class ProcessorRegistry:
             return list(self._by_fqn.values())
 
     def list_all(self) -> list[ProcessorSpec]:
-        """Псевдоним :meth:`list_specs` для совместимости с задачей K5 W3.
+        """Псевдоним :meth:`list_specs` для совместимости с задачей.
 
         Returns:
             Копия списка всех зарегистрированных спецификаций.

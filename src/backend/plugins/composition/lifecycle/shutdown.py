@@ -1,4 +1,4 @@
-"""shutdown phase extracted from ``lifespan.py``.
+"""Shutdown phase extracted from ``lifespan.py``.
 
 Contains the bulk of the FastAPI app's shutdown sequence (the
 ``finally`` block in the original lifespan context manager):
@@ -119,7 +119,7 @@ async def run_shutdown(app: FastAPI, task_registry: Any) -> None:
         _logger.debug("audit verify scheduler stop skipped: %s", audit_verify_stop_exc)
 
     # ── 5. V11 loaders (route → plugin order) ──
-    # R1.fin (V11): shutdown в обратном порядке (route → plugin) ДО Wave 4
+    # R1.fin (V11): shutdown в обратном порядке (route → plugin) ДО
     # PluginLoader, чтобы их on_shutdown успел отработать до закрытия общих
     # ресурсов.
     try:
@@ -136,7 +136,7 @@ async def run_shutdown(app: FastAPI, task_registry: Any) -> None:
             _logger.warning("Plugin shutdown error: %s", plugin_exc)
 
     # ── 7. EventBus lifecycle subscriptions cleanup ──
-    # unsubscribe all lifecycle-tracked subscriptions before
+    # Unsubscribe all lifecycle-tracked subscriptions before
     # infrastructure ending.
     try:
         event_bus_facade = getattr(app.state, "eventbus_facade", None)
@@ -186,7 +186,7 @@ async def run_shutdown(app: FastAPI, task_registry: Any) -> None:
     _logger.info("Приложение остановлено")
 
     # ── 9. LogSink final flush + close ──
-    # делается после ``ending`` и финального лога, чтобы
+    # Делается после ``ending()`` и финального лога, чтобы
     # зафиксировать в sink-ах все события штатной остановки.
     try:
         from src.backend.core.logging import shutdown_log_sinks

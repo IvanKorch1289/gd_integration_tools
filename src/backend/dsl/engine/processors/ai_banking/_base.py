@@ -1,8 +1,9 @@
-"""Banking AI base processor.
+"""Banking AI base processor (extraction).
 
 Extracted from ``ai_banking.py`` god-file (828 LOC).
 Backward-compat: re-exported via ``ai_banking/__init__.py``.
 
+Добавлен helper ``_check_capability_via_facade`` для миграции
 inline ``gate.check()`` pattern → unified ``CapabilityFacade.check_or_raise``.
 """
 
@@ -34,7 +35,7 @@ class _BankingAIProcessor(BaseProcessor):
     COST_PER_1K_TOKENS: float = 0.02
 
     async def _check_capability_via_facade(self, exchange: Exchange[Any]) -> bool:
-        """unified capability check через CapabilityFacade.
+        """Unified capability check через CapabilityFacade.
 
         Заменяет inline ``gate.check(self.capability, scope=None)`` pattern
         в banking processors на единый facade call. Преимущества:

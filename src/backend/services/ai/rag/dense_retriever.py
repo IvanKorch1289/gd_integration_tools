@@ -1,4 +1,4 @@
-"""Block K4 W6 (wave:s19/k4-w6-adaptive-rag-strategy-finale): Dense Retriever.
+"""Dense Retriever.
 
 Standard vector embedding retrieval for RAG pipelines.
 

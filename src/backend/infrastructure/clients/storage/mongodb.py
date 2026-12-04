@@ -1,6 +1,6 @@
 """Async MongoDB client через ``pymongo.AsyncMongoClient``.
 
-мигрировано с ``motor.motor_asyncio.AsyncIOMotorClient`` на
+Мигрировано с ``motor.motor_asyncio.AsyncIOMotorClient`` на
 ``pymongo.AsyncMongoClient`` (native async, available in PyMongo 4.9+).
 Motor is in maintenance mode per MongoDB official guidance; PyMongo native
 async is the recommended path.
@@ -26,8 +26,9 @@ class MongoDBClient:
     """Асинхронный MongoDB клиент через ``pymongo.AsyncMongoClient``.
 
     Implements ManagedResource pattern (start/stop + health check).
+    Добавлен Circuit Breaker + Retry через :func:`resilient` decorator
     для критических операций (find, insert, update, delete).
-    мигрировано с motor на pymongo native async.
+    Мигрировано с motor на pymongo native async.
     """
 
     def __init__(
@@ -67,7 +68,7 @@ class MongoDBClient:
         }
         if tls_options:
             client_kwargs.update(tls_options)
-        # native async client (PyMongo 4.9+). No wrapper layer.
+        # Native async client (PyMongo 4.9+). No wrapper layer.
         from pymongo import AsyncMongoClient
 
         self._client = AsyncMongoClient(self._url, **client_kwargs)
@@ -195,6 +196,7 @@ class MongoDBClient:
     ) -> list[str]:
         """Insert multiple documents в батчах (I-4.4).
 
+        Добавлен ``batch_size`` и ``ordered`` параметры.
         При ``batch_size > 0`` — chunks для защиты от OOM при больших bulk-операциях.
 
         Args:

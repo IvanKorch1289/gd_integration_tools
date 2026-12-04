@@ -185,7 +185,7 @@ class ObservabilityMiddleware(BaseHTTPMiddleware):
     ) -> Response:
         """Оборачивает request observability-событием (duration, status, IDs).
 
-        каждый ``_emit_*`` обёрнут в try/except
+        Каждый ``_emit_*`` обёрнут в try/except
         defense-in-depth на случай если emit-функция raise (например,
         неожиданный тип ClickHouse client). observability-каналы
         НЕ ДОЛЖНЫ ломать request flow — degraded mode лучше чем 5xx
@@ -243,6 +243,7 @@ class ObservabilityMiddleware(BaseHTTPMiddleware):
     ) -> None:
         """Вызывает ``emit_fn`` с defense-in-depth: failure → log, не raise.
 
+        Extracted из 3 одинаковых try/except блоков
         в dispatch. Каждый observability-канал получает независимый
         failure isolation — ClickHouse outage не должен ломать OTel
         и наоборот.

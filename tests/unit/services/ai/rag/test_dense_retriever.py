@@ -1,4 +1,4 @@
-"""Unit-тесты DenseRetriever (wave:s19/k4-w6-adaptive-rag-strategy-finale).
+"""Unit-тесты DenseRetriever.
 
 Проверяет:
 1. retrieve() с валидным query возвращает DenseResult.

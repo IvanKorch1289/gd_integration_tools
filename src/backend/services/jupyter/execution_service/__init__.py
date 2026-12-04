@@ -1,4 +1,4 @@
-"""Jupyter execution service package.
+"""Jupyter execution service package (decomp from execution_service.py 571 LOC).
 
 10 methods decomposed в 3 mixin files + 2 helper files (errors + backend):
 - ``core_mixin.py`` (1): execute_notebook (78 LOC, BIG)
@@ -63,10 +63,8 @@ __all__ = (
 class NotebookExecutionService(CoreMixin, IOMixin, JupyterBackendMixin):
     """Jupyter notebook execution service (3 mixins = 8 methods + 2 core)."""
 
-    # S74 W4 fix: removed `__slots__ = ()` (S60 W1 decomp forgot про
-    # `_settings`/`_hub` instance attrs). Default Python __dict__
-    # works correctly. Trade-off: minor memory overhead (single
-    # instance per app, negligible).
+    # Без ``__slots__``: нужны атрибуты экземпляра (``_settings``/``_hub``).
+    # Обычный ``__dict__``; лишняя память незначительна (один экземпляр на приложение).
     def __init__(self, settings: JupyterHubSettings) -> None:
         self._settings = settings
         self._hub = JupyterHubClient(settings)

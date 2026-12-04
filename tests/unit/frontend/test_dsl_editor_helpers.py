@@ -9,7 +9,6 @@ Streamlit-зависимые функции (``push_history``, ``undo``, ``redo`
 через ``_MockSessionState`` + monkeypatch инжект mock streamlit модуля.
 Real streamlit install НЕ требуется.
 
-Wave: ````.
 """
 
 from __future__ import annotations

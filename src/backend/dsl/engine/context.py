@@ -80,7 +80,7 @@ class ExecutionContext:
     ) -> ExecutionContext:
         """Собирает ``ExecutionContext`` из ``AuthContext``.
 
-        проброс ``principal/permissions`` из
+        Проброс ``principal/permissions`` из
         middleware auth в DSL pipeline для route-wide permission
         enforcement.
 

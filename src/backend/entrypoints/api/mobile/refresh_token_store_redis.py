@@ -84,7 +84,7 @@ class RedisRefreshTokenStore:
     async def is_valid(self, user_id: str, device_id: str, refresh_jti: str) -> bool:
         """Check if refresh token is valid (key exists AND current generation).
 
-        family revocation check — token must be at CURRENT
+        Family revocation check — token must be at CURRENT
         generation for (user, device). After ``revoke_family`` bumps
         generation, old tokens fail this check even if their keys exist.
 

@@ -1,4 +1,4 @@
-"""messaging facade — re-exports infrastructure.messaging.
+"""Messaging facade — re-exports infrastructure.messaging.
 
 Ponytail fix: services/* должен импортировать через core.api.messaging
 (not infrastructure.messaging directly). Это eliminates
@@ -37,7 +37,7 @@ def __getattr__(name: str) -> object:  # type: ignore[misc]
         "start_outbox_stuck_monitor",
         "stop_outbox_stuck_monitor",
     }:
-        # shim (services/messaging/outbox_monitor.py) резолвит
+        # Shim (services/messaging/outbox_monitor.py) резолвит
         # legacy-имена через этот фасад — lazy, как и KafkaProducer.
         from src.backend.infrastructure.messaging.outbox import stuck_monitor
 

@@ -1,4 +1,4 @@
-"""smoke-тесты ``tools.plugin_dev_server``."""
+"""Smoke-тесты ``tools.plugin_dev_server``."""
 
 from __future__ import annotations
 

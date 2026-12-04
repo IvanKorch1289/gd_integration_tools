@@ -41,7 +41,7 @@ def _build_where(namespace: str | None, tenant_id: str | None) -> dict[str, Any]
 
     Комбинирует ``namespace`` и ``tenant_id`` в один dict, чтобы backend
     мог применить оба ограничения за один проход. Возвращает ``None``,
-    если оба ограничения отсутствуют — backward-compat с pre
+    если оба ограничения отсутствуют — backward-compat с pre-Sprint 2.6
     поведением (``where=None`` passthrough).
 
     Args:
@@ -153,7 +153,7 @@ def _extract_source_id(chunk: dict[str, Any]) -> str:
 
     Priority: metadata.source > metadata.filename > metadata.doc_id > chunk.id.
 
-    stub (post factcheck): minimal implementation. Used by
+    Stub (post factcheck): minimal implementation. Used by
     source-attribution logic and exposed via the RAG service for tests.
     Per-test contract (test_rag_source_attribution.py):
     1. ``metadata.source`` if explicitly set.

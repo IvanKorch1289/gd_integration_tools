@@ -8,8 +8,8 @@ src.backend.dsl.processors». Этот gate предотвращает появ�
 Контракт:
 - ``--strict`` exits 0 когда нет violations;
 - ``--strict`` exits 1 когда есть violations вне allowlist;
-- Временный allowlist (3 lines в builders/base/__init__.py) — для Sprint 7
-  миграции. После миграции allowlist обнуляется.
+- Временный allowlist (3 lines в builders/base/__init__.py):
+  после миграции allowlist обнуляется.
 """
 
 from __future__ import annotations

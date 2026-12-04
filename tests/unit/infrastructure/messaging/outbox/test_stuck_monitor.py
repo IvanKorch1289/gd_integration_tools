@@ -101,7 +101,7 @@ def test_stop_clears_running() -> None:
 
 @pytest.mark.asyncio
 async def test_sample_once_calls_count_stuck_pending() -> None:
-    """_sample_once вызывает count_stuck_pending + by_transport с threshold."""
+    """_sample_once() вызывает count_stuck_pending + by_transport с threshold."""
     m = stuck_monitor.OutboxStuckMonitor(
         threshold_seconds=300, sample_interval_seconds=60
     )
@@ -123,7 +123,7 @@ async def test_sample_once_calls_count_stuck_pending() -> None:
 
 @pytest.mark.asyncio
 async def test_sample_once_updates_gauge() -> None:
-    """_sample_once обновляет aggregate + per-transport gauges."""
+    """_sample_once() обновляет aggregate + per-transport gauges."""
     m = stuck_monitor.OutboxStuckMonitor(
         threshold_seconds=300, sample_interval_seconds=60
     )
@@ -141,7 +141,7 @@ async def test_sample_once_updates_gauge() -> None:
         ),
     ):
         # Capture .labels(...).set(...) calls.
-        # After S81 W2, gauge is a labeled metric; .set() called via .labels().
+        # Now, gauge is a labeled metric; .set() called via .labels().
         labels_calls: list[tuple[str, float]] = []
 
         class _FakeGauge:
@@ -217,7 +217,7 @@ async def test_last_count_and_samples_total_updated() -> None:
             new=AsyncMock(return_value={}),
         ),
     ):
-        # _sample_once returns None, sets _last_count internally.
+        # _sample_once() returns None, sets _last_count internally.
         await m._sample_once()
         assert m.last_count == 15
         # _sample_loop: simulate one iteration manually.

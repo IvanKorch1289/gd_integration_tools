@@ -1,4 +1,4 @@
-"""tests: ``policy.cache`` DeprecationWarning + ``cache_policy`` migration.
+"""Tests: ``policy.cache()`` DeprecationWarning + ``cache_policy()`` migration.
 
 ADR-0355: ``policy.cache()`` это marker (no-op), MRO-коллидит с
 реальным ``RouteBuilder.cache()``. Переименовано в ``cache_policy()``

@@ -1,9 +1,9 @@
-"""external sources mixin: gRPC server-streaming source.
+"""External sources mixin: gRPC server-streaming source.
 
 1 method (TD-011 partial): ``from_grpc_stream``.
 
 .. note::
-    scope reduced from 3 to 1 after factcheck (self-review):
+    Scope reduced from 3 to 1 after factcheck (self-review):
     - ``from_nats`` ALREADY EXISTS в ``src/backend/dsl/builders/transport/sources.py``
       (feature-flag ``nats_core_dsl`` default-OFF) — не дублируем (R10).
     - ``from_mongo`` ALREADY EXISTS в ``src/backend/dsl/builders/transport/sources.py``

@@ -1,5 +1,6 @@
 """Notifications providers.
 
+Извлечено из ``core/di/providers/workflow.py``
 (602 LOC god-module). Содержит notifications module + workflow_factory_module.
 
 Back-compat: ``core/di/providers/workflow.py`` (file) продолжает re-export
@@ -20,15 +21,16 @@ _overrides: dict[str, Any] = {}
 register(_overrides)  # aggregate back-compat (providers.workflow._overrides)
 
 
-# ───: workflow_factory_module + notifications_module ──────────
+# ─── workflow_factory_module + notifications_module ──────────
 
 
 def get_workflow_factory_module_provider() -> Any:
     r"""Возвращает \`workflow.factory\` module alias.
 
-    lazy resolve для workflow_subprocess.py.
+    (legacy): lazy resolve для workflow_subprocess.py.
     R1 fix (PROGRESS_LEDGER): ключ в INFRA_MODULES = ``workflow.factory``,
     а не ``workflow`` (последний отсутствует — 45 ключей без него).
+    Перенесено в workflow/_notifications.py.
     """
     if "workflow_factory_module" in _overrides:
         return _overrides["workflow_factory_module"]
@@ -43,7 +45,8 @@ def set_workflow_factory_module_provider(module: Any) -> None:
 def get_notifications_module_provider() -> Any:
     r"""Возвращает \`notifications\` module (notification channels).
 
-    lazy resolve для notify/__init__.py.
+    (legacy): lazy resolve для notify/__init__.py.
+    Перенесено в workflow/_notifications.py.
     """
     if "notifications_module" in _overrides:
         return _overrides["notifications_module"]

@@ -1,4 +1,4 @@
-"""unit tests for services/admin/audit.py.
+"""Unit tests for services/admin/audit.py.
 
 Covers emission + audit-callback state management. Per-agent-41
 analytics recommendation: bounded test for smallest 0%-covered

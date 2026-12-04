@@ -219,7 +219,7 @@ class TestChainMulticast:
     @pytest.mark.asyncio
     async def test_active_budget_multicast_runs(self, monkeypatch) -> None:
         """Active budget → multicast все routes выполняются."""
-        # Per-: MulticastRoutesProcessor интегрирован через narrow self._timeout.
+        # MulticastRoutesProcessor интегрирован через narrow self._timeout.
         from src.backend.dsl.engine.processors.eip.routing.multicast import (
             MulticastRoutesProcessor,
         )

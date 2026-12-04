@@ -172,9 +172,9 @@ class TestFilterWarningsForBackwardCompat:
     """
 
     def test_filterwarnings_pattern_removed(self) -> None:
-        """filterwarnings pattern для core-facade REMOVED.
+        """Filterwarnings pattern для core-facade REMOVED.
 
-        Pattern from cycle 166 is now stale (no DeprecationWarning emitted
+        Pattern is now stale (no DeprecationWarning emitted
         since classes are REMOVED). Test verifies removal.
         """
         from pathlib import Path

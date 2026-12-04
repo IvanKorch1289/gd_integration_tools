@@ -15,7 +15,7 @@ B-25 fix: при сбое ClickHouse client'а failed-events
 роутятся в DLQ через ``DLQWriter`` Protocol (аналогично
 :class:`~src.backend.infrastructure.clients.external.cdc.client.CDCClient`).
 Без writer'а в production поднимается ``RuntimeError`` (fail-loud,
-mirror ``mark_cdc_dlq_writer_wired`` pattern из cycle 37).
+mirror ``mark_cdc_dlq_writer_wired`` pattern).
 """
 
 from __future__ import annotations
@@ -31,7 +31,7 @@ from src.backend.infrastructure.observability.correlation import (
     get_tenant_id,
 )
 
-# facade import через core.observability (was string-bypass
+# Facade import через core.observability (was string-bypass
 # dynamic import 'src.backend.services.io.indexers.log_indexer' чтобы
 # обойти static AST layer linter). Теперь прямой static import.
 
@@ -88,11 +88,11 @@ class AuditEventLog:
             table: имя таблицы ClickHouse (allowlist: ``audit_events`` /
                 ``audit_log`` enforced только в ``query``).
             batch_size: размер батча для AsyncBatcher.
-            dlq_writer: [B-25 fix ] ``DLQWriter`` для
+            dlq_writer: [B-25 fix] ``DLQWriter`` для
                 failed-events при сбое ClickHouse. Устанавливается
                 post-init через :meth:`set_dlq_writer` из composition
                 root (для singleton-friendly pattern, см. CDCClient).
-            dlq_required: [B-25 fix ] production-guard.
+            dlq_required: [B-25 fix] production-guard.
                 Если ``True`` (default) и writer не сконфигурирован —
                 ``_send_to_dlq`` поднимет ``RuntimeError`` (fail-loud).
                 В dev_light / unit-tests выставляется ``False`` через
@@ -116,7 +116,7 @@ class AuditEventLog:
         доступа к ``__init__``-аргументам; этот setter позволяет
         composition root подключить InboxDLQWriter/KafkaDLQWriter/etc.
         пост-фактум (тот же паттерн, что
-        :meth:`CDCClient.set_dlq_writer` из S176 cycle 33).
+        :meth:`CDCClient.set_dlq_writer`).
         """
         self._dlq_writer = writer
 
@@ -187,8 +187,8 @@ class AuditEventLog:
             logger.error("Audit flush to ClickHouse failed: %s", exc)
             await self._send_to_dlq(events, exc)
 
-        # secondary indexing в Elasticsearch (best-effort).
-        # facade import через core.observability (was string-bypass).
+        # Secondary indexing в Elasticsearch (best-effort).
+        # Facade import через core.observability (was string-bypass).
         # B-25 fix scope: только ClickHouse-failure path; ES
         # secondary best-effort, оставляем log+drop (известное поведение).
         try:

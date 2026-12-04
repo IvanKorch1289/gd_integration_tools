@@ -91,7 +91,7 @@ class JupyterBackendMixin(_NotebookExecutionProtocol):
         и abort'ит execution если pong не получен в
         ``HEARTBEAT_TIMEOUT_S``.
         """
-        # heartbeat tuning
+        # Heartbeat tuning
         HEARTBEAT_INTERVAL_S = 30.0
         HEARTBEAT_TIMEOUT_S = 60.0  # 2x interval (typical WS pong latency)
 
@@ -128,7 +128,7 @@ class JupyterBackendMixin(_NotebookExecutionProtocol):
 
         outputs: list[dict[str, Any]] = []
 
-        # heartbeat state (single-slot, скоординировано
+        # Heartbeat state (single-slot, скоординировано
         # между heartbeat task и main recv loop).
         last_pong_time = time.monotonic()
         connection_dead = asyncio.Event()
@@ -174,7 +174,7 @@ class JupyterBackendMixin(_NotebookExecutionProtocol):
 
         try:
             async with websockets.connect(uri) as ws:  # type: ignore[var-annotated]
-                # register pong handler для updating last_pong_time
+                # Register pong handler для updating last_pong_time
                 def _on_pong_received(*_args: Any) -> None:
                     nonlocal last_pong_time
                     last_pong_time = time.monotonic()
@@ -254,7 +254,7 @@ class JupyterBackendMixin(_NotebookExecutionProtocol):
         except Exception as exc:
             raise JupyterExecutionError(f"WebSocket error: {exc}") from exc
         finally:
-            # cancel heartbeat task и cleanup
+            # Cancel heartbeat task и cleanup
             if heartbeat_task is not None and not heartbeat_task.done():
                 heartbeat_task.cancel()
                 try:

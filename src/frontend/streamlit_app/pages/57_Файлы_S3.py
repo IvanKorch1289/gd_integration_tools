@@ -1,4 +1,4 @@
-"""Files S3 — Unified Storage Browser (Team T4).
+"""Files S3 — Unified Storage Browser.
 
 Объединяет mock Object Browser и Unified Storage API.
 """

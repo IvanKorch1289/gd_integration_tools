@@ -1,4 +1,4 @@
-"""smoke-тесты versioning/diff/rollback endpoints.
+"""Smoke-тесты versioning/diff/rollback endpoints.
 
 Покрывает:
 
@@ -25,7 +25,7 @@ def _build_app() -> FastAPI:
     app = FastAPI()
     app.include_router(router, prefix="/api/v1")
 
-    # auth middleware to bypass require_admin (same
+    # Auth middleware to bypass require_admin() (same
     # pattern as test_admin_scheduler_dlq/model_registry/ip_restriction/cron).
     @app.middleware("http")
     async def _add_auth_context(request, call_next):
@@ -118,7 +118,7 @@ def test_scaffold_dry_run_returns_plan() -> None:
 
 
 def test_dependency_graph_with_real_extension(tmp_path, monkeypatch) -> None:
-    """реальный плагин в extensions/ → 1 node + N edges."""
+    """Реальный плагин в extensions/ → 1 node + N edges."""
     import src.backend.entrypoints.api.v1.endpoints.admin_plugins as mod
 
     monkeypatch.chdir(tmp_path)
@@ -148,7 +148,7 @@ def test_dependency_graph_with_real_extension(tmp_path, monkeypatch) -> None:
 
 
 def test_scaffold_real_create_invokes_codegen(tmp_path, monkeypatch) -> None:
-    """без dry_run вызывает ``tools.codegen_plugin.scaffold_plugin``."""
+    """Без dry_run вызывает ``tools.codegen_plugin.scaffold_plugin``."""
     import src.backend.entrypoints.api.v1.endpoints.admin_plugins as mod
 
     fake_path = tmp_path / "extensions" / "my_plugin"

@@ -6,7 +6,7 @@ RLMFeedbackProcessor.apply() applies feedback events ('good'/'bad'/'unclear')
 to semantic-entry metadata. RLMConsolidator manages batch
 consolidation with reindex hints when penalty threshold exceeded.
 
-invariant: tests catch regressions in feedback processing
+Invariant: tests catch regressions in feedback processing
 that could corrupt semantic search ranking.
 """
 

@@ -37,7 +37,7 @@ PROFILES_DIR = REPO_ROOT / "config_profiles"
 # Тот же корень, что у tools/config_audit.py: yaml-модели есть и вне core/config
 CONFIG_DIR = REPO_ROOT / "src" / "backend" / "core"
 
-# Мёртвые пути (dot-path) из волны 13 Q17: ключи, которые не читает ни одна
+# Мёртвые пути (dot-path): ключи, которые не читает ни одна
 # модель конфигурации. Путь через точку — вложенность YAML, без точки —
 # top-level ключ.
 DEAD_KEY_PATHS: tuple[str, ...] = (

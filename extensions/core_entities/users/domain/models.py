@@ -1,6 +1,6 @@
 """ORM-модель User.
 
-actual User SQLAlchemy model moved from
+Actual User SQLAlchemy model moved from
 src/backend/core/domain/models/users.py to this location per
 master prompt v8 P2-10.
 

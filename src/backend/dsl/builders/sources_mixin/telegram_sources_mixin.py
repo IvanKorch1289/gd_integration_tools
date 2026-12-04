@@ -35,7 +35,7 @@ class TelegramSourcesMixin:
     ) -> _T:
         """Telegram Bot webhook: регистрирует маршрут с Telegram-источником.
 
-        использует :class:`TelegramWebhookSource` для Bot API
+        Использует :class:`TelegramWebhookSource` для Bot API
         webhook consumer. Каждое incoming update эмитится как DSL message.
 
         Args:

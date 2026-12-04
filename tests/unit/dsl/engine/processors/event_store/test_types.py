@@ -1,6 +1,6 @@
 """Tests for ``src.backend.dsl.engine.processors.event_store.types``.
 
-core data types (EventStream StrEnum + Event dataclass).
+Core data types (EventStream StrEnum + Event dataclass).
 """
 
 from __future__ import annotations

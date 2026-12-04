@@ -23,7 +23,7 @@ policy resolution (step 1.5) и после prompt render
 ``enforce_tool_policy``
 принимает ``request.tool_name`` (mandatory), НЕ ``request.workflow_id``
 fallback — workflow_id НЕ используется для policy target (audit fix
-от cycle 30 P0-1, см. ``_enforce_tool_policy_once`` body). ``policy.tools
+см. ``_enforce_tool_policy_once`` body). ``policy.tools
 .whitelist/blacklist`` — backed by ``tools_policy.enforce_tool_policy``.
 
 (ARC-007): token budget enforcement integration. Helper
@@ -61,7 +61,7 @@ else:
 
 
 class EnforcedInvokeMixin(_PipelineStepsMixin):
-    """9-step pipeline orchestrator (ADR-NEW-19, ..W5 + ..W5).
+    """9-step pipeline orchestrator (ADR-NEW-19,.W5 +.W5).
 
     Mixin (без ``__init__``) — relies on facade для state injection
     (``_audit_service``, ``_policy_resolver`` и т.д.). Пайплайн-шаги —
@@ -73,31 +73,31 @@ class EnforcedInvokeMixin(_PipelineStepsMixin):
     ) -> None:
         """Единая точка enforce tool whitelist/blacklist (ARC-003, S209 fix).
 
-                Раньше проверка :func:`enforce_tool_policy` вызывалась дважды —
-                после ``_resolve_policy`` (pre-S1) и после ``_render_prompt``
-        . Обе делали одну и ту же работу, различаясь
-                только местом в pipeline. После ARC-003 refactor вызывается
-                один раз между capability check (step 2) и input sanitizers (step 3).
+        Раньше проверка :func:`enforce_tool_policy` вызывалась дважды —
+        после ``_resolve_policy`` (pre-S1) и после ``_render_prompt``
+        (follow-up). Обе делали одну и ту же работу, различаясь
+        только местом в pipeline. После ARC-003 refactor вызывается
+        один раз между capability check (step 2) и input sanitizers (step 3).
 
-                Args:
-                    request: AIRequest — для извлечения ``tool_name`` / ``workflow_id``.
-                    policy: :class:`AIPolicySpec` или ``None`` (default policy → no-op).
+        Args:
+            request: AIRequest — для извлечения ``tool_name`` / ``workflow_id``.
+            policy: :class:`AIPolicySpec` или ``None`` (default policy → no-op).
 
-                Raises:
-                    ToolPolicyViolationError: При blacklist match или whitelist miss
-                        ИЛИ при пустых whitelist+blacklist без явного opt-in
-                        (``allow_all_tools=True``).
+        Raises:
+            ToolPolicyViolationError: При blacklist match или whitelist miss
+                ИЛИ при пустых whitelist+blacklist без явного opt-in
+                (``allow_all_tools=True``).
 
-                Notes:
-                    S1 fix semantics сохранены: ``enforced_name = request.tool_name or
-                    request.workflow_id``.
+        Notes:
+            S1 fix semantics сохранены: ``enforced_name = request.tool_name or
+            request.workflow_id``.
 
-                    S209 fail-closed: если policy.tools определён, но whitelist+blacklist
-                    пустые И ``allow_all_tools=False`` (default) — теперь поднимается
-                    :exc:`ToolPolicyViolationError` вместо silent no-op. Это закрывает
-                    security gap где over-permissive policy случайно разрешала все tools.
-                    Backward-compat: pre-S209 policies с пустыми списками должны явно
-                    указать ``allow_all_tools=True``.
+            S209 fail-closed: если policy.tools определён, но whitelist+blacklist
+            пустые И ``allow_all_tools=False`` (default) — теперь поднимается
+            :exc:`ToolPolicyViolationError` вместо silent no-op. Это закрывает
+            security gap где over-permissive policy случайно разрешала все tools.
+            Backward-compat: pre-S209 policies с пустыми списками должны явно
+            указать ``allow_all_tools=True``.
 
         """
         if policy is None:
@@ -175,7 +175,7 @@ class EnforcedInvokeMixin(_PipelineStepsMixin):
               без DI) — return ``None``, no-op backward-compat.
             * Если ``request.tenant_id`` пустой — return ``None``
               (tenant-less invocation budget-bypass, как pre-M4).
-            *: добавлен ``except BudgetBackendUnavailable``
+            *: Добавлен ``except BudgetBackendUnavailable``
               ранее exception прорастал raw как bare ``Exception``,
               ломая единый error-envelope (P0-15).
         """
@@ -294,7 +294,7 @@ class EnforcedInvokeMixin(_PipelineStepsMixin):
                 mode (body — :func:`render_503`).
 
         Notes:
-            *: добавлен ``except BudgetBackendUnavailable``
+            *: Добавлен ``except BudgetBackendUnavailable``
               post-call correction может сорваться на refинансировании
               diff (actual > estimated) при Redis-outage; раньше
               exception прорастал raw, ломая cost-tracking error
@@ -359,7 +359,7 @@ class EnforcedInvokeMixin(_PipelineStepsMixin):
             raise BudgetEnforcementError(body=render_503(exc)) from exc
 
     async def _enforced_invoke(self, request: AIRequest) -> AIResponse:
-        """Полный 9-step pipeline (impl ..W5 + ..W5).
+        """Полный 9-step pipeline (impl.W5 +.W5).
 
         После каждого шага эмитит событие ``ai.invocation.*`` через
         :func:`emit_ai_invocation_event` (ADR-0071 §3):

@@ -205,7 +205,7 @@ class ForwardToProcessor(BaseProcessor):
     async def _forward_queue(
         self, protocol: str, body: Any, headers: dict[str, str], exchange: Exchange[Any]
     ) -> None:
-        # DI provider.
+        # Accelerated batch: DI provider.
         from src.backend.core.di.providers.cache import get_stream_client_provider
 
         get_stream_client = get_stream_client_provider()

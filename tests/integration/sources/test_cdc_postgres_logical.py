@@ -1,4 +1,4 @@
-"""Integration-тесты CdcPostgresLogicalSource (P4.20, WAVE 2).
+"""Integration-тесты CdcPostgresLogicalSource (P4.20).
 
 End-to-end сценарий поверх in-process fake-postgres (asyncpg-совместимый
 session-factory + подменённый низкоуровневый ``CDCSource``): реальный

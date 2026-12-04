@@ -174,7 +174,7 @@ class TestMcpToolAuthzBypass:
 
 
 class TestMcpAuthMiddlewareBlocksAnonymous:
-    """verify ``McpAuthMiddleware`` blocks anonymous requests
+    """Verify ``McpAuthMiddleware`` blocks anonymous requests
     (ASGI-level fail-closed).
     """
 

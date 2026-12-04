@@ -1,5 +1,6 @@
 """Workflow core providers.
 
+Извлечено из ``core/di/providers/workflow.py``
 (602 LOC god-module). Содержит action bus/dispatcher + scheduler + workflow
 storage/DB/ORM models + workflow_backend_factory + workflow_state_repository.
 
@@ -147,7 +148,7 @@ def get_workflow_status_enum_provider() -> Any:
     return module.WorkflowStatus
 
 
-# ───: workflow backend factory provider ──────────
+# ─── workflow backend factory provider ──────────
 
 
 def get_workflow_backend_factory_provider() -> Any:
@@ -163,7 +164,7 @@ def set_workflow_backend_factory_provider(factory: Any) -> None:
     _overrides["workflow_backend_factory"] = factory
 
 
-# ───: WorkflowStateRepository provider ──────────
+# ─── WorkflowStateRepository provider ──────────
 
 
 def get_workflow_state_repository_provider() -> Any:

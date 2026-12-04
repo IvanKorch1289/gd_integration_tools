@@ -1,4 +1,4 @@
-"""entity subpackage — split 370 LOC god-file.
+"""Entity subpackage — split 370 LOC god-file.
 
 Разбивает :file:`entity.py` (370 LOC, 6 классов) на subpackage.
 5 Entity операций + 1 base class.
@@ -21,7 +21,7 @@ Backward-compat:
 
 from __future__ import annotations
 
-# Phase 1: re-export из legacy godfile (S175 — этот sprint)
+# Phase 1: re-export из legacy godfile (этот sprint)
 from src.backend.dsl.engine.processors.entity._legacy import (
     _BaseEntityProcessor as _BaseEntityProcessor,
 )

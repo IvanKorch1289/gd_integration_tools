@@ -1,4 +1,4 @@
-"""E: Action Inventory API.
+"""Action Inventory API.
 
 Эндпоинт ``GET /api/v1/actions/inventory`` отдаёт JSON-каталог
 всех зарегистрированных :class:`ActionMetadata` для:
@@ -190,7 +190,7 @@ builder.add_actions(
             name="actions_inventory",
             method="GET",
             path="/inventory",
-            summary="Каталог всех зарегистрированных action (Wave 14.1.E)",
+            summary="Каталог всех зарегистрированных action",
             description=(
                 "Возвращает список ActionMetadata всех зарегистрированных "
                 "actions. Используется Streamlit Action Console, MCP "

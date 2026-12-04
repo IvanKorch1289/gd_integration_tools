@@ -1,10 +1,7 @@
-"""Workflow feature-flags (T1.3.6 split from core.config.features.__init__).
+"""Флаги функциональности: workflow engine.
 
-Извлечено 4 K4 — Workflow flags (epic, T1.3.6 PR):
-- workflow_legacy_disabled
-- workflow_yaml_round_trip
-- workflow_bpmn_import
-- workflow_gateways_enabled
+Поля — default-OFF; переменная окружения = ``FEATURE_<ИМЯ_ПОЛЯ>``.
+Миксин ``WorkflowFlags`` входит в :class:`FeatureFlags` через множественное наследование.
 """
 
 from __future__ import annotations
@@ -14,22 +11,7 @@ from pydantic_settings import BaseSettings, SettingsConfigDict
 
 
 class WorkflowFlags(BaseSettings):
-    """Workflow (K3 K4). Owner: K4 Workflow, K3 Workflow DSL.
-
-    P, извлечено из monolithic ``core.config.features.FeatureFlags``
-    для eventual multi-inheritance split (9 доменов, 10 PRs).
-
-    Re-export в ``__init__.py``:
-        from src.backend.core.config.features.workflow import WorkflowFlags
-        class FeatureFlags(..., WorkflowFlags, ...):
-            ...
-
-    Env-var prefix: ``FEATURE_`` (inherited from parent pydantic-settings config).
-
-    # D-AUDIT-07: defaults aligned with description "default-OFF"
-    # (workflow_legacy_disabled, workflow_yaml_round_trip, workflow_bpmn_import,
-    # workflow_gateways_enabled — все default=False, не default=True).
-    """
+    """Workflow engine — mixin :class:`FeatureFlags`."""
 
     model_config = SettingsConfigDict(env_prefix="FEATURE_", extra="forbid")
 
@@ -80,7 +62,7 @@ class WorkflowFlags(BaseSettings):
         default=False,
         title="Workflow: OrchestratorEngine (агентная маршрутизация между LLM-агентами)",
         description=(
-            "S28 W4: OrchestratorEngine.route(task) с JMESPath routing rules. "
+            "OrchestratorEngine.route(task) с JMESPath routing rules. "
             "При True — evaluates routing rules и выбирает agent; "
             "при False — fallback на default_agent (или ошибка, если не указан). "
             "default-OFF до интеграции с AgentRegistry и production-smoke."
@@ -97,7 +79,7 @@ class WorkflowFlags(BaseSettings):
         default=True,
         title="Workflow: WorkflowSubprocess требует parent_workflow_handle",
         description=(
-            "Sprint 8 P1-1: при True WorkflowSubprocessProcessor refuses to start "
+            "При True WorkflowSubprocessProcessor refuses to start "
             "child workflow если parent_workflow_handle is None (избегаем orphan "
             "workflows без Cancel/ContinueAsNew propagation). "
             "default=True (fail-closed) — production-safe; dev/test могут "

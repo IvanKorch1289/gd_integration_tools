@@ -1,6 +1,6 @@
-"""Нормализация ответов credit-API (Team T3).
+"""Нормализация ответов credit-API.
 
-Wave: ````. Бизнес-логика
+Бизнес-логика
 для подключения через DSL ``call_function('extensions.credit_pipeline.
 functions.normalize:apply_rules')`` (R-V15-6: 80/20 YAML/Python).
 

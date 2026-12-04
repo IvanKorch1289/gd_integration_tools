@@ -56,7 +56,7 @@ async def test_auth_middleware_passes_with_api_key() -> None:
 
     fake_ctx = type("Ctx", (), {})()
 
-    # middleware вызывает публичный verify_request, а не приватные
+    # Middleware вызывает публичный verify_request(), а не приватные
     # _verify_api_key / _verify_jwt. Патчить нужно реально вызываемое: иначе
     # настоящие verifier'ы отвергают фиктивный ключ и приходит 401.
     with patch(

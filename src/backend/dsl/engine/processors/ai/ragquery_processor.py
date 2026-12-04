@@ -27,6 +27,7 @@ class RagQueryProcessor(BaseProcessor):
     :class:`AugmentResult` с метаданными по freshness и worst_freshness
     для UI-badge или branch-logic.
 
+    Добавлен параметр ``strategy`` — outbound-сигнал для
     retriever'а о желаемой стратегии (``dense``/``hybrid``/``hyde``/
     ``multi_query``). Стратегия пишется в exchange property
     ``rag_strategy`` и в ``augment_result["strategy"]``, чтобы
@@ -81,7 +82,7 @@ class RagQueryProcessor(BaseProcessor):
             return
         from src.backend.services.ai.rag_service import get_rag_service
 
-        # adaptive — селектор выбирает реальную стратегию
+        # Adaptive — селектор выбирает реальную стратегию
         # на основе query-features + feature_flag.
         effective_strategy = self._strategy
         if effective_strategy == "adaptive":

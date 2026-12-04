@@ -1,4 +1,4 @@
-"""IntegrationCoreMixin package.
+"""IntegrationCoreMixin package (decomp from integration_core.py 498 LOC).
 
 15 methods decomposed в 4 mixin files:
 - ``core_mixin.py`` (3): dispatch_action, invoke, to_route
@@ -22,7 +22,7 @@ from typing import TYPE_CHECKING as TYPE_CHECKING
 if TYPE_CHECKING:
     pass
 from src.backend.dsl.builders.integration_core.ai_mixin import (
-    AiOpsMixin,  # MRO as AiOpsMixin # MRO
+    AiOpsMixin,  # MRO as AiOpsMixin  # MRO
 )
 from src.backend.dsl.builders.integration_core.core_mixin import (
     CoreDispatchMixin,  # MRO

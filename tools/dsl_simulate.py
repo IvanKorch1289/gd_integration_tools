@@ -44,7 +44,7 @@ def _resolve_route_path(arg: str) -> Path:
 
 
 def main(argv: list[str] | None = None) -> int:
-    parser = argparse.ArgumentParser(description="DSL simulate (S10 K5 W3)")
+    parser = argparse.ArgumentParser(description="DSL simulate")
     parser.add_argument("route", help="Путь к YAML или имя route (routes/<name>)")
     parser.add_argument("--payload", type=Path, help="JSON-файл со sample payload")
     parser.add_argument("--seed", type=int, default=0, help="Random seed")

@@ -36,7 +36,7 @@ __all__ = (
 logger = get_logger("entrypoints.ws_auth")
 
 
-# имя cookie для session auth (стандартное).
+# Имя cookie для session auth (стандартное).
 WS_AUTH_COOKIE_NAME = "auth_session"
 
 

@@ -1,4 +1,4 @@
-"""Tests for AdminClient composition (refactor).
+"""Tests for AdminClient composition.
 
 AdminClient теперь composition facade: 8 методов делегируют в
 FlagsClient / MetricsClient / ConfigClient. Эти тесты верифицируют

@@ -4,7 +4,7 @@ core/workflow service package facade (lazy proxy):
 re-exports ``WorkflowDescriptor`` + ``workflow_registry`` через
 ``__getattr__``-based lazy proxy → infrastructure.workflow.registry.
 
-Prefactor: lazy proxy устраняет layer-violation
+Lazy proxy устраняет layer-violation
 ``services → infrastructure``. __getattr__ imports только при lookup.
 
 Цель slice: 0% → 100% через __all__ audit + __getattr__ lazy resolution +

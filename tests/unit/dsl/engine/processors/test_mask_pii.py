@@ -1,4 +1,4 @@
-"""Unit-тесты ``MaskPiiProcessor`` (A K1 W4).
+"""Unit-тесты ``MaskPiiProcessor``.
 
 Покрывают:
 

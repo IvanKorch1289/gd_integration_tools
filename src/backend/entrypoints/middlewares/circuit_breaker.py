@@ -1,6 +1,6 @@
 """CircuitBreakerMiddleware (P1 направление #16 restoration).
 
-FINAL_REPORT_V2 P1 #8: 'Вернуть CircuitBreakerMiddleware'. Pre-:
+FINAL_REPORT_V2 P1 #8: 'Вернуть CircuitBreakerMiddleware'. Pre-S81:
 middleware был REMOVED в A2 (ADR-005) — global-state bug.
 
 **Why removed** (A2 / ADR-005):
@@ -78,7 +78,7 @@ _BREAKER_STATE_TO_METRIC_VALUE: dict[str, int] = {
 
 
 def _record_breaker_metric(route: str, state: str) -> None:
-    """emit circuit_breaker_state gauge metric for Grafana.
+    """Emit circuit_breaker_state gauge metric for Grafana.
 
     Best-effort: if observability module unavailable, silently skip
     (logging-only is acceptable for circuit breaker observability).
@@ -131,7 +131,7 @@ class RouteBreakerState:
 
 @dataclass(frozen=True)
 class BreakerPolicy:
-    """per-route circuit breaker policy.
+    """Per-route circuit breaker policy.
 
     Attributes:
         failure_threshold: Количество failures за window → OPEN.
@@ -174,7 +174,7 @@ class CircuitBreakerMiddleware:
     ) -> None:
         """Инициализация middleware.
 
-        removed ``use_sliding_window_breaker`` parameter
+        Removed ``use_sliding_window_breaker`` parameter
         and legacy deque path per ADR-0271 (Phase 2c deprecation).
         Migration is complete.
 
@@ -239,15 +239,15 @@ class CircuitBreakerMiddleware:
         return self._default_policy
 
     def _get_state(self, route: str) -> RouteBreakerState:
-        """get or create per-route state (test API).
+        """Get or create per-route state (test API).
 
         Returns a :class:`RouteBreakerState` for the given route.
-        when circuit_breaker_use_registry flag is ON,
+        When circuit_breaker_use_registry flag is ON,
         state is fetched from BreakerRegistry via BreakerPolicyAdapter.
-        legacy deque path removed (Phase 2c).
+        Legacy deque path removed (Phase 2c).
 
         """
-        # registry-backed path (when flag enabled)
+        # Registry-backed path (when flag enabled)
         if self._use_breaker_registry:
             return self._get_adapter().get_state(route)
         if route in self._sliding_breakers:
@@ -268,9 +268,9 @@ class CircuitBreakerMiddleware:
         return self._get_state(route)
 
     def _record_failure(self, state: RouteBreakerState, policy: BreakerPolicy) -> None:
-        """record a failure in :class:`RouteBreakerState`.
+        """Record a failure in :class:`RouteBreakerState`.
 
-        legacy path removed. State-only method kept as no-op for
+        Legacy path removed. State-only method kept as no-op for
         API compatibility. Use route-aware ``_record_failure_for_route``
         for actual failure recording.
 
@@ -279,18 +279,18 @@ class CircuitBreakerMiddleware:
         # Kept for backward compat with existing test API surface.
 
     def _record_success(self, state: RouteBreakerState) -> None:
-        """record a success.
+        """Record a success.
 
-        legacy path removed. State-only method kept as no-op for
+        Legacy path removed. State-only method kept as no-op for
         API compatibility. Use route-aware ``_record_success_for_route``.
 
         """
         # State-only API is no-op now. Production uses route-aware methods.
 
     def _should_allow(self, state: RouteBreakerState, policy: BreakerPolicy) -> bool:
-        """should a request be allowed?
+        """Should a request be allowed?
 
-        legacy deque path removed. State-only method kept for
+        Legacy deque path removed. State-only method kept for
         backward compat. Use route-aware ``_should_allow_for_route`` for
         actual check.
 
@@ -316,7 +316,7 @@ class CircuitBreakerMiddleware:
         return True  # default to allow in fallback path
 
     def _get_sliding_breaker(self, route: str, policy: BreakerPolicy) -> Any:
-        """get or create SlidingWindowBreaker per-route."""
+        """Get or create SlidingWindowBreaker per-route."""
         # FW6.1: перешли с CircuitBreakerSpec (DEPRECATED shim) на
         # канонический BreakerSpec (circuit_breaker.py:64). Поля
         # идентичны (window_seconds добавлен в FW6).
@@ -340,6 +340,7 @@ class CircuitBreakerMiddleware:
         Checks circuit state, rejects if OPEN, processes request,
         records outcome.
 
+        Added registry-backed dispatch path.
         When ``_use_breaker_registry`` is True, __call__ uses the
         adapter (BreakerRegistry) instead of SlidingWindowBreaker.
         Legacy deque path preserved when ``_use_legacy`` is True.
@@ -353,7 +354,7 @@ class CircuitBreakerMiddleware:
         path: str = scope.get("path", "/")
         policy = self._get_policy(path)
 
-        # registry-backed dispatch path
+        # Registry-backed dispatch path
         # (when circuit_breaker_use_registry flag is ON, default behavior)
         if self._use_breaker_registry:
             adapter = self._get_adapter()
@@ -361,7 +362,7 @@ class CircuitBreakerMiddleware:
                 _logger.info(
                     "Circuit OPEN (registry adapter) — rejecting request for %s", path
                 )
-                # emit Prometheus gauge for circuit OPEN state
+                # Emit Prometheus gauge for circuit OPEN state
                 _record_breaker_metric(path, BreakerState.OPEN)
                 response = JSONResponse(
                     status_code=503,
@@ -375,15 +376,15 @@ class CircuitBreakerMiddleware:
                 await response(scope, receive, send)
                 return
             # Allow — call upstream, record outcome
-            # pass actual exception to adapter for observability
+            # Pass actual exception to adapter for observability
             try:
                 await self.app(scope, receive, send)
                 adapter.record_success(path)
-                # success → state may transition HALF_OPEN → CLOSED
+                # Success → state may transition HALF_OPEN → CLOSED
                 _record_breaker_metric(path, BreakerState.CLOSED)
             except Exception as exc:
                 adapter.record_failure(path, policy, exception=exc)
-                # failure recorded by adapter (may transition to OPEN)
+                # Failure recorded by adapter (may transition to OPEN)
                 # Re-fetch state for accurate metric
                 try:
                     new_state = adapter.get_state(path).state
@@ -397,7 +398,7 @@ class CircuitBreakerMiddleware:
             _logger.info(
                 "Circuit OPEN (sliding_breaker) — rejecting request for %s", path
             )
-            # emit Prometheus gauge for circuit OPEN state
+            # Emit Prometheus gauge for circuit OPEN state
             _record_breaker_metric(path, BreakerState.OPEN)
             response = JSONResponse(
                 status_code=503,
@@ -425,10 +426,10 @@ class CircuitBreakerMiddleware:
         # Record outcome
         if status_code >= 500 and status_code not in policy.excluded_statuses:
             self._get_sliding_breaker(path, policy)._record_failure()
-            # emit metric (may transition to OPEN)
+            # Emit metric (may transition to OPEN)
             if self._get_sliding_breaker(path, policy).is_open:
                 _record_breaker_metric(path, BreakerState.OPEN)
         else:
             self._get_sliding_breaker(path, policy)._record_success()
-            # success → state should be CLOSED
+            # Success → state should be CLOSED
             _record_breaker_metric(path, BreakerState.CLOSED)

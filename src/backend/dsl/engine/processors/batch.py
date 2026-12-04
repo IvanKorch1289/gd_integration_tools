@@ -400,7 +400,7 @@ class BatchInsertProcessor(BaseProcessor):
 class BatchUpdateProcessor(BaseProcessor):
     """Batch UPDATE через SQLAlchemy core (executemany per column-group).
 
-    docstring clarification (vs analysis P1-5 claim "один UPDATE per item").
+    Docstring clarification (vs analysis P1-5 claim "один UPDATE per item").
 
     Реально:
     * Items группируются по ``frozenset(update_columns)`` (идентичный

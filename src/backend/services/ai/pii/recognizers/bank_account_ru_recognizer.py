@@ -1,4 +1,4 @@
-"""Recognizer российских банковских счетов (refactor).
+"""Recognizer российских банковских счетов.
 
 Russian bank account numbers (БИК, р/с, к/с):
 

@@ -112,7 +112,7 @@ else:
     # Production deploy: используйте PROMETHEUS_URL или см. CLI helper ниже.
     in_memory_available = False
     try:
-        # facade import via dsl_portal (R3.10d /).
+        # Facade import via dsl_portal (R3.10d /).
         from src.backend.core.frontend_facade import get_default_stuck_monitor
 
         monitor = get_default_stuck_monitor()

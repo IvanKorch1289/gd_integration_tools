@@ -1,6 +1,6 @@
 """Tests for core.UnifiedCacheFacade ABC (Stage 4).
 
-concrete impls (MemoryCacheFacade, FallbackCacheFacade,
+Concrete impls (MemoryCacheFacade, FallbackCacheFacade,
 RedisCacheFacade) REMOVED из ``core.cache.facade``. Тесты для ABC
 используют mock backend implementations (mock UnifiedCacheFacade impl).
 
@@ -215,7 +215,7 @@ def test_cache_invalidation_policy_validation() -> None:
 async def test_fallback_chain_with_mock_impls() -> None:
     """Fallback pattern: если primary fails, fallback возвращает значение.
 
-    используем mock impls вместо удалённых
+    Используем mock impls вместо удалённых
     FallbackCacheFacade.
     """
     primary = _FailingFacade()

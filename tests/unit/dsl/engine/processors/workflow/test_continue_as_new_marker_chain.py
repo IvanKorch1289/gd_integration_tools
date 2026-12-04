@@ -1,4 +1,4 @@
-"""integration test marker chain.
+"""Integration test marker chain.
 
 Verifies: processor → handler → handler.perform_continue() chain.
 Marker set by WorkflowContinueAsNewProcessor must be readable by
@@ -16,9 +16,9 @@ import pytest
 @pytest.mark.unit
 @pytest.mark.asyncio
 async def test_processor_marker_readable_by_handler() -> None:
-    """marker chain end-to-end (processor → handler).
+    """Marker chain end-to-end (processor → handler).
 
-    iter 12: AGENTS.md compliance — теперь async test
+    Iter 12: AGENTS.md compliance — теперь async test
     вместо asyncio.run() в sync test (P0 architectural smell).
     """
     from src.backend.dsl.engine.processors.workflow.best_practices.continue_as_new import (
@@ -87,7 +87,7 @@ async def test_processor_marker_readable_by_handler() -> None:
 
 @pytest.mark.unit
 def test_handler_extracts_marker_set_by_processor() -> None:
-    """handler.extract_marker finds marker from processor."""
+    """handler.extract_marker() finds marker from processor."""
     from src.backend.dsl.workflow.handlers.continue_as_new_handler import (
         ContinueAsNewHandler,
     )
@@ -112,7 +112,7 @@ def test_handler_extracts_marker_set_by_processor() -> None:
 
 @pytest.mark.unit
 def test_handler_returns_none_when_no_marker() -> None:
-    """handler returns None when marker not set."""
+    """Handler returns None when marker not set."""
     from src.backend.dsl.workflow.handlers.continue_as_new_handler import (
         ContinueAsNewHandler,
     )

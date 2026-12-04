@@ -219,7 +219,7 @@ class TestCheckSourceCapability:
 
 
 class TestTenantScopeResolvesTenantId:
-    """ratchet: cover L93 + L193 (`tenant_id = ctx.tenant_id` branch).
+    """Ratchet: cover L93 + L193 (`tenant_id = ctx.tenant_id` branch).
 
     Previously uncovered: ``if ctx is not None`` true branch in both
     ``require_capability`` (L87-93) and ``check_source_capability``

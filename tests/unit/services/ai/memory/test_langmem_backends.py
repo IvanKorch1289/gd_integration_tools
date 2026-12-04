@@ -8,7 +8,7 @@ Critical for memory layer integrity:
 - model_type binding to LangMemEpisodic / LangMemProcedural
 - _resolve_repository_cls error handling
 
-invariant: tests catch regressions in memory backend
+Invariant: tests catch regressions in memory backend
 factories that could lead to silent model_type mismatches.
 """
 
@@ -63,7 +63,7 @@ class TestResolveRepositoryCls:
     def test_raises_advanced_alchemy_missing_when_missing(self) -> None:
         """When advanced_alchemy NOT installed → raises AdvancedAlchemyMissing.
 
-        invariant: function is robust to missing dep.
+        Invariant: function is robust to missing dep.
         Test uses import-blocked patch to simulate missing dep.
         """
         from src.backend.services.ai.memory.langmem.backends import (
@@ -85,7 +85,7 @@ class TestResolveRepositoryCls:
     def test_raises_when_advanced_alchemy_missing_in_real_env(self) -> None:
         """In dev_light (no advanced_alchemy) → raises AdvancedAlchemyMissing.
 
-        invariant: real environment also tested. If
+        Invariant: real environment also tested. If
         advanced_alchemy is genuinely missing (current test env),
         function raises with helpful message about 'uv sync'.
         """

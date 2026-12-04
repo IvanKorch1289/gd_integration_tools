@@ -73,7 +73,7 @@ class LiteLLMModel(Model if HAS_PYDANTIC_AI else object):  # type: ignore[misc]
         (V2 P0 #1): pre-flight enforcement check перед LiteLLM call.
         Bypass через LiteLLMGateway запрещён.
         """
-        # enforcement gate
+        # Enforcement gate
         from src.backend.core.ai.errors import AIGatewayEnforcementRequiredError
         from src.backend.core.config.features import feature_flags
 

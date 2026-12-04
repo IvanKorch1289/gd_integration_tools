@@ -88,7 +88,7 @@ class WorkflowDeclaration(BaseModel):
     sla: SlaPolicy | None = Field(
         default=None,
         description=(
-            "SLA-политика workflow (Sprint 9 K3 W10). Если execution_seconds "
+            "SLA-политика workflow. Если execution_seconds "
             "превышает ``soft_limit_seconds`` — emit метрика + email/slack "
             "warning. При превышении ``hard_limit_seconds`` workflow "
             "помечается как breached + breach_action."
@@ -153,5 +153,5 @@ class WorkflowDeclaration(BaseModel):
     #   pg-runner есть parallel-схема WorkflowSpec + WorkflowDescriptor
     #   (registry.register(descriptor, route_id, spec=...)). Обе системы
     #   сосуществуют; bridge между ними — out of scope этого модуля
-    #   (см. ADR pending — будет оформлен в S37+ при первой реальной
+    # (см. ADR pending — будет оформлен при первой реальной
     #   необходимости конвертации одного workflow spec в другой).

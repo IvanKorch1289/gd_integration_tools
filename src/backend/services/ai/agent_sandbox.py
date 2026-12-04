@@ -1,6 +1,6 @@
 """Backward-compat shim — ``agent_sandbox`` стал package.
 
-``agent_sandbox.py`` (601 LOC
+(MINIMAX plan): ``agent_sandbox.py`` (601 LOC
 god-module) → ``agent_sandbox/`` package с 5 cohesion submodules (см. ADR-0330).
 Этот модуль — thin re-export shim для backward-compat:
 ``from services.ai.agent_sandbox import X`` продолжает работать для всех

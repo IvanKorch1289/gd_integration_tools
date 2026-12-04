@@ -149,7 +149,7 @@ async def bulk_upsert(
     if session_manager is None:
         raise RuntimeError("repo.session_manager is required")
 
-    # (MEDIUM-08): метода ``session_manager.session`` не
+    # (MEDIUM-08): метода ``session_manager.session()`` не
     # существует — у ``DatabaseSessionManager`` есть ``create_session()``.
     # Вызов падал с ``AttributeError``.
     async with session_manager.create_session() as session:

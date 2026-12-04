@@ -1,7 +1,7 @@
 """Real credit scoring agent для MultiAgentSupervisor.
 
 Replaces the stub implementation в src/backend/services/ai/multi_agent/
-supervisor.py:_build_credit_pipeline_agents (
+supervisor.py::_build_credit_pipeline_agents.
 
 Integration pattern (вместо supervisor stub):
 
@@ -22,7 +22,6 @@ Integration pattern (вместо supervisor stub):
 Business logic использует existing extensions/credit_pipeline/domain/models.py
 (CreditApplication, CreditReport) + functions/normalize.py::apply_rules.
 
-Wave: ````.
 """
 
 from __future__ import annotations
@@ -57,7 +56,7 @@ async def scoring_agent(payload: dict[str, Any]) -> dict[str, Any]:
     """Реальный credit scoring agent.
 
     Использует :class:`CreditApplication` для валидации payload,
-    применяет rule-based scoring (lightweight ML-stub для S76 W1).
+    применяет rule-based scoring (lightweight ML-stub).
     Реальная ML-интеграция (Spark/НБКИ) — out of scope для этого W.
 
     Args:
@@ -152,7 +151,7 @@ async def scoring_agent(payload: dict[str, Any]) -> dict[str, Any]:
 async def document_parser_agent(payload: dict[str, Any]) -> dict[str, Any]:
     """Реальный document parser agent (minimal).
 
-    rule-based parser: extracts applicant_id + amount + duration
+    Rule-based parser: extracts applicant_id + amount + duration
     from raw application dict. Реальный PDF/DOCX parsing — out of scope
     (когда будут SKB/НБКИ clients).
 
@@ -187,8 +186,7 @@ async def decision_agent(payload: dict[str, Any]) -> dict[str, Any]:
 
     Использует результат scoring_agent (если есть в payload) для
     финального решения об одобрении. Реальный decision engine с
-    multi-factor (amount, score, duration, DTI) — out of scope
-.
+    multi-factor (amount, score, duration, DTI) — out of scope.
 
     Args:
         payload: dict с ``scoring_agent`` output (от предыдущего шага

@@ -1,7 +1,4 @@
-"""Unit-тесты Protocol :class:`SchedulerBackend` и его реализаций.
-
-Wave ````.
-"""
+"""Unit-тесты Protocol :class:`SchedulerBackend` и его реализаций."""
 
 from __future__ import annotations
 

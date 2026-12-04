@@ -3,6 +3,7 @@
 Single entry-point для rate limiter access из entrypoints.
 Re-export canonical ``infrastructure.resilience.unified_rate_limiter``.
 
+Refactor: convert direct re-export to ``__getattr__``-based lazy
 proxy (ponytail: thin proxy). Устраняет layer-violation
 ``services → infrastructure``.
 

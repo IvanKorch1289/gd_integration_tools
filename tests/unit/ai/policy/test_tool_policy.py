@@ -1,5 +1,6 @@
 """Unit tests for AgentToolPolicy (quick wins).
 
+Создал ``src/backend/ai/policy/tool_policy.py`` с AgentToolPolicy Pydantic
 моделью и default-deny semantics. B016-batch добавил tests (audit gap:
 «No tests for the new AgentToolPolicy exist»).
 """

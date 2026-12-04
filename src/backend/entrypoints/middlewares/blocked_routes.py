@@ -1,11 +1,11 @@
-"""Middleware для блокировки отключённых маршрутов.
+"""Middleware для блокировки отключённых маршрутов (pure ASGI).
 
 Проверяет, не совпадает ли запрашиваемый путь с одним из паттернов
 в ``blocked_routes`` (runtime_state). Поддерживает glob-шаблоны
 (``/api/v1/admin/*``, ``/health``). Если совпадение найдено — 403
 JSON-ответ отправляется напрямую через send (без raise).
 
-retrospective: в BaseHTTPMiddleware middleware
+Retrospective: в BaseHTTPMiddleware middleware
 ``raise HTTPException(...)`` полагалось на Starlette exception
 handler, который конвертировал exception в JSON response. В pure
 ASGI raise из ``__call__`` не имеет такого handler'а — exception
@@ -75,7 +75,7 @@ class BlockedRoutesMiddleware:
         # Проверяем blocked patterns.
         for pattern in blocked_routes:
             if fnmatch.fnmatch(path, pattern):
-                # blocked routes (maintenance mode / disabled
+                # Blocked routes (maintenance mode / disabled
                 # endpoints) логируются для observability и operational
                 # dashboards (отслеживание сколько запросов пытается попасть
                 # на отключённый endpoint).

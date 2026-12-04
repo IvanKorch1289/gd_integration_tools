@@ -1,6 +1,6 @@
 """Tests for src.backend.dsl.engine.processors.express.send_file.
 
-T3 coverage sprint: тесты для ``ExpressSendFileProcessor.__init__``
+Тесты для ``ExpressSendFileProcessor.__init__``
 (validation), ``_load_file_bytes`` (S3 → property fallback), ``process()``
 (upload + send_message), ``to_spec``.
 """
@@ -372,7 +372,7 @@ async def test_process_s3_error_propagates_to_error_property(
     """S3 raises → propagates up to caller (no internal catch).
 
     NOTE: source _load_file_bytes() doesn't catch S3 exceptions — they
-    propagate up to process. Per closure rules
+    propagate up to process(). Per closure rules
     (atomic commits, no source fix in coverage cycle), this test was
     REMOVED — the propagation is documented in inline-comment.
     """

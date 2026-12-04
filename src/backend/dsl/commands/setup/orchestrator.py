@@ -84,10 +84,10 @@ def register_action_handlers() -> None:
     """Регистрирует все action-handlers приложения.
 
     Функция идемпотентна — вызывается на startup приложения.
-    Per-service registration делегировано в ``_register_xxx`` helpers.
+    Per-service registration делегировано в ``_register_xxx()`` helpers (extraction).
     Каждый helper делает свои own lazy imports (preserve original pattern).
 
-    дополнительно собирает ``call_function`` whitelist из
+    Дополнительно собирает ``call_function`` whitelist из
     ``extensions/<name>/plugin.toml`` через
     :func:`load_plugin_manifests_for_migrations` (sync, без лицензионного
     импорта ``entry_class``). Это работает при выключенном PluginLoader

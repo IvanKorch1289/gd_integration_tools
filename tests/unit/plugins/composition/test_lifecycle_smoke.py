@@ -67,7 +67,7 @@ def test_lifespan_signature_accepts_app() -> None:
 def test_module_exposes_all_bootstrap_helpers() -> None:
     """Все bootstrap-хелперы доступны в namespace модуля или его submodules.
 
-    После S66 decomp: ``lifecycle`` re-exports хелперы (без underscore) и
+    После decomp: ``lifecycle`` re-exports хелперы (без underscore) и
     делает submodules (``v11``, ``watchers``, ``bootstrap``, ``protocols``)
     доступными как атрибуты.
     """

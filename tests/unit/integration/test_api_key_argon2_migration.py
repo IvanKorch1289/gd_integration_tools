@@ -1,4 +1,4 @@
-"""Integration tests for S172 M2 ARC-004 (Argon2id migration path).
+"""Integration tests for ARC-004 (Argon2id migration path).
 
 Тестируем полный цикл:
 1. Legacy SHA-256 хеш (старая БД).

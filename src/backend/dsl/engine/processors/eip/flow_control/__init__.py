@@ -1,4 +1,4 @@
-"""eip/flow_control subpackage — split 433 LOC god-file.
+"""Eip/flow_control subpackage — split 433 LOC god-file.
 
 Phase 2 done: все 7 классов вынесены в отдельные файлы.
 

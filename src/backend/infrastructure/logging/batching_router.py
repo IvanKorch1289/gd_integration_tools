@@ -1,4 +1,4 @@
-"""async batching wrapper для :class:`SinkRouter`.
+"""Async batching wrapper для :class:`SinkRouter`.
 
 Цель: снизить overhead per-event dispatch в high-RPS сценариях. Вместо
 создания task'а на каждый лог-record :class:`BatchingSinkRouter` копит

@@ -1,4 +1,4 @@
-"""Tests for S128 W3 — FileStreamGRPCServicer (TD-026).
+"""Tests for FileStreamGRPCServicer (TD-026).
 
 Tests are isolated (no real gRPC server, no real storage):
 - mock context with cancelled() / set_code() / abort()

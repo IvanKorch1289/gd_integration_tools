@@ -90,7 +90,7 @@ class OutputMixin(_PipelineStepsProtocol):
 
         Применяет PII-маскировку к ``response.content`` через
         :class:`PresidioSanitizerAdapter`. JSONSchema-валидация структуры
-        (Outlines) —, в текущем cut'е skip.
+        (Outlines), в текущем cut'е skip.
 
         Args:
             response: Raw completion AIResponse.

@@ -1,7 +1,5 @@
 """Workflow middlewares — наблюдаемость и аудит для workflow-шагов.
 
-Wave ````.
-
 Содержит middleware'ы, которые оборачивают выполнение workflow-шагов:
 * StepAuditMiddleware → ClickHouse workflow_step_log (R-V15-14);
 * в дальнейшем: TracingMiddleware (OTel custom span attrs).

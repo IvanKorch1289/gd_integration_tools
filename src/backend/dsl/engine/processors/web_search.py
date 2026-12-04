@@ -1,7 +1,5 @@
 """DSL-процессор ``web_search``: поиск через провайдер.
 
-Wave ````.
-
 Использует существующий :class:`WebSearchService` из
 ``src.backend.infrastructure.clients.external.search_providers`` (Tavily /
 Perplexity / SearXNG fallback chain).

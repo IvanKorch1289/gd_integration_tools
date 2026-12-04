@@ -1,6 +1,6 @@
 """Tests for ``src.backend.core.auth.auth_result``.
 
-split: AuthResult extracted из facade god-object.
+Split: AuthResult extracted из facade god-object.
 Pure data class, no behavior, no I/O. Frozen + slots + dataclass.
 
 Тесты фиксируют контракт:

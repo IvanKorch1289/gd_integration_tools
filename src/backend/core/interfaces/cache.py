@@ -1,5 +1,6 @@
 """ABC ``CacheBackend`` для кэш-бэкендов (Redis / Memcached / KeyDB / Memory).
 
+Вынесено из монолитного ``core/interfaces.py``. Контракт остаётся
 прежним, чтобы существующие реализации (``infrastructure/cache/...``)
 работали без миграции.
 """

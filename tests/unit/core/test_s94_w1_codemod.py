@@ -47,7 +47,7 @@ def test_s94_w1_module_uses_core_logger(rel_path: str) -> None:
 def test_workflows_worker_keeps_stdlib_for_basicConfig() -> None:
     """workflows/worker.py: keep `import logging` для typer basicConfig.
 
-    explicit: только getLogger заменяется; basicConfig/logging.WARNING
+    Explicit: только getLogger() заменяется; basicConfig/logging.WARNING
     constants остаются как stdlib API.
     """
     src = (PROJECT_ROOT / "src/backend/infrastructure/workflow/worker.py").read_text()

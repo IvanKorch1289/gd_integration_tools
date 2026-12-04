@@ -1,4 +1,4 @@
-"""observability startup phases.
+"""Observability startup phases.
 
 Phases:
 - :func:`phase_otel_traces` — OTel TracerProvider baseline (OTEL_ENABLED env)

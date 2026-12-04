@@ -1,4 +1,4 @@
-"""DataQualityMonitor package.
+"""DataQualityMonitor package (decomp from data_quality.py 618 LOC).
 
 10 methods decomposed в 4 mixin files:
 - ``rule_mgmt_mixin.py`` (3): add_rules, list_rules, remediate
@@ -46,10 +46,10 @@ from src.backend.services.ops.data_quality import (
 
 # Bare-class imports — для MRO в DataQualityMonitor ниже.
 from src.backend.services.ops.data_quality.apply_mixin import (
-    ApplyMixin,  # MRO as ApplyMixin # MRO
+    ApplyMixin,  # MRO as ApplyMixin  # MRO
 )
 from src.backend.services.ops.data_quality.check_mixin import (
-    CheckMixin,  # MRO as CheckMixin # MRO
+    CheckMixin,  # MRO as CheckMixin  # MRO
 )
 from src.backend.services.ops.data_quality.rule_mgmt_mixin import (
     RuleManagementMixin,  # MRO
@@ -203,7 +203,7 @@ def get_dq_monitor() -> DataQualityMonitor:
     """Возвращает singleton :class:`DataQualityMonitor`.
 
     Реализация: lazy-init module-level singleton (closes
-    stub — pre-existing NotImplementedError).
+    Stub — pre-existing NotImplementedError).
     """
     global _dq_monitor_instance
     if _dq_monitor_instance is None:

@@ -1,4 +1,4 @@
-"""тесты для FileWatchProcessor multi-pattern + multi-directory + max_results.
+"""Тесты для FileWatchProcessor multi-pattern + multi-directory + max_results.
 
 Проверяет новые параметры:
 - ``patterns`` (tuple из glob patterns, mutually exclusive с ``pattern``)
@@ -206,7 +206,7 @@ class TestExchangePropertyOverrides:
 
 
 class TestValidation:
-    """validation mutual exclusivity + required params."""
+    """Validation mutual exclusivity + required params."""
 
     def test_pattern_and_patterns_mutually_exclusive(self) -> None:
         """pattern + patterns → ValueError."""

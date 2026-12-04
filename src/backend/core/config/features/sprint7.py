@@ -1,13 +1,16 @@
-"""AI+RAG + K3 DSL+Workflow feature-flags (T1.3.15 split from core.config.features.__init__).
+"""Флаги функциональности: AI/RAG и DSL/workflow.
 
-Извлечено 5 flags:
-- AI+RAG (3):
-  - multi_agent_supervisor_enabled
-  - voice_image_gen_enabled
-  - voice_stt_tts_enabled
-- DSL+Workflow (2):
-  - dsl_blueprints_migrate (wave:s7/k3-dsl-blueprints-migrate)
-  - workflow_versioning_strict (wave:s7/k3-workflow-versioning)
+Поля — default-OFF; переменная окружения = ``FEATURE_<ИМЯ_ПОЛЯ>``.
+Миксин ``Sprint7Flags`` входит в :class:`FeatureFlags` через множественное наследование.
+
+AI+RAG:
+- ``multi_agent_supervisor_enabled``
+- ``voice_image_gen_enabled``
+- ``voice_stt_tts_enabled``
+
+DSL+Workflow:
+- ``dsl_blueprints_migrate``
+- ``workflow_versioning_strict``
 """
 
 from __future__ import annotations
@@ -17,26 +20,14 @@ from pydantic_settings import BaseSettings, SettingsConfigDict
 
 
 class Sprint7Flags(BaseSettings):
-    """AI+RAG (multi-agent + voice/image) + K3 DSL+Workflow.
-
-    Owner: K4 AI/RAG, K3 DSL/Workflow.
-
-    P, извлечено из monolithic ``core.config.features.FeatureFlags``.
-
-    Re-export в ``__init__.py``:
-        from src.backend.core.config.features.sprint7 import Sprint7Flags
-        class FeatureFlags(..., Sprint7Flags, ...):
-            ...
-
-    Env-var prefix: ``FEATURE_``.
-    """
+    """AI/RAG и DSL/workflow — mixin :class:`FeatureFlags`."""
 
     model_config = SettingsConfigDict(env_prefix="FEATURE_", extra="forbid")
 
-    # ─── — К4 AI+RAG (multi-agent + voice/image) ─────────────────
+    # ─── К4 AI+RAG (multi-agent + voice/image) ─────────────────
     multi_agent_supervisor_enabled: bool = Field(
         default=True,
-        title="K4 S7: LangGraph multi-agent supervisor (handoff между специализированными агентами)",
+        title="LangGraph multi-agent supervisor (handoff между специализированными агентами)",
         description=(
             "K4 Sprint 7. Owner: K4 AI/RAG. ETA: S7. "
             "Активирует MultiAgentSupervisor (services/ai/multi_agent/supervisor.py) — "
@@ -49,7 +40,7 @@ class Sprint7Flags(BaseSettings):
 
     voice_image_gen_enabled: bool = Field(
         default=True,
-        title="K4 S7: Voice (Whisper STT + Coqui TTS) + Image generation wrappers",
+        title="Voice (Whisper STT + Coqui TTS) + Image generation wrappers",
         description=(
             "K4 Sprint 7. Owner: K4 AI/RAG. ETA: S7. "
             "Активирует WhisperSTTService / CoquiTTSService (services/ai/voice/) + "
@@ -61,7 +52,7 @@ class Sprint7Flags(BaseSettings):
 
     voice_stt_tts_enabled: bool = Field(
         default=True,
-        title="K4 S7: Whisper STT + Coqui TTS wrappers (voice pipeline)",
+        title="Whisper STT + Coqui TTS wrappers (voice pipeline)",
         description=(
             "K4 Sprint 7. Owner: K4 AI/RAG. ETA: S7. "
             "Активирует WhisperSTTService.transcribe() / CoquiTTSService.synthesize() "
@@ -73,19 +64,19 @@ class Sprint7Flags(BaseSettings):
     # ─── DSL+Workflow ────────────────────────────────────────
     dsl_blueprints_migrate: bool = Field(
         default=True,
-        title="K3 S7: deprecation-warning для legacy импортов src.backend.dsl.macros",
+        title="Deprecation-warning для legacy импортов src.backend.dsl.macros",
         description=(
             "K3 Sprint 7 (wave:s7/k3-dsl-blueprints-migrate). Owner: K3 DSL/Workflow. "
             "ETA: S7. Активирует DeprecationWarning при импорте через shim "
             "'from src.backend.dsl.macros import X' — реальная реализация теперь "
             "в src.backend.dsl.blueprints.macros. default-OFF (1-2 sprint grace-period). "
-            "После Sprint 9 shim удаляется."
+            "После shim удаляется."
         ),
     )
 
     workflow_versioning_strict: bool = Field(
         default=True,
-        title="K3 S7: strict workflow versioning + Temporal patched-API integration",
+        title="Strict workflow versioning + Temporal patched-API integration",
         description=(
             "K3 Sprint 7 (wave:s7/k3-workflow-versioning). Owner: K3 DSL/Workflow. "
             "ETA: S7. Активирует WorkflowVersionRegistry strict-mode: "

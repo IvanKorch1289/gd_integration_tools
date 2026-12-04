@@ -1,23 +1,7 @@
-"""DSL feature-flags (T1.3.8 split from core.config.features.__init__).
+"""Флаги функциональности: DSL, LSP и developer experience.
 
-Извлечено 13 flags из K5 — DSL + K3 — sources (epic, T1.3.8 PR):
-- frontend_schema_registry_ui (K5 W1)
-- frontend_action_bus_ui (K5 W2)
-- dsl_processor_registry_strict (K5 W3)
-- dsl_route_hot_reload (K5 W5)
-- lsp_server_published
-- admin_marketplace_endpoints (K5 W4)
-- dsl_visual_editor_enabled
-- builder_source_sugar (K3 W5)
-- service_toml_loader (K3 W5)
-- graphql_subscription_source (K3 W5)
-- email_imap_source (K3 W5)
-- notification_dsl_enabled (K3 W1)
-- infra_db_query_enabled (Q13 — fail-closed для infra_db_query)
-- dsl_capability_gate_enabled (ADR-0366 — runtime capability-гейт)
-- dsl_capability_core_baseline_enabled (ADR-0366 — core-baseline)
-
-Future T1.3.8.5+ extensions (7 K3 DSL sections, ~60 fields).
+Поля — default-OFF; переменная окружения = ``FEATURE_<ИМЯ_ПОЛЯ>``.
+Миксин ``DSLFlags`` входит в :class:`FeatureFlags` через множественное наследование.
 """
 
 from __future__ import annotations
@@ -27,18 +11,7 @@ from pydantic_settings import BaseSettings, SettingsConfigDict
 
 
 class DSLFlags(BaseSettings):
-    """DSL + K3 — sources. Owner: K5 DSL, K3 DSL.
-
-    P, извлечено из monolithic ``core.config.features.FeatureFlags``
-    для eventual multi-inheritance split (9 доменов, 10 PRs).
-
-    Re-export в ``__init__.py``:
-        from src.backend.core.config.features.dsl import DSLFlags
-        class FeatureFlags(..., DSLFlags, ...):
-            ...
-
-    Env-var prefix: ``FEATURE_`` (inherited from parent pydantic-settings config).
-    """
+    """DSL, LSP и developer experience — mixin :class:`FeatureFlags`."""
 
     model_config = SettingsConfigDict(env_prefix="FEATURE_", extra="forbid")
 
@@ -56,7 +29,7 @@ class DSLFlags(BaseSettings):
 
     frontend_action_bus_ui: bool = Field(
         default=True,
-        title="K5: Action Bus Streamlit UI (список actions + invoke с JSON-payload)",
+        title="Action Bus Streamlit UI (список actions + invoke с JSON-payload)",
         description=(
             "K5 Wave 2. Owner: K5 DSL. ETA: S3-W2. "
             "Активирует страницу 50_Action_Bus.py с invoke registered actions, "
@@ -88,7 +61,7 @@ class DSLFlags(BaseSettings):
 
     lsp_server_published: bool = Field(
         default=True,
-        title="S19 K3 W4: LSP server published (YAML schema completion)",
+        title="LSP server published (YAML schema completion)",
         description=(
             "S19 K3 W4. Owner: K3 DSL. "
             "Активирует YAML schema completion в LSP server "
@@ -112,7 +85,7 @@ class DSLFlags(BaseSettings):
 
     dsl_visual_editor_enabled: bool = Field(
         default=True,
-        title="Sprint 19 K3 W5: DSL Visual Editor (Drag-Drop Route Builder)",
+        title="DSL Visual Editor (Drag-Drop Route Builder)",
         description=(
             "S19 K3 W5. Owner: K3 DSL. "
             "Активирует страницу 40_dsl_visual_editor.py — drag-drop route editor "
@@ -123,7 +96,7 @@ class DSLFlags(BaseSettings):
 
     builder_source_sugar: bool = Field(
         default=True,
-        title="K3: Builder source-сахар (.from_kafka/.from_rabbit/.from_mqtt/...)",
+        title="Builder source-сахар (.from_kafka/.from_rabbit/.from_mqtt/...)",
         description=(
             "K3 Wave 5. Owner: K3 DSL. ETA: S3-W5. "
             "Активирует 8 classmethod'ов-фабрик SourcesMixin: "
@@ -136,7 +109,7 @@ class DSLFlags(BaseSettings):
 
     service_toml_loader: bool = Field(
         default=True,
-        title="K3: service.toml loader + ServiceDSLRegistry",
+        title="service.toml loader + ServiceDSLRegistry",
         description=(
             "K3 Wave 5. Owner: K3 DSL. ETA: S3-W5. "
             "Активирует загрузку manifest'ов *.service.toml из extensions/ "
@@ -148,7 +121,7 @@ class DSLFlags(BaseSettings):
 
     graphql_subscription_source: bool = Field(
         default=True,
-        title="K3: GraphQL subscription source (@strawberry.subscription via WebSocket)",
+        title="GraphQL subscription source (@strawberry.subscription via WebSocket)",
         description=(
             "K3 Wave 5. Owner: K3 DSL. ETA: S3-W5. "
             "Активирует GraphQLSubscriptionSource — async-генератор событий "
@@ -159,7 +132,7 @@ class DSLFlags(BaseSettings):
 
     email_imap_source: bool = Field(
         default=True,
-        title="K3: EmailIMAPSource через aioimaplib (IMAP IDLE, stream())",
+        title="EmailIMAPSource через aioimaplib (IMAP IDLE, stream())",
         description=(
             "K3 Wave 5. Owner: K3 Email/IMAP. ETA: S3-W5. "
             "Активирует EmailIMAPSource — AsyncIterator[EmailMessage] поверх "
@@ -170,7 +143,7 @@ class DSLFlags(BaseSettings):
 
     notification_dsl_enabled: bool = Field(
         default=True,
-        title="K3: Notification DSL через Apprise (.notify / .notify_multi)",
+        title="Notification DSL через Apprise (.notify / .notify_multi)",
         description=(
             "K3 Wave 1. Owner: K3 Notification. ETA: S3-W1. "
             "Активирует AppriseNotificationService и DSL-процессор notify_apprise. "
@@ -181,9 +154,9 @@ class DSLFlags(BaseSettings):
 
     infra_db_query_enabled: bool = Field(
         default=False,
-        title="Wave 13/Q13: DSL-шаг infra_db_query (произвольный SQL к внутренней БД)",
+        title="Q13: DSL-шаг infra_db_query (произвольный SQL к внутренней БД)",
         description=(
-            "Wave 13 (Q13), аудит S-27. Owner: K3 DSL. "
+            "(Q13), аудит S-27. "
             "Активирует DSL-процессор infra_db_query — произвольный SQL "
             "(SELECT/DML) к ВНУТРЕННЕЙ БД через инфраструктурный session manager. "
             "Тот же класс риска, что и отключённый script_runner (RCE), поэтому "
@@ -197,9 +170,9 @@ class DSLFlags(BaseSettings):
 
     dsl_capability_gate_enabled: bool = Field(
         default=False,
-        title="Cycle 172 / ADR-0366: runtime-enforcement capability-гейта DSL-процессоров",
+        title="ADR-0366: runtime-enforcement capability-гейта DSL-процессоров",
         description=(
-            "Cycle 172 (Wave 14, D1), ADR-0366. Owner: K1 Security. "
+            "(D1), ADR-0366. "
             "Включает runtime-проверку required_capability у DSL-процессоров "
             "через namespace-резолвер "
             "(core/security/capabilities/runtime_resolver.py): кандидат "
@@ -214,9 +187,9 @@ class DSLFlags(BaseSettings):
 
     dsl_capability_core_baseline_enabled: bool = Field(
         default=False,
-        title="Cycle 172 / ADR-0366: core-baseline capability-гейта для DSL-процессоров",
+        title="ADR-0366: core-baseline capability-гейта для DSL-процессоров",
         description=(
-            "Cycle 172 (Wave 14, D1), ADR-0366. Owner: K1 Security. "
+            "(D1), ADR-0366. "
             "Разрешает fallback-namespace 'core' для capability из "
             "CORE_CAPABILITIES, когда роут capability не объявил. "
             "Baseline открывается ЯВНО (default-OFF): роут без декларации → "
@@ -230,7 +203,7 @@ class DSLFlags(BaseSettings):
         default=False,
         title="DSL: авто-скан @register_action-декораторов при старте",
         description=(
-            "Волна 2026-11-20 (аудит prod-readiness, предложение P1 "
+            "(аудит prod-readiness, предложение P1 "
             "«профиль ресурсов»). Скан импортирует ВСЕ модули пакета "
             "src.backend.services (392 модуля) ради поиска @register_action; "
             "в production-коде таких декораторов нет (лог приложения: "

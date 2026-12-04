@@ -1,4 +1,4 @@
-"""Smoke-тесты SourcesMixin (K3 W5 — builder source-сахар).
+"""Smoke-тесты SourcesMixin (builder source-сахар).
 
 Проверяют:
 * Каждый classmethod возвращает корректный RouteBuilder.

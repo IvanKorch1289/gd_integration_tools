@@ -1,4 +1,4 @@
-"""SagaLRAProcessor package.
+"""SagaLRAProcessor package (decomp from saga_lra_processor.py 587 LOC).
 
 9 methods decomposed в 4 mixin files (3 small classes в state.py):
 - ``state.py``: SagaState, SagaLRAError, SagaCompensationError
@@ -87,7 +87,7 @@ __all__ = (
 class SagaLRAProcessor(CoreMixin, LifecycleMixin, SerializationMixin, ExecutionMixin):
     """Saga LRA processor (4 mixins = 6 methods + 3 core)."""
 
-    # removed __slots__ =. Python's __slots__ is silently
+    # Removed __slots__ = (). Python's __slots__ is silently
     # ignored when any parent class in MRO has __dict__ (BaseProcessor
     # has none, but the mixin chain introduces __dict__). This caused
     # 'super().__init__(name=...)' to fail with AttributeError.

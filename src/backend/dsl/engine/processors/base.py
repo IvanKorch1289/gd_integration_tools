@@ -163,7 +163,7 @@ class BaseProcessor(ABC):
             Если задано — ``auth_check`` (helper) делает
             capability-check через runtime-резолвер (ADR-0366) перед
             выполнением. Если ``None`` — auth-check пропускается.
-            (S2 — connector authorization.)
+            (connector authorization.)
         audit_event: Имя audit-события шага (``"rpa.browser.launch"``).
             ADR-0370: поле было объявлено более чем 40 классами, но
             **ни один потребитель его не читал** — событие не создавалось.

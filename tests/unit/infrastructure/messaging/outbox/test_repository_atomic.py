@@ -4,7 +4,6 @@
 запись `outbox_messages` происходит в одной транзакции с бизнес-данными.
 При rollback откатываются обе записи; при commit — обе сохранены.
 
-Wave: ````.
 """
 
 from __future__ import annotations

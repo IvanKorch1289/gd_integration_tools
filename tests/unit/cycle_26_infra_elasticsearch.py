@@ -1,4 +1,4 @@
-"""Unit-тесты для cycle 26 infra_elasticsearch DSL processor.
+"""Unit-тесты для infra_elasticsearch DSL processor.
 
 Self-contained — does NOT import the processor module (which requires
 DI + facade + ES client). Tests the processor LOGIC by inspecting AST.

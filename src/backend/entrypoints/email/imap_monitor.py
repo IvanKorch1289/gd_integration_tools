@@ -76,6 +76,7 @@ class ImapConfig:
 class ImapMonitor:
     """Монитор входящих email через aioimaplib (async).
 
+    Добавлены ``idle_mode`` (IMAP IDLE RFC 2177) и фильтры
     по теме / отправителю. По умолчанию используется polling — это
     сохраняет обратную совместимость.
     """

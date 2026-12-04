@@ -284,7 +284,7 @@ class TenantContextRequiredError(BaseError):
 
 
 class RoutePermissionDeniedError(BaseError):
-    """route-level ``requires_permission`` не выполнен.
+    """Route-level ``requires_permission`` не выполнен.
 
     Маршрут декларирует ``[security] requires_permission`` в ``route.toml``,
     но :func:`src.backend.services.routes.route_authz.check_route_permission`
@@ -312,7 +312,7 @@ class RoutePermissionDeniedError(BaseError):
         )
 
 
-# ────────────────────: DomainProblem (transport-neutral) ────────────────────
+# ──────────────────── DomainProblem (transport-neutral) ────────────────────
 
 
 class ProblemCategory(str, Enum):

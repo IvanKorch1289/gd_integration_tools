@@ -1,6 +1,6 @@
 """Persistence mixin: db + file + storage методы.
 
-Извлечено из TransportMixin в S84 W2 (B2, ADR-0107 pending).
+Часть TransportMixin (ADR-0107 pending).
 9 методов: db_query, db_query_external, jdbc_query, db_call_procedure,
 read_file, write_file, read_s3, write_s3, file_move.
 
@@ -31,7 +31,7 @@ class PersistenceMixin:
         result_property: str = "sp_result",
         dialect: str | None = None,
     ) -> RouteBuilder:
-        """вызвать stored procedure через ExternalDatabaseRegistry.
+        """Вызвать stored procedure через ExternalDatabaseRegistry.
 
         Args:
             profile: Профиль внешней БД из ``settings.external_databases``.

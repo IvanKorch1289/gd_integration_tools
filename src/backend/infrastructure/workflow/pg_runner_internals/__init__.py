@@ -1,4 +1,4 @@
-"""pg_runner internals package.
+"""pg_runner internals package (decomp from pg_runner_internals.py 618 LOC).
 
 4 classes + 2 helpers decomposed в 4 files:
 - ``rows.py``: WorkflowEventRow, WorkflowInstanceRow (Pydantic-like rows)

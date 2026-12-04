@@ -1,4 +1,4 @@
-"""compat shim tests for StructlogLogger.
+"""Compat shim tests for StructlogLogger.
 
 Покрывает обратную совместимость со stdlib-style API:
 - ``logger.warning("msg %s", arg)`` (positional %-formatting)

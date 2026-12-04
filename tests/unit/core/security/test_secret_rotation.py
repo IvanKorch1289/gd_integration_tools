@@ -1,7 +1,5 @@
 """Unit-тесты Protocol secret_rotation + AuditableRotator + FakeRotator.
 
-Wave: ```` — DoD-8.
-
 Покрытие:
 * FakeRotator: счётчик по path, new_version инкрементируется.
 * AuditableRotator: success → audit-event с outcome=success.

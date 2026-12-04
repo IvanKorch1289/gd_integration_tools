@@ -173,7 +173,7 @@ def test_list_metrics_returns_observed_names() -> None:
 def test_window_size_enforced_via_deque() -> None:
     """deque(maxlen=window_size) — старые observations вытесняются.
 
-    invariant: long-running detector не должен leak
+    Invariant: long-running detector не должен leak
     memory. Deque cap enforcement гарантирует bounded memory.
     """
     detector = AnomalyDetector(window_size=5)

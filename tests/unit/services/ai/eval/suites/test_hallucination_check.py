@@ -8,7 +8,7 @@ This suite is critical for banking-grade AI quality:
 - fabrication_rate = fraction of output tokens NOT in context
 - Lower fabrication_rate = better answer (grounded in context)
 
-invariant: these tests catch regressions in the
+Invariant: these tests catch regressions in the
 fabrication detection metric that could lead to silent hallucinations
 in production.
 """

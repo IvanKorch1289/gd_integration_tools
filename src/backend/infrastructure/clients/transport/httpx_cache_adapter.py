@@ -1,7 +1,7 @@
 # ruff: noqa: F401 — false positive (optional-import probe / re-export / availability check)
 """Адаптер кэширования для httpx через Hishel (RFC 7234).
 
-httpx unified transport stack. Реализует ленивый импорт
+Httpx unified transport stack. Реализует ленивый импорт
 ``hishel`` (cache transport over httpx); при отсутствии пакета возвращает
 ``None`` — caller должен gracefully fallback на чистый httpx.
 

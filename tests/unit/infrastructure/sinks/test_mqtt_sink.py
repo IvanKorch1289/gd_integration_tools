@@ -1,4 +1,4 @@
-"""unit-тесты MqttSink (V16.1 P1)."""
+"""Unit-тесты MqttSink (V16.1 P1)."""
 
 from __future__ import annotations
 

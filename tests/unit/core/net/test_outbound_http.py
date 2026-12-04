@@ -123,7 +123,7 @@ async def test_async_context_manager(transport: httpx.MockTransport) -> None:
 async def test_dual_emit_calls_both_callback_and_facade(
     transport: httpx.MockTransport, monkeypatch: pytest.MonkeyPatch
 ) -> None:
-    """dual-emit — callback + emit_waf_evaluation (canonical).
+    """Dual-emit — callback + emit_waf_evaluation (canonical).
 
     Verifies that WAF evaluation emits BOTH the legacy callback
     (for backward compat) AND the canonical facade helper (for

@@ -29,7 +29,7 @@ if TYPE_CHECKING:
 async def kafka_ping_fn() -> bool:
     """Default Kafka liveness check (best-effort, non-blocking).
 
-    теперь async для соответствия
+    Теперь async для соответствия
     ``ping_fn: Callable[[], Awaitable[Any]]`` в UnifiedPoolManager.
 
     Returns:

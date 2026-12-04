@@ -5,7 +5,7 @@ Per DEEP_AUDIT_R3.10d: extensions import ONLY src.backend.sdk and
 src.backend.core.api (this module), NEVER services/* or
 infrastructure/* directly.
 
-invariant: this test file is the contract that
+Invariant: this test file is the contract that
 guarantees any new symbols added to core/api/__init__.py work
 and don't break the existing migration pattern.
 """
@@ -19,7 +19,7 @@ import pytest
 
 
 class TestFacadeContractCycle59:
-    """solidifies facade contract for P21 (Plan 9/10)."""
+    """Solidifies facade contract for P21 (Plan 9/10)."""
 
     def test_facade_module_importable(self):
         """Facade is importable as ``src.backend.core.api``."""
@@ -47,7 +47,7 @@ class TestFacadeContractCycle59:
     def test_facade_handles_missing_dependencies_gracefully(self):
         """Facade must work even if some underlying providers fail to import.
 
-        invariant: lazy __getattr__ means individual symbols
+        Invariant: lazy __getattr__ means individual symbols
         are only imported on access. If a provider fails to import,
         ONLY that specific symbol is unavailable, not the entire facade.
         """
@@ -62,7 +62,7 @@ class TestFacadeContractCycle59:
     def test_facade_lazy_loader_doesnt_break_at_import(self):
         """Importing facade shouldn't trigger chain deps (Vault, FastAPI, etc.).
 
-        invariant: facade module-level import has zero side
+        Invariant: facade module-level import has zero side
         effects. All DI providers + AIGateway loaded only on first
         attribute access.
         """
@@ -76,7 +76,7 @@ class TestFacadeContractCycle59:
     def test_facade_dir_includes_lazy_exports(self):
         """__dir__() must include lazy symbols for IDE/tab completion.
 
-        invariant: Python tooling (jedi, pylint) uses dir
+        Invariant: Python tooling (jedi, pylint) uses dir()
         to know which symbols are available. Lazy exports must be
         advertised in dir() without triggering their import.
         """
@@ -96,7 +96,7 @@ class TestFacadeContractCycle59:
     def test_facade_attribute_error_for_unknown_symbol(self):
         """Unknown symbol raises clear AttributeError (NOT ImportError).
 
-        invariant: facade must distinguish between
+        Invariant: facade must distinguish between
         'attribute not exported' (AttributeError) and 'dependency
         import failed' (ImportError). Otherwise extensions get
         confusing stack traces.
@@ -114,7 +114,7 @@ class TestFacadeContractCycle59:
     def test_facade_does_not_import_infrastructure_directly(self):
         """Per R3.10d: facade must NOT import from services/* or infrastructure/*.
 
-        invariant: even though facade re-exports symbols
+        Invariant: even though facade re-exports symbols
         whose IMPLEMENTATION lives in services/infrastructure (e.g.
         AIGateway in services/ai/), the facade itself must only
         import from allowed layers (core, sdk).
@@ -158,12 +158,12 @@ class TestFacadeContractCycle59:
 
 
 class TestFacadeLayerBoundariesCycle59:
-    """facade respects layer boundary rules."""
+    """Facade respects layer boundary rules."""
 
     def test_extensions_use_facade(self):
         """Sample extensions should import via core.api, not directly.
 
-        validates migration pattern. Extensions in the
+        Validates migration pattern. Extensions in the
         allowlist that are pending migration should not increase.
         """
         # Check at least the 3 known extensions in allowlist.
@@ -186,7 +186,7 @@ class TestFacadeLayerBoundariesCycle59:
                         pass
 
     def test_no_new_extensions_violations_introduced(self):
-        """invariant: tests detect if new extensions bypass facade.
+        """Invariant: tests detect if new extensions bypass facade.
 
         The facade is the contract. If a new extensions file imports
         from services/infrastructure without going through core.api,

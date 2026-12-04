@@ -28,7 +28,7 @@ from src.backend.entrypoints.api.v1.endpoints.admin_plugins.schemas import (
     PluginVersionsResponse,
 )  # schemas
 
-# S206 fix: восстановлен router-level auth guard, потерянный при S62 W1 decomp.
+# router-level auth guard (восстановлен после декомпозиции).
 # Оригинал был в admin_plugins.py:37-41 — _ADMIN_GUARD_OPERATOR.
 # Plugin admin endpoints: OPERATOR + SUPER_ADMIN (destructive: toggle/rollback/scaffold).
 _ADMIN_GUARD_OPERATOR = Depends(

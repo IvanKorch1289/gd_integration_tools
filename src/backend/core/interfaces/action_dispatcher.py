@@ -4,7 +4,7 @@ Action отделён от транспорта: одна и та же бизн�
 запущена из HTTP/gRPC/Queue/WS/Schedule. Реализация — в
 ``services/execution/action_dispatcher.py``.
 
-A (Phase A) — расширение контракта под Gateway-функциональность:
+(Phase A) — расширение контракта под Gateway-функциональность:
 
 * :class:`ActionMetadata` — расширенные метаданные action (input/output
   schema, transports, side_effect, idempotent, permissions, rate_limit,
@@ -143,7 +143,7 @@ class DispatchContext:
     source: TransportName = "internal"
     trace_parent: str | None = None
     attributes: Mapping[str, Any] = field(default_factory=dict)
-    # P0 (cycle 38, production-grade plan, parity с cycle 24/34/35):
+    #
     # principal/permissions для Tier-1/2 actions с permission checks.
     # Defaults — backward-compat (пустые = anonymous).
     principal: str = ""

@@ -1,6 +1,6 @@
-"""SKB-Техно клиент для credit_pipeline (Team T3).
+"""SKB-Техно клиент для credit_pipeline.
 
-Wave: ````. Каноническая точка
+Каноническая точка
 для credit-pipeline V11 (R-V15-13: per-service timeouts через
 :class:`BaseExternalAPIClient` + :class:`OutboundHttpClient` (WAF)).
 

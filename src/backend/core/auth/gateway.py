@@ -1,5 +1,6 @@
 """Auth Gateway: canonical public facade для auth-логики.
 
+Создал ``verify_request`` public API в
 ``entrypoints.api.dependencies.auth_selector``. — ``core.auth.gateway``
 фасад (стабильный import path для extensions). — перенёс РЕАЛЬНУЮ
 implementation в ``core.auth.auth_selector`` чтобы избежать downward layer

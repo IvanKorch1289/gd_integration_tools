@@ -75,7 +75,7 @@ class ExternalDatabaseConnectionSettings(ExternalDatabaseItemSettings):
         default=True,
         title="Pool pre-ping",
         description=(
-            "Sprint 6 K2: SQLAlchemy ``pool_pre_ping`` для resolved-config "
+            "SQLAlchemy ``pool_pre_ping`` для resolved-config "
             "external connection. Перед выдачей connection из pool выполняется "
             "SELECT 1 для отсева умерших соединений (V15 R-V15-14)."
         ),
@@ -133,7 +133,7 @@ class ExternalDatabaseConnectionSettings(ExternalDatabaseItemSettings):
         default=None,
         title="DSN read-replica",
         description=(
-            "DSN read-replica для async-подключения (S38.1). ADR-0419: DSN "
+            "DSN read-replica для async-подключения. ADR-0419: DSN "
             "содержит пароль → типизирован SecretStr, в дампах модели пароль "
             "маскируется (как в main-БД, ADR-0378/ADR-0381)."
         ),

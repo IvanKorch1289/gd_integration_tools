@@ -1,7 +1,7 @@
-"""RPA operations package.
+"""RPA operations package (decomp from rpa/operations.py 478 LOC).
 
 9 processor classes → 9 files (per-processor file split).
-expansion: +8 processors (CsvRead/Write, FileDelete/List/Watch,
+Expansion: +8 processors (CsvRead/Write, FileDelete/List/Watch,
 FilteredDirectoryScan, FtpUpload, HttpRequest).
 
 Backward-compat: ``from src.backend.dsl.engine.processors.rpa.operations import FileMoveProcessor``
@@ -67,7 +67,7 @@ from src.backend.dsl.engine.processors.rpa.operations.templaterenderprocessor im
 
 __all__ = (
     "ArchiveProcessor",
-    # S171/S180 добавлены для backward-compat после operations split:
+    # Для backward-compat после разделения operations:
     "CsvReadProcessor",
     "CsvWriteProcessor",
     "DecryptProcessor",

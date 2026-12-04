@@ -1,6 +1,6 @@
 """DSL-шаг ``ai_rpa`` — AI-driven RPA action decision via LLM.
 
-Wave: ````. Использует LLM для анализа UI-состояния
+Использует LLM для анализа UI-состояния
 и выбора оптимального RPA действия (click/type/screenshot) на основе описания задачи.
 
 Использование (Python builder)::
@@ -125,7 +125,7 @@ class AIRpaProcessor(BaseProcessor):
 
         prompt = self._build_prompt(exchange)
 
-        # ручной retry-loop заменён на tenacity через
+        # Ручной retry-loop заменён на tenacity через
         # make_async_retry (consistency с llmcall_processor / ai_banking).
         # Exponential backoff + logger.warning при каждой failed attempt.
         from src.backend.core.resilience.retry import make_async_retry

@@ -1,4 +1,4 @@
-"""Unit tests for src.backend.dsl.builders.collection_mixin (K3 W1)."""
+"""Unit tests for src.backend.dsl.builders.collection_mixin."""
 
 from __future__ import annotations
 

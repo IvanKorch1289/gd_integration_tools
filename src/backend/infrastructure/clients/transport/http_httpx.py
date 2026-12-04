@@ -88,7 +88,7 @@ def build_unified_transport(
 ) -> httpx.AsyncBaseTransport:
     """Собирает unified-transport stack: HTTPTransport → RetryTransport → CacheTransport.
 
-    единый transport stack для всех external API. При отсутствии
+    Единый transport stack для всех external API. При отсутствии
     опциональных пакетов (``httpx-retries`` / ``hishel``) gracefully fallback
     на следующий доступный слой.
 
@@ -184,7 +184,7 @@ class HttpxClient:
                 if cert is not None:
                     kwargs["cert"] = cert
 
-                # feature-flagged unified transport (httpx-retries + hishel cache).
+                # Feature-flagged unified transport (httpx-retries + hishel cache).
                 # Default-OFF до staging-smoke; graceful fallback на встроенный httpx.
                 if self._is_unified_transport_enabled():
                     try:

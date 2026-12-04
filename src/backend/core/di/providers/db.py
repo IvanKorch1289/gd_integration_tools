@@ -171,13 +171,13 @@ __all__ = (
 )
 
 
-# ───: Dask backend provider ───────────────────────
+# ─── Dask backend provider ───────────────────────
 
 
 def get_dask_backend_provider() -> Any:
     r"""Возвращает singleton :func:\`get_dask_backend\` (см. ``DaskBackend``).
 
-    lazy resolve для dsl/processors/dask_compute.py.
+    Lazy resolve для dsl/processors/dask_compute.py.
     Был inline: ``from src.backend.infrastructure.execution.dask_backend import get_dask_backend``
     (module-level import → cycle risk с infrastructure layer).
 
@@ -194,13 +194,13 @@ def set_dask_backend_provider(backend: Any) -> None:
     _overrides["dask_backend"] = backend
 
 
-# ───: Outbox writer provider ────────────────────
+# ─── Outbox writer provider ────────────────────
 
 
 def get_outbox_writer_provider() -> Any:
     r"""Возвращает :func:\`write\` (outbox writer).
 
-    lazy resolve для dsl/processors/business.py.
+    Lazy resolve для dsl/processors/business.py.
     Был inline: ``from src.backend.infrastructure.repositories.outbox import
     write as default_writer`` (lazy inside method body).
 
@@ -217,13 +217,13 @@ def set_outbox_writer_provider(writer: Any) -> None:
     _overrides["outbox_writer"] = writer
 
 
-# ───: External DB registry provider ──────────
+# ─── External DB registry provider ──────────
 
 
 def get_external_db_registry_provider() -> Any:
     r"""Возвращает :func:\`get_external_db_registry\` (DB registry singleton).
 
-    lazy resolve для dsl/processors/batch.py.
+    Lazy resolve для dsl/processors/batch.py.
     Был inline: ``from src.backend.infrastructure.database.database import
     get_external_db_registry`` (lazy через module-level _lazy_get_*).
 
@@ -240,13 +240,13 @@ def set_external_db_registry_provider(registry: Any) -> None:
     _overrides["external_db_registry"] = registry
 
 
-# ───: main_session_manager provider ──────
+# ─── main_session_manager provider ──────
 
 
 def get_main_session_manager_provider() -> Any:
     r"""Возвращает \`main_session_manager\` (DB session manager singleton).
 
-    lazy resolve для dsl/processors/audit.py.
+    Lazy resolve для dsl/processors/audit.py.
     """
     if "main_session_manager" in _overrides:
         return _overrides["main_session_manager"]
@@ -259,13 +259,13 @@ def set_main_session_manager_provider(manager: Any) -> None:
     _overrides["main_session_manager"] = manager
 
 
-# ───: db_initializer provider ──────────
+# ─── db_initializer provider ──────────
 
 
 def get_db_initializer_provider() -> Any:
     r"""Возвращает \`db_initializer\` (DB schema initializer).
 
-    lazy resolve для dsl/processors/ml_inference.py.
+    Lazy resolve для dsl/processors/ml_inference.py.
     """
     if "db_initializer" in _overrides:
         return _overrides["db_initializer"]
@@ -278,13 +278,13 @@ def set_db_initializer_provider(initializer: Any) -> None:
     _overrides["db_initializer"] = initializer
 
 
-# ───: smart_session_manager provider ──────────
+# ─── smart_session_manager provider ──────────
 
 
 def get_smart_session_manager_provider() -> Any:
     r"""Возвращает \`get_smart_session_manager\` (DB session factory).
 
-    lazy resolve для dsl/processors/saga_lra.py.
+    Lazy resolve для dsl/processors/saga_lra.py.
     """
     if "smart_session_manager" in _overrides:
         return _overrides["smart_session_manager"]
@@ -297,13 +297,14 @@ def set_smart_session_manager_provider(manager: Any) -> None:
     _overrides["smart_session_manager"] = manager
 
 
-# ───: db_manager (migrated from cache.py) ──────────
+# ─── db_manager (migrated from cache.py) ──────────
 
 
 def get_db_manager_provider() -> Any:
     r"""Возвращает \`get_db_manager\` (DB session manager factory).
 
-    lazy resolve для dsl/processors/components/databasequeryprocessor.py.
+    (legacy): lazy resolve для dsl/processors/components/databasequeryprocessor.py.
+    Перенесено из cache.py (misattributed).
     """
     if "db_manager" in _overrides:
         return _overrides["db_manager"]

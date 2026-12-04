@@ -1,7 +1,5 @@
 """ML Model Loader — универсальный lazy-loading для torch / sklearn / CatBoost / LightGBM.
 
-Wave: ````.
-
 LRU cache предотвращает повторную загрузку одной и той же модели.
 Graceful fallback если библиотека не установлена.
 

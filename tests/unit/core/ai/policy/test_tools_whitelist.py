@@ -1,4 +1,4 @@
-"""tests для ToolsSpec whitelist/blacklist (FINAL_REPORT_V2 P0-B closure)."""
+"""Tests для ToolsSpec whitelist/blacklist (FINAL_REPORT_V2 P0-B closure)."""
 
 from __future__ import annotations
 
@@ -94,7 +94,7 @@ def test_check_tool_allowed_blacklist_match() -> None:
 def test_check_tool_allowed_blacklist_miss() -> None:
     """Blacklist miss → allowed (если whitelist пуст).
 
-    S209 requires explicit ``allow_all_tools=True`` to preserve
+    Requires explicit ``allow_all_tools=True`` to preserve
     backward-compat "minimal blacklist = allow" semantic.
     """
     spec = ToolsSpec(blacklist=["fs.write"], allow_all_tools=True)
@@ -167,7 +167,7 @@ def test_enforce_tool_policy_unknown_mode_defaults_to_fail() -> None:
 def test_filter_tools_empty_spec_passes_all() -> None:
     """Empty spec → all tools pass (no restriction).
 
-    S209 deny-all default requires explicit ``allow_all_tools=True``.
+    Deny-all default requires explicit ``allow_all_tools=True``.
     """
     tools = ["db.read", "fs.write", "ai.invoke"]
     filtered = filter_tools_by_policy(tools, ToolsSpec(allow_all_tools=True))
@@ -185,7 +185,7 @@ def test_filter_tools_whitelist_removes_non_whitelisted() -> None:
 def test_filter_tools_blacklist_removes_blacklisted() -> None:
     """Blacklist filter removes blacklisted tools.
 
-    add ``allow_all_tools=True`` to preserve pre-S209 contract
+    Add ``allow_all_tools=True`` to preserve pre-S209 contract
     (deny-all default + blacklist would yield empty).
     """
     tools = ["db.read", "fs.write", "ai.invoke"]
@@ -197,7 +197,7 @@ def test_filter_tools_blacklist_removes_blacklisted() -> None:
 def test_filter_tools_preserves_order() -> None:
     """Filter preserves input order.
 
-    same S209 backward-compat opt-in.
+    Same S209 backward-compat opt-in.
     """
     tools = ["z_tool", "a_tool", "m_tool", "b_tool"]
     spec = ToolsSpec(blacklist=["m_tool"], allow_all_tools=True)
@@ -219,7 +219,7 @@ def test_filter_tools_with_iterator_input() -> None:
 def test_aipolicy_enforcer_filter_tools() -> None:
     """AIPolicyEnforcer.filter_tools работает как convenience wrapper.
 
-    same S209 backward-compat opt-in.
+    Same S209 backward-compat opt-in.
     """
     enforcer = AIPolicyEnforcer()
     tools = ["db.read.orders", "fs.write", "shell.execute", "ai.invoke.credit_check"]

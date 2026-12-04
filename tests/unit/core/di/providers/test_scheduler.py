@@ -1,6 +1,6 @@
 """Tests for ``src.backend.core.di.providers.scheduler``.
 
-scheduler domain provider.
+NEW — scheduler domain provider.
 """
 
 from __future__ import annotations

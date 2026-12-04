@@ -1,7 +1,5 @@
 """Unit-тесты для ``tools/check_coverage_gate.py``.
 
-Wave ````.
-
 Покрытие:
 
 * парсинг ``coverage.xml`` (cobertura формат);
@@ -67,7 +65,7 @@ def test_baseline_json_loadable() -> None:
     assert "coverage_percent" in data
     assert "threshold" in data
     assert "target_threshold" in data
-    # threshold ratchet 70% → 75%
+    # Threshold ratchet 70% → 75%
     assert data["target_threshold"] == 75.0
 
 

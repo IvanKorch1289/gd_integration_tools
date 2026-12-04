@@ -6,8 +6,6 @@
 * PauseDeclaration / ResumeDeclaration — pause/resume control
 * SignalWaitDeclaration — wait for external signal
 * SleepDeclaration — time-based wait
-
-Coverage was 0% before Sprint 30.
 """
 
 from __future__ import annotations

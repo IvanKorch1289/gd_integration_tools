@@ -2,7 +2,7 @@
 
 """Sinks mixin: 10 sink_* fluent методов для outbound публикации.
 
-Извлечено из TransportMixin в S84 W2 (B1, ADR-0107 pending).
+Часть TransportMixin (ADR-0107 pending).
 10 методов: sink_grpc, sink_soap, sink_mq, sink_ws, sink_mqtt, sink_email,
 sink_webhook, sink_file, sink_http, sink_s3.
 

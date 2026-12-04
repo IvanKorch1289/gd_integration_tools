@@ -1,4 +1,4 @@
-"""Block K4 W6 (wave:s19/k4-w6-adaptive-rag-strategy-finale): HyDE Retriever.
+"""HyDE Retriever.
 
 Hypothetical Document Embeddings (HyDE) — генерация гипотетического ответа
 перед embedding search.

@@ -1,4 +1,4 @@
-"""AI/RAG capabilities registration.
+"""AI/RAG capabilities registration (split).
 
 Извлечено из defaults.py. AI/RAG Completion.
 """
@@ -26,7 +26,7 @@ def register(vocab: CapabilityVocabulary) -> None:
             matcher=exact,
             description=(
                 "Применение PII-маскера к augment_result.documents[*].content "
-                "в RAG retrieval pipeline (S11 K1 W1)."
+                "в RAG retrieval pipeline."
             ),
         )
     )
@@ -36,7 +36,7 @@ def register(vocab: CapabilityVocabulary) -> None:
             matcher=dot_glob,
             description=(
                 "Вызов Lakera Guard prompt-injection / PII detector. "
-                "scope = '*' или конкретный provider-id (S11 K1 W2)."
+                "scope = '*' или конкретный provider-id."
             ),
         )
     )
@@ -45,7 +45,7 @@ def register(vocab: CapabilityVocabulary) -> None:
             name="ai.guardrails.nemo",
             matcher=dot_glob,
             description=(
-                "Вызов NeMo Colang self-check guard (S172, replaces Rebuff). "
+                "Вызов NeMo Colang self-check guard (replaces Rebuff). "
                 "scope = '*' или provider-id. "
                 "research/agent-framework/REPORT.md F4.2."
             ),
@@ -56,7 +56,7 @@ def register(vocab: CapabilityVocabulary) -> None:
             name="ai.guardrails.rebuff",
             matcher=dot_glob,
             description=(
-                "[DEPRECATED S172] Вызов Rebuff prompt-injection detector — "
+                "[DEPRECATED] Вызов Rebuff prompt-injection detector "
                 "upstream archived 2026; capability сохранён для backward-compat "
                 "grants in existing roles. "
                 "Migrate to ai.guardrails.nemo. "
@@ -70,7 +70,7 @@ def register(vocab: CapabilityVocabulary) -> None:
             matcher=dot_glob,
             description=(
                 "Чтение из AI Model Registry (MLflow + HF Hub composite); "
-                "scope = backend-id или '*' (S11 K4 W6)."
+                "scope = backend-id или '*'."
             ),
         )
     )
@@ -79,8 +79,7 @@ def register(vocab: CapabilityVocabulary) -> None:
             name="ai.model_registry.write",
             matcher=dot_glob,
             description=(
-                "Запись/promote в AI Model Registry. "
-                "scope = backend-id или '*' (S11 K4 W6)."
+                "Запись/promote в AI Model Registry. scope = backend-id или '*'."
             ),
         )
     )
@@ -90,7 +89,7 @@ def register(vocab: CapabilityVocabulary) -> None:
             matcher=exact,
             description=(
                 "Запуск DSPy training-loop по labeled feedback "
-                "+ публикация prompt-version (S11 K4 W5)."
+                "+ публикация prompt-version."
             ),
         )
     )
@@ -100,7 +99,7 @@ def register(vocab: CapabilityVocabulary) -> None:
             matcher=dot_glob,
             description=(
                 "AI-анализ route-метрик + генерация PR markdown "
-                "(S11 K4 W7); scope = route-name или '*'."
+                "scope = route-name или '*'."
             ),
         )
     )

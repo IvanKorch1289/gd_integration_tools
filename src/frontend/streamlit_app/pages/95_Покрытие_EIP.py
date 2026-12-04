@@ -31,7 +31,7 @@ st.caption(
 )
 
 # Канонические 10 EIP patterns (Apache Camel). Mapping к нашему коду.
-# Hand-verified в S63 W2-W3.
+# Сверено с кодом вручную.
 EIP_PATTERN_MAP: dict[str, dict[str, Any]] = {
     "1. Aggregator": {
         "description": "Объединяет несколько сообщений в одно.",
@@ -137,7 +137,7 @@ def _render_descriptions() -> None:
 
 
 def _render_s63_audit() -> None:
-    """summary."""
+    """Summary."""
     st.subheader("Аудит: ClaimCheck + Transactional/ProcessManager")
     st.markdown(
         """

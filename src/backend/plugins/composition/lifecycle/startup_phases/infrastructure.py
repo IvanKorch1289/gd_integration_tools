@@ -1,4 +1,4 @@
-"""infrastructure startup phases.
+"""Infrastructure startup phases.
 
 Phases:
 - :func:`phase_redis_cluster` — Redis cluster adapter

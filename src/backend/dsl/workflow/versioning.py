@@ -1,5 +1,6 @@
 """Workflow versioning + Temporal patched-API integration.
 
+():
     Реестр версий workflow с semver-парсингом + лёгкая обёртка над
     Temporal ``workflow.patched(patch_id)`` API для безопасной миграции
     между мажорными версиями.
@@ -226,7 +227,7 @@ class WorkflowVersionRegistry:
         return sorted({v.workflow_id for v in self.versions})
 
     def pin_default(self, workflow_id: str, *, semver: str) -> WorkflowVersion:
-        """назначить указанную версию как default.
+        """Назначить указанную версию как default.
 
         Снимает default-флаг с других версий того же ``workflow_id``,
         ищет версию с ``semver`` в registry и помечает её default.
@@ -287,7 +288,7 @@ class WorkflowVersionRegistry:
         return updated_target
 
     def rollback(self, workflow_id: str) -> WorkflowVersion | None:
-        """откатить default на предыдущую версию.
+        """Откатить default на предыдущую версию.
 
         Ищет текущую default-версию + предыдущую (по semver). Если есть
         previous — устанавливает её default. Возвращает новую default-версию

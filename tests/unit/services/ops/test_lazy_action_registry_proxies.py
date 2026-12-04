@@ -1,4 +1,4 @@
-"""TDD characterization для Sprint 226 Candidates #6-#9 (4 simple lazy imports).
+"""TDD characterization для Candidates #6-#9 (4 simple lazy imports).
 
 Same pattern: each file has 1 services→dsl import (action_handler_registry
 or ActionHandlerSpec) inside function body. Refactor: convert to module-level

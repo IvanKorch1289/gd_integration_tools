@@ -73,7 +73,7 @@ async def emit_secret_access(
 ) -> None:
     """Emit audit event for credential access.
 
-    review revealed that ``CredentialProvider`` claimed
+    Review revealed that ``CredentialProvider`` claimed
     "Audit-emit события при каждом обращении" в module docstring, но
     emit'ил только ``_logger.info``. This helper makes the claim true.
 

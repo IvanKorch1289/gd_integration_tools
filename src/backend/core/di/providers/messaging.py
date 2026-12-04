@@ -1,5 +1,6 @@
 """Messaging providers — telegram bot, express chatbot, dialogs repo.
 
+(MINIMAX plan): извлечено из
 ``core/di/providers/cache.py`` (868 LOC god-module). Telegram и Express —
 chatbot/messaging concerns, не cache.
 
@@ -25,7 +26,8 @@ _overrides: dict[str, Any] = {}
 def get_telegram_bot_provider() -> Any:
     """Возвращает telegram_bot singleton (aiogram-based).
 
-    lazy resolve для 6 telegram/* файлов.
+    Accelerated batch: lazy resolve для 6 telegram/* файлов.
+    Перенесено из cache.py → messaging.py.
     """
     if "telegram_bot" in _overrides:
         return _overrides["telegram_bot"]
@@ -38,13 +40,14 @@ def set_telegram_bot_provider(bot: Any) -> None:
     _overrides["telegram_bot"] = bot
 
 
-# ─── final batch: express bot providers ─────────────
+# ─── batch: express bot providers ─────────────
 
 
 def get_express_bot_module_provider() -> Any:
     r"""Возвращает \`express_bot\` module (external).
 
-    lazy resolve для 4 express/* файлов.
+    (legacy): lazy resolve для 4 express/* файлов.
+    Перенесено из cache.py → messaging.py.
     """
     if "express_bot_module" in _overrides:
         return _overrides["express_bot_module"]
@@ -60,7 +63,8 @@ def set_express_bot_module_provider(module: Any) -> None:
 def get_express_dialogs_mongo_provider() -> Any:
     """Возвращает ExpressBotDialogsRepository (Mongo-backed).
 
-    lazy resolve для express/_common.py.
+    (legacy): lazy resolve для express/_common.py.
+    Перенесено из cache.py → messaging.py.
     """
     if "express_dialogs_mongo" in _overrides:
         return _overrides["express_dialogs_mongo"]

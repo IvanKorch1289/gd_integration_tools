@@ -30,7 +30,7 @@ _logger = get_logger(__name__)
 def _is_fail_closed() -> bool:
     """Read ``mobile_jwt_revoc_fail_closed`` from feature_flags (lazy).
 
-    production default True → fail-CLOSED на Redis outage.
+    Production default True → fail-CLOSED на Redis outage.
     Override через env FEATURE_MOBILE_JWT_REVOC_FAIL_CLOSED=false для
     dev/test без Redis (legacy fail-OPEN behavior).
     """
@@ -156,6 +156,7 @@ class RedisRevocationStore:
         при недоступности Redis. Production deployment теряет revocation
         гарантию.
 
+        Добавлен fail-CLOSED через feature flag
         ``mobile_jwt_revoc_fail_closed`` (default=True). При Redis outage
         + flag=True → raise JwtVerificationError вместо False.
         Caller (MobileJwtVerifier) получает исключение и reject'ит token.

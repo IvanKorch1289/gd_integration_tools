@@ -1,4 +1,4 @@
-"""smoke tests for route composition include:/extends: (wave:s19/k3-w2-route-composition-include).
+"""Smoke tests for route composition include:/extends:.
 
 DoD checkpoint:
     1. routes/composition_demo/route.toml загружается через RouteManifest
@@ -17,7 +17,7 @@ import pytest
 
 
 class TestS19CompositionSmoke:
-    """Smoke tests for S19 K3 W2 route composition (include:/extends:)."""
+    """Smoke tests for route composition (include:/extends:)."""
 
     def test_composition_demo_route_exists(self) -> None:
         """Composition demo route directory exists."""

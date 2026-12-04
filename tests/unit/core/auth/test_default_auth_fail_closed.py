@@ -23,7 +23,7 @@ from src.backend.core.auth.auth_selector import (
 
 @pytest.mark.unit
 class TestDefaultAuthFailClosed:
-    """``_default_auth=None`` → require_auth без methods raises."""
+    """``_default_auth=None`` → require_auth() без methods raises."""
 
     def test_require_auth_without_methods_raises_runtime_error(self) -> None:
         """``require_auth()`` без methods AND без ``set_default_auth()`` →
@@ -62,7 +62,7 @@ class TestDefaultAuthFailClosed:
 
 @pytest.mark.unit
 class TestAuthGatewayRequireUsesInstanceDefault:
-    """``AuthGateway.require`` passes ``_default_method`` явно."""
+    """``AuthGateway.require()`` passes ``_default_method`` явно."""
 
     def test_require_uses_default_method(self) -> None:
         """``AuthGateway(default_method=JWT).require()`` works без global state."""

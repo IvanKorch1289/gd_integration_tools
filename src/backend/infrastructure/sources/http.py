@@ -1,4 +1,4 @@
-"""class:`HttpSource` (тонкий вариант webhook без HMAC).
+""":class:`HttpSource` (тонкий вариант webhook без HMAC).
 
 Используется для inbound HTTP-эндпоинтов без подписи (внутренние сервисы,
 trusted-сети). Семантика идентична :class:`WebhookSource`, но без

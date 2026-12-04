@@ -1,4 +1,4 @@
-"""Tests для S58 W6 — User service + LDAP integration.
+"""Tests для User service + LDAP integration.
 
 Coverage:
 * ``LdapSettings`` Pydantic config (load defaults, is_configured);

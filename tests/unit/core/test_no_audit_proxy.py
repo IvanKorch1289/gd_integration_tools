@@ -69,7 +69,7 @@ class TestCallerMigration:
         """`entrypoints/admin_tenants.py` (1 caller) inline-imports
         `get_audit_log` напрямую из `infrastructure.audit.event_log`.
 
-        removed core.audit proxy → caller migrated.
+        Removed core.audit proxy → caller migrated.
         """
         text = Path(
             "src/backend/entrypoints/api/v1/endpoints/admin_tenants.py"

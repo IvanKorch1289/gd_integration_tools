@@ -2,7 +2,7 @@
 
 """DSL-шаг ``graphql_query`` — execute GraphQL queries/mutations from DSL pipeline.
 
-Wave: ````. Provides a Camel-style component for executing
+Provides a Camel-style component for executing
 GraphQL queries against any GraphQL endpoint.
 
 Usage (Python builder)::

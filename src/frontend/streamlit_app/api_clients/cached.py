@@ -1,6 +1,6 @@
 """S3: Cached API helpers — TTL-based memoization для high-traffic endpoints.
 
-optimization: ``@st.cache_data`` wrappers для самых частых GET endpoints.
+Optimization: ``@st.cache_data`` wrappers для самых частых GET endpoints.
 TTL configurable per-method. Cache key = path + params (path-only для
 простых cases). Cache invalidation: только по TTL (нет manual invalidation).
 

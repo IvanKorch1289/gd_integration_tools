@@ -1,4 +1,4 @@
-"""unit-тесты ``PluginVersionService``."""
+"""Unit-тесты ``PluginVersionService``."""
 
 from __future__ import annotations
 

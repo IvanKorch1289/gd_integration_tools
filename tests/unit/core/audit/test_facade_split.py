@@ -1,4 +1,4 @@
-"""tests для ``core.audit.facade`` package split (TD-008).
+"""Tests для ``core.audit.facade`` package split (TD-008).
 
 Покрытие:
 

@@ -1,4 +1,4 @@
-"""Unit tests for src.backend.core.config.features.sprint5_dsl (T1.3.16 split)."""
+"""Unit tests for src.backend.core.config.features._dsl (split)."""
 
 from __future__ import annotations
 
@@ -57,7 +57,7 @@ class TestSprint5DSLFlagsClass:
         # 5 fields default to False (opt-in features):
         # demo_routes_enabled, external_health_proxy_enabled,
         # osint_agent_enabled, hello_route_enabled, test_route_w1_enabled.
-        # these are not in the originally-tested default-True set.
+        # These are not in the originally-tested default-True set.
         # ADR-0380: db_call_procedure_enabled — default-OFF (вызов stored
         # procedure = исполняемый код в БД).
         _DEFAULT_TRUE_FIELDS = tuple(
@@ -107,7 +107,7 @@ class TestSprint5DSLFlagsComposition:
         from src.backend.core.config.features import FeatureFlags
 
         mro_names = [c.__name__ for c in FeatureFlags.__mro__]
-        # 15 mixins в MRO (после T1.3.16 sprint5_dsl)
+        # 15 mixins в MRO
         for cls in (
             "AuthFlags",
             "SecurityFlags",

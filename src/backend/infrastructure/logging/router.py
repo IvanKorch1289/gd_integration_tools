@@ -193,7 +193,7 @@ def build_sinks_for_profile(
             :func:`~src.core.config.profile.get_active_profile`.
         disk_path: путь к файлу для disk-rotating sink.
         graylog_host/port/protocol: параметры Graylog input.
-        graylog_use_tls: оборачивать TCP-транспорт в TLS. До cycle 271 флаг
+        graylog_use_tls: оборачивать TCP-транспорт в TLS. Раньше флаг
             ``use_tls`` из конфигурации использовался **только** как выбор
             ``tcp``/``udp`` и само шифрование не выполнялось, поэтому
             production отправлял логи открытым текстом (audit CRITICAL-04).

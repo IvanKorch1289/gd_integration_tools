@@ -1,6 +1,6 @@
 """Deprecation re-export shim для PresidioSanitizer.
 
-С S24 W1 (ADR-NEW-16) канонический Presidio engine переехал в
+Канонический Presidio engine (ADR-NEW-16) переехал в
 :mod:`src.backend.services.ai.pii.presidio_analyzer`. Этот модуль остаётся
 до закрытия как deprecation shim для silent callers — будет
 удалён в `` после dead-code-hunter pass.

@@ -1,4 +1,4 @@
-"""Unit-тесты для core/ai/policy/jsonschema_export.py (
+"""Unit-тесты для core/ai/policy/jsonschema_export.py.
 
 Модуль предоставляет 3 функции для external consumers (admin UI,
 MCP docs, IDE autocomplete, config validators):

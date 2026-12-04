@@ -346,7 +346,7 @@ class TestConditionalGet:
         assert "http.response.body" in types, types
         # Заголовки 304 согласованы с ответом 200.
         assert (_header_of(second, "etag") or b"").decode("latin-1") == etag
-        # Политика кэширования по умолчанию — private (,
+        # Политика кэширования по умолчанию — private (
         # дефект 3.1): public допустим только по явному opt-in endpoint'а
         # и только для анонимных запросов. Здесь запрос анонимный, но
         # endpoint политику не задавал → private.

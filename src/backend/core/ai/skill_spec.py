@@ -1,4 +1,4 @@
-"""SkillSpec — Pydantic model для AI skill declaration.
+"""SkillSpec — Pydantic model для AI skill declaration (split).
 
 Extracted из :mod:`core.ai.skill_registry` (662 LOC → split per
 single-responsibility):

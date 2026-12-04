@@ -88,7 +88,7 @@ def _patch_capability_gate(
 
 @pytest.fixture(autouse=True)
 def _allow_workflow_capability(monkeypatch):
-    """workflow best_practices требует capability (default-deny).
+    """Workflow best_practices требует capability (default-deny).
 
     Подменяются оба seam'а capability-гейта (legacy + runtime-резолвер
     ADR-0366), чтобы auth_check возвращал True независимо от feature-флага
@@ -379,7 +379,7 @@ class TestWorkflowClaimCheckS3Backend:
 
 
 class TestWorkflowCapabilityGating:
-    """capability-gate для workflow best_practices."""
+    """Capability-gate для workflow best_practices."""
 
     def test_workflow_claim_check_class_declares_required_capability(self) -> None:
         from src.backend.dsl.engine.processors.workflow.best_practices.claim_check import (

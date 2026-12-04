@@ -1,10 +1,10 @@
-"""verification test для BatchUpdateProcessor executemany behavior.
+"""Verification test для BatchUpdateProcessor executemany behavior.
 
 Анализ P1-5 (comprehensive audit) утверждал:
 > "BatchUpdateProcessor — один UPDATE per item (цикл)"
 > "for item in batch: await session.execute(update_stmt, item)"
 
-fact-check: код РЕАЛЬНО делает ``executemany`` per column-group,
+Fact-check: код РЕАЛЬНО делает ``executemany`` per column-group,
 а не цикл per item. Этот тест ЗАКРЕПЛЯЕТ текущее (правильное) поведение.
 
 Если кто-то "оптимизирует" код до cycle-per-item — этот тест

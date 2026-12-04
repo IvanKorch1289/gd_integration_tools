@@ -1,4 +1,4 @@
-"""TDD characterization для Sprint 225 Tier 1 (7 core/ → services/ re-exports).
+"""TDD characterization для Tier 1 (7 core/ → services/ re-exports).
 
 BEFORE refactor — verify current behavior of all 7 facade modules.
 """

@@ -1,4 +1,4 @@
-"""Request body cache middleware — однократное чтение тела запроса.
+"""Request body cache middleware — однократное чтение тела запроса (pure ASGI).
 
 Назначение:
     FastAPI/Starlette кешируют тело запроса внутри `Request._body` при
@@ -119,7 +119,7 @@ class RequestBodyCacheMiddleware:
             await self.app(scope, receive, send)
             return
 
-        # Читаем body chunks (pure ASGI receive loop).
+        # Читаем body chunks (pure ASGI receive() loop).
         try:
             body = await self._read_body(receive)
         except Exception as exc:
@@ -156,7 +156,7 @@ class RequestBodyCacheMiddleware:
 
     @staticmethod
     async def _read_body(receive: Receive) -> bytes:
-        """Читает body chunks через receive (helper)."""
+        """Читает body chunks через receive() (helper)."""
         body_chunks: list[bytes] = []
         more_body = True
         while more_body:

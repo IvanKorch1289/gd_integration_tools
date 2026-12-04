@@ -1,4 +1,4 @@
-"""AI Safety capabilities registration.
+"""AI Safety capabilities registration (split).
 
 Извлечено из defaults.py. AI Safety Hardening (ADR-NEW-16/17/18).
 """
@@ -23,7 +23,7 @@ def register(vocab: CapabilityVocabulary) -> None:
             description=(
                 "Чтение текста через PII-detector pipeline (Presidio + ru NER) "
                 "перед маскированием/anonymize; scope = tenant-id или '*' "
-                "(S24 W1, ADR-NEW-16)."
+                "(ADR-NEW-16)."
             ),
         )
     )
@@ -33,7 +33,7 @@ def register(vocab: CapabilityVocabulary) -> None:
             matcher=dot_glob,
             description=(
                 "Запись маскированных payload-ов в outbound LLM / RAG / DLQ / "
-                "Langfuse traces; scope = tenant-id или '*' (S24 W1, ADR-NEW-16)."
+                "Langfuse traces; scope = tenant-id или '*' (ADR-NEW-16)."
             ),
         )
     )
@@ -44,7 +44,7 @@ def register(vocab: CapabilityVocabulary) -> None:
             description=(
                 "Запись audit-event pii.{detected,anonymized,blocked} с tenant_id "
                 "+ entity_type + redacted_hash в immutable Postgres audit-sink; "
-                "scope = tenant-id или '*' (S24 W1, ADR-NEW-16)."
+                "scope = tenant-id или '*' (ADR-NEW-16)."
             ),
         )
     )
@@ -55,7 +55,7 @@ def register(vocab: CapabilityVocabulary) -> None:
             description=(
                 "Вызов defense-in-depth guardrails pipeline "
                 "(NeMo Colang input rails + Llama Guard 3 output classifier); "
-                "scope = tenant-id или '*' (S24 W2, ADR-NEW-17)."
+                "scope = tenant-id или '*' (ADR-NEW-17)."
             ),
         )
     )
@@ -66,8 +66,8 @@ def register(vocab: CapabilityVocabulary) -> None:
             description=(
                 "Чтение per-tenant guardrail policy "
                 "(NeMo/LlamaGuard/Lakera enable map) из tenant_config.py; "
-                "scope = tenant-id или '*' (S24 W2, ADR-NEW-17, "
-                "S172: Rebuff заменён на NeMo, F4.2)."
+                "scope = tenant-id или '*' (ADR-NEW-17, "
+                "Rebuff заменён на NeMo, F4.2)."
             ),
         )
     )
@@ -78,7 +78,7 @@ def register(vocab: CapabilityVocabulary) -> None:
             description=(
                 "Чтение из MemoryProtocol (LangGraph Checkpointer / Mem0 / AgentMemory); "
                 "namespace = '<tenant_id>:<scope>'; scope = tenant-id или '*' "
-                "(S24 W3, ADR-NEW-18)."
+                "(ADR-NEW-18)."
             ),
         )
     )
@@ -88,7 +88,7 @@ def register(vocab: CapabilityVocabulary) -> None:
             matcher=dot_glob,
             description=(
                 "Запись в MemoryProtocol; namespace = '<tenant_id>:<scope>'; "
-                "scope = tenant-id или '*' (S24 W3, ADR-NEW-18)."
+                "scope = tenant-id или '*' (ADR-NEW-18)."
             ),
         )
     )
@@ -98,7 +98,7 @@ def register(vocab: CapabilityVocabulary) -> None:
             matcher=dot_glob,
             description=(
                 "Удаление user-memory из MemoryProtocol (GDPR / 152-ФЗ "
-                "user-erasure); scope = tenant-id или '*' (S24 W3, ADR-NEW-18)."
+                "user-erasure); scope = tenant-id или '*' (ADR-NEW-18)."
             ),
         )
     )

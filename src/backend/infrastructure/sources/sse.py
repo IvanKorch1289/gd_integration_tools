@@ -1,4 +1,4 @@
-"""class:`SSESource`: Server-Sent Events consumer.
+""":class:`SSESource`: Server-Sent Events consumer.
 
 Подключается к SSE endpoint (``text/event-stream``) и эмитит каждое
 событие как :class:`SSEEvent``. Поддерживает:
@@ -127,7 +127,7 @@ class SSESource:
             PermissionError: Если ``sse.read`` capability denied.
 
         """
-        # capability check на старте stream-сессии.
+        # Capability check на старте stream-сессии.
         # Делается один раз — auth на каждое событие было бы слишком
         # дорого (HTTP keep-alive stream может жить часами).
         if not await check_source_capability(

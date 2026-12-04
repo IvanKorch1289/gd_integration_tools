@@ -53,7 +53,7 @@ def load_pipeline_from_yaml(
     if not isinstance(data, dict):
         raise ValueError("YAML root must be a mapping (dict)")
 
-    # use module attribute lookup (not local binding) so that
+    # Use module attribute lookup (not local binding) so that
     # monkeypatching yaml_loader._is_route_composition_include_enabled
     # in tests takes effect. Was 'if _is_route_composition_include_enabled():'
     # which used the local binding from 'from ... import' and ignored patches.

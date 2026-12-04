@@ -92,7 +92,7 @@ class MemoryBackend(CacheBackend):
     async def get(self, key: str) -> bytes | None:
         """Get value from in-memory cache.
 
-        проверяет ``expires_at``; возвращает ``None`` и удаляет
+        Проверяет ``expires_at``; возвращает ``None`` и удаляет
         entry при истечении TTL.
 
         Args:
@@ -216,7 +216,7 @@ class MemoryBackend(CacheBackend):
     async def exists(self, key: str) -> bool:
         """Check if key exists in cache (не expired).
 
-        учитывает TTL — expired entry → ``False``.
+        Учитывает TTL — expired entry → ``False``.
 
         Args:
             key: Cache key.

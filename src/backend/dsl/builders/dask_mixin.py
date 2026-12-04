@@ -1,4 +1,4 @@
-"""class:`DaskMixin`: fluent API для Dask compute в RouteBuilder.
+""":class:`DaskMixin`: fluent API для Dask compute в RouteBuilder.
 
 Предоставляет декларативный classmethod ``DaskMixin.dask_compute(...)`` /
 ``.dask_map(...)`` для создания :class:`RouteBuilder` с шагом

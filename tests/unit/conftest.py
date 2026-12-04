@@ -109,11 +109,11 @@ _POLLUTED_MODULE_KEYS = (
     "src.backend.plugins.composition.lifecycle.lifespan",
     "src.backend.plugins.composition.lifecycle.shutdown",
     "src.backend.plugins.composition.lifecycle.signals",
-    # review: outbox-тесты stub'ят session_manager чтобы обойти
+    # Review: outbox-тесты stub'ят session_manager чтобы обойти
     # lazy-accessor chain. Заглушка остаётся в sys.modules и ломает
     # последующие тесты, использующие main_session_manager.connection().
     "src.backend.infrastructure.database.session_manager",
-    # lifecycle: test_outbox_dispatcher_cutover.py stub'ит repositories.outbox
+    # Lifecycle: test_outbox_dispatcher_cutover.py stub'ит repositories.outbox
     # (line 174), чтобы обойти import-time DB connection. Заглушка остаётся
     # в sys.modules и ломает tests/unit/infrastructure/messaging/outbox/
     # тесты, которым нужен реальный ALLOWED_TRANSPORTS, claim_pending и т.п.
@@ -221,7 +221,7 @@ def _preload_polars() -> None:
     (импорт упал на stub'е корня). Позже, когда настоящий polars импортируется
     заново, кэшированный ``polars._utils.construction.dataframe`` требует
     ``polars._utils.various`` из модуля, который прямо сейчас инициализируется
-    → ``ImportError: cannot import name '_is_generator'`` (,
+    → ``ImportError: cannot import name '_is_generator'`` (
     CI-режим xdist).
 
     Полный граф, кэшированный ДО подмен, делает состояние polars

@@ -1,6 +1,6 @@
 """CLI для генерации service+repo+schema+action скелета.
 
-мигрирован с ``argparse`` на ``typer`` + ``rich`` (libraries > custom,
+Мигрирован с ``argparse`` на ``typer`` + ``rich`` (libraries > custom,
 per v22 п.5). Сохранены: typer-native entry ``app_main`` + legacy
 ``main()`` callback для backward-compat (sиmple argv parse).
 
@@ -146,7 +146,7 @@ def app_main(
 def main(argv: list[str] | None = None) -> int:
     """Backward-compat CLI entry (pattern).
 
-    legacy argv parse делегирует в typer app для единой реализации.
+    Legacy argv parse делегирует в typer app для единой реализации.
     """
     if argv is None:
         argv = sys.argv[1:]

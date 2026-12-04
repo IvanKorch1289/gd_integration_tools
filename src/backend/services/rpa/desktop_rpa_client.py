@@ -1,6 +1,6 @@
 """Async HTTP-клиент для windows-worker Desktop RPA endpoints.
 
-Wave: ````. Обращается к sidecar'у
+Обращается к sidecar'у
 (``backend.windows_worker.handlers.desktop_rpa_handler``) по REST для выполнения
 ``click`` / ``type`` / ``screenshot`` действий через pywinauto.
 
@@ -34,7 +34,7 @@ class DesktopRpaError(RuntimeError):
     """Ошибка вызова desktop-RPA sidecar'а."""
 
 
-# shared Circuit Breaker для всех instances DesktopRpaClient.
+# Shared Circuit Breaker для всех instances DesktopRpaClient.
 # Module-level singleton per purge pattern (smtp.py uses per-instance,
 # но DesktopRpaClient создаётся per-call в DSL processor — instance
 # breaker был бы short-lived и ineffective).
@@ -48,7 +48,7 @@ def _get_desktop_rpa_breaker():
     )
 
 
-# retry decorator (3 attempts, exponential 1s → 8s + jitter).
+# Retry decorator (3 attempts, exponential 1s → 8s + jitter).
 # ``on=(httpx.HTTPError, DesktopRpaError)`` — retry на transport + sidecar
 # ошибки. Не retry на InvalidAction (programmer error).
 async def _execute_with_protection(
@@ -62,7 +62,7 @@ async def _execute_with_protection(
     """Internal helper: CB + retry wrapped HTTP POST.
 
     Lives outside class because retry decorator must be module-level
-    (pitfall: ``@self.<attr>`` causes NameError — class
+    (``@self.<attr>`` causes NameError — class
     body executes before __init__).
     """
     breaker = _get_desktop_rpa_breaker()
@@ -132,8 +132,8 @@ class DesktopRpaClient:
         if self._api_key:
             headers["X-API-Key"] = self._api_key
 
-        # wrapped CB + retry.
-        # when ``rpa_resilience_wrapper_enabled`` is ON, defer to
+        # Wrapped CB + retry.
+        # When ``rpa_resilience_wrapper_enabled`` is ON, defer to
         # RPACallPolicy (B-02 single entry, ADR-NEW-13). Otherwise keep the
         # historical tenacity path to avoid double-retry.
         try:

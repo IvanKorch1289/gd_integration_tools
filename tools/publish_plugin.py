@@ -1,4 +1,4 @@
-"""publish-plugin pipeline (bundle + SBOM + cosign + upload).
+"""Publish-plugin pipeline (bundle + SBOM + cosign + upload).
 
 Назначение:
     Полный pipeline публикации in-tree плагина:
@@ -233,7 +233,7 @@ def run(cfg: PublishConfig) -> PublishResult:
 def main(argv: list[str] | None = None) -> int:
     """CLI entrypoint — публикация одного плагина."""
     parser = argparse.ArgumentParser(
-        description="Publish plugin: bundle → SBOM → cosign → upload (S14 W3)."
+        description="Publish plugin: bundle → SBOM → cosign → upload."
     )
     parser.add_argument(
         "--plugin", required=True, help="Имя плагина (extensions/<name>)"

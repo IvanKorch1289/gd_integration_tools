@@ -34,7 +34,7 @@ Single import location для всего agent-security пайплайна, чт
 - Master Prompt §9.3 (AI Safety)
 
 Note:
-    ``PromptValidator`` объявлен в ``agent_security.__all__``,
+    ``PromptValidator`` объявлен в ``agent_security.__all__`` (scaffold),
     но concrete class ещё не реализован — намеренно НЕ реэкспортируется здесь.
     Когда появится, добавить в этот facade + ``__all__``.
 

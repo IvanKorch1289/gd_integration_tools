@@ -1,4 +1,4 @@
-"""dedup — orchestrator subpackage был дубликатом gateway_orchestrator_mixin.
+"""Dedup — orchestrator subpackage был дубликатом gateway_orchestrator_mixin.
 
 Per Ponytail: один implementation → не нужен wrapper. Удалён enforced_invoke.py
 (482 LOC), использовался только в этом __init__. Канонический EnforcedInvokeMixin —

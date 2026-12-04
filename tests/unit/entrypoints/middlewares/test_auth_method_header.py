@@ -4,7 +4,7 @@ Middleware добавляет ``X-Auth-Method`` header в response на осно
 ``scope['state']['auth'].method``. security: default = disabled
 (information disclosure prevention).
 
-middleware переписан с BaseHTTPMiddleware на pure ASGI.
+Middleware переписан с BaseHTTPMiddleware на pure ASGI.
 Auth context устанавливается downstream (auth_selector пишет в
 ``scope['state']`` ПОСЛЕ нашего __call__), поэтому header value
 вычисляется ВНУТРИ send-wrapper, а не в __call__.

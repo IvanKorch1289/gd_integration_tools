@@ -138,7 +138,7 @@ class AutoScaler:
             raise
 
 
-# ────────────────────────: Temporal Worker Scaler ─────
+# ──────────────────────── Temporal Worker Scaler ─────
 
 
 class TemporalWorkerScaler:

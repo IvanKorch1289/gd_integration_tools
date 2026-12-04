@@ -1,6 +1,6 @@
 """Тесты RPA Universal Stage 1 процессоров.
 
-Wave: ````. Используют AsyncMock для page
+Используют AsyncMock для page
 (playwright/patchright не запускается); проверяют контракт и обработку
 ошибок (exchange.fail) каждого из 8 процессоров.
 

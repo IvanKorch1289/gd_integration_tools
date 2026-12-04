@@ -105,7 +105,7 @@ class TestInvoke:
                 await reg.invoke("s1", whitelist={"mod"})
 
     async def test_whitelist_allowed_exact(self) -> None:
-        """whitelist с exact match — module разрешён."""
+        """Whitelist с exact match — module разрешён."""
         reg = SkillRegistry()
         reg._skills["s1"] = SkillSpec(
             id="s1", version="1", handler="extensions.credit:fn"
@@ -119,7 +119,7 @@ class TestInvoke:
         assert result == 42
 
     async def test_whitelist_allowed_glob(self) -> None:
-        """whitelist с glob-паттерном ``prefix.*`` — module разрешён."""
+        """Whitelist с glob-паттерном ``prefix.*`` — module разрешён."""
         reg = SkillRegistry()
         reg._skills["s1"] = SkillSpec(
             id="s1", version="1", handler="extensions.credit.sub:fn"
@@ -131,7 +131,7 @@ class TestInvoke:
         assert result == 42
 
     async def test_whitelist_denied(self) -> None:
-        """module не в whitelist — PermissionError, без import."""
+        """Module не в whitelist — PermissionError, без import."""
         reg = SkillRegistry()
         reg._skills["s1"] = SkillSpec(id="s1", version="1", handler="os.system:rm")
         # import НЕ должен вызываться — guard срабатывает раньше
@@ -141,7 +141,7 @@ class TestInvoke:
         mock_imp.assert_not_called()
 
     async def test_whitelist_none_no_check(self) -> None:
-        """backward-compat removed: whitelist=None теперь raise PermissionError.
+        """Backward-compat removed: whitelist=None теперь raise PermissionError.
 
         Раньше (MVP-skip) whitelist=None → silent best-effort без check.
         Теперь strict mode (call_function_whitelist_strict=True default)
@@ -156,7 +156,7 @@ class TestInvoke:
             await reg.invoke("s1")
 
     async def test_whitelist_none_with_strict_disabled(self) -> None:
-        """при ``call_function_whitelist_strict=False`` legacy compat — no PermissionError."""
+        """При ``call_function_whitelist_strict=False`` legacy compat — no PermissionError."""
         from src.backend.core.config.features import feature_flags
 
         original = feature_flags.call_function_whitelist_strict

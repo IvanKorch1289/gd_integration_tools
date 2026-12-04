@@ -1,6 +1,6 @@
 """ORM-модель File.
 
-actual File SQLAlchemy model moved from
+Actual File SQLAlchemy model moved from
 src/backend/core/domain/models/files.py to this location per
 master prompt v8 P2-10.
 

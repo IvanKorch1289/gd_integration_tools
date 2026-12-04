@@ -1,6 +1,6 @@
 """C4 (ADR-0369) — функциональные баги RPA-процессоров.
 
-Покрывает три дефекта, найденных в Wave 14 (RPA-ревью 2026-10-28):
+Покрывает три дефекта, найденных на RPA-ревью 2026-10-28:
 
 1. ``HttpRequestProcessor`` при ``to="body"`` писал payload через
    :meth:`BaseProcessor.set_result` → ``set_property("body", ...)``,

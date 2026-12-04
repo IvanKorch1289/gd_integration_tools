@@ -1,6 +1,6 @@
 """msgspec hotpath для (де)сериализации Exchange-объектов.
 
-выделенный fast-path для dict ↔ typed object. msgspec даёт ~2-6x
+Выделенный fast-path для dict ↔ typed object. msgspec даёт ~2-6x
 ускорение против orjson на dataclass/msgspec.Struct за счёт zero-copy encode
 и compiled C-extension decode. При недоступности msgspec — graceful fallback
 на orjson (encode) и ``cls(**data)`` (decode).

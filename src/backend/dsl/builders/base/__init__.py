@@ -1,4 +1,4 @@
-"""RouteBuilder package.
+"""RouteBuilder package (decomp from base.py 648 LOC).
 
 76 mixin-классов в MRO (36 top-level declared в class-decl ниже + 42
 sub-mixin'а от composite-mixin'ов: ``IntegrationMixin``, ``AgentDSLMixin``,
@@ -24,14 +24,16 @@ from src.backend.dsl.builders.agent_dsl import AgentDSLMixin as AgentDSLMixin
 from src.backend.dsl.builders.ai_rpa import AIRPAMixin as AIRPAMixin
 from src.backend.dsl.builders.base.compliance_mixin import ComplianceMixin  # MRO
 from src.backend.dsl.builders.base.config_mixin import (
-    ConfigMixin,  # MRO as ConfigMixin # MRO
+    ConfigMixin,  # MRO as ConfigMixin  # MRO
 )
-from src.backend.dsl.builders.base.deps_mixin import DepsMixin  # MRO as DepsMixin # MRO
+from src.backend.dsl.builders.base.deps_mixin import (
+    DepsMixin,  # MRO as DepsMixin  # MRO
+)
 from src.backend.dsl.builders.base.feature_mixin import (
-    FeatureMixin,  # MRO as FeatureMixin # MRO
+    FeatureMixin,  # MRO as FeatureMixin  # MRO
 )
 from src.backend.dsl.builders.base.fluent_mixin import (
-    FluentMixin,  # MRO as FluentMixin # MRO
+    FluentMixin,  # MRO as FluentMixin  # MRO
 )
 from src.backend.dsl.builders.base.middleware_mixin import MiddlewareMixin  # MRO
 from src.backend.dsl.builders.base.resilience_mixin import ResilienceMixin  # MRO
@@ -146,6 +148,7 @@ class RouteBuilder(  # type: ignore[misc]
     FeatureMixin, ResilienceMixin, ComplianceMixin, MiddlewareMixin,
     IPRestrictionMixin, TransportSourcesMixin.
 
+    Added NotebookMixin, VariableMixin, PolicyMixin to MRO
     (per ARCHITECTURAL_AUDIT_V2.md:102-117). Раньше они были defined
     but not wired → fluent DSL chain ``route.notebook_execute()`` /
     ``route.set_variable()`` / ``route.policy.cache()`` выбрасывали
@@ -172,9 +175,9 @@ class RouteBuilder(  # type: ignore[misc]
     def __init__(
         self, route_id: str = "", source: str = "", description: str | None = None
     ) -> None:
-        """explicit __init__ чтобы ``cls(route_id=..., ...)`` работал.
+        """Explicit __init__ чтобы ``cls(route_id=..., ...)`` работал.
 
-        Pre-: ``RouteBuilder`` имел ``__slots__=`` и **нет** ``__init__``,
+        Раньше: ``RouteBuilder`` имел ``__slots__=()`` и **нет** ``__init__``,
         поэтому ``from_`` (``cls(route_id=..., source=..., description=...)``)
         → ``TypeError: RouteBuilder() takes no arguments``. Все 12+ ``from_*``
         builders (CDC, SSE, HTTP, messaging, ...) TypeError на instantiation.
@@ -345,7 +348,7 @@ class RouteBuilder(  # type: ignore[misc]
         """Собирает Pipeline из накопленных процессоров.
         Финальный вызов в fluent-chain.
 
-        копирует ``self._route_overrides`` в Pipeline для handlers
+        Копирует ``self._route_overrides`` в Pipeline для handlers
         (ws_handler/grpc_server/graphql) — per-route override settings.
 
         ADR-0349: пробрасывает ``self._response`` в Pipeline, если

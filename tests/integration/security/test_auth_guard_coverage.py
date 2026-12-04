@@ -27,7 +27,7 @@ def _build_app(verifier=None) -> FastAPI:
         return {"principal": auth.principal if auth else ""}
 
     # Подменяем верификаторы.
-    # реализация переехала в core.auth.auth_selector.
+    # Реализация переехала в core.auth.auth_selector.
     # Deprecated shim намеренно НЕ ре-экспортирует _VERIFIERS (private
     # symbol — см.), поэтому импортируем напрямую из core.
     import src.backend.core.auth.auth_selector as auth_selector

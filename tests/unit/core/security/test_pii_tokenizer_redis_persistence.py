@@ -37,9 +37,9 @@ from src.backend.infrastructure.security.token_registry import (
 )
 from tests.unit.core.security.test_pii_tokenizer_roundtrip import MockPresidioAdapter
 
-# pytestmark для тестов, которые документируют forward-looking
+# Pytestmark для тестов, которые документируют forward-looking
 # features (``unmask_by_key``, ``capability_gate``, ``persist=False`` opt-out,
-# фичи реализованы (merge conflict resolution).
+# Фичи реализованы (merge conflict resolution).
 # strict=False потому что features уже работают — strict would fail PASSING tests.
 _XFAIL_FEATURES = pytest.mark.xfail(
     reason=(

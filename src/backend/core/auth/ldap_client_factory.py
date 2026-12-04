@@ -17,7 +17,7 @@ Singleton wrapper над :class:`AdDirectoryClient` который:
     ad_user = await client.find_user("alice@example.com")
 
 Почему не DI/inject: ``AdDirectoryClient`` создаётся ОДИН раз на
-process (per-env).: использует ``get_ad_directory_client_provider``
+process (per-env). Использует ``get_ad_directory_client_provider``
 для layer-independent lookup; ленивый fallback на direct import остаётся
 для dev_light-сборки (когда DI module registry не зарегистрирован).
 (см. ``core/auth/jwt_backend.py``, ``core/auth/api_key_backend.py``).
@@ -105,7 +105,7 @@ def get_ad_client(
         _logger.debug("get_ad_client: ldap_settings not configured, no client")
         return None
 
-    # use core-owned contract + DI provider only.
+    # Use core-owned contract + DI provider only.
     # No runtime core→services import (layer violation eliminated).
     try:
         from src.backend.core.auth.ldap_contract import AdServerConfig

@@ -1,4 +1,4 @@
-"""Unit tests for src.backend.core.config.features.sprints_24_27 (T1.3.21 split)."""
+"""Unit tests for src.backend.core.config.features.sprints_24_27 (split)."""
 
 from __future__ import annotations
 
@@ -42,7 +42,7 @@ class TestSprints2427FlagsClass:
 
     def test_sprints_24_27_flags_instantiates(self) -> None:
         flags = Sprints2427Flags()
-        # ai_gateway_enforce default is True (was False pre-).
+        # ai_gateway_enforce default is True (was False pre-S85).
         # Check False-only for the rest.
         for f in (f for f in SPRINTS_24_27_FIELD_NAMES if f != "ai_gateway_enforce"):
             assert getattr(flags, f) is True, f"{f} default не False"
@@ -78,5 +78,5 @@ class TestSprints2427FlagsComposition:
         from src.backend.core.config.features import FeatureFlags
 
         mro_names = [c.__name__ for c in FeatureFlags.__mro__]
-        # 21 mixins в MRO (после T1.3.21 sprints_24_27)
+        # 21 mixins в MRO
         assert "Sprints2427Flags" in mro_names, "Sprints2427Flags missing в MRO"

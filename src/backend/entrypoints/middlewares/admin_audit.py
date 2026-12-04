@@ -1,4 +1,4 @@
-"""Admin-audit middleware.
+"""Admin-audit middleware (pure ASGI).
 
 Записывает в audit log каждый admin-action (PATCH/PUT/POST/DELETE на
 ``/api/v1/admin/*``, ``/tech/*``) с:

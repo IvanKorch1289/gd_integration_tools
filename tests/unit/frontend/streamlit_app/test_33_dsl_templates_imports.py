@@ -1,4 +1,4 @@
-"""tests для 33_DSL_Templates.py top-level dsl imports.
+"""Tests для 33_DSL_Templates.py top-level dsl imports.
 
 STATUS: файл ``pages/33_DSL_Templates.py`` (англ.) НЕ существует
 был переименован в ``33_DSL_Шаблоны.py``. Тесты адаптированы под
@@ -49,10 +49,10 @@ def _read_source() -> str:
 def test_dsl_imports_top_level() -> None:
     """WorkflowDeclaration + to_mermaid consolidated at top.
 
-    До S70 W2: 2 lazy dsl imports ВНУТРИ ``_render_workflow_templates``.
+    Раньше: 2 lazy dsl imports ВНУТРИ ``_render_workflow_templates``.
     После: top-level imports only (через dsl_portal facade).
 
-    импорт идёт через ``src.backend.core.frontend_facade``
+    Импорт идёт через ``src.backend.core.frontend_facade``
     facade (1 import вместо 2), но семантически — те же символы
     top-level, а не lazy.
     """
@@ -61,7 +61,7 @@ def test_dsl_imports_top_level() -> None:
     # и первым ``setup_page(...)`` вызовом).
     top_section = "\n".join(source.split("\n")[17:27])
 
-    # facade consolidated
+    # Facade consolidated
     assert (
         "from src.backend.core.frontend_facade import WorkflowDeclaration, to_mermaid"
         in top_section
@@ -152,7 +152,7 @@ def test_optional_loading_works() -> None:
 def test_graceful_degradation_when_dsl_unavailable() -> None:
     """Mermaid rendering path обёрнут в try/except (runtime errors handled).
 
-    file использует ``src.backend.core.frontend_facade`` facade
+    File использует ``src.backend.core.frontend_facade`` facade
     прямые импорты из ``src.backend.dsl`` консолидированы. Runtime failures
     в Mermaid rendering обрабатываются локально (line 122-128):
     try/except вокруг ``WorkflowDeclaration.model_validate`` + ``to_mermaid``.
@@ -163,7 +163,7 @@ def test_graceful_degradation_when_dsl_unavailable() -> None:
     assert "WorkflowDeclaration.model_validate" in source
     assert "mermaid = to_mermaid(decl)" in source
 
-    # facade pattern — НЕТ прямых ``from src.backend.dsl.*`` imports,
+    # Facade pattern — НЕТ прямых ``from src.backend.dsl.*`` imports,
     # ImportError fallback для compat больше не нужен (dsl_portal грузится успешно).
     import_error_blocks = re.findall(r"except\s+ImportError", source)
     assert len(import_error_blocks) == 0, (
@@ -229,7 +229,7 @@ def test_top_level_imports_section_structure() -> None:
     joined = "\n".join(import_lines)
     assert "from __future__ import annotations" in joined
     assert "import streamlit as st" in joined
-    # facade consolidated to core.frontend_facade
+    # Facade consolidated to core.frontend_facade
     assert (
         "from src.backend.core.frontend_facade import WorkflowDeclaration, to_mermaid"
         in joined
@@ -257,7 +257,7 @@ def test_top_level_imports_section_structure() -> None:
 def test_no_duplicate_dsl_imports() -> None:
     """No duplicate dsl module imports в module.
 
-    импорты идут через ``src.backend.core.frontend_facade`` facade,
+    Импорты идут через ``src.backend.core.frontend_facade`` facade,
     прямых импортов из ``src.backend.dsl`` больше нет (0).
     """
     source = _read_source()
@@ -274,7 +274,7 @@ def test_no_duplicate_dsl_imports() -> None:
 def test_dsl_names_callable() -> None:
     """Top-level dsl names (WorkflowDeclaration, to_mermaid) are accessible.
 
-    импорт через ``src.backend.core.frontend_facade`` facade.
+    Импорт через ``src.backend.core.frontend_facade`` facade.
     """
     from src.backend.core.frontend_facade import WorkflowDeclaration, to_mermaid
 
@@ -341,7 +341,7 @@ def test_top_level_dsl_imports_resolve() -> None:
     Это verify, что dsl модули не сломаны (если они сломаны — page
     fail на load, но это НЕ graceful degradation, а hard fail).
 
-    импорт через ``src.backend.core.frontend_facade`` facade.
+    Импорт через ``src.backend.core.frontend_facade`` facade.
     """
     # Re-import через ту же форму, что и page
     from src.backend.core.frontend_facade import WorkflowDeclaration as WD

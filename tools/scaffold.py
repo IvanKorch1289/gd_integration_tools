@@ -10,7 +10,7 @@
 ``# TODO`` для мест, где разработчик должен дописать логику. Опция
 ``--dry-run`` показывает содержимое без записи.
 
-MINIMAX: мигрирован с ``argparse`` на ``typer`` +
+Мигрирован с ``argparse`` на ``typer`` +
 ``rich`` (libraries > custom, per ADR-0084). Сохранены: 3 subcommands
 (processor/service/route) + ``--dry-run`` safety flag.
 """

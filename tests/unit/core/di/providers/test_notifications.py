@@ -1,6 +1,6 @@
 """Tests for ``src.backend.core.di.providers.notifications``.
 
-notification gateway provider с test-override.
+NEW — notification gateway provider с test-override.
 """
 
 from __future__ import annotations

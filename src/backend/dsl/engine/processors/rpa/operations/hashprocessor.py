@@ -54,7 +54,7 @@ class HashProcessor(BaseProcessor):
             return
         import hashlib
 
-        # source resolution (body vs property).
+        # Source resolution (body vs property).
         if self._source == "body":
             body = exchange.in_message.body
         else:
@@ -70,7 +70,7 @@ class HashProcessor(BaseProcessor):
         h = hashlib.new(self._algorithm, data)
         result = h.hexdigest()
 
-        # target resolution (set_out vs set_property).
+        # Target resolution (set_out vs set_property).
         if self._target is None or self._target == "body":
             exchange.set_out(body=result, headers=dict(exchange.in_message.headers))
             exchange.set_property("hash_algorithm", self._algorithm)

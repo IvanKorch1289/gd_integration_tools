@@ -1,6 +1,6 @@
-"""signal handlers for graceful shutdown.
+"""Signal handlers for graceful shutdown.
 
-P plan: ``signals.py`` extracted from ``lifespan.py`` to keep
+``signals.py`` вынесен из ``lifespan.py``, чтобы держать
 lifespan orchestrator slim. Installs SIGTERM/SIGINT handlers that
 trigger graceful shutdown (FastAPI sends SIGTERM on K8s pod stop).
 

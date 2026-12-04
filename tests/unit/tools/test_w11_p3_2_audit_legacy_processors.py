@@ -251,7 +251,7 @@ class TestShimIntegration:
     """Live integration tests: SHIM proxy работает correctly.
 
     ADR-0313/0314: deprecation-shim emit DeprecationWarning + proxies
-    to canonical. Migration window до cycle 156 (после telemetry audit).
+    to canonical (migration window — до окончания telemetry audit).
     Тест проверяет runtime поведение shim → не ABI-only.
     """
 
@@ -364,7 +364,7 @@ class TestRealInventory:
         assert 150 <= total_loc <= 3000
 
     def test_real_inventory_postfix_no_orphan_files(self, real_inventory: list) -> None:
-        """Post- bug fix: 0 truely-orphan files в реальном inventory.
+        """Исправление: 0 truely-orphan files в реальном inventory.
 
         Все legacy файлы теперь классифицируются как:
           - SEMANTIC_KEEP (saga_lra) — preserve per v4 §9.

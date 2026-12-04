@@ -26,11 +26,11 @@ logger = get_logger("infrastructure.cache.tiered")
 
 
 class TieredCacheBackend(CacheBackend):
-    """L1 + L2 cache (master prompt).
+    """L1 + L2 cache.
 
     Args:
-        local CacheBackend (e.g. MemoryBackend).
-        remote CacheBackend (e.g. RedisBackend).
+        l1: local CacheBackend (e.g. MemoryBackend).
+        l2: remote CacheBackend (e.g. RedisBackend).
         promote_ttl: TTL при promote из L2 в L1 (default 60s).
 
     """

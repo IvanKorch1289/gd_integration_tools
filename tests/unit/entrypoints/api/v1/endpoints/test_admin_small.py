@@ -17,7 +17,7 @@ from src.backend.entrypoints.api.v1.endpoints import asyncapi as asyncapi_mod
 async def test_list_training_runs() -> None:
     """Stub response (Langfuse not connected) returns core fields + note/stub.
 
-    production code adds ``note`` and ``stub: True`` fields to indicate
+    Production code adds ``note`` and ``stub: True`` fields to indicate
     storage fallback. Test was written before this indicator was added.
     Assert on the required core fields, allow extra fields.
     """

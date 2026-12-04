@@ -1,4 +1,4 @@
-"""Unit tests for src.backend.core.config.features.sprint6 (T1.3.14 split)."""
+"""Unit tests for src.backend.core.config.features.(split)."""
 
 from __future__ import annotations
 
@@ -13,7 +13,7 @@ from src.backend.core.config.features.sprint6 import Sprint6Flags
 #   K2 Resilience+Perf: 6 (было 7 — minus structlog_batching_enabled)
 # 20 fields total, distributed across 5 K-domains:
 #   K1 Security: 6
-# K2 Resilience+Perf: 6  (structlog_batching_enabled удалён — YAGNI)
+# K2 Resilience+Perf: 6 (structlog_batching_enabled удалён — YAGNI)
 
 #   K3 DSL+Workflow: 2
 #   K4 AI+Quality: 3
@@ -26,7 +26,7 @@ SPRINT6_FIELD_NAMES = (
     "owasp_zap_gate_enabled",
     "custom_code_audit_enabled",
     "codeclone_fail_on_new",
-    # K2 Resilience+Perf (6) —: structlog_batching_enabled удалён
+    # K2 Resilience+Perf (6) — structlog_batching_enabled удалён
     # K2 Resilience+Perf (6)
     "perf_gate_strict",
     "processor_health_checks_strict",
@@ -89,7 +89,7 @@ class TestSprint6FlagsComposition:
         from src.backend.core.config.features import FeatureFlags
 
         mro_names = [c.__name__ for c in FeatureFlags.__mro__]
-        # 12 mixins в MRO (после T1.3.13 plugins + T1.3.14 sprint6)
+        # 12 mixins в MRO
         for cls in (
             "AuthFlags",
             "SecurityFlags",

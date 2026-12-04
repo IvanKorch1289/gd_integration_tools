@@ -1,6 +1,6 @@
 """Transport / Storage / Sink mixin для RouteBuilder.
 
-Decomposed в S84 W2 (B1, ADR-0107 pending):
+Состав миксина (ADR-0107 pending):
 - ``sinks.py`` — 10 sink_* методов (B1 extraction)
 - persistence / scheduling / sources / proxy / external — backlog
 

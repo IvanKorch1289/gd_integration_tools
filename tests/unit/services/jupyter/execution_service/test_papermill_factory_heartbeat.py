@@ -1,4 +1,4 @@
-"""tests для PapermillExecutionBackend + ExecutionBackendFactory
+"""Tests для PapermillExecutionBackend + ExecutionBackendFactory
 + WebSocket heartbeat (FINAL_REPORT_V2 направление #1 closure).
 """
 

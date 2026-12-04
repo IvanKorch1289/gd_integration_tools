@@ -6,7 +6,7 @@ S3, scan+upload pipeline. Используется как самостоятел
 :class:`infrastructure.antivirus.backends.http.HttpAntivirusBackend`
 внутри :class:`infrastructure.antivirus.factory.ChainedAntivirusBackend`.
 
-Ранее жил в ``infrastructure/external_apis/antivirus.py``; в Sprint 0
+Ранее жил в ``infrastructure/external_apis/antivirus.py``;
 объединён с ``infrastructure/antivirus/{factory, hash_cache, backends}``
 для устранения дублирования.
 """
@@ -239,7 +239,7 @@ class AntivirusService:
     async def health_check(
         self, *, mode: Literal["fast", "deep"] = "fast"
     ) -> dict[str, Any]:
-        """real probe через существующий ping/connect метод.
+        """Real probe через существующий ping/connect метод.
 
         Returns:
             Dict со status (ok/degraded/down), latency_ms, error.

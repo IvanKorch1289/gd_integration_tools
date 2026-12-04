@@ -1,4 +1,4 @@
-"""Customer segmentation processor — мигрирован из S59 banking_processors на S50 base."""
+"""Customer segmentation processor."""
 
 from __future__ import annotations
 

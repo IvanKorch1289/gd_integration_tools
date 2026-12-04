@@ -1,4 +1,4 @@
-"""Сервис Order (миграция из ядра —, R-V15-16).
+"""Сервис Order (миграция из ядра, R-V15-16).
 
 Каноническое расположение в V11 plugin layout. Старый модуль
 ``src.backend.services.core.orders`` сохраняется как backward-compat
@@ -99,7 +99,7 @@ class OrderService(
         await response_cache.invalidate_pattern(pattern=self.__class__.__name__)
 
     def _index_order_async(self, instance: Any) -> None:
-        """fire-and-forget индексация заказа в Elasticsearch.
+        """Fire-and-forget индексация заказа в Elasticsearch.
 
         ES-сбой не должен ломать commit заказа — все ошибки гасятся
         в ``OrderIndexer.index_one``.
@@ -114,7 +114,7 @@ class OrderService(
             return
 
     def _delete_order_index_async(self, value: int) -> None:
-        """удаление документа из ES (fire-and-forget)."""
+        """Удаление документа из ES (fire-and-forget)."""
         try:
             from src.backend.core.io.indexers import get_order_indexer
             from src.backend.core.utils.task_registry import get_task_registry

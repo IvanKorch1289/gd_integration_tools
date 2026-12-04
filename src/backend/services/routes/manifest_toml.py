@@ -47,7 +47,7 @@ class _RouteTimeoutModel(BaseModel):
     total: float | None = Field(default=None, gt=0)
 
     def to_spec(self) -> RouteTimeoutSpec:
-        """конвертация pydantic-модели → frozen dataclass.
+        """Конвертация pydantic-модели → frozen dataclass.
 
         NOTE: после W17 (добавление _RouteTransportModel) to_spec случайно
         попал в неправильный класс. W24 переносит обратно.
@@ -58,7 +58,7 @@ class _RouteTimeoutModel(BaseModel):
 
 
 class _RouteTransportModel(BaseModel):
-    """per-transport overrides в ``[transport]`` секции route.toml.
+    """Per-transport overrides в ``[transport]`` секции route.toml.
 
     Override values для стандартных settings (WSSettings, GRPCSettings,
     GraphQLSettings и т.п.) на уровне route. Читаются handlers через

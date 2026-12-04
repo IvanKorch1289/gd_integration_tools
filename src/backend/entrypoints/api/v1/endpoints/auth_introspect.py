@@ -2,6 +2,7 @@
 
 POST ``/auth/introspect`` — OAuth2-стиль проверка активности токена.
 
+Refactored to use AuthFacade (Rule 1: single entry per
 auth concern). Replaces direct ``get_jwt_backend_provider()`` + ``JwtBackend.decode()``
 with ``AuthFacade.verify_request()``.
 

@@ -21,7 +21,7 @@
 Backward compat:
     Плагины без ``models_module = [...]`` в манифесте участвуют в discovery,
     но не вносят путей в итоговый список — это эквивалентно
-    pre- hardcoded импортам для core_entities/* (которые мы
+    прежним hardcoded-импортам для core_entities/* (которые мы
     перенесём в plugin.toml в этом же цикле).
 """
 

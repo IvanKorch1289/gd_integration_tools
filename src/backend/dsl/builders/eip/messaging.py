@@ -1,6 +1,7 @@
 """Messaging EIP-методы: validate_schema / reply_to / exactly_once /
 durable_fanout / purge_channel / sample / schema_validate / composed_message.
 
+Split из eip.py (1354 LOC).
 """
 
 from __future__ import annotations

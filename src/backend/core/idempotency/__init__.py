@@ -11,7 +11,7 @@
     с двумя backend'ами:
 
     * :class:`InMemoryIdempotencyBackend` — для unit/integration тестов
-      и dev_light (in-memory fallback).
+      и dev_light.
     * :class:`RedisIdempotencyBackend` — production (TTL-based).
     * :class:`PostgresIdempotencyBackend` — production (UNIQUE constraint,
       durable через commit — recommended для financial операций).

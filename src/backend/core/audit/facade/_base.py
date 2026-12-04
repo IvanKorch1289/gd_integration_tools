@@ -251,6 +251,7 @@ def emit_audit(
 ) -> Any:
     """Canonical facade method — emit audit event (sync-диспетчер).
 
+    Re-export ``AuditService.emit()`` через canonical location.
     Async-версия ``audit_service.emit()`` (для использования внутри
     async-контекстов) — preferred. Этот sync wrapper exists для
     ``__init__``/module-level calls (e.g. ``emit_audit(event='boot')``).

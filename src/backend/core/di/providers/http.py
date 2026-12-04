@@ -317,13 +317,14 @@ __all__ = (
 )
 
 
-# ───: HTTP transport providers (migrated from cache.py) ──────────
+# ─── HTTP transport providers (migrated from cache.py) ──────────
 
 
 def get_httpx_client_provider() -> Any:
     r"""Возвращает singleton :func:\`get_httpx_client\` (HTTP transport).
 
-    lazy resolve для dsl/processors/graphql_query.py.
+    Lazy resolve для dsl/processors/graphql_query.py.
+    Перенесено из cache.py → http.py (HTTP concern).
     """
     if "httpx_client" in _overrides:
         return _overrides["httpx_client"]
@@ -339,7 +340,8 @@ def set_httpx_client_provider(client: Any) -> None:
 def get_http_client_dependency_provider() -> Any:
     """Возвращает singleton HTTP client (httpx-based).
 
-    lazy resolve для dsl/processors/scraping.py.
+    Lazy resolve для dsl/processors/scraping.py.
+    Перенесено из cache.py → http.py.
     """
     if "http_client_dependency" in _overrides:
         return _overrides["http_client_dependency"]
@@ -355,7 +357,8 @@ def set_http_client_dependency_provider(client: Any) -> None:
 def get_http_client_typed_provider() -> Any:
     r"""Возвращает \`get_http_client_typed\` (typed HTTP client factory).
 
-    lazy resolve для dsl/processors/eip/api_composition.py.
+    Accelerated batch: lazy resolve для dsl/processors/eip/api_composition.py.
+    Перенесено из cache.py → http.py.
     """
     if "http_client_typed" in _overrides:
         return _overrides["http_client_typed"]
@@ -371,7 +374,8 @@ def set_http_client_typed_provider(client: Any) -> None:
 def get_stream_provider() -> Any:
     r"""Возвращает \`stream\` module (messaging stream).
 
-    lazy resolve для dsl/processors/proxy/forward.py.
+    (legacy): lazy resolve для dsl/processors/proxy/forward.py.
+    Перенесено из cache.py → http.py (streaming = HTTP concern).
     """
     if "stream" in _overrides:
         return _overrides["stream"]

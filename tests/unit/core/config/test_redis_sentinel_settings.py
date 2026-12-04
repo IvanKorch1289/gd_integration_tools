@@ -1,4 +1,4 @@
-"""tests: Redis Sentinel settings (HA failover topology).
+"""Tests: Redis Sentinel settings (HA failover topology).
 
 Per docs/security/MOBILE_JWT_PRODUCTION_FLIP_RUNBOOK.md +
 S13_PHASE4_STAGING_ROLLOUT_RUNBOOK.md, production deployment requires Redis HA

@@ -26,9 +26,9 @@ __all__ = ("Hit", "WhooshIndex", "get_wiki_index")
 logger = get_logger(__name__)
 
 # parents[4] = <repo_root> (whoosh_index.py живёт в
-# <root>/src/backend/services/wiki/). scaffold ошибочно
+# <root>/src/backend/services/wiki/). Scaffold ошибочно
 # использовал parents[3] (= ``src/``) → docs_dir не существовал и поиск
-# был пуст; исправлено в [wave:s8/k5-wiki-whoosh-extend].
+# был пуст; исправлено.
 _REPO_ROOT = Path(__file__).resolve().parents[4]
 _DEFAULT_DOCS_DIR = _REPO_ROOT / "docs"
 _DEFAULT_INDEX_DIR = _REPO_ROOT / ".cache" / "wiki_index"
@@ -59,7 +59,7 @@ class WhooshIndex:
     def _schema(self):
         from whoosh import fields
 
-        # Wave [wave:s8/k5-wiki-whoosh-extend]: добавлен `category`-фильтр
+        # `category`-фильтр
         # (Diátaxis: tutorial / how-to / reference / explanation / runbook /
         # dsl / other) для side-bar навигации в Streamlit Wiki.
         return fields.Schema(
@@ -151,7 +151,7 @@ class WhooshIndex:
                 try:
                     content = md.read_text(encoding="utf-8")
                 except Exception as exc:
-                    # structured log (audit-event-type field)
+                    # Structured log (audit-event-type field)
                     # — observability через structlog/OTel pipeline.
                     log_audit_event_lite(
                         logger,
@@ -187,7 +187,7 @@ class WhooshIndex:
             raise
 
         self._ix = ix
-        # structured log (audit-event-type field).
+        # Structured log (audit-event-type field).
         log_audit_event_lite(
             logger,
             severity="info",

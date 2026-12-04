@@ -33,7 +33,7 @@ class _FakeSettingsNoStorage:
     pass
 
 
-# composition root fail-stop при APP_ENVIRONMENT=production.
+# Composition root fail-stop при APP_ENVIRONMENT=production.
 # Вложенный класс ``app.environment`` поверх существующих стабов
 # (``_FakeSettings*``) — паттерн ``class.app.environment = "..."``
 # используется в Settings.app из pydantic.
@@ -102,7 +102,7 @@ def test_get_object_storage_local(monkeypatch: pytest.MonkeyPatch) -> None:
 def test_get_object_storage_non_local_fallback_and_warns(
     monkeypatch: pytest.MonkeyPatch, caplog: pytest.LogCaptureFixture
 ) -> None:
-    """regression: provider='s3' + missing aioboto3 → fallback на LocalFS.
+    """Regression: provider='s3' + missing aioboto3 → fallback на LocalFS.
 
     В dev-окружении aioboto3 установлен, поэтому ImportError нужно
     форсировать через monkeypatch на factory-импорт.
@@ -249,7 +249,7 @@ def test_get_object_storage_s3_init_failure_returns_bare_local(
 def test_get_local_fs_storage_raises_in_production(
     monkeypatch: pytest.MonkeyPatch,
 ) -> None:
-    """``get_local_fs_storage`` поднимает ``ProductionConfigError``
+    """``get_local_fs_storage()`` поднимает ``ProductionConfigError``
     в production-окружении.
 
     Composition root fail-stop: вместо ``warnings.warn`` в ``__init__``
@@ -281,7 +281,7 @@ def test_get_local_fs_storage_raises_in_production(
 def test_get_local_fs_storage_succeeds_in_development(
     monkeypatch: pytest.MonkeyPatch,
 ) -> None:
-    """guard — no-op в development (sanity test).
+    """Guard — no-op в development (sanity test).
 
     Без этого guard'а dev-окружение падало бы на каждом старте.
     """
@@ -297,7 +297,7 @@ def test_get_local_fs_storage_succeeds_in_development(
 def test_get_object_storage_raises_in_production_when_provider_local(
     monkeypatch: pytest.MonkeyPatch,
 ) -> None:
-    """``get_object_storage`` поднимает ``ProductionConfigError``
+    """``get_object_storage()`` поднимает ``ProductionConfigError``
     при ``provider='local'`` в production.
 
     Проверяет, что guard работает через публичный API

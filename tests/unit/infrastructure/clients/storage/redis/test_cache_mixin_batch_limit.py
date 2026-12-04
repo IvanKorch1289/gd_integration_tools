@@ -1,4 +1,4 @@
-"""тесты batch limit enforcement в CacheMixin.bulk_get/bulk_set.
+"""Тесты batch limit enforcement в CacheMixin.bulk_get/bulk_set.
 
 Проверяет:
 - bulk_get с ``len(keys) <= _MAX_BATCH_LIMIT`` → execute() вызывается
@@ -138,7 +138,7 @@ class TestBatchLimitConstant:
     """_MAX_BATCH_LIMIT constant."""
 
     def test_max_batch_limit_is_1000(self) -> None:
-        """константа = 1000."""
+        """Константа = 1000."""
         assert cm_mod._MAX_BATCH_LIMIT == 1000
 
     def test_max_batch_limit_is_positive(self) -> None:

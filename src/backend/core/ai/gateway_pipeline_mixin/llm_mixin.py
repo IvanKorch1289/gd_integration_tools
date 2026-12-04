@@ -1,4 +1,4 @@
-"""PipelineStepsMixin для :class:`AIGateway` (.1b, v9 P1 split).
+"""PipelineStepsMixin для :class:`AIGateway` (v9 P1 split).
 
 Извлечено из ``core/ai/gateway.py`` в рамках T-P1.1b (v9 P1 God-объекты
 split, Variant C mixin, maximal scope) для уменьшения god-файла

@@ -226,7 +226,7 @@ def main(argv: list[str] | None = None) -> int:
     """Entry point для CLI и ``python -m tools.check_alembic_drift``."""
     parser = argparse.ArgumentParser(
         prog="check_alembic_drift",
-        description="Alembic schema drift detection gate (D-AUDIT-1504, cycle-15)",
+        description="Alembic schema drift detection gate (D-AUDIT-1504)",
     )
     parser.add_argument(
         "--db-url",

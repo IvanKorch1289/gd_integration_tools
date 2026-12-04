@@ -135,7 +135,7 @@ class DatabaseConnectionSettings(BaseSettingsWithLoader):
         default=True,
         title="Pool pre-ping",
         description=(
-            "Sprint 6 K2: SQLAlchemy ``pool_pre_ping`` (V15 R-V15-14). При "
+            "SQLAlchemy ``pool_pre_ping`` (V15 R-V15-14). При "
             "True перед выдачей connection из pool выполняется лёгкий ping "
             "(SELECT 1) для отсева умерших соединений. Рекомендован для "
             "production (нагрузочные DB через proxy/load-balancer). На dev_light "
@@ -148,7 +148,7 @@ class DatabaseConnectionSettings(BaseSettingsWithLoader):
         default=True,
         title="Pool LIFO order",
         description=(
-            "Sprint 6 K2: SQLAlchemy ``pool_use_lifo=True`` использует "
+            "SQLAlchemy ``pool_use_lifo=True`` использует "
             "недавно освобождённый connection (вместо FIFO). Под нагрузкой "
             "снижает количество одновременных активных connections и "
             "уменьшает recycle pressure."
@@ -207,7 +207,7 @@ class DatabaseConnectionSettings(BaseSettingsWithLoader):
         default=None,
         title="DSN read-replica",
         description=(
-            "S11 K2 W2: явный async DSN для read-only replica. Если задан, "
+            "Явный async DSN для read-only replica. Если задан, "
             ":class:`SmartSessionManager` направляет read-only сессии сюда, "
             "снижая нагрузку на primary в 2–3x для read-heavy workload. "
             "Если None, replica-роутинг отключён и все запросы идут на primary. "

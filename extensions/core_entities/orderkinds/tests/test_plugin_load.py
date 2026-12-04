@@ -27,7 +27,7 @@ def test_orderkinds_manifest_loads_and_is_core_compatible() -> None:
 
     Манифест объявляет ``requires_core = ">=0.20,<0.21"``, поэтому проверка
     на ``0.2.5`` (слепой старый литерал) всегда была False — тест падал и
-    до волны 34.
+    раньше.
     """
     manifest = load_plugin_manifest(_MANIFEST_PATH)
     assert manifest.name == "core_entities_orderkinds"

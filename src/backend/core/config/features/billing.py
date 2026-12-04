@@ -1,12 +1,15 @@
-"""Billing & extensions feature-flags (T1.3.11 split from core.config.features.__init__).
+"""Флаги функциональности: billing и расширения.
 
-Извлечено 4 flags:
-- per-tenant billing/quotas (3):
-  - per_tenant_billing_enabled
-  - supply_chain_finale_strict
-  - openfeature_flagsmith_backend
-- Extensions Migration (1):
-  - extensions_core_entities
+Поля — default-OFF; переменная окружения = ``FEATURE_<ИМЯ_ПОЛЯ>``.
+Миксин ``BillingFlags`` входит в :class:`FeatureFlags` через множественное наследование.
+
+Per-tenant billing/quotas:
+- ``per_tenant_billing_enabled``
+- ``supply_chain_finale_strict``
+- ``openfeature_flagsmith_backend``
+
+Extensions Migration:
+- ``extensions_core_entities``
 """
 
 from __future__ import annotations
@@ -16,23 +19,13 @@ from pydantic_settings import BaseSettings, SettingsConfigDict
 
 
 class BillingFlags(BaseSettings):
-    """per-tenant billing/quotas + K9 — Extensions. Owner: K1 Security, K9 Frontend&Ext.
-
-    P, извлечено из monolithic ``core.config.features.FeatureFlags``.
-
-    Re-export в ``__init__.py``:
-        from src.backend.core.config.features.billing import BillingFlags
-        class FeatureFlags(..., BillingFlags, ...):
-            ...
-
-    Env-var prefix: ``FEATURE_``.
-    """
+    """Billing и расширения — mixin :class:`FeatureFlags`."""
 
     model_config = SettingsConfigDict(env_prefix="FEATURE_", extra="forbid")
 
     per_tenant_billing_enabled: bool = Field(
         default=True,
-        title="K1 S7: per-tenant billing/quotas (rpm/rpd/tokens/cost_usd)",
+        title="Per-tenant billing/quotas (rpm/rpd/tokens/cost_usd)",
         description=(
             "K1 Sprint 7. Owner: K1 Security. ETA: S7. "
             "Активирует QuotasService (src/backend/services/billing/) и "
@@ -45,7 +38,7 @@ class BillingFlags(BaseSettings):
 
     supply_chain_finale_strict: bool = Field(
         default=True,
-        title="K1 S7: supply-chain finale (cosign sign для SBOM+wheels+image)",
+        title="Supply-chain finale (cosign sign для SBOM+wheels+image)",
         description=(
             "K1 Sprint 7. Owner: K1 Security. ETA: S7. "
             "Активирует strict-режим supply-chain-finale в "
@@ -58,7 +51,7 @@ class BillingFlags(BaseSettings):
 
     openfeature_flagsmith_backend: bool = Field(
         default=True,
-        title="K1 S7: OpenFeature SDK через FlagsmithProvider (external)",
+        title="OpenFeature SDK через FlagsmithProvider (external)",
         description=(
             "K1 Sprint 7. Owner: K1 Security. ETA: S7. "
             "Активирует миграцию feature-flag backend с InMemoryProvider на "

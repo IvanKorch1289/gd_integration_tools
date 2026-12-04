@@ -1,7 +1,5 @@
 """Adaptive RAG Query Classifier — DoD-6.
 
-Wave: ````.
-
 Назначение: классифицировать пользовательский query в одну из retrieval-
 стратегий (``dense``/``hybrid``/``hyde``/``multi_query``) для повышения
 relevance ответа RAG-пайплайна.

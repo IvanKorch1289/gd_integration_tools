@@ -63,7 +63,7 @@ def _build_ai_gateway_singleton() -> AIGateway:
     try:
         from src.backend.core.security.capabilities.gate import get_capability_gate
 
-        # общий process-wide singleton. Раньше
+        # Общий process-wide singleton. Раньше
         # создавался отдельный CapabilityGate → декларации роутов
         # (plugin_loader) были не видны AI-пути, и наоборот.
         gate = get_capability_gate()
@@ -194,7 +194,7 @@ def _resolve_pii_token_registry() -> Any:
     """Lazy-собирает :class:`RedisTokenRegistry` с :class:`EnvAESGCMKeyProvider`.
 
     Для production AES-GCM ключ читается из env ``PII_AES_KEY_V{version}``
-    (base64 → 32 raw bytes). Vault-источник — carry-over в S25 closure.
+    (base64 → 32 raw bytes). Vault-источник — в backlog.
     """
     from src.backend.core.di.providers.infrastructure_locator import (
         get_env_aesgcm_key_provider_class as _get_eakp_cls,
@@ -331,7 +331,7 @@ def get_skill_registry() -> Any:
         logging.getLogger(__name__).debug(
             "di.providers.skill_registry_fallback", extra={"error": str(di_exc)}
         )
-        # убрана dead-строка ``_overrides.get("_skill_registry_error")``
+        # Убрана dead-строка ``_overrides.get("_skill_registry_error")``
         # — функция и так возвращает None, ключа нигде нет, .get() ничего не делает.
         return None
 
@@ -442,13 +442,14 @@ __all__ = (
 )
 
 
-# ───: vector_store + token_registry (migrated from cache.py) ──────────
+# ─── vector_store + token_registry (migrated from cache.py) ──────────
 
 
 def get_vector_store_provider() -> Any:
     r"""Возвращает \`vector_store\` (PII vector storage).
 
-    lazy resolve для security/pii_erase.py.
+    (legacy): lazy resolve для security/pii_erase.py.
+    Перенесено из cache.py (misattributed) → ai.py (vector store = AI/ML concern).
     """
     if "vector_store" in _overrides:
         return _overrides["vector_store"]
@@ -464,7 +465,8 @@ def set_vector_store_provider(store: Any) -> None:
 def get_token_registry_provider() -> Any:
     r"""Возвращает \`token_registry\` (card token storage).
 
-    lazy resolve для security/card_tokenize.py.
+    (legacy): lazy resolve для security/card_tokenize.py.
+    Перенесено из cache.py → ai.py (token registry = AI/ML concern).
     """
     if "token_registry" in _overrides:
         return _overrides["token_registry"]

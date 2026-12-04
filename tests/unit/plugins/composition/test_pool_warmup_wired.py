@@ -1,11 +1,11 @@
 """Tail-debt s10-debt/c1 — проверка wiring :class:`PoolWarmup` в lifespan.
 
-Закрывает orphan-scaffold: :class:`PoolWarmup` создан в S9 K2 W3, но до
-этого коммита не имел production-callера. Тесты гарантируют, что
+Закрывает orphan-scaffold: :class:`PoolWarmup` раньше не имел
+production-callера. Тесты гарантируют, что
 ``pool_warmup`` присутствует в ``starting_operations`` и корректно
 обрабатывает primary-only и primary+replica конфигурации.
 
-TD-0247: после S60 W3 decomp ``starting_operations`` не экспортируется из
+TD-0247: после decomp ``starting_operations`` не экспортируется из
 ``setup_infra`` (его consumers в ``lifecycle.starting()`` ходят через
 ``perform_infrastructure_operation(starting_operations)`` напрямую из
 module-private namespace). Тесты xfail — либо restore registry

@@ -182,7 +182,7 @@ class TemporalClientFactory:
         return None
 
     async def _load_certs_from_vault(self) -> dict[str, str] | None:
-        """issue/refresh cert через Vault PKI engine."""
+        """Issue/refresh cert через Vault PKI engine."""
         try:
             from src.backend.infrastructure.secrets.vault_pki import VaultPkiClient
 

@@ -1,5 +1,6 @@
 """OrderKindAdmin для модели OrderKind.
 
+Moved from src/backend/utilities/admin_panel/orderkinds.py
 to extensions/core_entities/orderkinds/admin.py per master prompt v8 P2-10.
 
 Per CLAUDE.md V22: бизнес-логика (включая admin) — только в

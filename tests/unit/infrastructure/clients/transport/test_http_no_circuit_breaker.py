@@ -1,20 +1,20 @@
 """Regression test: HttpClient circuit breaker wiring.
 
 History:
-* removed the unused ``self.circuit_breaker = get_circuit_breaker``
+* Removed the unused ``self.circuit_breaker = get_circuit_breaker()``
   from ``HttpClient.__init__``. The instance attribute was pure dead code
   (and ``core.utils.circuit_breaker`` import that fed it was deprecated).
 * (``924a48d``) re-added the assignment as part of CB consolidation
-, making ``self.circuit_breaker`` actively used in
+making ``self.circuit_breaker`` actively used in
   ``request_mixin.py:117`` (``async with self.circuit_breaker.guard()``).
-*: test updated — verify CB IS correctly wired (positive test),
+*: Test updated — verify CB IS correctly wired (positive test),
   not absent. Matches current canonical pattern.
 
 Tests enforce:
 1. ``HttpClient`` must use the canonical ``core.resilience.breaker`` import
    (NOT the deprecated ``core.utils.circuit_breaker`` shim).
 2. ``self.circuit_breaker = get_breaker_registry().get_or_create(...)``
-   IS present (since S140-W5 brought back as active code).
+   IS present (active code).
 3. The canonical ``core.resilience.breaker`` symbols are importable.
 4. The deprecated shim was removed.
 """
@@ -60,7 +60,7 @@ class TestHttpClientDeadCodeRemoved:
         )
 
     def test_circuit_breaker_attribute_wired(self) -> None:
-        """verify ``self.circuit_breaker`` IS wired.
+        """Verify ``self.circuit_breaker`` IS wired.
 
         (``924a48d``) restored ``self.circuit_breaker = ...`` as
         actively-used CB (see ``request_mixin.py:117`` where it's used via
@@ -108,7 +108,7 @@ class TestDeprecatedShimRemoved:
 
 
 class TestLayerLinterNoRegression:
-    """must not introduce NEW layer violations."""
+    """Must not introduce NEW layer violations."""
 
     def test_extensions_layer_linter_clean(self) -> None:
         """After ``--prune-allowlist``, extensions must have 0 NEW violations."""

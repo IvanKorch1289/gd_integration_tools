@@ -53,7 +53,7 @@ def create_app() -> FastAPI:
         app = create_app()
         uvicorn.run(app)
     """
-    # централизованная инициализация logging-стека ДО
+    # Централизованная инициализация logging-стека ДО
     # создания FastAPI app и middleware stack. Без этого:
     #  - structlog backend auto-detected, но SinkRouter НЕ активен →
     #    events НЕ доходят до ConsoleJson/DiskRotating/GraylogGelf.
@@ -139,7 +139,7 @@ def _configure_application_components(app: FastAPI) -> None:
     setup_middlewares(app=app)
 
     # D-AUDIT-20807 fix: mount MCP HTTP transport ВНУТРИ
-    # create_app (а не module-level в main.py). investigation
+    # create_app() (а не module-level в main.py). investigation
     # обнаружил что granian/uvicorn импортирует ТОЛЬКО атрибут `app`
     # (через "src.backend.main:app"), НЕ module body — поэтому
     # module-level _mount_mcp_http() вызов НЕ выполняется в runtime.
@@ -167,7 +167,7 @@ def _configure_application_components(app: FastAPI) -> None:
 
 
 def _mount_mcp_http(app: FastAPI) -> None:
-    """Mount FastMCP HTTP transport в FastAPI app (216, D-AUDIT-20803+).
+    """Mount FastMCP HTTP transport в FastAPI app (-216, D-AUDIT-20803+).
 
     Вызывается из ``_configure_application_components()`` (НЕ module-level
     в main.py) потому что granian/uvicorn импортирует ТОЛЬКО атрибут
@@ -237,7 +237,7 @@ def _configure_business_routers(app: FastAPI) -> None:
 
     from src.backend.entrypoints.filewatcher.watcher_routes import watcher_router
 
-    # admin-react API bridge — редирект /api/admin/* → /api/v1/admin/*
+    # Admin-react API bridge — редирект /api/admin/* → /api/v1/admin/*
     # admin-react вызывает /api/admin/<path>, но реальное API на /api/v1/admin/<path>
     # 303 See Other: семантически корректен для temporary redirect, POST→GET
     # избегает риска повторной отправки body (307 сохраняет метод)
@@ -390,7 +390,7 @@ def _configure_business_routers(app: FastAPI) -> None:
 def _configure_auto_registered_actions(app: FastAPI) -> None:
     """Подключение авто-роутов для action-handlers без явного REST-маршрута.
 
-    после регистрации основных бизнес-роутов сканируем
+    После регистрации основных бизнес-роутов сканируем
     ``ActionHandlerRegistry.list_actions()`` и для каждого action без
     соответствующего FastAPI-роута создаём sane-default endpoint на
     ``/api/v1/auto/<action>``.
@@ -510,7 +510,7 @@ def _configure_root_endpoint(app: FastAPI) -> None:
 
         report = await get_health_aggregator().check_all()
         ok = report.get("status") == "ok"
-        # missing return — function previously returned None, /ready → null.
+        # Missing return — function previously returned None, /ready → null.
         # Dead return в readiness_alias (below) был mis-placed refactor artifact.
         return JSONResponse(status_code=200 if ok else 503, content=report)
 

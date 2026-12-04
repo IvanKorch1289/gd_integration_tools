@@ -6,7 +6,7 @@ from typing import Any
 
 import pytest
 
-# tests call estimate_tokens which requires tiktoken
+# Tests call estimate_tokens() which requires tiktoken
 # (lazy import in production usage_meter.py). When tiktoken not
 # installed, fail-loud ImportError — skip entire file in unit env.
 pytestmark = pytest.mark.skipif(

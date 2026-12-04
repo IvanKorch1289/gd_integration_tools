@@ -133,7 +133,7 @@ class TestAgentGraphToolPolicyWireUp:
     ) -> None:
         """Без registered policy — все tools БЛОКИРУЮТСЯ (fail-closed).
 
-        изменено с fail-open на fail-closed для security gate.
+        Изменено с fail-open на fail-closed для security gate.
         Если нужен legacy fail-open — установить env AGENT_TOOL_POLICY_FAIL_OPEN=true.
         """
         import os

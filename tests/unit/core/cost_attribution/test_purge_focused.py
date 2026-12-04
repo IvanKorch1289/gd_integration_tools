@@ -1,4 +1,4 @@
-"""Tests for ``CostAttribution.purge_older_than``."""
+"""Tests for ``CostAttribution.purge_older_than()``."""
 
 from __future__ import annotations
 

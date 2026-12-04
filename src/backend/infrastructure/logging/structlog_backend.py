@@ -65,7 +65,7 @@ def _resolve_default_environment() -> str:
 class StructlogLogger(LoggerProtocol):
     """Обёртка structlog.BoundLogger под LoggerProtocol.
 
-    compat shim: поддерживает **и** kwargs-only API structlog
+    Compat shim: поддерживает **и** kwargs-only API structlog
     (``logger.info("msg", key=val)``), **и** stdlib-style позиционные args
     (``logger.info("msg %s", arg)``). При наличии ``*args`` — выполняется
     ``msg % args`` форматирование (как в stdlib ``logging``), результат
@@ -79,7 +79,7 @@ class StructlogLogger(LoggerProtocol):
 
     @property
     def name(self) -> str:
-        """обратная совместимость: ``logger.name`` → structlog logger name."""
+        """Обратная совместимость: ``logger.name`` → structlog logger name."""
         # Приоритет — собственный ``.name`` объекта. Раньше первой шла проверка
         # ``_logger``, но у ``structlog.BoundLoggerLazyProxy`` этот атрибут
         # существует и равен ``None`` до биндинга, поэтому
@@ -341,7 +341,7 @@ class StructlogGraylogBackend(BaseLoggerBackend):
         # (audit HIGH-09): раньше здесь стоял
         # ``logging.basicConfig(..., force=True)``, что запрещено V15-доктриной
         # и опасно: ``force=True`` сносит обработчики, установленные
-        # централизованным ``init_application_logging``, а
+        # централизованным ``init_application_logging()``, а
         # результат зависит от порядка импортов. Ниже — эквивалентная ручная
         # настройка root-логгера без побочных эффектов на чужие handler'ы.
         log_level = getattr(logging, level.upper(), logging.INFO)
@@ -395,7 +395,7 @@ class StructlogGraylogBackend(BaseLoggerBackend):
         # ещё не инициализирован, ``route_to_sinks`` работает как no-op
         # (см. :func:`is_router_configured`).
         #
-        # import обёрнут в функцию
+        # (MINIMAX plan): import обёрнут в функцию
         # ``_route_to_sinks_lazy`` для устранения circular import при
         # cold-start (см. ADR-0312). ``route_to_sinks`` импортирует
         # ``core.interfaces.log_sink`` → triggers ``get_logger(__name__)``

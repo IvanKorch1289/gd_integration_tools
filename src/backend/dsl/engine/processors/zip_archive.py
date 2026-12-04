@@ -1,7 +1,5 @@
 """DSL-процессор ``zip_archive`` — упаковка/распаковка ZIP (stdlib zipfile).
 
-Wave ````.
-
 Поддерживает 2 операции:
 
 * ``pack`` — из dict[str, bytes|str] (filename -> content) в zip bytes;

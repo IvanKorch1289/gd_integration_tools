@@ -22,7 +22,7 @@ if TYPE_CHECKING:
 _logger = get_logger("dsl.workflow.convert")
 
 
-# D-AUDIT-505 — register 4 workflow processors via @processor decorator
+# D-AUDIT-505 — register 4 workflow processors via @processor() decorator
 @processor(
     "workflow_convert",
     namespace="core",

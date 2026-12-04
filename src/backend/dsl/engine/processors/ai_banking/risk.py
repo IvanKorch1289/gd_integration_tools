@@ -1,4 +1,4 @@
-"""Risk assessment processor — мигрирован из S59 banking_processors на S50 base."""
+"""Risk assessment processor."""
 
 from __future__ import annotations
 

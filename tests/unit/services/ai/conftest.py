@@ -1,4 +1,4 @@
-"""improvement #5: autouse fixture для AIGateway composition root.
+"""Improvement #5: autouse fixture для AIGateway composition root.
 
 Удаляет boilerplate ``_overrides.pop + cache_clear`` в 4+ тестах
 (``test_sprint1_3_ai_gateway_composition.py``,

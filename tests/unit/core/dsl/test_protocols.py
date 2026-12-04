@@ -1,4 +1,4 @@
-"""тесты для core/dsl/protocols.
+"""Тесты для core/dsl/protocols.
 
 Verify:
 1. Protocol'ы импортируются из core (no dsl import).

@@ -147,7 +147,7 @@ def test_to_spec_serializes_isolated() -> None:
 def test_to_spec_omits_isolated_default() -> None:
     """to_spec не включает isolated=False explicit, но default isolated=True — пишет.
 
-    default isolated=True (ProcessPool) для безопасности.
+    Default isolated=True (ProcessPool) для безопасности.
     Тест проверяет что explicit isolated=False не пишется.
     """
     proc = AgentGraphProcessor(

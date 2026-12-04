@@ -1,10 +1,10 @@
-"""DSL processor ``invoke_workflow`` (К3-B §6; A K3 W11).
+"""DSL processor ``invoke_workflow`` (К3-B §6).
 
 Связывает DSL pipeline с :class:`WorkflowBackend` — запускает workflow
 по имени (название из реестра :data:`workflow_compiler_registry`) и
 возвращает ``workflow_id`` либо результат, в зависимости от режима.
 
-Режимы (контракт V15 + A K3 W11):
+Режимы (контракт V15 +):
 
 * ``sync`` — ждёт terminal-статуса, кладёт ``result`` в
   ``out_message.body`` и в ``exchange.property[result_property]``.
@@ -249,7 +249,7 @@ class InvokeWorkflowProcessor(BaseProcessor):
             return
 
         if self.mode == "async-reply":
-            # A K3 W11: fire-and-await с настраиваемым timeout.
+            # Fire-and-await с настраиваемым timeout.
             try:
                 result = await asyncio.wait_for(
                     backend.await_completion(handle=handle), timeout=reply_timeout

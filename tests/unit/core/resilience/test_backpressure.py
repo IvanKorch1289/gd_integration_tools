@@ -1,4 +1,4 @@
-"""тесты backpressure (streaming + adaptive bulkhead)."""
+"""Тесты backpressure (streaming + adaptive bulkhead)."""
 
 from __future__ import annotations
 

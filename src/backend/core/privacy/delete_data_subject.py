@@ -1,6 +1,6 @@
 """Backward-compat shim — ``delete_data_subject`` стал package.
 
-``delete_data_subject.py``
+(MINIMAX plan): ``delete_data_subject.py``
 (691 LOC god-module) → ``delete_data_subject/`` package с 8 cohesion-focused
 submodules (см. ADR-0328). Этот модуль — thin re-export shim для
 backward-compat: ``from src.backend.core.privacy.delete_data_subject import X``

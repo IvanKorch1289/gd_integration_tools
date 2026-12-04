@@ -4,7 +4,7 @@
 ``typer`` + ``rich``.
 
 Назначение:
-    CI gate для Sprint 6 K2 wave [s6/k2-service-doc-gate]. Проверяет,
+    CI gate. Проверяет,
     что каждый класс, помеченный декоратором ``@service_dsl(...)``,
     имеет:
         1. полноценный docstring (не пустой, не TODO);

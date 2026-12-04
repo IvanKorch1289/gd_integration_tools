@@ -1,5 +1,6 @@
 """DLQ providers — DI bridge + memory writer + envelope class.
 
+Извлечено из ``core/di/providers/workflow.py``
 (602 LOC god-module). Содержит di_bridge_dlq + dlq_memory_writer + dlq_envelope_class +
 stream_dlq_writer.
 
@@ -49,13 +50,14 @@ def set_stream_dlq_writer_provider(writer: Any) -> None:
     _overrides["stream_dlq_writer"] = writer
 
 
-# ───: DLQ providers (migrated from cache.py) ──────────
+# ─── DLQ providers (migrated from cache.py) ──────────
 
 
 def get_di_bridge_dlq_module_provider() -> Any:
     r"""Возвращает \`di_bridge.dlq\` module (SAGA DLQ bridge).
 
-    lazy resolve для security/pii_erase.py.
+    Batch (legacy): lazy resolve для security/pii_erase.py.
+    Перенесено в workflow/_dlq.py.
     """
     if "di_bridge_dlq" in _overrides:
         return _overrides["di_bridge_dlq"]
@@ -84,9 +86,10 @@ def set_dlq_memory_writer_module_provider(module: Any) -> None:
 def get_dlq_envelope_class_provider() -> Any:
     r"""Возвращает \`di_bridge.dlq\` module (DLQEnvelope/DLQReason accessors).
 
-    lazy resolve для security/pii_erase.py. Модуль
+    Batch (legacy): lazy resolve для security/pii_erase.py. Модуль
     предоставляет ``get_dlq_envelope_class()`` / ``get_dlq_reason_class()``
     (атрибута ``DLQEnvelope`` в di_bridge.dlq нет — только accessor-функции).
+    Перенесено в workflow/_dlq.py.
     """
     if "dlq_envelope_class" in _overrides:
         return _overrides["dlq_envelope_class"]

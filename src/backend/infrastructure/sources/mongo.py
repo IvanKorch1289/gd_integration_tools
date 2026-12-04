@@ -4,7 +4,7 @@ CDC-style event-streaming через MongoDB change streams: insert /
 update / delete / replace на указанной коллекции. Требует MongoDB
 replica set (change streams не работают на standalone).
 
-real runtime — ``stream`` async-iterator с ``motor.watch``
+Real runtime — ``stream()`` async-iterator с ``motor.watch()``
 + resume-token state + reconnect-loop. ``start()`` callback-обёртка
 для Source-контракта. Resume token сохраняется между reconnect'ами
 — при следующем ``watch(resume_after=...)`` клиент продолжает с

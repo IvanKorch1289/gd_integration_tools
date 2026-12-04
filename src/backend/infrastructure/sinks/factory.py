@@ -1,4 +1,4 @@
-"""фабрика Sink из декларативной spec (YAML/dict).
+"""Фабрика Sink из декларативной spec (YAML/dict).
 
 Симметрична :mod:`services.sources.factory` (build_source). Принимает
 spec вида ``{"sink_id": "...", "kind": "http", ...}`` и возвращает

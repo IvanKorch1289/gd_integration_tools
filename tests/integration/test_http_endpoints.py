@@ -198,7 +198,7 @@ def test_layer_violations_zero_new() -> bool:
 
 
 def test_bandit_strict_no_high() -> bool:
-    """bandit-strict HIGH = 0 (audit 2026-08-19)."""
+    """Bandit-strict HIGH = 0 (audit 2026-08-19)."""
     import subprocess
     import sys
 
@@ -234,7 +234,7 @@ def test_adr_index_current() -> bool:
 
 
 def test_per_layer_diagnostic_works() -> bool:
-    """per-layer diagnostic запускается (exit 0 без --fail-under-layer)."""
+    """Per-layer diagnostic запускается (exit 0 без --fail-under-layer)."""
     import subprocess
     import sys
 
@@ -251,7 +251,7 @@ def test_per_layer_diagnostic_works() -> bool:
 
 
 def test_layer_lint_allowlist_includes_core_lazy_proxies() -> bool:
-    """tools/check_layers.py содержит CORE_LAZY_PROXY_EXCEPTIONS."""
+    """Tools/check_layers.py содержит CORE_LAZY_PROXY_EXCEPTIONS."""
 
     p = "/home/user/dev/gd_integration_tools/tools/check_layers.py"
     content = open(p, encoding="utf-8").read()
@@ -262,7 +262,7 @@ def test_layer_lint_allowlist_includes_core_lazy_proxies() -> bool:
 
 
 def test_ci_bandit_blocking_gate() -> bool:
-    """bandit job в .github/workflows/security.yml теперь blocking."""
+    """Bandit job в .github/workflows/security.yml теперь blocking."""
     p = "/home/user/dev/gd_integration_tools/.github/workflows/security.yml"
     content = open(p, encoding="utf-8").read()
     # bandit job block: должно быть `continue-on-error: false` (или отсутствие)
@@ -272,7 +272,7 @@ def test_ci_bandit_blocking_gate() -> bool:
 
 
 def test_bandit_medium_count_trend() -> bool:
-    """bandit MEDIUM count ≤45 (baseline: 56)."""
+    """Bandit MEDIUM count ≤45 (baseline: 56)."""
     import json as _json
     import subprocess
     import sys
@@ -317,13 +317,13 @@ def test_bandit_medium_count_trend() -> bool:
 
 
 def test_defusedxml_in_pyproject() -> bool:
-    """defusedxml в pyproject.toml (B314 fix requirement)."""
+    """Defusedxml в pyproject.toml (B314 fix requirement)."""
     p = "/home/user/dev/gd_integration_tools/pyproject.toml"
     return "defusedxml" in open(p, encoding="utf-8").read()
 
 
 def test_httpx_unified_transport_default_on() -> bool:
-    """unified transport is active (httpx-retries + hishel)."""
+    """Unified transport is active (httpx-retries + hishel)."""
     import subprocess
     import sys
 
@@ -347,7 +347,7 @@ def test_httpx_unified_transport_default_on() -> bool:
 
 
 def test_bandit_config_b608_excluded() -> bool:
-    """bandit config excludes B608 (controlled-pattern)."""
+    """.bandit config excludes B608 (controlled-pattern)."""
     import os
 
     p = "/home/user/dev/gd_integration_tools/.bandit"

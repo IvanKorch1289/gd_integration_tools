@@ -89,12 +89,12 @@ class RPAMixin:
 
     __slots__ = ()
 
-    # --- RPA / automation / documents methods
+    # --- RPA / automation / documents methods (extraction) ---
 
     def navigate(self, url: str) -> RouteBuilder:
         """Открыть URL в браузере (Playwright).
 
-        мигрирован с deprecated web.py
+        (production-grade plan): мигрирован с deprecated web.py
         (services.io.web_automation) на rpa_browser (Playwright + capability-gate).
         Поведение улучшено: capability-gate, audit events, cookies persistence.
         """
@@ -131,7 +131,7 @@ class RPAMixin:
     ) -> RouteBuilder:
         """Заполнение формы по полям + опциональный submit.
 
-        остаётся на web.py (FillFormProcessor — единственный
+        Остаётся на web.py (FillFormProcessor — единственный
         multi-field form processor в legacy module). Playwright-based
         multi-field эквивалент — migration.
 
@@ -261,7 +261,7 @@ class RPAMixin:
             landscape=landscape,
         )
 
-    # P4: 5 missing builder methods для
+    # 5 missing builder methods для
     # rpa_browser.py processors (NavigateProcessor, ClickProcessor,
     # FillProcessor, ExtractProcessor, ScreenshotProcessor). Старые
     # ``navigate()`` / ``click()`` / etc. ссылаются на legacy web.py —

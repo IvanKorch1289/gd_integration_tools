@@ -1,4 +1,7 @@
-"""Transformation EIP-методы: split / aggregate / sort / sample / claim_check / normalize / resequence."""
+"""Transformation EIP-методы: split / aggregate / sort / sample / claim_check / normalize / resequence.
+
+Split из eip.py (1354 LOC).
+"""
 
 from __future__ import annotations
 

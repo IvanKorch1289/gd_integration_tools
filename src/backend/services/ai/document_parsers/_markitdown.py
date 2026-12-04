@@ -1,4 +1,4 @@
-"""Markitdown-engine — конвертация документов в Markdown (Sprint S5).
+"""Markitdown-engine — конвертация документов в Markdown.
 
 Microsoft markitdown поддерживает PDF/DOCX/PPTX/XLSX/HTML/CSV/JSON и
 сохраняет структуру (заголовки, таблицы, списки), что критично для

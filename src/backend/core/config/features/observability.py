@@ -1,8 +1,7 @@
-"""Observability feature-flags (T1.3.4 split from core.config.features.__init__).
+"""Флаги функциональности: tracing и audit.
 
-Извлечено 3 fields из 2 sections (epic, T1.3.4 PR; B-series 2026-08):
-- Tracing & Observability: tracing_baggage_strict
-- & ClickHouse: audit_clickhouse_enabled, audit_hmac_verify_enabled
+Поля — default-OFF; переменная окружения = ``FEATURE_<ИМЯ_ПОЛЯ>``.
+Миксин ``ObservabilityFlags`` входит в :class:`FeatureFlags` через множественное наследование.
 """
 
 from __future__ import annotations
@@ -12,18 +11,7 @@ from pydantic_settings import BaseSettings, SettingsConfigDict
 
 
 class ObservabilityFlags(BaseSettings):
-    """Tracing + K8 — Audit. Owner: K1 Auth/Tracing, K8 Audit.
-
-    P, извлечено из monolithic ``core.config.features.FeatureFlags``
-    для eventual multi-inheritance split (9 доменов, 10 PRs).
-
-    Re-export в ``__init__.py``:
-        from src.backend.core.config.features.observability import ObservabilityFlags
-        class FeatureFlags(AuthFlags, SecurityFlags, ObservabilityFlags, ...):
-            ...
-
-    Env-var prefix: ``FEATURE_`` (inherited from parent pydantic-settings config).
-    """
+    """Tracing и audit — mixin :class:`FeatureFlags`."""
 
     model_config = SettingsConfigDict(env_prefix="FEATURE_", extra="forbid")
 
@@ -54,7 +42,7 @@ class ObservabilityFlags(BaseSettings):
         default=False,
         title="Audit: periodic HMAC-chain verify (tamper detection)",
         description=(
-            "B-series 2026-08-03. Owner: K8 Audit. "
+            "B-series 2026-08-03. "
             "Активирует периодический вызов :meth:`ImmutableAuditStore.verify` "
             "через :mod:`audit_verify_lifecycle` (default интервал 24h). "
             "Opt-in (default False) — dev/dev_light не должны поднимать Postgres "

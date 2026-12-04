@@ -1,4 +1,4 @@
-"""Request timeout middleware с per-route override.
+"""Request timeout middleware с per-route override (pure ASGI).
 
 Поведение:
     * При ``per_route_timeout_enabled=False`` (default) — global timeout
@@ -12,7 +12,7 @@
     DSL ``.policy.timeout(total=...)``. Wiring (RouteLoader →
     TimeoutMiddleware) — отдельная wave; сейчас registry опционален.
 
-design: timeout через ``asyncio.wait_for(call_next(...), timeout=...)``.
+Design: timeout через ``asyncio.wait_for(call_next(...), timeout=...)``.
 В BaseHTTPMiddleware версии тот же pattern (wait_for на dispatch).
 Pure ASGI: тот же pattern в ``__call__`` (timeout обёрнут вокруг
 ``await self.app(scope, receive, send)``).
@@ -74,7 +74,7 @@ class TimeoutMiddleware:
         Приоритет (ADR-0305, deadline propagation):
             1. ``RequestContext.deadline_budget.remaining()`` (если уже
                создан middleware выше по цепочке — обычно RequestContextMiddleware).
-            2. Per-route timeout из ``route_timeouts`` registry.
+            2. Per-route timeout из ``route_timeouts`` registry (legacy).
             3. ``settings.secure.request_timeout`` (global fallback).
 
         Минимальный из трёх используется: deadline-budget НЕ ДОЛЖЕН превышать
@@ -139,7 +139,7 @@ class TimeoutMiddleware:
             pass
 
         try:
-            # critical: wait_for обёрнут вокруг downstream.
+            # Critical: wait_for обёрнут вокруг downstream.
             # Если downstream не отвечает в timeout — asyncio.TimeoutError.
             await wait_for(self.app(scope, receive, send), timeout=timeout_seconds)
         except TimeoutError:

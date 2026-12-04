@@ -1,4 +1,4 @@
-"""Unit tests for src.backend.core.config.features.observability (T1.3.4 split)."""
+"""Unit tests for src.backend.core.config.features.observability (split)."""
 
 from __future__ import annotations
 
@@ -16,10 +16,10 @@ class TestObservabilityFlagsClass:
         flags = ObservabilityFlags()
         assert (
             flags.tracing_baggage_strict is True
-        )  # default=True per code (sync) # default-OFF feature flag
+        )  # default=True per code (sync)  # default-OFF feature flag
         assert (
             flags.audit_clickhouse_enabled is True
-        )  # default=True per code (sync) # default-OFF feature flag
+        )  # default=True per code (sync)  # default-OFF feature flag
         # B-series 2026-08-03: opt-in (default OFF) — флаг фиксации
         # ``start_audit_verify`` в startup-хуке (FIX-H5).
         assert flags.audit_hmac_verify_enabled is False
@@ -57,10 +57,10 @@ class TestObservabilityFlagsComposition:
         assert hasattr(feature_flags, "audit_hmac_verify_enabled")
         assert (
             feature_flags.tracing_baggage_strict is True
-        )  # default=True per code (sync) # default-OFF feature flag
+        )  # default=True per code (sync)  # default-OFF feature flag
         assert (
             feature_flags.audit_clickhouse_enabled is True
-        )  # default=True per code (sync) # default-OFF feature flag
+        )  # default=True per code (sync)  # default-OFF feature flag
         assert (
             feature_flags.audit_hmac_verify_enabled is False
         )  # B-series 2026-08-03 (opt-in)
@@ -70,6 +70,6 @@ class TestObservabilityFlagsComposition:
 
         mro_names = [c.__name__ for c in FeatureFlags.__mro__]
         assert "ObservabilityFlags" in mro_names
-        # Также AuthFlags + SecurityFlags (T1.3.1 + T1.3.2)
+        # Также AuthFlags + SecurityFlags
         assert "AuthFlags" in mro_names
         assert "SecurityFlags" in mro_names

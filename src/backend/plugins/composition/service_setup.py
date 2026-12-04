@@ -87,17 +87,17 @@ def register_secrets_backend() -> None:
 def _register_capability_gate() -> None:
     """Регистрирует singleton ``CapabilityGate`` в svcs_registry.
 
-    . Без регистрации ``has_service(CapabilityGate)``
-        возвращал ``False``, и потребители, создававшие capability-checked
-        фасады (StorageFacade, DSL-шаги S3), получали ``capability_check=None``
-        → проверка capability **молча пропускалась**, то есть S3-шаги
-        работали в обход ADR-044/V11.1.
+    Без регистрации ``has_service(CapabilityGate)``
+    возвращал ``False``, и потребители, создававшие capability-checked
+    фасады (StorageFacade, DSL-шаги S3), получали ``capability_check=None``
+    → проверка capability **молча пропускалась**, то есть S3-шаги
+    работали в обход ADR-044/V11.1.
 
-        Регистрируется именно ``get_capability_gate()`` — тот же
-        process-wide singleton, который используют ``agent_dsl``,
-        ``CapabilityFacade`` и ``plugin_loader``. Иначе декларации роутов
-        и плагинов попали бы в другой экземпляр гейта и снова стали бы
-        невидимы для runtime-проверок.
+    Регистрируется именно ``get_capability_gate()`` — тот же
+    process-wide singleton, который используют ``agent_dsl``,
+    ``CapabilityFacade`` и ``plugin_loader``. Иначе декларации роутов
+    и плагинов попали бы в другой экземпляр гейта и снова стали бы
+    невидимы для runtime-проверок.
     """
     from src.backend.core.security.capabilities.gate import CapabilityGate
     from src.backend.core.svcs_registry import has_service, register_factory

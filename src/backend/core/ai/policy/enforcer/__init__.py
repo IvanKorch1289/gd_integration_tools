@@ -1,4 +1,4 @@
-"""AIPolicyEnforcer package.
+"""AIPolicyEnforcer package (decomp from enforcer.py 462 LOC).
 
 1 god-class (12 methods) -> 4 mixins + 1 core:
 - ``input_guard_mixin.py`` (3): guard_input, _guard_input_one, _guard_input_lakera
@@ -30,7 +30,7 @@ if TYPE_CHECKING:
     from src.backend.core.ai.policy.spec import ToolsSpec
     from src.backend.core.messaging.dlq import DLQWriter
 from src.backend.core.ai.policy.enforcer.handle_mixin import (
-    HandleMixin,  # MRO as HandleMixin # MRO
+    HandleMixin,  # MRO as HandleMixin  # MRO
 )
 from src.backend.core.ai.policy.enforcer.input_guard_mixin import InputGuardMixin  # MRO
 from src.backend.core.ai.policy.enforcer.output_guard_mixin import (
@@ -56,9 +56,7 @@ __all__ = (
 class AIPolicyEnforcer(InputGuardMixin, OutputGuardMixin, HandleMixin, SanitizeMixin):
     """AI policy enforcer (4 mixins = 11 methods + 1 core)."""
 
-    # S76 W4 fix: removed `__slots__ = ()` (S67 W2 decomp forgot про
-    # instance attrs `_pii_tokenizer` etc). Same pattern as
-    # NotebookExecutionService fix — decomp bug recurring.
+    # Без ``__slots__``: миксины создают атрибуты экземпляра (``_pii_tokenizer`` и др.).
     def __init__(
         self,
         *,
@@ -79,7 +77,7 @@ class AIPolicyEnforcer(InputGuardMixin, OutputGuardMixin, HandleMixin, SanitizeM
         self._dlq_writer = dlq_writer
 
     def filter_tools(self, tool_names: Iterable[str], spec: ToolsSpec) -> list[str]:
-        """pre-init filter tool list per AIPolicySpec.tools.
+        """Pre-init filter tool list per AIPolicySpec.tools.
 
         Convenience method wrapping
         :func:`filter_tools_by_policy` для caller ergonomics.

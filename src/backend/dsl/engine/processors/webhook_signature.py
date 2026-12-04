@@ -1,7 +1,5 @@
 """DSL-процессор ``webhook_signature`` — HMAC/JWS-проверка webhooks.
 
-Wave ````.
-
 Stripe-style проверка signature через библиотеку ``standardwebhooks``
 (spec https://www.standardwebhooks.com/). Lazy-import: если библиотека
 не установлена, процессор fallback на ручную HMAC-SHA256 проверку.

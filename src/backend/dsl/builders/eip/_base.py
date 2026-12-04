@@ -1,6 +1,6 @@
 """EIPMixinBase — общие импорты и базовый контракт для всех EIP-миксинов.
 
-split god-file eip.py (1354 LOC) на 8 per-domain модулей:
+Split god-file eip.py (1354 LOC) на 8 per-domain модулей:
   core / routing / sources / transformation / protocols / streaming / messaging / messengers
 """
 

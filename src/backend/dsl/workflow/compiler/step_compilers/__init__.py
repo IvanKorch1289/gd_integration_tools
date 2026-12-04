@@ -75,7 +75,7 @@ from ..activity_bridge import (
     LANGGRAPH_CHECKPOINT_PUT_ACTIVITY,
 )
 
-# restore: gateway runtime compilers (P0 #8 + #9).
+# Restore: gateway runtime compilers (P0 #8 + #9).
 # Lazy import inside compile_activity_step to avoid circular import at module
 # load time (gateways.py imports from spec.py which is already in MRO).
 from ..gateways import (  # noqa: F401 — backward-compat re-export
@@ -169,7 +169,7 @@ from src.backend.dsl.workflow.compiler.step_compilers._retry import (  # noqa: E
     _build_retry_policy,
 )
 
-# dispatch registry — single source of truth для step type → compiler.
+# Dispatch registry — single source of truth для step type → compiler.
 # All 13 compile функции импортируются из подмодулей (activity/flow/governance).
 _STEP_DISPATCH: dict[type, StepCompiler] = {
     ActivityDeclaration: compile_activity_step,

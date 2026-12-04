@@ -305,7 +305,7 @@ def test_wrapped_backend_uses_unscoped_prefix_when_flag_off_and_no_tenant(
 ) -> None:
     """B-03: при flag=OFF (autouse fixture) wrapper не применяет prefix.
 
-    contract: TenantCacheBackend при выключенном feature flag
+    Contract: TenantCacheBackend при выключенном feature flag
     ведёт себя как no-op (прямая делегация, без prefix). Это позволяет
     постепенно включать tenant cache prefix через feature flag без
     breaking changes.
@@ -346,7 +346,7 @@ def test_wrapped_backend_uses_unscoped_prefix_when_flag_on_but_no_tenant(
 ) -> None:
     """B-03: при flag=ON без tenant → ``tenant:_unscoped_:`` (изоляция).
 
-    даже при включённом tenant cache prefix, ключи без
+    Даже при включённом tenant cache prefix, ключи без
     tenant контекста изолируются в dedicated namespace, чтобы НЕ
     смешиваться с tenant-scoped ключами.
     """

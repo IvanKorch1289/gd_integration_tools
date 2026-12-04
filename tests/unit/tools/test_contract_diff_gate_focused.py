@@ -485,7 +485,7 @@ class TestRealisticExample:
 
 
 class TestActionMatrix:
-    """матрица action × протокол (2026-09-14)."""
+    """Матрица action × протокол (2026-09-14)."""
 
     def test_action_removed_is_breaking(self) -> None:
         current = {"actions": {"a.list": {"rest": True, "soap": True}}}

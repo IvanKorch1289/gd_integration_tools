@@ -1,4 +1,4 @@
-"""ExamplePlugin — демо для Wave 4 DoD.
+"""ExamplePlugin — демо для DoD.
 
 Добавляет action ``example.echo`` (просто возвращает входной payload),
 hook ``orders.before_create`` (логирует факт создания) и override

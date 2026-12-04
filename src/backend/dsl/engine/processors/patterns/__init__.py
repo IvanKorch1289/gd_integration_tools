@@ -1,4 +1,4 @@
-"""patterns subpackage — split 372 LOC god-file.
+"""Patterns subpackage — split 372 LOC god-file.
 
 Разбивает :file:`patterns.py` (372 LOC, 6 классов + _SafeDict helper) на subpackage.
 

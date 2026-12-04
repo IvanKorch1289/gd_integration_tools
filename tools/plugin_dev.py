@@ -56,7 +56,7 @@ def _ensure_extension(name: str) -> Path:
 
 
 def main(argv: list[str] | None = None) -> int:
-    parser = argparse.ArgumentParser(description="plugin-dev launcher (S10 K5 W4)")
+    parser = argparse.ArgumentParser(description="plugin-dev launcher")
     parser.add_argument("--name", required=True, help="extensions/<name>")
     parser.add_argument(
         "--compose-up",

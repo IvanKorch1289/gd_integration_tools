@@ -4,7 +4,7 @@
 
 1. Runtime overrides (``RuntimeFeatureFlagOverrides``) — highest priority.
 2. Static registry (``src.backend.core.config.features.feature_flags``) — default.
-3. External OpenFeature provider — *placeholder для S42; сейчас no-op*.
+3. External OpenFeature provider — *placeholder; сейчас no-op*.
 
 Статический реестр читается **динамически** (на каждый доступ), поэтому
 подмена объекта ``feature_flags`` в модуле ``src.backend.core.config.features``
@@ -13,7 +13,7 @@
 Цель — заменить прямые обращения ``feature_flags.<name>`` на
 ``get_feature_flag_service().is_enabled("name")`` без ломки
 существующего sync-кода. Async-пути (entrypoints, workflow) должны
-читать кэш / вызывать ``await`` методы external provider'а в S42.
+читать кэш / вызывать ``await`` методы external provider'а.
 """
 
 from __future__ import annotations

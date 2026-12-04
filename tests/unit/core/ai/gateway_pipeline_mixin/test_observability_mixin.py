@@ -2,7 +2,7 @@
 
 observability_mixin.py — extraction: audit + cost tracking для
 :class:`AIGateway` (audit emit + cost record + budget enforce).
-baseline: 20% coverage (33/45 missing).
+Baseline: 20% coverage (33/45 missing).
 
 Цель slice: поднять до максимального coverage на 2 публичных методах
 (_audit_emit, _cost_track) через AsyncMock + duck-typing для self.* attrs.

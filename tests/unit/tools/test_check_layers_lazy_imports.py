@@ -1,4 +1,4 @@
-"""Unit tests for tools/check_layers.py — focus on S65 W2 changes.
+"""Unit tests for tools/check_layers.py — lazy imports.
 
 Проверяют:
 * ``_check_file`` теперь детектит lazy imports (раньше skip'алось).
@@ -23,9 +23,9 @@ import check_layers
 
 
 def test_lazy_import_is_now_detected() -> None:
-    """lazy import (внутри функции) ДОЛЖЕН быть пойман.
+    """Lazy import (внутри функции) ДОЛЖЕН быть пойман.
 
-    До S65 W2 — skip'ался ``if is_lazy: continue`` (S27 marker).
+    Раньше — skip'ался ``if is_lazy: continue``.
     """
     src = textwrap.dedent(
         """
@@ -86,7 +86,7 @@ def test_type_checking_import_is_skipped() -> None:
 def test_type_checking_unqualified_import_is_skipped() -> None:
     """``if TYPE_CHECKING:`` (через ``from typing import TYPE_CHECKING``) — НЕ нарушение.
 
-    Pre-функция распознавала только qualified form
+    Раньше функция распознавала только qualified form
     (``typing.TYPE_CHECKING``), unqualified (``TYPE_CHECKING``) ошибочно
     считалась violation → ~20-24 false positives в allowlist (real
     примеры: ``core/audit/facade/audit_service.py``,
@@ -149,7 +149,7 @@ def test_file_layer_detects_dsl() -> None:
 def test_file_layer_detects_workflows() -> None:
     """``_file_layer`` корректно определяет ``workflows`` layer.
 
-    M2.3 review O-4: pre-existing baseline failure (audit).
+    Pre-existing baseline failure (audit).
     NOT new regression.
     """
     from pathlib import Path
@@ -162,7 +162,7 @@ def test_file_layer_detects_workflows() -> None:
 
 
 def test_test_files_in_extensions_are_excluded() -> None:
-    """extensions/*/tests/ are excluded from layer check.
+    """Extensions/*/tests/ are excluded from layer check.
 
     Tests are allowed to import from any layer (test internals).
     Production code in extensions/ still must follow core-only rule.
@@ -199,9 +199,9 @@ def test_test_files_in_extensions_are_excluded() -> None:
 
 
 def test_update_allowlist_merges_with_existing(tmp_path, monkeypatch) -> None:
-    """update-allowlist MERGES with existing (was REPLACE).
+    """--update-allowlist MERGES with existing (was REPLACE).
 
-    Regression: pre- the function used ``sorted(set(keys))``
+    Regression: pre-S110 W2 the function used ``sorted(set(keys))``
     which DROPPED existing entries. Test verifies legacy entries
     survive a refresh.
     """
@@ -233,7 +233,7 @@ def test_update_allowlist_merges_with_existing(tmp_path, monkeypatch) -> None:
 
 
 def test_prune_allowlist_removes_stale_entries(tmp_path, monkeypatch) -> None:
-    """prune-allowlist removes stale entries (complement to MERGE).
+    """--prune-allowlist removes stale entries (complement to MERGE).
 
     Stale = entry в allowlist, для которой corresponding violation
     больше не в коде. Полная противоположность MERGE.
@@ -269,7 +269,7 @@ def test_prune_allowlist_removes_stale_entries(tmp_path, monkeypatch) -> None:
 
 
 def test_prune_allowlist_no_stale_returns_zero(tmp_path, monkeypatch) -> None:
-    """если нет stale entries, --prune-allowlist no-op (return 0)."""
+    """Если нет stale entries, --prune-allowlist no-op (return 0)."""
     TAB = chr(9)
     current = f"extensions/current.py{TAB}extensions{TAB}src.backend.services.foo"
     monkeypatch.setattr(check_layers, "ALLOWLIST_PATH", tmp_path / "allowlist.txt")
@@ -321,9 +321,9 @@ def test_framework_exceptions_list_exists() -> None:
 
 
 def test_framework_exception_hides_violation() -> None:
-    """framework base classes НЕ считаются нарушениями в extensions.
+    """Framework base classes НЕ считаются нарушениями в extensions.
 
-    Regression: до S110 W4 extensions импортирующие SQLAlchemyRepository
+    Regression: раньше extensions импортирующие SQLAlchemyRepository
     или main_session_manager считались layer violations. Теперь это
     легитимные framework imports.
     """
@@ -348,7 +348,7 @@ def test_framework_exception_hides_violation() -> None:
 
 
 def test_framework_exception_does_not_apply_to_other_layers() -> None:
-    """framework exception ТОЛЬКО для extensions layer.
+    """Framework exception ТОЛЬКО для extensions layer.
 
     Core/Services/Infra не получают bonus — для них те же imports
     остаются легитимными (allowed set), но exceptions здесь не нужны.

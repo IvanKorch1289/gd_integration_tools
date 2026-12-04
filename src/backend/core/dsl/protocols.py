@@ -8,7 +8,7 @@
 контракт, который ему нужен от DSL (Command, Pipeline, Engine). DSL
 реализует эти Protocol'ы в своих модулях и регистрирует через
 :func:`register_command`, :func:`register_pipeline` (см. ``dsl/registry.py``,
-будет).
+появится позже).
 
 Usage (core layer)::
 
@@ -25,9 +25,9 @@ Current scope:
 - ``ExecutionEngine`` Protocol: ``run_pipeline(pipeline)`` + ``tracer``
 
 Migration plan:
--: мигрирует ``services/dsl_portal/builder_facade.py`` (5 violations)
--: мигрирует ``services/dsl/builder_service.py`` + ``services/plugins/registries.py``
--: мигрирует ``entrypoints/{dsl_routes,graphql/schema,imports}.py``
+-: Мигрирует ``services/dsl_portal/builder_facade.py`` (5 violations)
+-: Мигрирует ``services/dsl/builder_service.py`` + ``services/plugins/registries.py``
+-: Мигрирует ``entrypoints/{dsl_routes,graphql/schema,imports}.py``
        + ``infrastructure/observability/{metrics,tracing}.py``
 
 Backward compat: Protocol + ``runtime_checkable`` — existing concrete

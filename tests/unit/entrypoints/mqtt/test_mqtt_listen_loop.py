@@ -98,7 +98,7 @@ async def test_listen_processes_messages_and_subscribes() -> None:
 
 @pytest.mark.asyncio
 async def test_listen_drops_oversized_payload() -> None:
-    """payload > max_payload_bytes отбрасывается до task."""
+    """Payload > max_payload_bytes отбрасывается до task."""
     handler = MqttHandler(_settings())
     handler._running = True
     _FakeClient.instances.clear()

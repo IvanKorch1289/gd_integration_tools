@@ -1,6 +1,6 @@
-"""Сервис User (миграция из ядра —, R-V15-16).
+"""Сервис User (миграция из ядра, R-V15-16).
 
-расширен для unified auth (password + LDAP) с auto-provisioning.
+Расширен для unified auth (password + LDAP) с auto-provisioning.
 
 * :meth:`UserService.login_with_method` — единый entry point
   (dispatch по ``method`` — ``"password"`` / ``"ldap"``);

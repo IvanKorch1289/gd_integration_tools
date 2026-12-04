@@ -85,7 +85,7 @@ def _make_receive():
 
 
 class TestDataMaskingMiddleware:
-    """Tests for :class:`DataMaskingMiddleware`."""
+    """Tests for :class:`DataMaskingMiddleware` (pure ASGI)."""
 
     @pytest.fixture
     def middleware(self) -> DataMaskingMiddleware:
@@ -167,7 +167,7 @@ class TestDataMaskingMiddleware:
         self, middleware: DataMaskingMiddleware
     ) -> None:
         """Invalid JSON body → masked fallback (fail-closed)."""
-        # fail-closed: invalid JSON → masked error response
+        # Fail-closed: invalid JSON → masked error response
         # (НЕ raw body — иначе утекает PII).
         raw = b"not-json"
         app = AsyncMock()
@@ -259,7 +259,7 @@ class TestDataMaskingMiddleware:
 
 
 class TestDataMaskingMiddlewarePureASGI:
-    """pure ASGI regression-тесты для DataMaskingMiddleware."""
+    """Pure ASGI regression-тесты для DataMaskingMiddleware."""
 
     @pytest.fixture
     def middleware(self) -> DataMaskingMiddleware:
@@ -312,7 +312,7 @@ class TestDataMaskingMiddlewarePureASGI:
     async def test_does_not_call_downstream_after_masking(
         self, middleware: DataMaskingMiddleware
     ) -> None:
-        """invariant: downstream вызван ОДИН раз."""
+        """Invariant: downstream вызван ОДИН раз."""
         call_count = 0
 
         async def downstream(scope, receive, send):

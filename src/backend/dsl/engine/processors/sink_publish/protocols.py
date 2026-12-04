@@ -51,7 +51,7 @@ class GrpcCallProcessor(BaseProcessor):
     @handle_processor_error
     async def process(self, exchange: Exchange[Any], context: ExecutionContext) -> None:
         """Конструирует :class:`GrpcSink` и публикует ``payload``."""
-        # DI provider.
+        # Batch: DI provider.
         from src.backend.core.di.providers.cache import get_grpc_sink_class_provider
 
         GrpcSink = get_grpc_sink_class_provider()
@@ -117,7 +117,7 @@ class SoapCallProcessor(BaseProcessor):
     @handle_processor_error
     async def process(self, exchange: Exchange[Any], context: ExecutionContext) -> None:
         """Конструирует :class:`SoapSink` и вызывает SOAP-операцию."""
-        # DI provider.
+        # Batch: DI provider.
         from src.backend.core.di.providers.cache import get_soap_sink_class_provider
 
         SoapSink = get_soap_sink_class_provider()

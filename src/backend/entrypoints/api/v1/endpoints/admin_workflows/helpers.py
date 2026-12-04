@@ -33,7 +33,7 @@ from fastapi import HTTPException
 
 from src.backend.entrypoints.base import dispatch_action
 
-# типы для type-hints импортируются через TYPE_CHECKING, чтобы
+# Типы для type-hints импортируются через TYPE_CHECKING, чтобы
 # не нарушать layer policy (entrypoints → infrastructure запрещено).
 # Runtime-доступ к классам — через core.di.providers (lazy importlib).
 from src.backend.schemas.workflow import WorkflowInstanceSchemaOut

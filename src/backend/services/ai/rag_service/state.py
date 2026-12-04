@@ -1,6 +1,6 @@
 """Backward-compat alias for RAGCitation.
 
-tech-debt: RAGCitation переехал в ``src.backend.services.ai.rag_types``,
+Tech-debt: RAGCitation переехал в ``src.backend.services.ai.rag_types``,
 чтобы разорвать circular import между ``rag_augment`` и пакетом ``rag_service``.
 """
 

@@ -1,4 +1,4 @@
-"""Agent DSL package.
+"""Agent DSL package (decomp from agent_dsl.py 771 LOC).
 
 17 methods decomposed в ``orchestration.py`` (8) + ``infra.py`` (9).
 

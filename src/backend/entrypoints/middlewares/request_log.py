@@ -1,10 +1,10 @@
-"""Middleware для логирования входящих запросов и исходящих ответов.
+"""Middleware для логирования входящих запросов и исходящих ответов (pure ASGI).
 
 Логирует метод запроса, URL, тело запроса (если включено), статус ответа,
 время обработки и тело ответа (если включено). Поддерживает обработку
 сжатых данных (gzip).
 
-design: logging не нужен headers modification, только
+Design: logging не нужен headers modification, только
 консольный output. Pure ASGI:
 - Extract method/path из scope.
 - Read body из scope['state']['body'] (pattern) если
@@ -91,7 +91,7 @@ class InnerRequestLoggingMiddleware:
             if "multipart/form-data" not in content_type:
                 await self._get_request_body(scope, receive)
 
-        # critical: response capture через send_wrapper
+        # Critical: response capture через send_wrapper
         # (для log_response_body если log_body=True).
         response_status: dict[str, int] = {"status": 0}
         response_chunks: list[bytes] = []
@@ -138,7 +138,7 @@ class InnerRequestLoggingMiddleware:
     async def _get_request_body(self, scope: Scope, receive: Receive) -> bytes:
         """Получение и логирование тела запроса с ограничением по размеру.
 
-        использует cached body из state['body'] (если
+        Использует cached body из state['body'] (если
         RequestBodyCacheMiddleware закешировал). Fallback на
         receive() loop.
 

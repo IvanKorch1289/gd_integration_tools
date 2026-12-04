@@ -1,4 +1,4 @@
-"""Unit tests for src.backend.core.config.features.sprints_18_21 (T1.3.20 split)."""
+"""Unit tests for src.backend.core.config.features.sprints_18_21 (split)."""
 
 from __future__ import annotations
 
@@ -81,7 +81,7 @@ class TestSprints1821FlagsComposition:
         from src.backend.core.config.features import FeatureFlags
 
         mro_names = [c.__name__ for c in FeatureFlags.__mro__]
-        # 22 mixins в MRO (после T1.3.20 sprints_18_21)
+        # 22 mixins в MRO
         for cls in (
             "AuthFlags",
             "SecurityFlags",

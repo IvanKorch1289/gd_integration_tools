@@ -1,4 +1,4 @@
-"""AuthTokenMixin — token issuance + revocation mixin.
+"""AuthTokenMixin — token issuance + revocation mixin (split).
 
 Extracted из :mod:`facade` (615 LOC god-object → split per
 single-responsibility):
@@ -44,7 +44,7 @@ class AuthTokenMixin:
         method: str = "jwt",
         extra_claims: dict[str, Any] | None = None,
     ) -> tuple[str, int]:
-        """mint a new JWT for the given subject (token issuance).
+        """Mint a new JWT for the given subject (token issuance).
 
         Wraps :func:`jwt_backend.encode` and merges standard claims
         (``sub``, ``tenant_id``, ``groups``, ``capabilities``, ``auth_method``).
@@ -89,7 +89,7 @@ class AuthTokenMixin:
             raise RuntimeError(f"issue_token failed: {exc}") from exc
 
     async def revoke_token(self, jti: str) -> bool:
-        """revoke a JWT by jti (blacklist).
+        """Revoke a JWT by jti (blacklist).
 
         Adds the jti to the blacklist via :class:`SecurityFacade`. Returns
         ``True`` on success. Fail-closed: any error in the blacklist layer
@@ -109,7 +109,7 @@ class AuthTokenMixin:
         if not jti:
             raise ValueError("revoke_token: jti must be non-empty")
         try:
-            # см. _is_blacklisted — DI provider вместо inline services import.
+            # См. _is_blacklisted — DI provider вместо inline services import.
             from src.backend.core.di.providers.auth import get_security_facade_provider
 
             facade = get_security_facade_provider()

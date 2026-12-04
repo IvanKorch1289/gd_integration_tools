@@ -55,7 +55,7 @@ _logger = get_logger("dsl.fs_directory_scan")
 
 
 class _DeprecationAuditEmitted:
-    """per-process guard чтобы emit audit только один раз.
+    """Per-process guard чтобы emit audit только один раз.
 
     Простой once-per-process boolean guard (``_emitted: bool``).
     Best-effort signal для audit-event, не более (no counter, no set).
@@ -116,7 +116,7 @@ class DirectoryScanProcessor(BaseProcessor):
         self._sort_by = sort_by
         self._result_property = result_property
 
-        # emit DeprecationWarning при инстанциировании.
+        # Emit DeprecationWarning при инстанциировании.
         warnings.warn(
             (
                 "DirectoryScanProcessor is deprecated since Sprint 172 "
@@ -195,7 +195,7 @@ class DirectoryScanProcessor(BaseProcessor):
                 effective_pattern = "**/" + effective_pattern
 
         # FilteredDirectoryScanProcessor возвращает sorted list of strings.
-        # async-safe (asyncio.to_thread + asyncio.wait_for).
+        # Async-safe (asyncio.to_thread + asyncio.wait_for).
         inner = FilteredDirectoryScanProcessor(
             directory=path,
             pattern=effective_pattern,

@@ -127,7 +127,7 @@ class TestCoreDomainModelsPackage:
         assert "infrastructure.database.models" not in rule_engine_text
 
     def test_shim_reexports_with_warning(self) -> None:
-        """shims hard deleted, canonical path is the only one."""
+        """Shims hard deleted, canonical path is the only one."""
         # After W5, old path does NOT exist
         from pathlib import Path
 

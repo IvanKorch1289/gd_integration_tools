@@ -1,4 +1,4 @@
-"""Tests для S59 W3 — Rate limiting для /auth/login.
+"""Tests для Rate limiting для /auth/login.
 
 Coverage:
 * IP-based rate limit (5/min default);

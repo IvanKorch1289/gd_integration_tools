@@ -76,7 +76,7 @@ class TestClassification:
     def test_svc_get_classified_user_data(self) -> None:
         """``svc.get(signal_id)`` → user-data (service-locator pattern).
 
-        Regression test для bug найденного в cycle 158+ post-fix:
+        Regression test для bug найденного в post-fix:
         ``receiver_str == "svc"`` не работало когда unparse дает ``"svc.get"``.
         Fix: bare extraction ``removesuffix(".get")`` + endswith ``service``.
         """
@@ -146,7 +146,7 @@ class TestOutputFormat:
         )
 
     def test_classification_distribution(self) -> None:
-        """P measurement: most should be infra-registry."""
+        """По замерам большинство должно быть infra-registry."""
         rows = mod.collect_all_callsites()
         by_type = {}
         for r in rows:

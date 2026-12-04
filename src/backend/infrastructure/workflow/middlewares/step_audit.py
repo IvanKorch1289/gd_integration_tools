@@ -1,6 +1,4 @@
-"""class:`StepAuditMiddleware` → ClickHouse workflow_step_log.
-
-Wave ````.
+""":class:`StepAuditMiddleware` → ClickHouse workflow_step_log.
 
 Middleware для оборачивания выполнения workflow-шагов:
 * записывает event (workflow_id, step_id, step_name, correlation_id, tenant_id,

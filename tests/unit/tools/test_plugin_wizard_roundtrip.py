@@ -28,7 +28,7 @@ import pytest
 
 _ROOT = Path(__file__).resolve().parents[3]
 
-# import default-constraint helper at module level для DRY
+# Import default-constraint helper at module level для DRY
 # (все тесты используют ``_default_requires_core()`` вместо хардкоженного
 # ``">=22.0,<23"`` который не соответствует semver-схеме ``0.20.0``).
 sys.path.insert(0, str(_ROOT))
@@ -217,7 +217,7 @@ def test_write_scaffold_default_requires_core_matches_wizard(
 ) -> None:
     """Default ``requires_core`` — синхронизировано с pyproject.toml::version.
 
-    wizard читает ``[project].version`` из ``pyproject.toml``
+    Wizard читает ``[project].version`` из ``pyproject.toml``
     и формирует ``">=X.Y,<X.(Y+1)"``. Не хардкодим значение (был баг
     ``">=22.0,<23"`` не соответствующий semver-схеме ``0.20.0``).
     """
@@ -287,7 +287,7 @@ def test_wizard_output_is_accepted_by_canonical_manifest_facade(
     assert manifest.description == "Facade compat"
 
     # is_compatible_with_core — facade-метод; PEP 440 specifier парсится.
-    # default constraint теперь синхронизирован с core
+    # Default constraint теперь синхронизирован с core
     # ``0.20.x`` semver-схемой (а не хардкоженный ``">=22.0,<23"``).
     expected_constraint = _default_requires_core()
     # Извлекаем minor из constraint вида ">=X.Y,<X.(Y+1)".

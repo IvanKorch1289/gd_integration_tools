@@ -1,4 +1,6 @@
-"""Каждая фаза — async функция с сигнатурой ``async def _phase_*(app: FastAPI) -> None``.
+"""Extracted startup phases из `startup.py` (584 → thin orchestrator).
+
+Каждая фаза — async функция с сигнатурой ``async def _phase_*(app: FastAPI) -> None``.
 Оркестратор (``startup.run_startup``) итерирует список фаз в порядке зависимостей.
 
 Группировка:

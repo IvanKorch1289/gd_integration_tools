@@ -162,7 +162,7 @@ class BrowserCookieStore:
         if not cookies:
             return
         key = self._make_key(tenant_id, user_id, domain)
-        # deduplicate — only write if cookies actually changed
+        # Deduplicate — only write if cookies actually changed
         # since last save. Avoids redundant Redis writes on every nav
         # event when browser context didn't accumulate new cookies.
         new_payload = json.dumps(

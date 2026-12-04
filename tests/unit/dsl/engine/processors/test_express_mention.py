@@ -1,6 +1,6 @@
 """Tests for src.backend.dsl.engine.processors.express.mention.
 
-T3 coverage sprint: тесты для ``ExpressMentionProcessor.__init__``
+Тесты для ``ExpressMentionProcessor.__init__``
 (validation) и ``process`` (mention creation per type).
 """
 

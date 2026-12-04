@@ -1,8 +1,9 @@
 """Smoke-тесты для perf-gate baseline и CLI.
 
-K3 Sprint-2 (S1-T4): подтверждает базовую работоспособность
+(S1-T4): подтверждает базовую работоспособность
 tests/perf/baseline.json и CLI tools/perf_gate.py без запуска backend.
 
+Добавлены тесты для baseline-режима (--baseline flag) и
 feature-flag перехода `perf_gate_strict` warn-only → blocking.
 """
 

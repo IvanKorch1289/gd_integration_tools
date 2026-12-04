@@ -100,7 +100,7 @@ def register_app_state(app: FastAPI) -> None:
     app.state.slo_tracker = SLOTracker()
     app.state.pool_monitor = PoolMonitor()
     app.state.langfuse_client = LangFuseClient()
-    # единый security-wired AIGateway singleton (L5 Security Chain).
+    # Единый security-wired AIGateway singleton (L5 Security Chain).
     # Регистрация в composition root гарантирует, что production
     # AIGatewayProductionWiringError никогда не сработает
     # на composition-root singleton. См. SPRINT_PLAN_9_10.md.
@@ -144,7 +144,7 @@ def register_app_state(app: FastAPI) -> None:
     # silent skip log-warning при пустых URL приводил к регистрации
     # AuthorizationGateway с пустой policies chain → LLM policy-gate работал
     # только в fail-closed capability-check. На prod-профиле это становится
-    # разрешает prod запуск с engine_enabled=True, но без фактически
+    # Разрешает prod запуск с engine_enabled=True, но без фактически
     # работающих policy-движков. Каждый движок по-прежнему опционален
     # (OPA-only / Casbin-only — валидные конфигурации), но ОБА пустыми
     # быть не могут.
@@ -223,7 +223,7 @@ def register_app_state(app: FastAPI) -> None:
         policies=tuple(auth_policies),
     )
 
-    # durable WatermarkStore — выбор бэкенда (memory/postgres) по
+    # Durable WatermarkStore — выбор бэкенда (memory/postgres) по
     # ``WatermarkSettings``. PG-вариант берёт главный session_manager;
     # memory не требует БД и пригоден для dev_light/тестов.
     from src.backend.core.config.services.watermark import (

@@ -1,4 +1,4 @@
-"""Unit-тесты service.toml loader + ServiceDSLRegistry (K3 W5 S3)."""
+"""Unit-тесты service.toml loader + ServiceDSLRegistry (S3)."""
 
 from __future__ import annotations
 

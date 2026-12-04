@@ -1,4 +1,4 @@
-"""pilot batch — YAML round-trip тесты для 4 новых builder-методов.
+"""Pilot batch — YAML round-trip тесты для 4 новых builder-методов.
 
 Покрывает: ``webhook_verify``, ``jsonpath``, ``convert_units``, ``parse_ics``.
 """

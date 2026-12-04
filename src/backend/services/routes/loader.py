@@ -181,7 +181,7 @@ class RouteLoader:
         # (K-ARCH-3). None → попытаться прочитать из feature_flags.
         self._strict_capabilities = strict_capabilities
         self._loaded: dict[str, LoadedRoute] = {}
-        # workflow version checking
+        # Workflow version checking
         self._installed_workflows = installed_workflows or {}
 
     @property
@@ -450,7 +450,7 @@ class RouteLoader:
         )
 
         # ── Регистрация pipelines через registrar
-        # extract route_overrides из manifest.transport (если есть)
+        # Extract route_overrides из manifest.transport (если есть)
         # и пробрасываем 4-м аргументом в registrar.
         route_overrides: dict[str, Any] | None = None
         if manifest.transport is not None:
@@ -524,26 +524,26 @@ class RouteLoader:
     ) -> None:
         """Дублирует декларацию capability роута под его YAML ``route_id``.
 
-        . Декларация capability роута делается под
-                ``manifest.name`` (TOML ``name``), а runtime-проверка идёт под
-                ``pipeline.route_id`` (YAML ``route_id``). Для большинства роутов
-                строки совпадают, но не для всех:
+        Декларация capability роута делается под
+        ``manifest.name`` (TOML ``name``), а runtime-проверка идёт под
+        ``pipeline.route_id`` (YAML ``route_id``). Для большинства роутов
+        строки совпадают, но не для всех:
 
-                - ``routes/composition_demo``: ``name="composition_demo"``,
-                  YAML ``route_id: composition.demo``;
-                - ``routes/jupyter_hub_run``: ``name="jupyter_hub_run"``, а
-                  fragment'ы ``run_file``/``run_inline`` имеют свои
-                  ``route_id`` (``jupyter_hub_run_file`` / ``jupyter_hub_run_inline``).
+        - ``routes/composition_demo``: ``name="composition_demo"``,
+          YAML ``route_id: composition.demo``;
+        - ``routes/jupyter_hub_run``: ``name="jupyter_hub_run"``, а
+          fragment'ы ``run_file``/``run_inline`` имеют свои
+          ``route_id`` (``jupyter_hub_run_file`` / ``jupyter_hub_run_inline``).
 
-                Без алиаса DSL-шаги (S3, cache) в таких роутах получали бы
-                ``CapabilityDeniedError`` на capability, которую роут объявил и
-                которой владеет по праву. Алиас копирует **ту же** декларацию
-                (тот же scope) под runtime-идентификатор — право роута не
-                расширяется, scope остаётся ограниченным.
+        Без алиаса DSL-шаги (S3, cache) в таких роутах получали бы
+        ``CapabilityDeniedError`` на capability, которую роут объявил и
+        которой владеет по праву. Алиас копирует **ту же** декларацию
+        (тот же scope) под runtime-идентификатор — право роута не
+        расширяется, scope остаётся ограниченным.
 
-                Ошибка алиаса не должна ломать загрузку роута: основная
-                декларация уже выполнена, а отсутствие алиаса приведёт к
-                fail-closed (DENY) на конкретном шаге, что видно в логах.
+        Ошибка алиаса не должна ломать загрузку роута: основная
+        декларация уже выполнена, а отсутствие алиаса приведёт к
+        fail-closed (DENY) на конкретном шаге, что видно в логах.
         """
         if not manifest.capabilities:
             return

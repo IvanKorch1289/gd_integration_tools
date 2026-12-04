@@ -1,5 +1,6 @@
 """DeleteDataSubject orchestrator — main entry point для privacy lifecycle.
 
+Извлечено из ``core/privacy/delete_data_subject.py``
 (691 LOC god-module).
 
 Координирует erasure across PostgreSQL, Redis, S3, Qdrant, LangMem adapters

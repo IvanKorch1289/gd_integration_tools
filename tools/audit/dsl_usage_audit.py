@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""DSL Usage Audit — (PLAN.md V22 §).
+"""DSL Usage Audit — (PLAN.md V22).
 
 Собирает статистику использования DSL процессоров:
 - top-20 steps (по частоте использования в маршрутах);

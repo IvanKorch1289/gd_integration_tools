@@ -11,7 +11,7 @@ from src.backend.infrastructure.sinks.sms_sink import SmsSink
 
 
 class TestSmsSinkConstruction:
-    """валидация провайдера + поля."""
+    """Валидация провайдера + поля."""
 
     def test_default_kind_is_sms(self) -> None:
         s = SmsSink(sink_id="t", provider="smsru", api_id="x")

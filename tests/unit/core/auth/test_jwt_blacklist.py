@@ -8,7 +8,7 @@
     * revoke_before_time идемпотентен с MAX-семантикой (advisor pt 3:
       повторный вызов с меньшим threshold не rollback'ает barrier).
     * Без barrier (Redis пуст) is_iat_revoked → False.
-    * Per-jti revoke / is_revoked продолжают работать после S18 W4 расширения.
+    * Per-jti revoke / is_revoked продолжают работать после расширения.
 """
 
 from __future__ import annotations
@@ -124,7 +124,7 @@ class TestIsIatRevoked:
 
 
 class TestPerJtiUnchanged:
-    """не должна сломать существующий per-jti path."""
+    """Не должна сломать существующий per-jti path."""
 
     async def test_per_jti_revoke_and_check(self) -> None:
         redis = _FakeRedis()

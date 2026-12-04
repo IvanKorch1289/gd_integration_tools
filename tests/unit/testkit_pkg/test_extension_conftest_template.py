@@ -69,5 +69,5 @@ def test_dbsnapshot_dataclass_immutable() -> None:
 def test_s3_client_skips_without_boto3(monkeypatch) -> None:
     """Без ``boto3`` фикстура ``s3_client`` → pytest.skip (не ImportError)."""
     # Проверяем тело функции через прямой вызов pytest.skip-логики.
-    # Полное e2e-покрытие — в S10 K5 plugin-dev-mode (extension integration).
+    # Полное e2e-покрытие — в plugin-dev-mode (extension integration).
     assert callable(s3_mock_module.s3_client)

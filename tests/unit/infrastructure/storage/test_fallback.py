@@ -85,7 +85,7 @@ def _make_storage(
     _configure(presigned_mock, presigned_return, presigned_raises)
     s.presigned_url = presigned_mock
 
-    # production method is ``health`` (not ``healthcheck``).
+    # Production method is ``health`` (not ``healthcheck``).
     # Production returns ``HealthResult`` (mode is Literal, not enum).
     from src.backend.infrastructure.clients.base_connector import HealthResult
 
@@ -297,7 +297,7 @@ def test_supports_presigned_delegates_to_primary() -> None:
 
 @pytest.mark.asyncio
 async def test_healthcheck_primary_ok() -> None:
-    # production has ``health`` (not ``healthcheck``),
+    # Production has ``health`` (not ``healthcheck``),
     # returns ``HealthResult`` (not bool).
     primary = _make_storage(healthcheck_return=True)
     secondary = _make_storage(healthcheck_return=False)
@@ -311,7 +311,7 @@ async def test_healthcheck_primary_fail_secondary_ok() -> None:
     primary = _make_storage(healthcheck_raises=ConnectionError("S3"))
     secondary = _make_storage(healthcheck_return=True)
     fb = FallbackObjectStorage(primary, secondary)
-    # production method is ``health``, returns HealthResult.
+    # Production method is ``health``, returns HealthResult.
     # When primary fails but secondary succeeds, status is "degraded"
     # (not "ok") — system is operational via fallback.
     result = await fb.health()

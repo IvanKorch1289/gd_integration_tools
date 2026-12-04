@@ -1,4 +1,4 @@
-"""fact-check fixes: regression tests.
+"""Fact-check fixes: regression tests.
 
 Tests for:
 1. enforced_invoke.py security sync — tool_name mandatory + S209 fail-closed.

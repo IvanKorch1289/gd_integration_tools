@@ -59,7 +59,7 @@ def plugin_hot_swap(
 
         # PluginLoaderV11 живёт в app.state — поднимаем минимальное
         # bootstrap-окружение, чтобы CLI мог дотянуться до loader.
-        # В Sprint 7 — stub: ищем app.state.plugin_loader_v11, если
+        # Stub: ищем app.state.plugin_loader_v11, если
         # приложение уже запущено. Иначе создаём свежий loader для
         # in-tree скана.
         loader = None
@@ -123,7 +123,7 @@ def plugin_serve(
     port: int = typer.Option(8001, "--port", help="Порт backend dev-сервера"),
     watch: bool = typer.Option(False, "--watch", help="Hot-reload через watchfiles"),
 ) -> None:
-    """запуск local dev-сервера с одним плагином."""
+    """Запуск local dev-сервера с одним плагином."""
     from importlib import util as _util  # noqa: PLC0415
 
     pds_path = Path(__file__).resolve().parent / "tools" / "plugin_dev_server.py"
@@ -154,7 +154,7 @@ def plugin_publish(
     skip_cosign: bool = typer.Option(False, "--skip-cosign"),
     skip_upload: bool = typer.Option(False, "--skip-upload"),
 ) -> None:
-    """bundle + SBOM + cosign + upload плагина."""
+    """Bundle + SBOM + cosign + upload плагина."""
     from tools.publish_plugin import PublishConfig  # noqa: PLC0415
     from tools.publish_plugin import run as publish_run
 

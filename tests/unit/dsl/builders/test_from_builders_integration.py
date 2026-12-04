@@ -1,9 +1,9 @@
 """DSL integration tests для 12+ from_* builders.
 
-Pre-: ``RouteBuilder`` had ``__slots__=`` без ``__init__``, builders
-ломались. Post- fix builders work, но **НЕ** integration-tested.
+Раньше: ``RouteBuilder`` had ``__slots__=()`` без ``__init__``, builders
+ломались. Post-S97 W1 fix builders work, но **НЕ** integration-tested.
 
-тесты для топ-5 builders (from_cdc, from_kafka, from_rabbit,
+Тесты для топ-5 builders (from_cdc, from_kafka, from_rabbit,
 from_file, from_webhook) + comprehensive chainable test — реальный DSL
 integration через RouteBuilder (НЕ _FakeRouteBuilder).
 """
@@ -156,7 +156,7 @@ def test_build_pipeline_after_chain() -> None:
     assert len(pipeline.processors) == 2
 
 
-# ──: gRPC server-streaming (TD-011 partial) ─────────────────
+# ── gRPC server-streaming (TD-011 partial) ─────────────────
 
 
 def test_route_builder_from_grpc_stream() -> None:

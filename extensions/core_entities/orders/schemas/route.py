@@ -1,5 +1,6 @@
 """route_schemas для Order.
 
+Moved from src/backend/schemas/route_schemas/orders.py
 to extensions/core_entities/orders/schemas/route.py per master prompt v8 P2-10.
 """
 

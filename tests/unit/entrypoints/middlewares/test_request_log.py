@@ -1,4 +1,4 @@
-"""Unit tests for InnerRequestLoggingMiddleware."""
+"""Unit tests for InnerRequestLoggingMiddleware (pure ASGI)."""
 
 from __future__ import annotations
 
@@ -54,7 +54,7 @@ def _make_receive(body: bytes = b""):
 
 
 class TestInnerRequestLoggingMiddleware:
-    """Tests for :class:`InnerRequestLoggingMiddleware`."""
+    """Tests for :class:`InnerRequestLoggingMiddleware` (pure ASGI)."""
 
     @pytest.fixture
     def middleware(self) -> InnerRequestLoggingMiddleware:
@@ -248,7 +248,7 @@ class TestInnerRequestLoggingMiddleware:
 
 
 class TestInnerRequestLoggingMiddlewarePureASGI:
-    """pure ASGI regression-тесты для InnerRequestLoggingMiddleware."""
+    """Pure ASGI regression-тесты для InnerRequestLoggingMiddleware."""
 
     @pytest.fixture
     def middleware(self) -> InnerRequestLoggingMiddleware:

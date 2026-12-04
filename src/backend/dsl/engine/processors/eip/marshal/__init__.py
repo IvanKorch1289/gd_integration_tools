@@ -1,4 +1,4 @@
-"""EIP marshal processors package.
+"""EIP marshal processors package (decomp from marshal.py 494 LOC).
 
 8 classes + 3 helpers decomposed в 3 files (per concern):
 - ``base.py``: DataFormat (base, 4 methods)

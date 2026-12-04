@@ -1,4 +1,4 @@
-"""Unit-тесты MultiQueryRetriever (wave:s19/k4-w6-adaptive-rag-strategy-finale).
+"""Unit-тесты MultiQueryRetriever.
 
 Проверяет:
 1. retrieve() с валидным query возвращает MultiQueryResult.

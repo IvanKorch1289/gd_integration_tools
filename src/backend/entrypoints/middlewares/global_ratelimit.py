@@ -1,9 +1,9 @@
 """Global ASGI rate-limit middleware (per-route + per-tenant extension).
 
 История:
-    *: scaffold с
+    *: Scaffold с
       feature-flag default-OFF + FakeRateLimitChecker.
-    *: расширение
+    *: Расширение
       per-route override (path-prefix dict) + tenant-aware identifier
       (приоритет X-Tenant-ID → fallback client.host) +
       :class:`RedisRateLimitChecker` adapter для fastapi-limiter

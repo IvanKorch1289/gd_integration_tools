@@ -1,6 +1,6 @@
 """Единый tenant-контекст: ``core.tenancy.TenantContext`` ↔ ``CapabilityTenant``.
 
-Аудит, находка Z-07 (план улучшений P1-4/P1-5):
+Аудитная находка Z-07 (план улучшений P1-4/P1-5):
 
 * ``core.tenancy.TenantContext`` **не умел** нести ``principal_id`` — отсюда
   workaround в фасаде: в tenant-ContextVar клался ``CapabilityTenant``

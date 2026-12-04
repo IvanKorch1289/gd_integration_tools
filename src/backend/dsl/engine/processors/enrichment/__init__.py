@@ -1,4 +1,4 @@
-"""Enrichment processors package.
+"""Enrichment processors package (decomp from enrichment.py 523 LOC).
 
 8 processor classes decomposed в 5 files (per enrichment type):
 - ``geo_ip.py``: GeoIpProcessor

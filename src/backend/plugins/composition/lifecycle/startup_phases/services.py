@@ -1,4 +1,4 @@
-"""services startup phases.
+"""Services startup phases.
 
 Phases:
 
@@ -200,7 +200,7 @@ async def phase_watchers(app: FastAPI) -> None:
     )
 
     await start_dsl_yaml_watcher(app)
-    # логируем успешный старт watcher'а для operational
+    # Логируем успешный старт watcher'а для operational
     # observability (без этого нет visibility в "watcher up" events).
     _logger.info(
         "startup.phase.watchers.completed",
@@ -219,7 +219,7 @@ async def phase_plugin_loader(app: FastAPI) -> None:
         await loader.discover_and_load()
 
         app.state.plugin_loader = loader
-        # успешный load плагинов — критический checkpoint.
+        # Успешный load плагинов — критический checkpoint.
         # Раньше logging был только при исключении, успех был silent.
         _logger.info(
             "startup.phase.plugin_loader.completed",

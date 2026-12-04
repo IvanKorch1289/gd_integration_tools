@@ -72,7 +72,7 @@ class AuthorizationFacade:
     def gateway(self) -> Any:
         """Lazy accessor для AuthorizationGateway.
 
-        раньше здесь возвращался **класс**
+        Раньше здесь возвращался **класс**
         ``AuthorizationGateway``, а не инстанс. Класс — ``Protocol``,
         поэтому ``self.gateway.check(subject, action, resource, ...)``
         уходил в unbound-вызов и падал с
@@ -369,7 +369,7 @@ class AuthorizationFacade:
     ) -> AuthDecision:
         """Cookie session verification (S202 audit fix).
 
-        stub возвращал всегда False. S202: реализует Redis-backed
+        Stub возвращал всегда False. S202: реализует Redis-backed
         session lookup. Sessions хранятся как JSON под ключом
         ``session:{session_id}`` с TTL.
 

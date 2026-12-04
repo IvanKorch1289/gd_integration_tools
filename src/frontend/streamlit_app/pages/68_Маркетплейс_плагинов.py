@@ -80,7 +80,7 @@ if not filtered:
     st.stop()
 
 
-# ──────────────: tabs (Inventory / Dependency Graph) ─
+# ────────────── tabs (Inventory / Dependency Graph) ─
 
 tabs = st.tabs(["Inventory", "Граф зависимостей"])
 

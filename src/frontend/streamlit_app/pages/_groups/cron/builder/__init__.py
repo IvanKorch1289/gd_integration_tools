@@ -19,7 +19,6 @@ Streamlit page ``13_Cron_Builder.py`` (149 LOC) — visual builder
 Streamlit-discoverable entry-point'ом, теперь thin wrapper, делегирующий
 в :func:`render` ниже.
 
-**Wave**: ````.
 """
 
 from __future__ import annotations

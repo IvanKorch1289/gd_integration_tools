@@ -1,4 +1,4 @@
-"""Unit-тесты :class:`PIIMasker` (A K1 W4).
+"""Unit-тесты :class:`PIIMasker`.
 
 Покрывают:
 

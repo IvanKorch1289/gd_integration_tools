@@ -1,7 +1,5 @@
 """Unit-тесты FallbackCache: Redis → cachetools.TTLCache graceful degrade.
 
-Wave: ````.
-
 Покрытие:
 * Get/Set через Redis (golden path) — degraded=False.
 * Redis ConnectionError → fallback на TTLCache; degraded=True.

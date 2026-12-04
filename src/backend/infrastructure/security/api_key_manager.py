@@ -48,7 +48,7 @@ class APIKeyInfo:
 class APIKeyManager:
     """Менеджер ротации API-ключей.
 
-    Хранит ключи в Redis (хешированные Argon2id —).
+    Хранит ключи в Redis (хешированные Argon2id).
     Backward-compat: legacy SHA-256 hashes принимаются через
     :class:`APIKeyAuth.verify` (grace period ~2 спринта).
     Grace period: старый ключ валиден N секунд после ротации.
@@ -116,8 +116,8 @@ class APIKeyManager:
             APIKeyInfo если ключ валиден, None если нет.
 
         Notes:
-            Pre-: SHA-256 hash сравнивается с stored SHA.
-            stored hash — Argon2 PHC (новый) или SHA-256 hex
+            Раньше: SHA-256 hash сравнивается с stored SHA.
+            Сейчас: stored hash — Argon2 PHC (новый) или SHA-256 hex
             (legacy). Verify делегирует :class:`APIKeyAuth.verify`.
 
         """
@@ -227,9 +227,9 @@ class APIKeyManager:
             Сгенерированный raw API-ключ (показывается клиенту ОДИН раз).
 
         Notes:
-            stored hash = Argon2id PHC string (с per-key salt).
+            Stored hash = Argon2id PHC string (с per-key salt).
             Verify path остаётся backward-compat с legacy SHA-256.
-            pre-creation strength gate — generated random
+            Pre-creation strength gate — generated random
             key (~258 bits entropy) → обязательно pass validate_strength
             (defensive: в случае secrets.token_urlsafe change-of-behavior,
             system НЕ создаст weak key).
@@ -239,7 +239,7 @@ class APIKeyManager:
 
         # 1. Generate key.
         raw_key = f"gd_{secrets.token_urlsafe(32)}"
-        # 2.: pre-creation strength gate (defensive).
+        # 2. Pre-creation strength gate (defensive).
         strength: StrengthReport = APIKeyAuth.validate_strength(raw_key)
         if not strength.is_acceptable:
             # Should NEVER happen (secrets.token_urlsafe = 32 random bytes).
@@ -317,7 +317,7 @@ class APIKeyManager:
             Новый raw API-ключ или None если клиент не найден.
 
         Notes:
-            новый hash — Argon2id. Старый (даже если был Argon2)
+            Новый hash — Argon2id. Старый (даже если был Argon2)
             остаётся в ``prev_key_hash`` для grace period.
 
         """
@@ -336,7 +336,7 @@ class APIKeyManager:
             old_hash = key_data["key_hash"]
 
             new_raw = f"gd_{secrets.token_urlsafe(32)}"
-            # pre-creation strength gate (defensive — same
+            # Pre-creation strength gate (defensive — same
             # gate as create_client_key).
             from src.backend.core.auth.api_key_backend import APIKeyAuth, StrengthReport
 

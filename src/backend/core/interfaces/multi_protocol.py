@@ -147,7 +147,7 @@ class LoggerProtocol(Protocol):
 
     Реализация: ``infrastructure.logging.structlog_backend``
     (``external_apis.logging_service`` deprecated since
-    больше не используется как DI-источник).
+    Больше не используется как DI-источник).
     """
 
     def debug(self, msg: str, *args: Any, **kwargs: Any) -> None:

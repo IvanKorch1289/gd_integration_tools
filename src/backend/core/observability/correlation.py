@@ -110,7 +110,7 @@ def new_correlation_id() -> str:
 def set_correlation_id(correlation_id: str) -> None:
     """Установить correlation_id (alias для :func:`set_correlation_context`).
 
-    compat-shim для callers (например,
+    Compat-shim для callers (например,
     :class:`services.observability.facade.ObservabilityFacade.set_correlation_id`),
     которые хотят установить только correlation_id без request_id/tenant_id.
     Делегирует в :func:`set_correlation_context` с единственным параметром.
@@ -126,16 +126,16 @@ def set_correlation_id(correlation_id: str) -> None:
 def start_span(name: str, attributes: dict[str, Any] | None = None) -> Any:
     """Tracing span context manager (REAL fix after fb16f5d4 sham).
 
-    carryover (ADR-NEW-21) — declared as no-op until
-    OTel SDK wired. commit `fb16f5d4` claimed to fix this
+    Carryover (ADR-NEW-21) — declared as no-op until
+    OTel SDK wired. Commit `fb16f5d4` claimed to fix this
     but only added test stubs without modifying source (verified by
-    critic review). This commit is the actual fix.
+    Critic review). This commit is the actual fix.
 
     При configured TracerProvider (``infrastructure/observability/otel/setup.py``)
     — returns real :class:`opentelemetry.trace.Span` через
     :func:`start_as_current_span`. При отсутствии SDK или non-initialized
     TracerProvider — fallback ``yield None`` для backward-compat с
-    pre-Sprint-36 callers (4 файла: ``services/observability/facade.py:84-91``
+    callers (4 файла: ``services/observability/facade.py:84-91``
     и др.).
 
     Args:
@@ -147,8 +147,8 @@ def start_span(name: str, attributes: dict[str, Any] | None = None) -> Any:
         иначе ``None`` (no-op fallback).
 
     See Also:
-        - sham-fix commit ``fb16f5d4`` (reverted-only-via-test).
-        - retrospective: ``docs/compose/reports/2026-08-05-s182-...``
+        - Sham-fix commit ``fb16f5d4`` (reverted-only-via-test).
+        - Retrospective: ``docs/compose/reports/2026-08-05-s182-...``
 
     """
     try:

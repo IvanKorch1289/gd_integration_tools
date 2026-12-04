@@ -1,5 +1,6 @@
 """Capability-checked facade для IO indexers (lazy proxy).
 
+Refactor: convert direct re-export to ``__getattr__``-based lazy
 proxy.
 """
 

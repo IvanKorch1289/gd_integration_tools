@@ -7,7 +7,7 @@
 * :class:`RagInvalidationBus` — pub/sub-канал для invalidate_by_tag.
 
 Изолированный пакет: НЕ пересекается со старыми ``infrastructure/cache/``
-и ``services/ai/semantic_cache.py``. будут наращивать поверх.
+и ``services/ai/semantic_cache.py``. Будут наращивать поверх.
 """
 
 from src.backend.infrastructure.cache.rag.exact import L1ExactCache

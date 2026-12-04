@@ -8,7 +8,7 @@ Data source: Redis stream (per :func:`services.audit.replay_query.list_audit_rec
 NOT equivalent to ``/admin/workflow-audit/events`` (ClickHouse audit table,
 different schema).
 
-closes Phase C HTTP-migration for ``list_audit_records``
+Closes Phase C HTTP-migration for ``list_audit_records``
 facade symbol. Параллельно с commit `b348392b` который closed
 ``list_recent_trace_events`` (dead code).
 """

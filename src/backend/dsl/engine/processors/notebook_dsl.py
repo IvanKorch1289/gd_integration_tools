@@ -74,7 +74,7 @@ class NotebookDSLProcessor(BaseProcessor):
         self._output_format = output_format
         self._user_name = user_name
         self._timeout = timeout_seconds
-        # singleton via DI (lazy).
+        # Singleton via DI (lazy).
         self._svc: NotebookExecutionService | None = None
 
     def _get_service(self) -> NotebookExecutionService:

@@ -42,7 +42,7 @@ class CapabilityFacade:
     def gate(self) -> Any:
         """Lazy accessor для CapabilityGate singleton.
 
-        раньше создавался **свой** экземпляр
+        Раньше создавался **свой** экземпляр
         ``CapabilityGate()``, не тот же, в который loader'ы декларируют
         capability роутов/плагинов. Из-за split-brain декларации
         роутов не были видны runtime-проверкам вообще. Теперь —

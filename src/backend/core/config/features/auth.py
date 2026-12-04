@@ -1,15 +1,7 @@
-"""Auth feature-flags (T1.3.1 split from core.config.features.__init__).
+"""Флаги функциональности: аутентификация (mTLS, mobile JWT).
 
-Извлечено 2 K1 — Auth flags (epic, T1.3.1 PR). Pattern: each
-domain имеет свой ``<Domain>Flags(BaseSettings)`` subclass. ``__init__.py``
-композирует их через multiple inheritance в единый ``FeatureFlags`` class
-с сохранением public API (``feature_flags.X``).
-
-Future T1.3.1+ extensions (deferred):
-- authz_gateway_enabled
-- tenant_token_budget_enabled (S9)
-- route_authz_requires_permission
-- ai_pii_tokenizer_enabled (PII adjacent)
+Поля — default-OFF; переменная окружения = ``FEATURE_<ИМЯ_ПОЛЯ>``.
+Миксин ``AuthFlags`` входит в :class:`FeatureFlags` через множественное наследование.
 """
 
 from __future__ import annotations
@@ -19,18 +11,7 @@ from pydantic_settings import BaseSettings, SettingsConfigDict
 
 
 class AuthFlags(BaseSettings):
-    """Auth (+3). Owner: K1 Auth.
-
-    P, извлечено из monolithic ``core.config.features.FeatureFlags``
-    для eventual multi-inheritance split (9 доменов, 10 PRs).
-
-    Re-export в ``__init__.py``:
-        from src.backend.core.config.features.auth import AuthFlags
-        class FeatureFlags(AuthFlags, ...):
-            ...
-
-    Env-var prefix: ``FEATURE_`` (inherited from parent pydantic-settings config).
-    """
+    """Аутентификация (mTLS, mobile JWT) — mixin :class:`FeatureFlags`."""
 
     model_config = SettingsConfigDict(env_prefix="FEATURE_", extra="forbid")
 
@@ -41,7 +22,7 @@ class AuthFlags(BaseSettings):
         default=False,
         title="Auth: mTLS client certificate authentication",
         description=(
-            "S68 W1. Owner: K1 Auth. mTLS client-cert аутентификация "
+            "mTLS client-cert аутентификация "
             "на entrypoints. default-OFF: требует CA-bundle конфигурации "
             "на ingress; включать только после K1 mTLS-test прогонов."
         ),
@@ -49,12 +30,12 @@ class AuthFlags(BaseSettings):
 
     # mobile_jwt_enabled (ADR-0262/ADR-0264). Phase 1
     # skeleton. Default OFF keeps current demo-fail-closed production path.
-    # revocation + per-device rate limit. Phase 3: OWASP review.
+    # Phase 2: revocation + per-device rate limit. Phase 3: OWASP review.
     mobile_jwt_enabled: bool = Field(
         default=False,
         title="Auth: mobile JWT authentication (ADR-0262/ADR-0264)",
         description=(
-            "S46 W1 (cycle 261). Owner: K1 Auth. Phase 1 skeleton; "
+            "Phase 1 skeleton; "
             "default-OFF сохраняет текущий fail-closed demo-путь. "
             "Phase 2: revocation + per-device rate limit. "
             "Phase 3: OWASP review перед prod-включением."
@@ -69,7 +50,7 @@ class AuthFlags(BaseSettings):
         default=False,
         title="Auth: mobile JWT Phase 2 protections (revocation + rate limit)",
         description=(
-            "C2 (ledger, 2026-09-04). Owner: K1 Auth. Opt-in; включать "
+            "C2 (ledger, 2026-09-04). Opt-in; включать "
             "ВМЕСТЕ с mobile_jwt_enabled в production. "
             "RedisRevocationStore fail-CLOSED при Redis outage."
         ),

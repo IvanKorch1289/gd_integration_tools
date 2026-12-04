@@ -15,7 +15,7 @@ class GuardrailsThresholds:
         lakera_threshold: Минимальный score Lakera Guard (0..1), при котором
             запрос блокируется (`flagged=True`). 0.0 — блокировать всё,
             1.0 — фактически отключить.
-        rebuff_threshold: [DEPRECATED ] Аналогично для Rebuff prompt-injection
+        rebuff_threshold: [DEPRECATED] Аналогично для Rebuff prompt-injection
             detector (archived 2026); порог сохранён для backward-compat
             tenant-settings. research/agent-framework/REPORT.md F4.2.
 

@@ -193,7 +193,7 @@ from src.backend.dsl.engine.processors.rpa_banking import (
     TerminalEmulator3270Processor,
 )
 
-# P4: импорт из rpa_browser.py
+# Импорт из rpa_browser.py
 # вместо legacy web.py. rpa_browser.py — canonical Playwright-based
 # implementation с capability-gate + audit events; web.py — dead duplicate.
 from src.backend.dsl.engine.processors.rpa_browser import (

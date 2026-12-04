@@ -1,4 +1,4 @@
-"""Реализация Gateway-функциональности action (.B).
+"""Реализация Gateway-функциональности action.
 
 Содержит адаптеры и хелперы вокруг :class:`ActionMetadata`,
 определённого в ``src/core/interfaces/action_dispatcher.py``.

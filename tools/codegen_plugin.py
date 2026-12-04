@@ -1,4 +1,4 @@
-"""Team T5 — Scaffolder для in-tree V11 плагина.
+"""Scaffolder для in-tree V11 плагина.
 
 Запуск::
 
@@ -351,7 +351,7 @@ class PluginCodegen:
 def _interactive_prompts() -> dict[str, object] | None:
     """Collect args via questionary prompts. Returns None if user cancels.
 
-    interactive prompts для `make new-plugin`.
+    Interactive prompts для `make new-plugin`.
     Паттерн из tools/wizards/plugin_wizard.py + tools/wizards/onboarding_wizard.py.
     """
     try:

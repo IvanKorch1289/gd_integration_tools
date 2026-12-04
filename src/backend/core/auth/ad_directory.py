@@ -1,5 +1,6 @@
 """Capability-checked facade для AD directory client (lazy proxy).
 
+Refactor: convert direct re-export to ``__getattr__``-based lazy
 proxy. Устраняет layer-violation ``core → services``.
 """
 

@@ -12,7 +12,7 @@ from typing import Any
 
 __all__ = ("UsageStats", "estimate_tokens", "estimate_usage", "extract_usage")
 
-# lazy import — tiktoken not in pyproject deps (optional,
+# Lazy import — tiktoken not in pyproject deps (optional,
 # install via ``uv sync --extra tokencount``). Module is importable
 # without tiktoken; ``estimate_tokens`` raises ImportError if called
 # without the dep (fail-loud, not fail-silent).

@@ -1,4 +1,4 @@
-"""tests для 91_Операционные_Затраты.py (Operational Costs page).
+"""Tests для 91_Операционные_Затраты.py (Operational Costs page).
 
 Проверяем:
 - Файл существует.

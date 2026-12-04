@@ -1,4 +1,4 @@
-"""AI/Workflow RouteBuilder contracts.
+"""AI/Workflow RouteBuilder contracts (split).
 
 AI/ML + Temporal workflow + agent DSL семейство — все операции AI/agent/
 workflow: LLM/RAG/inference/structured_output, Temporal orchestration

@@ -142,7 +142,7 @@ class TestPolicyChainTimeout:
         return PolicyChain(stub)  # type: ignore[arg-type]
 
     def test_legacy_seconds_alias(self) -> None:
-        """backward-compat: .timeout(seconds=X) → total=X."""
+        """Backward-compat: .timeout(seconds=X) → total=X."""
         chain = self._builder()
         builder = chain.timeout(seconds=10.0)
         marker = builder._processors[-1]

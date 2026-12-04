@@ -181,7 +181,7 @@ async def ending() -> None:
 
 
 async def _register_agent_security_workflow_hooks() -> None:
-    """register AgentSecurityFramework workflow hooks.
+    """Register AgentSecurityFramework workflow hooks.
 
     До этого hooks были определены, но никогда не регистрировались в
     production startup — только в тестах. Это значит banking/RPA/code/data_export
@@ -239,6 +239,7 @@ async def _start_pool_monitors() -> None:
     мониторы стартуют при старте приложения и дают early-warning об исчерпании
     пулов / idle timeouts.
 
+    Добавлено как critical fix после Infrastructure audit (start_monitors
     не вызывался → health monitors оставались незапущенными).
     """
     from src.backend.infrastructure.clients.unified_pool_manager import (
@@ -550,7 +551,7 @@ starting_operations: list[OperationItem] = [
     ("start_mongo_client", _start_mongo_client, None),  # до ensure_indexes
     ("warmup_connection_pools", _warmup_connection_pools, None),
     ("start_pool_monitors", _start_pool_monitors, None),  # critical fix
-    # register AgentSecurityFramework workflow hooks (banking/rpa/code/data)
+    # Register AgentSecurityFramework workflow hooks (banking/rpa/code/data)
     (
         "register_agent_security_workflow_hooks",
         _register_agent_security_workflow_hooks,
@@ -644,7 +645,7 @@ def _build_infrastructure_operations() -> list[LifecycleOperation]:
             start=_register_pools_in_unified_manager,
         ),
         LifecycleOperation(
-            # до warmup — Mongo поднимается раньше прогрева пулов.
+            # До warmup — Mongo поднимается раньше прогрева пулов.
             name="start_mongo_client",
             phase=_INFRASTRUCTURE_PHASE,
             start=_start_mongo_client,
@@ -656,7 +657,7 @@ def _build_infrastructure_operations() -> list[LifecycleOperation]:
             dependencies=("start_mongo_client",),
         ),
         LifecycleOperation(
-            # мониторы пулов имеют смысл только после их регистрации.
+            # Мониторы пулов имеют смысл только после их регистрации.
             name="start_pool_monitors",
             phase=_INFRASTRUCTURE_PHASE,
             start=_start_pool_monitors,

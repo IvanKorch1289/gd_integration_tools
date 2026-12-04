@@ -1,4 +1,7 @@
-"""Protocols EIP-методы: protocol / transport / on_completion."""
+"""Protocols EIP-методы: protocol / transport / on_completion.
+
+Split из eip.py (1354 LOC).
+"""
 
 from __future__ import annotations
 

@@ -64,7 +64,7 @@ __all__ = ("E2BExecutionBackend", "E2BExecutionError")
 
 
 class E2BExecutionError(Exception):
-    """explicit error для E2BExecutionBackend failures.
+    """Explicit error для E2BExecutionBackend failures.
 
     Distinct from :class:`JupyterExecutionError` чтобы caller мог
     distinguish cloud-sandbox errors (network/quota/auth) from
@@ -245,7 +245,7 @@ class E2BExecutionBackend:
             raise E2BExecutionError(f"E2B sandbox creation failed: {exc}") from exc
 
         try:
-            # parameter injection (run params_cells first
+            # Phase 1: parameter injection (run params_cells first
             # с injected values)
             for cell in params_cells:
                 injected_source = self._inject_parameters(cell.source, parameters)
@@ -257,7 +257,7 @@ class E2BExecutionBackend:
                     )
                 cells_executed += 1
 
-            # code cells (sequential, stateful)
+            # Phase 2: code cells (sequential, stateful)
             for cell in code_cells:
                 execution = sb.run_code(cell.source)
                 if execution.error:

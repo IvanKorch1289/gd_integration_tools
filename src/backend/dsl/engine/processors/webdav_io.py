@@ -2,8 +2,6 @@
 
 """DSL-процессор ``webdav_io`` — WebDAV upload/download/list через webdav4.
 
-Wave ````.
-
 Использует библиотеку ``webdav4`` (lazy-import). Поддерживает 4 операции:
 ``upload`` / ``download`` / ``list`` / ``delete``.
 
@@ -205,7 +203,7 @@ class WebDavProcessor(BaseProcessor):
         }
         if self._username:
             spec["username"] = self._username
-        # never serialize runtime password.
+        # Never serialize runtime password.
         if self._password:
             # ``password`` dict key in YAML spec; value is the redacted
             # placeholder string, runtime secret is never serialized.

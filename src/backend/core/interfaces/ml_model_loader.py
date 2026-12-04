@@ -1,7 +1,5 @@
 """ML Model Loader Protocol — контракт для загрузки ML-моделей.
 
-Wave: ````.
-
 Этот Protocol находится в ``core/`` чтобы обеспечить layer separation:
 dsl/ и services/ зависят от абстракции, а implementation в services/ai/ml/.
 

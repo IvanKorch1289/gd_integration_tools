@@ -1,4 +1,4 @@
-"""Streaming processors package.
+"""Streaming processors package (decomp from streaming.py 737 LOC).
 
 13 classes split into 4 groups:
 - ``windows.py`` (5): _BaseWindow, TumblingWindowProcessor, SlidingWindowProcessor, SessionWindowProcessor, GroupByKeyProcessor

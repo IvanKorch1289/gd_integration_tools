@@ -1,6 +1,6 @@
 """Tests for ``src.backend.core.utils.json_utils``.
 
-unified orjson-first serializer. Hot path: audit, lineage emitter,
+Unified orjson-first serializer. Hot path: audit, lineage emitter,
 marshalling. Покрывает три функции: ``dumps_str``, ``dumps_bytes``, ``loads``.
 
 Все тесты round-trip: serialize → deserialize → equals original. Это

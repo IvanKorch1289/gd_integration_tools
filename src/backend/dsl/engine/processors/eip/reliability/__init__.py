@@ -1,4 +1,4 @@
-"""eip/reliability subpackage — split 442 LOC god-file.
+"""Eip/reliability subpackage — split 442 LOC god-file.
 
 Phase 2 done: все 4 класса вынесены в отдельные файлы.
 

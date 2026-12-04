@@ -1,4 +1,4 @@
-"""polars-extended DSL-процессоры (query/join/aggregate/pivot/window).
+"""Polars-extended DSL-процессоры (query/join/aggregate/pivot/window).
 
 Назначение: дать DSL-route'ам возможность делать аналитические операции
 поверх ``exchange.in_message.body`` без выгрузки в SQL-движок. Polars
@@ -59,7 +59,7 @@ def _ensure_dataframe(body: Any) -> Any:
 
 
 class PolarsQueryProcessor(BaseProcessor):
-    """выполнение polars-выражений (filter/select/with_columns).
+    """Выполнение polars-выражений (filter/select/with_columns).
 
     Выражение задаётся как dict-операций (декларативно), а не как Python
     callable — для безопасной сериализации в YAML и в DSL-spec.
@@ -136,7 +136,7 @@ class PolarsQueryProcessor(BaseProcessor):
 
 
 class PolarsJoinProcessor(BaseProcessor):
-    """join body с другим DataFrame.
+    """Join body с другим DataFrame.
 
     Второй источник передаётся через ``other_path`` — точечный путь в
     exchange.headers / context.properties (например, ``headers.lookup_data``).
@@ -243,7 +243,7 @@ class PolarsAggregateProcessor(BaseProcessor):
 
 
 class PolarsPivotProcessor(BaseProcessor):
-    """pivot-таблица.
+    """Pivot-таблица.
 
     Args:
         index: Колонки индекса (строки).
@@ -295,7 +295,7 @@ class PolarsPivotProcessor(BaseProcessor):
 
 
 class PolarsWindowProcessor(BaseProcessor):
-    """window-функции (rank / cumsum / lag / ...).
+    """Window-функции (rank / cumsum / lag / ...).
 
     Применяет агрегат по window'у (``partition_by``, опц. ``order_by``)
     как новую колонку.

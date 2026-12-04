@@ -25,7 +25,7 @@ class TestToolPolicyFailClosed:
     """P0 (1): tool policy пустой whitelist+blacklist → fail-closed."""
 
     def test_enforce_tool_policy_disallowed_tool_raises(self) -> None:
-        """tool в blacklist → ToolPolicyViolationError."""
+        """Tool в blacklist → ToolPolicyViolationError."""
         from src.backend.core.ai.policy.enforcer.tools_policy import enforce_tool_policy
         from src.backend.core.ai.policy.spec import ToolsSpec
 
