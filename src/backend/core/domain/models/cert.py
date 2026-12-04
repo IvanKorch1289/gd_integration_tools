@@ -1,4 +1,4 @@
-"""SQLAlchemy-модели TLS-сертификатов (Wave 2.1).
+"""SQLAlchemy-модели TLS-сертификатов.
 
 * :class:`CertRecord` — актуальное состояние сертификата по ``service_id``.
 * :class:`CertHistory` — append-only лог замен с привязкой к ``uploaded_by``.

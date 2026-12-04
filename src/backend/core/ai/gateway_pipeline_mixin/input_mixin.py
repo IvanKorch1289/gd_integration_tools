@@ -46,7 +46,7 @@ from src.backend.core.ai.gateway_pipeline_mixin._protocol import _PipelineStepsP
 
 
 class InputMixin(_PipelineStepsProtocol):
-    """input sanitization + guards (_apply_input_sanitizers, _apply_input_guards, _resolve_sanitizer) для PipelineStepsMixin. S56 W2 extraction."""
+    """input sanitization + guards (_apply_input_sanitizers, _apply_input_guards, _resolve_sanitizer) для PipelineStepsMixin. extraction."""
 
     __slots__ = ()
     _sanitizer: Any
@@ -94,7 +94,7 @@ class InputMixin(_PipelineStepsProtocol):
             logger.warning("AIGateway: sanitize_async недоступен (%s)", exc)
             return prompt
         except Exception as exc:
-            # P0-S5 fix: то же самое для general Exception.
+            # P0-: то же самое для general Exception.
             if self._is_ai_policy_enforce():
                 logger.error(
                     "AIGateway: input sanitize failed — fail-closed: %s",
@@ -160,7 +160,7 @@ class InputMixin(_PipelineStepsProtocol):
     def _is_ai_policy_enforce(self) -> bool:
         """Проверить feature flag ``ai_policy_enforce``.
 
-        P0-S5: используется для fail-closed решения в sanitizers / guards.
+        используется для fail-closed решения в sanitizers / guards.
         Default — ``True`` (fail-closed) если feature_flags недоступен.
         """
         try:

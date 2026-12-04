@@ -1,11 +1,11 @@
-"""Langfuse PII anonymization callback (S24 W1, ADR-NEW-16).
+"""Langfuse PII anonymization callback (ADR-NEW-16).
 
 Перед отправкой trace-данных в Langfuse (`input` / `output` / `metadata`)
 применяет PII-маскирование через DI-provider :func:`get_ai_sanitizer_provider`.
 Это гарантирует, что в Langfuse observability backend никогда не уходят
 сырые ФИО, ИНН, СНИЛС, паспорт или другие чувствительные сущности.
 
-Активируется через feature-flag ``PRESIDIO_PII_ENABLED`` (S24 W1):
+Активируется через feature-flag ``PRESIDIO_PII_ENABLED``:
 
 * False — callback no-op (legacy traces без PII filter).
 * True — callback применяет PresidioSanitizerAdapter ко всем строковым
@@ -47,7 +47,7 @@ def anonymize_trace_payload(
 
     """
     if payload is None or not feature_flags.presidio_pii_enabled:
-        # S48 W7 swarm audit (A3 Services #1): раньше при выключенном
+        # (A3 Services #1): раньше при выключенном
         # presidio_pii_enabled callback просто возвращал raw payload →
         # PII уходил в Langfuse observability backend без anonymization.
         # Теперь emit audit-warning (только если payload не None, чтобы не
@@ -105,7 +105,7 @@ def _emit_pii_audit(
     """Emit pii.{detected,anonymized,blocked} audit-event.
 
     Использует существующий audit-pipeline (Redis stream при наличии,
-    fallback на structured log). При полном S24 closure заменится
+    fallback на structured log). При полном closure заменится
     на immutable Postgres audit-sink (см. carryover).
     """
     try:

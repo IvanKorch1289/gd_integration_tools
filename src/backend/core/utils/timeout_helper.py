@@ -1,9 +1,9 @@
-"""Timeout helper (S171 M5 — централизация для 8+ scattered call sites).
+"""Timeout helper (централизация для 8+ scattered call sites).
 
 Единый wrapper над :func:`asyncio.timeout` с structured logging на slow_call
 и context-manager для inline-использования.
 
-Round 6 (K-1.1, S171 W5+): миграция ``asyncio.wait_for`` →
+(K-1.1): миграция ``asyncio.wait_for`` →
 :func:`asyncio.timeout` context manager (Python 3.11+, проект на 3.14).
 Преимущества:
 
@@ -65,7 +65,7 @@ async def with_timeout[T](
     """
     start = time.monotonic()
     try:
-        # Round 6 K-1.1: asyncio.timeout context manager (Py 3.11+)
+        # asyncio.timeout context manager (Py 3.11+)
         # вместо asyncio.wait_for — лучше семантика cancellation,
         # поддержка nested scopes.
         async with asyncio.timeout(timeout):

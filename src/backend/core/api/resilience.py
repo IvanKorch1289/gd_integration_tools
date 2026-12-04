@@ -1,4 +1,4 @@
-"""Sprint 38: resilience facade — re-exports canonical resilience primitives.
+"""resilience facade — re-exports canonical resilience primitives.
 
 R13 FIX (2026-08-30): route resilience primitives to canonical locations.
 
@@ -20,7 +20,7 @@ Three changes vs the pre-R13 version:
    ``__getattr__`` lazy proxy in services layer still works without
    direct services → infrastructure import (which violates layer policy).
 
-S50 M2-#14 swarm audit (A1 Core #7): кастомный CB → purgatory migration
+(A1 Core #7): кастомный CB → purgatory migration
 ALREADY DONE в S168 W9 (commit 94960cf4 area). Сейчас CircuitBreaker
 re-exported из `core.resilience.breaker` который использует
 ``from purgatory import AsyncCircuitBreakerFactory`` (line 30). Net effect:

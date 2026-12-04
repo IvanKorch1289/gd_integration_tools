@@ -1,4 +1,4 @@
-"""CompensateWorkflow API (S171 M10 P0, D173).
+"""CompensateWorkflow API (D173).
 
 Saga-pattern compensation для multi-step workflows.
 Temporal не имеет native compensation (в отличие от Cadence/Camunda),

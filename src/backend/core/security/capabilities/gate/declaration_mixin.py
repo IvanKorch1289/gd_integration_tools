@@ -7,7 +7,7 @@ Subset-проверка (route ⊆ plugins ∪ core_public) реализован
 в :func:`check_capabilities_subset` и используется RouteLoader'ом до
 активации маршрута.
 
-Sprint 36 (V15 GAP, Subagent A) additions:
+(V15 GAP, Subagent A) additions:
 
 * Optional ``policy: CapabilityPolicy`` в ``__init__`` — consult policy
   *before* declaration-check; deny/allow/no_match semantics с tie-break
@@ -41,7 +41,7 @@ _DEFAULT_LRU_SIZE: Final[int] = 1024
 
 
 class DeclarationMixin(_CapabilityGateProtocol):
-    """capability declaration/management (declare, revoke, tenant mgmt) для CapabilityGate. S54 W4 extraction."""
+    """capability declaration/management (declare, revoke, tenant mgmt) для CapabilityGate. extraction."""
 
     __slots__ = ()
 

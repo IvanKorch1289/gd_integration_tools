@@ -202,7 +202,7 @@ class ExternalDatabaseConnectionSettings(ExternalDatabaseItemSettings):
     def _build_dsn(self, is_async: bool) -> str:
         """Внутренний метод генерации строки подключения.
 
-        Wave 13 Q9: драйвер проверяется на объявленность/наличие до сборки
+        Q9: драйвер проверяется на объявленность/наличие до сборки
         DSN — иначе необъявленный драйвер падал бы в рантайме как
         ``ModuleNotFoundError`` внутри SQLAlchemy.
 

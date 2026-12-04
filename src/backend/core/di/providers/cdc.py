@@ -1,7 +1,7 @@
-"""CDC (Change Data Capture) domain provider — S170 NEW (Milestone 1).
+"""CDC (Change Data Capture) domain provider.
 
 Single entry point для CDC-бэкендов (Debezium/Poll/ListenNotify).
-Дополняет E1 facade-pattern (S170 commit `ed02768`).
+Дополняет E1 facade-pattern (commit `ed02768`).
 
 Usage::
 

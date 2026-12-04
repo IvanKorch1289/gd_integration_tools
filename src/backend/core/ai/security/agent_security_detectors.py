@@ -1,8 +1,8 @@
-"""Детекторы угроз для AgentSecurityFramework (S187).
+"""Детекторы угроз для AgentSecurityFramework.
 
 Pattern-based детектор + alias ``PromptValidator`` для backward compat.
 
-Часть god-object рефакторинга (Round 11).
+Часть god-object рефакторинга.
 Verbatim port из ``agent_security.py`` — никаких упрощений.
 
 References:

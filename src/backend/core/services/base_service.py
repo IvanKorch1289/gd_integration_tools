@@ -1,8 +1,7 @@
-"""Capability-checked facade для BaseService (S120 W3 + Sprint 225 lazy proxy).
+"""Capability-checked facade для BaseService (lazy proxy).
 
 ADR-0207: extensions/* services импортируют ``BaseService``.
 
-Sprint 225 refactor: convert direct re-export to ``__getattr__``-based lazy
 proxy. Устраняет layer-violation ``core → services``.
 """
 

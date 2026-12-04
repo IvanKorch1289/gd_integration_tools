@@ -1,4 +1,4 @@
-"""S67 W1 - types.py part of backpressure decomp.
+"""types.py part of backpressure decomp.
 
 core types (protocol + state dataclass).
 
@@ -20,7 +20,7 @@ class ConsumerControlProtocol(Protocol):
     """Контракт для consumer'ов с pause/resume.
 
     Реализуется FastStream Kafka subscriber'ом, kafka-python consumer'ом,
-    aiokafka и т.п. Sprint 6 K2 — Protocol-only, реальные адаптеры — Sprint 7.
+    aiokafka и т.п. — Protocol-only, реальные адаптеры.
     """
 
     async def pause(self) -> None:

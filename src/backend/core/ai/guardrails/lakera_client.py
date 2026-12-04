@@ -1,4 +1,4 @@
-"""Lakera Guard async client (Sprint 11 K1 W2).
+"""Lakera Guard async client.
 
 Async httpx-client поверх ``core.net.migration_helper.make_http_client``
 (WAF фасад при ``waf_outbound_via_facade``; capability
@@ -29,7 +29,7 @@ _DEFAULT_BASE = "https://api.lakera.ai/v2"
 class LakeraGuardrailUnavailableError(RuntimeError):
     """Lakera provider недоступен (нет API key, network down, 5xx).
 
-    P0-S2: при отсутствии API key — клиент raise эту ошибку вместо
+    при отсутствии API key — клиент raise эту ошибку вместо
     no-op return, чтобы upstream guard_mixin fail-closed блокировал prompt.
     """
 
@@ -69,7 +69,7 @@ class LakeraClient:
         base_url: str = _DEFAULT_BASE,
         timeout: float = 5.0,
     ) -> None:
-        # Sprint 29 P0 fix: actually raise on missing key (Sprint 7 P0-S2
+        # actually raise on missing key (
         # fix was incomplete — docstring claimed fail-closed but init
         # just stored None silently).
         resolved_key = api_key or os.environ.get("LAKERA_API_KEY")

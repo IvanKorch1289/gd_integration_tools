@@ -1,6 +1,6 @@
 """Graceful degrade Redis → in-memory TTLCache (cachetools).
 
-Wave: ``[wave:s16/k2-w5-redis-graceful-degrade]`` — DoD partial Sprint 16
+Wave: ```` — DoD partial
 (resilience). При недоступности Redis (ConnectionError/TimeoutError)
 автоматически переключаемся на ``cachetools.TTLCache`` локально, чтобы
 основные операции get/set продолжали работать.
@@ -12,7 +12,7 @@ Wave: ``[wave:s16/k2-w5-redis-graceful-degrade]`` — DoD partial Sprint 16
 3. Periodic re-probe Redis: при успешном ping в фоне — возврат в
    normal-mode (no-degrade).
 4. Все метрики degradation идут через ResilienceCoordinator
-   (wire — carryover S17).
+   (wire — carryover).
 
 Совместимо с любым backend, удовлетворяющим RedisLike Protocol
 (redis.asyncio.Redis, KeyDB-клиент, fakeredis, и т.д.).

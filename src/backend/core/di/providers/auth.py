@@ -1,6 +1,6 @@
 """Auth domain providers — API keys, JWT backend (joserfc), JWKS cache.
 
-T-P1.2c split: извлечено из monolithic ``providers.py`` (S38 P1 epic).
+T-P1.2c split: извлечено из monolithic ``providers.py`` (epic).
 Domain scope: 6 funcs (3 get + 3 set) + 2 private helpers
 (``_build_jwks_cache_or_none``, ``_build_jwt_blacklist_or_none``).
 
@@ -23,7 +23,7 @@ if TYPE_CHECKING:
 _overrides: dict[str, Any] = {}
 
 
-# ─────────────── Wave 6.5a: entrypoints/api/dependencies — auth ───────────────
+# ───────────────: entrypoints/api/dependencies — auth ───────────────
 
 
 def get_api_key_manager_provider() -> Any:
@@ -215,7 +215,7 @@ def _build_jwt_blacklist_or_none() -> Any:
         ConnectionError,
         OSError,
     ) as redis_exc:  # pragma: no cover — Redis может быть недоступен в test/dev_light
-        # cycle-9/D-AUDIT-1079: narrow exceptions + observability.
+        # D-AUDIT-1079: narrow exceptions + observability.
         # ImportError — module missing, AttributeError — API change,
         # RuntimeError — DI unavailable, ConnectionError/OSError — Redis
         # network failure.
@@ -240,7 +240,7 @@ __all__ = (
 )
 
 
-# ─────────────── Cycle 29 P1-#2: AD/LDAP directory client provider ────────────
+# ───────────────: AD/LDAP directory client provider ────────────
 
 
 def get_ad_directory_client_provider() -> Any:
@@ -273,13 +273,13 @@ def set_ad_directory_client_provider(factory: Any) -> None:
         _overrides["ad_directory_client_factory"] = factory
 
 
-# ─────────────── S48 W10: core → services.security layer bridge ──────────────
+# ───────────────: core → services.security layer bridge ──────────────
 
 
 def get_security_facade_provider() -> Any:
     """DI-provider для ``services.security.SecurityFacade``.
 
-    S48 W10 swarm audit (A1 Core #5): раньше ``core/auth/facade.py:318,463``
+    (A1 Core #5): раньше ``core/auth/facade.py:318,463``
     делали inline import из ``src.backend.services.security.facade`` —
     нарушение layer rule (core → services). Теперь core вызывает через
     canonical DI provider. Resolve через ``resolve_module`` — late import,
@@ -296,13 +296,13 @@ def set_security_facade_provider(facade: Any) -> None:
     _overrides["security_facade"] = facade
 
 
-# ─────────────── Wave 33 (LAYERS): core → services.authorization bridge ───────────────
+# ─────────────── (LAYERS): core → services.authorization bridge ───────────────
 
 
 def get_authorization_facade_provider() -> Any:
     """DI-provider для ``services.authorization.AuthorizationFacade``.
 
-    Волна 33 (LAYERS, инверсия): ``core/security/connector_auth.py`` больше
+    (LAYERS, инверсия): ``core/security/connector_auth.py`` больше
     не делает прямой импорт ``src.backend.services.authorization.facade``
     (нарушение layer rule core → services). Реализация остаётся в services,
     а ядро получает её через canonical DI provider — тот же мост, что

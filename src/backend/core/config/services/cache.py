@@ -84,7 +84,7 @@ class RedisSettings(BaseSettingsWithLoader):
     )
 
     # Параметры производительности
-    # NOTE (cycle 164, ADR-0352 consolidation): cache_expire_seconds
+    # NOTE (ADR-0352 consolidation): cache_expire_seconds
     # мигрировал в CacheSettings — это CACHE concern, не redis-специфичный.
     # Для backward-compat сохранён property, который читает из
     # CacheSettings.cache_expire_seconds (single source of truth).
@@ -117,7 +117,7 @@ class RedisSettings(BaseSettingsWithLoader):
         description="Включить TCP keepalive для соединений",
         json_schema_extra={"example": True},
     )
-    # Sprint 0 (Redis cluster + pipelining): расширение pool-параметров.
+    # (Redis cluster + pipelining): расширение pool-параметров.
     # ``retry_on_error`` — список квалифицированных имён классов исключений
     # (например ``redis.exceptions.ConnectionError``), при которых redis-py
     # выполняет встроенный retry поверх собственной политики. Парсится
@@ -205,7 +205,7 @@ class RedisSettings(BaseSettingsWithLoader):
         },
     )
 
-    # Параметры кластерного режима (Sprint 0 — Redis cluster).
+    # Параметры кластерного режима (Redis cluster).
     # Опциональны: по умолчанию ``cluster_mode=False`` — поведение не
     # меняется, используется обычный ``redis.asyncio.Redis``. Включение
     # cluster_mode требует непустого ``cluster_nodes`` (см. валидатор).
@@ -230,7 +230,7 @@ class RedisSettings(BaseSettingsWithLoader):
         json_schema_extra={"example": ["redis-0:6379", "redis-1:6379", "redis-2:6379"]},
     )
 
-    # Параметры Sentinel режима (S59 W2 — Redis HA failover).
+    # Параметры Sentinel режима (Redis HA failover).
     # Sentinel обеспечивает master-replica failover (vs Cluster sharding).
     # Использует ``redis.asyncio.sentinel.Sentinel`` для automatic master discovery.
     # Приоритет: cluster_mode > sentinel_mode > single instance.
@@ -277,7 +277,7 @@ class RedisSettings(BaseSettingsWithLoader):
 
     @property
     def cache_expire_seconds(self) -> int:
-        """DEPRECATED (cycle 164, ADR-0352): мигрировано в CacheSettings.
+        """DEPRECATED (ADR-0352): мигрировано в CacheSettings.
 
         Backward-compat: возвращает значение из ``cache_settings.cache_expire_seconds``
         (single source of truth). Используется в:
@@ -338,7 +338,7 @@ class RedisSettings(BaseSettingsWithLoader):
     @field_validator("sentinel_nodes")
     @classmethod
     def _validate_sentinel_nodes(cls, v: list[str]) -> list[str]:
-        """S59 W2: проверяет формат ``host:port`` для каждой Sentinel-ноды."""
+        """проверяет формат ``host:port`` для каждой Sentinel-ноды."""
         for node in v:
             if ":" not in node:
                 raise ValueError(
@@ -351,9 +351,8 @@ class RedisSettings(BaseSettingsWithLoader):
 
     @model_validator(mode="after")
     def _check_cluster_consistency(self) -> RedisSettings:
-        """D-A12-04 fix (cycle 25): cluster_mode=True требует непустого cluster_nodes.
+        """D-A12-04 fix: cluster_mode=True требует непустого cluster_nodes.
 
-        S59 W2: добавлена проверка Sentinel consistency + взаимоисключение
         cluster_mode vs sentinel_mode.
 
         Раньше был только field_validator на формат — но cross-field check
@@ -372,7 +371,7 @@ class RedisSettings(BaseSettingsWithLoader):
                 "sentinel_nodes (минимум 3 ноды для quorum failover). "
                 "Production runtime не сможет подключиться к Redis Sentinel."
             )
-        # S59 W2: cluster_mode и sentinel_mode — взаимоисключающие
+        # cluster_mode и sentinel_mode — взаимоисключающие
         if self.cluster_mode and self.sentinel_mode:
             raise ValueError(
                 "RedisSettings: cluster_mode и sentinel_mode — взаимоисключающие. "
@@ -462,7 +461,7 @@ redis_settings = RedisSettings()
 
 
 class CacheSettings(BaseSettingsWithLoader):
-    """Настройки бэкенда кэширования (Wave 2.2).
+    """Настройки бэкенда кэширования.
 
     KeyDB — drop-in замена Redis (тот же RESP-протокол, многопоточная
     реализация). Переключение между backend'ами без изменения кода:

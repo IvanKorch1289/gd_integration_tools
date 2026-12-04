@@ -1,4 +1,4 @@
-"""Outbox Publish Verifier — гарантия доставки событий (Wave 1 P0 #3).
+"""Outbox Publish Verifier — гарантия доставки событий.
 
 Проблема (EP-R1):
     Transactional Outbox гарантирует, что DB-commit и запись в outbox —

@@ -1,4 +1,4 @@
-"""Contract Test Harness — declarative schema validation (Wave 1 P0 #7).
+"""Contract Test Harness — declarative schema validation.
 
 Проблема (EP-R1):
     Интеграции ломаются при изменении upstream API:

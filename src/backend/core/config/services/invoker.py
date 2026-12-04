@@ -6,7 +6,7 @@
   ``default_mode``, ``default_timeout_seconds``, ``allowed_modes``,
   ``streaming_chunk_buffer_size`` (для STREAMING).
 
-Sprint 8 K2 W1: TaskiqSettings удалён вместе со всей TaskIQ-цепочкой.
+TaskiqSettings удалён вместе со всей TaskIQ-цепочкой.
 Настройки опциональны (значения по умолчанию покрывают dev_light).
 """
 

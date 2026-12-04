@@ -1,6 +1,6 @@
 """Re-export `response_cache` для services-слоя.
 
-Wave 6.2: services/core/* не имеет права импортировать
+services/core/* не имеет права импортировать
 ``infrastructure.decorators.caching`` напрямую (нарушение layer policy).
 Этот модуль инкапсулирует lazy-импорт инфраструктурного декоратора и
 предоставляет единый объект ``response_cache``, совместимый по API.

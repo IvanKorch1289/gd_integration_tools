@@ -1,6 +1,6 @@
 """Retry budget — защита от retry storm.
 
-Sprint 1 V16 Single-Entry: единая реализация ``RetryBudget``, объединяющая
+V16 Single-Entry: единая реализация ``RetryBudget``, объединяющая
 бывшие классы из ``core/resilience.py`` (глобальный budget) и
 ``infrastructure/resilience/retry_budget.py`` (per-resource).
 

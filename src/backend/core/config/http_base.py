@@ -137,7 +137,7 @@ class HttpBaseSettings(BaseSettingsWithLoader):
         examples=[True],
     )
 
-    # mTLS (Wave 1.3 / S2): client cert/key для mutual TLS на исходящих
+    # mTLS: client cert/key для mutual TLS на исходящих
     # запросах. Если оба ``*_path`` пустые — поведение прежнее (no-op).
     client_cert_path: Path | None = Field(
         default=None,

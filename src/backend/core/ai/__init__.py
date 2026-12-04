@@ -1,4 +1,4 @@
-"""AI subsystem — Safety (V15 R-V15-4 + W22) + Platform (V22.4 S25-S27).
+"""AI subsystem — Safety (V15 R-V15-4 + W22) + Platform (V22.4).
 
 Контракты Safety (V15):
 

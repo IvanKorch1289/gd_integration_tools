@@ -1,6 +1,6 @@
 """pyrate_limiter compatibility helpers.
 
-Sprint 1 V16 Single-Entry (Step 3.4):
+V16 Single-Entry (Step 3.4):
 
 * :func:`shutdown_pyrate_leaker` — graceful cancel фоновой
   ``Leaker.aio_leak_task``, которая стартует при первом async-операции

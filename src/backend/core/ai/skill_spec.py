@@ -1,7 +1,7 @@
-"""SkillSpec — Pydantic model для AI skill declaration (S66 M2-#8 split).
+"""SkillSpec — Pydantic model для AI skill declaration.
 
-Extracted из :mod:`core.ai.skill_registry` (S26 W5 662 LOC → split per
-single-responsibility, S66 M2-#8):
+Extracted из :mod:`core.ai.skill_registry` (662 LOC → split per
+single-responsibility):
 - :class:`SkillSpec` (this file) — Pydantic v2 data model
 - :class:`SkillRegistry` (skill_registry.py) — runtime registry с 11 methods
 

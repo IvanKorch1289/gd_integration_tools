@@ -1,4 +1,4 @@
-"""ABC ``DocStoreBackend`` — контракт document-store (Wave 21.3c).
+"""ABC ``DocStoreBackend`` — контракт document-store.
 
 Замена Mongo-репозиториев для dev_light. Реализации:
 

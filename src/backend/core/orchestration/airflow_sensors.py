@@ -1,5 +1,5 @@
 # ruff: noqa: F401 — false positive (optional-import probe / re-export / availability check)
-"""Airflow-style Sensors: FileSensor, SqlSensor, HttpSensor (S55 W3).
+"""Airflow-style Sensors: FileSensor, SqlSensor, HttpSensor.
 
 Apache Airflow Sensor: https://airflow.apache.org/docs/apache-airflow/stable/core-concepts/sensors.html
 Pattern: long-running watcher, polling external condition, triggers action на match.
@@ -301,7 +301,7 @@ class HttpSensor:
                         try:
                             data = resp.json()
                         except (ValueError, TypeError) as json_exc:
-                            # cycle-9/D-AUDIT-1007: narrow exceptions + observability.
+                            # D-AUDIT-1007: narrow exceptions + observability.
                             # ValueError для malformed JSON, TypeError для
                             # wrong response type.
                             import logging

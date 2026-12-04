@@ -1,4 +1,4 @@
-"""W14.5 — настройки durable WatermarkStore.
+"""настройки durable WatermarkStore.
 
 Управляют выбором бэкенда (``memory`` для dev_light/тестов,
 ``postgres`` для prod) и поведением дебаунса персистов.

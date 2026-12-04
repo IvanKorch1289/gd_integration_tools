@@ -1,15 +1,15 @@
 """Auth feature-flags (T1.3.1 split from core.config.features.__init__).
 
-Извлечено 2 K1 — Auth flags (S38 P1.1 epic, T1.3.1 PR). Pattern: each
+Извлечено 2 K1 — Auth flags (epic, T1.3.1 PR). Pattern: each
 domain имеет свой ``<Domain>Flags(BaseSettings)`` subclass. ``__init__.py``
 композирует их через multiple inheritance в единый ``FeatureFlags`` class
 с сохранением public API (``feature_flags.X``).
 
 Future T1.3.1+ extensions (deferred to S39+):
-- authz_gateway_enabled (S17 W2)
+- authz_gateway_enabled
 - tenant_token_budget_enabled (S9)
-- route_authz_requires_permission (S19 W3)
-- ai_pii_tokenizer_enabled (S25 W4, K1 PII adjacent)
+- route_authz_requires_permission
+- ai_pii_tokenizer_enabled (PII adjacent)
 """
 
 from __future__ import annotations
@@ -19,9 +19,9 @@ from pydantic_settings import BaseSettings, SettingsConfigDict
 
 
 class AuthFlags(BaseSettings):
-    """K1 — Auth (Wave 1+3). Owner: K1 Auth.
+    """Auth (+3). Owner: K1 Auth.
 
-    Per S38 T1.3.1, извлечено из monolithic ``core.config.features.FeatureFlags``
+    P, извлечено из monolithic ``core.config.features.FeatureFlags``
     для eventual multi-inheritance split (9 доменов, 10 PRs).
 
     Re-export в ``__init__.py``:
@@ -34,8 +34,8 @@ class AuthFlags(BaseSettings):
 
     model_config = SettingsConfigDict(env_prefix="FEATURE_", extra="forbid")
 
-    # S68 W1: auth_mtls_client остаётся (НЕ удалён в scope W1 — ТОЛЬКО
-    # auth_joserfc). Subagent S68 W1 случайно удалил оба; orchestrator
+    # auth_mtls_client остаётся (НЕ удалён в scope W1 — ТОЛЬКО
+    # auth_joserfc). Subagent случайно удалил оба; orchestrator
     # restore, чтобы не ломать 2 pre-existing tests.
     auth_mtls_client: bool = Field(
         default=False,
@@ -47,9 +47,9 @@ class AuthFlags(BaseSettings):
         ),
     )
 
-    # S46 W1 (cycle 261): mobile_jwt_enabled (ADR-0262/ADR-0264). Phase 1
+    # mobile_jwt_enabled (ADR-0262/ADR-0264). Phase 1
     # skeleton. Default OFF keeps current demo-fail-closed production path.
-    # Phase 2: revocation + per-device rate limit. Phase 3: OWASP review.
+    # revocation + per-device rate limit. Phase 3: OWASP review.
     mobile_jwt_enabled: bool = Field(
         default=False,
         title="Auth: mobile JWT authentication (ADR-0262/ADR-0264)",

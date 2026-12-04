@@ -45,7 +45,7 @@ from src.backend.core.ai.gateway_pipeline_mixin._protocol import _PipelineStepsP
 
 
 class ObservabilityMixin(_PipelineStepsProtocol):
-    """audit + cost tracking (_audit_emit, _cost_track) для PipelineStepsMixin. S56 W2 extraction."""
+    """audit + cost tracking (_audit_emit, _cost_track) для PipelineStepsMixin. extraction."""
 
     __slots__ = ()
 
@@ -117,18 +117,18 @@ class ObservabilityMixin(_PipelineStepsProtocol):
         уже подписан на ``litellm.success_callback`` через
         :class:`CostTrackingCallback`.
 
-        S168 W9 P0-2: enforce ``policy.budget.max_cost_usd`` (S25 W5 spec).
+        enforce ``policy.budget.max_cost_usd`` (spec).
         Раньше BudgetSpec был declared, но _cost_track только record'ил
         метрики без сравнения. Теперь при превышении — raise
         BudgetExceeded.
 
         Args:
             request: AIRequest.
-            policy: Resolved AIPolicySpec (для budget enforce — Wave S25 W5).
+            policy: Resolved AIPolicySpec (для budget enforce —).
             response: AIResponse с tokens + cost_usd.
 
         """
-        # S168 W9 P0-2: enforce max_cost_usd BEFORE recording metrics.
+        # enforce max_cost_usd BEFORE recording metrics.
         # Default BudgetSpec.max_cost_usd=0.50 (ge=0); if 0 → no cap.
         budget = getattr(policy, "budget", None) if policy is not None else None
         if budget is not None and budget.max_cost_usd > 0:

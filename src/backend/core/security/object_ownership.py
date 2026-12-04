@@ -1,4 +1,4 @@
-"""Object-level ownership guard (Sprint 1 — audit 2026-09-22 P0).
+"""Object-level ownership guard (audit 2026-09-22 P0).
 
 JWT/API key подтверждают identity, но это НЕ доказывает object-level
 authorization: пользователь tenant_A может прочитать файл tenant_B, если
@@ -43,7 +43,7 @@ from typing import Any
 
 from src.backend.core.errors import AuthorizationError, NotFoundError
 
-# S170 stub (audit 2026-09-22 P0): get_logger deferred до integration с TenantContext.
+# stub (audit 2026-09-22 P0): get_logger deferred до integration с TenantContext.
 logger = logging.getLogger(__name__)
 
 

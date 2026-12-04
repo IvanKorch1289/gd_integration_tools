@@ -1,4 +1,4 @@
-"""Backpressure + adaptive bulkhead package (S67 W1 decomp from backpressure.py 465 LOC).
+"""Backpressure + adaptive bulkhead package.
 
 5 classes + 1 func -> 5 files (per-concern):
 - ``types.py``: ConsumerControlProtocol (interface) + BackpressureState (data)
@@ -12,21 +12,15 @@ Backward-compat: ``from src.backend.core.resilience.backpressure import Streamin
 
 from __future__ import annotations
 
-from src.backend.core.resilience.backpressure.bulkhead import (
-    AdaptiveBulkhead,  # S67 W1: re-export
-)
+from src.backend.core.resilience.backpressure.bulkhead import AdaptiveBulkhead
 from src.backend.core.resilience.backpressure.controller import (
-    StreamingBackpressureController,  # S67 W1: re-export
+    StreamingBackpressureController,
 )
-from src.backend.core.resilience.backpressure.helpers import (
-    get_streaming_controller,  # S67 W1: helper re-export
-)
-from src.backend.core.resilience.backpressure.stream_reader import (
-    AdaptiveStreamReader,  # S67 W1: re-export
-)
+from src.backend.core.resilience.backpressure.helpers import get_streaming_controller
+from src.backend.core.resilience.backpressure.stream_reader import AdaptiveStreamReader
 from src.backend.core.resilience.backpressure.types import (
-    BackpressureState,  # S67 W1: re-export
-    ConsumerControlProtocol,  # S67 W1: re-export
+    BackpressureState,
+    ConsumerControlProtocol,
 )
 
 __all__ = (

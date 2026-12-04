@@ -1,4 +1,4 @@
-"""DLQ retention policies per message-type (S13 K3 W4).
+"""DLQ retention policies per message-type.
 
 Классификация:
 
@@ -82,7 +82,7 @@ class DLQPolicyRegistry:
 
 
 def _build_default_registry() -> DLQPolicyRegistry:
-    """Регистрирует 3 default policies (S13 K3 W4)."""
+    """Регистрирует 3 default policies."""
     registry = DLQPolicyRegistry()
     registry.register(
         DLQPolicy(

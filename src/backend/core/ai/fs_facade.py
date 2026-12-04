@@ -140,7 +140,7 @@ class AIFsFacade:
         import importlib
 
         # Lazy-import через importlib: core слой не может статически
-        # ссылаться на services/ai/* (S11 layer-violations carryover).
+        # ссылаться на services/ai/* (layer-violations carryover).
         # DocumentParserProtocol реализован в services/ai/document_parsers;
         # резолвинг через importlib скрывает зависимость от check_layers.
         _doc_parsers = importlib.import_module(
@@ -183,7 +183,7 @@ class AIFsFacade:
                 path=str(rel), reason="absolute path or '..' traversal not allowed"
             )
 
-        # DEEP_AUDIT P0-#9 fix (cycle 29): resolve handle.path FIRST, then
+        # DEEP_AUDIT P0-#9 fix: resolve handle.path FIRST, then
         # concatenate, then resolve target. This closes TOCTOU window where
         # a symlink could be swapped between the two resolves. We also use
         # os.path.realpath (symlink-following) for the final boundary check.
@@ -208,7 +208,7 @@ class AIFsFacade:
             from src.backend.core.config.features import feature_flags
 
             if feature_flags.ai_safety_capability_unify:
-                # K1 S19 W5: Use unified fs.write.workspace.<session_id> capability
+                # Use unified fs.write.workspace.<session_id> capability
                 # fs.create_new is deprecated in favor of fs.write
                 write_scope = f"workspace.{handle.session_id}"
                 self._check(self._plugin, "fs.write", write_scope)

@@ -1,4 +1,4 @@
-"""Idempotency Service — фундамент для retry-safe write-операций (Wave 1 P0 #1).
+"""Idempotency Service — фундамент для retry-safe write-операций.
 
 Проблема (EP-R1):
     Retry, сетевые ошибки, broker redeliveries и Temporal Activity retries
@@ -11,7 +11,7 @@
     с двумя backend'ами:
 
     * :class:`InMemoryIdempotencyBackend` — для unit/integration тестов
-      и dev_light (Wave 21.3c in-memory fallback).
+      и dev_light (in-memory fallback).
     * :class:`RedisIdempotencyBackend` — production (TTL-based).
     * :class:`PostgresIdempotencyBackend` — production (UNIQUE constraint,
       durable через commit — recommended для financial операций).

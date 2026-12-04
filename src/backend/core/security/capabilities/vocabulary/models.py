@@ -1,4 +1,4 @@
-"""S62 W2 — models.py part of vocabulary decomp.
+"""models.py part of vocabulary decomp.
 
 CapabilityDef data class.
 """

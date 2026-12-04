@@ -1,4 +1,4 @@
-"""Sprint 38: storage facade — re-exports infrastructure.clients.storage.
+"""storage facade — re-exports infrastructure.clients.storage.
 
 Ponytail fix: services/* импортируют через core.api.storage
 (not infrastructure.clients.storage directly).
@@ -13,7 +13,7 @@ from src.backend.infrastructure.clients.storage import (
 )
 from src.backend.infrastructure.clients.storage import redis as _redis
 
-# S170 PONYTAIL: добавлен get_redis_client re-export — некоторые callers
+# PONYTAIL: добавлен get_redis_client re-export — некоторые callers
 # ходили через core.api.storage.get_redis_client, но facade пустел —
 # фикс под mypy errors в authorization/facade.py, workflows/hitl_pubsub.py.
 get_redis_client = _redis.get_redis_client

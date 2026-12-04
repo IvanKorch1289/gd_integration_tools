@@ -1,4 +1,4 @@
-"""Web search domain provider — S170 NEW (Milestone 1).
+"""Web search domain provider.
 
 Single entry point для web search providers (searxng/google/etc.).
 

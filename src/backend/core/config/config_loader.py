@@ -58,7 +58,7 @@ def _resolve_repo_root() -> Path:
     текущего файла; при провале возвращается родитель ``ROOT_DIR`` как
     лучший доступный fallback.
 
-    Sprint 39: поддержка ``GD_REPO_ROOT`` env-override для инструментов,
+    поддержка ``GD_REPO_ROOT`` env-override для инструментов,
     запускающих тесты из поддиректории (mutmut использует ``mutants/``).
     """
     if env_root := os.environ.get("GD_REPO_ROOT"):
@@ -144,7 +144,7 @@ def _dotenv_only_keys() -> set[str]:
 def load_env_file(path: Path | None = None, *, override: bool = False) -> bool:
     """Явно загружает ``.env`` в ``os.environ`` (ADR-0372).
 
-    Решение владельца (cycle 172): «в ``.env`` — только секреты».
+    Решение владельца: «в ``.env`` — только секреты».
     Поэтому ``.env`` — отдельный ИСТОЧНИК с фиксированным приоритетом
     (ниже env/Vault/Consul/YAML), а не неявная подмена окружения на
     уровне импорта модуля.
@@ -424,7 +424,7 @@ class FilteredSettingsSource(PydanticBaseSettingsSource, ABC):
         super().__init__(settings_cls)
         self.yaml_group = settings_cls.yaml_group  # type: ignore
         self.model_fields = settings_cls.model_fields.keys()
-        # Wave 13 Q16: флаг «уже предупреждали про неизвестные ключи»
+        # Q16: флаг «уже предупреждали про неизвестные ключи»
         # (одно WARNING на источник — без log spam при повторных вызовах).
         self._unknown_keys_warned = False
 
@@ -451,7 +451,7 @@ class FilteredSettingsSource(PydanticBaseSettingsSource, ABC):
     def _filter_data(self, raw_data: dict[str, Any]) -> dict[str, Any]:
         """Filter data using model fields.
 
-        Неизвестные ключи отбрасываются, но НЕ молча (Wave 13 Q16):
+        Неизвестные ключи отбрасываются, но НЕ молча (Q16):
         опечатка в имени YAML-ключа иначе приводит к тихой потере
         настройки. ``extra="forbid"`` в моделях на YAML не действует —
         фильтр отбрасывает ключ ДО валидации pydantic, поэтому опечатку
@@ -526,7 +526,7 @@ class FilteredSettingsSource(PydanticBaseSettingsSource, ABC):
 
     def _handle_error(self, error: Exception) -> None:
         """Handle errors during data loading."""
-        # Cycle 72 L2: lazy import hoisted to module-level (no circular import).
+        # lazy import hoisted to module-level (no circular import).
         _logger().error("Ошибка в %s: %s", self.__class__.__name__, error)
 
 
@@ -661,7 +661,7 @@ Cycle 158+ fix: pre-check ``hvac`` importability до ``from hvac import Client`
 def _hvac_module_available() -> bool:
     """Check if ``hvac`` Python module is importable.
 
-    Cycle 158+ fix (`priority B из STARTUP_BOTTLENECK_INVESTIGATION_2026-09-23`):
+    (`priority B из STARTUP_BOTTLENECK_INVESTIGATION_2026-09-23`):
     ``hvac`` optional dependency — если missing в venv, VaultConfigSettingsSource
     должен short-circuit silently (без log spam). 17+ Settings-классов ×
     1 Vault attempt each = log flood + per-class hvac import attempt overhead.
@@ -715,7 +715,7 @@ class VaultConfigSettingsSource(FilteredSettingsSource):
         if _VAULT_UNREACHABLE:
             return {}
 
-        # Cycle 158+ fix: skip Vault если hvac модуль отсутствует.
+        # skip Vault если hvac модуль отсутствует.
         # Раньше пытались ``from hvac import Client`` — ImportError поднимался,
         # ловился ``except Exception`` в ``__call__``, error логировался per-class
         # (17+ дубликатов при cold import 17 Settings-классов).
@@ -775,7 +775,7 @@ class VaultConfigSettingsSource(FilteredSettingsSource):
     @staticmethod
     def _log_vault_unreachable(detail: str) -> None:
         """Один warning на процесс при недоступности Vault."""
-        # Cycle 72 L2: lazy import hoisted to module-level.
+        # lazy import hoisted to module-level.
         _logger().warning(
             "Vault недоступен (%s) — secrets-источник пропущен. "
             "Установите vault.enabled=false или поднимите Vault, "
@@ -784,7 +784,7 @@ class VaultConfigSettingsSource(FilteredSettingsSource):
         )
 
 
-# S165 W7: Consul KV source для non-secret runtime-config (Rule 7 hot-reload)
+# Consul KV source для non-secret runtime-config (Rule 7 hot-reload)
 
 
 def _is_consul_enabled() -> bool:
@@ -871,7 +871,7 @@ class ConsulConfigSettingsSource(FilteredSettingsSource):
                 data[field_name] = value
             return data
         except (AttributeError, TypeError, ValueError, KeyError) as items_exc:
-            # cycle-9/D-AUDIT-982: narrow exceptions + observability.
+            # D-AUDIT-982: narrow exceptions + observability.
             # AttributeError — store.items API change, TypeError — wrong
             # store type, ValueError — invalid prefix, KeyError — missing
             # expected key. Bare `except Exception` маскировал unrelated
@@ -1031,7 +1031,7 @@ class BaseSettingsWithLoader(BaseSettings):
             init_settings,
             DotEnvAwareEnvSource(settings_cls),
             VaultConfigSettingsSource(settings_cls),
-            ConsulConfigSettingsSource(settings_cls),  # D-AUDIT-A12-02 fix (cycle 1)
+            ConsulConfigSettingsSource(settings_cls),  # D-AUDIT-A12-02 fix
             YamlConfigSettingsLoader(settings_cls),
             dotenv_settings,
             file_secret_settings,

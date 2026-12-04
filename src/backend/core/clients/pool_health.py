@@ -1,4 +1,4 @@
-"""Capability-checked facade для pool health monitor (S123 W3).
+"""Capability-checked facade для pool health monitor.
 
 ADR-0207: services/ai/gateway/pool_registration.py импортирует
 ``get_pool_monitor`` / ``PoolHealthMonitor`` из

@@ -1,4 +1,4 @@
-"""API Importer — OpenAPI/Swagger parser + draft generator (Wave 2 DX).
+"""API Importer — OpenAPI/Swagger parser + draft generator (DX).
 
 Pure-Python, no external deps (no prance/openapi-spec-validator).
 """

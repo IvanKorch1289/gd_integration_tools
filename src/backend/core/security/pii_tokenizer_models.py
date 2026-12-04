@@ -1,4 +1,4 @@
-"""PIITokenizer models — data classes + helpers (S57 M2-#2 split).
+"""PIITokenizer models — data classes + helpers.
 
 Извлечено из :mod:`pii_tokenizer` (649 LOC → sub-package split).
 Содержит pure-data models + low-level helpers (no I/O, no async, no Redis):

@@ -1,4 +1,4 @@
-"""RouteTestSpec — declarative BDD-style test spec for routes (Wave 2 DX #27).
+"""RouteTestSpec — declarative BDD-style test spec for routes (DX #27).
 
 API:
     RouteTest(name)

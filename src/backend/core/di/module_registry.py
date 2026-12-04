@@ -1,4 +1,4 @@
-"""Единый реестр модулей для DI-провайдеров (Wave 6.1).
+"""Единый реестр модулей для DI-провайдеров.
 
 Все dotted-paths модулей (в основном infrastructure, но допускаются
 санкционированные cross-layer пути — например ``security.facade`` ведёт
@@ -23,7 +23,7 @@ AST-линтера слоёв (``tools/check_layers.py``), собраны в о�
     module = resolve_module("clients.storage.redis")
     return module.redis_client
 
-**Lifecycle scopes (S169 W2, P2-2):**
+**Lifecycle scopes:**
 
 Все модули по умолчанию — :attr:`Scope.SINGLETON` (lazy singleton,
 резолв при первом вызове). Расширенные scopes (:attr:`Scope.SCOPED`,
@@ -32,7 +32,7 @@ AST-линтера слоёв (``tools/check_layers.py``), собраны в о�
 
 - ``SINGLETON``: один экземпляр на процесс (lazy).
 - ``SCOPED``: один экземпляр на scope (request / tenant / workflow).
-  Реализация scope-context — будущий PR (S170+, post audit backlog).
+  Реализация scope-context — будущий PR (post audit backlog).
 - ``TRANSIENT``: новый экземпляр на каждый resolve_module().
   Полезно для stateless utilities и test fixtures.
 """
@@ -77,7 +77,7 @@ _INFRA: Final[str] = "src." + "backend.infrastructure"
 
 
 class Scope(Enum):
-    """Lifecycle scope для DI-модулей (S169 W2, P2-2).
+    """Lifecycle scope для DI-модулей.
 
     SINGLETON — один экземпляр на процесс (lazy resolve, default).
     SCOPED — один экземпляр на scope-context (request/tenant/workflow).
@@ -85,7 +85,7 @@ class Scope(Enum):
 
     Аналогично Microsoft.Extensions.DependencyInjection.ServiceLifetime
     и Spring Framework scopes. Реализация SCOPED/TRANSIENT —
-    S170+ (текущий коммит только schema registration).
+    (текущий коммит только schema registration).
     """
 
     SINGLETON = "singleton"
@@ -98,7 +98,7 @@ INFRA_MODULES: Final[dict[str, str]] = {
     "app.slo_tracker": f"{_INFRA}.application.slo_tracker",
     # authorization.facade живёт в services-слое (core → services bypass);
     # get_authorization_facade() — services/authorization/facade.py.
-    # Волна 33 (LAYERS, инверсия): core/security/connector_auth.py обращается
+    # (LAYERS, инверсия): core/security/connector_auth.py обращается
     # к нему через DI-provider, а не прямым импортом.
     "authorization.facade": "src.backend.services.authorization.facade",
     "app.health_aggregator": f"{_INFRA}.application.health_aggregator",
@@ -120,7 +120,7 @@ INFRA_MODULES: Final[dict[str, str]] = {
     "clients.storage.redis_streams": f"{_INFRA}.clients.storage.redis_streams",
     "clients.storage.mongodb": f"{_INFRA}.clients.storage.mongodb",
     "clients.storage.clickhouse": f"{_INFRA}.clients.storage.clickhouse",
-    "clients.storage.s3_pool": f"{_INFRA}.clients.storage.s3_pool",  # R1+ fix (S95): missing key for claim_check tests
+    "clients.storage.s3_pool": f"{_INFRA}.clients.storage.s3_pool",  # R1+ fix: missing key for claim_check tests
     # ─── Transport clients ──────────────────────────────────────────
     "clients.transport.http": f"{_INFRA}.clients.transport.http",
     "clients.transport.browser": f"{_INFRA}.clients.transport.browser",
@@ -147,7 +147,7 @@ INFRA_MODULES: Final[dict[str, str]] = {
     "database.models.workflow_instance": "src.backend.core.domain.models.workflow_instance",
     # ─── Repositories ───────────────────────────────────────────────
     "repos.connector_configs": f"{_INFRA}.repositories.connector_configs_mongo",
-    # S102 P2-11: 'repos.files' и 'repos.orders' removed — модули
+    # 'repos.files' и 'repos.orders' removed — модули
     # не существуют (есть только *mongo.py варианты).
     # get_file_repo_provider — test-only fixture с override.
     "repos.express_dialogs": f"{_INFRA}.repositories.express_dialogs_mongo",
@@ -155,7 +155,7 @@ INFRA_MODULES: Final[dict[str, str]] = {
     # ─── Import gateway ─────────────────────────────────────────────
     "import_gateway": f"{_INFRA}.import_gateway",
     # ─── External APIs ──────────────────────────────────────────────
-    # S102 P2-11: 'external_apis.action_bus' removed — модуль не существует.
+    # 'external_apis.action_bus' removed — модуль не существует.
     # get_action_bus_service_provider — test-only fixture с override.
     "external_apis.s3": f"{_INFRA}.external_apis.s3",
     "antivirus.service": f"{_INFRA}.antivirus.service",
@@ -166,14 +166,14 @@ INFRA_MODULES: Final[dict[str, str]] = {
     "workflow.event_store": f"{_INFRA}.workflow.pg_runner_internals",
     "workflow.state_store": f"{_INFRA}.workflow.pg_runner_internals",
     "workflow.pg_runner_internals": f"{_INFRA}.workflow.pg_runner_internals",
-    "workflow.factory": f"{_INFRA}.workflow.factory",  # R1 fix (S95): workflow_subprocess DI
+    "workflow.factory": f"{_INFRA}.workflow.factory",  # R1 fix: workflow_subprocess DI
     # ─── Resilience ─────────────────────────────────────────────────
     "resilience.coordinator": f"{_INFRA}.resilience.coordinator",
     "resilience.health": f"{_INFRA}.resilience.health",
     "resilience.unified_rate_limiter": f"{_INFRA}.resilience.unified_rate_limiter",
     # ─── DSL processors (Express common helper) ─────────────────────
     "dsl.processors.express_common": "src.backend.dsl.engine.processors.express._common",
-    # ─── A1 (ledger, S96): остальные ключи DI-провайдеров S84-S87 ──
+    # ─── A1 (ledger): остальные ключи DI-провайдеров ──
     # Ранее отсутствовали в статическом реестре — резолвились только при
     # удачном порядке импортов через runtime-регистрацию, отсюда
     # недетерминизм коллекции тестов и ModuleRegistryError в runtime-путях
@@ -216,11 +216,11 @@ INFRA_MODULES: Final[dict[str, str]] = {
 }
 
 
-# Lifecycle scopes (S169 W2, P2-2). Ключи — те же что в :data:`INFRA_MODULES`.
+# Lifecycle scopes. Ключи — те же что в :data:`INFRA_MODULES`.
 # Default = SINGLETON (backward-compat). Расширения регистрируют
 # SCOPED/TRANSIENT здесь (lazy, hot-reloadable).
 MODULE_SCOPES: Final[dict[str, Scope]] = {
-    # Пример для будущих extensions (S170+):
+    # Пример для будущих extensions:
     # "clients.storage.redis": Scope.TRANSIENT,  # test fixtures
     # "services.notebooks.repository": Scope.SCOPED,  # per-workflow
 }
@@ -267,14 +267,14 @@ def get_module_scope(key: str) -> Scope:
 def resolve_module(key: str) -> Any:
     """Резолвит infrastructure-модуль по ключу.
 
-    Resolution order (S172 M3 — ARC-006):
+    Resolution order (ARC-006):
 
     1. **Static core**: keys из :data:`INFRA_MODULES` (hard-coded).
     2. **Extension-registered**: keys добавленные через
        :func:`register_extension_module` (extension lifecycle hook).
     3. :class:`ModuleRegistryError` если ключ не найден ни в одном.
 
-    Scope-aware behaviour (S169 W2) применяется только к static-core
+    Scope-aware behaviour применяется только к static-core
     modules через :data:`MODULE_SCOPES`. Extension-registered keys
     следуют scope конвенциям своего ``dotted_path`` (single-import via
     sys.modules cache = :attr:`Scope.SINGLETON` semantic).
@@ -295,7 +295,7 @@ def resolve_module(key: str) -> Any:
         Если ``key`` отсутствует в обоих реестрах.
 
     """
-    # Extension-registered lookup (S172 M3 ARC-006 fix A-6-3):
+    # Extension-registered lookup (ARC-006 fix A-6-3):
     # extension wins over core (extensions add new modules, не
     # override core). Single snapshot через dict membership-test.
     ext_modules = list_extension_modules()

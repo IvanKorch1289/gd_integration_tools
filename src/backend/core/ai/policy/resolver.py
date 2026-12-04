@@ -1,6 +1,6 @@
 """PolicyResolver — резолверы :class:`AIPolicySpec` по workflow + tenant.
 
-Sprint 25 W2 (ADR-NEW-20). Полная реализация YAML-loader + per-tenant override
+(ADR-NEW-20). Полная реализация YAML-loader + per-tenant override
 + RAM-cache + glob-matcher. Hot-reload через :meth:`reload` (вызывается
 из ``watchfiles.awatch``, Wave B).
 
@@ -151,7 +151,7 @@ class PolicyResolver:
     async def resolve_specific(
         self, workflow_id: str, tenant_id: str
     ) -> AIPolicySpec | None:
-        """S77 W3 — specificity-based resolver (P0-C improvement).
+        """specificity-based resolver (P0-C improvement).
 
         В отличие от :meth:`resolve` (first match wins), этот method
         выбирает MOST specific match по pattern specificity:

@@ -1,4 +1,4 @@
-"""Docs Generator — pure-Python Markdown export (Wave 2 DX #60)."""
+"""Docs Generator — pure-Python Markdown export (DX #60)."""
 
 from __future__ import annotations
 

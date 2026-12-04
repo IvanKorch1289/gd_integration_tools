@@ -1,6 +1,6 @@
-"""S107 W3 — ``core.audit.facade.capability``: capability gate audit.
+"""``core.audit.facade.capability``: capability gate audit.
 
-Per-domain helper (S106 W2 Path A pattern B — highest traffic).
+Per-domain helper (Path A pattern B — highest traffic).
 Used by ``core/security/capabilities/gate/audit_mixin.py`` — 17
 inherited callsites в ``check_mixin.py`` + ``declaration_mixin.py``.
 """

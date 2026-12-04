@@ -1,4 +1,4 @@
-"""Base types для Connector Catalog (Wave 1 P0 #6)."""
+"""Base types для Connector Catalog."""
 
 from __future__ import annotations
 
@@ -80,7 +80,7 @@ class BaseConnector(ABC):
         """
 
     def validate_config(self, config: dict[str, Any]) -> tuple[bool, str | None]:
-        """Validate config against ``config_schema()`` (Sprint 175+ P0.4).
+        """Validate config against ``config_schema``.
 
         Pure-stdlib implementation: only checks required fields and types
         (no nested validation). For full JSON Schema validation (Draft 7),

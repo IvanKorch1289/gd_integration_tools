@@ -1,6 +1,5 @@
 """Security providers — HMAC signature builder, antivirus, Vault.
 
-W9 P2-13 Phase 2 (cycle 153, MINIMAX plan): извлечено из
 ``core/di/providers/cache.py`` (868 LOC god-module, misattributed during
 M2-#11 batch 13, 17). Cache.py содержал signature_builder (HMAC),
 antivirus_backend_factory (AV scanning) и Vault secrets — все три логически
@@ -38,13 +37,13 @@ def set_signature_builder_provider(builder: Any) -> None:
     _overrides["signature_builder"] = builder
 
 
-# ─── S78 M2-#11 batch 13: antivirus backend factory ───────────
+# ───: antivirus backend factory ───────────
 
 
 def get_antivirus_backend_factory_provider() -> Any:
     r"""Возвращает :func:\`create_antivirus_backend\` factory.
 
-    S78 M2-#11 batch 13: lazy resolve для dsl/processors/scan_file.py.
+    lazy resolve для dsl/processors/scan_file.py.
     """
     if "antivirus_backend_factory" in _overrides:
         return _overrides["antivirus_backend_factory"]
@@ -53,17 +52,17 @@ def get_antivirus_backend_factory_provider() -> Any:
 
 
 def set_antivirus_backend_factory_provider(factory: Any) -> None:
-    """Test-override для antivirus backend factory (Sprint 78+)."""
+    """Test-override для antivirus backend factory."""
     _overrides["antivirus_backend_factory"] = factory
 
 
-# ─── S82 M2-#11 batch 17: Vault providers ─────────────────────
+# ───: Vault providers ─────────────────────
 
 
 def get_vault_backend_class_provider() -> Any:
     r"""Возвращает :class:\`VaultBackend\` (secrets).
 
-    S82 M2-#11 batch 17: lazy resolve для dsl/processors/vault_secret.py.
+    lazy resolve для dsl/processors/vault_secret.py.
     """
     if "vault_backend_class" in _overrides:
         return _overrides["vault_backend_class"]
@@ -72,14 +71,14 @@ def get_vault_backend_class_provider() -> Any:
 
 
 def set_vault_backend_class_provider(aclass: Any) -> None:
-    """Test-override для VaultBackend class (Sprint 82+)."""
+    """Test-override для VaultBackend class."""
     _overrides["vault_backend_class"] = aclass
 
 
 def get_vault_config_class_provider() -> Any:
     r"""Возвращает :class:\`VaultConfig\` (secrets config).
 
-    S82 M2-#11 batch 17: lazy resolve для dsl/processors/vault_secret.py.
+    lazy resolve для dsl/processors/vault_secret.py.
     """
     if "vault_config_class" in _overrides:
         return _overrides["vault_config_class"]
@@ -88,7 +87,7 @@ def get_vault_config_class_provider() -> Any:
 
 
 def set_vault_config_class_provider(aclass: Any) -> None:
-    """Test-override для VaultConfig class (Sprint 82+)."""
+    """Test-override для VaultConfig class."""
     _overrides["vault_config_class"] = aclass
 
 

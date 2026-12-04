@@ -1,4 +1,4 @@
-"""Конфигурация WAF (Wave 1.4 / S1).
+"""Конфигурация WAF.
 
 Описывает глобальную :class:`WafPolicy`, применяемую :class:`OutboundHttpClient`
 ко всем ``net.outbound:<host>:external`` запросам. Поведение настраивается
@@ -57,7 +57,7 @@ class WafSettings(BaseSettingsWithLoader):
         ),
     )
 
-    # Sprint 16 Wave 7 (B-3 finale wiring): подключение ClamAV
+    # (B-3 finale wiring): подключение ClamAV
     # PayloadScanner к WafPolicy.async_payload_scanner. Default-OFF —
     # активируется явно через ``WAF_CLAMAV_ENABLED=true`` в окружении,
     # где clamd доступен по TCP. См. infrastructure.antivirus.payload_scanner.

@@ -1,10 +1,10 @@
-"""Policy-классы для AgentSecurityFramework (S187).
+"""Policy-классы для AgentSecurityFramework.
 
 Содержит:
 - ``FileModificationPolicy`` — whitelist/blacklist файловых путей
 - ``AgentSecurityPolicy`` — декларативная policy + strict/dev presets
 
-Часть god-object рефакторинга (Round 11).
+Часть god-object рефакторинга.
 Verbatim port из ``agent_security.py`` — никаких упрощений.
 """
 
@@ -16,7 +16,7 @@ from dataclasses import dataclass, field
 
 @dataclass(slots=True)
 class FileModificationPolicy:
-    """Policy для file modifications (S187).
+    """Policy для file modifications.
 
     Attributes:
         allowed_paths: Whitelist paths (glob patterns).
@@ -56,7 +56,7 @@ class FileModificationPolicy:
 
 @dataclass(slots=True)
 class AgentSecurityPolicy:
-    """Declarative policy для AI agents (S187).
+    """Declarative policy для AI agents.
 
     Attributes:
         enable_prompt_validation: Validate prompts на injection.

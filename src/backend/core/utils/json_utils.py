@@ -1,4 +1,4 @@
-"""JSON utilities (S57 W3) — unified orjson-first serializer.
+"""JSON utilities — unified orjson-first serializer.
 
 Project context:
 * :mod:`orjson` уже в core deps (3.11.8+, ~3-5x faster than stdlib json).

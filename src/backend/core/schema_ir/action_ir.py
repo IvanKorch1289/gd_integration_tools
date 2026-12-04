@@ -1,4 +1,4 @@
-"""Action Schema IR (Sprint 7 — audit 2026-09-22 P2).
+"""Action Schema IR (audit 2026-09-22 P2).
 
 Аудит finding #11 (schema canonicalization): REST/GraphQL/gRPC/SOAP/AsyncAPI/MCP
 генерируются раздельно, что создаёт drift DTO. Цель — канонический

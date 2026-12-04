@@ -12,7 +12,7 @@ logger = get_logger(__name__)
 
 
 class HandleMixin:
-    """handle guard block + DLQ publish (2 methods) для AIPolicyEnforcer. S67 W2 extraction."""
+    """handle guard block + DLQ publish (2 methods) для AIPolicyEnforcer. extraction."""
 
     __slots__ = ()
 

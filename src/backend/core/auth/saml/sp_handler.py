@@ -1,4 +1,4 @@
-"""SAML SP-initiated orchestrator (Sprint 9 K1 W1).
+"""SAML SP-initiated orchestrator.
 
 Класс :class:`SamlSpHandler` инкапсулирует FastAPI-агностичный flow:
 

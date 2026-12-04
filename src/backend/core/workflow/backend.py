@@ -39,7 +39,7 @@ class WorkflowHandle(BaseModel):
     cross-tenant supervisors. `run_id` — backend-specific идентификатор
     конкретного запуска (Temporal run-id / pg-runner instance-id).
 
-    D-A8-09 fix (cycle 24): `run_id` опциональный — None означает
+    D-A8-09 fix: `run_id` опциональный — None означает
     "cancel/signal/query all runs of this workflow_id" (Temporal cancel
     semantics при ``run_id=None``).
     """
@@ -109,7 +109,7 @@ class WorkflowBackend(Protocol):
         """Дождаться финального состояния workflow."""
         ...
 
-    # S202 fix: compensate_workflow removed from Protocol.
+    # compensate_workflow removed from Protocol.
     # Был объявлен, но НИ ОДИН backend (Temporal/LiteTemporal/PgRunner/Fake)
     # не реализовывал его. Saga compensation работает через COMPENSATE_SIGNAL
     # в compensation.py → compile_saga_step → DSL compiler.
@@ -119,7 +119,7 @@ class WorkflowBackend(Protocol):
         """Прогнать историю через текущий код — для CI versioning gate."""
         ...
 
-    # S210 fix: HITL/subworkflow support (REPORT.md gap #4).
+    # HITL/subworkflow support (REPORT.md gap #4).
     # До этого workflow мог обмениваться сигналами с внешним миром
     # только через ``signal_workflow`` (push), но не мог ждать
     # внешнего события (pull). Это ограничивало HITL-паттерн
@@ -157,7 +157,7 @@ class WorkflowBackend(Protocol):
         """
         ...
 
-    # S210 fix: child workflow support (REPORT.md gap #4).
+    # child workflow support (REPORT.md gap #4).
     # ``start_child_workflow`` запускает workflow как дочерний по
     # отношению к parent. Backend обязан прокинуть parent-context
     # (Temporal: ``parent_workflow_id`` / ``parent_run_id``) чтобы

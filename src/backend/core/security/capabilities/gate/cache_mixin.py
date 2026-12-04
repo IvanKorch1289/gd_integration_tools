@@ -7,7 +7,7 @@ Subset-проверка (route ⊆ plugins ∪ core_public) реализован
 в :func:`check_capabilities_subset` и используется RouteLoader'ом до
 активации маршрута.
 
-Sprint 36 (V15 GAP, Subagent A) additions:
+(V15 GAP, Subagent A) additions:
 
 * Optional ``policy: CapabilityPolicy`` в ``__init__`` — consult policy
   *before* declaration-check; deny/allow/no_match semantics с tie-break
@@ -40,7 +40,7 @@ _DEFAULT_LRU_SIZE: Final[int] = 1024
 
 
 class CacheMixin(_CapabilityGateProtocol):
-    """cache + invalidation (granted caches, plugin/tenant invalidation) для CapabilityGate. S54 W4 extraction."""
+    """cache + invalidation (granted caches, plugin/tenant invalidation) для CapabilityGate. extraction."""
 
     __slots__ = ()
 
@@ -49,7 +49,7 @@ class CacheMixin(_CapabilityGateProtocol):
         return tuple(self._declarations.get(plugin, {}).values())
 
     def list_allocated(self, plugin: str) -> tuple[str, ...]:
-        """ADR-NEW-4 (S17): имена задекларированных capabilities плагина.
+        """ADR-NEW-4: имена задекларированных capabilities плагина.
 
         Алиас для :meth:`declarations`, возвращающий только имена.
         Часть :class:`CapabilityGatewayProtocol` (``core.interfaces``).
@@ -59,11 +59,11 @@ class CacheMixin(_CapabilityGateProtocol):
     def _cache_granted(self, key: tuple[str, str, str | None]) -> None:
         """Положить granted-результат в LRU (с ограничением размера).
 
-        D-AUDIT-98 fix (S183 W1.1): serialize read+evict+write under
+        D-AUDIT-98 fix: serialize read+evict+write under
         ``self._lock`` to prevent ``RuntimeError: dictionary changed size
         during iteration`` under concurrent grant+invalidate.
         """
-        with self._lock:  # D-AUDIT-98 fix (S183 W1.1)
+        with self._lock:  # D-AUDIT-98 fix
             cache: dict[tuple[str, str, str | None], bool] = self._cache  # type: ignore[has-type]
             if len(cache) >= self._lru_size:
                 # Простейший LRU: выбрасываем самый старый ключ
@@ -75,9 +75,9 @@ class CacheMixin(_CapabilityGateProtocol):
     def _tenant_cache_granted(self, key: tuple[str, str, str, str | None]) -> None:
         """Положить granted-результат в per-tenant LRU.
 
-        D-AUDIT-98 fix (S183 W1.1): see :meth:`_cache_granted`.
+        D-AUDIT-98 fix: see :meth:`_cache_granted`.
         """
-        with self._lock:  # D-AUDIT-98 fix (S183 W1.1)
+        with self._lock:  # D-AUDIT-98 fix
             tenant_cache: dict[tuple[str, str, str, str | None], bool] = (
                 self._tenant_cache  # type: ignore[has-type]
             )
@@ -89,9 +89,9 @@ class CacheMixin(_CapabilityGateProtocol):
     def _invalidate_plugin(self, plugin: str) -> None:
         """Удалить из кэша все granted-записи для плагина.
 
-        D-AUDIT-98 fix (S183 W1.1): serialize items()-based rebuild.
+        D-AUDIT-98 fix: serialize items-based rebuild.
         """
-        with self._lock:  # D-AUDIT-98 fix (S183 W1.1)
+        with self._lock:  # D-AUDIT-98 fix
             cache: dict[tuple[str, str, str | None], bool] = self._cache  # type: ignore[has-type]
             self._cache = {key: v for key, v in cache.items() if key[0] != plugin}
 
@@ -100,9 +100,9 @@ class CacheMixin(_CapabilityGateProtocol):
 
         Если ``principal=None`` — удаляются все записи для tenant'а.
 
-        D-AUDIT-98 fix (S183 W1.1): serialize items()-based rebuild.
+        D-AUDIT-98 fix: serialize items-based rebuild.
         """
-        with self._lock:  # D-AUDIT-98 fix (S183 W1.1)
+        with self._lock:  # D-AUDIT-98 fix
             tenant_cache: dict[tuple[str, str, str, str | None], bool] = (
                 self._tenant_cache  # type: ignore[has-type]
             )

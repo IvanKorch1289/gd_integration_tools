@@ -1,4 +1,4 @@
-"""Capability-checked facade для event bus (S123 W3).
+"""Capability-checked facade для event bus.
 
 ADR-0207: services/schema_registry/event_schemas.py импортирует
 ``FlagEvent``, ``OrderEvent``, ``PipelineEvent``, ``UserEvent`` из

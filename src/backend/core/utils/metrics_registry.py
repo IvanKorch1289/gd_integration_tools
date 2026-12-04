@@ -1,6 +1,6 @@
-"""D11 (Sprint 17): :class:`MetricsRegistry` — единая фабрика метрик.
+"""D11:class:`MetricsRegistry` — единая фабрика метрик.
 
-Перенесён из ``infrastructure/observability/metrics_registry.py`` (S20 tech-debt).
+Перенесён из ``infrastructure/observability/metrics_registry.py`` (tech-debt).
 Причина: ``services`` не имеет права импортировать ``infrastructure`` напрямую;
 metrics_registry нужен как общий ресурс для обоих слоёв.
 Размещение в ``core/utils/`` делает его доступным для обоих слоёв
@@ -194,7 +194,7 @@ class MetricsRegistry:
 
 
 # Глобальный singleton для миграции inline-callsites из 16 файлов
-# (S17 K2 W2 D11 sweep). ``default_labels=()`` сохраняет совместимость
+# (D11 sweep). ``default_labels=`` сохраняет совместимость
 # с существующими callsites, которые не подготовлены к добавлению
 # tenant_id/route_id/component/env в ``.labels(...)``. Сервисы, которым
 # нужны default-labels из ``DEFAULT_LABELS``, могут создавать локальный

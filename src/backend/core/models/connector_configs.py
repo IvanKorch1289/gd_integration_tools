@@ -1,4 +1,4 @@
-"""DTO ConnectorConfigEntry (Wave 9.2.3).
+"""DTO ConnectorConfigEntry.
 
 Запись конфигурации внешнего коннектора в MongoDB-коллекции
 ``connector_configs``.

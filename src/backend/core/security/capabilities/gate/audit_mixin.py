@@ -7,7 +7,7 @@ Subset-проверка (route ⊆ plugins ∪ core_public) реализован
 в :func:`check_capabilities_subset` и используется RouteLoader'ом до
 активации маршрута.
 
-Sprint 36 (V15 GAP, Subagent A) additions:
+(V15 GAP, Subagent A) additions:
 
 * Optional ``policy: CapabilityPolicy`` в ``__init__`` — consult policy
   *before* declaration-check; deny/allow/no_match semantics с tie-break
@@ -39,7 +39,7 @@ _DEFAULT_LRU_SIZE: Final[int] = 1024
 
 
 class AuditMixin(_CapabilityGateProtocol):
-    """audit event emission для CapabilityGate. S54 W4 extraction."""
+    """audit event emission для CapabilityGate. extraction."""
 
     __slots__ = ()
 
@@ -57,8 +57,8 @@ class AuditMixin(_CapabilityGateProtocol):
     ) -> None:
         """Вызвать audit-callback, если задан.
 
-        S106 W5 closure: дополнительно вызывает
-        ``emit_capability_check`` helper из ``core.audit.facade`` (S106 W2
+        дополнительно вызывает
+        ``emit_capability_check`` helper из ``core.audit.facade`` (
         Path A) для dual-emission: callback для backward compat + unified
         audit service для новых консумеров. 17 inherited callsites
         автоматически получают новый path.
@@ -83,7 +83,7 @@ class AuditMixin(_CapabilityGateProtocol):
                 payload["reason"] = reason
             self._audit(payload)
 
-        # S106 W5: dual emission через unified audit service.
+        # dual emission через unified audit service.
         # Lazy import для избежания circular dep (facade → services/audit).
         from src.backend.core.audit.facade import emit_capability_check
 

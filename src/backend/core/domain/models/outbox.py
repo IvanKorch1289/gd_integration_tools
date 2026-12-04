@@ -50,7 +50,7 @@ class OutboxMessage(BaseModel):
     retry_count: Mapped[int] = mapped_column(Integer, default=0)
     last_error: Mapped[str | None] = mapped_column(String(1024), nullable=True)
 
-    # S80 W3 (ND-001 step 1): transport tag для per-transport breakdown.
+    # (ND-001 step 1): transport tag для per-transport breakdown.
     # Values: "kafka" | "rabbitmq" | "nats" | "clickhouse" | "s3" | "webhook" | "other".
     # Default='other' для backwards-compat с existing rows (pre-migration).
     transport: Mapped[str] = mapped_column(String(32), default="other", index=True)
@@ -62,7 +62,7 @@ class OutboxMessage(BaseModel):
         DateTime(timezone=True), default=func.now(), index=True
     )
 
-    # S72 W1 (TD-S64-W1, ADR-0087): per-row claim metadata.
+    # (TD-S64-W1, ADR-0087): per-row claim metadata.
     # ``claimed_by`` = worker_id, ``claimed_at`` = claim moment,
     # ``claimed_until`` = deadline после которого sweeper может
     # reset'нуть row в ``pending`` (lease TTL). Все 3 nullable для

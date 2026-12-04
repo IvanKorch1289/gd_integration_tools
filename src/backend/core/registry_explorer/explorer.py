@@ -1,4 +1,4 @@
-"""Registry Explorer — pure-Python unified view (Wave 2 DX #54)."""
+"""Registry Explorer — pure-Python unified view (DX #54)."""
 
 from __future__ import annotations
 

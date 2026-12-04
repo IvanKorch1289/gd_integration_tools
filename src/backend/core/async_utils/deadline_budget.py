@@ -1,4 +1,4 @@
-"""DeadlineBudget — propagation единого timeout через pipeline (Sprint 12 — audit 2026-09-22 P0).
+"""DeadlineBudget — propagation единого timeout через pipeline (audit 2026-09-22 P0).
 
 Контекст
 --------

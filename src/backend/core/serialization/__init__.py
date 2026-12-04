@@ -1,4 +1,4 @@
-"""Сериализаторы hot-path (S10 K2 W1, PERF-6.5)."""
+"""Сериализаторы hot-path (PERF-6.5)."""
 
 from __future__ import annotations
 

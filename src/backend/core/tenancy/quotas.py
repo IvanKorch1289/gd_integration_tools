@@ -65,11 +65,11 @@ class QuotaTracker:
             QuotaExceeded: если после инкремента счётчик превысил ``limit``.
 
         """
-        # S162 W4: use module-attr lookup (not local binding) so that
+        # use module-attr lookup (not local binding) so that
         # monkeypatching storage.redis.get_redis_client in tests takes
         # effect. Was 'from ... import get_redis_client as redis_client'
         # which used local binding and ignored patches.
-        # Per pattern #11 (S157 W2 fix).
+        # Per pattern #11.
         from src.backend.core.di.providers.infrastructure_locator import (
             get_redis_client_factory as _get_redis_factory_fn,
         )

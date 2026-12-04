@@ -1,4 +1,4 @@
-"""Variable Backend Protocol + 3 implementations (S62 M2-#3 split).
+"""Variable Backend Protocol + 3 implementations.
 
 Extracted из :mod:`dsl.variables` (567 LOC god-module → split per
 single-responsibility):
@@ -22,7 +22,7 @@ from typing import TYPE_CHECKING, Any, Protocol, runtime_checkable
 from src.backend.core.logging import get_logger
 
 if TYPE_CHECKING:
-    # S62 M2-#3: circular dep avoidance — VariableScope imported in TYPE_CHECKING
+    # circular dep avoidance — VariableScope imported in TYPE_CHECKING
     # block для forward references в method signatures.
     from src.backend.core.dsl.variables import VariableScope
 
@@ -59,7 +59,7 @@ class VariableBackend(Protocol):
 
     async def get(self, key: str, scope: VariableScope) -> Any | None:
         """Получить значение по ``key`` в ``scope``; None если отсутствует."""
-        # S62 M2-#3: lazy import to break circular dep с variables.py
+        # lazy import to break circular dep с variables.py
 
         ...
 
@@ -71,13 +71,13 @@ class VariableBackend(Protocol):
 
     async def delete(self, key: str, scope: VariableScope) -> bool:
         """Удалить ``key`` из ``scope``; вернуть True если существовал."""
-        # S62 M2-#3: lazy import to break circular dep с variables.py
+        # lazy import to break circular dep с variables.py
 
         ...
 
     async def list_keys(self, scope: VariableScope) -> list[str]:
         """Вернуть список ключей в ``scope``."""
-        # S62 M2-#3: lazy import to break circular dep с variables.py
+        # lazy import to break circular dep с variables.py
 
         ...
 
@@ -142,7 +142,7 @@ class InMemoryVariableBackend:
 class ConsulVariableBackend:
     """Consul backend с hot-reload через blocking-query watch.
 
-    Wraps `ConsulConfigStore` (`core/config/consul_config.py:29`, S36 P4).
+    Wraps `ConsulConfigStore` (`core/config/consul_config.py:29`, P4).
     Использует `dsl/vars/{scope}/{key}` path scheme для KV-ключей.
 
     Hot-reload: `watch(prefix)` подписывается на изменения и инвалидирует
@@ -163,7 +163,7 @@ class ConsulVariableBackend:
 
     async def get(self, key: str, scope: VariableScope) -> Any | None:
         """Читает переменную из Consul с in-process кэшем и TTL."""
-        # S62 M2-#3: lazy import to break circular dep с variables.py
+        # lazy import to break circular dep с variables.py
 
         path = self._key_path(key, scope)
         # Cache hit + not expired → return cached.
@@ -268,7 +268,7 @@ class PostgresVariableBackend:
     );
     ```
 
-    Current state (S127 W2): uses lazy SQLAlchemy core expression.
+    Current state: uses lazy SQLAlchemy core expression.
     Если `session` не передан — fallback на no-op (test-friendly).
     Alembic migration отложен в S128+ (TD-005 related).
     """

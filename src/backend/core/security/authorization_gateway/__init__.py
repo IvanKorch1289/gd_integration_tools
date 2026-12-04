@@ -1,4 +1,4 @@
-"""Authorization gateway package (S60 W4 decomp from authorization_gateway.py 530 LOC).
+"""Authorization gateway package.
 
 9 methods decomposed в 4 mixin files + state.py:
 - ``audit_mixin.py`` (1): _emit_audit
@@ -28,22 +28,20 @@ from src.backend.core.interfaces.capability_gateway import (
 )
 from src.backend.core.logging import get_logger as get_logger
 from src.backend.core.security.authorization_gateway.audit_mixin import (
-    AuditMixin,  # S60 W4: MRO
+    AuditMixin,  # MRO
 )
 from src.backend.core.security.authorization_gateway.casbin_mixin import (
-    CasbinMixin,  # S60 W4: MRO
+    CasbinMixin,  # MRO
 )
-from src.backend.core.security.authorization_gateway.opa_mixin import (
-    OpaMixin,  # S60 W4: MRO
-)
+from src.backend.core.security.authorization_gateway.opa_mixin import OpaMixin  # MRO
 from src.backend.core.security.authorization_gateway.permission_mixin import (
-    PermissionMixin,  # S60 W4: MRO
+    PermissionMixin,  # MRO
 )
 from src.backend.core.security.authorization_gateway.state import (
-    AuditCallback,  # S60 W4: re-export
-    AuthorizationDecision,  # S60 W4: re-export
-    AuthorizationReason,  # S60 W4: re-export
-    PolicyDecider,  # S60 W4: re-export
+    AuditCallback,
+    AuthorizationDecision,
+    AuthorizationReason,
+    PolicyDecider,
 )
 from src.backend.core.utils.metrics_registry import metrics_registry as metrics_registry
 
@@ -53,15 +51,15 @@ __all__ = (
     "AuthorizationGateway",
     "AuthorizationReason",
     "PolicyDecider",
-    # Round 88: lazy resolver для non-Request контекста (Sprint 1 K5).
+    # lazy resolver для non-Request контекста.
     # Использует app-state singleton из composition root + fallback на None
     # (если app не зарегистрирован, при ошибках доступа).
     "get_authorization_gateway",
 )
 
 
-# ────────────────── Prometheus metrics (cycle 33 B-01/B-03) ──────────────────
-# B-01/B-03 fix (cycle 33): authz fail-open → deny-by-default.
+# ────────────────── Prometheus metrics (B-01/B-03) ──────────────────
+# B-01/B-03 fix: authz fail-open → deny-by-default.
 # Counter для engine-failure visibility в ``check()`` (sync path).
 # Идемпотентная регистрация через ``metrics_registry`` singleton.
 _logger = get_logger("core.security.authorization_gateway")
@@ -75,7 +73,7 @@ authz_check_engine_failed_total = metrics_registry.counter(
 def get_authorization_gateway() -> AuthorizationGateway | None:
     """Lazy resolver для :class:`AuthorizationGateway` singleton.
 
-    Round 88 (Sprint 1 K5): non-Request context — для CLI commands,
+    non-Request context — для CLI commands,
     background workers, scheduler callbacks. Returns ``None`` если
     app не зарегистрирован через ``register_app_state`` (fail-open
     только в dev/test, в production app всегда зарегистрирован).
@@ -89,7 +87,7 @@ def get_authorization_gateway() -> AuthorizationGateway | None:
 
         app = get_app_ref()
     except (ImportError, AttributeError, RuntimeError) as app_exc:
-        # cycle-9/D-AUDIT-1036: narrow exceptions + observability.
+        # D-AUDIT-1036: narrow exceptions + observability.
         # ImportError — get_app_ref missing, AttributeError — API
         # change, RuntimeError — app_state unavailable.
         import logging
@@ -120,7 +118,7 @@ class AuthorizationGateway(AuditMixin, CasbinMixin, OpaMixin, PermissionMixin):
         self._policies: tuple[PolicyDecider, ...] = tuple(policies)
         self._audit = audit_callback
         self._enabled = enabled  # None → читать feature-flag в authorize()
-        # S193 fix: in-memory policy storage для sync check/add_policy/remove_policy.
+        # in-memory policy storage для sync check/add_policy/remove_policy.
         # Используется как fallback когда нет OPA/Casbin backend.
         self._in_memory_policies: dict[tuple[str, str, str], bool] = {}
 
@@ -256,7 +254,7 @@ class AuthorizationGateway(AuditMixin, CasbinMixin, OpaMixin, PermissionMixin):
             action=action,
         )
 
-    # S193 fix: sync policy API for AuthorizationFacade compatibility.
+    # sync policy API for AuthorizationFacade compatibility.
     # Был silent AttributeError → facade вызывал nonexistent methods.
     # Теперь: fallback to in-memory policy storage + check additional mixins.
     def check(
@@ -266,7 +264,7 @@ class AuthorizationGateway(AuditMixin, CasbinMixin, OpaMixin, PermissionMixin):
         resource: str,
         context: dict[str, Any] | None = None,
     ) -> bool:
-        """Sync policy check (S193).
+        """Sync policy check.
 
         Delegates to:
         1. Casbin step (if `casbin_step` is registered)
@@ -289,7 +287,7 @@ class AuthorizationGateway(AuditMixin, CasbinMixin, OpaMixin, PermissionMixin):
             return self._in_memory_policies[key]
 
         # 2. Try Casbin step if registered
-        # B-03 fix (cycle 33): silent ``except: pass`` → warning + counter.
+        # B-03 fix: silent ``except: pass`` → warning + counter.
         # Раньше exception из Casbin engine'а глохся и в логах ничего не
         # появлялось — observability gap для security-path. Теперь WARNING
         # с engine + типом исключения, и ``authz_check_engine_failed_total``
@@ -303,7 +301,7 @@ class AuthorizationGateway(AuditMixin, CasbinMixin, OpaMixin, PermissionMixin):
             _logger.warning("authz.check() engine=casbin failed: %s", exc)
 
         # 3. Try OPA step if registered
-        # B-03 fix (cycle 33): см. выше — same observability gap, та же
+        # B-03 fix: см. выше — same observability gap, та же
         # правка для OPA engine'а (``engine="opa"``).
         try:
             opa_result = self._opa_check(subject, action, resource, context)
@@ -319,7 +317,7 @@ class AuthorizationGateway(AuditMixin, CasbinMixin, OpaMixin, PermissionMixin):
     def add_policy(
         self, subject: str, action: str, resource: str, effect: str = "allow"
     ) -> bool:
-        """Add policy rule (S193 fix).
+        """Add policy rule.
 
         Args:
             subject: User/service identity.
@@ -337,7 +335,7 @@ class AuthorizationGateway(AuditMixin, CasbinMixin, OpaMixin, PermissionMixin):
             self._in_memory_policies[key] = allowed
             return True
         except (AttributeError, TypeError, ValueError) as policy_exc:
-            # cycle-9/D-AUDIT-990: narrow exceptions + observability.
+            # D-AUDIT-990: narrow exceptions + observability.
             # AttributeError — effect missing, TypeError — wrong type,
             # ValueError — invalid effect value.
             import logging
@@ -349,7 +347,7 @@ class AuthorizationGateway(AuditMixin, CasbinMixin, OpaMixin, PermissionMixin):
             return False
 
     def remove_policy(self, subject: str, action: str, resource: str) -> bool:
-        """Remove policy rule (S193 fix).
+        """Remove policy rule.
 
         Returns:
             True если policy удалён.
@@ -362,7 +360,7 @@ class AuthorizationGateway(AuditMixin, CasbinMixin, OpaMixin, PermissionMixin):
                 return True
             return False
         except (KeyError, AttributeError, TypeError) as rm_exc:
-            # cycle-9/D-AUDIT-999: narrow exceptions + observability (mirror
+            # D-AUDIT-999: narrow exceptions + observability (mirror
             # D-AUDIT-990 для add_policy).
             # KeyError — key not in dict (rare race), AttributeError —
             # _in_memory_policies API change, TypeError — wrong key type.
@@ -397,7 +395,7 @@ class AuthorizationGateway(AuditMixin, CasbinMixin, OpaMixin, PermissionMixin):
     def _is_enabled(self) -> bool:
         """Источник: явный конструктор или ``feature_flags``.
 
-        B-01 fix (cycle 33): invert fail-open → deny-by-default.
+        B-01 fix: invert fail-open → deny-by-default.
         Если lookup фичи упал (Redis down, registry corrupt и т.п.),
         РАНЬШЕ возвращали ``False`` → ``authorize()`` дальше делал
         ``return allowed=True`` без проверок (P0 — обход authz при

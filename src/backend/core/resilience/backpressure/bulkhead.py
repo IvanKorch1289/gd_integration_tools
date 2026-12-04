@@ -1,4 +1,4 @@
-"""S67 W1 - bulkhead.py part of backpressure decomp.
+"""bulkhead.py part of backpressure decomp.
 
 AdaptiveBulkhead (7 methods).
 

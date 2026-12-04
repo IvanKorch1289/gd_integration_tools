@@ -69,7 +69,7 @@ class StrategyThresholdsSettings(BaseModel):
 
 
 class AdaptiveRAGSettings(BaseModel):
-    """Adaptive RAG стратегии (Sprint 19 K4)."""
+    """Adaptive RAG стратегии."""
 
     enabled: bool = Field(True, description="Включить adaptive RAG.")
     default_strategy: str = Field(

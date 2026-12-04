@@ -1,24 +1,24 @@
-"""Sprint 19 AI/Resilience/UI feature-flags (T1.3.24 split from core.config.features.__init__).
+"""AI/Resilience/UI feature-flags (T1.3.24 split from core.config.features.__init__).
 
-Извлечено 11 flags (S38 P1.1 W1 T1.3.24) — вторая половина Sprint 19
+Извлечено 11 flags — вторая половина
 (после T1.3.23 взял первые 12 K3/K4/K5 DSL+AI+DX, эта порция — оставшиеся
 AI/Resilience/UI/security из K1/K2/K4/K5):
 
 - K1 Security (4):
-  - vault_zero_downtime_rotation (S19 W1)
-  - current_frames_fallback (S19 W2)
-  - ai_safety_capability_unify (S19 W5)
-  - prod_hot_reload_disable (S19 W6)
+  - vault_zero_downtime_rotation
+  - current_frames_fallback
+  - ai_safety_capability_unify
+  - prod_hot_reload_disable
 - K2 Resilience (3):
-  - multi_replica_failover (S19 W1)
-  - manage_py_diagnose (S19 W2)
-  - adaptive_timeout_enabled (S19 W3)
+  - multi_replica_failover
+  - manage_py_diagnose
+  - adaptive_timeout_enabled
 - K4 AI/RAG (1):
-  - adaptive_rag_strategy_enabled (S19 W6)
+  - adaptive_rag_strategy_enabled
 - K5 Frontend/DX (3):
-  - quick_wins_pack (S19 W4)
-  - admin_react_mvp (S19 W5)
-  - dsl_usage_audit_enabled (S19 W6)  # владение K3 DSL, но wave S19 W6 → S19 group
+  - quick_wins_pack
+  - admin_react_mvp
+  - dsl_usage_audit_enabled # владение K3 DSL, но → group
 
 Итого: 11 flags.
 """
@@ -30,10 +30,10 @@ from pydantic_settings import BaseSettings, SettingsConfigDict
 
 
 class Sprint19AIFlags(BaseSettings):
-    """Sprint 19 вторая половина: AI/Resilience/UI/security (K1+K2+K4+K5).
+    """вторая половина: AI/Resilience/UI/security (K1+K2+K4+K5).
 
-    Per S38 T1.3.24, извлечено из monolithic ``core.config.features.FeatureFlags``.
-    Первая половина Sprint 19 (12 flags, K3/K4/K5 DSL+AI+DX waves) — отдельный split
+    P, извлечено из monolithic ``core.config.features.FeatureFlags``.
+    Первая половина (12 flags, K3/K4/K5 DSL+AI+DX waves) — отдельный split
     (T1.3.22/T1.3.23); здесь — оставшиеся 11 (adaptive_timeout ... quick_wins).
 
     Re-export в ``__init__.py``:
@@ -46,7 +46,7 @@ class Sprint19AIFlags(BaseSettings):
 
     model_config = SettingsConfigDict(env_prefix="FEATURE_", extra="forbid")
 
-    # ─── Sprint 19 — K2 Resilience (2) ─────────────────────────────────────
+    # ─── Resilience (2) ─────────────────────────────────────
     multi_replica_failover: bool = Field(
         default=True,
         title="K2 S19 W1: SmartSessionManager multi-replica failover (S-L6-4)",
@@ -71,7 +71,7 @@ class Sprint19AIFlags(BaseSettings):
         ),
     )
 
-    # ─── Sprint 19 — K1 Security (4) ──────────────────────────────────────
+    # ─── Security (4) ──────────────────────────────────────
     vault_zero_downtime_rotation: bool = Field(
         default=True,
         title="K1 S19 W1: Vault zero-downtime secret rotation (S-L6-6)",
@@ -117,7 +117,7 @@ class Sprint19AIFlags(BaseSettings):
         ),
     )
 
-    # ─── Sprint 19 — K5 Frontend/DX + K3 DSL (2) ──────────────────────────
+    # ─── Frontend/DX + K3 DSL (2) ──────────────────────────
     quick_wins_pack: bool = Field(
         default=True,
         title="K5 S19 W4: make new-adr + completions + release-notes + D3.js arch map",

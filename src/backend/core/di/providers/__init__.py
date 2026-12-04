@@ -1,24 +1,23 @@
 """Backward-compat re-export facade for split providers package.
 
-S38 P1.2c: ``providers.py`` → ``providers/{cache,db,http,ai,auth,workflow}.py``
+2c: ``providers.py`` → ``providers/{cache,db,http,ai,auth,workflow}.py``
 + этот ``__init__.py`` re-export facade.
 
-S36-W23: добавлен ``storage.py`` (3 funcs) — single entry point для
 файлового хранилища (ObjectStorage + StorageFacade). 64 import site
 продолжают работать без изменений:
     from src.backend.core.di.providers import get_X_provider
 
-W9 P2-13 Phase 2 (cycle 153, MINIMAX plan): cache.py (868 LOC god-module,
+cache.py (868 LOC god-module,
 misattributed 26 concerns) → cache.py (~294 LOC) + observability.py
 (5 funcs) + security.py (4 funcs). db/ai/workflow extended. Все
 back-compat import paths сохранены через re-exports в cache.py.
 
 History:
-- Wave 6.2 (pre-split): один файл providers.py с 114 функциями
-- S38 P1.2b: providers.py → providers/_impl.py + __init__.py (re-exports)
-- S38 P1.2c: _impl.py → 6 domain files (cache/db/http/ai/auth/workflow)
-- S36-W23: + storage.py (3 funcs) — ObjectStorage + StorageFacade
-- W9 P2-13 Phase 2: cache.py → cache.py + observability.py + security.py;
+- (pre-split): один файл providers.py с 114 функциями
+- 2b: providers.py → providers/_impl.py + __init__.py (re-exports)
+- 2c: _impl.py → 6 domain files (cache/db/http/ai/auth/workflow)
+-: + storage.py (3 funcs) — ObjectStorage + StorageFacade
+-: cache.py → cache.py + observability.py + security.py;
   db/ai/workflow extended. См. ADR-0321.
 
 Структура split (per-domain _overrides для изоляции тестов):
@@ -26,16 +25,15 @@ History:
                                       redis_lock (canonical cache concerns)
 - observability.py (5 funcs) — SLO tracker, health aggregator,
                                 ImmutableAuditStore, antivirus_scan/express metrics
-                                (W9 P2-13 Phase 2)
 - security.py     (4 funcs) — HMAC signature_builder, antivirus_factory,
-                                Vault backend/config (W9 P2-13 Phase 2)
+                                Vault backend/config
 - db.py           (16 funcs) — clickhouse, mongo, file repo, connector, CDC, S3,
-                                +db_manager (W9 P2-13 Phase 2)
+                                +db_manager
 - http.py         (31 funcs) — http, smtp, express, browser, redis coord, stream
 - ai.py           (14 funcs) — sanitizer, PII tokenizer, LLM metrics, vault,
-                                +vector_store, +token_registry (W9 P2-13 Phase 2)
+                                +vector_store, +token_registry
 - auth.py         ( 6 funcs) — API keys, JWT backend (joserfc), JWKS cache
-- storage.py      ( 3 funcs) — ObjectStorage + StorageFacade + file repo (S36-W23)
+- storage.py (3 funcs) — ObjectStorage + StorageFacade + file repo
 - workflow.py     (32 funcs) — actions, scheduler, workflow state, resilience,
                                 loggers, +workflow_factory, +notifications (W9)
 """
@@ -170,7 +168,7 @@ from src.backend.core.di.providers.http import (
     set_stream_provider,
 )
 
-# --- messaging.py (3, W9 P2-13 Phase 2) ---
+# --- messaging.py (3)
 from src.backend.core.di.providers.messaging import (
     get_express_bot_module_provider,
     get_express_dialogs_mongo_provider,
@@ -180,7 +178,7 @@ from src.backend.core.di.providers.messaging import (
     set_telegram_bot_provider,
 )
 
-# --- observability.py (5 funcs, W9 P2-13 Phase 2) ---
+# --- observability.py (5 funcs)
 from src.backend.core.di.providers.observability import (
     get_health_aggregator_provider,
     get_immutable_audit_store_class_provider,
@@ -203,7 +201,7 @@ from src.backend.core.di.providers.rpa import (
     shutdown_rpa_runtime,
 )
 
-# --- security.py (4 funcs, W9 P2-13 Phase 2) ---
+# --- security.py (4 funcs)
 from src.backend.core.di.providers.security import (
     get_antivirus_backend_factory_provider,
     get_signature_builder_provider,
@@ -215,7 +213,7 @@ from src.backend.core.di.providers.security import (
     set_vault_config_class_provider,
 )
 
-# --- storage.py (3, S36-W23) ---
+# --- storage.py (3)
 from src.backend.core.di.providers.storage import (
     get_object_storage_provider,
     get_storage_facade_provider,

@@ -1,16 +1,16 @@
-"""Unified circuit breaker facade поверх purgatory (S172 M2.3 → S173 M2.4 done).
+"""Unified circuit breaker facade поверх purgatory (→ done).
 
 Цель: единая точка CB-API, чтобы будущие вызовы не дублировали state-машины.
 Объединяет:
   * ``core/resilience/breaker.py`` — канонический breaker (purgatory backed)
-  * ``entrypoints/middlewares/circuit_breaker.py`` — ASGI per-route sliding-window (S173: заменён)
-  * ``infrastructure/database/smart_session_manager.py`` — replica failover CB (S173: заменён)
+  * ``entrypoints/middlewares/circuit_breaker.py`` — ASGI per-route sliding-window (заменён)
+  * ``infrastructure/database/smart_session_manager.py`` — replica failover CB (заменён)
 
 Сегодня этот модуль — единая фасадная точка + адаптеры; purgatory-deps ОПЦИОНАЛЬНЫ
 через ``try/except`` (см. ``HAS_PURGATORY``) — backend не падает, если модуль
 ещё не подключён в окружении.
 
-S173 M2.4: реализованы обёртки:
+реализованы обёртки:
 - :class:`SlidingWindowBreaker` — per-route CB поверх purgatory с time-window semantics
   (deque timestamps + listener purgatory)
 - :class:`ReplicaFailoverBreaker` — read-replica failover CB поверх purgatory
@@ -31,7 +31,7 @@ from typing import Final, Protocol, runtime_checkable
 # Probe without importing the optional package or binding its concrete types;
 # the canonical breaker implementation owns all actual purgatory interactions.
 #
-# Cycle 172: ``importlib.util.find_spec`` бросает ``ValueError``, если модуль
+# ``importlib.util.find_spec`` бросает ``ValueError``, если модуль
 # уже лежит в ``sys.modules``, но его ``__spec__`` не установлен (например,
 # на время теста пакет подменён double'ом). Из-за этого импорт
 # ``core.resilience.circuit_breaker`` падал, а вместе с ним — сбор всего
@@ -76,7 +76,7 @@ class BreakerLike(Protocol):
 class SlidingWindowBreaker:
     """Per-route CB через purgatory с time-window semantics.
 
-    Реализация (S173 M2.4 done):
+    Реализация:
     - Purgatory-управляемая state-машина (closed/open/half_open)
     - Sliding window через ``deque[timestamp]`` последних failures
     - При превышении threshold внутри ``window_seconds`` → manual open через purgatory guard
@@ -174,7 +174,7 @@ class SlidingWindowBreaker:
 class ReplicaFailoverBreaker:
     """Adapter поверх purgatory для read-replica failover.
 
-    Реализация (S173 M2.4 done):
+    Реализация:
     - Counter-based consecutive failures
     - При превышении threshold → breaker открывается
     - На ``on_success()`` → сброс counter + закрытие breaker

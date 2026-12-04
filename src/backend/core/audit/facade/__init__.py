@@ -1,4 +1,4 @@
-"""S107 W3 — ``core.audit.facade`` package: per-domain audit emit helpers.
+"""``core.audit.facade`` package: per-domain audit emit helpers.
 
 Replaces ``core/audit/facade.py`` (394 LOC god-file) с per-domain
 split. Каждый helper живёт в отдельном модуле; ``__init__.py``
@@ -6,21 +6,21 @@ re-export'ит canonical API для backward compat с callers
 (``from src.backend.core.audit.facade import emit_capability_check``
 продолжает работать без изменений).
 
-Per-domain modules (S106 W2 Path A → S107 W3 split):
+Per-domain modules (Path A → split):
 
 * ``_base`` — ``emit_audit`` (canonical) + ``emit_audit_safe`` (helper);
 * ``authorization`` — ``emit_authorization_decision`` (auth gateway);
 * ``waf`` — ``emit_waf_evaluation`` (WAF outbound);
 * ``capability`` — ``emit_capability_check`` (capability gate);
 * ``secrets`` — ``emit_secret_rotation`` (Vault rotation) +
-  ``emit_secret_access`` (CredentialProvider access, Cycle 60 L8);
+  ``emit_secret_access`` (CredentialProvider access);
 * ``ai`` — ``emit_ai_workspace`` (AI workspace manager);
 * ``banking`` — ``emit_banking_audit`` (AI banking processors).
 
 References:
 * ADR-0187 (S103 closure)
 * ``docs/migration/audit-emit-deprecation.md`` (Path A/B/C/D guide)
-* ``tools/check_audit_deprecation.py`` (S105 W2 regression guard)
+* ``tools/check_audit_deprecation.py`` (regression guard)
 
 """
 
@@ -50,7 +50,7 @@ if TYPE_CHECKING:
 
 
 def get_jsonl_backend(path: str | Path) -> JsonlAuditBackend:
-    """Capability-checked factory для :class:`JsonlAuditBackend` (B-11 fix, cycle 33).
+    """Capability-checked factory для :class:`JsonlAuditBackend` (B-11 fix).
 
     Заменяет ``importlib.import_module('src.backend.infrastructure.audit.jsonl_audit')``
     в callers из слоя ``services`` (где прямой импорт infrastructure нарушает
@@ -76,7 +76,7 @@ __all__ = (
     "emit_ai_workspace",
     "emit_audit",
     "emit_audit_safe",
-    # Per-domain helpers (S106 W2 Path A)
+    # Per-domain helpers (Path A)
     "emit_authorization_decision",
     "emit_banking_audit",
     "emit_capability_check",

@@ -196,7 +196,7 @@ class ConfigHotReloader:
         if self._task and not self._task.done():
             return  # уже запущен
 
-        # K1 S19 W6: Disable hot-reload when APP_PROFILE=prod and flag is set
+        # Disable hot-reload when APP_PROFILE=prod and flag is set
         from src.backend.core.config.features import feature_flags
         from src.backend.core.config.profile import get_active_profile
 

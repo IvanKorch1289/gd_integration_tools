@@ -1,4 +1,4 @@
-"""S127 W2 — DSL expression resolver for `${var('key')}` syntax.
+"""DSL expression resolver for `${var('key')}` syntax.
 
 Supports the Airflow-style variable substitution syntax:
 - `${var('key')}` — resolve from DSLVariableStore (scope=global)

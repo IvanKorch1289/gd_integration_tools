@@ -113,7 +113,7 @@ def get_watermark_store_optional() -> WatermarkStore | None:
 
 
 def get_resilience_profile_store() -> Any:
-    """Lazy-аксессор :class:`ResilienceProfileStore` (S13 K2 W5).
+    """Lazy-аксессор :class:`ResilienceProfileStore`.
 
     Если store не зарегистрирован — возвращает in-memory fallback
     (для dev_light и тестов).

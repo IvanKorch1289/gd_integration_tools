@@ -46,7 +46,7 @@ from src.backend.core.ai.gateway_pipeline_mixin._protocol import _PipelineStepsP
 
 
 class OutputMixin(_PipelineStepsProtocol):
-    """output sanitization + guards + LLM gateway (_apply_output_guards, _apply_output_sanitizers, _resolve_llm_gateway) для PipelineStepsMixin. S56 W2 extraction."""
+    """output sanitization + guards + LLM gateway (_apply_output_guards, _apply_output_sanitizers, _resolve_llm_gateway) для PipelineStepsMixin. extraction."""
 
     __slots__ = ()
     _llm_gateway: Any
@@ -90,7 +90,7 @@ class OutputMixin(_PipelineStepsProtocol):
 
         Применяет PII-маскировку к ``response.content`` через
         :class:`PresidioSanitizerAdapter`. JSONSchema-валидация структуры
-        (Outlines) — Wave S26 W2, в текущем cut'е skip.
+        (Outlines) —, в текущем cut'е skip.
 
         Args:
             response: Raw completion AIResponse.

@@ -1,4 +1,4 @@
-"""File Safety: manifest + quarantine + atomic handoff (Wave 1 P0 #37-#39).
+"""File Safety: manifest + quarantine + atomic handoff.
 
 Проблема (EP-R1):
     Файлы, попадающие в систему:

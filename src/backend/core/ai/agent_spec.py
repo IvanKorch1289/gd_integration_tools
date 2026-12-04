@@ -1,4 +1,4 @@
-"""AgentSpec, MemoryScope, HandoffPolicy (S28 W1, план Agent DSL + Memory Orchestration).
+"""AgentSpec, MemoryScope, HandoffPolicy (план Agent DSL + Memory Orchestration).
 
 Модуль определяет data-классы для декларативного описания AI-агентов,
 используемых в Workflow DSL (``:class:`AgentInvokeDeclaration``) и

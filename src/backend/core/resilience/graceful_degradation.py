@@ -1,4 +1,4 @@
-"""GracefulDegradationRegistry — per-feature toggling в degraded handler (S13 K2 W4).
+"""GracefulDegradationRegistry — per-feature toggling в degraded handler.
 
 Назначение:
     Дополняет :class:`ResilienceCoordinator` (per-call gating) на

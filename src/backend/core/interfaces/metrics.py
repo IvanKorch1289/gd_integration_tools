@@ -1,4 +1,4 @@
-"""ABC ``MetricsBackend`` — контракт сбора метрик (Wave 21.3c).
+"""ABC ``MetricsBackend`` — контракт сбора метрик.
 
 Реализации:
 

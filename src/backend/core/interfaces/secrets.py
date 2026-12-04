@@ -1,6 +1,6 @@
 """ABC ``SecretsBackend`` — контракт хранения секретов.
 
-Wave 21.3c. Реализации:
+Реализации:
 
 * :class:`infrastructure.secrets.env_secrets.EnvSecretsBackend` — .env / os.environ
   (для dev_light — без Vault);

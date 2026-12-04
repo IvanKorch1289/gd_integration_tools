@@ -1,4 +1,4 @@
-"""Reusable PII masker для DSL/audit/streaming контекстов (Sprint 8A K1 W4).
+"""Reusable PII masker для DSL/audit/streaming контекстов (A K1 W4).
 
 Универсальный движок маскировки PII в строках и структурах данных.
 В отличие от ``infrastructure/observability/pii_filter.py`` (узкий
@@ -10,7 +10,7 @@ structlog-processor) и ``infrastructure/security/pii_streaming.py``
 
 * DSL processor ``mask_pii`` (``dsl/engine/processors/security/mask_pii.py``)
   — явный шаг маршрута для request/response body/headers/query/path;
-* Inbox dedup audit (K1 S5 W5 — flag ``inbox_audit_pii_mask``) — внешний
+* Inbox dedup audit (flag ``inbox_audit_pii_mask``) — внешний
   потребитель использует :func:`default_masker` поверх audit-payload до
   записи в ``audit_events``;
 * любой Python-код, которому нужна синхронная PII-маскировка без
@@ -48,7 +48,7 @@ __all__ = ("PIIMasker", "build_default_patterns", "default_masker")
 
 # Дефолтные регулярные выражения. Порядок задаётся ``_DEFAULT_ORDER``
 # в :func:`build_default_patterns` — specific-first.
-# S222: Email/Phone/Card/INN/RU_PASSPORT/SNILS shared via core.security.pii_patterns.
+# Email/Phone/Card/INN/RU_PASSPORT/SNILS shared via core.security.pii_patterns.
 from src.backend.core.security.pii_patterns import CARD as _CARD
 from src.backend.core.security.pii_patterns import EMAIL as _EMAIL
 from src.backend.core.security.pii_patterns import INN as _INN
@@ -71,7 +71,7 @@ _IBAN = re.compile(r"\b[A-Z]{2}\d{2}[A-Z0-9]{11,30}\b")
 # SSN (US Social Security Number) — 3-2-4 через дефис (M2.1).
 _SSN = re.compile(r"\b\d{3}-\d{2}-\d{4}\b")
 
-# S191 fix: дополнительные patterns для критичных PII в банковской шине.
+# дополнительные patterns для критичных PII в банковской шине.
 # Russian surnames (с заглавной буквы + окончания): Иванов, Петрова, Сидоров.
 _RU_SURNAMES = re.compile(r"\b[А-ЯЁ][а-яё]+(ов|ова|ев|ева|ин|ина|ский|ская)\b")
 # Russian given names (отчество): Иванович, Петровна.
@@ -100,7 +100,7 @@ _DEFAULT_ORDER: tuple[str, ...] = (
     "email",
     "inn",
     "phone",
-    # S191: дополнительные patterns для banking
+    # дополнительные patterns для banking
     "ru_surnames",
     "ru_patronymics",
     "bik",
@@ -129,7 +129,7 @@ def build_default_patterns() -> dict[str, re.Pattern[str]]:
         "email": _EMAIL,
         "inn": _INN,
         "phone": _PHONE,
-        # S191: дополнительные banking patterns
+        # дополнительные banking patterns
         "ru_surnames": _RU_SURNAMES,
         "ru_patronymics": _RU_PATRONYMICS,
         "bik": _BIK,

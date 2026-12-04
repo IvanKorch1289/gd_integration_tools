@@ -1,4 +1,4 @@
-"""RPA Workflow — state machine + checkpoints + HITL (Wave 3)."""
+"""RPA Workflow — state machine + checkpoints + HITL."""
 
 from __future__ import annotations
 

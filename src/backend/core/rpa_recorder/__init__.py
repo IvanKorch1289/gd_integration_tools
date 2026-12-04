@@ -1,4 +1,4 @@
-"""RPA Recorder → DSL Draft (Wave 3 #16).
+"""RPA Recorder → DSL Draft.
 
 Проблема:
     Создание RPA-flow вручную долго:

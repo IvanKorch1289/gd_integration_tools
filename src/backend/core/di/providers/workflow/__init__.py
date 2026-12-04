@@ -1,6 +1,5 @@
-"""Workflow providers subpackage (W9 P2-13 Phase 7).
+"""Workflow providers subpackage.
 
-W9 P2-13 Phase 7 (cycle 153, MINIMAX plan): извлечено из
 ``core/di/providers/workflow.py`` (602 LOC god-module) в package с 6 cohesion
 submodules (см. ADR-0331).
 

@@ -1,9 +1,9 @@
-"""AuthVerifyMixin — SAML/LDAP verify method mixin (S64 M2-#1 split).
+"""AuthVerifyMixin — SAML/LDAP verify method mixin.
 
-Extracted из :mod:`facade` (S164 W2 615 LOC god-object → split per
+Extracted из :mod:`facade` (615 LOC god-object → split per
 single-responsibility):
-- :class:`AuthTokenMixin` (S63, M2-#1 partial) — issue_token + revoke_token
-- :class:`AuthVerifyMixin` (S64, this file) — verify_saml_assertion + verify_ldap_credentials
+- :class:`AuthTokenMixin` (partial) — issue_token + revoke_token
+- :class:`AuthVerifyMixin` (this file) — verify_saml_assertion + verify_ldap_credentials
 - :class:`AuthFacade` (facade.py) — composition root + private _verify_* + check_permission + get_tenant + properties
 
 Both methods use only ``self.quotas`` (property) and ``logger`` (module-level).
@@ -40,7 +40,7 @@ class AuthVerifyMixin:
         expected_audience: str | None = None,
         expected_issuer: str | None = None,
     ) -> AuthResult:
-        """S31 Task 4: SAML assertion verification with config gate.
+        """SAML assertion verification with config gate.
 
         SAML requires the canonical ACS flow (configured SamlBackend,
         InResponseTo tracking, signature validator). For unit-tests and
@@ -57,9 +57,7 @@ class AuthVerifyMixin:
             ``is_authenticated=False``.
 
         """
-        from src.backend.core.auth.facade import (
-            logger,  # S64: lazy import для circular dep
-        )
+        from src.backend.core.auth.facade import logger  # lazy import для circular dep
 
         # SAML requires ACS flow; fail-closed unless dev_mode flag is on.
         dev_mode = False
@@ -68,7 +66,7 @@ class AuthVerifyMixin:
 
             dev_mode = bool(getattr(feature_flags, "saml_sp_initiated_enabled", False))
         except (ImportError, AttributeError, RuntimeError) as ff_exc:
-            # cycle-9/D-AUDIT-981: narrow exceptions + observability.
+            # D-AUDIT-981: narrow exceptions + observability.
             import logging
 
             logging.getLogger(__name__).debug(
@@ -135,7 +133,7 @@ class AuthVerifyMixin:
     async def verify_ldap_credentials(
         self, username: str, password: str, *, tenant_id: str | None = None
     ) -> AuthResult:
-        """S31 Task 4: LDAP bind verification.
+        """LDAP bind verification.
 
         Uses :class:`ldap_client_factory` (canonical core-owned
         :class:`AdDirectoryClientProtocol`) to bind the user. On success,
@@ -151,9 +149,7 @@ class AuthVerifyMixin:
             :class:`AuthResult` with ``is_authenticated`` status.
 
         """
-        from src.backend.core.auth.facade import (
-            logger,  # S64: lazy import для circular dep
-        )
+        from src.backend.core.auth.facade import logger  # lazy import для circular dep
 
         if not username or not password:
             return AuthResult(

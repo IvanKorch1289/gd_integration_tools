@@ -1,4 +1,4 @@
-"""DSLLinter — static analyzer для route configs (Wave 2 DX #28)."""
+"""DSLLinter — static analyzer для route configs (DX #28)."""
 
 from __future__ import annotations
 
@@ -74,7 +74,7 @@ class DSLLinter:
         contract = route_config.get("contract", {})
         security = route_config.get("security", {})
 
-        # L007: owner required.
+        # owner required.
         if not route_config.get("owner"):
             result.violations.append(
                 LintViolation(
@@ -84,7 +84,7 @@ class DSLLinter:
                 )
             )
 
-        # L001: timeout required.
+        # timeout required.
         timeout = contract.get("timeout_seconds")
         if timeout is None:
             result.violations.append(
@@ -119,7 +119,7 @@ class DSLLinter:
             for s in side_effects
         )
 
-        # L002: idempotency required для writes.
+        # idempotency required для writes.
         if has_writes and not contract.get("idempotency_key_field"):
             result.violations.append(
                 LintViolation(
@@ -132,7 +132,7 @@ class DSLLinter:
                 )
             )
 
-        # L003: DLQ topic recommended.
+        # DLQ topic recommended.
         if has_writes and not contract.get("dlq_topic"):
             result.violations.append(
                 LintViolation(
@@ -142,7 +142,7 @@ class DSLLinter:
                 )
             )
 
-        # L004: PII policy для routes с PII fields.
+        # PII policy для routes с PII fields.
         sensitive_fields = self._detect_sensitive_fields(route_config)
         if sensitive_fields and not security.get("pii_policy"):
             result.violations.append(
@@ -156,7 +156,7 @@ class DSLLinter:
                 )
             )
 
-        # L006: retry max_attempts sane.
+        # retry max_attempts sane.
         max_retries = contract.get("max_retries")
         if max_retries is not None and max_retries > 10:
             result.violations.append(

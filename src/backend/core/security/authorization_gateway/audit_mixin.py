@@ -12,7 +12,7 @@ from src.backend.core.security.authorization_gateway._protocol import (
 
 
 class AuditMixin(_AuthorizationGatewayProtocol):
-    """audit emission helper для AuthorizationGateway. S60 W4 extraction."""
+    """audit emission helper для AuthorizationGateway. extraction."""
 
     __slots__ = ()
 

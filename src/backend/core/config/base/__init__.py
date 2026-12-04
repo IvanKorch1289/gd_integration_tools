@@ -1,4 +1,4 @@
-"""Config base classes (S65 W3 decomp from base.py 485 LOC).
+"""Config base classes.
 
 2 classes → 2 files (per-class file split):
 - app_base.py: AppBaseSettings
@@ -9,12 +9,8 @@ Backward-compat: from src.backend.core.config.base import AppBaseSettings works.
 
 from __future__ import annotations
 
-from src.backend.core.config.base.app_base import (
-    AppBaseSettings,  # S65 W3: re-export as AppBaseSettings  # S65 W3: re-export
-)
-from src.backend.core.config.base.scheduler import (
-    SchedulerSettings,  # S65 W3: re-export
-)
+from src.backend.core.config.base.app_base import AppBaseSettings
+from src.backend.core.config.base.scheduler import SchedulerSettings
 
 # ADR-0375: константы runtime-кода как конфигурация. Импорт здесь (а не в
 # ``core/config/__init__.py``) — потому что ``core/config/__init__.py``
@@ -64,6 +60,4 @@ def mask_url_password(url: str) -> str:
 
 app_base_settings: AppBaseSettings = AppBaseSettings()
 
-scheduler_settings: SchedulerSettings = (
-    SchedulerSettings()
-)  # S65 W3 fixup: missing instance
+scheduler_settings: SchedulerSettings = SchedulerSettings()  # fixup: missing instance

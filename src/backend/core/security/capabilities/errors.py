@@ -4,7 +4,7 @@
 ловить весь класс одним `except`. Конкретные подтипы добавляют поля для
 audit и Prometheus-меток.
 
-Sprint 36 (V15 GAP, Subagent A): добавлен ``to_dict()`` для structured
+(V15 GAP, Subagent A): добавлен ``to_dict`` для structured
 logging / SIEM-export и опц. ``correlation_id`` для трассировки через
 middleware.
 """

@@ -1,8 +1,8 @@
-"""Canonical public API facade for extensions (cycle 29, Master Prompt P1-#1).
+"""Canonical public API facade for extensions (Master Prompt P1-#1).
 
 Этот модуль — **рекомендуемая** точка входа для ``extensions/`` разработчиков.
 Большинство экспортов re-exported из ``src.backend.sdk`` (single entry point
-per cycle 36 S170 W14). Этот facade дополняет SDK явными
+p). Этот facade дополняет SDK явными
 ``__all__``-управляемыми импортами для:
 
 * DI providers (``get_scheduler_provider``, ``get_redis_client_class``)
@@ -21,8 +21,6 @@ Migration path (P1-#1):
 - If Y is in ``src.backend.sdk``, prefer SDK import (less overhead).
 
 History:
-- 2026-07-23 cycle 29: created (Master Prompt P1-#1).
-- 2026-07-23 cycle 29: lazy imports via ``__getattr__`` (cycle 36 S170
   pattern) to avoid circular dependencies.
 """
 
@@ -30,7 +28,7 @@ from __future__ import annotations
 
 from typing import Any as Any
 
-# S170 P1 fix (аудит 2026-09-21, pytest failure): tests patch
+# (аудит 2026-09-21, pytest failure): tests patch
 # ``src.backend.core.api.extensions`` — Python's ``patch()`` требует, чтобы
 # имя было атрибутом модуля. Импортируем submodule чтобы привязать его к
 # Re-export from existing single entry point (src/backend/sdk).
@@ -83,12 +81,12 @@ __all__ = [
     "get_external_db_facade",  # ExternalDBFacade (queries + transactions)
     "get_mongodb_client_class",
     "get_redis_client_class",
-    # === Cycle 29 additions: P1-#1 explicit categories ===
+    # === additions: P1-#1 explicit categories ===
     # DI providers (lazy via __getattr__ to avoid import-time deps)
     "get_scheduler_provider",
     # === DI Container (re-exported from src.backend.sdk) ===
     "get_service",
-    # === Cycle 31 P2.1 additions: Domain Facades ===
+    # === additions: Domain Facades ===
     # Capability-checked facades (via DI providers, lazy).
     # Extensions should prefer these over direct infrastructure imports.
     "get_storage_facade_provider",  # StorageFacade (CRUD + presign + list)
@@ -98,7 +96,7 @@ __all__ = [
     # === Jupyter (re-exported) ===
     "run_hub_notebook",
     "unregister_infra_module",
-    # === P1-6 (cycle 241): Promoted base classes for extension use ===
+    # === P1-6: Promoted base classes for extension use ===
     # Centralised entry point for 38+ extension imports.
     "BasePlugin",  # from core.interfaces.plugin (22 imports)
     "ActionRegistryProtocol",  # from core.interfaces.plugin (plugin hook signature)
@@ -125,8 +123,8 @@ __all__ = [
     "with_retry",
     "validate_inn",  # from dsl.helpers.banking
     "get_feature_flag_service",  # from core.feature_flags
-    "ServiceError",  # from core.errors (P2-13 cycle 241)
-    "NotFoundError",  # from core.errors (P2-13 cycle 241)
+    "ServiceError",  # from core.errors (P2-13)
+    "NotFoundError",  # from core.errors (P2-13)
     # NOTE: SchedulerManager and WorkflowBuilder are upper-layer symbols.
     # They live in src.backend.sdk (the permitted composition boundary),
     # NOT in core.api — importing dsl/infrastructure from core violates
@@ -134,7 +132,7 @@ __all__ = [
 ]
 
 
-# Lazy imports via __getattr__ (cycle 36 S170 pattern) — avoids
+# Lazy imports via __getattr__ (pattern) — avoids
 # circular deps and keeps import time fast for extension authors
 # who only need a few symbols.
 def __getattr__(name: str) -> Any:
@@ -206,7 +204,7 @@ def __getattr__(name: str) -> Any:
         from src.backend.core.cost_attribution import ResourceType, track_cost
 
         return {"track_cost": track_cost, "ResourceType": ResourceType}[name]
-    # === Domain Facades (Cycle 31 P2.1) ===
+    # === Domain Facades ===
     if name == "get_storage_facade_provider":
         from src.backend.core.di.providers.storage import get_storage_facade_provider
 
@@ -256,7 +254,7 @@ def __getattr__(name: str) -> Any:
 
         return feature_flags
     if name == "express_settings":
-        # NS-3 (cycle 32, production-grade plan): один frontend файл
+        # NS-3: один frontend файл
         # (``pages/36_Экспресс_боты.py``) использует ``express_settings``.
         # До этого fix он оборачивал import в try/except и silent swallowed.
         from src.backend.core.config.express import express_settings
@@ -266,8 +264,8 @@ def __getattr__(name: str) -> Any:
         "get_express_bot_client_factory_provider",
         "get_express_botx_message_class_provider",
     ):
-        # NS-3 (cycle 32): Express bot providers — DI helpers из core/di.
-        # F401 (S90): unused, kept commented for future re-export.
+        # NS-3: Express bot providers — DI helpers из core/di.
+        # F401: unused, kept commented for future re-export.
         # from src.backend.core.di.providers.http import (
         #     get_express_bot_client_factory_provider,
         #     get_express_botx_message_class_provider,
@@ -279,7 +277,7 @@ def __getattr__(name: str) -> Any:
         # ``hasattr()`` падал, а ``from ... import X`` давал не ImportError.
         # Теперь эти имена доходят до общего ``raise AttributeError`` ниже.
         pass
-    # === P1-6 (cycle 241): Promoted base classes ===
+    # === P1-6: Promoted base classes ===
     if name == "BasePlugin":
         from src.backend.core.interfaces.plugin import BasePlugin
 
@@ -344,7 +342,7 @@ def __getattr__(name: str) -> Any:
 
         return get_feature_flag_service
     if name == "ServiceError":
-        # P2-13 (cycle 241): добавлен в facade после migration extensions
+        # P2-13: добавлен в facade после migration extensions
         # сломалась (orderkinds/services/orderkinds.py использовал ServiceError
         # с core.errors, но мигрировано на facade).
         from src.backend.core.errors import ServiceError
@@ -377,7 +375,7 @@ def __dir__() -> list[str]:
             "get_cache_facade",
             "emit_audit_safe",
             "feature_flags",
-            # P1-6 (cycle 241): promoted base classes
+            # P1-6: promoted base classes
             "BasePlugin",
             "ActionRegistryProtocol",
             "RepositoryRegistryProtocol",

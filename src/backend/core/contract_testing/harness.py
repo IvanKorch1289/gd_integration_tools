@@ -1,4 +1,4 @@
-"""Contract Test Harness — runner (Wave 1 P0 #7)."""
+"""Contract Test Harness — runner."""
 
 from __future__ import annotations
 

@@ -1,4 +1,4 @@
-"""Contract test cases + results (Wave 1 P0 #7)."""
+"""Contract test cases + results."""
 
 from __future__ import annotations
 

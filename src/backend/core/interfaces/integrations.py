@@ -1,6 +1,5 @@
 """Протоколы для инфраструктурных клиентов и сервисов.
 
-Wave 6.4: создано для устранения layer-violations в
 ``services/{io,ops,integrations,execution}/*``, которые ранее напрямую
 импортировали ``infrastructure.*``.
 
@@ -102,7 +101,7 @@ class ClickHouseClientProtocol(Protocol):
 
     Реализация: ``infrastructure.clients.storage.clickhouse.ClickHouseClient``.
 
-    Cycle 29 P2: ``insert`` принимает опциональный ``batch_size`` — chunking
+    ``insert`` принимает опциональный ``batch_size`` — chunking
     реально доходит до клиента (а не навешивается поверх singleton'а через
     ``max_batch_size``). Caller (DSL processor, BulkWriter) может управлять
     размером батча per-call без пересоздания клиента.
@@ -255,7 +254,7 @@ class ExternalSessionManagerProtocol(Protocol):
 
     Реализация: ``infrastructure.database.session_manager.DatabaseSessionManager``.
 
-    Cycle 172 (Wave 4.2): протокол объявлял **только** ``create_session()``,
+    протокол объявлял **только** ``create_session``,
     хотя реализация даёт заметно больше, и эти методы реально
     используются внешним контуром:
 

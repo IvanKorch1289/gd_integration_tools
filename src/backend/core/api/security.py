@@ -1,4 +1,4 @@
-"""Sprint 37: security facade — re-exports infrastructure.security.
+"""security facade — re-exports infrastructure.security.
 
 Ponytail fix: services/* должен импортировать через core.api.security
 (not infrastructure.security directly). Это eliminates

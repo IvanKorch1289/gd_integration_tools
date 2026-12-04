@@ -1,8 +1,8 @@
-"""PIITokenizer — reversible PII tokenization layer (ADR-NEW-21, Sprint 25 W4).
+"""PIITokenizer — reversible PII tokenization layer (ADR-NEW-21).
 
 Назначение
 ----------
-Reversible PII токенизация поверх Presidio (S24 W1 ADR-NEW-16) для
+Reversible PII токенизация поверх Presidio (ADR-NEW-16) для
 банковского use-case'''а:
 
     Иванов И.И., тел. +7-999-123-45-67, договор № 12345/CR-001
@@ -17,7 +17,7 @@ Reversible PII токенизация поверх Presidio (S24 W1 ADR-NEW-16) 
 round-trip "mask → LLM → unmask" с криптографической защитой :class:`TokenMap`
 at-rest в Redis (TTL = ``policy.ttl_s``, ключ через :mod:`infrastructure.secrets`).
 
-Redis-backed TokenMap (Sprint 2.5)
+Redis-backed TokenMap
 ----------------------------------
 При наличии :class:`RedisTokenRegistry` + ``tenant_id``/``correlation_id``
 в вызове :meth:`mask_reversible` TokenMap автоматически персистится в Redis
@@ -36,7 +36,7 @@ Capability
 Audit-event
 -----------
 Каждое ``mask_reversible`` / ``unmask`` / ``unmask_by_key`` эмитит
-``ai.pii.tokenize.{mask,unmask}`` через :class:`AuditService` (S17/K3) с
+``ai.pii.tokenize.{mask,unmask}`` через :class:`AuditService` с
 ``entity_types`` (без значений). Redis-операции (``store`` / ``retrieve``)
 эмитятся внутри :class:`RedisTokenRegistry` (``ai.pii.tokenize.store`` /
 ``.retrieve``).
@@ -46,7 +46,7 @@ Audit-event
 * docs/adr/0068-pii-tokenizer-reversible.md;
 * :class:`infrastructure.security.token_registry.RedisTokenRegistry`
   (Redis-backed storage);
-* :class:`services.ai.pii.presidio_analyzer` (S24 W1 — engine backend);
+* :class:`services.ai.pii.presidio_analyzer` (engine backend);
 * :class:`core.security.capabilities.gate.CapabilityGate` (опц. reversibility check).
 """
 
@@ -72,7 +72,7 @@ __all__ = ("EncryptedValue", "PIIPolicy", "PIITokenizer", "TokenMap")
 _logger = get_logger("core.security.pii_tokenizer")
 
 
-# S57 M2-#2: EncryptedValue, TokenMap, PIIPolicy, _uuid_short extracted
+# EncryptedValue, TokenMap, PIIPolicy, _uuid_short extracted
 # в :mod:`pii_tokenizer_models` (data classes + helpers). Re-exported здесь
 # для backward-compat public API (EncryptedValue, PIIPolicy, TokenMap).
 
@@ -80,11 +80,11 @@ _logger = get_logger("core.security.pii_tokenizer")
 class PIITokenizer:
     """Reversible PII tokenization через Presidio + AES-GCM TokenRegistry.
 
-    Sprint 25 W4 (ADR-NEW-21). Lazy-зависимости:
+    (ADR-NEW-21). Lazy-зависимости:
 
     * :class:`PresidioSanitizerAdapter` (приходит из S24 W1) — детектор PII;
-    * :class:`RedisTokenRegistry` (S25 W4) — AES-GCM шифрование значений;
-    * :class:`AuditService` (S17 K3) — emit ``ai.pii.tokenize.*``.
+    * :class:`RedisTokenRegistry` — AES-GCM шифрование значений;
+    * :class:`AuditService` — emit ``ai.pii.tokenize.*``.
 
     Use-cases:
 
@@ -125,8 +125,8 @@ class PIITokenizer:
                 ``correlation_id`` в :meth:`mask_reversible` TokenMap
                 автоматически персистится в Redis (TTL = ``policy.ttl_s``).
             audit: :class:`AuditService` для эмиссии
-                ``ai.pii.tokenize.{mask,unmask}`` (S17/K3); при ``None`` — no-op.
-            presidio_analyzer: :class:`PresidioSanitizerAdapter` (S24 W1).
+                ``ai.pii.tokenize.{mask,unmask}``; при ``None`` — no-op.
+            presidio_analyzer:class:`PresidioSanitizerAdapter`.
                 Обязателен для ``mask_*`` методов; при ``None`` они поднимают
                 ``RuntimeError``.
             capability_gate: Опц. :class:`CapabilityGate` для проверки

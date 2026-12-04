@@ -1,4 +1,4 @@
-"""Data Quality Engine — rules + quarantine (Wave 4 #35).
+"""Data Quality Engine — rules + quarantine.
 
 Проблема:
     Интеграция «прошла», но данные испорчены:

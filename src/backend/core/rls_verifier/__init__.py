@@ -1,4 +1,4 @@
-"""Tenant/RLS Verifier — multi-tenancy safety (Wave 4 P0 #36).
+"""Tenant/RLS Verifier — multi-tenancy safety.
 
 Проблема (EP-R1):
     Возможна утечка данных между тенантами:

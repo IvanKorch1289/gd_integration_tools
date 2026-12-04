@@ -1,6 +1,6 @@
 """Resilience feature-flags (T1.3.10 split from core.config.features.__init__).
 
-Извлечено 6 flags из K3 — Resilience & Scaling section (S38 P1.1 W1 T1.3.10):
+Извлечено 6 flags из K3 — Resilience & Scaling section:
 - auto_scaler_process_level
 - auto_scaler_task_level
 - k8s_hpa_exporter
@@ -18,9 +18,9 @@ from pydantic_settings import BaseSettings, SettingsConfigDict
 
 
 class ResilienceFlags(BaseSettings):
-    """K3 — Resilience + K8 Storage. Owner: K3 Resilience, K8 Storage, K2 Net&WAF.
+    """Resilience + K8 Storage. Owner: K3 Resilience, K8 Storage, K2 Net&WAF.
 
-    Per S38 T1.3.10, извлечено из monolithic ``core.config.features.FeatureFlags``
+    P, извлечено из monolithic ``core.config.features.FeatureFlags``
     для eventual multi-inheritance split (continues T1.3.1-T1.3.9 pattern).
 
     Re-export в ``__init__.py``:
@@ -98,7 +98,7 @@ class ResilienceFlags(BaseSettings):
         ),
     )
 
-    # S49 W2 (cycle 274, ADR-0268 Phase 2b): feature flag for middleware
+    # (ADR-0268 Phase 2b): feature flag for middleware
     # migration to BreakerRegistry. When ON, CircuitBreakerMiddleware uses
     # BreakerPolicyAdapter (which delegates to BreakerRegistry, optionally
     # Redis-backed per Phase 1). When OFF, middleware keeps its own

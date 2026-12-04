@@ -1,18 +1,18 @@
-"""Canonical SQLAlchemy ORM models (S106 W1 D5 B1 + W3 D5 B2a).
+"""Canonical SQLAlchemy ORM models (D5 B1 + W3 D5 B2a).
 
 DEEP-RESEARCH D5 (🔴 High): SQLAlchemy models в ``infrastructure/`` нарушают
 layer policy V22 (extensions должны импортировать ТОЛЬКО ``core/`` +
 capability-checked фасады, не ``infrastructure/`` напрямую).
 
-S106 W1 переносит 6 Risk A моделей (cert, dsl_snapshot, langmem_models,
+переносит 6 Risk A моделей (cert, dsl_snapshot, langmem_models,
 outbox, rule_engine, users) + carrier ``base.py`` в
-``core/domain/models/``. S106 W3 (D5 B2a) переносит orderkinds.
-S106 W3-W4 (D5 B2b+c) перенесут orders, files. S106 W5 (D5 B3) перенесёт
-workflow_instance, workflow_event. Hard delete shim'ов — S106 W5.
+``core/domain/models/``. (D5 B2a) переносит orderkinds.
+(D5 B2b+c) перенесут orders, files. (D5 B3) перенесёт
+workflow_instance, workflow_event. Hard delete shim'ов.
 
 Back-compat shim (1 sprint grace) в
 ``src/backend/infrastructure/database/models/`` — re-export с
-``DeprecationWarning`` (аналогично S95 W4 AuthGateway + S103 W3
+``DeprecationWarning`` (аналогично AuthGateway +
 ``core/audit/facade.py`` patterns).
 
 References:

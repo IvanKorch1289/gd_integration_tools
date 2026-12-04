@@ -1,4 +1,4 @@
-"""Wave 4 (Roadmap V10) — контракт плагина и lifecycle-хуки.
+"""(Roadmap V10) — контракт плагина и lifecycle-хуки.
 
 Реализует Open-Closed принцип (ADR-011, V10 #3): ядро (`src/dsl/`,
 `src/core/`) закрыто, расширения добавляются через `BasePlugin`-наследников
@@ -59,7 +59,7 @@ class ActionRegistryProtocol(Protocol):
 class RepositoryRegistryProtocol(Protocol):
     """Контракт реестра репозиториев + hook/override механика.
 
-    Реализуется в `services/repositories/registry.py` (Wave 4.3).
+    Реализуется в `services/repositories/registry.py`.
     """
 
     def register_hook(
@@ -156,7 +156,7 @@ class PluginInfo:
 
 
 class BasePlugin(ABC):
-    """Базовый класс плагина (Wave 4 / Roadmap V10 #3).
+    """Базовый класс плагина (Roadmap V10 #3).
 
     Плагин наследует `BasePlugin`, переопределяет нужные lifecycle-хуки
     (все опциональные, дефолт — no-op) и регистрируется через

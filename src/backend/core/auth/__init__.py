@@ -1,4 +1,4 @@
-"""Базовые типы авторизации (Wave 8.1).
+"""Базовые типы авторизации.
 
 Содержит ``AuthMethod`` enum и ``AuthContext`` value-object — минимальные
 типы, нужные DSL-процессорам и любым другим слоям без знания о FastAPI
@@ -85,8 +85,8 @@ class AuthMethod(StrEnum):
     - BASIC: HTTP Basic auth
     - MTLS: Mutual TLS (client certificate)
     - SAML: SAML 2.0 SSO
-    - EXPRESS: Express auth (S15)
-    - EXPRESS_JWT: Express + JWT combined (S15)
+    - EXPRESS: Express auth
+    - EXPRESS_JWT: Express + JWT combined
     """
 
     NONE = "none"

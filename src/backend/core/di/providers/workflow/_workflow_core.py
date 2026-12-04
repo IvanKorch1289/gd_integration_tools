@@ -1,6 +1,5 @@
-"""Workflow core providers (W9 P2-13 Phase 7).
+"""Workflow core providers.
 
-W9 P2-13 Phase 7 (cycle 153): извлечено из ``core/di/providers/workflow.py``
 (602 LOC god-module). Содержит action bus/dispatcher + scheduler + workflow
 storage/DB/ORM models + workflow_backend_factory + workflow_state_repository.
 
@@ -148,7 +147,7 @@ def get_workflow_status_enum_provider() -> Any:
     return module.WorkflowStatus
 
 
-# ─── S69 M2-#11 batch 4: workflow backend factory provider ──────────
+# ───: workflow backend factory provider ──────────
 
 
 def get_workflow_backend_factory_provider() -> Any:
@@ -164,7 +163,7 @@ def set_workflow_backend_factory_provider(factory: Any) -> None:
     _overrides["workflow_backend_factory"] = factory
 
 
-# ─── S81 M2-#11 batch 16: WorkflowStateRepository provider ──────────
+# ───: WorkflowStateRepository provider ──────────
 
 
 def get_workflow_state_repository_provider() -> Any:

@@ -86,7 +86,7 @@ class WorkflowEvent(BaseModel, TenantMixin):
         step_name: Имя шага DSL (null для instance-level событий).
         occurred_at: Момент записи (timezone-aware).
 
-    S101 W4 (V2 P0 #6): TenantMixin добавлен для multi-tenant replay
+    (V2 P0 #6): TenantMixin добавлен для multi-tenant replay
     isolation. ``tenant_id`` backfilled к ``"default"`` для existing rows
     через Alembic migration ``a1b2c3d4e5f6`` (2026-06-13 12:00).
 

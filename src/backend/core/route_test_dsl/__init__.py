@@ -1,4 +1,4 @@
-"""Route Test DSL — given/when/then declarative test spec (Wave 2 DX #27).
+"""Route Test DSL — given/when/then declarative test spec (DX #27).
 
 Проблема:
     Тесты для routes пишутся несогласованно:

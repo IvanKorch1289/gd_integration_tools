@@ -1,6 +1,6 @@
 # ruff: noqa: S314 -- false positive (controlled pattern)
 
-"""AuthFacade -- центральный фасад для аутентификации/авторизации (S164 W2).
+"""AuthFacade -- центральный фасад для аутентификации/авторизации.
 
 Проблема (EP-R1): 12+ endpoints напрямую импортируют разные auth helpers:
 - ``core.auth.admin_roles.AdminRole, require_admin`` -- RBAC decorator
@@ -28,7 +28,7 @@ Per master prompt §0 "Single-Entry per Concern" -- все auth operations
 
 Note:
     Не все методы реализованы в MVP -- только критичные для рефакторинга
-    endpoints. Полный перевод всех 12+ endpoints -- S165+ multi-sprint
+    endpoints. Полный перевод всех 12+ endpoints -- multi-sprint
     effort. Текущая версия -- building block (per master prompt
     "Single-Entry per Concern").
 
@@ -49,12 +49,12 @@ __all__ = ("AuthFacade", "AuthResult", "get_auth_facade")
 logger = get_logger(__name__)
 
 
-# S61 M2-#1: AuthResult extracted в :mod:`auth_result` (data class only,
+# AuthResult extracted в :mod:`auth_result` (data class only,
 # no methods, no I/O). Re-exported ниже для backward-compat public API.
 
 
 class AuthFacade(AuthTokenMixin, AuthVerifyMixin, AuthCoreMixin):
-    """S164 W2: центральный фасад для auth-операций.
+    """центральный фасад для auth-операций.
 
     MVP: агрегирует JWT, SAML, API key, admin role, RBAC.
     Каждый endpoint должен использовать facade вместо прямого импорта
@@ -62,14 +62,14 @@ class AuthFacade(AuthTokenMixin, AuthVerifyMixin, AuthCoreMixin):
 
     Создаётся через :func:`get_auth_facade` singleton.
 
-    S63 M2-#1 split: composition root + AuthTokenMixin
+    split: composition root + AuthTokenMixin
     (issue_token + revoke_token в :mod:`facade_token_mixin`).
     Класс содержит 11 methods (verify_*, check_permission,
     get_tenant, properties).
     Tracking: docs/roadmap/PRODUCTION_READINESS.md M2-#1.
 
-    S61 (predecessor): data class (:class:`AuthResult`) extracted в
-    :mod:`auth_result`. Full AuthVerifyMixin split deferred S64+,
+    (predecessor): data class (:class:`AuthResult`) extracted в
+    :mod:`auth_result`. Full AuthVerifyMixin split deferred,
     ~280 LOC careful refactor с inter-method state dependencies
     (self._jwt_backend, self._admin_roles, self.quotas, self._is_blacklisted).
     """
@@ -118,7 +118,7 @@ _auth_facade: AuthFacade | None = None
 
 
 def get_auth_facade() -> AuthFacade:
-    """S164 W2: singleton accessor для AuthFacade.
+    """singleton accessor для AuthFacade.
 
     Returns:
         Module-level :class:`AuthFacade` instance.

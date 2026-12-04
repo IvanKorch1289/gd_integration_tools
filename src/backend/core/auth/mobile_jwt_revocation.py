@@ -5,7 +5,7 @@ Provides:
 - ``DeviceRateLimiter`` for per-device throttling
 - Integration into ``MobileJwtVerifier.verify()`` (optional, off by default)
 
-Phase 2 (cycle 262): skeleton + tests. Redis-backed implementation
+Phase 2: skeleton + tests. Redis-backed implementation
 deferred to ``infrastructure/redis_revocation_store.py`` when RedisSettings
 is available (depends on S47 work).
 
@@ -222,7 +222,7 @@ def build_verifier_with_protections(
 ) -> Any:
     """Build MobileJwtVerifier with Phase 2 protections wired in.
 
-    S49 M1-#22 swarm audit (A1 Core #1 / A9 Security #3): parameters
+    (A1 Core #1 / A9 Security #3): parameters
     revocation_store и rate_limiter ранее были no-op (Phase 3 deferred).
     Теперь возвращаем WrappedMobileJwtVerifier который проверяет
     revocation_store.is_revoked(jti) после успешной JWT-валидации и
@@ -259,7 +259,7 @@ def build_verifier_with_protections(
 
 
 class _WrappedMobileJwtVerifier:
-    """MobileJwtVerifier wrapper с revocation check + device rate limit (S49 M1-#22).
+    """MobileJwtVerifier wrapper с revocation check + device rate limit.
 
     Pattern: композиция (не subclass) — не ломает existing verify() signature.
     После успешной JWT-валидации проверяет revocation_store.is_revoked(jti)
@@ -283,18 +283,18 @@ class _WrappedMobileJwtVerifier:
 
         ctx = await self._inner.verify(token)
 
-        # Phase 2: revocation check
+        # revocation check
         if self._revocation_store is not None:
             try:
                 is_revoked = await self._revocation_store.is_revoked(ctx.jti)
             except Exception as exc:
-                # M1-#2: fail-CLOSED если mobile_jwt_revoc_fail_closed.
+                # fail-CLOSED если mobile_jwt_revoc_fail_closed.
                 # raise через _inner-аналогичную проверку оставим caller'у.
                 raise JwtVerificationError(f"revocation check failed: {exc}") from exc
             if is_revoked:
                 raise JwtVerificationError(f"JWT {ctx.jti!r} is revoked")
 
-        # Phase 2: rate limit per device_id.
+        # rate limit per device_id.
         # C2-review fix (2026-09-05): limiter'ы НЕ бросают при превышении —
         # возвращают решение (DeviceRateLimiter → RateLimitDecision;
         # RedisRateLimiter → tuple[bool, int]). Раньше возвращаемое значение

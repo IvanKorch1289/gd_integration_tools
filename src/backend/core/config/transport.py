@@ -1,6 +1,6 @@
 """Конфигурация транспортных клиентов (SFTP/FTP).
 
-Sprint 17 W1 (b2 partial closure): добавляет strict-mode для SFTP
+(b2 partial closure): добавляет strict-mode для SFTP
 ``known_hosts``-валидации. По умолчанию путь не задан и в dev-профиле
 ``known_hosts``-проверка пропускается; в production без явного пути клиент
 обязан подняться с ``ValueError`` (V1 security constraint).

@@ -1,4 +1,4 @@
-"""Migration Safety Gate — pure-Python static analysis (Wave 4 #33).
+"""Migration Safety Gate — pure-Python static analysis.
 
 Uses AST to inspect Alembic migration scripts.
 """

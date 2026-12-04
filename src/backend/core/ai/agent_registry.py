@@ -1,4 +1,4 @@
-"""AgentRegistry V11.2 — TOML-manifest реестр AI-агентов (S28 W1).
+"""AgentRegistry V11.2 — TOML-manifest реестр AI-агентов.
 
 Загружает ``[[agent]]`` секции из ``extensions/<plugin>/plugin.toml``
 и предоставляет singleton lookup для :class:`AgentSpec`.
@@ -41,7 +41,7 @@ DI Registration
 Hot-reload: при изменении ``plugin.toml`` через watchfiles.awatch (Wave B) —
 diff + unregister/register changes (target ≤ 2s reload).
 
-Scaffold S28 W1: model + methods; full implementation loader — S28 W2.
+Scaffold: model + methods; full implementation loader.
 
 См. также
 ---------
@@ -99,7 +99,7 @@ class AgentRegistry:
 
         Raises:
             ValueError: TOML syntax error или missing required fields.
-            NotImplementedError: S28 W2 — полная реализация.
+            NotImplementedError: — полная реализация.
 
         """
         import tomllib

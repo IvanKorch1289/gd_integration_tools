@@ -1,6 +1,6 @@
 """Protocol :class:`SchedulerBackend` — абстракция над APScheduler/Temporal.
 
-Wave ``[wave:s18/w0-goal-driven-sweep-8-scheduler-backend-protocol]``.
+Wave ````.
 
 Назначение: явный контракт между application-кодом (admin REST,
 DSL-процессоры, scheduled-tasks) и конкретной реализацией планировщика.

@@ -1,4 +1,4 @@
-"""SAML auth backend (V15 S6 DoD).
+"""SAML auth backend (V15).
 
 SP-initiated SSO + SLO поверх ``python3-saml``. Метаданные IdP, ключ SP
 и x509-cert SP читаются из :class:`SecretBroker` (Vault) — для ротации
@@ -16,13 +16,13 @@ C-extension). Lazy-import гарантирует, что ядро остаётс
   возвращает principal + attributes;
 * :meth:`build_logout_redirect_url` — SLO redirect;
 * :meth:`parse_idp_metadata` — staticmethod, разбирает IdP-XML metadata
-  (S6 K1 W1).
+.
 
 Защита от replay-атак: каждый ``InResponseTo`` сматчится с in-memory
 session-store (RelayState/RequestID); повтор не принимается.
 
 Feature-flag: ``feature_flags.saml_ad_login_enabled`` (default-OFF до
-staging IdP конфигурации; см. S6 K1 W1).
+staging IdP конфигурации; см.).
 """
 
 from __future__ import annotations

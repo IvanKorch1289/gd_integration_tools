@@ -1,4 +1,4 @@
-"""Единая точка доступа к feature flags (Sprint 41 W5).
+"""Единая точка доступа к feature flags.
 
 Предоставляет **синхронный** API поверх:
 
@@ -42,7 +42,7 @@ class FeatureFlagService:
         объект ``feature_flags`` в модуле ``src.backend.core.config.features``
         может быть подменён (автофикстуры тестов, hot-reload) уже после
         импорта этого модуля — закэшированная ссылка продолжала бы читать
-        старый объект (order-dependent падения, волна 34/35).
+        старый объект (order-dependent падения, /35).
 
         Returns:
             Актуальный Pydantic-settings based static registry.
@@ -60,7 +60,7 @@ class FeatureFlagService:
         ``reset_runtime_overrides()`` (lifespan re-init, тесты) заменяет
         singleton новым объектом, и закэшированная ссылка продолжала бы
         указывать на старый → runtime-override, выставленный после re-init,
-        не был бы виден (order-dependent падение в CI-режиме, волна 33).
+        не был бы виден (order-dependent падение в CI-режиме).
 
         Returns:
             Актуальный ``RuntimeFeatureFlagOverrides``.

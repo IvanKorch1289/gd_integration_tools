@@ -1,4 +1,4 @@
-"""Unified OTel semantic model — correlation + business context (Wave 1 P0 #52).
+"""Unified OTel semantic model — correlation + business context.
 
 Проблема (EP-R1):
     Метрики и трейсы разных протоколов несопоставимы:

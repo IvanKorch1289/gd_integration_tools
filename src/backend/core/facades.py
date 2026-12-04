@@ -1,4 +1,4 @@
-"""Sprint 11 P1-18: backward-compat shim → ``core.api`` (canonical facade).
+"""backward-compat shim → ``core.api`` (canonical facade).
 
 Per docs/PROJECT_PLAN.md V22-2 (D102, D187), 16/17 capability-checked
 facades были в ``core/facades.py``. После cycle 29 (Master Prompt P1-#1)
@@ -15,14 +15,14 @@ Ponytail: minimum shim (4 LOC). Re-exports everything from canonical
 ``core.api``. Lazy ``__getattr__`` preserved (через wildcard + explicit
 ``__all__``/``__getattr__`` imports).
 
-DEPRECATED (MINIMAX W3 P0-4, cycle 152): import этого модуля эмитит
+DEPRECATED: import этого модуля эмитит
 ``DeprecationWarning`` при загрузке. Removal запланирован на релиз
-после audit импортёров (target: cycle 156 / 1 релиз после telemetry).
+после audit импортёров (target: / 1 релиз после telemetry).
 Для нового кода: ``from src.backend.core.api import X``.
 
 References:
 - ADR-0249 (capability-checked facades)
-- ADR-0307 (W3 P0-4 shim inventory + classification)
+- ADR-0307 (shim inventory + classification)
 - ``docs/PROJECT_PLAN.md`` V22-2 / V22-10
 - ``docs/PROJECT_RECOMMENDATIONS.md`` D102
 - ``docs/_build/.../PROJECT_FINAL_SUMMARY.md`` "D102/D187 (capability-checked facades)"

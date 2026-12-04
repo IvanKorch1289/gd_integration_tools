@@ -1,4 +1,4 @@
-"""Admin RBAC роли и зависимость ``require_admin`` (S13 K1 W2).
+"""Admin RBAC роли и зависимость ``require_admin``.
 
 Содержит:
 

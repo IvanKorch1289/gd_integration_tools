@@ -1,6 +1,6 @@
-"""S107 W3 — ``core.audit.facade._base``: canonical audit emit + safe wrapper.
+"""``core.audit.facade._base``: canonical audit emit + safe wrapper.
 
-Per-domain helpers (S106 W2 Path A) живут в отдельных модулях пакета
+Per-domain helpers (Path A) живут в отдельных модулях пакета
 ``core.audit.facade``: ``authorization``, ``waf``, ``capability``,
 ``secrets``, ``ai``, ``banking``. Все они делегируют на
 ``emit_audit`` (здесь).
@@ -8,7 +8,7 @@ Per-domain helpers (S106 W2 Path A) живут в отдельных модул�
 References:
 * ADR-0187 (S103 closure)
 * ``docs/migration/audit-emit-deprecation.md`` (Path A/B/C/D guide)
-* ``tools/check_audit_deprecation.py`` (S105 W2 regression guard)
+* ``tools/check_audit_deprecation.py`` (regression guard)
 
 """
 
@@ -251,7 +251,6 @@ def emit_audit(
 ) -> Any:
     """Canonical facade method — emit audit event (sync-диспетчер).
 
-    S103 W3: re-export ``AuditService.emit()`` через canonical location.
     Async-версия ``audit_service.emit()`` (для использования внутри
     async-контекстов) — preferred. Этот sync wrapper exists для
     ``__init__``/module-level calls (e.g. ``emit_audit(event='boot')``).

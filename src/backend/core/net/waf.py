@@ -150,7 +150,7 @@ class WafPolicy:
         sync-scanner'а вызывается ``async_payload_scanner(payload)``
         через ``await``. Это критично для I/O-bound сканеров (ClamAV
         INSTREAM/HTTP-AV): event-loop не блокируется на время
-        сканирования. Sprint 16 Wave 6 (B-3 finale).
+        сканирования. (B-3 finale).
         """
         pre = self._evaluate_pre_payload(url, payload)
         if pre is not None and not pre.allowed:

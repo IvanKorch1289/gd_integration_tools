@@ -1,4 +1,4 @@
-"""msgspec hotpath serializers (S10 K2 W1, PERF-6.5).
+"""msgspec hotpath serializers (PERF-6.5).
 
 Утилиты для быстрой JSON-сериализации на hot-path:
 

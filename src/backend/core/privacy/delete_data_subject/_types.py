@@ -1,6 +1,5 @@
-"""Shared types для privacy/data-subject erasure (Sprint 1 — audit 2026-09-22 P1).
+"""Shared types для privacy/data-subject erasure (audit 2026-09-22 P1).
 
-W9 P2-13 Phase 3 (cycle 153): извлечено из ``core/privacy/delete_data_subject.py``
 (691 LOC god-module). Содержит ErasureStrategy + ErasureResultStatus enums,
 AdapterResult + OrchestratorResult dataclasses, ErasureAdapter Protocol.
 

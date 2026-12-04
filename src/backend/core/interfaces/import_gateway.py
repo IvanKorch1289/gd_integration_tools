@@ -1,4 +1,4 @@
-"""W24 — Контракт ImportGateway.
+"""Контракт ImportGateway.
 
 ``ImportGateway`` — единый Gateway для импорта внешних спецификаций
 (Postman v2.1 / OpenAPI 3.x / WSDL) во внутреннюю модель

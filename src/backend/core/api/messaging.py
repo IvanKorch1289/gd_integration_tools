@@ -1,4 +1,4 @@
-"""Sprint 38: messaging facade — re-exports infrastructure.messaging.
+"""messaging facade — re-exports infrastructure.messaging.
 
 Ponytail fix: services/* должен импортировать через core.api.messaging
 (not infrastructure.messaging directly). Это eliminates
@@ -18,7 +18,7 @@ DLQBase = dlq_base
 Outbox = outbox
 
 
-# Sprint 38 fix: KafkaProducer is conditional (requires aiokafka installed).
+# KafkaProducer is conditional (requires aiokafka installed).
 # Lazy import via __getattr__ to avoid breaking imports on dev env.
 # ponytail: PEP 562 lazy proxy; mypy sees orphan module-level signature.
 def __getattr__(name: str) -> object:  # type: ignore[misc]
@@ -37,7 +37,7 @@ def __getattr__(name: str) -> object:  # type: ignore[misc]
         "start_outbox_stuck_monitor",
         "stop_outbox_stuck_monitor",
     }:
-        # S44 W3 shim (services/messaging/outbox_monitor.py) резолвит
+        # shim (services/messaging/outbox_monitor.py) резолвит
         # legacy-имена через этот фасад — lazy, как и KafkaProducer.
         from src.backend.infrastructure.messaging.outbox import stuck_monitor
 

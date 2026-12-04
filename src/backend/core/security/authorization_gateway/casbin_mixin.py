@@ -9,13 +9,13 @@ from src.backend.core.security.authorization_gateway.state import (
 
 
 class CasbinMixin:
-    """Casbin authorization step для AuthorizationGateway. S60 W4 extraction."""
+    """Casbin authorization step для AuthorizationGateway. extraction."""
 
     __slots__ = ()
 
     @staticmethod
     def casbin_step(casbin_enforcer: Any) -> PolicyDecider:
-        """Фабрика :data:`PolicyDecider` для Casbin RBAC step (S18 W3, S-L8-1).
+        """Фабрика :data:`PolicyDecider` для Casbin RBAC step (S-L8-1).
 
         Args:
             casbin_enforcer: Объект, реализующий duck-type интерфейс

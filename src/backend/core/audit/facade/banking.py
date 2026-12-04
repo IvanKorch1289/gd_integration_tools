@@ -1,6 +1,6 @@
-"""S107 W3 — ``core.audit.facade.banking``: AI banking processor audit.
+"""``core.audit.facade.banking``: AI banking processor audit.
 
-Per-domain helper (S106 W2 Path A pattern F).
+Per-domain helper (Path A pattern F).
 Used by ``dsl/engine/processors/ai_banking/_audit.py`` (3 calls ×
 3 banking files: credit, identity, document).
 """

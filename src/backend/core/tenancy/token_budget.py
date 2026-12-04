@@ -1,4 +1,4 @@
-"""Per-tenant LLM token budget (Sprint 9 K4 W1).
+"""Per-tenant LLM token budget.
 
 Контракт :class:`TokenBudget`:
 
@@ -51,7 +51,7 @@ class BudgetExceeded(Exception):
 
 
 class BudgetBackendUnavailable(Exception):
-    """Cycle 36: backend (Redis) unavailable under fail-closed policy.
+    """backend (Redis) unavailable under fail-closed policy.
 
     Raised by :meth:`TokenBudget.reserve` when:
     - ``fail_mode='closed'`` in :class:`TokenBudgetConfig`, OR
@@ -82,7 +82,7 @@ class BudgetEnforcementError(Exception):
     ARC-005: этот класс — canonical home в ``core/tenancy/`` (рядом с
     :class:`BudgetExceeded`). Бывший импорт из
     ``src.backend.services.ai.gateway.budget_facade`` нарушал layer
-    policy (core → services). S172 M6 re-home.
+    policy (core → services). re-home.
 
     Attributes:
         body: JSON-ready payload (см. :func:`render_429` в
@@ -257,7 +257,7 @@ class TokenBudget:
             ``default_config``).
         default_config: fallback для tenant'ов без явной конфигурации.
 
-    Cycle 36: ``feature_flags.token_budget_fail_closed`` overrides the
+    ``feature_flags.token_budget_fail_closed`` overrides the
     per-tenant fail_mode in production. Default OFF preserves dev/test
     behavior. Operators MUST enable this flag in production to prevent
     unbounded LLM spend when Redis is unavailable.
@@ -276,7 +276,7 @@ class TokenBudget:
         self._default = default_config
 
     def _effective_fail_mode(self, config: TokenBudgetConfig) -> str:
-        """Cycle 36: feature_flag override for production safety.
+        """feature_flag override for production safety.
 
         If feature_flags.token_budget_fail_closed=True, returns 'closed'
         regardless of per-tenant config. Default flag=False preserves
@@ -288,7 +288,7 @@ class TokenBudget:
             if getattr(feature_flags, "token_budget_fail_closed", False):
                 return "closed"
         except (ImportError, AttributeError, RuntimeError) as ff_exc:
-            # cycle-9/D-AUDIT-979: narrow exceptions + observability.
+            # D-AUDIT-979: narrow exceptions + observability.
             # ImportError — features module missing, AttributeError —
             # config not initialized, RuntimeError — feature_flags
             # unavailable.
@@ -332,7 +332,7 @@ class TokenBudget:
             )
         except Exception as _:
             if effective_fail_mode == "closed":
-                # Cycle 36: raise typed exception so callers can distinguish
+                # raise typed exception so callers can distinguish
                 # from BudgetExceeded (which signals hard_limit breach).
                 from src.backend.core.tenancy.token_budget import (
                     BudgetBackendUnavailable,

@@ -1,11 +1,11 @@
-"""AuthContext helpers (Sprint 125 W3).
+"""AuthContext helpers.
 
 Утилиты для извлечения tenant_id / groups / permissions из
 ``AuthContext.metadata``. Вынесены в отдельный модуль для
 переиспользования между ``require_sso_auth`` (W3) и будущими
 SSO-aware слоями (W4+).
 
-Sprint 1.1 (L5 Security Chain): ``extract_user_permissions`` —
+(L5 Security Chain): ``extract_user_permissions``
 источник прав для ``ExecutionContext.permissions``. Если в
 ``AuthContext.metadata`` уже есть ``"permissions"`` (список /
 кортеж строк) — отдаём как есть. Иначе пробуем OAuth-style

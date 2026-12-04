@@ -1,4 +1,4 @@
-"""AI Policy DSL — декларативные политики AI per-workflow (ADR-NEW-20, S25 W2).
+"""AI Policy DSL — декларативные политики AI per-workflow (ADR-NEW-20).
 
 Назначение
 ----------
@@ -15,7 +15,7 @@
 * :class:`PolicyLoadError` — ошибка загрузки YAML или валидации Pydantic.
 * :class:`AIPolicyEnforcer` — middleware-like enforcement-точка для AIGateway.
 
-Использование (S25 W2+):
+Использование:
 
     from src.backend.core.ai.policy import AIPolicySpec, PolicyResolver  # noqa: F401 — re-export
 

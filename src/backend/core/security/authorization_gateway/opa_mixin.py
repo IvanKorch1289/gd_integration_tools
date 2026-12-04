@@ -9,13 +9,13 @@ from src.backend.core.security.authorization_gateway.state import (
 
 
 class OpaMixin:
-    """OPA (Open Policy Agent) step для AuthorizationGateway. S60 W4 extraction."""
+    """OPA (Open Policy Agent) step для AuthorizationGateway. extraction."""
 
     __slots__ = ()
 
     @staticmethod
     def opa_step(opa_client: Any, policy_name: str) -> PolicyDecider:
-        """Фабрика :data:`PolicyDecider` для OPA runtime-query step (S18 W3, S-L8-2).
+        """Фабрика :data:`PolicyDecider` для OPA runtime-query step (S-L8-2).
 
         Args:
             opa_client: Объект, реализующий duck-type интерфейс

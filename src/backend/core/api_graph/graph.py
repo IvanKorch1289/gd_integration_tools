@@ -1,4 +1,4 @@
-"""OpenAPI Graph — schema dependency + security validation (Wave 2 DX #56).
+"""OpenAPI Graph — schema dependency + security validation (DX #56).
 
 Pure-Python: build directed graph из OpenAPI 3.x spec, validate security.
 """

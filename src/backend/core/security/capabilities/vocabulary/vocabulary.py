@@ -1,4 +1,4 @@
-"""S62 W2 — vocabulary.py part of vocabulary decomp.
+"""vocabulary.py part of vocabulary decomp.
 
 CapabilityVocabulary (7 methods).
 """
@@ -7,9 +7,7 @@ from __future__ import annotations
 
 from src.backend.core.security.capabilities.errors import CapabilityNotFoundError
 from src.backend.core.security.capabilities.models import CapabilityRef
-from src.backend.core.security.capabilities.vocabulary.models import (
-    CapabilityDef,  # S62 W2: cross-import
-)
+from src.backend.core.security.capabilities.vocabulary.models import CapabilityDef
 
 
 class CapabilityVocabulary:

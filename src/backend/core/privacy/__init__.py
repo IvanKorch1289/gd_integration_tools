@@ -1,4 +1,4 @@
-"""Privacy lifecycle orchestrator (Sprint 1 — audit 2026-09-22 P1).
+"""Privacy lifecycle orchestrator (audit 2026-09-22 P1).
 
 Public API:
 - :class:`DeleteDataSubject` — main orchestrator

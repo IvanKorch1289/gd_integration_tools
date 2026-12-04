@@ -1,6 +1,6 @@
-"""S76 W2 (FINAL_REPORT_V2 P0-B) — ToolsSpec enforcement.
+"""(FINAL_REPORT_V2 P0-B) — ToolsSpec enforcement.
 
-``AIPolicySpec.tools`` (S76 W1) defines whitelist/blacklist +
+``AIPolicySpec.tools`` defines whitelist/blacklist +
 ``on_violation`` behavior. This module implements the enforcement
 logic — invoked from AIGateway before tool dispatch.
 
@@ -12,16 +12,16 @@ logic — invoked from AIGateway before tool dispatch.
 * ``"block"`` — silently drop invocation. Use case: production
   defense-in-depth (without explicit error to caller).
 
-**Validation** (S76 W2):
+**Validation**:
 * ``check_tool_allowed(tool_name, spec)`` → bool
 * ``enforce_tool_policy(tool_name, spec)`` → raise/warn/block per spec
 
-**Integration** (S76 W3): AIGateway / PydanticAI agent tool dispatch
+**Integration**: AIGateway / PydanticAI agent tool dispatch
 calls ``enforce_tool_policy(tool_name, current_policy)`` before invoke.
 
-**Backward compat** (P0-NEW-5 cycle 242): если ``spec.tools.whitelist`` и
+**Backward compat** (P0-NEW-5): если ``spec.tools.whitelist`` и
 ``spec.tools.blacklist`` оба empty → **deny-all** per ``spec.allow_all_tools``
-(default ``False``). S209 + S76 backward compat: pre-S209 policies должны
+(default ``False``). backward compat: pre-S209 policies должны
 явно установить ``allow_all_tools=True`` для opt-in allow-all.
 """
 
@@ -91,7 +91,7 @@ def check_tool_allowed(tool_name: str, spec: ToolsSpec) -> bool:
             fnmatch.fnmatchcase(tool_name, pattern) for pattern in spec.whitelist
         )
 
-    # P0-NEW-5 (cycle 242): No whitelist, no blacklist → fail-closed per
+    # P0-NEW-5: No whitelist, no blacklist → fail-closed per
     # spec.allow_all_tools. S209 docstring says "при пустых whitelist+blacklist
     # — дефолт deny-all (security). Для backward-compat с pre-S209 policies
     # (allow-all при пустых списках) установите ``allow_all_tools=True`` явно."

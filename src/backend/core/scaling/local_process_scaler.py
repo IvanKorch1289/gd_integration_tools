@@ -1,4 +1,4 @@
-"""LocalProcessScaler — Granian SIGUSR1 fork-worker scaler (Sprint 4 Wave D).
+"""LocalProcessScaler — Granian SIGUSR1 fork-worker scaler (D).
 
 Назначение:
     Process-level автоскалирование Granian (V15 R-V15-10 уровень 1).

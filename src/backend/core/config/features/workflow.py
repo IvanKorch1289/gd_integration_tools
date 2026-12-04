@@ -1,6 +1,6 @@
 """Workflow feature-flags (T1.3.6 split from core.config.features.__init__).
 
-Извлечено 4 K4 — Workflow flags (S38 P1.1 epic, T1.3.6 PR):
+Извлечено 4 K4 — Workflow flags (epic, T1.3.6 PR):
 - workflow_legacy_disabled
 - workflow_yaml_round_trip
 - workflow_bpmn_import
@@ -14,9 +14,9 @@ from pydantic_settings import BaseSettings, SettingsConfigDict
 
 
 class WorkflowFlags(BaseSettings):
-    """K4 — Workflow (K3 K4). Owner: K4 Workflow, K3 Workflow DSL.
+    """Workflow (K3 K4). Owner: K4 Workflow, K3 Workflow DSL.
 
-    Per S38 T1.3.6, извлечено из monolithic ``core.config.features.FeatureFlags``
+    P, извлечено из monolithic ``core.config.features.FeatureFlags``
     для eventual multi-inheritance split (9 доменов, 10 PRs).
 
     Re-export в ``__init__.py``:
@@ -26,7 +26,7 @@ class WorkflowFlags(BaseSettings):
 
     Env-var prefix: ``FEATURE_`` (inherited from parent pydantic-settings config).
 
-    # cycle-3/D-AUDIT-07: defaults aligned with description "default-OFF"
+    # D-AUDIT-07: defaults aligned with description "default-OFF"
     # (workflow_legacy_disabled, workflow_yaml_round_trip, workflow_bpmn_import,
     # workflow_gateways_enabled — все default=False, не default=True).
     """
@@ -34,7 +34,7 @@ class WorkflowFlags(BaseSettings):
     model_config = SettingsConfigDict(env_prefix="FEATURE_", extra="forbid")
 
     workflow_legacy_disabled: bool = Field(
-        default=False,  # D-AUDIT-11 fix (cycle 1): aligned with docstring "default-OFF"
+        default=False,  # D-AUDIT-11 fix: aligned with docstring "default-OFF"
         title="Workflow: отключить legacy infrastructure/workflow/state*",
         description=(
             "K4 Wave 1. Owner: K4 Workflow. ETA: S2-W1. "
@@ -45,7 +45,7 @@ class WorkflowFlags(BaseSettings):
     )
 
     workflow_yaml_round_trip: bool = Field(
-        default=False,  # D-AUDIT-11 fix (cycle 1): aligned with docstring "default-OFF"
+        default=False,  # D-AUDIT-11 fix: aligned with docstring "default-OFF"
         title="Workflow: YAML round-trip API (to_yaml/from_yaml/diff)",
         description=(
             "K4 Wave 2. Owner: K4 Workflow. ETA: S2-W2. "
@@ -55,7 +55,7 @@ class WorkflowFlags(BaseSettings):
     )
 
     workflow_bpmn_import: bool = Field(
-        default=False,  # D-AUDIT-11 fix (cycle 1): aligned with docstring "default-OFF"
+        default=False,  # D-AUDIT-11 fix: aligned with docstring "default-OFF"
         title="Workflow: BPMN 2.0 import через SpiffWorkflow 3.0",
         description=(
             "K4 Wave 3. Owner: K4 Workflow. ETA: S2-W3. "
@@ -65,7 +65,7 @@ class WorkflowFlags(BaseSettings):
     )
 
     workflow_gateways_enabled: bool = Field(
-        default=False,  # D-AUDIT-11 fix (cycle 1): aligned with docstring "default-OFF"
+        default=False,  # D-AUDIT-11 fix: aligned with docstring "default-OFF"
         title="Workflow: XOR/AND/OR gateways (.gateway_xor/.gateway_and/.gateway_or)",
         description=(
             "K3 Wave 4. Owner: K3 Workflow DSL. ETA: S3-W4. "
@@ -87,7 +87,7 @@ class WorkflowFlags(BaseSettings):
         ),
     )
 
-    # Sprint 8 P1-1: WorkflowSubprocess standalone guard flag.
+    # WorkflowSubprocess standalone guard flag.
     # default=True (fail-closed) — в production subworkflow без parent workflow
     # отвергается (избегаем orphan workflows). dev/test могут переключить в False
     # через FEATURE_WORKFLOW_SUBPROCESS_REQUIRE_PARENT=false.

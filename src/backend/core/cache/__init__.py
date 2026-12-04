@@ -1,8 +1,8 @@
-"""Cache domain primitives (S165 W1 / S171 M28 D293 / Cycle 167).
+"""Cache domain primitives (D293 /).
 
 Canonical entry point for the cache capability in core/.
 
-Cycle 167 (ADR-0352 Stage 4): concrete impls REMOVED из
+(ADR-0352 Stage 4): concrete impls REMOVED из
 ``core.cache.facade``. ABC остаётся canonical.
 
     from src.backend.core.cache import (

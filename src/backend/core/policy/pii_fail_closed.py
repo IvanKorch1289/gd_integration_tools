@@ -1,7 +1,7 @@
-"""PII fail-CLOSED contract (cycle-4/D-AUDIT-109).
+"""PII fail-CLOSED contract (D-AUDIT-109).
 
 Централизованный fail-CLOSED contract для PII processing.
-Ранее (cycle 1+2+3) ``services.pii.facade.PIIFacade.mask/tokenize`` и
+Ранее (+2+3) ``services.pii.facade.PIIFacade.mask/tokenize`` и
 ``services.ai.rag_ingest_service._maybe_mask_pii`` при sanitizer exception
 возвращали raw PII обратно caller'у — fail-OPEN, что приводило к PII-leak
 в vector store / логи / downstream.
@@ -39,7 +39,7 @@ class PIIFailClosedError(RuntimeError):
 def raise_pii_fail_closed(
     *, source: str, payload_size: int, exc: BaseException
 ) -> NoReturn:
-    """cycle-4/D-AUDIT-109 — concrete handling для PII sanitizer failure.
+    """D-AUDIT-109 — concrete handling для PII sanitizer failure.
 
     Паттерн: ``logger.error`` + ``log_audit_event_lite(event="pii.sanitizer_failure")``
     + raise :class:`PIIFailClosedError`. Используется в ``except`` блоках
@@ -55,7 +55,7 @@ def raise_pii_fail_closed(
         PIIFailClosedError: Всегда — caller видит fail-CLOSED contract.
 
     """
-    # cycle-4/D-AUDIT-109 — fail-CLOSED: logger.error (НЕ warning) +
+    # D-AUDIT-109 — fail-CLOSED: logger.error (НЕ warning) +
     # audit event. Никакого silent return raw PII.
     _logger.error(
         "PII sanitizer failure: source=%s payload_size=%d err=%s",

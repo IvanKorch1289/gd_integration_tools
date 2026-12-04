@@ -1,4 +1,4 @@
-"""DLQ Replay Cockpit — high-level API (Wave 1 P0 #4).
+"""DLQ Replay Cockpit — high-level API.
 
 Основные операции:
 

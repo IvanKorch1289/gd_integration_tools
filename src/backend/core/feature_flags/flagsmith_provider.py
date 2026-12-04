@@ -1,4 +1,4 @@
-"""Sprint 7 Team T5 — Flagsmith OpenFeature provider.
+"""Team T5 — Flagsmith OpenFeature provider.
 
 Назначение:
     OpenFeature-compatible adapter для Flagsmith. Покрывает 4 типа
@@ -92,7 +92,7 @@ class FlagsmithProvider:
             ``FLAGSMITH_ENVIRONMENT_KEY``). Если None — провайдер всегда
             возвращает default.
         api_url: Base URL Flagsmith API (default — public flagsmith.com).
-        request_timeout_seconds: Таймаут одного HTTP-запроса (Sprint 7
+        request_timeout_seconds: Таймаут одного HTTP-запроса (
             best-practice — короткий, чтобы не блокировать hot-path).
 
     Пример:

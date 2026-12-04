@@ -1,6 +1,6 @@
 """Унифицированный retry-декоратор поверх ``tenacity``.
 
-Sprint 1 V16 Single-Entry (Step 3.2): canonical-модуль, в который
+V16 Single-Entry (Step 3.2): canonical-модуль, в который
 переместилась реализация из ``infrastructure/resilience/retry.py``.
 Старый модуль остаётся как backward-compat shim (re-export).
 
@@ -14,7 +14,7 @@ API:
 Под капотом — ``tenacity.AsyncRetrying`` с exponential backoff + jitter
 и опциональным ``RetryBudget`` (token bucket) против retry-storm'ов.
 
-S51 M2-#13 swarm audit (A3 Services #13): кастомный retry → tenacity
+(A3 Services #13): кастомный retry → tenacity
 ALREADY DONE. Текущая реализация — thin wrapper поверх
 ``tenacity.AsyncRetrying`` (imports в line 30: ``from tenacity import ...``).
 M2-#13 closed via pre-existing migration.
@@ -108,7 +108,7 @@ def with_retry(
     пробрасывается без задержки. ``RetryError`` оборачивает финальное
     исключение через стандартный tenacity.
 
-    M3: дополнительные kwargs (``max_attempts``, ``initial_backoff``,
+    дополнительные kwargs (``max_attempts``, ``initial_backoff``,
     ``max_backoff``, ``backoff_multiplier``, ``jitter``, ``retry_on``)
     позволяют мигрировать sink'и с ``core.resilience.connector_retry`` без
     потери семантики (GCP-style jitter + max_backoff cap). Параметр

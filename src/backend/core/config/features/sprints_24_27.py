@@ -1,23 +1,23 @@
-"""Sprints 24-27 AI Safety/Gateway/Prompts/Agent feature-flags (T1.3.21 split from core.config.features.__init__).
+"""AI Safety/Gateway/Prompts/Agent feature-flags (T1.3.21 split from core.config.features.__init__).
 
-Извлечено 13 flags (S38 T1.3.21, K4 focus + K2/K3 cross-cutting):
-- K4 — Sprint 24 AI Safety Hardening (3):
-  - presidio_pii_enabled (S24 W1, ADR-NEW-16)
-  - nemo_guardrails_enabled (S24 W2, ADR-NEW-17)
-  - langgraph_checkpointer_enabled (S24 W3, ADR-NEW-18)
-- K4 — Sprint 25 AI Gateway + Policy DSL (3):
-  - ai_gateway_enforce (S25 W1, ADR-NEW-19)
-  - ai_policy_enforce (S25 W2, ADR-NEW-20)
-  - ai_pii_tokenizer_enabled (S25 W4, ADR-NEW-21)
-- Sprint 26 — Prompts Pipeline + Skills Registry (3):
-  - ai_prompt_sweep_strict (S26 W1)
-  - ai_prompt_eval_blocking (S26 W4)
-  - ai_skill_toml_enabled (S26 W5, ADR-NEW-22)
-- Sprint 27 — Agent DSL + MCP Gateway + Audit Unified (4):
-  - ai_agent_dsl_enabled (S27 W1)
-  - mcp_gateway_namespaces_enabled (S27 W4, ADR-NEW-23)
-  - ai_audit_unified_enabled (S27 W5, ADR-NEW-24)
-  - workflow_invoke_agent_enabled (S27 W6, R-V15-9)
+Извлечено 13 flags (focus + K2/K3 cross-cutting):
+- AI Safety Hardening (3):
+  - presidio_pii_enabled (ADR-NEW-16)
+  - nemo_guardrails_enabled (ADR-NEW-17)
+  - langgraph_checkpointer_enabled (ADR-NEW-18)
+- AI Gateway + Policy DSL (3):
+  - ai_gateway_enforce (ADR-NEW-19)
+  - ai_policy_enforce (ADR-NEW-20)
+  - ai_pii_tokenizer_enabled (ADR-NEW-21)
+- Prompts Pipeline + Skills Registry (3):
+  - ai_prompt_sweep_strict
+  - ai_prompt_eval_blocking
+  - ai_skill_toml_enabled (ADR-NEW-22)
+- Agent DSL + MCP Gateway + Audit Unified (4):
+  - ai_agent_dsl_enabled
+  - mcp_gateway_namespaces_enabled (ADR-NEW-23)
+  - ai_audit_unified_enabled (ADR-NEW-24)
+  - workflow_invoke_agent_enabled (R-V15-9)
 """
 
 from __future__ import annotations
@@ -27,9 +27,9 @@ from pydantic_settings import BaseSettings, SettingsConfigDict
 
 
 class Sprints2427Flags(BaseSettings):
-    """Sprint 24-27 AI Safety + Gateway + Prompts + Agent DSL flags.
+    """AI Safety + Gateway + Prompts + Agent DSL flags.
 
-    Per S38 T1.3.21, извлечено из monolithic ``core.config.features.FeatureFlags``.
+    P, извлечено из monolithic ``core.config.features.FeatureFlags``.
 
     Re-export в ``__init__.py``:
         from src.backend.core.config.features.sprints_24_27 import Sprints2427Flags
@@ -41,7 +41,7 @@ class Sprints2427Flags(BaseSettings):
 
     model_config = SettingsConfigDict(env_prefix="FEATURE_", extra="forbid")
 
-    # ─── K4 — Sprint 24 AI Safety Hardening (ADR-NEW-16/17/18) ─────────────
+    # ─── — AI Safety Hardening (ADR-NEW-16/17/18) ─────────────
     presidio_pii_enabled: bool = Field(
         default=True,
         title="K4 S24 W1: Presidio + ru NER PII layer (ADR-NEW-16)",
@@ -83,7 +83,7 @@ class Sprints2427Flags(BaseSettings):
         ),
     )
 
-    # ─── K4 — Sprint 25 AI Gateway + Policy DSL (ADR-NEW-19/20/21) ────────
+    # ─── — AI Gateway + Policy DSL (ADR-NEW-19/20/21) ────────
     ai_gateway_enforce: bool = Field(
         default=True,
         title="K4 S25 W1: AIGateway единая точка входа в AI (ADR-NEW-19)",
@@ -125,7 +125,7 @@ class Sprints2427Flags(BaseSettings):
         ),
     )
 
-    # ─── Sprint 26 — Prompts Pipeline + Skills Registry (ADR-NEW-22) ──────
+    # ─── — Prompts Pipeline + Skills Registry (ADR-NEW-22) ──────
     ai_prompt_sweep_strict: bool = Field(
         default=True,
         title="K4 S26 W1: AST-checker блокирует hardcoded `system_prompt=` (sweep)",
@@ -162,7 +162,7 @@ class Sprints2427Flags(BaseSettings):
         ),
     )
 
-    # ─── Sprint 27 — Agent DSL + MCP Gateway + Audit Unified ──────────────
+    # ─── — Agent DSL + MCP Gateway + Audit Unified ──────────────
     ai_agent_dsl_enabled: bool = Field(
         default=True,
         title="K2 S27 W1: Agent DSL processors (agent_run/branch/loop/parallel)",

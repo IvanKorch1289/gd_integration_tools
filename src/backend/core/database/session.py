@@ -1,4 +1,4 @@
-"""Capability-checked facade для database session manager (S120 W3).
+"""Capability-checked facade для database session manager.
 
 ADR-0207: extensions/* импортируют ``main_session_manager`` из
 ``infrastructure.database.session_manager``. Этот модуль содержит
@@ -21,7 +21,7 @@ Migration path:
 
 Related:
 - AGENTS.md (boundary rules)
-- ADR-0207 (S120 W5 closure)
+- ADR-0207
 """
 
 from __future__ import annotations

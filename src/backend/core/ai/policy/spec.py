@@ -2,12 +2,12 @@
 
 См. ADR-NEW-20 / docs/adr/0067-ai-policy-spec-dsl.md.
 
-S172 M7.1 (ARC-010, typed-policy-DSL hardening): все spec-классы
+(ARC-010, typed-policy-DSL hardening): все spec-классы
 теперь используют ``extra="forbid"`` для отклонения typos в YAML
 (ранее тихо игнорировались). Cross-field валидация (consistency
 checks) — единая точка в :func:`_validate_cross_field_consistency`.
 
-Scaffold S25 W2: создаёт типовую модель + базовую валидацию.
+Scaffold: создаёт типовую модель + базовую валидацию.
 Полная резолюция (per-tenant override, JSON-Schema валидация, hot-reload) —
 в :class:`PolicyResolver` (см. :mod:`core.ai.policy.resolver`).
 """
@@ -18,7 +18,7 @@ from typing import Any, Literal
 
 from pydantic import BaseModel, ConfigDict, Field, model_validator
 
-# S172 M7.1: единый class-config для strict validation.
+# единый class-config для strict validation.
 _STRICT_CONFIG = ConfigDict(extra="forbid", validate_assignment=True)
 
 
@@ -31,7 +31,7 @@ __all__ = (
     "MemorySpec",
     "ModelRouterSpec",
     "SanitizerRef",
-    "ToolsSpec",  # S76 W1
+    "ToolsSpec",
 )
 
 
@@ -48,7 +48,7 @@ class ModelRouterSpec(BaseModel):
         timeout_s: Per-call таймаут в секундах.
         retry_attempts: Количество повторных попыток primary до перехода
             на fallback chain.
-        router_strategy: S169 W2 (RLM) — стратегия выбора модели.
+        router_strategy: (RLM) — стратегия выбора модели.
             ``"failover"`` (default) — primary + fallback при ошибках
             (LiteLLMGateway.acompletion(fallbacks=...)).
             ``"complexity"`` — weak model (``cheap_model``) для простых
@@ -69,8 +69,8 @@ class ModelRouterSpec(BaseModel):
     fallback: list[str] = Field(default_factory=list)
     timeout_s: float = 30.0
     retry_attempts: int = 2
-    router_strategy: Literal["failover", "complexity"] = "failover"  # S169 W2
-    cheap_model: str | None = None  # S169 W2 (RLM weak model)
+    router_strategy: Literal["failover", "complexity"] = "failover"
+    cheap_model: str | None = None  # (RLM weak model)
 
 
 class SanitizerRef(BaseModel):
@@ -149,7 +149,7 @@ class BackendSpec(BaseModel):
 class MemorySpec(BaseModel):
     """Описание memory layer'а для AI-инвокации.
 
-    Соответствует ``MemoryProtocol`` (ADR-NEW-18, S24 W3).
+    Соответствует ``MemoryProtocol`` (ADR-NEW-18).
 
     Attributes:
         short_term: Краткосрочный scratchpad (Redis); живёт минуты-часы.
@@ -203,7 +203,7 @@ class AuditSpec(BaseModel):
     Attributes:
         extra_attrs: Дополнительные атрибуты для всех ``ai.invocation.*``
             событий (например, ``{"compliance": "152-FZ"}``).
-            Добавляются в payload через ``AuditService`` (S17/K3).
+            Добавляются в payload через ``AuditService``.
         schema_version: Версия audit-схемы. Используется при breaking-changes.
 
     """
@@ -215,7 +215,7 @@ class AuditSpec(BaseModel):
 
 
 class ToolsSpec(BaseModel):
-    """S76 W1 (FINAL_REPORT_V2 P0-B) — tools whitelist/blacklist для
+    """(FINAL_REPORT_V2 P0-B) — tools whitelist/blacklist для
     AI agent'а.
 
     Защищает от over-permissive tool-инвокаций: agent может invoke
@@ -292,9 +292,9 @@ class AIPolicySpec(BaseModel):
         memory: :class:`MemorySpec` — memory layers (опционально).
         budget: :class:`BudgetSpec` — токены / стоимость / TTL.
         audit: :class:`AuditSpec` — audit-event extra attrs.
-        tools: :class:`ToolsSpec` — S76 W1 (FINAL_REPORT_V2 P0-B)
+        tools:class:`ToolsSpec` — (FINAL_REPORT_V2 P0-B)
             whitelist/blacklist для agent tool invocations. Default
-            empty = no restriction (backward-compat с pre-S76).
+            empty = no restriction (backward-compat с pre-).
         required: Если ``True`` — :class:`AIGateway` падает с
             :exc:`PolicyNotResolvedError` если resolver не нашёл подходящую
             политику. ``False`` — fallback default-pass-through.
@@ -315,7 +315,7 @@ class AIPolicySpec(BaseModel):
     memory: MemorySpec | None = None
     budget: BudgetSpec = Field(default_factory=BudgetSpec)
     audit: AuditSpec = Field(default_factory=AuditSpec)
-    tools: ToolsSpec = Field(default_factory=ToolsSpec)  # S76 W1
+    tools: ToolsSpec = Field(default_factory=ToolsSpec)
     required: bool = True
 
     @property
@@ -329,7 +329,7 @@ class AIPolicySpec(BaseModel):
 
     @model_validator(mode="after")
     def _validate_cross_field_consistency(self) -> AIPolicySpec:
-        """S172 M7.1 (ARC-010) cross-field consistency checks.
+        """(ARC-010) cross-field consistency checks.
 
         Validates semantic invariants across nested spec-classes —
         ловит misconfigurations которые отдельные field-validators

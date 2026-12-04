@@ -1,6 +1,6 @@
 """Core interfaces — ABC-контракты для инфраструктурных абстракций.
 
-Wave 1.1: монолитный ``core/interfaces.py`` разбит на тематические модули:
+монолитный ``core/interfaces.py`` разбит на тематические модули:
 
 * :mod:`core.interfaces.cache` — :class:`CacheBackend` (Redis / KeyDB / Memcached / Memory).
 * :mod:`core.interfaces.storage` — :class:`ObjectStorage` (S3 / Azure / GCS / LocalFS).
@@ -16,7 +16,6 @@ CircuitBreaker вынесен в ``core.resilience.breaker`` (canonical, purgato
 Публичный API сохранён: ``from src.backend.core.interfaces import X`` продолжает
 работать для всех ранее экспортируемых имён.
 
-Sprint 173 M2.4: backward-compat re-exports для
 ``CircuitBreakerConfig`` / ``CircuitState`` / ``CircuitBreaker`` /
 ``CircuitBreakerOpenError`` реализованы через module-level
 ``__getattr__`` (lazy import), чтобы разорвать circular chain:
@@ -114,7 +113,7 @@ __all__ = (
     "AsyncBatcher",
     # Lifecycle
     "AsyncLifecycle",
-    # Wave 21.3c fallback contracts
+    # fallback contracts
     "AuditBackend",
     "AuditRecord",
     # Auth

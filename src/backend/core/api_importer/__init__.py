@@ -1,4 +1,4 @@
-"""API Importer — OpenAPI/WSDL → connector/route draft generator (Wave 2 DX).
+"""API Importer — OpenAPI/WSDL → connector/route draft generator (DX).
 
 Проблема:
     Каждый connector пишется вручную на основе external API spec:

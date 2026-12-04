@@ -120,7 +120,7 @@ class ResilientConnectorMixin:
 
     Note:
         ``__init_subclass__`` оборачивает методы перечисленные в
-        ``_resilient_methods`` (S182 refactor).
+        ``_resilient_methods`` (refactor).
 
     """
 

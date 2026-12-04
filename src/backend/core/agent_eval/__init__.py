@@ -1,4 +1,4 @@
-"""Agent Evaluation Harness (Wave 3 #22).
+"""Agent Evaluation Harness.
 
 Проблема:
     Модель/промпт меняется — а качество/безопасность никто не меряет:

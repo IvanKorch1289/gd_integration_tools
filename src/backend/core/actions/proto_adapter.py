@@ -1,4 +1,4 @@
-"""Адаптер Pydantic → protobuf3 schema (Wave 1.3, Roadmap V10).
+"""Адаптер Pydantic → protobuf3 schema (Roadmap V10).
 
 Используется ``tools/codegen_proto.py`` для генерации ``.proto`` файлов
 из :class:`ActionMetadata`. Поддерживает минимально достаточный
@@ -303,7 +303,7 @@ def _strip_optional(annotation: Any) -> Any:
     if len(args) == 1:
         return args[0]
     # Несколько ненулевых членов — собираем через ``args[0] | args[1] | ...``
-    # (X | Y form per UP007, cycle-22).
+    # (X | Y form per UP007).
     result: Any = args[0]
     for arg in args[1:]:
         result = result | arg

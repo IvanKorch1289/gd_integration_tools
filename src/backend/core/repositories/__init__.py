@@ -1,4 +1,4 @@
-"""Repository-абстракции (S38.4 DDD).
+"""Repository-абстракции (DDD).
 
 Чистые интерфейсы хранилищ, независимые от конкретной
 infrastructure-реализации (in-memory, MongoDB, Postgres).

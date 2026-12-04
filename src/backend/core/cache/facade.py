@@ -1,8 +1,8 @@
 # ruff: noqa: S108 — false positive
 
-"""S165 W1: UnifiedCacheFacade (Rule 1, Rule 6) — canonical ABC.
+"""UnifiedCacheFacade (Rule 1, Rule 6) — canonical ABC.
 
-Cycle 167 (ADR-0352 Stage 4): concrete impls (``MemoryCacheFacade``,
+(ADR-0352 Stage 4): concrete impls (``MemoryCacheFacade``,
 ``FallbackCacheFacade``, ``RedisCacheFacade``) удалены.
 
 Canonical interface остаётся:
@@ -35,7 +35,7 @@ class CacheError(Exception):
 class CacheInvalidationPolicy(BaseModel):
     """Стратегия инвалидации кэша (Rule 12).
 
-    S165 W1: ttl + invalidation tag + namespace strategy.
+    ttl + invalidation tag + namespace strategy.
     """
 
     default_ttl_seconds: int = Field(default=3600, ge=1, description="TTL по умолчанию")
@@ -50,15 +50,15 @@ class UnifiedCacheFacade(ABC):
     """Абстрактный фасад cache (Rule 1).
 
     Canonical interface для всего проекта. Production impl:
-    :class:`src.backend.services.cache.UnifiedCacheFacade` (cycle 165,
+    :class:`src.backend.services.cache.UnifiedCacheFacade` (,
     ADR-0352 Stage 2). Dev/test helper:
     :func:`src.backend.core.di.providers.cache.get_cache_facade`.
 
     TTL + tag invalidation policy per CacheInvalidationPolicy.
 
-    Cycle 167 (ADR-0352 Stage 4): этот ABC — единственное, что осталось
+    (ADR-0352 Stage 4): этот ABC — единственное, что осталось
     от core/cache/facade. ``MemoryCacheFacade``, ``FallbackCacheFacade``,
-    ``RedisCacheFacade`` удалены (были deprecated cycle 166).
+    ``RedisCacheFacade`` удалены (были deprecated).
     Disk-tier реализуется через
     ``src.backend.infrastructure.cache.backends.disk.DiskCacheBackend``
     (async I/O via aiofiles) и используется production runtime через

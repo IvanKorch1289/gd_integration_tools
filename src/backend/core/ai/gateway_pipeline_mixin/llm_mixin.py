@@ -1,4 +1,4 @@
-"""PipelineStepsMixin для :class:`AIGateway` (S38 P1.1b, v9 P1 split).
+"""PipelineStepsMixin для :class:`AIGateway` (.1b, v9 P1 split).
 
 Извлечено из ``core/ai/gateway.py`` в рамках T-P1.1b (v9 P1 God-объекты
 split, Variant C mixin, maximal scope) для уменьшения god-файла
@@ -39,7 +39,7 @@ from src.backend.core.ai.gateway_pipeline_mixin._protocol import _PipelineStepsP
 
 
 class LlmInvocationMixin(_PipelineStepsProtocol):
-    """LLM invocation (_render_prompt, _invoke_llm, _extract_completion, _provider_from_model) для PipelineStepsMixin. S56 W2 extraction."""
+    """LLM invocation (_render_prompt, _invoke_llm, _extract_completion, _provider_from_model) для PipelineStepsMixin. extraction."""
 
     __slots__ = ()
 
@@ -126,7 +126,7 @@ class LlmInvocationMixin(_PipelineStepsProtocol):
             TypeError,
             ValueError,
         ) as strategy_exc:
-            # cycle-9/D-AUDIT-1726: narrow exceptions + observability.
+            # D-AUDIT-1726: narrow exceptions + observability.
             # ImportError — strategy module missing, AttributeError —
             # API change, KeyError — strategy name not registered,
             # TypeError — wrong arg type, ValueError — invalid config.
@@ -152,7 +152,7 @@ class LlmInvocationMixin(_PipelineStepsProtocol):
                 ValueError,
                 UnicodeDecodeError,
             ) as tk_exc:
-                # cycle-9/D-AUDIT-987: narrow exceptions + observability.
+                # D-AUDIT-987: narrow exceptions + observability.
                 # AttributeError — encoder API change, TypeError — wrong
                 # prompt type, ValueError — invalid limit, UnicodeDecodeError
                 # — decode failed.
@@ -170,7 +170,7 @@ class LlmInvocationMixin(_PipelineStepsProtocol):
     async def _invoke_llm(
         self, rendered: str, policy: AIPolicySpec | None, stream: bool
     ) -> AIResponse:
-        """Шаг 6: PydanticAI unified client (S32 W1) или LiteLLMGateway fallback.
+        """Шаг 6: PydanticAI unified client или LiteLLMGateway fallback.
 
         При наличии ``policy.model_router`` использует :class:`PydanticAIClient`
         для интеграции ModelRouter fallback chain через PydanticAI Agent.
@@ -231,7 +231,7 @@ class LlmInvocationMixin(_PipelineStepsProtocol):
         kwargs: dict[str, Any] = {}
         if fallbacks:
             kwargs["fallbacks"] = fallbacks
-        # S127 W4 (TD-022): inject Anthropic prompt cache_control
+        # (TD-022): inject Anthropic prompt cache_control
         # для cacheable моделей (50-90% token savings на повторных
         # вызовах с идентичным prompt).
         from src.backend.core.di.providers.infrastructure_locator import (
@@ -247,7 +247,7 @@ class LlmInvocationMixin(_PipelineStepsProtocol):
         messages = [{"role": "user", "content": rendered}]
         if model is not None:
             messages = inject_prompt_cache(messages, model)
-            # S128 W3 (TD-022 cont.): OpenAI prompt cache (gpt-4o/o1/o3)
+            # (TD-022 cont.): OpenAI prompt cache (gpt-4o/o1/o3)
             # использует prompt_cache_key parameter (НЕ cache_control).
             openai_cache_kwargs = inject_openai_prompt_cache(messages, model)
             kwargs.update(openai_cache_kwargs)
@@ -267,7 +267,7 @@ class LlmInvocationMixin(_PipelineStepsProtocol):
     def _extract_completion(
         response: Any, *, fallback_model: str | None
     ) -> tuple[str, int, int, str]:
-        """Layer 8 Cycle 1: единый helper (см. core/ai/_llm_response.py).
+        """Layer 8: единый helper (см. core/ai/_llm_response.py).
 
         Выделен в shared utility — DRY violation был в 2 местах
         (этот + pydantic_ai_client.py).

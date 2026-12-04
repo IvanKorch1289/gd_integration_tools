@@ -1,4 +1,4 @@
-"""B-12 fix (cycle 37): настройки policy engines (OPA + Casbin).
+"""B-12 fix: настройки policy engines (OPA + Casbin).
 
 Управляют активацией runtime-policy-движков для
 :class:`AuthorizationGateway`. По умолчанию **disabled** на dev/dev_light —
@@ -20,7 +20,7 @@ __all__ = ("PolicySettings", "policy_settings")
 
 
 class PolicySettings(BaseSettingsWithLoader):
-    """Конфигурация policy engines (B-12 fix, cycle 37).
+    """Конфигурация policy engines (B-12 fix).
 
     Поля:
 

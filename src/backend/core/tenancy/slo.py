@@ -1,11 +1,11 @@
-r"""Multi-tenant SLO — Service Level Objectives per tenant (S178 #4).
+r"""Multi-tenant SLO — Service Level Objectives per tenant.
 
 Лёгкий atomic модуль для per-tenant SLO (latency, availability, error rate).
 Дефолтные значения — production-grade для всех тенантов без per-tenant
 override. Per-tenant overrides — через ``TenantSLO.for_tenant(tenant_id)``
 с lookup из settings / Redis (future extension).
 
-S178 #4 (lockjaw-vision-rocket.md): per-tenant SLO/quotas. Этот модуль
+(lockjaw-vision-rocket.md): per-tenant SLO/quotas. Этот модуль
 предоставляет dataclass + factory + ``evaluate()`` для проверки метрик
 против SLO порогов. Используется в observability/alerts pipeline.
 
@@ -63,7 +63,7 @@ class TenantSLO:
             или Redis (per-tenant overrides).
 
         """
-        # S178 #4: только default. Per-tenant overrides — S179+ extension.
+        # только default. Per-tenant overrides — extension.
         return cls.default()
 
     def evaluate(

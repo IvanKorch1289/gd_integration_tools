@@ -1,4 +1,4 @@
-"""SAML → TenantContext resolver (Sprint 9 K1 W2).
+"""SAML → TenantContext resolver.
 
 Преобразует :class:`SamlAuthResult` в :class:`TenantContext`
 + автоматически вызывает :class:`TokenBudget.snapshot` для пред-проверки

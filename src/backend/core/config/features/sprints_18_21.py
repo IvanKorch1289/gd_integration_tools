@@ -1,26 +1,26 @@
-"""Sprint 18 + Sprint 21 feature-flags (T1.3.20 split from core.config.features.__init__).
+"""feature-flags (T1.3.20 split from core.config.features.__init__).
 
-Извлечено 18 flags (S38 P1.1 W1 T1.3.20):
-- Sprint 18 — Operational + Security GAP Carryover (10):
-  - waf_strict_zero_allowlist (Sprint 18 K1 W1)
-  - failing_tests_quarantined_off (Sprint 18 K2 W2)
-  - sandbox_amortised_final (Sprint 18 K1 W5, ADR-NEW-6 / B-4)
-  - core_entities_legacy_off (Sprint 18 K3 W3)
-  - eventbus_dsl_enabled (Sprint 18 K3 W4, V22 NEW)
-  - langfuse_production_wired (Sprint 18 K4 W1)
-  - opa_runtime_query_enabled (Sprint 18 K1 W3, S-L8-1/S-L8-2)
-  - multi_tenant_rate_limit_enabled (Sprint 18 K5 W1, P0 Gateway-centralization)
-  - pii_response_middleware_enabled (Sprint 18 K3 W1, S-L8-4)
-  - per_route_timeout_enabled (Sprint 18 K3 W2, P0 Gateway-centralization gap)
-- Sprint 21 — Resilience & Multi-tenancy (8):
-  - rls_postgres_enforce (Sprint 21 K1 W1, B-03/G-08, ADR-NEW-12)
-  - tenant_cache_prefix_enabled (Sprint 21 K1 W2, B-03 closure)
-  - rpa_resilience_wrapper_enabled (Sprint 21 K2 W3, B-02 closure, ADR-NEW-13)
-  - scheduler_dlq_enabled (Sprint 21 K2 W4, G-09 closure)
-  - webhook_resilience_policy_enabled (Sprint 21 K2 W5, G-07 closure)
-  - desktop_rpa_session_pool_enabled (Sprint 21 K3 W6, F-12/B-09 closure)
-  - browser_cookies_redis_persist (Sprint 21 K3 W7, G-06 closure)
-  - workflow_state_sqlite_persist (Sprint 21 K3 W8, B-05 closure, ADR-NEW-14)
+Извлечено 18 flags:
+- Operational + Security GAP Carryover (10):
+  - waf_strict_zero_allowlist
+  - failing_tests_quarantined_off
+  - sandbox_amortised_final (ADR-NEW-6 / B-4)
+  - core_entities_legacy_off
+  - eventbus_dsl_enabled (V22 NEW)
+  - langfuse_production_wired
+  - opa_runtime_query_enabled (S-L8-1/S-L8-2)
+  - multi_tenant_rate_limit_enabled (Gateway-centralization)
+  - pii_response_middleware_enabled (S-L8-4)
+  - per_route_timeout_enabled (Gateway-centralization gap)
+- Resilience & Multi-tenancy (8):
+  - rls_postgres_enforce (B-03/G-08, ADR-NEW-12)
+  - tenant_cache_prefix_enabled (B-03 closure)
+  - rpa_resilience_wrapper_enabled (B-02 closure, ADR-NEW-13)
+  - scheduler_dlq_enabled (G-09 closure)
+  - webhook_resilience_policy_enabled (G-07 closure)
+  - desktop_rpa_session_pool_enabled (F-12/B-09 closure)
+  - browser_cookies_redis_persist (G-06 closure)
+  - workflow_state_sqlite_persist (B-05 closure, ADR-NEW-14)
 """
 
 from __future__ import annotations
@@ -30,12 +30,12 @@ from pydantic_settings import BaseSettings, SettingsConfigDict
 
 
 class Sprints1821Flags(BaseSettings):
-    """Sprint 18 Operational+Security GAP Carryover + Sprint 21 Resilience & Multi-tenancy.
+    """Operational+Security GAP Carryover + Resilience & Multi-tenancy.
 
     Owner: K1 Security, K2 Resilience+Quality, K3 DSL/Routes/RPA/Workflow,
     K4 AI/Data, K5 Frontend/Ops.
 
-    Per S38 T1.3.20, извлечено из monolithic ``core.config.features.FeatureFlags``.
+    P, извлечено из monolithic ``core.config.features.FeatureFlags``.
 
     Re-export в ``__init__.py``:
         from src.backend.core.config.features.sprints_18_21 import Sprints1821Flags
@@ -49,7 +49,7 @@ class Sprints1821Flags(BaseSettings):
 
     @staticmethod
     def _env_aware_default(env_var_name: str, prod_value: bool) -> bool:
-        """S88 W1 (V2 P0 #5): env-aware default для security flags.
+        """(V2 P0 #5): env-aware default для security flags.
 
         Якщо env var не встановлена явно — повертає ``prod_value`` в production,
         ``not prod_value`` в development/staging. Дозволяє secure-by-default в prod
@@ -68,7 +68,7 @@ class Sprints1821Flags(BaseSettings):
         try:
             app_env = AppBaseSettings().environment  # type: ignore[attr-defined]
         except (ImportError, AttributeError, RuntimeError, ValueError) as app_exc:
-            # cycle-9/D-AUDIT-983: narrow exceptions + observability.
+            # D-AUDIT-983: narrow exceptions + observability.
             # ImportError — AppBaseSettings module missing, AttributeError
             # — environment attribute change, RuntimeError — settings
             # unavailable, ValueError — invalid env value.
@@ -82,7 +82,7 @@ class Sprints1821Flags(BaseSettings):
             return not prod_value
         return prod_value if app_env == "production" else not prod_value
 
-    # ─── Sprint 18 — Operational + Security GAP Carryover (backbone) ──────
+    # ─── — Operational + Security GAP Carryover (backbone) ──────
     waf_strict_zero_allowlist: bool = Field(
         default=True,
         title="K1 S18 W1: WAF strict — нулевой allowlist (все :external через make_http_client)",
@@ -214,7 +214,7 @@ class Sprints1821Flags(BaseSettings):
         ),
     )
 
-    # ─── Sprint 21 — Resilience & Multi-tenancy ───────────────────────────
+    # ─── — Resilience & Multi-tenancy ───────────────────────────
     rls_postgres_enforce: bool = Field(
         default=True,
         title="K1 S21 W1: PostgreSQL Row-Level Security + SET LOCAL tenant_id",

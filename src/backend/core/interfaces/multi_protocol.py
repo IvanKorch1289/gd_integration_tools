@@ -1,4 +1,4 @@
-"""Протоколы для entrypoints/* — Wave 6.5b.
+"""Протоколы для entrypoints/*.
 
 Этот файл аналогичен ``integrations.py`` (W6.4), но описывает контракты,
 требуемые в ``entrypoints/{cdc,email,express,graphql,grpc,mcp,scheduler,
@@ -146,8 +146,8 @@ class LoggerProtocol(Protocol):
     """Минимальная поверхность structured-логгера.
 
     Реализация: ``infrastructure.logging.structlog_backend``
-    (Round 26 fix: ``external_apis.logging_service`` deprecated since
-    Sprint 38 — больше не используется как DI-источник).
+    (``external_apis.logging_service`` deprecated since
+    больше не используется как DI-источник).
     """
 
     def debug(self, msg: str, *args: Any, **kwargs: Any) -> None:

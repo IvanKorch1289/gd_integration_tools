@@ -1,4 +1,4 @@
-"""Route Simulator — dry-run route execution (Wave 1 P0 #26).
+"""Route Simulator — dry-run route execution.
 
 ``RouteSimulator`` выполняет route contract с mocked I/O:
 

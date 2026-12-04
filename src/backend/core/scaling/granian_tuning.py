@@ -1,4 +1,4 @@
-"""Sprint 6 K2 — Granian RSGI production tuning конфигурация.
+"""Granian RSGI production tuning конфигурация.
 
 Назначение:
     Декларативная Pydantic-settings конфигурация для запуска Granian в
@@ -9,7 +9,7 @@
 * :attr:`workers` — число воркеров (auto = ``os.cpu_count()``, минимум 2).
 * :attr:`blocking_threads` — размер blocking thread pool (auto / int).
 * :attr:`loop` — event-loop backend (uvloop / asyncio).
-* :attr:`interface` — ``rsgi`` (Sprint 6 K2 default-ON через feature-flag)
+* :attr:`interface` — ``rsgi`` (default-ON через feature-flag)
   или ``asgi``.
 * :attr:`http` — HTTP-режим (auto / 1 / 2).
 * :attr:`log_level` — уровень логирования.
@@ -123,7 +123,7 @@ class GranianTuning(BaseSettingsWithLoader):
         ge=128,
     )
 
-    # D-AUDIT-9501 fix (cycle 95, ENVSET-P0-002): renamed
+    # D-AUDIT-9501 fix (ENVSET-P0-002): renamed
     # graceful_shutdown_timeout → granian_kill_timeout. Раньше — name
     # collision с app_base.graceful_shutdown_timeout (uvicorn), что
     # создавало путаницу: оператор менял APP_ graceful_shutdown_timeout,
@@ -189,7 +189,7 @@ class GranianTuning(BaseSettingsWithLoader):
         self,
         *,
         app: str,
-        host: str = "127.0.0.1",  # bound to localhost by default (S40-W6 audit)
+        host: str = "127.0.0.1",  # bound to localhost by default (audit)
         port: int = 8000,
         granian_cmd: str = "granian",
     ) -> list[str]:
@@ -229,7 +229,7 @@ class GranianTuning(BaseSettingsWithLoader):
             cmd.append("--access-log")
         # blocking-threads — Granian флаг --threads
         cmd.extend(["--threads", str(self.resolved_blocking_threads)])
-        # D-AUDIT-9201 fix (cycle 92, ENVSET-P0-001): SIGTERM drain window.
+        # D-AUDIT-9201 fix (ENVSET-P0-001): SIGTERM drain window.
         # Granian 2.8.0 использует '--workers-kill-timeout' (НЕ
         # '--shutdown-timeout' — невалидный флаг, вызывает
         # 'Error: No such option: --shutdown-timeout', exit 2).

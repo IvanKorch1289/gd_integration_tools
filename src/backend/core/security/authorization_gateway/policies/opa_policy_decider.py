@@ -1,4 +1,4 @@
-"""B-12 fix (cycle 37): OPA-based PolicyDecider factory.
+"""B-12 fix: OPA-based PolicyDecider factory.
 
 Тонкая обёртка над :func:`AuthorizationGateway.opa_step`. Позволяет DI-провайдерам
 и composition-root-у в одну строку завести OPA-проверку в :class:`AuthorizationGateway`:
@@ -24,7 +24,7 @@ __all__ = ("OPAPolicyDecider", "build_opa_policy_decider")
 def build_opa_policy_decider(
     opa_client: Any, *, policy_name: str = "authz/default"
 ) -> PolicyDecider:
-    """Создать :data:`PolicyDecider` из OPA-клиента (B-12 fix, cycle 37).
+    """Создать :data:`PolicyDecider` из OPA-клиента (B-12 fix).
 
     Args:
         opa_client: OPA-клиент (duck-type ``async query(policy, input) -> Decision``
@@ -39,7 +39,7 @@ def build_opa_policy_decider(
         ``AuthorizationGateway(..., policies=(...,))``.
 
     """
-    # B-12 fix (cycle 37): composition root delegating к existing фабрике
+    # B-12 fix: composition root delegating к existing фабрике
     # для избежания рассинхрона с feature-flag/deny-by-default
     # поведением ``opa_step``.
     return AuthorizationGateway.opa_step(opa_client, policy_name)

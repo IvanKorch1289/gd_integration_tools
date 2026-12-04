@@ -1,10 +1,9 @@
 """Net feature-flags (T1.3.5 split from core.config.features.__init__).
 
-Извлечено 2 K2 — Net & WAF flags (S38 P1.1 epic, T1.3.5 PR):
+Извлечено 2 K2 — Net & WAF flags (epic, T1.3.5 PR):
 - metering_per_host
 - waf_outbound_via_facade
 
-Round 51: удалён ``connection_reuse_manager`` (vaporware — сам класс
 не реализован, S204 retro-audit B21; idle-ping перенесён в
 ``infrastructure/clients/clickhouse.py`` и ``pool_health.py``).
 """
@@ -16,9 +15,9 @@ from pydantic_settings import BaseSettings, SettingsConfigDict
 
 
 class NetFlags(BaseSettings):
-    """K2 — Net & WAF. Owner: K2 Net&WAF, K2 Resilience.
+    """Net & WAF. Owner: K2 Net&WAF, K2 Resilience.
 
-    Per S38 T1.3.5, извлечено из monolithic ``core.config.features.FeatureFlags``
+    P, извлечено из monolithic ``core.config.features.FeatureFlags``
     для eventual multi-inheritance split (9 доменов, 10 PRs).
 
     Re-export в ``__init__.py``:

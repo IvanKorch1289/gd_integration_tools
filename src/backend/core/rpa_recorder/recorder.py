@@ -1,4 +1,4 @@
-"""RPA Recorder → DSL Draft generator (Wave 3 #16)."""
+"""RPA Recorder → DSL Draft generator."""
 
 from __future__ import annotations
 

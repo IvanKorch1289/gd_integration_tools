@@ -45,7 +45,7 @@ from src.backend.core.ai.gateway_pipeline_mixin._protocol import _PipelineStepsP
 
 
 class PolicyMixin(_PipelineStepsProtocol):
-    """policy + capability checks (_resolve_policy, _check_capability, _language_from_policy) для PipelineStepsMixin. S56 W2 extraction."""
+    """policy + capability checks (_resolve_policy, _check_capability, _language_from_policy) для PipelineStepsMixin. extraction."""
 
     __slots__ = ()
 
@@ -95,7 +95,7 @@ class PolicyMixin(_PipelineStepsProtocol):
                 вместо silent allow-all.
 
         Notes:
-            Sprint 1.5: вызов идёт через canonical 3-arg signature
+            вызов идёт через canonical 3-arg signature
             ``check(plugin, capability, scope)``. Ранее был 1-arg
             (``check(capability)``), который для :class:`CapabilityGate`
             поднимал :class:`TypeError` и попадал в silent ``except``

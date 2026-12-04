@@ -1,11 +1,11 @@
-"""Пакет ``core/feature_flags/`` — Sprint 7/8A OpenFeature compatibility layer.
+"""Пакет ``core/feature_flags/`` — OpenFeature compatibility layer.
 
 Назначение:
     External-feature-flag providers (Flagsmith / LaunchDarkly / Unleash)
     через OpenFeature Provider Interface. Локальные runtime feature-flag
     остаются в :mod:`src.backend.core.config.features`.
 
-    Логика fallback (Sprint 7):
+    Логика fallback:
 
     1. Если ``feature_flag.openfeature_external`` ВЫКЛЮЧЕН (default-OFF) —
        внешние providers НЕ опрашиваются, приложение использует только
@@ -13,7 +13,7 @@
     2. Если ВКЛЮЧЕН — сначала опрашивается external provider; при
        отсутствии ключа / ошибке возвращается локальное значение.
 
-Sprint 8A K1 W6: добавлены lightweight REST-клиент Flagsmith Edge API +
+A K1 W6: добавлены lightweight REST-клиент Flagsmith Edge API +
 backend-selection factory без жёсткой зависимости от external SDK.
 
 Экспортирует:

@@ -1,4 +1,4 @@
-"""Mapping JWT-claim / SAML group / mTLS CN → :class:`AdminRole` (S13 K1 W2).
+"""Mapping JWT-claim / SAML group / mTLS CN → :class:`AdminRole`.
 
 Поддерживает три источника ролей:
 

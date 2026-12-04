@@ -1,4 +1,4 @@
-"""AIRequest/AIResponse dataclasses для AIGateway (S38 P1.1b circular fix).
+"""AIRequest/AIResponse dataclasses для AIGateway (.1b circular fix).
 
 Извлечено из ``core/ai/gateway.py`` для разрыва circular import:
 - gateway.py → gateway_pipeline_mixin.py (PipelineStepsMixin)
@@ -36,7 +36,7 @@ class AIRequest:
         prompt_ref: Ссылка на промпт в Langfuse PromptRegistry
             (``"credit_check.production"``). Взаимоисключаемо с ``prompt_inline``.
         prompt_inline: Inline-промпт без registry-маршрутизации (deprecated
-            путь для legacy кодопутей; S27 closure → запрещено).
+            путь для legacy кодопутей; closure → запрещено).
         context: Переменные подстановки в template (Jinja2 / f-string).
         stream: Если ``True`` — стриминг chunks (SSE/WebSocket).
         tool_name: Конкретный tool/action, который агент сейчас вызывает

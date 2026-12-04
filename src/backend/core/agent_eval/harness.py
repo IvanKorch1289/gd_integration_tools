@@ -1,4 +1,4 @@
-"""Agent Evaluation Harness — pure-Python implementation (Wave 3 #22)."""
+"""Agent Evaluation Harness — pure-Python implementation."""
 
 from __future__ import annotations
 

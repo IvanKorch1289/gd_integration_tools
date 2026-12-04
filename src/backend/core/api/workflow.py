@@ -1,4 +1,4 @@
-"""Sprint 38: workflow facade — re-exports canonical workflow primitives.
+"""workflow facade — re-exports canonical workflow primitives.
 
 R13 FIX (2026-08-30): expose ``registry`` sub-module through this facade
 so the lazy proxy in :mod:`src.backend.services.workflow` resolves correctly.

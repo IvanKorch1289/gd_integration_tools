@@ -1,4 +1,4 @@
-"""Agent Governance — tool policy + plan/approve/execute + execution ledger (Wave 3).
+"""Agent Governance — tool policy + plan/approve/execute + execution ledger.
 
 Проблема (EP-R1):
     AI-агенты:

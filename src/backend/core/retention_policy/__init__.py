@@ -1,4 +1,4 @@
-"""Retention Policy Engine — data lifecycle / legal hold (Wave 4 #74).
+"""Retention Policy Engine — data lifecycle / legal hold.
 
 Проблема:
     Нет единой data lifecycle policy:

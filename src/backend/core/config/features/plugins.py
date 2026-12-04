@@ -1,9 +1,9 @@
 """K9 Extensions plugins feature-flags (T1.3.13 split from core.config.features.__init__).
 
-Извлечено 2 flags (S38 P1.1 W1 T1.3.13):
-- K9 Wave 4 (1):
-  - extensions_credit_workflow (K9 Wave 4, credit_workflow первый reference plugin)
-- T3 Sprint 7 (1):
+Извлечено 2 flags:
+- (1):
+  - extensions_credit_workflow (credit_workflow первый reference plugin)
+- T3 (1):
   - credit_pipeline_v2 (T3 S7, credit_pipeline plugin (SKB/НБКИ) — V11 layout)
 """
 
@@ -14,9 +14,9 @@ from pydantic_settings import BaseSettings, SettingsConfigDict
 
 
 class PluginsFlags(BaseSettings):
-    """K9 Extensions + T3 Sprint 7 plugins. Owner: K9 Frontend&Ext, T3.
+    """K9 Extensions + T3 plugins. Owner: K9 Frontend&Ext, T3.
 
-    Per S38 T1.3.13, извлечено из monolithic ``core.config.features.FeatureFlags``.
+    P, извлечено из monolithic ``core.config.features.FeatureFlags``.
 
     Re-export в ``__init__.py``:
         from src.backend.core.config.features.plugins import PluginsFlags

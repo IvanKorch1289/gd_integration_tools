@@ -1,6 +1,5 @@
 """Protocol ``SearchClient`` — контракт search-бэкенда.
 
-Wave 6: вынесено для services/io/search.py, чтобы сервис не импортировал
 конкретный ``ElasticSearchClient``. Реализация остаётся в
 ``infrastructure/clients/storage/elasticsearch.py``.
 """

@@ -1,6 +1,5 @@
 """Observability providers — SLO tracker, health aggregator, audit store, metrics emitters.
 
-W9 P2-13 Phase 2 (cycle 153, MINIMAX plan): извлечено из
 ``core/di/providers/cache.py`` (868 LOC god-module, misattributed during
 M2-#11 batch 7-19). Cache.py содержал 89 funcs в 26 concerns; observability-
 related providers (SLO/health/audit/metrics emitters) логически отдельный
@@ -55,13 +54,13 @@ def set_health_aggregator_provider(aggregator: Any) -> None:
     _overrides["health_aggregator"] = aggregator
 
 
-# ─── S79 M2-#11 batch 14: observability providers (ImmutableAuditStore) ──
+# ───: observability providers (ImmutableAuditStore) ──
 
 
 def get_immutable_audit_store_class_provider() -> Any:
     r"""Возвращает :class:\`ImmutableAuditStore\` (audit store).
 
-    S79 M2-#11 batch 14: lazy resolve для dsl/processors/audit.py.
+    lazy resolve для dsl/processors/audit.py.
     """
     if "immutable_audit_store_class" in _overrides:
         return _overrides["immutable_audit_store_class"]
@@ -70,17 +69,17 @@ def get_immutable_audit_store_class_provider() -> Any:
 
 
 def set_immutable_audit_store_class_provider(aclass: Any) -> None:
-    """Test-override для ImmutableAuditStore (Sprint 79+)."""
+    """Test-override для ImmutableAuditStore."""
     _overrides["immutable_audit_store_class"] = aclass
 
 
-# ─── S78 M2-#11 batch 13: record_antivirus_scan metrics emitter ───────────
+# ───: record_antivirus_scan metrics emitter ───────────
 
 
 def get_record_antivirus_scan_provider() -> Any:
     r"""Возвращает :func:\`record_antivirus_scan\` (metrics emitter).
 
-    S78 M2-#11 batch 13: lazy resolve для dsl/processors/scan_file.py.
+    lazy resolve для dsl/processors/scan_file.py.
     """
     if "record_antivirus_scan" in _overrides:
         return _overrides["record_antivirus_scan"]
@@ -89,17 +88,17 @@ def get_record_antivirus_scan_provider() -> Any:
 
 
 def set_record_antivirus_scan_provider(emitter: Any) -> None:
-    """Test-override для record_antivirus_scan (Sprint 78+)."""
+    """Test-override для record_antivirus_scan."""
     _overrides["record_antivirus_scan"] = emitter
 
 
-# ─── S87 final batch: record_express_message_sent metrics emitter ──────────
+# ─── final batch: record_express_message_sent metrics emitter ──────────
 
 
 def get_record_express_message_sent_provider() -> Any:
     r"""Возвращает \`record_express_message_sent\` (metric emitter).
 
-    S87 final batch: lazy resolve для express/send.py.
+    lazy resolve для express/send.py.
     """
     if "record_express_message_sent" in _overrides:
         return _overrides["record_express_message_sent"]
@@ -108,7 +107,7 @@ def get_record_express_message_sent_provider() -> Any:
 
 
 def set_record_express_message_sent_provider(emitter: Any) -> None:
-    """Test-override (S87+)."""
+    """Test-override."""
     _overrides["record_express_message_sent"] = emitter
 
 

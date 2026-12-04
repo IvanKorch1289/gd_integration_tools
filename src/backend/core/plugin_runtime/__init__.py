@@ -4,10 +4,10 @@
     SemverCheckResult — результат проверки semver-совместимости плагина.
     check_plugin_semver — проверить один plugin.toml на semver-совместимость.
     is_compatible — проверить совместимость requires_core с версией ядра.
-    hot_swap — Sprint 7: reload плагина без рестарта приложения.
+    hot_swap —: reload плагина без рестарта приложения.
     HotSwapResult / HotSwapError — детали результата hot_swap.
     PluginLoaderProtocol — минимальный контракт loader для hot_swap.
-    PluginGraphResolver — Sprint 16 K5-W1: topo-sort bootstrap-порядка.
+    PluginGraphResolver —: topo-sort bootstrap-порядка.
     PluginDependencyCycleError — циклическая зависимость на bootstrap.
 """
 

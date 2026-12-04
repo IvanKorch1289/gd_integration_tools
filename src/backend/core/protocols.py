@@ -196,7 +196,7 @@ class Exporter[T](Protocol):
 class AgentMemoryBackend(Protocol):
     """Хранилище состояния AI-агента (Redis / Memcached / Postgres / in-memory).
 
-    Cycle 164 (ADR-0352 Stage 6): RENAMED из ``MemoryBackend`` →
+    (ADR-0352 Stage 6): RENAMED из ``MemoryBackend`` →
     ``AgentMemoryBackend`` для устранения naming clash с
     :class:`src.backend.infrastructure.cache.backends.memory.MemoryBackend`
     (cache backend, другое назначение). Этот протокол — для AI agent

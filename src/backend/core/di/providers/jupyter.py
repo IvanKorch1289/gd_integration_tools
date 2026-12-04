@@ -1,6 +1,6 @@
 """Jupyter domain providers — NotebookExecutionService singleton.
 
-S93 W1 C6: NotebookExecutionService раньше создавался напрямую в __init__
+NotebookExecutionService раньше создавался напрямую в __init__
 каждого из 3 notebook-процессоров (notebook_dsl, notebook_execute, notebook_export).
 Это нарушало DI-конвенцию: каждый processor-instance получал свой собственный
 NotebookExecutionService вместо общего singleton (с per-process connection pool).

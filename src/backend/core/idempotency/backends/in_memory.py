@@ -2,7 +2,7 @@
 
 Используется в:
 - Unit/integration тестах (без Redis/PG).
-- ``dev_light`` профиле (Wave 21.3c fallback).
+- ``dev_light`` профиле (fallback).
 - Single-process dev-mode.
 
 Не сериализуется, не durable, теряется при рестарте процесса.

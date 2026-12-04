@@ -1,4 +1,4 @@
-"""ErrorExplainer — context-aware diagnostic helper (Wave 2 DX #55).
+"""ErrorExplainer — context-aware diagnostic helper (DX #55).
 
 Pure-Python implementation:
 - Parse traceback → extract file:line, function name, exception type.

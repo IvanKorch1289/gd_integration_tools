@@ -1,4 +1,4 @@
-"""Sprint 7 Team T5 — hot-swap API для V11 in-tree плагинов.
+"""Team T5 — hot-swap API для V11 in-tree плагинов.
 
 Назначение:
     Перезагрузка плагина без рестарта приложения. При hot-swap:
@@ -108,7 +108,7 @@ class HotSwapResult:
 class PluginLoaderProtocol(Protocol):
     """Минимальный контракт PluginLoader для hot_swap.
 
-    Совместим с :class:`PluginLoader` из ``services/plugins/loader/`` (S168 W15-17: пакет),
+    Совместим с :class:`PluginLoader` из ``services/plugins/loader/`` (пакет),
     но описан как Protocol, чтобы избежать импорта infrastructure/services
     из ``core/``.
     """
@@ -125,7 +125,7 @@ class PluginLoaderProtocol(Protocol):
     async def shutdown_one(self, plugin_name: str) -> bool:
         """Graceful shutdown одного плагина (per-plugin unload).
 
-        B-04 fix (S176 cycle 33): hot_swap предпочитает этот метод
+        B-04 fix: hot_swap предпочитает этот метод
         ``shutdown_all``, чтобы не затрагивать не-целевые плагины.
         Возвращает ``True`` если плагин был в реестре, ``False`` если
         не найден (no-op).
@@ -174,7 +174,7 @@ async def hot_swap(
 ) -> HotSwapResult:
     """Hot-swap (reload без рестарта) одного in-tree плагина.
 
-    Алгоритм (B-04 fix, S176 cycle 33):
+    Алгоритм (B-04 fix):
 
     1. Найти текущую запись плагина в ``loader.loaded`` по имени.
     2. Сохранить ``old_version`` и dotted-name модуля ``entry_class``.

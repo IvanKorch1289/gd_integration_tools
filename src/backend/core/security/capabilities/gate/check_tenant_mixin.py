@@ -1,6 +1,6 @@
 """CheckTenantMixin — tenant-aware check (returns bool, не raise).
 
-Sprint 54 (M2-#7 swarm audit): extracted из check_mixin.py для
+(M2-#7 swarm audit): extracted из check_mixin.py для
 single-responsibility split. check (raises) + check_tenant (bool return) —
 две distinct responsibilities, теперь в отдельных mixin'ах.
 
@@ -27,7 +27,7 @@ class CheckTenantMixin(_CapabilityGateProtocol):
     policy+declaration evaluation. Не выбрасывает
     :class:`CapabilityDeniedError` — caller решает.
 
-    D-AUDIT-98 fix (S183 W1.1): cache reads/writes are guarded by
+    D-AUDIT-98 fix: cache reads/writes are guarded by
     ``self._lock``. ``cached_value`` is snapshotted under the lock,
     then the audit emit runs lock-free. Writes either go through
     ``_tenant_cache_granted`` (already locked) or are wrapped
@@ -57,7 +57,7 @@ class CheckTenantMixin(_CapabilityGateProtocol):
 
         """
         cache_key = (tenant, principal, capability, scope)
-        with self._lock:  # D-AUDIT-98 fix (S183 W1.1)
+        with self._lock:  # D-AUDIT-98 fix
             if cache_key in self._tenant_cache:
                 cached_value = self._tenant_cache[cache_key]
             else:
@@ -79,7 +79,7 @@ class CheckTenantMixin(_CapabilityGateProtocol):
                 tenant=tenant, principal=principal, capability=capability, scope=scope
             )
             if decision.effect == "deny":
-                with self._lock:  # D-AUDIT-98 fix (S183 W1.1)
+                with self._lock:  # D-AUDIT-98 fix
                     self._tenant_cache[cache_key] = False
                 self._emit_audit(
                     plugin=principal,
@@ -92,7 +92,7 @@ class CheckTenantMixin(_CapabilityGateProtocol):
                 )
                 return False
             if decision.effect == "allow":
-                with self._lock:  # D-AUDIT-98 fix (S183 W1.1)
+                with self._lock:  # D-AUDIT-98 fix
                     self._tenant_cache[cache_key] = True
                 self._emit_audit(
                     plugin=principal,
@@ -111,7 +111,7 @@ class CheckTenantMixin(_CapabilityGateProtocol):
             self._tenant_declarations.get(tenant, {}).get(principal, {}).get(capability)
         )
         if declared is None:
-            with self._lock:  # D-AUDIT-98 fix (S183 W1.1)
+            with self._lock:  # D-AUDIT-98 fix
                 self._tenant_cache[cache_key] = False
             self._emit_audit(
                 plugin=principal,
@@ -137,7 +137,7 @@ class CheckTenantMixin(_CapabilityGateProtocol):
             return True
 
         if scope is None:
-            with self._lock:  # D-AUDIT-98 fix (S183 W1.1)
+            with self._lock:  # D-AUDIT-98 fix
                 self._tenant_cache[cache_key] = False
             self._emit_audit(
                 plugin=principal,
@@ -151,7 +151,7 @@ class CheckTenantMixin(_CapabilityGateProtocol):
 
         assert declared.scope is not None  # nosec
         if not definition.matcher.match(scope, declared.scope):
-            with self._lock:  # D-AUDIT-98 fix (S183 W1.1)
+            with self._lock:  # D-AUDIT-98 fix
                 self._tenant_cache[cache_key] = False
             self._emit_audit(
                 plugin=principal,

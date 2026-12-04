@@ -1,4 +1,4 @@
-"""Infrastructure Locator — service locator for DI wiring (S31 Task 5).
+"""Infrastructure Locator — service locator for DI wiring.
 
 .. important::
     **This is a service locator, NOT a capability-checked facade.**
@@ -19,7 +19,7 @@ facade layer like :class:`StorageFacade`, when in fact it's a service
 locator with 90+ getters returning concrete infrastructure classes as
 ``Any`` (no Protocol enforcement).
 
-Decomposed from the original monolithic 856-LOC file (S171) into 6 focused
+Decomposed from the original monolithic 856-LOC file into 6 focused
 bridge modules. This file remains the single import surface; all 51 import
 sites and monkeypatch string paths (``infrastructure_locator.get_X`` or the
 back-compat shim ``infrastructure_facade.get_X``) keep working unchanged.
@@ -44,7 +44,7 @@ modules are not loaded until first call of a provider.
 """
 
 # Registry-backed getters are materialized below via ``globals()`` mutation
-# in the S224 loop. Ruff's F822 (undefined name in __all__) can't see those
+# in the loop. Ruff's F822 (undefined name in __all__) can't see those
 # runtime-created names lexically. This is the standard pattern for
 # meta-programming in API-façade modules.
 
@@ -55,7 +55,7 @@ from collections.abc import Callable
 from typing import TYPE_CHECKING, Any
 
 if TYPE_CHECKING:
-    # S3.5: imports нужны для narrowed return types top-10 most-used providers
+    # imports нужны для narrowed return types top-10 most-used providers
     # (ClickHouseClient / ElasticSearchClient / MongoDBClient / ObjectStorage /
     # RedisClient / EventBusFacade). Lazy runtime imports в registry entries
     # остаются без изменений.
@@ -72,7 +72,7 @@ if TYPE_CHECKING:
     # static facade contract explicit so callers do not depend on ``Any``
     # module attributes while preserving lazy imports.
     #
-    # S3.5: top-10 most-used providers (по usage-grep, см.
+    # top-10 most-used providers (по usage-grep, см.
     # tests/unit/core/di/providers/test_top10_providers_typing.py) получают
     # narrowed return types вместо ``Callable[[], Any]``. Это устраняет
     # ``Any``-leak на самых частых import-сайтах (8+ в src/ + tests/),
@@ -81,20 +81,18 @@ if TYPE_CHECKING:
     get_abstract_repository_class: Callable[[], Any]
     get_caching_decorator_class: Callable[[], Any]
     get_caching_decorator_module: Callable[[], Any]
-    get_clickhouse_client_class: Callable[[], type[ClickHouseClient]]  # S3.5: narrowed
+    get_clickhouse_client_class: Callable[[], type[ClickHouseClient]]
     get_db_initializer_factory: Callable[[], Any]
     get_dsl_step_executor_class: Callable[[], Any]
     get_dsl_variables_helper: Callable[[], Any]
     get_durable_workflow_processor_class: Callable[[], Any]
     get_e2b_sandbox_class: Callable[[], Any]
-    get_elasticsearch_client_class: Callable[
-        [], type[ElasticSearchClient]
-    ]  # S3.5: narrowed
+    get_elasticsearch_client_class: Callable[[], type[ElasticSearchClient]]
     get_env_aes_gcm_key_provider_class: Callable[[], Any]
     get_env_aesgcm_key_provider_class: Callable[[], Any]
     get_event_bus_class: Callable[[], Any]
     get_event_bus_factory: Callable[[], Any]
-    get_event_bus_facade_provider: Callable[[], EventBusFacade]  # S3.5: narrowed
+    get_event_bus_facade_provider: Callable[[], EventBusFacade]
     get_event_schema_validation_error_class: Callable[[], Any]
     get_external_db_registry: Callable[[], Any]
     get_external_db_registry_factory: Callable[[], Any]
@@ -111,14 +109,14 @@ if TYPE_CHECKING:
     get_kafka_producer_class: Callable[[], Any]
     get_main_session_manager_factory: Callable[[], Any]
     get_main_session_manager_getter: Callable[[], Any]
-    get_mongodb_client_class: Callable[[], type[MongoDBClient]]  # S3.5: narrowed
-    get_object_storage_class: Callable[[], type[ObjectStorage]]  # S3.5: narrowed
+    get_mongodb_client_class: Callable[[], type[MongoDBClient]]
+    get_object_storage_class: Callable[[], type[ObjectStorage]]
     get_order_event_class: Callable[[], Any]
     get_pipeline_event_class: Callable[[], Any]
     get_prompt_cache_middleware: Callable[[], Any]
-    get_correlation_id: Callable[[], str]  # S3.5: narrowed
-    get_redis_client_class: Callable[[], type[RedisClient]]  # S3.5: narrowed
-    get_redis_client_factory: Callable[[], Callable[[], RedisClient]]  # S3.5: narrowed
+    get_correlation_id: Callable[[], str]
+    get_redis_client_class: Callable[[], type[RedisClient]]
+    get_redis_client_factory: Callable[[], Callable[[], RedisClient]]
     get_redis_token_registry_class: Callable[[], Any]
     get_repository_for_model_factory: Callable[[], Any]
     get_route_event_class: Callable[[], Any]
@@ -126,8 +124,8 @@ if TYPE_CHECKING:
     get_scheduler_manager_factory: Callable[[], Any]
     get_sqlalchemy_repository_class: Callable[[], Any]
     get_three_tier_rag_cache_class: Callable[[], Any]
-    get_unified_rate_limiter_attr: Callable[[str], Any]  # S3.5: dynamic by design
-    get_dsl_variables_attr: Callable[[str], Any]  # S3.5: dynamic by design
+    get_unified_rate_limiter_attr: Callable[[str], Any]  # dynamic by design
+    get_dsl_variables_attr: Callable[[str], Any]  # dynamic by design
     get_workflow_spec_class: Callable[[], Any]
     get_workflow_step_class: Callable[[], Any]
 
@@ -196,15 +194,15 @@ from src.backend.infrastructure.di_bridge.search import (
 
 
 def _load_provider(module_path: str, attr: str) -> Any:
-    """S224: lazy import + attribute access."""
+    """lazy import + attribute access."""
     return getattr(_importlib.import_module(f"src.backend.{module_path}"), attr)
 
 
 def _make_provider_getter(name: str, module_path: str, attr: str) -> Callable[[], Any]:
-    """S224: build a ``get_X()`` function from registry entry."""
+    """build a ``get_X`` function from registry entry."""
 
     def getter() -> Any:
-        """Auto-generated by S224 (infrastructure_facade registry)."""
+        """Auto-generated by (infrastructure_facade registry)."""
         return _load_provider(module_path, attr)
 
     getter.__name__ = name
@@ -212,7 +210,7 @@ def _make_provider_getter(name: str, module_path: str, attr: str) -> Callable[[]
     return getter
 
 
-# S224: registry — name (without ``get_`` prefix) → (module_path, attr).
+# registry — name (without ``get_`` prefix) → (module_path, attr).
 _PROVIDERS_REGISTRY: dict[str, tuple[str, str]] = {
     "abstract_repository_class": (
         "infrastructure.repositories.base",
@@ -356,7 +354,7 @@ _PROVIDERS_REGISTRY: dict[str, tuple[str, str]] = {
 }
 
 
-# S224: Generate get_X() functions for all registry entries.
+# Generate get_X functions for all registry entries.
 for _prov_name, (_prov_module, _prov_attr) in _PROVIDERS_REGISTRY.items():
     globals()[f"get_{_prov_name}"] = _make_provider_getter(
         f"get_{_prov_name}", _prov_module, _prov_attr
@@ -370,7 +368,7 @@ del _prov_name, _prov_module, _prov_attr
 # ponytail: name shadowed by TYPE_CHECKING блок annotation L97 (mock-annotation
 # для narrowed return type) — функция-провайдер ниже имеет matching runtime def.
 def get_event_bus_facade_provider() -> EventBusFacade:  # type: ignore[no-redef]
-    """S205 fix: возвращает ``EventBusFacade`` instance для DSL EventBus wiring.
+    """возвращает ``EventBusFacade`` instance для DSL EventBus wiring.
 
     Раньше ``dsl/builders/eventbus_mixin.py::_resolve_event_bus_facade``
     импортировал эту функцию, но она не существовала — facade никогда не
@@ -381,7 +379,7 @@ def get_event_bus_facade_provider() -> EventBusFacade:  # type: ignore[no-redef]
     путь начинает работать. Без capability_check (default) — no-op для
     capability contract, поведение идентично legacy пути.
     """
-    # S32 fix: canonical path now in core (Task 3); services/ is shim.
+    # canonical path now in core (Task 3); services/ is shim.
     from src.backend.core.messaging.eventbus.facade import get_event_bus_facade
 
     return get_event_bus_facade()
@@ -397,9 +395,9 @@ def get_dsl_variables_attr(name: str) -> Any:  # type: ignore[no-redef]
 def get_unified_cache_facade_provider() -> Any:
     """Возвращает :class:`services.cache.UnifiedCacheFacade` из svcs registry.
 
-    Cycle 170 (ADR-0354): production canonical facade для DSL processors.
-    Использует tenant prefix через ``TenantCacheBackend`` (cycle 34 B-03)
-    — defense-in-depth против cache poisoning (S21 K1 W2).
+    (ADR-0354): production canonical facade для DSL processors.
+    Использует tenant prefix через ``TenantCacheBackend`` (B-03)
+    — defense-in-depth против cache poisoning.
 
     Returns:
         ``UnifiedCacheFacade`` или ``None`` если service не зарегистрирован
@@ -437,10 +435,10 @@ _unified_cache_overrides: dict[str, Any] = {}
 # get_jupyter_hub_client_class, get_jupyter_hub_error_class, etc.
 
 
-# get_redis_client_factory moved to _PROVIDERS_REGISTRY (S224).
+# get_redis_client_factory moved to _PROVIDERS_REGISTRY.
 
 
-# --- Public API surface (S224 + bridge exports) -----------------------------
+# --- Public API surface (bridge exports) -------------------------
 # Placement at the bottom keeps the runtime-generated and manual getters next
 # to the explicit bridge re-exports. The export contract test verifies all
 # names materialized through ``globals()``; the file-level F822 suppression
@@ -535,8 +533,8 @@ __all__ = (
     "get_sqlalchemy_repository_class",
     "get_tavily_provider_class",
     "get_three_tier_rag_cache_class",
-    "get_unified_cache_facade_provider",  # S170 ADR-0354: DSL cache facade
-    "set_unified_cache_facade_provider",  # S170 ADR-0354: test override
+    "get_unified_cache_facade_provider",  # ADR-0354: DSL cache facade
+    "set_unified_cache_facade_provider",  # ADR-0354: test override
     "get_unified_rate_limiter_attr",
     "get_web_search_service_class",
     "get_web_search_service_factory",

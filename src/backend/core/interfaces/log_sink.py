@@ -1,6 +1,6 @@
 """Контракт ``LogSink`` — асинхронный приёмник лог-записей.
 
-Wave 2.5 (Roadmap V10): унификация logging-стека на structlog + LogSink.
+(Roadmap V10): унификация logging-стека на structlog + LogSink.
 ``LogSink`` — это слой адаптера между structlog (источник event_dict) и
 конкретным backend-транспортом (stdout, file, Graylog GELF, …).
 

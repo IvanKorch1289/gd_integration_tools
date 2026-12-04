@@ -1,4 +1,4 @@
-"""BulkheadScaler — adaptive Bulkhead autoscaling (Sprint 4 Wave D, V15 R-V15-10 уровень 2).
+"""BulkheadScaler — adaptive Bulkhead autoscaling (D, V15 R-V15-10 уровень 2).
 
 Назначение:
     Task-level автоскалирование на основе HighWatermark/LowWatermark

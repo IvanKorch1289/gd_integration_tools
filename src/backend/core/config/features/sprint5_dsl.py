@@ -1,32 +1,32 @@
-"""Sprint 5 DSL+Workflow feature-flags (T1.3.16 split from core.config.features.__init__).
+"""DSL+Workflow feature-flags (T1.3.16 split from core.config.features.__init__).
 
-Извлечено 25 flags (S38 P1.1 W1 T1.3.16):
-- Sprint 5 K3 DSL+Workflow (25):
-  - proc_html_template (Sprint 5 K3 W1)
-  - proc_jsonpath (Sprint 5 K3 W1)
-  - proc_jq (Sprint 5 K3 W1)
-  - proc_regex_extractor (Sprint 5 K3 W1)
-  - proc_webhook_signature (Sprint 5 K3 W2)
-  - proc_zip_archive (Sprint 5 K3 W2)
-  - proc_pdf_template (Sprint 5 K3 W2)
-  - proc_ldap_query (Sprint 5 K3 W3)
-  - proc_webdav (Sprint 5 K3 W3)
-  - proc_ics_calendar (Sprint 5 K3 W3)
-  - proc_unit_conversion (Sprint 5 K3 W3)
-  - proc_geo (Sprint 5 K3 W3)
-  - proc_rate_convert (Sprint 5 K3 W4)
-  - db_call_procedure_enabled (Sprint 5 K3 W8)
-  - policy_chainable_enabled (Sprint 5 K3 W7)
-  - web_search_enabled (Sprint 5 K3 W9)
-  - workflow_step_log_enabled (Sprint 5 K3 W11)
-  - workflow_dryrun_enabled (Sprint 5 K3 W10)
-  - cdc_postgres_enabled (Sprint 5 K3 W5)
-  - result_unwrap_processor (Sprint 5 K3 W12)
-  - blueprint_cdc_enrich (Sprint 5 K3 W6)
-  - blueprint_ai_pipeline (Sprint 5 K3 W6)
-  - blueprint_saga_compensation (Sprint 5 K3 W6)
-  - taskgroup_processors (Sprint 5 K3 W13)
-  - invoke_workflow_reply_enabled (Sprint 5 K3 W14)
+Извлечено 25 flags:
+- DSL+Workflow (25):
+  - proc_html_template
+  - proc_jsonpath
+  - proc_jq
+  - proc_regex_extractor
+  - proc_webhook_signature
+  - proc_zip_archive
+  - proc_pdf_template
+  - proc_ldap_query
+  - proc_webdav
+  - proc_ics_calendar
+  - proc_unit_conversion
+  - proc_geo
+  - proc_rate_convert
+  - db_call_procedure_enabled
+  - policy_chainable_enabled
+  - web_search_enabled
+  - workflow_step_log_enabled
+  - workflow_dryrun_enabled
+  - cdc_postgres_enabled
+  - result_unwrap_processor
+  - blueprint_cdc_enrich
+  - blueprint_ai_pipeline
+  - blueprint_saga_compensation
+  - taskgroup_processors
+  - invoke_workflow_reply_enabled
 """
 
 from __future__ import annotations
@@ -36,9 +36,9 @@ from pydantic_settings import BaseSettings, SettingsConfigDict
 
 
 class Sprint5DSLFlags(BaseSettings):
-    """Sprint 5 K3 DSL+Workflow. Owner: K3 DSL.
+    """DSL+Workflow. Owner: K3 DSL.
 
-    Per S38 T1.3.16, извлечено из monolithic ``core.config.features.FeatureFlags``.
+    P, извлечено из monolithic ``core.config.features.FeatureFlags``.
 
     Re-export в ``__init__.py``:
         from src.backend.core.config.features.sprint5_dsl import Sprint5DSLFlags
@@ -50,7 +50,7 @@ class Sprint5DSLFlags(BaseSettings):
 
     model_config = SettingsConfigDict(env_prefix="FEATURE_", extra="forbid")
 
-    # ─── Sprint 5 — К3 DSL+Workflow ───────────────────────────────────────
+    # ─── — К3 DSL+Workflow ───────────────────────────────────────
     proc_html_template: bool = Field(
         default=True,
         title="K3 S5 W1: HtmlTemplateProcessor (Jinja2 HTML rendering)",
@@ -305,7 +305,7 @@ class Sprint5DSLFlags(BaseSettings):
         ),
     )
 
-    # P0-NEW-2 (cycle 242): routes/* feature flags declared.
+    # P0-NEW-2: routes/* feature flags declared.
     # DSL-3 audit: these are referenced in YAML routes (route.toml + *.dsl.yaml)
     # but missing from config — env-override не действует, fallback на YAML default.
     demo_routes_enabled: bool = Field(

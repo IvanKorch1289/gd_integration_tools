@@ -1,4 +1,4 @@
-"""Capability guard для Temporal activities (Sprint 4 Wave E, V15 R-V15-1).
+"""Capability guard для Temporal activities (E, V15 R-V15-1).
 
 Назначение модуля:
     Реализует декоратор :func:`capability_guarded_activity`, который
@@ -140,7 +140,7 @@ def _is_gate_enabled() -> bool:
 def _emit_audit(context: CapabilityContext | None, event: dict[str, object]) -> None:
     """Записать audit-событие через callback контекста + canonical facade.
 
-    S109 W1: dual-emit — callback для backward compat +
+    dual-emit — callback для backward compat +
     :func:`emit_audit` из ``core.audit.facade`` (canonical Path A
     helper) для unified audit service. Callback-only путь сохранён
     для callers, которым нужен sync ``dict`` payload (legacy testkit).
@@ -151,7 +151,7 @@ def _emit_audit(context: CapabilityContext | None, event: dict[str, object]) -> 
         except Exception as _:
             _logger.exception("Audit callback raised; suppressing")
 
-    # S109 W1: dual-emit через unified audit service.
+    # dual-emit через unified audit service.
     # Lazy import для избежания circular dep (facade → services/audit).
     # ``emit_audit`` возвращает coroutine — fire-and-forget через
     # ``asyncio.create_task`` если event loop активен, иначе drop.
@@ -178,7 +178,7 @@ def _emit_audit(context: CapabilityContext | None, event: dict[str, object]) -> 
             except RuntimeError:
                 pass  # no running loop → drop coroutine (sync context)
     except (ImportError, AttributeError, RuntimeError) as audit_exc:
-        # cycle-9/D-AUDIT-1729: narrow exceptions + observability.
+        # D-AUDIT-1729: narrow exceptions + observability.
         # ImportError — audit facade missing, AttributeError — API
         # change, RuntimeError — backend unavailable. never raise from
         # audit emission (best-effort).
@@ -233,7 +233,7 @@ def capability_guarded_activity(capabilities: tuple[str, ...]) -> Callable[[F], 
                     "deny (fail-closed)",
                     fn.__name__,
                 )
-                # Cycle 61 L10 fix: kwarg names aligned with CapabilityDeniedError
+                # kwarg names aligned with CapabilityDeniedError
                 # signature (plugin, requested_scope, declared_scope). Prior
                 # call used plugin_name/scope/reason → TypeError masked the
                 # deny intent and likely propagated as a generic exception.

@@ -1,4 +1,4 @@
-"""ConfigValidator package (S52 W2 decomp from validator.py 760 LOC).
+"""ConfigValidator package.
 
 14 _check_* methods decomposed в 3 mixin files:
 - ``security_checks.py`` (6): WAF / ClamAV / Vault / CORS / JWT
@@ -19,21 +19,17 @@ if TYPE_CHECKING:
     from src.backend.core.config.settings import Settings
     from src.backend.core.config.waf import WafSettings
 
-from src.backend.core.config.validator._helpers import (  # S52 W2: shared definitions
+from src.backend.core.config.validator._helpers import (  # shared definitions
     PRODUCTION_ENV,
     ConfigSeverity,
     ConfigViolation,
     ProductionConfigError,
 )
-from src.backend.core.config.validator.api_docs_checks import (
-    APIDocsChecksMixin,  # S52 W2: MRO
-)
+from src.backend.core.config.validator.api_docs_checks import APIDocsChecksMixin  # MRO
 from src.backend.core.config.validator.infrastructure_checks import (
-    InfrastructureChecksMixin,  # S52 W2: MRO
+    InfrastructureChecksMixin,  # MRO
 )
-from src.backend.core.config.validator.security_checks import (
-    SecurityChecksMixin,  # S52 W2: MRO
-)
+from src.backend.core.config.validator.security_checks import SecurityChecksMixin  # MRO
 
 __all__ = (
     "PRODUCTION_ENV",

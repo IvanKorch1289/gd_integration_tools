@@ -5,7 +5,7 @@
     архивирован 2026-07-09 (см. ``research/agent-framework/REPORT.md`` F4.1).
     ``LlamaGuardRuntime`` объявлен как canonical replacement (см. docstring),
     но соответствующий ``llamaguard.py`` submodule не реализован — на
-    момент S47 W32 это TODO (см. S48 W33 retro).
+    момент это TODO (см. retro).
 
 Если ``llamaguard.py`` не существует в этой ревизии — facade остаётся
 importable (пустой ``__all__``), но ``GuardResult`` / ``LlamaGuardRuntime``

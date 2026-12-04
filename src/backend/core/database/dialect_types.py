@@ -1,8 +1,8 @@
-"""S107 W1 — ``core.database.dialect_types``: dialect-aware SQLAlchemy column types.
+"""``core.database.dialect_types``: dialect-aware SQLAlchemy column types.
 
 Helpers для PG-специфичных типов с автоматическим fallback'ом на
 портативные аналоги для SQLite. Перемещено из
-``src.backend.infrastructure.database.migrations._compat`` (S107 W1,
+``src.backend.infrastructure.database.migrations._compat`` (,
 TD-002 residual) для устранения layer violation: domain models
 импортировали ``json_b``/``uuid_t`` из ``infrastructure/``, что
 нарушает V22 layer policy.

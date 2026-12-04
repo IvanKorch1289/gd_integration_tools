@@ -5,7 +5,7 @@ Public API: каждый ``Settings``-класс и singleton-instance (e.g.,
 Сохранена обратная совместимость для всех 38 public symbols через
 ``__all__``.
 
-Cycle 158+ fix: lazy ``__getattr__`` proxy (per STARTUP_BOTTLENECK Option A).
+lazy ``__getattr__`` proxy (per STARTUP_BOTTLENECK Option A).
 Original design eagerly импортировал 15 submodules + 38 symbols, что costило
 ~1.374s cold-import time. После fix — ~0.01s.
 """
@@ -19,16 +19,10 @@ from typing import Any as _Any
 # Map: submodule_name → list of public symbols.
 _PUBLICS: dict[str, list[str]] = {
     "cache": ["CacheSettings", "RedisSettings", "cache_settings", "redis_settings"],
-    "graphql": [  # S163 W13
-        "GraphQLSettings",
-        "graphql_settings",
-    ],
+    "graphql": ["GraphQLSettings", "graphql_settings"],
     "invoker": ["InvokerSettings", "invoker_settings"],
     "jupyter_hub": ["JupyterHubSettings", "jupyter_hub_settings"],
-    "llm": [  # S164 W2
-        "LLMSettings",
-        "llm_settings",
-    ],
+    "llm": ["LLMSettings", "llm_settings"],
     "logging": ["LogStorageSettings", "log_settings"],
     "mail": ["MailSettings", "mail_settings"],
     "queue": [
@@ -45,18 +39,12 @@ _PUBLICS: dict[str, list[str]] = {
         "ResilienceSettings",
         "resilience_settings",
     ],
-    "rpa": [  # S164 W4
-        "RPASettings",
-        "rpa_settings",
-    ],
+    "rpa": ["RPASettings", "rpa_settings"],
     "sms": ["SMSSettings", "sms_settings"],
     "snapshot": ["SnapshotSettings", "snapshot_settings"],
     "storage": ["FileStorageSettings", "fs_settings"],
     "watermark": ["WatermarkSettings", "watermark_settings"],
-    "websocket": [  # S163 W13
-        "WSSettings",
-        "ws_settings",
-    ],
+    "websocket": ["WSSettings", "ws_settings"],
 }
 
 
@@ -97,37 +85,37 @@ __all__ = (
     "FallbackPolicy",
     "FileStorageSettings",
     "GRPCSettings",
-    "GraphQLSettings",  # S163 W13
+    "GraphQLSettings",
     "InvokerSettings",
     "JupyterHubSettings",
-    "LLMSettings",  # S164 W2
+    "LLMSettings",
     "LogStorageSettings",
     "MailSettings",
     "QueueSettings",
-    "RPASettings",  # S164 W4
+    "RPASettings",
     "RedisSettings",
     "ResilienceSettings",
     "SMSSettings",
     "SnapshotSettings",
     "TasksSettings",
-    "WSSettings",  # S163 W13
+    "WSSettings",
     "WatermarkSettings",
     "cache_settings",
     "fs_settings",
-    "graphql_settings",  # S163 W13
+    "graphql_settings",
     "grpc_settings",
     "invoker_settings",
     "jupyter_hub_settings",
-    "llm_settings",  # S164 W2
+    "llm_settings",
     "log_settings",
     "mail_settings",
     "queue_settings",
     "redis_settings",
     "resilience_settings",
-    "rpa_settings",  # S164 W4
+    "rpa_settings",
     "sms_settings",
     "snapshot_settings",
     "tasks_settings",
     "watermark_settings",
-    "ws_settings",  # S163 W13
+    "ws_settings",
 )

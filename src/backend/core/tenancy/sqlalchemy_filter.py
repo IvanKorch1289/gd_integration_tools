@@ -1,17 +1,17 @@
-"""S107 W1 — ``core/tenancy/sqlalchemy_filter``: row-level tenant isolation.
+"""``core/tenancy/sqlalchemy_filter``: row-level tenant isolation.
 
 Multi-tenancy mixin + SQLAlchemy event listener для auto-filter queries
 по ``tenant_id``. Перемещено из
-:mod:`src.backend.infrastructure.database.tenant_filter` (S107 W1,
+:mod:`src.backend.infrastructure.database.tenant_filter` (,
 TD-002 residual) для устранения layer violation: domain models
 импортировали ``TenantMixin`` из ``infrastructure/``, что нарушает
 V22 layer policy (extensions/core должны импортировать ТОЛЬКО
 ``core/`` + capability-checked фасады).
 
-S88 W2 (V2 P0 #6): FIXED — wire на Session class (``do_orm_execute``
+(V2 P0 #6): FIXED — wire на Session class (``do_orm_execute``
 event), не на sessionmaker.
 
-Wave 16 / X4 (ADR-0383): raw SQL (``text(...)``) больше не обходит
+X4 (ADR-0383): raw SQL (``text(...)``) больше не обходит
 изоляцию. Для ``TextClause`` SQLAlchemy выставляет ``is_select`` /
 ``is_update`` / ``is_delete`` в ``False``, поэтому ORM-фильтр к нему не
 применялся — ``text("SELECT * FROM docs")`` возвращал строки чужих
@@ -19,7 +19,7 @@ tenant'ов. Теперь такой запрос fail-closed: он обязан
 tenant-предикат (``tenant_id = :tenant_id`` со значением текущего
 tenant'а), иначе — :class:`TenantIsolationError`.
 
-Wave 17 / T1 (ADR-0386): ``Connection`` — привилегированный путь +
+(ADR-0386): ``Connection`` — привилегированный путь +
 RLS-coverage.
 
 * **``Connection`` — привилегированный путь (только инфраструктура).**
@@ -36,7 +36,7 @@ RLS-coverage.
   ORM-фильтр (:func:`_set_tenant_scope_on_begin`). Без этой настройки
   tenant-скоуп не обеспечен (ADR-0386).
 
-Wave 24 (ADR-0417) — границы guard'а (main-контур vs внешние БД):
+(ADR-0417) — границы guard'а (main-контур vs внешние БД):
 
 * **Guard применяется ТОЛЬКО к main-контуру.** Listener стоит на классе
   ``Session`` (глобальный), поэтому раньше он фильтровал **все** сессии,
@@ -60,7 +60,7 @@ Wave 24 (ADR-0417) — границы guard'а (main-контур vs внешн�
   :mod:`src.backend.core.tenancy.tenant_tables` (источник — миграции) и
   объединён с динамическим обнаружением.
 
-Wave 18 (ADR-0393) — что изменилось:
+(ADR-0393) — что изменилось:
 
 * **Tenant-таблицы больше не зависят от ``configure_mappers()``.** Раньше
   реестр tenant-aware таблиц наполнялся событием ``mapper_configured``,
@@ -806,7 +806,7 @@ def apply_tenant_filter(_target: Any = None) -> None:
     """Регистрирует SQLAlchemy event listeners для tenant isolation.
 
     * ``do_orm_execute`` → auto-filter **SELECT, UPDATE и DELETE** по ``tenant_id``
-      (S88 W2: це Session event). До F-AM DML отсекался условием
+      (це Session event). До F-AM DML отсекался условием
       ``if not is_select: return``, из-за чего ``repository.update()`` и
       ``repository.delete()`` меняли чужой tenant (воспроизведено: 1 строка).
     * ``do_orm_execute`` → fail-closed guard для raw SQL (``text(...)``):

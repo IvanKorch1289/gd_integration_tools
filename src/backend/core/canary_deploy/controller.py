@@ -1,4 +1,4 @@
-"""Canary / Shadow Deployment Controller (Wave 4 #76)."""
+"""Canary / Shadow Deployment Controller."""
 
 from __future__ import annotations
 

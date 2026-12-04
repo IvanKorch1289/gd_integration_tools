@@ -40,7 +40,7 @@ class MqttSettings(BaseSettingsWithLoader):
     qos: int = Field(default=1, ge=0, le=2, description="Quality of Service (0, 1, 2)")
     enabled: bool = Field(
         default=True, description="Включить MQTT-подсистему"
-    )  # S171 M9: enable (project not in prod)
+    )  # enable (project not in prod)
 
     # TLS / mTLS (A2 / ADR-004). Для prod/внешних брокеров TLS обязателен.
     tls_enabled: bool = Field(

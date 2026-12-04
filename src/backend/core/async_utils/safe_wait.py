@@ -1,4 +1,4 @@
-"""Safe ``asyncio.wait_for`` helper (Sprint 3 — audit 2026-09-22 P1).
+"""Safe ``asyncio.wait_for`` helper (audit 2026-09-22 P1).
 
 Аудит finding: 17 ``asyncio.wait_for()`` calls без try/except nearby.
 Этот helper предоставляет cancel-friendly pattern:

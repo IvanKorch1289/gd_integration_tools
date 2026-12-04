@@ -1,4 +1,4 @@
-"""Audit schema definitions (ADR-0071, S27 W5)."""
+"""Audit schema definitions (ADR-0071)."""
 
 from __future__ import annotations
 

@@ -1,4 +1,4 @@
-"""B-12 fix (cycle 37): policy-decider factories для composition root.
+"""B-12 fix: policy-decider factories для composition root.
 
 Здесь живут тонкие обёртки над :class:`AuthorizationGateway.opa_step` и
 :func:`AuthorizationGateway.casbin_step`, чтобы DI-провайдеры могли

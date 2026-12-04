@@ -1,4 +1,4 @@
-"""Route Simulation / Dry-Run mode (Wave 1 P0 #26).
+"""Route Simulation / Dry-Run mode.
 
 Проблема (EP-R1):
     При разработке нового route или изменении существующего нельзя

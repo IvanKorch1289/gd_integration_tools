@@ -1,4 +1,4 @@
-"""Batch operations limiter — bounded chunking (Wave 4 P2.13).
+"""Batch operations limiter — bounded chunking.
 
 Pure-Python utility for batched I/O operations (Redis, ClickHouse, etc.).
 Provides:
@@ -39,7 +39,7 @@ class BatchOverflow(Exception):
 
 @dataclass(slots=True)
 class BatchConfig:
-    """Configuration для batched operations (Wave 4 P2.13).
+    """Configuration для batched operations.
 
     Attributes:
         max_batch_size: Maximum records per single batch.

@@ -13,7 +13,7 @@ logger = get_logger(__name__)
 
 
 class SanitizeMixin:
-    """sanitize input/output (2 methods) для AIPolicyEnforcer. S67 W2 extraction."""
+    """sanitize input/output (2 methods) для AIPolicyEnforcer. extraction."""
 
     __slots__ = ()
 
@@ -26,7 +26,7 @@ class SanitizeMixin:
         """Применить :attr:`AIPolicySpec.input_sanitizers` (PIITokenizer).
 
         Использует ``self._pii_tokenizer``, который является экземпляром
-        :class:`PIITokenizer` (S25 W4). Возвращает исходный prompt
+        :class:`PIITokenizer`. Возвращает исходный prompt
         если tokenizer не настроен.
 
         Args:
@@ -92,7 +92,7 @@ class SanitizeMixin:
         try:
             result = await tokenizer(response.content, language=language)
         except Exception as exc:
-            # P0-S5 fix: fail-closed в production для output sanitizers.
+            # P0-: fail-closed в production для output sanitizers.
             if self._is_ai_policy_enforce():
                 logger.error("sanitize_output failed — fail-closed: %s", exc)
                 raise
@@ -120,7 +120,7 @@ class SanitizeMixin:
     def _is_ai_policy_enforce(self: _AIPolicyEnforcerProtocol) -> bool:
         """Проверить feature flag ``ai_policy_enforce``.
 
-        P0-S5: используется для fail-closed решения в sanitizers.
+        используется для fail-closed решения в sanitizers.
         Default — ``True`` (fail-closed) если feature_flags недоступен.
         """
         try:

@@ -3,7 +3,7 @@
 V7 R1 — отзыв токенов до истечения срока ``exp``. Используется при
 logout, compromised-key rotation, force-logout по требованию админа.
 
-S18 W4 (S-L8-5) — batch-revocation при JWKS rotation: один атомарный
+(S-L8-5) — batch-revocation при JWKS rotation: один атомарный
 вызов :meth:`RedisJwtBlacklist.revoke_before_time` делает невалидными
 все ранее выданные токены (по ``iat``) без необходимости знать их
 ``jti``-список. Соответствующая проверка :meth:`is_iat_revoked`
@@ -14,9 +14,9 @@ gate.
 * ``blacklist:jwt:<jti>`` → ``1`` с TTL = (exp - now) секунд (per-token).
 * ``blacklist:jwt:revoke_before`` → unix-timestamp (без TTL, global
   rotation barrier). Multi-tenant вариант (per-tenant prefix) — carryover
-  S19+ (см. KNOWN_ISSUES.md).
+  (см. KNOWN_ISSUES.md).
 
-Wave [s2/k1-2-jwt-jwks] + [wave:s18/k1-w4-jwt-blacklist-batch-revoke].
+Wave [s2/k1-2-jwt-jwks] +.
 """
 
 from __future__ import annotations
@@ -34,11 +34,11 @@ _logger = get_logger(__name__)
 class JwtBlacklistProtocol(Protocol):
     """Контракт blacklist'а: per-jti revoke + batch revoke-before.
 
-    Notes:
-        :meth:`revoke_before_time` и :meth:`is_iat_revoked` — расширение
-        S18 W4. В :class:`JwtBackend.decode` вызов :meth:`is_iat_revoked`
-        защищён ``hasattr``-guard для backward-compat с реализациями,
-        которые ещё не реализуют batch-revoke.
+        Notes:
+            :meth:`revoke_before_time` и :meth:`is_iat_revoked` — расширение
+    . В :class:`JwtBackend.decode` вызов :meth:`is_iat_revoked`
+            защищён ``hasattr``-guard для backward-compat с реализациями,
+            которые ещё не реализуют batch-revoke.
 
     """
 
@@ -105,7 +105,7 @@ class RedisJwtBlacklist:
             raise
 
     async def revoke_before_time(self, time_threshold: int) -> None:
-        """Batch-отзыв всех токенов, выданных до ``time_threshold`` (S18 W4).
+        """Batch-отзыв всех токенов, выданных до ``time_threshold``.
 
         Сохраняет global timestamp в Redis под ключом
         ``<prefix>revoke_before``. Все последующие :meth:`is_iat_revoked`
@@ -135,7 +135,7 @@ class RedisJwtBlacklist:
             raise
 
     async def is_iat_revoked(self, iat: int | None) -> bool:
-        """Проверяет, попадает ли токен под batch-revoke по ``iat`` (S18 W4).
+        """Проверяет, попадает ли токен под batch-revoke по ``iat``.
 
         Args:
             iat: ``iat``-claim токена (unix timestamp) или ``None``.

@@ -1,4 +1,4 @@
-"""Extension-safe infrastructure registry (S172 M3 — ARC-006).
+"""Extension-safe infrastructure registry (ARC-006).
 
 Public API для ``extensions/<name>/`` plugins чтобы зарегистрировать
 свой infrastructure-модуль в core DI registry.
@@ -9,7 +9,7 @@ Public API для ``extensions/<name>/`` plugins чтобы зарегистри
     хочет зарегистрировать свой DI-resolvable module, он не мог
     добавить запись в ``INFRA_MODULES`` без edit core.
 
-Решение (S172 M3):
+Решение:
     Extension-safe facade c **plugin-path validation** — extensions
     могут регистрировать ТОЛЬКО модули внутри своего ``extensions/<name>/``
     namespace (path-prefix check). Core не может регистрировать
@@ -24,7 +24,7 @@ Security:
 * Thread-safe через :class:`threading.Lock` (DI вызывается из
   multiple asyncio tasks).
 
-API (S172 M3):
+API:
 
     from src.backend.core.di.module_registry import (
         register_extension_module,
@@ -70,7 +70,7 @@ _extension_modules: dict[str, str] = {}
 _extension_modules_lock: Final[threading.Lock] = threading.Lock()
 
 
-# Разрешённые prefix'ы для extension-модулей. Закрытый whitelist (S172 M3):
+# Разрешённые prefix'ы для extension-модулей. Закрытый whitelist:
 # только под-плагины в ``extensions/<name>/...``.
 EXTENSION_PATH_PREFIX: Final[str] = "extensions."
 

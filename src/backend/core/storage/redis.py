@@ -1,4 +1,4 @@
-"""Capability-checked facade для Redis client (S123 W1).
+"""Capability-checked facade для Redis client.
 
 ADR-0207: services/* (rag_ingest_store, sources/lifecycle, billing/quotas)
 импортируют ``get_redis_client`` из ``infrastructure.clients.storage.redis``.

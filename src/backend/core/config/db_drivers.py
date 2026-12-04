@@ -1,4 +1,4 @@
-"""Реестр DSN-драйверов и fail-fast проверка их наличия (Wave 13 Q9).
+"""Реестр DSN-драйверов и fail-fast проверка их наличия (Q9).
 
 Проблема: DSN-конструкторы (``core/config/database.py``,
 ``core/config/external_databases/connection.py``) обещали драйверы, которых

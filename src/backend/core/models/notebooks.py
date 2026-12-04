@@ -1,4 +1,4 @@
-"""DTO Notebook (Wave 9.1).
+"""DTO Notebook.
 
 Pydantic-модели Notebook и NotebookVersion — хранилище-агностичны,
 одинаковая форма для in-memory и MongoDB. Версионирование — append-only.

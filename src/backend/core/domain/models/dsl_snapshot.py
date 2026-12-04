@@ -1,4 +1,4 @@
-"""SQLAlchemy-модель таблицы ``dsl_snapshots`` (Wave 1.4).
+"""SQLAlchemy-модель таблицы ``dsl_snapshots``.
 
 Снэпшоты определений DSL-маршрутов с версионированием. Перенесено из
 Redis (см. ``.claude/REDIS_AUDIT.md``): требуется история, A/B и rollback —
@@ -33,7 +33,7 @@ __all__ = ("DslSnapshot",)
 class DslSnapshot(BaseModel, TenantMixin):
     """Версионированный снэпшот pipeline маршрута.
 
-    S101 W4 (V2 P0 #6): TenantMixin добавлен для multi-tenant blue/green
+    (V2 P0 #6): TenantMixin добавлен для multi-tenant blue/green
     deployments. ``tenant_id`` backfilled к ``"default"`` для existing rows
     через Alembic migration ``a1b2c3d4e5f6`` (2026-06-13 12:00).
     """

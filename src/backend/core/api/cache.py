@@ -1,4 +1,4 @@
-"""Sprint 38: cache facade — re-exports canonical cache primitives.
+"""cache facade — re-exports canonical cache primitives.
 
 R13 FIX (2026-08-30): expose ``get_cache_metrics_snapshot`` and
 ``get_metrics_snapshot`` through this facade so the lazy proxy in

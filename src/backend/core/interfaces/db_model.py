@@ -1,6 +1,5 @@
 """Структурный протокол ORM-модели для использования из services-слоя.
 
-Wave 6.2: добавлено для замены прямого импорта
 ``src.infrastructure.database.models.base.BaseModel`` в services/core/base.py.
 
 ORM-модель в проекте — это SQLAlchemy ``DeclarativeBase`` с обязательными

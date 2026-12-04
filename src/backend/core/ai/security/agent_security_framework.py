@@ -1,11 +1,11 @@
-"""AgentSecurityFramework — runtime enforcer (S187).
+"""AgentSecurityFramework — runtime enforcer.
 
 Используется:
 - DSL processors (``agent_security_check``, ``validate_command``, ``validate_file``)
 - Workflow integration (pre/post hooks)
 - Extension security middleware
 
-Часть god-object рефакторинга (Round 11).
+Часть god-object рефакторинга.
 Verbatim port из ``agent_security.py`` — никаких упрощений.
 
 References:
@@ -34,7 +34,7 @@ _logger = get_logger("core.ai.security.agent_security")
 
 
 class AgentSecurityFramework:
-    """S187: Main framework для AI agent security.
+    """Main framework для AI agent security.
 
     Используется:
     - DSL processors (`agent_security_check`, `validate_command`, `validate_file`)
@@ -74,7 +74,7 @@ class AgentSecurityFramework:
         self._policy = policy
 
     def register_hook(self, hook: SecurityHook) -> None:
-        """Register workflow hook (S187).
+        """Register workflow hook.
 
         Args:
             hook: :class:`SecurityHook` instance.
@@ -90,7 +90,7 @@ class AgentSecurityFramework:
     def validate_prompt(
         self, prompt: str, *, context: dict[str, Any] | None = None
     ) -> SecurityDecision:
-        """Validate LLM prompt на injection (S187).
+        """Validate LLM prompt на injection.
 
         Args:
             prompt: LLM prompt для validation.
@@ -138,7 +138,7 @@ class AgentSecurityFramework:
     def validate_command(
         self, command: str, *, context: dict[str, Any] | None = None
     ) -> SecurityDecision:
-        """Validate shell command на dangerous patterns (S187).
+        """Validate shell command на dangerous patterns.
 
         Args:
             command: Shell command для execution.
@@ -188,7 +188,7 @@ class AgentSecurityFramework:
         file_size_bytes: int = 0,
         context: dict[str, Any] | None = None,
     ) -> SecurityDecision:
-        """Validate file modification (S187).
+        """Validate file modification.
 
         Args:
             file_path: Path к файлу.
@@ -259,7 +259,7 @@ class AgentSecurityFramework:
         return clean_decision
 
     def validate_sql(self, query: str) -> SecurityDecision:
-        """Validate SQL query (S187).
+        """Validate SQL query.
 
         Returns:
             SecurityDecision.
@@ -277,7 +277,7 @@ class AgentSecurityFramework:
     def mask_output(
         self, output: str, *, context: dict[str, Any] | None = None
     ) -> SecurityDecision:
-        """Mask sensitive data в tool output (S187).
+        """Mask sensitive data в tool output.
 
         Returns:
             SecurityDecision с masked_input.

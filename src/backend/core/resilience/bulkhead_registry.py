@@ -1,6 +1,5 @@
 """Bulkhead registry — singleton container для AdaptiveBulkhead instances.
 
-S174: добавлен как часть ResilienceFacade extension. Хранит именованные
 bulkhead'ы и предоставляет lazy-creation через :func:`get_bulkhead_registry`.
 
 Использование::

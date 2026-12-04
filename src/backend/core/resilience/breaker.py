@@ -1,6 +1,6 @@
 """Унифицированный circuit breaker — single entry в `core/resilience/`.
 
-Sprint 1 V16 Single-Entry (Step 3.2): canonical-модуль, в который
+V16 Single-Entry (Step 3.2): canonical-модуль, в который
 переместилась реализация из ``infrastructure/resilience/breaker.py``.
 Старый модуль остаётся как backward-compat shim (re-export).
 
@@ -15,7 +15,7 @@ API:
 
 Метрики: при каждом изменении состояния публикуется gauge через
 ``CircuitBreakerMetricsRecorder`` protocol (core/interfaces/observability).
-Ленивый импорт: если recorder не доступен — silent pass (S27).
+Ленивый импорт: если recorder не доступен — silent pass.
 """
 
 from __future__ import annotations
@@ -52,8 +52,8 @@ logger = get_logger(__name__)
 # ловить ``CircuitOpen`` без импорта внутренних модулей purgatory.
 CircuitOpen = OpenedState
 
-# S168 W4: PEP 695 type alias для clarity и DRY.
-# Round 6 K-6.1: ``MappingProxyType`` даёт runtime защиту от mutation
+# PEP 695 type alias для clarity и DRY.
+# ``MappingProxyType`` даёт runtime защиту от mutation
 # (Final не делает dict immutable) + zero-cost wrapper над dict-storage.
 # type alias на ``Mapping`` (read-only view) вместо ``dict`` для type-checker clarity.
 type StateMap = Mapping[str, str]
@@ -163,7 +163,7 @@ CircuitBreaker = Breaker
 class BreakerRegistry:
     """Глобальный реестр именованных breaker-ов поверх purgatory factory.
 
-    S48 W1 (cycle 270, ADR-0267): supports optional Redis-backed UOW
+    (ADR-0267): supports optional Redis-backed UOW
     for multi-pod state consistency. Default behavior (in-memory) is
     unchanged when ``redis_url`` is not provided.
 
@@ -268,7 +268,7 @@ class BreakerRegistry:
     def _publish_metric(name: str, host: str, state: str) -> None:
         """Опубликовать метрику circuit breaker state.
 
-        S27: Использует CircuitBreakerMetricsRecorder protocol из
+        Использует CircuitBreakerMetricsRecorder protocol из
         core/interfaces/observability. Реализация — lazy-импорт внутри
         nested function, чтобы AST-walk не видел прямого ``from infrastructure``.
         При недоступности — silent pass.
@@ -294,7 +294,7 @@ class BreakerRegistry:
                         client=client, host=host, state=state
                     )
                 except (ImportError, AttributeError, RuntimeError, TypeError) as cm_exc:
-                    # cycle-9/D-AUDIT-978: narrow exceptions + observability.
+                    # D-AUDIT-978: narrow exceptions + observability.
                     # ImportError — client_metrics module missing,
                     # AttributeError — API change, RuntimeError — recorder
                     # unavailable, TypeError — wrong arg type.
@@ -308,7 +308,7 @@ class BreakerRegistry:
             recorder: CircuitBreakerMetricsRecorder = _record
             recorder(client=name, host=host, state=state)
         except (ImportError, AttributeError, RuntimeError, TypeError) as recorder_exc:
-            # cycle-9/D-AUDIT-978: см. выше — outer recorder fail-soft.
+            # D-AUDIT-978: см. выше — outer recorder fail-soft.
             import logging
 
             logging.getLogger(__name__).debug(
@@ -321,7 +321,7 @@ class BreakerRegistry:
 def get_breaker_registry(*, redis_url: str | None = None) -> BreakerRegistry:
     """Lazy singleton глобального ``BreakerRegistry``.
 
-    S48 W1 (cycle 270, ADR-0267): accepts optional ``redis_url`` for
+    (ADR-0267): accepts optional ``redis_url`` for
     multi-pod state. Different ``redis_url`` values produce separate
     singletons (via ``lru_cache`` key).
 

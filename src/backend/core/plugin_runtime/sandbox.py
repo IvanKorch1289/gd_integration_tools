@@ -1,4 +1,4 @@
-"""Sprint 14 W2 — sandbox-обёртка для plugin runtime.
+"""sandbox-обёртка для plugin runtime.
 
 Назначение:
     Делегирует исполнение пользовательского кода плагина в
@@ -82,7 +82,7 @@ class _ResourceSnapshot:
 def _get_process() -> Any | None:
     """Закэшированный ``psutil.Process()`` для текущего процесса.
 
-    Кэширование уменьшает overhead `_with_resource_limits` (F-2 carryover S14):
+    Кэширование уменьшает overhead `_with_resource_limits` (F-2 carryover):
     ранее каждый вызов создавал новый Process-объект, что вызывало повторные
     обращения к /proc/self/status. Кэш сбрасывается только при ImportError.
     """
@@ -139,7 +139,7 @@ def _with_resource_limits(
     сам обеспечивает изоляцию, но локальный psutil-снимок даёт быструю
     защиту от runaway-плагинов на dev-стенде.
 
-    Optimization (S15 K1 W2, ADR-0063):
+    Optimization (ADR-0063):
         - При `max_memory_mb == 0 and max_cpu_seconds == 0` — skip snapshot
           полностью (fast-path для plugins без resource constraints).
         - psutil.Process() кэшируется через `_get_process`.

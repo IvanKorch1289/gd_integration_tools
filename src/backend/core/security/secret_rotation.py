@@ -1,6 +1,6 @@
 """Secret rotation Protocol + audit hooks.
 
-Wave: ``[wave:s16/k1-w3-vault-rotation-protocol]`` — DoD-8 Sprint 16.
+Wave: ```` — DoD-8.
 
 Назначение: единый контракт для rotation-сервисов (Vault/AWS Secrets
 Manager/HCP/...). Реальная имплементация поверх ``hvac`` живёт в
@@ -17,10 +17,10 @@ domain-agnostic API в ``core/security/``, который можно безоп�
    задачу с deadline_seconds (см. infrastructure/observability/watchdog).
 4. Default-OFF feature-flag ``secrets_rotation_enabled`` (rollout).
 
-Carryover S17:
+Carryover:
 * Реальный wire с ``hvac`` Vault client (capability secrets.rotate).
 * Подключение CronCreate-job для periodic-rotation по schedule.
-* Подключение audit-sink в [AuditService] (S16 К2 W8 finale).
+* Подключение audit-sink в [AuditService] (К2 W8 finale).
 """
 
 from __future__ import annotations

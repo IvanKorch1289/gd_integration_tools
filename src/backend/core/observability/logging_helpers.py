@@ -1,7 +1,7 @@
-"""Structured logging helpers (S173 M8.2 — observability pass).
+"""Structured logging helpers (observability pass).
 
 Lightweight wrappers для consistent structured logging через
-existing structlog + stdlib logging integration. Per S172 audit-event
+existing structlog + stdlib logging integration. Per audit-event
 pattern (emit_audit_safe facade) — same pattern для log events.
 
 Public API:
@@ -11,15 +11,15 @@ Public API:
       которые emit'ят только ``logger.warning(...)`` без full audit
       facade integration.
 
-Use case (per S172 audit-trail lessons):
+Use case (per audit-trail lessons):
 * service вызывает ``log_audit_event_lite(severity='warning',
   event='cache.invalidate', key=...)`` вместо bare
   ``logger.warning('cache invalidated %s', key)``.
 * Structured fields доступны в structlog/OTel pipeline (filtering,
   alerting) — bare strings теряются.
 
-Pattern: S173 M8.2 = non-breaking observability pass. Services могут
-постепенно переходить на новые helpers (per S113 W1 incremental
+Pattern: = non-breaking observability pass. Services могут
+постепенно переходить на новые helpers (per incremental
 adoption pattern).
 """
 
@@ -30,7 +30,7 @@ from typing import Any
 
 __all__ = ("log_audit_event_lite", "log_with_context")
 
-# S173 M8.2: standard field names (audit-event schema convention).
+# standard field names (audit-event schema convention).
 _LOG_FIELD_CORRELATION = "correlation_id"
 _LOG_FIELD_TENANT = "tenant_id"
 _LOG_FIELD_WORKFLOW = "workflow_id"

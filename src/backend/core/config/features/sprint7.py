@@ -1,13 +1,13 @@
-"""Sprint 7 K4 AI+RAG + K3 DSL+Workflow feature-flags (T1.3.15 split from core.config.features.__init__).
+"""AI+RAG + K3 DSL+Workflow feature-flags (T1.3.15 split from core.config.features.__init__).
 
-Извлечено 5 flags (S38 P1.1 W1 T1.3.15):
-- Sprint 7 K4 AI+RAG (3):
-  - multi_agent_supervisor_enabled (Sprint 7 K4 W0)
-  - voice_image_gen_enabled (Sprint 7 K4 W0)
-  - voice_stt_tts_enabled (Sprint 7 K4 W0)
-- Sprint 7 K3 DSL+Workflow (2):
-  - dsl_blueprints_migrate (Sprint 7 K3 W0, wave:s7/k3-dsl-blueprints-migrate)
-  - workflow_versioning_strict (Sprint 7 K3 W0, wave:s7/k3-workflow-versioning)
+Извлечено 5 flags:
+- AI+RAG (3):
+  - multi_agent_supervisor_enabled
+  - voice_image_gen_enabled
+  - voice_stt_tts_enabled
+- DSL+Workflow (2):
+  - dsl_blueprints_migrate (wave:s7/k3-dsl-blueprints-migrate)
+  - workflow_versioning_strict (wave:s7/k3-workflow-versioning)
 """
 
 from __future__ import annotations
@@ -17,11 +17,11 @@ from pydantic_settings import BaseSettings, SettingsConfigDict
 
 
 class Sprint7Flags(BaseSettings):
-    """Sprint 7 K4 AI+RAG (multi-agent + voice/image) + K3 DSL+Workflow.
+    """AI+RAG (multi-agent + voice/image) + K3 DSL+Workflow.
 
     Owner: K4 AI/RAG, K3 DSL/Workflow.
 
-    Per S38 T1.3.15, извлечено из monolithic ``core.config.features.FeatureFlags``.
+    P, извлечено из monolithic ``core.config.features.FeatureFlags``.
 
     Re-export в ``__init__.py``:
         from src.backend.core.config.features.sprint7 import Sprint7Flags
@@ -33,7 +33,7 @@ class Sprint7Flags(BaseSettings):
 
     model_config = SettingsConfigDict(env_prefix="FEATURE_", extra="forbid")
 
-    # ─── Sprint 7 — К4 AI+RAG (multi-agent + voice/image) ─────────────────
+    # ─── — К4 AI+RAG (multi-agent + voice/image) ─────────────────
     multi_agent_supervisor_enabled: bool = Field(
         default=True,
         title="K4 S7: LangGraph multi-agent supervisor (handoff между специализированными агентами)",
@@ -70,7 +70,7 @@ class Sprint7Flags(BaseSettings):
         ),
     )
 
-    # ─── Sprint 7 — K3 DSL+Workflow ────────────────────────────────────────
+    # ─── DSL+Workflow ────────────────────────────────────────
     dsl_blueprints_migrate: bool = Field(
         default=True,
         title="K3 S7: deprecation-warning для legacy импортов src.backend.dsl.macros",

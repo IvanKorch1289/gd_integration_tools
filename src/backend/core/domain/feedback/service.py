@@ -1,4 +1,4 @@
-"""Domain service AI Feedback (S38.4 DDD).
+"""Domain service AI Feedback (DDD).
 
 Содержит чистую бизнес-логику разметки ответов AI-агентов,
 независимую от хранилища и UI.

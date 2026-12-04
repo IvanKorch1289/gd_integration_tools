@@ -1,4 +1,4 @@
-"""Retention Policy Engine — pure-Python (Wave 4 #74)."""
+"""Retention Policy Engine — pure-Python."""
 
 from __future__ import annotations
 

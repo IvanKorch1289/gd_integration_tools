@@ -4,7 +4,7 @@ Action отделён от транспорта: одна и та же бизн�
 запущена из HTTP/gRPC/Queue/WS/Schedule. Реализация — в
 ``services/execution/action_dispatcher.py``.
 
-Wave 14.1.A (Phase A) — расширение контракта под Gateway-функциональность:
+A (Phase A) — расширение контракта под Gateway-функциональность:
 
 * :class:`ActionMetadata` — расширенные метаданные action (input/output
   schema, transports, side_effect, idempotent, permissions, rate_limit,

@@ -7,18 +7,18 @@ if TYPE_CHECKING:
     from src.backend.core.config.base import AppBaseSettings
     from src.backend.core.config.security import SecureSettings
 
-from src.backend.core.config.validator._helpers import (  # S52 W2: shared definitions
+from src.backend.core.config.validator._helpers import (  # shared definitions
     ConfigSeverity,
     ConfigViolation,
 )
 
 
 class APIDocsChecksMixin:
-    """API/docs exposure checks (Swagger, ReDoc, admin endpoints) для ConfigValidator. S52 W2 extraction."""
+    """API/docs exposure checks (Swagger, ReDoc, admin endpoints) для ConfigValidator. extraction."""
 
     __slots__ = ()
 
-    _is_prod: Callable[[object], bool]  # S52 W2: set on ConfigValidator (MRO root)
+    _is_prod: Callable[[object], bool]  # set on ConfigValidator (MRO root)
     # --- api_docs_checks methods ---
 
     def _check_swagger_in_prod(self, app: AppBaseSettings) -> list[ConfigViolation]:

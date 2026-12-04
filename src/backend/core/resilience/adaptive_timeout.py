@@ -1,4 +1,4 @@
-"""AdaptiveTimeoutPolicy — динамический таймаут per-endpoint (S11 K3 W1).
+"""AdaptiveTimeoutPolicy — динамический таймаут per-endpoint.
 
 Хардкод-таймауты в :class:`BaseExternalAPIClient` не учитывают реальный
 профиль latency удалённого сервиса: одни ручки отвечают за 50 мс, другие

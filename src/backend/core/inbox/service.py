@@ -1,4 +1,4 @@
-"""InboxService — high-level API для consumer dedupe (Wave 1 P0 #2).
+"""InboxService — high-level API для consumer dedupe.
 
 State machine:
 1. ``process(consumer_id, message_id, handler, payload)``:

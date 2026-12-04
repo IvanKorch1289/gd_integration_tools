@@ -1,4 +1,4 @@
-"""Atomic handoff — temp file → atomic rename (Wave 1 P0 #39)."""
+"""Atomic handoff — temp file → atomic rename."""
 
 from __future__ import annotations
 

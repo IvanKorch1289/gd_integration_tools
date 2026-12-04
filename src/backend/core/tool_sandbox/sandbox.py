@@ -1,4 +1,4 @@
-"""Tool Sandbox — bounded execution helper (Wave 3 #21).
+"""Tool Sandbox — bounded execution helper.
 
 Pure-Python implementation:
 - SandboxConfig: limits (timeout, memory, network, FS).

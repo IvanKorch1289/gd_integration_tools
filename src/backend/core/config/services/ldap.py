@@ -1,6 +1,6 @@
-"""LDAP/AD server connection settings (S58 W6a).
+"""LDAP/AD server connection settings.
 
-Глобальная single-tenant конфигурация LDAP-сервера (per design S58 W6):
+Глобальная single-tenant конфигурация LDAP-сервера (per design):
 * ``LDAP_SERVER_URI`` — ``ldap://`` или ``ldaps://`` (для prod обязателен ldaps);
 * ``LDAP_BIND_DN`` / ``LDAP_BIND_PASSWORD`` — service-account credentials
   (для search/bind операций; никогда не используется для user-credentials);

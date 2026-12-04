@@ -1,4 +1,4 @@
-"""Canary / Shadow Deployment Helper (Wave 4 #76).
+"""Canary / Shadow Deployment Helper.
 
 Проблема:
     Rollout новой версии route — risk:

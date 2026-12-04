@@ -1,4 +1,4 @@
-"""OpenAPI Graph Importer (Wave 2 DX #56 — security + multi-endpoint).
+"""OpenAPI Graph Importer (DX #56 — security + multi-endpoint).
 
 Проблема (DEEP_AUDIT):
     Existing ``api_importer`` парсит OpenAPI в flat dataclasses, но:

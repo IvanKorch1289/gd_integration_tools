@@ -1,6 +1,6 @@
-"""S115 W1 — DSL Protocol abstractions (core layer, импортируется всеми).
+"""DSL Protocol abstractions (core layer, импортируется всеми).
 
-Решает проблему S114: core/services/entrypoints импортируют
+Решает проблему: core/services/entrypoints импортируют
 ``src.backend.dsl.*`` напрямую, что нарушает layer policy (DSL = meta-layer
 по R3.10d, импортирует всё, а не наоборот).
 
@@ -19,15 +19,15 @@ Usage (core layer)::
 
     # В TypeScript-like duck typing — runtime check, no import.
 
-Current scope (S115 W1):
+Current scope:
 - ``CommandRegistry`` Protocol: ``execute(name, payload)`` + ``register(cmd)``
 - ``Pipeline`` Protocol: ``run(input)`` + ``steps: list``
 - ``ExecutionEngine`` Protocol: ``run_pipeline(pipeline)`` + ``tracer``
 
-Migration plan (S115 W2-W4):
-- W2: мигрирует ``services/dsl_portal/builder_facade.py`` (5 violations)
-- W3: мигрирует ``services/dsl/builder_service.py`` + ``services/plugins/registries.py``
-- W4: мигрирует ``entrypoints/{dsl_routes,graphql/schema,imports}.py``
+Migration plan:
+-: мигрирует ``services/dsl_portal/builder_facade.py`` (5 violations)
+-: мигрирует ``services/dsl/builder_service.py`` + ``services/plugins/registries.py``
+-: мигрирует ``entrypoints/{dsl_routes,graphql/schema,imports}.py``
        + ``infrastructure/observability/{metrics,tracing}.py``
 
 Backward compat: Protocol + ``runtime_checkable`` — existing concrete
@@ -44,7 +44,7 @@ from typing import Any, Protocol, runtime_checkable
 class CommandRegistryProtocol(Protocol):
     """Минимальный контракт registry для DSL-команд.
 
-    Реализуется в :mod:`src.backend.dsl.commands.registry` (S115 W3).
+    Реализуется в :mod:`src.backend.dsl.commands.registry`.
     """
 
     def execute(self, name: str, *, payload: dict[str, Any] | None = None) -> Any:
@@ -117,7 +117,7 @@ class ExecutionEngineProtocol(Protocol):
         ...
 
 
-# Aliases для обратной совместимости (S115 W2+ migration).
+# Aliases для обратной совместимости.
 CommandRegistry = CommandRegistryProtocol
 Pipeline = PipelineProtocol
 ExecutionEngine = ExecutionEngineProtocol

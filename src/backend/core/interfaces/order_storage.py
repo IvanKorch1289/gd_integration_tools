@@ -1,6 +1,5 @@
 """Протокол S3-сервиса для работы с заказами.
 
-Wave 6.2: вынесено в core, чтобы services/core/orders.py зависел только
 от Protocol, а не от конкретной реализации
 ``infrastructure.external_apis.s3.S3Service``.
 

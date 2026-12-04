@@ -1,23 +1,23 @@
-"""API key auth с Argon2id + per-key salt (S172 M2 — ARC-004).
+"""API key auth с Argon2id + per-key salt (ARC-004).
 
 Security (OWASP 2026 baseline):
 * Argon2id — память-устойкий хеш (PHC string format ``$argon2id$v=19$...``).
   Параметры: ``time_cost=2``, ``memory_cost=64MB``, ``parallelism=2``.
   Per-key salt (16 bytes default) встроен в PHC string.
 * Backward-compat: SHA-256 хеши (legacy, ``S-7 tech debt``) принимаются
-  через :meth:`APIKeyAuth.verify` для плавной миграции (S172-M2 grace
+  через :meth:`APIKeyAuth.verify` для плавной миграции (grace
   period ~2 спринта). После миграции Redis hashes (см. ``migration_key_hash.py``)
   все legacy окажутся upgraded → SHA-256 path станет dead code.
 * Timing attacks: :func:`hmac.compare_digest` для legacy SHA; Argon2
   verification — constant-time by design (PHC equality semantics).
 
 Миграция:
-1. Sprint 172 M2.1 (этот коммит): dual-verify path (Argon2 primary,
+1. (этот коммит): dual-verify path (Argon2 primary,
    SHA-256 fallback). ``create_client_key`` пишет Argon2.
-2. Sprint 172 M2.2: standalone migration script
+2.: standalone migration script
    ``tools/migrations/migrate_api_keys_to_argon2.py`` —
    batch-upgrade Redis-stored hashes (с поддержкой grace period).
-3. Sprint 174 (после migration): удалить SHA-256 fallback path +
+3. (после migration): удалить SHA-256 fallback path +
    оставить только Argon2id.
 
 Args:
@@ -171,7 +171,7 @@ class APIKeyAuth:
 
     @staticmethod
     def validate_strength(raw: str) -> StrengthReport:
-        """S173 M8.3: weak-API-key detector.
+        """weak-API-key detector.
 
         Rejects trivially weak secrets (``"password"``, ``"x"``, ``""``,
         sequential chars ``"abcdef"``). Additive — не changing ``hash_key``
@@ -188,7 +188,7 @@ class APIKeyAuth:
             warn-only.
 
         Notes:
-            Lightweight heuristic (per S173 M8.3 lightweight scope):
+            Lightweight heuristic (per lightweight scope):
             entropy estimate через unique-chars + length. NOT a full
             password-strength library (no zxcvbn). Sufficient для
             pre-creation gate.
@@ -199,7 +199,7 @@ class APIKeyAuth:
     def verify(self, raw: str, expected_hash: str) -> bool:
         """Верифицировать raw API key против stored hash.
 
-        Алгоритм (S172 M2.1 dual-verify + M2.3 review fixes):
+        Алгоритм (dual-verify + M2.3 review fixes):
 
         1. Если ``expected_hash`` — Argon2 PHC: :meth:`argon2.PasswordHasher.verify`.
            При mismatch → False. При InvalidHashError → False + log.
@@ -293,16 +293,16 @@ class APIKeyAuth:
         return await asyncio.to_thread(self.verify, raw, expected_hash)
 
 
-# ─── S173 M8.3: weak-secret detector (lightweight) ────────────────────
+# ───: weak-secret detector (lightweight) ────────────────────
 
 
-# S173 M8.3: minimum acceptable length для API key.
+# minimum acceptable length для API key.
 _MIN_API_KEY_LENGTH: int = 24
 
-# S173 M8.3: minimum acceptable entropy bits (rough estimate).
+# minimum acceptable entropy bits (rough estimate).
 _MIN_ENTROPY_BITS: int = 80.0
 
-# S173 M8.3: blacklist trivially-weak secrets (NOT exhaustive — только
+# blacklist trivially-weak secrets (NOT exhaustive — только
 # "default/empty" patterns).
 _WEAK_SECRETS: frozenset[str] = frozenset(
     {
@@ -324,7 +324,7 @@ _WEAK_SECRETS: frozenset[str] = frozenset(
 
 @dataclass(slots=True, frozen=True)
 class StrengthReport:
-    """S173 M8.3: result of :func:`APIKeyAuth.validate_strength`."""
+    """result of :func:`APIKeyAuth.validate_strength`."""
 
     is_acceptable: bool
     issues: tuple[str, ...]
@@ -348,7 +348,7 @@ def _evaluate_strength(raw: str) -> StrengthReport:
     # Sequential chars detection.
     if raw and len(set(raw)) == 1:
         issues.append("all_same_character")
-    # S195 fix: detect sequential runs (e.g., "abcd", "1234") — common weak pattern
+    # detect sequential runs (e.g., "abcd", "1234") — common weak pattern
     if raw and len(raw) >= 4:
         # Check ascending/descending sequence in ASCII chars
         is_sequential = all(

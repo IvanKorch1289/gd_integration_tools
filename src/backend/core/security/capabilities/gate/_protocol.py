@@ -26,7 +26,7 @@ class _CapabilityGateProtocol(Protocol):
     _lru_size: int
     _tenant_declarations: dict[str, dict[str, dict[str, CapabilityRef]]]
     _policy: CapabilityPolicy | None
-    # D-AUDIT-98 (S183 W1.1): coarse-grained lock protecting all reads/mutations
+    # D-AUDIT-98: coarse-grained lock protecting all reads/mutations
     # of ``_cache`` and ``_tenant_cache``. ``threading.Lock`` (not asyncio.Lock)
     # because callers may be sync (RouteLoader) or async (FastAPI handlers) —
     # a thread lock serializes both. Acquired only for short critical sections

@@ -1,6 +1,6 @@
-"""S107 W3 — ``core.audit.facade.secrets``: secret rotation/access audit.
+"""``core.audit.facade.secrets``: secret rotation/access audit.
 
-Per-domain helper (S106 W2 Path A pattern C — typed Pydantic).
+Per-domain helper (Path A pattern C — typed Pydantic).
 Used by ``core/security/secret_rotation.py`` (rotation) and
 ``core/security/credential_provider.py`` (access).
 
@@ -71,9 +71,9 @@ async def emit_secret_access(
     resolution_id: str | None = None,
     error_class: str | None = None,
 ) -> None:
-    """Emit audit event for credential access (Cycle 60 L8).
+    """Emit audit event for credential access.
 
-    Cycle 59 review revealed that ``CredentialProvider`` claimed
+    review revealed that ``CredentialProvider`` claimed
     "Audit-emit события при каждом обращении" в module docstring, но
     emit'ил только ``_logger.info``. This helper makes the claim true.
 
@@ -108,7 +108,7 @@ async def emit_secret_access(
             details=details,
         )
     except (ImportError, AttributeError, RuntimeError) as audit_exc:
-        # cycle-9/D-AUDIT-1033: narrow exceptions + observability.
+        # D-AUDIT-1033: narrow exceptions + observability.
         # ImportError — audit facade missing, AttributeError — API
         # change, RuntimeError — backend unavailable.
         import logging

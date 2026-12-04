@@ -1,4 +1,4 @@
-"""Connector Catalog — unified metadata + lifecycle для external integrations (Wave 1 P0 #6).
+"""Connector Catalog — unified metadata + lifecycle для external integrations.
 
 Проблема (EP-R1):
     Каждый connector реализуется разнородно:

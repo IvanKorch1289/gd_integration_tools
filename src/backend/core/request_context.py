@@ -1,4 +1,4 @@
-"""ADR-NEW-3 (Sprint 17): унифицированный :class:`RequestContext`.
+"""ADR-NEW-3: унифицированный :class:`RequestContext`.
 
 Контекст:
     До S17 поля запроса (``correlation_id``, ``request_id``, ``trace_id``,
@@ -32,7 +32,7 @@ API:
 
 Backward-compat:
     ``request.state.correlation_id`` остаётся, но deprecated — после
-    миграции callsites в отдельной wave (`[wave:s17/k3-w1-migrate-callsites]`)
+    миграции callsites в отдельной wave
     будет удалён.
 """
 

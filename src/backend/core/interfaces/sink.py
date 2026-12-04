@@ -1,4 +1,4 @@
-"""W23 — Контракт исходящего канала (симметрия для Source).
+"""Контракт исходящего канала (симметрия для Source).
 
 ``Sink`` — единый интерфейс для отправки нагрузки во внешнюю систему:
 HTTP/SOAP/gRPC/MQ/Mail/SMS. Конкретные бэкенды живут в
@@ -20,17 +20,17 @@ __all__ = ("Sink", "SinkKind", "SinkResult")
 class SinkKind(StrEnum):
     """Тип исходящего канала.
 
-    Wave 3 (Roadmap V10): добавлены ``ws`` / ``webhook`` / ``file``
+    (Roadmap V10): добавлены ``ws`` / ``webhook`` / ``file``
     для покрытия исходящего WebSocket-вещания, webhook-доставки и
     local-FS append (Sink-симметрия с входящими источниками 9 → 9).
 
-    Sprint 3 (V16.1 P1): добавлен ``mqtt`` — публикация в MQTT-брокер
+    (V16.1 P1): добавлен ``mqtt`` — публикация в MQTT-брокер
     как полноценный Sink (закрывает ассиметрию с MQTT-subscribe).
 
-    Sprint 3 W1 K3 (GAP-03 symmetry): добавлен ``s3`` — выгрузка в
+    (GAP-03 symmetry): добавлен ``s3`` — выгрузка в
     S3/MinIO как полноценный Sink (закрывает ассиметрию с S3 source).
 
-    Sprint 3 K3 W2 (nats-jetstream-builder): добавлен ``nats_js`` —
+    (nats-jetstream-builder): добавлен ``nats_js``
     публикация в NATS JetStream (durable streams, ack-based delivery).
     """
 

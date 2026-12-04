@@ -1,4 +1,4 @@
-"""Data Lineage Graph (Wave 4 #73).
+"""Data Lineage Graph.
 
 Проблема:
     Непонятно, откуда появились данные в БД:

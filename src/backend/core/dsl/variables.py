@@ -1,4 +1,4 @@
-"""S127 W2 — DSL Variable Store (Airflow-style Variables, TD-020).
+"""DSL Variable Store (Airflow-style Variables, TD-020).
 
 Возвращает `${var('key')}` выражения в YAML DSL к значениям из
 конфигурации. Бэкенды (по приоритету поиска):
@@ -25,7 +25,7 @@ from dataclasses import dataclass, field
 from time import monotonic
 from typing import Any
 
-# S62 M2-#3: VariableBackend Protocol + 3 implementations
+# VariableBackend Protocol + 3 implementations
 # (InMemory, Consul, Postgres) extracted в :mod:`variable_backend`.
 # Re-exported ниже для backward-compat public API.
 from src.backend.core.dsl.variable_backend import (  # noqa: E402,F401

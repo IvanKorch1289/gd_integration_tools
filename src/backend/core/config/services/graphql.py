@@ -1,4 +1,4 @@
-"""GraphQL service settings (S163 W13).
+"""GraphQL service settings.
 
 Ранее GraphQL использовал Strawberry defaults (no query timeout — запрос
 может висеть бесконечно). Per R-V15-12 все I/O операции должны иметь
@@ -31,7 +31,7 @@ class GraphQLSettings(BaseSettingsWithLoader):
         * max query depth (защита от deeply-nested queries)
         * max query complexity (защита от expensive queries)
 
-    Per-route override через ``route.toml::[transport.graphql]`` (S163 W14).
+    Per-route override через ``route.toml:[transport.graphql]``.
     """
 
     yaml_group: ClassVar[str] = "graphql"

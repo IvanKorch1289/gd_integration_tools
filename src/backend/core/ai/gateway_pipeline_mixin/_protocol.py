@@ -1,6 +1,6 @@
 """Structural protocol for AIGateway PipelineStepsMixin family.
 
-Sprint 36 (tech-debt): объявляет cross-mixin атрибуты и хелперы, чтобы
+объявляет cross-mixin атрибуты и хелперы, чтобы
 mypy видел ``self._policy_resolver``, ``self._resolve_sanitizer()`` и т.д.
 внутри каждого миксина.
 """

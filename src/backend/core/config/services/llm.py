@@ -1,4 +1,4 @@
-"""LLM service settings (S164 W2).
+"""LLM service settings.
 
 Centralizes LLM-related configuration:
 - Default model + timeout + retry defaults
@@ -10,7 +10,7 @@ yaml_group + env_prefix.
 
 DSL override (per-route): ``route.toml::[transport] pool_size``,
 ``message_timeout_s``, etc. — реализуется через ``DslService.get_route_overrides``
-(S163 W15) и применяется per-action (W25) или per-connection (W33).
+ и применяется per-action (W25) или per-connection (W33).
 """
 
 from __future__ import annotations
@@ -34,7 +34,7 @@ class LLMSettings(BaseSettingsWithLoader):
         * ``services/ai/gateway/client.py`` (LiteLLMGateway facade)
         * ``dsl/engine/processors/ai/llmcall_processor.py`` (call_llm DSL)
 
-    Per-route override через ``route.toml::[transport]`` (S163 W17).
+    Per-route override через ``route.toml:[transport]``.
     """
 
     yaml_group: ClassVar[str] = "llm"

@@ -1,4 +1,4 @@
-"""B-12 fix (cycle 37): Casbin-based PolicyDecider factory.
+"""B-12 fix: Casbin-based PolicyDecider factory.
 
 Тонкая обёртка над :func:`AuthorizationGateway.casbin_step`. Composition-root-у
 и DI-провайдерам — один вызов для прокидывания Casbin (RBAC/ABAC) в цепочку
@@ -23,7 +23,7 @@ __all__ = ("CasbinPolicyDecider", "build_casbin_policy_decider")
 
 
 def build_casbin_policy_decider(casbin_enforcer: Any) -> PolicyDecider:
-    """Создать :data:`PolicyDecider` из Casbin-enforcer-а (B-12 fix, cycle 37).
+    """Создать :data:`PolicyDecider` из Casbin-enforcer-а (B-12 fix).
 
     Args:
         casbin_enforcer: Enforcer-объект (duck-type
@@ -36,7 +36,7 @@ def build_casbin_policy_decider(casbin_enforcer: Any) -> PolicyDecider:
         ``AuthorizationGateway(..., policies=(...,))``.
 
     """
-    # B-12 fix (cycle 37): composition root delegating к existing фабрике.
+    # B-12 fix: composition root delegating к existing фабрике.
     return AuthorizationGateway.casbin_step(casbin_enforcer)
 
 

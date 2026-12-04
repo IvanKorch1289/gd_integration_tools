@@ -1,7 +1,7 @@
 """Настройки устойчивой инфраструктуры (W26).
 
 Содержит per-service breaker-профили и fallback-политики для 11
-компонентов, перечисленных в плане Wave 26: db_main / redis / minio /
+компонентов, перечисленных в плане: db_main / redis / minio /
 vault / clickhouse / mongodb / elasticsearch / kafka / clamav / smtp /
 express.
 
@@ -31,7 +31,7 @@ __all__ = (
 
 FallbackMode = Literal["auto", "forced", "off"]
 
-# B-05 fix (cycle 33): Literal-тип для fail-mode rate-limit checks.
+# B-05 fix: Literal-тип для fail-mode rate-limit checks.
 # ``closed`` (default) — deny-by-default при ошибке limiter'а.
 # ``open`` — pass-through (сохраняет pre-fix поведение для legacy-тестов).
 ResilienceFailMode = Literal["open", "closed"]

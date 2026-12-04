@@ -1,4 +1,4 @@
-"""CDC Control Plane — pure-Python simulator + API (Wave 4 #34).
+"""CDC Control Plane — pure-Python simulator + API.
 
 Models the operations of PostgreSQL logical replication control plane:
 - publication slots (create / drop / list / status).

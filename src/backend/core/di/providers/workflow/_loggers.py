@@ -1,6 +1,5 @@
-"""Logger providers — app/grpc/stream + correlation setter (W9 P2-13 Phase 7).
+"""Logger providers — app/grpc/stream + correlation setter.
 
-W9 P2-13 Phase 7 (cycle 153): извлечено из ``core/di/providers/workflow.py``
 (602 LOC god-module). Содержит structured logger providers + correlation context
 setter.
 

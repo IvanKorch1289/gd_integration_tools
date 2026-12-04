@@ -1,4 +1,4 @@
-"""Core integrations capability-checked facades (S124 W1).
+"""Core integrations capability-checked facades.
 
 Sub-modules:
 - skb: re-export of services.integrations.skb

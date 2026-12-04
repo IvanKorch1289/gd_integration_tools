@@ -1,6 +1,6 @@
 """Backward-compat shim — ``delete_data_subject`` стал package.
 
-W9 P2-13 Phase 3 (cycle 153, MINIMAX plan): ``delete_data_subject.py``
+``delete_data_subject.py``
 (691 LOC god-module) → ``delete_data_subject/`` package с 8 cohesion-focused
 submodules (см. ADR-0328). Этот модуль — thin re-export shim для
 backward-compat: ``from src.backend.core.privacy.delete_data_subject import X``
@@ -8,7 +8,7 @@ backward-compat: ``from src.backend.core.privacy.delete_data_subject import X``
 
 Migration::
 
-    # До (W9 P2-13 Phase 3 — still works через этот shim):
+    # До (still works через этот shim):
     from src.backend.core.privacy.delete_data_subject import (
         DeleteDataSubject, PostgresErasureAdapter, RedisErasureAdapter,
     )

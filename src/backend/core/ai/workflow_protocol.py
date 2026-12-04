@@ -1,4 +1,4 @@
-"""Protocol-фасад для workflow registry/descriptor (cycle-5/D-AUDIT-501).
+"""Protocol-фасад для workflow registry/descriptor (D-AUDIT-501).
 
 Назначение
 ----------

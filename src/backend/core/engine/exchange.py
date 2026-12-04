@@ -112,7 +112,7 @@ class ExchangeMeta(BaseModel):
         correlation_id: Идентификатор цепочки вызовов.
         created_at: Время создания Exchange.
         source: Имя входного источника (http, grpc, redis, rabbit и т.д.).
-        tenant_id: Идентификатор тенанта (K-ARCH-4, S17). Устанавливается
+        tenant_id: Идентификатор тенанта (K-ARCH-4). Устанавливается
             ExecutionEngine для pipeline'ов с ``tenant_aware=True`` из
             RequestContext или TenantContext.
         principal: Идентификатор исполнителя (ADR-0366). Пробрасывается в

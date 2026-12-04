@@ -1,4 +1,4 @@
-"""DTO Express-bot (Wave 9.2.4).
+"""DTO Express-bot.
 
 История переписки и сессии Express-бота — хранилище-агностичные
 Pydantic-модели для in-memory и MongoDB-репозиториев.

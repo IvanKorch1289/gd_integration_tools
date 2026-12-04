@@ -1,4 +1,4 @@
-"""AutoScaler — фасад над тремя уровнями автоскейлинга (Sprint 4 Wave D, V15 R-V15-10).
+"""AutoScaler — фасад над тремя уровнями автоскейлинга (D, V15 R-V15-10).
 
 Объединяет:
     * Process-level через :class:`LocalProcessScaler` (Granian SIGUSR1).
@@ -82,7 +82,7 @@ class AutoScaler:
         except asyncio.CancelledError:
             pass
         except (RuntimeError, AttributeError, TypeError) as task_exc:
-            # cycle-9/D-AUDIT-991: narrow exceptions + observability.
+            # D-AUDIT-991: narrow exceptions + observability.
             # RuntimeError — task raised, AttributeError — task API change,
             # TypeError — wrong task type.
             import logging
@@ -138,7 +138,7 @@ class AutoScaler:
             raise
 
 
-# ──────────────────────── Sprint 12 K2 W2: Temporal Worker Scaler ─────
+# ────────────────────────: Temporal Worker Scaler ─────
 
 
 class TemporalWorkerScaler:

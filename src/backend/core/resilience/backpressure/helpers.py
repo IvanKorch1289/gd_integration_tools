@@ -1,4 +1,4 @@
-"""S67 W1 - helpers.py part of backpressure decomp.
+"""helpers.py part of backpressure decomp.
 
 Module-level helpers (singleton access).
 

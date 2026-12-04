@@ -55,7 +55,7 @@ class LiteLLMGateway:
         self._litellm: Any = None
         self._cost_callback = CostTrackingCallback()
         self._fallback_callback = FallbackTrackingCallback()
-        # ── W2: model registry для dynamic routing ───────────────────────────
+        # ──: model registry для dynamic routing ───────────────────────────
         self._model_registry = model_registry
 
     @property
@@ -100,7 +100,7 @@ class LiteLLMGateway:
             # S44 W43: added RuntimeError (test_find_model_by_capabilities_registry_error_returns_default
             # mocks list_models to raise RuntimeError("network") — production must fall back
             # to default model in that case too, not propagate).
-            # D-A1-04 fix (cycle 41): narrow exceptions + observability.
+            # D-A1-04 fix: narrow exceptions + observability.
             # Bare `except Exception` маскировал malformed model registry
             # (corrupted metadata, missing tags). Fallback: default model.
             from src.backend.core.logging import get_logger
@@ -155,7 +155,7 @@ class LiteLLMGateway:
     ) -> Any:
         """Chat-completion. При ``stream=True`` возвращает AsyncIterator чанков.
 
-        S164 W1 (AI-R4): Circuit Breaker guard. Per-service litellm имеет
+        (AI-R4): Circuit Breaker guard. Per-service litellm имеет
         встроенный retry (num_retries), но не имеет CB — repeated failures
         не cascade'ят в cost-control. CB открывается после 5 consecutive
         failures → _raise_normalized превращает CircuitOpen в
@@ -176,7 +176,7 @@ class LiteLLMGateway:
         if self._fallbacks:
             params.setdefault("fallbacks", self._fallbacks)
 
-        # S164 W1 (AI-R4): Circuit Breaker per gateway instance.
+        # (AI-R4): Circuit Breaker per gateway instance.
         from src.backend.core.resilience.breaker import (
             BreakerSpec,
             get_breaker_registry,
@@ -277,7 +277,7 @@ class LiteLLMGateway:
             return 0.0
 
     async def healthcheck(self, *, model: str | None = None) -> bool:
-        """S164 W2 (AI-R4 healthcheck): lightweight Liveness check.
+        """(AI-R4 healthcheck): lightweight Liveness check.
 
         Calls acompletion с минимальными tokens. ``True`` если gateway
         отвечает в timeout, ``False`` при любой ошибке (недоступен,

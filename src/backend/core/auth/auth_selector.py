@@ -1,6 +1,6 @@
-"""S96 W1 — Auth Selector: реализация verification логики в core-слое.
+"""Auth Selector: реализация verification логики в core-слое.
 
-Архитектура (S95 W4 → S96 W1):
+Архитектура (→):
 
 * ``core.auth.auth_selector`` — implementation (verifier registry,
   :func:`verify_request`, :func:`require_auth` factory). Stable import
@@ -10,8 +10,8 @@
   re-exports из ``core.auth.auth_selector`` (для backward compat).
   Удалится в S99+.
 
-S93 W3 уже экспонировал public ``verify_request`` в entrypoints; S95 W4
-создал ``core.auth.gateway`` фасад; S96 W1 — переносит РЕАЛЬНУЮ
+уже экспонировал public ``verify_request`` в entrypoints;
+создал ``core.auth.gateway`` фасад; — переносит РЕАЛЬНУЮ
 implementation в core (избежание downward layer violation:
 ``core/ → entrypoints/``).
 
@@ -52,7 +52,7 @@ logger = get_logger(__name__)
 def _get_api_key_admin_roles() -> list[str]:
     """Читает ``api_key_admin_roles`` из secure_settings (lazy).
 
-    S48 W6 swarm audit (A9 Security #1): раньше hardcoded. Теперь читается
+    (A9 Security #1): раньше hardcoded. Теперь читается
     из settings — production может override через
     ``SEC_API_KEY_ADMIN_ROLES=super_admin`` для hardening.
     Lazy import: не тянем secure_settings при module-level импорте
@@ -74,7 +74,7 @@ def _get_api_key_admin_roles() -> list[str]:
 
 
 _default_auth: AuthMethod | list[AuthMethod] | None = None
-# S49 W2 fix (P0 swarm-48 backlog #4): default был ``AuthMethod.API_KEY`` —
+# (P0 swarm-48 backlog #4): default был ``AuthMethod.API_KEY``
 # silent global fallback для require_auth(methods=None). Если production
 # не вызывает ``set_default_auth()`` явно → fallback на API_KEY без логов.
 # Риск: misconfigured prod (нет api keys) → silently anonymous allowed
@@ -87,7 +87,7 @@ _default_auth: AuthMethod | list[AuthMethod] | None = None
 def set_default_auth(method: AuthMethod | list[AuthMethod]) -> None:
     """Устанавливает авторизацию по умолчанию для всех роутов.
 
-    S49 W2: MUST быть вызван в production startup (см. ``app_factory.lifespan``
+    MUST быть вызван в production startup (см. ``app_factory.lifespan``
     или ``create_app``) до первого request. Если не вызван — ``require_auth()``
         без methods → ``RuntimeError`` (fail-CLOSED).
     """
@@ -100,14 +100,14 @@ async def _verify_api_key(request: Request) -> AuthContext | None:
     if not key:
         return None
     try:
-        # Wave 6.5a: APIKeyManager — через lazy DI provider.
+        # APIKeyManager — через lazy DI provider.
         from src.backend.core.di.providers import get_api_key_manager_provider
 
         manager = get_api_key_manager_provider()
         info = await manager.validate_key(key)
         if info is None:
             return None
-        # S122 W1: APIKeyInfo has client_id + key_hash, not key_id.
+        # APIKeyInfo has client_id + key_hash, not key_id.
         # Use client_id as key_id fallback (compatible с auth.context).
         # S124 W3: добавлен admin_roles=['operator','super_admin'] для admin endpoints
         # (require_admin.extract_admin_roles читает metadata['admin_roles']).
@@ -119,7 +119,7 @@ async def _verify_api_key(request: Request) -> AuthContext | None:
             {
                 "key_id": info.client_id,
                 "key_hash": info.key_hash,
-                # S48 W6 swarm audit (A9 Security #1 / A1 Core #4): раньше
+                # (A9 Security #1 / A1 Core #4): раньше
                 # hardcoded admin_roles=['operator', 'super_admin'] для ВСЕХ
                 # API-key holders. Production риск: если deployment забыл
                 # переопределить → весь сервис принимает API-key auth с full admin.
@@ -175,7 +175,7 @@ async def _verify_saml(request: Request) -> AuthContext | None:
     header'а ``X-SAML-Session-ID``, который выставляется ACS-handler'ом
     после успешной обработки SAMLResponse.
 
-    cycle-6/D-AUDIT-601 (SECURITY-P0-001): ранее эта функция принимала
+    D-AUDIT-601 (SECURITY-P0-001): ранее эта функция принимала
     ЛЮБОЕ значение ``saml_session`` cookie / ``X-SAML-Session-ID``
     header как валидный principal — CVE-уровень impersonation через
     подделку cookie (``auth_selector.py:147-167``). Теперь — fail-CLOSED:
@@ -186,14 +186,14 @@ async def _verify_saml(request: Request) -> AuthContext | None:
     extensions должны настраивать ``SamlBackend`` напрямую через
     ``core/auth/saml_backend.py`` + ``AuthRequiredMiddleware`` с custom
     verifier или переходить на ``AuthMethod.JWT`` до полной реализации
-    SP-side session store (cycle-6/D-AUDIT-601 follow-up).
+    SP-side session store (D-AUDIT-601 follow-up).
     """
     session_id = request.cookies.get("saml_session") or request.headers.get(
         "X-SAML-Session-ID"
     )
     if not session_id:
         return None
-    # cycle-6/D-AUDIT-601: SAML verification not yet wired in
+    # D-AUDIT-601: SAML verification not yet wired in
     # core/auth/auth_selector.py — reject unvalidated session_id
     # to prevent impersonation (CVE).
     logger.error(
@@ -264,11 +264,10 @@ async def verify_request(
     request: Request,
     methods: AuthMethod | list[AuthMethod] | tuple[AuthMethod, ...] | None = None,
 ) -> AuthContext | None:
-    """Public single entry-point для verify-flow (S93 W3, S96 W1 relocate).
+    """Public single entry-point для verify-flow (relocate).
 
     Раньше middleware (auth_required) лез в private ``_VERIFIERS`` dict
-    напрямую — нарушение инкапсуляции. S93 W3 экспонировал public API.
-    S96 W1 — перенёс implementation в ``core/auth/auth_selector.py``
+    напрямую — нарушение инкапсуляции. экспонировал public API.
     (избежание downward layer violation).
 
     Args:
@@ -317,7 +316,7 @@ def require_auth(
     """
     effective = methods if methods is not None else _default_auth
 
-    # S49 W2 fix (P0 swarm-48 #4): fail-CLOSED если default не configured.
+    # (P0 swarm-48 #4): fail-CLOSED если default не configured.
     # Production MUST call set_default_auth() в startup. Тесты могут
     # переопределить через monkeypatch или явный set_default_auth() в fixture.
     if effective is None:

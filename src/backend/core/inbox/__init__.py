@@ -1,4 +1,4 @@
-"""Inbox pattern — exactly-once-effect для at-least-once consumers (Wave 1 P0 #2).
+"""Inbox pattern — exactly-once-effect для at-least-once consumers.
 
 Проблема (EP-R1):
     MQ-брокеры (Kafka, RabbitMQ, Redis Streams) и CDC-источники дают

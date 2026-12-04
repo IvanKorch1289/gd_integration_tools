@@ -1,4 +1,4 @@
-"""Cost Attribution — per-route/tenant/agent cost tracking (Wave 4 #75).
+"""Cost Attribution — per-route/tenant/agent cost tracking.
 
 Проблема:
     Нет visibility в cost per route / connector / tenant:

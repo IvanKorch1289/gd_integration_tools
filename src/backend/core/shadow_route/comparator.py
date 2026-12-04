@@ -1,4 +1,4 @@
-"""Shadow Router / Canary Validation — pure-Python (Wave 4 #51).
+"""Shadow Router / Canary Validation — pure-Python.
 
 Note: differs from ``canary_deploy`` (which is metrics-based traffic
 split for gradual rollout). This module is for SHADOW execution:

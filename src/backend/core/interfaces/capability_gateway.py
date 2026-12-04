@@ -1,4 +1,4 @@
-"""Protocol ``CapabilityGatewayProtocol`` (ADR-NEW-4, Sprint 17).
+"""Protocol ``CapabilityGatewayProtocol`` (ADR-NEW-4).
 
 Назначение:
     Абстрагирует :class:`CapabilityGate` для единого фасада авторизации
@@ -14,7 +14,7 @@
     :class:`src.backend.core.security.capabilities.gate.CapabilityGate`
     реализует оба Protocol'а через ``@runtime_checkable``.
 
-Sprint 36 (V15 GAP, Subagent A) additions:
+(V15 GAP, Subagent A) additions:
     Tenant-scoped методы вынесены в отдельный
     :class:`TenantAwareCapabilityGatewayProtocol`. Backward compat
     preserved — любой объект с 3 базовыми методами удовлетворяет

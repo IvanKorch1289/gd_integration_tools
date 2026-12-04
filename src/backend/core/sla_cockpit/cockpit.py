@@ -1,4 +1,4 @@
-"""SLA Cockpit — high-level coordinator + measurement + report (Wave 4 #74)."""
+"""SLA Cockpit — high-level coordinator + measurement + report."""
 
 from __future__ import annotations
 

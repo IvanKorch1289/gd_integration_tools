@@ -1,6 +1,5 @@
 """S3 ErasureAdapter — delete objects + versions.
 
-W9 P2-13 Phase 3 (cycle 153): извлечено из ``core/privacy/delete_data_subject.py``
 (691 LOC god-module).
 
 Требует ``aiobotocore``. Если lib не установлена, adapter

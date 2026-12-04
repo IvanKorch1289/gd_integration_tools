@@ -1,4 +1,4 @@
-"""Настройки PG → SQLite snapshot job (Wave 26.8, ADR-0413).
+"""Настройки PG → SQLite snapshot job (ADR-0413).
 
 Snapshot job периодически реплицирует критичные read-only таблицы из
 PostgreSQL в локальный SQLite-файл (``var/db/snapshot.sqlite``). При
@@ -55,7 +55,7 @@ SnapshotMode = Literal["single-tenant", "per-tenant", "service-role"]
 
 
 class SnapshotSettings(BaseSettingsWithLoader):
-    """Конфигурация PG → SQLite snapshot-задачи (Wave 26.8).
+    """Конфигурация PG → SQLite snapshot-задачи.
 
     Поля:
 

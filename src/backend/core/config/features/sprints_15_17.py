@@ -1,26 +1,26 @@
-"""Sprint 15 DX Tooling + Innovation + Sprint 17 GAP P0 Closure feature-flags
+"""DX Tooling + Innovation + GAP P0 Closure feature-flags
 (T1.3.19 split from core.config.features.__init__).
 
-Извлечено 17 flags (S38 P1.1 W1 T1.3.19):
-- Sprint 15 — DX Tooling + Innovation (5):
-  - sandbox_amortised_psutil (Sprint 15 K1 W2, F-2 closure)
-  - arch_map_llm_search_enabled (Sprint 15 K4 W18, page 83)
-  - ai_pr_review_enabled (Sprint 15 K4 W16)
-  - dsl_visual_editor_drag_drop (Sprint 15 K3 W10, page 31)
-  - changelog_autogen_enabled (Sprint 15 K5 W15, make release-notes)
-- Sprint 17 — GAP P0 Closure + Centralization Hardening (12):
-  - config_validator_enabled (Sprint 17 K1 W4, D14)
-  - metrics_registry_strict (Sprint 17 K2 W1+W2, D11)
-  - task_registry_strict (Sprint 17 K2 W3, D13a)
-  - apscheduler_metrics (Sprint 17 K2 W4, D13b)
-  - authz_gateway_enabled (Sprint 17 K1 W2, ADR-NEW-1+ADR-NEW-4, K-ARCH-1+K-ARCH-2)
-  - audit_correlation_required (Sprint 17 K3 W3, D12)
-  - tenant_feature_flag_ui (Sprint 17 K5 W1, D9)
-  - resilience_coordinator_enabled (Sprint 17 K2 W5)
-  - routes_capability_gate_strict (Sprint 17 K3 W0, K-ARCH-3)
-  - routes_tenant_aware_strict (Sprint 17 K3 W0, K-ARCH-4)
-  - call_function_whitelist_strict (Sprint 17 K1 W3, K-ARCH-5)
-  - saga_state_persistence_enabled (Sprint 17 K3 W4, K-OPS-1)
+Извлечено 17 flags:
+- DX Tooling + Innovation (5):
+  - sandbox_amortised_psutil (F-2 closure)
+  - arch_map_llm_search_enabled (page 83)
+  - ai_pr_review_enabled
+  - dsl_visual_editor_drag_drop (page 31)
+  - changelog_autogen_enabled (make release-notes)
+- GAP P0 Closure + Centralization Hardening (12):
+  - config_validator_enabled (D14)
+  - metrics_registry_strict (D11)
+  - task_registry_strict (D13a)
+  - apscheduler_metrics (D13b)
+  - authz_gateway_enabled (ADR-NEW-1+ADR-NEW-4, K-ARCH-1+K-ARCH-2)
+  - audit_correlation_required (D12)
+  - tenant_feature_flag_ui (D9)
+  - resilience_coordinator_enabled
+  - routes_capability_gate_strict (K-ARCH-3)
+  - routes_tenant_aware_strict (K-ARCH-4)
+  - call_function_whitelist_strict (K-ARCH-5)
+  - saga_state_persistence_enabled (K-OPS-1)
 """
 
 from __future__ import annotations
@@ -30,10 +30,10 @@ from pydantic_settings import BaseSettings, SettingsConfigDict
 
 
 class Sprints1517Flags(BaseSettings):
-    """Sprint 15 DX Tooling + Innovation + Sprint 17 GAP P0 Closure +
+    """DX Tooling + Innovation + GAP P0 Closure +
     Centralization Hardening. Owner: K1/K2/K3/K4/K5 teams.
 
-    Per S38 T1.3.19, извлечено из monolithic ``core.config.features.FeatureFlags``.
+    P, извлечено из monolithic ``core.config.features.FeatureFlags``.
 
     Re-export в ``__init__.py``:
         from src.backend.core.config.features.sprints_15_17 import Sprints1517Flags
@@ -45,7 +45,7 @@ class Sprints1517Flags(BaseSettings):
 
     model_config = SettingsConfigDict(env_prefix="FEATURE_", extra="forbid")
 
-    # ─── Sprint 15 — DX Tooling + Innovation ──────────────────────────────
+    # ─── — DX Tooling + Innovation ──────────────────────────────
     sandbox_amortised_psutil: bool = Field(
         default=True,
         title="K1 S15 W2: amortised psutil snapshots в PluginSandboxAdapter (F-2)",
@@ -109,7 +109,7 @@ class Sprints1517Flags(BaseSettings):
         ),
     )
 
-    # ─── Sprint 17 — GAP P0 Closure + Centralization Hardening ────────────
+    # ─── — GAP P0 Closure + Centralization Hardening ────────────
     config_validator_enabled: bool = Field(
         default=True,
         title="K1 S17 W4: ConfigValidator startup-fail при production-unsafe конфиге",

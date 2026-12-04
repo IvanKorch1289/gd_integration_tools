@@ -1,6 +1,5 @@
 """TombstonePublisher — publishes tombstone event для downstream consumers.
 
-W9 P2-13 Phase 3 (cycle 153): извлечено из ``core/privacy/delete_data_subject.py``
 (691 LOC god-module).
 
 Back-compat: ``core/privacy/delete_data_subject.py`` продолжает re-export

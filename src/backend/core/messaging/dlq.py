@@ -1,4 +1,4 @@
-"""DLQ Protocol re-export (Sprint 9 K2 W1).
+"""DLQ Protocol re-export.
 
 Re-export :class:`DLQEnvelope`, :class:`DLQReason`, :class:`DLQWriter` из
 :mod:`infrastructure.messaging.dlq` для unified import-path:

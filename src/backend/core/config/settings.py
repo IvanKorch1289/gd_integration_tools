@@ -164,7 +164,7 @@ class Settings(BaseSettings):
     # V11 R1.fin (ADR-042/043/044): PluginLoader + RouteLoader feature-flags.
     v11: PluginLoaderSettings = plugin_loader_settings
 
-    # Sprint 4 К3-B: bootstrap saga-деклараций по WORKFLOW_BOOTSTRAP_DEFAULTS_ENABLED.
+    # К3-B: bootstrap saga-деклараций по WORKFLOW_BOOTSTRAP_DEFAULTS_ENABLED.
     workflow: WorkflowSettings = workflow_settings
 
     # Устойчивая инфраструктура (W26): per-service breaker-профили + fallback-политики
@@ -173,7 +173,7 @@ class Settings(BaseSettings):
     # PG → SQLite snapshot job (W26.8): incremental sync для resilience-fallback
     snapshot: SnapshotSettings = snapshot_settings
 
-    # Транспортные клиенты (SFTP/FTP) — Sprint 17 W1 b2 partial closure
+    # Транспортные клиенты (SFTP/FTP) — b2 partial closure
     transport: TransportSettings = transport_settings
 
     def reload(self) -> dict[str, Any]:

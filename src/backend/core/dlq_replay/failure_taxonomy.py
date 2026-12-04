@@ -1,4 +1,4 @@
-"""Failure taxonomy — классификация exceptions (Wave 1 P0 #5 baseline).
+"""Failure taxonomy — классификация exceptions (baseline).
 
 Базовый класс :class:`FailureClass` и helper :func:`classify_exception`:
 

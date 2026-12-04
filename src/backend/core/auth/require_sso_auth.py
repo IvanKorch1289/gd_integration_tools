@@ -1,4 +1,4 @@
-"""require_sso_auth decorator (Sprint 125 W3).
+"""require_sso_auth decorator.
 
 Service-level SSO session auth + groups-to-capabilities RBAC.
 

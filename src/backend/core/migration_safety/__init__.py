@@ -1,4 +1,4 @@
-"""Migration Safety Gate — Alembic migration analysis (Wave 4 #33).
+"""Migration Safety Gate — Alembic migration analysis.
 
 Проблема:
     Миграция может:

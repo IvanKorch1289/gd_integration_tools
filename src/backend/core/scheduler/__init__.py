@@ -1,10 +1,10 @@
-r"""Capability-checked facade для scheduler manager (S120 W4).
+r"""Capability-checked facade для scheduler manager.
 
 ADR-0207: services/scheduler/cron_dashboard_service.py импортирует
 ``scheduler_manager`` из ``infrastructure.scheduler``. Этот facade
 переносит публичную поверхность в ``core.scheduler``.
 
-Sprint 39 W1 (Phase B Item 7, ADR-0282 §3): removed `validate_cron_expression`
+(Phase B Item 7, ADR-0282 §3): removed `validate_cron_expression`
 lazy re-export (single cross-layer caller migrated to direct infrastructure
 import via ADR-0284 ALLOWED matrix). 3 DI symbols preserved.
 """

@@ -1,8 +1,8 @@
 """Observability feature-flags (T1.3.4 split from core.config.features.__init__).
 
-Извлечено 3 fields из 2 sections (S38 P1.1 epic, T1.3.4 PR; B-series 2026-08):
-- K1 — Tracing & Observability: tracing_baggage_strict
-- K8 — Audit & ClickHouse: audit_clickhouse_enabled, audit_hmac_verify_enabled
+Извлечено 3 fields из 2 sections (epic, T1.3.4 PR; B-series 2026-08):
+- Tracing & Observability: tracing_baggage_strict
+- & ClickHouse: audit_clickhouse_enabled, audit_hmac_verify_enabled
 """
 
 from __future__ import annotations
@@ -12,9 +12,9 @@ from pydantic_settings import BaseSettings, SettingsConfigDict
 
 
 class ObservabilityFlags(BaseSettings):
-    """K1 — Tracing + K8 — Audit. Owner: K1 Auth/Tracing, K8 Audit.
+    """Tracing + K8 — Audit. Owner: K1 Auth/Tracing, K8 Audit.
 
-    Per S38 T1.3.4, извлечено из monolithic ``core.config.features.FeatureFlags``
+    P, извлечено из monolithic ``core.config.features.FeatureFlags``
     для eventual multi-inheritance split (9 доменов, 10 PRs).
 
     Re-export в ``__init__.py``:

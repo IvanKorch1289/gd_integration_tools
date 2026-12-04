@@ -1,4 +1,4 @@
-"""Sprint 16 K5-W1 — topo-sort bootstrap-порядка плагинов.
+"""topo-sort bootstrap-порядка плагинов.
 
 Назначение:
     Дополняет :mod:`compat_checker` (попарные конфликты + missing-deps)
@@ -24,7 +24,7 @@
       ловить заранее, но resolver защитный layer).
 
 Связанные ADR: ADR-042 (V11 манифест), ADR-043 (capability-gate),
-PLAN.md V22 раздел Sprint 16 (L8-P1-1).
+PLAN.md V22 раздел (L8-P1-1).
 """
 
 from __future__ import annotations

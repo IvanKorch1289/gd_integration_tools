@@ -1,4 +1,4 @@
-"""Capability-checked facade для database initializer (S124 W1 bonus).
+"""Capability-checked facade для database initializer (bonus).
 
 ADR-0207: services/ai/memory/langmem_service.py импортирует ``get_db_initializer``
 из ``infrastructure.database.session_manager`` для доступа к

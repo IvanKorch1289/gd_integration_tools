@@ -1,4 +1,4 @@
-"""QuotaPolicy + QuotaCheckMiddleware — auth-level per-tenant квоты (Sprint 7 K1).
+"""QuotaPolicy + QuotaCheckMiddleware — auth-level per-tenant квоты.
 
 Назначение:
     Тонкий ASGI-middleware и Policy-объект, проверяющий per-tenant rpm/rpd

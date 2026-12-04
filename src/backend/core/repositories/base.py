@@ -1,4 +1,4 @@
-"""Capability-checked facade для repository base classes (S120 W1).
+"""Capability-checked facade для repository base classes.
 
 ADR-0207: extensions/* импортируют ТОЛЬКО ``core.*`` + capability-checked
 фасады. ``infrastructure.repositories.base`` содержит concrete impl
@@ -14,7 +14,7 @@ Migration path:
 
 Related:
 - AGENTS.md (boundary rules)
-- ADR-0207 (S120 W5 closure)
+- ADR-0207
 """
 
 from __future__ import annotations

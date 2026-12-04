@@ -1,4 +1,4 @@
-"""core/config namespace package (S71 W1 docstring marker).
+"""core/config namespace package.
 
 Модуль констант конфигурации (``constants_settings``) импортируется
 в ``src.backend.core.config.base`` — не здесь: ``core/config/__init__.py``

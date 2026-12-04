@@ -1,9 +1,8 @@
-"""Core storage capability-checked facades (S123 W1, S36-W23).
+"""Core storage capability-checked facades.
 
 Sub-modules:
 - redis: re-export of infrastructure.clients.storage.redis.get_redis_client
 
-S36-W23: добавлены single entry points для объектного хранилища
 через DI providers — extensions могут получать ``StorageFacade``
 без прямого импорта из ``services.storage.facade`` (boundary rule).
 """

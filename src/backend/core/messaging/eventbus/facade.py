@@ -1,6 +1,6 @@
-"""EventBusFacade — capability-checked фасад шины событий (S31 Task 3).
+"""EventBusFacade — capability-checked фасад шины событий.
 
-S31 Task 3: Promoted from ``services/messaging/eventbus_facade.py`` to
+Promoted from ``services/messaging/eventbus_facade.py`` to
 ``infrastructure/clients/messaging/event_bus_facade.py`` for architectural consistency
 (extensions/DSL should access messaging через core, not services).
 
@@ -32,7 +32,7 @@ CapabilityChecker = Callable[[str, str, str | None], None]
 
 
 def get_event_bus_facade() -> EventBusFacade:
-    """S205 + S31 Task 3: lazy singleton-аксессор :class:`EventBusFacade`.
+    """lazy singleton-аксессор :class:`EventBusFacade`.
 
     Returns:
         EventBusFacade инстанс, инициализированный через ``get_event_bus()``.

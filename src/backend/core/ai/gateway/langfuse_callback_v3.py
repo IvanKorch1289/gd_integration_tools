@@ -1,4 +1,4 @@
-"""LangFuse 3.x cost-tracking callback для LiteLLM (K6 Wave 1, spike).
+"""LangFuse 3.x cost-tracking callback для LiteLLM (spike).
 
 Параллельная реализация поверх LangFuse 3.x SDK (OTEL-native).
 Активируется при ``feature_flags.langfuse_v3 = True`` (W11 GAP-AI: default-ON).

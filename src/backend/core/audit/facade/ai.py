@@ -1,6 +1,6 @@
-"""S107 W3 — ``core.audit.facade.ai``: AI workspace audit.
+"""``core.audit.facade.ai``: AI workspace audit.
 
-Per-domain helper (S106 W2 Path A pattern A, dict-based).
+Per-domain helper (Path A pattern A, dict-based).
 Used by ``core/ai/workspace_manager.py`` (2 calls).
 Accepts raw dict payload (matches legacy ``self._audit(payload)``).
 """

@@ -1,4 +1,4 @@
-"""mTLS auth backend (V15 S2 DoD).
+"""mTLS auth backend (V15).
 
 Поддерживает три способа получения client cert:
 
@@ -22,7 +22,7 @@ from collections.abc import Callable
 from dataclasses import dataclass, field
 from typing import Any, Protocol
 
-# cycle-9/D-AUDIT-911 fix: use canonical core.logging (was bare
+# D-AUDIT-911 fix: use canonical core.logging (was bare
 # no-logger). codemod test (test_core_logging_codemod) verifies that
 # все auth modules используют canonical logger; bare "no logger"
 # нарушал этот контракт. Теперь модуль имеет named logger

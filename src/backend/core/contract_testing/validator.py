@@ -1,4 +1,4 @@
-"""JSON Schema validator for contract testing (Wave 1 P0 #7).
+"""JSON Schema validator for contract testing.
 
 Pure-Python subset of JSON Schema validation (no external deps).
 Поддерживает минимальный набор:

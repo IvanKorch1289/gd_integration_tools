@@ -1,31 +1,31 @@
-"""Sprint 6 security+resilience+DSL+AI+frontend feature-flags (T1.3.14 split from core.config.features.__init__).
+"""security+resilience+DSL+AI+frontend feature-flags (T1.3.14 split from core.config.features.__init__).
 
-Извлечено 21 flags (S38 P1.1 W1 T1.3.14):
-- Sprint 6 K1 Security (6):
-  - saml_ad_login_enabled (Sprint 6 K1 W1)
-  - outbound_metering_strict (Sprint 6 K1 W2)
-  - supply_chain_strict_mode (Sprint 6 K1 W3)
-  - owasp_zap_gate_enabled (Sprint 6 K1 W4)
-  - custom_code_audit_enabled (Sprint 6 K1 W5)
-  - codeclone_fail_on_new (Sprint 6 K1 W6)
-- Sprint 6 K2 Resilience+Perf (6):
-  - perf_gate_strict (Sprint 6 K2 W1)
-  - granian_rsgi_mode_enabled (Sprint 6 K2 W2)
-  - processor_health_checks_strict (Sprint 6 K2 W5)
-  - backpressure_streaming_enabled (Sprint 6 K2 W6)
-  - schemathesis_gate_enabled (Sprint 6 K2 W7)
-  - service_doc_gate_enabled (Sprint 6 K2 W8)
-- Sprint 6 K3 DSL+Workflow (2):
-  - com_sidecar_enabled (Sprint 6 K3 W5)
-  - dsl_linter_strict (Sprint 6 K3 W4)
-- Sprint 6 K4 AI+Quality (3):
-  - inspect_ai_eval_enabled (Sprint 6 K4 W1)
-  - dspy_eval_pipeline_enabled (Sprint 6 K4 W2)
-  - ai_cost_dashboard_strict (Sprint 6 K4 W3)
-- Sprint 6 K5 Frontend+Chaos (3):
-  - chaos_tests_blocking (Sprint 6 K5 W1)
-  - resilience_dashboard_enabled (Sprint 6 K5 W3)
-  - pool_monitor_enabled (Sprint 6 K5 W4)
+Извлечено 21 flags:
+- Security (6):
+  - saml_ad_login_enabled
+  - outbound_metering_strict
+  - supply_chain_strict_mode
+  - owasp_zap_gate_enabled
+  - custom_code_audit_enabled
+  - codeclone_fail_on_new
+- Resilience+Perf (6):
+  - perf_gate_strict
+  - granian_rsgi_mode_enabled
+  - processor_health_checks_strict
+  - backpressure_streaming_enabled
+  - schemathesis_gate_enabled
+  - service_doc_gate_enabled
+- DSL+Workflow (2):
+  - com_sidecar_enabled
+  - dsl_linter_strict
+- AI+Quality (3):
+  - inspect_ai_eval_enabled
+  - dspy_eval_pipeline_enabled
+  - ai_cost_dashboard_strict
+- Frontend+Chaos (3):
+  - chaos_tests_blocking
+  - resilience_dashboard_enabled
+  - pool_monitor_enabled
 """
 
 from __future__ import annotations
@@ -35,10 +35,10 @@ from pydantic_settings import BaseSettings, SettingsConfigDict
 
 
 class Sprint6Flags(BaseSettings):
-    """Sprint 6 K1 Security + K2 Resilience+Perf + K3 DSL+Workflow +
+    """Security + K2 Resilience+Perf + K3 DSL+Workflow +
     K4 AI+Quality + K5 Frontend+Chaos. Owner: K1/K2/K3/K4/K5 teams.
 
-    Per S38 T1.3.14, извлечено из monolithic ``core.config.features.FeatureFlags``.
+    P, извлечено из monolithic ``core.config.features.FeatureFlags``.
 
     Re-export в ``__init__.py``:
         from src.backend.core.config.features.sprint6 import Sprint6Flags
@@ -50,7 +50,7 @@ class Sprint6Flags(BaseSettings):
 
     model_config = SettingsConfigDict(env_prefix="FEATURE_", extra="forbid")
 
-    # ─── Sprint 6 — К1 Security ───────────────────────────────────────────
+    # ─── — К1 Security ───────────────────────────────────────────
     saml_ad_login_enabled: bool = Field(
         default=True,
         title="K1 S6: SAML SSO + AD/LDAP directory integration",
@@ -119,7 +119,7 @@ class Sprint6Flags(BaseSettings):
         ),
     )
 
-    # ─── Sprint 6 — К2 Resilience+Perf ────────────────────────────────────
+    # ─── — К2 Resilience+Perf ────────────────────────────────────
     perf_gate_strict: bool = Field(
         default=True,
         title="K2 S6: perf-gate strict (p95<200ms / RPS>1000 blocking)",
@@ -185,7 +185,7 @@ class Sprint6Flags(BaseSettings):
         ),
     )
 
-    # ─── Sprint 6 — К3 DSL+Workflow ───────────────────────────────────────
+    # ─── — К3 DSL+Workflow ───────────────────────────────────────
     com_sidecar_enabled: bool = Field(
         default=True,
         title="K3 S6: Windows COM sidecar (pywin32 + comtypes + FastAPI)",
@@ -208,7 +208,7 @@ class Sprint6Flags(BaseSettings):
         ),
     )
 
-    # ─── Sprint 6 — К4 AI+Quality ─────────────────────────────────────────
+    # ─── — К4 AI+Quality ─────────────────────────────────────────
     inspect_ai_eval_enabled: bool = Field(
         default=True,
         title="K4 S6: Inspect AI nightly eval framework",
@@ -242,7 +242,7 @@ class Sprint6Flags(BaseSettings):
         ),
     )
 
-    # ─── Sprint 6 — К5 Frontend+Chaos ─────────────────────────────────────
+    # ─── — К5 Frontend+Chaos ─────────────────────────────────────
     chaos_tests_blocking: bool = Field(
         default=True,
         title="K5 S6: 33 chaos-теста blocking в CI",

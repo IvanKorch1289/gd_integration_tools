@@ -1,4 +1,4 @@
-"""Unified CredentialProvider (Security Wave S6).
+"""Unified CredentialProvider (Security).
 
 Единая точка получения credentials для коннекторов. Провайдер:
 1. Читает credentials из Vault / env / settings
@@ -68,7 +68,7 @@ class CredentialProvider:
     async def get(self, name: str, *, actor: str = "system") -> ResolvedCredential:
         """Получить credentials с caching + audit-emit.
 
-        Cycle 60 L8: docstring claim "Audit-emit события при каждом обращении"
+        docstring claim "Audit-emit события при каждом обращении"
         теперь выполнен — emit'им ``secret.access`` audit event на cache hit,
         cache miss и failure. Содержимое секрета НИКОГДА не включается в
         payload (только метаданные: имя, ref, actor, cache_status).

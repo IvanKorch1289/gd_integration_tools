@@ -33,7 +33,7 @@ class InvocationMode(StrEnum):
 
     * ``SYNC`` — блокирующий вызов, ответ сразу.
     * ``ASYNC_API`` — fire-and-forget, ответ через API later (polling).
-    * ``ASYNC_QUEUE`` — отправка через Temporal-activity adapter (Sprint 8 K2 W1:
+    * ``ASYNC_QUEUE`` — отправка через Temporal-activity adapter (
       TaskIQ удалён), callback на ReplyChannel.
     * ``DEFERRED`` — отложенный запуск через scheduler.
     * ``BACKGROUND`` — фоновый запуск без отслеживания состояния.
@@ -70,7 +70,7 @@ class InvocationRequest:
     middleware/трейсинг и сохраняется в reply-канале. Не путать с
     ``invocation_id`` (внутренний uuid).
 
-    P0 (cycle 35, production-grade plan): ``principal``/``permissions``
+    P0: ``principal``/``permissions``
     прокидываются из auth middleware в ActionCommandSchema.meta.
     Раньше — anonymous (empty) → Tier-1/2 action handlers теряли auth
     context. Defaults — backward-compat (пустые значения = anonymous).

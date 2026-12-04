@@ -1,4 +1,4 @@
-"""SkillRegistry V11.2 — TOML-manifest для AI-tools (ADR-NEW-22, Sprint 26 W5).
+"""SkillRegistry V11.2 — TOML-manifest для AI-tools (ADR-NEW-22).
 
 Назначение
 ----------
@@ -45,8 +45,8 @@ ADR-0416: проверка выполняется **напрямую** чере�
 никогда (fail-open). Теперь недоступность гейта → **DENY** (fail-closed)
 с audit-событием.
 
-Scaffold S26 W5: модель + методы-сигнатуры; полная реализация
-loader'а + auto-export — Wave S26 W5.
+Scaffold: модель + методы-сигнатуры; полная реализация
+loader'а + auto-export.
 
 См. docs/adr/0069-skill-registry-v11-2-toml.md.
 """
@@ -58,7 +58,7 @@ import inspect
 from collections.abc import Iterable
 from typing import TYPE_CHECKING, Any
 
-from src.backend.core.ai.skill_spec import SkillSpec  # S66 M2-#8 split
+from src.backend.core.ai.skill_spec import SkillSpec  # split
 from src.backend.core.async_utils.safe_wait import safe_wait_for
 from src.backend.core.logging import get_logger
 
@@ -69,7 +69,7 @@ if TYPE_CHECKING:
     from collections.abc import Callable
     from pathlib import Path
 
-# S66 M2-#8: SkillSpec (Pydantic model) extracted в :mod:`core.ai.skill_spec`.
+# SkillSpec (Pydantic model) extracted в :mod:`core.ai.skill_spec`.
 # Re-export ниже для backward-compat public API.
 __all__ = ("SkillRegistry", "SkillSpec")
 
@@ -77,7 +77,7 @@ __all__ = ("SkillRegistry", "SkillSpec")
 class SkillRegistry:
     """Реестр AI skills (TOML manifest + Python decorator sov).
 
-    Scaffold S26 W5 (ADR-NEW-22). Sov с :mod:`services.ai.tools.registry`
+    Scaffold (ADR-NEW-22). Sov с :mod:`services.ai.tools.registry`
     (existing ``@agent_tool``) — backward-compat сохранён.
 
     Lookup:
@@ -177,7 +177,7 @@ class SkillRegistry:
             ``typing.get_type_hints``.
 
         Raises:
-            NotImplementedError: S26 W5 — bridge с existing registry.
+            NotImplementedError: — bridge с existing registry.
 
         """
         del func
@@ -422,7 +422,7 @@ class SkillRegistry:
         # Module-whitelist check (S2 fix V21 pattern — same as
         # CallFunctionProcessor._validate_module_whitelist).
         #
-        # S177 #5 (lockjaw-vision-rocket.md): убран MVP-skip — теперь
+        # (lockjaw-vision-rocket.md): убран MVP-skip — теперь
         # если ``call_function_whitelist_strict`` flag включён и caller
         # НЕ передал whitelist, raise PermissionError (вместо silent
         # best-effort skip).
@@ -438,7 +438,7 @@ class SkillRegistry:
                     getattr(feature_flags, "call_function_whitelist_strict", True)
                 )
             except (ImportError, AttributeError, RuntimeError) as ff_exc:
-                # cycle-9/D-AUDIT-988: narrow exceptions + observability.
+                # D-AUDIT-988: narrow exceptions + observability.
                 # ImportError — features module missing, AttributeError —
                 # config not initialized, RuntimeError — feature_flags
                 # unavailable.
@@ -496,7 +496,7 @@ class SkillRegistry:
         """
         # ponytail: simplest implementation — just re-load from all known plugins
         try:
-            # Cycle 33 AI1 fix: resolve extensions dir robustly.
+            # AI1 fix: resolve extensions dir robustly.
             # Previously hardcoded Path("extensions") — fails in packaged
             # deployments where cwd != repo root.
             extensions_dir = self._resolve_extensions_dir()
@@ -513,7 +513,7 @@ class SkillRegistry:
 
     @staticmethod
     def _resolve_extensions_dir() -> Path | None:
-        """Cycle 33 AI1: robust resolution of the extensions directory.
+        """AI1: robust resolution of the extensions directory.
 
         Search order:
         1. ``SKILL_EXTENSIONS_DIR`` env var (explicit override)
@@ -585,7 +585,7 @@ class SkillRegistry:
                     UnicodeDecodeError,
                     AttributeError,
                 ) as schema_exc:
-                    # cycle-9/D-AUDIT-996: narrow exceptions + observability.
+                    # D-AUDIT-996: narrow exceptions + observability.
                     # OSError — schema read failure, ValueError/JSONDecodeError
                     # — invalid JSON, UnicodeDecodeError — bad encoding,
                     # AttributeError — schema_path API change.
@@ -674,7 +674,7 @@ class SkillRegistry:
                             InputModel = create_model("Input", **fields)
                             tool_kwargs["args_schema"] = InputModel
                 except (TypeError, ValueError, KeyError, AttributeError) as schema_exc:
-                    # cycle-9/D-AUDIT-997: narrow exceptions + observability.
+                    # D-AUDIT-997: narrow exceptions + observability.
                     # TypeError — wrong prop_type, ValueError — invalid
                     # schema, KeyError — missing required key, AttributeError
                     # — schema API change.
@@ -729,7 +729,7 @@ class SkillRegistry:
                     UnicodeDecodeError,
                     AttributeError,
                 ) as schema_exc:
-                    # cycle-9/D-AUDIT-998: narrow exceptions + observability
+                    # D-AUDIT-998: narrow exceptions + observability
                     # (mirror D-AUDIT-996 для openai_tools path).
                     logger.debug(
                         "skill_registry.openai_schema_load_failed: skill_id=%s error=%s",

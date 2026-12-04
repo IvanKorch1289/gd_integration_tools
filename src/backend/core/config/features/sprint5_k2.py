@@ -1,12 +1,12 @@
-"""Sprint 5 K2 Resilience+Perf feature-flags (T1.3.22 split from core.config.features.__init__).
+"""Resilience+Perf feature-flags (T1.3.22 split from core.config.features.__init__).
 
-Извлечено 5 flags (S38 P1.1 W1 T1.3.22):
-- Sprint 5 K2 Resilience+Perf (5):
-  - inbox_fail_closed (Sprint 5 K2 W3)
-  - tenacity_finalized (Sprint 5 K2 W6)
-  - per_tenant_rate_limit (Sprint 5 K2 W7)
-  - graylog_chain_enabled (Sprint 5 K2 W5)
-  - genai_chain_enabled (Sprint 5 K2 W5)
+Извлечено 5 flags:
+- Resilience+Perf (5):
+  - inbox_fail_closed
+  - tenacity_finalized
+  - per_tenant_rate_limit
+  - graylog_chain_enabled
+  - genai_chain_enabled
 
 NB: ``scheduler_backend: Literal["apscheduler", "temporal"]`` is NOT extracted
 — это config type (выбор SchedulerBackend impl), а не feature-flag, и остаётся
@@ -20,9 +20,9 @@ from pydantic_settings import BaseSettings, SettingsConfigDict
 
 
 class Sprint5K2Flags(BaseSettings):
-    """Sprint 5 K2 Resilience+Perf. Owner: K2 Resilience.
+    """Resilience+Perf. Owner: K2 Resilience.
 
-    Per S38 T1.3.22, извлечено из monolithic ``core.config.features.FeatureFlags``.
+    P, извлечено из monolithic ``core.config.features.FeatureFlags``.
 
     Re-export в ``__init__.py``:
         from src.backend.core.config.features.sprint5_k2 import Sprint5K2Flags
@@ -34,7 +34,7 @@ class Sprint5K2Flags(BaseSettings):
 
     model_config = SettingsConfigDict(env_prefix="FEATURE_", extra="forbid")
 
-    # ─── Sprint 5 — К2 Resilience+Perf ────────────────────────────────────
+    # ─── — К2 Resilience+Perf ────────────────────────────────────
     inbox_fail_closed: bool = Field(
         default=True,
         title="K2 S5 W3: Inbox dedup fail-closed (Redis-error → InboxUnavailable)",

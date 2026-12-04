@@ -1,4 +1,4 @@
-"""HTTP-timeout helper for ``DeadlineBudget`` (Sprint 12 — audit 2026-09-22 P0).
+"""HTTP-timeout helper for ``DeadlineBudget`` (audit 2026-09-22 P0).
 
 Проблема:
     ``httpx``, ``aiohttp`` и другие async HTTP clients принимают ``timeout``

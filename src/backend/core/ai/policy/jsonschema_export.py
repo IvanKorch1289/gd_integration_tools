@@ -1,4 +1,4 @@
-"""S77 W2 — JSON-Schema export для AIPolicySpec (P0-C closure, ADR-0067).
+"""JSON-Schema export для AIPolicySpec (P0-C closure, ADR-0067).
 
 FINAL_REPORT_V2 P0-C: AIPolicySpec нуждается в JSON-Schema export
 для external tools (admin UI form generation, IDE autocomplete,

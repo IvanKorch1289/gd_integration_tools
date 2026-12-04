@@ -27,10 +27,10 @@
     feature-flag, упомянутые в коде через `feature_flags.<name>`, имеют
     запись в этом модуле и соответствующий audit-комментарий.
 
-Package structure (S38 T1.3.0)
+Package structure
 ------------------------------
 Файл мигрирован ``git mv features.py → features/__init__.py`` (2026-06-03,
-T1.3.0). 884 import sites работают без изменений (``from features import X``
+). 884 import sites работают без изменений (``from features import X``
 эквивалентно ``from features/__init__.py import X``).
 
 Planned subdomain layout (T1.3.1+, итеративно по 1 домену за PR):
@@ -144,7 +144,7 @@ class FeatureFlags(
     После закрытия Wave и подтверждения staging-smoke owner-команда переводит
     flag в default-ON в отдельном PR с обновлением audit-комментария.
 
-    Composition (S38 P1.1 W1 — 22 mixins after T1.3.24 sprint19_ai):
+    Composition (22 mixins after T1.3.24 sprint19_ai):
     - AuthFlags (K1 — Auth: 2 fields, T1.3.1 → features/auth.py)
     - SecurityFlags (K1 — Secrets & Vault: 1 field, T1.3.2 → features/security.py)
     - ObservabilityFlags (K1 Tracing + K8 Audit: 2 fields, T1.3.4 → features/observability.py)
@@ -152,31 +152,31 @@ class FeatureFlags(
     - PluginsFlags (K9 Extensions + T3 S7: 2 fields, T1.3.13 → features/plugins.py)
     - WorkflowFlags (K4 — Workflow: 4 fields, T1.3.6 → features/workflow.py)
     - AIFlags (K6 — AI: 9 fields, T1.3.7 → features/ai.py)
-    - AIRAGFlags (Sprint 11 AI/RAG Completion + Sprint 12 Workflow Enhancement:
+    - AIRAGFlags (AI/RAG Completion + Workflow Enhancement:
       29 fields, T1.3.18 → features/ai_rag.py)
     - DSLFlags (K5 DSL + K3 sources: 12 fields, T1.3.8 → features/dsl.py)
-    - ExperimentalFlags (K7 EventBus + Sprint 4/5/7 T5 + K1 Plugin: 7 fields, T1.3.9 → features/experimental.py)
-    - InfrastructureFlags (Sprint 5 K4 AI+RAG + K5 Frontend + Sprint 8 Rule Engine + HTTP/3 +
-      Sprint 9 GAP closure + Sprint 10 DSL Blueprint: 26 fields, T1.3.17 → features/infrastructure.py)
+    - ExperimentalFlags (K7 EventBus + /7 T5 + K1 Plugin: 7 fields, T1.3.9 → features/experimental.py)
+    - InfrastructureFlags (AI+RAG + K5 Frontend + Rule Engine + HTTP/3 +
+      GAP closure + DSL Blueprint: 26 fields, T1.3.17 → features/infrastructure.py)
     - ResilienceFlags (K3 Resilience + K8 Storage: 6 fields, T1.3.10 → features/resilience.py)
-    - BillingFlags (Sprint 7 K1 per-tenant + K9 Extensions: 4 fields, T1.3.11 → features/billing.py)
-    - Sprint5Flags (Sprint 5 K1 Security + K2 DLQ: 4 fields, T1.3.12 → features/sprint5.py)
-    - Sprint5K2Flags (Sprint 5 K2 Resilience+Perf: 5 fields, T1.3.22 → features/sprint5_k2.py)
-    - Sprint5DSLFlags (Sprint 5 K3 DSL+Workflow: 25 fields, T1.3.16 → features/sprint5_dsl.py)
-    - Sprint6Flags (Sprint 6 K1 Security + K2 Resilience+Perf + K3 DSL+Workflow +
+    - BillingFlags (per-tenant + K9 Extensions: 4 fields, T1.3.11 → features/billing.py)
+    - Sprint5Flags (Security + K2 DLQ: 4 fields, T1.3.12 → features/sprint5.py)
+    - Sprint5K2Flags (Resilience+Perf: 5 fields, T1.3.22 → features/sprint5_k2.py)
+    - Sprint5DSLFlags (DSL+Workflow: 25 fields, T1.3.16 → features/sprint5_dsl.py)
+    - Sprint6Flags (Security + K2 Resilience+Perf + K3 DSL+Workflow +
       K4 AI+Quality + K5 Frontend+Chaos: 20 fields, T1.3.14 → features/sprint6.py;
       один K2-batching flag удалён в S4.1 YAGNI — см. git-log)
-    - Sprint7Flags (Sprint 7 K4 AI+RAG + K3 DSL+Workflow: 5 fields, T1.3.15 → features/sprint7.py)
-    - Sprint19AIFlags (Sprint 19 K1 Security + K2 Resilience + K4 AI/RAG + K5 Frontend/DX:
+    - Sprint7Flags (AI+RAG + K3 DSL+Workflow: 5 fields, T1.3.15 → features/sprint7.py)
+    - Sprint19AIFlags (Security + K2 Resilience + K4 AI/RAG + K5 Frontend/DX:
       11 fields, T1.3.24 → features/sprint19_ai.py)
-    - Sprint19DXFlags (Sprint 19 DSL+AI Extensions + DX first 12 of 23 fields:
+    - Sprint19DXFlags (DSL+AI Extensions + DX first 12 of 23 fields:
       12 fields, T1.3.23 → features/sprint19_dx.py)
-    - Sprints1821Flags (Sprint 18 Operational+Security GAP + Sprint 21 Resilience & Multi-tenancy:
+    - Sprints1821Flags (Operational+Security GAP + Resilience & Multi-tenancy:
       18 fields, T1.3.20 → features/sprints_18_21.py)
-    - Sprints2427Flags (Sprint 24 K4 AI Safety + Sprint 25 K4 AI Gateway+Policy + Sprint 26 K4 Prompts+Skills + Sprint 27 K2/K3 Agent DSL+MCP+Audit: 13 fields, T1.3.21 → features/sprints_24_27.py)
+    - Sprints2427Flags (AI Safety + AI Gateway+Policy + Prompts+Skills + Agent DSL+MCP+Audit: 13 fields, T1.3.21 → features/sprints_24_27.py)
     - BaseSettingsWithLoader (settings + YAML loader)
     Total extracted: 145 flags (out of 229 total).
-    Remaining: 102 flags в __init__.py (Sprint 15/17/19 + etc).
+    Remaining: 102 flags в __init__.py (19 + etc).
     T1.3.19+ future domains: ai_advanced.py, observability_advanced.py, etc.
     """
 
@@ -185,69 +185,69 @@ class FeatureFlags(
         env_prefix="FEATURE_", extra="forbid", validate_default=True
     )
 
-    # K2 — Net & WAF fields (metering_per_host, waf_outbound_via_facade) —
+    # Net & WAF fields (metering_per_host, waf_outbound_via_facade)
     # extracted в features/net.py::NetFlags (T1.3.5). connection_reuse_manager
     # удалён в Round 51 (vaporware — класс не реализован, S204 retro-audit B21).
     # Наследуются через multiple inheritance. См. class FeatureFlags(...).
 
-    # K4 — Workflow fields (workflow_legacy_disabled, workflow_yaml_round_trip,
+    # Workflow fields (workflow_legacy_disabled, workflow_yaml_round_trip,
     # workflow_bpmn_import, workflow_gateways_enabled) — extracted в
     # features/workflow.py::WorkflowFlags (T1.3.6). Наследуются через
     # multiple inheritance. См. class FeatureFlags(...).
 
-    # K5 — DSL fields (frontend_schema_registry_ui, frontend_action_bus_ui,
+    # DSL fields (frontend_schema_registry_ui, frontend_action_bus_ui,
     # dsl_processor_registry_strict, dsl_route_hot_reload, lsp_server_published,
     # admin_marketplace_endpoints, dsl_visual_editor_enabled) +
-    # K3 — sources (builder_source_sugar, service_toml_loader,
+    # sources (builder_source_sugar, service_toml_loader,
     # graphql_subscription_source, email_imap_source, notification_dsl_enabled)
     # — extracted в features/dsl.py::DSLFlags (T1.3.8). Наследуются через
     # multiple inheritance. См. class FeatureFlags(...).
 
-    # K3 — Resilience & Scaling + K8 Storage fields — extracted в
+    # Resilience & Scaling + K8 Storage fields — extracted в
     # features/resilience.py::ResilienceFlags (T1.3.10). Наследуются
     # через multiple inheritance. См. class FeatureFlags(...).
 
-    # K7 — EventBus + Sprint 4 + Sprint 7 T5 + K1 Plugin semver +
-    # Sprint 5 K5 Frontend fields — extracted в
+    # EventBus + Plugin semver +
+    # Frontend fields — extracted в
     # features/experimental.py::ExperimentalFlags (T1.3.9). Наследуются
     # через multiple inheritance. См. class FeatureFlags(...).
 
-    # K1 — Tracing + K8 — Audit (см. observability.py comment выше)
+    # Tracing + K8 — Audit (см. observability.py comment выше)
 
-    # K1 — Tracing & Observability fields (tracing_baggage_strict) +
-    # K8 — Audit & ClickHouse fields (audit_clickhouse_enabled) — extracted в
+    # Tracing & Observability fields (tracing_baggage_strict) +
+    # & ClickHouse fields (audit_clickhouse_enabled) — extracted в
     # features/observability.py::ObservabilityFlags (T1.3.4). Наследуются
     # через multiple inheritance. См. class FeatureFlags(AuthFlags,
     # SecurityFlags, ObservabilityFlags, BaseSettingsWithLoader).
 
-    # Sprint 7 K1 per-tenant billing/quotas + K9 — Extensions fields —
+    # per-tenant billing/quotas + K9 — Extensions fields
     # extracted в features/billing.py::BillingFlags (T1.3.11). Наследуются
     # через multiple inheritance. См. class FeatureFlags(...).
 
-    # K1 — Plugin semver (plugin_semver_strict) +
-    # Sprint 7 T5 OpenFeature (openfeature_external) — extracted в
+    # Plugin semver (plugin_semver_strict) +
+    # OpenFeature (openfeature_external) — extracted в
     # features/experimental.py::ExperimentalFlags (T1.3.9). См. comment
     # выше в EventBus block.
 
-    # K1 — Auth fields (auth_mtls_client) — extracted в
+    # Auth fields (auth_mtls_client) — extracted в
     # features/auth.py::AuthFlags (T1.3.1). Наследуются через multiple
     # inheritance. См. class FeatureFlags(AuthFlags, BaseSettingsWithLoader).
-    # NOTE (S68 W1): auth_joserfc field удалён (S67 W2 сделал flag no-op
+    # NOTE: auth_joserfc field удалён (сделал flag no-op
     # после deletion ``jwt_backend_joserfc.py`` shim). TD-S67-feature-flag-deprecation.
 
-    # Sprint 5 K1 Security + K2 DLQ fields — extracted в
+    # Security + K2 DLQ fields — extracted в
     # features/sprint5.py::Sprint5Flags (T1.3.12). Наследуются через
     # multiple inheritance. См. class FeatureFlags(...).
 
-    # K9 — Plugins fields (extensions_credit_workflow, credit_pipeline_v2) —
+    # Plugins fields (extensions_credit_workflow, credit_pipeline_v2)
     # extracted в features/plugins.py::PluginsFlags (T1.3.13). Наследуются
     # через multiple inheritance. См. class FeatureFlags(...).
 
-    # ─── Sprint 5 — К1 Security ───────────────────────────────────────────
+    # ─── — К1 Security ───────────────────────────────────────────
     # dlq_replay_rbac + inbox_audit_pii_mask — extracted в
     # features/sprint5.py::Sprint5Flags (T1.3.12). См. comment выше.
 
-    # ─── Sprint 5 — К2 Resilience+Perf ─────────────────────────────────────
+    # ─── — К2 Resilience+Perf ─────────────────────────────────────
     # 5 bool fields (inbox_fail_closed, tenacity_finalized, per_tenant_rate_limit,
     # graylog_chain_enabled, genai_chain_enabled) — extracted в
     # features/sprint5_k2.py::Sprint5K2Flags (T1.3.22). Наследуются
@@ -266,49 +266,49 @@ class FeatureFlags(
         ),
     )
 
-    # Sprint 5 — К3 DSL+Workflow fields — extracted в
+    # К3 DSL+Workflow fields — extracted в
     # features/sprint5_dsl.py::Sprint5DSLFlags (T1.3.16). Наследуются
     # через multiple inheritance. См. class FeatureFlags(...).
 
-    # Sprint 5 K4 AI+RAG (9 fields) — extracted в features/infrastructure.py::InfrastructureFlags
+    # AI+RAG (9 fields) — extracted в features/infrastructure.py:InfrastructureFlags
     # (T1.3.17). Наследуются через multiple inheritance. См. class FeatureFlags(...).
 
-    # Sprint 5 K5 Frontend (3 fields) — extracted в features/infrastructure.py::InfrastructureFlags
+    # Frontend (3 fields) — extracted в features/infrastructure.py:InfrastructureFlags
     # (T1.3.17). Наследуются через multiple inheritance. См. class FeatureFlags(...).
 
-    # Sprint 10 DSL Blueprint (5 fields) — extracted в features/infrastructure.py::InfrastructureFlags
+    # DSL Blueprint (5 fields) — extracted в features/infrastructure.py:InfrastructureFlags
     # (T1.3.17). Наследуются через multiple inheritance. См. class FeatureFlags(...).
 
-    # ─── Sprint 15 — DX Tooling + Innovation + Sprint 17 GAP P0 Closure ───
+    # ─── — DX Tooling + Innovation + GAP P0 Closure ───
     # 17 flags (5 + 12) extracted в features/sprints_15_17.py::Sprints1517Flags
     # (T1.3.19). Наследуются через multiple inheritance. См. class FeatureFlags(...).
 
-    # Sprint 21 fields — extracted в features/sprints_18_21.py::Sprints1821Flags (T1.3.20).
+    # fields — extracted в features/sprints_18_21.py:Sprints1821Flags (T1.3.20).
 
-    # ─── K4 — Sprint 24-27 (S24 AI Safety + S25 AI Gateway/Policy + S26 Prompts/Skills + S27 Agent DSL/MCP/Audit) ───
-    # 13 fields extracted в features/sprints_24_27.py::Sprints2427Flags (S38 T1.3.21). Наследуются через multiple inheritance.
+    # ─── — (AI Safety + AI Gateway/Policy + Prompts/Skills + Agent DSL/MCP/Audit) ───
+    # 13 fields extracted в features/sprints_24_27.py:Sprints2427Flags. Наследуются через multiple inheritance.
     # См. class FeatureFlags(..., Sprints2427Flags, ...).
 
-    # Sprint 18 fields — extracted в features/sprints_18_21.py::Sprints1821Flags (T1.3.20).
+    # fields — extracted в features/sprints_18_21.py:Sprints1821Flags (T1.3.20).
 
-    # ─── Sprint 19 — DSL+AI Extensions + DX ────────────────────────────────
-    # Sprint 19 DSL+AI Extensions + DX — first 12 of 23 fields extracted в
-    # features/sprint19_dx.py::Sprint19DXFlags (S38 T1.3.23). Наследуются
+    # ─── — DSL+AI Extensions + DX ────────────────────────────────
+    # DSL+AI Extensions + DX — first 12 of 23 fields extracted в
+    # features/sprint19_dx.py:Sprint19DXFlags. Наследуются
     # через multiple inheritance. См. class FeatureFlags(..., Sprint19DXFlags, ...).
-    # Remaining 11 Sprint 19 fields (K1 Security + K2 Resilience + K4 AI/RAG + K5 Frontend/DX):
+    # Remaining 11 fields (K1 Security + K2 Resilience + K4 AI/RAG + K5 Frontend/DX):
     # adaptive_timeout_enabled, multi_replica_failover, vault_zero_downtime_rotation,
     # manage_py_diagnose, current_frames_fallback, adaptive_rag_strategy_enabled,
     # ai_safety_capability_unify, prod_hot_reload_disable, dsl_usage_audit_enabled,
     # admin_react_mvp, quick_wins_pack — extracted в features/sprint19_ai.py (T1.3.24).
 
-    # ─── Sprint 19 — вторая половина (K1 Security + K2 Resilience + K4 AI/RAG + K5 Frontend/DX) ──
+    # ─── — вторая половина (K1 Security + K2 Resilience + K4 AI/RAG + K5 Frontend/DX) ──
     # 11 bool fields (adaptive_timeout_enabled, multi_replica_failover, vault_zero_downtime_rotation,
     # manage_py_diagnose, current_frames_fallback, adaptive_rag_strategy_enabled,
     # ai_safety_capability_unify, prod_hot_reload_disable, dsl_usage_audit_enabled,
     # admin_react_mvp, quick_wins_pack) — extracted в
     # features/sprint19_ai.py::Sprint19AIFlags (T1.3.24). Наследуются через
     # multiple inheritance. См. class FeatureFlags(..., Sprint19AIFlags, ...).
-    # (Владение wave: S19 W1..W22 из K1/K2/K4/K5; подробное распределение — в sprint19_ai.py.)
+    # (Владение wave: ..W22 из K1/K2/K4/K5; подробное распределение — в sprint19_ai.py.)
 
 
 feature_flags = FeatureFlags()

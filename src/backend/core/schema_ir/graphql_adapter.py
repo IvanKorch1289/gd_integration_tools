@@ -1,4 +1,4 @@
-"""GraphQL adapter для CanonicalActionIR (Sprint 9).
+"""GraphQL adapter для CanonicalActionIR.
 
 Generates GraphQL SDL (Schema Definition Language) из CanonicalActionIR.
 
@@ -17,7 +17,7 @@ Generates GraphQL SDL (Schema Definition Language) из CanonicalActionIR.
     sdl = adapter.to_sdl(ir)
     # type Mutation { order_create(input: OrderCreateInput!): OrderCreateResponse! }
 
-Sprint 9: foundation. Production: Strawberry integration с schema-first.
+foundation. Production: Strawberry integration с schema-first.
 """
 
 from __future__ import annotations

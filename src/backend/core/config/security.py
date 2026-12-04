@@ -175,9 +175,9 @@ class SecureSettings(BaseSettingsWithLoader):
     def _forbid_wildcard_in_prod(cls, value: list[str]) -> list[str]:
         """В prod-окружении запрещён '*' — требуется явный whitelist.
 
-        cycle-9/D-AUDIT-902 fix: canonical env var — APP_ENVIRONMENT.
+        D-AUDIT-902 fix: canonical env var — APP_ENVIRONMENT.
         Старые APP_ENV / ENVIRONMENT оставлены для backward-compat;
-        при их использовании эмитится DeprecationWarning (cycle-10
+        при их использовании эмитится DeprecationWarning (
         планирует их полное удаление).
         """
         import warnings as _warnings
@@ -204,7 +204,7 @@ class SecureSettings(BaseSettingsWithLoader):
 
     @model_validator(mode="after")
     def _forbid_wildcard_with_credentials(self) -> SecureSettings:
-        """Cycle 25 S1: never allow wildcard origin WITH credentials enabled.
+        """never allow wildcard origin WITH credentials enabled.
 
         Browsers reject this combination, but misconfiguration can leak
         credentials via CSRF. Block at model-level (not just diagnostic).
@@ -232,7 +232,7 @@ class SecureSettings(BaseSettingsWithLoader):
         description="Эндпоинты, доступные только для администраторов",
         examples=["/admin/users", "/admin/logs"],
     )
-    # P0 (cycle 7, production-grade plan): admin роли для API key holder.
+    # P0: admin роли для API key holder.
     # Раньше был hardcoded в api_key.py:107-115. Сейчас configurable per-deployment
     # (default сохранён для backward-compat). Позволяет тонко настраивать
     # security model (например, в production только super_admin, в dev — все).
@@ -250,7 +250,7 @@ class SecureSettings(BaseSettingsWithLoader):
     @field_validator("api_key_admin_roles", mode="before")
     @classmethod
     def _parse_api_key_admin_roles(cls, value: Any) -> list[str]:
-        """Парсинг comma-separated string из env (P0 cycle 7).
+        """Парсинг comma-separated string из env (P0).
 
         Pydantic-settings v2 не парсит list из comma-separated автоматически;
         принимает только JSON (например ``'["operator"]'``). Этот validator
@@ -275,7 +275,7 @@ class SecureSettings(BaseSettingsWithLoader):
         examples=[60, 300],
     )
 
-    # V9 (S183 W4): HMAC-секреты для входящих webhooks. Ключ — prefix пути
+    # V9: HMAC-секреты для входящих webhooks. Ключ — prefix пути
     # (например "/webhooks/stripe"), значение — shared secret отправителя.
     # Пустой dict отключает WebhookSignatureMiddleware в prod (безопасный default).
     # ADR-0378: значения — реальные секреты, поэтому поле скрыто из repr,

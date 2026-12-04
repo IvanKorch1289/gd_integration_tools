@@ -1,4 +1,4 @@
-"""RouteContract — declarative spec + validation (Wave 1 P0 #25)."""
+"""RouteContract — declarative spec + validation."""
 
 from __future__ import annotations
 

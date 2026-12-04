@@ -1,4 +1,4 @@
-"""Data Lineage Graph — pure-Python implementation (Wave 4 #73).
+"""Data Lineage Graph — pure-Python implementation.
 
 Использует dict-based adjacency list для O(V+E) traversal.
 """

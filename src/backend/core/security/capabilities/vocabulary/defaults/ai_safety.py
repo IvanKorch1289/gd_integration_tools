@@ -1,6 +1,6 @@
-"""AI Safety capabilities registration (S50 M2-#5 split).
+"""AI Safety capabilities registration.
 
-Извлечено из defaults.py. Sprint 24 AI Safety Hardening (ADR-NEW-16/17/18).
+Извлечено из defaults.py. AI Safety Hardening (ADR-NEW-16/17/18).
 """
 
 from __future__ import annotations
@@ -13,7 +13,7 @@ from src.backend.core.security.capabilities.vocabulary.vocabulary import (
 
 
 def register(vocab: CapabilityVocabulary) -> None:
-    """Register Sprint 24 AI Safety Hardening capabilities."""
+    """Register AI Safety Hardening capabilities."""
     dot_glob = GlobScopeMatcher()
 
     vocab.register(

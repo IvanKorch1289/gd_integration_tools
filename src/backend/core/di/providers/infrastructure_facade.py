@@ -1,6 +1,6 @@
 """Backward-compat shim — re-exports from :mod:`infrastructure_locator`.
 
-S31 Task 5: ``infrastructure_facade.py`` renamed to ``infrastructure_locator.py``
+``infrastructure_facade.py`` renamed to ``infrastructure_locator.py``
 because the module is a **service locator**, not a capability-checked facade
 (unlike StorageFacade/AuthFacade/EventBusFacade). The old name was misleading.
 
@@ -19,7 +19,7 @@ import warnings
 from typing import TYPE_CHECKING, Any
 
 if TYPE_CHECKING:
-    # S3.5: type-only declarations for the top-10 most-used providers
+    # type-only declarations for the top-10 most-used providers
     # (см. tests/unit/core/di/providers/test_top10_providers_typing.py).
     # Runtime-резолв остаётся через ``__getattr__`` (generic re-export shim),
     # но mypy/IDE видят конкретные сигнатуры для самых частых имён.
@@ -38,7 +38,7 @@ if TYPE_CHECKING:
     get_elasticsearch_client_class: Callable[[], type[Any]]
     get_object_storage_class: Callable[[], type[Any]]
 
-# Emit DeprecationWarning on import (cycle 31 S31 Task 5)
+# Emit DeprecationWarning on import
 warnings.warn(
     "src.backend.core.di.providers.infrastructure_facade is DEPRECATED "
     "(renamed to infrastructure_locator in S31 Task 5 — module is a "
@@ -50,7 +50,7 @@ warnings.warn(
 
 
 # Re-export everything from the canonical location using __getattr__ lazy proxy.
-# S3.5: ``Any`` сохранён by design — модуль является generic re-export shim
+# ``Any`` сохранён by design — модуль является generic re-export shim
 # для всех 90+ символов ``infrastructure_locator`` (51 import site + monkeypatch
 # string paths). Narrowing типа тут лишил бы смысла сам шаблон ленивого
 # реэкспорта. Точечные narrowed-объявления для top-10 most-used providers
@@ -64,7 +64,7 @@ def __getattr__(name: str) -> Any:
     Returns:
         ``Any``: значение атрибута ``infrastructure_locator.<name>`` или
         raise ``AttributeError`` при его отсутствии. ``Any`` — единственный
-        честный тип для generic re-export shim (S3.5).
+        честный тип для generic re-export shim.
     """
     from src.backend.core.di.providers import infrastructure_locator
 
@@ -78,7 +78,7 @@ def __dir__() -> list[str]:
     return sorted(dir(infrastructure_locator))
 
 
-# Cycle 115: __all__ intentionally omitted — this module proxies all
+# __all__ intentionally omitted — this module proxies all
 # names via __getattr__ above, so static linters cannot resolve the
 # symbols (F822 false positives). After Cycle 115 migration, no
 # production code imports from infrastructure_facade directly anymore,

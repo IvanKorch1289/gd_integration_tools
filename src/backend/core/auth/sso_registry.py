@@ -1,4 +1,4 @@
-"""SsoRegistry (Sprint 125 W2) — per-tenant IdP configuration registry.
+"""SsoRegistry — per-tenant IdP configuration registry.
 
 Per ADR-0054 §2: ``secret/data/sso/<tenant>/idp`` в Vault.
 Per ADR-0054 §2: read-through cache с TTL 300 сек.
@@ -195,7 +195,7 @@ class SsoRegistry:
 
         Создание нового lock вне атомарной операции безопасно
         (asyncio.Lock creation не имеет side effects) — см. обсуждение
-        S48 W2 (P0 swarm-48 backlog #3): ранее использовался
+        (P0 swarm-48 backlog #3): ранее использовался
         ``self._global_lock``, но он был dead code (нигде не awaited).
         Удалён для устранения race-condition risk без реальной защиты.
         """

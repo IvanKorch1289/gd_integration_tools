@@ -1,4 +1,4 @@
-"""WebSocket service settings (S163 W13).
+"""WebSocket service settings.
 
 Ранее WS не имел settings вообще — `ws_handler.py` использовал хардкод
 без timeout/heartbeat/concurrent-limit. Per R-V15-14 connection pool
@@ -33,7 +33,7 @@ class WSSettings(BaseSettingsWithLoader):
         * heartbeat interval (auto-ping для keepalive)
         * max message size (защита от OOM)
 
-    Per-route override через ``route.toml::[transport.ws]`` (S163 W14).
+    Per-route override через ``route.toml:[transport.ws]``.
     """
 
     yaml_group: ClassVar[str] = "websocket"
@@ -67,7 +67,7 @@ class WSSettings(BaseSettingsWithLoader):
         description="Максимальный размер одного WS-сообщения (bytes).",
     )
 
-    # ── Rate limiting (S164 W36) ────────────────────────────────────
+    # ── Rate limiting ────────────────────────────────────
 
     rate_limit_per_minute: int = Field(
         default=600,
@@ -83,7 +83,7 @@ class WSSettings(BaseSettingsWithLoader):
         "rate_limit_per_minute.",
     )
 
-    # ── Auth (S172 M1.1) ─────────────────────────────────────────────
+    # ── Auth ─────────────────────────────────────────────
 
     require_auth: bool = Field(
         default=True,
@@ -111,7 +111,7 @@ class WSSettings(BaseSettingsWithLoader):
         ),
     )
 
-    # ── Origin check (S48 M1 W14, CSWSH mitigation, RFC 6455 §1.6) ──────
+    # ── Origin check (CSWSH mitigation, RFC 6455 §1.6) ──────
     allowed_origins: list[str] = Field(
         default_factory=lambda: ["https://localhost", "https://127.0.0.1"],
         description=(

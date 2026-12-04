@@ -1,4 +1,4 @@
-"""PipelineStepsMixin package (S56 W2 decomp from gateway_pipeline_mixin.py 620 LOC).
+"""PipelineStepsMixin package.
 
 15 methods decomposed в 5 mixin files:
 - ``policy_mixin.py`` (3): policy + capability checks
@@ -47,21 +47,15 @@ if TYPE_CHECKING:
     pass
 
 
-from src.backend.core.ai.gateway_pipeline_mixin.input_mixin import (
-    InputMixin,  # S56 W2: MRO
-)
+from src.backend.core.ai.gateway_pipeline_mixin.input_mixin import InputMixin  # MRO
 from src.backend.core.ai.gateway_pipeline_mixin.llm_mixin import (
-    LlmInvocationMixin,  # S56 W2: MRO
+    LlmInvocationMixin,  # MRO
 )
 from src.backend.core.ai.gateway_pipeline_mixin.observability_mixin import (
-    ObservabilityMixin,  # S56 W2: MRO
+    ObservabilityMixin,  # MRO
 )
-from src.backend.core.ai.gateway_pipeline_mixin.output_mixin import (
-    OutputMixin,  # S56 W2: MRO
-)
-from src.backend.core.ai.gateway_pipeline_mixin.policy_mixin import (
-    PolicyMixin,  # S56 W2: MRO
-)
+from src.backend.core.ai.gateway_pipeline_mixin.output_mixin import OutputMixin  # MRO
+from src.backend.core.ai.gateway_pipeline_mixin.policy_mixin import PolicyMixin  # MRO
 
 __all__ = ("PipelineStepsMixin",)
 
@@ -71,7 +65,7 @@ class PipelineStepsMixin(
 ):
     """AI Gateway Pipeline Steps (5 mixins = 15 methods)."""
 
-    # S141 W2: declared so tests can instantiate PipelineStepsMixin()
+    # declared so tests can instantiate PipelineStepsMixin
     # directly and set facade-provided attrs (mixin files use
     # __slots__ = () which forbids instance attrs by default).
     __slots__ = (

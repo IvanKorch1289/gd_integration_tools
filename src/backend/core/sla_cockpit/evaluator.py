@@ -1,4 +1,4 @@
-"""SLO evaluator — measures actual vs SLO (Wave 4 #74)."""
+"""SLO evaluator — measures actual vs SLO."""
 
 from __future__ import annotations
 
@@ -211,7 +211,7 @@ class SLOEvaluator:
 
 @dataclass(slots=True)
 class SLOPeriodReport:
-    """Aggregated SLO report over a period (Wave 175+ P1.3).
+    """Aggregated SLO report over a period.
 
     Attributes:
         slo_id: SLO identifier.

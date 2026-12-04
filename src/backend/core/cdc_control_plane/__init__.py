@@ -1,4 +1,4 @@
-"""CDC Control Plane Simulator (Wave 4 #34).
+"""CDC Control Plane Simulator.
 
 Проблема (DEEP_AUDIT):
     Слоты/lag/offset управляются вручную в production:

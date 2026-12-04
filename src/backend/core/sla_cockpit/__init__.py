@@ -1,4 +1,4 @@
-"""SLA/SLO Management Cockpit (Wave 4 #74).
+"""SLA/SLO Management Cockpit.
 
 Проблема:
     SLO определяется per-tenant/per-route (latency, availability, error rate),

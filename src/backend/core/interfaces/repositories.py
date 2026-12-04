@@ -1,6 +1,5 @@
 """Минимальные протоколы для репозиториев.
 
-Wave 6.2: создано для устранения layer-violations в services/core/*,
 которые ранее напрямую импортировали `infrastructure.repositories.*`.
 
 Цель: services-слой должен зависеть только от Protocol, конкретные
@@ -56,7 +55,7 @@ class RepositoryProtocol(Protocol):
     async def get_paginated(self, *args: Any, **kwargs: Any) -> Any:
         """Получить страницу записей с пагинацией.
 
-        Cycle 172 (Wave 4.1): метод отсутствовал в протоколе, хотя
+        метод отсутствовал в протоколе, хотя
         ``services/core/base/crud_mixin.py`` вызывает
         ``self.repo.get_paginated(...)`` — сервисный слой зависел от
         недекларированной поверхности.
@@ -66,7 +65,7 @@ class RepositoryProtocol(Protocol):
     async def count(self, *args: Any, **kwargs: Any) -> Any:
         """Получить количество записей в таблице.
 
-        Cycle 172 (Wave 4.1): отсутствовал в протоколе, хотя
+        отсутствовал в протоколе, хотя
         реализация ``SQLAlchemyRepository.count`` существует и является
         частью публичной поверхности репозитория.
         """
@@ -75,7 +74,7 @@ class RepositoryProtocol(Protocol):
     async def bulk_create(self, *args: Any, **kwargs: Any) -> Any:
         """Массово вставить записи одним INSERT.
 
-        Cycle 172 (Wave 4.1): отсутствовал в протоколе, хотя
+        отсутствовал в протоколе, хотя
         ``SQLAlchemyRepository.bulk_create`` реализован.
         """
         ...

@@ -1,6 +1,6 @@
 """Resilience patterns — graceful degradation, retry, breaker, rate-limiter, bulkhead.
 
-Sprint 1 V16 Single-Entry: пакет образован из бывшего файла-модуля
+V16 Single-Entry: пакет образован из бывшего файла-модуля
 ``core/resilience.py``. Существующие импорты ``from src.backend.core.resilience
 import X`` остаются валидными за счёт re-export'ов.
 
@@ -21,7 +21,7 @@ import X`` остаются валидными за счёт re-export'ов.
 
 Примечание (D-AUDIT-9601 follow-up): ранее существовавший
 ``unified_rate_limiter.py`` (``UnifiedRateLimiter`` + ``RateLimitResult``)
-удалён в 2026-08-12 — facade scaffold (S174) не имел production callsites,
+удалён в 2026-08-12 — facade scaffold не имел production callsites,
 содержал fail-OPEN fallback при ошибке DI (``allowed=True`` при
 Exception), что является security risk. DSL/extensions продолжают
 использовать канонический ``RateLimiter`` Protocol через
@@ -105,7 +105,7 @@ if TYPE_CHECKING:  # pragma: no cover — только для статическ
 
 #: Имя символа → подмодуль пакета. Ленивый re-export (PEP 562).
 #:
-#: Почему лениво, а не eager-импорты (волна 36, локализация KNOWN-01):
+#: Почему лениво, а не eager-импорты (локализация KNOWN-01):
 #: eager-``__init__`` создавал ЦИКЛИЧЕСКИЙ ИМПОРТ:
 #:
 #:   core.resilience.__init__ → core.resilience.rate_limiter

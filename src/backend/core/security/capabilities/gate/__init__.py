@@ -1,4 +1,4 @@
-"""CapabilityGate package (S54 W4 decomp from gate.py 629 LOC).
+"""CapabilityGate package.
 
 17 methods decomposed в 4 mixin files:
 - ``declaration_mixin.py`` (5): declare, revoke, declare_tenant, revoke_tenant, list_allocated_tenant
@@ -31,26 +31,20 @@ from src.backend.core.security.capabilities.policy import (
 )
 from src.backend.core.security.capabilities.vocabulary import (
     CapabilityVocabulary,
-    build_default_vocabulary,  # S79 W2 fix: S54 W4 decomp forgot import
+    build_default_vocabulary,
 )
 
 if TYPE_CHECKING:
     pass
 
-from src.backend.core.security.capabilities.gate.audit_mixin import (
-    AuditMixin,  # S54 W4: MRO
-)
-from src.backend.core.security.capabilities.gate.cache_mixin import (
-    CacheMixin,  # S54 W4: MRO
-)
-from src.backend.core.security.capabilities.gate.check_mixin import (
-    CheckMixin,  # S54 W4: MRO
-)
+from src.backend.core.security.capabilities.gate.audit_mixin import AuditMixin  # MRO
+from src.backend.core.security.capabilities.gate.cache_mixin import CacheMixin  # MRO
+from src.backend.core.security.capabilities.gate.check_mixin import CheckMixin  # MRO
 from src.backend.core.security.capabilities.gate.check_tenant_mixin import (
-    CheckTenantMixin,  # S54 M2-#7: MRO
+    CheckTenantMixin,  # MRO
 )
 from src.backend.core.security.capabilities.gate.declaration_mixin import (
-    DeclarationMixin,  # S54 W4: MRO
+    DeclarationMixin,  # MRO
 )
 
 __all__ = (
@@ -63,7 +57,7 @@ __all__ = (
 )
 
 
-# --- Module-level constants (S54 W4 decomp: preserve original constants) ---
+# --- Module-level constants
 AuditCallback = Callable[[dict[str, object]], None]
 
 _DEFAULT_LRU_SIZE: Final[int] = 1024
@@ -74,14 +68,13 @@ _DEFAULT_LRU_SIZE: Final[int] = 1024
 class CapabilityGate(DeclarationMixin, CheckMixin, CacheMixin, AuditMixin):
     """Capability Gate (4 mixins = 14 methods + 3 core).
 
-    S79 W2 fix: removed ``__slots__ = ()`` (S54 W4 decomp forgot про
-    instance attrs ``_vocabulary`` etc). Same pattern as S74 W4
-    NotebookExecutionService / S76 W3 AIPolicyEnforcer / S76 W4 fix.
+    instance attrs ``_vocabulary`` etc). Same pattern as
+    NotebookExecutionService / AIPolicyEnforcer / fix.
     """
 
     _cache: dict[tuple[str, str, str | None], bool]
     _tenant_cache: dict[tuple[str, str, str, str | None], bool]
-    _lock: Lock  # D-AUDIT-98 (S183 W1.1)
+    _lock: Lock  # D-AUDIT-98
 
     def __init__(
         self,
@@ -101,7 +94,7 @@ class CapabilityGate(DeclarationMixin, CheckMixin, CacheMixin, AuditMixin):
         # Per-tenant LRU cache: (tenant, principal, capability, scope) → bool.
         self._tenant_cache: dict[tuple[str, str, str, str | None], bool] = {}
         self._policy: CapabilityPolicy | None = policy
-        # D-AUDIT-98 (S183 W1.1): guard _cache / _tenant_cache against
+        # D-AUDIT-98: guard _cache / _tenant_cache against
         # grant+revoke races that previously raised
         # "RuntimeError: dictionary changed size during iteration".
         self._lock: Lock = Lock()
@@ -143,7 +136,7 @@ class CapabilityGate(DeclarationMixin, CheckMixin, CacheMixin, AuditMixin):
 def get_capability_gate() -> CapabilityGate:
     """Вернуть process-wide singleton :class:`CapabilityGate`.
 
-    Cycle 172 (Wave 5): функцию импортировал
+    функцию импортировал
     ``src/backend/dsl/engine/processors/agent_dsl/_base.py:207``, но её
     **не существовало** → ``ImportError`` → ``_resolve_capability_gate()``
     возвращал ``None`` → ``_check_capability()`` молча пропускал
@@ -179,7 +172,7 @@ def get_capability_gate() -> CapabilityGate:
     gate = CapabilityGate(vocabulary=build_default_vocabulary())
     # "core" — namespace ядра (DSL-процессоры + platform core-сервисы).
     gate.declare("core", core_capability_refs())
-    # Cycle 172 (Wave 7a): production StorageFacade создаётся с
+    # production StorageFacade создаётся с
     # plugin="system" (composition root, service_setup._register_storage_facade),
     # а DSL-шаги S3 — с plugin=route_id.
     #

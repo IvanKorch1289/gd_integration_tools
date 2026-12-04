@@ -1,4 +1,4 @@
-"""`WorkflowRegistry` — singleton реестр Temporal workflow-классов (cycle 33).
+"""`WorkflowRegistry` — singleton реестр Temporal workflow-классов.
 
 Bridge между Protocol-сигнатурой
 :meth:`WorkflowBackend.replay(workflow_name: str, history: bytes)` и SDK-реальностью
@@ -9,7 +9,7 @@ Bridge между Protocol-сигнатурой
 и надеяться, что temporalio SDK терпимо отнесётся к невалидному входу — что
 является протокольным расхождением (см. ``temporal_backend.replay`` B-10).
 
-Сейчас (Sprint 171, B-10) в кодовой базе ещё нет классов, помеченных
+Сейчас (B-10) в кодовой базе ещё нет классов, помеченных
 ``@workflow.defn`` напрямую (только docstring-упоминания и ссылки в
 emitter.py / versioning.py). Реестр готов принимать их по мере появления;
 bootstrap-сканер в :mod:`app_factory` ищет их на старте.

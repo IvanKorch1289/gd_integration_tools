@@ -1,4 +1,4 @@
-"""Типы и паттерны для AgentSecurityFramework (S187).
+"""Типы и паттерны для AgentSecurityFramework.
 
 Содержит:
 - ``ThreatLevel`` — enum уровней угроз
@@ -6,7 +6,7 @@
 - ``SecurityHook`` / ``SecurityHookFn`` — расширяемая hook-система
 - Базовые regex-паттерны для детекторов
 
-Часть god-object рефакторинга (Round 11, git history).
+Часть god-object рефакторинга (git history).
 Verbatim port из ``agent_security.py`` — никаких упрощений.
 """
 
@@ -131,7 +131,7 @@ SecurityHookFn = Callable[[str, dict[str, Any]], "SecurityDecision"]
 
 @dataclass(slots=True, frozen=True)
 class SecurityHook:
-    """Hook для workflow-specific enforcement (S187).
+    """Hook для workflow-specific enforcement.
 
     Attributes:
         name: Hook name.

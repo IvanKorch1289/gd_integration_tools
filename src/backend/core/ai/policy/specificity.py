@@ -1,11 +1,11 @@
-"""S77 W3 — Per-tenant override с specificity-based resolution (P0-C).
+"""Per-tenant override с specificity-based resolution (P0-C).
 
 FINAL_REPORT_V2 P0-C improvement: current :meth:`PolicyResolver.resolve`
 использует "first match wins" (порядок roots). Это означает что
 specific policy (e.g. ``tenant_pattern="premium*"``) может быть
 override'нут общей (``tenant_pattern="*"``) если общая в roots первая.
 
-S77 W3: :meth:`PolicyResolver.resolve_specific` — выбирает MOST
+meth:`PolicyResolver.resolve_specific` — выбирает MOST
 specific match по specificity score.
 
 **Specificity** (higher = more specific):
@@ -17,7 +17,7 @@ specific match по specificity score.
 Plus: ties resolved by workflow_pattern specificity (same logic).
 
 **Backward-compat**:
-* ``resolve()`` unchanged (first match wins) — pre-S77 callers
+* ``resolve`` unchanged (first match wins) — pre- callers
   unaffected.
 * ``resolve_specific()`` NEW — opt-in для callers которым важна
   precedence (multi-tenant deployments).

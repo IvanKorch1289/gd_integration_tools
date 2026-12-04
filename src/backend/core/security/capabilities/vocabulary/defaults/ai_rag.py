@@ -1,6 +1,6 @@
-"""AI/RAG capabilities registration (S50 M2-#5 split).
+"""AI/RAG capabilities registration.
 
-Извлечено из defaults.py. Sprint 11 AI/RAG Completion.
+Извлечено из defaults.py. AI/RAG Completion.
 """
 
 from __future__ import annotations
@@ -16,7 +16,7 @@ from src.backend.core.security.capabilities.vocabulary.vocabulary import (
 
 
 def register(vocab: CapabilityVocabulary) -> None:
-    """Register Sprint 11 AI/RAG Completion capabilities."""
+    """Register AI/RAG Completion capabilities."""
     exact = ExactAliasMatcher()
     dot_glob = GlobScopeMatcher()
 

@@ -1,4 +1,4 @@
-"""Data Quality Engine — pure-Python implementation (Wave 4 #35)."""
+"""Data Quality Engine — pure-Python implementation."""
 
 from __future__ import annotations
 

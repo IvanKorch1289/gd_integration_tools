@@ -1,6 +1,6 @@
-"""Migration Preview / Dry-run — pure-Python SQL analyzer (Wave 4 #33b).
+"""Migration Preview / Dry-run — pure-Python SQL analyzer (b).
 
-Note: ``migration_safety`` (Wave 4 #33) analyzes Python migration scripts
+Note: ``migration_safety`` analyzes Python migration scripts
 via AST. This module analyzes raw SQL strings (for SQLAlchemy raw SQL,
 sql files, etc.) via pattern matching.
 

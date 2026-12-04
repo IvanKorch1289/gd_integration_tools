@@ -1,4 +1,4 @@
-"""Batch Operations — bounded batch utilities (Wave 4 P2.13).
+"""Batch Operations — bounded batch utilities.
 
 Защита от OOM при bulk операциях (Redis bulk_get/set, ClickHouse insert,
 и т.п.). Каждая batch chunked по ``max_batch_size`` records.

@@ -1,12 +1,11 @@
-"""S95 W4 / S96 W1 — Auth Gateway: canonical public facade для auth-логики.
+"""Auth Gateway: canonical public facade для auth-логики.
 
-S93 W3 создал ``verify_request`` public API в
-``entrypoints.api.dependencies.auth_selector``. S95 W4 — ``core.auth.gateway``
-фасад (стабильный import path для extensions). S96 W1 — перенёс РЕАЛЬНУЮ
+``entrypoints.api.dependencies.auth_selector``. — ``core.auth.gateway``
+фасад (стабильный import path для extensions). — перенёс РЕАЛЬНУЮ
 implementation в ``core.auth.auth_selector`` чтобы избежать downward layer
 violation (``core/ → entrypoints/``).
 
-Архитектура (S96 W1):
+Архитектура:
 
 * ``core.auth.auth_selector`` — canonical implementation (verifier
   registry, ``verify_request``, ``require_auth`` factory).
@@ -43,7 +42,7 @@ if TYPE_CHECKING:  # pragma: no cover — только для статическ
         verify_request,
     )
 
-#: Имя символа → модуль-канон. Ленивый re-export (PEP 562), волна 36.
+#: Имя символа → модуль-канон. Ленивый re-export (PEP 562),.
 #:
 #: Раньше фасад eagerly импортировал канонические функции/классы, поэтому
 #: его биндинги «отставали» от ``core.auth.auth_selector`` после любого
@@ -163,7 +162,7 @@ class AuthGateway:
             @router.get("/protected", dependencies=[Depends(gateway.require())])
             async def protected(): ...
 
-        S49 W2 fix (P0 swarm-48 #4): если ``methods=None`` — pass
+        (P0 swarm-48 #4): если ``methods=None`` — pass
         ``self._default_method`` явно (раньше передавал None → fallback на
         ``_default_auth`` global state, что позволяло silent misconfig).
         Теперь AuthGateway использует свой configured default.

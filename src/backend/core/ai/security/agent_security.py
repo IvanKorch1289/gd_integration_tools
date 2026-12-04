@@ -1,4 +1,4 @@
-"""AgentSecurityFramework — backward-compat facade (S187, Round 11).
+"""AgentSecurityFramework — backward-compat facade.
 
 Этот модуль — RE-EXPORT FACADE после god-object рефакторинга.
 Реальная логика распределена по 4 фокусированным модулям:
@@ -27,7 +27,7 @@
 
 Все 35 security-тестов проходят без изменений.
 
-Round 11 history:
+history:
 - R9 (2026-08-28) — попытка упрощённого порта провалила 27/30 тестов;
   честно отклонено, defer в P1.
 - R11 (2026-08-30) — полный verbatim port, 35/35 tests pass, 0 регрессий.

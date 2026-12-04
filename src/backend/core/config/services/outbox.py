@@ -8,7 +8,7 @@ YAML-секция: ``outbox:`` в ``config_profiles/base.yml`` (опционал
 все поля имеют default, поэтому отсутствие секции не валит загрузку).
 ENV-prefix: ``OUTBOX_`` (например ``OUTBOX_ENABLED=true``).
 
-Wave: ``[wave:s8/k2-w2-outbox-config]``.
+Wave: ````.
 """
 
 from __future__ import annotations

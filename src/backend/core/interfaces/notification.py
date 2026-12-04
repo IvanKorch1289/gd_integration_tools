@@ -1,6 +1,6 @@
 """ABC ``NotificationAdapter`` — пер-канальная абстракция уведомлений.
 
-Wave 1.1: ABC-вариант контракта для NotificationGateway / DSL-процессора
+ABC-вариант контракта для NotificationGateway / DSL-процессора
 ``notify``. Дополняет существующий ``core/protocols.NotificationChannel``
 (Protocol-вариант) — ABC удобнее для регистрации в DI и проверки
 ``isinstance`` в тестах.

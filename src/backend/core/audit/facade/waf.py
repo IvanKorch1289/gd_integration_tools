@@ -1,6 +1,6 @@
-"""S107 W3 — ``core.audit.facade.waf``: WAF evaluation audit.
+"""``core.audit.facade.waf``: WAF evaluation audit.
 
-Per-domain helper (S106 W2 Path A pattern A, WAF-specific).
+Per-domain helper (Path A pattern A, WAF-specific).
 Used by ``core/net/outbound_http.py``.
 Translates ``WafDecision`` (host, allowed, reason) + outbound context.
 """

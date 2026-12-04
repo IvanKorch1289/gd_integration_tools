@@ -1,4 +1,4 @@
-"""Capability-checked facade для metrics registry (S120 W4).
+"""Capability-checked facade для metrics registry.
 
 ADR-0207: services/* observability (metrics.py, sla_alerting.py) импортируют
 ``metrics_registry`` из ``core.utils.metrics_registry``.
@@ -34,7 +34,7 @@ DEFAULT_LABELS = _get_default_labels("DEFAULT_LABELS")
 MetricsRegistry = _get_metrics_registry_cls()
 metrics_registry = _get_metrics_registry_fn()
 
-# B-06 fix (cycle 33): DLQ 3-stage fallback terminal metric.
+# B-06 fix: DLQ 3-stage fallback terminal metric.
 # Инкрементируется только когда И Stage 1 (Redis stream) И Stage 2 (local
 # JSONL) завершились ошибкой — терминальный сигнал полной потери DLQ-записи.
 # Метка ``stage`` дискриминирует первичный отказ (``"primary"`` — JSONL не
@@ -47,7 +47,7 @@ dlq_send_failed_total = metrics_registry.counter(
     labels=("stage",),
 )
 
-# B-02 fix (cycle 33): Webhook signature middleware fail-closed counter.
+# B-02 fix: Webhook signature middleware fail-closed counter.
 # Инкрементируется на каждый запрос к protected path-prefix, для которого
 # secret не сконфигурирован (т.е. ``_resolve_secret`` вернул ``None``).
 # Метка ``path_prefix`` дискриминирует конкретный prefix, по которому
@@ -60,7 +60,7 @@ webhook_signature_missing_secret_total = metrics_registry.counter(
     labels=("path_prefix",),
 )
 
-# D-A3-02 fix (cycle 1): ClickHouse audit silent-loss counter.
+# D-A3-02 fix: ClickHouse audit silent-loss counter.
 # Инкрементируется в :meth:`ClickHouseAuditService._send_to_dlq` когда
 # НИ canonical DLQWriter НИ legacy JSONL path не сконфигурированы —
 # терминальный сигнал полной потери audit-события (production data-loss

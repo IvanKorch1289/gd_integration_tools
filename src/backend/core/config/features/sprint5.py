@@ -1,12 +1,12 @@
-"""Sprint 5 security feature-flags (T1.3.12 split from core.config.features.__init__).
+"""security feature-flags (T1.3.12 split from core.config.features.__init__).
 
-Извлечено 4 flags (S38 P1.1 W1 T1.3.12):
-- Sprint 5 K1 Security (3):
-  - supply_chain_ci_gate (K1 Wave 3)
-  - dlq_replay_rbac (Sprint 5 K1 W4)
-  - inbox_audit_pii_mask (Sprint 5 K1 W5)
-- Sprint 5 K2 Resilience+Perf (1):
-  - dlq_unified_enabled (Sprint 5 K2 W2)
+Извлечено 4 flags:
+- Security (3):
+  - supply_chain_ci_gate
+  - dlq_replay_rbac
+  - inbox_audit_pii_mask
+- Resilience+Perf (1):
+  - dlq_unified_enabled
 """
 
 from __future__ import annotations
@@ -16,9 +16,9 @@ from pydantic_settings import BaseSettings, SettingsConfigDict
 
 
 class Sprint5Flags(BaseSettings):
-    """Sprint 5 K1 Security + K2 Resilience. Owner: K1 Security, K2 Resilience.
+    """Security + K2 Resilience. Owner: K1 Security, K2 Resilience.
 
-    Per S38 T1.3.12, извлечено из monolithic ``core.config.features.FeatureFlags``.
+    P, извлечено из monolithic ``core.config.features.FeatureFlags``.
 
     Re-export в ``__init__.py``:
         from src.backend.core.config.features.sprint5 import Sprint5Flags

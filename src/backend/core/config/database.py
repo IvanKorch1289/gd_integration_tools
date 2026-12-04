@@ -258,7 +258,7 @@ class DatabaseConnectionSettings(BaseSettingsWithLoader):
             Для Oracle поле `name` трактуется как `service_name`.
             Для SQLite используется ``path`` (для ``:memory:`` префикс пустой).
 
-        Wave 13 Q9: перед сборкой DSN драйвер проверяется на
+        Q9: перед сборкой DSN драйвер проверяется на
         объявленность/наличие (``ensure_driver_available``) — иначе
         неразрешимый драйвер падал бы в рантайме как ``ModuleNotFoundError``
         внутри SQLAlchemy.
@@ -281,7 +281,7 @@ class DatabaseConnectionSettings(BaseSettingsWithLoader):
         ensure_driver_available(driver)
         ensure_driver_pair_supported(self.type.value, is_async=is_async, driver=driver)
 
-        # Cycle 172 (HIGH-13): логин и пароль интерполировались в DSN сырым.
+        # (HIGH-13): логин и пароль интерполировались в DSN сырым.
         # Пароль с ``@ : / # ? %`` ломал строку подключения — SQLAlchemy
         # разбирал её как другой хост/путь. Внешний контур уже использовал
         # ``quote_plus`` (``external_databases/connection.py``) — основной
@@ -302,7 +302,7 @@ class DatabaseConnectionSettings(BaseSettingsWithLoader):
                 f"@{self.host}:{self.port}/?service_name={self.name}"
             )
 
-        # S104 W3: MSSQL / MySQL support (DEEP-RESEARCH D19).
+        # MSSQL / MySQL support (DEEP-RESEARCH D19).
         if self.type == DatabaseTypeChoices.mssql:
             # pyodbc (sync) / aioodbc (async) — ODBC-драйверы, оба объявлены
             # в extra ``db_drivers``. Совместимость пары (тип, драйвер)

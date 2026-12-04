@@ -1,4 +1,4 @@
-"""ORM-модель таблицы ``rule_engine_rulesets`` (Wave [wave:s8/k3-rule-engine-finale]).
+"""ORM-модель таблицы ``rule_engine_rulesets``.
 
 Хранит YAML-тело ruleset'а для DSL-шага ``evaluate_rules`` с поддержкой
 версионирования и tenant-scope. Загружается через

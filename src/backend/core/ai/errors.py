@@ -137,7 +137,7 @@ class AIFsError(Exception):
 
 
 class AIGatewayEnforcementRequiredError(Exception):
-    """S85 W1 (V2 P0 #1): AIGateway требует enforcement.
+    """(V2 P0 #1): AIGateway требует enforcement.
 
     Поднимается когда :data:`feature_flags.ai_gateway_enforce = False`.
     Scaffold-режим (silent pass-through) запрещён — каждый LLM call
@@ -146,7 +146,7 @@ class AIGatewayEnforcementRequiredError(Exception):
 
 
 class AIGatewayProductionWiringError(AIGatewayEnforcementRequiredError):
-    """Sprint 1.3 (S177 M2): AIGateway composition root не имеет обязательных DI в production.
+    """AIGateway composition root не имеет обязательных DI в production.
 
     Поднимается в :meth:`AIGateway._enforce_production_wiring` при
     :data:`app.environment == "production"`, если отсутствует хотя бы
@@ -155,7 +155,7 @@ class AIGatewayProductionWiringError(AIGatewayEnforcementRequiredError):
     Защищает от silent fail-open: bare ``AIGateway()`` без DI не должен
     проходить policy/capability/budget проверки в production.
 
-    Round 40 fix: subclass ``AIGatewayEnforcementRequiredError`` для unified
+    subclass ``AIGatewayEnforcementRequiredError`` для unified
     catch в endpoint layer (503 mapping для enforcement errors).
     """
 

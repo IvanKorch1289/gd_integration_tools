@@ -1,12 +1,12 @@
-"""Datetime utilities + pendulum adoption shim (S57 W1).
+"""Datetime utilities + pendulum adoption shim.
 
 Project context:
 * ``datetime`` (stdlib) — 193 usages; remains backward-compat substrate.
-* ``pendulum`` (3.2+, S57 W1 dep) — drop-in replacement с IANA tz,
+* ``pendulum`` (3.2+, dep) — drop-in replacement с IANA tz,
   humanize (``dt.diff_for_humans()``), period arithmetic.
 
-Strategy (S57+):
-* **New code** (S57+ новые файлы) — prefer ``pendulum.now()`` / ``pendulum.parse()``.
+Strategy:
+* **New code** (новые файлы) — prefer ``pendulum.now`` / ``pendulum.parse``.
 * **Old code** — gradual migration; ``pendulum.DateTime`` IS ``datetime.datetime``
   (subclass), поэтому ``isinstance(dt, datetime.datetime)`` continues to work.
 * **No-mass-refactor** — 193 импортов datetime мигрируем точечно (hot paths, audit,

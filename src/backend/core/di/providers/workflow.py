@@ -1,13 +1,13 @@
 """Backward-compat shim — ``workflow`` стал package.
 
-W9 P2-13 Phase 7 (cycle 153, MINIMAX plan): ``workflow.py`` (602 LOC god-module)
+``workflow.py`` (602 LOC god-module)
 → ``workflow/`` package с 6 cohesion submodules (см. ADR-0331). Этот модуль —
 thin re-export shim для backward-compat: ``from core.di.providers.workflow
 import X`` продолжает работать для всех 58 публичных функций.
 
 Migration::
 
-    # До (W9 P2-13 Phase 7 — still works через этот shim):
+    # До (still works через этот shim):
     from src.backend.core.di.providers.workflow import (
         get_action_bus_service_provider, set_action_bus_service_provider,
         get_workflow_event_store_provider, ... (58 funcs),

@@ -1,6 +1,6 @@
 """Structural protocol for AuthorizationGateway mixins.
 
-Sprint 36 (tech-debt): объявляет cross-mixin атрибуты, чтобы mypy видел
+объявляет cross-mixin атрибуты, чтобы mypy видел
 ``self._audit`` внутри AuditMixin.
 """
 

@@ -1,35 +1,35 @@
 """Mixed-domain feature-flags (T1.3.17 split from core.config.features.__init__).
 
-Извлечено 25 flags (S38 P1.1 W1 T1.3.17):
-- Sprint 5 K4 AI+RAG (8):
-  - rag_cache_l3_retrieval_invalidation (Sprint 5 K4 W1)
-  - multipart_rag_ingest (Sprint 5 K4 W1)
-  - multimodal_rag_docling (Sprint 5 K4 W3)
-  - langgraph_postgres_checkpoint (Sprint 5 K4 W2)
-  - dsl_expose_mcp (Sprint 5 K4 W8)
-  - rlm_hierarchical_memory (Sprint 5 K4 W4)
-  - unmask_pii_enabled (Sprint 5 K4 W6)
-  - langfuse_mcp_prompt (Sprint 5 K4 W8)
-- Sprint 5 K5 Frontend (3):
-  - frontend_workflow_logs_page (Sprint 5 K5 W1)
-- Sprint 8 Rule Engine persistence (1):
-  - rule_engine_hot_reload (Sprint 8 K3 Rule Engine finale)
-- Sprint 8 HTTP/3 + WebTransport (1):
-  - http3_enabled (Sprint 8 K3 HTTP/3 opt-in)
-- Sprint 9 GAP closure (7):
-  - route_loader_hot_reload (S9 K3 W1, GAP-DSL-1)
-  - streamlit_page_renumber (S9 K5 W2, GAP-DSL-2)
-  - hitl_panel_enabled (S9 K3, GAP-WF-4.5)
-  - tenant_token_budget_enabled (S9 K4, GAP-3.2)
-  - saml_sp_initiated_enabled (S9 K1, GAP-1.5)
-  - lazy_processor_loading (S9 K3, GAP-PERF-6.3)
-  - clickhouse_bulk_writer_enabled (S9 K2, GAP-INF-2.3)
-- Sprint 10 DSL Blueprint + DX Wizards (5):
-  - compression_brotli (S10 K2 W2)
-  - dsl_complexity_check_blocking (S10 K3 W2)
-  - mock_llm_enabled (S10 K4 W1)
-  - dsl_jinja_macros (S10 K3 W7)
-  - dsl_step_trace (S10 K3 W8)
+Извлечено 25 flags:
+- AI+RAG (8):
+  - rag_cache_l3_retrieval_invalidation
+  - multipart_rag_ingest
+  - multimodal_rag_docling
+  - langgraph_postgres_checkpoint
+  - dsl_expose_mcp
+  - rlm_hierarchical_memory
+  - unmask_pii_enabled
+  - langfuse_mcp_prompt
+- Frontend (3):
+  - frontend_workflow_logs_page
+- Rule Engine persistence (1):
+  - rule_engine_hot_reload (Rule Engine finale)
+- HTTP/3 + WebTransport (1):
+  - http3_enabled (HTTP/3 opt-in)
+- GAP closure (7):
+  - route_loader_hot_reload (GAP-DSL-1)
+  - streamlit_page_renumber (GAP-DSL-2)
+  - hitl_panel_enabled (GAP-WF-4.5)
+  - tenant_token_budget_enabled (GAP-3.2)
+  - saml_sp_initiated_enabled (GAP-1.5)
+  - lazy_processor_loading (GAP-PERF-6.3)
+  - clickhouse_bulk_writer_enabled (GAP-INF-2.3)
+- DSL Blueprint + DX Wizards (5):
+  - compression_brotli
+  - dsl_complexity_check_blocking
+  - mock_llm_enabled
+  - dsl_jinja_macros
+  - dsl_step_trace
 """
 
 from __future__ import annotations
@@ -39,12 +39,12 @@ from pydantic_settings import BaseSettings, SettingsConfigDict
 
 
 class InfrastructureFlags(BaseSettings):
-    """Mixed-domain feature-flags: Sprint 5 K4 AI+RAG + K5 Frontend +
-    Sprint 8 Rule Engine + HTTP/3 + Sprint 9 GAP closure +
-    Sprint 10 DSL Blueprint + DX Wizards. Owner: K3 DSL/Workflow,
+    """Mixed-domain feature-flags: AI+RAG + K5 Frontend +
+    Rule Engine + HTTP/3 + GAP closure +
+    DSL Blueprint + DX Wizards. Owner: K3 DSL/Workflow,
     K4 AI/RAG, K5 Frontend, K1 Security, K2 Infra.
 
-    Per S38 T1.3.17, извлечено из monolithic ``core.config.features.FeatureFlags``.
+    P, извлечено из monolithic ``core.config.features.FeatureFlags``.
 
     Re-export в ``__init__.py``:
         from src.backend.core.config.features.infrastructure import InfrastructureFlags
@@ -56,7 +56,7 @@ class InfrastructureFlags(BaseSettings):
 
     model_config = SettingsConfigDict(env_prefix="FEATURE_", extra="forbid")
 
-    # ─── Sprint 5 — К4 AI+RAG ─────────────────────────────────────────────
+    # ─── — К4 AI+RAG ─────────────────────────────────────────────
     rag_cache_l3_retrieval_invalidation: bool = Field(
         default=True,
         title="K4 S5 W1: L3 retrieval cache + Redis pub/sub invalidation",
@@ -140,7 +140,7 @@ class InfrastructureFlags(BaseSettings):
         ),
     )
 
-    # ─── Cycle 33 AI2 — Sandbox safety ───────────────────────────────────
+    # ─── AI2 — Sandbox safety ───────────────────────────────────
     ai_in_process_sandbox_disabled: bool = Field(
         default=True,
         title="S33: Block InProcessAgentSandbox (zero isolation) by default",
@@ -155,7 +155,7 @@ class InfrastructureFlags(BaseSettings):
         ),
     )
 
-    # ─── Cycle 91 — Mobile BFF demo-auth security gate ────────────────
+    # ─── — Mobile BFF demo-auth security gate ────────────────
     mobile_demo_auth_enabled: bool = Field(
         default=False,
         title="S91: Mobile BFF demo-auth (mobile:<user_id>:<token> format) — default OFF for prod safety",
@@ -174,7 +174,7 @@ class InfrastructureFlags(BaseSettings):
         ),
     )
 
-    # ─── Cycle 36 — Token budget fail-closed safety ─────────────────────
+    # ─── — Token budget fail-closed safety ─────────────────────
     token_budget_fail_closed: bool = Field(
         default=False,
         title="S36: Force TokenBudget to fail-closed on backend errors",
@@ -188,7 +188,7 @@ class InfrastructureFlags(BaseSettings):
         ),
     )
 
-    # ─── Sprint 49 — Mobile JWT revocation fail-closed (M1-#2) ──────────
+    # ─── — Mobile JWT revocation fail-closed (M1-#2) ──────────
     mobile_jwt_revoc_fail_closed: bool = Field(
         default=True,
         title="S49 M1-#2: Mobile JWT revocation fail-CLOSED on Redis outage",
@@ -203,7 +203,7 @@ class InfrastructureFlags(BaseSettings):
         ),
     )
 
-    # ─── Sprint 5 — К5 Frontend ───────────────────────────────────────────
+    # ─── — К5 Frontend ───────────────────────────────────────────
     frontend_workflow_logs_page: bool = Field(
         default=True,
         title="K5 S5 W1: Streamlit 50_Workflow_Logs.py + APIClient list_step_logs",
@@ -240,7 +240,7 @@ class InfrastructureFlags(BaseSettings):
         ),
     )
 
-    # ─── Sprint 10 — DSL Blueprint Expansion + DX Wizards ─────────────────
+    # ─── — DSL Blueprint Expansion + DX Wizards ─────────────────
     compression_brotli: bool = Field(
         default=True,
         title="K2 S10 W2: BrotliCompressionMiddleware (Accept-Encoding: br)",
@@ -306,7 +306,7 @@ class InfrastructureFlags(BaseSettings):
         ),
     )
 
-    # ─── Sprint 8 — Rule Engine persistence ───────────────────────────────
+    # ─── — Rule Engine persistence ───────────────────────────────
     rule_engine_hot_reload: bool = Field(
         default=True,
         title="K3 S8: hot-reload ruleset из БД через rule-engine registry",
@@ -319,7 +319,7 @@ class InfrastructureFlags(BaseSettings):
         ),
     )
 
-    # ─── Sprint 8 — HTTP/3 + WebTransport opt-in ──────────────────────────
+    # ─── — HTTP/3 + WebTransport opt-in ──────────────────────────
     http3_enabled: bool = Field(
         default=True,
         title="K3 S8: HTTP/3 + WebTransport entrypoint (aioquic)",
@@ -333,7 +333,7 @@ class InfrastructureFlags(BaseSettings):
         ),
     )
 
-    # ─── Sprint 9 — GAP closure feature flags ─────────────────────────────
+    # ─── — GAP closure feature flags ─────────────────────────────
     route_loader_hot_reload: bool = Field(
         default=True,
         title="K3 S9 W1: RouteLoader hot-reload full-cycle (GAP-DSL-1)",
@@ -412,7 +412,7 @@ class InfrastructureFlags(BaseSettings):
         ),
     )
 
-    # ─── Cycle 101 L4: missing flags referenced in production ────────
+    # ───: missing flags referenced in production ────────
     httpx_unified_transport: bool = Field(
         default=False,
         title="K-Infrastructure: единый httpx transport (outbound HTTP)",
@@ -432,7 +432,7 @@ class InfrastructureFlags(BaseSettings):
         ),
     )
 
-    # ─── D-A8-04 fix (cycle 1) — Temporal Worker runtime wire ─────────
+    # ─── D-A8-04 fix — Temporal Worker runtime wire ─────────
     workflow_use_temporal: bool = Field(
         default=False,
         title="K-Workflow: Temporal Worker runtime в production lifespan (D-A8-04)",
@@ -446,7 +446,7 @@ class InfrastructureFlags(BaseSettings):
         ),
     )
 
-    # ─── S180 P0-4 — Temporal Worker Versioning (D172 S171 M10) ────────
+    # ─── — Temporal Worker Versioning (D172) ────────
     temporal_worker_versioning_enabled: bool = Field(
         default=False,
         title="K-Workflow: Temporal Worker Versioning (deployment_config)",

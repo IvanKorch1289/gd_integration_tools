@@ -1,10 +1,10 @@
 """Cache domain providers — invalidation, response/RAG/redis caches.
 
-W9 P2-13 Phase 2 (cycle 153, MINIMAX plan): сокращён с 868 LOC до ~370 LOC.
-History: Wave 6.2 → 114 funcs; S38 P1.2c → 6 domain files; S36-W23 → + storage.
+сокращён с 868 LOC до ~370 LOC.
+History: → 114 funcs; .2c → 6 domain files; → + storage.
 - M2-#11 batch 7-19: providers добавлялись в cache.py вместо proper domain
   files → drift до 89 funcs в 26 concerns (god-module anti-pattern).
-- **W9 P2-13 Phase 2**: misattributed providers перенесены в proper domains
+****: misattributed providers перенесены в proper domains
   (``observability``, ``security``, ``db``, ``ai``, ``workflow``); cache.py
   стал thin back-compat shim. См. ADR-0321.
 
@@ -284,7 +284,7 @@ def set_response_cache_provider(decorator: Any) -> None:
     _overrides["response_cache"] = decorator
 
 
-# ─────────────── Wave S32 W4: ThreeTierRagCache provider ───────────────
+# ───────────────: ThreeTierRagCache provider ───────────────
 
 
 def get_rag_cache_provider() -> Any:
@@ -303,7 +303,7 @@ def set_rag_cache_provider(impl: Any) -> None:
     _overrides["rag_cache"] = impl
 
 
-# ─────────────── Redis kv/stream clients (Wave 6.3+) ───────────────
+# ─────────────── Redis kv/stream clients ───────────────
 
 
 def get_redis_kv_client_provider() -> Any:
@@ -326,7 +326,7 @@ def set_redis_kv_client_provider(client: Any) -> None:
     _overrides["redis_kv_client"] = client
 
 
-# ─────────────── S60 M2-#11: high-level redis_client provider ───────────────
+# ───────────────: high-level redis_client provider ───────────────
 
 
 def get_redis_client_provider() -> Any:
@@ -338,7 +338,7 @@ def get_redis_client_provider() -> Any:
 
 
 def set_redis_client_provider(client: Any) -> None:
-    """Test-override для Redis client (S60+)."""
+    """Test-override для Redis client."""
     _overrides["redis_client"] = client
 
 
@@ -355,13 +355,13 @@ def set_redis_stream_client_provider(client: Any) -> None:
     _overrides["redis_stream_client"] = client
 
 
-# ─── S76 M2-#11 batch 11: RedisLock class provider ──────────────
+# ───: RedisLock class provider ──────────────
 
 
 def get_redis_lock_class_provider() -> Any:
     r"""Возвращает :class:\`RedisLock\` (distributed lock guard).
 
-    S76 M2-#11 batch 11: lazy resolve для dsl/processors/redis_lock_processor.py.
+    lazy resolve для dsl/processors/redis_lock_processor.py.
     Был inline: ``from src.backend.infrastructure.clients.storage.redis_lock
     import RedisLock`` (lazy inside method body).
 
@@ -374,11 +374,11 @@ def get_redis_lock_class_provider() -> Any:
 
 
 def set_redis_lock_class_provider(lock_class: Any) -> None:
-    """Test-override для RedisLock class (Sprint 76+)."""
+    """Test-override для RedisLock class."""
     _overrides["redis_lock_class"] = lock_class
 
 
-# S165 W1: UnifiedCacheFacade (Rule 1, Rule 6) + S170 ADR-0354 re-export.
+# UnifiedCacheFacade (Rule 1, Rule 6) + ADR-0354 re-export.
 from src.backend.core.di.providers.infrastructure_locator import (  # noqa: F401
     get_unified_cache_facade_provider,
     set_unified_cache_facade_provider,
@@ -391,7 +391,7 @@ if TYPE_CHECKING:  # pragma: no cover — только для аннотаций
 def get_cache_facade(enable_fallback: bool = True) -> "MemoryBackend | None":
     """Dev/test helper: returns ``MemoryBackend`` (NOT ``UnifiedCacheFacade``).
 
-    Cycle 168 (PROD_READINESS §1.7): production canonical — это
+    (PROD_READINESS §1.7): production canonical — это
     ``services.cache.UnifiedCacheFacade``. ``MemoryBackend`` не реализует
     ``UnifiedCacheFacade.delete_by_tag()`` / ``healthcheck()``.
     ``enable_fallback=False`` → ``None`` (раньше параметр игнорировался).
@@ -426,7 +426,7 @@ __all__ = (
     "set_redis_lock_class_provider",
     "set_redis_stream_client_provider",
     "set_response_cache_provider",
-    # ── Observability re-exports (W9 P2-13 Phase 2) ──
+    # ── Observability re-exports ──
     "get_health_aggregator_provider",
     "get_immutable_audit_store_class_provider",
     "get_record_antivirus_scan_provider",
@@ -437,7 +437,7 @@ __all__ = (
     "set_record_antivirus_scan_provider",
     "set_record_express_message_sent_provider",
     "set_slo_tracker_provider",
-    # ── Security re-exports (W9 P2-13 Phase 2) ──
+    # ── Security re-exports ──
     "get_antivirus_backend_factory_provider",
     "get_signature_builder_provider",
     "get_vault_backend_class_provider",
@@ -446,10 +446,10 @@ __all__ = (
     "set_signature_builder_provider",
     "set_vault_backend_class_provider",
     "set_vault_config_class_provider",
-    # ── DB re-export (W9 P2-13 Phase 2) ──
+    # ── DB re-export ──
     "get_db_manager_provider",
     "set_db_manager_provider",
-    # ── HTTP re-exports (W9 P2-13 Phase 2) ──
+    # ── HTTP re-exports ──
     "get_http_client_dependency_provider",
     "get_http_client_typed_provider",
     "get_httpx_client_provider",
@@ -458,19 +458,19 @@ __all__ = (
     "set_http_client_typed_provider",
     "set_httpx_client_provider",
     "set_stream_provider",
-    # ── AI re-exports (W9 P2-13 Phase 2) ──
+    # ── AI re-exports ──
     "get_token_registry_provider",
     "get_vector_store_provider",
     "set_token_registry_provider",
     "set_vector_store_provider",
-    # ── Messaging re-exports (W9 P2-13 Phase 2) ──
+    # ── Messaging re-exports ──
     "get_express_bot_module_provider",
     "get_express_dialogs_mongo_provider",
     "get_telegram_bot_provider",
     "set_express_bot_module_provider",
     "set_express_dialogs_mongo_provider",
     "set_telegram_bot_provider",
-    # ── Workflow re-exports (W9 P2-13 Phase 2: workflow_factory, notifications,
+    # ── Workflow re-exports (workflow_factory, notifications,
     #    sinks, reply_channel, DLQ) ──
     "get_di_bridge_dlq_module_provider",
     "get_dlq_envelope_class_provider",

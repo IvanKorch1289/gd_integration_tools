@@ -6,7 +6,7 @@
    ``AuthenticationError`` и т.д.) — Python-исключения, которые
    бросаются в коде и ловятся middleware / transport-handler'ами.
 
-2. ``DomainProblem`` (W11 P0-4, ADR-0337) — transport-neutral
+2. ``DomainProblem`` (ADR-0337) — transport-neutral
    dataclass, который является **канонической формой ошибки**
    для сериализации. Содержит transport adapters (to_rfc9457,
    to_graphql_extensions, to_grpc_status, to_soap_fault, to_mcp_error,
@@ -64,7 +64,7 @@ def build_error_envelope(
     - request_id: из scope, если есть
 
     Используется в middleware для унификации формата ошибок
-    (cycle 35 A2, инициатива error-envelope unification).
+    (A2, инициатива error-envelope unification).
     """
     correlation_id: str | None = None
     request_id: str | None = None
@@ -190,7 +190,7 @@ class DatabaseError(BaseError):
 class ProductionWiringError(BaseError):
     """Composition root имеет незавершённую/неконсистентную продакшн-конфигурацию.
 
-    B-20 fix (cycle 38): поднимается при ``engine_enabled=True`` без
+    B-20 fix: поднимается при ``engine_enabled=True`` без
     сконфигурированных policy-движков (OPA/Casbin) — fake-active security
     в production-профиле запрещена. Также подходит для любых других
     composition-root случаев, когда мастер-флаг ``enabled=True`` обязан
@@ -258,7 +258,7 @@ class RouteDisabledError(BaseError):
 class TenantContextRequiredError(BaseError):
     """Маршрут декларирует ``tenant_aware=True``, но tenant_id отсутствует.
 
-    K-ARCH-4 (Sprint 17): pipeline с ``tenant_aware=True`` требует, чтобы
+    K-ARCH-4: pipeline с ``tenant_aware=True`` требует, чтобы
     хотя бы один из источников вернул tenant_id:
 
     * :func:`src.backend.core.request_context.RequestContext.current` →
@@ -284,7 +284,7 @@ class TenantContextRequiredError(BaseError):
 
 
 class RoutePermissionDeniedError(BaseError):
-    """K3 S19 W3: route-level ``requires_permission`` не выполнен.
+    """route-level ``requires_permission`` не выполнен.
 
     Маршрут декларирует ``[security] requires_permission`` в ``route.toml``,
     но :func:`src.backend.services.routes.route_authz.check_route_permission`
@@ -312,7 +312,7 @@ class RoutePermissionDeniedError(BaseError):
         )
 
 
-# ──────────────────── W11 P0-4: DomainProblem (transport-neutral) ────────────────────
+# ────────────────────: DomainProblem (transport-neutral) ────────────────────
 
 
 class ProblemCategory(str, Enum):
@@ -387,7 +387,7 @@ class DomainProblem:
     Этот dataclass реализует эту модель. Каждый transport-adapter возвращает
     чистый dict (без side-effects), что упрощает тестирование и избавляет от
     необходимости поддерживать несколько параллельных обработчиков ошибок
-    (Sprint 3 audit finding: GraphQL-specific canonical_errors не покрывает
+    (audit finding: GraphQL-specific canonical_errors не покрывает
     другие транспорты).
 
     Attributes:

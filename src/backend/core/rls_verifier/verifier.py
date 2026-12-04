@@ -1,4 +1,4 @@
-"""RLS Verifier + Tenant Isolation Checker (Wave 4 P0 #36)."""
+"""RLS Verifier + Tenant Isolation Checker."""
 
 from __future__ import annotations
 

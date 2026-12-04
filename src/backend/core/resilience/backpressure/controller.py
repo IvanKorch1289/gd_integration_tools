@@ -1,4 +1,4 @@
-"""S67 W1 - controller.py part of backpressure decomp.
+"""controller.py part of backpressure decomp.
 
 StreamingBackpressureController (main controller, 11 methods).
 

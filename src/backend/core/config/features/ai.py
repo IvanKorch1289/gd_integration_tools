@@ -1,6 +1,6 @@
 """AI feature-flags (T1.3.7 split from core.config.features.__init__).
 
-Извлечено 9 K6 — AI flags (S38 P1.1 epic, T1.3.7 PR):
+Извлечено 9 K6 — AI flags (epic, T1.3.7 PR):
 - search_provider_searxng
 - langmem_enabled
 - mcp_tools_input_schema_strict
@@ -11,7 +11,7 @@
 - prompt_registry_langfuse
 - multimodal_rag_enabled
 
-Future T1.3.7.5+ extensions (Sprint 5/6/7 K4 AI sections, ~60 fields).
+Future T1.3.7.5+ extensions (7 K4 AI sections, ~60 fields).
 """
 
 from __future__ import annotations
@@ -21,9 +21,9 @@ from pydantic_settings import BaseSettings, SettingsConfigDict
 
 
 class AIFlags(BaseSettings):
-    """K6 — AI + K4 AI/Data. Owner: K4 AI/Data, K6 AI/RAG.
+    """AI + K4 AI/Data. Owner: K4 AI/Data, K6 AI/RAG.
 
-    Per S38 T1.3.7, извлечено из monolithic ``core.config.features.FeatureFlags``
+    P, извлечено из monolithic ``core.config.features.FeatureFlags``
     для eventual multi-inheritance split (9 доменов, 10 PRs).
 
     Re-export в ``__init__.py``:
@@ -112,7 +112,7 @@ class AIFlags(BaseSettings):
             "is canonical per S172 P1)."
         ),
     )
-    # P0-NEW-2 (cycle 242): routes/* feature flags declared.
+    # P0-NEW-2: routes/* feature flags declared.
     # Routes use these via TenantFeatureFlagResolver; missing declarations
     # fall back to YAML default and ignore env override (DSL-3 fix).
     ai_chat_enabled: bool = Field(

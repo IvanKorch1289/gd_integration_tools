@@ -1,9 +1,9 @@
-"""Connector authorization decorator (Security Wave S2).
+"""Connector authorization decorator (Security).
 
 Универсальный auth-decorator для connector-операций (Sinks / Sources / RPA / MCP).
 Декорирует методы ``Sink.send``, ``Source.verify_and_dispatch``,
 ``Source.stream``, ``RPA.process_step`` и т.п. Делает capability check через
-:class:`AuthorizationFacade` (S183+S186 unified facade).
+:class:`AuthorizationFacade` (unified facade).
 
 Паттерн: обёртка вызывает ``facade.check_principal()`` перед вызовом метода.
 При отсутствии facade (test/dev_light) — fail-closed (deny + log WARNING).
@@ -18,12 +18,12 @@ Usage::
     # Передача principal в runtime:
     await sink.send(payload, _principal="user-123", _ctx={"topic": "orders"})
 
-Волна 33 (LAYERS, инверсия): реализация ``AuthorizationFacade`` остаётся в
+(LAYERS, инверсия): реализация ``AuthorizationFacade`` остаётся в
 слое services, но ядро обращается к ней через DI-provider
 (:func:`get_authorization_facade_provider`), а не прямым импортом — dependency
 core → services устранена без нарушения публичного API.
 
-Sprint 172, Wave S2 (connector authorization extension).
+(connector authorization extension).
 """
 
 from __future__ import annotations
@@ -108,7 +108,7 @@ def require_capability(
     def decorator(func: Any) -> Any:
         @wraps(func)
         async def wrapper(*args: Any, **kwargs: Any) -> Any:
-            # DI-мост core → services (волна 33): прямой импорт services здесь
+            # DI-мост core → services: прямой импорт services здесь
             # нарушал layer rule — авторизатор берётся через provider.
             try:
                 from src.backend.core.di.providers.auth import (
@@ -141,7 +141,7 @@ def require_capability(
                     AttributeError,
                     RuntimeError,
                 ) as ten_exc:  # pragma: no cover
-                    # cycle-9/D-AUDIT-1037: narrow exceptions + observability.
+                    # D-AUDIT-1037: narrow exceptions + observability.
                     # ImportError — tenancy missing, AttributeError — context
                     # API change, RuntimeError — context unavailable.
                     import logging
@@ -238,7 +238,7 @@ async def check_source_capability(
         if ctx is not None:
             tenant_id = ctx.tenant_id
     except (ImportError, AttributeError, RuntimeError) as ten_exc:  # pragma: no cover
-        # cycle-9/D-AUDIT-1078: narrow exceptions + observability.
+        # D-AUDIT-1078: narrow exceptions + observability.
         # ImportError — tenancy missing, AttributeError — context API
         # change, RuntimeError — context unavailable.
         import logging

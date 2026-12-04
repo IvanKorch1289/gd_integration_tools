@@ -1,4 +1,4 @@
-"""Shared JSON utilities — moved from ``dsl/codec/json.py`` (Cycle 31 P1).
+"""Shared JSON utilities — moved from ``dsl/codec/json.py``.
 
 Эти утилиты (json_dumps/loads, dumps_bytes/str, canonical_json_bytes, ...)
 не содержат DSL-логики — это чистый orjson-wrapper с поддержкой Pydantic/
@@ -118,7 +118,7 @@ def json_loads(payload: bytes | bytearray | memoryview | str) -> Any:
 
 
 def dumps_bytes(value: Any, *, sort_keys: bool = False, indent: bool = False) -> bytes:
-    """Wave 7.4 — быстрый orjson sweep helper, возвращает bytes.
+    """быстрый orjson sweep helper, возвращает bytes.
 
     ``default=str`` (стандартный fallback в проектных вызовах) встроен
     как стратегия конверсии: для типов без orjson-обработки используется
@@ -145,7 +145,7 @@ def dumps_str(value: Any, *, sort_keys: bool = False, indent: bool = False) -> s
 
 
 def loads(payload: bytes | bytearray | memoryview | str) -> Any:
-    """Wave 7.4 — простой orjson loader без богатой реконструкции типов."""
+    """простой orjson loader без богатой реконструкции типов."""
     if isinstance(payload, str):
         payload = payload.encode("utf-8")
     return orjson.loads(payload)

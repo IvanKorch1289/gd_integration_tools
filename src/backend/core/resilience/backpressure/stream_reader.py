@@ -1,4 +1,4 @@
-"""S67 W1 - stream_reader.py part of backpressure decomp.
+"""stream_reader.py part of backpressure decomp.
 
 AdaptiveStreamReader (3 methods).
 

@@ -1,9 +1,9 @@
-"""Streaming parsers for CSV/JSON with bounded memory (Wave 2 DX #42).
+"""Streaming parsers for CSV/JSON with bounded memory (DX #42).
 
 Pure-Python stdlib: uses ``csv`` для CSV и chunked ``json`` для
 JSON arrays-of-objects. Bounded memory via configurable chunk_size.
 
-Sprint 175+ P1.4: Auto-detects ``.gz`` extension для CSV (gzip module).
+Auto-detects ``.gz`` extension для CSV (gzip module).
 """
 
 from __future__ import annotations
@@ -85,7 +85,7 @@ class StreamingCSVParser:
         path = Path(path)
         if not path.exists():
             raise FileNotFoundError(f"CSV file not found: {path}")
-        # Auto-detect gzip (Sprint 175+ P1.4) by .gz extension.
+        # Auto-detect gzip by .gz extension.
         if str(path).endswith(".gz"):
             opener: Any = lambda: gzip.open(  # noqa: E731 — conditional opener
                 path, "rt", encoding=encoding, newline=""

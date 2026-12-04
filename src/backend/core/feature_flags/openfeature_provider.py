@@ -1,4 +1,4 @@
-"""OpenFeature SDK wrapper + backend selection (Sprint 7 K1 closure).
+"""OpenFeature SDK wrapper + backend selection.
 
 Назначение:
     Минимальный совместимый с OpenFeature Provider Interface backbone,
@@ -9,7 +9,7 @@
 
     - :class:`OpenFeatureBackend` — Protocol с 4 resolve_*-методами
       (boolean / string / integer / object).
-    - :class:`InMemoryProvider` — Sprint 7 fallback, читает локальный
+    - :class:`InMemoryProvider` — fallback, читает локальный
       реестр :mod:`src.backend.core.config.features` (тесты + dev_light).
     - :class:`FlagsmithBackend` — обёртка над
       :class:`~src.backend.core.feature_flags.flagsmith_provider.FlagsmithProvider`,
@@ -105,7 +105,7 @@ class InMemoryProvider:
     """In-memory backend на базе локального ``feature_flags.<name>``.
 
     Для boolean — читает значение из :mod:`src.backend.core.config.features`.
-    Для остальных типов — всегда возвращает ``default`` (Sprint 7 scope:
+    Для остальных типов — всегда возвращает ``default`` (scope:
     локальный реестр хранит только booleans).
     """
 
@@ -132,7 +132,7 @@ class InMemoryProvider:
     ) -> bool:
         """Boolean: ctor-overrides → runtime overrides → локальный реестр → default.
 
-        Sprint 16 Wave 9 (CP-15): добавлен слой runtime-overrides — admin
+        (CP-15): добавлен слой runtime-overrides — admin
         endpoint ``POST /admin/feature-flags/{flag}`` пишет в singleton
         :class:`RuntimeFeatureFlagOverrides`, приоритетнее статического
         реестра, но менее приоритетен ctor-overrides (нужны для тестов).

@@ -3,11 +3,11 @@ from datetime import timedelta, timezone
 from pathlib import Path
 from typing import Any
 
-# Wave 0.4.6: aiohttp → httpx. RETRY_EXCEPTIONS использует только
+# aiohttp → httpx. RETRY_EXCEPTIONS использует только
 # httpx, что покрывает все non-deprecated клиенты проекта. Сам httpx
 # импортируется лениво (см. Constants.__getattr__) — eager-импорт тянул
 # ~75ms в каждую startup-цепочку (гейт pre-prod #19 startup-time).
-# S168 W10 P1-14: per-domain extraction. CB + retry defaults
+# per-domain extraction. CB + retry defaults
 # re-exported from _resilience_consts.py для backward-compat.
 from src.backend.core.config._resilience_consts import (
     DEFAULT_CB_FAILURE_THRESHOLD,
@@ -51,7 +51,7 @@ class Constants:
         MAX_RESULT_ATTEMPTS (int): Максимальное количество попыток получения результата.
         RETRIABLE_DB_CODES (Set[str]): Коды ошибок PostgreSQL, при которых следует повторять операцию.
 
-    S168 W10 P1-14: CB + retry defaults вынесены в
+    CB + retry defaults вынесены в
     ``_resilience_consts.py`` (per-domain extraction). Здесь
     re-exported через атрибуты dataclass для backward-compat.
     """
@@ -65,7 +65,7 @@ class Constants:
     RETRY_DELAY: int = 1800  # 30 минут
     MAX_RESULT_ATTEMPTS: int = 4
 
-    # S168 W10 P1-14: CB + retry defaults вынесены в _resilience_consts.py
+    # CB + retry defaults вынесены в _resilience_consts.py
     # (per-domain extraction). Здесь re-exported через атрибуты dataclass
     # для backward-compat (callers consts.DEFAULT_CB_FAILURE_THRESHOLD).
     DEFAULT_CB_FAILURE_THRESHOLD: int = DEFAULT_CB_FAILURE_THRESHOLD

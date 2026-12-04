@@ -1,4 +1,4 @@
-"""MultiAgentSupervisor — LangGraph supervisor pattern (K4 Sprint 7).
+"""MultiAgentSupervisor — LangGraph supervisor pattern.
 
 Назначение:
     Координатор нескольких специализированных агентов через

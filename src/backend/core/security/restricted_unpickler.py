@@ -10,7 +10,7 @@ Whitelist покрывает stdlib-типы, безопасные для round-
 без выполнения произвольного кода. Любой класс вне whitelist → fail-closed
 ``pickle.UnpicklingError``.
 
-Pattern (S47 W1): аналогично ``module_whitelist.py`` (S67 W1) — отдельный
+Pattern: аналогично ``module_whitelist.py`` — отдельный
 namespace-пакет ``src.backend.core.security``, PEP 420 layout.
 
 Whitelist rationale (по модулям):

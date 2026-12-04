@@ -1,4 +1,4 @@
-"""Тонкий REST-клиент Flagsmith API (Sprint 7 K1 closure).
+"""Тонкий REST-клиент Flagsmith API.
 
 Назначение:
     Минимальный async httpx-обёртка над Flagsmith Edge API
@@ -65,7 +65,7 @@ class FlagsmithClient:
             пустые ответы (graceful degradation).
         api_url: Base URL Flagsmith API (default — edge.api.flagsmith.com).
         timeout_seconds: Таймаут одного запроса; short-by-default чтобы
-            не блокировать hot-path (Sprint 7 best-practice).
+            не блокировать hot-path (best-practice).
         http_client: Опциональный pre-created ``httpx.AsyncClient`` (DI для тестов).
 
     Пример:

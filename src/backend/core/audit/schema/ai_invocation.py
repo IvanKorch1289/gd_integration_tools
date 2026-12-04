@@ -1,4 +1,4 @@
-"""AI invocation audit schema (ADR-0071, S27 W5).
+"""AI invocation audit schema (ADR-0071).
 
 10 событий ``ai.invocation.*`` для полного traceability AI-вызова:
 

@@ -1,4 +1,4 @@
-"""Connector circuit breaker decorator (Security Wave S3).
+"""Connector circuit breaker decorator (Security).
 
 Унифицированный per-connector Circuit Breaker. Применяется ко всем 39 connectors
 (sources/sinks/storage). Использует purgatory как backend через BreakerRegistry.

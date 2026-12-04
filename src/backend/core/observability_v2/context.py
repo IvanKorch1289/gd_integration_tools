@@ -1,4 +1,4 @@
-"""Semantic context для unified observability (Wave 1 P0 #52)."""
+"""Semantic context для unified observability."""
 
 from __future__ import annotations
 

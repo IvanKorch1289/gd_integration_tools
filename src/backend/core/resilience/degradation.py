@@ -5,7 +5,7 @@
 - Rate limiting отключается (fail-open)
 - Sessions храним в памяти
 
-Sprint 1 V16 Single-Entry: модуль вынесен из ``core/resilience.py``
+V16 Single-Entry: модуль вынесен из ``core/resilience.py``
 в одноимённый package для совместного с unified ``CircuitBreaker`` /
 ``RateLimiter`` / ``Retry`` (Step 3.2).
 """
@@ -35,7 +35,7 @@ logger = get_logger(__name__)
 
 
 class DegradationMode(Enum):
-    """Режим деградации приложения (S13 K2 W4).
+    """Режим деградации приложения.
 
     5 уровней строгости (от лёгкого к жёсткому):
 
@@ -75,7 +75,7 @@ def mode_at_least(current: DegradationMode, threshold: DegradationMode) -> bool:
 
 @dataclass(frozen=True, slots=True)
 class DegradationTransition:
-    """Запись о переключении DegradationMode (S13 K2 W4)."""
+    """Запись о переключении DegradationMode."""
 
     timestamp_utc: str
     from_mode: str
@@ -98,7 +98,6 @@ class ComponentState:
 class DegradationManager:
     """Управляет graceful degradation при недоступности компонентов.
 
-    S13 K2 W4: добавлен manual switch (set_mode) + история переключений +
     опциональная persistence через :class:`DegradationStateStore`.
     """
 
@@ -116,7 +115,7 @@ class DegradationManager:
     async def set_mode(
         self, mode: DegradationMode, *, actor: str = "system", reason: str = ""
     ) -> DegradationTransition:
-        """Ручной switch DegradationMode (S13 K2 W4).
+        """Ручной switch DegradationMode.
 
         Persists через ``store`` если подключён + пишет в history.
         Возвращает запись о transition.

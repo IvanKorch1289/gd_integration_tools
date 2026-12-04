@@ -36,14 +36,14 @@ class CDCCursor(BaseModel):
         value: Cursor value (формат backend-specific, обычно
             ``"<partition>:<offset>"`` для Kafka).
         backend: Backend identifier (``"debezium"``, ``"polling"``, etc.).
-        topic: Полное имя Kafka topic (S178 fix для Debezium cursor mismatch).
+        topic: Полное имя Kafka topic (fix для Debezium cursor mismatch).
             Раньше использовался ``backend`` как topic name, но actual
             subscribed topic — ``<prefix>.<table>``. Теперь cursor несёт
             полный topic для корректного ``TopicPartition`` в ack/replay.
 
     Note:
         ``topic`` опционален для backward-compat — старые cursor'ы без
-        ``topic`` будут работать через fallback (S179+ можно удалить).
+        ``topic`` будут работать через fallback (можно удалить).
 
     """
 

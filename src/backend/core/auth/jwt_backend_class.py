@@ -1,4 +1,4 @@
-"""JwtBackend class — high-level JWT verifier поверх ``joserfc`` (S56 M2-#4 split).
+"""JwtBackend class — high-level JWT verifier поверх ``joserfc``.
 
 Extracted из :mod:`jwt_backend` (single-file 461 LOC → sub-package split)
 для single-responsibility:
@@ -110,7 +110,7 @@ class JwtBackend:
                 "JwtBackend: для асимметричных алгоритмов требуется jwks-кеш "
                 "или публичный ключ (public_key)"
             )
-        # S174 M9.3: weak-secret gate для HS256/384/512 (per S172 M8.3
+        # weak-secret gate для HS256/384/512 (per
         # pattern extension). 256-bit secret (32 bytes / 256-bit) минимум
         # для HS256 — RFC 7518. 32+ chars обеспечивают ≥ 256 бит entropy
         # при random-bytes secret. Reject trivially weak secrets.
@@ -169,10 +169,10 @@ class JwtBackend:
     async def decode(self, token: str) -> JwtClaims:
         """Верифицирует токен и возвращает извлечённые claims.
 
-        При ``feature_flags.auth_joserfc = True`` (DEPRECATED, S67 W2)
+        При ``feature_flags.auth_joserfc = True`` (DEPRECATED)
         ранее делегировал в :mod:`jwt_backend_joserfc`. Shim удалён,
         feature flag — no-op. Используется canonical реализация.
-        S68 W1: feature flag полностью удалён.
+        feature flag полностью удалён.
 
         Raises:
             JwtVerificationError: При любой ошибке валидации.
@@ -230,7 +230,7 @@ class JwtBackend:
                 _logger.error("JWT blacklist check failed (fail-closed): %s", exc)
                 raise JwtVerificationError("JWT blacklist недоступен") from exc
 
-        # S18 W4 (S-L8-5): batch-revoke barrier по iat. Проверяется
+        # (S-L8-5): batch-revoke barrier по iat. Проверяется
         # независимо от jti — токен может иметь iat без jti. hasattr-guard
         # для backward-compat с blacklist-mock'ами без is_iat_revoked.
         if self.blacklist is not None and hasattr(self.blacklist, "is_iat_revoked"):
@@ -259,7 +259,7 @@ class JwtBackend:
     async def verify(self, request: Any) -> AuthContext | None:
         """Адаптер для FastAPI: извлекает ``Authorization: Bearer *** и верифицирует.
 
-        S68 W1: dead branch (``auth_joserfc`` delegation в удалённый
+        dead branch (``auth_joserfc`` delegation в удалённый
         ``jwt_backend_joserfc`` shim) убран. Используется canonical
         реализация всегда.
 

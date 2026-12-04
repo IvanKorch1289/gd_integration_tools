@@ -1,7 +1,7 @@
 """ABC ``AntivirusBackend`` — пер-бэкендная абстракция AV-сканера.
 
-Wave 1.1: контракт для будущих ClamAV (unix socket / TCP) и HTTP-fallback
-бэкендов в ``infrastructure/antivirus/`` (Wave 2.4). Hash-кэш реализуется
+контракт для будущих ClamAV (unix socket / TCP) и HTTP-fallback
+бэкендов в ``infrastructure/antivirus/``. Hash-кэш реализуется
 поверх как декоратор, не часть ABC.
 """
 

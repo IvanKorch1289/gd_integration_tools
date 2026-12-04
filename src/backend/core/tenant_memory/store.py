@@ -1,4 +1,4 @@
-"""Tenant-scoped memory — pure-Python namespace isolation (Wave 3 #24)."""
+"""Tenant-scoped memory — pure-Python namespace isolation."""
 
 from __future__ import annotations
 

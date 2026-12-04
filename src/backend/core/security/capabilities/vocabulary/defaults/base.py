@@ -1,6 +1,6 @@
-"""Base capabilities registration (S50 M2-#5 split).
+"""Base capabilities registration.
 
-Извлечено из defaults.py (S62 W2 single-file → Sprint 50 sub-package split).
+Извлечено из defaults.py (single-file → sub-package split).
 """
 
 from __future__ import annotations
@@ -186,7 +186,7 @@ def register(vocab: CapabilityVocabulary) -> None:
             name="storage.read",
             matcher=path_glob,
             description="Чтение из объектного хранилища через StorageFacade (key/prefix).",
-            # Cycle 172 (Wave 7a): public по аналогии с net.outbound /
+            # public по аналогии с net.outbound /
             # audit.write (решение владельца 2026-10-06). StorageFacade —
             # core-фича S3-шагов DSL; без public роут не может объявить
             # capability в route.toml, а check_capabilities_subset отклоняет
@@ -204,7 +204,7 @@ def register(vocab: CapabilityVocabulary) -> None:
             name="storage.write",
             matcher=path_glob,
             description="Запись/удаление в объектное хранилище через StorageFacade (key).",
-            # Cycle 172 (Wave 7a): public по аналогии с storage.read.
+            # public по аналогии с storage.read.
             public=True,
         )
     )
@@ -218,7 +218,7 @@ def register(vocab: CapabilityVocabulary) -> None:
                 "к бакету, поэтому выдаётся по отдельной capability, "
                 "а не по storage.read."
             ),
-            # Wave 13 (Q6): public по аналогии с storage.read/storage.write —
+            # (Q6): public по аналогии с storage.read/storage.write
             # presign используют core-шаги DSL (s3_presign) без plugin-владельца.
             # Публичность снимает только declaration-time проверку манифеста
             # роута; рантайм-контроль (scope=key) сохраняется.
@@ -277,7 +277,7 @@ def register(vocab: CapabilityVocabulary) -> None:
             description="Сигнал workflow через WorkflowFacade.",
         )
     )
-    # P3 S172 W2: message-level claim-check capability (EIP ClaimCheckProcessor).
+    # message-level claim-check capability (EIP ClaimCheckProcessor).
     vocab.register(
         CapabilityDef(
             name="message.claim_check.store",
@@ -298,7 +298,7 @@ def register(vocab: CapabilityVocabulary) -> None:
             ),
         )
     )
-    # P3 S172 W2: Temporal workflow best-practices capabilities.
+    # Temporal workflow best-practices capabilities.
     vocab.register(
         CapabilityDef(
             name="workflow.claim_check.store",

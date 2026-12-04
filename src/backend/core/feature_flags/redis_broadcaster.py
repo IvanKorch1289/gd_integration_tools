@@ -1,4 +1,4 @@
-"""Redis pub/sub broadcaster для feature-flag changes (Sprint 17 K5 W1 / D9).
+"""Redis pub/sub broadcaster для feature-flag changes (D9).
 
 Multi-replica propagation feature-flag overrides между k8s-репликами через
 Redis pub/sub channel ``feature-flags:toggle``. Publish-сторона эмитирует
@@ -12,7 +12,7 @@ singleton — без записи в Redis pub/sub loop (избегаем echo).
 ---------
 
 * **Default-OFF** — управление через feature-flag
-  ``tenant_feature_flag_ui`` (default-OFF в backbone S17). Если flag
+  ``tenant_feature_flag_ui`` (default-OFF в backbone). Если flag
   выключен, ``maybe_start_broadcaster`` возвращает ``None`` и singleton
   работает per-process (как было до S17 K5 W1).
 * **Graceful fallback** — при недоступности Redis (connection error)
@@ -21,7 +21,7 @@ singleton — без записи в Redis pub/sub loop (избегаем echo).
 * **Echo-detection** — publisher добавляет к payload ``source_replica``
   (UUID процесса). При получении own-event subscriber его игнорирует.
 
-DoD S17 #11 — propagation latency p95 ≤ 100ms (carryover к perf-wave).
+DoD — propagation latency p95 ≤ 100ms (carryover к perf-wave).
 """
 
 from __future__ import annotations

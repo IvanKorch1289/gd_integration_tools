@@ -1,7 +1,7 @@
-"""AIGateway — единая точка входа в AI (ADR-NEW-19, Sprint 25 W1).
+"""AIGateway — единая точка входа в AI (ADR-NEW-19).
 
 Перенесено из :mod:`src.backend.core.ai.gateway` (1091 LOC god-file)
-в рамках S175 M2.1 (ARC-009) → S175 #8 split completion (Sprint 175).
+в (ARC-009) → split completion.
 
 Архитектура subpackage ``gateway/``:
 - :mod:`src.backend.core.ai.gateway.gateway` — :class:`AIGateway` facade
@@ -17,7 +17,7 @@ pipeline steps — в :mod:`PipelineStepsMixin` (``gateway_pipeline_mixin``).
 
 Feature-flag: :envvar:`FEATURE_AI_GATEWAY_ENFORCE` (default-ON, см.
 ADR-NEW-19). При ``False`` — :meth:`AIGateway.invoke` бросает
-``AIGatewayEnforcementRequiredError`` (S85 W1 V2 P0 #1 — silent
+``AIGatewayEnforcementRequiredError`` (V2 P0 #1 — silent
 pass-through удалён).
 
 Backward-compat: ``from src.backend.core.ai.gateway import AIGateway``
@@ -62,7 +62,7 @@ class AIGateway(EnforcedInvokeMixin, PipelineStepsMixin):
     -----------------------
     При :data:`feature_flags.ai_gateway_enforce = False` (default) метод
     :meth:`invoke` бросает ``AIGatewayEnforcementRequiredError`` —
-    silent pass-through запрещён (S85 W1).
+    silent pass-through запрещён.
 
     Шаги pipeline реализованы в mixins:
     * ``PipelineStepsMixin`` — sanitizers, guards, render, cost_track
@@ -89,7 +89,7 @@ class AIGateway(EnforcedInvokeMixin, PipelineStepsMixin):
                 (``required=False``).
             capability_gate: ``CapabilityGate.check`` для проверки
                 ``ai.invoke.<workflow_id>``; при ``None`` — no-op (allow-all).
-            audit_service: Unified ``AuditService`` (S17/K3) для эмиссии
+            audit_service: Unified ``AuditService`` для эмиссии
                 ``ai.invocation.*`` событий.
             cost_tracker: Cost-aggregator для bill / Langfuse OTel.
             sanitizer: Реализация ``AsyncPIISanitizerProtocol`` (например,
@@ -100,7 +100,7 @@ class AIGateway(EnforcedInvokeMixin, PipelineStepsMixin):
             policy_enforcer: :class:`AIPolicyEnforcer` для guards (шаги
                 4 и 7); при ``None`` — guards пропускаются (no-op).
             token_budget: :class:`core.tenancy.token_budget.TokenBudget` для
-                per-tenant budget enforcement (S172 M4 ARC-007); при
+                per-tenant budget enforcement (ARC-007); при
                 ``None`` — budget enforcement пропускается (backward-compat).
 
         """
@@ -145,9 +145,9 @@ class AIGateway(EnforcedInvokeMixin, PipelineStepsMixin):
 
     # ponytail: duplicate, фактический active def — на L228 ниже
     # (Python last-def-wins). Оставлено для backward-trace к Sprint 1.3
-    # версии (S177 M2) — этот shadowed-method реально unreachable runtime.
+    # версии — этот shadowed-method реально unreachable runtime.
     def _enforce_production_wiring(self) -> None:
-        """Sprint 1.3 (S177 M2): production-wiring guard.
+        """production-wiring guard.
 
         Проверяет, что в production все три обязательных DI инжектированы:
         ``policy_resolver``, ``capability_gate``, ``token_budget``.
@@ -198,19 +198,19 @@ class AIGateway(EnforcedInvokeMixin, PipelineStepsMixin):
                 ``required=True``.
             AIGatewayEnforcementRequiredError: При
                 :data:`feature_flags.ai_gateway_enforce = False` (scaffold-режим).
-                S85: enforcement ВСЕГДА включён — silent pass-through запрещён.
+                enforcement ВСЕГДА включён — silent pass-through запрещён.
 
         Notes:
-            S85 W1 (V2 P0 #1): _legacy_invoke удалён. Enforcement обязателен.
+            (V2 P0 #1): _legacy_invoke удалён. Enforcement обязателен.
 
         """
-        # Sprint 1.3: production-wiring guard ПЕРЕД enforcement
+        # production-wiring guard ПЕРЕД enforcement
         # (чтобы production с broken composition упала сразу с понятной ошибкой,
         # а не с ProviderLookupError из policy_resolver/capability_gate).
         self._enforce_production_wiring()
         from src.backend.core.config.features import feature_flags
 
-        # S85 W1 (V2 P0 #1): enforcement is mandatory, scaffold-режим запрещён.
+        # (V2 P0 #1): enforcement is mandatory, scaffold-режим запрещён.
         if not feature_flags.ai_gateway_enforce:
             from src.backend.core.ai.errors import AIGatewayEnforcementRequiredError
 
@@ -218,7 +218,7 @@ class AIGateway(EnforcedInvokeMixin, PipelineStepsMixin):
                 "ai_gateway_enforce=False is no longer supported (S85). "
                 "Set feature_flags.ai_gateway_enforce=True."
             )
-        # S177 M2: на production require обязательные DI-инъекции
+        # на production require обязательные DI-инъекции
         # (policy_resolver, capability_gate, token_budget). Без них pipeline
         # выполнил бы LLM-вызов без policy/capability/budget проверок —
         # silent fail-open. Backward-compat: development/staging без
@@ -257,19 +257,19 @@ class AIGateway(EnforcedInvokeMixin, PipelineStepsMixin):
         if missing:
             from src.backend.core.ai.errors import AIGatewayProductionWiringError
 
-            # Sprint 226 fix: pass tuple (NOT pre-formatted string).
+            # pass tuple (NOT pre-formatted string).
             # Error class formats the missing list internally — passing
             # a string causes ``list(string)`` to iterate character-by-character
             # producing ``['A', 'I', 'G', ...]`` instead of
             # ``['policy_resolver', 'capability_gate', 'token_budget']``.
             raise AIGatewayProductionWiringError(tuple(missing))
 
-    # S166 W2: Sandbox integration для AI-generated code (Rule 10).
+    # Sandbox integration для AI-generated code (Rule 10).
     # Per skill: Sandbox = CodeSandbox Protocol. When AIGateway runs
     # tools that execute agent-generated code (e.g. via tool dispatch),
     # delegate to self._sandbox.run() instead of executing in main loop.
     async def run_agent_code(self, code: str, *, timeout_seconds: float = 30.0) -> Any:
-        """S166 W2: execute AI-generated code in sandbox (Rule 10).
+        """execute AI-generated code in sandbox (Rule 10).
 
         Returns:
             SandboxResult с stdout/stderr/exit_code/artifacts.
@@ -285,7 +285,7 @@ class AIGateway(EnforcedInvokeMixin, PipelineStepsMixin):
         return await sandbox.run(code, timeout_s=timeout_seconds)
 
     def attach_sandbox(self, sandbox: Any) -> None:
-        """S166 W2: attach CodeSandbox implementation (Rule 10).
+        """attach CodeSandbox implementation (Rule 10).
 
         Usage:
             from src.backend.core.di.providers.infrastructure_locator import (

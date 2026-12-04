@@ -1,4 +1,4 @@
-"""Capability-checked facade для JupyterHub client (S123 W3).
+"""Capability-checked facade для JupyterHub client.
 
 ADR-0207: services/jupyter/execution_service/__init__.py импортирует
 ``JupyterHubClient`` из ``infrastructure.clients.external.jupyter_hub``.

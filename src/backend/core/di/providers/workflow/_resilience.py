@@ -1,6 +1,5 @@
-"""Resilience providers — coordinator, components_report, rate_limiter (W9 P2-13 Phase 7).
+"""Resilience providers — coordinator, components_report, rate_limiter.
 
-W9 P2-13 Phase 7 (cycle 153): извлечено из ``core/di/providers/workflow.py``
 (602 LOC god-module). Содержит ResilienceCoordinator + components_report +
 rate_limiter/classes.
 

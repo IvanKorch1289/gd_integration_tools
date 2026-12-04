@@ -1,4 +1,4 @@
-"""Execution Ledger — immutable audit trail для agent tool calls (Wave 3 #20)."""
+"""Execution Ledger — immutable audit trail для agent tool calls."""
 
 from __future__ import annotations
 

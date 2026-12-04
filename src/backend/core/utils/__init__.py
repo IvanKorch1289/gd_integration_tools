@@ -4,7 +4,7 @@
 
 - ``async_helpers`` — async iterator (``AsyncChunkIterator``);
 - ``cache_keys`` — детерминированные ключи кэша;
-- ``datetime_utils`` — pendulum/stdlib datetime хелперы (S57 W1);
+- ``datetime_utils`` — pendulum/stdlib datetime хелперы;
 - ``image_safety`` — безопасная загрузка изображений (ADR-0388);
 - ``json_utils`` — orjson-based JSON serialization;
 - ``metrics_registry`` — idempotent Prometheus factory;

@@ -1,6 +1,6 @@
 """ABC ``AuditBackend`` — append-only лог аудит-событий.
 
-Wave 21.3c. Реализации:
+Реализации:
 
 * :class:`infrastructure.audit.jsonl_audit.JsonlAuditBackend` — append-only
   JSONL файл (для dev_light / тестов / single-host deployments);

@@ -1,6 +1,5 @@
-"""Capability-checked facade для AD directory client (S124 W1 + Sprint 225 lazy proxy).
+"""Capability-checked facade для AD directory client (lazy proxy).
 
-Sprint 225 refactor: convert direct re-export to ``__getattr__``-based lazy
 proxy. Устраняет layer-violation ``core → services``.
 """
 

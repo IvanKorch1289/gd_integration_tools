@@ -14,9 +14,9 @@ logger = get_logger(__name__)
 
 
 class InputGuardMixin:
-    """input guard mixin для AIPolicyEnforcer. S67 W2 extraction.
+    """input guard mixin для AIPolicyEnforcer. extraction.
 
-    S172 audit (2026-07-16): Rebuff + llm_guard + nemo fallback paths removed
+    (2026-07-16): Rebuff + llm_guard + nemo fallback paths removed
     (upstream archived 2026-07-16; см. ``research/agent-framework/REPORT.md`` F4.1, F4.2).
     Only ``lakera:<variant>`` remains as external provider.
     """
@@ -32,8 +32,8 @@ class InputGuardMixin:
         """Применить :attr:`AIPolicySpec.input_guards` к sanitized prompt.
 
         Поддерживаемые guard'ы:
-        - ``"lakera:<variant>"`` — внешний API (deprecated S172, см. tenant_config)
-        - Остальные namespace — log warning + return None (S172 deferred).
+        - ``"lakera:<variant>"`` — внешний API (deprecated, см. tenant_config)
+        - Остальные namespace — log warning + return None (deferred).
 
         Raises:
             GuardrailViolationError: При ``on_block="fail"``.
@@ -60,7 +60,7 @@ class InputGuardMixin:
         name = ref.name.lower()
         on_block = ref.on_block
 
-        # S172 audit: nemo runtime call deferred — requires architecturally clean
+        # nemo runtime call deferred — requires architecturally clean
         # integration path. See research/agent-framework/REPORT.md F4.1.
         # P0-S3 fix (audit 2026-08-18): fail-closed — guard не выполняется,
         # но если политика требует ``on_block="fail"``, raise GuardrailViolationError
@@ -81,7 +81,7 @@ class InputGuardMixin:
                 )
             return None
 
-        # S172 audit: llm_guard archived 2026-07-16 (upstream gone).
+        # llm_guard archived 2026-07-16 (upstream gone).
         if name.startswith(("llm_guard:", "llm-guard:")):
             logger.warning(
                 "AIPolicyEnforcer: llm_guard %r не поддерживается (S172 — "
@@ -100,7 +100,7 @@ class InputGuardMixin:
                 guard_name=ref.name, verdict="warned", categories=["llm_guard_archived"]
             )
 
-        # S172 audit: Rebuff archived 2026-07-16 (upstream gone).
+        # Rebuff archived 2026-07-16 (upstream gone).
         if name.startswith("rebuff:"):
             logger.warning(
                 "AIPolicyEnforcer: rebuff guard %r не поддерживается (S172 — "
@@ -164,7 +164,7 @@ class InputGuardMixin:
         except GuardrailViolationError:
             raise
         except Exception as exc:
-            # P0 security (cycle 30): fail-closed by default when guard
+            # P0 security: fail-closed by default when guard
             # provider is unavailable (network/timeout/5xx). Only an explicit
             # ``fail_open=True`` override allows continuation, and every
             # override is audit-logged for visibility.
@@ -192,7 +192,7 @@ class InputGuardMixin:
                 AttributeError,
                 RuntimeError,
             ) as audit_exc:  # pragma: no cover — audit must never block
-                # cycle-9/D-AUDIT-1034: narrow exceptions + observability.
+                # D-AUDIT-1034: narrow exceptions + observability.
                 # ImportError — audit facade missing, AttributeError —
                 # API change, RuntimeError — backend unavailable.
                 import logging

@@ -1,9 +1,8 @@
-"""Capability-checked facade для external API base client (S120 W1 + Sprint 225 lazy proxy).
+"""Capability-checked facade для external API base client (lazy proxy).
 
 ADR-0207: extensions/* используют ``BaseExternalAPIClient`` для HTTP-интеграций
 со внешними API (SKB, DaData, WebAutomation).
 
-Sprint 225 refactor: convert direct re-export to ``__getattr__``-based lazy
 proxy. Устраняет layer-violation ``core → services`` — services
 импортируются только при lookup атрибута.
 """

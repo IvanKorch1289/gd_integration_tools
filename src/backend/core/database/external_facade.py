@@ -1,4 +1,4 @@
-"""S127 W3 — ExternalDBFacade (TD-021).
+"""ExternalDBFacade (TD-021).
 
 Capability-checked facade поверх :class:`ExternalDatabaseRegistry` для
 высокоуровневых операций с внешними БД (query / execute /
@@ -176,7 +176,7 @@ class ExternalDBFacade:
         """Lazy-resolve registry via getter or default import."""
         if self._registry_getter is not None:
             return self._registry_getter()
-        # Default: lazy singleton реестра внешних БД (Wave 6.1).
+        # Default: lazy singleton реестра внешних БД.
         from src.backend.core.di.providers.infrastructure_locator import (
             get_external_db_registry as _get_ext_db_reg,
         )

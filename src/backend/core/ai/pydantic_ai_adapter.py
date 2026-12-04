@@ -1,6 +1,6 @@
 """pydantic_ai LiteLLMModelAdapter — extracted (RE_AUDIT_2026-08-26 god-object 2/5).
 
-S168 W16 P1-5: full pydantic_ai.models.Model Protocol implementation.
+full pydantic_ai.models.Model Protocol implementation.
 Wraps existing LiteLLMGateway. Default-OFF — instantiates only when
 pydantic_ai is installed AND user explicitly creates the adapter.
 
@@ -27,9 +27,9 @@ except ImportError:  # pragma: no cover — optional dep
 
 __all__ = ("LiteLLMModelAdapter", "_SimpleStreamedResponse")
 
-# ── LiteLLMModelAdapter (S168 W16 P1-5) ────────────────────────────────────
+# ── LiteLLMModelAdapter ────────────────────────────────────
 #
-# S168 W16 P1-5: full pydantic_ai.models.Model Protocol implementation.
+# full pydantic_ai.models.Model Protocol implementation.
 # Wraps existing LiteLLMGateway. Default-OFF — instantiates only when
 # pydantic_ai is installed И user explicitly creates the adapter.
 # ────────────────────────────────────────────────────────────────────────────
@@ -58,7 +58,7 @@ if _PYDANTIC_AI_AVAILABLE and _PydanticAIModel is not None:
         _AbstractNativeTool = object  # type: ignore[assignment,misc]
 
     class LiteLLMModelAdapter(_PydanticAIModel):  # type: ignore[misc]
-        """S168 W16 P1-5: pydantic_ai Model adapter поверх LiteLLMGateway.
+        """pydantic_ai Model adapter поверх LiteLLMGateway.
 
         Реализует полный pydantic_ai.models.Model Protocol
         (per master prompt v8 P1-5: request, request_stream,
@@ -96,7 +96,7 @@ if _PYDANTIC_AI_AVAILABLE and _PydanticAIModel is not None:
         ) -> _ModelResponse:
             """Single request через LiteLLMGateway."""
             # duck-typing: gateway с acompletion() (LiteLLMGateway живёт в
-            # core.ai.gateway.client — волна 33: перенос из services).
+            # core.ai.gateway.client —: перенос из services).
             prompt = "\n".join(
                 str(getattr(m, "content", m))
                 for m in messages
@@ -122,7 +122,7 @@ if _PYDANTIC_AI_AVAILABLE and _PydanticAIModel is not None:
         ) -> _StreamedResponse:
             """Streamed request — returns _SimpleStreamedResponse."""
             # duck-typing: gateway с acompletion() (LiteLLMGateway живёт в
-            # core.ai.gateway.client — волна 33: перенос из services).
+            # core.ai.gateway.client —: перенос из services).
             prompt = "\n".join(
                 str(getattr(m, "content", m))
                 for m in messages

@@ -1,4 +1,4 @@
-"""Integration Template Catalog + Generator (Wave 2 DX #58-#59).
+"""Integration Template Catalog + Generator (DX #58-#59).
 
 Проблема (EP-R1):
     Каждая новая интеграция начинается с нуля:

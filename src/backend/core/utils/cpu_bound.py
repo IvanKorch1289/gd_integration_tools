@@ -1,4 +1,4 @@
-"""CPU-bound helper (S171 M6 — performance).
+"""CPU-bound helper (performance).
 
 Для RPA операций (PDF, OCR, image resize) которые требуют CPU.
 Pattern: ProcessPoolExecutor для heavy CPU (parallel across cores),

@@ -1,4 +1,4 @@
-"""Incident Analyst — pure-Python diagnostic hypothesis generator (Wave 3 #23).
+"""Incident Analyst — pure-Python diagnostic hypothesis generator.
 
 Read-only: generates hypotheses + recommendations без side effects.
 """

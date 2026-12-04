@@ -1,4 +1,4 @@
-"""Auto-seed Streamlit pages from real project data (Sprint 175+ P1.1).
+"""Auto-seed Streamlit pages from real project data.
 
 Provides ``StreamlitPageRegistry`` that auto-populates routes/connectors/
 actions from existing ``extensions/``, ``routes/``, ``dsl/`` modules —

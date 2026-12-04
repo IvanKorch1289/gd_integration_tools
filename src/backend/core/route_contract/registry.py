@@ -1,4 +1,4 @@
-"""Route Contract Registry — register/lookup contracts (Wave 1 P0 #25)."""
+"""Route Contract Registry — register/lookup contracts."""
 
 from __future__ import annotations
 

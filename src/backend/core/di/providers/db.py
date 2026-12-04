@@ -1,6 +1,6 @@
 """DB domain providers — OLAP, document, file, connector registry, CDC, S3.
 
-T-P1.2c split: извлечено из monolithic ``providers.py`` (S38 P1 epic).
+T-P1.2c split: извлечено из monolithic ``providers.py`` (epic).
 Domain scope: 15 funcs (8 get + 7 set), 0 private helpers.
 
 Singleton cache ``_overrides`` is per-domain (NOT shared).
@@ -171,13 +171,13 @@ __all__ = (
 )
 
 
-# ─── S68 M2-#11 batch 3: Dask backend provider ───────────────────────
+# ───: Dask backend provider ───────────────────────
 
 
 def get_dask_backend_provider() -> Any:
     r"""Возвращает singleton :func:\`get_dask_backend\` (см. ``DaskBackend``).
 
-    S68 M2-#11 batch 3: lazy resolve для dsl/processors/dask_compute.py.
+    lazy resolve для dsl/processors/dask_compute.py.
     Был inline: ``from src.backend.infrastructure.execution.dask_backend import get_dask_backend``
     (module-level import → cycle risk с infrastructure layer).
 
@@ -190,17 +190,17 @@ def get_dask_backend_provider() -> Any:
 
 
 def set_dask_backend_provider(backend: Any) -> None:
-    """Test-override для dask_backend (Sprint 68+)."""
+    """Test-override для dask_backend."""
     _overrides["dask_backend"] = backend
 
 
-# ─── S74 M2-#11 batch 9: Outbox writer provider ────────────────────
+# ───: Outbox writer provider ────────────────────
 
 
 def get_outbox_writer_provider() -> Any:
     r"""Возвращает :func:\`write\` (outbox writer).
 
-    S74 M2-#11 batch 9: lazy resolve для dsl/processors/business.py.
+    lazy resolve для dsl/processors/business.py.
     Был inline: ``from src.backend.infrastructure.repositories.outbox import
     write as default_writer`` (lazy inside method body).
 
@@ -213,17 +213,17 @@ def get_outbox_writer_provider() -> Any:
 
 
 def set_outbox_writer_provider(writer: Any) -> None:
-    """Test-override для outbox writer (Sprint 74+)."""
+    """Test-override для outbox writer."""
     _overrides["outbox_writer"] = writer
 
 
-# ─── S75 M2-#11 batch 10: External DB registry provider ──────────
+# ───: External DB registry provider ──────────
 
 
 def get_external_db_registry_provider() -> Any:
     r"""Возвращает :func:\`get_external_db_registry\` (DB registry singleton).
 
-    S75 M2-#11 batch 10: lazy resolve для dsl/processors/batch.py.
+    lazy resolve для dsl/processors/batch.py.
     Был inline: ``from src.backend.infrastructure.database.database import
     get_external_db_registry`` (lazy через module-level _lazy_get_*).
 
@@ -236,17 +236,17 @@ def get_external_db_registry_provider() -> Any:
 
 
 def set_external_db_registry_provider(registry: Any) -> None:
-    """Test-override для external DB registry (Sprint 75+)."""
+    """Test-override для external DB registry."""
     _overrides["external_db_registry"] = registry
 
 
-# ─── S79 M2-#11 batch 14: main_session_manager provider ──────
+# ───: main_session_manager provider ──────
 
 
 def get_main_session_manager_provider() -> Any:
     r"""Возвращает \`main_session_manager\` (DB session manager singleton).
 
-    S79 M2-#11 batch 14: lazy resolve для dsl/processors/audit.py.
+    lazy resolve для dsl/processors/audit.py.
     """
     if "main_session_manager" in _overrides:
         return _overrides["main_session_manager"]
@@ -255,17 +255,17 @@ def get_main_session_manager_provider() -> Any:
 
 
 def set_main_session_manager_provider(manager: Any) -> None:
-    """Test-override для main_session_manager (Sprint 79+)."""
+    """Test-override для main_session_manager."""
     _overrides["main_session_manager"] = manager
 
 
-# ─── S80 M2-#11 batch 15: db_initializer provider ──────────
+# ───: db_initializer provider ──────────
 
 
 def get_db_initializer_provider() -> Any:
     r"""Возвращает \`db_initializer\` (DB schema initializer).
 
-    S80 M2-#11 batch 15: lazy resolve для dsl/processors/ml_inference.py.
+    lazy resolve для dsl/processors/ml_inference.py.
     """
     if "db_initializer" in _overrides:
         return _overrides["db_initializer"]
@@ -274,17 +274,17 @@ def get_db_initializer_provider() -> Any:
 
 
 def set_db_initializer_provider(initializer: Any) -> None:
-    """Test-override для db_initializer (Sprint 80+)."""
+    """Test-override для db_initializer."""
     _overrides["db_initializer"] = initializer
 
 
-# ─── S81 M2-#11 batch 16: smart_session_manager provider ──────────
+# ───: smart_session_manager provider ──────────
 
 
 def get_smart_session_manager_provider() -> Any:
     r"""Возвращает \`get_smart_session_manager\` (DB session factory).
 
-    S81 M2-#11 batch 16: lazy resolve для dsl/processors/saga_lra.py.
+    lazy resolve для dsl/processors/saga_lra.py.
     """
     if "smart_session_manager" in _overrides:
         return _overrides["smart_session_manager"]
@@ -293,18 +293,17 @@ def get_smart_session_manager_provider() -> Any:
 
 
 def set_smart_session_manager_provider(manager: Any) -> None:
-    """Test-override для smart_session_manager (Sprint 81+)."""
+    """Test-override для smart_session_manager."""
     _overrides["smart_session_manager"] = manager
 
 
-# ─── W9 P2-13 Phase 2: db_manager (migrated from cache.py) ──────────
+# ───: db_manager (migrated from cache.py) ──────────
 
 
 def get_db_manager_provider() -> Any:
     r"""Возвращает \`get_db_manager\` (DB session manager factory).
 
-    S86 (legacy): lazy resolve для dsl/processors/components/databasequeryprocessor.py.
-    W9 P2-13 Phase 2: перенесено из cache.py (misattributed).
+    lazy resolve для dsl/processors/components/databasequeryprocessor.py.
     """
     if "db_manager" in _overrides:
         return _overrides["db_manager"]
@@ -313,5 +312,5 @@ def get_db_manager_provider() -> Any:
 
 
 def set_db_manager_provider(manager: Any) -> None:
-    """Test-override (S86+, W9 P2-13 Phase 2)."""
+    """Test-override."""
     _overrides["db_manager"] = manager

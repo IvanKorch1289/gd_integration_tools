@@ -1,4 +1,4 @@
-"""Canonical Module Map + Import-Linter Rules (Wave 1 P0 #61).
+"""Canonical Module Map + Import-Linter Rules.
 
 Проблема (EP-R1):
     Разработчики не знают, куда положить новый код:

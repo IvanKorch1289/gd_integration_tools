@@ -1,4 +1,4 @@
-"""Audit sinks (ADR-0071, S27 W5)."""
+"""Audit sinks (ADR-0071)."""
 
 from __future__ import annotations
 

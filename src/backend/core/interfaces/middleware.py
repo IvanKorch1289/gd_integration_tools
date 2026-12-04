@@ -1,4 +1,4 @@
-"""Sprint 18 P1-14: Protocol-based middleware interface (eliminate infrastructure→dsl).
+"""Protocol-based middleware interface (eliminate infrastructure→dsl).
 
 Originally :class:`dsl.engine.middleware.ProcessorMiddleware` — DSL layer
 определял абстракцию, которую инфраструктурные middlewares (metrics, tracing)

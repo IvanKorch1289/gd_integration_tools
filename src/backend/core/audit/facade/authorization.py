@@ -1,6 +1,6 @@
-"""S107 W3 — ``core.audit.facade.authorization``: authorization decision audit.
+"""``core.audit.facade.authorization``: authorization decision audit.
 
-Per-domain helper (S106 W2 Path A pattern A). Used by
+Per-domain helper (Path A pattern A). Used by
 ``core/security/authorization_gateway/audit_mixin.py``.
 Translates ``AuthorizationDecision`` to canonical kwargs.
 """

@@ -1,11 +1,11 @@
-"""AuthTokenMixin — token issuance + revocation mixin (S63 M2-#1 split).
+"""AuthTokenMixin — token issuance + revocation mixin.
 
-Extracted из :mod:`facade` (S164 W2 615 LOC god-object → split per
+Extracted из :mod:`facade` (615 LOC god-object → split per
 single-responsibility):
 - :class:`AuthTokenMixin` (this file) — :meth:`issue_token` + :meth:`revoke_token` (~80 LOC)
 - :mod:`facade` retains :class:`AuthFacade` (composition root + verify_*
   + check_permission + get_tenant)
-- :class:`AuthVerifyMixin` (S62+) — verify_* methods
+- :class:`AuthVerifyMixin` — verify_* methods
 
 All methods use ``self.jwt`` property (defined в :class:`AuthFacade`) и
 DI provider ``get_security_facade_provider`` (для revoke_token).
@@ -44,7 +44,7 @@ class AuthTokenMixin:
         method: str = "jwt",
         extra_claims: dict[str, Any] | None = None,
     ) -> tuple[str, int]:
-        """S31 Task 4: mint a new JWT for the given subject (token issuance).
+        """mint a new JWT for the given subject (token issuance).
 
         Wraps :func:`jwt_backend.encode` and merges standard claims
         (``sub``, ``tenant_id``, ``groups``, ``capabilities``, ``auth_method``).
@@ -89,7 +89,7 @@ class AuthTokenMixin:
             raise RuntimeError(f"issue_token failed: {exc}") from exc
 
     async def revoke_token(self, jti: str) -> bool:
-        """S31 Task 4: revoke a JWT by jti (blacklist).
+        """revoke a JWT by jti (blacklist).
 
         Adds the jti to the blacklist via :class:`SecurityFacade`. Returns
         ``True`` on success. Fail-closed: any error in the blacklist layer
@@ -109,7 +109,7 @@ class AuthTokenMixin:
         if not jti:
             raise ValueError("revoke_token: jti must be non-empty")
         try:
-            # S48 W10: см. _is_blacklisted — DI provider вместо inline services import.
+            # см. _is_blacklisted — DI provider вместо inline services import.
             from src.backend.core.di.providers.auth import get_security_facade_provider
 
             facade = get_security_facade_provider()

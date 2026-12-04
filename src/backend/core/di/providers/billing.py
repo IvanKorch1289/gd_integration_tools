@@ -1,6 +1,6 @@
-"""Billing domain provider — :class:`QuotasBackend` registration (cycle 33).
+"""Billing domain provider — :class:`QuotasBackend` registration.
 
-B-07 fix (cycle 33): DI-провайдер для billing backend. По умолчанию
+B-07 fix: DI-провайдер для billing backend. По умолчанию
 возвращает :class:`services.billing.NoOpBillingFacade` (real billing
 backend not yet integrated). При включённом feature-flag
 ``BILLING_ENABLED=True`` бросает :class:`NotImplementedError` — это
@@ -17,7 +17,7 @@ from typing import Any
 # Lazy import для предотвращения core→services layer-violation:
 # `core/di/providers/billing.py` (core) → `services/billing/no_op_billing.py` (services)
 # запрещён `tools/check_layers.py`. Lazy import внутри функции (как `cdc_bridge.py`)
-# допустим. B-07 follow-up (cycle 33): исправление FAIL-1 Phase-5 ревью.
+# допустим. B-07 follow-up: исправление FAIL-1 Phase-5 ревью.
 
 _overrides: dict[str, Any] = {}
 
@@ -25,7 +25,7 @@ _overrides: dict[str, Any] = {}
 def get_quotas_backend_provider() -> Any:
     """Возвращает singleton :class:`QuotasBackend`.
 
-    B-07 fix (cycle 33): возвращает :class:`NoOpBillingFacade` пока реальный
+    B-07 fix: возвращает :class:`NoOpBillingFacade` пока реальный
     backend не интегрирован. При :data:`BILLING_ENABLED`=True —
     :class:`NotImplementedError` (fail-loud вместо silent no-op).
 
@@ -40,7 +40,7 @@ def get_quotas_backend_provider() -> Any:
     """
     if "quotas_backend" in _overrides:
         return _overrides["quotas_backend"]
-    # Lazy import: prevents core→services layer-violation (FAIL-1 cycle 33).
+    # Lazy import: prevents core→services layer-violation (FAIL-1).
     from src.backend.services.billing import no_op_billing
 
     if no_op_billing.BILLING_ENABLED:

@@ -1,4 +1,4 @@
-"""DLQ Replay Cockpit — централизованный DLQ + replay tooling (Wave 1 P0 #4).
+"""DLQ Replay Cockpit — централизованный DLQ + replay tooling.
 
 Проблема (EP-R1):
     Poison messages и unrecoverable failures попадают в DLQ.

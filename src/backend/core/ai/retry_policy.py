@@ -1,4 +1,4 @@
-"""S68 W2 sample refactor: ``RetryPolicy`` moved в core/ai/.
+"""sample refactor: ``RetryPolicy`` moved в core/ai/.
 
 TD-S65-W2 violations (35 core → other layers):
 - ``core/ai/agent_registry.py:113``: lazy ``from src.backend.dsl.workflow.spec import RetryPolicy``
@@ -25,13 +25,12 @@ from pydantic import AliasChoices, BaseModel, ConfigDict, Field
 class RetryPolicy(BaseModel):
     """Retry-настройки activity-шага (Temporal-совместимые).
 
-    Originally из ``src/backend/dsl/workflow/spec/policies.py`` (S31+).
-    S68 W2: moved в ``core/ai/`` для устранения core→dsl reverse import
+    Originally из ``src/backend/dsl/workflow/spec/policies.py``.
     violation (TD-S65-W2). dsl/workflow/spec/policies.py re-export'ит для
     backward compat.
     """
 
-    # Cycle 9 swarm (D423 unification): accept legacy field name aliases
+    # (D423 unification): accept legacy field name aliases
     # from the older retry policy classes (initial_interval_s →
     # initial_delay_s, backoff_coefficient → multiplier, maximum_interval_s →
     # max_delay_s). Populated via validation_alias for backward compat

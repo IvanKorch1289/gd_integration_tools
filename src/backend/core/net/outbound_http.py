@@ -28,7 +28,7 @@ from src.backend.core.security.capabilities.caller import effective_plugin
 
 __all__ = ("CORRELATION_ID_HEADER", "AuditCallback", "OutboundHttpClient")
 
-# Sprint 17 K3 W3 (D12) — стандартный header для cross-service correlation.
+# (D12) — стандартный header для cross-service correlation.
 # Значение берётся из ``correlation_id_var`` ContextVar; явный header
 # в kwargs caller'а имеет приоритет.
 CORRELATION_ID_HEADER = "X-Correlation-ID"
@@ -167,7 +167,7 @@ class OutboundHttpClient:
                 ``net.outbound:<host>`` (если ``capability_check`` задан).
 
         """
-        # Sprint 16 Wave 6 (B-3 finale): если в policy задан
+        # (B-3 finale): если в policy задан
         # async_payload_scanner — используем evaluate_async для не-блокирующей
         # ClamAV/HTTP-AV проверки. Без async scanner поведение идентично
         # legacy sync-пути.
@@ -184,7 +184,7 @@ class OutboundHttpClient:
                 effective_plugin(self._plugin), "net.outbound", decision.host
             )
 
-        # S17 K3 W3 (D12): inject X-Correlation-ID из ContextVar в outgoing
+        # (D12): inject X-Correlation-ID из ContextVar в outgoing
         # headers. Caller-override (явный header) имеет приоритет.
         effective_headers = self._inject_correlation_id(headers)
 
@@ -210,7 +210,7 @@ class OutboundHttpClient:
         params: Mapping[str, str] | None = None,
         timeout: httpx.Timeout | float | None = None,
     ) -> AbstractAsyncContextManager[httpx.Response]:
-        """Streaming HTTP-запрос с обязательной WAF-проверкой (S36-W7).
+        """Streaming HTTP-запрос с обязательной WAF-проверкой.
 
         Используется для SSE / chunked download / long-poll сценариев,
         где response_body заранее неизвестен. WAF проверяет только URL
@@ -267,11 +267,11 @@ class OutboundHttpClient:
     ) -> Mapping[str, str] | None:
         """Дополнить headers ``X-Correlation-ID`` из текущего ContextVar.
 
-        S17 K3 W3 (D12). Если caller передал явный ``X-Correlation-ID``
+        (D12). Если caller передал явный ``X-Correlation-ID``
         (или одну из его case-вариаций), значение не перетирается. Если
         ContextVar пуст — header не добавляется (избегаем пустых строк).
 
-        S27: Использует CorrelationIdProvider protocol из core/interfaces/observability
+        Использует CorrelationIdProvider protocol из core/interfaces/observability
         (реализация — ``get_correlation_id`` из ``infrastructure.observability.correlation``).
         При недоступности — silent pass.
         """
@@ -290,7 +290,7 @@ class OutboundHttpClient:
             provider: CorrelationIdProvider = _get_cid
             cid = provider()
         except (ImportError, AttributeError, RuntimeError, TypeError) as cid_exc:
-            # cycle-9/D-AUDIT-989: narrow exceptions + observability.
+            # D-AUDIT-989: narrow exceptions + observability.
             # ImportError — provider missing, AttributeError — API change,
             # RuntimeError — provider unavailable, TypeError — wrong
             # return type.
@@ -329,7 +329,7 @@ class OutboundHttpClient:
     def _emit_audit(self, decision: WafDecision, method: str, url: str) -> None:
         """Вызвать audit-callback, если задан.
 
-        S109 W1: dual-emit — callback для backward compat +
+        dual-emit — callback для backward compat +
         :func:`emit_waf_evaluation` из ``core.audit.facade`` (canonical
         Path A helper) для unified audit service. Callback-only путь
         сохранён для callers, которым нужен sync ``dict`` payload
@@ -347,7 +347,7 @@ class OutboundHttpClient:
                     "reason": decision.reason,
                 }
             )
-        # S109 W1: dual-emit через unified audit service.
+        # dual-emit через unified audit service.
         # Lazy import для избежания circular dep (facade → services/audit).
         # ``emit_waf_evaluation`` возвращает coroutine — fire-and-forget через
         # ``asyncio.create_task`` если event loop активен, иначе sync close.
@@ -373,7 +373,7 @@ class OutboundHttpClient:
                 except RuntimeError:  # noqa: violation-check — sync context, no event loop
                     pass  # no running loop → drop coroutine (sync context)
         except (ImportError, AttributeError, RuntimeError) as audit_exc:
-            # cycle-9/D-AUDIT-1727: narrow exceptions + observability.
+            # D-AUDIT-1727: narrow exceptions + observability.
             # ImportError — audit facade missing, AttributeError — API
             # change, RuntimeError — backend unavailable. never raise from
             # audit emission (best-effort).

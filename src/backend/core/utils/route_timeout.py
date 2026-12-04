@@ -1,4 +1,4 @@
-"""Per-route timeout spec (S18 W6, P0 Gateway-centralization gap).
+"""Per-route timeout spec (Gateway-centralization gap).
 
 Назначение:
     Унифицированная модель ``RouteTimeoutSpec`` для per-route таймаутов.
@@ -36,7 +36,7 @@ __all__ = ("RouteTimeoutSpec",)
 
 @dataclass(frozen=True, slots=True)
 class RouteTimeoutSpec:
-    """Per-route timeout configuration (S18 W6, S-Gateway-centralization).
+    """Per-route timeout configuration (S-Gateway-centralization).
 
     Attributes:
         connect: httpx connect-timeout (для outbound calls в pipeline);

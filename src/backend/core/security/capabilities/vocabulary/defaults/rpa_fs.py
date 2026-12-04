@@ -1,4 +1,4 @@
-"""RPA / FS / connector capabilities (Cycle 172, Wave 5).
+"""RPA / FS / connector capabilities.
 
 Audit 2026-10-22 (HIGH-16) обнаружил, что ``rpa.directory.scan`` не
 зарегистрирован в vocabulary → ``CapabilityGate.check()`` падал с
@@ -16,7 +16,7 @@ Audit 2026-10-22 (HIGH-16) обнаружил, что ``rpa.directory.scan`` н�
 
 Naming: ``<namespace>.<resource>.<verb>`` — например ``rpa.file.list``.
 Грамматика capability расширена в ``models.py`` до 2+ сегментов
-(Cycle 172, Wave 5).
+.
 
 Scope: для ``rpa.*`` scope — glob по пути/цели операции (например
 ``/data/incoming/*.csv``); для коннекторов — ресурс/топик. Матчер

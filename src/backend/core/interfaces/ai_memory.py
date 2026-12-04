@@ -1,4 +1,4 @@
-"""MemoryProtocol — контракт памяти для AI-агентов (ADR-NEW-18, S24 W3 + S27 W3).
+"""MemoryProtocol — контракт памяти для AI-агентов (ADR-NEW-18).
 
 Назначение
 ----------
@@ -9,7 +9,7 @@
 * AgentMemory Redis (legacy short-term conversation history).
 
 Используется DSL-процессорами :class:`MemoryRecallProcessor` и
-:class:`MemoryStoreProcessor` (S27 W3) для декларативного описания
+:class:`MemoryStoreProcessor` для декларативного описания
 RAG / agent-памяти в маршрутах.
 
 Namespace
@@ -21,7 +21,7 @@ multi-tenant изоляцию и явное scoping (например, ``"acme:c
 
 Расширение
 ----------
-Конкретные backends живут в ``services/ai/memory/`` (S24 W3 carryover):
+Конкретные backends живут в ``services/ai/memory/`` (carryover):
 
 * :class:`LangGraphMemoryAdapter` — wrap над AsyncPostgresSaver;
 * :class:`Mem0MemoryAdapter` — wrap над mem0ai SDK;

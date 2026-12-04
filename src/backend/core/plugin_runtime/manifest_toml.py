@@ -48,7 +48,7 @@ class PluginProvides(BaseModel):
     lifecycle-хуки (:class:`BasePlugin.on_register_*`). Используется
     `PluginLoader` для проверки коллизий **до** активации плагина.
 
-    Cycle-15 (D-AUDIT-1506): добавлено поле ``endpoints`` для
+    (D-AUDIT-1506): добавлено поле ``endpoints`` для
     декларативной регистрации протоколов плагина. Каждый endpoint
     содержит ``protocol`` (``"rest"``/``"graphql"``/``"grpc"``/``"mcp"``
     /``"sse"``/``"websocket"``/``"soap"``), ``name`` (action ID или
@@ -76,7 +76,7 @@ class PluginProvides(BaseModel):
 
 
 class PluginEndpoint(BaseModel):
-    """Cycle-15 (D-AUDIT-1506): декларация endpoint'а плагина для протокола.
+    """(D-AUDIT-1506): декларация endpoint'а плагина для протокола.
 
     Используется в :attr:`PluginProvides.endpoints` для cross-protocol
     parity gate (:func:`tools.check_protocol_sync`).
@@ -106,7 +106,7 @@ class PluginEndpoint(BaseModel):
 
 
 class PluginCompatibility(BaseModel):
-    """Sprint 14 W1 — декларация совместимости плагина.
+    """декларация совместимости плагина.
 
     Расширяет ``requires_core`` (минимальный диапазон ядра) полем
     ``incompatible_with`` для конфликта с конкретными плагинами и
@@ -164,7 +164,7 @@ class PluginCompatibility(BaseModel):
 
 
 class PluginSandbox(BaseModel):
-    """Sprint 14 W2 — декларация sandbox-профиля плагина.
+    """декларация sandbox-профиля плагина.
 
     Активирует изолированное исполнение через ``e2b`` backend
     (см. :mod:`infrastructure.ai.e2b_sandbox`). Совместно с
@@ -193,7 +193,7 @@ class PluginSandbox(BaseModel):
 
 
 class PluginTenantDecl(BaseModel):
-    """V15 GAP Gap 4 (Sprint 36) — декларация tenant-aware capabilities.
+    """V15 GAP Gap 4 — декларация tenant-aware capabilities.
 
     Минимальный slice: перечисляет **только имена** capabilities, которые
     плагин регистрирует для конкретного tenant'а. ``scope`` в этой

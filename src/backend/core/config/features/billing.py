@@ -1,11 +1,11 @@
 """Billing & extensions feature-flags (T1.3.11 split from core.config.features.__init__).
 
-Извлечено 4 flags (S38 P1.1 W1 T1.3.11):
-- Sprint 7 K1 per-tenant billing/quotas (3):
+Извлечено 4 flags:
+- per-tenant billing/quotas (3):
   - per_tenant_billing_enabled
   - supply_chain_finale_strict
   - openfeature_flagsmith_backend
-- K9 — Extensions Migration (1):
+- Extensions Migration (1):
   - extensions_core_entities
 """
 
@@ -16,9 +16,9 @@ from pydantic_settings import BaseSettings, SettingsConfigDict
 
 
 class BillingFlags(BaseSettings):
-    """Sprint 7 K1 per-tenant billing/quotas + K9 — Extensions. Owner: K1 Security, K9 Frontend&Ext.
+    """per-tenant billing/quotas + K9 — Extensions. Owner: K1 Security, K9 Frontend&Ext.
 
-    Per S38 T1.3.11, извлечено из monolithic ``core.config.features.FeatureFlags``.
+    P, извлечено из monolithic ``core.config.features.FeatureFlags``.
 
     Re-export в ``__init__.py``:
         from src.backend.core.config.features.billing import BillingFlags

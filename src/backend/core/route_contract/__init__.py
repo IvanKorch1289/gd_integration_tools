@@ -1,4 +1,4 @@
-"""Route Contract — declarative contract для routes (Wave 1 P0 #25).
+"""Route Contract — declarative contract для routes.
 
 Проблема (EP-R1):
     У маршрута нет явного описания:

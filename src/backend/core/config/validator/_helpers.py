@@ -1,4 +1,4 @@
-"""Shared helpers для validator package (S52 W2 extraction).
+"""Shared helpers для validator package.
 
 Original validator.py defined эти symbols inline before the ConfigValidator
 class. После decomp в 3 mixin files, shared symbols должны быть в
@@ -26,7 +26,7 @@ _FEATURE_FLAG_DEPENDENCIES_CRITICAL: Final[Mapping[str, tuple[str, ...]]] = {
     # "waf_strict_zero_allowlist": ("waf_outbound_via_facade",),  # раскомментировать когда флаг появится
     # outbound_metering_strict без per-host baseline = неверные rate-лимиты
     "outbound_metering_strict": ("metering_per_host",),
-    # S45 W3 (TD-018 partial): lsp_server_strict без lsp_server = strict-mode
+    # (TD-018 partial): lsp_server_strict без lsp_server = strict-mode
     # применяется к несуществующему pipeline → silent no-op (security audit
     # tooling gap).
     "lsp_server_strict": ("lsp_server",),
@@ -51,7 +51,7 @@ _FEATURE_FLAG_DEPENDENCIES_STRICT_AUTOMAP: Final[frozenset[str]] = frozenset(
         "routes_tenant_aware_strict",
         "call_function_whitelist_strict",
         "mcp_tools_input_schema_strict",
-        "ai_cost_dashboard_strict",  # S45 W3 — добавлен после fix
+        "ai_cost_dashboard_strict",
     }
 )
 

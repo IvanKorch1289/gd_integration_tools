@@ -1,4 +1,4 @@
-"""RPA Workflow — state machine + checkpoint + HITL + selector resilience (Wave 3).
+"""RPA Workflow — state machine + checkpoint + HITL + selector resilience.
 
 Проблема (EP-R1):
     RPA-скрипты:

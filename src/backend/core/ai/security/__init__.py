@@ -1,4 +1,4 @@
-"""AI Agent security framework — facade entry-point (S172 audit).
+"""AI Agent security framework — facade entry-point (audit).
 
 Single import location для всего agent-security пайплайна, чтобы бизнес-логика
 НЕ импортировала напрямую из ``agent_security.py`` (deep path).
@@ -34,7 +34,7 @@ Single import location для всего agent-security пайплайна, чт
 - Master Prompt §9.3 (AI Safety)
 
 Note:
-    ``PromptValidator`` объявлен в ``agent_security.__all__`` (S187 scaffold),
+    ``PromptValidator`` объявлен в ``agent_security.__all__``,
     но concrete class ещё не реализован — намеренно НЕ реэкспортируется здесь.
     Когда появится, добавить в этот facade + ``__all__``.
 

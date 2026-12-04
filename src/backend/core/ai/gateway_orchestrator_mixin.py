@@ -14,25 +14,25 @@ MRO линеен: ``AIGateway(EnforcedInvokeMixin, PipelineStepsMixin)``.
 
 Audit-context: импортируется из :mod:`gateway_audit_mixin` (T-P1.1a).
 
-S172 M1.3 (ARC-003 refactor): deduplicated tool-policy enforcement.
+(ARC-003 refactor): deduplicated tool-policy enforcement.
 Раньше проверка ``enforce_tool_policy()`` вызывалась дважды — после
-policy resolution (step 1.5, S168 W9 P0-1 fix) и после prompt render
-(step 5, S36-W5 P0-1). Обе делали одно и то же — привели к
+policy resolution (step 1.5) и после prompt render
+(step 5). Обе делали одно и то же — привели к
 единому helper ``_enforce_tool_policy_once()``, который вызывается
 один раз между capability check (step 2) и input sanitizers (step 3).
-P0 (cycle 30 + cycle 4 production-grade plan): ``enforce_tool_policy``
+P0: ``enforce_tool_policy``
 принимает ``request.tool_name`` (mandatory), НЕ ``request.workflow_id``
 fallback — workflow_id НЕ используется для policy target (audit fix
 от cycle 30 P0-1, см. ``_enforce_tool_policy_once`` body). ``policy.tools
 .whitelist/blacklist`` — backed by ``tools_policy.enforce_tool_policy``.
 
-S172 M4 (ARC-007): token budget enforcement integration. Helper
+(ARC-007): token budget enforcement integration. Helper
 ``_enforce_token_budget_once()`` резервирует estimated tokens через
 :class:`TokenBudget` (pre-LLM), корректирует фактическим usage из
 LLM-response (post-LLM). При ``BudgetExceeded`` бросает
 :class:`BudgetEnforcementError` → caller endpoint → 429.
 
-S50 M2-#6 swarm audit (A1 Core #6): файл 466 LOC, 4 methods
+(A1 Core #6): файл 466 LOC, 4 methods
 (_enforce_tool_policy_once, _enforce_token_budget_pre_call,
 _enforce_token_budget_post_call, _enforced_invoke) — single class,
 single responsibility (9-step pipeline orchestrator). Split через
@@ -61,7 +61,7 @@ else:
 
 
 class EnforcedInvokeMixin(_PipelineStepsMixin):
-    """9-step pipeline orchestrator (ADR-NEW-19, S25 W1..W5 + S27 W2..W5).
+    """9-step pipeline orchestrator (ADR-NEW-19, ..W5 + ..W5).
 
     Mixin (без ``__init__``) — relies on facade для state injection
     (``_audit_service``, ``_policy_resolver`` и т.д.). Пайплайн-шаги —
@@ -71,33 +71,33 @@ class EnforcedInvokeMixin(_PipelineStepsMixin):
     def _enforce_tool_policy_once(
         self, request: AIRequest, policy: object | None
     ) -> None:
-        """Единая точка enforce tool whitelist/blacklist (S172 M1.3, ARC-003, S209 fix).
+        """Единая точка enforce tool whitelist/blacklist (ARC-003, S209 fix).
 
-        Раньше проверка :func:`enforce_tool_policy` вызывалась дважды —
-        после ``_resolve_policy`` (pre-S1) и после ``_render_prompt``
-        (S76 W3 follow-up). Обе делали одну и ту же работу, различаясь
-        только местом в pipeline. После ARC-003 refactor вызывается
-        один раз между capability check (step 2) и input sanitizers (step 3).
+                Раньше проверка :func:`enforce_tool_policy` вызывалась дважды —
+                после ``_resolve_policy`` (pre-S1) и после ``_render_prompt``
+        . Обе делали одну и ту же работу, различаясь
+                только местом в pipeline. После ARC-003 refactor вызывается
+                один раз между capability check (step 2) и input sanitizers (step 3).
 
-        Args:
-            request: AIRequest — для извлечения ``tool_name`` / ``workflow_id``.
-            policy: :class:`AIPolicySpec` или ``None`` (default policy → no-op).
+                Args:
+                    request: AIRequest — для извлечения ``tool_name`` / ``workflow_id``.
+                    policy: :class:`AIPolicySpec` или ``None`` (default policy → no-op).
 
-        Raises:
-            ToolPolicyViolationError: При blacklist match или whitelist miss
-                ИЛИ при пустых whitelist+blacklist без явного opt-in
-                (``allow_all_tools=True``).
+                Raises:
+                    ToolPolicyViolationError: При blacklist match или whitelist miss
+                        ИЛИ при пустых whitelist+blacklist без явного opt-in
+                        (``allow_all_tools=True``).
 
-        Notes:
-            S1 fix semantics сохранены: ``enforced_name = request.tool_name or
-            request.workflow_id``.
+                Notes:
+                    S1 fix semantics сохранены: ``enforced_name = request.tool_name or
+                    request.workflow_id``.
 
-            S209 fail-closed: если policy.tools определён, но whitelist+blacklist
-            пустые И ``allow_all_tools=False`` (default) — теперь поднимается
-            :exc:`ToolPolicyViolationError` вместо silent no-op. Это закрывает
-            security gap где over-permissive policy случайно разрешала все tools.
-            Backward-compat: pre-S209 policies с пустыми списками должны явно
-            указать ``allow_all_tools=True``.
+                    S209 fail-closed: если policy.tools определён, но whitelist+blacklist
+                    пустые И ``allow_all_tools=False`` (default) — теперь поднимается
+                    :exc:`ToolPolicyViolationError` вместо silent no-op. Это закрывает
+                    security gap где over-permissive policy случайно разрешала все tools.
+                    Backward-compat: pre-S209 policies с пустыми списками должны явно
+                    указать ``allow_all_tools=True``.
 
         """
         if policy is None:
@@ -126,7 +126,7 @@ class EnforcedInvokeMixin(_PipelineStepsMixin):
             enforce_tool_policy,
         )
 
-        # P0 security (cycle 30): tool_name mandatory for restricted policies.
+        # P0 security: tool_name mandatory for restricted policies.
         # No fallback on workflow_id — that would enforce on the wrong target
         # and allow bypass of the actual tool being invoked.
         if not request.tool_name:
@@ -141,14 +141,14 @@ class EnforcedInvokeMixin(_PipelineStepsMixin):
     async def _enforce_token_budget_pre_call(
         self, request: AIRequest, *, estimated_tokens: int
     ) -> Any | None:
-        """Резервирует estimated tokens (S172 M4 ARC-007, pre-LLM step).
+        """Резервирует estimated tokens (ARC-007, pre-LLM step).
 
         Вызывается ПЕРЕД ``_invoke_llm`` (после prompt render, после
         guards). При :class:`BudgetExceeded` пробрасывает
         :class:`BudgetEnforcementError` через pipeline → caller endpoint
         → 429 (mapping в :mod:`tenancy.budget_enforcer`).
         При :class:`BudgetBackendUnavailable` (production fail-closed +
-        Redis-outage per cycle 36 / P0-15) — маппит в
+        Redis-outage per) — маппит в
         :class:`BudgetEnforcementError` с body для 503
         (:func:`render_503`), чтобы endpoint-слой мог различить hard_limit
         breach (429) и backend outage (503 + Retry-After).
@@ -175,7 +175,7 @@ class EnforcedInvokeMixin(_PipelineStepsMixin):
               без DI) — return ``None``, no-op backward-compat.
             * Если ``request.tenant_id`` пустой — return ``None``
               (tenant-less invocation budget-bypass, как pre-M4).
-            * Sprint 1.6: добавлен ``except BudgetBackendUnavailable`` —
+            *: добавлен ``except BudgetBackendUnavailable``
               ранее exception прорастал raw как bare ``Exception``,
               ломая единый error-envelope (P0-15).
         """
@@ -210,7 +210,7 @@ class EnforcedInvokeMixin(_PipelineStepsMixin):
                 AttributeError,
                 RuntimeError,
             ) as audit_exc:  # never fail caller
-                # cycle-9/D-AUDIT-985: narrow exceptions + observability
+                # D-AUDIT-985: narrow exceptions + observability
                 # (mirror D-AUDIT-984 для enforced_invoke).
                 import logging
 
@@ -248,7 +248,7 @@ class EnforcedInvokeMixin(_PipelineStepsMixin):
             )
             raise BudgetEnforcementError(body=render_429(exc)) from exc
         except BudgetBackendUnavailable as exc:
-            # Sprint 1.6 (P0-15): fail-closed production override.
+            # (P0-15): fail-closed production override.
             # TokenBudget бросил typed exception (Redis-outage + flag ON /
             # per-tenant fail_mode='closed'). Endpoint-слой маппит body в 503
             # (vs 429 для hard_limit) — разные категории ошибок.
@@ -266,7 +266,7 @@ class EnforcedInvokeMixin(_PipelineStepsMixin):
     async def _enforce_token_budget_post_call(
         self, request: AIRequest, completion: Any, *, estimated_tokens: int
     ) -> Any | None:
-        """Корректирует фактическим usage'ом (S172 M4 ARC-007, post-LLM step).
+        """Корректирует фактическим usage'ом (ARC-007, post-LLM step).
 
         Вызывается ПОСЛЕ ``_invoke_llm`` + output guards. Differenti-
         aльная reservation: refинансирование если actual > estimated.
@@ -274,7 +274,7 @@ class EnforcedInvokeMixin(_PipelineStepsMixin):
         :class:`BudgetEnforcementError` через pipeline → caller endpoint
         → 429 (mapping в :mod:`tenancy.budget_enforcer`).
         При :class:`BudgetBackendUnavailable` (production fail-closed +
-        Redis-outage per cycle 36 / P0-15) — маппит в
+        Redis-outage per) — маппит в
         :class:`BudgetEnforcementError` с body для 503
         (:func:`render_503`), симметрично с pre-call.
 
@@ -294,7 +294,7 @@ class EnforcedInvokeMixin(_PipelineStepsMixin):
                 mode (body — :func:`render_503`).
 
         Notes:
-            * Sprint 1.6: добавлен ``except BudgetBackendUnavailable`` —
+            *: добавлен ``except BudgetBackendUnavailable``
               post-call correction может сорваться на refинансировании
               diff (actual > estimated) при Redis-outage; раньше
               exception прорастал raw, ломая cost-tracking error
@@ -343,7 +343,7 @@ class EnforcedInvokeMixin(_PipelineStepsMixin):
             )
             raise BudgetEnforcementError(body=render_429(exc)) from exc
         except BudgetBackendUnavailable as exc:
-            # Sprint 1.6 (P0-15): симметрично pre-call — backend outage
+            # (P0-15): симметрично pre-call — backend outage
             # в fail-closed mode маппится в 503-body, чтобы caller
             # мог отличить 429 (caller-throttling) от 503 (infrastructure).
             logger.error(
@@ -359,7 +359,7 @@ class EnforcedInvokeMixin(_PipelineStepsMixin):
             raise BudgetEnforcementError(body=render_503(exc)) from exc
 
     async def _enforced_invoke(self, request: AIRequest) -> AIResponse:
-        """Полный 9-step pipeline (impl S25 W1..W5 + S27 W2..W5).
+        """Полный 9-step pipeline (impl ..W5 + ..W5).
 
         После каждого шага эмитит событие ``ai.invocation.*`` через
         :func:`emit_ai_invocation_event` (ADR-0071 §3):
@@ -391,7 +391,7 @@ class EnforcedInvokeMixin(_PipelineStepsMixin):
         # Шаг 2: capability check (throws CapabilityDeniedError на fail)
         await self._check_capability(request)
 
-        # Шаг 2.5 (S172 M1.3 ARC-003): tool policy enforcement — единожды,
+        # Шаг 2.5 (ARC-003): tool policy enforcement — единожды,
         # сразу после capability check и перед sanitization.
         # (Pre-M1.3: проверка делалась дважды — после step 1 и после step 5.)
         self._enforce_tool_policy_once(request, policy)
@@ -421,7 +421,7 @@ class EnforcedInvokeMixin(_PipelineStepsMixin):
         rendered = await self._render_prompt(request, policy, sanitized)
         ctx.rendered = rendered
 
-        # Шаг 5.5 (S172 M4 ARC-007): token budget reservation.
+        # Шаг 5.5 (ARC-007): token budget reservation.
         # Estimated tokens via simple heuristic (1 token ≈ 4 chars).
         # Считаем на rendered.prompt (после шага 5 render) для точности.
         # Если rendered недоступен — fallback на prompt_inline + context.
@@ -444,7 +444,7 @@ class EnforcedInvokeMixin(_PipelineStepsMixin):
         ctx.tokens_prompt = completion.tokens_prompt
         ctx.tokens_completion = completion.tokens_completion
 
-        # Шаг 6.5 (S172 M4 ARC-007): post-call budget correction.
+        # Шаг 6.5 (ARC-007): post-call budget correction.
         await self._enforce_token_budget_post_call(
             request, completion, estimated_tokens=estimated_tokens
         )

@@ -25,7 +25,7 @@ RL_CONSOLIDATION — canonical hierarchy (4 слоя):
 ``RateLimiterProtocol`` в ``core/interfaces/multi_protocol.py`` — thin re-export
 сюда. ``RateLimitChecker`` — отдельный gateway-контракт (другая сигнатура).
 
-Sprint 1 V16 Single-Entry: конкретные backend'ы остаются в infrastructure/,
+V16 Single-Entry: конкретные backend'ы остаются в infrastructure/,
 callsite'ы переходят на canonical-имена через ``__getattr__`` lazy-import.
 """
 

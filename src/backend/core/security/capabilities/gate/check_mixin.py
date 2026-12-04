@@ -7,13 +7,13 @@ Subset-проверка (route ⊆ plugins ∪ core_public) реализован
 в :func:`check_capabilities_subset` и используется RouteLoader'ом до
 активации маршрута.
 
-Sprint 54 (M2-#7): check_tenant extracted в CheckTenantMixin
+(M2-#7): check_tenant extracted в CheckTenantMixin
 (check_tenant_mixin.py) для single-responsibility split. check (raises)
 + check_tenant (returns bool) — две distinct responsibilities, теперь
 в отдельных mixin'ах. check_tenant re-exported в CheckMixin для
 backward-compat MRO.
 
-Sprint 36 (V15 GAP, Subagent A) additions:
+(V15 GAP, Subagent A) additions:
 
 * Optional ``policy: CapabilityPolicy`` в ``__init__`` — consult policy
   *before* declaration-check; deny/allow/no_match semantics с tie-break
@@ -50,10 +50,10 @@ _DEFAULT_LRU_SIZE: Final[int] = 1024
 
 
 class CheckMixin(_CapabilityGateProtocol):
-    """main capability check (S54 W4 extraction).
+    """main capability check.
 
     Single responsibility: raises on deny. Tenant-aware check (returns bool)
-    extracted в :class:`CheckTenantMixin` (Sprint 54 M2-#7).
+    extracted в :class:`CheckTenantMixin`.
     check_tenant re-exported here для backward-compat MRO.
     """
 
@@ -73,7 +73,7 @@ class CheckMixin(_CapabilityGateProtocol):
             CapabilityNotFoundError: Имя отсутствует в vocabulary.
 
         Notes:
-            D-AUDIT-98 fix (S183 W1.1): the initial ``cache_key in self._cache``
+            D-AUDIT-98 fix: the initial ``cache_key in self._cache``
             read must be guarded by ``self._lock`` so that a concurrent
             ``_invalidate_plugin`` (which iterates ``cache.items()`` to
             rebuild the dict) cannot raise ``RuntimeError: dictionary
@@ -82,7 +82,7 @@ class CheckMixin(_CapabilityGateProtocol):
 
         """
         cache_key = (plugin, capability, requested_scope)
-        with self._lock:  # D-AUDIT-98 fix (S183 W1.1)
+        with self._lock:  # D-AUDIT-98 fix
             cache_hit = cache_key in self._cache
         if cache_hit:
             self._emit_audit(
@@ -162,7 +162,7 @@ class CheckMixin(_CapabilityGateProtocol):
             return
 
         if requested_scope is None:
-            # Cycle 172 (Wave 5): scope не указан, но capability объявлена
+            # scope не указан, но capability объявлена
             # с wildcard-scope (``**`` = «любой scope»). Раньше этот случай
             # доходил сюда только через fail-open баг (agent_dsl-гейт не
             # резолвился → проверка пропускалась). Теперь проверка
@@ -229,7 +229,7 @@ class CheckMixin(_CapabilityGateProtocol):
     def check_tenant(
         self, capability: str, tenant: str, principal: str, scope: str | None = None
     ) -> bool:
-        """Tenant-aware check (Sprint 54 M2-#7 split).
+        """Tenant-aware check.
 
         DELEGATED to :class:`CheckTenantMixin` (extracted в отдельный
         mixin для single-responsibility). Метод остаётся здесь для

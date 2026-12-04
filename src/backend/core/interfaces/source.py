@@ -1,4 +1,4 @@
-"""W23 — Контракты универсальных DSL-Sources.
+"""Контракты универсальных DSL-Sources.
 
 Определяют единый интерфейс ``Source`` для 10 типов входящих каналов:
 HTTP/Webhook, SOAP, gRPC, WebSocket, MQ (Kafka/RabbitMQ/NATS/Redis-Streams),
@@ -34,7 +34,7 @@ class SourceKind(StrEnum):
     Один Gateway покрывает все варианты, конкретный бэкенд выбирается
     по полю ``kind`` в YAML-spec.
 
-    Sprint 3 (V16.1 P1): добавлен ``email`` — IMAP-источник с
+    (V16.1 P1): добавлен ``email`` — IMAP-источник с
     поддержкой IDLE-режима и фильтров по subject/from.
     """
 

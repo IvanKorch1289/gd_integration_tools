@@ -16,7 +16,7 @@
 только пробрасывается в момент send.
 
 Не путать с :class:`src.infrastructure.clients.messaging.reply_channel.ReplyChannel`
-(Wave 3.3) — там реализован Camel Request/Reply поверх event bus
+ — там реализован Camel Request/Reply поверх event bus
 с correlation_id; здесь — outbound channel для результата Invoker.
 """
 

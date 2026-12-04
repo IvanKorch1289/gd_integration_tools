@@ -9,13 +9,13 @@ from src.backend.core.security.authorization_gateway.state import (
 
 
 class PermissionMixin:
-    """permission step (custom logic) для AuthorizationGateway. S60 W4 extraction."""
+    """permission step (custom logic) для AuthorizationGateway. extraction."""
 
     __slots__ = ()
 
     @staticmethod
     def permission_step(required_permissions: tuple[str, ...]) -> PolicyDecider:
-        """Фабрика :data:`PolicyDecider` для route-level permission check (K3 S19 W3).
+        """Фабрика :data:`PolicyDecider` для route-level permission check.
 
         Args:
             required_permissions: Кортеж строк в формате ``"role:<role>"`` или

@@ -126,7 +126,7 @@ class FileStorageSettings(BaseSettingsWithLoader):
     def has_credentials(self) -> bool:
         """True, если заданы **оба** credential'а.
 
-        Cycle 271 audit (HIGH-04): ``access_key``/``secret_key`` по умолчанию
+        (HIGH-04): ``access_key``/``secret_key`` по умолчанию
         пусты и не объявлены ни в одном config-профиле — они приходят из
         переменных окружения на этапе деплоя. Отсутствие валидации означало,
         что опечатка в ``FS_ACCESS_KEY`` тихо превращала клиент в anonymous,
@@ -143,7 +143,7 @@ class FileStorageSettings(BaseSettingsWithLoader):
         """
         return self.provider != "local"
 
-    # Безопасность хранения/раздачи (cycle 271, audit MEDIUM-02).
+    # Безопасность хранения/раздачи (audit MEDIUM-02).
     server_side_encryption: str = Field(
         default="AES256",
         description=(

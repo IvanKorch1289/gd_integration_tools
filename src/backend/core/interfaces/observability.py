@@ -1,6 +1,5 @@
 """Протоколы для observability-компонентов.
 
-Wave 6.2: вынесено из `infrastructure/application/...`, чтобы services-слой
 мог зависеть только от ABC/Protocol, не нарушая layer policy
 (services → core, schemas).
 
@@ -129,7 +128,7 @@ class HealthCheckProtocol(Protocol):
 class CircuitBreakerMetricsRecorder(Protocol):
     """Контракт recorder'а для circuit breaker state changes.
 
-    S27: BreakerRegistry._publish_metric() вызывает этот protocol
+    BreakerRegistry._publish_metric вызывает этот protocol
     вместо прямого импорта ``infrastructure.observability.client_metrics``.
     Реализация по умолчанию — ``record_circuit_state`` в client_metrics.py.
     """
@@ -150,7 +149,7 @@ class CircuitBreakerMetricsRecorder(Protocol):
 class CorrelationIdProvider(Protocol):
     """Контракт для получения correlation_id из внешнего контекста.
 
-    S27: OutboundHttpClient._inject_correlation_id() вызывает этот protocol
+    OutboundHttpClient._inject_correlation_id вызывает этот protocol
     вместо прямого импорта ``infrastructure.observability.correlation``.
     Реализация по умолчанию — ``get_correlation_id`` в correlation.py
     (contextvars-based).
@@ -165,7 +164,7 @@ class CorrelationIdProvider(Protocol):
 class TemporalMetricsExporter(Protocol):
     """Контракт exporter'а Temporal task queue metrics.
 
-    S36 w4: auto_scaler.py использует этот protocol вместо прямого
+    auto_scaler.py использует этот protocol вместо прямого
     импорта ``infrastructure.observability.prometheus_temporal_exporter``.
     """
 

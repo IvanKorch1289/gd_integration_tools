@@ -1,4 +1,4 @@
-"""Runtime overrides для feature flags (Sprint 16 Wave 9, CP-15 / B-6 partial).
+"""Runtime overrides для feature flags (CP-15 / B-6 partial).
 
 Singleton, хранящий **изменённые в runtime значения** feature-flags поверх
 статического реестра :mod:`src.backend.core.config.features`. Доступ
@@ -7,7 +7,7 @@ Singleton, хранящий **изменённые в runtime значения**
 
 Зачем
 -----
-Admin REST endpoint ``POST /admin/feature-flags/{flag}`` (см. wave 9 +
+Admin REST endpoint ``POST /admin/feature-flags/{flag}`` (см.
 ``entrypoints/api/v1/admin/feature_flags.py``) пишет сюда, и каждое
 изменение эмитирует ``AuditService.emit("feature.toggled", ...)``.
 

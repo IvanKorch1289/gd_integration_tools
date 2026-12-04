@@ -1,4 +1,4 @@
-"""Контракты PII-санитайзинга — слой ``core/interfaces`` (S24 W1, ADR-NEW-16).
+"""Контракты PII-санитайзинга — слой ``core/interfaces`` (ADR-NEW-16).
 
 Содержит DTO-структуры, которые возвращают и принимают реализации
 :class:`AISanitizerProtocol` (``infrastructure.security.ai_sanitizer.AIDataSanitizer``,

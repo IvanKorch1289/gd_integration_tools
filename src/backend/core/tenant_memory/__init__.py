@@ -1,4 +1,4 @@
-"""Tenant-scoped memory — namespace isolation helper (Wave 3 #24).
+"""Tenant-scoped memory — namespace isolation helper.
 
 Проблема:
     Память агента может смешать данные тенантов:

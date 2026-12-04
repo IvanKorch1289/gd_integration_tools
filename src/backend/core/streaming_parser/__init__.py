@@ -1,4 +1,4 @@
-"""Streaming Parser — bounded-memory CSV/JSON parser (Wave 2 DX #42).
+"""Streaming Parser — bounded-memory CSV/JSON parser (DX #42).
 
 Проблема (DEEP_AUDIT):
     Большие CSV/JSON файлы парсятся в память целиком:

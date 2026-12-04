@@ -1,40 +1,40 @@
-"""Sprint 11 — AI/RAG Completion + Sprint 12 — Workflow Enhancement feature-flags
+"""AI/RAG Completion + — Workflow Enhancement feature-flags
 (T1.3.18 split from core.config.features.__init__).
 
-Извлечено 29 flags (S38 P1.1 W1 T1.3.18) из строк 798-1114
+Извлечено 29 flags из строк 798-1114
 монолитного ``core.config.features.__init__.py``:
 
-- Sprint 11 — AI/RAG Completion (11):
-  - rag_pii_retrieval_mask (Sprint 11 K1 W1)
-  - guardrails_per_tenant (Sprint 11 K1 W2)
-  - distributed_rl_redis_cluster (Sprint 11 K2 W1)
-  - multimodal_rag_full (Sprint 11 K4 W1/W2)
-  - adaptive_rag_strategy (Sprint 11 K4 W3)
-  - langgraph_checkpoint_ui (Sprint 11 K4 W4)
-  - dspy_feedback_loop (Sprint 11 K4 W5)
-  - ai_model_registry_ui (Sprint 11 K4 W6)
-  - ai_route_optimization (Sprint 11 K4 W7)
-  - embedding_ab_migration (Sprint 11 K4 W8)
-  - embedding_v2_traffic (Sprint 11 K4 W8, int 0..100)
-- Sprint 12 — Workflow Enhancement (18):
-  - workflow_audit_extended (Sprint 12 K1 W1, default-ON)
-  - workflow_mtls_enabled (Sprint 12 K1 W2)
-  - workflow_sla_dashboard_enabled (Sprint 12 K2 W1, default-ON)
-  - workflow_worker_autoscale_enabled (Sprint 12 K2 W2)
-  - workflow_visual_diff_enabled (Sprint 12 K3 W1, default-ON)
-  - workflow_cron_builder_enabled (Sprint 12 K3 W2, default-ON)
-  - workflow_cost_estimation_enabled (Sprint 12 K3 W3, default-ON)
-  - workflow_reactive_triggers_enabled (REMOVED in Layer 3 Cycle 2)
-  - workflow_template_library_enabled (Sprint 12 K3 W5, default-ON)
-  - workflow_template_semantic_search (Sprint 12 K3 W5)
-  - workflow_saga_viewer_enabled (Sprint 12 K3 W6, default-ON)
-  - workflow_cancel_dsl_enabled (Sprint 12 K3 W7, default-ON)
-  - workflow_versioning_ui_enabled (Sprint 12 K3 W8, default-ON)
-  - ai_workflow_examples_enabled (Sprint 12 K4 W1)
-  - ai_workflow_cost_estimation_enabled (Sprint 12 K4 W2, default-ON)
-  - workflow_template_streamlit_enabled (Sprint 12 K5 W1, default-ON)
-  - hitl_history_enabled (Sprint 12 K5 W2, default-ON)
-  - workflow_cron_dashboard_enabled (Sprint 12 K5 W3, default-ON)
+- AI/RAG Completion (11):
+  - rag_pii_retrieval_mask
+  - guardrails_per_tenant
+  - distributed_rl_redis_cluster
+  - multimodal_rag_full
+  - adaptive_rag_strategy
+  - langgraph_checkpoint_ui
+  - dspy_feedback_loop
+  - ai_model_registry_ui
+  - ai_route_optimization
+  - embedding_ab_migration
+  - embedding_v2_traffic (int 0..100)
+- Workflow Enhancement (18):
+  - workflow_audit_extended (default-ON)
+  - workflow_mtls_enabled
+  - workflow_sla_dashboard_enabled (default-ON)
+  - workflow_worker_autoscale_enabled
+  - workflow_visual_diff_enabled (default-ON)
+  - workflow_cron_builder_enabled (default-ON)
+  - workflow_cost_estimation_enabled (default-ON)
+  - workflow_reactive_triggers_enabled (REMOVED in Layer 3)
+  - workflow_template_library_enabled (default-ON)
+  - workflow_template_semantic_search
+  - workflow_saga_viewer_enabled (default-ON)
+  - workflow_cancel_dsl_enabled (default-ON)
+  - workflow_versioning_ui_enabled (default-ON)
+  - ai_workflow_examples_enabled
+  - ai_workflow_cost_estimation_enabled (default-ON)
+  - workflow_template_streamlit_enabled (default-ON)
+  - hitl_history_enabled (default-ON)
+  - workflow_cron_dashboard_enabled (default-ON)
 """
 
 from __future__ import annotations
@@ -44,12 +44,12 @@ from pydantic_settings import BaseSettings, SettingsConfigDict
 
 
 class AIRAGFlags(BaseSettings):
-    """Sprint 11 — AI/RAG Completion + Sprint 12 — Workflow Enhancement.
+    """AI/RAG Completion + — Workflow Enhancement.
 
     Owner: K1 Security, K2 Resilience, K3 DSL/Workflow, K4 AI/Data,
     K5 Frontend+Ext.
 
-    Per S38 T1.3.18, извлечено из monolithic ``core.config.features.FeatureFlags``
+    P, извлечено из monolithic ``core.config.features.FeatureFlags``
     (исходный range: строки 798-1114).
 
     Re-export в ``__init__.py``:
@@ -62,7 +62,7 @@ class AIRAGFlags(BaseSettings):
 
     model_config = SettingsConfigDict(env_prefix="FEATURE_", extra="forbid")
 
-    # ─── Sprint 11 — AI/RAG Completion ────────────────────────────────────
+    # ─── — AI/RAG Completion ────────────────────────────────────
     rag_pii_retrieval_mask: bool = Field(
         default=True,
         title="K1 S11 W1: PII redaction в RAG retrieval pipeline",
@@ -190,7 +190,7 @@ class AIRAGFlags(BaseSettings):
     )
 
     # ------------------------------------------------------------------ #
-    #  Sprint 12 — Workflow Enhancement (18 feature-flags)               #
+    # Workflow Enhancement (18 feature-flags) #
     # ------------------------------------------------------------------ #
 
     workflow_audit_extended: bool = Field(
@@ -266,7 +266,7 @@ class AIRAGFlags(BaseSettings):
         ),
     )
 
-    # Layer 3 Cycle 2: workflow_reactive_triggers_enabled flag REMOVED
+    # Layer 3: workflow_reactive_triggers_enabled flag REMOVED
     # (после удаления ReactiveWorkflowDispatcher в Cycle 1 — flag больше
     # ничего не toggles, остался dead config). Если reactive workflows
     # действительно нужны, реализовать через текущие DSL declarations +

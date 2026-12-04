@@ -298,7 +298,7 @@ class AIProvidersSettings(ConnectionMixin, BaseSettingsWithLoader):
 
 
 class AIWorkspaceSettings(BaseSettingsWithLoader):
-    """Настройки изолированного AI-workspace (V15 R-V15-4, Wave 1.6).
+    """Настройки изолированного AI-workspace (V15 R-V15-4).
 
     AI-плагины пишут только в ``${workspace_root}/<tenant>/<session>/``;
     cleanup-loop удаляет TTL-expired sessions с указанным интервалом.

@@ -8,7 +8,6 @@
 
 Пока NOT использует pydantic_ai Agent напрямую — LiteLLMModel adapter
 не реализует полный Model protocol (missing request/request_stream).
-Полная pydantic_ai Agent integration — в S32 W2.
 
 Использование::
 
@@ -91,7 +90,7 @@ class LLMResult:
     is_fallback: bool = False
 
 
-# ── PydanticAI Model adapter (S168 W16 P1-5) ──────────────────────────────
+# ── PydanticAI Model adapter ──────────────────────────────
 #
 # Per master prompt v8 P1-5: "implement full pydantic_ai.models.Model
 # Protocol (missing request/request_stream)".
@@ -209,7 +208,7 @@ class PydanticAIClient:
             GatewayUnavailable: Все модели в fallback chain недоступны.
             GatewayRateLimited: Rate-limit на всех моделях.
             UnsupportedOperationError → NotImplementedError: stream=True
-                пока не реализован (deadline S32 W2+). Fail-fast на входе метода.
+                пока не реализован (deadline). Fail-fast на входе метода.
 
         """
         if stream:
@@ -244,7 +243,7 @@ class PydanticAIClient:
                         },
                     )
                 except (ImportError, AttributeError, RuntimeError) as audit_exc:
-                    # cycle-9/D-AUDIT-1035: narrow exceptions + observability.
+                    # D-AUDIT-1035: narrow exceptions + observability.
                     # ImportError — audit facade missing, AttributeError
                     # — API change, RuntimeError — backend unavailable.
                     # audit-log — best-effort, не должен блокировать raise.
@@ -357,7 +356,7 @@ class PydanticAIClient:
     def _extract_completion(
         response: Any, *, fallback_model: str | None
     ) -> tuple[str, int, int, str]:
-        """Layer 8 Cycle 1: единый helper (см. core/ai/_llm_response.py).
+        """Layer 8: единый helper (см. core/ai/_llm_response.py).
 
         Выделен в shared utility — DRY violation был в 2 местах
         (этот + gateway_pipeline_mixin/llm_mixin.py).
@@ -383,7 +382,7 @@ class PydanticAIClient:
             if counter is not None and hasattr(counter, "labels"):
                 counter.labels(**labels).inc()
         except (AttributeError, TypeError, ValueError) as counter_exc:
-            # cycle-9/D-AUDIT-986: narrow exceptions + observability.
+            # D-AUDIT-986: narrow exceptions + observability.
             # AttributeError — counter API change, TypeError — wrong arg
             # type, ValueError — invalid label value.
             import logging
@@ -402,7 +401,7 @@ class PydanticAIClient:
             if histogram is not None and hasattr(histogram, "labels"):
                 histogram.labels(**labels).observe(value)
         except (AttributeError, TypeError, ValueError) as hist_exc:
-            # cycle-9/D-AUDIT-986: см. выше — тот же narrow для histogram.
+            # D-AUDIT-986: см. выше — тот же narrow для histogram.
             import logging
 
             logging.getLogger(__name__).debug(

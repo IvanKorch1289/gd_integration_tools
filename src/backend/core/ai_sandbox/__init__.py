@@ -1,4 +1,4 @@
-"""Process-level AI Sandbox — hard resource isolation (Wave 3 #21 fix).
+"""Process-level AI Sandbox — hard resource isolation.
 
 Проблема (DEEP_AUDIT):
     InProcessAgentSandbox / ProcessPoolAgentSandbox не enforce'ят:

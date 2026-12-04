@@ -1,4 +1,4 @@
-"""Domain layer AI Feedback (S38.4 DDD)."""
+"""Domain layer AI Feedback (DDD)."""
 
 from src.backend.core.domain.feedback.service import FeedbackDomainService
 

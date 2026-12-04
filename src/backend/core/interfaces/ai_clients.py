@@ -1,6 +1,5 @@
 """Протоколы для AI-клиентов и зависимостей services/ai/.
 
-Wave 6.3: вынесено для устранения layer-violations в services/ai/*,
 которые ранее напрямую импортировали ``infrastructure.*``.
 
 Контракты описывают только публичную поверхность, нужную AI-сервисам:
@@ -61,7 +60,7 @@ class AISanitizerProtocol(Protocol):
 
     Реализации:
         * regex-based legacy: ``infrastructure.security.ai_sanitizer.AIDataSanitizer``;
-        * NER-based S24 W1 (ADR-NEW-16): ``services.ai.pii.presidio_analyzer.PresidioSanitizerAdapter``.
+        * NER-based (ADR-NEW-16): ``services.ai.pii.presidio_analyzer.PresidioSanitizerAdapter``.
 
     Sync API (`sanitize_text`, `sanitize_messages`, `restore_text`) обязателен
     для всех реализаций и сохранён без breaking-change ради backward-compat
@@ -86,7 +85,7 @@ class AISanitizerProtocol(Protocol):
 
 @runtime_checkable
 class AsyncPIISanitizerProtocol(Protocol):
-    """Опциональный async-API маскировщика PII (S24 W1, ADR-NEW-16).
+    """Опциональный async-API маскировщика PII (ADR-NEW-16).
 
     Расширяет :class:`AISanitizerProtocol` async-методом для callers, которые
     выполняют PII-маскирование в async-контексте (RAG retrieval, Langfuse

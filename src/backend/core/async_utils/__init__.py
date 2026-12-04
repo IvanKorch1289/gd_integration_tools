@@ -1,4 +1,4 @@
-"""Async utilities (Sprint 3 — audit 2026-09-22 P1)."""
+"""Async utilities (audit 2026-09-22 P1)."""
 
 from __future__ import annotations
 

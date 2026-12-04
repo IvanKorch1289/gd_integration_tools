@@ -1,4 +1,4 @@
-"""Адаптер ``ActionSpec`` → :class:`ActionMetadata` (Wave 14.1.B + post-sprint-2).
+"""Адаптер ``ActionSpec`` → :class:`ActionMetadata` (.B + post-sprint-2).
 
 ``ActionSpec`` определён в ``src/entrypoints/api/generator/specs.py`` —
 прямой импорт из ``core/`` запрещён политикой слоёв
@@ -21,7 +21,7 @@
     ActionSpec.response_model → ActionMetadata.output_model
     ActionSpec.tags           → ActionMetadata.tags
 
-    Wave 14.1 post-sprint-2 расширение:
+    post-sprint-2 расширение:
     ActionSpec.transports     → ActionMetadata.transports (default ("http",))
     ActionSpec.side_effect    → ActionMetadata.side_effect
         (если None — выводится из HTTP method)

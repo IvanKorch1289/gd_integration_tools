@@ -1,23 +1,23 @@
-"""Sprint 19 DSL+DX (T1.3.23 split) — first 12 of 23 fields.
+"""DSL+DX (T1.3.23 split) — first 12 of 23 fields.
 
-Извлечено 12 flags (S38 P1.1 W1 T1.3.23, part 1 of 2):
-- Sprint 19 K3 DSL/Workflow (3):
-  - workflow_versioning_routes (Sprint 19 W1)
-  - route_composition_include (Sprint 19 W2)
-  - route_authz_requires_permission (Sprint 19 W3)
-- Sprint 19 K4 AI/RAG (5):
-  - rag_multipart_ingest (Sprint 19 W4)
-  - reranking_pipeline_enabled (Sprint 19 W5)
-  - banking_ai_processors_impl (Sprint 19 W8, S-L4-1 closure)
-  - banking_ai_processors_enabled (Sprint 19 W8, S-L4-1 closure)
-  - langmem_consolidation_impl (Sprint 19 W9, S-L4-3 closure)
-- Sprint 19 K5 RPA/DX (4):
-  - rpa_session_persistence (Sprint 19 W6, S-L5-2 closure)
-  - vscode_extension_published (Sprint 19 W10)
-  - lsp_server_strict (Sprint 19 W11)
-  - testkit_public_api (Sprint 19 W14, S-L10-1)
+Извлечено 12 flags (part 1 of 2):
+- DSL/Workflow (3):
+  - workflow_versioning_routes
+  - route_composition_include
+  - route_authz_requires_permission
+- AI/RAG (5):
+  - rag_multipart_ingest
+  - reranking_pipeline_enabled
+  - banking_ai_processors_impl (S-L4-1 closure)
+  - banking_ai_processors_enabled (S-L4-1 closure)
+  - langmem_consolidation_impl (S-L4-3 closure)
+- RPA/DX (4):
+  - rpa_session_persistence (S-L5-2 closure)
+  - vscode_extension_published
+  - lsp_server_strict
+  - testkit_public_api (S-L10-1)
 
-Remaining 11 fields (Sprint 19 K1/K2/K3/K4/K5) stay в
+Remaining 11 fields stay в
 ``core.config.features.__init__.py`` до T1.3.24+ follow-up split.
 """
 
@@ -28,9 +28,9 @@ from pydantic_settings import BaseSettings, SettingsConfigDict
 
 
 class Sprint19DXFlags(BaseSettings):
-    """Sprint 19 first half: DSL routes + AI/RAG + LSP/IDE/DX.
+    """first half: DSL routes + AI/RAG + LSP/IDE/DX.
 
-    Per S38 T1.3.23, извлечено из monolithic ``core.config.features.FeatureFlags``.
+    P, извлечено из monolithic ``core.config.features.FeatureFlags``.
 
     Re-export в ``__init__.py``:
         from src.backend.core.config.features.sprint19_dx import Sprint19DXFlags

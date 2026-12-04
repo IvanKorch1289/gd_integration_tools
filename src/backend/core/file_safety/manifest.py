@@ -1,4 +1,4 @@
-"""FileManifest + FileSafetyService (Wave 1 P0 #37)."""
+"""FileManifest + FileSafetyService."""
 
 from __future__ import annotations
 

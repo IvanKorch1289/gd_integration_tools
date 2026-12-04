@@ -14,7 +14,7 @@ logger = get_logger(__name__)
 
 
 class OutputGuardMixin:
-    """output guard (2 methods: entry + backend) для AIPolicyEnforcer. S67 W2 extraction."""
+    """output guard (2 methods: entry + backend) для AIPolicyEnforcer. extraction."""
 
     __slots__ = ()
 

@@ -1,23 +1,23 @@
 """DSL feature-flags (T1.3.8 split from core.config.features.__init__).
 
-Извлечено 13 flags из K5 — DSL + K3 — sources (S38 P1.1 epic, T1.3.8 PR):
+Извлечено 13 flags из K5 — DSL + K3 — sources (epic, T1.3.8 PR):
 - frontend_schema_registry_ui (K5 W1)
 - frontend_action_bus_ui (K5 W2)
 - dsl_processor_registry_strict (K5 W3)
 - dsl_route_hot_reload (K5 W5)
-- lsp_server_published (S19 K3 W4)
+- lsp_server_published
 - admin_marketplace_endpoints (K5 W4)
-- dsl_visual_editor_enabled (S19 K3 W5)
+- dsl_visual_editor_enabled
 - builder_source_sugar (K3 W5)
 - service_toml_loader (K3 W5)
 - graphql_subscription_source (K3 W5)
 - email_imap_source (K3 W5)
 - notification_dsl_enabled (K3 W1)
-- infra_db_query_enabled (Wave 13 / Q13 — fail-closed для infra_db_query)
-- dsl_capability_gate_enabled (Cycle 172 / ADR-0366 — runtime capability-гейт)
-- dsl_capability_core_baseline_enabled (Cycle 172 / ADR-0366 — core-baseline)
+- infra_db_query_enabled (Q13 — fail-closed для infra_db_query)
+- dsl_capability_gate_enabled (ADR-0366 — runtime capability-гейт)
+- dsl_capability_core_baseline_enabled (ADR-0366 — core-baseline)
 
-Future T1.3.8.5+ extensions (Sprint 5/6/7 K3 DSL sections, ~60 fields).
+Future T1.3.8.5+ extensions (7 K3 DSL sections, ~60 fields).
 """
 
 from __future__ import annotations
@@ -27,9 +27,9 @@ from pydantic_settings import BaseSettings, SettingsConfigDict
 
 
 class DSLFlags(BaseSettings):
-    """K5 — DSL + K3 — sources. Owner: K5 DSL, K3 DSL.
+    """DSL + K3 — sources. Owner: K5 DSL, K3 DSL.
 
-    Per S38 T1.3.8, извлечено из monolithic ``core.config.features.FeatureFlags``
+    P, извлечено из monolithic ``core.config.features.FeatureFlags``
     для eventual multi-inheritance split (9 доменов, 10 PRs).
 
     Re-export в ``__init__.py``:

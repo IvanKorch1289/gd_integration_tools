@@ -1,6 +1,6 @@
 """HTTP/transport domain providers — HTTP, SMTP, Express, browser, stream, factories.
 
-T-P1.2c split: извлечено из monolithic ``providers.py`` (S38 P1 epic).
+T-P1.2c split: извлечено из monolithic ``providers.py`` (epic).
 Domain scope: 31 funcs (16 get + 15 set) + 1 private helper
 (``_noop_express_metrics_recorder``).
 
@@ -16,7 +16,7 @@ from src.backend.core.di.module_registry import resolve_module
 _overrides: dict[str, Any] = {}
 
 
-# ─────────────── HTTP-клиент (Wave 6.3, services/ai/ai_agent.py) ───────────────
+# ─────────────── HTTP-клиент (services/ai/ai_agent.py) ───────────────
 
 
 def get_http_client_provider() -> Any:
@@ -317,14 +317,13 @@ __all__ = (
 )
 
 
-# ─── W9 P2-13 Phase 2: HTTP transport providers (migrated from cache.py) ──────────
+# ───: HTTP transport providers (migrated from cache.py) ──────────
 
 
 def get_httpx_client_provider() -> Any:
     r"""Возвращает singleton :func:\`get_httpx_client\` (HTTP transport).
 
-    S72 M2-#11 batch 7: lazy resolve для dsl/processors/graphql_query.py.
-    W9 P2-13 Phase 2: перенесено из cache.py → http.py (HTTP concern).
+    lazy resolve для dsl/processors/graphql_query.py.
     """
     if "httpx_client" in _overrides:
         return _overrides["httpx_client"]
@@ -333,15 +332,14 @@ def get_httpx_client_provider() -> Any:
 
 
 def set_httpx_client_provider(client: Any) -> None:
-    """Test-override для httpx client (Sprint 72+, W9 P2-13 Phase 2)."""
+    """Test-override для httpx client."""
     _overrides["httpx_client"] = client
 
 
 def get_http_client_dependency_provider() -> Any:
     """Возвращает singleton HTTP client (httpx-based).
 
-    S83 M2-#11 batch 18: lazy resolve для dsl/processors/scraping.py.
-    W9 P2-13 Phase 2: перенесено из cache.py → http.py.
+    lazy resolve для dsl/processors/scraping.py.
     """
     if "http_client_dependency" in _overrides:
         return _overrides["http_client_dependency"]
@@ -350,15 +348,14 @@ def get_http_client_dependency_provider() -> Any:
 
 
 def set_http_client_dependency_provider(client: Any) -> None:
-    """Test-override для HTTP client dependency (Sprint 83+, W9 P2-13 Phase 2)."""
+    """Test-override для HTTP client dependency."""
     _overrides["http_client_dependency"] = client
 
 
 def get_http_client_typed_provider() -> Any:
     r"""Возвращает \`get_http_client_typed\` (typed HTTP client factory).
 
-    S85 accelerated batch: lazy resolve для dsl/processors/eip/api_composition.py.
-    W9 P2-13 Phase 2: перенесено из cache.py → http.py.
+    lazy resolve для dsl/processors/eip/api_composition.py.
     """
     if "http_client_typed" in _overrides:
         return _overrides["http_client_typed"]
@@ -367,15 +364,14 @@ def get_http_client_typed_provider() -> Any:
 
 
 def set_http_client_typed_provider(client: Any) -> None:
-    """Test-override для HTTP client typed (Sprint 85+, W9 P2-13 Phase 2)."""
+    """Test-override для HTTP client typed."""
     _overrides["http_client_typed"] = client
 
 
 def get_stream_provider() -> Any:
     r"""Возвращает \`stream\` module (messaging stream).
 
-    S86 (legacy): lazy resolve для dsl/processors/proxy/forward.py.
-    W9 P2-13 Phase 2: перенесено из cache.py → http.py (streaming = HTTP concern).
+    lazy resolve для dsl/processors/proxy/forward.py.
     """
     if "stream" in _overrides:
         return _overrides["stream"]
@@ -384,5 +380,5 @@ def get_stream_provider() -> Any:
 
 
 def set_stream_provider(stream: Any) -> None:
-    """Test-override (S86+, W9 P2-13 Phase 2)."""
+    """Test-override."""
     _overrides["stream"] = stream

@@ -1,4 +1,4 @@
-"""SLO registry + SLO dataclass (Wave 4 #74)."""
+"""SLO registry + SLO dataclass."""
 
 from __future__ import annotations
 

@@ -1,4 +1,4 @@
-"""Notifications domain provider — S170 NEW (Milestone 1).
+"""Notifications domain provider.
 
 Single entry point для notification gateway (email/telegram/slack/etc.).
 

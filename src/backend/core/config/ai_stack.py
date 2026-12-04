@@ -146,7 +146,7 @@ class RagIngestSettings(BaseSettingsWithLoader):
             "в base.yml; ON в staging/prod через features-override."
         ),
     )
-    # D-A9-01 fix (cycle 1): PII fail-CLOSED contract на single-doc API.
+    # D-A9-01 fix: PII fail-CLOSED contract на single-doc API.
     # При sanitizer failure → raise PIIFailClosedError (raw PII НЕ пишется
     # в vector store). При True (только dev_light) → log warning + skip mask
     # (raw text уходит в vector store с metadata flag pii_mask_skipped=True).

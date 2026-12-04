@@ -1,6 +1,6 @@
 """Redis-backed implementations for mobile JWT Phase 2 protections.
 
-S47 W1 (ADR-0265 §2): production-grade multi-pod safe stores.
+(ADR-0265 §2): production-grade multi-pod safe stores.
 
 Modules:
 - RedisRevocationStore: per-jti revocation with TTL = (exp - now)
@@ -30,7 +30,7 @@ _logger = get_logger(__name__)
 def _is_fail_closed() -> bool:
     """Read ``mobile_jwt_revoc_fail_closed`` from feature_flags (lazy).
 
-    S49 M1-#2: production default True → fail-CLOSED на Redis outage.
+    production default True → fail-CLOSED на Redis outage.
     Override через env FEATURE_MOBILE_JWT_REVOC_FAIL_CLOSED=false для
     dev/test без Redis (legacy fail-OPEN behavior).
     """
@@ -51,7 +51,7 @@ def _is_fail_closed() -> bool:
 def _emit_revocation_fail_open_audit(reason: str) -> None:
     """Helper: audit-event для mobile_jwt revocation fail-OPEN (W11).
 
-    S48 W11 swarm audit (A9 Security #2): revocation check возвращает
+    (A9 Security #2): revocation check возвращает
     False при недоступности Redis → отозванный JWT считается валидным.
     Production deployment теряет revocation guarantee без observability.
 
@@ -82,7 +82,7 @@ def _emit_revocation_fail_open_audit(reason: str) -> None:
 
 
 def _emit_revocation_fail_closed_audit(reason: str) -> None:
-    """Helper: audit-event для mobile_jwt revocation fail-CLOSED (S49 M1-#2).
+    """Helper: audit-event для mobile_jwt revocation fail-CLOSED.
 
     Production deployment с mobile_jwt_revoc_fail_closed=True теперь
     reject'ит token при Redis outage. Caller (MobileJwtVerifier) получает
@@ -151,12 +151,11 @@ class RedisRevocationStore:
         Returns False on Redis errors (fail-open). Caller should treat
         this as best-effort and may override with fail-closed policy.
 
-        S48 W11 swarm audit (A9 Security #2 / A1 Core #1): fail-OPEN
+        (A9 Security #2 / A1 Core #1): fail-OPEN
         silent без observability → отозванный JWT считается валидным
         при недоступности Redis. Production deployment теряет revocation
         гарантию.
 
-        S49 M1-#2: добавлен fail-CLOSED через feature flag
         ``mobile_jwt_revoc_fail_closed`` (default=True). При Redis outage
         + flag=True → raise JwtVerificationError вместо False.
         Caller (MobileJwtVerifier) получает исключение и reject'ит token.

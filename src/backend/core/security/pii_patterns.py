@@ -1,4 +1,4 @@
-"""Shared PII regex patterns (S219, S221).
+"""Shared PII regex patterns.
 
 Single source of truth для patterns, которые используются в нескольких
 модулях (например, ``core/security/pii_masker.py`` для DSL/audit masking
@@ -6,7 +6,7 @@ Single source of truth для patterns, которые используются 
 
 Раньше эти regex были скопированы в оба файла — при изменении формата
 (например, добавление нового разделителя в SNILS) легко пропустить одно
-из мест. S219 консолидирует SNILS/INN/RU_PASSPORT, S221 — EMAIL/PHONE.
+из мест. S219 консолидирует SNILS/INN/RU_PASSPORT, — EMAIL/PHONE.
 
 Note: patterns могут быть вынесены в YAML config в будущем (для hot-reload),
 сейчас — hardcoded compiled regex (Python compile-once).
@@ -31,10 +31,10 @@ INN = re.compile(r"\b\d{12}\b|\b\d{10}\b")
 # Без пробела 10 цифр — это INN, не passport.
 RU_PASSPORT = re.compile(r"\b\d{4}\s\d{6}\b")
 
-# S221: Email (RFC 5321-совместимое упрощение).
+# Email (RFC 5321-совместимое упрощение).
 # Shared between pii_masker и pii_filter (были скопированы с разным escape order).
 #
-# ADR-0392 (волна 18, кластер G3): прежний вариант
+# ADR-0392 (кластер G3): прежний вариант
 # ``r"[\w.+-]+@[\w-]+\.[\w.-]+"`` давал КВАДРАТИЧНЫЙ бэктрекинг на строках
 # без ``@``: ``re.sub`` перебирал каждую стартовую позицию, а ``[\w.+-]+``
 # жадно съедал весь остаток строки и откатывался по одному символу
@@ -53,7 +53,7 @@ RU_PASSPORT = re.compile(r"\b\d{4}\s\d{6}\b")
 # Итог: скан линеен по длине входа (100 KB ≈ 30 мс вместо 27 с).
 EMAIL = re.compile(r"[\w.+-]{1,64}+@[\w-]{1,255}+(?:\.[\w-]{1,63}+)+")
 
-# S221: Phone — E.164 (+7...) или RU-формат с пробелами/скобками/дефисами.
+# Phone — E.164 (+7...) или RU-формат с пробелами/скобками/дефисами.
 # Якорь \+ или непрерывная цифровая последовательность ≥ 10.
 #
 # Leading negative lookahead исключает ISO-8601 дату (``YYYY-MM-DD``, год
@@ -70,7 +70,7 @@ EMAIL = re.compile(r"[\w.+-]{1,64}+@[\w-]{1,255}+(?:\.[\w-]{1,63}+)+")
 # маскируются как раньше.
 PHONE = re.compile(r"(?!(?:19|20)\d{2}-\d{2}-\d{2}(?![\d-]))\+?\d[\d\s()\-]{8,}\d")
 
-# S222: Credit card — 13–19 цифр (flexible separators).
+# Credit card — 13–19 цифр (flexible separators).
 # Shared between pii_masker и pii_filter (были скопированы с разным escape).
 # ai_sanitizer имеет STRICT 4-4-4-4 regex — намеренно другой semantic,
 # оставлен локальным.

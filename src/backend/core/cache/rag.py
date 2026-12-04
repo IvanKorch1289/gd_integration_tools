@@ -1,4 +1,4 @@
-"""Capability-checked facade для RAG 3-tier cache (S123 W3).
+"""Capability-checked facade для RAG 3-tier cache.
 
 ADR-0207: services/ai/rag_service/__init__.py импортирует
 ``ThreeTierRagCache`` из ``infrastructure.cache.rag.three_tier``.

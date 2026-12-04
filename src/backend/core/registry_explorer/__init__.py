@@ -1,4 +1,4 @@
-"""Registry Explorer — unified view для routes/connectors/agents (Wave 2 DX #54).
+"""Registry Explorer — unified view для routes/connectors/agents (DX #54).
 
 Проблема:
     Разработчику нужно найти:

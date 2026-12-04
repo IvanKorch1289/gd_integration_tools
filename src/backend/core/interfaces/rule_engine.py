@@ -1,4 +1,4 @@
-"""Контракт rule-engine persistence (Wave [wave:s8/k3-rule-engine-finale]).
+"""Контракт rule-engine persistence.
 
 Domain-модель :class:`RulesetDoc` и :class:`RuleEngineRepository` Protocol —
 единственный публичный API для хранения и получения ruleset'ов из БД.

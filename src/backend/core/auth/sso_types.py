@@ -1,12 +1,12 @@
-"""SSO types (Sprint 125 W2) — public DTOs для SSO-стека.
+"""SSO types — public DTOs для SSO-стека.
 
 Per ADR-0054 §2: per-tenant IdP configuration в Vault с
 ``groups_to_capabilities`` mapping.
 
 Используется:
 
-* :class:`SsoRegistry` (read-through cache от Vault) — S125 W2.
-* :class:`require_sso_auth` decorator — S125 W3.
+* :class:`SsoRegistry` (read-through cache от Vault).
+* :class:`require_sso_auth` decorator.
 
 Public API (экспортируется из ``core.auth``):
 
@@ -14,10 +14,10 @@ Public API (экспортируется из ``core.auth``):
 * :class:`IdpConfig` — per-tenant IdP config (Pydantic model).
 * :class:`GroupsToCapabilities` — IdP groups → capability-scope'ы.
 
-S20+ extensions (не реализовано в S125):
+extensions (не):
 
-* Refresh token (cookie-based) — S126+.
-* OIDC stub → impl — S126+.
+* Refresh token (cookie-based).
+* OIDC stub → impl.
 
 Wave: s125-w2-sso-registry
 """

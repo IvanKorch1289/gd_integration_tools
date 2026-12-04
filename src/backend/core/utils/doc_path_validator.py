@@ -1,4 +1,4 @@
-"""DocPathValidator (S171 M26-P0-2, D288).
+"""DocPathValidator (D288).
 
 Validates paths cited in docs/ against actual files in src/backend/ and extensions/.
 Ponytail YAGNI: AST-based regex, no sphinx dependency.
@@ -62,7 +62,7 @@ class DocPathValidator:
 def validate_doc_paths(repo_root: Path | None = None) -> dict[str, Any]:
     """Validate all doc references in docs/.
 
-    Sprint 19 (analyst swarm iteration 3) CRIT-1: default repo_root was hardcoded
+    (analyst swarm iteration 3) CRIT-1: default repo_root was hardcoded
     to /home/user/dev/gd_integration_tools (developer-specific path). Replaced with
     REPO_ROOT env var → cwd → Path(__file__) chain.
     """

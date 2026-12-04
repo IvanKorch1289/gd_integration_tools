@@ -1,6 +1,5 @@
-"""Re-export BaseExternalAPIClient for capability-checked access (S120 W1 + Sprint 225 lazy proxy).
+"""Re-export BaseExternalAPIClient for capability-checked access (lazy proxy).
 
-Sprint 225 refactor: convert direct re-export to ``__getattr__``-based lazy
 proxy.
 """
 

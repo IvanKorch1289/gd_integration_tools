@@ -1,4 +1,4 @@
-"""Protocol-контракт quotas backend (Sprint 11 S10-carryover/layer-violations-zero).
+"""Protocol-контракт quotas backend (carryover/layer-violations-zero).
 
 Отделяет публичные dataclass-результаты от реализации в backend-слое.
 ``core/auth/quotas.py`` зависит только от этих типов и Protocol-интерфейса,

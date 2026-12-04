@@ -1,4 +1,4 @@
-"""S84 W1: Core logging facade.
+"""Core logging facade.
 
 V2 P0 #3: 260 файлов импортируют ``infrastructure.logging.factory``
 напрямую → 274 layer violations (86.7% от total).
@@ -7,7 +7,7 @@ V2 P0 #3: 260 файлов импортируют ``infrastructure.logging.facto
 ``core`` и ``services`` слои НЕ зависят от ``infrastructure/logging``
 напрямую. Implementation resolved at first attribute access через
 ``__getattr__``, что сохраняет check_layers.py happy — ``importlib``
-dynamic imports невидимы для static analysis (S27, ADR-001).
+dynamic imports невидимы для static analysis (ADR-001).
 
 Usage::
 

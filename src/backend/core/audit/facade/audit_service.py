@@ -1,4 +1,4 @@
-"""Canonical ``AuditService`` — canonical home (S113 W1, завершает S103 W3).
+"""Canonical ``AuditService`` — canonical home (завершает).
 
 Ранее жил в :mod:`src.backend.services.audit.audit_service` (192 LOC, тонкий
 фасад над :class:`ClickHouseAuditService`). После S103 W3 split'а ``core/audit/facade``
@@ -7,8 +7,8 @@
 ``core/audit/facade → services/audit`` layer violation (2 violations:
 ``__init__.py`` + ``_base.py``).
 
-S113 W1: переносим класс сюда, в ``core/audit/facade/`` (канонический домен
-по ADR-0190 + S103 W3 design). ``services/audit/audit_service.py`` остаётся
+переносим класс сюда, в ``core/audit/facade/`` (канонический домен
+по ADR-0190 + design). ``services/audit/audit_service.py`` остаётся
 как thin backward-compat re-export — не ломает 14 существующих consumers.
 
 Контракт ``emit``::
@@ -81,7 +81,7 @@ class AuditService:
     ) -> None:
         """Универсальный emit audit-события.
 
-        Поля контракта (Sprint 16 Wave 8):
+        Поля контракта:
             event: Машиночитаемый тип ("feature.toggled", "waf.denied",
                 "capability.granted", "auth.login").
             actor: Идентификатор инициатора (``user:<id>``, ``plugin:<name>``,

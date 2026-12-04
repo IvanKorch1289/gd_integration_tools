@@ -10,7 +10,7 @@ Layout::
 * size quota per tenant;
 * cleanup-loop через :class:`TaskRegistry` (см. R-V15-11);
 * audit-event на каждое создание workspace'а через canonical
-  :func:`core.audit.facade.emit_ai_workspace` (S108 W3 — TD-004 migration
+  :func:`core.audit.facade.emit_ai_workspace` (TD-004 migration
   домена AI).
 """
 

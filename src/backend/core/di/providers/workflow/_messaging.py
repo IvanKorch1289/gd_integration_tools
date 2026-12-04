@@ -1,6 +1,5 @@
-"""Messaging providers — reply_channel + sinks (W9 P2-13 Phase 7).
+"""Messaging providers — reply_channel + sinks.
 
-W9 P2-13 Phase 7 (cycle 153): извлечено из ``core/di/providers/workflow.py``
 (602 LOC god-module). Содержит ReplyChannel + Sink factory + 4 sink classes
 (MQ, WS, gRPC, SOAP).
 
@@ -21,17 +20,16 @@ _overrides: dict[str, Any] = {}
 register(_overrides)  # aggregate back-compat (providers.workflow._overrides)
 
 
-# ─── W9 P2-13 Phase 2: sinks + DLQ + reply_channel providers (migrated from cache.py) ──────────
+# ───: sinks + DLQ + reply_channel providers (migrated from cache.py) ──────────
 
 
 def get_reply_channel_class_provider() -> Any:
     r"""Возвращает :class:\`ReplyChannel\` class (singleton via \`instance()\`).
 
-    S73 M2-#11 batch 8: lazy resolve для dsl/processors/request_reply.py.
+    lazy resolve для dsl/processors/request_reply.py.
     ReplyChannel — class с classmethod \`instance()\` (singleton).
     Caller делает \`ReplyChannel.instance()\` для получения singleton.
 
-    W9 P2-13 Phase 7: перенесено в workflow/_messaging.py (messaging = workflow concern).
     """
     if "reply_channel_class" in _overrides:
         return _overrides["reply_channel_class"]
@@ -47,8 +45,7 @@ def set_reply_channel_class_provider(channel_class: Any) -> None:
 def get_sink_factory_provider() -> Any:
     r"""Возвращает \`build_sink\` (sink factory).
 
-    S87 (legacy): lazy resolve для sink_publish/generic.py.
-    W9 P2-13 Phase 7: перенесено в workflow/_messaging.py.
+    lazy resolve для sink_publish/generic.py.
     """
     if "sink_factory" in _overrides:
         return _overrides["sink_factory"]
@@ -64,8 +61,7 @@ def set_sink_factory_provider(factory: Any) -> None:
 def get_mq_sink_class_provider() -> Any:
     r"""Возвращает :class:\`MqSink\` (messaging queue sink).
 
-    S87 (legacy): lazy resolve для sink_publish/messaging.py.
-    W9 P2-13 Phase 7: перенесено в workflow/_messaging.py.
+    lazy resolve для sink_publish/messaging.py.
     """
     if "mq_sink_class" in _overrides:
         return _overrides["mq_sink_class"]

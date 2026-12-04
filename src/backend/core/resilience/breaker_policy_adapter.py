@@ -1,16 +1,16 @@
 """BreakerPolicyAdapter — bridges middleware-style API and BreakerRegistry.
 
-S13 Phase 2a (cycle 273, ADR-0269): foundation for migrating
+Phase 2a (ADR-0269): foundation for migrating
 ``entrypoints/middlewares/circuit_breaker.py`` from its own
 ``_legacy_states`` dict to ``BreakerRegistry``.
 
-S52 W1 (cycle 285): CORRECTED integration with core.Breaker WRAPPER.
+CORRECTED integration with core.Breaker WRAPPER.
 
 History of failed attempts (all fixed in cycle 285):
-- S49 W1 (cycle 273): graceful no-op (assumed `breaker.record_failure()`)
-- S51 W3 (cycle 283): partial ContextManager (`breaker.context.handle_exception()`)
+-: graceful no-op (assumed `breaker.record_failure`)
+-: partial ContextManager (`breaker.context.handle_exception`)
   — but Breaker is a WRAPPER, not raw purgatory
-- S52 W1 (cycle 285): correctly uses WRAPPER's `_state`/`_set_state` API
+-: correctly uses WRAPPER's `_state`/`_set_state` API
 
 This adapter provides:
 - ``get_state(route)`` — returns middleware-compatible ``RouteBreakerState``
@@ -20,7 +20,7 @@ This adapter provides:
 
 **Backward compatibility:**
 - Default ``BreakerRegistry()`` = in-memory state (single-process)
-- Optional ``redis_url`` = multi-pod shared state (per Phase 1, cycle 270)
+- Optional ``redis_url`` = multi-pod shared state (per Phase 1)
 - ``RouteBreakerState`` instance is recreated on each ``get_state()`` call
   (read-only view; do not mutate the returned object directly).
 """
@@ -71,7 +71,7 @@ class BreakerPolicy:
 class BreakerPolicyAdapter:
     """Bridge between middleware-style API and BreakerRegistry.
 
-    S52 W1 (cycle 285): uses core.Breaker WRAPPER's `_state`/`_set_state`
+    uses core.Breaker WRAPPER's `_state`/`_set_state`
     methods. Manual sliding window for failure counting.
 
     Args:
@@ -107,7 +107,6 @@ class BreakerPolicyAdapter:
     ) -> None:
         """Record a failure for the given route.
 
-        S52 W2 (cycle 286): added optional ``exception`` parameter.
         Production callers should pass the actual exception from upstream
         (used for future filter logic). Adapter currently uses wrapper
         interface (manual sliding window), exception is logged for
@@ -152,7 +151,7 @@ class BreakerPolicyAdapter:
     def record_success(self, route: str) -> None:
         """Record a success for the given route.
 
-        S52 W1: reset failure count; transition HALF_OPEN → CLOSED.
+        reset failure count; transition HALF_OPEN → CLOSED.
         """
         breaker = self._registry.get_or_create(route)
         try:
@@ -170,7 +169,7 @@ class BreakerPolicyAdapter:
     def should_allow(self, route: str, policy: BreakerPolicy) -> bool:
         """Check if request should be allowed (breaker not open).
 
-        S52 W1: simply reads wrapper's `_state` attribute.
+        simply reads wrapper's `_state` attribute.
         """
         breaker = self._registry.get_or_create(route)
         return self._get_breaker_state(breaker) != BreakerState.OPEN

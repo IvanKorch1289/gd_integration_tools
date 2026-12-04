@@ -1,4 +1,4 @@
-"""Quarantine pipeline для files (Wave 1 P0 #38)."""
+"""Quarantine pipeline для files."""
 
 from __future__ import annotations
 

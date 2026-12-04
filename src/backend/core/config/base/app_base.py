@@ -91,7 +91,7 @@ class AppBaseSettings(BaseSettingsWithLoader):
         examples=[1, 4, 8],
     )
 
-    # Wave 7.5 — performance tuning ASGI-сервера.
+    # performance tuning ASGI-сервера.
     listen_backlog: int = Field(
         default=2048,
         title="Listen backlog",
@@ -162,7 +162,7 @@ class AppBaseSettings(BaseSettingsWithLoader):
         ),
     )
 
-    # Sprint 8 — HTTP/3 + WebTransport opt-in (aioquic).
+    # HTTP/3 + WebTransport opt-in (aioquic).
     # Сервер запускается отдельно от Granian: ``python manage.py http3-serve``.
     # Требует extra ``http3`` (uv sync --extra http3) и валидные TLS-сертификаты.
     http3_enabled: bool = Field(
@@ -272,7 +272,7 @@ class AppBaseSettings(BaseSettingsWithLoader):
         ..., title="Уровень сжатия GZIP", ge=1, le=9, description="Уровень сжатия GZIP"
     )
 
-    # Параметры Brotli (Sprint 10 K2 W2)
+    # Параметры Brotli
     compression_brotli: bool = Field(
         default=False,
         title="Включить Brotli compression",

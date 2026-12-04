@@ -1,4 +1,4 @@
-"""Sprint 14 K1 W4 — расширенный capability audit event.
+"""расширенный capability audit event.
 
 Назначение:
     Структурированное событие, фиксирующее каждое решение

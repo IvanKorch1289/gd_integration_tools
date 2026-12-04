@@ -1,4 +1,4 @@
-"""Migration Preview / Dry-run (Wave 4 #33b).
+"""Migration Preview / Dry-run (b).
 
 Проблема:
     Нет способа preview SQL migration перед apply:

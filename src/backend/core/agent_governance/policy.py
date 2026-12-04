@@ -1,4 +1,4 @@
-"""Tool Policy Engine — capability-based gating для agent tools (Wave 3 #18)."""
+"""Tool Policy Engine — capability-based gating для agent tools."""
 
 from __future__ import annotations
 

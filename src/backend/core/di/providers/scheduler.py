@@ -1,4 +1,4 @@
-"""Scheduler domain provider — S170 NEW (Milestone 1).
+"""Scheduler domain provider.
 
 Single entry point для scheduler manager (APScheduler + DLQ + job queue).
 

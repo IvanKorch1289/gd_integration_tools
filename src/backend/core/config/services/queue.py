@@ -67,7 +67,7 @@ class QueueSettings(BaseSettingsWithLoader):
         description="Максимальное количество экземпляров потребителей",
         json_schema_extra={"example": 10},
     )
-    # S90 M5-#5: backpressure на очередях (RabbitMQ/Kafka prefetch).
+    # backpressure на очередях (RabbitMQ/Kafka prefetch).
     # Без явного prefetch count потребители могут «высасывать» все сообщения
     # из очереди в один worker → OOM/backpressure failure. Explicit limit.
     consumer_max_prefetch: int = Field(
@@ -231,8 +231,8 @@ class GRPCSettings(BaseSettingsWithLoader):
 
     Этот класс содержит параметры для настройки пути к сокету и максимального количества воркеров.
 
-    S163 W13: расширен per-call timeout, message_size, keepalive (R-V15-14).
-    DSL override (per-method): ``route.toml::[transport.grpc.<method>]`` (S163 W14).
+    расширен per-call timeout, message_size, keepalive (R-V15-14).
+    DSL override (per-method): ``route.toml:[transport.grpc.<method>]``.
     """
 
     yaml_group: ClassVar[str] = "grpc"
@@ -246,7 +246,7 @@ class GRPCSettings(BaseSettingsWithLoader):
         json_schema_extra={"example": 10},
     )
 
-    # S163 W13: connection-pool/timing settings (R-V15-14, R-V15-6).
+    # connection-pool/timing settings (R-V15-14, R-V15-6).
     default_timeout_s: float = Field(
         default=30.0,
         gt=0,
@@ -286,7 +286,7 @@ class GRPCSettings(BaseSettingsWithLoader):
         default="", description="Путь к CA-сертификату для mTLS (опционально)"
     )
     require_client_auth: bool = Field(
-        default=True,  # Sprint 34 P0 fix: changed from False
+        default=True,  # changed from False
         description=(
             "Sprint 34 P0 fix (per multi-sprint plan): gRPC AuthInterceptor was "
             "OPT-IN (default=False), meaning gRPC server in production could "

@@ -1,11 +1,11 @@
 """Experimental feature-flags (T1.3.9 split from core.config.features.__init__).
 
-Извлечено 7 flags из 4 sections (S38 P1.1 epic, T1.3.9 PR):
-- K7 — EventBus (2 fields): eventbus_facade, eventbus_file_watcher
-- Sprint 4 (2 fields): activity_capability_gate_enabled, ai_workflow_activity_enabled
-- Sprint 7 T5 (1 field): openfeature_external
-- K1 — Plugin semver (1 field): plugin_semver_strict
-- Sprint 5 K5 Frontend (1 field): frontend_plugin_marketplace
+Извлечено 7 flags из 4 sections (epic, T1.3.9 PR):
+- EventBus (2 fields): eventbus_facade, eventbus_file_watcher
+- (2 fields): activity_capability_gate_enabled, ai_workflow_activity_enabled
+- (1 field): openfeature_external
+- Plugin semver (1 field): plugin_semver_strict
+- Frontend (1 field): frontend_plugin_marketplace
 
 Final domain split (9 of 9) for S38 P1.1 W1 T1.3.x. T1.4 (shim) follows.
 """
@@ -17,9 +17,9 @@ from pydantic_settings import BaseSettings, SettingsConfigDict
 
 
 class ExperimentalFlags(BaseSettings):
-    """K7 EventBus + Sprint 4/5/7 T5 + K1 Plugin semver. Owner: multi-team.
+    """K7 EventBus + /7 T5 + K1 Plugin semver. Owner: multi-team.
 
-    Per S38 T1.3.9, извлечено из monolithic ``core.config.features.FeatureFlags``
+    P, извлечено из monolithic ``core.config.features.FeatureFlags``
     для eventual multi-inheritance split (9 доменов, 10 PRs).
 
     Re-export в ``__init__.py``:
@@ -75,7 +75,7 @@ class ExperimentalFlags(BaseSettings):
     )
 
     openfeature_external: bool = Field(
-        default=False,  # D-AUDIT-FIX-184-2 (S184 W4 #2, 2026-08-05): code matches doc
+        default=False,  # D-AUDIT-FIX-184-2 (2026-08-05): code matches doc
         title="Sprint 7 T5: OpenFeature external provider (Flagsmith)",
         description=(
             "Sprint 7 Team T5. Owner: T5 Plugin/Platform. ETA: S7. "

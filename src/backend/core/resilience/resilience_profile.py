@@ -1,4 +1,4 @@
-"""Unified resilience profile с per-tenant override (S13 K2 W5).
+"""Unified resilience profile с per-tenant override.
 
 Профиль агрегирует все resilience-параметры одного логического "консумера"
 внешнего сервиса — retry, circuit breaker, rate limit, bulkhead — и

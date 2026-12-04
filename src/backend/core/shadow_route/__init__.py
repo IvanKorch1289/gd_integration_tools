@@ -1,4 +1,4 @@
-"""Shadow Route / Canary Validation Helper (Wave 4 #51).
+"""Shadow Route / Canary Validation Helper.
 
 Проблема (DEEP_AUDIT):
     Rollout новой версии route — risk:

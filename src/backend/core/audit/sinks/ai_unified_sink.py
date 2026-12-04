@@ -1,4 +1,4 @@
-"""Unified AI audit sink (ADR-0071, S27 W5).
+"""Unified AI audit sink (ADR-0071).
 
 Пишет события ``ai.invocation.*`` в:
 1. ClickHouse через AuditService (primary)

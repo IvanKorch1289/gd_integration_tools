@@ -1,4 +1,4 @@
-"""Core clients capability-checked facades (S123 W3).
+"""Core clients capability-checked facades.
 
 Sub-modules:
 - pool_health: re-export of infrastructure.clients.pool_health

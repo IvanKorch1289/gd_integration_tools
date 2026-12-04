@@ -1,4 +1,4 @@
-"""Cost Attribution — per-route/tenant/agent cost tracking (Wave 4 #75).
+"""Cost Attribution — per-route/tenant/agent cost tracking.
 
 Pure-Python implementation:
 - @track_cost decorator для auto-tracking costs.
@@ -194,7 +194,7 @@ class CostAttribution:
         self._records.clear()
 
     def purge_older_than(self, seconds: float, now: float | None = None) -> int:
-        """Remove records older than ``seconds`` (Sprint 175+ P1.2).
+        """Remove records older than ``seconds``.
 
         Args:
             seconds: Age threshold (records with timestamp < now - seconds

@@ -1,10 +1,10 @@
-"""AuthCoreMixin — verify + permission + tenant methods (S65 M2-#1 final split).
+"""AuthCoreMixin — verify + permission + tenant methods (final split).
 
-Extracted из :mod:`facade` (S164 W2 615 LOC god-object → split per
+Extracted из :mod:`facade` (615 LOC god-object → split per
 single-responsibility):
-- :class:`AuthTokenMixin` (S63) -- issue_token + revoke_token
-- :class:`AuthVerifyMixin` (S64) -- verify_saml_assertion + verify_ldap_credentials
-- :class:`AuthCoreMixin` (S65, this file) -- 9 core methods (verify_request,
+- :class:`AuthTokenMixin` -- issue_token + revoke_token
+- :class:`AuthVerifyMixin` -- verify_saml_assertion + verify_ldap_credentials
+- :class:`AuthCoreMixin` (this file) -- 9 core methods (verify_request,
   _verify_api_key, _verify_saml, _verify_mtls, _is_blacklisted,
   check_permission, get_tenant, _enforce_quota)
 - :class:`AuthFacade` (facade.py) -- composition root (init + 3 properties
@@ -45,7 +45,7 @@ class AuthCoreMixin:
     __slots__ = ()
 
     async def verify_request(self, token: str, *, method: str = "jwt") -> AuthResult:
-        """S164 W2: verify request token (JWT/SAML/API-key).
+        """verify request token (JWT/SAML/API-key).
 
         Args:
             token: Encoded token (JWT) или API key.
@@ -100,7 +100,7 @@ class AuthCoreMixin:
         return AuthResult(is_authenticated=False)
 
     async def _verify_api_key(self, api_key: str) -> AuthResult:
-        """S183: API key verification через Argon2id backend."""
+        """API key verification через Argon2id backend."""
         from src.backend.core.auth.facade import logger
 
         try:
@@ -139,7 +139,7 @@ class AuthCoreMixin:
             return AuthResult(is_authenticated=False)
 
     async def _verify_saml(self, assertion: str) -> AuthResult:
-        """S183: SAML assertion verification (fail-closed ACS flow)."""
+        """SAML assertion verification (fail-closed ACS flow)."""
         from src.backend.core.auth.facade import logger
 
         logger.debug("SAML assertion requires the configured ACS flow")
@@ -153,9 +153,7 @@ class AuthCoreMixin:
         )
 
     async def _verify_mtls(self, cert_pem: str) -> AuthResult:
-        """S183: mTLS client cert identity extraction.
-
-        SECURITY: certificate chain validation is performed by the TLS
+        """SECURITY: certificate chain validation is performed by the TLS
         terminator. This method ONLY extracts identity (CN).
         """
         from src.backend.core.auth.facade import logger
@@ -183,7 +181,7 @@ class AuthCoreMixin:
             return AuthResult(is_authenticated=False)
 
     async def _is_blacklisted(self, jti: str) -> bool:
-        """S183: check JWT blacklist (fail-closed)."""
+        """check JWT blacklist (fail-closed)."""
         from src.backend.core.auth.facade import logger
 
         try:
@@ -196,7 +194,7 @@ class AuthCoreMixin:
             return True
 
     def check_permission(self, auth: AuthResult, required_capability: str) -> bool:
-        """S164 W2: check capability + SUPER_ADMIN role."""
+        """check capability + SUPER_ADMIN role."""
         if not auth.is_authenticated:
             return False
         try:
@@ -223,7 +221,7 @@ class AuthCoreMixin:
         return False
 
     def get_tenant(self, auth: AuthResult) -> str | None:
-        """S164 W2: extract tenant_id from AuthResult."""
+        """extract tenant_id from AuthResult."""
         from src.backend.core.auth.auth_context_helpers import extract_tenant_id
 
         return extract_tenant_id(auth)

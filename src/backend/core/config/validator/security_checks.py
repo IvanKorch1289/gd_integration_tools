@@ -9,7 +9,7 @@ if TYPE_CHECKING:
     from src.backend.core.config.vault import VaultSettings
     from src.backend.core.config.waf import WafSettings
 
-from src.backend.core.config.validator._helpers import (  # S52 W2: shared definitions
+from src.backend.core.config.validator._helpers import (  # shared definitions
     JWT_SECRET_MIN_LENGTH,
     ConfigSeverity,
     ConfigViolation,
@@ -17,11 +17,11 @@ from src.backend.core.config.validator._helpers import (  # S52 W2: shared defin
 
 
 class SecurityChecksMixin:
-    """Security validation checks (WAF, ClamAV, Vault, CORS, JWT) для ConfigValidator. S52 W2 extraction."""
+    """Security validation checks (WAF, ClamAV, Vault, CORS, JWT) для ConfigValidator. extraction."""
 
     __slots__ = ()
 
-    _is_prod: Callable[[object], bool]  # S52 W2: set on ConfigValidator (MRO root)
+    _is_prod: Callable[[object], bool]  # set on ConfigValidator (MRO root)
     # --- security_checks methods ---
 
     def _check_waf_strict_prod(
@@ -81,7 +81,7 @@ class SecurityChecksMixin:
     def _check_clamav_fail_open_in_prod(
         self, app: AppBaseSettings, waf: WafSettings
     ) -> list[ConfigViolation]:
-        """Sprint 16 Wave 7 (B-3 finale): ClamAV enabled+fail_open в prod = WARNING.
+        """(B-3 finale): ClamAV enabled+fail_open в prod = WARNING.
 
         В production-strict при недоступности clamd безопаснее блокировать
         запрос (``fail_open=False``), чем пропускать без сканирования.

@@ -1,4 +1,4 @@
-"""Workflow-specific security hooks (S188).
+"""Workflow-specific security hooks.
 
 Предоставляет pre-built hooks для типичных workflow scenarios.
 Эти hooks могут быть зарегистрированы в :class:`AgentSecurityFramework`
@@ -55,9 +55,9 @@ _TEMP_ROOTS: tuple[Path, ...] = (
 
 
 def banking_transaction_hook(subject: str, context: dict[str, Any]) -> SecurityDecision:
-    """Hook для banking transaction workflows (S188 + Cycle 39).
+    """Hook для banking transaction workflows.
 
-    Усиленная проверка для financial operations. Cycle 39 audit:
+    Усиленная проверка для financial operations. audit:
     this hook was previously a NO-OP stub — it logged a debug message
     and returned ``allowed=True`` regardless. Production wiring was
     registered but did nothing.
@@ -303,7 +303,7 @@ def register_data_export_hook(framework: Any) -> None:
 
 
 def register_all_workflow_hooks(framework: Any) -> None:
-    """Register все workflow-specific hooks (S188).
+    """Register все workflow-specific hooks.
 
     Convenience function для production setup.
     """

@@ -9,7 +9,7 @@ if TYPE_CHECKING:
     from src.backend.core.config.services.cache import RedisSettings
     from src.backend.core.config.settings import Settings
 
-from src.backend.core.config.validator._helpers import (  # S52 W2: shared definitions
+from src.backend.core.config.validator._helpers import (  # shared definitions
     _FEATURE_FLAG_DEPENDENCIES,
     _FEATURE_FLAG_DEPENDENCIES_CRITICAL,
     ConfigSeverity,
@@ -18,11 +18,11 @@ from src.backend.core.config.validator._helpers import (  # S52 W2: shared defin
 
 
 class InfrastructureChecksMixin:
-    """Infrastructure checks (debug mode, database, Redis, feature flags) для ConfigValidator. S52 W2 extraction."""
+    """Infrastructure checks (debug mode, database, Redis, feature flags) для ConfigValidator. extraction."""
 
     __slots__ = ()
 
-    _is_prod: Callable[[object], bool]  # S52 W2: set on ConfigValidator (MRO root)
+    _is_prod: Callable[[object], bool]  # set on ConfigValidator (MRO root)
     # --- infrastructure_checks methods ---
 
     def _check_debug_mode_in_prod(self, app: AppBaseSettings) -> list[ConfigViolation]:

@@ -1,4 +1,4 @@
-"""Baseline capability-декларации ядра (Cycle 172, Wave 5; ADR-0416).
+"""Baseline capability-декларации ядра (ADR-0416).
 
 Зачем этот модуль
 -----------------
@@ -29,7 +29,7 @@ Capability-гейт в проекте был **разорван на неско�
 Политика доступа к capability остаётся fail-closed: capability,
 которую никто не задекларировал, по-прежнему отклоняется.
 
-Изменения ADR-0416 (волна 24, мультироевой аудит)
+Изменения ADR-0416 (мультироевой аудит)
 -------------------------------------------------
 Раньше baseline объявлял **77** capability со scope ``"**"`` сразу для
 namespace'ов ``core`` / ``system`` / ``ai-agent``. Wildcard-scope означал:
@@ -72,7 +72,7 @@ __all__ = (
 
 # Capability, которые используют core-процессоры DSL.
 # Полный набор выведен из ``required_capability: ClassVar[str | None]``
-# по всему ``src/backend/dsl/engine/processors`` (Wave 5, аудит
+# по всему ``src/backend/dsl/engine/processors`` (аудит
 # S3_CACHE_DB_FS_LOGGING_AUDIT_2026-10-22, HIGH-16).
 #
 # Список **не** изменился по ADR-0416: он отвечает на вопрос «какие
@@ -91,7 +91,7 @@ CORE_CAPABILITIES: tuple[str, ...] = (
     "pii.tokenize.reversible.agent_actions",
     "pii.tokenize.reversible.agent_tools",
     "skill.invoke",
-    # S3 / объектное хранилище (Cycle 172, Wave 7a).
+    # S3 / объектное хранилище.
     #
     # StorageFacade в production работает с plugin="system", а DSL-шаги
     # S3 — с plugin=route_id. Пока capability не объявлены ни для
@@ -100,7 +100,7 @@ CORE_CAPABILITIES: tuple[str, ...] = (
     # работающий S3 в blanket-deny.
     "storage.read",
     "storage.write",
-    # Presigned-ссылка (Wave 13, Q6) — отдельная capability: ссылка даёт
+    # Presigned-ссылка (Q6) — отдельная capability: ссылка даёт
     # клиенту прямой доступ к бакету, поэтому выдаётся не по storage.read.
     "storage.presign",
     # Кэш и внешняя БД — сервисные фасады, которые в production

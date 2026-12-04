@@ -5,7 +5,7 @@ Wave [s2/k1-2-jwt-jwks] — V7 Auth-стек R1. Поддержка алгори
 * RS256 / RS384 / RS512 — асимметричная (RSA + JWKS lookup);
 * ES256 / ES384 — асимметричная (ECDSA + JWKS lookup).
 
-S56 M2-#4 split: класс :class:`JwtBackend` + :class:`JwtClaims` extracted
+split: класс :class:`JwtBackend` + :class:`JwtClaims` extracted
 в :mod:`jwt_backend_class` (high-level). Этот модуль хранит только
 низкоуровневые helpers: errors, encode, decode, _audience_list,
 _parse_header_unsafe, _validate_jwt_secret_strength.
@@ -14,10 +14,9 @@ Backward-compat: ``JwtBackend``/``JwtClaims`` re-exported из
 ``jwt_backend_class`` для external callers (auth_selector, mobile_jwt,
 auth/facade, mobile_jwt_revocation, mobile_jwt_redis, di/providers/auth).
 
-S67 W2: удалён parallel shim ``jwt_backend_joserfc.py``. Текущая
 реализация — единственная. ``feature_flags.auth_joserfc`` flag
 deprecated (no-op).
-S68 W1: ``feature_flags.auth_joserfc`` field удалён (no-op cleanup,
+``feature_flags.auth_joserfc`` field удалён (no-op cleanup,
 TD-S67-feature-flag-deprecation).
 """
 
@@ -27,7 +26,7 @@ from typing import Any
 
 from joserfc import jwt as joserfc_jwt
 from joserfc.errors import BadSignatureError, DecodeError
-from joserfc.jwk import OctKey  # S56 M2-#4: re-added (используется в encode/decode)
+from joserfc.jwk import OctKey  # re-added (используется в encode/decode)
 
 # S56 M2-#4: re-export JwtBackend + JwtClaims для backward-compat public API.
 # External callers (auth_selector.py, mobile_jwt.py, mobile_jwt_revocation.py,
@@ -39,8 +38,8 @@ from src.backend.core.auth.jwt_backend_class import (  # noqa: E402,F401
 from src.backend.core.auth.jwt_backend_helpers import (
     _ASYMMETRIC_ALGS,
     _SYMMETRIC_ALGS,
-    JwtSecretStrengthReport,  # re-exported (S56 M2-#4: moved из jwt_backend)
-    JwtVerificationError,  # re-exported (S56 M2-#4: moved из jwt_backend)
+    JwtSecretStrengthReport,  # re-exported
+    JwtVerificationError,  # re-exported
     _assert_key_matches_alg,
     _parse_header_unsafe,
     _validate_jwt_secret_strength,
@@ -71,7 +70,7 @@ def encode(
     expires_in: int = 3600,
     issuer: str | None = None,
 ) -> tuple[str, int]:
-    """S67 W2: top-level encode (canonical, replaces shim's encode).
+    """top-level encode (canonical, replaces shim's encode).
 
     Создаёт подписанный JWT через ``joserfc``.
 
@@ -187,7 +186,7 @@ def decode(
         raise JwtVerificationError(f"Ошибка декодирования JWT: {exc}") from exc
 
 
-# S56 M2-#4: JwtClaims + JwtBackend extracted в :mod:`jwt_backend_class`
+# JwtClaims + JwtBackend extracted в :mod:`jwt_backend_class`
 # (re-exported в начале этого модуля для backward-compat public API).
 # Этот файл хранит только low-level: errors, encode, decode.
 # Helpers (_audience_list, _parse_header_unsafe, _validate_jwt_secret_strength,

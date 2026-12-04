@@ -1,4 +1,4 @@
-"""Docs Generator — auto-Markdown docs from registry (Wave 2 DX #60).
+"""Docs Generator — auto-Markdown docs from registry (DX #60).
 
 Проблема:
     Документация устаревает:

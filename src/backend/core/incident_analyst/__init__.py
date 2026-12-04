@@ -1,4 +1,4 @@
-"""Incident Analyst — read-only diagnostic hypothesis generator (Wave 3 #23).
+"""Incident Analyst — read-only diagnostic hypothesis generator.
 
 Проблема:
     Анализ инцидента занимает много времени:

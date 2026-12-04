@@ -1,6 +1,5 @@
-"""Capability-checked facade для IO indexers (S124 W1 + Sprint 225 lazy proxy).
+"""Capability-checked facade для IO indexers (lazy proxy).
 
-Sprint 225 refactor: convert direct re-export to ``__getattr__``-based lazy
 proxy. Устраняет layer-violation ``core → services``.
 """
 

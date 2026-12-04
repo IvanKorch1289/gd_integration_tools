@@ -1,6 +1,6 @@
-"""AI Platform capabilities registration (S50 M2-#5 split).
+"""AI Platform capabilities registration.
 
-Извлечено из defaults.py. Sprint 25-27 AI Platform Layer
+Извлечено из defaults.py. AI Platform Layer
 (ADR-NEW-19/20/21/22/23, ADR-0070).
 """
 
@@ -14,7 +14,7 @@ from src.backend.core.security.capabilities.vocabulary.vocabulary import (
 
 
 def register(vocab: CapabilityVocabulary) -> None:
-    """Register Sprint 25-27 AI Platform Layer capabilities."""
+    """Register AI Platform Layer capabilities."""
     dot_glob = GlobScopeMatcher()
 
     vocab.register(
@@ -84,7 +84,7 @@ def register(vocab: CapabilityVocabulary) -> None:
             ),
         )
     )
-    # Per-namespace capabilities (ADR-0070 §1, S27 W4)
+    # Per-namespace capabilities (ADR-0070 §1)
     for _ns_name in ("credit", "analytics", "system"):
         vocab.register(
             CapabilityDef(

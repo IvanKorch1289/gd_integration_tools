@@ -1,4 +1,4 @@
-"""RPA service settings (S164 W4).
+"""RPA service settings.
 
 Centralizes RPA-related configuration:
 - PlaywrightBrowserPool size + browser-launch retry settings
@@ -6,7 +6,7 @@ Centralizes RPA-related configuration:
 Pattern: ``MailSettings`` / ``WSSettings`` — BaseSettingsWithLoader +
 yaml_group + env_prefix.
 
-Cycle 172 (ADR-0370, решение D3): desktop-*, browser-viewport-*, ocr-*
+(ADR-0370, решение D3): desktop-*, browser-viewport-*, ocr-*
 поля удалены — они не читались в рантайме, а ``extra="forbid"`` делал
 их источником риска падения старта (унаследованный ``RPA_*`` env).
 Параметры desktop-RPA pool'а задаются ctor-аргументами
@@ -15,7 +15,7 @@ Cycle 172 (ADR-0370, решение D3): desktop-*, browser-viewport-*, ocr-*
 
 DSL override (per-route): ``route.toml::[transport] pool_size``,
 ``message_timeout_s``, etc. — реализуется через ``DslService.get_route_overrides``
-(S163 W15) и применяется per-action (W25) или per-connection (W33).
+ и применяется per-action (W25) или per-connection (W33).
 """
 
 from __future__ import annotations
@@ -37,7 +37,7 @@ class RPASettings(BaseSettingsWithLoader):
         * ``entrypoints/websocket/ws_handler.py`` (PlaywrightBrowserPool)
         * ``services/rpa/browser_pool.py`` (pool size / headless / retry)
 
-    Per-route override через ``route.toml::[transport]`` (S163 W17).
+    Per-route override через ``route.toml:[transport]``.
     """
 
     yaml_group: ClassVar[str] = "rpa"
@@ -45,7 +45,7 @@ class RPASettings(BaseSettingsWithLoader):
 
     # ── PlaywrightBrowserPool (anti-detection browser automation) ───
     #
-    # Cycle 172 (ADR-0370, решение D3): desktop_* / browser_viewport_* /
+    # (ADR-0370, решение D3): desktop_* / browser_viewport_* /
     # ocr_* / desktop_cb_* / desktop_retry_* удалены — ни одно из этих
     # полей не читалось в рантайме (``grep`` по ``src/`` — 0 чтений),
     # а ``extra="forbid"`` превращал их в риск падения старта при
@@ -86,7 +86,7 @@ class RPASettings(BaseSettingsWithLoader):
 
     # ── Resilience defaults (apply unless overridden per-route) ────
     #
-    # Cycle 172 (ADR-0370): desktop_cb_* / desktop_retry_max_attempts
+    # (ADR-0370): desktop_cb_* / desktop_retry_max_attempts
     # удалены — не читались (0 чтений в ``src/``); пороги CB/retry
     # задаются на уровне самого ``DesktopRPASessionPool``/``RPACallPolicy``.
 

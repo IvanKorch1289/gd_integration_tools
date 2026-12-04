@@ -1,4 +1,4 @@
-"""Error Explainer — diagnostic helper для exceptions (Wave 2 DX #55).
+"""Error Explainer — diagnostic helper для exceptions (DX #55).
 
 Проблема:
     Когда возникает exception в production, разработчик тратит время:

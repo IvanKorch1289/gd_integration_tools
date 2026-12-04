@@ -1,6 +1,6 @@
 """Distributed configuration store with hot-reload via Consul.
 
-S36 P4: Consul для хранения констант — замена etcd (уже развёрнут в
+P4: Consul для хранения констант — замена etcd (уже развёрнут в
 организации). Реализует KV-get, put и watch (blocking queries).
 
 Usage::

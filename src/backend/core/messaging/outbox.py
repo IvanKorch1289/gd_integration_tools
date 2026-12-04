@@ -16,8 +16,8 @@ S5 К2 закоммитит production-backend.
 
 Связи:
     - feature_flag.dlq_unified_enabled — переключатель Fake → реальный backend;
-    - S5 К2 wave [wave:s5/k2-w2-dlq-unified] — реальная имплементация;
-    - S6 К5 wave [wave:s6/k5-dlq-replay-ui] — UI consumer.
+    - S5 К2 — реальная имплементация;
+    - S6 К5 — UI consumer.
 """
 
 from __future__ import annotations
