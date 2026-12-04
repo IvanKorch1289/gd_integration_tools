@@ -157,7 +157,7 @@ async def _dispatch_via_action(
     IL-CRIT1.5: inline ActionCommandSchema-сборка → `dispatch_action`
     с `source="soap"``. Унифицирует с REST/gRPC/GraphQL.
 
-    P0: проброс ``principal`` /
+    проброс ``principal`` /
     ``permissions`` из ``auth`` (``request.state.auth``) в ``meta`` —
     иначе Tier-1/2 actions с permission checks теряли auth context
     на SOAP path (fail-open для routes без strict security).
@@ -214,7 +214,7 @@ async def handle_soap_request(request: Request) -> Response:
 
         # Стратегия 1: прямой dispatch через ActionHandlerRegistry
         if action_handler_registry.is_registered(resolved):
-            # P0: пробрасываем auth context для principal/permissions
+            # пробрасываем auth context для principal/permissions
             soap_auth = getattr(request.state, "auth", None)
             result = await _dispatch_via_action(resolved, payload, auth=soap_auth)
             xml = _build_soap_response(operation, result)

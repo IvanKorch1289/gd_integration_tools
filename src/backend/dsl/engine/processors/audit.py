@@ -194,7 +194,7 @@ class AuditProcessor(BaseProcessor):
 
         (A4 DSL #1 / A2 Infra #7): inline imports
         от infrastructure (line 155, 158) — layer rule violation
-        (DSL → infrastructure напрямую). Sample 2/10 в Sprint 50.
+        (DSL → infrastructure напрямую).
 
         Proper fix: provider в core.di.providers.audit_store +
         use через DI. Tracking: docs/roadmap/PRODUCTION_READINESS.md M2-#11.

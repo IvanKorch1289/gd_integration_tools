@@ -13,7 +13,7 @@ from src.backend.core.config.features.sprint6 import Sprint6Flags
 #   K2 Resilience+Perf: 6 (было 7 — minus structlog_batching_enabled)
 # 20 fields total, distributed across 5 K-domains:
 #   K1 Security: 6
-#   K2 Resilience+Perf: 6  (structlog_batching_enabled удалён в S4.1 — YAGNI)
+# K2 Resilience+Perf: 6  (structlog_batching_enabled удалён — YAGNI)
 
 #   K3 DSL+Workflow: 2
 #   K4 AI+Quality: 3

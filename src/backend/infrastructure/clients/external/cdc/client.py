@@ -362,7 +362,7 @@ class CDCClient:
             command = ActionCommandSchema(
                 action=sub.target_action,
                 payload=event_dict,
-                # P0: explicit system
+                # explicit system
                 # principal для CDC-driven actions (no user context — CDC
                 # callback runs in background subscription).
                 meta=ActionCommandMetaSchema(

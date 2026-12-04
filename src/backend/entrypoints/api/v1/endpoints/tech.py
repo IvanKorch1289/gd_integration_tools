@@ -93,7 +93,7 @@ async def _upload_excel(
 
     UploadFile + Depends несовместимы с ActionSpec-генерацией сигнатуры,
     поэтому endpoint регистрируется через ``add_api_route``.
-    P0: x_api_key Header removed — admin role check через
+    x_api_key Header removed — admin role check через
     ``Depends(require_admin(...))`` достаточно (см. router.add_api_route).
     """
     service = get_tech_service()
@@ -113,7 +113,7 @@ router.add_api_route(
     status_code=status.HTTP_200_OK,
     summary="Загрузить Excel-файл для массового создания объектов",
     name="upload_excel_for_mass_create",
-    # P0: mass-create state-changing endpoint → admin role required.
+    # mass-create state-changing endpoint → admin role required.
     dependencies=[Depends(require_admin((AdminRole.OPERATOR, AdminRole.SUPER_ADMIN)))],
 )
 
@@ -209,7 +209,7 @@ builder.add_actions(
             service_method="get_degradation_snapshot",
             action_id="tech.degradation_snapshot",
             use_dispatcher=True,
-            # P0: требует admin role (sensitive state info).
+            # требует admin role (sensitive state info).
             dependencies=[
                 Depends(
                     require_admin(
@@ -227,7 +227,7 @@ builder.add_actions(
             service_method="get_all_custom_tables",
             dependencies=[
                 Depends(get_model_enum),
-                # P0: DB schema introspection — admin role required.
+                # DB schema introspection — admin role required.
                 Depends(
                     require_admin(
                         (AdminRole.READ_ONLY, AdminRole.OPERATOR, AdminRole.SUPER_ADMIN)
@@ -247,7 +247,7 @@ builder.add_actions(
             # через invocation.event.
             service_method="get_log_storage_link",
             body_model=EmailSchema,
-            # P0: state-changing endpoint (publishes to Redis
+            # state-changing endpoint (publishes to Redis
             # stream), требует admin role (без admin — любой API key holder
             # мог отправить email).
             dependencies=[

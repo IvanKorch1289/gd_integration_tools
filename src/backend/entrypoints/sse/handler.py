@@ -37,7 +37,7 @@ sse_router = APIRouter(prefix="/events", tags=["SSE"])
 def _pii_streaming_fail_closed() -> bool:
     """Fail-closed ли PII-редирекция в SSE-потоках.
 
-    Флаг ``FEATURE_PII_STREAMING_FAIL_CLOSED`` (реализован в волне 36;
+    Флаг ``FEATURE_PII_STREAMING_FAIL_CLOSED`` (реализован;
     раньше он был только упомянут в логе и молча игнорировался).
 
     Returns:

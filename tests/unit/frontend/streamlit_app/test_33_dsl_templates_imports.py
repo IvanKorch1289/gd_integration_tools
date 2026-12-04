@@ -3,7 +3,7 @@
 STATUS: файл ``pages/33_DSL_Templates.py`` (англ.) НЕ существует
 был переименован в ``33_DSL_Шаблоны.py``. Тесты адаптированы под
 новое имя и ``src.backend.core.frontend_facade`` facade pattern
-(builder_facade re-exports пофикшены в S173).
+(builder_facade re-exports пофикшены).
 """
 
 from __future__ import annotations

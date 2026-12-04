@@ -1,12 +1,12 @@
 """Windows worker — FastAPI app для COM + desktop RPA операций.
 
-Wave ``[wave:s6/k3-com-windows-sidecar]`` (rename ``windows-sidecar`` →
-``windows_worker``: Sprint 8 AUDIT-3, 2026-05-15).
+Wave ```` (rename ``windows-sidecar`` →
+``windows_worker``: AUDIT-3, 2026-05-15).
 
 Назначение: запускается ТОЛЬКО на Windows-worker (docker-compose
 ``windows-worker`` service). Принимает HTTP-запросы от основного backend
 (см. ``services/rpa/com_sidecar_client.py``) и через ``pywin32`` /
-``comtypes`` / ``pywinauto`` (Sprint 8B) вызывает COM-объекты и
+``comtypes`` / ``pywinauto`` (B) вызывает COM-объекты и
 desktop-RPA-сценарии.
 
 Архитектура:

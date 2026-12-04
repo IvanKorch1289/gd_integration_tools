@@ -25,7 +25,7 @@ from __future__ import annotations
 import argparse
 import sys
 
-# P1: budget поднят с 50 → 100.
+# budget поднят с 50 → 100.
 # Фактический MRO RouteBuilder = 82 (measurement). Старый budget=50
 # завалил бы gate немедленно без CompositionRouteBuilder migration, который
 # multi-cycle refactor. Ponytail-YAGNI: не делать refactor ради метрики

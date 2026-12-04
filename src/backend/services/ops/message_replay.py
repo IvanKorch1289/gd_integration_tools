@@ -122,7 +122,7 @@ class MessageReplayService:
             command = ActionCommandSchema(
                 action=msg.action,
                 payload=msg.payload,
-                # P0 (cycle 41, parity с cycle 39/40): explicit system
+                # explicit system
                 # principal для replay-driven actions (no user context —
                 # background replay triggered). Tier-1/2 actions теперь
                 # видят непустой principal для audit (replay source + id).

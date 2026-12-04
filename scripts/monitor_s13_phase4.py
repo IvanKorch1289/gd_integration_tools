@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 """Post-rollout monitoring script для S13 Phase 4 staging (S66 W1).
 
-Complements `verify_s13_phase4_readiness.sh` (pre-flight, S64):
+Complements `verify_s13_phase4_readiness.sh` (pre-flight):
 - Pre-flight: BEFORE rollout (verifies prerequisites)
 - Monitor: DURING rollout (checks ongoing health)
 
@@ -43,7 +43,7 @@ import time
 from dataclasses import dataclass
 from typing import Any
 
-# S66 W1: this script intentionally has minimal external dependencies
+# this script intentionally has minimal external dependencies
 # to work in restricted environments (no extra pip install required).
 # Uses only stdlib + urllib for Prometheus queries.
 
@@ -99,7 +99,7 @@ class MonitoringResult:
 def query_prometheus(prometheus_url: str, query: str) -> Any:
     """Execute PromQL query against Prometheus HTTP API.
 
-    S66 W1: minimal HTTP client (no extra deps). Returns parsed JSON or None.
+    minimal HTTP client (no extra deps). Returns parsed JSON or None.
     """
     import json
     import urllib.error

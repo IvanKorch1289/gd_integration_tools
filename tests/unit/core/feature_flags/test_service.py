@@ -91,7 +91,7 @@ def test_static_registry_replaced_after_import_is_visible(
     автофикстуры подменяют атрибут
     ``src.backend.core.config.features.feature_flags`` уже после импорта
     модуля — раньше сервис продолжал читать старый объект и давал
-    order-dependent падения (11 шт. в волне 34/35).
+    order-dependent падения (11 шт./35).
     """
     import src.backend.core.config.features as features_mod
 

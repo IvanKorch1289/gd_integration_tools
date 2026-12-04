@@ -51,7 +51,7 @@ class CrudMixin(ReadMixin, WriteMixin, VersioningMixin, QueryMixin):
     # Маппинг CRUD-глагол → имя метода на сервисе.
     # Используется в ``_register_crud_action_metadata`` для регистрации
     # handler в ``action_handler_registry``.: восстановлено
-    # (потеряно при S65 decomp).
+    # (потеряно decomp).
     _CRUD_VERB_TO_SERVICE_METHOD: dict[str, str] = {
         "list": "list",
         "get": "get",

@@ -70,7 +70,7 @@ class TemporalMixin:
     ) -> InvocationResponse:
         """Публикует invocation в очередь через Temporal-activity-adapter.
 
-        K2 W1: TaskIQ полностью удалён. Все ASYNC_QUEUE-callsite
+        TaskIQ полностью удалён. Все ASYNC_QUEUE-callsite
         идут через :func:`wrap_as_temporal_activity` — direct-async-execution
         обёрнутого action. Full-blown Temporal workflow с durable replay
         подключается в Sprint 6 (R-V15-7).

@@ -165,7 +165,7 @@ class FeatureFlags(
     - Sprint5DSLFlags (DSL+Workflow: 25 fields, T1.3.16 → features/sprint5_dsl.py)
     - Sprint6Flags (Security + K2 Resilience+Perf + K3 DSL+Workflow +
       K4 AI+Quality + K5 Frontend+Chaos: 20 fields, T1.3.14 → features/sprint6.py;
-      один K2-batching flag удалён в S4.1 YAGNI — см. git-log)
+      один K2-batching flag удалён YAGNI — см. git-log)
     - Sprint7Flags (AI+RAG + K3 DSL+Workflow: 5 fields, T1.3.15 → features/sprint7.py)
     - Sprint19AIFlags (Security + K2 Resilience + K4 AI/RAG + K5 Frontend/DX:
       11 fields, T1.3.24 → features/sprint19_ai.py)

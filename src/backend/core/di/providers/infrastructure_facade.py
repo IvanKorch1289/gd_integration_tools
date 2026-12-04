@@ -80,7 +80,7 @@ def __dir__() -> list[str]:
 
 # __all__ intentionally omitted — this module proxies all
 # names via __getattr__ above, so static linters cannot resolve the
-# symbols (F822 false positives). After Cycle 115 migration, no
+# symbols (F822 false positives). After migration, no
 # production code imports from infrastructure_facade directly anymore,
 # so __all__ serves no purpose.
 #

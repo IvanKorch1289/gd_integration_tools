@@ -182,7 +182,7 @@ class EventBusSubscribeProcessor:
 
     closeout: реальный consumer wiring через
     :meth:`EventBusFacade.subscribe_with_lifecycle` если facade
-    доступен. Если нет — fallback к metadata-декларации (как в S18).
+    доступен. Если нет — fallback к metadata-декларации (как).
     """
 
     side_effect: Any = "PURE"

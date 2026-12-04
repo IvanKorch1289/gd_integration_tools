@@ -49,7 +49,7 @@ __all__ = (
     "check_username_rate_limit",
 )
 
-# === Tunables (можно вынести в config/services/login.py в S60+) ===
+# === Tunables (можно вынести в config/services/login.py) ===
 
 IP_LIMIT = 5  # attempts per window
 IP_WINDOW_SECONDS = 60  # 1 min

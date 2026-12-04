@@ -41,7 +41,7 @@ def _register_system_tools(mcp: Any) -> None:
                 ActionCommandSchema(
                     action="tech.check_all_services",
                     payload={},
-                    # P0 (cycle 59, parity с cycle 39/40/41/42): explicit
+                    # explicit
                     # system principal для MCP tool wrapper (no user
                     # context — MCP protocol uses different auth).
                     meta=ActionCommandMetaSchema(

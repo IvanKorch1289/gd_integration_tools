@@ -146,6 +146,6 @@ class TestTenantFileQuotaManagerWithRedis:
         assert result.reason == "system upload"
 
     # NOTE: Full Redis-mock tests (counter operations, file/bytes exceeded)
-    # deferred до S50 W2 — current mock setup doesn't capture pipeline() context
+    # deferred — current mock setup doesn't capture pipeline() context
     # manager semantics accurately. Per ADR-0282 YAGNI principle: keep minimal
     # baseline, expand when production has clear need (Redis cluster migration).

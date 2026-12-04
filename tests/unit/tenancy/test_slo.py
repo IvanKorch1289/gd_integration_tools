@@ -2,7 +2,7 @@
 
 Проверяет:
 - TenantSLO.default() — production baseline values
-- TenantSLO.for_tenant() — backward-compat (всегда default в S178)
+- TenantSLO.for_tenant() — backward-compat (всегда default)
 - evaluate() — все 3 метрики (latency, availability, error_rate)
 - within_slo — aggregate verdict
 - to_log_dict() — structured log format

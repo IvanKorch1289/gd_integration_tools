@@ -101,7 +101,7 @@ def build_unified_transport(
 
     Args:
         max_retries: Максимум попыток retry на transport errors (connection
-            reset, DNS failures). Default 3 (reduced from 5 in S31 Task 6).
+            reset, DNS failures). Default 3 (reduced from 5).
         backoff_factor: Множитель экспоненциального backoff.
         retry_status_codes: **DEPRECATED for status codes** — kept for backward
             compatibility but defaults to empty. Pass non-empty tuple ONLY if

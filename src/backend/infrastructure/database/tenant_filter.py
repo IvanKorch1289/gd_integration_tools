@@ -8,7 +8,7 @@ DEPRECATED (TD-002 residual): canonical path
     # canonical:
     from src.backend.core.tenancy.sqlalchemy_filter import TenantMixin, apply_tenant_filter
 
-    # legacy (deprecated, will be removed в S109+):
+    # legacy (deprecated, will be removed):
     from src.backend.infrastructure.database.tenant_filter import TenantMixin  # noqa: DEPRECATED
 
 Session-event (ORM-фильтр + RLS scope) живёт в canonical-модуле:

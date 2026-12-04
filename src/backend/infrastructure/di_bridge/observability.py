@@ -157,7 +157,7 @@ def get_default_labels_attr(name: str) -> Any:
     """Возвращает атрибут ``core.utils.metrics_registry.<name>`` (DEFAULT_LABELS).
 
     retrospective fix: was importing from
-    ``infrastructure.observability`` (removed in cycle 29 commit f02f1f34).
+    ``infrastructure.observability`` (removed commit f02f1f34).
     Now imports from canonical core source.
 
     ``from src.backend.core.utils import metrics_registry``

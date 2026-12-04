@@ -13,7 +13,7 @@
     is appropriate only for composition roots (FastAPI lifespan, CLI bootstrap)
     and DSL processor wiring.
 
-Renamed from ``infrastructure_facade.py`` in cycle 31 (S31 Task 5) to clarify
+Renamed from ``infrastructure_facade.py`` to clarify
 architectural role. The old name was misleading — it suggested this was a
 facade layer like :class:`StorageFacade`, when in fact it's a service
 locator with 90+ getters returning concrete infrastructure classes as
@@ -430,7 +430,7 @@ _unified_cache_overrides: dict[str, Any] = {}
 
 
 # Legacy 44 inline functions moved to _PROVIDERS_REGISTRY + auto-generation
-# above. Kept for reference (deleted during S224 refactor — see git history):
+# above. Kept for reference (deleted refactor — see git history):
 # get_prompt_cache_middleware, get_abstract_repository_class,
 # get_jupyter_hub_client_class, get_jupyter_hub_error_class, etc.
 

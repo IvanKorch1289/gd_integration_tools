@@ -5,7 +5,7 @@ Verifies:
 * ``emit_audit()`` sync wrapper вызывает ``AuditService.emit()``.
 
 QW10: removed identity tests against deleted shim
-(services/audit/audit_service.py был удалён в S45 W1).
+(services/audit/audit_service.py был удалён).
 """
 
 from __future__ import annotations

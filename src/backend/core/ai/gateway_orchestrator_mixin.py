@@ -20,7 +20,7 @@ policy resolution (step 1.5) и после prompt render
 (step 5). Обе делали одно и то же — привели к
 единому helper ``_enforce_tool_policy_once()``, который вызывается
 один раз между capability check (step 2) и input sanitizers (step 3).
-P0: ``enforce_tool_policy``
+``enforce_tool_policy``
 принимает ``request.tool_name`` (mandatory), НЕ ``request.workflow_id``
 fallback — workflow_id НЕ используется для policy target (audit fix
 от cycle 30 P0-1, см. ``_enforce_tool_policy_once`` body). ``policy.tools

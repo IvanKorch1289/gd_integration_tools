@@ -131,7 +131,7 @@ class RouteBuilder(  # type: ignore[misc]
     ComplianceMixin,
     MiddlewareMixin,
     IPRestrictionMixin,
-    TransportSourcesMixin,  # S97 W1: SSE/CDC/messaging builders (orphan в S94)
+    TransportSourcesMixin,  # SSE/CDC/messaging builders (orphan)
 ):
     """RouteBuilder — DSL core (76 mixin-классов в MRO + 6 core-методов).
 

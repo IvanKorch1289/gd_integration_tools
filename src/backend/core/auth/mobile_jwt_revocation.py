@@ -5,9 +5,9 @@ Provides:
 - ``DeviceRateLimiter`` for per-device throttling
 - Integration into ``MobileJwtVerifier.verify()`` (optional, off by default)
 
-Phase 2: skeleton + tests. Redis-backed implementation
+skeleton + tests. Redis-backed implementation
 deferred to ``infrastructure/redis_revocation_store.py`` when RedisSettings
-is available (depends on S47 work).
+is available .
 
 Usage::
 

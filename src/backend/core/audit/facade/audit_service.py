@@ -1,7 +1,7 @@
 """Canonical ``AuditService`` — canonical home (завершает).
 
 Ранее жил в :mod:`src.backend.services.audit.audit_service` (192 LOC, тонкий
-фасад над :class:`ClickHouseAuditService`). После S103 W3 split'а ``core/audit/facade``
+фасад над :class:`ClickHouseAuditService`). После split'а ``core/audit/facade``
 на 6 доменов (waf/ai/capability/authorization/secrets/banking) канонический
 домен ``AuditService`` оставался в ``services/`` — это создавало
 ``core/audit/facade → services/audit`` layer violation (2 violations:

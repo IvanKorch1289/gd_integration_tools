@@ -1,6 +1,6 @@
 """Windows COM Router — FastAPI router для COM-операций.
 
-Wave ``[wave:s6/k3-com-windows-sidecar]``.
+Wave ````.
 
 Endpoints:
 

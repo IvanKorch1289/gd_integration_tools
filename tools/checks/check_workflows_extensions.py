@@ -1,7 +1,7 @@
 """Gate: domain-workflows должны жить только в extensions/.
 
 Запрещает любые импорты из ``src.backend.workflows.{orders_saga,
-payments_saga,orders_dsl}``: shims удалены в Sprint 10. Все callsites
+payments_saga,orders_dsl}``: shims удалены. Все callsites
 должны идти прямо в ``extensions.core_entities.orders.workflows.*``
 или ``extensions.credit_pipeline.workflows.*``.
 

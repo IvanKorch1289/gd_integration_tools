@@ -290,7 +290,7 @@ async def test_audit_failure_does_not_break_pipeline(
 )
 @pytest.mark.asyncio
 async def test_pass_through_default(monkeypatch: pytest.MonkeyPatch) -> None:  # noqa: D401, ARG001
-    """DEPRECATED (S44 W26): pass-through-scaffold mode removed in S85.
+    """DEPRECATED: pass-through-scaffold mode removed.
 
     Kept for reference but skipped. Use new enforced-gateway tests instead.
     """

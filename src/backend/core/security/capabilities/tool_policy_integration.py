@@ -34,7 +34,7 @@ Use case: agent хочет invoke ``db.read.orders``:
 * Pre- callers (capability only OR tools only) continue to work.
 
 **Migration path**:
-* Phase 1: add :func:`check_tool_with_policy` to :class:`AIGateway`
+*: add :func:`check_tool_with_policy` to :class:`AIGateway`
   invoke path.
 * Phase 2 (future): plugin authors migrate to
   :func:`check_tool_with_policy` for both-layer enforcement.

@@ -3,7 +3,7 @@
 ``core.auth.auth_selector`` стал каноническим путём. Этот модуль
 оставлен для backward compat (10 файлов импортируют ``require_auth``,
 ``set_default_auth``, ``verify_request``, ``AuthMethod``, ``AuthContext``
-отсюда). Удалится в S99+ — к этому моменту все импорты должны быть
+отсюда). Подлежит удалению — к этому моменту все импорты должны быть
 переведены на ``src.backend.core.auth.gateway`` или
 ``src.backend.core.auth.auth_selector``.
 

@@ -45,7 +45,7 @@ def test_breaker_policy_custom() -> None:
 # ============================================================================
 
 
-# Legacy deque-based state machine tests REMOVED in S51 W2 (cycle 282)
+# Legacy deque-based state machine tests REMOVED
 # per ADR-0271 (Phase 2c deprecation). SlidingWindowBreaker
 # behavior is now tested in SlidingWindowBreaker's own tests.
 

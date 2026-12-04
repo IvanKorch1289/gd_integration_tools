@@ -2,7 +2,7 @@
 
 Middleware deny-by-default для ``/api/v1/rpa/*`` endpoints.:
 переписано с BaseHTTPMiddleware на pure ASGI — 403 response
-отправляется напрямую через ``send()`` (НЕ raise, как в cycle 39).
+отправляется напрямую через ``send()`` (НЕ raise, как).
 """
 
 from __future__ import annotations

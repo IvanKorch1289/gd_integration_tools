@@ -97,7 +97,7 @@ class TestHttpClientDeadCodeRemoved:
 
 
 class TestDeprecatedShimRemoved:
-    """The deprecated shim was removed in Sprint 43 (CB consolidation)."""
+    """The deprecated shim was removed (CB consolidation)."""
 
     def test_shim_module_removed(self) -> None:
         """Verify the deprecated shim no longer exists."""

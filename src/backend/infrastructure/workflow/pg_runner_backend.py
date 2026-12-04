@@ -107,7 +107,7 @@ class PgRunnerWorkflowBackend(WorkflowBackend):
     """``WorkflowBackend`` поверх ADR-031 pg-runner stack.
 
     .. deprecated::
-        DEPRECATED since Sprint 217 (2026-08-17) — pg-runner backend
+        DEPRECATED (2026-08-17) — pg-runner backend
         не реализует Temporal-совместимый replay API и не детектирует
         non-determinism (Phase 0 verification, MULTI_SPRINT_2026-08-17.md).
 
@@ -240,7 +240,7 @@ class PgRunnerWorkflowBackend(WorkflowBackend):
         ``status="timed_out"`` с failure-payload и текущим snapshot.
 
         .. deprecated: -D
-            pg_runner backend deprecated в Sprint 217; production callers
+            pg_runner backend deprecated; production callers
             должны мигрировать на ``TemporalWorkflowBackend``. Этот метод
             эмитит ``DeprecationWarning`` на каждом вызове.
         """
@@ -302,7 +302,7 @@ class PgRunnerWorkflowBackend(WorkflowBackend):
         DLQ (transport ``workflow``).
 
         .. deprecated::
-            DEPRECATED since Sprint 217 (2026-08-17). pg-runner backend
+            DEPRECATED (2026-08-17). pg-runner backend
             deprecated entirely — production callers must migrate to
             :class:`TemporalWorkflowBackend`. This method will be removed
             in Sprint 220+.
@@ -400,7 +400,7 @@ class PgRunnerWorkflowBackend(WorkflowBackend):
         с :class:`FakeWorkflowBackend.await_external_signal`).
 
         .. deprecated: -D
-            pg_runner backend deprecated в Sprint 217; production callers
+            pg_runner backend deprecated; production callers
             должны мигрировать на ``TemporalWorkflowBackend``. Этот метод
             эмитит ``DeprecationWarning`` на каждом вызове.
 

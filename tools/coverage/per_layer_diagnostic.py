@@ -2,7 +2,7 @@
 
 Reports per-layer coverage % для каждого layer (core, infrastructure,
 services, dsl, entrypoints, extensions). Diagnostic only — no gate
-enforcement yet (deferred to Sprint 5+ при наличии baseline).
+enforcement yet (deferred при наличии baseline).
 
 Usage:
     .venv/bin/python tools/coverage/per_layer_diagnostic.py [--fail-under-layer K1=75 K2=80 ...]

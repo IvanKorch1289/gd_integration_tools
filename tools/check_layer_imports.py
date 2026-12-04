@@ -194,7 +194,7 @@ def _try_import_table():
         return None
 
 
-# === Typer CLI app (NEW в S58 W2) ===
+# === Typer CLI app (NEW) ===
 
 import typer  # noqa: E402
 

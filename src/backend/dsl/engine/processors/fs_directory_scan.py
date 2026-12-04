@@ -1,6 +1,6 @@
 """Directory Scan processor — backward-compat wrapper (deprecation).
 
-DEPRECATED since Sprint 172:
+DEPRECATED:
     :class:`DirectoryScanProcessor` is a backward-compat shim вокруг
     :class:`FilteredDirectoryScanProcessor`. Используйте
     новый процессор напрямую — он async-safe (``asyncio.to_thread`` +

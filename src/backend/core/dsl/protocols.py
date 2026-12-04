@@ -8,7 +8,7 @@
 контракт, который ему нужен от DSL (Command, Pipeline, Engine). DSL
 реализует эти Protocol'ы в своих модулях и регистрирует через
 :func:`register_command`, :func:`register_pipeline` (см. ``dsl/registry.py``,
-будет добавлено в S115 W3).
+будет).
 
 Usage (core layer)::
 

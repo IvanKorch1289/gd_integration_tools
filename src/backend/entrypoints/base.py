@@ -68,7 +68,7 @@ async def dispatch_action(
     meta: dict[str, Any] = {"source": source, "correlation_id": cid}
     if tenant_id is not None:
         meta["tenant_id"] = tenant_id
-    # P0: проброс principal/permissions в meta для Tier-1/2
+    # проброс principal/permissions в meta для Tier-1/2
     # actions, проверяющих ``permissions`` внутри handler'а. Backward-compat:
     # default пустые значения сохраняют pre-fix семантику.
     if principal:

@@ -1,4 +1,4 @@
-"""P0-2: URL-алиасы для legacy frontend-контракта.
+"""URL-алиасы для legacy frontend-контракта.
 
 Streamlit-клиенты (44+ страниц) вызывают
 ``/api/v1/{resource}/{verb}/`` с REST-конвенцией (``all``, ``create``,
@@ -63,7 +63,7 @@ async def _dispatch_with(
         # action_handler_registry — singleton instance
         registry = action_handler_registry
 
-        # P0 (cycle 61, parity с cycle 4/5/59): пробрасываем
+        # пробрасываем
         # principal/permissions из auth middleware (request.state.auth)
         # в ActionCommandSchema.meta. Legacy aliases — auto-generated
         # CRUD endpoints; наследуют тот же auth context что и явные routes.

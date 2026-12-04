@@ -68,7 +68,7 @@ def _make_action_tool(action_name: str) -> Any:
         command = ActionCommandSchema(
             action=action_name,
             payload=kwargs,
-            # P0 (cycle 42, parity с cycle 39/40/41): explicit system
+            # explicit system
             # principal для AI agent-driven actions. Agent caller
             # не имеет user-context напрямую — system маркирует source
             # для audit-trail.

@@ -6,7 +6,7 @@
   Если ``testcontainers`` не установлен или Docker недоступен — тесты
   пропускаются (``pytest.skip``).
 * :class:`VaultCertBackend` через mock ``hvac.Client`` — реальный Vault
-  не поднимается (см. решение в Wave 10.1: "только Postgres + mock Vault").
+  не поднимается (см. решение: "только Postgres + mock Vault").
 * Hot-cache + ``subscribe_updates`` уведомления.
 
 Импорт ``cert_store`` отложенный — глобальные ``app_base_settings`` тянут

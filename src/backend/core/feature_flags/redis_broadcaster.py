@@ -14,7 +14,7 @@ singleton — без записи в Redis pub/sub loop (избегаем echo).
 * **Default-OFF** — управление через feature-flag
   ``tenant_feature_flag_ui`` (default-OFF в backbone). Если flag
   выключен, ``maybe_start_broadcaster`` возвращает ``None`` и singleton
-  работает per-process (как было до S17 K5 W1).
+  работает per-process (как было).
 * **Graceful fallback** — при недоступности Redis (connection error)
   broadcaster логирует WARNING и продолжает работу в local-only режиме
   (никогда не валит startup).

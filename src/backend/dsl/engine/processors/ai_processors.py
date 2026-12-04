@@ -11,7 +11,7 @@ BACKWARDS-COMPAT SHIM (ADR-0102).
 теперь импортирует из per-class files, не из этого shim. Этот shim
 оставлен для backwards-compat со старым import path
 (``from src.backend.dsl.engine.processors.ai_processors import ...``).
-Удалить в S84+ после deprecation period.
+Подлежит удалению после deprecation period.
 
 Migration timeline (per ADR-0102):
   sibling created per-class files (15+ files in ai/)

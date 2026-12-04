@@ -153,7 +153,7 @@ class ProcessManagerProcessor(SagaProcessor):
     """Camel Process Manager EIP — long-running orchestration с state persist.
 
     Это thin-facade над :class:`SagaProcessor` с добавлением опции
-    ``persist_state`` (через WorkflowState SQLAlchemy repo из S21 K3 W3).
+    ``persist_state`` (через WorkflowState SQLAlchemy repo).
 
     Семантика:
         * Если ``persist_state=False`` — поведение идентично SagaProcessor.

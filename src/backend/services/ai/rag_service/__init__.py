@@ -60,7 +60,7 @@ __all__ = (
 
 @app_state_singleton("rag_service")
 def get_rag_service() -> RAGService:
-    """S124 W2: восстановлено (потеряно при S64 W4 decomp).
+    """восстановлено.
 
     Singleton-factory для RAGService через app_state_singleton.
     Используется lazy-импортом из hybrid_rag / semantic_cache /

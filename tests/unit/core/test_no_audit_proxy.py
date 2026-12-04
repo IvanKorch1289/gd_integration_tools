@@ -35,7 +35,7 @@ def test_core_audit_get_audit_log_raises_attribute_error() -> None:
     подмодуль ``facade.audit_service`` не переустанавливал атрибут на
     родителе. Из-за этого чужие тесты, патчащие
     ``src.backend.core.audit.facade.audit_service.*`` по dotted-пути, падали
-    в setup с ``AttributeError`` (18 ERROR в wave 25). Proxy удалён из
+    в setup с ``AttributeError`` (18 ERROR). Proxy удалён из
     исходников → кэш чистить не требуется.
     """
     with pytest.raises(ImportError) as exc_info:

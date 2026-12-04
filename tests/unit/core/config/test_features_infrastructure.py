@@ -69,7 +69,7 @@ class TestInfrastructureFlagsClass:
         names = list(fields.keys())
         # 27 fields (9+10) — AI2 added
         # ai_in_process_sandbox_disabled; added
-        # token_budget_fail_closed (mem0ai removed in cycle 31).
+        # token_budget_fail_closed (mem0ai removed).
         # (+2: httpx_unified_transport, stuck_monitor_enabled) → 29.
         # Hardcode → lower bound to allow future additions.
         assert len(names) >= 27  # allow additions, not removals

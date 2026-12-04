@@ -8,7 +8,7 @@
 * ``core.auth.gateway`` — public facade (re-exports top-level API).
 * ``entrypoints.api.dependencies.auth_selector`` — deprecated shim,
   re-exports из ``core.auth.auth_selector`` (для backward compat).
-  Удалится в S99+.
+  Подлежит удалению.
 
 уже экспонировал public ``verify_request`` в entrypoints;
 создал ``core.auth.gateway`` фасад; — переносит РЕАЛЬНУЮ

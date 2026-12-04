@@ -108,7 +108,7 @@ class RunMixin:
             command = ActionCommandSchema(
                 action=request.action,
                 payload=request.payload,
-                # P0: пробрасываем principal/permissions из
+                # пробрасываем principal/permissions из
                 # InvocationRequest (parity с cycle 24 SOAP/DSL fix).
                 meta=ActionCommandMetaSchema(
                     principal=request.principal, permissions=list(request.permissions)
@@ -135,7 +135,7 @@ class RunMixin:
             command = ActionCommandSchema(
                 action=request.action,
                 payload=request.payload,
-                # P0: пробрасываем principal/permissions.
+                # пробрасываем principal/permissions.
                 meta=ActionCommandMetaSchema(
                     principal=request.principal, permissions=list(request.permissions)
                 ),

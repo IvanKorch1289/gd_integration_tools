@@ -35,7 +35,7 @@ _CLASSIFY_KEYWORDS: dict[str, tuple[str, ...]] = {
 # on well-formed documents.
 
 from src.backend.dsl.engine.processors.idp_pipeline_processor.helpers import (
-    DEFAULT_EXTRACTORS,  # S124 W2: restored constant (lost in S65 W4 decomp)
+    DEFAULT_EXTRACTORS,  # restored constant
     _coerce_to_text,
     _contract_extractors,
     _default_extractors_for,

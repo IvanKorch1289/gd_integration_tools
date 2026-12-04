@@ -25,7 +25,7 @@ Migration::
     )
     # Тот же путь — split прозрачен для consumers.
 
-Removal: запланирован на cycle 162 (отдельный cleanup wave после telemetry
+Removal: запланирован (отдельный cleanup wave после telemetry
 audit consumer migration).
 """
 

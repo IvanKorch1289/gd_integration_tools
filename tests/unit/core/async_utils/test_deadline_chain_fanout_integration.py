@@ -1,7 +1,7 @@
 """Extended end-to-end chain integration tests.
 
 Extends `test_deadline_chain_integration.py` (5 tests) with chain scenarios
-through fanout processors added in cycles 136-148.
+through fanout processors-148.
 
 Validates that ``DeadlineBudget`` propagates correctly through:
 - middleware → fork_join branches → HTTP helper

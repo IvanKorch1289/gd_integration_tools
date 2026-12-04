@@ -25,7 +25,7 @@ boilerplate.
 Feature-flag
 ------------
 Все процессоры активируются только при
-:data:`feature_flags.ai_agent_dsl_enabled = True` (default-OFF до S27 closure).
+:data:`feature_flags.ai_agent_dsl_enabled = True` (default-OFF closure).
 
 См. также
 ---------

@@ -61,7 +61,7 @@ class TestAuthValidateFailClosed:
         """_VERIFIERS=None в core.auth.auth_selector → raise AuthenticationProviderUnavailableError.
 
         D-AUDIT-04 fail-closed: явная недоступность атрибута → RuntimeError,
-        не silent return {} (что было до cycle-1 fix).
+        не silent return {} (что было fix).
         """
         # Patch атрибут _VERIFIERS в уже-импортированном модуле
         import src.backend.core.auth.auth_selector as auth_sel

@@ -3,11 +3,11 @@
 * ``POST /admin/langmem/consolidate`` — manual trigger consolidate().
 * ``GET /admin/langmem/stats`` — counts по типам памяти.
 
-P0: ранее endpoint использовал только
+ранее endpoint использовал только
 ``require_auth`` (любой authenticated principal). После добавления
 ``require_admin(OPERATOR, SUPER_ADMIN)`` LangMem consolidation требует
 admin role. API key holder по-прежнему получает admin role через
-``APIKeyMiddleware`` (configurable в Cycle 7), но теперь доступ явно
+``APIKeyMiddleware`` (configurable), но теперь доступ явно
 требуется на endpoint level.
 """
 

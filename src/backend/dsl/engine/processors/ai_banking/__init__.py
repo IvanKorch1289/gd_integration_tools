@@ -33,15 +33,15 @@ from src.backend.dsl.engine.processors.ai_banking.identity import (
     KycAmlResult,
     KycAmlVerifyProcessor,
 )
-from src.backend.dsl.engine.processors.ai_banking.loan import (  # B3: migrated from S59
+from src.backend.dsl.engine.processors.ai_banking.loan import (
     LoanEligibilityProcessor,
     LoanEligibilityResult,
 )
-from src.backend.dsl.engine.processors.ai_banking.risk import (  # B3: migrated from S59
+from src.backend.dsl.engine.processors.ai_banking.risk import (
     RiskAssessmentProcessor,
     RiskAssessmentResult,
 )
-from src.backend.dsl.engine.processors.ai_banking.segmentation import (  # B3: migrated from S59
+from src.backend.dsl.engine.processors.ai_banking.segmentation import (
     CustomerSegmentationProcessor,
     CustomerSegmentationResult,
 )

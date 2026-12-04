@@ -1,4 +1,4 @@
-"""Desktop RPA handler (Wave [wave:s8/k3-rpa-windows-desktop]).
+"""Desktop RPA handler.
 
 Production-реализация Win32/UIA автоматизации поверх pywinauto. Запускается
 ТОЛЬКО на Windows-worker (docker-compose ``windows-worker`` service).

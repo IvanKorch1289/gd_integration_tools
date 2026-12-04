@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""[wave:s19/k2-w2] GD Integration Tools — CLI для управления проектом.
+"""GD Integration Tools — CLI для управления проектом.
 
 Замена manage.sh: запуск backend/frontend, миграции, scaffolding, introspection.
 
@@ -81,7 +81,7 @@ def http3_serve(
         None, help="PEM key (override APP_HTTP3_KEYFILE)"
     ),
 ):
-    """Запуск опционального HTTP/3 + WebTransport сервера (Sprint 8 opt-in).
+    """Запуск опционального HTTP/3 + WebTransport сервера (opt-in).
 
     Требует extra ``http3`` (``uv sync --extra http3``) и валидные
     TLS-сертификаты с ALPN h3/h3-29.
@@ -199,11 +199,10 @@ def settings_default(field: str) -> str:
 def run_frontend(port: int = typer.Option(8501, help="Streamlit port")):
     """Запуск Streamlit dashboard.
 
-    S93 W2-C11: добавлен PYTHONPATH=$(pwd) для sys.path, чтобы убрать
     хаки sys.path.insert в 3 page-файлах. Запускать из project root.
     """
     project_root = Path.cwd().resolve()
-    # S46 fix: streamlit installed in .venv (uv python 3.14), but
+    # streamlit installed in .venv (uv python 3.14), but
     # manage.py may run under system python (sys.executable != .venv python).
     # Use .venv/bin/python explicitly for streamlit subprocess.
     venv_python = project_root / ".venv" / "bin" / "python"
@@ -250,7 +249,7 @@ def run_all(
             f"Starting backend on :{backend_port} + frontend on :{frontend_port}..."
         )
 
-        # S46 fix: streamlit in .venv, backend in sys.executable
+        # streamlit in .venv, backend in sys.executable
         venv_python = Path(__file__).parent / ".venv" / "bin" / "python"
         if not venv_python.exists():
             typer.echo(
@@ -389,7 +388,7 @@ def validate_profile(
         help="exit 1 при любых WARNING (по умолчанию — только CRITICAL/ERROR).",
     ),
 ) -> None:
-    """Валидация MERGED-конфига профиля (S18 W9, S-L9-3; ADR-0375 — ЧАСТЬ B).
+    """Валидация MERGED-конфига профиля (S-L9-3; ADR-0375 — ЧАСТЬ B).
 
     Проверяет:
         * YAML syntax + наличие файла;
@@ -579,7 +578,7 @@ def diagnose(
         False, "--verbose", "-v", help="Include feature flags and full routes"
     ),
 ):
-    """Sprint 19 K2 W2 + K5 W4: Aggregate all diagnostics into JSON for CI pipeline.
+    """Aggregate all diagnostics into JSON for CI pipeline.
 
     Wave k2-w2 was delivered as part of k5-w4-quick-wins-pack (d82cfbd6).
     This command collects: health checks, circuit breakers, services, routes count,
@@ -702,7 +701,7 @@ def dsl_reload(
         False, "--all", help="Полностью пересканировать каталог dsl_routes."
     ),
 ):
-    """W25.1 — ручной триггер reload без watchdog.
+    """ручной триггер reload без watchdog.
 
     Используется когда watcher отключён (production read-only FS) либо
     для форсированного обновления после ручной правки YAML.
@@ -763,7 +762,7 @@ def dsl_lint(
     ),
     json_output: bool = typer.Option(False, "--json", help="Вывод в JSON"),
 ):
-    """K3 S6 [wave:s6/k3-dsl-linter-lsp] — расширенный DSL Linter.
+    """расширенный DSL Linter.
 
     Проверяет route.toml + *.dsl.yaml на:
     schema / capability declarations / reference checks / plugin-aware
@@ -796,7 +795,7 @@ def dsl_write_yaml(
         False, "--dry-run", help="Не писать файл, только показать diff"
     ),
 ):
-    """W25.2 — write-back: Pipeline из RouteRegistry → YAML на диск.
+    """write-back: Pipeline из RouteRegistry → YAML на диск.
 
     Доступно только в development environment (env-guard в
     DSLBuilderService). На staging/prod выходит с ошибкой.
@@ -847,7 +846,7 @@ def dsl_migrate(
         None, "--routes-dir", help="Override каталог DSL-маршрутов"
     ),
 ):
-    """W25.3 — массовая миграция dsl_routes/*.yaml до целевой apiVersion.
+    """массовая миграция dsl_routes/*.yaml до целевой apiVersion.
 
     Без ``--dry-run`` файлы перезаписываются. С ``--dry-run`` показывает
     unified-diff'ы. Уже актуальные spec'ы пропускаются.
@@ -968,7 +967,7 @@ from src.backend.cli.workflow import workflow_app
 app.add_typer(workflow_app, name="workflow")
 
 
-# ────────────── Plugin runtime (Sprint 7 T5) ──────────────
+# ────────────── Plugin runtime ──────────────
 
 # P1 CLI decomposition W9 (v4 §10 P1, 2026-09-24): plugin sub-app
 # (4 commands: hot-swap/new/serve/publish, ~148 LOC) переехал в
@@ -978,7 +977,7 @@ from src.backend.cli.plugin import plugin_app
 app.add_typer(plugin_app, name="plugin")
 
 
-# ────────────── AI Eval (K4 Sprint 6 Wave 1) ──────────────
+# ────────────── AI Eval ──────────────
 
 # P1 CLI decomposition W10 (v4 §10 P1, 2026-09-24): ai-eval sub-app
 # (2 commands: nightly/suite, ~68 LOC) + completions sub-app (1 command:

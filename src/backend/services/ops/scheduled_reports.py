@@ -137,7 +137,7 @@ class ScheduledReportsService:
             command = ActionCommandSchema(
                 action=report.action,
                 payload=report.payload,
-                # P0 (cycle 40, parity с cycle 39): explicit system principal
+                # explicit system principal
                 # для scheduler-driven actions (no user context — background
                 # scheduler triggered). Tier-1/2 actions теперь видят
                 # непустой principal для audit-trail.

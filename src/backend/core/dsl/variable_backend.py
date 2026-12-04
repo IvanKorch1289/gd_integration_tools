@@ -255,7 +255,7 @@ class ConsulVariableBackend:
 class PostgresVariableBackend:
     """PostgreSQL backend через `dsl_variables` таблицу.
 
-    Схема таблицы (для Alembic migration в S128+):
+    Схема таблицы (для Alembic migration):
 
     ```
     CREATE TABLE dsl_variables (
@@ -270,7 +270,7 @@ class PostgresVariableBackend:
 
     Current state: uses lazy SQLAlchemy core expression.
     Если `session` не передан — fallback на no-op (test-friendly).
-    Alembic migration отложен в S128+ (TD-005 related).
+    Alembic migration отложен (TD-005 related).
     """
 
     session: Any = None  # SQLAlchemy AsyncSession, lazy

@@ -3,7 +3,7 @@
 Parallel WIP создал entity/ subpackage (Phase 2), но забыл добавить
 ``_resolve`` helper (функция использовалась в audit.py и других местах).
 Этот файл — минимальный patch для восстановления helper-функции.
-Удалить в S175.5+ после физического разделения entity subpackage.
+Подлежит удалению после физического разделения entity subpackage.
 """
 
 from __future__ import annotations

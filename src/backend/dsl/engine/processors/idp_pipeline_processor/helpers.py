@@ -76,8 +76,8 @@ def _default_extractors_for(doc_type: str) -> list[_FieldPattern]:
     return []
 
 
-# Public default-extractors mapping: type → list[regex]. Restored in S124 W2
-# (was lost during S65 W4 decomp). Used by IDP tests + public API.
+# Public default-extractors mapping: type → list[regex]. Restored
+# (was lost decomp). Used by IDP tests + public API.
 DEFAULT_EXTRACTORS: dict[str, list[str]] = {
     "invoice": [p.regex for p in _invoice_extractors()],
     "contract": [p.regex for p in _contract_extractors()],

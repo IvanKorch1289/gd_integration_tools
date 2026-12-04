@@ -6,7 +6,7 @@ Auth-схема СКБ — query-параметр ``api-key``, поэтому п
 B2: чистая логика WAF-маршрутизации вынесена в
 ``extensions.skb.services.waf_route.resolve_waf_route``. Старый
 shim-символ ``resolve_waf_route`` оставлен здесь для backward-compat
-с ``DeprecationWarning`` (удалить в Sprint 37+).
+с ``DeprecationWarning`` (Подлежит удалению).
 
 ADR-0457: резолвер берётся из core-реестра ресурсов расширений — статической
 зависимости ``src/ → extensions`` не остаётся (``tools/check_layers.py``).

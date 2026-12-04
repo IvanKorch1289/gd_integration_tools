@@ -6,7 +6,7 @@ Phase 2a (ADR-0269): foundation for migrating
 
 CORRECTED integration with core.Breaker WRAPPER.
 
-History of failed attempts (all fixed in cycle 285):
+History of failed attempts (all fixed):
 -: graceful no-op (assumed `breaker.record_failure`)
 -: partial ContextManager (`breaker.context.handle_exception`)
   — but Breaker is a WRAPPER, not raw purgatory

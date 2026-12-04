@@ -46,7 +46,7 @@ class ClickHouseAuditService:
     2. ``dlq_path`` legacy (JSONL) — backward-compat, deprecated.
        Ponytail: legacy path остаётся для непрерывности старых deployment;
        canonical-путь через DLQWriter требует migration-flag.
-    3. None → silent loss + WARNING (как было до S36 P0 fix).
+    3. None → silent loss + WARNING (как было fix).
 
     Атрибуты:
         _client: Ленивый async-клиент ClickHouse (создаётся по требованию).

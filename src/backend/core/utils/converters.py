@@ -1,4 +1,4 @@
-"""Pure value converters (extracted from dsl/codec/converters.py in Sprint 224).
+"""Pure value converters (extracted from dsl/codec/converters.py).
 
 Чистые функции без DSL-логики — перенесены в core/utils/ для устранения
 3 layer-violation (services/tech.py, entrypoints/middlewares/admin_ip.py,
@@ -10,9 +10,9 @@ Public API preserved 1:1 (signature, behavior). Dsl shim остаётся
 as back-compat re-export (deprecation cycle s24).
 
 Used by:
-- services/core/tech.py (after Sprint 224 migration)
-- entrypoints/middlewares/admin_ip.py (after Sprint 224 migration)
-- entrypoints/middlewares/api_key.py (after Sprint 224 migration)
+- services/core/tech.py (after migration)
+- entrypoints/middlewares/admin_ip.py (after migration)
+- entrypoints/middlewares/api_key.py (after migration)
 - dsl/codec/converters.py (back-compat re-export)
 """
 

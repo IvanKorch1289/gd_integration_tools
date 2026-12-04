@@ -119,7 +119,7 @@ class PydanticAIClient:
 
     Note:
         Полная интеграция с pydantic_ai Agent (structured output, tools,
-        model-agnostic API) — в S32 W2. Текущая реализация использует
+        model-agnostic API). Текущая реализация использует
         LiteLLMGateway напрямую для обратной совместимости с тестами.
 
     Архитектура:
@@ -191,24 +191,24 @@ class PydanticAIClient:
     ) -> LLMResult:
         """Выполняет LLM-вызов через LiteLLMGateway с fallback chain.
 
-        Args:
-            prompt: Готовый prompt (после render + sanitize + guard).
-            output_type: Pydantic model для structured output.
-                Реализовано в S32 W2; пока игнорируется.
-            deps: LLMDependencies для tenant/correlation isolation.
-                Реализовано в S32 W2; пока игнорируется.
-            stream: Streaming поддерживается через LiteLLMGateway.astream_completion.
-                Если True → возвращает AsyncIterator чанков. Реализовано в S32 W2.
-                Если False → возвращает обычный LLMResult. Default False.
+               Args:
+                   prompt: Готовый prompt (после render + sanitize + guard).
+                   output_type: Pydantic model для structured output.
+        пока игнорируется.
+                   deps: LLMDependencies для tenant/correlation isolation.
+        пока игнорируется.
+                   stream: Streaming поддерживается через LiteLLMGateway.astream_completion.
+                       Если True → возвращает AsyncIterator чанков
+                       Если False → возвращает обычный LLMResult. Default False.
 
-        Returns:
-            LLMResult с content/structured/tokens/cost/model/latency.
+               Returns:
+                   LLMResult с content/structured/tokens/cost/model/latency.
 
-        Raises:
-            GatewayUnavailable: Все модели в fallback chain недоступны.
-            GatewayRateLimited: Rate-limit на всех моделях.
-            UnsupportedOperationError → NotImplementedError: stream=True
-                пока не реализован (deadline). Fail-fast на входе метода.
+               Raises:
+                   GatewayUnavailable: Все модели в fallback chain недоступны.
+                   GatewayRateLimited: Rate-limit на всех моделях.
+                   UnsupportedOperationError → NotImplementedError: stream=True
+                       пока не реализован (deadline). Fail-fast на входе метода.
 
         """
         if stream:

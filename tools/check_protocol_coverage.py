@@ -2,7 +2,7 @@
 
 Цель: подтвердить, что entrypoint-адаптеры WS / SSE / Webhook / Express
 проходят через единый мост ``src/entrypoints/_action_bridge.py``,
-а не вызывают DSL напрямую (как было до Wave 1.5). Также проверяет,
+а не вызывают DSL напрямую (как было). Также проверяет,
 что сам мост экспортирует ``dispatch_action_or_dsl`` и что у Tier 1
 CRUD-actions действительно есть зарегистрированные ``ActionMetadata``
 (минимальный smoke).

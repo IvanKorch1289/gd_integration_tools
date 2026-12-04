@@ -25,7 +25,7 @@ from src.backend.core.config.security import SecureSettings
 
 
 class TestSecureSettingsApiKeyAdminRoles:
-    """P0: SecureSettings.api_key_admin_roles существует."""
+    """SecureSettings.api_key_admin_roles существует."""
 
     def test_field_exists(self) -> None:
         """``SecureSettings`` имеет поле ``api_key_admin_roles``."""

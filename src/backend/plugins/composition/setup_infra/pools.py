@@ -218,7 +218,7 @@ async def _register_pools_in_unified_manager() -> None:
         app_logger.debug("UnifiedPoolManager litellm skipped: %s", exc)
 
     # Kafka producer (FINAL_REPORT_V3 #5) — DI-injected, optional.
-    # Deferred to S91+ — Kafka producer is a per-component dependency
+    # Deferred — Kafka producer is a per-component dependency
     # (KafkaDLQWriter takes it via __init__), not a centralised singleton.
     # Central registration would require a new accessor (e.g. get_kafka_producer)
     # which is out of scope for S90. See ADR-0172.

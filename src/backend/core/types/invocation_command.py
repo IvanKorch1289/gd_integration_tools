@@ -102,7 +102,7 @@ class ActionCommandMetaSchema(_CoreBaseModel):
         default_factory=lambda: datetime.now(UTC),
         description="Время формирования команды.",
     )
-    # P0: principal/permissions для
+    # principal/permissions для
     # Tier-1/2 actions с permission checks. Раньше терялись на SOAP
     # ActionHandler path — Tier-1/2 handlers проверяли ``cmd.meta.principal``
     # и получали пустые значения. Adding explicit fields (model_config

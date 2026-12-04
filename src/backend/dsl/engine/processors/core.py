@@ -102,7 +102,7 @@ class DispatchActionProcessor(BaseProcessor):
     async def process(self, exchange: Exchange[Any], context: ExecutionContext) -> None:
         """Обработать exchange согласно логике процессора. Читает body / properties, мутирует exchange, raises exceptions для error handling pipeline.
 
-        P0: пробрасываем principal/permissions
+        пробрасываем principal/permissions
         из ExecutionContext в ActionCommandSchema.meta. Раньше DSL-routed actions
         получали anonymous principal/permissions → Tier-1/2 actions с permission
         checks теряли auth context.
@@ -206,7 +206,7 @@ class EnrichProcessor(BaseProcessor):
     async def process(self, exchange: Exchange[Any], context: ExecutionContext) -> None:
         """Обработать exchange согласно логике процессора. Читает body / properties, мутирует exchange, raises exceptions для error handling pipeline.
 
-        P0 (cycle 59, parity с cycle 24/34/35/38): пробрасываем
+        пробрасываем
         principal/permissions из ExecutionContext в ActionCommandSchema.meta.
         """
         payload = self.payload_factory(exchange) if self.payload_factory else {}

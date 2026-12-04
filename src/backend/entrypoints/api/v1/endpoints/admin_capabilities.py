@@ -145,7 +145,7 @@ async def get_capability_graph() -> dict[str, Any]:
     except ImportError:
         return {"nodes": [], "edges": []}
 
-    # P2-8: манифесты лежат и во ВЛОЖЕННЫХ расширениях
+    # манифесты лежат и во ВЛОЖЕННЫХ расширениях
     # (extensions/core_entities/<domain>/plugin.toml) — прежний обход по
     # верхнему уровню их не видел, и в графе capability отсутствовали
     # декларации вложенных плагинов (core_entities: db.read/db.write,

@@ -5,7 +5,7 @@
 lazy resolver :func:`src.backend.core.security.authorization_gateway.get_authorization_gateway`
 должен возвращать его без ``Request``.
 
-Pre-state (зафиксировано до Sprint 1.2):
+Pre-state (зафиксировано):
 
 * :class:`AuthorizationGateway` НЕ регистрировался в composition root
   → ``app.state.authorization_gateway`` всегда отсутствовал

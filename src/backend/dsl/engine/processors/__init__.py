@@ -247,7 +247,7 @@ from src.backend.dsl.engine.processors.web import (
 )
 
 # FillFormProcessor + RunScenarioProcessor остаются в web.py для
-# backward-compat (мигрируют отдельно в Sprint 180+).
+# backward-compat (мигрируют отдельно).
 
 __all__ = (
     "AIRpaProcessor",

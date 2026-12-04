@@ -67,7 +67,7 @@ def test_infrastructure_notifications_is_canonical_home() -> None:
 def test_all_callers_migrated_to_infrastructure_notifications() -> None:
     """ВСЕ callers of core.notifications теперь import из infrastructure.notifications.
 
-    Caller inventory (Sprint 36 verified, expanded from Sprint 35 W1 inventory):
+    Caller inventory (verified, expanded inventory):
     1. src/backend/services/ops/notification_hub.py — module-level + lazy in method
     2. src/backend/plugins/composition/lifecycle/protocols.py — lazy in function
     3. src/backend/dsl/engine/processors/notify/__init__.py — lazy in process()

@@ -133,7 +133,7 @@ async def _verify_mobile_token(authorization: str | None) -> str:
     Production JWT validation (when ``mobile_jwt_enabled`` flag is ON):
     uses ``MobileJwtVerifier`` (src/backend/core/auth/mobile_jwt.py) with
     mobile-specific claim validation (device_id UUID v4, tenant_id,
-    jti, iss in whitelist, aud matches). Implemented in S46 W1.
+    jti, iss in whitelist, aud matches)
 
     Demo mode (flag ON only): simple bearer format ``mobile:<user_id>:<token>``.
 

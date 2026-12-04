@@ -1,4 +1,4 @@
-"""Поисковые @agent_tool: RAG + AgentMemory (Wave 8.5)."""
+"""Поисковые @agent_tool: RAG + AgentMemory."""
 
 from __future__ import annotations
 

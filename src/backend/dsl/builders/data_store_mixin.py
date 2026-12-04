@@ -31,7 +31,7 @@ class DataStore:
 
     @property
     def backend(self) -> str:
-        """Backend identifier (``"memory"`` сегодня, ``"redis"`` в S97+)."""
+        """Backend identifier (``"memory"`` сегодня, ``"redis"``)."""
         return self._backend
 
     @staticmethod

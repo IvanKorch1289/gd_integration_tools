@@ -1,4 +1,4 @@
-"""Примеры @agent_tool-функций example_plugin (Wave 8.5).
+"""Примеры @agent_tool-функций example_plugin.
 
 Содержит:
 

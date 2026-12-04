@@ -21,7 +21,7 @@ pytestmark = pytest.mark.unit
 
 # Round 17 fix: forward-looking TDD для Sprint 1.5 L5 Security Chain
 # (capability_gate adaptation). Функция ``adapt_capability_gate`` ещё
-# не реализована в ``gateway_adapter.py`` (planned в Sprint 1.5, carryover).
+# не реализована в ``gateway_adapter.py`` (planned, carryover).
 # Помечаем 4 failing теста как xfail — verification post-implementation.
 # removed strict=True (was failing on XPASS in current production
 # where the capability check now works). Converted to skip since the

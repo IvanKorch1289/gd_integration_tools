@@ -35,7 +35,7 @@ import re
 from pathlib import Path
 
 # 10 файлов которые НЕ ДОЛЖНЫ импортировать frontend_facade
-# (HTTP migration only — эти файлы мигрированы на HTTP clients в cycle 207-208).
+# (HTTP migration only — эти файлы мигрированы на HTTP clients-208).
 #
 # NOTE: 3 inlined pure utility файла (_editor/yaml_sync.py, properties.py,
 # visual/tab_canvas.py) БЫЛИ инлайнены в cycle 209, НО commit 5df08e40
@@ -52,7 +52,7 @@ _FORBIDDEN_FACADE_FILES = (
     "src/frontend/streamlit_app/pages/15_Оценка_стоимости_Workflow.py",
     "src/frontend/streamlit_app/pages/_editor/workflow_diff.py",
     "src/frontend/streamlit_app/pages/34_DSL_Отладчик.py",
-    # HTTP migration в admin.py (добавлен list_workflow_templates в cycle 208)
+    # HTTP migration в admin.py (добавлен list_workflow_templates)
     "src/frontend/streamlit_app/api_clients/admin.py",
     # NS-3: core-only symbols migrated
     # to ``src.backend.core.api``. Remaining 17 dsl_portal-файлов stay on

@@ -13,7 +13,7 @@
 сервис принимает emit/emit_batch без реального подключения к ClickHouse.
 
 QW10: AuditService + get_unified_audit_service теперь импортируются
-из canonical ``core.audit.facade.audit_service`` (shim удалён в S45 W1).
+из canonical ``core.audit.facade.audit_service`` (shim удалён).
 """
 
 from __future__ import annotations

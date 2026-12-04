@@ -256,7 +256,7 @@ class CdcPostgresLogicalSource:
         НЕ реализован — потребитель должен сам прочитать pre-existing rows
         через standalone query до запуска CDC tail.
 
-        Реальный dump deferred в Sprint 180+ (требует SELECT + emit logic
+        Реальный dump deferred (требует SELECT + emit logic
         + integration test против live postgres, см. scaffold).
         """
         await on_event(

@@ -308,7 +308,7 @@ def bridge_action_handler(
     """
 
     async def _activity_impl(payload: dict[str, Any]) -> Any:
-        # P0 (cycle 59, parity с cycle 39/40/41/42): explicit system
+        # explicit system
         # principal для Temporal activity (background worker, no user context).
         command = ActionCommandSchema(
             action=action_id,

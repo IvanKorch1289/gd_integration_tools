@@ -1,4 +1,4 @@
-"""Аналитические @agent_tool: Polars + DuckDB (Wave 8.5).
+"""Аналитические @agent_tool: Polars + DuckDB.
 
 Регистрируются через ``ToolRegistry.from_plugin_file(<path>)`` —
 prefix будет ``plugin.analytics_tools.*``.

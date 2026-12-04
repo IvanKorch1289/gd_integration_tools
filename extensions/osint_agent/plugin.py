@@ -9,7 +9,7 @@ Integration pattern:
 
 STATUS (per master prompt v8):
     Master prompt requested: "extensions/osint_agent lease data store
-    (move from core/storage/facade.py (deleted in S168 W3) to
+    (move from core/storage/facade.py (deleted) to
     extensions/osint_agent/)".
 
     Current state (verified by grep):

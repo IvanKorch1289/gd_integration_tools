@@ -2,7 +2,7 @@
 
 Архитектура subpackage ``gateway/``:
 - :mod:`src.backend.core.ai.gateway.gateway` — :class:`AIGateway` facade
-  (275 LOC, перенесён из бывшего ``gateway.py`` god-file в Sprint 175).
+  (275 LOC, перенесён из бывшего ``gateway.py`` god-file).
 - Shared mixins (external, shared с другими AI-компонентами):
   - :mod:`src.backend.core.ai.gateway_orchestrator_mixin` (EnforcedInvokeMixin)
   - :mod:`src.backend.core.ai.gateway_pipeline_mixin` (PipelineStepsMixin)

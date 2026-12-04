@@ -12,7 +12,7 @@ violation (``core/ → entrypoints/``).
 * ``core.auth.gateway`` — public facade (re-exports + OO ``AuthGateway``
   class с pre-configured defaults).
 * ``entrypoints.api.dependencies.auth_selector`` — DEPRECATED shim
-  (re-exports из ``core.auth.auth_selector``). Удалится в S99+.
+  (re-exports из ``core.auth.auth_selector``). Подлежит удалению.
 
 Использование в extensions::
 

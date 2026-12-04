@@ -65,7 +65,7 @@ _auto_register_workflows_fallback()
 
 # D-AUDIT-20807: MCP HTTP mount MOVED to
 # src.backend.plugins.composition.app_factory._configure_application_components()
-# (was here in main.py до cycle 216). Module-level call НЕ выполняется потому
+# (was here in main.py). Module-level call НЕ выполняется потому
 # что granian/uvicorn импортирует ТОЛЬКО атрибут `app` (через
 # "src.backend.main:app"), НЕ module body. Mount moved внутри create_app()
 # которая IS вызывается при import.

@@ -142,7 +142,7 @@ class APIKeyMiddleware:
             metadata={
                 "tenant_id": "default",
                 "groups": ("api_key_consumer",),
-                # P0: configurable через settings.secure.api_key_admin_roles
+                # configurable через settings.secure.api_key_admin_roles
                 # вместо hardcoded ["operator", "super_admin"]. Default сохранён
                 # для backward-compat.
                 "admin_roles": list(settings.secure.api_key_admin_roles),

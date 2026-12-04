@@ -9,9 +9,9 @@ Provides JWT-based authentication for mobile clients. Wraps the existing
 - ``aud``: matches configured audience
 - ``exp`` / ``nbf``: validated by JwtBackend
 
-Phase 1: skeleton + feature-flag gated wiring.
-Phase 2: revocation + per-device rate limit.
-Phase 3: OWASP JWT checklist review + integration tests.
+skeleton + feature-flag gated wiring.
+revocation + per-device rate limit.
+OWASP JWT checklist review + integration tests.
 
 Usage (when ``mobile_jwt_enabled`` flag is ON)::
 

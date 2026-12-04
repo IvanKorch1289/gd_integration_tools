@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
-"""G10 nav-debt Wave 1 — atomic fixer for 5 safe-deletes.
+"""G10 nav-debt — atomic fixer for 5 safe-deletes.
 
-Per `deliverables/g10-nav-debt/INVENTORY.md::Wave 1`:
+Per `deliverables/g10-nav-debt/INVENTORY.md:`:
   A1. Confirm `core/services/base_external_api.py` dubль already removed.
   B1. `src/backend/dsl/setup.py` (DELETE_CANDIDATE; 0 prod imports).
   B2. `src/backend/dsl/audit_versioning.py` (DEPRECATE; 0 prod imports).

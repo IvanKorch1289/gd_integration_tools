@@ -286,7 +286,7 @@ def diff(decl_a: WorkflowDeclaration, decl_b: WorkflowDeclaration) -> WorkflowDi
     )
 
 
-# S8 fix: YAML loader API для workflow (аналог
+# YAML loader API для workflow (аналог
 # load_pipeline_from_yaml). Ранее существовал только :func:`from_yaml`
 # (внутри yaml_io), без удобного public API для загрузки из файла/директории.
 # Теперь есть:

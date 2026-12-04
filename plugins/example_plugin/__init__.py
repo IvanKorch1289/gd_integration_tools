@@ -1,4 +1,4 @@
-"""Example plugin (Wave 4 / DoD).
+"""Example plugin.
 
 Демонстрирует:
 

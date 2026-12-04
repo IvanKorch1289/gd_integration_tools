@@ -34,7 +34,7 @@ class TestFrontendManifestUnregisteredPages:
         pages_manifest = set(re.findall(r'"(\d{2}_[^"]+)"', manifest))
 
         unregistered = pages_fs - pages_manifest
-        # Specific pages that we know were added in cycle 25
+        # Specific pages that we know were
         for p in [
             "31_DSL_Визуальный_редактор",
             "59_Отладчик_маршрутов",

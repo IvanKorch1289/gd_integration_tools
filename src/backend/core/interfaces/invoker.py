@@ -70,7 +70,7 @@ class InvocationRequest:
     middleware/трейсинг и сохраняется в reply-канале. Не путать с
     ``invocation_id`` (внутренний uuid).
 
-    P0: ``principal``/``permissions``
+    ``principal``/``permissions``
     прокидываются из auth middleware в ActionCommandSchema.meta.
     Раньше — anonymous (empty) → Tier-1/2 action handlers теряли auth
     context. Defaults — backward-compat (пустые значения = anonymous).

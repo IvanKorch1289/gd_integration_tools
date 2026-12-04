@@ -99,7 +99,7 @@ class TestAIGatewaySplit:
         """Canonical EnforcedInvokeMixin в ``gateway_orchestrator_mixin``.
 
         Раньше этот тест проверял ``gateway/orchestrator/enforced_invoke.py``
-        (dead duplicate, 482 LOC, 0 importers), но он удалён в Cycle 11
+        (dead duplicate, 482 LOC, 0 importers), но он удалён
         (production-grade plan): canonical location всегда был
         ``gateway_orchestrator_mixin.py``.
         """

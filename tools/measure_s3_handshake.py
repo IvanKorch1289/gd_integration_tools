@@ -149,7 +149,7 @@ async def main() -> int:
             after_time = time.perf_counter() - started
         after_sessions = after_counter.count
 
-        # BEFORE: клиент на каждую операцию (как было до cycle 172).
+        # BEFORE: клиент на каждую операцию (как было).
         before_sessions, before_time = await _run_before(storage, OPERATIONS)
 
         await storage.aclose()

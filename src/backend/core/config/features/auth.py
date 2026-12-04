@@ -5,7 +5,7 @@ domain имеет свой ``<Domain>Flags(BaseSettings)`` subclass. ``__init__.
 композирует их через multiple inheritance в единый ``FeatureFlags`` class
 с сохранением public API (``feature_flags.X``).
 
-Future T1.3.1+ extensions (deferred to S39+):
+Future T1.3.1+ extensions (deferred):
 - authz_gateway_enabled
 - tenant_token_budget_enabled (S9)
 - route_authz_requires_permission

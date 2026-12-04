@@ -96,7 +96,7 @@ __all__ = [
     # === Jupyter (re-exported) ===
     "run_hub_notebook",
     "unregister_infra_module",
-    # === P1-6: Promoted base classes for extension use ===
+    # ===: Promoted base classes for extension use ===
     # Centralised entry point for 38+ extension imports.
     "BasePlugin",  # from core.interfaces.plugin (22 imports)
     "ActionRegistryProtocol",  # from core.interfaces.plugin (plugin hook signature)
@@ -277,7 +277,7 @@ def __getattr__(name: str) -> Any:
         # ``hasattr()`` падал, а ``from ... import X`` давал не ImportError.
         # Теперь эти имена доходят до общего ``raise AttributeError`` ниже.
         pass
-    # === P1-6: Promoted base classes ===
+    # ===: Promoted base classes ===
     if name == "BasePlugin":
         from src.backend.core.interfaces.plugin import BasePlugin
 
@@ -375,7 +375,7 @@ def __dir__() -> list[str]:
             "get_cache_facade",
             "emit_audit_safe",
             "feature_flags",
-            # P1-6: promoted base classes
+            # promoted base classes
             "BasePlugin",
             "ActionRegistryProtocol",
             "RepositoryRegistryProtocol",

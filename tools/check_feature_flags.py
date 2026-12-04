@@ -2,7 +2,7 @@
 """Аудит ``src/backend/core/config/features.py`` (platform gate).
 
 (libraries > custom, v22 п.5): мигрирован с ``argparse`` на
-``typer`` + ``rich`` (template — ``check_layer_imports`` в S58 W2).
+``typer`` + ``rich`` (template — ``check_layer_imports``).
 
 Назначение:
     Проверяет default-OFF политику реестра feature-flag:

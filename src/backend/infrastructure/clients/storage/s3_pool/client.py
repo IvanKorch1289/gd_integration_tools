@@ -102,7 +102,7 @@ class S3Client(BaseS3Client):
 
         # carryover: aiobotocore — optional dependency. На dev-light
         # без extras `[sources-cdc,...]` модуль отсутствует — graceful
-        # skip без crash (тесты unrelated до S3 продолжают собираться).
+        # skip без crash (тесты unrelated продолжают собираться).
         try:
             from aiobotocore.config import AioConfig
             from aiobotocore.session import get_session

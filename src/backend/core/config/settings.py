@@ -125,7 +125,7 @@ class Settings(BaseSettings):
     tasks: TasksSettings = tasks_settings
     grpc: GRPCSettings = grpc_settings
 
-    # Invoker (W22 F.2 C1-C3; TaskIQ удалён в Sprint 8 K2 W1)
+    # Invoker (W22 F.2 C1-C3; TaskIQ удалён)
     invoker: InvokerSettings = invoker_settings
 
     # Аналитика / поиск

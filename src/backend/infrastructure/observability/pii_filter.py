@@ -7,7 +7,7 @@
 * Prometheus labels;
 * Sentry ``before_send`` (см. ``sentry_init.py``).
 
-Покрытие PII (минимально — 5 типов из S1 DoD):
+Покрытие PII (минимально — 5 типов DoD):
 
 * email — ``user@host.tld``;
 * phone — E.164 / RU-формат с пробелами и скобками;

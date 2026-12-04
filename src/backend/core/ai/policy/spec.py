@@ -54,7 +54,7 @@ class ModelRouterSpec(BaseModel):
             ``"complexity"`` — weak model (``cheap_model``) для простых
             запросов (короткий prompt, factual, single-step), primary
             для сложных (multi-step reasoning, long context).
-            Implementation deferred to S170+ (per audit backlog P1-2).
+            Implementation deferred (per audit backlog P1-2).
         cheap_model: RLM weak model для ``router_strategy="complexity"``.
             Должен быть значительно дешевле primary (например
             ``"openai/gpt-4o-mini"`` vs ``"openai/gpt-4o"``,

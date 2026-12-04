@@ -82,7 +82,7 @@ class PIITokenizer:
 
     (ADR-NEW-21). Lazy-зависимости:
 
-    * :class:`PresidioSanitizerAdapter` (приходит из S24 W1) — детектор PII;
+    * :class:`PresidioSanitizerAdapter` (приходит) — детектор PII;
     * :class:`RedisTokenRegistry` — AES-GCM шифрование значений;
     * :class:`AuditService` — emit ``ai.pii.tokenize.*``.
 

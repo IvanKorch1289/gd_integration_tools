@@ -19,7 +19,7 @@ single-file + subpackage processors мигрированы в
     :class:`ClaimCheckProcessor` more полно реализован в
     :class:`src.backend.dsl.engine.processors.eip.transformation.ClaimCheckProcessor`
     (Redis + S3 composite, mode="store"/"retrieve"). Старый SLIM S3-only
-    variant удалён в S63 W2 (dedup).
+    variant удалён (dedup).
 
 Refs: ADR-0313 (Phase 1A pilot), ADR-0314 (Phase 1B), ADR-0315 (Phase 1C).
 """

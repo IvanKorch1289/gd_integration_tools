@@ -281,7 +281,7 @@ def _main(
         "src/backend/core/auth/",
         "src/backend/core/actions/",
         "src/backend/core/audit/",
-        # God-files with deep coupling (deferred to S61)
+        # God-files with deep coupling (deferred)
         "src/backend/integration.py",
         "src/backend/ai_rpa.py",
         "src/backend/eip.py",

@@ -90,7 +90,7 @@ ALLOWED: dict[str, set[str]] = {
     # Корневая причина D5 split-brain: SQLAlchemy models живут в
     # infrastructure/, а extensions обязаны импортировать их для ORM.
     # Planned fix: переместить models в core/domain/models/
-    # (DONE в S106 W2-W3).
+    # (DONE-W3).
     #
     # framework base classes (SQLAlchemyRepository,
     # main_session_manager, BaseService) — легитимное исключение.

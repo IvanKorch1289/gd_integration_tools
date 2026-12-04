@@ -195,7 +195,7 @@ def _find_process(root: Any) -> Any:
 
     BPMN 2.0 root — ``<bpmn:definitions>``; внутри один или несколько
     ``<bpmn:process>``. Импортёр берёт первый process; multi-process
-    диаграммы требуют ручного выбора (не покрыто в Sprint 4).
+    диаграммы требуют ручного выбора (не покрыто).
     """
     process = root.find(f"{_NS_PREFIX}process")
     if process is None:

@@ -13,7 +13,7 @@ Response::
       "password_enabled": true,
       "default_method": "ldap",
       "deprecations": {
-        "password": "Password auth is deprecated; will be removed in S59+"
+        "password": "Password auth is deprecated; will be removed"
       }
     }
 

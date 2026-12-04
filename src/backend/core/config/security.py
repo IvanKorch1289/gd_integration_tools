@@ -232,7 +232,7 @@ class SecureSettings(BaseSettingsWithLoader):
         description="Эндпоинты, доступные только для администраторов",
         examples=["/admin/users", "/admin/logs"],
     )
-    # P0: admin роли для API key holder.
+    # admin роли для API key holder.
     # Раньше был hardcoded в api_key.py:107-115. Сейчас configurable per-deployment
     # (default сохранён для backward-compat). Позволяет тонко настраивать
     # security model (например, в production только super_admin, в dev — все).

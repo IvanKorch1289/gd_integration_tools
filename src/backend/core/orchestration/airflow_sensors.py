@@ -399,7 +399,7 @@ class S3Sensor:
 
         Args:
             trigger: Триггер с timeout.
-            input: Входные данные (не используются в S3Sensor).
+            input: Входные данные (не используютсяSensor).
             namespace: Namespace сенсора.
 
         Returns:

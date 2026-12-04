@@ -15,7 +15,7 @@ class TestPluginsFlagsClass:
     def test_plugins_flags_instantiates(self) -> None:
         flags = PluginsFlags()
         # (D-AUDIT-9101): credit_pipeline_v2 default-OFF per
-        # plugin.toml/README contract ("default-OFF до Sprint 8 flip ON").
+        # plugin.toml/README contract ("default-OFF flip ON").
         # extensions_credit_workflow остаётся default-ON (активирован).
         assert flags.extensions_credit_workflow is True
         assert flags.credit_pipeline_v2 is False, (

@@ -26,7 +26,7 @@ from src.backend.core.logging import get_logger
 
 __all__ = ("RedisClusterAdapter",)
 
-# P2: batch limit для mget_batch/mset_batch
+# batch limit для mget_batch/mset_batch
 # (anti-OOM protection). 5000 keys — параллельный паттерн с cache_mixin.py
 # (1000) и backends/redis.py (10 000). Cluster fan-out дороже per-shard
 # round-trip, поэтому меньший лимит достаточен.

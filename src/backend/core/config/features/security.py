@@ -4,7 +4,7 @@
 Pattern: each domain имеет свой ``<Domain>Flags(BaseSettings)`` subclass.
 ``__init__.py`` композит их через multiple inheritance в единый ``FeatureFlags``.
 
-Future T1.3.2.5+ extensions (deferred to S39+):
+Future T1.3.2.5+ extensions (deferred):
 - ai_pii_tokenizer_enabled (PII adjacent)
 - supply_chain_ci_gate (K1 Auth/Secrets, S3-W3)
 - Security fields (~10)

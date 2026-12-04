@@ -23,7 +23,7 @@ class AggregatorProcessor(BaseProcessor):
         Накапливает результаты в shared state (context.state) и выдаёт
         агрегированный результат по достижении ``batch_size``.
 
-        **Поведение timeout** (исправлено в WAVE 2 / 2026-08-27):
+        **Поведение timeout** (исправлено / 2026-08-27):
         timeout — это eviction (защита от memory leak для незавершённых
         correlation groups), НЕ flush. Просроченные буферы молча
         удаляются и инкрементируют счётчик ``evicted_batches`` (видно в

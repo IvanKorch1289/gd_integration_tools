@@ -1,6 +1,6 @@
 """ITER 16: regression test for DSL-2 fix.
 
-DSL-2 (CRITICAL, documented in cycle 242 audit P0_NEW_FIXES_CYCLE_242.md):
+DSL-2 (CRITICAL, documented audit P0_NEW_FIXES_CYCLE_242.md):
 legacy_aliases.py referenced 16 actions (orders.list, users.create, ...).
 But action_handler_registry only had orders.* and files.* registered
 (no _register_users() or _register_orderkinds() in orchestrator).

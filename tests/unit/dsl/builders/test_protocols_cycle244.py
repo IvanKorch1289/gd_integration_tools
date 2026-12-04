@@ -21,7 +21,7 @@ from typing import Any
 
 import pytest
 
-# All 22 Protocol class names added in cycle 244 (20 new) + 2 pre-existing.
+# All 22 Protocol class names (20 new) + 2 pre-existing.
 # Categorized: INSTANCE protocols describe RouteBuilder methods (isinstance check
 # against RouteBuilder should pass). MODULE protocols describe static helpers or
 # mixin-internal methods — they document the contract but RouteBuilder itself

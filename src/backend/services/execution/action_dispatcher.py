@@ -245,7 +245,7 @@ class DefaultActionDispatcher(ActionDispatcher, ActionGatewayDispatcher):
         command = ActionCommandSchema(
             action=action,
             payload=dict(payload),
-            # P0: пробрасываем principal/permissions из DispatchContext
+            # пробрасываем principal/permissions из DispatchContext
             # в ActionCommandSchema.meta (parity с cycle 24/34/35).
             meta=ActionCommandMetaSchema(
                 principal=context.principal, permissions=list(context.permissions)

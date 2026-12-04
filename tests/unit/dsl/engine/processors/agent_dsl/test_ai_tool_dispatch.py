@@ -129,7 +129,7 @@ async def test_ai_tool_dispatch_skeleton_writes_scaffold_result() -> None:
     result = ex.get_property("tool_dispatch_result")
     assert result["dispatched"] is False
     # AIGateway.invoke raises (logger not defined в test env) →
-    # graceful fallback to "no_selection" (was "scaffold" в S106).
+    # graceful fallback to "no_selection" (was "scaffold").
     assert result["reason"] in ("no_selection", "llm_returned_no_tool", "empty_query")
     assert result["available_tools_count"] == 2
     assert "query_chars" in result

@@ -56,10 +56,10 @@ from src.backend.services.io.external_database.validation_mixin import (
     ValidationMixin,  # MRO
 )
 
-# NB: ExternalDatabaseFacade moved to infrastructure/ in S138 W5
+# NB: ExternalDatabaseFacade moved to infrastructure/
 # (was services/io/external_database/facade.py, layer violation).
 # Direct import path: from src.backend.infrastructure.database.external_database_facade
-# This re-export was removed in S139 W1 to fix the NEW layer
+# This re-export was removed to fix the NEW layer
 # violation (services->infrastructure forbidden).
 
 __all__ = (

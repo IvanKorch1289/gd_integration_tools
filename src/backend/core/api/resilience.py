@@ -5,11 +5,11 @@ R13 FIX (2026-08-30): route resilience primitives to canonical locations.
 Three changes vs the pre-R13 version:
 
 1. :class:`CircuitBreaker` — was importing from ``infrastructure.resilience``
-   (missing slot after S44 W3 layer migration). Canonical location is
+   (missing slot layer migration). Canonical location is
    :mod:`src.backend.core.resilience.breaker` (purgatory backend).
 
 2. :class:`RateLimiter` Protocol — was importing from
-   ``infrastructure.resilience`` (missing slot after S44 W3). Canonical
+   ``infrastructure.resilience`` (missing slot). Canonical
    location is :mod:`src.backend.core.resilience.rate_limiter` (Protocol
    definition; concrete backends stay in infrastructure/).
 

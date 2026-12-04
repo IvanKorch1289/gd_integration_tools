@@ -73,7 +73,7 @@ class BreakerSpec:
     budget), ``excluded_exceptions`` (tuple exception-классов, НЕ
     считающихся failures). Эти поля ранее жили в
     :class:`core.resilience.circuit_breaker.CircuitBreakerSpec` (DEPRECATED
-    shim, удалить в Sprint 37).
+    shim, Подлежит удалению).
     """
 
     name: str = "default"
