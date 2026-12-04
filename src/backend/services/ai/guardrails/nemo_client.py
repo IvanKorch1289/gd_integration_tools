@@ -25,12 +25,9 @@ Colang flows (banking topics + jailbreak detection) live in
 from __future__ import annotations
 
 from dataclasses import dataclass
-from typing import TYPE_CHECKING, Any
+from typing import Any
 
 from src.backend.core.logging import get_logger
-
-if TYPE_CHECKING:
-    pass
 
 __all__ = (
     "NeMoGuardrailsRuntime",

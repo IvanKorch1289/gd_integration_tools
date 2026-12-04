@@ -22,22 +22,7 @@ from __future__ import annotations
 
 from typing import TYPE_CHECKING as TYPE_CHECKING
 from typing import Any as Any
-
-if TYPE_CHECKING:
-    pass
-
-from typing import TYPE_CHECKING as TYPE_CHECKING
 from typing import Self as Self
-
-from src.backend.dsl.workflow.spec import (
-    ActivityDeclaration,
-    RetryPolicy,
-    SagaDeclaration,
-    WorkflowStep,
-)
-
-if TYPE_CHECKING:
-    pass
 
 from src.backend.dsl.workflow.builder.ai_mixin import (
     AiAgentMixin,  # MRO as AiAgentMixin  # MRO
@@ -54,6 +39,12 @@ from src.backend.dsl.workflow.builder.wait_mixin import (
 )
 from src.backend.dsl.workflow.builder.workflow_mixin import (
     WorkflowMixin,  # MRO as WorkflowMixin  # MRO
+)
+from src.backend.dsl.workflow.spec import (
+    ActivityDeclaration,
+    RetryPolicy,
+    SagaDeclaration,
+    WorkflowStep,
 )
 
 __all__ = ("SagaBuilder", "WorkflowBuilder")

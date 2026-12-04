@@ -15,13 +15,9 @@ Backward-compat: ``from src.backend.infrastructure.clients.transport.http import
 
 from __future__ import annotations
 
+import asyncio
 from typing import TYPE_CHECKING as TYPE_CHECKING
 from typing import Any as Any
-
-if TYPE_CHECKING:
-    pass
-
-import asyncio
 
 import httpx
 

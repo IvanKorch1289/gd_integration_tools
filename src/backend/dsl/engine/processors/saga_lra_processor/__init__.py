@@ -14,15 +14,7 @@ from __future__ import annotations
 
 from typing import TYPE_CHECKING as TYPE_CHECKING
 
-if TYPE_CHECKING:
-    pass
-from typing import TYPE_CHECKING as TYPE_CHECKING
-
 from src.backend.core.logging import get_logger as get_logger
-
-if TYPE_CHECKING:
-    pass
-
 
 _lra_logger = get_logger("dsl.saga_lra_processor")
 

@@ -9,17 +9,13 @@ from __future__ import annotations
 
 import asyncio
 from collections.abc import Callable
-from typing import TYPE_CHECKING, Any, Literal, cast
+from typing import Any, Literal, cast
 
+from src.backend.core.logging import get_logger  # D-A1-04 fix
 from src.backend.services.ai.model_registry.adapter import (
     ModelRecord,
     ModelRegistryAdapter,
 )
-
-if TYPE_CHECKING:
-    pass
-
-from src.backend.core.logging import get_logger  # D-A1-04 fix
 
 __all__ = ("MlflowModelRegistry",)
 

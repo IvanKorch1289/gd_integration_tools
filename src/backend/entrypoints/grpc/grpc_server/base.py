@@ -5,14 +5,10 @@ Classes: BaseGRPCServicer.
 
 from __future__ import annotations
 
-from typing import TYPE_CHECKING, Any
-
-from src.backend.core.serialization.msgspec_hotpath import encode_json
-
-if TYPE_CHECKING:
-    pass
+from typing import Any
 
 from src.backend.core.di.providers import get_grpc_logger_provider
+from src.backend.core.serialization.msgspec_hotpath import encode_json
 from src.backend.entrypoints.base import dispatch_action
 from src.backend.entrypoints.grpc.correlation import (
     extract_correlation_id_from_grpc_context,

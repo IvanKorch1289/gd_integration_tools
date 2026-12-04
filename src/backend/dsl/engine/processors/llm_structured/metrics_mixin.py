@@ -1,13 +1,10 @@
 from __future__ import annotations
 
-from typing import TYPE_CHECKING, Any
+from typing import Any
 
 from src.backend.dsl.engine.processors.llm_structured._protocol import (
     _LLMStructuredProcessorProtocol,
 )
-
-if TYPE_CHECKING:
-    pass
 
 # Дефолтный ``temperature`` для structured-output: детерминизм важнее
 # креативности при заполнении схемы.

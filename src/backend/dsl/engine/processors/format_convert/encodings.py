@@ -29,16 +29,12 @@ import html
 import json
 import re
 import urllib.parse
-from typing import TYPE_CHECKING, Any
-
-if TYPE_CHECKING:
-    pass
+from typing import Any
 
 # D-AUDIT-103 — удалены dead XML helpers (``_dict_to_xml_stdlib``,
 # ``_populate_xml``, ``_xml_to_dict_stdlib``, ``_el_to_dict``) и зависимость
 # от stdlib ``ET``: в этом модуле они не использовались.
 # defusedxml drop-in: см. data_formats.py для актуальных XML-операций.
-
 from src.backend.dsl.engine.processors.format_convert._helpers import (
     _to_text,  # shared helper
 )

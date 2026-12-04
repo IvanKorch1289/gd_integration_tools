@@ -2,9 +2,6 @@ from __future__ import annotations
 
 from typing import TYPE_CHECKING, Any
 
-if TYPE_CHECKING:
-    pass  # cross-mixin / state attrs declared below
-
 from src.backend.core.logging import get_logger
 
 logger = get_logger(__name__)
@@ -33,7 +30,6 @@ Mixin не имеет ``__init__`` — relies on facade's ``__init__`` для ``
 * :class:`AuditContextMixin` — :mod:`core.ai.gateway_audit_mixin`.
 """
 
-from typing import TYPE_CHECKING
 
 from src.backend.core.ai.errors import GuardResult
 from src.backend.core.ai.gateway_models import AIResponse

@@ -21,14 +21,9 @@ Diagnostic command (``diagnose``) ОСТАЁТСЯ в manage.py — он big eno
 
 from __future__ import annotations
 
-from typing import TYPE_CHECKING
-
 import typer
 
 from src.backend.cli._bootstrap import bootstrap
-
-if TYPE_CHECKING:
-    pass
 
 
 def health() -> None:

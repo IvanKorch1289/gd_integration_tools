@@ -33,9 +33,6 @@ from src.backend.infrastructure.clients.base_connector import HealthResult
 from src.backend.infrastructure.sources._lifecycle import graceful_cancel
 from src.backend.infrastructure.sources.email_utils import parse_email
 
-if TYPE_CHECKING:
-    pass
-
 __all__ = ("EmailSource", "EmailSourceConfig")
 
 logger = get_logger("infrastructure.sources.email")

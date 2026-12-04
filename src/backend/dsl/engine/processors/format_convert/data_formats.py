@@ -28,7 +28,7 @@ from __future__ import annotations
 import csv
 import io
 import json
-from typing import TYPE_CHECKING, Any
+from typing import Any
 
 # D-AUDIT-103 — defusedxml drop-in удалён: dead ``_xml_to_dict_stdlib``
 # (ранее вызывала ``ET.fromstring`` — XXE-unsafe через stdlib ElementTree)
@@ -40,9 +40,6 @@ from typing import TYPE_CHECKING, Any
 from xml.etree import (
     ElementTree as ET,  # nosec B405 — read-only well-formed XML parsing (no external feeds), serialization-only (safe)
 )
-
-if TYPE_CHECKING:
-    pass
 
 # ── Stdlib helpers (no external deps) ─────────────────────────────────
 

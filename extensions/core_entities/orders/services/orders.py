@@ -11,7 +11,7 @@ shim и эмитит DeprecationWarning.
 from __future__ import annotations
 
 import importlib
-from typing import TYPE_CHECKING, Any
+from typing import Any
 
 from fastapi import status
 from pydantic import BaseModel
@@ -22,22 +22,16 @@ from extensions.core_entities.orders.schemas.route import (
     OrderSchemaOut,
     OrderVersionSchemaOut,
 )
+from src.backend.core.api import BaseService, NotFoundError
 from src.backend.core.decorators.caching import response_cache
-from src.backend.core.di.providers import (  # D-AUDIT-9601 fix
-    get_s3_service_provider,
-)
-from src.backend.core.api import NotFoundError
+from src.backend.core.di.providers import get_s3_service_provider  # D-AUDIT-9601 fix
 from src.backend.core.integrations.skb import APISKBService, get_skb_service
 from src.backend.core.interfaces.order_storage import OrderStorageProtocol
 from src.backend.core.interfaces.repositories import (
     FileRepositoryProtocol,
     OrderRepositoryProtocol,
 )
-from src.backend.core.api import BaseService
 from src.backend.schemas.base import BaseSchema
-
-if TYPE_CHECKING:
-    pass
 
 __all__ = ("OrderService", "get_order_service")
 

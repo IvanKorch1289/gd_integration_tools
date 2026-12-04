@@ -11,16 +11,11 @@ from __future__ import annotations
 
 import time
 from dataclasses import dataclass, field
-from typing import TYPE_CHECKING, Any
+from typing import Any
 from uuid import uuid4
 
 from src.backend.core.di.app_state import app_state_singleton
 from src.backend.core.logging import get_logger
-
-if TYPE_CHECKING:
-    # Имя резолвится в runtime через module-level __getattr__
-    # (_LAZY_MAP внизу файла); TYPE_CHECKING-импорт — статика для mypy.
-    pass
 
 __all__ = ("ReportSchedule", "ScheduledReportsService", "get_reports_service")
 

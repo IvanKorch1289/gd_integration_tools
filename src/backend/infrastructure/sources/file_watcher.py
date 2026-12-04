@@ -14,16 +14,13 @@ import time
 from collections.abc import AsyncIterator, Callable, Sequence
 from dataclasses import dataclass, field
 from pathlib import Path
-from typing import TYPE_CHECKING, Literal
+from typing import Literal
 
 from watchfiles import Change
 
 from src.backend.core.interfaces.source import EventCallback, SourceKind
 from src.backend.core.utils.task_registry import get_task_registry
 from src.backend.infrastructure.clients.base_connector import HealthResult
-
-if TYPE_CHECKING:
-    pass
 
 
 @dataclass

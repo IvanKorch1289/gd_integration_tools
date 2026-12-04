@@ -12,7 +12,7 @@ from __future__ import annotations
 
 import asyncio
 from collections.abc import Awaitable, Callable
-from typing import TYPE_CHECKING, Any
+from typing import Any
 
 from src.backend.core.logging import get_logger
 from src.backend.entrypoints.http3.asgi_bridge import (
@@ -20,9 +20,6 @@ from src.backend.entrypoints.http3.asgi_bridge import (
     build_http_scope,
 )
 from src.backend.entrypoints.http3.config import Http3ServerConfig
-
-if TYPE_CHECKING:  # pragma: no cover
-    pass
 
 logger = get_logger(__name__)
 

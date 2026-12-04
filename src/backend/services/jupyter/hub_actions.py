@@ -24,7 +24,7 @@ from __future__ import annotations
 import base64
 import binascii
 from dataclasses import asdict
-from typing import TYPE_CHECKING, Any
+from typing import Any
 
 from src.backend.core.logging import get_logger
 from src.backend.services.jupyter.hub_run_orchestrator import (
@@ -32,9 +32,6 @@ from src.backend.services.jupyter.hub_run_orchestrator import (
     HubRunResult,
     run_hub_notebook,
 )
-
-if TYPE_CHECKING:
-    pass  # ActionHandlerSpec resolved via module-level __getattr__ proxy
 
 _logger = get_logger("services.jupyter.hub_actions")
 

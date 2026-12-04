@@ -13,13 +13,9 @@ Backward-compat: ``from src.backend.services.core.base import BaseService`` work
 
 from __future__ import annotations
 
+from contextlib import asynccontextmanager as asynccontextmanager
 from typing import TYPE_CHECKING as TYPE_CHECKING
 from typing import Any as Any
-
-if TYPE_CHECKING:
-    pass
-
-from contextlib import asynccontextmanager as asynccontextmanager
 
 from src.backend.core.errors import NotFoundError as NotFoundError
 from src.backend.core.errors import ServiceError as ServiceError

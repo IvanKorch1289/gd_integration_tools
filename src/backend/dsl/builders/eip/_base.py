@@ -6,11 +6,6 @@ Split god-file eip.py (1354 LOC) на 8 per-domain модулей:
 
 from __future__ import annotations
 
-from typing import TYPE_CHECKING
-
-if TYPE_CHECKING:
-    pass
-
 __all__ = ("EIPMixinBase",)
 
 

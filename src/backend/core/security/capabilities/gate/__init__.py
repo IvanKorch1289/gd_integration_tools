@@ -25,18 +25,6 @@ from src.backend.core.security.capabilities.errors import (
     CapabilityNotFoundError,
     CapabilitySupersetError,
 )
-from src.backend.core.security.capabilities.models import CapabilityRef as CapabilityRef
-from src.backend.core.security.capabilities.policy import (
-    CapabilityPolicy as CapabilityPolicy,
-)
-from src.backend.core.security.capabilities.vocabulary import (
-    CapabilityVocabulary,
-    build_default_vocabulary,
-)
-
-if TYPE_CHECKING:
-    pass
-
 from src.backend.core.security.capabilities.gate.audit_mixin import AuditMixin  # MRO
 from src.backend.core.security.capabilities.gate.cache_mixin import CacheMixin  # MRO
 from src.backend.core.security.capabilities.gate.check_mixin import CheckMixin  # MRO
@@ -45,6 +33,14 @@ from src.backend.core.security.capabilities.gate.check_tenant_mixin import (
 )
 from src.backend.core.security.capabilities.gate.declaration_mixin import (
     DeclarationMixin,  # MRO
+)
+from src.backend.core.security.capabilities.models import CapabilityRef as CapabilityRef
+from src.backend.core.security.capabilities.policy import (
+    CapabilityPolicy as CapabilityPolicy,
+)
+from src.backend.core.security.capabilities.vocabulary import (
+    CapabilityVocabulary,
+    build_default_vocabulary,
 )
 
 __all__ = (

@@ -6,12 +6,9 @@
 from __future__ import annotations
 
 from collections.abc import Awaitable, Callable
-from typing import TYPE_CHECKING, Any, TypedDict
+from typing import Any, TypedDict
 
 from src.backend.core.logging import get_logger
-
-if TYPE_CHECKING:
-    pass
 
 _lra_logger = get_logger("dsl.saga_lra_processor")
 

@@ -1,12 +1,7 @@
 from __future__ import annotations
 
-from typing import TYPE_CHECKING, Any
-
-if TYPE_CHECKING:
-    pass
-
 import re
-from typing import Final
+from typing import Any, Final
 
 from src.backend.core.enums.external_db import ExternalDBObjectMeta
 from src.backend.core.errors import DatabaseError

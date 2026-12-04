@@ -33,9 +33,6 @@ from typing import TYPE_CHECKING, Any
 
 import pytest
 
-if TYPE_CHECKING:
-    pass
-
 __all__ = (
     "KeycloakContext",
     "keycloak_container",

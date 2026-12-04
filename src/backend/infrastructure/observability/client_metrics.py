@@ -29,13 +29,9 @@ from contextlib import AbstractAsyncContextManager as AsyncContextManager
 from contextlib import asynccontextmanager
 
 logger = logging.getLogger(__name__)
-from typing import TYPE_CHECKING, Final, Literal
+from typing import Final, Literal
 
 from src.backend.core.utils.metrics_registry import metrics_registry
-
-if TYPE_CHECKING:
-    pass
-
 
 Outcome = Literal["success", "error", "timeout", "circuit_open"]
 PoolState = Literal["active", "idle", "waiting", "max"]

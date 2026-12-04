@@ -15,12 +15,6 @@ from __future__ import annotations
 
 from typing import TYPE_CHECKING as TYPE_CHECKING
 
-if TYPE_CHECKING:
-    pass
-from typing import TYPE_CHECKING as TYPE_CHECKING
-
-if TYPE_CHECKING:
-    pass
 from src.backend.dsl.builders.integration_core.ai_mixin import (
     AiOpsMixin,  # MRO as AiOpsMixin  # MRO
 )

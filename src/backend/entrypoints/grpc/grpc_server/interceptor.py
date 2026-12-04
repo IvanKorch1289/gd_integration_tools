@@ -5,12 +5,9 @@ Classes: AuthInterceptor.
 
 from __future__ import annotations
 
-from typing import TYPE_CHECKING, Any
+from typing import Any
 
 import grpc
-
-if TYPE_CHECKING:
-    pass
 
 from src.backend.core.di.providers import get_grpc_logger_provider
 

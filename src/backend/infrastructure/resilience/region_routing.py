@@ -220,9 +220,6 @@ class RegionRouter:
 # Health checking
 # ---------------------------------------------------------------------------
 
-if TYPE_CHECKING:
-    pass
-
 
 # RegionHealthChecker extracted to region_health.py
 # (per master prompt v8 P2-6 — Strategy pattern split). Re-export

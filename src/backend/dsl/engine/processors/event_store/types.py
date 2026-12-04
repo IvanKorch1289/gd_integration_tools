@@ -11,12 +11,9 @@ import time
 import uuid
 from dataclasses import dataclass, field
 from enum import StrEnum
-from typing import TYPE_CHECKING, Any
+from typing import Any
 
 from src.backend.core.logging import get_logger
-
-if TYPE_CHECKING:
-    pass
 
 _log = get_logger(__name__)
 

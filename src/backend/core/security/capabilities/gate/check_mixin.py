@@ -29,7 +29,7 @@ backward-compat MRO.
 from __future__ import annotations
 
 from collections.abc import Callable
-from typing import TYPE_CHECKING, Final
+from typing import Final
 
 from src.backend.core.security.capabilities.errors import CapabilityDeniedError
 from src.backend.core.security.capabilities.gate._protocol import (
@@ -39,9 +39,6 @@ from src.backend.core.security.capabilities.gate.check_tenant_mixin import (
     CheckTenantMixin,
 )
 from src.backend.core.security.capabilities.tenant import SYSTEM_TENANT_ID
-
-if TYPE_CHECKING:
-    pass
 
 AuditCallback = Callable[[dict[str, object]], None]
 """Подпись audit-callback'а: принимает event dict, ничего не возвращает."""

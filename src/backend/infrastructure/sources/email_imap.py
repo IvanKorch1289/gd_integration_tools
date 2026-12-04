@@ -38,8 +38,6 @@ from src.backend.infrastructure.clients.base_connector import HealthResult
 
 __all__ = ("EmailIMAPSource", "EmailMessage")
 
-if TYPE_CHECKING:
-    pass
 
 logger = get_logger("infrastructure.sources.email_imap")
 

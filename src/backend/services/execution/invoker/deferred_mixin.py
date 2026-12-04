@@ -1,9 +1,6 @@
 from __future__ import annotations
 
-from typing import TYPE_CHECKING, Any
-
-if TYPE_CHECKING:
-    pass  # cross-mixin / state attrs declared below
+from typing import Any
 
 from src.backend.services.execution.invoker.helpers import _run_deferred_job
 

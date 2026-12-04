@@ -15,13 +15,9 @@ Backward-compat: ``from src.backend.services.io.external_database import Externa
 
 from __future__ import annotations
 
+import re
 from typing import TYPE_CHECKING as TYPE_CHECKING
 from typing import Any as Any
-
-if TYPE_CHECKING:
-    pass
-
-import re
 from typing import Final as Final
 
 from src.backend.core.logging import get_logger as get_logger

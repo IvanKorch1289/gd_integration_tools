@@ -20,11 +20,6 @@ from typing import TYPE_CHECKING as TYPE_CHECKING
 from typing import Any as Any
 
 if TYPE_CHECKING:
-    pass
-
-from typing import TYPE_CHECKING as TYPE_CHECKING
-
-if TYPE_CHECKING:
     from collections.abc import Iterable
 
     from src.backend.core.ai.policy.spec import ToolsSpec

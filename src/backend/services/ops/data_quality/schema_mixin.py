@@ -1,9 +1,6 @@
 from __future__ import annotations
 
-from typing import TYPE_CHECKING, Any
-
-if TYPE_CHECKING:  # D-AUDIT-803: canonical DQ types live in __init__.py
-    pass
+from typing import Any
 
 """Data Quality Monitor — авто-детект схемы + аномалии.
 

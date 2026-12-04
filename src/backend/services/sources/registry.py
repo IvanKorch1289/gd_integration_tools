@@ -13,15 +13,10 @@
 
 from __future__ import annotations
 
-from typing import TYPE_CHECKING
-
 from src.backend.core.di import app_state_singleton
 from src.backend.core.interfaces.sink import Sink
 from src.backend.core.interfaces.source import Source
 from src.backend.core.logging import get_logger
-
-if TYPE_CHECKING:
-    pass
 
 __all__ = ("SinkRegistry", "SourceRegistry", "get_sink_registry", "get_source_registry")
 

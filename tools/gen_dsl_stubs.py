@@ -36,12 +36,9 @@ import types
 import typing
 from dataclasses import dataclass
 from pathlib import Path
-from typing import TYPE_CHECKING, Any, ForwardRef, get_args, get_origin
+from typing import Any, ForwardRef, get_args, get_origin
 
 from jinja2 import Environment, FileSystemLoader, StrictUndefined
-
-if TYPE_CHECKING:
-    pass
 
 _TEMPLATE_DIR = Path(__file__).resolve().parent / "templates"
 _TEMPLATE_NAME = "dsl_stub.pyi.j2"
@@ -228,7 +225,7 @@ def _get_module_namespace(module_name: str) -> dict[str, Any]:
                                         ns[imp] = importlib.import_module(
                                             from_module
                                         ).__dict__[imp]
-                                    except (KeyError, ImportError):
+                                    except KeyError, ImportError:
                                         pass
                         i += 1
                     break  # Only handle first TYPE_CHECKING block
@@ -401,7 +398,7 @@ def _build_signature(
     """Вернуть ``(formatted_signature, return_type)``."""
     try:
         sig = inspect.signature(method)
-    except (ValueError, TypeError):
+    except ValueError, TypeError:
         return "(*args: Any, **kwargs: Any)", "Any"
     parts: list[str] = []
     has_self = False
@@ -881,7 +878,7 @@ def _format_with_ruff(content: str) -> str:
             timeout=60,
             check=False,
         )
-    except (OSError, subprocess.SubprocessError):
+    except OSError, subprocess.SubprocessError:
         return content
     if result.returncode != 0 or not result.stdout:
         return content

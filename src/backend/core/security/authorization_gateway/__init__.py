@@ -14,14 +14,10 @@ Backward-compat: ``from src.backend.core.security.authorization_gateway import A
 
 from __future__ import annotations
 
-from typing import TYPE_CHECKING as TYPE_CHECKING
-from typing import Any as Any
-
-if TYPE_CHECKING:
-    pass
-
 import uuid
 from collections.abc import Sequence as Sequence
+from typing import TYPE_CHECKING as TYPE_CHECKING
+from typing import Any as Any
 
 from src.backend.core.interfaces.capability_gateway import (
     CapabilityGatewayProtocol as CapabilityGatewayProtocol,

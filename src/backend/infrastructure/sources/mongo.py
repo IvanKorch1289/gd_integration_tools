@@ -21,14 +21,11 @@ import time
 from collections.abc import AsyncIterator
 from dataclasses import dataclass, field
 from datetime import UTC, datetime
-from typing import TYPE_CHECKING, Any, Literal
+from typing import Any, Literal
 
 from src.backend.core.interfaces.source import SourceEvent, SourceKind
 from src.backend.core.logging import get_logger
 from src.backend.infrastructure.clients.base_connector import HealthResult
-
-if TYPE_CHECKING:
-    pass
 
 __all__ = ("MongoChangeEvent", "MongoSource", "MongoSourceConfig")
 

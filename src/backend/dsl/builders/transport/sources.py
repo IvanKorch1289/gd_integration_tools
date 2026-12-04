@@ -6,10 +6,7 @@ MRO composition: TransportMixin → SourcesMixin → ExternalMixin → ProxyMixi
 
 from __future__ import annotations
 
-from typing import TYPE_CHECKING, Any, Self
-
-if TYPE_CHECKING:
-    pass
+from typing import Any, Self
 
 from src.backend.dsl.builders._protocol import _RouteBuilderProtocol
 

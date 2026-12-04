@@ -34,12 +34,9 @@ from __future__ import annotations
 
 import asyncio
 from dataclasses import dataclass, field
-from typing import TYPE_CHECKING, Any, Final
+from typing import Any, Final
 
 from src.backend.core.logging import get_logger
-
-if TYPE_CHECKING:
-    pass
 
 __all__ = (
     "DEFAULT_THRESHOLDS",

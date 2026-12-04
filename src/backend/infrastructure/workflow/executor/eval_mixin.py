@@ -1,12 +1,7 @@
 from __future__ import annotations
 
-from typing import TYPE_CHECKING, Any
-
-if TYPE_CHECKING:
-    pass
-
 from collections.abc import Callable
-from typing import Literal
+from typing import Any, Literal
 
 from src.backend.core.logging import get_logger
 from src.backend.infrastructure.workflow.pg_runner_internals import WorkflowState

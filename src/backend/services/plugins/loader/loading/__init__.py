@@ -14,10 +14,6 @@ from __future__ import annotations
 
 from typing import TYPE_CHECKING as TYPE_CHECKING
 
-if TYPE_CHECKING:
-    pass
-
-
 from src.backend.services.plugins.loader.loading.frontend_mixin import (
     FrontendMixin,  # MRO
 )

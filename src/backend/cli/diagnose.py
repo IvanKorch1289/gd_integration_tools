@@ -19,16 +19,13 @@ NOT @app.command() decorated здесь — manage.py imports + decorates для
 
 from __future__ import annotations
 
-from typing import TYPE_CHECKING, Any
+from typing import Any
 
 import typer
 
 from src.backend.cli._bootstrap import (
     bootstrap,  # type: ignore[import-not-found,attr-defined]
 )
-
-if TYPE_CHECKING:
-    pass
 
 
 def diagnose(

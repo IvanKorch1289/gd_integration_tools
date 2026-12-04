@@ -1,6 +1,6 @@
 from __future__ import annotations
 
-from typing import TYPE_CHECKING, Any, Self
+from typing import Any, Self
 
 from src.backend.dsl.workflow.builder._protocol import _WorkflowBuilderProtocol
 from src.backend.dsl.workflow.spec import (
@@ -8,9 +8,6 @@ from src.backend.dsl.workflow.spec import (
     CallFunctionDeclaration,
     RetryPolicy,
 )
-
-if TYPE_CHECKING:
-    pass
 
 
 class SlaMixin(_WorkflowBuilderProtocol):

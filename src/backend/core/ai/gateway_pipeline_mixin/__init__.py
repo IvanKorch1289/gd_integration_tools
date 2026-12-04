@@ -14,9 +14,6 @@ from __future__ import annotations
 
 from typing import TYPE_CHECKING as TYPE_CHECKING
 
-if TYPE_CHECKING:
-    pass
-
 """PipelineStepsMixin для :class:`AIGateway` (S38 P1.1b, v9 P1 split).
 
 Извлечено из ``core/ai/gateway.py`` в рамках T-P1.1b (v9 P1 God-объекты
@@ -40,11 +37,6 @@ Mixin не имеет ``__init__`` — relies on facade's ``__init__`` для ``
 * :class:`AIGateway` — :mod:`core.ai.gateway` (ADR-NEW-19);
 * :class:`AuditContextMixin` — :mod:`core.ai.gateway_audit_mixin`.
 """
-
-from typing import TYPE_CHECKING as TYPE_CHECKING
-
-if TYPE_CHECKING:
-    pass
 
 
 from src.backend.core.ai.gateway_pipeline_mixin.input_mixin import InputMixin  # MRO

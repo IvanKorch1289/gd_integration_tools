@@ -10,14 +10,9 @@ Re-export из gate/__init__.py для backward-compat через CheckMixin
 
 from __future__ import annotations
 
-from typing import TYPE_CHECKING
-
 from src.backend.core.security.capabilities.gate._protocol import (
     _CapabilityGateProtocol,
 )
-
-if TYPE_CHECKING:
-    pass
 
 
 class CheckTenantMixin(_CapabilityGateProtocol):

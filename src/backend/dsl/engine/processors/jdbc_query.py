@@ -31,7 +31,7 @@ ADR-0418: лимит выборки применяется **до** матери
 
 from __future__ import annotations
 
-from typing import TYPE_CHECKING, Any, ClassVar
+from typing import Any, ClassVar
 
 from sqlalchemy import text
 
@@ -54,10 +54,6 @@ from src.backend.dsl.engine.processors.base import (
     emit_data_access_audit,
     handle_processor_error,
 )
-
-if TYPE_CHECKING:
-    pass
-
 
 __all__ = ("JdbcQueryProcessor",)
 

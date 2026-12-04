@@ -1,9 +1,6 @@
 from __future__ import annotations
 
-from typing import TYPE_CHECKING, Any
-
-if TYPE_CHECKING:
-    pass  # cross-mixin / state attrs declared below
+from typing import Any
 
 """Реализация Invoker (W22.1 + W22.2/W22.3 + Этап B расширения).
 

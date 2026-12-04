@@ -31,7 +31,7 @@ from __future__ import annotations
 
 import os
 import warnings
-from typing import TYPE_CHECKING, Any
+from typing import Any
 
 from src.backend.core.logging import get_logger
 from src.backend.core.types.side_effect import SideEffectKind
@@ -45,9 +45,6 @@ from src.backend.dsl.engine.processors.base import BaseProcessor, run_gated_step
 from src.backend.dsl.engine.processors.rpa.operations.filtereddirectoryscanprocessor import (
     FilteredDirectoryScanProcessor,
 )
-
-if TYPE_CHECKING:
-    pass
 
 __all__ = ("DirectoryScanProcessor",)
 

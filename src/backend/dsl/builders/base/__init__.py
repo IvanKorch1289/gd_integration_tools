@@ -18,8 +18,6 @@ from typing import TYPE_CHECKING as TYPE_CHECKING
 from typing import Any as Any
 from typing import Self as Self
 
-if TYPE_CHECKING:
-    pass
 from src.backend.dsl.builders.agent_dsl import AgentDSLMixin as AgentDSLMixin
 from src.backend.dsl.builders.ai_rpa import AIRPAMixin as AIRPAMixin
 from src.backend.dsl.builders.base.compliance_mixin import ComplianceMixin  # MRO

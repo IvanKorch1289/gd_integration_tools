@@ -21,9 +21,6 @@ from typing import TYPE_CHECKING as TYPE_CHECKING
 from typing import Any as Any
 from typing import Literal as Literal
 
-if TYPE_CHECKING:
-    pass
-
 from src.backend.core.domain.models.workflow_event import (
     WorkflowEventType as WorkflowEventType,
 )

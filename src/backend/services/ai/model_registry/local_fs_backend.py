@@ -18,7 +18,7 @@ import asyncio
 import json as stdlib_json
 from datetime import UTC, datetime
 from pathlib import Path
-from typing import TYPE_CHECKING, Any, Literal
+from typing import Any, Literal
 
 import orjson as json
 
@@ -27,9 +27,6 @@ from src.backend.services.ai.model_registry.adapter import (
     ModelRecord,
     ModelRegistryAdapter,
 )
-
-if TYPE_CHECKING:
-    pass
 
 __all__ = ("LocalFSModelRegistry",)
 

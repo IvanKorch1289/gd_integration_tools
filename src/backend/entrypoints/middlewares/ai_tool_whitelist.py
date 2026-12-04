@@ -18,12 +18,8 @@ Spec: см. Master Prompt §3.3 / Plan S-3 (→).
 """
 
 import json
-from typing import TYPE_CHECKING
 
 from starlette.types import ASGIApp, Receive, Scope, Send
-
-if TYPE_CHECKING:
-    pass
 
 __all__ = ("AIToolWhitelistMiddleware",)
 

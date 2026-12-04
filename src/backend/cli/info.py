@@ -21,14 +21,9 @@ NOT @app.command() decorated здесь — manage.py imports + decorates для
 
 from __future__ import annotations
 
-from typing import TYPE_CHECKING
-
 import typer
 
 from src.backend.cli._bootstrap import bootstrap
-
-if TYPE_CHECKING:
-    pass
 
 
 def routes() -> None:

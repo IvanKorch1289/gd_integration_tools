@@ -23,14 +23,11 @@ Subset-проверка (route ⊆ plugins ∪ core_public) реализован
 from __future__ import annotations
 
 from collections.abc import Callable
-from typing import TYPE_CHECKING, Final
+from typing import Final
 
 from src.backend.core.security.capabilities.gate._protocol import (
     _CapabilityGateProtocol,
 )
-
-if TYPE_CHECKING:
-    pass
 
 AuditCallback = Callable[[dict[str, object]], None]
 """Подпись audit-callback'а: принимает event dict, ничего не возвращает."""

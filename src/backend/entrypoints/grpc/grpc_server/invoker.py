@@ -6,16 +6,11 @@ Classes: InvokerGRPCServicer.
 from __future__ import annotations
 
 import uuid
-from typing import TYPE_CHECKING
 
 import orjson
 
-from src.backend.core.serialization.msgspec_hotpath import encode_json
-
-if TYPE_CHECKING:
-    pass
-
 from src.backend.core.di.providers import get_grpc_logger_provider
+from src.backend.core.serialization.msgspec_hotpath import encode_json
 from src.backend.entrypoints.grpc.grpc_server._safe_error import _safe_error
 from src.backend.entrypoints.grpc.protobuf.invoker_pb2 import (  # type: ignore
     InvokeResponse as InvokerInvokeResponse,

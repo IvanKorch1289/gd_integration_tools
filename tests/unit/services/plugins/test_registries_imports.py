@@ -21,7 +21,6 @@ from __future__ import annotations
 import ast
 import re
 from pathlib import Path
-from typing import TYPE_CHECKING
 
 from src.backend.services.plugins import ActionRegistryAdapter, ProcessorRegistryAdapter
 
@@ -267,7 +266,3 @@ def _counter(items: list[str]) -> dict[str, int]:
 
 
 # ── TYPE_CHECKING smoke (не мешает runtime, но проверяет совместимость)
-
-
-if TYPE_CHECKING:
-    pass  # nothing — TC-блок сюда намеренно не дублируем

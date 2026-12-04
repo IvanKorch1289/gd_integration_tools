@@ -22,15 +22,11 @@ keep working unchanged.
 from __future__ import annotations
 
 from contextlib import asynccontextmanager
-from typing import TYPE_CHECKING
 
 from fastapi import FastAPI
 
 from src.backend.core.logging import get_logger
 from src.backend.core.utils.task_registry import get_task_registry
-
-if TYPE_CHECKING:
-    pass
 
 # Re-export for backward compat (cutover test references this).
 from src.backend.plugins.composition.lifecycle.startup import (

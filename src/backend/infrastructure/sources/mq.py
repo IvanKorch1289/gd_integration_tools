@@ -15,16 +15,13 @@ from __future__ import annotations
 
 import asyncio
 from datetime import UTC, datetime
-from typing import TYPE_CHECKING, Any, Literal
+from typing import Any, Literal
 
 from src.backend.core.interfaces.source import EventCallback, SourceEvent, SourceKind
 from src.backend.core.logging import get_logger
 from src.backend.core.resilience.connector_breaker import with_breaker
 from src.backend.core.security.connector_auth import check_source_capability
 from src.backend.infrastructure.clients.base_connector import HealthResult
-
-if TYPE_CHECKING:
-    pass
 
 __all__ = ("MQSource", "MQTransport")
 

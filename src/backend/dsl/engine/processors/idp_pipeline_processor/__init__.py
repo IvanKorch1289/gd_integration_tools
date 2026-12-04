@@ -9,13 +9,6 @@ from __future__ import annotations
 
 from typing import TYPE_CHECKING as TYPE_CHECKING
 
-if TYPE_CHECKING:
-    pass
-from typing import TYPE_CHECKING as TYPE_CHECKING
-
-if TYPE_CHECKING:
-    pass
-
 # ─── Constants & defaults ──────────────────────────────────────────────
 
 _VALID_TYPES: frozenset[str] = frozenset({"invoice", "contract", "receipt", "other"})

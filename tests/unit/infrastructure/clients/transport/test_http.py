@@ -8,18 +8,12 @@ Top-3 deep coverage (W? — worst-coverage lift):
 
 from __future__ import annotations
 
-from typing import TYPE_CHECKING
-
 import httpx
 import pytest
 from hypothesis import given, settings
 from hypothesis import strategies as st
 
 from src.backend.infrastructure.clients.transport.http import HttpClient
-
-if TYPE_CHECKING:
-    pass
-
 
 # ── Module imports ─────────────────────────────────────────────────
 

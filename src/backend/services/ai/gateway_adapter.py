@@ -51,13 +51,10 @@ fail-open. Адаптер делает связь явной, и использ�
 from __future__ import annotations
 
 from collections.abc import Awaitable, Callable
-from typing import TYPE_CHECKING, Any, cast
+from typing import Any, cast
 
 from src.backend.core.ai import AIGateway, AIRequest
 from src.backend.core.interfaces.capability_gateway import CapabilityGatewayProtocol
-
-if TYPE_CHECKING:
-    pass
 
 __all__ = (
     "AIGatewayAdapter",

@@ -2,17 +2,12 @@ from __future__ import annotations
 
 import logging
 from dataclasses import dataclass, field
-from typing import TYPE_CHECKING, Any
+from typing import Any
 
 from src.backend.dsl.commands.registry import (
     ActionHandlerRegistry,
     action_handler_registry,
 )
-
-if TYPE_CHECKING:
-    # Только для type-checker; реальный импорт ленивый, чтобы не
-    # создавать циклическую зависимость ``core.auth → dsl``.
-    pass
 
 __all__ = ("ExecutionContext",)
 

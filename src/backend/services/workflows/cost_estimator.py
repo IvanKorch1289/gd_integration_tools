@@ -21,17 +21,13 @@ from __future__ import annotations
 from dataclasses import dataclass, field
 from datetime import UTC
 from decimal import Decimal
-from typing import TYPE_CHECKING, Any
+from typing import Any
 
 from src.backend.core.logging import get_logger
 
 __all__ = ("CostEstimate", "LLMCostBreakdown", "WorkflowCostEstimator")
 
 _logger = get_logger("services.workflows.cost_estimator")
-
-
-if TYPE_CHECKING:  # pragma: no cover
-    pass
 
 
 @dataclass(frozen=True, slots=True)

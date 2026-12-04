@@ -1,4 +1,4 @@
-from typing import TYPE_CHECKING, Any
+from typing import Any
 
 from fastapi import HTTPException, Request
 
@@ -10,9 +10,6 @@ from src.backend.core.di.providers import (
 )
 from src.backend.core.state.runtime import disabled_feature_flags
 from src.backend.core.svcs_registry import list_services as _list_services
-
-if TYPE_CHECKING:
-    pass
 
 # 2 services → dsl imports converted to lazy __getattr__ proxy.
 # action_handler_registry и route_registry — глобальные singleton registries,

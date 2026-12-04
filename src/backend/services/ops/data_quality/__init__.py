@@ -25,9 +25,6 @@ from enum import StrEnum as StrEnum
 from typing import TYPE_CHECKING as TYPE_CHECKING
 from typing import Any as Any
 
-if TYPE_CHECKING:
-    pass
-
 # Module-alias imports — нужны для post-load injection (см. ниже).
 # Mixins грузятся ДО dataclasses; они используют class identity через
 # globals lookup в method bodies (lazy via ``from __future__ import annotations``).

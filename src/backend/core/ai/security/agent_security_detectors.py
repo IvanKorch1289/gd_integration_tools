@@ -12,7 +12,6 @@ References:
 from __future__ import annotations
 
 import re
-from typing import TYPE_CHECKING
 
 from src.backend.core.ai.security.agent_security_types import (
     _DANGEROUS_SHELL_PATTERNS,
@@ -21,9 +20,6 @@ from src.backend.core.ai.security.agent_security_types import (
     _PROMPT_INJECTION_PATTERNS,
     ThreatLevel,
 )
-
-if TYPE_CHECKING:
-    pass
 
 
 class DangerousCommandDetector:

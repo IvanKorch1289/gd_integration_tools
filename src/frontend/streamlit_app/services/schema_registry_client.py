@@ -16,10 +16,6 @@ from __future__ import annotations
 import difflib
 import json
 from pathlib import Path
-from typing import TYPE_CHECKING
-
-if TYPE_CHECKING:
-    pass
 
 __all__ = ("diff_schemas", "list_schemas", "read_schema", "validate_openapi")
 

@@ -18,13 +18,10 @@ import hashlib
 import math
 from dataclasses import dataclass, field
 from datetime import UTC, datetime
-from typing import TYPE_CHECKING, Any, Literal
+from typing import Any, Literal
 from uuid import uuid4
 
 from src.backend.services.ai.rag.multimodal._tenant import _resolve_effective_tenant_id
-
-if TYPE_CHECKING:
-    pass
 
 __all__ = ("MultimodalEntry", "MultimodalRAGService")
 

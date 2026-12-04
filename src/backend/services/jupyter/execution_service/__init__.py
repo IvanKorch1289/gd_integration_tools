@@ -16,9 +16,6 @@ from __future__ import annotations
 
 from typing import TYPE_CHECKING as TYPE_CHECKING
 
-if TYPE_CHECKING:
-    pass
-
 from src.backend.core.clients.jupyter_hub import JupyterHubClient as JupyterHubClient
 from src.backend.core.config.services.jupyter_hub import (
     JupyterHubSettings as JupyterHubSettings,
