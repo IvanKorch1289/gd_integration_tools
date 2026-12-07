@@ -1,10 +1,7 @@
 """NATSJetStreamSource: durable consumer через NATS JetStream.
 
 Реализует входящий источник поверх NATS JetStream с поддержкой
-durable consumers (pull-модель). Lazy-import ``nats`` — библиотека
-добавляется в pyproject.toml в S3 cutover.
-
-Под feature-flag ``nats_jetstream_dsl`` (default-OFF).
+durable consumers (pull-модель). ``nats`` импортируется лениво.
 """
 
 from __future__ import annotations

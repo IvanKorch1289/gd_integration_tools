@@ -74,9 +74,6 @@ class SourcesMixin(_RouteBuilderProtocol):
         (durable pull consumer). Используется совместно с
         :class:`~src.backend.infrastructure.sources.nats_jetstream.NATSJetStreamSource`.
 
-        Под feature-flag ``nats_jetstream_dsl`` (default-OFF).
-        nats-py добавляется в pyproject.toml в S3 cutover.
-
         Args:
             route_id: Уникальный ID маршрута.
             subject: Subject (тема) NATS JetStream.
@@ -194,9 +191,6 @@ class SourcesMixin(_RouteBuilderProtocol):
         Использует :class:`~src.backend.infrastructure.sinks.nats_jetstream.NATSJetStreamSink`
         через :class:`GenericSinkPublishProcessor`.
 
-        Под feature-flag ``nats_jetstream_dsl`` (default-OFF).
-        nats-py добавляется в pyproject.toml в S3 cutover.
-
         Args:
             subject: Целевой subject (тема) JetStream.
             nats_url: URL NATS-сервера.
@@ -221,9 +215,9 @@ class SourcesMixin(_RouteBuilderProtocol):
             GenericSinkPublishProcessor,
         )
 
-        config: dict[str, Any] = {"nats_url": nats_url, "subject": subject}
+        config: dict[str, Any] = {"nats_url": nats_url, "default_subject": subject}
         if headers:
-            config["headers"] = dict(headers)
+            config["default_headers"] = dict(headers)
 
         return self._add(
             GenericSinkPublishProcessor(

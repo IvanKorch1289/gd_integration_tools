@@ -14,7 +14,9 @@ from src.backend.dsl.engine.context import ExecutionContext
 from src.backend.dsl.engine.exchange import Exchange
 from src.backend.dsl.engine.processors.base import BaseProcessor, handle_processor_error
 
-_GENERIC_SINK_KINDS: set[str] = {"http", "webhook", "file", "email", "s3"}
+_GENERIC_SINK_KINDS: set[str] = {"http", "webhook", "file", "email", "s3", "nats_js"}
+# kind шага → kind фабрики Sink, где имена расходятся.
+_FACTORY_KIND: dict[str, str] = {"email": "mail"}
 
 
 @dataclass(slots=True)
@@ -29,7 +31,7 @@ class GenericSinkPublishProcessor(BaseProcessor):
 
     Args:
         kind: Один из ``"http"`` / ``"webhook"`` / ``"file"`` /
-            ``"email"`` / ``"s3"`` (новые Sink-методы).
+            ``"email"`` / ``"s3"`` / ``"nats_js"`` (новые Sink-методы).
         config: Конкретные параметры Sink-класса (без ``sink_id`` и
             ``kind`` — они выставляются автоматически).
         payload_property: Откуда брать payload (None → ``in_message.body``).
@@ -67,7 +69,7 @@ class GenericSinkPublishProcessor(BaseProcessor):
 
         spec: dict[str, Any] = {
             "sink_id": self.name or f"sink_publish:{self._kind}",
-            "kind": self._kind,
+            "kind": _FACTORY_KIND.get(self._kind, self._kind),
             **self._config,
         }
         try:

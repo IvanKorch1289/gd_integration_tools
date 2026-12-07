@@ -1,11 +1,8 @@
 """NATSJetStreamSink: публикация в NATS JetStream.
 
 Реализует исходящий Sink для публикации сообщений в NATS JetStream.
-Lazy-import ``nats`` — библиотека добавляется в pyproject.toml в S3
-cutover. Без установленной библиотеки ``publish`` возвращает
-``SinkResult(ok=False)`` — graceful как остальные Sink-ы.
-
-Под feature-flag ``nats_jetstream_dsl`` (default-OFF).
+``nats`` импортируется лениво; без установленной библиотеки ``publish``
+возвращает ``SinkResult(ok=False)`` — graceful как остальные Sink-и.
 """
 
 from __future__ import annotations
@@ -45,6 +42,7 @@ class NATSJetStreamSink(Sink):
         nats_url: URL NATS-сервера.
         default_subject: Целевой subject по умолчанию (для ``send``).
         timeout: Таймаут connect/publish в секундах.
+        default_headers: Заголовки NATS-сообщения для ``send`` (опционально).
 
     """
 
@@ -52,6 +50,7 @@ class NATSJetStreamSink(Sink):
     nats_url: str = "nats://localhost:4222"
     default_subject: str = ""
     timeout: float = DEFAULT_SINK_TIMEOUT_S
+    default_headers: dict[str, str] | None = None
     kind: SinkKind = field(default=SinkKind.NATS_JS, init=False)
 
     @with_breaker("nats_js_sink")
@@ -137,7 +136,9 @@ class NATSJetStreamSink(Sink):
         else:
             data = orjson.dumps(payload)
 
-        return await self.publish(self.default_subject, data)
+        return await self.publish(
+            self.default_subject, data, headers=self.default_headers
+        )
 
     async def health(self, mode: Literal["fast", "deep"] = "fast") -> HealthResult:
         """Health: подключение к NATS без публикации (CONNECT/DISCONNECT)."""

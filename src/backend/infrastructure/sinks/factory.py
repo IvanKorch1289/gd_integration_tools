@@ -21,6 +21,7 @@ from src.backend.infrastructure.sinks.grpc_sink import GrpcSink
 from src.backend.infrastructure.sinks.http_sink import HttpSink
 from src.backend.infrastructure.sinks.mq_sink import MqSink
 from src.backend.infrastructure.sinks.mqtt_sink import MqttSink
+from src.backend.infrastructure.sinks.nats_jetstream import NATSJetStreamSink
 from src.backend.infrastructure.sinks.s3_sink import S3Sink
 from src.backend.infrastructure.sinks.sms_sink import SmsSink
 from src.backend.infrastructure.sinks.soap_sink import SoapSink
@@ -81,5 +82,7 @@ def build_sink(spec: Mapping[str, Any]) -> Sink:
             return S3Sink(sink_id=sink_id, **common)
         case SinkKind.SMS:
             return SmsSink(sink_id=sink_id, **common)
+        case SinkKind.NATS_JS:
+            return NATSJetStreamSink(sink_id=sink_id, **common)
         case _:  # pragma: no cover — match покрывает все варианты enum.
             raise ValueError(f"sink {sink_id!r}: неизвестный kind={kind!r}")
