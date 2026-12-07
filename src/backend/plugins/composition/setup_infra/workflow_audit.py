@@ -35,12 +35,16 @@ async def _init_workflow_audit_sink() -> None:
     app_logger = get_logger("application")
     try:
         client = get_clickhouse_client()
+        # src/backend/plugins/composition/setup_infra/ → src/backend/
         migrations_dir = (
-            Path(__file__).resolve().parents[2] / "services" / "audit" / "migrations"
+            Path(__file__).resolve().parents[3] / "services" / "audit" / "migrations"
         )
         ddl_path = migrations_dir / "0010_workflow_audit.sql"
-        if ddl_path.exists():
-            await client.apply_ddl_file(ddl_path)
+        if not ddl_path.is_file():
+            raise FileNotFoundError(
+                f"DDL миграции workflow_audit не найдена: {ddl_path}"
+            )
+        await client.apply_ddl_file(ddl_path)
         writer = ClickHouseBulkWriter(client=client, table="workflow_audit")
         await writer.start()
         sink = WorkflowAuditSink(writer=writer)
