@@ -1,5 +1,3 @@
-from __future__ import annotations
-
 """Wave 1.2 (Roadmap V10): авторегистрация REST-роутов для action'ов.
 
 Цель — устранить дублирование между ``ActionHandlerRegistry`` (DSL/контракт
@@ -40,6 +38,8 @@ ADR-0421: auto-поверхность — универсальный вход к
 endpoint проверяет права: action с ``permissions``/``admin``-префиксом
 требует соответствующего права, иначе HTTP 403 (fail-closed).
 """
+
+from __future__ import annotations
 
 
 import inspect

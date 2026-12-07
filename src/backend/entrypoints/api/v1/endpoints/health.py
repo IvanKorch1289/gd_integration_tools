@@ -1,5 +1,3 @@
-from __future__ import annotations
-
 """Kubernetes probes: liveness, readiness, startup, components (W26.2).
 
 Эндпоинты без аутентификации для оркестратора контейнеров.
@@ -19,6 +17,8 @@ from __future__ import annotations
   ``HealthAggregator``. ``deep`` дополнительно включает per-chain
   состояние из ``ResilienceCoordinator``.
 """
+
+from __future__ import annotations
 
 
 from datetime import UTC, datetime

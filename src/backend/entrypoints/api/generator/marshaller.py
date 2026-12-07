@@ -1,6 +1,6 @@
-from __future__ import annotations
-
 """Request kwargs marshalling for action endpoints."""
+
+from __future__ import annotations
 
 from collections.abc import Awaitable, Callable, Sequence
 from typing import Any

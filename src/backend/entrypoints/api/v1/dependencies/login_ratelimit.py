@@ -1,5 +1,3 @@
-from __future__ import annotations
-
 """Rate limiting dependency для ``POST /auth/login`` (S59 W3).
 
 ADR-0085 Open Item: rate limiting для login endpoint (anti-brute-force).
@@ -27,6 +25,8 @@ ADR-0085 Open Item: rate limiting для login endpoint (anti-brute-force).
     async def login(payload: LoginRequest) -> LoginResponse:
         ...
 """
+
+from __future__ import annotations
 
 
 import asyncio

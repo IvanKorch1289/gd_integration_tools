@@ -1,5 +1,3 @@
-from __future__ import annotations
-
 """Express HTTP-роутер: приём команд и callback от BotX.
 
 Endpoints:
@@ -22,6 +20,8 @@ Endpoints:
 ``express.command.<command_name>`` (если зарегистрирован) или
 ``express.command.default`` (fallback).
 """
+
+from __future__ import annotations
 
 
 from typing import Any

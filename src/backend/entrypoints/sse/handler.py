@@ -1,5 +1,3 @@
-from __future__ import annotations
-
 """Server-Sent Events (SSE) endpoint.
 
 Предоставляет:
@@ -11,6 +9,8 @@ from __future__ import annotations
   в SSE-формате (start → result/error → end). Симметрично
   WS/Webhook/Express.
 """
+
+from __future__ import annotations
 
 import asyncio
 import datetime

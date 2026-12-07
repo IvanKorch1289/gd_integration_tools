@@ -1,5 +1,3 @@
-from __future__ import annotations
-
 """Structlog бэкенд с поддержкой Graylog (GELF).
 
 Структурированное логирование через structlog с автоматической
@@ -13,6 +11,8 @@ from __future__ import annotations
     logger = backend.get_logger("application")
     logger.info("Order created", order_id=123)
 """
+
+from __future__ import annotations
 
 import logging
 import logging.handlers

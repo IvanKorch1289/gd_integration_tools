@@ -1,7 +1,5 @@
 # ruff: noqa: S314 — false positive (controlled pattern)
 
-from __future__ import annotations
-
 """SOAP-сервер: приём и обработка SOAP-запросов через FastAPI.
 
 Принимает XML/SOAP envelope через POST, парсит операцию
@@ -12,6 +10,8 @@ W22 этап B: добавлен ``/soap/invoke`` — единая SOAP-точк
 которая транслирует envelope в :class:`InvocationRequest` и передаёт
 его в :class:`Invoker` (тот же Gateway, что и REST/WS адаптеры).
 """
+
+from __future__ import annotations
 
 from typing import Any
 

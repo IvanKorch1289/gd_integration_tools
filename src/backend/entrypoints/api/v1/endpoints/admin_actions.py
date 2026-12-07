@@ -1,5 +1,3 @@
-from __future__ import annotations
-
 """Admin REST API для Action-Bus (K5 W4).
 
 Эндпоинты предоставляют Streamlit-странице ``50_Action_Bus.py``
@@ -15,6 +13,8 @@ Endpoints (под /api/v1/admin/actions):
 Флаг-охрана: ``feature_flags.admin_marketplace_endpoints == False``
 → 503 Service Unavailable для всех эндпоинтов.
 """
+
+from __future__ import annotations
 
 from typing import Any
 

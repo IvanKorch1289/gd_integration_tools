@@ -1,5 +1,3 @@
-from __future__ import annotations
-
 """Webhook inbound + outbound handler.
 
 Inbound: приём POST-запросов от внешних систем,
@@ -11,6 +9,8 @@ Security (v17):
 - Inbound endpoint валидирует HMAC signature если у подписки есть secret
 - Rate limiting через RedisRateLimiter на all endpoints
 """
+
+from __future__ import annotations
 
 import hashlib
 import hmac
