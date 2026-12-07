@@ -87,7 +87,9 @@ class Sprints2427Flags(BaseSettings):
             "При True все LLM-вызовы проходят через AIGateway.invoke() pipeline "
             "(policy_resolve → sanitize → guards → render → invoke_llm → "
             "output_guards → output_sanitize → audit → cost). При False — "
-            "legacy fallback для экстренных отключений. "
+            "только dev-fallback гибридного адаптера (с warning); "
+            "AIGateway.invoke и production бросают "
+            "AIGatewayEnforcementRequiredError. "
             "default-ON: все callsites обёрнуты."
         ),
     )
