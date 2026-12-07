@@ -3,7 +3,7 @@
     "file": "src/backend/entrypoints/middlewares/webhook_signature.py",
     "full_call": "webhook_signature_missing_secret_total.labels(path_prefix=matched_prefix)",
     "label": "path_prefix",
-    "line": 168,
+    "line": 165,
     "reason": "label 'path_prefix' — verify cardinality. If high (per-tenant, per-user), move to traces/logs.",
     "severity": "WARNING"
   },
@@ -139,7 +139,7 @@
     "file": "src/backend/core/utils/redis_fallback.py",
     "full_call": "redis_fallback_operations_total.labels(op=op, outcome='degraded')",
     "label": "op",
-    "line": 165,
+    "line": 164,
     "reason": "label 'op' — verify cardinality. If high (per-tenant, per-user), move to traces/logs.",
     "severity": "WARNING"
   },
@@ -147,7 +147,7 @@
     "file": "src/backend/core/utils/redis_fallback.py",
     "full_call": "redis_fallback_operations_total.labels(op=op, outcome='degraded')",
     "label": "outcome",
-    "line": 165,
+    "line": 164,
     "reason": "label 'outcome' — verify cardinality. If high (per-tenant, per-user), move to traces/logs.",
     "severity": "WARNING"
   },
@@ -155,7 +155,7 @@
     "file": "src/backend/core/utils/redis_fallback.py",
     "full_call": "redis_fallback_consecutive_failures.labels(op=op)",
     "label": "op",
-    "line": 166,
+    "line": 165,
     "reason": "label 'op' — verify cardinality. If high (per-tenant, per-user), move to traces/logs.",
     "severity": "WARNING"
   },
@@ -163,7 +163,7 @@
     "file": "src/backend/core/utils/redis_fallback.py",
     "full_call": "redis_fallback_operations_total.labels(op='any', outcome='success')",
     "label": "op",
-    "line": 179,
+    "line": 178,
     "reason": "label 'op' — verify cardinality. If high (per-tenant, per-user), move to traces/logs.",
     "severity": "WARNING"
   },
@@ -171,7 +171,7 @@
     "file": "src/backend/core/utils/redis_fallback.py",
     "full_call": "redis_fallback_operations_total.labels(op='any', outcome='success')",
     "label": "outcome",
-    "line": 179,
+    "line": 178,
     "reason": "label 'outcome' — verify cardinality. If high (per-tenant, per-user), move to traces/logs.",
     "severity": "WARNING"
   },
@@ -179,7 +179,7 @@
     "file": "src/backend/core/security/authorization_gateway/__init__.py",
     "full_call": "authz_check_engine_failed_total.labels(engine='casbin')",
     "label": "engine",
-    "line": 302,
+    "line": 291,
     "reason": "label 'engine' — verify cardinality. If high (per-tenant, per-user), move to traces/logs.",
     "severity": "WARNING"
   },
@@ -187,7 +187,7 @@
     "file": "src/backend/core/security/authorization_gateway/__init__.py",
     "full_call": "authz_check_engine_failed_total.labels(engine='opa')",
     "label": "engine",
-    "line": 313,
+    "line": 302,
     "reason": "label 'engine' — verify cardinality. If high (per-tenant, per-user), move to traces/logs.",
     "severity": "WARNING"
   },
@@ -251,7 +251,7 @@
     "file": "src/backend/infrastructure/observability/metrics.py",
     "full_call": "_storage_fallback_counter.labels(chain=chain, operation=operation, severity='write' if is_write else 'read')",
     "label": "chain",
-    "line": 210,
+    "line": 208,
     "reason": "label 'chain' — verify cardinality. If high (per-tenant, per-user), move to traces/logs.",
     "severity": "WARNING"
   },
@@ -259,7 +259,7 @@
     "file": "src/backend/infrastructure/observability/metrics.py",
     "full_call": "_storage_fallback_counter.labels(chain=chain, operation=operation, severity='write' if is_write else 'read')",
     "label": "severity",
-    "line": 210,
+    "line": 208,
     "reason": "label 'severity' — verify cardinality. If high (per-tenant, per-user), move to traces/logs.",
     "severity": "WARNING"
   },
@@ -267,7 +267,7 @@
     "file": "src/backend/infrastructure/observability/metrics.py",
     "full_call": "_storage_quota_violation_counter.labels(plugin=plugin)",
     "label": "plugin",
-    "line": 228,
+    "line": 226,
     "reason": "label 'plugin' — verify cardinality. If high (per-tenant, per-user), move to traces/logs.",
     "severity": "WARNING"
   },
@@ -275,7 +275,7 @@
     "file": "src/backend/infrastructure/observability/metrics.py",
     "full_call": "_pipeline_counter.labels(route_id=route_id, status=status)",
     "label": "route_id",
-    "line": 267,
+    "line": 265,
     "reason": "label 'route_id' — verify cardinality. If high (per-tenant, per-user), move to traces/logs.",
     "severity": "WARNING"
   },
@@ -283,7 +283,7 @@
     "file": "src/backend/infrastructure/observability/metrics.py",
     "full_call": "_cache_hits_counter.labels(backend=backend, key_prefix=key_prefix)",
     "label": "key_prefix",
-    "line": 277,
+    "line": 275,
     "reason": "label 'key_prefix' — verify cardinality. If high (per-tenant, per-user), move to traces/logs.",
     "severity": "WARNING"
   },
@@ -291,7 +291,7 @@
     "file": "src/backend/infrastructure/observability/metrics.py",
     "full_call": "_cache_misses_counter.labels(backend=backend, key_prefix=key_prefix)",
     "label": "key_prefix",
-    "line": 282,
+    "line": 280,
     "reason": "label 'key_prefix' — verify cardinality. If high (per-tenant, per-user), move to traces/logs.",
     "severity": "WARNING"
   },
@@ -299,7 +299,7 @@
     "file": "src/backend/infrastructure/observability/metrics.py",
     "full_call": "_deadline_budget_remaining_histogram.labels(path_prefix=path_prefix, outcome=outcome)",
     "label": "path_prefix",
-    "line": 329,
+    "line": 327,
     "reason": "label 'path_prefix' — verify cardinality. If high (per-tenant, per-user), move to traces/logs.",
     "severity": "WARNING"
   },
@@ -307,7 +307,7 @@
     "file": "src/backend/infrastructure/observability/metrics.py",
     "full_call": "_deadline_budget_remaining_histogram.labels(path_prefix=path_prefix, outcome=outcome)",
     "label": "outcome",
-    "line": 329,
+    "line": 327,
     "reason": "label 'outcome' — verify cardinality. If high (per-tenant, per-user), move to traces/logs.",
     "severity": "WARNING"
   },
@@ -315,7 +315,7 @@
     "file": "src/backend/infrastructure/observability/metrics.py",
     "full_call": "_deadline_budget_expired_at_entry_counter.labels(path_prefix=path_prefix)",
     "label": "path_prefix",
-    "line": 336,
+    "line": 334,
     "reason": "label 'path_prefix' — verify cardinality. If high (per-tenant, per-user), move to traces/logs.",
     "severity": "WARNING"
   },
@@ -323,7 +323,7 @@
     "file": "src/backend/infrastructure/observability/metrics.py",
     "full_call": "_express_sent_counter.labels(bot=bot, status=status)",
     "label": "bot",
-    "line": 341,
+    "line": 339,
     "reason": "label 'bot' — verify cardinality. If high (per-tenant, per-user), move to traces/logs.",
     "severity": "WARNING"
   },
@@ -331,7 +331,7 @@
     "file": "src/backend/infrastructure/observability/metrics.py",
     "full_call": "_express_received_counter.labels(bot=bot, command=command)",
     "label": "bot",
-    "line": 346,
+    "line": 344,
     "reason": "label 'bot' — verify cardinality. If high (per-tenant, per-user), move to traces/logs.",
     "severity": "WARNING"
   },
@@ -339,7 +339,7 @@
     "file": "src/backend/infrastructure/observability/metrics.py",
     "full_call": "_express_received_counter.labels(bot=bot, command=command)",
     "label": "command",
-    "line": 346,
+    "line": 344,
     "reason": "label 'command' — verify cardinality. If high (per-tenant, per-user), move to traces/logs.",
     "severity": "WARNING"
   },
@@ -347,7 +347,7 @@
     "file": "src/backend/infrastructure/observability/metrics.py",
     "full_call": "_express_delivery_histogram.labels(bot=bot)",
     "label": "bot",
-    "line": 351,
+    "line": 349,
     "reason": "label 'bot' — verify cardinality. If high (per-tenant, per-user), move to traces/logs.",
     "severity": "WARNING"
   },
@@ -355,7 +355,7 @@
     "file": "src/backend/infrastructure/observability/metrics.py",
     "full_call": "_ai_tokens_counter.labels(provider=provider, model=model, kind=kind)",
     "label": "provider",
-    "line": 364,
+    "line": 362,
     "reason": "label 'provider' — verify cardinality. If high (per-tenant, per-user), move to traces/logs.",
     "severity": "WARNING"
   },
@@ -363,7 +363,7 @@
     "file": "src/backend/infrastructure/observability/metrics.py",
     "full_call": "_ai_tokens_counter.labels(provider=provider, model=model, kind=kind)",
     "label": "model",
-    "line": 364,
+    "line": 362,
     "reason": "label 'model' — verify cardinality. If high (per-tenant, per-user), move to traces/logs.",
     "severity": "WARNING"
   },
@@ -371,7 +371,7 @@
     "file": "src/backend/infrastructure/observability/metrics.py",
     "full_call": "_ai_semantic_hits_counter.labels(model=model)",
     "label": "model",
-    "line": 369,
+    "line": 367,
     "reason": "label 'model' — verify cardinality. If high (per-tenant, per-user), move to traces/logs.",
     "severity": "WARNING"
   },
@@ -379,7 +379,7 @@
     "file": "src/backend/infrastructure/observability/metrics.py",
     "full_call": "_ai_semantic_misses_counter.labels(model=model)",
     "label": "model",
-    "line": 374,
+    "line": 372,
     "reason": "label 'model' — verify cardinality. If high (per-tenant, per-user), move to traces/logs.",
     "severity": "WARNING"
   },
@@ -387,7 +387,7 @@
     "file": "src/backend/infrastructure/observability/metrics.py",
     "full_call": "_queue_lag_gauge.labels(queue=queue, consumer_group=consumer_group)",
     "label": "queue",
-    "line": 394,
+    "line": 392,
     "reason": "label 'queue' — verify cardinality. If high (per-tenant, per-user), move to traces/logs.",
     "severity": "WARNING"
   },
@@ -395,7 +395,7 @@
     "file": "src/backend/infrastructure/observability/metrics.py",
     "full_call": "_queue_lag_gauge.labels(queue=queue, consumer_group=consumer_group)",
     "label": "consumer_group",
-    "line": 394,
+    "line": 392,
     "reason": "label 'consumer_group' — verify cardinality. If high (per-tenant, per-user), move to traces/logs.",
     "severity": "WARNING"
   },
@@ -403,7 +403,7 @@
     "file": "src/backend/infrastructure/observability/metrics.py",
     "full_call": "_queue_dlq_gauge.labels(queue=queue)",
     "label": "queue",
-    "line": 399,
+    "line": 397,
     "reason": "label 'queue' — verify cardinality. If high (per-tenant, per-user), move to traces/logs.",
     "severity": "WARNING"
   },
@@ -411,7 +411,7 @@
     "file": "src/backend/infrastructure/observability/metrics.py",
     "full_call": "_processor_histogram.labels(route_id=context.route_id or 'unknown', processor_type=processor_name)",
     "label": "route_id",
-    "line": 260,
+    "line": 258,
     "reason": "label 'route_id' — verify cardinality. If high (per-tenant, per-user), move to traces/logs.",
     "severity": "WARNING"
   },
@@ -419,7 +419,7 @@
     "file": "src/backend/infrastructure/observability/metrics.py",
     "full_call": "_processor_histogram.labels(route_id=context.route_id or 'unknown', processor_type=processor_name)",
     "label": "processor_type",
-    "line": 260,
+    "line": 258,
     "reason": "label 'processor_type' — verify cardinality. If high (per-tenant, per-user), move to traces/logs.",
     "severity": "WARNING"
   },
@@ -427,7 +427,7 @@
     "file": "src/backend/infrastructure/observability/client_metrics.py",
     "full_call": "pool_size.labels(client=client, state='active')",
     "label": "client",
-    "line": 163,
+    "line": 158,
     "reason": "label 'client' — verify cardinality. If high (per-tenant, per-user), move to traces/logs.",
     "severity": "WARNING"
   },
@@ -435,7 +435,7 @@
     "file": "src/backend/infrastructure/observability/client_metrics.py",
     "full_call": "pool_size.labels(client=client, state='active')",
     "label": "state",
-    "line": 163,
+    "line": 158,
     "reason": "label 'state' — verify cardinality. If high (per-tenant, per-user), move to traces/logs.",
     "severity": "WARNING"
   },
@@ -443,7 +443,7 @@
     "file": "src/backend/infrastructure/observability/client_metrics.py",
     "full_call": "pool_size.labels(client=client, state='idle')",
     "label": "client",
-    "line": 164,
+    "line": 159,
     "reason": "label 'client' — verify cardinality. If high (per-tenant, per-user), move to traces/logs.",
     "severity": "WARNING"
   },
@@ -451,7 +451,7 @@
     "file": "src/backend/infrastructure/observability/client_metrics.py",
     "full_call": "pool_size.labels(client=client, state='idle')",
     "label": "state",
-    "line": 164,
+    "line": 159,
     "reason": "label 'state' — verify cardinality. If high (per-tenant, per-user), move to traces/logs.",
     "severity": "WARNING"
   },
@@ -459,7 +459,7 @@
     "file": "src/backend/infrastructure/observability/client_metrics.py",
     "full_call": "pool_size.labels(client=client, state='waiting')",
     "label": "client",
-    "line": 165,
+    "line": 160,
     "reason": "label 'client' — verify cardinality. If high (per-tenant, per-user), move to traces/logs.",
     "severity": "WARNING"
   },
@@ -467,7 +467,7 @@
     "file": "src/backend/infrastructure/observability/client_metrics.py",
     "full_call": "pool_size.labels(client=client, state='waiting')",
     "label": "state",
-    "line": 165,
+    "line": 160,
     "reason": "label 'state' — verify cardinality. If high (per-tenant, per-user), move to traces/logs.",
     "severity": "WARNING"
   },
@@ -475,7 +475,7 @@
     "file": "src/backend/infrastructure/observability/client_metrics.py",
     "full_call": "pool_size.labels(client=client, state='max')",
     "label": "client",
-    "line": 166,
+    "line": 161,
     "reason": "label 'client' — verify cardinality. If high (per-tenant, per-user), move to traces/logs.",
     "severity": "WARNING"
   },
@@ -483,7 +483,7 @@
     "file": "src/backend/infrastructure/observability/client_metrics.py",
     "full_call": "pool_size.labels(client=client, state='max')",
     "label": "state",
-    "line": 166,
+    "line": 161,
     "reason": "label 'state' — verify cardinality. If high (per-tenant, per-user), move to traces/logs.",
     "severity": "WARNING"
   },
@@ -491,7 +491,7 @@
     "file": "src/backend/infrastructure/observability/client_metrics.py",
     "full_call": "circuit_state.labels(client=client, host=host)",
     "label": "client",
-    "line": 171,
+    "line": 166,
     "reason": "label 'client' — verify cardinality. If high (per-tenant, per-user), move to traces/logs.",
     "severity": "WARNING"
   },
@@ -499,7 +499,7 @@
     "file": "src/backend/infrastructure/observability/client_metrics.py",
     "full_call": "circuit_state.labels(client=client, host=host)",
     "label": "host",
-    "line": 171,
+    "line": 166,
     "reason": "label 'host' — verify cardinality. If high (per-tenant, per-user), move to traces/logs.",
     "severity": "WARNING"
   },
@@ -507,7 +507,7 @@
     "file": "src/backend/infrastructure/observability/client_metrics.py",
     "full_call": "degradation_mode.labels(component=component)",
     "label": "component",
-    "line": 181,
+    "line": 176,
     "reason": "label 'component' — verify cardinality. If high (per-tenant, per-user), move to traces/logs.",
     "severity": "WARNING"
   },
@@ -827,7 +827,7 @@
     "file": "src/backend/infrastructure/messaging/outbox/stuck_monitor.py",
     "full_call": "_STUCK_PENDING_GAUGE.labels(transport='_aggregate_')",
     "label": "transport",
-    "line": 187,
+    "line": 185,
     "reason": "label 'transport' — verify cardinality. If high (per-tenant, per-user), move to traces/logs.",
     "severity": "WARNING"
   },
@@ -835,7 +835,7 @@
     "file": "src/backend/infrastructure/messaging/outbox/stuck_monitor.py",
     "full_call": "_STUCK_PENDING_GAUGE.labels(transport=transport)",
     "label": "transport",
-    "line": 204,
+    "line": 202,
     "reason": "label 'transport' — verify cardinality. If high (per-tenant, per-user), move to traces/logs.",
     "severity": "WARNING"
   },
@@ -899,7 +899,7 @@
     "file": "src/backend/services/audit/clickhouse_audit_service/service.py",
     "full_call": "audit_silent_loss_total.labels(transport='clickhouse_audit', reason='no_dlq_configured')",
     "label": "transport",
-    "line": 245,
+    "line": 243,
     "reason": "label 'transport' — verify cardinality. If high (per-tenant, per-user), move to traces/logs.",
     "severity": "WARNING"
   },
@@ -907,7 +907,7 @@
     "file": "src/backend/services/audit/clickhouse_audit_service/service.py",
     "full_call": "audit_silent_loss_total.labels(transport='clickhouse_audit', reason='no_dlq_configured')",
     "label": "reason",
-    "line": 245,
+    "line": 243,
     "reason": "label 'reason' — verify cardinality. If high (per-tenant, per-user), move to traces/logs.",
     "severity": "WARNING"
   },

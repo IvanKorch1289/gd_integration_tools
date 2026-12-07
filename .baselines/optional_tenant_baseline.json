@@ -31,14 +31,14 @@
     "annotation": "str | None",
     "arg": "tenant_id",
     "file": "src/backend/entrypoints/api/v1/endpoints/hitl.py",
-    "line": 104,
+    "line": 103,
     "qualified_name": "list_pending"
   },
   {
     "annotation": "str | None",
     "arg": "tenant_id",
     "file": "src/backend/entrypoints/api/v1/endpoints/hitl.py",
-    "line": 120,
+    "line": 119,
     "qualified_name": "hitl_history"
   },
   {
@@ -101,14 +101,14 @@
     "annotation": "str | None",
     "arg": "tenant_id",
     "file": "src/backend/core/observability/baggage.py",
-    "line": 105,
+    "line": 102,
     "qualified_name": "set_baggage"
   },
   {
     "annotation": "str | None",
     "arg": "tenant_id",
     "file": "src/backend/core/observability/baggage.py",
-    "line": 184,
+    "line": 181,
     "qualified_name": "with_baggage"
   },
   {
@@ -157,7 +157,7 @@
     "annotation": "str | None",
     "arg": "tenant_id",
     "file": "src/backend/core/auth/facade_verify_mixin.py",
-    "line": 135,
+    "line": 133,
     "qualified_name": "AuthVerifyMixin.verify_ldap_credentials"
   },
   {
@@ -248,14 +248,14 @@
     "annotation": "str | None",
     "arg": "tenant_id",
     "file": "src/backend/core/messaging/outbox.py",
-    "line": 116,
+    "line": 112,
     "qualified_name": "OutboxBackend.list_dlq"
   },
   {
     "annotation": "str | None",
     "arg": "tenant_id",
     "file": "src/backend/core/messaging/outbox.py",
-    "line": 204,
+    "line": 200,
     "qualified_name": "FakeOutbox.list_dlq"
   },
   {
@@ -500,14 +500,14 @@
     "annotation": "str | None",
     "arg": "tenant_id",
     "file": "src/backend/infrastructure/workflow/pg_runner_internals/instance_store.py",
-    "line": 44,
+    "line": 46,
     "qualified_name": "WorkflowInstanceStore.create"
   },
   {
     "annotation": "str | None",
     "arg": "tenant_id",
     "file": "src/backend/infrastructure/workflow/pg_runner_internals/instance_store.py",
-    "line": 107,
+    "line": 109,
     "qualified_name": "WorkflowInstanceStore.list_pending"
   },
   {
@@ -752,7 +752,7 @@
     "annotation": "str | None",
     "arg": "tenant_id",
     "file": "src/backend/services/audit/clickhouse_audit_service/helpers.py",
-    "line": 44,
+    "line": 42,
     "qualified_name": "make_audit_event"
   },
   {
@@ -766,7 +766,7 @@
     "annotation": "str | None",
     "arg": "tenant_id",
     "file": "src/backend/services/ai/rag_service/search_mixin.py",
-    "line": 182,
+    "line": 179,
     "qualified_name": "SearchMixin.search"
   },
   {
@@ -843,28 +843,28 @@
     "annotation": "str | None",
     "arg": "tenant_id",
     "file": "src/backend/services/ai/rag/multimodal/_legacy.py",
-    "line": 134,
+    "line": 131,
     "qualified_name": "MultimodalRAGService.ingest_text"
   },
   {
     "annotation": "str | None",
     "arg": "tenant_id",
     "file": "src/backend/services/ai/rag/multimodal/_legacy.py",
-    "line": 171,
+    "line": 168,
     "qualified_name": "MultimodalRAGService.ingest_image"
   },
   {
     "annotation": "str | None",
     "arg": "tenant_id",
     "file": "src/backend/services/ai/rag/multimodal/_legacy.py",
-    "line": 209,
+    "line": 206,
     "qualified_name": "MultimodalRAGService.ingest_audio"
   },
   {
     "annotation": "str | None",
     "arg": "tenant_id",
     "file": "src/backend/services/ai/rag/multimodal/_legacy.py",
-    "line": 247,
+    "line": 244,
     "qualified_name": "MultimodalRAGService.retrieve"
   },
   {
