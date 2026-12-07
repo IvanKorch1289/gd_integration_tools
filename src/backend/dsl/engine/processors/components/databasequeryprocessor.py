@@ -4,6 +4,9 @@ exchange и свойство ``result_property``. Перед выполнени�
 capability-гейт (``db.read`` или ``db.write`` по виду запроса), валидация SQL
 и fail-closed tenant-guard. Выборка ограничена ``max_rows`` до материализации
 (при усечении — свойство ``db_truncated``), затем эмитится аудит доступа.
+Шаг идёт в БД через Core ``Connection``, минуя ORM-фильтра сессии, — поэтому
+tenant-guard обязателен (ADR-0393); capability-гейт — ADR-0366, лимит
+выборки — ADR-0418.
 """
 
 from __future__ import annotations

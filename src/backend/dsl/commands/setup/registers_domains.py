@@ -3,7 +3,8 @@
 через ``_register_crud_actions``), skb, dadata, tech, admin, а также
 авто-регистрацию всех Service DSL (``_register_servicedsl_auto_register``).
 Схемы и сервисы расширений получаются через ``get_extension_resource`` из
-core-реестра ``extension_registry`` — прямых импортов ``extensions.*`` нет.
+core-реестра ``extension_registry`` — прямых импортов ``extensions.*`` нет
+(инверсия зависимости ``dsl → extensions``, ADR-0457).
 """
 
 from __future__ import annotations

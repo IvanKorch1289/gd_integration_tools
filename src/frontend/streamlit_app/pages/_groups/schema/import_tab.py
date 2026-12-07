@@ -4,6 +4,11 @@
 ``import_and_register`` сервиса импорта через ``asyncio.run``; флажок
 «Пробный прогон» отключает регистрацию actions. Ниже — примеры вызова
 через REST и DSL action.
+
+Файл intentional использует ``core.frontend_facade`` (``ImportSource``,
+``ImportSourceKind``, ``get_import_service`` — фасад над
+``services.dsl_portal``), а не ``core.api``: frontend ≠ extension,
+facade allowed (DEEP_AUDIT_R3.10d).
 """
 
 from __future__ import annotations
@@ -48,7 +53,7 @@ def render_import_tab() -> None:
         return "wsdl"
 
     if uploaded and st.button("Импортировать", key="imp_btn"):
-        # Миграция с core.frontend_facade на canonical layer-compliant пути.
+        # Файл остаётся на core.frontend_facade (intentional, DEEP_AUDIT_R3.10d).
         # ImportSource/Kind живут в core.interfaces (frontend→core ALLOWED per layer policy);
         # get_import_service — в services.dsl_portal (frontend→services ALLOWED).
         # См. ADR-0296 для миграционного паттерна.

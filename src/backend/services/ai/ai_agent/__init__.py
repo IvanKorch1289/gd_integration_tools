@@ -131,7 +131,7 @@ def get_ai_agent_service() -> AIAgentService:
             instance = getattr(app.state, "ai_agent_service", None)
             if instance is not None:
                 return instance
-    except ImportError, AttributeError, RuntimeError:  # noqa: violation-check — DI-lookup narrow failure modes
+    except ImportError, AttributeError, RuntimeError:  # DI-lookup: narrow failure modes
         # RuntimeError добавлен: ``get_app_ref`` вне app context поднимает его
         # (D-AUDIT-501 было слишком узко).
         # D-AUDIT-501 fix: narrowed from broad `except Exception: pass`
