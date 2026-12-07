@@ -8,7 +8,7 @@
 Решение: wrapper, который:
 
 * читает текущий tenant из ContextVar
-  (``src/core/tenancy/__init__.py::current_tenant``);
+  (``src/backend/core/tenancy/__init__.py::current_tenant``);
 * передаёт tenant как 4-й позиционный аргумент в ``Enforcer.enforce(...)``;
 * использует расширенную model
   ``[p, sub, obj, act, tenant] / m = ... && r.tenant == p.tenant``.

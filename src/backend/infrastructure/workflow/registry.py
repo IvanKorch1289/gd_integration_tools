@@ -10,7 +10,7 @@ workflow-логика).
     * Admin API (``/api/v1/admin/workflows/trigger/{workflow_name}``)
       ищет descriptor + route_id по имени и создаёт инстанс через
       :class:`WorkflowInstanceStore`.
-    * MCP auto-export (``src/entrypoints/mcp/workflow_tools.py``)
+    * MCP auto-export (``src/backend/entrypoints/mcp/workflow_tools.py``)
       итерирует зарегистрированные workflows и регистрирует их как
       MCP tools с правильной JSON-схемой входа.
     * WorkflowBuilder (IL-WF1.3) после ``.build()`` вызовет

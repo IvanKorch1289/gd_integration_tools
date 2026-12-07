@@ -1,7 +1,7 @@
 """Реализация Gateway-функциональности action.
 
 Содержит адаптеры и хелперы вокруг :class:`ActionMetadata`,
-определённого в ``src/core/interfaces/action_dispatcher.py``.
+определённого в ``src/backend/core/interfaces/action_dispatcher.py``.
 
 Подпакет осознанно не импортирует код из ``entrypoints/``,
 ``services/`` или ``infrastructure/`` — все адаптеры используют

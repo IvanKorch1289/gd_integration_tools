@@ -160,7 +160,7 @@ class ActionMetadata:
     """Расширенные метаданные зарегистрированного action.
 
     Совместимо с существующим :class:`ActionSpec`
-    (``src/entrypoints/api/generator/specs.py``): ``input_model``,
+    (``src/backend/entrypoints/api/generator/specs.py``): ``input_model``,
     ``output_model`` и ``description`` отражают одноимённые поля
     ``ActionSpec``. Расширения (transports, side_effect, idempotent,
     permissions, rate_limit, timeout_ms, deprecated, since_version,

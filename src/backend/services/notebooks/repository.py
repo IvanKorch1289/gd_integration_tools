@@ -131,7 +131,7 @@ class InMemoryNotebookRepository:
     """In-memory реализация ``NotebookRepository`` для dev/тестов.
 
     Не для multi-instance deployment — Mongo-реализация в
-    ``src/infrastructure/repositories/notebooks_mongo.py``.
+    ``src/backend/infrastructure/repositories/notebooks_mongo.py``.
     """
 
     def __init__(self) -> None:

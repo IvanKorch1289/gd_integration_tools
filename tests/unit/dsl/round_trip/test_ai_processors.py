@@ -56,7 +56,7 @@ def test_ai_pipeline_round_trip_full_chain() -> None:
     """Реалистичная RAG-цепочка: sanitize → rag → compose → llm.
 
     Порядок sanitize_pii перед call_llm соответствует политике линтера
-    (``src/dsl/engine/validation.py`` запрещает обратный порядок).
+    (``src/backend/dsl/engine/validation.py`` запрещает обратный порядок).
     """
     builder = (
         RouteBuilder.from_("rt.ai.full", source="test:rt.ai.full", description="full")

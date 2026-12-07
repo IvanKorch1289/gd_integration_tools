@@ -8,7 +8,7 @@
 Каждый infra-клиент (Postgres / Redis / Mongo / Kafka / RabbitMQ / SMTP / IMAP
 / S3 / httpx / gRPC / SOAP) наследует `InfrastructureClient` ABC и предоставляет
 единый lifecycle: ``start / stop / health / validate / reload``. Это позволяет
-ConnectorRegistry (см. `src/infrastructure/registry.py`) централизованно
+ConnectorRegistry (см. `src/backend/infrastructure/registry.py`) централизованно
 управлять всем слоем.
 
 Существующие клиенты мигрируются постепенно; shim на старые import-path

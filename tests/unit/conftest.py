@@ -77,19 +77,19 @@ os.environ.setdefault("LOG_UDP_PORT", "1")
 
 # (3) Безопасные fallback-дефолты для обязательных env-vars. ``setdefault``
 # не перезатирает реальные значения из CI-конфига.
-# Redis (см. src/core/config/services/cache.py:RedisSettings).
+# Redis (см. src/backend/core/config/services/cache.py:RedisSettings).
 os.environ.setdefault("REDIS_HOST", "localhost")
 os.environ.setdefault("REDIS_PORT", "6379")
 os.environ.setdefault("REDIS_DB", "0")
 os.environ.setdefault("REDIS_PASSWORD", "")
-# Mail (см. src/core/config/services/mail.py:MailSettings) — host/port в YAML,
+# Mail (см. src/backend/core/config/services/mail.py:MailSettings) — host/port в YAML,
 # username/password — секреты.
 os.environ.setdefault("MAIL_USERNAME", "")
 os.environ.setdefault("MAIL_PASSWORD", "")
-# Queue (см. src/core/config/services/queue.py:QueueSettings).
+# Queue (см. src/backend/core/config/services/queue.py:QueueSettings).
 os.environ.setdefault("QUEUE_USERNAME", "")
 os.environ.setdefault("QUEUE_PASSWORD", "")
-# File-storage (см. src/core/config/services/storage.py).
+# File-storage (см. src/backend/core/config/services/storage.py).
 os.environ.setdefault("FS_ACCESS_KEY", "")
 os.environ.setdefault("FS_SECRET_KEY", "")
 

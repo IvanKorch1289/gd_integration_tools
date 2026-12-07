@@ -16,7 +16,7 @@
     python tools/checks/check_routes_capability_gate.py [--strict]
 
 При ``--strict`` дополнительно требуется наличие feature-flag
-``routes_capability_gate_strict`` в ``src/backend/core/config/features.py``.
+``routes_capability_gate_strict`` в ``src/backend/core/config/features/__init__.py``.
 """
 
 from __future__ import annotations

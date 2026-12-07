@@ -1,6 +1,6 @@
 """Адаптер ``ActionSpec`` → :class:`ActionMetadata`.
 
-``ActionSpec`` определён в ``src/entrypoints/api/generator/specs.py`` —
+``ActionSpec`` определён в ``src/backend/entrypoints/api/generator/specs.py`` —
 прямой импорт из ``core/`` запрещён политикой слоёв
 (``tools/check_layers.py``: ``core`` → только stdlib и pip-пакеты).
 
@@ -91,7 +91,7 @@ def action_spec_to_metadata(spec: Any) -> ActionMetadata:
 
     Args:
         spec: Декларативное описание action (``ActionSpec`` из
-            ``src/entrypoints/api/generator/specs.py``). Принимается
+            ``src/backend/entrypoints/api/generator/specs.py``). Принимается
             как ``Any`` — см. docstring модуля о соблюдении слоёв.
 
     Returns:

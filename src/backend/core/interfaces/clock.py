@@ -6,7 +6,7 @@ Wall-clock и monotonic-часы абстрагированы для:
 * возможности замены backend (например, MockClock в e2e-сценариях);
 * корректной классификации watermarks.
 
-Реализации — в ``src/core/clock.py``: ``RealClock`` (production)
+Реализации — в ``src/backend/core/clock.py``: ``RealClock`` (production)
 и ``FakeClock`` (для тестов).
 """
 

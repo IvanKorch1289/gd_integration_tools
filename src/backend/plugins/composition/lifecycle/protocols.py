@@ -1,6 +1,6 @@
 """Protocol provider registration (lifecycle decomposition).
 
-Извлечён из ``src/backend/plugins/composition/lifecycle.py``
+Извлечён из ``src/backend/plugins/composition/lifecycle/__init__.py``
 (1142 LOC monolith). ADR-0105 plan: extract 5 concerns → 5 modules,
 keeping ``lifespan`` orchestrator в ``lifecycle/__init__.py``.
 

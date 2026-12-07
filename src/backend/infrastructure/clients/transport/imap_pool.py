@@ -1,6 +1,6 @@
 """IMAP connection pool (IL2.5).
 
-До этой фазы `src/entrypoints/email/imap_monitor.py` открывал новое
+До этой фазы `src/backend/entrypoints/email/imap_monitor.py` открывал новое
 соединение при каждом цикле poll — неэффективно, нагружает TCP-state на
 IMAP-сервере (много CONNECT → LOGIN → LOGOUT), стрессует TLS handshake.
 

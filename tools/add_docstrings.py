@@ -6,7 +6,7 @@ docstrings, и вставляет placeholder docstring (1-line summary) сра�
 
 **Использование** (one-time, not idempotent):
     uv run python tools/add_docstrings.py \\
-        src/backend/infrastructure/clients/storage/redis.py \\
+        src/backend/infrastructure/clients/storage/redis/__init__.py \\
         --summary "Redis client wrapper."
 
 Параметры:

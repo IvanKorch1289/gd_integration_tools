@@ -84,7 +84,7 @@ class EIPProtocol:
     ``TemplateEngineMixin``, ``TemplateEngineChainMixin``.
 
     Source files:
-    - ``src/backend/dsl/builders/eip.py``
+    - ``src/backend/dsl/builders/eip/__init__.py``
     - ``src/backend/dsl/builders/content.py``
     - ``src/backend/dsl/builders/content_mixin.py``
     - ``src/backend/dsl/builders/converters.py``
@@ -113,7 +113,7 @@ class TransportProtocol:
     Mixin: ``TransportSourcesMixin`` (он же ``SourcesMixin`` в MRO — alias).
 
     Source files:
-    - ``src/backend/dsl/builders/sources_mixin.py``
+    - ``src/backend/dsl/builders/sources_mixin/__init__.py``
     """
 
 
@@ -156,8 +156,8 @@ class AIAgentProtocol:
     (последние две относятся одновременно к ControlFlow и AI).
 
     Source files:
-    - ``src/backend/dsl/builders/ai_rpa.py``
-    - ``src/backend/dsl/builders/agent_dsl.py``
+    - ``src/backend/dsl/builders/ai_rpa/__init__.py``
+    - ``src/backend/dsl/builders/agent_dsl/__init__.py``
     - ``src/backend/dsl/processors/router_specialist_processor.py``
     - ``src/backend/dsl/builders/notebook.py``
     - ``src/backend/dsl/processors/plan_execute_processor.py``

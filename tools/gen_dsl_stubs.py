@@ -11,8 +11,8 @@
     python -m tools.gen_dsl_stubs --check  # CI gate — нет ли drift
 
 Output:
-    src/backend/dsl/builders/base.pyi
-    src/backend/dsl/workflow/builder.pyi
+    src/backend/dsl/builders/base/__init__.pyi
+    src/backend/dsl/workflow/builder/__init__.pyi
 
 Принципы:
     - Берём ``inspect.signature`` + ``typing.get_type_hints`` для каждого

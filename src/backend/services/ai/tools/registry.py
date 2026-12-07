@@ -15,7 +15,7 @@
   * ``callable`` — awaitable-функция вызова инструмента.
 
 Интеграция с LangChain/LangGraph выполняется отдельно в
-``src/services/ai/ai_graph.py`` — реестр лишь формирует описание.
+``src/backend/services/ai/ai_graph.py`` — реестр лишь формирует описание.
 """
 
 from __future__ import annotations

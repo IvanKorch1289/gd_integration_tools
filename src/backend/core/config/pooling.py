@@ -3,7 +3,7 @@
 `PoolingProfile` нормализует параметры, которые раньше были разбросаны по
 разным Settings-секциям с разными именами (pool_size / max_connections /
 maxPoolSize / ...). Все клиенты, наследующие `InfrastructureClient` ABC
-(см. ``src/infrastructure/clients/base_connector.py``), принимают
+(см. ``src/backend/infrastructure/clients/base_connector.py``), принимают
 `PoolingProfile` как единственный источник правды для пулинга.
 
 Коммерческий референс — MuleSoft `<pooling-profile>` element, Apache Commons

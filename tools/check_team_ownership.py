@@ -8,7 +8,7 @@
     - >=3 блокера определены в секции ``[blockers]``;
     - каждый блокер ссылается на существующую owner_team;
     - feature-flag, упомянутые в блокерах, существуют в
-      ``src/backend/core/config/features.py``.
+      ``src/backend/core/config/features/__init__.py``.
 
 Запуск::
 

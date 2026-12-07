@@ -1,6 +1,6 @@
 """Email adapter (IL2.2) — использует SMTP pool из IL1 (transport/smtp.py).
 
-Thin wrapper который делегирует в `src/infrastructure/clients/transport/smtp.py`
+Thin wrapper который делегирует в `src/backend/infrastructure/clients/transport/smtp.py`
 и приводит API к `NotificationChannel` Protocol. Существующий SMTPClient уже
 имеет Queue-based pooling + circuit breaker + retry, поэтому нам нужно
 только адаптировать параметры.

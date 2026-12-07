@@ -5,7 +5,7 @@
 * ``_python_blueprints`` — Python-функции (api_normalize_persist_webhook,
   cdc_enrich_publish, file_watch_parse_validate_action,
   request_response_with_compensation). Раннее жили в
-  ``src/backend/dsl/blueprints.py``.
+  ``src/backend/dsl/blueprints/__init__.py``.
 * ``macros`` — pre-built Camel-style паттерны (etl_pipeline, webhook_relay,
   ai_qa_pipeline, safe_action, crud_with_audit, scrape_and_store,
   format_bridge, polling_etl). Раннее жили в

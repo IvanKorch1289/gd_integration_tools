@@ -1,7 +1,7 @@
 """Статическая проверка покрытия action унифицированным dispatch.
 
 Цель: подтвердить, что entrypoint-адаптеры WS / SSE / Webhook / Express
-проходят через единый мост ``src/entrypoints/_action_bridge.py``,
+проходят через единый мост ``src/backend/entrypoints/_action_bridge.py``,
 а не вызывают DSL напрямую (как было). Также проверяет,
 что сам мост экспортирует ``dispatch_action_or_dsl`` и что у Tier 1
 CRUD-actions действительно есть зарегистрированные ``ActionMetadata``

@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Аудит ``src/backend/core/config/features.py`` (platform gate).
+"""Аудит ``src/backend/core/config/features/__init__.py`` (platform gate).
 
 (libraries > custom, v22 п.5): мигрирован с ``argparse`` на
 ``typer`` + ``rich`` (template — ``check_layer_imports``).
