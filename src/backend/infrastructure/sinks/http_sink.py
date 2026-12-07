@@ -107,32 +107,40 @@ class HttpSink(Sink):
 
     async def health(self, mode: Literal["fast", "deep"] = "fast") -> HealthResult:
         """HEAD-запрос на URL; ``ok`` при 2xx/3xx/4xx (адрес отвечает)."""
-        try:
-            import httpx
+        return await head_health(self.url, self.timeout, mode)
 
-            from src.backend.core.net import OutboundHttpClient
-        except ImportError:
-            return HealthResult.failed(error="httpx not installed", mode=mode)
-        start = time.perf_counter()
-        try:
-            async with OutboundHttpClient(
-                timeout=httpx.Timeout(self.timeout)
-            ) as client:
-                # ``HEAD`` через ``request`` — ``OutboundHttpClient`` не
-                # имеет shortcut'а ``head``, request совместим со всеми
-                # методами + поддерживает WAF-проверку.
-                response = await client.request("HEAD", self.url)
-            latency_ms = (time.perf_counter() - start) * 1000.0
-            # 4xx считаем как «адрес отвечает» (метод не разрешён, и т.п.).
-            if response.status_code < 500:
-                return HealthResult.ok(
-                    latency_ms=latency_ms, mode=mode, status_code=response.status_code
-                )
-            return HealthResult.failed(
-                error=f"HTTP {response.status_code}", mode=mode, latency_ms=latency_ms
+
+async def head_health(
+    url: str, timeout: float, mode: Literal["fast", "deep"]
+) -> HealthResult:
+    """HEAD-запрос к ``url`` для health-проверки HTTP-канала.
+
+    4xx считается «адрес отвечает» (метод не разрешён и т.п.), 5xx и сетевые
+    ошибки — провал.
+    """
+    try:
+        import httpx
+
+        from src.backend.core.net import OutboundHttpClient
+    except ImportError:
+        return HealthResult.failed(error="httpx not installed", mode=mode)
+    start = time.perf_counter()
+    try:
+        async with OutboundHttpClient(timeout=httpx.Timeout(timeout)) as client:
+            # ``HEAD`` через ``request`` — ``OutboundHttpClient`` не
+            # имеет shortcut'а ``head``, request совместим со всеми
+            # методами + поддерживает WAF-проверку.
+            response = await client.request("HEAD", url)
+        latency_ms = (time.perf_counter() - start) * 1000.0
+        if response.status_code < 500:
+            return HealthResult.ok(
+                latency_ms=latency_ms, mode=mode, status_code=response.status_code
             )
-        except Exception as exc:
-            latency_ms = (time.perf_counter() - start) * 1000.0
-            return HealthResult.failed(
-                error=f"{type(exc).__name__}: {exc}", mode=mode, latency_ms=latency_ms
-            )
+        return HealthResult.failed(
+            error=f"HTTP {response.status_code}", mode=mode, latency_ms=latency_ms
+        )
+    except Exception as exc:
+        latency_ms = (time.perf_counter() - start) * 1000.0
+        return HealthResult.failed(
+            error=f"{type(exc).__name__}: {exc}", mode=mode, latency_ms=latency_ms
+        )

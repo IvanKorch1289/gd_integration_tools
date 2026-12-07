@@ -12,7 +12,6 @@ from __future__ import annotations
 
 import hashlib
 import hmac
-import time
 from dataclasses import dataclass, field
 from typing import Any, Literal
 
@@ -23,6 +22,7 @@ from src.backend.core.resilience.retry import with_retry
 from src.backend.core.security.connector_auth import require_capability
 from src.backend.infrastructure.clients.base_connector import HealthResult
 from src.backend.infrastructure.sinks._timeouts import DEFAULT_SINK_TIMEOUT_S
+from src.backend.infrastructure.sinks.http_sink import head_health
 
 __all__ = ("WebhookSink",)
 
@@ -137,28 +137,4 @@ class WebhookSink(Sink):
 
     async def health(self, mode: Literal["fast", "deep"] = "fast") -> HealthResult:
         """HEAD-запрос на webhook-URL; ``ok`` если адрес отвечает."""
-        try:
-            import httpx
-
-            from src.backend.core.net import OutboundHttpClient
-        except ImportError:
-            return HealthResult.failed(error="httpx not installed", mode=mode)
-        start = time.perf_counter()
-        try:
-            async with OutboundHttpClient(
-                timeout=httpx.Timeout(self.timeout)
-            ) as client:
-                response = await client.request("HEAD", self.url)
-            latency_ms = (time.perf_counter() - start) * 1000.0
-            if response.status_code < 500:
-                return HealthResult.ok(
-                    latency_ms=latency_ms, mode=mode, status_code=response.status_code
-                )
-            return HealthResult.failed(
-                error=f"HTTP {response.status_code}", mode=mode, latency_ms=latency_ms
-            )
-        except Exception as exc:
-            latency_ms = (time.perf_counter() - start) * 1000.0
-            return HealthResult.failed(
-                error=f"{type(exc).__name__}: {exc}", mode=mode, latency_ms=latency_ms
-            )
+        return await head_health(self.url, self.timeout, mode)
