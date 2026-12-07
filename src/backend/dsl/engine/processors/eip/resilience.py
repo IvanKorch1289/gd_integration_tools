@@ -443,7 +443,7 @@ class TimeoutProcessor(BaseProcessor):
     Usage::
 
         .timeout(processors=[HttpCallProcessor(...)], seconds=10,
-                 fallback=[LogProcessor()])
+                 fallback_processors=[LogProcessor()])
     """
 
     def __init__(
@@ -503,3 +503,24 @@ class TimeoutProcessor(BaseProcessor):
                 await run_sub_processors(self._fallback, exchange, context)
             else:
                 exchange.fail(f"Timeout after {effective_seconds}s")
+
+    def to_spec(self) -> dict[str, Any] | None:
+        """Сериализует Timeout-обёртку в YAML-spec.
+
+        Returns:
+            ``{"timeout": {processors, seconds, fallback_processors?}}`` или ``None``,
+            если хотя бы один sub-processor не сериализуется.
+
+        """
+        from src.backend.dsl.engine.processors.control_flow.saga import _serialize_sub
+
+        sub = _serialize_sub(self._processors)
+        if sub is None:
+            return None
+        spec: dict[str, Any] = {"processors": sub, "seconds": self._seconds}
+        if self._fallback:
+            fallback = _serialize_sub(self._fallback)
+            if fallback is None:
+                return None
+            spec["fallback_processors"] = fallback
+        return {"timeout": spec}
