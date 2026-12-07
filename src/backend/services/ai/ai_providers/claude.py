@@ -1,8 +1,9 @@
-"""claude.py part of ai_providers decomp.
+"""Модуль отвечает за доступ к моделям Anthropic Claude через Messages API.
 
-Anthropic Claude provider (extract_text, embeddings, chat).
-
-Classes: ClaudeProvider.
+:class:`ClaudeProvider` (ключ ``api_key`` или env ``ANTHROPIC_API_KEY``):
+``chat`` шлёт запрос в ``/v1/messages`` через :class:`OutboundHttpClient`,
+отделяя system-сообщение и передавая ``tools``; ``extract_text`` берёт
+текст из первого блока ``content``; ``embeddings`` не поддержан.
 """
 
 from __future__ import annotations

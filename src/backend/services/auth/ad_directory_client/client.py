@@ -1,8 +1,9 @@
-"""client.py part of ad_directory_client decomp.
+"""Реализует :class:`AdDirectoryClient` — асинхронный доступ к AD/LDAP.
 
-Per-class file split.
-
-Classes: AdDirectoryClient.
+Клиент проверяет пароль (bind), ищет пользователя и группы; ``ldap3``
+импортируется лениво, блокирующие вызовы идут через ``asyncio.to_thread``.
+Поиск выполняется под сервисной учётной записью из ``AdServerConfig``;
+``connection_factory`` подменяет соединение в тестах. Типы — в ``state.py``.
 """
 
 from __future__ import annotations

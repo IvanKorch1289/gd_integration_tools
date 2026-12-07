@@ -1,8 +1,9 @@
-"""ArchiveProcessor extracted from rpa/operations.py.
+"""Процессор RPA ArchiveProcessor: упаковка и распаковка ZIP/TAR-архивов.
 
-Per-processor file split.
-
-ADR-0367: zip-slip на создании архива + капы на распаковку (zip/tar-bomb).
+Режим по умолчанию распаковывает bytes в список {name, data, size},
+mode=create собирает список {name, data} в bytes (format zip — deflate,
+иначе tar.gz); нужна капабилити rpa.archive.execute (auth_check). Защита:
+basename для имён (zip-slip), лимиты _MAX_ENTRIES и _MAX_UNPACK_BYTES.
 """
 
 from __future__ import annotations

@@ -1,12 +1,9 @@
-"""YAML loader package (decomp from yaml_loader.py 495 LOC).
-
-10 top-level funcs decomposed в 4 files (per concern):
-- ``resolve.py`` (2): _is_route_composition_include_enabled, _resolve_include_extends (153 LOC BIG)
-- ``loaders.py`` (3): load_pipeline_from_yaml, load_pipeline_from_file, load_all_from_directory
-- ``build.py`` (4): _build_pipeline, _is_allowed_processor, _build_sub, _apply_processor
-- ``control_flow.py`` (1): _materialize_control_flow_params
-
-Backward-compat: ``from src.backend.dsl.yaml_loader import load_pipeline_from_yaml`` works.
+"""Загружает DSL-маршруты из YAML и собирает из них Pipeline.
+loaders.py — load_pipeline_from_yaml, load_pipeline_from_file,
+load_all_from_directory; build.py — сборка Pipeline через RouteBuilder и
+применение шагов (_build_pipeline, _apply_processor); control_flow.py —
+материализация вложенных шагов do_try, retry, parallel, saga, choice;
+resolve.py — раскрытие extends и include. Все имена входят в __all__.
 """
 
 from __future__ import annotations

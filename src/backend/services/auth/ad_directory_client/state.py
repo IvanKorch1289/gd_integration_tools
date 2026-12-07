@@ -1,8 +1,9 @@
-"""state.py part of ad_directory_client decomp.
+"""Определяет ошибку, запись поиска и конфигурацию сервера для AD/LDAP-клиента.
 
-Per-class file split.
-
-Classes: AdAuthError, AdServerConfig, AdSearchEntry.
+:class:`AdAuthError` — единое исключение (нет ``ldap3``, недопустимые символы
+в login или DN, сбой bind или поиска). :class:`AdSearchEntry` — найденный
+пользователь: DN, атрибуты и DN его групп. :class:`AdServerConfig` здесь
+реэкспортирован из ``core.auth.ldap_contract``; использует их ``client.py``.
 """
 
 from __future__ import annotations

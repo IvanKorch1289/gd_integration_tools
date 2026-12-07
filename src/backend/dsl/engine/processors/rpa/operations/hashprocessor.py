@@ -1,6 +1,9 @@
-"""HashProcessor extracted from rpa/operations.py.
-
-Per-processor file split.
+"""Определяет процессор RPA HashProcessor для хеширования payload маршрута.
+HashProcessor читает body или property source (строка — UTF-8, bytes как
+есть, прочее — orjson) и считает хеш функцией hashlib.new (алгоритм
+algorithm, по умолчанию sha256). Hex-строка пишется в body или в property
+target, алгоритм — в property hash_algorithm. Требует capability
+rpa.hash.compute; DSL-обёртка — RouteBuilder.hash.
 """
 
 from __future__ import annotations

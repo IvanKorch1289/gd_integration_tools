@@ -1,8 +1,9 @@
-"""lifecycle.py part of setup_infra decomp.
+"""Модуль отвечает за операции старта и остановки инфраструктуры приложения.
 
-Funcs: _register_default_degradation_features, perform_infrastructure_operation, starting, ending.
-
-lifecycle orchestrators (degradation features + perform + starting/ending).
+``starting()``/``ending()`` исполняют операции (пулы, health-проверки,
+hot-reload, Vault, Temporal worker и др.) через :class:`LifecycleRunner`:
+список ``_build_infrastructure_operations``, порядок по зависимостям, откат
+при сбое REQUIRED. ``perform_infrastructure_operation`` — запуск без отката.
 """
 
 from __future__ import annotations

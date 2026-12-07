@@ -1,6 +1,9 @@
-"""schemas.py part of admin_plugins decomp.
-
-11 Pydantic schemas for plugin admin API.
+"""Pydantic-схемы запросов и ответов admin-API управления плагинами.
+Потребители — маршруты ``endpoints.py`` и фиктивные данные ``helpers.py``.
+``PluginSummary`` и ``PluginManifest`` — плагин реестра и его манифест,
+``PluginDependencyGraph`` — граф зависимостей, ``PluginVersionsResponse``
+и ``PluginDiffResponse`` — версии и diff; ещё шесть моделей задают тело
+и ответ операций toggle, rollback и scaffold.
 """
 
 from __future__ import annotations

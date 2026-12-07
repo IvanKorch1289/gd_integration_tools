@@ -1,8 +1,9 @@
-"""endpoints.py part of admin_plugins decomp.
-
-Funcs: list_plugins, get_plugin_manifest, toggle_plugin, list_plugin_versions, diff_plugin_versions, rollback_plugin, get_dependency_graph, scaffold_plugin_endpoint.
-
-8 endpoint funcs (list, get, toggle, versions, diff, rollback, graph, scaffold).
+"""Определяет HTTP-эндпоинты admin-API для управления плагинами.
+router (префикс /admin/plugins) требует роль OPERATOR или SUPER_ADMIN,
+каждый обработчик проверяет feature flag admin_marketplace_endpoints (иначе
+503). Эндпоинты: список, манифест, toggle, версии, diff, откат, граф
+зависимостей, scaffold. Без реестра часть ответов подменяется mock-данными
+из helpers.py.
 """
 
 from __future__ import annotations

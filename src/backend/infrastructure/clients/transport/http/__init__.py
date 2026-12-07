@@ -1,16 +1,9 @@
-"""HttpClient package (decomp from http.py 514 LOC).
-
-17 methods decomposed в 4 mixin files + base.py + factory.py:
-- ``session_mixin.py`` (5): _ensure_session, _create_new_session, _start_purger_if_needed, _close_session, _connection_purger
-- ``request_mixin.py`` (3): make_request (118 LOC, BIG), _is_retryable_exception, _handle_final_error
-- ``prep_mixin.py`` (3): _build_headers, _prepare_request_kwargs, _build_response_object
-- ``observability_mixin.py`` (4): _log_request, _log_response, _update_metrics, _process_response
-- ``base.py``: FilePart + BaseHttpClient
-- ``factory.py``: get_http_client, get_http_client_dependency
-
-Core (2) остается в __init__.py: __init__, close.
-
-Backward-compat: ``from src.backend.infrastructure.clients.transport.http import HttpClient`` works.
+"""Пакет ``HttpClient`` — асинхронный HTTP-клиент на httpx с retry и breaker.
+``HttpClient`` собирается из миксинов: ``session_mixin`` (``AsyncClient``),
+``prep_mixin``, ``request_mixin`` (``make_request``: tenacity retry и
+circuit breaker), ``observability_mixin`` (логи, метрики); ``base.py`` —
+``FilePart`` и абстрактный ``BaseHttpClient``; ``factory.py`` —
+``get_http_client()`` и ``get_http_client_dependency()``.
 """
 
 from __future__ import annotations

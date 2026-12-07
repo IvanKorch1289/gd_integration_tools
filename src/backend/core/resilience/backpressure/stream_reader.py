@@ -1,8 +1,9 @@
-"""stream_reader.py part of backpressure decomp.
-
-AdaptiveStreamReader (3 methods).
-
-Classes: AdaptiveStreamReader.
+"""Модуль подстраивает размер батча XREAD через :class:`AdaptiveStreamReader`.
+``adjust(utilization)`` уменьшает ``current_count`` в ``adjust_factor`` раз
+при загрузке не ниже ``adjust_high_threshold`` и увеличивает во столько же
+при загрузке не выше ``adjust_low_threshold``; результат ограничен
+``min_count`` и ``max_count``. Данные из Redis Streams класс не читает —
+только вычисляет размер батча.
 """
 
 from __future__ import annotations

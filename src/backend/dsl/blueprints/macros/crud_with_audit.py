@@ -1,6 +1,8 @@
-"""crud_with_audit blueprint extracted from macros.py.
-
-CRUD with audit trail.
+"""Модуль предоставляет макрос :func:`crud_with_audit` — CRUD-маршруты с аудитом.
+Для операций create, update и delete строится по ``Pipeline`` с общим
+префиксом ``route_id_prefix``: опциональная валидация ``validate_model``
+(только create и update), вызов действия через ``dispatch_action``,
+публикация события в ``event_channel`` и логирование результата.
 """
 
 from __future__ import annotations

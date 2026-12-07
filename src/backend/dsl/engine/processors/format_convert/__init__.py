@@ -1,13 +1,9 @@
-"""FormatConvertProcessor package (decomp from format_convert.py 744 LOC).
+"""Пакет FormatConvertProcessor: конвертация тела exchange между форматами.
 
-38 methods decomposed в 3 mixin files:
-- ``data_formats.py`` (16): CSV, XML, YAML, Excel, Parquet, Msgpack, TOML, INI
-- ``encodings.py`` (8): Base64, URL, HTML, Markdown
-- ``specialized.py`` (9): UUID, JWT, Bencode, compact JSON, Protobuf-like, Avro-like
-
-Core (__init__ + process + _convert + _to_json + _from_json) остается в __init__.py.
-
-Backward-compat: ``from src.backend.dsl.engine.processors.format_convert import FormatConvertProcessor`` works.
+:class:`FormatConvertProcessor` берёт source_value, property или body,
+вызывает _<direction> из _DIRECTIONS (to_json/from_json — здесь) и при
+ошибке делает exchange.fail; остальные конвертеры — в миксинах:
+data_formats.py (данные), encodings.py (кодирования), specialized.py.
 """
 
 from __future__ import annotations

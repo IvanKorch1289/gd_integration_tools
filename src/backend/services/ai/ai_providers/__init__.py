@@ -1,14 +1,9 @@
-"""AI providers package (decomp from ai_providers.py 443 LOC).
+"""Пакет отвечает за классы LLM-провайдеров и их подключение к AI-агенту.
 
-4 provider classes + 1 func -> 5 files (per-provider split):
-- ``claude.py``: ClaudeProvider (Anthropic)
-- ``gemini.py``: GeminiProvider (Google)
-- ``ollama.py``: OllamaProvider (local)
-- ``openai.py``: OpenAIProvider
-- ``russian.py``: YandexGPT + GigaChat + SaluteSpeech (FW4)
-- ``helpers.py``: register_extended_providers
-
-Backward-compat: ``from src.backend.services.ai.ai_providers import ClaudeProvider`` works.
+Реэкспортирует :class:`ClaudeProvider`, :class:`GeminiProvider`,
+:class:`OllamaProvider`, :class:`OpenAIProvider`, ``YandexGPTProvider``,
+``GigaChatProvider`` и ``SaluteSpeechProvider`` (интерфейс ``name``,
+``extract_text``, ``chat``, ``embeddings``); ``register_extended_providers``.
 """
 
 from __future__ import annotations

@@ -1,8 +1,9 @@
-"""processor.py part of event_store decomp.
+"""DSL-процессор записи событий exchange в event store.
 
-EventStoreProcessor (DSL pipeline integration).
-
-Classes: EventStoreProcessor.
+:class:`EventStoreProcessor` читает список событий из properties[events_field]
+или body[events_field]: Event дописывает как есть, dict превращает в Event
+(aggregate_id, event_type, stream процессора) и пишет в заданный event_store
+или singleton get_event_store(); ставит свойство events_appended.
 """
 
 from __future__ import annotations

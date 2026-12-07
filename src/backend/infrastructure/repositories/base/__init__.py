@@ -1,8 +1,9 @@
-"""Repository base classes (decomp from base.py 491 LOC).
-
-Backward-compat: ``from src.backend.infrastructure.repositories.base import AbstractRepository`` works.
-Ponytail (D111): PEP 562 ``__getattr__`` для разрыва import cycle
-``infrastructure.repositories.base.sqlalchemy`` ↔ ``infrastructure.database.session_manager``.
+"""Пакет базовых классов репозиториев: контракт и SQLAlchemy-реализация.
+Экспортирует ``AbstractRepository`` (``base.py``), ``SQLAlchemyRepository``
+(``sqlalchemy.py``: ``CRUDMixin`` + ``VersioningMixin`` + ``RepositoryHelper``)
+и ``get_repository_for_model()`` (``factory.py``). Все три имени
+разрешаются лениво через модульный ``__getattr__`` (PEP 562), что разрывает
+циклический импорт с ``infrastructure.database.session_manager``.
 """
 
 from __future__ import annotations

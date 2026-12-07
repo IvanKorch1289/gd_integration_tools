@@ -1,31 +1,7 @@
 from __future__ import annotations
 
-from typing import Any
-
-from src.backend.services.execution.invoker.helpers import _run_deferred_job
-
-"""Реализация Invoker (расширения).
-
-Поддерживает шесть режимов:
-
-* :attr:`InvocationMode.SYNC` — блокирующий вызов через ActionDispatcher.
-* :attr:`InvocationMode.ASYNC_API` — fire-and-forget, результат
-  публикуется в polling-канал (:class:`MemoryReplyChannel`); клиент
-  опрашивает ``GET /api/v1/invocations/{id}``.
-* :attr:`InvocationMode.BACKGROUND` — fire-and-forget без отслеживания
-  результата.
-* :attr:`InvocationMode.STREAMING` — action возвращает ``AsyncIterator``;
-  каждый yield пушится в :class:`WsReplyChannel` для зарегистрированного
-  invocation_id. Завершение stream'а — закрытие WS со стороны клиента.
-* :attr:`InvocationMode.DEFERRED` — однократный отложенный запуск через
-  APScheduler (``request.metadata['run_at']`` ISO-datetime или
-  ``request.metadata['delay_seconds']``). Не durable — после рестарта
-  сервиса задача не восстанавливается (memory jobstore).
-* :attr:`InvocationMode.ASYNC_QUEUE` — публикация через Temporal-activity
-  adapter (TaskIQ полностью удалён).
-"""
-
 from datetime import UTC, datetime, timedelta
+from typing import Any
 
 from src.backend.core.interfaces.invocation_reply import ReplyChannelKind
 from src.backend.core.interfaces.invoker import (
@@ -35,6 +11,7 @@ from src.backend.core.interfaces.invoker import (
 )
 from src.backend.core.logging import get_logger
 from src.backend.core.utils.task_registry import get_task_registry
+from src.backend.services.execution.invoker.helpers import _run_deferred_job
 
 logger = get_logger("services.execution.invoker")
 

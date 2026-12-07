@@ -1,6 +1,9 @@
-"""TimerProcessor extracted from components.py.
-
-Per-processor file split.
+"""Модуль содержит ``TimerProcessor`` — учёт срабатываний таймера в DSL.
+При каждом вызове ``process`` процессор увеличивает счётчик срабатываний и
+пишет в свойства exchange ``timer_fire_count`` и ``timer_fired_at``
+(time.time()); при достижении ``max_fires`` добавляет ``timer_exhausted``.
+Если body входящего сообщения пуст, подставляется словарь со счётчиком и
+timestamp. Интервал и cron хранятся, но используются только в имени процессора.
 """
 
 from __future__ import annotations

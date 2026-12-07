@@ -1,39 +1,12 @@
-"""backend_postgres.py part of cert_store decomp.
-
-Classes: PostgresCertBackend.
+"""Бэкенд сертификатов в PostgreSQL ``PostgresCertBackend``.
+Работает через ORM-модели ``CertRecord`` (таблица ``certs``) и
+``CertHistory`` (``cert_history``) и ``get_main_session_manager()``.
+``save()`` в одной транзакции обновляет или создаёт запись с инкрементом
+версии и добавляет строку истории; ``delete()`` удаляет запись и историю,
+``set()`` сохраняет со сроком годности один год.
 """
 
 from __future__ import annotations
-
-from src.backend.infrastructure.security.cert_store.backend_base import CertBackend
-
-"""CertStore — хранилище TLS-сертификатов внешних сервисов.
-
-Двухуровневая архитектура:
-
-* **Backend** (persistent) — PEM сертификата + история. Реализации:
-
-  * :class:`PostgresCertBackend` — таблицы ``certs`` + ``cert_history``;
-  * :class:`VaultCertBackend` — HashiCorp Vault KV v2;
-  * :class:`MongoCertBackend` — MongoDB-коллекция ``certs`` + ``certs_history``
-    (lazy import ``pymongo``);
-  * :class:`MemoryCertBackend` — in-process dict (тесты).
-
-* **Hot cache** — in-process dict + опциональный Redis short-TTL кэш
-  **fingerprint** (НЕ PEM). См. ``.claude/REDIS_AUDIT.md``.
-
-Hot-reload механизм:
-
-    set() → backend.save() → Redis Pub/Sub ``cert:updated`` → все инстансы
-    инвалидируют локальный кэш. (Pub/Sub реализуется конкретными подписчиками
-    через :meth:`subscribe_updates`.)
-
-Пример::
-
-    store = CertStore.from_settings(cert_store_settings)
-    await store.set("skb_api", pem=PEM, expires_at=date(2027, 1, 1))
-    pem = await store.get("skb_api")
-"""
 
 from dataclasses import dataclass
 from datetime import UTC, datetime
@@ -43,6 +16,7 @@ from sqlalchemy import CursorResult, select
 
 from src.backend.core.domain.models.cert import CertHistory, CertRecord
 from src.backend.infrastructure.database.session_manager import get_main_session_manager
+from src.backend.infrastructure.security.cert_store.backend_base import CertBackend
 from src.backend.infrastructure.security.cert_store.models import (
     CertEntry,
     _fingerprint,

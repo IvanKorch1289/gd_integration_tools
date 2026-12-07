@@ -1,8 +1,9 @@
-"""build.py part of yaml_loader decomp.
-
-Funcs: _build_pipeline, _is_allowed_processor, _build_sub, _apply_processor.
-
-pipeline building (build_pipeline + processor gating + sub-pipeline + apply processor).
+"""Строит Pipeline из YAML-спека маршрута, применяя шаги к RouteBuilder.
+_build_pipeline создаёт RouteBuilder (route_id, source или его алиас from),
+применяет элементы processors или steps через _apply_processor и привязывает
+блок to (ResponseBinding). _apply_processor пропускает только публичные
+методы RouteBuilder (_is_allowed_processor), собирает вложенные списки
+процессоров (_build_sub, _materialize_nested_params) и вызывает метод шага.
 """
 
 from __future__ import annotations

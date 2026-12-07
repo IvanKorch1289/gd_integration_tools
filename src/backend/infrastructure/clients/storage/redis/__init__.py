@@ -1,14 +1,9 @@
-r"""RedisClient package (decomp from redis.py 647 LOC).
-
-32 methods decomposed в 4 mixin files:
-- ``connection_mixin.py`` (6): _build_client, get_client, reset_client, close, ensure_connected, check_connection
-- ``cache_mixin.py`` (8): decode, _safe_close, cache_get/set/delete, bulk_get/set, cache_delete_pattern
-- ``helpers_mixin.py`` (6): execute, limits_client, queue_client, list_cache_keys, get_cache_value, invalidate_cache
-- ``stream_mixin.py`` (8): _stream_exists, create_initial_streams, _initialize_stream, stream_publish, stream_move, stream_read, stream_get_stats, stream_retry_event
-
-Core (4) остается в __init__.py: __init__, _base_url, _db_for_kind, _resolve_retry_on_error.
-
-Backward-compat: ``from src.backend.infrastructure.clients.storage.redis import RedisClient`` works.
+"""Пакет ``RedisClient`` — асинхронный клиент Redis с видами подключений.
+``RedisClient`` держит подключения ``cache`` / ``queue`` / ``limits`` (своя БД
+и circuit breaker на каждый вид) и собран из миксинов: ``connection_mixin``
+(создание и закрытие), ``cache_mixin`` (кэш), ``helpers_mixin`` (``execute``
+с retry), ``stream_mixin`` (Redis Streams); в классе также ``pubsub()``.
+``get_redis_client()`` создаёт экземпляр; ``ping()`` и ``health_check()``.
 """
 
 from __future__ import annotations
@@ -194,10 +189,12 @@ class RedisClient(ConnectionMixin, CacheMixin, HelpersMixin, StreamMixin):
 
 
 def get_redis_client() -> RedisClient:
-    """Lazy singleton ``RedisClient``.
+    """Создаёт ``RedisClient`` — лениво, не при импорте модуля.
 
-    Создаёт ``asyncio.Lock``-и в ``__init__`` — отложено до первого
-    обращения, чтобы избежать привязки к event-loop'у времён импорта.
+    Каждый вызов возвращает новый экземпляр со своими подключениями и circuit
+    breaker'ами; для повторных операций сохраняйте возвращённый объект.
+    ``__init__`` создаёт ``asyncio.Lock``-и, поэтому вызов отложен до первого
+    обращения, чтобы не привязываться к event-loop'у времён импорта.
     """
     return RedisClient(settings=settings.redis)
 

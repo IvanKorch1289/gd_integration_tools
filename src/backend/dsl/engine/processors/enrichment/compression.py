@@ -1,8 +1,9 @@
-"""compression.py part of enrichment decomp.
+"""Процессоры сжатия и распаковки тела exchange (gzip, brotli, zstd).
 
-Classes: CompressProcessor, DecompressProcessor.
-
-compression + decompression.
+:class:`CompressProcessor` сжимает body (строку, bytes или объект через
+orjson) с уровнем level и пишет свойства compress_original_size и
+compress_ratio; парный процессор распаковки принимает только bytes и при
+algorithm=auto определяет формат по сигнатуре. У обоих есть to_spec().
 """
 
 from __future__ import annotations

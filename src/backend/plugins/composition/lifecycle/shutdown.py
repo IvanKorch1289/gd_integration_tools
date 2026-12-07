@@ -1,30 +1,9 @@
-"""Shutdown phase extracted from ``lifespan.py``.
+"""Модуль отвечает за штатную остановку приложения (фаза shutdown lifespan'а).
 
-Contains the bulk of the FastAPI app's shutdown sequence (the
-``finally`` block in the original lifespan context manager):
-
-1. **Workflow runtime / outbox worker** stop (must happen before
-   DSL watcher to let workers complete in-flight workflows).
-2. **OutboxStuckMonitor** stop (graceful drain).
-3. **DSL YAML watcher** stop.
-4. **AI Safety cleanup-loop** stop (must happen before V11 loaders
-   to avoid plugin writes during shutdown).
-5. **V11 loaders** shutdown (route → plugin order, reversed from
-   bootstrap to give ``on_shutdown`` hooks time to run).
-6. **PluginLoader** graceful shutdown.
-7. **Infrastructure ending()** call.
-8. **LogSink** final flush + close.
-9. **pyrate_limiter Leaker** shutdown-hook.
-10. **OTel metrics** shutdown.
-11. **RedisClusterAdapter** close (if registered).
-12. **FeatureFlagBroadcaster** stop.
-13. **TaskRegistry** graceful cancel of all background tasks
-    (LAST so other subsystems can still log during their shutdown).
-
-Each step is wrapped in ``try/except`` to ensure shutdown is
-**best-effort**: one subsystem's failure does not block others
-from cleaning up. This matches the original lifespan.py finally-block
-semantics exactly.
+``run_shutdown`` по порядку останавливает подсистемы: дренаж HTTP-запросов,
+outbox и DSL watcher, AI Safety, загрузчики плагинов, инфраструктуру
+(``setup_infra.ending``), логи и метрики; последней отменяются фоновые задачи
+(``task_registry.shutdown_all``); сбои подсистем изолированы (best-effort).
 """
 
 from __future__ import annotations

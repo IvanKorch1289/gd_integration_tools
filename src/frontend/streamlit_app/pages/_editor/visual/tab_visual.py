@@ -1,6 +1,9 @@
-"""Visual tab — extracted from pages/31_DSL_Визуальный_редактор.
+"""Рендерит вкладку Visual: метаданные маршрута, добавление и порядок шагов.
 
-Drag-drop reorder + metadata + add processor + step list.
+:func:`render_visual_tab` читает YAML из ``st.session_state.yaml`` через
+``yaml_to_steps``, принимает новый порядок шагов из query-параметра
+``reorder``, показывает drag-drop канвас (``canvas.py``) и список шагов с
+кнопками вверх/вниз/удалить; изменения шагов обновляют YAML и историю.
 """
 
 from __future__ import annotations

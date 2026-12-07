@@ -1,6 +1,9 @@
-"""base.py part of grpc_server decomp.
-
-Classes: BaseGRPCServicer.
+"""Базовый класс ``BaseGRPCServicer`` для gRPC-servicer'ов шины.
+``_dispatch()`` пробрасывает вызов в ``dispatch_action`` с ``source=grpc``;
+если ``correlation_id`` не задан, берётся из metadata ``x-correlation-id``
+gRPC-контекста и устанавливается в контекст корреляции. ``_serialize()``
+кодирует результат (модель Pydantic, dict, list) в JSON-строку ``encode_json``.
+Наследники — ``OrderGRPCServicer`` и ``FileStreamGRPCServicer``.
 """
 
 from __future__ import annotations

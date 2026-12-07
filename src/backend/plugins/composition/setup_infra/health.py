@@ -1,14 +1,9 @@
-"""health.py part of setup_infra decomp.
+"""Модуль отвечает за health-проверки инфраструктуры в ``HealthAggregator``.
 
-Funcs: _get_watcher_manager, _register_health_checks, _sink_registry_check,
-_sink_kind_check, _source_kind_check, _make_kind_health.
-
-health check registration (132 LOC main func + helper).
-
-Добавлены health-проверки для каждого зарегистрированного
-Sink/Source-kind через ``SinkRegistry`` и ``SourceRegistry``. Использует
-существующий ``HealthAggregator`` (а не ``HealthFacade`` из
-``services/monitoring/`` — последний dead code, никем не вызывается).
+``_register_health_checks`` добавляет проверки Redis, основной БД, S3,
+ClickHouse (если включён), Kafka и NATS (TCP-пробы), клиентов
+``ConnectorRegistry`` и по проверке на каждый ``SinkKind``/``SourceKind``
+(``_make_kind_health``, ``_register_sink_source_checks``).
 """
 
 from __future__ import annotations

@@ -1,6 +1,8 @@
-"""Python tab — extracted from pages/31_DSL_Визуальный_редактор.
+"""Рендерит вкладку Python с кодом Pipeline, сгенерированным из YAML.
 
-Pipeline → Python source code preview (round-trip).
+:func:`render_python_tab` парсит ``st.session_state.yaml`` (``try_load``)
+и выводит результат ``Pipeline.to_python()``; при ошибке парсинга вместо
+кода показывает сообщение и подсказку исправить YAML.
 """
 
 from __future__ import annotations

@@ -1,10 +1,9 @@
-"""DSL blueprint macros package (decomp from macros.py 458 LOC).
-
-8 top-level macro blueprint funcs -> 8 files (per-macro file split):
-- etl_pipeline, webhook_relay, ai_qa_pipeline, safe_action
-- crud_with_audit, scrape_and_store, format_bridge, polling_etl
-
-Backward-compat: ``from src.backend.dsl.blueprints.macros import etl_pipeline`` works.
+"""Пакет содержит Python-макросы — готовые конвейеры DSL для типовых сценариев.
+Каждый макрос — функция, которая строит ``Pipeline`` через
+:class:`RouteBuilder``. ``etl_pipeline`` и ``polling_etl`` — ETL;
+``webhook_relay`` — fan-out webhook; ``safe_action`` — действие с retry, timeout и DLQ;
+``crud_with_audit`` — CRUD с аудитом; ``ai_qa_pipeline`` — RAG и ответ LLM;
+``scrape_and_store`` — сбор данных с сайта; ``format_bridge`` — мост форматов.
 """
 
 from __future__ import annotations

@@ -1,11 +1,9 @@
-"""ClickHouse audit service package (decomp from clickhouse_audit_service.py 455 LOC).
+"""Пакет отвечает за запись audit-событий в ClickHouse с DLQ-fallback.
 
-2 classes + 4 funcs -> 3 files (per-concern):
-- ``state.py``: AuditEvent (1 method)
-- ``service.py``: ClickHouseAuditService (4 methods)
-- ``helpers.py``: 4 module-level factory funcs
-
-Backward-compat: ``from src.backend.services.audit.clickhouse_audit_service import ClickHouseAuditService`` works.
+:class:`AuditEvent` (``state.py``) — неизменяемое событие с ``to_row``;
+:class:`ClickHouseAuditService` (``service.py``) пишет события в таблицу
+``audit_events``; ``helpers.py`` даёт ``make_audit_event`` (конструктор
+события с дефолтами) и потокобезопасный singleton ``get_audit_service``.
 """
 
 from __future__ import annotations

@@ -1,13 +1,9 @@
-"""LoadingMixin package (decomp from loading.py 496 LOC).
+"""Объявляет миксин :class:`LoadingMixin` для загрузки плагина и его страниц.
 
-5 methods decomposed в 2 mixin files + state.py:
-- ``loader_mixin.py`` (2): _load_one (BIG 253 LOC), _instantiate
-- ``frontend_mixin.py`` (3): _mount_frontend_pages, _unmount_frontend_pages, _plugin_page_prefix
-- ``state.py``: PluginInventoryConflictError, LoadedPlugin
-
-No core methods.
-
-Backward-compat: ``from src.backend.services.plugins.loader.loading import LoadingMixin`` works.
+``LoaderMixin`` (``loader_mixin.py``) читает ``plugin.toml``, выделяет
+capabilities и создаёт экземпляр плагина; ``FrontendMixin``
+(``frontend_mixin.py``) монтирует и снимает симлинки на страницы Streamlit.
+Используется классом ``PluginLoader`` родительского пакета.
 """
 
 from __future__ import annotations

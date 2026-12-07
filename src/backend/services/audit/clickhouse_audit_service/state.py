@@ -1,6 +1,8 @@
-"""state.py part of clickhouse_audit_service decomp.
+"""Модуль отвечает за модель неизменяемого audit-события для ClickHouse.
 
-Classes: AuditEvent.
+:class:`AuditEvent` — frozen dataclass (event_id, timestamp, event_type,
+tenant_id, user_id, route_name, payload, severity); ``to_row`` приводит
+его к колонкам таблицы ``audit_events`` (timestamp в UTC, payload — JSON).
 """
 
 from __future__ import annotations

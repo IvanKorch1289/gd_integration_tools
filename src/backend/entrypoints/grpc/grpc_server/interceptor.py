@@ -1,6 +1,9 @@
-"""interceptor.py part of grpc_server decomp.
-
-Classes: AuthInterceptor.
+"""Серверный gRPC-interceptor ``AuthInterceptor`` для проверки API-ключа.
+Наследует ``grpc.aio.ServerInterceptor``: ключ берётся из metadata
+``x-api-key`` или ``authorization`` (Bearer) и сравнивается с ожидаемым;
+при отсутствии или несовпадении запрос завершается со статусом
+``StatusCode.UNAUTHENTICATED``. Экземпляр создаёт ``serve()`` из
+``server.py``, если задан ``settings.secure.api_key``.
 """
 
 from __future__ import annotations

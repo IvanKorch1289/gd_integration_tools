@@ -1,10 +1,9 @@
-"""S3 client pool package (decomp from s3_pool.py 591 LOC).
-
-2 classes decomposed в 2 files:
-- ``base.py``: BaseS3Client (15 methods, abstract)
-- ``client.py``: S3Client (20 methods, concrete impl)
-
-Backward-compat: ``from src.backend.infrastructure.clients.storage.s3_pool import S3Client`` works.
+"""Пакет S3-клиента: абстрактный контракт и реализация на aiobotocore.
+``base.py`` — ``BaseS3Client`` (абстрактные операции с объектами и
+бакетом); ``client.py`` — ``S3Client`` (ленивое подключение, circuit
+breaker, health check). ``get_s3_client()`` создаёт экземпляр из
+``settings.storage``; модульный ``__getattr__`` отдаёт экземпляр по имени
+``s3_client``.
 """
 
 from __future__ import annotations
@@ -19,11 +18,11 @@ __all__ = ("BaseS3Client", "S3Client", "get_s3_client")
 
 
 def get_s3_client() -> S3Client:
-    """Lazy singleton ``S3Client``.
+    """Создаёт ``S3Client`` — лениво, не при импорте модуля.
 
-    aiobotocore — опциональная зависимость; ``S3Client.__init__`` лениво
-    обходит её отсутствие. Откладываем инициализацию до первого
-    обращения, чтобы не падать на import в dev_light окружении.
+    Каждый вызов возвращает новый экземпляр. aiobotocore — опциональная
+    зависимость; ``S3Client.__init__`` лениво обходит её отсутствие, поэтому
+    импорт модуля не падает в dev_light окружении.
     """
     return S3Client(settings=settings.storage)
 

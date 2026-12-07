@@ -1,8 +1,9 @@
-"""workflow.py part of workflow spec decomp.
-
-Schemas: WorkflowDeclaration.
-
-top-level workflow declaration.
+"""Определяет WorkflowDeclaration — корневую схему workflow-DSL.
+Хранит name, version, description, цепочку steps (минимум один шаг),
+default_timeout_s, default_retry_policy, sla и tags. WorkflowStep —
+аннотированное объединение всех схем шагов с дискриминатором type. Валидатор
+_normalize_call_function_steps превращает шаг activity с именем вида
+module:fn в шаг call_function.
 """
 
 from __future__ import annotations

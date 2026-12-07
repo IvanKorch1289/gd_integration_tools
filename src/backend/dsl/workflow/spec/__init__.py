@@ -1,12 +1,9 @@
-"""Workflow spec package (decomp from spec.py 636 LOC).
-
-15 Pydantic schemas decomposed в 4 files (per declaration category):
-- ``policies.py``: RetryPolicy, SlaPolicy, MemoryScope
-- ``activity_declarations.py``: ActivityDeclaration, SagaDeclaration, PauseDeclaration, ResumeDeclaration, SignalWaitDeclaration, SleepDeclaration
-- ``advanced_declarations.py``: SensorDeclaration, AgentInvokeDeclaration, ReflectDeclaration, CheckpointDeclaration, GuardrailDeclaration, EscalateDeclaration
-- ``workflow.py``: WorkflowDeclaration
-
-Backward-compat: ``from src.backend.dsl.workflow.spec import WorkflowDeclaration`` works.
+"""Содержит Pydantic-схемы декларативного workflow-DSL: шаги и политики.
+policies.py — RetryPolicy, SlaPolicy, MemoryScope;
+activity_declarations.py — шаги activity, call_function, saga, wait_signal,
+sleep, pause, resume и is_call_function_ref; advanced_declarations.py —
+sensor, agent_invoke, reflect, checkpoint, guardrail, escalate,
+continue_as_new; workflow.py — WorkflowDeclaration и алиас WorkflowStep.
 """
 
 from __future__ import annotations

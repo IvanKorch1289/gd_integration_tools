@@ -1,8 +1,9 @@
-"""webhook.py part of enrichment decomp.
+"""Процессоры HMAC-подписи и проверки подписи тела webhook.
 
-Classes: WebhookSignProcessor, WebhookSignVerifyProcessor.
-
-webhook sign + verify.
+:class:`WebhookSignProcessor` считает HMAC от body (algorithm, по умолчанию
+sha256) и пишет подпись в заголовок header и свойство webhook_signature;
+:class:`WebhookSignVerifyProcessor` сверяет подпись через compare_digest;
+при неверной подписи действует по on_invalid: fail, dlq или warn.
 """
 
 from __future__ import annotations

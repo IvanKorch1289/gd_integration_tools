@@ -1,6 +1,9 @@
-"""invoker.py part of grpc_server decomp.
-
-Classes: InvokerGRPCServicer.
+"""Адаптер ``InvokerGRPCServicer`` — gRPC-вход универсального ``Invoker``.
+Единственный rpc ``Invoke`` (сервис ``InvokerService``) парсит JSON-поля
+``payload_json`` и ``metadata_json`` protobuf-запроса, валидирует ``mode``
+и собирает ``InvocationRequest`` для ``get_invoker().invoke()``.
+Возвращает ``InvokerInvokeResponse`` со статусом, ``result_json`` и ошибкой;
+ошибки кодируются через ``_safe_error()`` без внутренних деталей.
 """
 
 from __future__ import annotations

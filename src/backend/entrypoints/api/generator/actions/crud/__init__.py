@@ -1,14 +1,9 @@
-"""CrudMixin package (decomp from crud.py 669 LOC).
-
-14 methods decomposed в 4 mixin files:
-- ``read_mixin.py`` (4): _register_route, _register_get_all, _register_get_by_id, _register_get_first_or_last
-- ``write_mixin.py`` (5): _register_create, _register_create_many, _register_update, _register_delete, _register_all_versions
-- ``versioning_mixin.py`` (3): _register_latest_version, _register_restore, _register_changes
-- ``query_mixin.py`` (1): _register_filter
-
-Core (1) остается в __init__.py: _register_crud_action_metadata.
-
-Backward-compat: ``from src.backend.entrypoints.api.generator.actions.crud import CrudMixin`` works.
+"""Определяет CrudMixin — автогенерацию CRUD-роутов API по CrudSpec.
+CrudMixin собран из read_mixin (чтение), write_mixin (запись),
+versioning_mixin (версии) и query_mixin (фильтрация); методы регистрации
+имеют префикс _register_. Здесь определён _register_crud_action_metadata:
+каждый роут регистрируется как action <resource>.<verb> в
+action_handler_registry. Потребитель — ActionRouterBuilder.
 """
 
 from __future__ import annotations

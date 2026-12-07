@@ -1,25 +1,8 @@
-"""Startup phase extracted from ``lifespan.py``.
-
-Contains the bulk of the FastAPI app's startup sequence:
-
-1. **Observability baseline**: TaskRegistry, OTel traces, OTel metrics
-2. **Config validation**: cross-settings ConfigValidator (fail-fast gate)
-3. **Sentry / LogSinks init** (graceful, never blocks)
-4. **DI / storage singletons / Redis cluster** setup
-5. **Service registration**: ``register_all_services``, AI Safety, DSL
-6. **Resilience / snapshot jobs / protocol providers**
-7. **PluginLoader** (in-tree + entry_points)
-8. **V11 loader + hot reload**
-9. **Outbox dispatcher / stuck monitor** (feature-flag-gated)
-10. **Workflow runtime + schema registry + feature-flag broadcaster**
-
-Each step is wrapped in ``try/except`` to ensure startup is **best-effort**:
-only hard failures (DI registry broken, etc.) propagate. Missing optional
-deps (aioboto3, asyncssh, OTel, Sentry) log a warning and continue.
-
-``_register_outbox_dispatcher()`` (cutover) объявлена в ``outbox_setup.py``;
-здесь она реэкспортирована под старым именем, ``lifespan.py`` реэкспортирует
-её отсюда для backward compatibility.
+"""Модуль отвечает за фазу startup lifespan'а FastAPI-приложения.
+``run_startup`` по порядку выполняет фазы из ``STARTUP_PHASES`` (пакет
+``startup_phases``: observability, infrastructure, extensions, services).
+``_register_outbox_dispatcher`` реэкспортирован из ``outbox_setup.py``;
+служебный ``_start_event_bus`` вызывается фазами.
 """
 
 from __future__ import annotations

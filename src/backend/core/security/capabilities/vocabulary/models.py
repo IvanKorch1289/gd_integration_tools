@@ -1,6 +1,8 @@
-"""models.py part of vocabulary decomp.
-
-CapabilityDef data class.
+"""Модуль задаёт :class:`CapabilityDef` — метаданные одной capability в словаре.
+Поля: ``name`` (``<resource>.<verb>``), ``matcher`` (:class:`ScopeMatcher` для
+сравнения scope), ``scope_required``, ``description``, ``public`` и кортеж
+альтернативных имён ``aliases``. Потребитель — ``CapabilityVocabulary`` из
+``vocabulary.py`` того же пакета.
 """
 
 from __future__ import annotations

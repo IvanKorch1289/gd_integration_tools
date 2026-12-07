@@ -1,9 +1,10 @@
 # ruff: noqa: F401 — false positive (optional-import probe / re-export / availability check)
-"""pools.py part of setup_infra decomp.
+"""Модуль отвечает за регистрацию пулов соединений и их прогрев при старте.
 
-Funcs: _register_pools_in_unified_manager, _warmup_connection_pools, _redis_enabled, _s3_enabled, _clickhouse_enabled.
-
-connection pool registration + backend enablement checks.
+``_register_pools_in_unified_manager`` регистрирует в ``UnifiedPoolManager``
+пулы (БД, Redis, S3, ClickHouse, Mongo, ES, SMTP, IMAP, NATS, Kafka и др.) с
+ping-функциями; ``_start_mongo_client`` и ``_warmup_connection_pools`` (через
+``PoolWarmup``) запускают Mongo и греют соединения; ``_*_enabled`` — guard'ы.
 """
 
 from __future__ import annotations

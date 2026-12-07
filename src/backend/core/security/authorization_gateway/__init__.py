@@ -1,15 +1,9 @@
-"""Authorization gateway package (decomp from authorization_gateway.py 530 LOC).
-
-9 methods decomposed в 4 mixin files + state.py:
-- ``audit_mixin.py`` (1): _emit_audit
-- ``casbin_mixin.py`` (1): casbin_step
-- ``opa_mixin.py`` (1): opa_step
-- ``permission_mixin.py`` (1): permission_step
-- ``state.py``: AuthorizationReason + AuthorizationDecision
-
-Core (5) остается в __init__.py: __init__, authorize (91 LOC, BIG), _finalize_deny, _build_decision, _is_enabled.
-
-Backward-compat: ``from src.backend.core.security.authorization_gateway import AuthorizationGateway`` works.
+"""Пакет предоставляет :class:`AuthorizationGateway` — авторизацию запросов.
+``authorize()`` идёт по цепочке: capability-gateway, затем ``PolicyDecider``
+(например, ``permission_step``) до первого запрета; решение уходит в
+audit-callback. Синхронные ``check()``/``add_policy()``/``remove_policy()``
+работают только с in-memory правилами (отказ по умолчанию): фабрики
+``casbin_step``/``opa_step`` нигде не регистрируются. Типы — ``state.py``.
 """
 
 from __future__ import annotations
@@ -260,12 +254,13 @@ class AuthorizationGateway(AuditMixin, CasbinMixin, OpaMixin, PermissionMixin):
         resource: str,
         context: dict[str, Any] | None = None,
     ) -> bool:
-        """Sync policy check.
+        """Sync policy check по in-memory правилам.
 
-        Delegates to:
-        1. Casbin step (if `casbin_step` is registered)
-        2. OPA step (if `opa_step` is registered)
-        3. In-memory policy storage (fallback)
+        Ищет точное совпадение ``(subject, action, resource)`` в
+        ``_in_memory_policies``; правила нет — отказ. Ветки Casbin и OPA ниже
+        всегда пропускаются: mixins не объявляют ``_casbin_check``/``_opa_check``,
+        так что движки не опрашиваются. Основной путь авторизации — :meth:`authorize`
+        с набором ``PolicyDecider``.
 
         Args:
             subject: User/service identity.
@@ -274,7 +269,7 @@ class AuthorizationGateway(AuditMixin, CasbinMixin, OpaMixin, PermissionMixin):
             context: Optional context dict.
 
         Returns:
-            True если any matching policy allows.
+            True если правило для тройки разрешает; False — в остальных случаях.
 
         """
         # 1. In-memory fallback
@@ -369,7 +364,7 @@ class AuthorizationGateway(AuditMixin, CasbinMixin, OpaMixin, PermissionMixin):
             return False
 
     def _casbin_check(self, subject: str, action: str, resource: str) -> bool | None:
-        """Internal: try Casbin step if available."""
+        """Опрос Casbin: ``None``, пока ``CasbinMixin`` не объявит ``_casbin_check``."""
         from src.backend.core.security.authorization_gateway.casbin_mixin import (
             CasbinMixin,
         )
@@ -381,7 +376,7 @@ class AuthorizationGateway(AuditMixin, CasbinMixin, OpaMixin, PermissionMixin):
     def _opa_check(
         self, subject: str, action: str, resource: str, context: dict[str, Any] | None
     ) -> bool | None:
-        """Internal: try OPA step if available."""
+        """Опрос OPA: ``None``, пока ``OpaMixin`` не объявит ``_opa_check``."""
         from src.backend.core.security.authorization_gateway.opa_mixin import OpaMixin
 
         if hasattr(OpaMixin, "_opa_check"):

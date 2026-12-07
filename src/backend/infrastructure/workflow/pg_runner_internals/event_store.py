@@ -1,7 +1,9 @@
-"""event_store.py part of pg_runner_internals decomp.
+"""Модуль отвечает за append-only event log workflow-инстансов в Postgres.
 
-Classes: WorkflowEventStore.
-Funcs: _find_last_snapshot, _advisory_lock_key.
+:class:`WorkflowEventStore` пишет события (``append`` с обновлением
+``last_event_seq``), читает лог (``read_events``, ``latest_seq``) и атомарно
+пишет snapshot состояния с событием ``snapshotted``. ``_find_last_snapshot``
+ищет последний snapshot; ``_advisory_lock_key`` — ключ pg_advisory_lock.
 """
 
 from __future__ import annotations

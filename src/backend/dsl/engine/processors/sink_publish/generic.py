@@ -1,8 +1,9 @@
-"""generic.py part of sink_publish decomp.
-
-Classes: GenericSinkPublishProcessor, _OutSpec.
-
-generic sink + shared spec + helpers.
+"""Определяет обобщённый sink-процессор и общие хелперы пакета sink_publish.
+GenericSinkPublishProcessor строит sink фабрикой build_sink (DI-провайдер
+get_sink_factory_provider) по kind (http, webhook, file, email, s3, nats_js;
+email для фабрики — mail) и config и отправляет payload методом send.
+_resolve_payload, _OutSpec и _store_result используются всеми sink-процессорами
+пакета: результат пишется в property и в out, а ok=False проваливает exchange.
 """
 
 from __future__ import annotations

@@ -1,11 +1,9 @@
-"""Sink publish processors package (decomp from sink_publish.py 561 LOC).
-
-6 processor classes + 1 spec + 2 helpers decomposed в 3 files (per protocol family):
-- ``protocols.py``: GrpcCallProcessor, SoapCallProcessor (RPC)
-- ``messaging.py``: MqPublishProcessor, WsPublishProcessor, MqttPublishProcessor (messaging)
-- ``generic.py``: GenericSinkPublishProcessor + _OutSpec + _resolve_payload + _store_result
-
-Backward-compat: ``from src.backend.dsl.engine.processors.sink_publish import GrpcCallProcessor`` works.
+"""Содержит процессоры исходящей публикации для sink-шагов DSL-маршрута.
+generic.py — GenericSinkPublishProcessor (kind: http, webhook, file, email,
+s3, nats_js) и общие хелперы _OutSpec, _resolve_payload, _store_result;
+messaging.py — MqPublishProcessor, WsPublishProcessor, MqttPublishProcessor;
+protocols.py — GrpcCallProcessor, SoapCallProcessor. В DSL их добавляют
+методы sink_* миксина dsl/builders/transport/sinks.py.
 """
 
 from __future__ import annotations

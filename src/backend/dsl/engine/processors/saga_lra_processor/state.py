@@ -1,6 +1,9 @@
-"""state.py part of saga_lra_processor decomp.
-
-3 small classes: SagaState, SagaLRAError, SagaCompensationError.
+"""Определяет состояния, тип шага и ошибки координатора Saga LRA.
+Константы STATE_RUNNING, STATE_COMPLETED, STATE_COMPENSATING,
+STATE_COMPENSATED и STATE_FAILED собраны также в классе SagaState.
+SagaStepSpec — TypedDict шага (name, action, compensation), SagaCallable —
+тип его вызываемых. SagaCompensationError наследует SagaLRAError и несёт
+original_error (сбой действия) и compensation_errors (пары шаг-исключение).
 """
 
 from __future__ import annotations

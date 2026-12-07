@@ -1,8 +1,6 @@
-"""helpers.py part of backpressure decomp.
-
-Module-level helpers (singleton access).
-
-Functions: get_streaming_controller.
+"""Модуль даёт доступ к общему контроллеру backpressure.
+:func:`get_streaming_controller` лениво создаёт один на процесс экземпляр
+:class:`StreamingBackpressureController` с настройками по умолчанию.
 """
 
 from __future__ import annotations

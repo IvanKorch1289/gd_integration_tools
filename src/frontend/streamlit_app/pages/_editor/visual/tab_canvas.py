@@ -1,7 +1,9 @@
-"""Canvas (Drag-Drop) tab — extracted from pages/31_DSL_Визуальный_редактор.
+"""Рендерит вкладку «Канвас»: палитра шагов, канвас маршрута и свойства шага.
 
-3-column layout: palette / canvas / properties. Uses AgGrid if available
-else simple list fallback.
+:func:`render_canvas_tab` работает в трёх колонках: палитра
+(``VISUAL_PROCESSORS``) с загрузкой маршрута, канвас с метаданными маршрута,
+превью YAML и панель свойств (``render_properties_panel``). Шаги выводятся
+в AgGrid, если доступен ``st_aggrid``, иначе списком с кнопками перемещения.
 """
 
 from __future__ import annotations

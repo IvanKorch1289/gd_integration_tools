@@ -1,8 +1,9 @@
-"""scatter_gather.py part of routing decomp.
+"""Процессор EIP Scatter-Gather: параллельный fan-out и сборка результатов.
 
-Classes: ScatterGatherProcessor.
-
-ScatterGatherProcessor (fan-out + aggregate).
+:class:`ScatterGatherProcessor` рассылает копию exchange по route_ids через
+SubPipelineExecutor.execute_route_safe под общим таймаутом timeout_seconds
+(не больше остатка deadline budget); результаты — scatter_results, ошибки —
+scatter_errors; при aggregation=merge словари объединяются в body.
 """
 
 from __future__ import annotations

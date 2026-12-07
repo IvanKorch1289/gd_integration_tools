@@ -1,7 +1,9 @@
-"""saga.py part of control_flow decomp.
-
-Classes: SagaStep, SagaProcessor.
-Funcs: _serialize_sub, _emit_saga_audit.
+"""Модуль содержит in-memory сагу для DSL-пайплайна.
+``SagaProcessor`` выполняет шаги ``SagaStep`` (forward-процессор и
+опциональная компенсация) по порядку под capability-гейтом; при ошибке
+шага запускает компенсации завершённых шагов в обратном порядке, пишет
+``saga_failed_step`` и ``saga_error`` и переводит exchange в failed.
+``_serialize_sub`` — сериализация sub-pipeline, ``_emit_saga_audit`` — аудит.
 """
 
 from __future__ import annotations

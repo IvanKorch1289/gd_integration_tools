@@ -1,8 +1,8 @@
-"""bulkhead.py part of backpressure decomp.
-
-AdaptiveBulkhead (7 methods).
-
-Classes: AdaptiveBulkhead.
+"""Модуль реализует :class:`AdaptiveBulkhead` — bulkhead с изменяемым лимитом.
+``acquire(timeout)``/``release()`` занимают слот через ``asyncio.Semaphore``;
+``scale_up()`` и ``scale_down()`` сдвигают лимит на ``adjust_step`` в границах
+``min_concurrent``..``max_concurrent``; уменьшение лимита не отзывает уже
+занятые слоты. ``current_concurrent`` и ``in_flight`` показывают состояние.
 """
 
 from __future__ import annotations

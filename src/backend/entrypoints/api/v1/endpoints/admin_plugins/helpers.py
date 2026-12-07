@@ -1,8 +1,9 @@
-"""helpers.py part of admin_plugins decomp.
-
-Funcs: _check_flag_enabled, _get_plugin_registry, _mock_plugins, _mock_manifest, _get_version_service.
-
-5 helpers (flag check, registry, mock data, version service).
+"""Определяет вспомогательные функции эндпоинтов admin-API плагинов.
+_check_flag_enabled возвращает 503, если feature flag
+admin_marketplace_endpoints выключен; _get_plugin_registry и
+_get_version_service возвращают реестр плагинов и PluginVersionService либо
+None; _mock_plugins и _mock_manifest — mock-ответы для случая без реестра.
+Общий логгер — logger.
 """
 
 from __future__ import annotations

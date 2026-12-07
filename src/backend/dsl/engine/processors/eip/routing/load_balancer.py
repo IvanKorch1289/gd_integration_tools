@@ -1,10 +1,11 @@
 # ruff: noqa: S311 — false positive (non-cryptographic random: backoff/load balancing/sampling)
 
-"""load_balancer.py part of routing decomp.
+"""Процессор EIP Load Balancer: распределение exchange по списку DSL-маршрутов.
 
-Classes: LoadBalancerProcessor.
-
-LoadBalancerProcessor (round-robin / weighted).
+:class:`LoadBalancerProcessor` выбирает target по strategy (round_robin,
+random, weighted, sticky по заголовку sticky_header) и выполняет его через
+SubPipelineExecutor.execute_route; выбранный target — в свойстве lb_target,
+ошибка маршрута или истёкший deadline budget — exchange.fail.
 """
 
 from __future__ import annotations

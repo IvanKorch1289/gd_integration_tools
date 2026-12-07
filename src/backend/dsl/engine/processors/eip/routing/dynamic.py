@@ -1,8 +1,9 @@
-"""dynamic.py part of routing decomp.
+"""Процессор EIP Dynamic Router: выбор целевого DSL-маршрута во время выполнения.
 
-Classes: DynamicRouterProcessor.
-
-DynamicRouterProcessor (runtime-decided routing).
+:class:`DynamicRouterProcessor` вычисляет route_id из exchange выражением
+route_expression и выполняет маршрут через SubPipelineExecutor.execute_route;
+неизвестный маршрут или ошибка — exchange.fail; результат в body,
+выбранный route_id — в свойстве dynamic_route_used.
 """
 
 from __future__ import annotations

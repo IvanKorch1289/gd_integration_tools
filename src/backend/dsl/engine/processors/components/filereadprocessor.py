@@ -1,6 +1,9 @@
-"""FileReadProcessor extracted from components.py.
-
-Per-processor file split.
+"""Модуль содержит ``FileReadProcessor`` — чтение локального файла в exchange.
+Путь берётся из аргумента ``path``, свойства ``path_property`` или поля
+``path`` в теле exchange и проверяется на path-traversal
+(``validate_path``). Размер файла проверяется до чтения и не может
+превышать ``_MAX_FILE_READ_BYTES``; чтение идёт через ``aiofiles`` в
+текстовом режиме с заданной encoding или в бинарном.
 """
 
 from __future__ import annotations

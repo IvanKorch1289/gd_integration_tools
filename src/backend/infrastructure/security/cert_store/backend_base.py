@@ -1,37 +1,12 @@
-"""backend_base.py part of cert_store decomp.
-
-Classes: CertBackend.
+"""Абстрактный контракт ``CertBackend`` постоянного хранилища сертификатов.
+Объявляет ``get``, ``save`` (PEM + метаданные + история), ``set``
+(без метаданных), ``delete``, ``history`` и ``list_expiring``.
+Реализации — ``MemoryCertBackend``, ``PostgresCertBackend``,
+``VaultCertBackend``, ``MongoCertBackend`` и другие ``backend_*``;
+используется фасадом ``CertStore`` из ``store.py``.
 """
 
 from __future__ import annotations
-
-"""CertStore — хранилище TLS-сертификатов внешних сервисов.
-
-Двухуровневая архитектура:
-
-* **Backend** (persistent) — PEM сертификата + история. Реализации:
-
-  * :class:`PostgresCertBackend` — таблицы ``certs`` + ``cert_history``;
-  * :class:`VaultCertBackend` — HashiCorp Vault KV v2;
-  * :class:`MongoCertBackend` — MongoDB-коллекция ``certs`` + ``certs_history``
-    (lazy import ``pymongo``);
-  * :class:`MemoryCertBackend` — in-process dict (тесты).
-
-* **Hot cache** — in-process dict + опциональный Redis short-TTL кэш
-  **fingerprint** (НЕ PEM). См. ``.claude/REDIS_AUDIT.md``.
-
-Hot-reload механизм:
-
-    set() → backend.save() → Redis Pub/Sub ``cert:updated`` → все инстансы
-    инвалидируют локальный кэш. (Pub/Sub реализуется конкретными подписчиками
-    через :meth:`subscribe_updates`.)
-
-Пример::
-
-    store = CertStore.from_settings(cert_store_settings)
-    await store.set("skb_api", pem=PEM, expires_at=date(2027, 1, 1))
-    pem = await store.get("skb_api")
-"""
 
 from abc import ABC, abstractmethod
 from dataclasses import dataclass

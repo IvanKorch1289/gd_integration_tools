@@ -1,6 +1,8 @@
-"""scrape_and_store blueprint extracted from macros.py.
-
-web scrape + store to data store.
+"""Модуль предоставляет макрос :func:`scrape_and_store` — сбор данных с сайта.
+Конвейер загружает ``url`` и извлекает поля по CSS-селекторам ``selectors``,
+при ``paginate`` обходит страницы (``next_selector``, до ``max_pages``),
+при ``sort_field`` сортирует результат и сохраняет его действием
+``store_action`` с логированием. Возвращает ``Pipeline``.
 """
 
 from __future__ import annotations

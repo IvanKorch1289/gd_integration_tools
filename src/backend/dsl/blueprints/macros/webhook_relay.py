@@ -1,6 +1,8 @@
-"""webhook_relay blueprint extracted from macros.py.
-
-webhook relay blueprint (source + sink).
+"""Модуль предоставляет макрос :func:`webhook_relay` — ретрансляцию webhook.
+Один входящий источник рассылается по списку ``targets`` через
+``recipient_list`` (параллельно или последовательно); идемпотентность по
+``correlation_id`` из метаданных exchange отсекает повторы (TTL 3600 с),
+а при ``with_dead_letter`` добавляется dead-letter-обработчик ``notify.send``.
 """
 
 from __future__ import annotations

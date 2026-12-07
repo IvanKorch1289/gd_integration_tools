@@ -1,13 +1,9 @@
-"""PluginLoader package (decomp from loader.py 724 LOC).
+"""Реализует загрузку in-tree плагинов классом :class:`PluginLoader`.
 
-14 methods decomposed в 3 mixin files:
-- ``discovery.py`` (2): _topo_sort_non_blocked, _reorder_manifest_paths
-- ``loading.py`` (5): _load_one, _instantiate, _plugin_page_prefix, _mount_frontend_pages, _unmount_frontend_pages
-- ``validation.py`` (2): _check_inventory_collisions, _record_owners
-
-Public surface (__init__ + loaded + successful + discover_and_load + shutdown_all) остается в __init__.py.
-
-Backward-compat: ``from src.backend.services.plugins.loader import PluginLoader`` works.
+``discover_and_load`` рекурсивно находит ``plugin.toml`` в ``extensions/``,
+проверяет совместимость с ядром, упорядочивает плагины по зависимостям
+(``discovery.py``), грузит по одному (``loading/``) и проверяет коллизии имён
+(``validation.py``). Выгрузка — ``shutdown_all`` и ``shutdown_one``.
 """
 
 from __future__ import annotations

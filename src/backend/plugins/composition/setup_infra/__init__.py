@@ -1,12 +1,9 @@
-"""Setup infrastructure package (decomp from setup_infra.py 534 LOC).
+"""Пакет отвечает за старт и остановку инфраструктуры приложения.
 
-13 top-level funcs decomposed в 4 files (per concern):
-- ``health.py`` (2): _get_watcher_manager, _register_health_checks
-- ``pools.py`` (5): _register_pools_in_unified_manager, _warmup_connection_pools, _redis_enabled, _s3_enabled, _clickhouse_enabled
-- ``workflow_audit.py`` (2): _init_workflow_audit_sink, _close_workflow_audit_sink
-- ``lifecycle.py`` (4): _register_default_degradation_features, perform_infrastructure_operation, starting, ending
-
-Backward-compat: ``from src.backend.plugins.composition.setup_infra import perform_infrastructure_operation`` works.
+``starting()``/``ending()`` (вызываются из lifespan) исполняют операции из
+``lifecycle.py``; ``pools.py`` — пулы и прогрев соединений, ``health.py`` —
+health-проверки, ``scheduler_leader.py`` — leader election APScheduler,
+``workflow_audit.py`` — sink аудита workflow в ClickHouse.
 """
 
 from __future__ import annotations

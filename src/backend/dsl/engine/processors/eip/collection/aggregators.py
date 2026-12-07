@@ -1,8 +1,9 @@
-"""aggregators.py part of collection EIP decomp.
-
-Classes: SumByProcessor, MaxByProcessor, MinByProcessor, SortByProcessor.
-
-aggregate functions (sumBy, maxBy, minBy, sortBy).
+"""Модуль содержит EIP-процессоры-агрегаторы для списков в body exchange.
+``SumByProcessor`` суммирует числовые значения поля, ``MaxByProcessor`` и
+``MinByProcessor`` возвращают элемент с максимальным и минимальным значением
+поля, ``SortByProcessor`` сортирует список по полю (``reverse``). Значение
+поля извлекает ``_resolve_field`` из ``collect.py``. Если body не список,
+он передаётся без изменений; при ошибке сравнения возвращается исходный body.
 """
 
 from __future__ import annotations

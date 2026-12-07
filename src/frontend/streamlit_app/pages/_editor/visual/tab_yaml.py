@@ -1,6 +1,8 @@
-"""YAML tab — extracted from pages/31_DSL_Визуальный_редактор.
+"""Рендерит вкладку YAML: редактор исходника маршрута с проверкой и сравнением.
 
-YAML text_area editor + Validate/Diff buttons + JSON spec expander.
+:func:`render_yaml_tab` правит ``st.session_state.yaml`` (с историей
+изменений), валидирует его на сервере и сравнивает с сохранённой версией
+через ``client``; ниже — JSON-спецификация из ``Pipeline.to_dict()``.
 """
 
 from __future__ import annotations

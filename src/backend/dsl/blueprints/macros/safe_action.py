@@ -1,6 +1,8 @@
-"""safe_action blueprint extracted from macros.py.
-
-safe action wrapper (retry + DLQ + audit).
+"""Модуль предоставляет макрос :func:`safe_action` — устойчивый вызов действия.
+Каждая попытка — ``DispatchActionProcessor`` под ``TimeoutProcessor``
+(``timeout_seconds``) внутри ``RetryProcessor`` (до ``max_retries`` попыток).
+Если задан ``dlq_action``, ошибки обрабатываются через ``do_try``: логирование
+и отправка в dead-letter через ``DeadLetterProcessor``. Возвращает ``Pipeline``.
 """
 
 from __future__ import annotations

@@ -2,28 +2,6 @@ from __future__ import annotations
 
 from typing import Any
 
-"""Реализация Invoker (расширения).
-
-Поддерживает шесть режимов:
-
-* :attr:`InvocationMode.SYNC` — блокирующий вызов через ActionDispatcher.
-* :attr:`InvocationMode.ASYNC_API` — fire-and-forget, результат
-  публикуется в polling-канал (:class:`MemoryReplyChannel`); клиент
-  опрашивает ``GET /api/v1/invocations/{id}``.
-* :attr:`InvocationMode.BACKGROUND` — fire-and-forget без отслеживания
-  результата.
-* :attr:`InvocationMode.STREAMING` — action возвращает ``AsyncIterator``;
-  каждый yield пушится в :class:`WsReplyChannel` для зарегистрированного
-  invocation_id. Завершение stream'а — закрытие WS со стороны клиента.
-* :attr:`InvocationMode.DEFERRED` — однократный отложенный запуск через
-  APScheduler (``request.metadata['run_at']`` ISO-datetime или
-  ``request.metadata['delay_seconds']``). Не durable — после рестарта
-  сервиса задача не восстанавливается (memory jobstore).
-* :attr:`InvocationMode.ASYNC_QUEUE` — публикация через Temporal-activity
-  adapter (TaskIQ полностью удалён).
-"""
-
-
 from src.backend.core.interfaces.invocation_reply import (
     InvocationReplyChannel,
     ReplyChannelKind,

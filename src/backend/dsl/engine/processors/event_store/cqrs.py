@@ -1,8 +1,9 @@
-"""cqrs.py part of event_store decomp.
+"""CQRS-часть event store: шины команд и запросов и базовый класс проекции.
 
-CQRS bus (Projection + CommandBus + QueryBus + CQRSMixin).
-
-Classes: Projection, CommandBus, QueryBus, CQRSMixin.
+CommandBus находит handler по command_type и дописывает возвращённые
+события в store (по умолчанию InMemoryEventStore); QueryBus — то же для
+чтения, без store. Projection — read-модель с apply(event), CQRSMixin
+добавляет в RouteBuilder цепочку .event_store(...) с EventStoreProcessor.
 """
 
 from __future__ import annotations

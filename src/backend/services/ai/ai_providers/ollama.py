@@ -1,8 +1,9 @@
-"""ollama.py part of ai_providers decomp.
+"""Модуль отвечает за провайдер локальных моделей Ollama (LLM и embeddings).
 
-Ollama local provider (extract_text, embeddings, chat).
-
-Classes: OllamaProvider.
+:class:`OllamaProvider`: ``chat`` шлёт запрос в ``/api/chat`` (``options`` с
+``num_predict`` и ``temperature``), ``embeddings`` — по запросу
+``/api/embeddings`` на каждый текст; ``extract_text`` — ``message.content``.
+Адрес — ``base_url`` или env ``OLLAMA_URL`` (по умолчанию localhost:11434).
 """
 
 from __future__ import annotations

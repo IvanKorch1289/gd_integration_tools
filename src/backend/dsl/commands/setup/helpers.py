@@ -1,8 +1,9 @@
-"""helpers.py part of setup.py decomp.
-
-shared helper (CRUD actions registration).
-
-Functions: _register_crud_actions.
+"""Модуль содержит общий хелпер регистрации стандартных CRUD-actions сервиса.
+``_register_crud_actions(prefix, service_getter)`` регистрирует в
+``action_handler_registry`` действие ``<prefix>.<method>`` для каждого
+метода из ``_CRUD_METHODS`` (add, get, update, delete, list) модуля
+``service_dsl``; сервис получается лениво через ``service_getter``.
+Вызывается из ``registers_domains.py`` (orders, files, users, orderkinds).
 """
 
 from __future__ import annotations

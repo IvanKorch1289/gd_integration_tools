@@ -1,29 +1,12 @@
-"""facade.py part of admin_workflows decomp.
-
-Classes: _AdminWorkflowsFacade.
-Funcs: .
+"""Класс ``_AdminWorkflowsFacade`` — логика обработчиков admin-API workflows.
+Адаптер над хранилищами экземпляров и событий, а также ``workflow_registry``:
+``list_workflows``, ``get_workflow``, ``get_events``, ``retry_workflow``,
+``cancel_workflow``, ``resume_workflow``, ``trigger_workflow`` и
+``get_saga_history``; недопустимые состояния дают ``HTTPException``.
+``_get_facade()`` отдаёт module-level singleton ``_FACADE``.
 """
 
 from __future__ import annotations
-
-"""Admin REST API для durable workflows (IL-WF1.5).
-
-Маршруты регистрируются декларативно через ActionSpec; per-endpoint
-бизнес-логика вынесена в локальный ``_AdminWorkflowsFacade``.
-
-Endpoints (под /api/v1/admin):
-
-    * GET    /workflows                          — list + фильтрация.
-    * GET    /workflows/{instance_id}            — header + event log.
-    * GET    /workflows/{instance_id}/events     — paginated events.
-    * POST   /workflows/{instance_id}/retry      — force retry.
-    * POST   /workflows/{instance_id}/cancel     — graceful cancel.
-    * POST   /workflows/{instance_id}/resume     — resume paused.
-    * POST   /workflows/trigger/{workflow_name}  — universal trigger.
-
-Авторизация: эндпоинты монтируются под ``/admin`` — защищены
-глобальным :class:`APIKeyMiddleware`.
-"""
 
 from datetime import UTC, datetime
 from typing import Any

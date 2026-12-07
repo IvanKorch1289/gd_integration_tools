@@ -1,7 +1,9 @@
-"""instance_store.py part of pg_runner_internals decomp.
+"""Модуль отвечает за CRUD header-таблицы workflow_instances в Postgres.
 
-Classes: WorkflowInstanceStore.
-Funcs: .
+:class:`WorkflowInstanceStore``: ``create`` (инстанс + событие ``created``
+через ``WorkflowEventStore``), ``get``, ``count_by_status``, ``list_pending``
+(готовые к обработке), ``update_status``, ``update_snapshot`` и lease-методы
+``try_lock`` (advisory lock + UPDATE), ``renew_lock``, ``unlock``.
 """
 
 from __future__ import annotations

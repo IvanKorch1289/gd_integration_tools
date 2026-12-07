@@ -1,6 +1,9 @@
-"""base.py part of s3_pool decomp.
-
-Classes: BaseS3Client.
+"""Абстрактный класс ``BaseS3Client`` — контракт клиента S3-хранилища.
+Объявляет ``connect``, ``close``, ``is_connected``, ``ensure_connected``,
+``client_context``; реализация — ``S3Client`` в ``client.py``. Операции:
+``put_object``, ``get_object``, ``get_object_bytes``, ``head_object``,
+``copy_object``, ``delete_object``, ``delete_objects``, ``list_objects``,
+``generate_presigned_url``, ``create_bucket_if_not_exists``.
 """
 
 from __future__ import annotations

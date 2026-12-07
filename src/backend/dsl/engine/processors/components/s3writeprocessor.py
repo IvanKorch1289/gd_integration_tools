@@ -1,6 +1,9 @@
-"""S3WriteProcessor extracted from components.py.
-
-Per-processor file split.
+"""Модуль содержит ``S3WriteProcessor`` — загрузка body exchange в объект S3.
+Клиент хранилища берётся из DI-провайдера ``get_s3_storage_client_provider``.
+Ключ берётся из аргумента ``key`` или свойства ``key_property``; str
+кодируется в UTF-8, bytes передаются как есть, остальное сериализуется через
+``orjson``. После ``upload_file`` ключ пишется в свойство ``s3_written`` и
+заголовок ``CamelS3Key``; аргумент ``bucket`` используется только в имени.
 """
 
 from __future__ import annotations

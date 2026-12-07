@@ -1,7 +1,9 @@
-"""Schema Registry tab — extracted from pages/62_Админ_схем.py.
+"""Рендерит вкладку «Реестр схем»: каталог схем проекта с просмотром и diff.
 
-Единый каталог схем проекта: OpenAPI / WSDL / XSD / Protobuf / AsyncAPI / GraphQL SDL.
-Download · Validate · Diff.
+:func:`render_registry_tab` показывает шесть под-вкладок (OpenAPI, WSDL, XSD,
+Protobuf, AsyncAPI, GraphQL SDL) только при включённом feature-flag
+``frontend_schema_registry_ui``. :func:`_render_schema_tab` читает файл через
+``schema_registry_client``; валидация доступна лишь для OpenAPI и AsyncAPI.
 """
 
 from __future__ import annotations

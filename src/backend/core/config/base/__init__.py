@@ -1,10 +1,9 @@
-"""Config base classes (decomp from base.py 485 LOC).
-
-2 classes → 2 files (per-class file split):
-- app_base.py: AppBaseSettings
-- scheduler.py: SchedulerSettings
-
-Backward-compat: from src.backend.core.config.base import AppBaseSettings works.
+"""Пакет хранит базовые настройки приложения и планировщика и их синглтоны.
+:class:`AppBaseSettings` (``app_base.py``, группа ``app``) и
+:class:`SchedulerSettings` (``scheduler.py``, группа ``scheduler``) создаются
+один раз как ``app_base_settings`` и ``scheduler_settings`` — их использует
+``core/config/settings.py``. :func:`mask_url_password` маскирует пароль в DSN
+для логов. Импорт ``constants_settings`` нужен для hot-reload констант.
 """
 
 from __future__ import annotations

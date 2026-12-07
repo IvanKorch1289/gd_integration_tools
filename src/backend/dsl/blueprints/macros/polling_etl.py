@@ -1,6 +1,8 @@
-"""polling_etl blueprint extracted from macros.py.
-
-polling-based ETL (interval trigger).
+"""Модуль предоставляет макрос :func:`polling_etl` — ETL по расписанию.
+Источник задаётся как ``timer:<interval_seconds>s``; конвейер опрашивает
+данные действием ``source_action``, при наличии применяет ``transform_fn``,
+сортирует по ``sort_field`` и загружает через ``load_action`` с финальным
+логированием. Возвращает ``Pipeline``.
 """
 
 from __future__ import annotations

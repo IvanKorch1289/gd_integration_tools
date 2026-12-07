@@ -1,8 +1,9 @@
-"""multicast.py part of routing decomp.
+"""Процессоры EIP Multicast: параллельная доставка сообщения в несколько веток.
 
-Classes: MulticastProcessor, MulticastRoutesProcessor.
-
-MulticastProcessor + MulticastRoutesProcessor (1-to-many routing).
+:class:`MulticastProcessor` выполняет ветки branches (списки процессоров)
+на копиях exchange (strategy all или first), результаты — в свойстве
+multicast_results; :class:`MulticastRoutesProcessor` — fan-out по
+route_ids через ExecutionEngine с таймаутом; у него есть to_spec().
 """
 
 from __future__ import annotations

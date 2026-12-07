@@ -1,22 +1,9 @@
-"""SourcesMixin package (decomp from sources_mixin.py 590 LOC).
-
-11 methods decomposed в 7 mixin files:
-- http_sources_mixin.py (1): from_webdav
-- cdc_sources_mixin.py (3): from_cdc, from_cdc_logical, from_cdc_capture
-- messaging_sources_mixin.py (3): from_kafka, from_rabbit, from_mqtt
-- streaming_sources_mixin.py (1): from_redis_streams
-- file_sources_mixin.py (1): from_filewatcher
-- webhook_sources_mixin.py (1): from_webhook
-- schedule_sources_mixin.py (1): from_schedule
-
-Добавлен 8-й mixin — sse_sources_mixin.py (1): from_sse.
-Добавлен 9-й mixin — telegram_sources_mixin.py (1): from_telegram.
-Добавлен 10-й mixin — external_sources_mixin.py (1): from_grpc_stream
-  (TD-011 PARTIAL closure). from_nats/from_mongo — ALREADY EXIST в
-  transport/sources.py (feature-flag default-OFF) — не дублируем
-  per R10 (no parallel versions).
-
-Backward-compat: ``from src.backend.dsl.builders.sources_mixin import SourcesMixin`` works.
+"""Пакет предоставляет :class:`SourcesMixin` — builder-методы источников DSL.
+Каждый ``from_*`` — classmethod, создающий маршрут с нужным источником:
+WebDAV, webhook, Kafka, RabbitMQ, MQTT, Redis Streams, SSE, CDC, file-watcher,
+cron-расписание, Telegram, gRPC-stream и EventBus. Реализации лежат в
+``http_sources_mixin``, ``cdc_sources_mixin``, ``messaging_sources_mixin``.
+В MRO :class:`RouteBuilder` миксин включён как ``TransportSourcesMixin``.
 """
 
 from __future__ import annotations

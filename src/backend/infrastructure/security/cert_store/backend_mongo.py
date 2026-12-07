@@ -1,44 +1,18 @@
-"""backend_mongo.py part of cert_store decomp.
-
-Classes: MongoCertBackend.
+"""Бэкенд сертификатов в MongoDB ``MongoCertBackend``.
+Коллекции ``certs`` (документ с ``_id = service_id``) и ``certs_history``
+(запись на каждую версию). Клиент ``pymongo.AsyncMongoClient`` создаётся
+лениво из ``mongo_connection_settings``; без ``pymongo`` — ``RuntimeError``
+при первом обращении. ``save()`` делает upsert с инкрементом версии,
+``delete()`` удаляет запись и историю, ``set()`` — срок годности один год.
 """
 
 from __future__ import annotations
-
-from src.backend.infrastructure.security.cert_store.backend_base import CertBackend
-
-"""CertStore — хранилище TLS-сертификатов внешних сервисов.
-
-Двухуровневая архитектура:
-
-* **Backend** (persistent) — PEM сертификата + история. Реализации:
-
-  * :class:`PostgresCertBackend` — таблицы ``certs`` + ``cert_history``;
-  * :class:`VaultCertBackend` — HashiCorp Vault KV v2;
-  * :class:`MongoCertBackend` — MongoDB-коллекция ``certs`` + ``certs_history``
-    (lazy import ``pymongo``);
-  * :class:`MemoryCertBackend` — in-process dict (тесты).
-
-* **Hot cache** — in-process dict + опциональный Redis short-TTL кэш
-  **fingerprint** (НЕ PEM). См. ``.claude/REDIS_AUDIT.md``.
-
-Hot-reload механизм:
-
-    set() → backend.save() → Redis Pub/Sub ``cert:updated`` → все инстансы
-    инвалидируют локальный кэш. (Pub/Sub реализуется конкретными подписчиками
-    через :meth:`subscribe_updates`.)
-
-Пример::
-
-    store = CertStore.from_settings(cert_store_settings)
-    await store.set("skb_api", pem=PEM, expires_at=date(2027, 1, 1))
-    pem = await store.get("skb_api")
-"""
 
 from dataclasses import dataclass
 from datetime import UTC, datetime
 from typing import Any
 
+from src.backend.infrastructure.security.cert_store.backend_base import CertBackend
 from src.backend.infrastructure.security.cert_store.models import (
     CertEntry,
     _fingerprint,

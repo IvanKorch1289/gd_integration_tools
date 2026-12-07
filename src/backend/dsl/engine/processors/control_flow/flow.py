@@ -1,7 +1,9 @@
-"""flow.py part of control_flow decomp.
-
-Classes: TryCatchProcessor, _RetryAbort, RetryProcessor.
-Funcs: .
+"""Модуль содержит обработку ошибок и повторов в DSL-пайплайне.
+``TryCatchProcessor`` выполняет try-процессоры; при исключении или статусе
+failed exchange пишет ``caught_error`` и запускает catch-процессоры, а
+finally — всегда. ``RetryProcessor`` повторяет sub-pipeline через
+``tenacity`` (fixed/exponential backoff, jitter), сбрасывая состояние
+exchange; отказ capability-гейта не повторяется, исчерпание попыток — fail.
 """
 
 from __future__ import annotations

@@ -5,24 +5,6 @@ from typing import TYPE_CHECKING, Any
 if TYPE_CHECKING:  # D-AUDIT-803: canonical DQ types live in __init__.py
     from src.backend.services.ops.data_quality import DQCheckResult, DQRule, DQViolation
 
-"""Data Quality Monitor — авто-детект схемы + аномалии.
-
-Проверки:
-- Missing required fields (NULL/empty)
-- Type violations (string in numeric field)
-- Outliers (Z-score > 3σ)
-- Duplicate records (same PK within window)
-- Late-arriving data (> threshold old)
-- Schema drift (новые/удалённые поля)
-
-Actions: dq.check, dq.schema_infer, dq.stats, dq.rules
-
-D-AUDIT-803: DQSeverity/DQViolation/DQCheckResult/DQRule consolidated
-в __init__.py (canonical). Здесь только runtime use через post-load injection
-(см. __init__.py).
-"""
-
-
 from src.backend.services.ops.data_quality._protocol import _DataQualityProtocol
 
 

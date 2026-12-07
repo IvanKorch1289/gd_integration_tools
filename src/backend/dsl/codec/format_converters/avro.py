@@ -1,8 +1,9 @@
-"""avro.py part of format_converters decomp.
-
-Classes: AvroEncodeProcessor, AvroDecodeProcessor.
-
-Avro encode + decode.
+"""Модуль содержит DSL-процессоры кодирования и декодирования данных Avro.
+``AvroEncodeProcessor`` сериализует body exchange (одну запись или список
+записей) в Avro bytes по заданной схеме, ``AvroDecodeProcessor`` читает
+Avro bytes в список записей (reader-схема необязательна). Библиотека
+``fastavro`` импортируется лениво; оба процессора чистые
+(``SideEffectKind.PURE``) и сериализуют конфигурацию через ``to_spec()``.
 """
 
 from __future__ import annotations

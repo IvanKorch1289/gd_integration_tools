@@ -1,8 +1,9 @@
-"""activity_declarations.py part of workflow spec decomp.
-
-Schemas: ActivityDeclaration, SagaDeclaration, PauseDeclaration, ResumeDeclaration, SignalWaitDeclaration, SleepDeclaration.
-
-core activity declarations (activity/saga/pause/resume/signal_wait/sleep).
+"""Определяет Pydantic-схемы базовых шагов workflow-DSL.
+ActivityDeclaration — Temporal activity; CallFunctionDeclaration — вызов
+Python-функции по ссылке module:fn; SagaDeclaration — цепочки forward и
+compensate; SignalWaitDeclaration — ожидание сигнала; SleepDeclaration,
+PauseDeclaration и ResumeDeclaration. is_call_function_ref проверяет формат
+ссылки module:fn.
 """
 
 from __future__ import annotations

@@ -1,7 +1,9 @@
-"""rows.py part of pg_runner_internals decomp.
+"""Модуль отвечает за неизменяемые DTO строк таблиц pg-runner'а.
 
-Classes: WorkflowEventRow, WorkflowInstanceRow.
-Funcs: .
+:class:`WorkflowEventRow` — строка event log (seq, event_type, payload,
+step_name); :class:`WorkflowInstanceRow` — header инстанса workflow (статус,
+версия, snapshot, lease, tenant). Оба создаются через ``from_orm`` из
+ORM-объектов ``WorkflowEvent``/``WorkflowInstance`` и не привязаны к сессии.
 """
 
 from __future__ import annotations

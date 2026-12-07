@@ -1,43 +1,14 @@
-"""PipelineStepsMixin package (decomp from gateway_pipeline_mixin.py 620 LOC).
-
-15 methods decomposed в 5 mixin files:
-- ``policy_mixin.py`` (3): policy + capability checks
-- ``input_mixin.py`` (3): input sanitization + guards
-- ``llm_mixin.py`` (4): LLM invocation (render, invoke, extract, provider)
-- ``output_mixin.py`` (3): output sanitization + guards + LLM gateway
-- ``observability_mixin.py`` (2): audit + cost tracking
-
-Backward-compat: ``from src.backend.core.ai.gateway_pipeline_mixin import PipelineStepsMixin`` works.
+"""Пакет объединяет шаги конвейера AI-запроса в :class:`PipelineStepsMixin`.
+Миксин встраивается в ``AIGateway`` (``core/ai/gateway``) и сам состояния не
+хранит: зависимости фасада (``_policy_resolver`` и др.) только объявлены в
+``__slots__``. Шаги лежат в ``policy_mixin`` (политика, capability-check),
+``input_mixin``/``output_mixin`` (санитизация и guard'ы входа и выхода),
+``llm_mixin`` (промпт и вызов LLM), ``observability_mixin`` (audit, cost).
 """
 
 from __future__ import annotations
 
 from typing import TYPE_CHECKING as TYPE_CHECKING
-
-"""PipelineStepsMixin для :class:`AIGateway` (v9 P1 split).
-
-Извлечено из ``core/ai/gateway.py`` в рамках T-P1.1b (v9 P1 God-объекты
-split, Variant C mixin, maximal scope) для уменьшения god-файла
-(939 → ~250 LOC facade + 600 LOC mixin).
-
-Mixin содержит 9-step pipeline methods (policy resolve, capability check,
-input/output sanitizers, input/output guards, render prompt, invoke LLM,
-audit emit, cost track) + 5 helpers (resolvers + static utilities).
-
-Composition::
-
-    class AIGateway(PipelineStepsMixin, AuditContextMixin):
-        def __init__(self, ...): ...   # facade owns init/state
-        async def invoke(self, request): ...   # entry point
-        async def _enforced_invoke(self, request): ...   # orchestrator
-
-Mixin не имеет ``__init__`` — relies on facade's ``__init__`` для ``self._X`` attrs.
-
-См. также:
-* :class:`AIGateway` — :mod:`core.ai.gateway` (ADR-NEW-19);
-* :class:`AuditContextMixin` — :mod:`core.ai.gateway_audit_mixin`.
-"""
-
 
 from src.backend.core.ai.gateway_pipeline_mixin.input_mixin import InputMixin  # MRO
 from src.backend.core.ai.gateway_pipeline_mixin.llm_mixin import (

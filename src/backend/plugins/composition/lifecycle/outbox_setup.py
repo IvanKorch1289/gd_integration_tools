@@ -1,10 +1,9 @@
-"""Outbox dispatcher registration extracted from startup.py.
-
-Содержит ``register_outbox_dispatcher()`` — feature-flag-gated cutover между
-legacy APScheduler worker и новым multi-instance safe OutboxDispatcher.
-
-Ре-экспортируется из lifespan.py как ``_register_outbox_dispatcher`` для
-backward compatibility (тест ``test_outbox_dispatcher_cutover.py``).
+"""Модуль отвечает за запуск обработчика outbox-событий при старте приложения.
+``register_outbox_dispatcher(app)``: при ``outbox_settings.enabled=True``
+запускает multi-instance-safe ``start_outbox_dispatcher`` (claim_pending,
+mark_sent, публикация через ``_publish``), иначе — ``start_outbox_worker``;
+ошибки гасятся. ``_get_outbox_dlq_session_factory`` — фабрика сессий Postgres.
+Единственный вызов — фаза startup под именем ``_register_outbox_dispatcher``.
 """
 
 from __future__ import annotations

@@ -1,21 +1,9 @@
-"""WorkflowBuilder package (decomp from builder.py 554 LOC).
-
-21 methods decomposed в 6 mixin files (restore):
-- ``sla_mixin.py`` (2): sla, activity
-- ``workflow_mixin.py`` (2): saga, build
-- ``wait_mixin.py`` (3): wait_for_signal, sleep, sensor
-- ``gateway_mixin.py`` (3): gateway_xor, gateway_and, gateway_or  [ restore]
-- ``ai_mixin.py`` (1): invoke_agent (BIG 66 LOC)
-- ``lifecycle_mixin.py`` (6): reflect, checkpoint, guardrail, pause, resume, escalate
-
-→: gateway_mixin был удалён (Layer 6 refactor 53bf6c3c,
-XOR/AND/OR — silent no-op → fail-fast в compile). восстанавливает
-mixin + runtime-компиляцию (compiler/gateways.py) для closes P0 #8 + #9.
-
-Core (4) остается в __init__.py: __init__, description, default_timeout, default_retry.
-SagaBuilder (4 methods) preserved as separate class.
-
-Backward-compat: ``from src.backend.dsl.workflow.builder import WorkflowBuilder`` works.
+"""Определяет WorkflowBuilder и SagaBuilder — fluent-DSL описания workflow.
+Методы шагов WorkflowBuilder лежат в миксинах пакета: sla_mixin — sla,
+activity, call_function; workflow_mixin — saga, build (сборка
+WorkflowDeclaration); wait_mixin — wait_for_signal, sleep, human_approval,
+sensor; ai_mixin — invoke_agent; lifecycle_mixin — reflect, checkpoint,
+guardrail, pause, resume, escalate; gateway_mixin — gateway_xor/and/or.
 """
 
 from __future__ import annotations

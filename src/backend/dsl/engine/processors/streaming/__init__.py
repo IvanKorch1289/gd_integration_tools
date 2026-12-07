@@ -1,12 +1,9 @@
-"""Streaming processors package (decomp from streaming.py 737 LOC).
-
-13 classes split into 4 groups:
-- ``windows.py`` (5): _BaseWindow, TumblingWindowProcessor, SlidingWindowProcessor, SessionWindowProcessor, GroupByKeyProcessor
-- ``message_meta.py`` (3): MessageExpirationProcessor, CorrelationIdProcessor, SchemaRegistryValidator
-- ``reliability.py`` (3): ReplyToProcessor, ExactlyOnceProcessor, DurableSubscriberProcessor
-- ``operations.py`` (2): ChannelPurgerProcessor, SamplingProcessor
-
-Backward-compat: ``from src.backend.dsl.engine.processors.streaming import X`` works для всех 13 классов.
+"""Содержит streaming-процессоры DSL: окна, метаданные, надёжность сообщений.
+message_meta.py — MessageExpirationProcessor, CorrelationIdProcessor,
+SchemaRegistryValidator; operations.py — ChannelPurgerProcessor,
+SamplingProcessor; reliability.py — ReplyToProcessor, ExactlyOnceProcessor,
+DurableSubscriberProcessor; windows.py — TumblingWindowProcessor,
+SlidingWindowProcessor, SessionWindowProcessor, GroupByKeyProcessor.
 """
 
 from __future__ import annotations

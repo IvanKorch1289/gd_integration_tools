@@ -1,14 +1,9 @@
-"""IntegrationCoreMixin package (decomp from integration_core.py 498 LOC).
-
-15 methods decomposed в 4 mixin files:
-- ``core_mixin.py`` (3): dispatch_action, invoke, to_route
-- ``workflow_mixin.py`` (3): invoke_workflow, cancel_workflow, audit
-- ``utils_mixin.py`` (7): scan_file, call_function, get_setting, validate_response, evaluate_rules, render_docx, render_xlsx
-- ``ai_mixin.py`` (2): llm_structured, ml_predict
-
-No core methods (all 15 are public).
-
-Backward-compat: ``from src.backend.dsl.builders.integration_core import IntegrationCoreMixin`` works.
+"""Пакет предоставляет :class:`IntegrationCoreMixin` — базовые шаги интеграции.
+Миксин объединяет ``CoreDispatchMixin`` (``dispatch_action``, ``invoke``,
+``to_route``), ``WorkflowOpsMixin`` (``invoke_workflow``, ``cancel_workflow``,
+``audit``, ``sub_workflow``, ``cron_schedule``), ``UtilsMixin``
+(``call_function``, ``get_setting``, ``validate_response`` и др.) и
+``AiOpsMixin`` (``llm_structured``, ``ml_predict``).
 """
 
 from __future__ import annotations

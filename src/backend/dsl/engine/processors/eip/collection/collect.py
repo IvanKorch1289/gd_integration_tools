@@ -1,8 +1,9 @@
-"""collect.py part of collection EIP decomp.
-
-Classes: CollectProcessor, FindAllProcessor, GroupByProcessor.
-
-basic collection operations (collect, findAll, groupBy).
+"""Модуль содержит базовые EIP-процессоры для списков в body exchange.
+``CollectProcessor`` извлекает поле или применяет ``key_fn`` к каждому
+элементу, ``FindAllProcessor`` фильтрует по ``predicate`` или строковому
+``condition`` (через ``simpleeval``; элементы с ошибкой выражения
+пропускаются), ``GroupByProcessor`` группирует элементы в dict по полю
+или ``key_fn``. ``_resolve_field`` читает поле dict или атрибут объекта.
 """
 
 from __future__ import annotations

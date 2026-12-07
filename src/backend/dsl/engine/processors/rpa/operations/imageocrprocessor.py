@@ -1,12 +1,9 @@
-"""ImageOcrProcessor extracted from rpa/operations.py.
-
-Per-processor file split.
-
-ADR-0393: добавлен предел ожидания OCR. ADR-0368 починил
-только ``services/rpa/ocr_processor.py`` — DSL-шаг ``ocr`` остался без
-таймаута: ``pytesseract.image_to_string`` hang'ит вызов маршрута навсегда
-(и держит worker). Теперь используется тот же двойной предел ожидания
-(внутренний timeout pytesseract + внешний ``asyncio.wait_for``).
+"""Определяет процессор RPA ImageOcrProcessor для распознавания текста (OCR).
+ImageOcrProcessor (шаг RouteBuilder.ocr) читает изображение из body (bytes)
+через безопасный хелпер open_image, распознаёт текст функцией
+pytesseract.image_to_string в asyncio.to_thread под двойным пределом
+ожидания (timeout pytesseract и внешний asyncio.wait_for). Результат —
+словарь text и lang; нужна capability rpa.image.ocr.
 """
 
 from __future__ import annotations

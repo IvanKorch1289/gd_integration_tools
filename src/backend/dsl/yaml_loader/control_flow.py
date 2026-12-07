@@ -1,8 +1,9 @@
-"""control_flow.py part of yaml_loader decomp.
-
-Funcs: _materialize_control_flow_params.
-
-control flow params materialization.
+"""Материализует параметры control-flow шагов YAML для RouteBuilder.
+_materialize_control_flow_params собирает вложенные списки процессоров через
+_build_sub: для do_try (try, catch, finally), retry и parallel (ветки
+branches) — в списки BaseProcessor, для saga — в объекты SagaStep (forward и
+compensate), для choice — в ChoiceBranch (JMESPath-выражение expr) плюс
+ветку otherwise. Возвращает новый dict kwargs.
 """
 
 from __future__ import annotations

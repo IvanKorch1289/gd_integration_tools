@@ -1,11 +1,9 @@
-"""service.py part of clickhouse_audit_service decomp.
+"""Модуль отвечает за запись audit-событий в ClickHouse с DLQ-fallback.
 
-Classes: ClickHouseAuditService.
-
-(multi-agent audit follow-up T7):
-ClickHouse DLQ unification через единый :class:`DLQWriter` Protocol.
-Backward-compat: legacy ``dlq_path`` (JSONL) сохранён с WARNING.
-Приоритет: ``dlq_writer`` через setter > ``dlq_path`` legacy.
+:class:`ClickHouseAuditService`: ``emit``/``emit_batch`` вставляют события в
+таблицу ``audit_events`` с retry, но только при включённом feature-флаге
+``audit_clickhouse_enabled`` (иначе no-op). При сбое вставки события уходят в
+DLQ (``dlq_writer`` через ``set_dlq_writer`` или JSONL-файл ``dlq_path``).
 """
 
 from __future__ import annotations

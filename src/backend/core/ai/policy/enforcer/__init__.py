@@ -1,17 +1,9 @@
-"""AIPolicyEnforcer package (decomp from enforcer.py 462 LOC).
-
-1 god-class (12 methods) -> 4 mixins + 1 core:
-- ``input_guard_mixin.py`` (3): guard_input, _guard_input_one, _guard_input_lakera
-- ``output_guard_mixin.py`` (2): guard_output, _guard_output_one
-- ``handle_mixin.py`` (2): _handle_guard_block, _publish_dlq
-- ``sanitize_mixin.py`` (2): sanitize_input, sanitize_output
-
-Core (1) remains in __init__.py: __init__.
-
-(2026-07-16): удалены методы Rebuff, llm_guard и nemo-fallback
-(upstream Rebuff и llm-guard архивированы).
-
-Backward-compat: ``from src.backend.core.ai.policy.enforcer import AIPolicyEnforcer`` works.
+"""Пакет предоставляет :class:`AIPolicyEnforcer` — точку применения AI-политики.
+Enforcer применяет ``AIPolicySpec`` к запросу и ответу LLM: маскировка PII
+(``sanitize_input``/``sanitize_output``), guard'ы входа и выхода
+(``guard_input``/``guard_output`` с исходом fail/dlq/warn) и ``filter_tools``.
+Методы лежат в ``input_guard_mixin``, ``output_guard_mixin``, ``handle_mixin``,
+``sanitize_mixin``; проверка ``spec.tools`` — в ``tools_policy.py``.
 """
 
 from __future__ import annotations

@@ -1,8 +1,9 @@
-"""recipient_list.py part of routing decomp.
+"""Процессор EIP Recipient List: рассылка по динамическому списку маршрутов.
 
-Classes: RecipientListProcessor.
-
-RecipientListProcessor (send to dynamic list of recipients).
+:class:`RecipientListProcessor` берёт список route_id из выражения
+recipients_expression(exchange) и рассылает копию body/headers в каждый
+маршрут (parallel — asyncio.gather, иначе по очереди) через
+SubPipelineExecutor.execute_route_safe; результаты — recipient_results.
 """
 
 from __future__ import annotations

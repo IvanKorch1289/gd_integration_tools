@@ -1,13 +1,9 @@
-"""EIP routing processors package (decomp from routing.py 496 LOC).
+"""Пакет EIP routing: процессоры маршрутизации exchange по DSL-маршрутам.
 
-6 processor classes decomposed в 5 files (per routing pattern):
-- ``dynamic.py``: DynamicRouterProcessor
-- ``scatter_gather.py``: ScatterGatherProcessor
-- ``recipient_list.py``: RecipientListProcessor
-- ``load_balancer.py``: LoadBalancerProcessor
-- ``multicast.py``: MulticastProcessor, MulticastRoutesProcessor
-
-Backward-compat: ``from src.backend.dsl.engine.processors.eip.routing import DynamicRouterProcessor`` works.
+dynamic.py — DynamicRouterProcessor; load_balancer.py —
+LoadBalancerProcessor; multicast.py — MulticastProcessor и
+MulticastRoutesProcessor; recipient_list.py — RecipientListProcessor;
+scatter_gather.py — ScatterGatherProcessor. Все шесть классов в __all__.
 """
 
 from __future__ import annotations

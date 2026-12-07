@@ -1,6 +1,9 @@
-"""ImageResizeProcessor extracted from rpa/operations.py.
-
-Per-processor file split.
+"""Определяет процессор RPA ImageResizeProcessor для ресайза изображений.
+ImageResizeProcessor (шаг RouteBuilder.image_resize) открывает изображение
+из body (bytes) хелпером open_image и через Pillow приводит его к width и
+height (задан один размер — второй считается пропорционально), сохраняя в
+output_format (по умолчанию PNG). Работа идёт в asyncio.to_thread,
+результат — bytes в body. Требует capability rpa.image.resize.
 """
 
 from __future__ import annotations

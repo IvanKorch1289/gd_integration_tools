@@ -1,6 +1,9 @@
-"""processors.py part of marshal decomp.
+"""Процессоры EIP Marshal и Unmarshal: кодирование тела exchange и обратно.
 
-MarshalProcessor + UnmarshalProcessor.
+:class:`MarshalProcessor` кодирует body через DataFormat.marshal и ставит
+заголовки content_type и encoding; :class:`UnmarshalProcessor` декодирует
+body через DataFormat.unmarshal (target_type — подсказка типа). Оба PURE
+(side_effect), со счётчиком в stats() и YAML-спеком в to_spec().
 """
 
 from __future__ import annotations

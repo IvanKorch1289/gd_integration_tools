@@ -1,14 +1,9 @@
-"""LLMStructuredProcessor package (decomp from llm_structured.py 485 LOC).
+"""Пакет LLMStructuredProcessor: структурированный вывод LLM по Pydantic-схеме.
 
-10 methods decomposed в 4 mixin files:
-- ``resolve_mixin.py`` (3): _resolve_schema (72 LOC BIG), _resolve_prompt, _provider_name
-- ``process_mixin.py`` (2): process (91 LOC BIG), _call_with_completion
-- ``metrics_mixin.py`` (2): _estimate_cost, _extract_tokens
-- ``serialization_mixin.py`` (2): _write_result, to_spec
-
-Core (1) остается в __init__.py: __init__.
-
-Backward-compat: ``from src.backend.dsl.engine.processors.llm_structured import LLMStructuredProcessor`` works.
+:class:`LLMStructuredProcessor` зарегистрирован как процессор llm_structured
+(капабилити ai.llm.litellm, net.outbound.litellm) и собран из ResolveMixin,
+ProcessMixin, MetricsMixin, SerializationMixin (методы — в *_mixin.py):
+вызов LLM через instructor и litellm; результат — в body или property по to.
 """
 
 from __future__ import annotations

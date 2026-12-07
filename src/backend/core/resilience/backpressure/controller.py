@@ -1,8 +1,9 @@
-"""controller.py part of backpressure decomp.
-
-StreamingBackpressureController (main controller, 11 methods).
-
-Classes: StreamingBackpressureController.
+"""Модуль реализует :class:`StreamingBackpressureController` — координатор пауз.
+Потребители регистрируются через ``register_consumer()``; по данным
+``update_queue_size()`` при заполнении выше ``high_watermark`` все получают
+``pause()``, ниже ``low_watermark`` — ``resume()``. ``start()``/``stop()``
+управляют фоновым циклом ``evaluate()`` с периодом ``check_interval_s``.
+Нужен включённый флаг ``backpressure_streaming_enabled``.
 """
 
 from __future__ import annotations

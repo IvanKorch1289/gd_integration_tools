@@ -1,6 +1,9 @@
-"""PollingConsumerProcessor extracted from components.py.
-
-Per-processor file split.
+"""Модуль содержит ``PollingConsumerProcessor`` — вызов action из DSL-пайплайна.
+За один вызов ``process`` процессор собирает ``ActionCommandSchema`` (action
+и payload) и диспатчит его через ``context.action_registry.dispatch``,
+пробрасывая principal и permissions из ``ExecutionContext`` в ``meta``.
+Списковый результат можно отфильтровать ``filter_fn``; результат пишется
+в body и в свойство ``result_property`` (по умолчанию ``polled_data``).
 """
 
 from __future__ import annotations

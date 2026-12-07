@@ -1,8 +1,9 @@
-"""types.py part of backpressure decomp.
-
-core types (protocol + state dataclass).
-
-Classes: ConsumerControlProtocol, BackpressureState.
+"""Модуль задаёт базовые типы подсистемы backpressure.
+:class:`ConsumerControlProtocol` — контракт потребителя с асинхронными
+``pause()``/``resume()``. :class:`BackpressureState` хранит размер и предел
+очереди, флаг ``is_paused`` и время последнего переключения; свойство
+``utilization`` возвращает отношение ``queue_size`` к ``queue_limit``.
+Оба типа используются контроллером из ``controller.py``.
 """
 
 from __future__ import annotations

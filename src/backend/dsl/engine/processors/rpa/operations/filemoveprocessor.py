@@ -1,6 +1,9 @@
-"""FileMoveProcessor extracted from rpa/operations.py.
-
-Per-processor file split.
+"""Определяет процессор RPA FileMoveProcessor для операций с файлами.
+FileMoveProcessor копирует, перемещает или переименовывает файл (mode: copy,
+move, rename); пути src и dst берутся из конструктора или из body-словаря.
+Оба пути проверяет allowlist-функция validate_path модуля _path_safety, I/O
+идёт через asyncio.to_thread. Требует capability rpa.file.move (действие
+write); DSL-обёртка — RouteBuilder.file_move.
 """
 
 from __future__ import annotations

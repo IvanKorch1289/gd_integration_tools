@@ -1,14 +1,9 @@
-"""pg_runner internals package (decomp from pg_runner_internals.py 618 LOC).
+"""Пакет объединяет хранилища и типы состояния pg-runner'а для durable workflow.
 
-4 classes + 2 helpers decomposed в 4 files:
-- ``rows.py``: WorkflowEventRow, WorkflowInstanceRow (Pydantic-like rows)
-- ``state.py``: WorkflowState (state machine, 5 methods)
-- ``event_store.py``: WorkflowEventStore + _find_last_snapshot, _advisory_lock_key
-- ``instance_store.py``: WorkflowInstanceStore
-- ``workflow_dlq.py``: DLQ-контракт исчерпанных шагов (ADR-0408)
-- ``step_audit.py``: модель аудита шагов workflow (ADR-0414)
-
-Backward-compat: ``from src.backend.infrastructure.workflow.pg_runner_internals import WorkflowState`` works.
+``rows.py``: DTO строк; ``state.py``: :class:`WorkflowState` (fold событий);
+``event_store.py``: :class:`WorkflowEventStore`; ``instance_store.py``:
+:class:`WorkflowInstanceStore``; ``step_keys.py``: ключ идемпотентности шага;
+``step_audit.py``: аудит шагов; ``workflow_dlq.py``: DLQ исчерпанных шагов.
 """
 
 from __future__ import annotations

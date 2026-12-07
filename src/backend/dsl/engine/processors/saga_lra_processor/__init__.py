@@ -1,13 +1,9 @@
-"""SagaLRAProcessor package (decomp from saga_lra_processor.py 587 LOC).
-
-9 methods decomposed в 4 mixin files (3 small classes в state.py):
-- ``state.py``: SagaState, SagaLRAError, SagaCompensationError
-- ``core_mixin.py`` (3): __init__, _set_state, _invoke
-- ``lifecycle_mixin.py`` (2): _run_action, _run_compensation
-- ``serialization_mixin.py`` (2): _normalize_steps, _publish_result
-- ``execution_mixin.py`` (2): process (BIG 118 LOC), to_spec
-
-Backward-compat: ``from src.backend.dsl.engine.processors.saga_lra_processor import SagaLRAProcessor`` works.
+"""Содержит in-memory координатор Saga LRA, собранный из миксинов.
+SagaLRAProcessor собран из core_mixin (состояние, вызов шага),
+lifecycle_mixin (действие и компенсация), serialization_mixin и
+execution_mixin (process, to_spec). При сбое шага выполненные шаги
+компенсируются в обратном порядке и выбрасывается SagaCompensationError.
+Другая реализация с хранением в БД — соседний модуль saga_lra.py.
 """
 
 from __future__ import annotations

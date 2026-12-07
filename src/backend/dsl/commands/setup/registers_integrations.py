@@ -1,8 +1,8 @@
-"""registers_integrations.py part of setup.py decomp.
-
-integration registrations (AI, analytics, search, RAG, etc.).
-
-Functions: _register_ai, _register_analytics_clickhouse, _register_search_elasticsearch, _register_notebooks_wave_9_1, _register_rag_vector_db_llm, _register_agent_memory, _register_web_search_perplexity_tavily, _register_anomaly_detection.
+"""Модуль регистрирует action-обработчики AI-сервисов, поиска и аналитики.
+Каждая функция ``_register_*`` лениво импортирует getter сервиса и
+добавляет его методы в ``action_handler_registry`` под своим префиксом:
+``ai`` и ``agent_memory`` (агент, память агента), ``rag``, ``search``,
+``web_search``, ``analytics``, ``notebooks`` и ``anomaly``.
 """
 
 from __future__ import annotations

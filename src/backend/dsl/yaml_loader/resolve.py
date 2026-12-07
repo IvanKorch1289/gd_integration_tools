@@ -1,8 +1,9 @@
-"""resolve.py part of yaml_loader decomp.
-
-Funcs: _is_route_composition_include_enabled, _resolve_include_extends.
-
-include/extends resolution (153 LOC BIG).
+"""Раскрывает директивы extends и include в YAML-спеке DSL-маршрута.
+_is_route_composition_include_enabled читает feature flag.
+_resolve_include_extends рекурсивно обрабатывает файлы: extends объединяет
+словари (дочерний перекрывает родительский, steps конкатенируются), include
+дописывает steps, циклы дают RuntimeError. _resolve_contained_path не даёт
+выйти за пределы каталога-корня.
 """
 
 from __future__ import annotations

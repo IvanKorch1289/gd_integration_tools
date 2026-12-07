@@ -1,6 +1,9 @@
-"""DSL Visual Editor sidebar — extracted from pages/31_DSL_Визуальный_редактор.
+"""Рендерит боковую панель DSL-редактора: история, маршруты и сохранение.
 
-Sidebar panel: Undo/Redo + Routes storage + Save/Create/Update/Delete buttons.
+:func:`render_editor_sidebar` показывает кнопки Undo/Redo (``history.py``),
+выбор существующего или нового маршрута и блок сохранения: проверка YAML
+через ``try_load``, создание, обновление и удаление через переданный
+``client``. Текущий YAML хранится в ``st.session_state.yaml``.
 """
 
 from __future__ import annotations

@@ -1,6 +1,8 @@
-"""etl_pipeline blueprint extracted from macros.py.
-
-ETL pipeline blueprint (extract-transform-load).
+"""Модуль предоставляет макрос :func:`etl_pipeline` — конвейер ETL.
+Шаг чтения выполняется с ``RetryProcessor`` и, если включён
+``use_circuit_breaker``, под ``circuit_breaker``; затем данные при заданном
+``normalize_schema`` нормализуются, преобразуются функцией ``transform_fn``
+и загружаются действием ``load_action`` с логированием результата.
 """
 
 from __future__ import annotations

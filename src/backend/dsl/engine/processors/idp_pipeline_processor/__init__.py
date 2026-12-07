@@ -1,8 +1,9 @@
-"""IDPPipelineProcessor package (decomp from idp_pipeline_processor.py 472 LOC).
+"""Пакет IDPPipelineProcessor: rule-based конвейер обработки документов.
 
-1 god-class (7 methods) + 2 small classes + 10 funcs → 4 mixins + state.py + helpers.py.
-
-Backward-compat: ``from src.backend.dsl.engine.processors.idp_pipeline_processor import IDPPipelineProcessor`` works.
+:class:`IDPPipelineProcessor` собран из PipelineMixin (пять этапов, от ingest
+до route), RoutingMixin (решение needs_hitl/auto_processed по confidence),
+SerializationMixin и HelpersMixin; функции этапов — в helpers.py,
+IDPResult и _FieldPattern — в state.py.
 """
 
 from __future__ import annotations

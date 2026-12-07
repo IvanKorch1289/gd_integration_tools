@@ -1,16 +1,9 @@
-"""ExternalDatabaseService package (decomp from external_database.py 492 LOC).
+"""Реализует :class:`ExternalDatabaseService` — вызов объектов внешней БД.
 
-15 methods decomposed в 5 mixin files + state.py:
-- ``core_mixin.py`` (3): execute (59 LOC, BIG), _validate_request, _build_db_params
-- ``dispatch_mixin.py`` (5): _execute_by_type + 4 type-specific executors (query/view/function/procedure)
-- ``validation_mixin.py`` (3): _validate_identifier, _validate_bind_name, _validate_response
-- ``build_mixin.py`` (3): _build_arguments_sql, _to_execute_params, _resolve_bind_name
-- ``profile_mixin.py`` (1): _get_profile_settings
-- ``state.py``: PreparedDBParameter
-
-Core (1) остается в __init__.py: __init__.
-
-Backward-compat: ``from src.backend.services.io.external_database import ExternalDatabaseService`` works.
+``execute`` из ``core_mixin.py`` валидирует запрос, готовит параметры и через
+``dispatch_mixin.py`` выполняет query, view, function или procedure. Прочие
+миксины — ``validation_mixin.py``, ``build_mixin.py``, ``profile_mixin.py``.
+``get_external_db_service`` сейчас бросает ``NotImplementedError``.
 """
 
 from __future__ import annotations

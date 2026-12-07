@@ -1,8 +1,9 @@
-"""protocols.py part of sink_publish decomp.
-
-Classes: GrpcCallProcessor, SoapCallProcessor.
-
-RPC protocol processors (gRPC, SOAP).
+"""Определяет sink-процессоры RPC-вызовов: gRPC и SOAP.
+GrpcCallProcessor строит GrpcSink (unary-вызов full_method на target с
+secure и timeout), SoapCallProcessor — SoapSink (операция operation по WSDL
+через zeep). Класс sink приходит из DI-провайдеров, отправка идёт через
+guarded_external_call (circuit breaker и bulkhead), результат —
+_store_result из generic.py. DSL-обёртки — sink_grpc и sink_soap.
 """
 
 from __future__ import annotations

@@ -1,13 +1,9 @@
-"""Action handler registration package (decomp from setup.py 854 LOC).
-
-26 funcs (1 helper + 25 registers + 1 orchestrator) → 5 files (per-concern):
-- ``helpers.py``: _register_crud_actions (shared helper)
-- ``registers_domains.py``: 7 domain funcs
-- ``registers_integrations.py``: 8 integration funcs
-- ``registers_workflow.py``: 9 workflow funcs
-- ``orchestrator.py``: register_action_handlers() main entry point
-
-Backward-compat: ``from src.backend.dsl.commands.setup import register_action_handlers`` works.
+"""Пакет переэкспортирует функции регистрации action-обработчиков приложения.
+Точка входа — ``register_action_handlers`` в ``orchestrator.py``; она
+вызывается на startup и запускает функции ``_register_*`` из модулей
+``registers_domains.py`` (доменные сущности, tech, admin, Service DSL),
+``registers_integrations.py`` (ai, rag, поиск, analytics, notebooks) и
+``registers_workflow.py`` (webhook, уведомления, export, replay, отчёты).
 """
 
 from __future__ import annotations

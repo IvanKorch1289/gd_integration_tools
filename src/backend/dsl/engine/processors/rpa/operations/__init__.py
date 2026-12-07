@@ -1,16 +1,9 @@
-"""RPA operations package (decomp from rpa/operations.py 478 LOC).
+"""Пакет RPA-операций: фасад с реэкспортом 17 процессоров (по одному на файл).
 
-9 processor classes → 9 files (per-processor file split).
-Expansion: +8 processors (CsvRead/Write, FileDelete/List/Watch,
-FilteredDirectoryScan, FtpUpload, HttpRequest).
-
-Backward-compat: ``from src.backend.dsl.engine.processors.rpa.operations import FileMoveProcessor``
-and ``FileDeleteProcessor`` etc. work — все 17 процессоров re-exported.
-
-(multi-agent audit, general-8): 7 processors были
-в files но НЕ в ``__all__`` → external ``from src.backend.dsl.engine.processors.rpa.operations
-import FileDeleteProcessor`` падал с ImportError. Все 8 missing добавляются
-ниже (1 дополнительный — FilteredDirectoryScanProcessor из D166).
+Классы <Name>Processor лежат в <name>processor.py: archive, csvread,
+csvwrite, decrypt, encrypt, filedelete, filelist, filemove, filewatch,
+filtereddirectoryscan, ftpupload, hash, httprequest, imageocr,
+imageresize, regex, templaterender. У всех required_capability и audit_event.
 """
 
 from __future__ import annotations

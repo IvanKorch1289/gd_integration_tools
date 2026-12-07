@@ -1,13 +1,9 @@
-"""Event store + CQRS package (decomp from event_store.py 468 LOC).
+"""Пакет event store с CQRS: хранение событий и DSL-процессор их записи.
 
-9 classes + 3 funcs → 5 files (per-concern):
-- ``types.py``: EventStream, Event (2 data types)
-- ``store.py``: EventStore (ABC) + InMemoryEventStore (impl)
-- ``cqrs.py``: Projection, CommandBus, QueryBus, CQRSMixin (4 CQRS classes)
-- ``processor.py``: EventStoreProcessor (DSL integration)
-- ``helpers.py``: 3 module-level funcs (get/set/reset)
-
-Backward-compat: ``from src.backend.dsl.engine.processors.event_store import EventStore`` works.
+types.py — EventStream и Event; store.py — Protocol EventStore и
+InMemoryEventStore; cqrs.py — Projection, CommandBus, QueryBus, CQRSMixin;
+processor.py — EventStoreProcessor; helpers.py — get_event_store,
+set_event_store, reset_event_store. Все имена входят в __all__.
 """
 
 from __future__ import annotations

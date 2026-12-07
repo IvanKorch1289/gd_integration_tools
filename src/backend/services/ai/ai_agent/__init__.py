@@ -1,15 +1,9 @@
-"""AIAgentService package (decomp from ai_agent.py 703 LOC).
+"""Пакет отвечает за AI-агента: чат с LLM, веб-поиск и запуск агентов.
 
-19 methods decomposed в 5 mixin files:
-- ``http_providers_mixin.py`` (6): HTTP/auth + AI provider integrations
-- ``web_methods_mixin.py`` (2): public web methods (search_web, parse_webpage)
-- ``agent_orchestration_mixin.py`` (3): agent orchestration (chat, run_agent, _record_feedback)
-- ``rag_mixin.py`` (2): RAG integration
-- ``policy_mixin.py`` (3): policy/authz gates
-
-Core (__init__ + _get_http_client + _extract_agent_response) остается в __init__.py.
-
-Backward-compat: ``from src.backend.services.ai.ai_agent import AIAgentService, get_ai_agent_service`` works.
+:class:`AIAgentService` — mixin'ы ``http_providers_mixin.py`` (Perplexity,
+HuggingFace, Open WebUI), ``web_methods_mixin.py`` (``search_web``,
+``parse_webpage``), ``agent_orchestration_mixin.py`` (``chat``/``run_agent``),
+``rag_mixin.py``, ``policy_mixin.py``; ``get_ai_agent_service`` — фабрика.
 """
 
 from __future__ import annotations

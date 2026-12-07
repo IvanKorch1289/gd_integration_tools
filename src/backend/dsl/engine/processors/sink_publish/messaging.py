@@ -1,10 +1,11 @@
 # ruff: noqa: S105 — false positive (config field name, not a password)
 
-"""messaging.py part of sink_publish decomp.
-
-Classes: MqPublishProcessor, WsPublishProcessor, MqttPublishProcessor.
-
-messaging processors (MQ, WebSocket, MQTT).
+"""Определяет sink-процессоры публикации в MQ, WebSocket и MQTT.
+MqPublishProcessor и WsPublishProcessor получают класс sink (MqSink, WsSink)
+из DI-провайдеров и вызывают send через guarded_external_call (circuit
+breaker и bulkhead). MqttPublishProcessor публикует payload напрямую через
+aiomqtt.Client. Результат сохраняет _store_result из generic.py;
+DSL-обёртки — sink_mq, sink_ws и sink_mqtt.
 """
 
 from __future__ import annotations

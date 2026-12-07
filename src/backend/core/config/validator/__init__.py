@@ -1,14 +1,9 @@
-"""ConfigValidator package (decomp from validator.py 760 LOC).
-
-14 _check_* methods decomposed в 3 mixin files:
-- ``security_checks.py`` (6): WAF / ClamAV / Vault / CORS / JWT
-- ``api_docs_checks.py`` (3): Swagger / ReDoc / admin endpoints
-- ``infrastructure_checks.py`` (5): debug / DB / Redis / feature flags
-
-Public surface (``validate``, ``_is_prod``, ``validate_startup_config``)
-остается в ``__init__.py``.
-
-Backward-compat: ``from src.backend.core.config.validator import ConfigValidator`` works.
+"""Пакет проверяет конфигурацию приложения на соответствие правилам production.
+:class:`ConfigValidator` объединяет ``security_checks`` (WAF, ClamAV, Vault,
+CORS, JWT), ``api_docs_checks`` (Swagger, ReDoc, admin) и
+``infrastructure_checks`` (debug, БД, Redis). :func:`validate_startup_config`
+сортирует нарушения и в production поднимает :class:`ProductionConfigError`
+при CRITICAL; ``profile_merge.py`` отдельно проверяет слитый YAML-профиль.
 """
 
 from __future__ import annotations

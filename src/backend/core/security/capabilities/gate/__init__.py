@@ -1,14 +1,9 @@
-"""CapabilityGate package (decomp from gate.py 629 LOC).
-
-17 methods decomposed в 4 mixin files:
-- ``declaration_mixin.py`` (5): declare, revoke, declare_tenant, revoke_tenant, list_allocated_tenant
-- ``check_mixin.py`` (2): check, check_tenant (the BIG methods 132 + 128 LOC)
-- ``cache_mixin.py`` (6): cache + invalidation (granted caches, plugin/tenant invalidation)
-- ``audit_mixin.py`` (1): _emit_audit
-
-Core (__init__ + vocabulary + policy) остается в __init__.py.
-
-Backward-compat: ``from src.backend.core.security.capabilities.gate import CapabilityGate`` works.
+"""Пакет предоставляет :class:`CapabilityGate` — runtime-контроль capabilities.
+``check()`` сверяет запрос с декларациями (``declare``) и опциональной
+``CapabilityPolicy``; при отказе поднимает :class:`CapabilityDeniedError`.
+``get_capability_gate()`` отдаёт процессный синглтон с декларациями
+``core``, ``system`` и ``ai-agent``. ``check_capabilities_subset`` проверяет,
+что capabilities маршрута покрыты плагинами или public-набором ядра.
 """
 
 from __future__ import annotations

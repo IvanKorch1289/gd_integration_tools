@@ -1,7 +1,9 @@
-"""state.py part of pg_runner_internals decomp.
+"""Модуль отвечает за материализованное состояние инстанса workflow.
 
-Classes: WorkflowState.
-Funcs: .
+:class:`WorkflowState` — materialized state инстанса (курсор, история,
+попытки, exchange, дедлайны wait). ``replay`` сворачивает события
+``WorkflowEventRow`` от последнего snapshot'а; ``apply_event`` применяет одно
+событие без replay; ``to_snapshot``/``replay_from_snapshot`` — dict и обратно.
 """
 
 from __future__ import annotations

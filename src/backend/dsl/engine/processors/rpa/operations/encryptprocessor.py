@@ -1,6 +1,9 @@
-"""EncryptProcessor extracted from rpa/operations.py.
-
-Per-processor file split.
+"""Определяет процессор RPA EncryptProcessor для шифрования payload маршрута.
+EncryptProcessor требует capability rpa.crypto.encrypt. Читает body или
+property source (строка кодируется в UTF-8, прочее сериализует orjson),
+шифрует методом Fernet.encrypt пакета cryptography и пишет bytes в body либо
+в property target. DSL-обёртка — RouteBuilder.encrypt; расшифровка —
+decryptprocessor.py.
 """
 
 from __future__ import annotations

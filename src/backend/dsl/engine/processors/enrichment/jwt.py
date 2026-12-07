@@ -1,8 +1,9 @@
-"""jwt.py part of enrichment decomp.
+"""Процессоры подписи и проверки JWT в exchange через библиотеку PyJWT.
 
-Classes: JwtSignProcessor, JwtVerifyProcessor.
-
-JWT sign + verify.
+:class:`JwtSignProcessor` подписывает body (словарь целиком, иначе как sub)
+ключом secret_key, добавляет exp и iat и кладёт токен в output_property;
+:class:`JwtVerifyProcessor` читает токен из заголовка (без префикса Bearer),
+проверяет и кладёт claims в property; любая ошибка — exchange.fail.
 """
 
 from __future__ import annotations

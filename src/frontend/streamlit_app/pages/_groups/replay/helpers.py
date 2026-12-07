@@ -1,7 +1,9 @@
-"""DLQ replay helpers — extracted from pages/54_Replay_DLQ.py.
+"""Помощники страницы Replay DLQ: outbox, запуск корутин, demo-данные.
 
-Содержит: _get_outbox(), _run_async(), _ensure_demo_data() — инфраструктура
-для UI рендеринга DLQ replay.
+:func:`get_outbox` кэширует in-memory ``FakeOutbox`` (с outbox приложения он
+не связан), :func:`run_async` выполняет корутину через ``asyncio.run``,
+:func:`ensure_demo_data` кладёт в пустой ``FakeOutbox`` три demo-события и
+переводит их в DLQ. Потребитель — ``render.py``.
 """
 
 from __future__ import annotations

@@ -1,8 +1,9 @@
-"""toml.py part of format_converters decomp.
-
-Classes: TomlEncodeProcessor, TomlDecodeProcessor.
-
-TOML encode + decode + _toml_* helpers.
+"""Модуль содержит DSL-процессоры кодирования и декодирования TOML.
+``TomlEncodeProcessor`` сериализует dict из body exchange собственным
+энкодером ``_toml_encode`` (скаляры, вложенные таблицы, массивы таблиц,
+``None`` пропускается), ``TomlDecodeProcessor`` читает строку или bytes
+через stdlib ``tomllib``. Оба процессора чистые и сериализуют конфигурацию
+через ``to_spec()``.
 """
 
 from __future__ import annotations

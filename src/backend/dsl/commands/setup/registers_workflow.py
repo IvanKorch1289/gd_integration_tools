@@ -1,8 +1,8 @@
-"""registers_workflow.py part of setup.py decomp.
-
-workflow/notification registrations (webhook, replay, scheduled, etc.).
-
-Functions: _register_webhook_scheduler, _register_web_automation_multi_protocol, _register_data_export_excel_csv_pdf, _register_notifications_email_express_webhook_telegram, _register_message_replay, _register_webhook_relay, _register_scheduled_reports, _register_data_quality, _register_importgateway_w24.
+"""Модуль регистрирует action-обработчики планировщиков, уведомлений и отчётов.
+Каждая функция ``_register_*`` лениво импортирует getter сервиса и
+добавляет его методы в ``action_handler_registry`` под своим префиксом:
+``webhook`` (scheduler и relay с DLQ), ``web`` (web-автоматизация),
+``notify``, ``export``, ``replay``, ``dq``, ``connector`` и ``reports``.
 """
 
 from __future__ import annotations

@@ -1,8 +1,9 @@
-"""semantic_cache.py part of semantic_cache decomp.
+"""Модуль отвечает за кеш ответов LLM по семантической близости запросов.
 
-Per-class file split.
-
-Classes: SemanticCache.
+:class:`SemanticCache`: ``lookup`` сначала ищет точное совпадение по SHA-256
+хешу (provider, model, query) в Redis, затем — ближайший запрос через
+векторный поиск ``RAGService`` (порог ``similarity_threshold``); ``store``
+пишет в оба хранилища, маскируя PII в запросе перед записью в vector store.
 """
 
 from __future__ import annotations

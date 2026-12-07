@@ -1,15 +1,9 @@
-"""DSLStepExecutor package (decomp from executor.py 514 LOC).
+"""Пакет отвечает за пошаговое исполнение декларативных workflow-спеков.
 
-4 classes decomposed в 4 mixin files + state.py:
-- ``sequential_mixin.py`` (1): _exec_sequential
-- ``control_flow_mixin.py`` (3): _exec_branch, _exec_loop, _exec_for_each
-- ``sub_flow_mixin.py`` (2): _exec_sub_flow, _exec_wait
-- ``eval_mixin.py`` (2): _eval_predicate, _eval_expression
-- ``state.py``: WorkflowStep + WorkflowSpec + DurableWorkflowProcessor
-
-Core (2) остается в __init__.py: __init__, execute_next (82 LOC, BIG).
-
-Backward-compat: ``from src.backend.infrastructure.workflow.executor import DSLStepExecutor`` works.
+:class:`DSLStepExecutor` (mixin'ы sequential/control_flow/sub_flow/eval):
+``execute_next`` диспетчеризует шаг по ``kind`` и возвращает ``StepResult`` с
+событиями; терминальный FAILED запускает компенсации; ``describe_next``
+отдаёт дескриптор шага; ``WorkflowStep``/``WorkflowSpec`` — из ``state.py``.
 """
 
 from __future__ import annotations

@@ -1,6 +1,7 @@
-"""format_bridge blueprint extracted from macros.py.
-
-format conversion bridge (JSON/XML/CSV/...).
+"""Модуль предоставляет макрос :func:`format_bridge` — мост между форматами.
+Функция строит конвейер: ``normalize()``, преобразование из ``from_format``
+в ``to_format`` через ``translate()`` и отправка результата действием
+``target_action``. Возвращает готовый ``Pipeline``.
 """
 
 from __future__ import annotations

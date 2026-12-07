@@ -1,8 +1,9 @@
-"""partition.py part of collection EIP decomp.
+"""Четыре процессора EIP пакета collection для работы со списками.
 
-Classes: PartitionProcessor, OrElseProcessor, FlattenProcessor, UniqueProcessor.
-
-partition + orElse + flatten + unique.
+PartitionProcessor делит body-список на [matched, unmatched] по field или
+predicate; OrElseProcessor подставляет default для пустого body;
+FlattenProcessor выравнивает вложенные списки до depth, UniqueProcessor
+убирает повторы по field/key_fn (остаётся первый); у всех есть to_spec().
 """
 
 from __future__ import annotations

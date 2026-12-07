@@ -1,8 +1,9 @@
-"""deadline.py part of enrichment decomp.
+"""Процессор Deadline: установка предельного времени обработки exchange.
 
-Classes: DeadlineProcessor.
-
-deadline enforcement.
+:class:`DeadlineProcessor` записывает в properties _deadline_at (монотонные
+часы + timeout_seconds) и _deadline_set_at, если дедлайн ещё не задан.
+Уже заданный дедлайн не продлевается, а если истёк — exchange.fail
+при fail_on_exceed=True. Есть to_spec().
 """
 
 from __future__ import annotations

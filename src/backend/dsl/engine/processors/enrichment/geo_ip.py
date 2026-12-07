@@ -1,8 +1,9 @@
-"""geo_ip.py part of enrichment decomp.
+"""Процессор GeoIP-обогащения exchange по базе MaxMind GeoLite2.
 
-Classes: GeoIpProcessor.
-
-Geo IP enrichment.
+:class:`GeoIpProcessor` берёт IP из заголовка ip_header или поля ip_field
+body, лениво открывает geoip2.database.Reader (путь — GEOIP_DB_PATH) и
+пишет в свойство output_property страну, город, координаты и часовой пояс.
+Без IP — None, без библиотеки или базы — словарь с ключом error.
 """
 
 from __future__ import annotations

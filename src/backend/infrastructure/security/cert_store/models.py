@@ -1,37 +1,12 @@
-"""models.py part of cert_store decomp.
+"""Модуль отвечает за модель записи TLS-сертификата в хранилище CertStore.
 
-Classes: CertEntry.
+:class:`CertEntry` — dataclass с полями service_id, PEM, fingerprint,
+expires_at, description и version; её возвращают бэкенды и фасад ``store.py``.
+``make_cert_entry`` строит запись с fingerprint и сроком действия-заглушкой
+для file- и env-бэкендов, у которых нет полных метаданных.
 """
 
 from __future__ import annotations
-
-"""CertStore — хранилище TLS-сертификатов внешних сервисов.
-
-Двухуровневая архитектура:
-
-* **Backend** (persistent) — PEM сертификата + история. Реализации:
-
-  * :class:`PostgresCertBackend` — таблицы ``certs`` + ``cert_history``;
-  * :class:`VaultCertBackend` — HashiCorp Vault KV v2;
-  * :class:`MongoCertBackend` — MongoDB-коллекция ``certs`` + ``certs_history``
-    (lazy import ``pymongo``);
-  * :class:`MemoryCertBackend` — in-process dict (тесты).
-
-* **Hot cache** — in-process dict + опциональный Redis short-TTL кэш
-  **fingerprint** (НЕ PEM). См. ``.claude/REDIS_AUDIT.md``.
-
-Hot-reload механизм:
-
-    set() → backend.save() → Redis Pub/Sub ``cert:updated`` → все инстансы
-    инвалидируют локальный кэш. (Pub/Sub реализуется конкретными подписчиками
-    через :meth:`subscribe_updates`.)
-
-Пример::
-
-    store = CertStore.from_settings(cert_store_settings)
-    await store.set("skb_api", pem=PEM, expires_at=date(2027, 1, 1))
-    pem = await store.get("skb_api")
-"""
 
 import hashlib
 from dataclasses import dataclass

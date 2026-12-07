@@ -1,12 +1,9 @@
-"""Import Schema tab — extracted from pages/62_Админ_схем.py.
+"""Рендерит вкладку «Импорт схемы»: OpenAPI, Postman или WSDL в ConnectorSpec.
 
-Загружает OpenAPI / Postman / WSDL через ImportGateway → ConnectorSpec.
-
-NS-3: DEEP_AUDIT_R3.10d — frontend ≠
-extension, facade allowed. Этот файл использует ``dsl_portal``
-``ImportSource``/``ImportSourceKind``/``get_import_service`` — фронтенд-фасад
-для services.dsl_portal остаётся (YAGNI/ponytail решение: 17 dsl_portal-файлов
-не мигрируем на core.api чтобы не ломать layer boundary).
+:func:`render_import_tab` собирает ``ImportSource`` из файла и вызывает
+``import_and_register`` сервиса импорта через ``asyncio.run``; флажок
+«Пробный прогон» отключает регистрацию actions. Ниже — примеры вызова
+через REST и DSL action.
 """
 
 from __future__ import annotations

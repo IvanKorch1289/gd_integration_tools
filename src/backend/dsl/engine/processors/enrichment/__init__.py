@@ -1,13 +1,9 @@
-"""Enrichment processors package (decomp from enrichment.py 523 LOC).
+"""Пакет enrichment: процессоры для обогащения exchange дополнительными данными.
 
-8 processor classes decomposed в 5 files (per enrichment type):
-- ``geo_ip.py``: GeoIpProcessor
-- ``jwt.py``: JwtSignProcessor, JwtVerifyProcessor
-- ``compression.py``: CompressProcessor, DecompressProcessor
-- ``webhook.py``: WebhookSignProcessor, WebhookSignVerifyProcessor
-- ``deadline.py``: DeadlineProcessor
-
-Backward-compat: ``from src.backend.dsl.engine.processors.enrichment import GeoIpProcessor`` works.
+geo_ip.py — GeoIpProcessor; jwt.py — JwtSignProcessor, JwtVerifyProcessor;
+compression.py — CompressProcessor и парный процессор распаковки;
+deadline.py — DeadlineProcessor; webhook.py — WebhookSignProcessor,
+WebhookSignVerifyProcessor. Все восемь классов входят в __all__.
 """
 
 from __future__ import annotations

@@ -1,6 +1,9 @@
-"""S3ReadProcessor extracted from components.py.
-
-Per-processor file split.
+"""Модуль содержит ``S3ReadProcessor`` — чтение объекта из S3 в body exchange.
+Клиент хранилища берётся из DI-провайдера ``get_s3_storage_client_provider``.
+Ключ объекта берётся из аргумента ``key``, свойства ``key_property`` или
+поля ``key`` в теле exchange; данные загружаются через ``download_file`` и
+пишутся в body, ключ — в заголовок ``CamelS3Key``. Аргумент ``bucket``
+используется только в имени процессора.
 """
 
 from __future__ import annotations

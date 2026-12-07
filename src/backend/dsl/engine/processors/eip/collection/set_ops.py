@@ -1,8 +1,8 @@
-"""set_ops.py part of collection EIP decomp.
+"""Процессоры EIP для пересечения и разности списков (пакет collection).
 
-Classes: IntersectProcessor, DiffProcessor.
-
-set algebra (intersect, diff).
+IntersectProcessor оставляет в body только элементы из other,
+DiffProcessor — только те, которых в other нет; порядок body
+сохраняется, не-список проходит без изменений; у обоих есть to_spec().
 """
 
 from __future__ import annotations

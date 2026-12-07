@@ -1,8 +1,9 @@
-"""advanced_declarations.py part of workflow spec decomp.
-
-Schemas: SensorDeclaration, AgentInvokeDeclaration, ReflectDeclaration, CheckpointDeclaration, GuardrailDeclaration, EscalateDeclaration, ContinueAsNewDeclaration.
-
-advanced declarations (sensor/agent/reflect/checkpoint/guardrail/escalate/continue_as_new).
+"""Определяет Pydantic-схемы расширенных шагов workflow-DSL.
+SensorDeclaration — опрос предиката; AgentInvokeDeclaration — вызов
+AI-агента; ReflectDeclaration — обновление procedural memory;
+CheckpointDeclaration — снимок состояния workflow; GuardrailDeclaration —
+проверка лимита; EscalateDeclaration — смена агента или модели;
+ContinueAsNewDeclaration — перезапуск execution с чистой историей.
 """
 
 from __future__ import annotations

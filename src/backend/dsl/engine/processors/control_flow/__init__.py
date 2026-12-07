@@ -1,12 +1,8 @@
-"""Control-flow processors package (decomp from control_flow.py 628 LOC).
-
-8 classes + 4 helpers decomposed в 4 files (per control-flow concept):
-- ``choice.py``: ChoiceBranch, ChoiceProcessor, _normalize_choice_branches
-- ``flow.py``: TryCatchProcessor, _RetryAbort, RetryProcessor
+"""Пакет переэкспортирует процессоры управления потоком выполнения DSL-маршрута.
+- ``choice.py``: ChoiceBranch, ChoiceProcessor и нормализация веток
+- ``flow.py``: TryCatchProcessor, RetryProcessor и маркер _RetryAbort
 - ``parallel.py``: PipelineRefProcessor, ParallelProcessor
-- ``saga.py``: SagaStep, SagaProcessor, _serialize_sub, _emit_saga_audit
-
-Backward-compat: ``from src.backend.dsl.engine.processors.control_flow import ChoiceProcessor`` works.
+- ``saga.py``: SagaStep, SagaProcessor и хелперы сериализации и аудита
 """
 
 from __future__ import annotations

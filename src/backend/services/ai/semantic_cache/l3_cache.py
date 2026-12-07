@@ -1,8 +1,9 @@
-"""l3_cache.py part of semantic_cache decomp.
+"""Модуль отвечает за in-process кеш результатов RAG-поиска (слой L3).
 
-Per-class file split.
-
-Classes: L3RetrievalGraphCache.
+:class:`L3RetrievalGraphCache`: ``lookup``/``store`` с TTL и FIFO-вытеснением,
+``invalidate_namespace`` сбрасывает namespace, публикация и подписка на сброс
+между инстансами в Redis pub/sub. Активен только при флаге
+``rag_cache_l3_retrieval_invalidation`` (иначе — no-op).
 """
 
 from __future__ import annotations

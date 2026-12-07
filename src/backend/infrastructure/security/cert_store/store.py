@@ -1,10 +1,19 @@
-"""store.py part of cert_store decomp.
+"""Модуль отвечает за фасад CertStore для доступа к TLS-сертификатам сервисов.
 
-Classes: CertStore.
+:class:`CertStore` объединяет бэкенд, внутрипроцессный кэш и подписчиков
+на изменения; ``from_settings`` выбирает бэкенд (vault, mongo, memory, consul,
+иначе Postgres). Методы: ``get``, ``get_entry``, ``set``, ``delete``,
+``history``, ``get_expiring_soon``, ``invalidate``, ``subscribe_updates``.
 """
 
 from __future__ import annotations
 
+from collections.abc import AsyncIterator, Awaitable, Callable
+from dataclasses import dataclass
+from datetime import UTC, datetime, timedelta
+
+from src.backend.core.config.cert_store import CertStoreSettings
+from src.backend.core.logging import get_logger
 from src.backend.infrastructure.security.cert_store.backend_base import CertBackend
 from src.backend.infrastructure.security.cert_store.backend_memory import (
     MemoryCertBackend,
@@ -18,41 +27,6 @@ from src.backend.infrastructure.security.cert_store.backend_postgres import (
 from src.backend.infrastructure.security.cert_store.backend_vault import (
     VaultCertBackend,
 )
-
-"""CertStore — хранилище TLS-сертификатов внешних сервисов.
-
-Двухуровневая архитектура:
-
-* **Backend** (persistent) — PEM сертификата + история. Реализации:
-
-  * :class:`PostgresCertBackend` — таблицы ``certs`` + ``cert_history``;
-  * :class:`VaultCertBackend` — HashiCorp Vault KV v2;
-  * :class:`MongoCertBackend` — MongoDB-коллекция ``certs`` + ``certs_history``
-    (lazy import ``pymongo``);
-  * :class:`MemoryCertBackend` — in-process dict (тесты).
-
-* **Hot cache** — in-process dict + опциональный Redis short-TTL кэш
-  **fingerprint** (НЕ PEM). См. ``.claude/REDIS_AUDIT.md``.
-
-Hot-reload механизм:
-
-    set() → backend.save() → Redis Pub/Sub ``cert:updated`` → все инстансы
-    инвалидируют локальный кэш. (Pub/Sub реализуется конкретными подписчиками
-    через :meth:`subscribe_updates`.)
-
-Пример::
-
-    store = CertStore.from_settings(cert_store_settings)
-    await store.set("skb_api", pem=PEM, expires_at=date(2027, 1, 1))
-    pem = await store.get("skb_api")
-"""
-
-from collections.abc import AsyncIterator, Awaitable, Callable
-from dataclasses import dataclass
-from datetime import UTC, datetime, timedelta
-
-from src.backend.core.config.cert_store import CertStoreSettings
-from src.backend.core.logging import get_logger
 from src.backend.infrastructure.security.cert_store.models import CertEntry
 
 logger = get_logger("infrastructure.cert_store")

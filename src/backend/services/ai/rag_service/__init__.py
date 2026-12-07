@@ -1,15 +1,9 @@
-"""RAGService package (decomp from rag_service.py 478 LOC).
+"""Пакет отвечает за RAG-сервис: ingest, поиск и обогащение промптов.
 
-14 methods decomposed в 4 mixin files + state.py:
-- ``ingest_mixin.py`` (5): _cache_key, chunk_text, _embed, ingest, _invalidate_namespace
-- ``search_mixin.py`` (1): search
-- ``augment_mixin.py`` (3): augment_prompt, augment_prompt_with_citations, augment
-- ``collection_mixin.py`` (4): delete, delete_collection, get_collection_stats, count
-- ``state.py``: RAGCitation
-
-Core (1) остается в __init__.py: __init__.
-
-Backward-compat: ``from src.backend.services.ai.rag_service import RAGService`` works.
+:class:`RAGService` собран из mixin'ов (ingest, search, augment, collection)
+поверх ``BaseVectorStore`` и ``EmbeddingProvider``; ``get_rag_service`` —
+singleton через app.state (без приложения — с ``InMemoryVectorStore``).
+Реэкспортирует ``RAGCitation``, ``AugmentResult``, ``FreshnessLabel``.
 """
 
 from __future__ import annotations

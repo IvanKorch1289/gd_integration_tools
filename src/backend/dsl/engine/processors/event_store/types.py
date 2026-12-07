@@ -1,8 +1,9 @@
-"""types.py part of event_store decomp.
+"""Базовые типы event store: перечисление потоков и доменное событие.
 
-core data types (EventStream + Event).
-
-Classes: EventStream, Event.
+:class:`EventStream` — StrEnum потоков (order, payment, inventory, user,
+audit, custom). :class:`Event` — dataclass с aggregate_id, event_type,
+payload, stream, version, metadata и автогенерируемыми event_id и timestamp;
+есть to_dict().
 """
 
 from __future__ import annotations

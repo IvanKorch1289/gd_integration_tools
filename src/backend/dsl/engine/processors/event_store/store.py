@@ -1,8 +1,9 @@
-"""store.py part of event_store decomp.
+"""Хранилище событий: контракт EventStore и потокобезопасная реализация в памяти.
 
-event store (EventStore ABC + InMemoryEventStore impl).
-
-Classes: EventStore, InMemoryEventStore.
+:class:`EventStore` — Protocol с append, load, load_stream, list_all, replay.
+:class:`InMemoryEventStore` держит события в списках с индексами по
+aggregate и stream под threading-блокировкой; append требует version
+больше последней для агрегата (optimistic concurrency), иначе ValueError.
 """
 
 from __future__ import annotations

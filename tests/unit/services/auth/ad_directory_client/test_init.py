@@ -42,9 +42,9 @@ class TestAdDirectoryClientFacadeAllExports:
         assert len(ad_directory_client.__all__) == 4
 
     def test_module_docstring_present(self) -> None:
-        """Module docstring описывает decomp."""
+        """Module docstring называет основной класс пакета."""
         assert ad_directory_client.__doc__ is not None
-        assert "AD" in ad_directory_client.__doc__
+        assert "AdDirectoryClient" in ad_directory_client.__doc__
 
 
 @pytest.mark.unit

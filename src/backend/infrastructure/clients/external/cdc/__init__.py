@@ -1,11 +1,9 @@
-"""CDC client package (decomp from cdc.py 538 LOC).
-
-7 classes + 1 helper decomposed в 3 files (per concern):
-- ``events.py``: CDCEvent, CDCSubscription (data classes)
-- ``strategies.py``: _CDCStrategy (base) + _PollingStrategy + _ListenNotifyStrategy + _LogMinerStrategy
-- ``client.py``: CDCClient (main client) + 1 top-level helper
-
-Backward-compat: ``from src.backend.infrastructure.clients.external.cdc import CDCClient`` works.
+"""Пакет CDC-клиента: подписки на изменения данных во внешних БД.
+``client.py`` — ``CDCClient`` (подписки, dispatch событий, DLQ) и фабрики
+``get_cdc_client()`` / ``reset_cdc_client()``; ``events.py`` —
+``CDCEvent`` и ``CDCSubscription``; ``strategies.py`` — ``_PollingStrategy``,
+``_ListenNotifyStrategy``, ``_LogMinerStrategy``; ``kafka_strategy.py`` —
+``_KafkaDebeziumStrategy``; ``_cursor.py`` и ``_identifiers.py`` — утилиты.
 """
 
 from __future__ import annotations

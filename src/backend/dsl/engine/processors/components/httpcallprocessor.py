@@ -1,6 +1,9 @@
-"""HttpCallProcessor extracted from components.py.
-
-Per-processor file split.
+"""Модуль содержит ``HttpCallProcessor`` — HTTP-компонент Camel для DSL.
+Запрос идёт через общий httpx-клиент из DI-провайдера
+``get_httpx_client_provider``: метод, URL, заголовки, ``auth_token``,
+таймаут и JSON body exchange для POST/PUT/PATCH. Плейсхолдеры ``{name}``
+в URL заполняются из body, ключ идемпотентности — в ``Idempotency-Key``;
+вызов — под circuit breaker и bulkhead, ответ — в body и ``result_property``.
 """
 
 from __future__ import annotations

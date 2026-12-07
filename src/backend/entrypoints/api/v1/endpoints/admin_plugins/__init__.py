@@ -1,11 +1,9 @@
-"""Admin plugins API endpoints (decomp from admin_plugins.py 514 LOC).
+"""Содержит admin-API управления плагинами: роутер, схемы и хелперы.
 
-11 schemas + 13 funcs decomposed в 3 files:
-- ``schemas.py``: 11 Pydantic schemas
-- ``helpers.py``: 5 helpers
-- ``endpoints.py``: 8 endpoint funcs
-
-Backward-compat: ``from src.backend.entrypoints.api.v1.endpoints.admin_plugins import PluginSummary`` works.
+schemas.py — 11 Pydantic-схем запросов и ответов (PluginSummary,
+PluginManifest и др.); helpers.py — проверка feature flag, доступ к реестру
+и сервису версий, mock-данные; endpoints.py — router с префиксом
+/admin/plugins и восемь обработчиков. Все имена входят в __all__.
 """
 
 from __future__ import annotations

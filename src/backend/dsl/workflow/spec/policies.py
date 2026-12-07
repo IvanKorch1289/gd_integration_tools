@@ -1,8 +1,9 @@
-"""policies.py part of workflow spec decomp.
+"""Определяет политики workflow-DSL: SLA, область памяти агента и retry.
 
-Schemas: RetryPolicy, SlaPolicy, MemoryScope.
-
-retry + SLA + memory scope policies.
+SlaPolicy задаёт soft и hard пределы времени выполнения, контакты эскалации
+и breach_action (alert, cancel, none). MemoryScope — Pydantic-версия области
+памяти агента: ресурсы read и write, mode изоляции и write_strategy.
+RetryPolicy сюда только реэкспортируется из core.ai.retry_policy.
 """
 
 from __future__ import annotations

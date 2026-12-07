@@ -1,8 +1,8 @@
-"""workflow_audit.py part of setup_infra decomp.
-
-Funcs: _init_workflow_audit_sink, _close_workflow_audit_sink.
-
-workflow audit sink init/close.
+"""Модуль отвечает за инициализацию и закрытие sink аудита workflow в ClickHouse.
+``_init_workflow_audit_sink`` применяет DDL ``0010_workflow_audit.sql``, стартует
+``ClickHouseBulkWriter`` (таблица ``workflow_audit``) и регистрирует singleton
+``WorkflowAuditSink``; при любом сбое, включая отсутствие DDL, sink остаётся ``None``.
+``_close_workflow_audit_sink`` сбрасывает singleton, выполнив финальный flush.
 """
 
 from __future__ import annotations

@@ -1,8 +1,9 @@
-"""protobuf.py part of format_converters decomp.
-
-Classes: ProtobufEncodeProcessor, ProtobufDecodeProcessor.
-
-Protobuf encode + decode + _resolve_protobuf_class helper.
+"""Модуль содержит DSL-процессоры кодирования и декодирования Protobuf.
+``ProtobufEncodeProcessor`` сериализует dict из body exchange в protobuf
+bytes (bytes передаются без изменений), ``ProtobufDecodeProcessor``
+разбирает protobuf bytes в dict. Класс сообщения задаётся строкой вида
+``package.module:ClassName`` и импортируется в runtime функцией
+``_resolve_protobuf_class``; dict и сообщение сопоставляет ``json_format``.
 """
 
 from __future__ import annotations

@@ -1,8 +1,9 @@
-"""gemini.py part of ai_providers decomp.
+"""Модуль отвечает за провайдер Google Gemini для LLM и embeddings.
 
-Google Gemini provider (extract_text, embeddings, chat).
-
-Classes: GeminiProvider.
+:class:`GeminiProvider`: ``chat`` шлёт запрос в ``generateContent`` или
+``streamGenerateContent`` (роли ``user``/``model``); ``embeddings`` —
+по запросу ``embedContent`` на каждый текст; ``extract_text`` достаёт текст
+из ``candidates[0]``. Ключ — ``api_key`` или env ``GEMINI_API_KEY``.
 """
 
 from __future__ import annotations

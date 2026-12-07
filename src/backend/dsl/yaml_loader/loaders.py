@@ -1,8 +1,9 @@
-"""loaders.py part of yaml_loader decomp.
-
-Funcs: load_pipeline_from_yaml, load_pipeline_from_file, load_all_from_directory.
-
-public loaders (yaml/file/directory).
+"""Определяет публичные загрузчики DSL-маршрута: YAML-строка, файл, каталог.
+load_pipeline_from_yaml разбирает YAML, при включённом
+route_composition_include раскрывает extends и include, применяет миграции
+до CURRENT_VERSION и собирает Pipeline через _build_pipeline.
+load_pipeline_from_file читает файл, load_all_from_directory — все
+YAML-файлы каталога, пропуская файлы с ошибками.
 """
 
 from __future__ import annotations

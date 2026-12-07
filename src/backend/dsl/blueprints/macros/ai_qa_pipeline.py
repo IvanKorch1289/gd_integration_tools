@@ -1,6 +1,8 @@
-"""ai_qa_pipeline blueprint extracted from macros.py.
-
-AI Q&A pipeline (RAG-style retrieval + LLM answer).
+"""Модуль предоставляет макрос :func:`ai_qa_pipeline` — вопрос-ответ с RAG и LLM.
+Функция строит через :class:`RouteBuilder` цепочку: RAG-поиск по полю
+``query_field`` (``top_k``), сборка промпта с контекстом, ограничение токенов,
+маскировка PII, вызов LLM (``provider``, ``model``), снятие маски и при
+заданном ``response_schema`` разбор ответа. Возвращает ``Pipeline``.
 """
 
 from __future__ import annotations

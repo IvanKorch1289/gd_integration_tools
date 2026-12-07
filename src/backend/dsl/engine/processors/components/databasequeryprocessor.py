@@ -1,26 +1,9 @@
-"""DatabaseQueryProcessor extracted from components.py.
-
-Per-processor file split.
-
-ADR-0393 — что закрывает этот модуль:
-
-* **Capability-гейт.** ``required_capability`` = ``db.read`` / ``db.write``
-  (по виду запроса) + ``auth_check`` → runtime-резолвер (ADR-0366).
-  Раньше шаг вообще не проверял capability: любой DSL-роут читал и писал
-  любую БД;
-* **Tenant-скоуп.** Шаг ходит в БД через Core ``Connection``
-  (``engine.connect()``), то есть **мимо** ORM-фильтра и raw-SQL guard'а
-  сессии. Поэтому перед выполнением вызывается тот же fail-closed guard
-  (:func:`src.backend.core.tenancy.sqlalchemy_filter.guard_raw_sql_for_tenant`):
-  обращение к tenant-aware таблице без явного ``tenant_id``-предиката
-  отклоняется;
-* **Лимит выборки** (``max_rows``) — ``fetchall()`` без ограничения
-  вытягивал в память весь результат;
-* **Audit-событие** доступа к данным (без значений данных).
-
-ADR-0418: лимит выборки применяется **до** материализации
-``fetchmany(limit + 1)`` вместо ``fetchall()``; «лишняя» строка —
-маркер усечения (``db_truncated`` в ``Exchange.properties``).
+"""Модуль содержит ``DatabaseQueryProcessor`` — JDBC-компонент для SQL из DSL.
+Запрос выполняется через async engine менеджера БД; строки попадают в body
+exchange и свойство ``result_property``. Перед выполнением проходят
+capability-гейт (``db.read`` или ``db.write`` по виду запроса), валидация SQL
+и fail-closed tenant-guard. Выборка ограничена ``max_rows`` до материализации
+(при усечении — свойство ``db_truncated``), затем эмитится аудит доступа.
 """
 
 from __future__ import annotations

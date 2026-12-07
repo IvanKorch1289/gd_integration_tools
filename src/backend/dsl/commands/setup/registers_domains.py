@@ -1,12 +1,9 @@
-"""registers_domains.py part of setup.py decomp.
-
-domain entity registrations (orders, files, dadata, admin, etc.).
-
-Functions: _register_orders, _register_files, _register_skb_api, _register_dadata, _register_tech, _register_admin, _register_servicedsl_auto_register.
-
-ADR-0457: объекты расширений (схемы/сервисы) получаются из core-реестра
-``src.backend.core.extension_registry`` — инверсия зависимости
-``dsl → extensions``. Прямых импортов ``extensions.*`` в модуле нет.
+"""Модуль регистрирует action-обработчики доменных и технических сервисов.
+Функции ``_register_*`` покрывают orders, files, users, orderkinds (CRUD
+через ``_register_crud_actions``), skb, dadata, tech, admin, а также
+авто-регистрацию всех Service DSL (``_register_servicedsl_auto_register``).
+Схемы и сервисы расширений получаются через ``get_extension_resource`` из
+core-реестра ``extension_registry`` — прямых импортов ``extensions.*`` нет.
 """
 
 from __future__ import annotations

@@ -1,12 +1,9 @@
-"""Database package (decomp from database.py 489 LOC).
-
-3 classes + 4 funcs → 4 files (per concern):
-- ``bundle.py``: DatabaseBundle
-- ``initializer.py``: DatabaseInitializer (13 methods)
-- ``registry.py``: ExternalDatabaseRegistry (7 methods)
-- ``accessors.py``: 4 top-level funcs (get_db_initializer, get_smart_session_manager, get_external_db_registry, __getattr__)
-
-Backward-compat: ``from src.backend.infrastructure.database.database import DatabaseInitializer`` works.
+"""Пакет подключений к БД: инициализатор main-БД и реестр внешних профилей.
+``bundle.py`` — ``DatabaseBundle`` (engine + sessionmaker одной БД);
+``initializer.py`` — ``DatabaseInitializer`` (async/sync engine, реплика);
+``registry.py`` — ``ExternalDatabaseRegistry`` (по ``profile_name``);
+``accessors.py`` — ``get_db_initializer()``, ``get_smart_session_manager()``,
+``get_external_db_registry()``, ``get_db_manager()``, ``get_db_session()``.
 """
 
 from __future__ import annotations

@@ -1,15 +1,9 @@
-"""Jupyter execution service package (decomp from execution_service.py 571 LOC).
+"""Предоставляет сервисы выполнения Jupyter-ноутбуков и фабрику backend-ов.
 
-10 methods decomposed в 3 mixin files + 2 helper files (errors + backend):
-- ``core_mixin.py`` (1): execute_notebook (78 LOC, BIG)
-- ``io_mixin.py`` (3): export_notebook, execute, _build_ipynb
-- ``jupyter_mixin.py`` (4): _wait_for_server, _upload_notebook, _create_session, _execute_cell
-- ``errors.py``: JupyterExecutionError
-- ``backend.py``: NbClientExecutionBackend
-
-Core (2) остается в __init__.py: __init__, _server_to_ws_url.
-
-Backward-compat: ``from src.backend.services.jupyter.execution_service import NotebookExecutionService`` works.
+:class:`NotebookExecutionService` (``core_mixin.py``, ``io_mixin.py``,
+``jupyter_mixin.py``) выполняет ячейки на сервере пользователя JupyterHub.
+Остальные backend-ы — ``backend.py`` (nbclient), ``papermill_backend.py``,
+``e2b_backend.py``; выбирает их :class:`ExecutionBackendFactory`.
 """
 
 from __future__ import annotations

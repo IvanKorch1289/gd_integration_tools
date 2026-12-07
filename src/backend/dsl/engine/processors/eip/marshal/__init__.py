@@ -1,11 +1,9 @@
-"""EIP marshal processors package (decomp from marshal.py 494 LOC).
+"""Пакет EIP marshal/unmarshal: сериализация тела exchange в bytes и обратно.
 
-8 classes + 3 helpers decomposed в 3 files (per concern):
-- ``base.py``: DataFormat (base, 4 methods)
-- ``formats.py``: 5 data format classes (Json/Xml/Csv/MessagePack/Pickle) + 3 helpers
-- ``processors.py``: MarshalProcessor, UnmarshalProcessor
-
-Backward-compat: ``from src.backend.dsl.engine.processors.eip.marshal import MarshalProcessor`` works.
+base.py — абстрактный DataFormat (content_type, name, marshal, unmarshal);
+formats.py — JsonDataFormat, XmlDataFormat, CsvDataFormat,
+MessagePackDataFormat, PickleDataFormat и функции преобразования XML/JSON;
+processors.py — MarshalProcessor и UnmarshalProcessor; всё входит в __all__.
 """
 
 from __future__ import annotations

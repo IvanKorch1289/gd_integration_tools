@@ -1,6 +1,9 @@
-"""vocabulary.py part of vocabulary decomp.
-
-CapabilityVocabulary (7 methods).
+"""Модуль реализует :class:`CapabilityVocabulary` — открытый реестр capability.
+``register()`` добавляет ``CapabilityDef`` под именем и алиасами (повтор
+имени — ``ValueError``); ``get()`` ищет определение и поднимает
+:class:`CapabilityNotFoundError`; ``all()`` и ``public_capabilities()`` отдают
+определения без дублей; ``validate_ref()`` требует зарегистрированное имя
+и, при ``scope_required=True``, заданный scope у ``CapabilityRef``.
 """
 
 from __future__ import annotations

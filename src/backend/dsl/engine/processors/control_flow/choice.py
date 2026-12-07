@@ -1,7 +1,9 @@
-"""choice.py part of control_flow decomp.
-
-Classes: ChoiceBranch, ChoiceProcessor.
-Funcs: _normalize_choice_branches.
+"""Модуль содержит условное ветвление When/Otherwise для DSL-пайплайна.
+``ChoiceProcessor`` перебирает ветки по порядку и выполняет sub-pipeline
+первой совпавшей; если ни одна не совпала — ветку ``otherwise``. Ветка
+``ChoiceBranch`` задаётся JMESPath-выражением ``expr`` над body exchange
+(сериализуется в ``to_spec()``) либо Python-callable ``predicate`` (legacy,
+не сериализуется); ``_normalize_choice_branches`` приводит кортежи к веткам.
 """
 
 from __future__ import annotations

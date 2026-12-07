@@ -1,7 +1,9 @@
-"""DLQ Replay render — extracted from pages/54_Replay_DLQ.py.
+"""Рендерит страницу Replay DLQ: фильтры, таблица событий и повтор выбранных.
 
-Полный UI: filters sidebar → events table → bulk replay → manual edit-replay.
-Использует helpers из ``_groups.replay.helpers``.
+:func:`render_dlq_replay` читает события из ``outbox.list_dlq`` по фильтрам
+боковой панели, показывает метрики и таблицу, массовый replay (с dry-run) и
+ручной replay с правкой payload. Данные — локальный ``FakeOutbox`` из
+``helpers.py``; реальный DLQ приложения не отображается.
 """
 
 from __future__ import annotations

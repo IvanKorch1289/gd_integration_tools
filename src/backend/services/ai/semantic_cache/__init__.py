@@ -1,11 +1,9 @@
-"""Semantic cache package (decomp from semantic_cache.py 461 LOC).
+"""Пакет отвечает за кеширование ответов LLM и результатов RAG-поиска.
 
-2 classes + 2 funcs -> 3 files (per-class):
-- ``semantic_cache.py``: SemanticCache (8 methods)
-- ``l3_cache.py``: L3RetrievalGraphCache (10 methods)
-- ``helpers.py``: 2 module-level funcs
-
-Backward-compat: ``from src.backend.services.ai.semantic_cache import SemanticCache`` works.
+:class:`SemanticCache` (``semantic_cache.py``) ищет ответ LLM по точному
+хешу запроса в Redis, затем по векторной близости через RAG-сервис.
+:class:`L3RetrievalGraphCache` (``l3_cache.py``) — in-process кеш результатов
+retrieval; ``get_semantic_cache`` и ``get_l3_retrieval_cache`` — фабрики.
 """
 
 from __future__ import annotations

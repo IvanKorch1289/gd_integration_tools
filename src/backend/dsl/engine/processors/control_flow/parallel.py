@@ -1,7 +1,9 @@
-"""parallel.py part of control_flow decomp.
-
-Classes: PipelineRefProcessor, ParallelProcessor.
-Funcs: .
+"""Модуль содержит параллельное выполнение веток и вызов подмаршрутов в DSL.
+``PipelineRefProcessor`` запускает другой зарегистрированный маршрут через
+``SubPipelineExecutor.execute_route`` и пишет результат в ``result_property``.
+``ParallelProcessor`` выполняет ветки на отдельных Exchange (``all`` — ждать
+все, ``first`` — первая завершившаяся), делит ``deadline_budget`` запроса
+между ветками и пишет ``parallel_results``, ошибки — ``parallel_errors``.
 """
 
 from __future__ import annotations

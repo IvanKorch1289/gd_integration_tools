@@ -1,6 +1,9 @@
-"""DecryptProcessor extracted from rpa/operations.py.
+"""Процессор RPA DecryptProcessor: расшифровка Fernet-токена в exchange.
 
-Per-processor file split.
+Читает bytes из body (или properties[source]), расшифровывает ключом key
+через cryptography.fernet.Fernet, пишет в body или properties[target];
+нужна капабилити rpa.crypto.decrypt (auth_check); отсутствие cryptography
+или ошибка расшифровки — exchange.fail; to_spec() маскирует ключ.
 """
 
 from __future__ import annotations

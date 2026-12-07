@@ -1,8 +1,9 @@
-"""client.py part of cdc decomp.
-
-Classes: CDCClient.
-
-CDCClient (main client, 7 methods).
+"""Клиент CDC ``CDCClient``: управление подписками на изменения данных.
+``subscribe()`` валидирует параметры и запускает задачу стратегии
+(polling, listen_notify, logminer, kafka); ``unsubscribe()`` и
+``shutdown()`` останавливают подписки, ``list_subscriptions()`` — снимок.
+События уходят в callback и/или через action-dispatcher (``target_action``),
+сбой обработки — в DLQ. ``get_cdc_client()`` — thread-safe singleton.
 """
 
 from __future__ import annotations

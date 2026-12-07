@@ -1,6 +1,9 @@
-"""base.py part of marshal decomp.
+"""Абстрактный контракт формата данных для EIP marshal/unmarshal.
 
-DataFormat base class (4 methods).
+:class:`DataFormat` определяет property content_type (MIME-тип), name
+(короткий идентификатор), marshal(body) -> bytes и unmarshal(data,
+target_type=None) -> Any. Реализации — в formats.py, а применяют их
+MarshalProcessor и UnmarshalProcessor из processors.py.
 """
 
 from __future__ import annotations

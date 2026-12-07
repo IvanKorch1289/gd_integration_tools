@@ -1,11 +1,9 @@
-"""Capability vocabulary package (decomp from vocabulary.py 509 LOC).
-
-2 classes + 1 BIG function → 3 files:
-- ``models.py``: CapabilityDef (data class)
-- ``vocabulary.py``: CapabilityVocabulary (7 methods)
-- ``defaults.py``: build_default_vocabulary (388 LOC, BIG function)
-
-Backward-compat: ``from src.backend.core.security.capabilities.vocabulary import build_default_vocabulary`` works.
+"""Пакет описывает словарь capabilities, известных платформе.
+:class:`CapabilityVocabulary` (``vocabulary.py``) — реестр определений
+(``register``, ``get``, ``all``, ``public_capabilities``, ``validate_ref``).
+:class:`CapabilityDef` (``models.py``) хранит имя, ``ScopeMatcher``, флаги
+``scope_required`` и ``public``, описание и алиасы; наполнение каталогом по
+умолчанию — :func:`build_default_vocabulary` в ``defaults/``.
 """
 
 from __future__ import annotations

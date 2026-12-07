@@ -1,19 +1,9 @@
-"""DataQualityMonitor package (decomp from data_quality.py 618 LOC).
+"""Определяет монитор качества данных :class:`DataQualityMonitor` и типы DQ.
 
-10 methods decomposed в 4 mixin files:
-- ``rule_mgmt_mixin.py`` (3): add_rules, list_rules, remediate
-- ``check_mixin.py`` (2): check, _check_rule
-- ``schema_mixin.py`` (2): schema_infer, stats
-- ``apply_mixin.py`` (1): _apply_rule (the BIG one, 263 LOC)
-
-Core (__init__ + add_rule) остается в __init__.py.
-
-Backward-compat: ``from src.backend.services.ops.data_quality import DataQualityMonitor`` works.
-
-D-AUDIT-803: DQSeverity / DQViolation / DQCheckResult / DQRule /
-DQRemediationResult consolidated в этот ``__init__.py`` (canonical source).
-Mixin files (apply/check/rule_mgmt/schema) больше НЕ определяют свои копии —
-class identity consistent через post-load injection (см. ниже).
+Проверки данных — ``check_mixin.py`` и ``apply_mixin.py``, вывод схемы и
+статистики — ``schema_mixin.py``, правила и автоисправление —
+``rule_mgmt_mixin.py``. Классы ``DQ*`` живут только здесь и внедряются в
+пространства имён миксинов; синглтон — :func:`get_dq_monitor`.
 """
 
 from __future__ import annotations

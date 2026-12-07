@@ -1,10 +1,9 @@
-"""AD directory client package (decomp from ad_directory_client.py 457 LOC).
+"""Пакет отвечает за асинхронный клиент Active Directory/LDAP.
 
-4 classes -> 2 files (per-concern):
-- ``state.py``: AdAuthError + AdServerConfig + AdSearchEntry (3 data classes)
-- ``client.py``: AdDirectoryClient (7 methods)
-
-Backward-compat: ``from src.backend.services.auth.ad_directory_client import AdDirectoryClient`` works.
+:class:`AdDirectoryClient` (``client.py``) проверяет учётные данные (bind),
+ищет пользователя и его группы; ``state.py`` содержит :class:`AdAuthError`,
+:class:`AdSearchEntry` и реэкспорт :class:`AdServerConfig` из
+``core.auth.ldap_contract``.
 """
 
 from __future__ import annotations

@@ -1,6 +1,9 @@
-"""RegexProcessor extracted from rpa/operations.py.
-
-Per-processor file split.
+"""Определяет процессор RPA RegexProcessor для регулярных выражений в маршруте.
+RegexProcessor (шаг RouteBuilder.regex): action extract возвращает список
+совпадений (re.findall), replace подставляет replacement (re.sub), match
+ставит property regex_matched и без совпадения останавливает маршрут. Вход —
+body или property source, приведённые к строке; результат первых двух
+режимов — в body или property target. Нужна capability rpa.regex.execute.
 """
 
 from __future__ import annotations

@@ -1,14 +1,9 @@
-"""BaseService package (decomp from base.py 526 LOC).
+"""Предоставляет базовый сервис :class:`BaseService` над репозиториями.
 
-16 methods decomposed в 3 mixin files + helpers.py:
-- ``cache_mixin.py`` (1): _invalidate_entity_cache
-- ``crud_mixin.py`` (7): add, add_many, update, get, get_or_add, get_first_or_last_with_limit, delete
-- ``versioning_mixin.py`` (4): get_all_object_versions, get_latest_object_version, restore_object_to_version, get_object_changes
-- ``helpers.py``: 3 top-level funcs (_is_orm_model, get_service_for_model, create_service_class)
-
-Core (4) остается в __init__.py: __init__, _service_error_boundary, _entity_tag, _table_tag.
-
-Backward-compat: ``from src.backend.services.core.base import BaseService`` works.
+CRUD, инвалидация кэша и версионирование реализованы в ``crud_mixin.py``,
+``cache_mixin.py`` и ``versioning_mixin.py``; здесь — конструктор,
+``ServiceHelper`` (ORM-модель в схему, вызов метода репозитория по имени) и
+фабрики :func:`create_service_class` и :func:`get_service_for_model`.
 """
 
 from __future__ import annotations

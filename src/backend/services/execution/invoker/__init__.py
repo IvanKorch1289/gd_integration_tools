@@ -1,11 +1,9 @@
-"""Invoker package (decomp from invoker/__init__.py 446 LOC).
+"""Предоставляет :class:`Invoker` — единый шлюз запуска action в шести режимах.
 
-2 classes + 7 funcs -> 3 files (per-concern):
-- ``types.py``: InvocationMode (enum-like)
-- ``invoker.py``: Invoker (5 methods)
-- ``helpers.py``: 7 module-level funcs (incl. _serialize/_deserialize duplicates)
-
-Backward-compat: ``from src.backend.services.execution.invoker import Invoker`` works.
+Миксины: ``invoke_modes_mixin.py`` (sync, async_api, background),
+``deferred_mixin.py`` (streaming, deferred), ``temporal_mixin.py``
+(async_queue), ``run_mixin.py`` (каналы ответа, фоновые задачи). Сериализация
+запроса и :func:`get_invoker` — ``helpers.py``; enum режимов — ``types.py``.
 """
 
 from __future__ import annotations

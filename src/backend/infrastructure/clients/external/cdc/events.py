@@ -1,8 +1,9 @@
-"""events.py part of cdc decomp.
-
-Classes: CDCEvent, CDCSubscription.
-
-CDCEvent (Pydantic-ish) + CDCSubscription (data classes).
+"""Модели данных CDC: событие изменения и описание подписки.
+``CDCEvent`` — одно изменение (operation, table, timestamp, profile, new,
+old) с ``to_dict()`` (datetime приводится к ISO-8601);
+``CDCSubscription`` — параметры подписки (профиль, таблицы, стратегия,
+интервал, batch_size, timestamp-колонка, канал, callback, target_action,
+primary_key). Потребители — ``CDCClient`` и стратегии.
 """
 
 from __future__ import annotations

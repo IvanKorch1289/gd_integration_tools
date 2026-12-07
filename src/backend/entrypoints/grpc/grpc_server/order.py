@@ -1,6 +1,9 @@
-"""order.py part of grpc_server decomp.
-
-Classes: OrderGRPCServicer.
+"""Servicer ``OrderGRPCServicer`` — gRPC-вход сервиса заказов ``OrderService``.
+Rpc ``CreateOrder``, ``GetOrderResult``, ``GetOrder``, ``DeleteOrder``,
+``SendOrderData`` и алиасы ``CreateSKBOrder`` / ``GetFileAndJson``
+диспатчат action ``orders.*`` через ``_dispatch()`` базового
+``BaseGRPCServicer`` и собирают protobuf-ответ; исключения логируются
+и возвращаются клиенту как ``error`` через ``_safe_error()``.
 """
 
 from __future__ import annotations

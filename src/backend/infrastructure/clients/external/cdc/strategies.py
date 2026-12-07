@@ -3,20 +3,12 @@
 # (см. ``_identifiers.py``, ADR-0112); значения передаются
 # bind-параметрами (``:last_ts``, ``:last_pk``, ``:limit``).
 
-"""strategies.py part of cdc decomp.
-
-Classes: _CDCStrategy, _PollingStrategy, _ListenNotifyStrategy, _LogMinerStrategy.
-
-4 strategies: base _CDCStrategy + 3 concrete (Polling/ListenNotify/LogMiner).
-
-ADR-0384 (кластер X5):
-
-* polling — составной курсор ``(timestamp, PK)``: строки с одинаковым
-  timestamp не теряются на границе батча;
-* polling — naive/aware timestamp нормализуется в UTC-aware до сравнения
-  (PG ``timestamp without time zone`` больше не ломает polling);
-* диалектные ограничения выборки (``LIMIT`` / ``FETCH FIRST`` / ``TOP``);
-* LogMiner — только Oracle + явный вызов ``DBMS_LOGMNR.START_LOGMNR``.
+"""Стратегии CDC для внешних БД: база ``_CDCStrategy`` и три реализации.
+``_PollingStrategy`` — опрос таблицы по timestamp-колонке: составной курсор
+``(timestamp, PK)`` в Redis (fallback — память), UTC-нормализация времени,
+диалектные LIMIT / FETCH FIRST / TOP;
+``_ListenNotifyStrategy`` — PostgreSQL LISTEN/NOTIFY через asyncpg;
+``_LogMinerStrategy`` — только Oracle. Kafka — ``kafka_strategy.py``.
 """
 
 from __future__ import annotations

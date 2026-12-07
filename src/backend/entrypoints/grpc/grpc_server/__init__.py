@@ -1,13 +1,9 @@
-"""gRPC server package (decomp from grpc_server.py 480 LOC).
-
-3 servicers + 1 interceptor + 3 funcs → 5 files (per-concern):
-- ``base.py``: BaseGRPCServicer (abstract base)
-- ``order.py``: OrderGRPCServicer
-- ``invoker.py``: InvokerGRPCServicer
-- ``interceptor.py``: AuthInterceptor
-- ``server.py``: 3 top-level server funcs
-
-Backward-compat: ``from src.backend.entrypoints.grpc.grpc_server import OrderGRPCServicer`` works.
+"""Пакет gRPC-сервера: servicer'ы, авторизация и запуск сервера.
+``base.py`` — ``BaseGRPCServicer``, ``invoker.py`` — ``InvokerGRPCServicer``,
+``order.py`` — ``OrderGRPCServicer``, ``file_stream.py`` —
+``FileStreamGRPCServicer``, ``interceptor.py`` — ``AuthInterceptor``,
+``server.py`` — ``serve()``. При импорте ``_patch_rpc_methods()`` ставит
+``request_streaming`` / ``response_streaming`` на методы servicer'ов и stub'ов.
 """
 
 from __future__ import annotations

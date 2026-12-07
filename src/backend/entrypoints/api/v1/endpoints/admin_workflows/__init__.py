@@ -1,12 +1,9 @@
-"""admin_workflows endpoint package (decomp from admin_workflows.py 639 LOC).
-
-5 schemas + 1 facade + 9 helpers decomposed в 4 files:
-- ``schemas.py``: 6 Pydantic schemas (path/query/body)
-- ``facade.py``: _AdminWorkflowsFacade (7 methods)
-- ``helpers.py``: 8 top-level helpers (lazy imports + DI + filter)
-- ``input_schema.py``: input_schema_json() function
-
-Backward-compat: ``from src.backend.entrypoints.api.v1.endpoints.admin_workflows import _AdminWorkflowsFacade`` works.
+"""Пакет admin-API для управления durable workflows.
+``router`` и ``builder`` объявляют восемь action-маршрутов (список, детали,
+события, retry, cancel, resume, trigger, saga-history) с проверкой роли
+``AdminRole.OPERATOR`` / ``SUPER_ADMIN``; логика — ``_AdminWorkflowsFacade``
+из ``facade.py``, модели — ``schemas.py``, утилиты — ``helpers.py``,
+``input_schema_json()`` — ``input_schema.py``.
 """
 
 from __future__ import annotations

@@ -1,7 +1,9 @@
-"""API Viewer tab — extracted from pages/62_Админ_схем.py.
+"""Рендерит вкладку «API-схемы»: ссылки на документацию, разбор WSDL и XML/XSD.
 
-Просмотр API-схем: REST (OpenAPI), GraphQL, gRPC (protobuf), AsyncAPI,
-SOAP (WSDL), XML/XSD.
+:func:`render_viewer_tab` открывает шесть под-вкладок: REST, GraphQL, gRPC и
+AsyncAPI содержат ссылки и подсказки; SOAP (WSDL) разбирает WSDL через
+``zeep`` (сервисы, порты, операции), XML / XSD — вставленный текст через
+``lxml`` без сети: элементы и типы XSD либо корневой элемент и текст XML.
 """
 
 from __future__ import annotations

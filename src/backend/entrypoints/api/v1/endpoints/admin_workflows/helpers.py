@@ -1,29 +1,12 @@
-"""helpers.py part of admin_workflows decomp.
-
-Classes: .
-Funcs: _bind_workflow_status, _instance_store, _event_store, _row_to_schema, _list_instances_filtered, _get_facade, _trigger_via_action_or_store, _wait_for_terminal.
+"""Вспомогательные функции admin-API workflows: доступ к хранилищам и утилиты.
+``WorkflowStatus`` и хранилища (``_instance_store()``, ``_event_store()``)
+получаются через DI-провайдеры; ``_list_instances_filtered()`` читает
+заголовки инстансов прямым SELECT, ``_row_to_schema()`` строит
+``WorkflowInstanceSchemaOut``, ``_trigger_via_action_or_store()`` создаёт
+инстанс, ``_wait_for_terminal()`` ждёт терминального статуса или таймаута.
 """
 
 from __future__ import annotations
-
-"""Admin REST API для durable workflows (IL-WF1.5).
-
-Маршруты регистрируются декларативно через ActionSpec; per-endpoint
-бизнес-логика вынесена в локальный ``_AdminWorkflowsFacade``.
-
-Endpoints (под /api/v1/admin):
-
-    * GET    /workflows                          — list + фильтрация.
-    * GET    /workflows/{instance_id}            — header + event log.
-    * GET    /workflows/{instance_id}/events     — paginated events.
-    * POST   /workflows/{instance_id}/retry      — force retry.
-    * POST   /workflows/{instance_id}/cancel     — graceful cancel.
-    * POST   /workflows/{instance_id}/resume     — resume paused.
-    * POST   /workflows/trigger/{workflow_name}  — universal trigger.
-
-Авторизация: эндпоинты монтируются под ``/admin`` — защищены
-глобальным :class:`APIKeyMiddleware`.
-"""
 
 from datetime import UTC, datetime
 from typing import Any

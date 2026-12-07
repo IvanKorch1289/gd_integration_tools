@@ -1,6 +1,9 @@
-"""client.py part of s3_pool decomp.
-
-Classes: S3Client.
+"""Реализация ``S3Client`` клиента S3-хранилища поверх aiobotocore.
+Подключение ленивое: ``connect``, декоратор ``ensure_connected`` и
+``client_context``; ``aiobotocore`` — опциональная зависимость.
+``put_object`` и ``get_object`` идут под общим circuit breaker ``s3_client``;
+ошибки put/copy/delete возвращаются словарём с ``status=error``
+и audit-событием. Есть ``put_object_multipart()`` и ``health_check()``.
 """
 
 from __future__ import annotations

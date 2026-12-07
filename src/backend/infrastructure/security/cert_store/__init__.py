@@ -1,15 +1,9 @@
-"""CertStore package (decomp from cert_store.py 628 LOC).
-
-7 classes decomposed в 7 files:
-- ``models.py``: CertEntry (data class)
-- ``backend_base.py``: CertBackend (ABC, 4 methods)
-- ``backend_memory.py``: MemoryCertBackend
-- ``backend_postgres.py``: PostgresCertBackend
-- ``backend_vault.py``: VaultCertBackend
-- ``backend_mongo.py``: MongoCertBackend
-- ``store.py``: CertStore (facade, 10 methods)
-
-Backward-compat: ``from src.backend.infrastructure.security.cert_store import CertStore, MemoryCertBackend`` works.
+"""Пакет ``CertStore`` — хранилища TLS-сертификатов внешних сервисов.
+``models.py`` — ``CertEntry``; ``backend_base.py`` — абстрактный
+``CertBackend``; реализации — ``MemoryCertBackend``, ``PostgresCertBackend``,
+``VaultCertBackend``, ``MongoCertBackend`` и прочие ``backend_*``;
+``store.py`` — фасад ``CertStore`` (кэш, подписка на обновления);
+``create_cert_store()`` собирает store из ``cert_store_settings``.
 """
 
 from __future__ import annotations

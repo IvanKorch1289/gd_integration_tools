@@ -1,8 +1,9 @@
-"""jsonlines.py part of format_converters decomp.
-
-Classes: JsonLinesEncodeProcessor, JsonLinesDecodeProcessor.
-
-JSON Lines encode + decode.
+"""Модуль содержит DSL-процессоры кодирования и декодирования JSON Lines.
+``JsonLinesEncodeProcessor`` превращает dict или список записей из body
+exchange в строку NDJSON (одна JSON-запись на строку), а
+``JsonLinesDecodeProcessor`` читает строку или bytes обратно в список
+записей, по умолчанию пропуская пустые строки (``ignore_blank_lines``).
+Оба процессора чистые и сериализуют конфигурацию через ``to_spec()``.
 """
 
 from __future__ import annotations

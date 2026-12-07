@@ -2,9 +2,12 @@
 # ruff: noqa: S301 — false positive (controlled pattern)
 
 
-"""formats.py part of marshal decomp.
+"""Конкретные форматы данных JSON/XML/CSV/MessagePack/pickle для EIP marshal.
 
-5 data format classes (Json/Xml/Csv/MessagePack/Pickle) + 3 helpers.
+JsonDataFormat, XmlDataFormat, CsvDataFormat, MessagePackDataFormat
+(нужен пакет msgpack) и PickleDataFormat реализуют DataFormat из base.py;
+XML разбирается через defusedxml, pickle — через safe_loads (белый список
+модулей); вспомогательные функции: _json_default, _dict_to_xml, _xml_to_dict.
 """
 
 from __future__ import annotations

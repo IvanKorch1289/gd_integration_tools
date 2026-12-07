@@ -1,6 +1,9 @@
-"""TemplateRenderProcessor extracted from rpa/operations.py.
-
-Per-processor file split.
+"""Определяет процессор RPA TemplateRenderProcessor для рендеринга шаблонов.
+TemplateRenderProcessor (шаг RouteBuilder.render_template) рендерит шаблон
+template движком Jinja2 (SandboxedEnvironment) с переменными из body-словаря
+(не-словарь передаётся переменной body). Результат — строка в body и
+property template_rendered; ошибка рендеринга или отсутствие jinja2
+проваливает exchange; нужна capability rpa.template.render.
 """
 
 from __future__ import annotations

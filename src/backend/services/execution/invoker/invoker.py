@@ -1,6 +1,9 @@
-"""invoker.py part of invoker decomp.
+"""Реализует класс :class:`Invoker`: выполняет action в заданном режиме.
 
-Classes: Invoker.
+``invoke`` сопоставляет ``request.mode`` с методом нужного миксина
+(``invoke_modes_mixin.py``, ``deferred_mixin.py`` или ``temporal_mixin.py``);
+``_build_context`` строит ``DispatchContext`` с ``source="invoker"``.
+Диспетчер по умолчанию — ``get_action_dispatcher()``, если не внедрён.
 """
 
 from __future__ import annotations

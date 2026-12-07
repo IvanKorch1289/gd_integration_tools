@@ -1,13 +1,9 @@
-"""Backpressure + adaptive bulkhead package (decomp from backpressure.py 465 LOC).
-
-5 classes + 1 func -> 5 files (per-concern):
-- ``types.py``: ConsumerControlProtocol (interface) + BackpressureState (data)
-- ``controller.py``: StreamingBackpressureController (main, 11 methods)
-- ``stream_reader.py``: AdaptiveStreamReader (3 methods)
-- ``bulkhead.py``: AdaptiveBulkhead (7 methods)
-- ``helpers.py``: 1 module-level func
-
-Backward-compat: ``from src.backend.core.resilience.backpressure import StreamingBackpressureController`` works.
+"""Пакет реализует backpressure для потоковых потребителей и адаптивные лимиты.
+:class:`StreamingBackpressureController` ставит потребителей на паузу при
+заполнении очереди выше high-watermark и возобновляет ниже low-watermark;
+``get_streaming_controller`` возвращает его синглтон, а ``AdaptiveBulkhead``
+подстраивает число одновременных слотов. :class:`AdaptiveStreamReader` меняет
+размер батча ``XREAD``; контракт потребителя и состояние — в ``types.py``.
 """
 
 from __future__ import annotations

@@ -1,17 +1,9 @@
-"""MCP server package (decomp from mcp_server.py 706 LOC).
-
-11 functions split into 7 files:
-- ``helpers.py`` (3): _action_input_schema_json, _check_mcp_tool_authz, _register_single_tool
-- ``tools_route.py`` (1): _register_route_tools
-- ``tools_template.py`` (1): _register_template_tools
-- ``tools_convert.py`` (1): _register_convert_tools
-- ``tools_system.py`` (1): _register_system_tools
-- ``tools_yaml.py`` (1): _register_yaml_tools
-- ``tools_document.py`` (1): _register_document_tools
-
-Public API: ``create_mcp_server()``, ``register_mcp_tools()``.
-
-Backward-compat: ``from src.backend.entrypoints.mcp.mcp_server import X`` works.
+"""Пакет MCP-сервера на базе FastMCP: экспорт actions и служебные tools.
+``create_mcp_server()`` создаёт ``FastMCP`` и регистрирует все tools;
+``register_mcp_tools(mcp)`` экспортирует каждый action из
+``action_handler_registry`` как MCP-tool (``helpers.py``). Группы tools:
+``tools_route``, ``tools_template``, ``tools_convert``, ``tools_system``,
+``tools_yaml``, ``tools_document``; плюс AI-namespaces и workflow-tools.
 """
 
 from __future__ import annotations

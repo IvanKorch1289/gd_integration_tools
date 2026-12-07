@@ -1,12 +1,9 @@
-"""Collection EIP processors package (decomp from collection.py 569 LOC).
-
-13 processor classes + 1 helper decomposed в 4 files (per collection concept):
-- ``collect.py``: CollectProcessor, FindAllProcessor, GroupByProcessor + _resolve_field
-- ``partition.py``: PartitionProcessor, OrElseProcessor, FlattenProcessor, UniqueProcessor
-- ``set_ops.py``: IntersectProcessor, DiffProcessor
-- ``aggregators.py``: SumByProcessor, MaxByProcessor, MinByProcessor, SortByProcessor
-
-Backward-compat: ``from src.backend.dsl.engine.processors.eip.collection import CollectProcessor`` works.
+"""Пакет переэкспортирует EIP-процессоры для работы с коллекциями в DSL.
+``collect.py``: CollectProcessor, FindAllProcessor, GroupByProcessor.
+``partition.py``: PartitionProcessor, OrElseProcessor, FlattenProcessor
+и UniqueProcessor. ``set_ops.py``: IntersectProcessor, DiffProcessor.
+``aggregators.py``: SumByProcessor, MaxByProcessor, MinByProcessor
+и SortByProcessor.
 """
 
 from __future__ import annotations

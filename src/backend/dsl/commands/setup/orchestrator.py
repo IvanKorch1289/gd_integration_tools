@@ -1,8 +1,9 @@
-"""orchestrator.py part of setup.py decomp.
-
-main register_action_handlers() orchestrator.
-
-Functions: register_action_handlers.
+"""Модуль содержит оркестратор регистрации всех action-обработчиков приложения.
+``register_action_handlers`` вызывается на startup и последовательно
+запускает функции ``_register_*`` из ``registers_domains.py``,
+``registers_integrations.py`` и ``registers_workflow.py``. Перед этим
+``_collect_call_function_whitelist_from_manifests`` передаёт в
+``CallFunctionProcessor`` union ``call_function_modules`` из ``plugin.toml``.
 """
 
 from __future__ import annotations

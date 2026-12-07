@@ -1,8 +1,9 @@
-"""markdown.py part of format_converters decomp.
-
-Classes: MarkdownToHtmlProcessor, HtmlToMarkdownProcessor.
-
-Markdown ↔ HTML conversion + _simple_html_to_markdown helper.
+"""Модуль содержит DSL-процессоры преобразования Markdown в HTML и обратно.
+``MarkdownToHtmlProcessor`` рендерит строку из body exchange через
+``markdown-it-py`` с настраиваемым preset (по умолчанию ``commonmark``).
+``HtmlToMarkdownProcessor`` использует пакет ``markdownify``, если он
+установлен, иначе — fallback ``_simple_html_to_markdown`` (``html.parser``).
+Оба процессора чистые и сериализуют конфигурацию через ``to_spec()``.
 """
 
 from __future__ import annotations

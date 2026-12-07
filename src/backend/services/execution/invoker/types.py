@@ -1,6 +1,9 @@
-"""types.py part of invoker decomp.
+"""Определяет перечисление :class:`InvocationMode` — режимы вызова action.
 
-Classes: InvocationMode.
+Члены — ``SYNC``, ``ASYNC_API``, ``BACKGROUND``, ``STREAMING``,
+``DEFERRED``, ``ASYNC_QUEUE``; значения — те же имена в нижнем регистре.
+``Invoker`` ветвится по enum из ``core.interfaces.invoker`` (значения
+``async-api`` и ``async-queue``), а не по этому перечислению.
 """
 
 from __future__ import annotations

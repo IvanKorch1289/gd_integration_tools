@@ -1,15 +1,11 @@
-"""RouteBuilder package (decomp from base.py 648 LOC).
-
-76 mixin-классов в MRO (36 top-level declared в class-decl ниже + 42
-sub-mixin'а от composite-mixin'ов: ``IntegrationMixin``, ``AgentDSLMixin``,
-``EIPMixin``, ``TransportSourcesMixin``, ``AIRPAMixin``,
-``IntegrationCoreMixin`` и т.д.).
-Ядро (6 core-методов) остаётся в этом ``__init__.py``:
-``from_``, ``from_registered_source``, ``_add``, ``_add_lazy``, ``process``,
-``build``. Decomp pattern: god-class → mixin-tree, чтобы новые фичи
-добавлялись отдельным mixin-файлом без правки RouteBuilder MRO.
-
-Backward-compat: ``from src.backend.dsl.builders.base import RouteBuilder`` works.
+"""Модуль реализует :class:`RouteBuilder` — основу fluent-DSL сборки маршрутов.
+Класс объединяет десятки миксинов (AI/RPA, EIP, источники, конвертеры,
+resilience, безопасность, data store и др.) и держит только собственное
+состояние: идентификаторы маршрута, процессоры, middleware, transport-конфиг.
+Точки входа — ``from_()`` и ``from_registered_source()``; шаги добавляют
+процессоры через ``_add()``, а ``build()`` собирает и возвращает ``Pipeline``.
+Контракт миксинов: только методы, без ``@dataclass`` и instance-атрибутов,
+с пустым ``__slots__ = ()`` — всё состояние живёт в ``RouteBuilder``.
 """
 
 from __future__ import annotations

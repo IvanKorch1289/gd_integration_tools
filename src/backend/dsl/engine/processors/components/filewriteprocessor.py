@@ -1,6 +1,9 @@
-"""FileWriteProcessor extracted from components.py.
-
-Per-processor file split.
+"""Модуль содержит ``FileWriteProcessor`` — запись body exchange в файл на диске.
+Путь берётся из аргумента ``path`` или свойства ``path_property`` и
+проверяется на path-traversal. Формат ``json``, ``csv`` или ``text``
+задаётся явно (по умолчанию — по расширению): dict пишется как JSON через
+``orjson``, список dict — как CSV с нейтрализацией formula-инъекций,
+остальное — как текст или bytes; размер ограничен ``_MAX_FILE_WRITE_BYTES``.
 """
 
 from __future__ import annotations
