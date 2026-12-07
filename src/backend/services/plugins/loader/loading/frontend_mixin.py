@@ -2,7 +2,6 @@ from __future__ import annotations
 
 from pathlib import Path
 
-# Note: LoadedPlugin is also defined locally below (leftover from original imports_block)
 from src.backend.core.logging import get_logger
 from src.backend.services.plugins.loader.loading._protocol import _LoadingProtocol
 

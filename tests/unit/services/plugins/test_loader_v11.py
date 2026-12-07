@@ -519,3 +519,50 @@ class TestProtocolMatching:
 
     def test_fake_processors_satisfies(self) -> None:
         assert isinstance(_FakeProcessors(), ProcessorRegistryProtocol)
+
+
+class TestLoaderTypesSingleClass:
+    """Общие типы загрузчика — по одному классу на все пути импорта.
+
+    Копии классов в mixin-файлах давали разные типы: ``isinstance`` по записи,
+    импортированной из ``loader.loading``, всегда был False, а ``except`` мог
+    не поймать ошибку, поднянутую в другом файле пакета.
+    """
+
+    def test_loaded_plugin_identity(self) -> None:
+        from src.backend.services.plugins.loader import loading, validation
+
+        record = LoadedPlugin(
+            name="p", version="1", manifest_path=Path("p/plugin.toml"), status="loaded"
+        )
+        assert validation.LoadedPlugin is LoadedPlugin
+        assert loading.LoadedPlugin is LoadedPlugin
+        assert loading.state.LoadedPlugin is LoadedPlugin
+        assert isinstance(record, loading.LoadedPlugin)
+
+    def test_inventory_conflict_error_caught_via_any_path(self) -> None:
+        from types import SimpleNamespace
+
+        from src.backend.services.plugins.loader import loading
+        from src.backend.services.plugins.loader.validation import ValidationMixin
+
+        class _Owners(ValidationMixin):
+            __slots__ = ("_owners",)
+
+        owner = _Owners()
+        owner._owners = {"actions": {"send": "alpha"}}
+        manifest = SimpleNamespace(
+            name="beta",
+            provides=SimpleNamespace(
+                actions=["send"],
+                repositories=[],
+                processors=[],
+                sources=[],
+                sinks=[],
+                schemas=[],
+            ),
+        )
+        with pytest.raises(
+            loading.PluginInventoryConflictError, match="provided by 'alpha'"
+        ):
+            owner._check_inventory_collisions(manifest)  # type: ignore[arg-type]

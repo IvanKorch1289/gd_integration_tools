@@ -1,14 +1,9 @@
-"""ADR-042 (R1.2) — :class:`PluginLoader` для in-tree extensions/<name>/.
+"""Общие типы и порядок загрузки in-tree плагинов (ADR-042).
 
-Discovery + lifecycle для V11-плагинов: scan каталога ``extensions/``,
-parse ``plugin.toml``, проверка ``requires_core`` + capability-allocation
-**до** ``import_module(entry_class)``, затем lifecycle-хуки
-:class:`BasePlugin`. Параллельно с :mod:`loader` (entry_points),
-который остаётся deprecated-shim'ом.
-
-V11.1 фиксирует: плагины поставляются ТОЛЬКО in-tree
-(``extensions/<name>/``); pip / entry_points для бизнес-плагинов больше
-не используются.
+Объявляет запись :class:`LoadedPlugin` (метаданные плагина для admin-эндпоинта)
+и ошибку :class:`PluginInventoryConflictError`; их же реэкспортируют
+``validation.py`` и ``loading/state.py``. :class:`DiscoveryMixin` для
+:class:`PluginLoader` вычисляет bootstrap-порядок манифестов по ``requires``.
 """
 
 from __future__ import annotations
@@ -91,7 +86,7 @@ class LoadedPlugin:
 
 
 class DiscoveryMixin:
-    """Plugin discovery (topo sort, manifest path ordering) для PluginLoader. extraction."""
+    """Порядок загрузки плагинов: топологическая сортировка по ``requires``."""
 
     __slots__ = ()
 
