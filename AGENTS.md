@@ -184,6 +184,9 @@ src/frontend/streamlit_app/  ─►  src/backend/entrypoints/  ─►  src/backe
 - Force-push, reset --hard, чистые merge-коммиты;
 - Secrets в коде, логах, коммитах (только через Vault);
 - PII в логах (`detect-secrets` в CI).
+- Координаты процесса в комментариях и docstring (номера спринтов, волн, циклов,
+  задач, `S.. W..`, `[wave:…]`) — история живёт в git, не в коде (D281; рэтчет —
+  `tests/unit/test_history_marker_ratchet.py`);
 
 ### Обязательно
 - Type hints везде (Python 3.14+ синтаксис: `int | str`, generic `class Foo[T]`);
@@ -194,6 +197,8 @@ src/frontend/streamlit_app/  ─►  src/backend/entrypoints/  ─►  src/backe
 - `make format` (ruff) перед коммитом;
 - Capability-checked фасады для cross-layer доступа;
 - `graphify update .` после структурных изменений;
+- Комментарий и docstring описывают текущее поведение: ссылки на ADR, D-AUDIT, TD и
+  даты допустимы, координаты спринтов — нет (D281);
 - Commit короткий, Russian-first, без эмодзи;
 - Conventional prefix в коммите: `feat:`, `fix:`, `chore:`, `docs:`, `refactor:`,
   `test:`, `build:`, `ci:`, `perf:`;
@@ -354,3 +359,9 @@ Gate: `make check-docstrings MAX_ALLOWED=0` → exit 0.
 > Финальный прогон: `python tools/check_docstrings.py` → **exit 0, 0 missing**.
 > Гейт: `make check-docstrings MAX_ALLOWED=0` — снова каноничен; новые модули
 > писать сразу с docstrings (публичные API).
+
+> **История — в git (D281, 2026-12-07)**: координаты спринтов/волн/циклов удалены из
+> комментариев, docstring и пользовательских строк (логи, исключения, описания флагов
+> и capability). Новые упоминания в комментариях и docstring ловит рэтчет
+> `pytest tests/unit/test_history_marker_ratchet.py -q`. Ссылки на ADR, D-AUDIT, TD,
+> даты и хеши коммитов остаются.
