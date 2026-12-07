@@ -261,7 +261,7 @@ class ActionHandlerRegistry:
     Дополнительно хранит ``action_name`` ->
     :class:`ActionMetadata` (parallel storage) и упорядоченный
     список middleware. Метаданные используются Gateway-слоем
-    (W14.1.A контракт :class:`ActionGatewayDispatcher`) и developer
+    (контракт :class:`ActionGatewayDispatcher`) и developer
     portal'ом для автоматической документации.
     """
 

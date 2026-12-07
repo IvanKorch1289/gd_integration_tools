@@ -1,4 +1,4 @@
-"""Тесты подключения AdaptiveTimeoutPolicy к BaseExternalAPIClient (Wave A.3)."""
+"""Тесты подключения AdaptiveTimeoutPolicy к BaseExternalAPIClient."""
 
 from __future__ import annotations
 

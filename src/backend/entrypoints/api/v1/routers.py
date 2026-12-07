@@ -302,16 +302,16 @@ def get_v1_routers() -> APIRouter:
     api_router_v1.include_router(
         ai_feedback_router, prefix="/ai/feedback", tags=["AI · Feedback"]
     )
-    # Wave D.3: SSE token-streaming LLM endpoint.
+    # SSE token-streaming LLM endpoint.
     api_router_v1.include_router(ai_stream_router, prefix="/ai", tags=["AI · Stream"])
-    # Wave D.5: AI cost-dashboard (LangFuse primary).
+    # AI cost-dashboard (LangFuse primary).
     api_router_v1.include_router(ai_costs_router, prefix="/admin", tags=["AI · Costs"])
     # LangGraph checkpoint/session management UI.
     # ADR-0421: роутер сам несёт prefix="/admin/langgraph" — дописывать
     # "/admin" здесь нельзя, иначе путь становится
     # "/api/v1/admin/admin/langgraph/*" (двойной префикс).
     api_router_v1.include_router(admin_langgraph_router, tags=["Admin · LangGraph"])
-    # Wave D.6: LangMem consolidation admin endpoints.
+    # LangMem consolidation admin endpoints.
     api_router_v1.include_router(
         langmem_admin_router, prefix="/admin", tags=["AI · LangMem"]
     )
@@ -341,7 +341,7 @@ def get_v1_routers() -> APIRouter:
     api_router_v1.include_router(
         actions_inventory_router, prefix="/actions", tags=["Actions Inventory"]
     )
-    # R1.fin (V11): admin-инвентари V11-плагинов и маршрутов.
+    # R1.fin: admin-инвентари V11-плагинов и маршрутов.
     api_router_v1.include_router(
         v11_plugins_router, prefix="/plugins", tags=["V11 · Plugins"]
     )
@@ -362,7 +362,7 @@ def get_v1_routers() -> APIRouter:
     api_router_v1.include_router(admin_feedback_router, tags=["Admin · Feedback"])
     # Layer 5: processors_catalog router (DSL introspection API)
     # был unmounted (4 endpoints возвращали 404 в проде). Использует
-    # декларативный ActionRouterBuilder (W26.5) — auto-discovery через __all__.
+    # декларативный ActionRouterBuilder — auto-discovery через __all__.
     api_router_v1.include_router(processors_catalog_router, tags=["DSL Catalog"])
     # Layer 5: asyncapi router (AsyncAPI 3.0 spec для
     # FastStream-источников) был unmounted. Streamlit pages 65 +

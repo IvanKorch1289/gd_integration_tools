@@ -1,4 +1,4 @@
-"""Targeted tests for plugin manifest loading (Phase 7 coverage push).
+"""Targeted tests for plugin manifest loading .
 
 Self-contained — uses inline TOML strings + tmp_path for file tests.
 Targets: src/backend/services/plugins/manifest_toml.py

@@ -35,7 +35,6 @@ History:
 References:
 - OWASP LLM Top 10 (LLM01: Prompt Injection, LLM06: Sensitive Info Disclosure)
 - NIST AI Risk Management Framework
-- Master Prompt §9.3 (AI Safety)
 """
 
 from __future__ import annotations

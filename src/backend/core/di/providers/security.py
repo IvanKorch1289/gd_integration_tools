@@ -2,7 +2,7 @@
 
 (MINIMAX plan): извлечено из
 ``core/di/providers/cache.py`` (868 LOC god-module, misattributed during
-M2-#11 batch 13, 17). Cache.py содержал signature_builder (HMAC),
+17). Cache.py содержал signature_builder (HMAC),
 antivirus_backend_factory (AV scanning) и Vault secrets — все три логически
 security/secrets concerns, не cache.
 

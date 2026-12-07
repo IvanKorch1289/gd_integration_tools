@@ -1,23 +1,19 @@
-"""Outbox-pattern Protocol + Fake-реализация.
+"""Outbox-pattern Protocol + in-memory Fake-реализация.
 
-Контракт for transport-agnostic Dead-Letter Queue (DLQ) + at-least-once
-event delivery. Реальная имплементация — `infrastructure/messaging/outbox_dispatcher.py`
-(владелец: S5 К2). Этот модуль содержит только контракт + in-memory Fake
-для unit-тестов и Streamlit DLQ-replay UI (S6 К5) до момента, когда
-S5 К2 закоммитит production-backend.
-
-После S5 К2 завершения DI-контейнер автоматически переключит провайдер на
-`OutboxDispatcher` через feature_flag `dlq_unified_enabled`.
+Контракт для transport-agnostic Dead-Letter Queue (DLQ) + at-least-once
+event delivery. Здесь только контракт и :class:`FakeOutbox` (unit-тесты и
+Streamlit DLQ-replay UI); production-диспетчер —
+``infrastructure/messaging/outbox/``.
 
 Принципы:
-    - Protocol — `@runtime_checkable` (можно изоморфно подменять backend);
-    - Fake — in-memory, thread-safe-ish (для UI достаточно), без persistence;
+    - Protocol — ``@runtime_checkable`` (можно подменять backend);
+    - Fake — in-memory, без persistence (для UI достаточно);
     - Все async-методы — Fake тоже async (одинаковая сигнатура).
 
 Связи:
-    - feature_flag.dlq_unified_enabled — переключатель Fake → реальный backend;
-    - S5 К2 — реальная имплементация;
-    - S6 К5 — UI consumer.
+    - ``infrastructure/messaging/outbox/dispatcher.py`` — production-диспетчер;
+    - ``feature_flags.dlq_unified_enabled`` — включает DLQ Replay UI
+      (``pages/54_Replay_DLQ.py``).
 """
 
 from __future__ import annotations

@@ -1,4 +1,4 @@
-"""Wave 1.2 (Roadmap V10): авторегистрация REST-роутов для action'ов.
+"""Авторегистрация REST-роутов для action'ов.
 
 Цель — устранить дублирование между ``ActionHandlerRegistry`` (DSL/контракт
 бизнес-команд) и ``ActionRouterBuilder`` (REST-роуты): каждый action,
@@ -32,7 +32,7 @@
   роут с именем ``"auto.<action>"`` — пропускаем.
 
 Вызывается из ``app_factory.create_app`` после регистрации основных
-роутов (см. Wave 1.2 в ``PLAN.md``).
+роутов.
 
 ADR-0421: auto-поверхность — универсальный вход к любому action'у, поэтому
 endpoint проверяет права: action с ``permissions``/``admin``-префиксом
@@ -40,7 +40,6 @@ endpoint проверяет права: action с ``permissions``/``admin``-пр
 """
 
 from __future__ import annotations
-
 
 import inspect
 from collections.abc import Awaitable, Callable
@@ -65,7 +64,7 @@ __all__ = ("auto_register_unrouted_actions",)
 
 
 # Маппинг CRUD-глагола (после точки в ``<resource>.<verb>``) → HTTP method.
-# Совпадает с конвенцией ``_infer_tier1_action_id`` (Wave F.8).
+# Совпадает с конвенцией ``_infer_tier1_action_id``.
 _VERB_TO_METHOD: dict[str, str] = {
     "list": "GET",
     "get": "GET",
@@ -98,7 +97,7 @@ def _infer_method_for_action(action: str) -> str:
     """Выбрать HTTP-метод для авто-роута по action-имени.
 
     Если имя имеет вид ``"<resource>.<verb>"`` и ``<verb>`` известен —
-    используется соответствующий метод (REST-конвенция Wave F.8).
+    используется соответствующий метод (REST-конвенция).
     Иначе — ``POST`` (RPC-семантика).
     """
     if "." in action:

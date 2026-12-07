@@ -8,7 +8,7 @@ TD-002 residual) для устранения layer violation: domain models
 V22 layer policy (extensions/core должны импортировать ТОЛЬКО
 ``core/`` + capability-checked фасады).
 
-(V2 P0 #6): FIXED — wire на Session class (``do_orm_execute``
+ FIXED — wire на Session class (``do_orm_execute``
 event), не на sessionmaker.
 
 X4 (ADR-0383): raw SQL (``text(...)``) больше не обходит

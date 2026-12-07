@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""WAF-coverage gate (V15 R-V15-5, S1 DoD).
+"""WAF-coverage gate (R-V15-5).
 
 Сканирует ``src/backend/`` (и плагины) на прямые использования
 ``httpx.AsyncClient(...)``, ``httpx.Client(...)``, module-level
@@ -47,7 +47,7 @@ _BANNED_CLASSES: frozenset[str] = frozenset({"AsyncClient", "Client"})
 # давал 0, и гейт рапортовал «WAF coverage OK: 0 violations» при 10
 # реальных ``page.goto(...)`` без валидации URL. То есть дыра была
 # одновременно и в коде, и невидима для обязательного CI-гейта
-# ``make check-waf-coverage`` (V15 R-V15-5).
+# ``make check-waf-coverage`` (R-V15-5).
 #
 # Playwright уходит в сеть напрямую: ``page.goto()`` не проходит через
 # OutboundHttpClient, не проходит WAF-прокси и не проходит аудит
@@ -183,7 +183,7 @@ def _is_browser_navigation_violation(node: ast.AST) -> bool:
 
     Ловит ``page.goto(...)`` / ``self._page.goto(...)`` / ``*.reload()`` —
     Playwright уходит наружу напрямую, минуя ``OutboundHttpClient`` и,
-    следовательно, WAF-прокси (V15 R-V15-5).
+    следовательно, WAF-прокси (R-V15-5).
     """
     if not isinstance(node, ast.Call):
         return False

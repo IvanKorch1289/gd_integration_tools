@@ -1,6 +1,6 @@
 """`FakeWorkflowBackend` — in-memory реализация `WorkflowBackend`.
 
-Wave C scaffold. Используется в unit-тестах core / services, где
+Scaffold. Используется в unit-тестах core / services, где
 поведение конкретного движка не критично, нужен только контракт
 Protocol'а.
 

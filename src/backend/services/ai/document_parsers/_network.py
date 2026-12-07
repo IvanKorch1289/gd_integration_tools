@@ -1,4 +1,4 @@
-"""Network-isolation для markitdown-engine (V15 R-V15-5).
+"""Network-isolation для markitdown-engine (R-V15-5).
 
 По умолчанию markitdown инициализируется с урезанным сетевым стеком —
 :func:`markitdown_network_disabled` подменяет ``urllib.request.urlopen``

@@ -16,7 +16,7 @@ def client() -> TestClient:
     app = FastAPI()
     app.include_router(router)
 
-    # S202: router защищён require_admin — тестовая идичность SUPER_ADMIN
+    # Router защищён require_admin — тестовая идичность SUPER_ADMIN
     # через request.state.auth (тот же канал, что AuthRequiredMiddleware).
     @app.middleware("http")
     async def _fake_admin_auth(request: Request, call_next):

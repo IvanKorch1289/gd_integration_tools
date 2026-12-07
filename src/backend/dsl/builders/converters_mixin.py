@@ -310,7 +310,7 @@ class FormatConvertersMixin:
             )
         )
 
-    # ── JWT decode — companion к to_jwt (W3) ──
+    # ── JWT decode — companion к to_jwt ──
 
     def from_jwt(
         self, jwt_string: str | None = None, *, secret: str, algorithm: str = "HS256"

@@ -14,7 +14,7 @@
 * ``deploy/helm/gd-integration-tools/values.yaml`` и
   ``deploy/k8s/deployment-app.yaml`` консистентны по ``runAsUser/Group/fsGroup``
   (Devops 2 audit) — drift между ними вызывает permission-failures
-  с ``readOnlyRootFilesystem: true`` (см. S204 retro-audit B03);
+  с ``readOnlyRootFilesystem: true`` (см. retro-audit B03);
 * Helm-шаблон ``servicemonitor.yaml`` для Prometheus Operator содержит
   корректные selector/endpoints/port и opt-in через ``.Values.serviceMonitor``.
 
@@ -449,7 +449,7 @@ def test_k8s_app_runasuser_matches_values(
     """``runAsUser/Group/fsGroup`` в raw k8s deployment совпадают с values.yaml.
 
     Devops 2 audit: drift между raw k8s и Helm values вызывает
-    permission-failures при ``readOnlyRootFilesystem: true`` (см. S204
+    permission-failures при ``readOnlyRootFilesystem: true`` (см.
     retro-audit B03 — было 1000 в обоих местах, должно быть 10001 = uid
     appuser из ``ops/compose/Dockerfile``).
     """

@@ -1,4 +1,4 @@
-"""HTTP-схемы для REST-эндпоинтов :class:`Invoker` (W22.2).
+"""HTTP-схемы для REST-эндпоинтов :class:`Invoker`.
 
 Чёткое отделение от :mod:`src.schemas.invocation` (старые схемы для
 ActionDispatcher event-bus) — здесь только публичный contract REST API

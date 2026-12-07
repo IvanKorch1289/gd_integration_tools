@@ -1,4 +1,4 @@
-"""Focused tests: SensorProcessor (Airflow poke/reschedule, MINIMAX W10).
+"""Focused tests: SensorProcessor (Airflow poke/reschedule, MINIMAX).
 
 Покрытие:
 1. poke: ready → pass, не-ready → exchange.fail (одна проверка).

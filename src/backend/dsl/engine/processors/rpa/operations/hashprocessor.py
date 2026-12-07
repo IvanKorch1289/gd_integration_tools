@@ -22,9 +22,9 @@ class HashProcessor(BaseProcessor):
 
     Args:
         algorithm: ``md5`` / ``sha256`` / ``sha512``.
-        source: W34 — где читать input (``"body"`` для in_message.body,
+        source: где читать input (``"body"`` для in_message.body,
             или property name для ``exchange.properties[source]``).
-        target: W34 — куда писать result (``"body"`` для set_out, или
+        target: куда писать result (``"body"`` для set_out, или
             property name для ``exchange.set_property(target, ...)``).
         name: имя процессора для observability.
 

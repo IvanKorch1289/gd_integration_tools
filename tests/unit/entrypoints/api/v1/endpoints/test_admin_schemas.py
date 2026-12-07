@@ -1,7 +1,7 @@
 """Coverage ratchet tests для admin_schemas endpoint.
 
 Smoke tests verifying endpoint responses without service-level mocking.
-Target: bump entrypoints coverage ~+2-3pp per.
+Target: bump entrypoints coverage ~+2-3pp.
 """
 
 from __future__ import annotations

@@ -1,1 +1,1 @@
-"""Тесты OTel baseline (К2 W1)."""
+"""Тесты OTel baseline."""

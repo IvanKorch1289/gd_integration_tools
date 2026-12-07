@@ -158,130 +158,18 @@ class FeatureFlags(
         env_prefix="FEATURE_", extra="forbid", validate_default=True
     )
 
-    # Net & WAF fields (metering_per_host, waf_outbound_via_facade)
-    # extracted в features/net.py::NetFlags. connection_reuse_manager
-    # удалён (vaporware — класс не реализован).
-    # Наследуются через multiple inheritance. См. class FeatureFlags(...).
-
-    # Workflow fields (workflow_legacy_disabled, workflow_yaml_round_trip,
-    # workflow_bpmn_import, workflow_gateways_enabled) — extracted в
-    # features/workflow.py::WorkflowFlags. Наследуются через
-    # multiple inheritance. См. class FeatureFlags(...).
-
-    # DSL fields (frontend_schema_registry_ui, frontend_action_bus_ui,
-    # dsl_processor_registry_strict, dsl_route_hot_reload, lsp_server_published,
-    # admin_marketplace_endpoints, dsl_visual_editor_enabled) +
-    # Sources (builder_source_sugar, service_toml_loader,
-    # graphql_subscription_source, email_imap_source, notification_dsl_enabled)
-    # — extracted в features/dsl.py::DSLFlags. Наследуются через
-    # multiple inheritance. См. class FeatureFlags(...).
-
-    # Resilience & Scaling + K8 Storage fields — extracted в
-    # features/resilience.py::ResilienceFlags. Наследуются
-    # через multiple inheritance. См. class FeatureFlags(...).
-
-    # EventBus + Plugin semver +
-    # Frontend fields — extracted в
-    # features/experimental.py::ExperimentalFlags. Наследуются
-    # через multiple inheritance. См. class FeatureFlags(...).
-
-    # Tracing + K8 — Audit (см. observability.py comment выше)
-
-    # Tracing & Observability fields (tracing_baggage_strict) +
-    # Audit & ClickHouse fields (audit_clickhouse_enabled) — extracted в
-    # features/observability.py::ObservabilityFlags. Наследуются
-    # через multiple inheritance. См. class FeatureFlags(AuthFlags,
-    # SecurityFlags, ObservabilityFlags, BaseSettingsWithLoader).
-
-    # Per-tenant billing/quotas + K9 — Extensions fields
-    # extracted в features/billing.py::BillingFlags. Наследуются
-    # через multiple inheritance. См. class FeatureFlags(...).
-
-    # Plugin semver (plugin_semver_strict) +
-    # OpenFeature (openfeature_external) — extracted в
-    # features/experimental.py::ExperimentalFlags. См. comment
-    # выше в EventBus block.
-
-    # Auth fields (auth_mtls_client) — extracted в
-    # features/auth.py::AuthFlags. Наследуются через multiple
-    # inheritance. См. class FeatureFlags(AuthFlags, BaseSettingsWithLoader).
-    # NOTE: auth_joserfc field удалён (сделал flag no-op
-    # после deletion ``jwt_backend_joserfc.py`` shim). TD-S67-feature-flag-deprecation.
-
-    # Security + K2 DLQ fields — extracted в
-    # features/.py::Sprint5Flags. Наследуются через
-    # multiple inheritance. См. class FeatureFlags(...).
-
-    # Plugins fields (extensions_credit_workflow, credit_pipeline_v2)
-    # extracted в features/plugins.py::PluginsFlags. Наследуются
-    # через multiple inheritance. См. class FeatureFlags(...).
-
-    # ─── К1 Security ───────────────────────────────────────────
-    # dlq_replay_rbac + inbox_audit_pii_mask — extracted в
-    # features/.py::Sprint5Flags. См. comment выше.
-
-    # ─── К2 Resilience+Perf ─────────────────────────────────────
-    # 5 bool fields (inbox_fail_closed, tenacity_finalized, per_tenant_rate_limit,
-    # graylog_chain_enabled, genai_chain_enabled) — extracted в
-    # features/_k2.py::2Flags. Наследуются
-    # через multiple inheritance. scheduler_backend (Literal) сохранён
-    # inline как config type.
+    # Выбор реализации (Literal), а не флаг — потому остаётся в базовом классе.
 
     scheduler_backend: Literal["apscheduler", "temporal"] = Field(
         default="apscheduler",
         title="Выбор SchedulerBackend (APScheduler default / Temporal stub)",
         description=(
-            "Sprint 18 W0 [wave:s18/w0-goal-driven-sweep-8-scheduler-backend-protocol]. "
             "Выбор реализации :class:`SchedulerBackend` "
             "из :mod:`core.interfaces.scheduler`. 'apscheduler' — стабильный "
             "production-путь поверх SchedulerManager. 'temporal' — stub "
             "(NotImplementedError) до реализации Temporal Schedule API."
         ),
     )
-
-    # К3 DSL+Workflow fields — extracted в
-    # features/_dsl.py::Sprint5DSLFlags. Наследуются
-    # через multiple inheritance. См. class FeatureFlags(...).
-
-    # AI+RAG (9 fields) — extracted в features/infrastructure.py::InfrastructureFlags
-    # Наследуются через multiple inheritance. См. class FeatureFlags(...).
-
-    # Frontend (3 fields) — extracted в features/infrastructure.py::InfrastructureFlags
-    # Наследуются через multiple inheritance. См. class FeatureFlags(...).
-
-    # DSL Blueprint (5 fields) — extracted в features/infrastructure.py::InfrastructureFlags
-    # Наследуются через multiple inheritance. См. class FeatureFlags(...).
-
-    # ─── DX Tooling + Innovation + GAP P0 Closure ───
-    # 17 flags (5 + 12) extracted в features/sprints_15_17.py::7Flags
-    # Наследуются через multiple inheritance. См. class FeatureFlags(...).
-
-    # Fields — extracted в features/sprints_18_21.py::1Flags.
-
-    # ─── (AI Safety + AI Gateway/Policy + Prompts/Skills + Agent DSL/MCP/Audit) ───
-    # 13 fields extracted в features/sprints_24_27.py::7Flags. Наследуются через multiple inheritance.
-    # См. class FeatureFlags(..., 7Flags, ...).
-
-    # Fields — extracted в features/sprints_18_21.py::1Flags.
-
-    # ─── DSL+AI Extensions + DX ────────────────────────────────
-    # DSL+AI Extensions + DX — first 12 of 23 fields extracted в
-    # features/_dx.py::9DXFlags. Наследуются
-    # через multiple inheritance. См. class FeatureFlags(..., 9DXFlags, ...).
-    # Remaining 11 fields (K1 Security + K2 Resilience + K4 AI/RAG + K5 Frontend/DX):
-    # adaptive_timeout_enabled, multi_replica_failover, vault_zero_downtime_rotation,
-    # manage_py_diagnose, current_frames_fallback, adaptive_rag_strategy_enabled,
-    # ai_safety_capability_unify, prod_hot_reload_disable, dsl_usage_audit_enabled,
-    # admin_react_mvp, quick_wins_pack — extracted в features/_ai.py.
-
-    # ─── вторая половина (K1 Security + K2 Resilience + K4 AI/RAG + K5 Frontend/DX) ──
-    # 11 bool fields (adaptive_timeout_enabled, multi_replica_failover, vault_zero_downtime_rotation,
-    # manage_py_diagnose, current_frames_fallback, adaptive_rag_strategy_enabled,
-    # ai_safety_capability_unify, prod_hot_reload_disable, dsl_usage_audit_enabled,
-    # admin_react_mvp, quick_wins_pack) — extracted в
-    # features/_ai.py::9AIFlags. Наследуются через
-    # multiple inheritance. См. class FeatureFlags(..., 9AIFlags, ...).
-    # (Владение wave: S19 W1..W22 из K1/K2/K4/K5; подробное распределение — в sprint19_ai.py.)
 
 
 feature_flags = FeatureFlags()

@@ -17,7 +17,7 @@ from src.backend.core.logging import get_logger
 
 @contextmanager
 def _step_span(step_name: str, kind: str):
-    """OTEL span шага саги (P3-12): lazy + graceful, шаг не ломается."""
+    """OTEL span шага саги: lazy + graceful, шаг не ломается."""
     try:
         from opentelemetry import trace
 
@@ -360,7 +360,7 @@ class SagaLRAProcessor(BaseProcessor):
         run_id: str,
         state_record: Any,
     ) -> None:
-        """P0 fix: доиграть компенсации stuck-саги при re-entry.
+        """Доиграть компенсации stuck-саги при re-entry.
 
         Раньше state='compensating' считался terminal — процессор уходил
         в in-memory с молчаливой потерей компенсаций, а

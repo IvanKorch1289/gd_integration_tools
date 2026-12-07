@@ -41,7 +41,7 @@ class TestCheckToolAllowed:
     """check_tool_allowed — pure function (no side effects)."""
 
     def test_empty_spec_allows_all(self) -> None:
-        """Backward compat: pre-S76 YAML без tools секции → allow all.
+        """Backward compat: legacy YAML без tools секции → allow all.
 
         Это документированное поведение (см. docstring tools_policy.py:23).
         """

@@ -1,10 +1,10 @@
-"""Protocol источника времени для DSL-процессоров (W14 pre-step).
+"""Protocol источника времени для DSL-процессоров (pre-step).
 
 Wall-clock и monotonic-часы абстрагированы для:
 
 * детерминированного тестирования windowed-процессоров без `monkeypatch`;
 * возможности замены backend (например, MockClock в e2e-сценариях);
-* корректной классификации watermarks (W14.3).
+* корректной классификации watermarks.
 
 Реализации — в ``src/core/clock.py``: ``RealClock`` (production)
 и ``FakeClock`` (для тестов).

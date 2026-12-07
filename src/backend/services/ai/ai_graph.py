@@ -162,7 +162,7 @@ async def build_and_run_agent(
 ) -> dict[str, Any]:
     """Строит и запускает LangGraph-агента через :class:`AIGateway`.
 
-    (V2 P0 #1): было — обход через LiteLLMGateway напрямую.
+     Было — обход через LiteLLMGateway напрямую.
     Теперь — enforcement check в AIGateway перед LiteLLM call.
     Audit/policy/capability теперь ВСЕГДА active для LangGraph-агентов.
 

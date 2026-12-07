@@ -227,7 +227,7 @@ def capability_guarded_activity(capabilities: tuple[str, ...]) -> Callable[[F], 
             context = get_active_capability_context()
             if context is None:
                 # Fail-closed: контекст не установлен = проверка пропущена =
-                # небезопасный путь. Legacy-soft-mode выключен (V22 R-V15-1).
+                # небезопасный путь. Legacy-soft-mode выключен (R-V15-1).
                 _logger.error(
                     "capability_guarded_activity: контекст не установлен для %s — "
                     "deny (fail-closed)",

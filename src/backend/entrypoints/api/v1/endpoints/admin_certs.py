@@ -22,7 +22,7 @@ logger = get_logger(__name__)
 
 __all__ = ("EXPIRING_DEFAULT_DAYS", "EXPIRING_MAX_DAYS", "CertExpiringItem", "router")
 
-# S202 audit fix: require admin role
+# Require admin role
 _ADMIN_GUARD_READ = Depends(
     require_admin((AdminRole.OPERATOR, AdminRole.READ_ONLY, AdminRole.SUPER_ADMIN))
 )

@@ -6,7 +6,7 @@
 и payload, маршрутизирует через DSL или ActionHandlerRegistry,
 формирует SOAP-ответ. Также предоставляет автогенерацию WSDL.
 
-W22 этап B: добавлен ``/soap/invoke`` — единая SOAP-точка входа,
+Добавлен ``/soap/invoke`` — единая SOAP-точка входа,
 которая транслирует envelope в :class:`InvocationRequest` и передаёт
 его в :class:`Invoker` (тот же Gateway, что и REST/WS адаптеры).
 """
@@ -459,7 +459,7 @@ def _build_invoke_response_envelope(
 @soap_router.post(
     "/invoke",
     response_class=Response,
-    summary="SOAP-адаптер для Invoker (W22 этап B)",
+    summary="SOAP-адаптер для Invoker",
     description=(
         "Принимает SOAP envelope <InvokeRequest> и пробрасывает в Invoker. "
         "Для async-режимов возвращает 202 + invocation_id."

@@ -1,6 +1,6 @@
 """Unit-тесты: Streamlit frontend layer boundary lint.
 
-Per Master Prompt P1-#3: 'замени 35+ прямых импортов src.backend.* на
+Задача: 'замени 35+ прямых импортов src.backend.* на
 вызовы через существующие 12 доменных API-клиентов. Создай lint-правило
 (import-linter/ruff), запрещающее frontend → {core,infrastructure,services}
 импорты в CI'.

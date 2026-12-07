@@ -78,7 +78,7 @@ class Constants:
     DEFAULT_RETRY_BACKOFF_MULTIPLIER: float = DEFAULT_RETRY_BACKOFF_MULTIPLIER
     DEFAULT_RETRY_JITTER: float = DEFAULT_RETRY_JITTER
 
-    # DB-related: per master prompt P1-14, RETRIABLE_DB_CODES остаётся
+    # DB-related: RETRIABLE_DB_CODES остаётся
     # здесь (DB-domain extraction — separate WIP для минимизации
     # blast radius).
     RETRIABLE_DB_CODES: set[str] = field(

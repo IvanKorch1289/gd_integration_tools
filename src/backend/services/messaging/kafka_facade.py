@@ -1,6 +1,6 @@
 """KafkaFacade — capability-checked фасад для Kafka producer/consumer.
 
-Новый facade для закрытия gap из Master Prompt §3.3. Скрывает прямой
+Скрывает прямой
 доступ к :class:`infrastructure.messaging.KafkaProducer` / KafkaConsumer
 от extensions и DSL.
 

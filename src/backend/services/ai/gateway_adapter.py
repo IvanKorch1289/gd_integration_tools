@@ -12,17 +12,14 @@
 * При :data:`feature_flags.ai_gateway_enforce = True` — конструируется
   :class:`AIRequest` из переданных параметров, вызывается
   :meth:`AIGateway.invoke`, возвращается ``response.content``.
-* При :data:`feature_flags.ai_gateway_enforce = False` (default) —
-  делегируется ``legacy_callable(*legacy_args, **legacy_kwargs)``;
-  поведение полностью совпадает с pre-S25 W3 кодопутями.
+* При :data:`feature_flags.ai_gateway_enforce = False` — вызывается
+  ``legacy_callable(*legacy_args, **legacy_kwargs)``. Такой вызов минует
+  tool whitelist, capability gate и AI safety, поэтому разрешён только в dev
+  (с warning); в production поднимается
+  :class:`AIGatewayEnforcementRequiredError`. Флаг по умолчанию включён.
 
-Это позволяет постепенно мигрировать callers без single-cut breaking change:
-
-* Шаг 1 (текущая wave) — adapter + tests. 3 LLM-модуля не модифицированы.
-* Шаг 2 (carryover) — каждый из 3 LLM-модулей оборачивает свои публичные
-  методы через :func:`invoke_via_gateway`.
-* Шаг 3 — flag ``ai_gateway_enforce`` → ``True`` в production;
-  все callers идут через AIGateway, legacy-paths остаются как fallback.
+Adapter позволял мигрировать callers без single-cut breaking change;
+сейчас enforcement включён по умолчанию, legacy-путь остаётся dev-fallback.
 
 (L5 Security Chain) — добавлен :func:`adapt_capability_gate` и
 :func:`get_ai_gateway`. Canonical ``CapabilityGate`` ожидает сигнатуру
@@ -227,7 +224,7 @@ async def invoke_via_gateway(
     from src.backend.core.config.features import feature_flags
 
     if not feature_flags.ai_gateway_enforce:
-        # legacy_callable bypass previously allowed agents
+        # legacy_callable bypass: раньше позволял агентам
         # to skip AIGateway (tool whitelist, capability gate, AI safety).
         # Now: throw on production, allow only in dev with explicit warning.
         import os

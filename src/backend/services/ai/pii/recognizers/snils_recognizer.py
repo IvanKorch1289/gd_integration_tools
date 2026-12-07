@@ -1,4 +1,4 @@
-"""Recognizer СНИЛС (Страховой Номер Индивидуального Лицевого Счёта, S218 refactor).
+"""Recognizer СНИЛС (Страховой Номер Индивидуального Лицевого Счёта).
 
 СНИЛС: 11 цифр формата ``XXX-XXX-XXX YY`` или ``XXXXXXXXX YY`` без разделителей.
 9 серийных + 2 контрольные.
@@ -12,7 +12,7 @@
     * CS < 100 → контрольная цифра = CS;
     * иначе → невалидный СНИЛС.
 
-S218: refactored на базе :class:`RegexPiiRecognizer` + validate_result override.
+Refactored на базе :class:`RegexPiiRecognizer` + validate_result override.
 """
 
 from __future__ import annotations

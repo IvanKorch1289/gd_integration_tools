@@ -2,7 +2,7 @@
 
 DEPRECATED (TD-002 residual): canonical path
 :mod:`src.backend.core.tenancy.sqlalchemy_filter`. Этот shim остаётся
-для backward compat с extensions / pre-S107 кодом; new code ДОЛЖЕН
+для backward compat с extensions / legacy-кодом; new code ДОЛЖЕН
 использовать canonical import:
 
     # canonical:

@@ -22,7 +22,7 @@ logger = get_logger(__name__)
 
 
 def _get_rabbit_dlq_breaker() -> Any:
-    """S204 retro-audit B23: CB singleton для RabbitMQ DLQ writer.
+    """Retro-audit B23: CB singleton для RabbitMQ DLQ writer.
 
     Зеркарует kafka_writer.py:32-39 — те же failure_threshold=5,
     recovery_timeout=30s. Без CB брокер-flap вызовет hammering.
@@ -71,7 +71,7 @@ class RabbitDLQWriter:
                 "trace_id": envelope.trace_id or "",
             },
         )
-        # S204 retro-audit B23: wrap publish with Purgatory CB.
+        # Retro-audit B23: wrap publish with Purgatory CB.
         breaker = _get_rabbit_dlq_breaker()
         async with breaker.guard():
             try:

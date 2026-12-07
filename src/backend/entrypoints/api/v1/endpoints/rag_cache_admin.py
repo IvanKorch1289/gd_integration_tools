@@ -21,7 +21,7 @@ from src.backend.services.cache.metrics import get_metrics_snapshot
 
 __all__ = ("record_invalidation_event", "router")
 
-# S202 audit fix: require admin role
+# Require admin role
 _ADMIN_GUARD_OPERATOR = Depends(
     require_admin((AdminRole.OPERATOR, AdminRole.SUPER_ADMIN))
 )

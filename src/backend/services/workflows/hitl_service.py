@@ -278,7 +278,7 @@ class HitlService:
             )
         except (ImportError, AttributeError, RuntimeError) as exc:
             # Audit-sink best-effort: не должен ломать HITL-resolve.
-            # Раньше было except Exception: pass — скрывало баги (V22 K-OP-1).
+            # Раньше было except Exception: pass — скрывало баги.
             _logger.warning(
                 "audit sink emit failed for signal_id=%s: %s", signal_id, exc
             )

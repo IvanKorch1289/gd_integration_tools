@@ -22,10 +22,10 @@ from src.backend.services.core.base import BaseService, get_service_for_model
 __all__ = ("TechService", "get_tech_service")
 
 
-# T7 (Фаза A, 2026-09-05): tech-проверки идут через живой HealthAggregator
+# tech-проверки идут через живой HealthAggregator
 # (ConnectorRegistry/pools: db_main, redis_cache, s3_main, smtp_main, ...).
-# Прежний путь (monitoring.health_check) не существовал — S102 сломал роут,
-# S107 поставил заглушку с hard-coded False (ложный «нездоров» сигнал).
+# Прежний путь (monitoring.health_check) не существовал — роут был сломан,
+# позже стояла заглушка с hard-coded False (ложный «нездоров» сигнал).
 _COMPONENT_MAP: dict[str, str] = {
     "database": "db_main",
     "redis": "redis_cache",

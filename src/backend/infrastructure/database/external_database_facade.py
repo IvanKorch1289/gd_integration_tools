@@ -150,7 +150,7 @@ class SqlValidationError(ValueError):
     """
 
 
-# S204 retro-audit C-NEW-8: identifier allowlist для stored-procedure path.
+# Retro-audit C-NEW-8: identifier allowlist для stored-procedure path.
 # ``[A-Za-z_][A-Za-z0-9_]*`` — покрывает PG/MSSQL/Oracle/MySQL/DB2 conventions;
 # для exotic identifiers caller должен использовать ``query()``/``execute()``
 # с raw SQL и capabilities уровня ``db.admin``.
@@ -432,7 +432,7 @@ def _build_procedure_sql(
 ) -> str:
     """Строит SQL вызова хранимой процедуры с bind-параметрами ``:name``.
 
-    S204 retro-audit C-NEW-8: ``schema``/``name`` — SQL-identifiers, не могут
+    Retro-audit C-NEW-8: ``schema``/``name`` — SQL-identifiers, не могут
     быть bind-params, поэтому валидируются regex-allowlist'ом. Bind-key'и
     (``params`` dict keys) также валидируются как identifiers. Это закрывает
     injection-поверхность, выявленную в аудите: ранее f-string подставлял

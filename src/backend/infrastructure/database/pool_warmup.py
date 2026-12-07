@@ -68,7 +68,7 @@ try:  # pragma: no cover - prometheus_client optional
     from prometheus_client import Counter as _PromCounter
     from prometheus_client import Histogram as _PromHistogram
 
-    # Per audit 25.09.2026 W9: «Запретить tenant_id, user_id, raw route
+    # Per audit 25.09.2026: «Запретить tenant_id, user_id, raw route
     # parameters как Prometheus labels. Их можно помещать в traces/logs с
     # policy-controlled hashing». tenant_id moved to structured logging
     # (logger.extra) — НЕ используется как metric label (per-pool

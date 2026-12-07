@@ -1,13 +1,13 @@
 """Agent DSL миксин для ``RouteBuilder``.
 
 Группа: agent_run / ai_invoke / agent_branch / agent_loop / agent_parallel
-(W1); guardrails_apply / pii_mask / pii_unmask (W2); skill_invoke /
-ai_memory_recall / ai_memory_store (W3).
+guardrails_apply / pii_mask / pii_unmask; skill_invoke /
+ai_memory_recall / ai_memory_store.
 
 Контракт миксина: stateless, без ``@dataclass``, ``__slots__ = ()`` —
 см. ``base.py``. Все методы используют ``self._add(...)`` через MRO.
 
-См. ADR-NEW-19..24, docs/adr/0070-agent-dsl-processors.md.
+См. ADR-NEW-19..24.
 """
 
 from __future__ import annotations

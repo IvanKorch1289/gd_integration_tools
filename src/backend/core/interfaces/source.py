@@ -34,7 +34,7 @@ class SourceKind(StrEnum):
     Один Gateway покрывает все варианты, конкретный бэкенд выбирается
     по полю ``kind`` в YAML-spec.
 
-    (V16.1 P1): добавлен ``email`` — IMAP-источник с
+     Добавлен ``email`` — IMAP-источник с
     поддержкой IDLE-режима и фильтров по subject/from.
     """
 
@@ -78,7 +78,7 @@ EventCallback = Callable[[SourceEvent], Awaitable[None]]
 
 @runtime_checkable
 class Source(Protocol):
-    """Универсальный контракт входящего канала (W23 Gateway).
+    """Универсальный контракт входящего канала (Gateway).
 
     Жизненный цикл: ``start(on_event)`` → приём событий → ``stop()``.
     Идемпотентность ``start``/``stop`` оставлена на усмотрение реализации,

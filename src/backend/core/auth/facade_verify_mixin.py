@@ -20,7 +20,7 @@ __all__ = ("AuthVerifyMixin",)
 
 
 class AuthVerifyMixin:
-    """SAML/LDAP verify method mixin (M2-#1 split).
+    """SAML/LDAP verify method mixin (split).
 
     Methods:
     - verify_saml_assertion: ACS-gated SAML SSO flow

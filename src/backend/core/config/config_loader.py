@@ -201,14 +201,14 @@ _ENV_FILE_LOADED: bool = False
 """Флаг однократной загрузки ``.env`` (см. :func:`ensure_env_file_loaded`)."""
 
 
-# v6 W5.4 — module-level cache для base + overlay yaml reads.
-# Per W5.3 cProfile waterfall (commit 5d8eda56d):
+# module-level cache для base + overlay yaml reads.
+# cProfile waterfall (commit 5d8eda56d):
 # yaml.safe_load = 10.789s (77% of startup). 240 calls (17 Settings classes × 2 yamls).
 # Без cache каждый Settings класс перечитывает base.yml + profile overlay.
 # С cache: 2 вызова (один на файл) вместо 240.
-# Per W5.4 benchmark doc (commit d066a0e64): actual measured gain = 0.37s
-# (NOT 5-8s as original estimate — corrected after W5.4 benchmark).
-# Per v6 §10 W5 «Lazy import применять только при доказанном выигрыше»:
+# Benchmark doc (commit d066a0e64): actual measured gain = 0.37s
+# (NOT 5-8s as original estimate — corrected after benchmark).
+# «Lazy import применять только при доказанном выигрыше»:
 # cache invalidation при смене профиля runtime → перечитываем.
 #
 # ADR-0372: кэш хранит СЛЕДОК ФАЙЛА ((mtime_ns, size)) — при изменении
@@ -573,7 +573,7 @@ class YamlConfigSettingsLoader(FilteredSettingsSource):
                     f"Config not found: {path}. "
                     "Ожидается base.yml + {profile}.yml в config_profiles/."
                 )
-        # v6 W5.4 — use cached readers (per W5.3 cProfile waterfall):
+        # use cached readers:
         # 240 yaml.safe_load calls → 2 (один на base, один на overlay).
         return _deep_merge(
             _read_base_yaml_cached(self.profiles_dir),
@@ -653,7 +653,7 @@ def clear_vault_cache() -> None:
 _HVAC_AVAILABLE: bool | None = None
 """Cached result of ``_hvac_module_available()``. None = not checked yet.
 
-Cycle 158+ fix: pre-check ``hvac`` importability до ``from hvac import Client``.
+Pre-check ``hvac`` importability до ``from hvac import Client``.
 Если missing в venv → silent skip (no per-class log spam).
 """
 

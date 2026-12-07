@@ -1,6 +1,6 @@
 """Core middleware primitives placeholder (D293).
 
-Per project convention (V22 /), HTTP middleware implementations
+Per project convention, HTTP middleware implementations
 live in :mod:`src.backend.entrypoints.middlewares` and are registered
 through the 4-layer ordering in
 :mod:`src.backend.entrypoints.middlewares.setup_middlewares`.

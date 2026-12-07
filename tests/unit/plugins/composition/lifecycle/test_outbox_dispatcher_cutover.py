@@ -3,7 +3,7 @@
 Проверяет ``_register_outbox_dispatcher()`` в lifespan.py:
 
 * ``outbox_settings.enabled=False`` (default) → ``start_outbox_worker()`` (legacy).
-* ``outbox_settings.enabled=True`` → ``start_outbox_dispatcher()`` (W1 claim).
+* ``outbox_settings.enabled=True`` → ``start_outbox_dispatcher()`` (claim).
 * Exception в worker'е — log warning + не raise.
 
 ВАЖНО: master имеет pre-existing import-bugs в

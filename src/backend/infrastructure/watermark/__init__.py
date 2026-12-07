@@ -1,4 +1,4 @@
-"""Бэкенды :class:`core.interfaces.watermark_store.WatermarkStore` (W14.5).
+"""Бэкенды :class:`core.interfaces.watermark_store.WatermarkStore`.
 
 PG-реализация импортируется лениво (через ``__getattr__``), чтобы
 ``MemoryWatermarkStore`` оставался пригодным в окружениях без

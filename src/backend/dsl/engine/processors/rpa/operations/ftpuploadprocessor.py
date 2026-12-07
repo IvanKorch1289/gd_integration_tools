@@ -5,7 +5,7 @@
 Async FTP/SFTP file upload via stdlib :mod:`ftplib` (SFTP requires paramiko).
 Capability: rpa.ftp.upload (medium risk — network).
 
-Security (V1 hotfix): FTP_TLS is mandatory. Plaintext FTP would leak the
+Security: FTP_TLS is mandatory. Plaintext FTP would leak the
 bind password and the file contents on the wire. Legacy plaintext mode is
 only allowed when ``allow_insecure_ftp=True`` AND the process is run
 with an explicit dev/test profile (enforced via ``require_insecure_flag``).

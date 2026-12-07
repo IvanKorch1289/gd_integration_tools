@@ -1,6 +1,6 @@
-"""Meta-test: check_no_high_cardinality_metrics AST gate (audit W9).
+"""Meta-test: check_no_high_cardinality_metrics AST gate.
 
-Per audit W9: «Запретить tenant_id, user_id, raw route parameters и
+ «Запретить tenant_id, user_id, raw route parameters и
 schedule UUID как Prometheus labels. Их можно помещать в traces/logs с
 policy-controlled hashing. Добавить cardinality test и budget на
 unique label values».
@@ -52,7 +52,7 @@ def _add_finding_and_restore() -> bool:
 
 
 def test_strict_gate_detects_new_forbidden_label() -> None:
-    """Audit W9: --strict FAILs при NEW FORBIDDEN label (tenant_id)."""
+    """--strict FAILs при NEW FORBIDDEN label (tenant_id)."""
     exit_code = _add_finding_and_restore()
     assert exit_code == 1, (
         f"--strict должен FAIL при new FORBIDDEN label. Got exit_code={exit_code}"
@@ -72,11 +72,11 @@ def test_baseline_file_exists() -> None:
     """Baseline файл существует (или ранее был пустым — все FORBIDDEN fixed)."""
     assert BASELINE_PATH.is_file(), f"Baseline отсутствует: {BASELINE_PATH}"
     data = json.loads(BASELINE_PATH.read_text(encoding="utf-8"))
-    # Per audit W9: после fix pool_warmup.py + sla_alerting.py ВСЕ FORBIDDEN
+    # После fix pool_warmup.py + sla_alerting.py ВСЕ FORBIDDEN
     # tenant_id labels были удалены → baseline МОЖЕТ быть пустым (0 findings).
     forbidden = [f for f in data if f.get("severity") == "FORBIDDEN"]
     assert isinstance(forbidden, list)
-    # Если 0 — это success (все high-cardinality labels fixed per audit W9).
+    # Если 0 — это success (все high-cardinality labels fixed per audit).
     # Если >0 — verify each has proper reason/owner structure.
     for f in forbidden:
         assert "file" in f and "label" in f
@@ -84,7 +84,7 @@ def test_baseline_file_exists() -> None:
 
 def test_existing_tenant_id_in_pool_warmup_is_clean() -> None:
     """Production code ``src/backend/infrastructure/database/pool_warmup.py``
-    БОЛЬШЕ НЕ использует ``tenant_id`` as label (audit W9 fix)."""
+    БОЛЬШЕ НЕ использует ``tenant_id`` as label."""
     data = json.loads(BASELINE_PATH.read_text(encoding="utf-8"))
     pool_warmup_findings = [
         f

@@ -42,7 +42,7 @@ class TestSprints2427FlagsClass:
 
     def test_sprints_24_27_flags_instantiates(self) -> None:
         flags = Sprints2427Flags()
-        # ai_gateway_enforce default is True (was False pre-S85).
+        # ai_gateway_enforce default is True (was False раньше).
         # Check False-only for the rest.
         for f in (f for f in SPRINTS_24_27_FIELD_NAMES if f != "ai_gateway_enforce"):
             assert getattr(flags, f) is True, f"{f} default не False"

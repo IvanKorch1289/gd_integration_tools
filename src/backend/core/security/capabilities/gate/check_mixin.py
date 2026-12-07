@@ -7,13 +7,13 @@ Subset-проверка (route ⊆ plugins ∪ core_public) реализован
 в :func:`check_capabilities_subset` и используется RouteLoader'ом до
 активации маршрута.
 
-(M2-#7): check_tenant extracted в CheckTenantMixin
+check_tenant extracted в CheckTenantMixin
 (check_tenant_mixin.py) для single-responsibility split. check (raises)
 + check_tenant (returns bool) — две distinct responsibilities, теперь
 в отдельных mixin'ах. check_tenant re-exported в CheckMixin для
 backward-compat MRO.
 
-(V15 GAP, Subagent A) additions:
+(Subagent A) additions:
 
 * Optional ``policy: CapabilityPolicy`` в ``__init__`` — consult policy
   *before* declaration-check; deny/allow/no_match semantics с tie-break

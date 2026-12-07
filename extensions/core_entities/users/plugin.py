@@ -6,7 +6,7 @@ User-ресурса из ядра в extensions/. Тяжёлая логика (�
 
 Связанные ADR:
 
-* ADR-042 — формат ``plugin.toml`` (V11);
+* ADR-042 — формат ``plugin.toml``;
 * ADR-044 — capability vocabulary (используется в манифесте).
 """
 

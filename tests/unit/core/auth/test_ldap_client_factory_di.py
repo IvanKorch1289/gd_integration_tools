@@ -122,10 +122,10 @@ class TestLdapClientFactoryMigration:
 
 
 class TestNoCoreWorkflowBuilder:
-    """Master Prompt references core/workflow/builder.py — verify it doesn't exist."""
+    """core/workflow/builder.py упоминался в плане — проверяем, что файла нет."""
 
     def test_builder_file_does_not_exist(self):
-        """core/workflow/builder.py is referenced in Master Prompt but doesn't exist."""
+        """core/workflow/builder.py не существует (guard)."""
         path = "src/backend/core/workflow/builder.py"
         # If it exists, check imports; if not, that's fine (lazy __getattr__).
         if os.path.exists(path):
@@ -141,7 +141,7 @@ class TestNoCoreWorkflowBuilder:
 
 
 class TestLayerViolationsClosed:
-    """Master Prompt P1-#2 violations closed."""
+    """Нарушения слоёв core → services закрыты."""
 
     def test_core_to_services_violation_removed(self):
         """core/auth/ldap_client_factory.py:102 had direct core→services import."""

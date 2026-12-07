@@ -122,7 +122,7 @@ def test_export_default_policy_yaml_has_strict_defaults() -> None:
     yaml_str = export_default_policy_yaml()
     data = yaml.safe_load(yaml_str)
 
-    # S209 fail-closed: default tools.on_violation = fail
+    # Fail-closed: default tools.on_violation = fail
     # (пустые whitelist+blacklist + fail = strict policy)
     assert data.get("tools", {}).get("on_violation") == "fail"
     # required=True — policy обязателен к применению.

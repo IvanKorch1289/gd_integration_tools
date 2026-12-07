@@ -1,7 +1,7 @@
 """Unit tests for src.backend.core.config.features.net (split).
 
 ``connection_reuse_manager`` удалён (vaporware — сам класс
-не реализован, см. S204 retro-audit B21; idle-ping перенесён в
+не реализован, см. retro-audit B21; idle-ping перенесён в
 ``infrastructure/clients/clickhouse.py`` и ``pool_health.py``).
 """
 

@@ -29,7 +29,7 @@ Skills декларируются в ``extensions/<plugin>/plugin.toml`` сек�
   :func:`services.ai.tools.registry.agent_tool`.
 * **auto_register_to()** — auto-export в MCP/LangGraph/OpenAI tools
   на основе :attr:`SkillSpec.protocols`.
-* **Hot-reload** через ``watchfiles.awatch`` (Wave B) ≤ 2s.
+* **Hot-reload** через ``watchfiles.awatch`` ≤ 2s.
 * **CI-gate** ``make skill-schema`` — JSON-Schema валидация.
 
 Capability
@@ -92,7 +92,7 @@ class SkillRegistry:
     * ``"langgraph"`` → LangGraph ToolRegistry;
     * ``"openai_tools"`` → OpenAI function-calling spec.
 
-    Hot-reload: при изменении ``plugin.toml`` через watchfiles.awatch (Wave B) —
+    Hot-reload: при изменении ``plugin.toml`` через watchfiles.awatch
     diff (old vs new) и unregister/register changes (target ≤ 2s reload).
 
     Notes:
@@ -187,7 +187,7 @@ class SkillRegistry:
     def _validate_module_whitelist(
         module_name: str, whitelist: Iterable[str], skill_id: str
     ) -> None:
-        """S2 fix (V21 + K-ARCH-5): validate module against whitelist.
+        """S2 fix: validate module against whitelist.
 
         Делегирует в единую shared utility
         :func:`core.security.module_whitelist.validate_module_whitelist`
@@ -378,7 +378,7 @@ class SkillRegistry:
 
         Flow:
         1. Lookup skill in ``self._skills``.
-        2. Module-whitelist check (S2 fix): если ``whitelist`` передан —
+        2. Module-whitelist check: если ``whitelist`` передан
            проверить module handler'а на вхождение (exact или glob-паттерн
            ``prefix.*``). Если не передан — no-op (backward-compat с
            callers, которые уже выполнили check на уровне

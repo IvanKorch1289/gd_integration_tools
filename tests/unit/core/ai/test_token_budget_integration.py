@@ -11,7 +11,7 @@ Key paths:
   (backward-compat with callers that don't wire budget).
 * Empty ``tenant_id`` → skip (current ARC-007 design).
 * :class:`BudgetExceeded` → :class:`BudgetEnforcementError` raised.
-* (P0-15): :class:`BudgetBackendUnavailable` (production
+*: :class:`BudgetBackendUnavailable` (production
   fail-closed + Redis-outage) → :class:`BudgetEnforcementError` with
   503 body (per :func:`render_503`).
 
@@ -349,9 +349,6 @@ class TestPreCallHelperUnit:
         assert snapshot is None
 
 
-# ─── (P0-15) ──────────────────────────────────────────
-
-
 class _FlakyBackend(InMemoryTokenBudgetBackend):
     """Backend с always-failing ``increment`` — имитирует Redis-outage."""
 
@@ -360,7 +357,7 @@ class _FlakyBackend(InMemoryTokenBudgetBackend):
 
 
 class TestBudgetBackendUnavailableFailClosed:
-    """(P0-15): production fail-closed + Redis-outage.
+    """Production fail-closed + Redis-outage.
 
     Сценарий: ``feature_flags.token_budget_fail_closed=True`` (production
     override) + Redis недоступен → :class:`TokenBudget` бросает typed

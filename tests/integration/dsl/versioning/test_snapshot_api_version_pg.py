@@ -1,4 +1,4 @@
-"""W25.3 / pre-W26 — DslSnapshot round-trip на реальном PostgreSQL.
+"""DslSnapshot round-trip на реальном PostgreSQL.
 
 Использует фикстуру ``pg_engine_with_alembic`` (testcontainers + alembic upgrade head),
 чтобы убедиться, что api_version-колонка реально создаётся миграцией и принимает

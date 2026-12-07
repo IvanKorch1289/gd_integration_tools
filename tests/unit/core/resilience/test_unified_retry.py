@@ -1,4 +1,4 @@
-"""Тесты unified retry (V16 Single-Entry, Step 3.2)."""
+"""Тесты unified retry (Single-Entry, Step 3.2)."""
 
 from __future__ import annotations
 

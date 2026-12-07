@@ -29,7 +29,7 @@ from __future__ import annotations
 from pathlib import Path as Path
 from typing import TYPE_CHECKING as TYPE_CHECKING
 
-# Canonical re-exports (backward compat с pre-S107 callers)
+# Canonical re-exports (backward compat с legacy callers)
 from src.backend.core.audit.facade._base import emit_audit, emit_audit_safe
 from src.backend.core.audit.facade.ai import emit_ai_workspace
 from src.backend.core.audit.facade.audit_service import (

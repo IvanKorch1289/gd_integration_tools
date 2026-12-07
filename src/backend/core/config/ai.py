@@ -298,7 +298,7 @@ class AIProvidersSettings(ConnectionMixin, BaseSettingsWithLoader):
 
 
 class AIWorkspaceSettings(BaseSettingsWithLoader):
-    """Настройки изолированного AI-workspace (V15 R-V15-4).
+    """Настройки изолированного AI-workspace (R-V15-4).
 
     AI-плагины пишут только в ``${workspace_root}/<tenant>/<session>/``;
     cleanup-loop удаляет TTL-expired sessions с указанным интервалом.
@@ -351,7 +351,7 @@ class MarkitdownSettings(BaseSettingsWithLoader):
     извлечение plain-text.
 
     Сетевые fetcher'ы markitdown (resolve URL внутри документа) проходят
-    через WAF (V15 R-V15-5) только при ``network_mode='waf'``. По умолчанию
+    через WAF (R-V15-5) только при ``network_mode='waf'``. По умолчанию
     ``network_mode='off'`` — никаких outbound-вызовов.
     """
 

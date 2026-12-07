@@ -99,7 +99,7 @@ class TestWorkflowHooksFailClosed:
 
     @pytest.mark.unit
     def test_denied_hook_still_denied(self) -> None:
-        """Явный deny hook'а по-прежнему возвращается (регрессия S202)."""
+        """Явный deny hook'а по-прежнему возвращается (регрессия)."""
 
         def _denying(hook_name: str, context: Any) -> SecurityDecision:
             return SecurityDecision(allowed=False, reason="amount exceeds limit")

@@ -38,11 +38,11 @@ __all__ = ("LangMemDisabled", "LangMemService", "MemoryEntry", "get_langmem_serv
 
 
 class LangMemDisabled(RuntimeError):
-    """S210: поднимается при вызове API-методов на отключённом LangMem.
+    """Поднимается при вызове API-методов на отключённом LangMem.
 
     Canonical ``LangMemService`` (3-tier с feature-flag) раньше возвращал
-    пустые results при ``langmem_enabled=False`` (soft no-op). S210 добавил
-    raise при disabled для явного сигнала caller'ам.
+    пустые results при ``langmem_enabled=False`` (soft no-op). Теперь
+    raise при disabled — явный сигнал caller'ам.
     """
 
 
@@ -431,7 +431,7 @@ class LangMemService:
     async def consolidate(
         self, *, since: datetime | None = None, batch_size: int | None = None
     ) -> dict[str, Any]:
-        """S210: consolidate episodic → semantic (compat с legacy API).
+        """Consolidate episodic → semantic (compat с legacy API).
 
         Canonical: episodic+semantic+procedural — consolidation уже
         частично интегрирован через ``memory/langmem/consolidation.py``.
@@ -476,7 +476,7 @@ class LangMemService:
             }
 
     async def stats(self) -> dict[str, Any]:
-        """S210: общая статистика памяти (compat с legacy API).
+        """Общая статистика памяти (compat с legacy API).
 
         Returns:
             Dict с counts по типам памяти (``episodic_count``,

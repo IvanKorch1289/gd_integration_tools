@@ -4,7 +4,7 @@ Canonical: ``src.backend.dsl.engine.processors.idp_pipeline_processor.pipeline_m
 
 Раньше здесь был полный дубликат ``PipelineMixin``, импортировавший
 legacy-``helpers``/``state``/``_protocol``. После удаления этих модулей
-(W5 dead-code wave) реализация осталась только одна — каноническая,
+(dead-code wave) реализация осталась только одна — каноническая,
 поэтому shim реэкспортирует её и держит legacy-путь импорта работоспособным.
 """
 

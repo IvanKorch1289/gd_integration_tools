@@ -54,7 +54,7 @@ class TestRouteBuilderProtocols:
 
         from src.backend.dsl.builders.base import RouteBuilder, _protocols
 
-        # S3-3 (M2-#21): миграционный комментарий переехал в _protocols.
+        # Миграционный комментарий переехал в _protocols.
         source = inspect.getsource(_protocols) + inspect.getsource(
             inspect.getmodule(RouteBuilder)
         )

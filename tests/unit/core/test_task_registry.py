@@ -1,4 +1,4 @@
-"""Unit-тесты ``TaskRegistry`` + ``Watchdog`` (V15 R-V15-11)."""
+"""Unit-тесты ``TaskRegistry`` + ``Watchdog`` (R-V15-11)."""
 
 from __future__ import annotations
 

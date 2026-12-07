@@ -19,7 +19,7 @@ logger = get_logger(__name__)
 
 
 def _get_inbox_dlq_breaker() -> Any:
-    """S204 retro-audit B23: CB singleton для Inbox (Postgres) DLQ writer.
+    """Retro-audit B23: CB singleton для Inbox (Postgres) DLQ writer.
 
     PG-вставки могут длительно отказывать при connectivity-проблемах;
     без CB каждое DLQ-событие будет повторно падать на timeout.
@@ -74,7 +74,7 @@ class InboxDLQWriter:
         # SQLAlchemy JSON-сериализация поля metadata + original_payload
         params["metadata"] = params.get("metadata", {})
 
-        # S204 retro-audit B23: wrap PG-execute with Purgatory CB.
+        # Retro-audit B23: wrap PG-execute with Purgatory CB.
         breaker = _get_inbox_dlq_breaker()
         async with breaker.guard():
             try:

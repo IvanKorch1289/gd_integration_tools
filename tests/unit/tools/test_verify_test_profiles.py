@@ -27,7 +27,7 @@ def _run_gate(args: list[str]) -> subprocess.CompletedProcess[str]:
 
 
 def test_strict_gate_passes_when_all_profiles_present() -> None:
-    """v6 W1: gate exits 0 когда все required profiles + minimal deps."""
+    """gate exits 0 когда все required profiles + minimal deps."""
     result = _run_gate(["--strict"])
     assert result.returncode == 0, (
         f"verify_test_profiles gate FAILED (exit={result.returncode}) "

@@ -1,7 +1,7 @@
 """S-L7-3 fix: GELF socket graceful shutdown tests.
 
 Покрывает sync-путь закрытия persistent UDP/TCP сокетов без event loop.
-Ранее (pre-W1) sink.close() был async и требовал живого loop — при
+Ранее sink.close() был async и требовал живого loop — при
 atexit / SIGTERM сокеты оставались открытыми → FD leak под нагрузкой.
 
 Новый метод ``close_sync()`` гарантирует закрытие из любого контекста.

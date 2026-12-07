@@ -8,7 +8,7 @@ D-AUDIT-A8-05 fix: поле ``bootstrap_defaults_enabled`` удалено.
 Плагины подключают свои workflow декларации через PluginLoader,
 ядро не диктует доменно-специфичные workflow.
 
-См. PLAN.md V16 §4 К3-B (Workflow & Orchestration).
+См. docs/roadmap/ (Workflow & Orchestration).
 """
 
 from __future__ import annotations

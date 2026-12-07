@@ -43,7 +43,7 @@ class MqttHandler:
         self._settings = settings
         self._running = False
         self._task: asyncio.Task | None = None
-        # W3/C-P2-2: живёт в рамках одного соединения; stop() отменяет.
+        # C-P2-2: живёт в рамках одного соединения; stop() отменяет.
         self._message_tasks: set[asyncio.Task[None]] = set()
 
     async def start(self) -> None:
@@ -120,7 +120,7 @@ class MqttHandler:
                     password=self._settings.password or None,
                     identifier=self._settings.client_id,
                     tls_context=tls_context,
-                    # W3 (M5 backpressure): явный bounded-буфер вместо
+                    # Явный bounded-буфер вместо
                     # бесконечного дефолта — при переполнении давление
                     # уходит в TCP на брокер, а не в память процесса.
                     max_queued_incoming_messages=(
@@ -173,7 +173,7 @@ class MqttHandler:
                 await asyncio.sleep(5)
 
     async def _process_message(self, topic: str, payload: bytes | bytearray) -> None:
-        """W3 (M5 timeouts): обработка одного сообщения с таймаутом.
+        """Обработка одного сообщения с таймаутом.
 
         Зависший dispatch не блокирует остальные сообщения — по таймауту
         сообщение теряется (логируется), цикл продолжается.

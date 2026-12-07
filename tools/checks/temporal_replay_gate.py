@@ -1,6 +1,6 @@
 """DoD-12 replay gate: реальный Temporal server → execute → Replayer.
 
-Полная цепочка (per W4): скомпилировать project-workflow
+Полная цепочка: скомпилировать project-workflow
 (:class:`WorkflowBuilder` → ``compile_workflow`` → registry) → исполнить на
 живом Temporal server (``temporal server start-dev``) → выгрузить history →
 ``TemporalWorkflowBackend.replay()`` (temporalio Replayer) — несовместимость
@@ -14,7 +14,7 @@ Usage:
 Exit codes:
     0 — execute + replay OK;
     1 — FAIL (non-determinism / result mismatch);
-    2 — ENV_FAILURE (сервер недоступен) — отличим от code failure (W1).
+    2 — ENV_FAILURE (сервер недоступен) — отличим от code failure.
 """
 
 from __future__ import annotations
@@ -110,7 +110,7 @@ def main(argv: list[str] | None = None) -> int:
     try:
         return asyncio.run(_run(args.host, args.history_out))
     except OSError as exc:
-        # ENV_FAILURE: сервер не поднят — не смешивать с code failure (W1).
+        # ENV_FAILURE: сервер не поднят — не смешивать с code failure.
         print(
             f"ENV_FAILURE: temporal server unreachable at {args.host}: {exc}",
             file=sys.stderr,

@@ -1,6 +1,6 @@
 """End-to-end test: apply_tenant_filter behavior на Session events.
 
-(V2 P0 #6): apply_tenant_filter тепер зареєстровано. Перевіряємо що
+ apply_tenant_filter тепер зареєстровано. Перевіряємо що
 listeners реально фільтрують queries при наявності tenant_id в contextvar.
 
 Підхід: mock ORMExecuteState, перевіряємо що statement модифікується коли

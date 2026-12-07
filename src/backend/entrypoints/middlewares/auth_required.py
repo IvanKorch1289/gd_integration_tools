@@ -1,4 +1,4 @@
-"""Глобальный auth-guard middleware (V7 defense-in-depth, pure ASGI).
+"""Глобальный auth-guard middleware (defense-in-depth, pure ASGI).
 
 Wave [s2/k1-3-auth-guard]: гарантирует, что **каждый** non-public endpoint
 проходит хотя бы один auth-метод (API_KEY / JWT / BASIC / MTLS / SAML /
@@ -71,7 +71,7 @@ DEFAULT_PUBLIC_PATH_PREFIXES: tuple[str, ...] = (
     # rate-limit 10/5min), который перехватывает запрос следующим слоем.
     "/api/v1/auth/methods",
     "/api/v1/auth/login",
-    # B-04 completion (M6-#3): выдаёт X-Step-Up-Token ДО аутентификации.
+    # B-04 completion: выдаёт X-Step-Up-Token ДО аутентификации.
     "/api/v1/auth/step-up-request",
 )
 

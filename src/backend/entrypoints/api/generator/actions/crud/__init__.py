@@ -73,37 +73,37 @@ class CrudMixin(ReadMixin, WriteMixin, VersioningMixin, QueryMixin):
     ) -> str:
         """Регистрирует Tier 1 action для CRUD-роута: handler + metadata.
 
-        (Roadmap V10): каждый CRUD-роут, создаваемый
-        :class:`ActionRouterBuilder`, дополнительно регистрирует
-        соответствующий action в ``action_handler_registry`` с
-        ``tier=1``-семантикой. Идентификатор формируется по конвенции
-        F.8 ``"<resource>.<verb>"``.
+        Каждый CRUD-роут, создаваемый
+                :class:`ActionRouterBuilder`, дополнительно регистрирует
+                соответствующий action в ``action_handler_registry`` с
+                ``tier=1``-семантикой. Идентификатор формируется по конвенции
+                F.8 ``"<resource>.<verb>"``.
 
-        Регистрация:
+                Регистрация:
 
-        * ``register_with_metadata`` сохраняет :class:`ActionMetadata`
-          (transports/side_effect/idempotent/tags) для Gateway/Developer
-          portal;
-        * ``register`` привязывает handler через ``service_getter`` +
-          метод BaseService по конвенции (см.
-          :attr:`_CRUD_VERB_TO_SERVICE_METHOD`). Если action с тем же
-          именем уже зарегистрирован (например, ``orders.get`` из
-          ``setup.register_action_handlers``) — повторная регистрация
-          перезаписывает handler идентичной семантикой (idempotent).
+                * ``register_with_metadata`` сохраняет :class:`ActionMetadata`
+                  (transports/side_effect/idempotent/tags) для Gateway/Developer
+                  portal;
+                * ``register`` привязывает handler через ``service_getter`` +
+                  метод BaseService по конвенции (см.
+                  :attr:`_CRUD_VERB_TO_SERVICE_METHOD`). Если action с тем же
+                  именем уже зарегистрирован (например, ``orders.get`` из
+                  ``setup.register_action_handlers``) — повторная регистрация
+                  перезаписывает handler идентичной семантикой (idempotent).
 
-        Args:
-            spec: CRUD-описание ресурса.
-            verb: Глагол action ("list", "get", "create", "create_many",
-                "update", "delete").
-            method: HTTP-метод роута для вывода ``side_effect``/
-                ``idempotent`` через REST-конвенцию.
-            path: Полный path роута (для трассировки/документации).
-            description: Описание для OpenAPI и developer portal.
-            input_model: Pydantic-модель payload (тело или путь).
-            output_model: Pydantic-модель ответа.
+                Args:
+                    spec: CRUD-описание ресурса.
+                    verb: Глагол action ("list", "get", "create", "create_many",
+                        "update", "delete").
+                    method: HTTP-метод роута для вывода ``side_effect``/
+                        ``idempotent`` через REST-конвенцию.
+                    path: Полный path роута (для трассировки/документации).
+                    description: Описание для OpenAPI и developer portal.
+                    input_model: Pydantic-модель payload (тело или путь).
+                    output_model: Pydantic-модель ответа.
 
-        Returns:
-            Сформированный ``action_id``.
+                Returns:
+                    Сформированный ``action_id``.
 
         """
         action_id = f"{spec.name}.{verb}"

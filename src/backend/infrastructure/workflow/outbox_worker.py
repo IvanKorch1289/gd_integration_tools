@@ -1,5 +1,5 @@
 """Moved from src/backend/workflows/outbox_worker.py to
-src/backend/infrastructure/workflow/outbox_worker.py per master prompt v8 P2-7.
+src/backend/infrastructure/workflow/outbox_worker.py.
 
 Outbox worker — периодический publisher для transactional messaging.
 

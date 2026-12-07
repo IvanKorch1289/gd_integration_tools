@@ -1,4 +1,4 @@
-"""Unit-тесты для ``tools/discover_plugin_capabilities.py`` (V15 GAP Gap 4).
+"""Unit-тесты для ``tools/discover_plugin_capabilities.py``.
 
 Покрытие:
 

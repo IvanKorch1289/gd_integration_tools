@@ -5,7 +5,7 @@ V16 Single-Entry (Step 3.4):
 * :func:`shutdown_pyrate_leaker` — graceful cancel фоновой
   ``Leaker.aio_leak_task``, которая стартует при первом async-операции
   Limiter'а. Без явного cancel'а task оставляет hanging-future в event
-  loop и не даёт ASGI-stack'у завершиться (V15 R-V15-11 leak prevention).
+  loop и не даёт ASGI-stack'у завершиться (R-V15-11 leak prevention).
   Изначально hook был inline в ``plugins/composition/lifecycle.py``,
   Step 3.4 вынес его сюда.
 

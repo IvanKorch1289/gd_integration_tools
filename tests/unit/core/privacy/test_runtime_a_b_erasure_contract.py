@@ -1,6 +1,6 @@
 """Privacy runtime contract suite — A/B tenant isolation в erasure pipeline.
 
-Per v6 §10 W3 + 25.09 audit: «Нужны contract tests: создать данные A/B,
+25.09 audit: «Нужны contract tests: создать данные A/B,
 стереть A, доказать отсутствие A и сохранность B, проверить tombstone/legal
 hold/reconciliation».
 

@@ -21,7 +21,7 @@ from src.backend.core.auth.admin_roles import AdminRole, require_admin
 
 __all__ = ("router",)
 
-# S202 audit fix: require admin role
+# Require admin role
 _ADMIN_GUARD_OPERATOR = Depends(
     require_admin((AdminRole.OPERATOR, AdminRole.SUPER_ADMIN))
 )

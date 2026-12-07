@@ -1,7 +1,7 @@
 """DSL YAML watcher (ADR-0105).
 
 Извлечён из ``src/backend/plugins/composition/lifecycle/__init__.py``
-(621→??? LOC after W3). ADR-0105 plan.
+(ADR-0105).
 
 Scope:
 * ``_start_dsl_yaml_watcher`` — 29 LOC

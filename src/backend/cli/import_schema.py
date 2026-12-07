@@ -1,12 +1,12 @@
 """Import-schema sub-app для ``manage.py``.
 
-P1 CLI decomposition W8 (v4 §10 P1, 2026-09-24): извлечено из ``manage.py``
+Извлечено из ``manage.py``
 для bounded maintainability. ``import-schema`` — Typer sub-app с 3
-subcommands для W24 ImportGateway CLI (OpenAPI/Postman/WSDL → ConnectorSpec).
+subcommands для ImportGateway CLI (OpenAPI/Postman/WSDL → ConnectorSpec).
 
-Per v4 §10 P1 «CLI decomposition»: «декомпозировать manage.py малыми
-командами на уже используемом Typer/Rich, сохраняя CLI contract и help
-snapshots. Не создавать второй CLI».
+Принцип: ``manage.py`` декомпозирован малыми командами на уже используемом
+Typer/Rich, с сохранением CLI contract и help snapshots. Второй CLI не
+создаётся.
 
 CLI contract (preserved 100%):
 - ``python manage.py import-schema openapi <source> [--prefix ext] [--dry-run]``
@@ -16,7 +16,7 @@ CLI contract (preserved 100%):
 - ``python manage.py import-schema wsdl <source> [--prefix soap] [--dry-run]``
   — WSDL → ConnectorSpec.
 
-Typer sub-app pattern (consistent с W5 scaffold + W6 workflow):
+Typer sub-app pattern :
 - ``import_schema_app = typer.Typer(help="Импорт OpenAPI/Postman → ..." )``
 - ``app.add_typer(import_schema_app, name="import-schema")`` в manage.py
 - Команды регистрируются через ``@import_schema_app.command("name")``
@@ -35,7 +35,7 @@ import_schema_app = typer.Typer(help="Импорт OpenAPI/Postman → Pydantic 
 def _import_schema_via_gateway(
     source_path: str, *, kind: str, prefix: str, dry_run: bool
 ) -> None:
-    """W24 ImportGateway CLI helper (общий для openapi/postman/wsdl)."""
+    """ImportGateway CLI helper (общий для openapi/postman/wsdl)."""
     from src.backend.core.interfaces.import_gateway import (
         ImportSource,
         ImportSourceKind,
@@ -62,7 +62,7 @@ def import_schema_openapi(
     prefix: str = typer.Option("ext", "--prefix", help="Префикс operation_id"),
     dry_run: bool = typer.Option(False, "--dry-run", help="Не регистрировать actions"),
 ) -> None:
-    """W24 ImportGateway: OpenAPI 3.x → ConnectorSpec в connector_configs."""
+    """ImportGateway: OpenAPI 3.x → ConnectorSpec в connector_configs."""
     _import_schema_via_gateway(source, kind="openapi", prefix=prefix, dry_run=dry_run)
 
 
@@ -72,7 +72,7 @@ def import_schema_postman(
     prefix: str = typer.Option("postman", "--prefix", help="Префикс operation_id"),
     dry_run: bool = typer.Option(False, "--dry-run", help="Не регистрировать actions"),
 ) -> None:
-    """W24 ImportGateway: Postman v2.1 → ConnectorSpec в connector_configs."""
+    """ImportGateway: Postman v2.1 → ConnectorSpec в connector_configs."""
     _import_schema_via_gateway(source, kind="postman", prefix=prefix, dry_run=dry_run)
 
 
@@ -82,7 +82,7 @@ def import_schema_wsdl(
     prefix: str = typer.Option("soap", "--prefix", help="Префикс operation_id"),
     dry_run: bool = typer.Option(False, "--dry-run", help="Не регистрировать actions"),
 ) -> None:
-    """W24 ImportGateway: WSDL → ConnectorSpec в connector_configs."""
+    """ImportGateway: WSDL → ConnectorSpec в connector_configs."""
     _import_schema_via_gateway(source, kind="wsdl", prefix=prefix, dry_run=dry_run)
 
 

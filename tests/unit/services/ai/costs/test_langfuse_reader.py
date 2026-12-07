@@ -1,4 +1,4 @@
-"""Тесты LangFuseReader и CostAlertService (Wave D.5)."""
+"""Тесты LangFuseReader и CostAlertService."""
 
 from __future__ import annotations
 

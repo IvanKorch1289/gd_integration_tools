@@ -1,6 +1,6 @@
 """Tests for OutboxSettings and OutboxDispatcher behavior contract.
 
-This module covers the production Outbox dispatcher (V15, L-scope)
+This module covers the production Outbox dispatcher (L-scope)
 configuration layer: ``OutboxSettings`` is a Pydantic-Settings container
 whose fields drive the polling/delivery/retry/DLQ cycle of the real
 :class:`OutboxDispatcher` (not imported here — covered by integration tests

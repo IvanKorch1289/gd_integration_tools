@@ -8,8 +8,8 @@ Verifies:
 4. get_breaker_registry() singleton preserves backward compat
 5. get_breaker_registry(redis_url=...) returns separate singleton per URL
 
-Of 4 — foundation only. Phase 2 (middleware) + Phase 3
-(multi-pod) deferred per ADR-0266 ceremony plan.
+Покрывается только реестр (foundation); подключение middleware и
+multi-pod — отдельные шаги по ADR-0266/ADR-0269.
 """
 
 from __future__ import annotations

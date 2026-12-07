@@ -1,4 +1,4 @@
-"""Адаптер Pydantic → Strawberry GraphQL types (Roadmap V10).
+"""Адаптер Pydantic → Strawberry GraphQL types.
 
 Strawberry поддерживает декоратор
 :func:`strawberry.experimental.pydantic.type` для маппинга Pydantic-моделей

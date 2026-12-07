@@ -1,6 +1,6 @@
-"""AST gate: запрет новых optional tenant_id параметров (audit W0).
+"""AST gate: запрет новых optional tenant_id параметров.
 
-Per audit W0: «Запретить новые optional tenant parameters AST-gate'ом».
+ «Запретить новые optional tenant parameters AST-gate'ом».
 
 Проблема: ADR-0345 Option A требует обязательный TenantId на границах
 user-data repository/service. Optional ``tenant_id: str | None = None``
@@ -216,7 +216,7 @@ def main(argv: list[str] | None = None) -> int:
     parser = argparse.ArgumentParser(
         description=(
             "AST gate: запрет новых optional tenant_id параметров. "
-            "Per audit W0: «Запретить новые optional tenant parameters AST-gate'ом»."
+            "«Запретить новые optional tenant parameters AST-gate'ом»."
         )
     )
     parser.add_argument(

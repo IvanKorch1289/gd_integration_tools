@@ -1,6 +1,6 @@
 """DSL durable workflows: единственная реализация order-флоу проекта.
 
-S213: мигрировано с legacy ``infrastructure.workflow.builder`` (step-based)
+Мигрировано с legacy ``infrastructure.workflow.builder`` (step-based)
 на canonical ``dsl.workflow.builder`` (saga-based). Возвратный тип изменён:
 ``DurableWorkflowProcessor`` → ``WorkflowDeclaration`` (Pydantic).
 
@@ -231,7 +231,7 @@ def poll_skb_result_workflow_spec() -> WorkflowDeclaration:
             f"Durable polling результата заказа из SKB (до {max_iter} попыток, "
             f"delay={poll_interval}s между попытками)"
         )
-        # S213: loop сам управляет retry — max_attempts=1 на уровне шага,
+        # Loop сам управляет retry — max_attempts=1 на уровне шага,
         # реальный retry budget — у SensorDeclaration.timeout_s.
         .default_retry(RetryPolicy(max_attempts=1))
         .then(

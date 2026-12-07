@@ -43,7 +43,7 @@ class _ClickHouseClient(Protocol):
     def query(self, *args: Any, **kwargs: Any) -> Awaitable[Any]: ...
 
 
-# S202 audit fix: workflow audit (ClickHouse query bypass) — require admin role.
+# Workflow audit (ClickHouse query bypass) — require admin role.
 _WORKFLOW_AUDIT_GUARD = Depends(
     require_admin((AdminRole.OPERATOR, AdminRole.READ_ONLY, AdminRole.SUPER_ADMIN))
 )

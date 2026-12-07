@@ -1,4 +1,4 @@
-"""Юнит-тесты codegen Settings (W21.5a-e).
+"""Юнит-тесты codegen Settings.
 
 Покрывает:
 
@@ -271,7 +271,7 @@ class TestExtractSpec:
 
 
 class TestLiteralType:
-    """W21.5f: поддержка Literal[...] в config-spec round-trip."""
+    """Поддержка Literal[...] в config-spec round-trip."""
 
     def test_parse_literal_field(self) -> None:
         f = cg._parse_field('mode:Literal["a","b"]:"a":non-secret')

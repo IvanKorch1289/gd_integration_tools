@@ -19,7 +19,6 @@ class ObservabilityFlags(BaseSettings):
         default=True,
         title="Tracing: strict-режим проверки OTel baggage (все 4 поля обязательны)",
         description=(
-            "K1 Wave 2. Owner: K1 Auth/Tracing. ETA: S3-W2. "
             "При True вызов ensure_required_baggage() возбуждает MissingBaggageError, "
             "если хотя бы одно из 4 полей (route_name/tenant_id/business_op/correlation_id) "
             "отсутствует в OTel baggage context. "
@@ -31,7 +30,6 @@ class ObservabilityFlags(BaseSettings):
         default=True,
         title="Audit: ClickHouse audit_events trail",
         description=(
-            "K8 Wave 4. Owner: K8 Audit. ETA: S2-W4. "
             "Активирует отправку audit-событий в ClickHouse (таблица audit_events). "
             "При False — ClickHouseAuditService пропускает emit/emit_batch без ошибок. "
             "default-OFF до запуска ClickHouse instance и smoke-теста в staging."

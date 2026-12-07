@@ -375,7 +375,7 @@ class WebhookTrigger:
         if self._route_added:
             return
         # Try to find FastAPI app from common locations.
-        # Documented graceful cross-layer lookup (Phase 2 fix, ADR-???):
+        # Documented graceful cross-layer lookup:
         # entrypoints module is optional (dev_light build may omit it),
         # so this fallback is intentional and protected by try/except.
         # When ``core.di.providers.http.get_app_provider()`` lands, replace

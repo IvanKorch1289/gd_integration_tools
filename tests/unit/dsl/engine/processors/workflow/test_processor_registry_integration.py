@@ -1,4 +1,4 @@
-"""B-1 fix: 4 workflow processors зарегистрированы через @processor().
+"""4 workflow processors зарегистрированы через @processor().
 
 D-A8-02 (P0): 4 процессора (WorkflowSubprocessProcessor,
 WorkflowConvertProcessor, WorkflowClaimCheckProcessor,
@@ -23,7 +23,7 @@ from src.backend.dsl.registry import get_processor_registry
 
 
 class TestWorkflowProcessorsInRegistry:
-    """B-1 fix: 4 процессора зарегистрированы через @processor()."""
+    """4 процессора зарегистрированы через @processor()."""
 
     def test_workflow_subprocess_registered(self) -> None:
         """WorkflowSubprocessProcessor зарегистрирован с capabilities + spec_schema."""

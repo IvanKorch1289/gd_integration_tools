@@ -305,7 +305,7 @@ class ToolRegistry:
     ) -> builtins.list[AgentTool]:
         """Регистрирует публичные методы сервиса как AI-инструменты.
 
-        S204 retro-audit C-NEW-1 (ToolRegistry auto-expose): раньше вызов с
+        Retro-audit C-NEW-1 (ToolRegistry auto-expose): раньше вызов с
         ``methods=None`` автоматически экспонировал ВСЕ публичные методы как
         AI-tools (любой новый метод становился tool). Теперь default
         ``explicit_only=True`` требует ``@agent_tool`` decorator на методе.

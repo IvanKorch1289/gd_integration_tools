@@ -1,7 +1,6 @@
-"""CircuitBreakerMiddleware (P1 направление #16 restoration).
+"""CircuitBreakerMiddleware.
 
-FINAL_REPORT_V2 P1 #8: 'Вернуть CircuitBreakerMiddleware'. Pre-S81:
-middleware был REMOVED в A2 (ADR-005) — global-state bug.
+Восстановлен: раньше middleware был удалён (ADR-005) из-за global-state bug.
 
 **Why removed** (A2 / ADR-005):
 * Single global counter для ALL routes
@@ -244,7 +243,7 @@ class CircuitBreakerMiddleware:
         Returns a :class:`RouteBreakerState` for the given route.
         When circuit_breaker_use_registry flag is ON,
         state is fetched from BreakerRegistry via BreakerPolicyAdapter.
-        Legacy deque path removed (Phase 2c).
+        Legacy deque path removed (ADR-0271 Phase 2c).
 
         """
         # Registry-backed path (when flag enabled)

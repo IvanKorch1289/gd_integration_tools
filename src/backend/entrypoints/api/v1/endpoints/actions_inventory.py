@@ -9,7 +9,7 @@
 * контрактные тесты (smoke: «зарегистрированы все ожидаемые action»).
 
 Регистрация — через :class:`ActionRouterBuilder` + :class:`ActionSpec`,
-как и все остальные endpoints W26.5/14.1. Прямых ``@router.get`` нет.
+как и все остальные endpoints. Прямых ``@router.get`` нет.
 
 Опциональный фильтр ``transport`` (``http`` | ``ws`` | ``grpc`` |
 ``mq`` | ``scheduler`` | ``internal``) — соответствует

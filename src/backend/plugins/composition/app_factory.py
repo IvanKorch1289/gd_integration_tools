@@ -328,14 +328,14 @@ def _configure_business_routers(app: FastAPI) -> None:
     # Основное API приложения
     app.include_router(get_v1_routers(), prefix="/api/v1")
 
-    # (Roadmap V10): REST auto-loop. Регистрируем все
+    # REST auto-loop. Регистрируем все
     # зарегистрированные action-handlers (через
     # ``action_handler_registry``), для которых ещё нет HTTP-роута,
     # как авто-эндпоинты на ``/api/v1/auto/<action>``. Идемпотентно —
     # повторный вызов не добавит дубликаты.
     _configure_auto_registered_actions(app)
 
-    # (Roadmap V10): GraphQL auto-schema на ``/api/v1/graphql``.
+    # GraphQL auto-schema на ``/api/v1/graphql``.
     # Сосуществует с hand-written ``graphql_router`` на ``/graphql``,
     # покрывает Tier 1/2 actions, у которых ``"graphql"`` в transports.
     _configure_auto_graphql_schema(app)
@@ -429,7 +429,7 @@ def _configure_auto_registered_actions(app: FastAPI) -> None:
             "Wave 1.2: авто-зарегистрировано %d REST-роутов для action-handlers", added
         )
 
-    # P0-2 + P0-NEW-1: legacy URL-алиасы для frontend contract.
+    # Legacy URL-алиасы для frontend contract.
     # Streamlit вызывает /api/v1/orders/all/, /api/v1/orders/create/ и т.д.
     # Без алиасов → 100% UI страниц получают 404. Подключаем после auto-router.
     try:
@@ -450,10 +450,10 @@ def _configure_auto_registered_actions(app: FastAPI) -> None:
 def _configure_auto_graphql_schema(app: FastAPI) -> None:
     """Подключить Strawberry auto-schema на ``/api/v1/graphql``.
 
-    (Roadmap V10): динамически собираем Query/Mutation из
-    ``ActionMetadata`` (transports содержит ``"graphql"``). Не ломает
-    существующий ``graphql_router`` (``/graphql`` остаётся живым).
-    Любые ошибки сборки логгируются и не блокируют старт приложения.
+    Динамически собираем Query/Mutation из
+        ``ActionMetadata`` (transports содержит ``"graphql"``). Не ломает
+        существующий ``graphql_router`` (``/graphql`` остаётся живым).
+        Любые ошибки сборки логгируются и не блокируют старт приложения.
     """
     try:
         from src.backend.entrypoints.graphql.auto_schema import (

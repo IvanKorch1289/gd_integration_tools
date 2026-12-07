@@ -227,7 +227,7 @@ class TestRequestBodyCacheMiddleware:
         assert scope["receive"] is replay
         assert scope["original_receive"] is original
 
-        # Prod-fix M6-#3: replay ИДЕМПОТЕНТЕН — каждый вызов отдаёт body
+        # Prod-fix: replay ИДЕМПОТЕНТЕН — каждый вызов отдаёт body
         # (multi-consumer: request_log / audit_replay / FastAPI-парсер).
         msg1 = await replay()
         assert msg1 == {"type": "http.request", "body": b"payload", "more_body": False}

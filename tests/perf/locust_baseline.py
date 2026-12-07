@@ -1,7 +1,7 @@
 """Locust baseline (1000 RPS sustained + 5000 RPS spike).
 
 Расширение `tests/perf/k6_baseline.js` для команд без k6 в окружении.
-Скрипт работает на 3 reference endpoints (PLAN.md V18.2 §6):
+Скрипт работает на 3 reference endpoints:
 
     * GET  /api/v1/health                — middleware-overhead probe;
     * GET  /api/v1/admin/users           — DB-pool round-trip;
@@ -19,7 +19,7 @@
         --host=http://127.0.0.1:8000 \\
         --users 1000 --spawn-rate 500 --run-time 20s --headless
 
-Celery SLO (V10 #14 +): p95 < 200ms, RPS > 1000, error < 1%.
+Celery SLO: p95 < 200ms, RPS > 1000, error < 1%.
 Feature-flag: ``perf_gate_strict`` (default-OFF; warn-only в CI).
 """
 
@@ -41,7 +41,7 @@ class BaselineUser(HttpUser):
     def healthcheck(self) -> None:
         """Smoke /health — измеряет накладные расходы middleware-стека.
 
-        M5-#10 (2026-09-05): /api/v1/health закрыт AuthRequiredMiddleware
+        (2026-09-05): /api/v1/health закрыт AuthRequiredMiddleware
         (B-04 hardening, 401) → цель переехала на публичный /health (liveness,
         та же полная middleware-цепочка, 200).
         """
@@ -103,7 +103,7 @@ class HealthcheckOnlyUser(HttpUser):
     def healthcheck(self) -> None:
         """Базовый /health для измерения чистого overhead.
 
-        M5-#10 (2026-09-05): /api/v1/health закрыт AuthRequiredMiddleware
+        (2026-09-05): /api/v1/health закрыт AuthRequiredMiddleware
         (B-04) → публичный /health (liveness, та же middleware-цепочка).
         """
         with self.client.get("/health", catch_response=True) as resp:
@@ -114,7 +114,7 @@ class HealthcheckOnlyUser(HttpUser):
     def readiness(self) -> None:
         """Readiness — полный ResilienceCoordinator chain (за auth).
 
-        401 допустим — readiness за AuthRequiredMiddleware (P2-13);
+        401 допустим — readiness за AuthRequiredMiddleware;
         нагрузочная цель — путь middleware + auth-gate.
         """
         with self.client.get("/api/v1/readiness", catch_response=True) as resp:

@@ -1,4 +1,4 @@
-"""WebSocket-адаптер для :class:`Invoker` (W22.2).
+"""WebSocket-адаптер для :class:`Invoker`.
 
 Позволяет клиенту запустить action в режимах ``streaming`` или
 ``async-api`` и получать push'и :class:`InvocationResponse` через
@@ -54,7 +54,7 @@ ws_invocations_router = APIRouter(tags=["WebSocket · Invocations"])
 async def websocket_invocations(websocket: WebSocket) -> None:
     """WS-эндпоинт для streaming/async-api вызовов через Invoker.
 
-    S204 retro-audit C-NEW-4: обязательная auth на handshake (как у ``/ws``)
+    Retro-audit C-NEW-4: обязательная auth на handshake (как у ``/ws``)
     — раньше auth не было вовсе, и любой неаутентифицированный клиент мог
     вызывать ``Invoker.invoke`` и ``llm.stream``. Здесь соединение сначала
     принимается, затем проверяется credential: отказ доставляется WS-close-кадром
@@ -138,7 +138,7 @@ async def websocket_invocations(websocket: WebSocket) -> None:
                 data.get("payload") if isinstance(data.get("payload"), dict) else {}
             )
 
-            # Wave D.3: специальный канал ``llm.stream`` — обходим Invoker
+            # Специальный канал ``llm.stream`` — обходим Invoker
             # и стримим токены напрямую через LLMStreamingService.
             if action == "llm.stream":
                 await websocket.send_json(
@@ -156,7 +156,7 @@ async def websocket_invocations(websocket: WebSocket) -> None:
 
             await websocket.send_json({"type": "ack", "invocation_id": invocation_id})
 
-            # W22 F.2 A2: все режимы (включая SYNC) идут через Invoker.
+            # A2: все режимы (включая SYNC) идут через Invoker.
             # Для SYNC ответ возвращается напрямую как InvocationResponse —
             # сразу пушим его в сокет; для остальных режимов Invoker сам
             # управляет каналами и task-life-cycle.
@@ -212,7 +212,7 @@ def _response_payload(response: Any) -> dict[str, Any]:
 async def _stream_llm_to_ws(
     *, websocket: WebSocket, invocation_id: str, payload: dict[str, Any]
 ) -> None:
-    """Wave D.3: token-level LLM streaming через WS channel."""
+    """Token-level LLM streaming через WS channel."""
     from src.backend.services.ai.streaming_service import get_llm_streaming_service
 
     messages = payload.get("messages")

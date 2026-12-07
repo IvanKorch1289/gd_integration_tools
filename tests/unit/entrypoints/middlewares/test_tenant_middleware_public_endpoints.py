@@ -1,6 +1,6 @@
 """Public/system endpoints exemption перевірка (pure ASGI).
 
-(V2 P0 #6): public/system endpoints мають працювати БЕЗ tenant context.
+ Public/system endpoints мають працювати БЕЗ tenant context.
 Перевіряємо що:
 1. public routes (без X-Tenant-ID) — НЕ ламаються
 2. system_mcp namespace — НЕ потребує tenant

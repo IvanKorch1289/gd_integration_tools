@@ -1,12 +1,12 @@
 """AI eval sub-app для ``manage.py``.
 
-P1 CLI decomposition W10 (v4 §10 P1, 2026-09-24): извлечено из
+Извлечено из
 ``manage.py`` для bounded maintainability. ``ai-eval`` — Typer sub-app
 с 2 subcommands для Inspect AI nightly suites (nightly + suite).
 
-Per v4 §10 P1 «CLI decomposition»: «декомпозировать manage.py малыми
-командами на уже используемом Typer/Rich, сохраняя CLI contract и help
-snapshots. Не создавать второй CLI».
+Принцип: ``manage.py`` декомпозирован малыми командами на уже используемом
+Typer/Rich, с сохранением CLI contract и help snapshots. Второй CLI не
+создаётся.
 
 CLI contract (preserved 100%):
 - ``python manage.py ai-eval nightly [--artifacts-dir <path>]`` —
@@ -14,7 +14,7 @@ CLI contract (preserved 100%):
 - ``python manage.py ai-eval suite <name> [--artifacts-dir <path>]`` —
   один suite по имени (для local debugging).
 
-Typer sub-app pattern (consistent с W5/W6/W8/W9):
+Typer sub-app pattern :
 - ``ai_eval_app = typer.Typer(help="AI eval framework (Inspect AI nightly suites).")``
 - ``app.add_typer(ai_eval_app, name="ai-eval")`` в manage.py
 - Команды регистрируются через ``@ai_eval_app.command("name")``

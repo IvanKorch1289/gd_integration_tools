@@ -1,4 +1,4 @@
-"""`TemporalWorkflowBackend` — default impl `WorkflowBackend` (Wave D.2).
+"""`TemporalWorkflowBackend` — default impl `WorkflowBackend`.
 
 ADR-045: Temporal становится default workflow-движком; pg-runner
 остаётся fallback для dev_light. Этот модуль — обёртка над
@@ -164,7 +164,7 @@ class TemporalWorkflowBackend(WorkflowBackend):
                 "temporalio SDK not installed. Install via `uv sync --extra workflow`."
             ) from exc
 
-        # P3-12 (OTEL_PROPAGATION_INVENTORY §3.1): TracingInterceptor
+        # (OTEL_PROPAGATION_INVENTORY §3.1): TracingInterceptor
         # прокидывает trace-context в workflow/activity headers — трейсы
         # шагов связаны с входным trace. Lazy + graceful: без otel — без
         # interceptor (Temporal продолжает работать).
@@ -202,8 +202,8 @@ class TemporalWorkflowBackend(WorkflowBackend):
 
         ``namespace`` — Temporal namespace (1:1 с tenant_id; "global" →
         "default" для backward-compat). Workflow class должен быть
-        зарегистрирован в Worker (см. ``infrastructure/workflow/worker.py``
-        в Wave D.3).
+        зарегистрирован в Worker (см. ``infrastructure/workflow/worker.py``).
+
         """
         target_namespace = "default" if namespace == "global" else namespace
         # Temporal client привязан к одному namespace; multi-tenant —

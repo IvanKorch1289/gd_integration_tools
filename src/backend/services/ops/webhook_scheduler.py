@@ -1,6 +1,6 @@
 """Webhook Scheduler — планирование отправки webhooks по cron/delay.
 
-v6 W3 / 25.09 audit: добавлена tenant isolation (ADR-0345 Option A).
+добавлена tenant isolation (ADR-0345 Option A).
 Каждый webhook schedule хранится под tenant-prefixed Redis key
 ``webhook:scheduled:{tenant_id}:{schedule_id}``. ``get``/``cancel``/
 ``list_scheduled``/``execute_webhook`` требуют ``tenant_id`` и фильтруют
@@ -46,7 +46,7 @@ def _tenant_scan_pattern(tenant_id: str) -> str:
 class WebhookScheduler:
     """Планирование исходящих webhooks с cron/delay.
 
-    Tenant-scoped (v6 W3): все public методы принимают ``tenant_id`` и
+    Tenant-scoped: все public методы принимают ``tenant_id`` и
     namespace Redis keys по tenant. Кросс-tenant lookup/get/cancel
     возвращает ``None`` / ``False`` без side-effects.
     """

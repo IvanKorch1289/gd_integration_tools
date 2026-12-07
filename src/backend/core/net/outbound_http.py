@@ -1,4 +1,4 @@
-"""Единый исходящий HTTP-клиент с WAF-pre-hook (V15 R-V15-5, S1 DoD).
+"""Единый исходящий HTTP-клиент с WAF-pre-hook (R-V15-5).
 
 Все ``:external`` capabilities обязаны идти через :class:`OutboundHttpClient`.
 Альтернативные пути (прямой ``httpx.AsyncClient``) ловит CI-gate
@@ -124,7 +124,7 @@ class OutboundHttpClient:
         self._capability_check = capability_check
         self._audit = audit
         self._plugin = plugin
-        # S3 К2 W1: ``http2``/``base_url`` для миграции легаси-клиентов
+        # ``http2``/``base_url`` для миграции легаси-клиентов
         # (vault_cipher, opa, clickhouse, webhook handler) без потери
         # текущего поведения. Совместимо с httpx[http2] из pyproject.
         client_kwargs: dict[str, Any] = {

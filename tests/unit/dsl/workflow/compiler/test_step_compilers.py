@@ -311,7 +311,7 @@ async def test_sensor_step_returns_truthy_first_iteration(
     decl = SensorDeclaration(
         predicate="src.x:check",
         poll_interval_s=10.0,
-        timeout_s=30.0,  # P0-NEW-3: D-A8-10 required
+        timeout_s=30.0,  # D-A8-10 required
     )
     ctx = {"_default_timeout_s": 30.0}
     result = await compile_sensor_step(decl, ctx)

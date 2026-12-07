@@ -1,11 +1,11 @@
-"""Wiring W26.4: MinIO/S3 → LocalFS (Wave F.5a/b: contract fix + factory).
+"""Wiring: MinIO/S3 → LocalFS (contract fix + factory).
 
 Контракт callable: ``async def storage_get(key: str) -> bytes``.
 
 Only-read операция. Write идёт в primary; LocalFS-fallback хранит
 кэш-копии прочитанных файлов (best-effort).
 
-Wave F.5a: ранее использовались устаревшие имена ``LocalFsObjectStorage``
+Ранее использовались устаревшие имена ``LocalFsObjectStorage``
 и метод ``.get()`` — реальный ABC :class:`ObjectStorage` определяет
 ``download()``, а реализация называется :class:`LocalFSStorage`. Это
 делало chain неработающим. Сейчас всё идёт через
@@ -36,7 +36,7 @@ async def _primary_get(key: str) -> bytes:
 
 
 async def _local_fs_get(key: str) -> bytes:
-    """Чтение через LocalFS-fallback (W26.4)."""
+    """Чтение через LocalFS-fallback."""
     from src.backend.infrastructure.storage.factory import get_local_fs_storage
 
     backend = get_local_fs_storage()

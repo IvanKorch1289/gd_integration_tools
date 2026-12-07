@@ -1,12 +1,12 @@
 """Scaffold sub-app для ``manage.py``.
 
-P1 CLI decomposition W5 (v4 §10 P1, 2026-09-24): извлечено из ``manage.py``
+Извлечено из ``manage.py``
 для bounded maintainability. ``scaffold`` — Typer sub-app с 5 subcommands
 для code generation (service/processor/route/codegen-service/codegen-extract).
 
-Per v4 §10 P1 «CLI decomposition»: «декомпозировать manage.py малыми
-командами на уже используемом Typer/Rich, сохраняя CLI contract и help
-snapshots. Не создавать второй CLI».
+Принцип: ``manage.py`` декомпозирован малыми командами на уже используемом
+Typer/Rich, с сохранением CLI contract и help snapshots. Второй CLI не
+создаётся.
 
 CLI contract (preserved 100%):
 - ``python manage.py scaffold service <name>`` — Service + Schema + Actions.
@@ -15,7 +15,7 @@ CLI contract (preserved 100%):
 - ``python manage.py scaffold codegen-service --name <n> --domain <d> [--crud] [--fields ...]`` — фасад tools/codegen_service.
 - ``python manage.py scaffold codegen-extract --service <path> [--output <yaml>]`` — фасад tools/codegen_extract.
 
-Typer sub-app pattern (отличается от W1+W3+W4):
+Typer sub-app pattern:
 - ``scaffold_app = typer.Typer(help="Генерация кода")``
 - ``app.add_typer(scaffold_app, name="scaffold")`` в manage.py
 - Команды регистрируются через ``@scaffold_app.command("name")``
@@ -105,7 +105,7 @@ def scaffold_route(name: str, source: str = "internal") -> None:
     2026-10-15: путь изменён с legacy ``dsl_routes/`` на ``routes/<name>/``
     (R-V15-2 — DSL-routes являются «лёгкими плагинами» с манифестом
     ``route.toml``). Формат шага приведён к актуальному контракту
-    ``steps:[]`` (V15 universal route formula).
+    ``steps:[]`` (universal route formula).
     """
     route_dir = Path("routes") / name
     file_path = route_dir / f"{name}.dsl.yaml"

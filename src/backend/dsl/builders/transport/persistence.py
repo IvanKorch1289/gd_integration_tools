@@ -439,10 +439,10 @@ class PersistenceMixin:
     def lookup(
         self, key_from: str, *, target: str, result_property: str = "lookup_result"
     ) -> RouteBuilder:
-        """Chainable lookup DSL method (per master prompt).
+        """Chainable lookup DSL method.
 
         Сейчас: thin wrapper над ``data_store_get`` (in-memory dict lookup).
-        Per master prompt: "first-class lookup-with-merge" pattern.
+        "First-class lookup-with-merge" pattern.
         Семантика: берёт key из property key_from, ищет в in-memory
         data_store, результат кладёт в result_property.
 
@@ -476,9 +476,9 @@ class PersistenceMixin:
         target_property: str = "merge_result",
         strategy: str = "merge_dicts",
     ) -> RouteBuilder:
-        """Chainable merge DSL method (per master prompt).
+        """Chainable merge DSL method.
 
-        Per master prompt: "first-class merge with on, strategy"
+        "First-class merge with on, strategy"
         pattern. Семантика: deep-merge dict из source_property в
         target_property (default body, или explicit target_property).
         Strategy ∈ {``merge_dicts``, ``list``, ``custom``} per

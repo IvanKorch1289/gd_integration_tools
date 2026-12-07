@@ -1,4 +1,4 @@
-"""(Roadmap V10) — unit-тесты ``auto_register_unrouted_actions``.
+"""Unit-тесты ``auto_register_unrouted_actions``.
 
 Покрывает:
 

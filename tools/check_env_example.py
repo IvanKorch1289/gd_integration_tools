@@ -1,4 +1,4 @@
-"""Wave F.9 (опционально): проверка покрытия .env.example + ADR-0373.
+"""Проверка покрытия .env.example + ADR-0373.
 
 Скрипт проходит по всем Pydantic Settings в ``src/backend/core/config/`` и
 выясняет ожидаемые env-переменные (``<prefix>_<field>``). Затем
@@ -395,7 +395,7 @@ def _main(
         help="Файл-шаблон окружения (по умолчанию: .env.example).",
     ),
 ) -> None:
-    """Wave F.9: проверка покрытия .env.example + правило ADR-0373.
+    """Проверка покрытия .env.example + правило ADR-0373.
 
     Добавлен --matrix для required-secret и unknown-vars проверок.
     (ADR-0373): добавлена проверка «в .env только секреты»

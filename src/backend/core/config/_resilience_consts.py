@@ -1,6 +1,6 @@
 """Per-domain constants: resilience (CB + retry defaults).
 
-Extracted from ``core/config/constants.py`` per master prompt P1-14:
+Extracted from ``core/config/constants.py``:
 "extract per-domain from core/config/constants.py (81 lines)".
 
 Ponytail: minimum surgical extraction. CB + retry defaults grouped

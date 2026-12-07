@@ -55,7 +55,7 @@ class SemanticRouterProcessor(BaseProcessor):
             context: Контекст выполнения маршрута.
 
         """
-        # ADR-0305/P3-12: admission control + graceful degradation.
+        # ADR-0305: admission control + graceful degradation.
         try:
             from src.backend.core.async_utils.deadline_budget import (
                 DeadlineExpiredError,

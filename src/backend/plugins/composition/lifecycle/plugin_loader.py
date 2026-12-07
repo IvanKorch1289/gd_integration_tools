@@ -1,7 +1,7 @@
 """V11 plugin/route loaders + hot reload (ADR-0105).
 
 Извлечён из ``src/backend/plugins/composition/lifecycle/__init__.py``
-(842→??? LOC after W2). ADR-0105 plan.
+(ADR-0105).
 
 Scope:
 * ``_bootstrap_v11_plugin_loader`` — 47 LOC

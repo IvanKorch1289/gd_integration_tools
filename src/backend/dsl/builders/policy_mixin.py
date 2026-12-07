@@ -371,7 +371,7 @@ class PolicyMarkerProcessor:
                 try:
                     register(**self.params)
                 except Exception as exc:
-                    # P1-10 fix: log instead of silent suppress
+                    # Log instead of silent suppress
                     _logger.warning(
                         "policy_marker: register_%s failed: %s (params=%s)",
                         self.policy_name,

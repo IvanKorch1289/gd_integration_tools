@@ -131,7 +131,7 @@ def set_quota_manager_provider(manager: Any) -> None:
 
 
 def get_s3_client_provider() -> Any:
-    """S3 client factory (R1; из cache.py при W9 LOC-fix 2026-09-25)."""
+    """S3 client factory (R1; перенесён из cache.py)."""
     from src.backend.core.di.module_registry import resolve_module
 
     module = resolve_module("clients.storage.s3_pool")

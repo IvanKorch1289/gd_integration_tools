@@ -24,7 +24,7 @@ from src.backend.core.auth.admin_roles import AdminRole, require_admin
 __all__ = ("router",)
 
 
-# S202 audit fix: cron scheduler CRUD — require admin role.
+# Cron scheduler CRUD — require admin role.
 _CRON_GUARD = Depends(require_admin((AdminRole.OPERATOR, AdminRole.SUPER_ADMIN)))
 router = APIRouter(
     prefix="/admin/cron", tags=["admin", "scheduler"], dependencies=[_CRON_GUARD]

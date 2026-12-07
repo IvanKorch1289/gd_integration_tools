@@ -1,8 +1,8 @@
 """D-AUDIT-FIX-184-1 — CompensatingDriverWorker.
 
 Closes BOTH:
-- Data domain P0 (D-AUDIT-NEW-1 from W4 Phase 1)
-- Workflow domain P0 (D-AUDIT-NEW-2 from W4 Phase 1)
+- Data domain P0 (D-AUDIT-NEW-1)
+- Workflow domain P0 (D-AUDIT-NEW-2)
 
 Поведение: в-process asyncio-таск, периодически (60s) сканирует
 ``WorkflowStateRepository.list_compensating()`` и для каждой
@@ -48,7 +48,7 @@ class CompensatingDriverWorker:
     """Periodic in-process worker for stuck compensating sagas.
 
     Closes D-AUDIT-FIX-184-1 (cross-domain Data P0 + Workflow P0).
-    Per D-SWARM-1 Phase 1 verify: ``saga_state.py:239 list_compensating()``
+    ``saga_state.py:239 list_compensating()``
     had ZERO callers. This worker becomes the one consumer.
 
     Design choices (Ponytail):

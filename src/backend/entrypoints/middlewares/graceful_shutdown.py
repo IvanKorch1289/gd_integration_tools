@@ -1,4 +1,4 @@
-"""Graceful shutdown middleware (W1+W2, ledger REOPENED M5-#2).
+"""Graceful shutdown middleware.
 
 Создал BaseHTTPMiddleware-версию с тремя дефектами:
 1. не была зарегистрирована в ``MiddlewareRegistry`` (drain не работал);
@@ -39,7 +39,7 @@ _DRAIN_503_BODY: Final[dict[str, str]] = {
 
 
 class GracefulShutdownMiddleware:
-    """Pure-ASGI gate: drain in-flight HTTP, новые запросы → 503 (W1).
+    """Pure-ASGI gate: drain in-flight HTTP, новые запросы → 503.
 
     Регистрируется с максимальным order (880 → outermost в LIFO-цепочке
     реестра): gate срабатывает до любой обработки. Некомендуемых
@@ -115,5 +115,5 @@ def get_graceful_shutdown() -> GracefulShutdownMiddleware | None:
 
 
 def get_in_flight_count() -> int:
-    """Публичный хелпер для health-check интеграции (M5-#9 / W2)."""
+    """Публичный хелпер для health-check интеграции."""
     return _INFLIGHT_COUNTER.value

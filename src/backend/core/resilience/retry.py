@@ -17,14 +17,14 @@ API:
 (A3 Services #13): кастомный retry → tenacity
 ALREADY DONE. Текущая реализация — thin wrapper поверх
 ``tenacity.AsyncRetrying`` (imports в line 30: ``from tenacity import ...``).
-M2-#13 closed via pre-existing migration.
+Closed via pre-existing migration.
 
 Verified callers (3 files):
 - src/backend/services/rpa/desktop_rpa_client.py:78
 - src/backend/services/ai/llm/tgi_batch_client.py:65 (@make_async_retry decorator)
 - src/backend/services/integrations/webhook_relay.py:236
 
-Tracking: docs/roadmap/PRODUCTION_READINESS.md M2-#13.
+Tracking: docs/roadmap/PRODUCTION_READINESS.md.
 
 Сосуществование с ``core/orchestration/retry.py``: тот модуль определяет
 Pydantic-``RetryPolicy`` для durable workflow-шагов (с ``compensate``).
@@ -88,7 +88,7 @@ class RetryPolicy:
     budget: RetryBudget | None = field(default=None, compare=False)
 
 
-# Канонический alias по PLAN.md V16 §3.2.
+# Канонический alias.
 Retry = RetryPolicy
 
 

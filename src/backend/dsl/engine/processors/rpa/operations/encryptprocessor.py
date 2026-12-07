@@ -23,8 +23,8 @@ class EncryptProcessor(BaseProcessor):
 
     Args:
         key: Fernet-ключ (str или bytes).
-        source: W34 — где читать input.
-        target: W34 — куда писать result (default ``"body"``).
+        source: где читать input.
+        target: куда писать result (default ``"body"``).
         name: имя процессора.
 
     """

@@ -74,7 +74,7 @@ def _build_mobile_jwt_verifier() -> Any:
     (историческое поведение). С флагом — factory
     ``build_verifier_with_protections`` с Redis-backed revocation store
     (fail-CLOSED при Redis outage, ``mobile_jwt_revoc_fail_closed``) и
-    per-device rate limiter (10 req / 60s, fixed window) — M1-#22
+    per-device rate limiter (10 req / 60s, fixed window)
     protections перестают быть мёртвым кодом.
 
     Raises:
@@ -177,7 +177,7 @@ async def _verify_mobile_token(authorization: str | None) -> str:
 
                 # C2: сборка через _build_mobile_jwt_verifier — с флагом
                 # mobile_jwt_protections_enabled добавляет revocation +
-                # per-device rate limit (M1-#22).
+                # per-device rate limit.
                 verifier = _build_mobile_jwt_verifier()
                 ctx = await verifier.verify(token)
                 return ctx.user_id

@@ -9,10 +9,10 @@ Scans src/ for:
 4. **Missing RLS markers** — ORM models без ``__table_args__`` containing
    RLS policy hints.
 
-v6 W3.5 (25.09 audit): versioned allowlist в
+(25.09 audit): versioned allowlist в
 ``.baselines/tenant_isolation_allowlist.yaml`` filter'ит known
 false positives (infrastructure/system callsites). Unclassified findings
-→ gate FAIL per audit W3.5.
+→ gate FAIL per audit.
 
 Использование::
 
@@ -41,18 +41,18 @@ ALLOWLIST_PATH = REPO_ROOT / ".baselines" / "tenant_isolation_allowlist.yaml"
 def _load_tenant_allowlist() -> set[tuple[str, int]]:
     """Load ``.baselines/tenant_isolation_allowlist.yaml`` → set of (file, line) tuples.
 
-    Per audit W3.5 (25.09): versioned allowlist с owner, reason, review_date.
-    Каждый entry классифицирует callsite как FALSE_POSITIVE (system infra,
-    не user-data) и НЕ должен проходить через ``--strict`` gate.
+    (25.09): versioned allowlist с owner, reason, review_date.
+        Каждый entry классифицирует callsite как FALSE_POSITIVE (system infra,
+        не user-data) и НЕ должен проходить через ``--strict`` gate.
 
-    Returns:
-        Set of ``(relative_file_path, line_number)`` для matching against
-        findings. Если файл указан без конкретных line → wildcard match
-        (все lines этого файла).
+        Returns:
+            Set of ``(relative_file_path, line_number)`` для matching against
+            findings. Если файл указан без конкретных line → wildcard match
+            (все lines этого файла).
 
-    Per audit W3: «Запретить новые optional tenant parameters AST-gate'ом.
-    Каждый entry здесь — явный documented exception с review_date.
-    НЕ добавлять entries для user-data API callsites без ADR».
+    «Запретить новые optional tenant parameters AST-gate'ом.
+        Каждый entry здесь — явный documented exception с review_date.
+        НЕ добавлять entries для user-data API callsites без ADR».
     """
     allowed: set[tuple[str, int]] = set()
 
@@ -90,8 +90,8 @@ def _is_finding_allowlisted(
 ) -> bool:
     """Check if (file, line) matches allowlist (including wildcards).
 
-    Per audit W3.5: wildcards can match (a) specific file (line=0 wildcard)
-    or (b) directory prefix (file ending with /).
+    Wildcards can match (a) specific file (line=0 wildcard)
+        or (b) directory prefix (file ending with /).
     """
     if (file, line) in allowlist:
         return True
@@ -109,7 +109,7 @@ def _is_finding_allowlisted(
 def _is_query_node(node: ast.AST) -> bool:
     """True если node похож на ORM query construction.
 
-    v6 W3.5 fix: более точный detection — проверяем что node — это
+    более точный detection — проверяем что node — это
     Call expression, не вся функция (которая содержала бы любые
     patterns внутри). Раньше ast.unparse на FunctionDef node возвращал
     ВСЁ тело функции, и если в любом statement было ``objects.get``,
@@ -323,8 +323,8 @@ def main(argv: list[str] | None = None) -> int:
     notes.append(f"Direct TenantContext.get() usages: {len(direct_get_findings)}")
     notes.append(f"ORM models without tenant_id column: {len(no_tenant_id_findings)}")
 
-    # v6 W3.5: load versioned allowlist и filter known false positives.
-    # Per audit W3.5: «Tenant gate должен работать по versioned allowlist
+    # load versioned allowlist и filter known false positives.
+    # «Tenant gate должен работать по versioned allowlist
     # и падать на unclassified findings».
     allowlist = _load_tenant_allowlist()
 
@@ -361,7 +361,7 @@ def main(argv: list[str] | None = None) -> int:
     notes.append(f"Allowlisted (false positives): {len(missing_filter_allowlisted)}")
     notes.append(f"Unclassified (need attention): {len(missing_filter_unclassified)}")
 
-    # v6 W3 gate integrity: --strict fails только на UNCLASSIFIED findings.
+    # gate integrity: --strict fails только на UNCLASSIFIED findings.
     # Allowlisted findings классифицированы (system infra) → не failures.
     if direct_get_unclassified:
         issues.append(

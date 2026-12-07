@@ -1,6 +1,6 @@
 """Состояние RAG ingest-задач: in-memory и Redis-backed реализации (D.2).
 
-Wave D.2 / Track D AI: persistent task-store для долгоживущих ingest'ов.
+Track D AI: persistent task-store для долгоживущих ingest'ов.
 Старый ``RagIngestService._tasks`` (dict) теряет прогресс при рестарте;
 ``RedisIngestStateStore`` использует Redis HASH с TTL для durability.
 

@@ -7,7 +7,7 @@ from __future__ import annotations
 
 from src.backend.infrastructure.security.cert_store.backend_base import CertBackend
 
-"""CertStore — хранилище TLS-сертификатов внешних сервисов (Wave 2.1).
+"""CertStore — хранилище TLS-сертификатов внешних сервисов.
 
 Двухуровневая архитектура:
 

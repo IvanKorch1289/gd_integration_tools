@@ -1,4 +1,4 @@
-"""DegradationMiddleware (W26.5) — блокирует writes при degraded-инфраструктуре (pure ASGI).
+"""DegradationMiddleware — блокирует writes при degraded-инфраструктуре (pure ASGI).
 
 Если ``ResilienceCoordinator`` сообщает, что компонент ``db_main``
 переключён на ``sqlite_ro`` (или другой read-only fallback), все

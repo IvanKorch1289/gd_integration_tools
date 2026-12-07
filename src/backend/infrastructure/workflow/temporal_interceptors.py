@@ -1,7 +1,7 @@
-"""Temporal interceptors factory (v6 W2).
+"""Temporal interceptors factory.
 
-Per v6 W2 spec: «Создать единственную фабрику build_temporal_interceptors().
-Использовать её во всех Temporal client constructors».
+Единственная фабрика :func:`build_temporal_interceptors` — использовать её
+во всех Temporal client constructors.
 
 Replaces inconsistent per-callsite OTEL interceptor instantiation:
     - ``temporal_client.py`` использовал ``temporalio.opentelemetry
@@ -13,7 +13,7 @@ Replaces inconsistent per-callsite OTEL interceptor instantiation:
 ``build_temporal_interceptors()`` → единая фабрика, единый API path,
 graceful fallback на логирование если OTEL SDK не установлен.
 
-Per v6 W2 «Один поддерживаемый Temporal SDK API»:
+Per «Один поддерживаемый Temporal SDK API»:
     canonical path = ``temporalio.contrib.opentelemetry.TracingInterceptor``
     (SDK 1.33+, требует ``pip install 'temporalio[opentelemetry]'``).
 """
@@ -26,18 +26,17 @@ from typing import Any
 _logger = logging.getLogger("infra.workflow.temporal_interceptors")
 
 # Canonical SDK 1.33+ OTEL TracingInterceptor module path.
-# Per v6 W2: «Один поддерживаемый Temporal SDK API».
+# «Один поддерживаемый Temporal SDK API».
 CANONICAL_OTEL_MODULE = "temporalio.contrib.opentelemetry"
 CANONICAL_OTEL_CLASS = "TracingInterceptor"
 
 
 def build_temporal_interceptors() -> list[Any]:
-    """Единственная фабрика Temporal interceptors (v6 W2).
+    """Единственная фабрика Temporal interceptors.
 
     Returns:
         list of interceptor instances для ``Client.connect(interceptors=...)``.
 
-    Per v6 W2:
         - Один поддерживаемый Temporal SDK API (temporalio.contrib.opentelemetry).
         - Graceful fallback: если OTEL SDK не установлен → [] + WARNING log
           (operators MUST знать что OTel spans не эмитятся, иначе
@@ -59,7 +58,7 @@ def build_temporal_interceptors() -> list[Any]:
             "temporal.otel.interceptor.enabled module=%s", CANONICAL_OTEL_MODULE
         )
     except ImportError as exc:
-        # Graceful fallback per v6 W2: «Graceful fallback тестируется отдельно
+        # Graceful fallback «Graceful fallback тестируется отдельно
         # и не считается propagation PASS».
         _logger.warning(
             "temporal.otel.interceptor.unavailable",

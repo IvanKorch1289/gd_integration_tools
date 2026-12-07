@@ -19,7 +19,6 @@ class DSLFlags(BaseSettings):
         default=True,
         title="Frontend: Schema Registry UI (6-tab viewer)",
         description=(
-            "K5 Wave 1. Owner: K5 DSL. ETA: S3-W1. "
             "Активирует страницу 40_Schema_Registry.py — 6-tab viewer "
             "(OpenAPI / WSDL / XSD / Protobuf / AsyncAPI / GraphQL SDL) "
             "с Download / Validate / Diff. "
@@ -31,7 +30,6 @@ class DSLFlags(BaseSettings):
         default=True,
         title="Action Bus Streamlit UI (список actions + invoke с JSON-payload)",
         description=(
-            "K5 Wave 2. Owner: K5 DSL. ETA: S3-W2. "
             "Активирует страницу 50_Action_Bus.py с invoke registered actions, "
             "JSON-payload editor, 3 invoke modes (sync/async-fire-and-forget/async-api). "
             "default-OFF до staging-smoke action-bus-client."
@@ -42,7 +40,6 @@ class DSLFlags(BaseSettings):
         default=True,
         title="DSL: ProcessorRegistry strict mode (отказ при missing schema)",
         description=(
-            "K5 Wave 3. Owner: K5 DSL. ETA: S2-W3. "
             "Активирует строгий режим ProcessorRegistry: процессоры без "
             "reflection-schema не регистрируются. default-OFF до 100% "
             "покрытия 77 процессоров."
@@ -53,7 +50,6 @@ class DSLFlags(BaseSettings):
         default=True,
         title="DSL: hot-reload для routes/<name>/ (<3s)",
         description=(
-            "K5 Wave 5. Owner: K5 DSL. ETA: S2-W5. "
             "Активирует watchfiles-based reload routes/<name>/route.toml. "
             "default-OFF в production; default-ON в dev профиле."
         ),
@@ -63,7 +59,6 @@ class DSLFlags(BaseSettings):
         default=True,
         title="LSP server published (YAML schema completion)",
         description=(
-            "S19 K3 W4. Owner: K3 DSL. "
             "Активирует YAML schema completion в LSP server "
             "(tools/dsl_lsp/schema_completion.py + gd_dsl.yaml schema). "
             "CompletionList с 22 step-type keywords (proxy, call_function, "
@@ -76,7 +71,6 @@ class DSLFlags(BaseSettings):
         default=True,
         title="Admin: Action-Bus + Plugin-Marketplace REST endpoints",
         description=(
-            "K5 Wave 4. Owner: K5 DSL. ETA: S3-W4. "
             "Активирует /api/v1/admin/actions/* и /api/v1/admin/plugins/* — "
             "backend endpoints для Streamlit 50_Action_Bus.py + 60_Plugin_Marketplace.py. "
             "default-OFF до staging-smoke и интеграции с ActionHandlerRegistry + PluginLoader."
@@ -87,7 +81,6 @@ class DSLFlags(BaseSettings):
         default=True,
         title="DSL Visual Editor (Drag-Drop Route Builder)",
         description=(
-            "S19 K3 W5. Owner: K3 DSL. "
             "Активирует страницу 40_dsl_visual_editor.py — drag-drop route editor "
             "с three-panel layout (step palette / canvas / properties). "
             "Export to YAML. default-OFF до staging-smoke."
@@ -98,7 +91,6 @@ class DSLFlags(BaseSettings):
         default=True,
         title="Builder source-сахар (.from_kafka/.from_rabbit/.from_mqtt/...)",
         description=(
-            "K3 Wave 5. Owner: K3 DSL. ETA: S3-W5. "
             "Активирует 8 classmethod'ов-фабрик SourcesMixin: "
             "from_cdc / from_kafka / from_rabbit / from_mqtt / "
             "from_redis_streams / from_filewatcher / from_webhook / from_schedule. "
@@ -111,7 +103,6 @@ class DSLFlags(BaseSettings):
         default=True,
         title="service.toml loader + ServiceDSLRegistry",
         description=(
-            "K3 Wave 5. Owner: K3 DSL. ETA: S3-W5. "
             "Активирует загрузку manifest'ов *.service.toml из extensions/ "
             "и регистрацию ServiceSpec в ServiceDSLRegistry singleton. "
             "При False register() — no-op. "
@@ -123,7 +114,6 @@ class DSLFlags(BaseSettings):
         default=True,
         title="GraphQL subscription source (@strawberry.subscription via WebSocket)",
         description=(
-            "K3 Wave 5. Owner: K3 DSL. ETA: S3-W5. "
             "Активирует GraphQLSubscriptionSource — async-генератор событий "
             "из GraphQL WebSocket-подписок (протокол graphql-ws, библиотека gql). "
             "default-OFF до установки 'gql[websockets]' и staging-smoke."
@@ -134,7 +124,6 @@ class DSLFlags(BaseSettings):
         default=True,
         title="EmailIMAPSource через aioimaplib (IMAP IDLE, stream())",
         description=(
-            "K3 Wave 5. Owner: K3 Email/IMAP. ETA: S3-W5. "
             "Активирует EmailIMAPSource — AsyncIterator[EmailMessage] поверх "
             "IMAP IDLE (aioimaplib). Используется .from_imap() в RouteBuilder. "
             "default-OFF до установки 'aioimaplib' в S3 cutover и staging-smoke."
@@ -145,7 +134,6 @@ class DSLFlags(BaseSettings):
         default=True,
         title="Notification DSL через Apprise (.notify / .notify_multi)",
         description=(
-            "K3 Wave 1. Owner: K3 Notification. ETA: S3-W1. "
             "Активирует AppriseNotificationService и DSL-процессор notify_apprise. "
             "100+ backends: Slack/Telegram/Discord/Email/SMS и др. "
             "default-OFF до установки 'apprise>=1.9.0' в S3 cutover и staging-smoke."

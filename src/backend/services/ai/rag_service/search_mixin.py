@@ -38,7 +38,7 @@ def _build_where(namespace: str | None, tenant_id: str | None) -> dict[str, Any]
 
     Комбинирует ``namespace`` и ``tenant_id`` в один dict, чтобы backend
     мог применить оба ограничения за один проход. Возвращает ``None``,
-    если оба ограничения отсутствуют — backward-compat с pre-Sprint 2.6
+    если оба ограничения отсутствуют — backward-compat с legacy
     поведением (``where=None`` passthrough).
 
     Args:

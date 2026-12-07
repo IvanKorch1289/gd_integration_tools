@@ -1,4 +1,4 @@
-"""Wiring W26.3: ClickHouse → PG audit table → JSONL.
+"""Wiring: ClickHouse → PG audit table → JSONL.
 
 Контракт примарного callable:
 
@@ -12,7 +12,7 @@
 ``pg_audit`` → ``jsonl``.
 
 PG-audit-table использует ту же ``app_audit`` таблицу для сообщений
-аудита (определена в alembic-миграции W21). Если PG тоже недоступен —
+аудита (определена в alembic-миграции). Если PG тоже недоступен
 fallback в JSONL гарантирует, что событие не теряется (диск всегда
 есть).
 """

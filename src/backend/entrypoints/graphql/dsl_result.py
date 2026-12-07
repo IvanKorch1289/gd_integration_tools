@@ -1,7 +1,7 @@
 """GraphQL DSL result types (partial split).
 
 Extracted from src/backend/entrypoints/graphql/schema.py per master
-prompt v8 P2-4: "Split by domain: auth_schema.py, workflow_schema.py,
+prompt: "Split by domain: auth_schema.py, workflow_schema.py,
 ai_schema.py etc., aggregate in schema.py via strawberry.federation
 or simple extend type chains".
 

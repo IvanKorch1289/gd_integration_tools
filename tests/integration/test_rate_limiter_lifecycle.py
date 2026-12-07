@@ -1,5 +1,5 @@
 """Integration-тесты pyrate_limiter shutdown + BoundedInMemoryBucket
-(V16 Single-Entry, Step 3.4).
+(Single-Entry, Step 3.4).
 """
 
 from __future__ import annotations

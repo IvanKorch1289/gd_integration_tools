@@ -1,4 +1,4 @@
-"""AI cost-dashboard REST endpoints (Wave D.5).
+"""AI cost-dashboard REST endpoints.
 
 * ``GET /admin/ai-costs`` — топ-N по group_by (route/tenant/provider).
 * ``GET /admin/ai-costs/alerts`` — обнаруженные аномалии cost.

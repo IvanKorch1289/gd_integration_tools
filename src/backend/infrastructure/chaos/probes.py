@@ -16,7 +16,7 @@
     * ``PoolExhaustionProbe`` — временное снижение max_size пула до 0.
     * ``PartitionProbe`` — временное отключение health-check для пула.
 
-DECISION (per master prompt v8):
+DECISION:
     KEEP custom probes. Decision rationale:
     - 4 probe types integrated with project-specific concerns
       (pool exhaustion, partition simulation)

@@ -1,13 +1,13 @@
 """Info introspection commands для ``manage.py``.
 
-P1 CLI decomposition (v4 §10 P1, 2026-09-24): извлечено из ``manage.py``
+Извлечено из ``manage.py``
 для bounded maintainability — каждая Typer-команда должна иметь один
 canonical placement. ``routes``, ``actions``, ``services`` — read-only
 introspection, нет side effects.
 
-Per v4 §10 P1 «CLI decomposition»: «декомпозировать manage.py малыми
-командами на уже используемом Typer/Rich, сохраняя CLI contract и help
-snapshots. Не создавать второй CLI».
+Принцип: ``manage.py`` декомпозирован малыми командами на уже используемом
+Typer/Rich, с сохранением CLI contract и help snapshots. Второй CLI не
+создаётся.
 
 CLI contract (preserved 100%):
 - ``python manage.py routes`` — список зарегистрированных DSL routes.
@@ -63,7 +63,7 @@ def actions(
 
     В strict-режиме дополнительно аудитирует ``ActionSpec``-инстансы и
     завершает процесс с кодом 1 при наличии неявного ``action_id``
-    (Wave B — переход к обязательной декларации).
+    (переход к обязательной декларации).
     """
     bootstrap()
     from src.backend.dsl.commands.registry import action_handler_registry

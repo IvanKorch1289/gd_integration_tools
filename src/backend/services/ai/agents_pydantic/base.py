@@ -157,7 +157,7 @@ class BasePydanticAgent[ResultT: BaseModel]:
     def _ensure_gateway(self) -> Any:
         if self._gateway is not None:
             return self._gateway
-        # (V2 P0 #1): pre-flight enforcement check.
+        # pre-flight enforcement check.
         # Bypass через LiteLLMGateway запрещён. Если ai_gateway_enforce=False
         # — бросаем AIGatewayEnforcementRequiredError.
         from src.backend.core.ai.errors import AIGatewayEnforcementRequiredError

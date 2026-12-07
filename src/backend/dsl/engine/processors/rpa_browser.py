@@ -16,7 +16,7 @@
 tracing-on-failure: при exception пишется screenshot + page.content()
 в exchange.properties для диагностики.
 
-Capability-gate (S202 audit closure, D-4): каждый процессор объявляет
+Capability-gate (audit closure, D-4): каждый процессор объявляет
 ``required_capability`` в формате ``rpa.browser.<verb>`` (per
 ``docs/rpa/RPA_GUIDE.md`` vocabulary) и вызывает ``auth_check`` в
 начале ``process()``. При отсутствии capability — fail-closed через

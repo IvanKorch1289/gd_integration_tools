@@ -1,7 +1,7 @@
 """Semver-совместимость plugin.toml — runtime-проверка.
 
 Назначение:
-    Централизованная проверка версии плагина (V11.1 contract, R-V15-1):
+    Централизованная проверка версии плагина (contract, R-V15-1):
     - name/version/requires_core обязательны и семантически верны;
     - is_compatible проверяет requires_core относительно версии ядра
       через PEP 440 SpecifierSet (packaging);

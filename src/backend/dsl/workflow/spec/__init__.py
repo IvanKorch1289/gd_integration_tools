@@ -24,7 +24,7 @@ from src.backend.dsl.workflow.spec.activity_declarations import (
 from src.backend.dsl.workflow.spec.advanced_declarations import (
     AgentInvokeDeclaration,
     CheckpointDeclaration,
-    ContinueAsNewDeclaration,  # P1-W1 fix (audit 2026-08-18)
+    ContinueAsNewDeclaration,  #
     EscalateDeclaration,
     GuardrailDeclaration,
     ReflectDeclaration,

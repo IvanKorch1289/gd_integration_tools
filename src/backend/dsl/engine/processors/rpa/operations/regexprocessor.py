@@ -26,8 +26,8 @@ class RegexProcessor(BaseProcessor):
         pattern: regex pattern.
         action: ``extract`` / ``replace`` / ``match``.
         replacement: для action="replace".
-        source: W34 — где читать input.
-        target: W34 — куда писать result.
+        source: где читать input.
+        target: куда писать result.
         name: имя процессора.
 
     """

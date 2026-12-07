@@ -1,4 +1,4 @@
-"""Regression test (P0-1, 2026-10-13): cve-gate excludes optional-extras.
+"""Regression test (2026-10-13): cve-gate excludes optional-extras.
 
 После переключения `make/security.mk:audit-deps` на
 `uv export --no-dev --no-all-extras` (вместо `uv pip freeze`)

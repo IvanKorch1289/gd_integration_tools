@@ -1,6 +1,6 @@
 """Profile-based маршрутизация логов в активные :class:`LogSink`-ы.
 
-(Roadmap V10): единая точка, через которую structlog отправляет
+Единая точка, через которую structlog отправляет
 event_dict во все настроенные backend-sinks (console / disk / Graylog).
 
 Состав:
@@ -182,7 +182,7 @@ def build_sinks_for_profile(
 ) -> list[LogSink]:
     """Построить список sink-ов согласно профилю запуска.
 
-    Маппинг (W2.5 DoD):
+    Маппинг:
 
     * ``dev_light`` → ``[ConsoleJsonLogSink]``;
     * ``dev`` → ``[ConsoleJsonLogSink, DiskRotatingLogSink]``;

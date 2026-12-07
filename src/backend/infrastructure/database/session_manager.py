@@ -182,7 +182,7 @@ class DatabaseSessionManager:
         self.session_maker = session_maker
         self.db_name = db_name
         self.logger = db_logger
-        # (V2 P0 #6 HIGH): wire up tenant auto-filter (was dead code since).
+        # wire up tenant auto-filter (was dead code before).
         # Listeners реєструються на класі ``Session`` (SessionEvents),
         # тому target аргумент ігнорується. Ідемпотентно через _INSTALLED.
         apply_tenant_filter()

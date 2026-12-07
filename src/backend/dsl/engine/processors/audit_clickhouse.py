@@ -1,4 +1,4 @@
-r"""DSL processor ``audit_clickhouse`` (V15 audit trail).
+r"""DSL processor ``audit_clickhouse`` (audit trail).
 
 Записывает security/business событие в ClickHouse audit trail
 через :class:`~src.backend.services.audit.ClickHouseAuditService`.
@@ -18,12 +18,6 @@ r"""DSL processor ``audit_clickhouse`` (V15 audit trail).
           payload:
             ip: ${headers.x-forwarded-for}
 
-Использование в Python-builder::
-
-    RouteBuilder("auth_login") \\
-        .from_("http:POST /api/v1/auth/login") \\
-        ...
-        # (builder-метод audit_clickhouse будет добавлен в Wave G)
 """
 
 from __future__ import annotations

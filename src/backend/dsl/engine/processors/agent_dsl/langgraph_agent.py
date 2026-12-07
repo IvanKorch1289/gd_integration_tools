@@ -76,7 +76,7 @@ class LangGraphAgentProcessor(BaseAIProcessor):
         if not await self.auth_check(exchange, action="execute"):
             return
 
-        # Cycle 4c swarm (AI-5 hardening): cap query length to prevent
+        # (AI-5 hardening): cap query length to prevent
         # prompt-injection abuse via oversized query.
         if self.query and len(self.query) > 4000:
             # Use module-level canonical logger.

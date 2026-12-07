@@ -43,7 +43,7 @@ def test_resolve_route_path_missing_raises() -> None:
 
 
 def test_simulate_deterministic_for_same_seed(tmp_path: Path) -> None:
-    """W6 audit: «gd route simulate — deterministic clock/UUID/random seed».
+    """«gd route simulate — deterministic clock/UUID/random seed».
 
     Same seed → same total duration. Проверяет что simulate НЕ
     зависит от wall-clock time (нет time.time() / datetime.now() в random path).
@@ -79,7 +79,7 @@ def test_simulate_deterministic_for_same_seed(tmp_path: Path) -> None:
 
 
 def test_simulate_no_wall_clock_dependency(tmp_path: Path) -> None:
-    """W6 audit: simulate MUST NOT depend on wall-clock time.
+    """Simulate MUST NOT depend on wall-clock time.
 
     Проверяет что между двумя runs с PAUSE нет drift — deterministic seed
     гарантирует identical output даже с задержкой между runs.

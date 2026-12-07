@@ -1,4 +1,4 @@
-"""Тесты :class:`RotationScheduler` (V15 S3 DoD)."""
+"""Тесты :class:`RotationScheduler`."""
 
 from __future__ import annotations
 

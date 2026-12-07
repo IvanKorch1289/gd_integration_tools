@@ -1,4 +1,4 @@
-"""TaskRegistry — central control над фоновыми ``asyncio.Task`` (V15 R-V15-11).
+"""TaskRegistry — central control над фоновыми ``asyncio.Task`` (R-V15-11).
 
 Назначение:
 

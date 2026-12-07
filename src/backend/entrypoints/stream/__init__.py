@@ -3,7 +3,7 @@
 * :mod:`subscribers` — обработчики ``ActionCommandSchema`` (legacy путь
   через ``action_handler_registry``).
 * :mod:`invoker_subscribers` — обработчики :class:`InvocationRequest`
-  через :class:`Invoker` (W22 этап B).
+  через :class:`Invoker`.
 """
 
 from __future__ import annotations

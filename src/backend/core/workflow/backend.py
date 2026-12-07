@@ -1,6 +1,6 @@
 """ADR-045 — `WorkflowBackend` Protocol + Pydantic-модели.
 
-Wave C scaffold: контракт workflow-движка для ядра. Конкретные
+Scaffold: контракт workflow-движка для ядра. Конкретные
 реализации (`TemporalWorkflowBackend`, `PgRunnerWorkflowBackend`)
 живут в `infrastructure/workflow/` и подключаются через DI.
 

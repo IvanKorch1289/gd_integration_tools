@@ -1,4 +1,4 @@
-"""Wave B — Integration-тесты DSLYamlWatcher поверх ``watchfiles.awatch``."""
+"""Integration-тесты DSLYamlWatcher поверх ``watchfiles.awatch``."""
 
 from __future__ import annotations
 

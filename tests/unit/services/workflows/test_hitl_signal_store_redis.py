@@ -1,4 +1,4 @@
-"""Unit-тесты для RedisHitlSignalStore (S207).
+"""Unit-тесты для RedisHitlSignalStore.
 
 Использует mock redis.asyncio.Redis (без fakeredis — упрощает setup).
 Mock реализует минимальный subset: hset/hget/hgetall + pipeline WATCH/MULTI.
@@ -51,7 +51,7 @@ class _FakeRedis:
 
 
 class TestRedisHitlSignalStore:
-    """S207: bounded tests для RedisHitlSignalStore."""
+    """Bounded tests для RedisHitlSignalStore."""
 
     async def test_put_and_get_roundtrip(self) -> None:
         client = _FakeRedis()

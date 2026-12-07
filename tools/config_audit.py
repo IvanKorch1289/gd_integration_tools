@@ -1,4 +1,4 @@
-"""Двусторонний аудит конфигурации (W20.1+W20.2) + CI-гейт (Q16).
+"""Двусторонний аудит конфигурации + CI-гейт (Q16).
 
 Сверяет YAML-конфигурацию (``config_profiles/base.yml`` + overlay активного
 профиля) с моделями ``BaseSettingsWithLoader`` из ``src/backend/core/config/``.

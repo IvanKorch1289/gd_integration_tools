@@ -10,8 +10,8 @@ Modules:
 - :mod:`formatter` — :class:`FormatterProcessor`
 - :mod:`debounce` — :class:`DebounceProcessor`
 
-Ponytail: Phase 1 = re-export из legacy godfile (zero-risk).
-Phase 2 = физическое разделение в thematic files.
+Ponytail: сначала re-export из legacy godfile (zero-risk), затем
+физическое разделение в thematic files.
 """
 
 from __future__ import annotations

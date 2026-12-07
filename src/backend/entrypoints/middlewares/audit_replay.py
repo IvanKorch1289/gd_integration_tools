@@ -106,7 +106,7 @@ class AuditReplayMiddleware:
             request_body_bytes = await self._collect_body(receive)
 
         # Re-inject body для downstream через replay_receive closure.
-        # Prod-fix 2026-09-09 (M6-#3): replay ИДЕМПОТЕНТЕН — один-shot +
+        # Prod-fix 2026-09-09: replay ИДЕМПОТЕНТЕН — один-shot +
         # http.disconnect ломал цепочку из нескольких потребителей
         # (последний — FastAPI-парсер — получал disconnect → 422).
         body_replayed = False
@@ -151,7 +151,7 @@ class AuditReplayMiddleware:
     async def _collect_body(receive: Receive) -> bytes:
         """Collect body chunks через receive() (helper).
 
-        Prod-fix 2026-09-09 (M6-#3): каждый chunk ждём с bounded timeout.
+        Prod-fix 2026-09-09: каждый chunk ждём с bounded timeout.
         Если body уже потреблён выше по цепочке (например, промежуточным
         logging/otel middleware), повторный receive() блокируется до
         http.disconnect клиента — на /auth/login это выглядело как

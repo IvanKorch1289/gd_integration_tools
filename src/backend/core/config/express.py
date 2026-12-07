@@ -13,7 +13,7 @@ __all__ = ("ExpressSettings", "express_settings")
 class ExpressSettings(BaseBotChannelSettings):
     """eXpress messenger BotX API настройки.
 
-    Наследует от ``BaseBotChannelSettings`` (W15.2): общие поля канала
+    Наследует от ``BaseBotChannelSettings``: общие поля канала
     (``enabled``, ``bot_id``, ``secret_key``, ``callback_url``,
     таймауты, retry) приходят из иерархии. Express-specific остаются
     здесь: ``botx_url`` (URL BotX), ``botx_host`` (aud в JWT),

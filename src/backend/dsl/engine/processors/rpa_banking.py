@@ -48,7 +48,7 @@ class CitrixSessionProcessor(BaseProcessor):
     ``rpa_session_id`` в properties. Фактическое действие появится после
     подключения citrix-клиента через DI-провайдер.
 
-    S202 audit fix: required_capability + auth_check для enforce.
+    required_capability + auth_check для enforce.
     """
 
     required_capability: ClassVar[str | None] = "rpa.citrix.invoke"
@@ -69,7 +69,7 @@ class CitrixSessionProcessor(BaseProcessor):
         self.session_id = session_id
 
     async def process(self, exchange: Exchange[Any], context: ExecutionContext) -> None:
-        """S202: capability gate через auth_check."""
+        """Capability gate через auth_check."""
         if not await self.auth_check(exchange, action="invoke"):
             return
         exchange.set_property("rpa_backend", "citrix")
@@ -91,7 +91,7 @@ class TerminalEmulator3270Processor(BaseProcessor):
     не подключается к мейнфрейму, а лишь фиксирует ``rpa_backend="3270"`` /
     ``rpa_host`` / ``rpa_port`` в properties.
 
-    S202 audit fix: required_capability + auth_check для enforce.
+    required_capability + auth_check для enforce.
     """
 
     # Прежнее имя — ``rpa.3270.invoke``: сегмент не может начинаться с цифры
@@ -107,7 +107,7 @@ class TerminalEmulator3270Processor(BaseProcessor):
         self.action = action
 
     async def process(self, exchange: Exchange[Any], context: ExecutionContext) -> None:
-        """S202: capability gate через auth_check."""
+        """Capability gate через auth_check."""
         if not await self.auth_check(exchange, action="invoke"):
             return
         exchange.set_property("rpa_backend", "3270")
@@ -135,7 +135,7 @@ class AppiumMobileProcessor(BaseProcessor):
     приложение, а лишь фиксирует ``rpa_backend="appium"`` / ``appium_platform``
     / ``appium_app`` / ``rpa_operation`` в properties.
 
-    S202 audit fix: required_capability + auth_check для enforce.
+    required_capability + auth_check для enforce.
     """
 
     required_capability: ClassVar[str | None] = "rpa.appium.invoke"
@@ -150,7 +150,7 @@ class AppiumMobileProcessor(BaseProcessor):
         self.operation = operation
 
     async def process(self, exchange: Exchange[Any], context: ExecutionContext) -> None:
-        """S202: capability gate через auth_check."""
+        """Capability gate через auth_check."""
         if not await self.auth_check(exchange, action="invoke"):
             return
         exchange.set_property("rpa_backend", "appium")
@@ -182,7 +182,7 @@ class EmailDrivenProcessor(BaseProcessor):
     ``email_subject_filter`` / ``email_extract`` / ``rpa_action`` в
     properties; чтение выполняет сервисный клиент.
 
-    S202 audit fix: required_capability + auth_check для enforce.
+    required_capability + auth_check для enforce.
     """
 
     required_capability: ClassVar[str | None] = "rpa.email.extract"
@@ -200,7 +200,7 @@ class EmailDrivenProcessor(BaseProcessor):
         self.extract = extract
 
     async def process(self, exchange: Exchange[Any], context: ExecutionContext) -> None:
-        """S202: capability gate через auth_check."""
+        """Capability gate через auth_check."""
         if not await self.auth_check(exchange, action="extract"):
             return
         exchange.set_property("email_mailbox", self.mailbox)
@@ -230,7 +230,7 @@ class KeystrokeReplayProcessor(BaseProcessor):
     воспроизводит сценарий, а лишь фиксирует ``rpa_backend="keystroke"`` /
     ``keystroke_script`` в properties.
 
-    S202 audit fix: required_capability + auth_check для enforce.
+    required_capability + auth_check для enforce.
     """
 
     required_capability: ClassVar[str | None] = "rpa.keystroke.replay"
@@ -241,7 +241,7 @@ class KeystrokeReplayProcessor(BaseProcessor):
         self.script_name = script_name
 
     async def process(self, exchange: Exchange[Any], context: ExecutionContext) -> None:
-        """S202: capability gate через auth_check."""
+        """Capability gate через auth_check."""
         if not await self.auth_check(exchange, action="replay"):
             return
         exchange.set_property("rpa_backend", "keystroke")

@@ -1,4 +1,4 @@
-"""Юнит-тесты Clock Protocol (W14 pre-step C.0).
+"""Юнит-тесты Clock Protocol (pre-step C.0).
 
 Покрывает:
 

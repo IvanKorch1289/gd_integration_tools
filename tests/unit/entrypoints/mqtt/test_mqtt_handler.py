@@ -167,7 +167,7 @@ class TestMqttHandler:
         mock_client.publish.assert_awaited_once()
 
 
-# ── W3 (ledger): per-message timeout + bounded concurrency ──────────
+# ── per-message timeout + bounded concurrency ──────────
 
 
 @pytest.fixture

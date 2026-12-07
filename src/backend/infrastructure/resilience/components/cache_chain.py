@@ -1,4 +1,4 @@
-"""Wiring W26.4: Redis → Memcached → memory.
+"""Wiring: Redis → Memcached → memory.
 
 Контракт callable: ``async def cache_get(key: str) -> bytes | None``.
 

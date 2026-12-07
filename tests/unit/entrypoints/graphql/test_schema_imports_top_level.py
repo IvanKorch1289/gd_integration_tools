@@ -58,7 +58,7 @@ def test_top_level_dsl_imports() -> None:
     """Top-level imports section содержит 4 canonical dsl modules.
 
     D-AUDIT-915 fix: schema.py grew with docstring (
-    P2-4 DECISION block ~30 lines). Тест больше не привязан к "first
+    DECISION block ~30 lines). Тест больше не привязан к "first
     30 lines"; проверяет наличие 4 canonical dsl imports в любом месте
     top-level (module-level) источника. Lazy imports в функциях НЕ
     считаются.

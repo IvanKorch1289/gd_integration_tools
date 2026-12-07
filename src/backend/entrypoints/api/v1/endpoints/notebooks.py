@@ -1,9 +1,9 @@
-"""REST API для notebooks (мигрировано на ActionRouterBuilder в W26.5).
+"""REST API для notebooks (ActionRouterBuilder).
 
 Эндпоинты ``/api/v1/notebooks/*`` — CRUD + история версий + restore.
 Backend — ``NotebookService`` (Mongo с fallback на in-memory).
 
-После W26.5: маршруты регистрируются декларативно через ActionSpec;
+Маршруты регистрируются декларативно через ActionSpec;
 прямых ``@router.get/.post`` нет — каждый action идёт через
 ``ActionRouterBuilder`` и доступен по единому контракту action-bus.
 """

@@ -1,6 +1,6 @@
-"""Meta-test: check_dsl_processors_imports --strict gate (v6 W4 / 25.09 audit).
+"""Meta-test: check_dsl_processors_imports --strict gate.
 
-Per v6 §10 W4 + 25.09 audit: «Добавить AST-gate, запрещающий новые импорты
+25.09 audit: «Добавить AST-gate, запрещающий новые импорты
 src.backend.dsl.processors». Этот gate предотвращает появление нового долга
 после миграции 3 legacy mixin (PlanExecute, ReflectionLoop, RouterSpecialist)
 в canonical ``dsl.engine.processors``.
@@ -32,7 +32,7 @@ def _run_gate(args: list[str]) -> subprocess.CompletedProcess[str]:
 
 
 def test_strict_gate_passes_when_no_violations() -> None:
-    """v6 W4: gate exits 0 когда нет violations вне allowlist."""
+    """gate exits 0 когда нет violations вне allowlist."""
     result = _run_gate(["--strict"])
     assert result.returncode == 0, (
         f"AST-gate FAILED (exit={result.returncode}) but expected PASS "
@@ -70,12 +70,12 @@ def test_strict_gate_fails_on_new_forbidden_import() -> None:
 def test_allowlist_is_empty_after_legacy_migration() -> None:
     """25.09 audit: 3 legacy mixin мигрированы в canonical — allowlist пуст.
 
-    Per v6 W4 + 25.09 audit: PlanExecute / ReflectionLoop / RouterSpecialist
-    mixin мигрированы из ``dsl/builders/base/__init__.py`` в canonical
-    ``dsl/engine/processors/<name>.py``. Allowlist обнулён.
+    PlanExecute / ReflectionLoop / RouterSpecialist
+        mixin мигрированы из ``dsl/builders/base/__init__.py`` в canonical
+        ``dsl/engine/processors/<name>.py``. Allowlist обнулён.
 
-    Если в будущем кто-то добавит новый импорт из legacy branch —
-    AST-gate поймает это через violations_count > 0.
+        Если в будущем кто-то добавит новый импорт из legacy branch —
+        AST-gate поймает это через violations_count > 0.
     """
     result = _run_gate(["--json"])
     assert result.returncode == 0

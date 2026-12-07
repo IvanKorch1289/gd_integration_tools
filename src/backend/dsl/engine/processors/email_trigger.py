@@ -1,4 +1,4 @@
-"""(V16.1 P1) — :class:`EmailTriggerProcessor`.
+"""EmailTriggerProcessor — адаптер для маршрутов с IMAP-источником.
 
 Адаптер процессор для маршрутов, у которых ``from`` — IMAP-источник
 (``EmailSource`` или ``ImapMonitor``-совместимый payload).

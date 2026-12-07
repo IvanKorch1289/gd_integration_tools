@@ -1,6 +1,6 @@
 """Verification test для BatchUpdateProcessor executemany behavior.
 
-Анализ P1-5 (comprehensive audit) утверждал:
+Анализ (comprehensive audit) утверждал:
 > "BatchUpdateProcessor — один UPDATE per item (цикл)"
 > "for item in batch: await session.execute(update_stmt, item)"
 

@@ -1,6 +1,6 @@
 """Back-compat shim — canonical class moved to core/observability/correlation.
 
-Phase 1a (infra analysis backlog): actual class definitions
+Actual class definitions
 moved to core (pure stdlib, no infrastructure dependencies). This
 file remains as a thin re-export so existing callers
 (``from src.backend.infrastructure.observability.correlation import ...``)

@@ -249,7 +249,7 @@ class CRUDMixin[ConcreteTable: BaseModel](AbstractRepository[ConcreteTable]):
     async def delete(self, session: AsyncSession, key: str, value: Any) -> int | None:
         """Удалить объект из таблицы по ключу и значению.
 
-        (V2 P0 N1): возвращает ID удалённого объекта (или None),
+         Возвращает ID удалённого объекта (или None),
         чтобы caller мог залогировать audit event. Раньше возвращал None
         → audit терял информацию что именно удалено.
 

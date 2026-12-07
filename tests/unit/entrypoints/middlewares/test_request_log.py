@@ -121,7 +121,7 @@ class TestInnerRequestLoggingMiddleware:
         self, middleware: InnerRequestLoggingMiddleware
     ) -> None:
         """Нет state['body'] → body НЕ потребляется из receive (канал для
-        FastAPI-парсера), логируется placeholder (prod-fix M6-#3)."""
+        FastAPI-парсера), логируется placeholder (prod-fix)."""
         middleware.log_body = True
         app = AsyncMock()
 

@@ -9,7 +9,7 @@ Provides:
 - ``InMemoryRefreshTokenStore`` implementation (test/dev)
 - Integration with existing ``RevocationStore``
 
-Phase 2c ships the foundation; Phase 3 implements rotation.
+Здесь только хранилище для rotation; сама rotation — в refresh-endpoint.
 
 Why rotation matters (OWASP):
 - Stolen refresh tokens can be reused for full token lifetime

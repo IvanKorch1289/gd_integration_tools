@@ -1,4 +1,4 @@
-"""REST-адаптер для :class:`Invoker` (W22.2).
+"""REST-адаптер для :class:`Invoker`.
 
 Единая точка входа для бизнес-команд через любой режим
 :class:`InvocationMode`:

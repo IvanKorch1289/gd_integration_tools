@@ -41,7 +41,7 @@ class Sprints2427Flags(BaseSettings):
         default=True,
         title="Presidio + ru NER PII layer (ADR-NEW-16)",
         description=(
-            "(gap-2026-05-22 P0-1, ADR-NEW-16). "
+            "(gap-2026-05-22, ADR-NEW-16). "
             "Активирует services/ai/pii/presidio_analyzer.py — Presidio AnalyzerEngine "
             "+ AnonymizerEngine + spaCy ru_core_news_lg + 4 custom recognizers (INN, "
             "СНИЛС, паспорт РФ, номер кредитного дела). При True get_ai_sanitizer_provider() "
@@ -55,7 +55,7 @@ class Sprints2427Flags(BaseSettings):
         default=True,
         title="NeMo Guardrails + Llama Guard 3 defense-in-depth (ADR-NEW-17)",
         description=(
-            "(gap-2026-05-22 P0-2, ADR-NEW-17). "
+            "(gap-2026-05-22, ADR-NEW-17). "
             "Активирует self-hosted defense-in-depth pipeline: NeMo Guardrails (Colang "
             "input rails, jailbreak detection, banking topic filter) + Llama Guard 3 "
             "output classifier (vLLM/TGI). Per-tenant policy через tenant_config.py. "
@@ -69,7 +69,7 @@ class Sprints2427Flags(BaseSettings):
         default=True,
         title="LangGraph PostgresCheckpointer + Mem0 unified memory (ADR-NEW-18)",
         description=(
-            "(gap-2026-05-22 P0-3, ADR-NEW-18). "
+            "(gap-2026-05-22, ADR-NEW-18). "
             "Активирует langgraph-checkpoint-postgres для durable graph-state "
             "MultiAgentSupervisor + Mem0 OSS на pgvector как unified long-term memory "
             "(поверх legacy LangMemService). При False — graph state in-memory, "
@@ -204,7 +204,6 @@ class Sprints2427Flags(BaseSettings):
         title="WorkflowBuilder.invoke_agent() — LangGraph через Temporal activity",
         description=(
             "(R-V15-9 «AI-функции через Workflow DSL»). "
-            "Owner: K2 DSL + К4 AI. "
             "При True WorkflowBuilder.invoke_agent(agent_name, durable=True) "
             "оборачивает LangGraph multi-agent supervisor в Temporal activity "
             "с LangGraph Checkpointer integration. При False — invoke_agent "

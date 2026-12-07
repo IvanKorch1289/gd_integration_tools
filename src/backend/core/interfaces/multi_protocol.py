@@ -1,6 +1,6 @@
 """Протоколы для entrypoints/*.
 
-Этот файл аналогичен ``integrations.py`` (W6.4), но описывает контракты,
+Этот файл аналогичен ``integrations.py``, но описывает контракты,
 требуемые в ``entrypoints/{cdc,email,express,graphql,grpc,mcp,scheduler,
 stream,streamlit,webhook,websocket}/*``.
 

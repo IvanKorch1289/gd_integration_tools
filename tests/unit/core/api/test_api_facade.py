@@ -29,7 +29,7 @@ class TestFacadeExists:
         with open("src/backend/core/api/__init__.py") as f:
             content = f.read()
         assert "__all__" in content
-        # Must include 4 new categories per Master Prompt
+        # Must include 4 new categories
         all_section = content[content.find("__all__") :]
         for required in [
             "get_scheduler_provider",  # DI providers

@@ -1,6 +1,6 @@
 """Unit-тесты scraping processors — _validate_url, ScrapeProcessor, PaginateProcessor, ApiProxyProcessor.
 
-S202 audit closure: все три процессора имеют ``required_capability =
+Все три процессора имеют ``required_capability =
 "rpa.http.request"`` (existing vocabulary). Capability-facade stub
 возвращает denied в unit-тестах, поэтому ``auth_check`` подменяется
 на no-op через ``_bypass_auth_check`` fixture. Round-trip тесты
@@ -23,7 +23,7 @@ from src.backend.dsl.engine.processors.scraping import (
     _validate_url,
 )
 
-# ── auth_check bypass (S202 audit pattern) ──
+# ── auth_check bypass (audit pattern) ──
 
 
 @pytest.fixture(autouse=True)
@@ -37,7 +37,7 @@ def _ex(body: Any = None, headers: dict[str, Any] | None = None) -> Exchange[Any
     return Exchange(in_message=Message(body=body, headers=headers or {}))
 
 
-# ── required_capability round-trip (S202 audit, D-4 closure) ─────────────
+# ── required_capability round-trip (audit, D-4 closure) ─────────────
 
 
 @pytest.mark.unit

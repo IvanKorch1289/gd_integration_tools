@@ -12,7 +12,7 @@
     * Cost tracking — best-effort через :class:`AgentMetricsService`
       (``record_cost``) и LiteLLM ``cost_calculator.completion_cost``.
 
-Capability (V11.1): ``image.generate.<provider>``.
+Capability: ``image.generate.<provider>``.
 
 Активация: ``feature_flags.voice_image_gen_enabled`` (default-OFF).
 """
@@ -75,7 +75,7 @@ class ImageResult:
 
 
 class LiteLLMImageGenerationService:
-    """Async-wrapper над ``litellm.image_generation()`` (K4 S7).
+    """Async-wrapper над ``litellm.image_generation()``.
 
     Args:
         default_model: Default-модель (``"dall-e-3"``, ``"dall-e-2"``,
@@ -85,7 +85,7 @@ class LiteLLMImageGenerationService:
         cost_tracking: Регистрировать стоимость через AgentMetricsService.
         capability_audit: Опциональный callable
             ``(capability_name, model)`` — вызывается перед каждым
-            :meth:`generate` (V11.1 audit-trail).
+            :meth:`generate` (audit-trail).
         enabled: Override feature-flag (для тестов). При None — читается
             из ``feature_flags.voice_image_gen_enabled``.
 
@@ -242,7 +242,7 @@ class LiteLLMImageGenerationService:
 
         chosen_model = model or self._default_model
 
-        # Capability-audit hook (V11.1) — best-effort.
+        # Capability-audit hook — best-effort.
         if self._capability_audit is not None:
             try:
                 self._capability_audit(self.capability, chosen_model)

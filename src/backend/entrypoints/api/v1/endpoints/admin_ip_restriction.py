@@ -19,7 +19,7 @@ from src.backend.core.security.ip_restriction_store import get_ip_restriction_st
 __all__ = ("router",)
 
 
-# S202 audit fix: IP-restriction CRUD — security-critical, require SUPER_ADMIN.
+# IP-restriction CRUD — security-critical, require SUPER_ADMIN.
 _IP_RESTRICTION_GUARD = Depends(
     require_admin((AdminRole.SUPER_ADMIN, AdminRole.TENANT_ADMIN))
 )

@@ -22,7 +22,7 @@ backed per-tenant/per-action policy (нужен atomic Lua INCR для fairness)
 4. Кастомный unified_rate_limiter — kept (multi-tenant, Redis Lua,
    per-action policy DSL, lazy proxy).
 
-Tracking: docs/roadmap/PRODUCTION_READINESS.md M2-#15.
+Tracking: docs/roadmap/PRODUCTION_READINESS.md.
 ADR candidate: docs/adr/0XXX-custom-rate-limiter-rationale.md (deferred).
 """
 
@@ -61,7 +61,7 @@ class RateLimitExceeded(Exception):
 class RateLimit:
     """Описание rate limit policy.
 
-    Параметр ``tenant_aware`` (V19): когда True, к Redis-ключу
+    Параметр ``tenant_aware``: когда True, к Redis-ключу
     добавляется сегмент ``tenant:<id>``, где ``<id>`` берётся из
     ``core.tenancy.current_tenant()`` (или ``_default_`` если контекст
     не установлен). Изолирует счётчики между арендаторами без изменения
@@ -116,7 +116,7 @@ class RedisRateLimiter:
         try:
             from src.backend.core.config.settings import settings
 
-            # Prod-Readiness 2026-09-09 (M6-#3): redis.enabled=False
+            # Prod-Readiness 2026-09-09: redis.enabled=False
             # (dev_light) — fail-open сразу, без попытки коннекта:
             # get_redis_client() вешал запрос на 30-90с (connect retry).
             if not bool(getattr(settings.redis, "enabled", True)):
@@ -184,7 +184,7 @@ def get_rate_limiter() -> RedisRateLimiter:
     return _instance
 
 
-# ──────────────────── Per-resource policies (S217) ────────────────────
+# ──────────────────── Per-resource policies ────────────────────
 
 
 @dataclass(slots=True)

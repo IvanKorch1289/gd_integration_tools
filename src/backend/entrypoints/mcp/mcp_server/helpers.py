@@ -48,7 +48,7 @@ def _action_input_schema_json(action_name: str) -> dict[str, Any] | None:
 def _register_single_tool(mcp: Any, action_name: str) -> None:
     """Регистрирует один action как MCP tool с input_schema из ActionSpec.
 
-    Wave D.4 / Track D AI: schema переехала из description в native
+    Track D AI: schema переехала из description в native
     параметр ``inputSchema`` FastMCP. При ``MCP_LEGACY_DESCRIPTION_SCHEMA=true``
     схема ДОПОЛНИТЕЛЬНО встраивается в description (graceful migration
     существующих клиентов). Поддержка native параметра feature-detected

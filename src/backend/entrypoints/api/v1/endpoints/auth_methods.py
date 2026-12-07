@@ -110,7 +110,7 @@ async def get_auth_methods() -> AuthMethodsResponse:
     # Password — всегда available per design (kept for backward compat)
     methods.append("password")
 
-    # Default: ldap if enabled (preferred per), else password
+    # Default: ldap if enabled (preferred), else password
     default_method = "ldap" if ldap_enabled else "password"
 
     deprecations: dict[str, str] = {}

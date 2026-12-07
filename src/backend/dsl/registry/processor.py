@@ -34,8 +34,6 @@ Override встроенного процессора (требуется capabil
     class CustomHttpCallProcessor(BaseProcessor):
         ...
 
-См. план: ``/home/user/.claude/plans/replicated-seeking-panda.md``
-(раздел A5/Stage 3).
 """
 
 from __future__ import annotations

@@ -23,8 +23,8 @@
       нет во входном словаре (compat_checker должен такие случаи
       ловить заранее, но resolver защитный layer).
 
-Связанные ADR: ADR-042 (V11 манифест), ADR-043 (capability-gate),
-PLAN.md V22 раздел (L8-P1-1).
+Связанные ADR: ADR-042 (манифест), ADR-043 (capability-gate).
+
 """
 
 from __future__ import annotations

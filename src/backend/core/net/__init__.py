@@ -1,7 +1,7 @@
 """Сетевые утилиты ядра.
 
 Содержит :class:`OutboundHttpClient` — единственный санкционированный
-способ исходящих ``:external`` HTTP-запросов (V15 R-V15-5). Все
+способ исходящих ``:external`` HTTP-запросов (R-V15-5). Все
 ``httpx.AsyncClient`` напрямую с capability-меткой ``:external``
 запрещены — ловит CI-gate ``tools/check_waf_coverage.py``.
 """

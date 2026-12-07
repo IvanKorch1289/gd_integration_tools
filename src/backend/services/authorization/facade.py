@@ -171,7 +171,7 @@ class AuthorizationFacade:
         if auth_result is not None and not auth_result.allowed:
             return auth_result
 
-        # S202 audit fix: require authentication — anonymous requests denied.
+        # Require authentication — anonymous requests denied.
         # Если ни token, ни cookie, ни capability не заданы — reject.
         if auth_result is None and not required_capability:
             return AuthDecision(
@@ -367,9 +367,9 @@ class AuthorizationFacade:
     async def _check_cookie_session(
         self, session_id: str, required_capability: str | None = None
     ) -> AuthDecision:
-        """Cookie session verification (S202 audit fix).
+        """Cookie session verification (audit fix).
 
-        Stub возвращал всегда False. S202: реализует Redis-backed
+        Stub возвращал всегда False. Реализует Redis-backed
         session lookup. Sessions хранятся как JSON под ключом
         ``session:{session_id}`` с TTL.
 

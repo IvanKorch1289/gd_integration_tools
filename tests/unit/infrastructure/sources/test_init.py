@@ -1,6 +1,6 @@
 """Unit-тесты ``infrastructure.sources`` — coverage ratchet.
 
-infrastructure/sources/__init__.py — W23 source backends facade:
+infrastructure/sources/__init__.py — source backends facade:
 re-exports ``build_source`` (factory) + ``FileWatcherSource`` + ``FileEvent``.
 13 statements, 0% coverage.
 
@@ -36,7 +36,7 @@ class TestSourcesFacadeAllExports:
         assert len(sources.__all__) == 3
 
     def test_module_docstring_present(self) -> None:
-        """Module docstring описывает W23 source backends."""
+        """Module docstring описывает source backends."""
         assert sources.__doc__ is not None
         assert "W23" in sources.__doc__ or "source" in sources.__doc__.lower()
 

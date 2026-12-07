@@ -14,7 +14,7 @@ from typing import Any
 
 Actions: dq.check, dq.schema_infer, dq.stats, dq.rules
 
-cycle-8/D-AUDIT-803: DQSeverity/DQViolation/DQCheckResult/DQRule consolidated
+D-AUDIT-803: DQSeverity/DQViolation/DQCheckResult/DQRule consolidated
 в __init__.py (canonical). Здесь только runtime use через post-load injection
 (см. __init__.py).
 """

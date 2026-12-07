@@ -1,4 +1,4 @@
-"""Unit-тесты `tools/migrate_workflow_v11.py` (Wave D.3)."""
+"""Unit-тесты `tools/migrate_workflow_v11.py`."""
 
 from __future__ import annotations
 

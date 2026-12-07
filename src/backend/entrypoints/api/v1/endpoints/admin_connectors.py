@@ -202,7 +202,7 @@ def _resolve_config_store_or_503() -> Any:
 
     Вместо прямого импорта ``infrastructure.repositories...``
     используется ``core.di.providers.get_connector_config_store_provider``
-    (paттерн W6.4 — provider уже существует).
+    (paттерн — provider уже существует).
     """
     try:
         from src.backend.core.di.providers import get_connector_config_store_provider
@@ -224,7 +224,7 @@ def _get_facade() -> _AdminConnectorsFacade:
 # --- Router ----------------------------------------------------------------
 
 
-# S202 audit fix: connector reload/config CRUD — require admin role.
+# Connector reload/config CRUD — require admin role.
 _CONNECTORS_GUARD = Depends(require_admin((AdminRole.OPERATOR, AdminRole.SUPER_ADMIN)))
 router = APIRouter(tags=["Admin · Infrastructure"], dependencies=[_CONNECTORS_GUARD])
 builder = ActionRouterBuilder(router)

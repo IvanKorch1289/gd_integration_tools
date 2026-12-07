@@ -1,6 +1,6 @@
 """Eip/flow_control subpackage — split 433 LOC god-file.
 
-Phase 2 done: все 7 классов вынесены в отдельные файлы.
+Все 7 классов вынесены в отдельные файлы.
 
 Modules:
 - :mod:`wire_tap` — :class:`WireTapProcessor`

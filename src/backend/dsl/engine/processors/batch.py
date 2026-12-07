@@ -400,7 +400,7 @@ class BatchInsertProcessor(BaseProcessor):
 class BatchUpdateProcessor(BaseProcessor):
     """Batch UPDATE через SQLAlchemy core (executemany per column-group).
 
-    Docstring clarification (vs analysis P1-5 claim "один UPDATE per item").
+    Docstring clarification.
 
     Реально:
     * Items группируются по ``frozenset(update_columns)`` (идентичный
@@ -413,7 +413,7 @@ class BatchUpdateProcessor(BaseProcessor):
 
     Сравнение с ошибочным утверждением:
     * ~~"for item in batch: await session.execute(update_stmt, item)"~~
-      (анализ P1-5, **НЕ соответствует коду**);
+      (анализ, **НЕ соответствует коду**);
     * Реально: groups.items() → executemany per group.
 
     ADR-0418: capability-гейт (``db.write``), квотирование идентификаторов,

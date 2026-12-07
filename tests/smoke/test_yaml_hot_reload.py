@@ -1,4 +1,4 @@
-"""Wave B — smoke-тест hot-reload DSL YAML routes (через ``watchfiles``).
+"""Smoke-тест hot-reload DSL YAML routes (через ``watchfiles``).
 
 Тест моделирует реальный сценарий: пользователь кладёт YAML в watch-каталог,
 watcher регистрирует route через ``RouteRegistry``; затем YAML удаляется —

@@ -1,4 +1,4 @@
-"""RedisHitlSignalStore — Redis-backed реализация :class:`HitlSignalStore` (S207).
+"""RedisHitlSignalStore — Redis-backed реализация :class:`HitlSignalStore`.
 
 Закрывает Gap#2: HITL cross-instance coordination. Раньше единственной
 реализацией был :class:`InMemoryHitlSignalStore` — работал только в
@@ -68,7 +68,7 @@ class HITLWatchContentionError(RuntimeError):
 
 
 class RedisHitlSignalStore:
-    """S207: Redis-backed реализация :class:`HitlSignalStore` для multi-instance.
+    """Redis-backed реализация :class:`HitlSignalStore` для multi-instance.
 
     State layout:
         Redis hash ``hitl:signals``: field=signal_id, value=JSON (signal dict).

@@ -126,7 +126,7 @@ async def _register_outbox_dispatcher(app: FastAPI) -> None:
                 return "kafka"  # default (legacy worker)
 
             async def _pending_source(limit: int) -> _Sequence[OutboxEvent]:
-                """Adapter: claim_pending (W1) → OutboxEvent list.
+                """Adapter: claim_pending → OutboxEvent list.
 
                 Использует claim_pending (advisory lock +
                 FOR UPDATE SKIP LOCKED) → multi-instance safe.

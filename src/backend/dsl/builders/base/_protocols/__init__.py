@@ -1,17 +1,17 @@
-"""RouteBuilder Protocol-контракты (S3-3 / M2-#21, split).
+"""RouteBuilder Protocol-контракты (split).
 
 Protocol interfaces documenting RouteBuilder contract.
 These are NOT the composition refactor (which would break 200+ tests
 and require multi-week migration), but they document the public API
 surface that a future CompositionRouteBuilder must satisfy.
 
-Migration path (per Master Prompt P4-#4):
+Migration path:
 1. Protocol definitions (this commit) -- documents contract.
 2. CompositionRouteBuilder alongside RouteBuilder -- parallel impl.
 3. Gradual migration of callers from RouteBuilder to CompositionRouteBuilder.
 4. Eventually RouteBuilder becomes a thin wrapper or is removed.
 
-S3-3 (ledger): вынесены из ``__init__.py`` (1422 LOC god-module) — протоколы
+(ledger): вынесены из ``__init__.py`` (1422 LOC god-module) — протоколы
 ~1080 LOC чистой декларации без логики. ``__init__`` ре-экспортирует все
 имена (back-compat: cycle_31 тесты импортируют их из ``base``).
 
@@ -30,7 +30,7 @@ mixin/категории, чтобы:
 1) downstream code мог type-check против ``RouteBuilder`` через ``isinstance``
    (runtime_checkable);
 2) документация категоризирует 76 mixin-методов для IDE/help;
-3) CompositionRouteBuilder (master prompt P4-#4 migration path) имеет
+3) CompositionRouteBuilder (migration path) имеет
    explicit surface для постепенного внедрения.
 
 Convention: имя ``_<Категория>_Protocol``, ``@_runtime_checkable``, docstring

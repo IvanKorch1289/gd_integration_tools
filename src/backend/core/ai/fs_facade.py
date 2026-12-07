@@ -1,6 +1,6 @@
-"""AIFsFacade — единственный санкционированный FS-вход для AI (V15 R-V15-4).
+"""AIFsFacade — единственный санкционированный FS-вход для AI (R-V15-4).
 
-Контракт (по ADR R-V15-4 + W22):
+Контракт:
 
 * ``read(path)`` — capability ``fs.read.<path>``; возвращает bytes;
 * ``create_new(handle, relative_path, content)`` — capability
@@ -34,7 +34,7 @@ CapabilityChecker = Callable[[str, str, str | None], None]
 
 
 class AIFsFacade:
-    """Безопасный FS-вход для AI-плагинов (V15 R-V15-4).
+    """Безопасный FS-вход для AI-плагинов (R-V15-4).
 
     Args:
         workspace_manager: Менеджер выданных workspaces.
@@ -117,7 +117,7 @@ class AIFsFacade:
     async def read_as_markdown(
         self, path: str | Path, mime: str | None = None
     ) -> tuple[str, dict[str, object]]:
-        """Прочитать файл и сконвертировать в Markdown (V15 R-V15-4 + S5 hotfix).
+        """Прочитать файл и сконвертировать в Markdown (R-V15-4).
 
         Делегирует в ``document_parsers.parse_document`` — markitdown как
         primary, legacy (pypdf/docx/UTF-8) как fallback. Контролирует две

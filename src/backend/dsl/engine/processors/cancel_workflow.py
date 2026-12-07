@@ -5,7 +5,7 @@ r"""DSL processor ``cancel_workflow``.
 :class:`WorkflowAuditSink` (event_type=``workflow.cancel``) для
 последующего анализа в admin-инвентаре (`/admin/workflow-audit`).
 
-Контракт (V15):
+Контракт:
 
 * ``workflow_id`` либо литерал (для admin-action из YAML), либо
   Ref-нотация ``"${body.invocation_id}"`` (резолвится через

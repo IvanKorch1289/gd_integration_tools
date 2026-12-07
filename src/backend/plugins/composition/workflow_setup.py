@@ -233,7 +233,7 @@ def _register_descriptor(decl: WorkflowDeclaration, *, route_id: str) -> None:
     # заменяется новым, иначе register() бросил бы ValueError.
     workflow_registry.unregister(decl.name)
     workflow_registry.register(descriptor, route_id=route_id)
-    # P0-NEW-3: register_spec обязателен после register
+    # register_spec обязателен после register
     # (workflow/registry.py:103). Но spec-реестр принимает только
     # ``WorkflowSpec`` (pg-runner-модель) — YAML-декларации Temporal
     # исполняются worker'ом, а не DSLStepExecutor'ом, поэтому

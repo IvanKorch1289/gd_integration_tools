@@ -71,7 +71,7 @@ Integration: ``src/backend/services/audit/workflow_audit_sink.py`` может
 использовать ``HashChainLedger`` для добавления integrity layer поверх
 ClickHouse storage. Production deployment: каждая критическая операция
 (``plugin install``, ``route change``, ``impersonation``, ``secret rotation``,
-``feature flag toggle``, ``DLQ replay`` per) должна писать в
+``feature flag toggle``, ``DLQ replay``) должна писать в
 hash chain ledger.
 """
 

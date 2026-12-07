@@ -1,4 +1,4 @@
-"""Wave C scaffold tests: контракт ``WorkflowBackend`` + ``FakeWorkflowBackend``."""
+"""Scaffold tests: контракт ``WorkflowBackend`` + ``FakeWorkflowBackend``."""
 
 from __future__ import annotations
 

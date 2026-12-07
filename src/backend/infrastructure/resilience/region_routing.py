@@ -222,5 +222,5 @@ class RegionRouter:
 
 
 # RegionHealthChecker extracted to region_health.py
-# (per master prompt v8 P2-6 — Strategy pattern split). Re-export
+# (Strategy pattern split). Re-export
 # здесь для backward-compat.

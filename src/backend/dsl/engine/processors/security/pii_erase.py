@@ -256,7 +256,7 @@ class PiiEraseProcessor(BaseProcessor):
         )
 
     async def _delete_vectors(self, erasure_id: str) -> int:
-        """S214: bulk delete Qdrant vectors по ``scope`` filter.
+        """Bulk delete Qdrant vectors по ``scope`` filter.
 
         Использует :meth:`BaseVectorStore.delete_where` (Qdrant native).
         При hard_delete=True — DELETE; иначе — no-op (anonymize обрабатывается
@@ -303,7 +303,7 @@ class PiiEraseProcessor(BaseProcessor):
             raise
 
     async def _anonymize_db(self, erasure_id: str) -> int:
-        """S214: anonymize records в основной DB (PostgreSQL/MongoDB).
+        """Anonymize records в основной DB (PostgreSQL/MongoDB).
 
         При ``hard_delete=True`` — выполняет DELETE FROM <entity_table>
         WHERE entity_id = :scope_id.

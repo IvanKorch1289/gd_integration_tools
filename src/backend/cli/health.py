@@ -1,12 +1,12 @@
 """Health introspection commands для ``manage.py``.
 
-P1 CLI decomposition W3 (v4 §10 P1, 2026-09-24): извлечено из ``manage.py``
+Извлечено из ``manage.py``
 для bounded maintainability. ``health`` + ``breakers`` — read-only
 introspection, нет side effects.
 
-Per v4 §10 P1 «CLI decomposition»: «декомпозировать manage.py малыми
-командами на уже используемом Typer/Rich, сохраняя CLI contract и help
-snapshots. Не создавать второй CLI».
+Принцип: ``manage.py`` декомпозирован малыми командами на уже используемом
+Typer/Rich, с сохранением CLI contract и help snapshots. Второй CLI не
+создаётся.
 
 CLI contract (preserved 100%):
 - ``python manage.py health`` — OK/FAIL каждого компонента (redis, db).
@@ -16,7 +16,7 @@ NOT @app.command() decorated здесь — manage.py imports + decorates для
 сохранения CLI contract (top-level команды).
 
 Diagnostic command (``diagnose``) ОСТАЁТСЯ в manage.py — он big enough
-(140 LOC, multi-domain aggregates) для отдельной wave — W4 candidate.
+(140 LOC, multi-domain aggregates) для отдельной wave — candidate.
 """
 
 from __future__ import annotations

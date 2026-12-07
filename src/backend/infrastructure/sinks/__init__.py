@@ -1,4 +1,4 @@
-"""Реализации :class:`~src.core.interfaces.sink.Sink` (Roadmap V10).
+"""Реализации :class:`~src.core.interfaces.sink.Sink`.
 
 Симметрия Source ↔ Sink (10 типов с S3):
 

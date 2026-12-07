@@ -25,7 +25,7 @@ def load_pipeline_from_yaml(
 ) -> Pipeline:
     """Парсит YAML-строку в Pipeline.
 
-    Если в spec'е указан ``apiVersion`` отличный от текущего (W25.3
+    Если в spec'е указан ``apiVersion`` отличный от текущего (
     ``CURRENT_VERSION``), перед сборкой spec прогоняется через
     зарегистрированные миграции (см. ``src/dsl/versioning``).
 

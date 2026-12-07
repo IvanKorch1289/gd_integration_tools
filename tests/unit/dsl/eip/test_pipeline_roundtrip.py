@@ -85,7 +85,7 @@ def test_pipeline_route_id_preserved() -> None:
 def test_processors_without_to_spec_are_dropped_silently() -> None:
     """Процессоры без ``to_spec()`` — не попадают в YAML (Pipeline.to_dict пропускает None).
 
-    После W25.2 LogProcessor получил собственный to_spec, поэтому в качестве
+    LogProcessor имеет собственный to_spec, поэтому в качестве
     "недробящегося" процессора используется FilterProcessor (callable predicate
     не сериализуется).
     """

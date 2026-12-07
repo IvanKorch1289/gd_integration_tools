@@ -1,6 +1,6 @@
-"""AST gate: запрет high-cardinality Prometheus labels (audit W9).
+"""AST gate: запрет high-cardinality Prometheus labels.
 
-Per audit W9: «Запретить tenant_id, user_id, raw route parameters
+ «Запретить tenant_id, user_id, raw route parameters
 и schedule UUID как Prometheus labels. Их можно помещать в traces/logs
 с policy-controlled hashing. Добавить cardinality test и budget на
 unique label values».
@@ -40,7 +40,7 @@ BASELINE_PATH = (
     PROJECT_ROOT / ".baselines" / "high_cardinality_metrics_baseline.json"
 )
 
-# Per audit W9: forbidden (high-cardinality) labels.
+# Forbidden (high-cardinality) labels.
 FORBIDDEN_LABELS: frozenset[str] = frozenset(
     {
         "tenant_id",
@@ -185,7 +185,7 @@ def main(argv: list[str] | None = None) -> int:
     parser = argparse.ArgumentParser(
         description=(
             "AST gate: запрет high-cardinality Prometheus labels. "
-            "Per audit W9: «Запретить tenant_id, user_id, raw route "
+            "«Запретить tenant_id, user_id, raw route "
             "parameters как Prometheus labels»."
         )
     )

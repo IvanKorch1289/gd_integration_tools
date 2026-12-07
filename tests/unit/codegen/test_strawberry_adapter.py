@@ -1,4 +1,4 @@
-"""(Roadmap V10) — unit-тесты Pydantic→Strawberry адаптера.
+"""Unit-тесты Pydantic→Strawberry адаптера.
 
 Покрывает:
 

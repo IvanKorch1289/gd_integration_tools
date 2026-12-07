@@ -23,7 +23,6 @@
 ---------
 * :class:`BaseProcessor` — родительский ABC из ``processors/base.py``.
 * :class:`AIGateway` — для :class:`AgentRunProcessor`.
-* docs/adr/0070-agent-dsl-processors.md.
 """
 
 from __future__ import annotations

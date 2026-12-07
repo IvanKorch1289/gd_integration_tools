@@ -1,4 +1,4 @@
-"""Full test suite для AIGateway enforcement (V2 P0 #1).
+"""Full test suite для AIGateway enforcement.
 
 Tests:
 1. AIGateway.invoke() бросает AIGatewayEnforcementRequiredError

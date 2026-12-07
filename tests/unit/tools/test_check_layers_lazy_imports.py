@@ -201,7 +201,7 @@ def test_test_files_in_extensions_are_excluded() -> None:
 def test_update_allowlist_merges_with_existing(tmp_path, monkeypatch) -> None:
     """--update-allowlist MERGES with existing (was REPLACE).
 
-    Regression: pre-S110 W2 the function used ``sorted(set(keys))``
+    Regression: раньше функция использовала ``sorted(set(keys))``
     which DROPPED existing entries. Test verifies legacy entries
     survive a refresh.
     """

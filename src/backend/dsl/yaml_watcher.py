@@ -1,6 +1,6 @@
-"""Wave B — DSL hot-reload поверх ``watchfiles``.
+"""DSL hot-reload поверх ``watchfiles``.
 
-Заменяет watchdog-based реализацию (W25.1). Использует rust-based
+Заменяет watchdog-based реализацию. Использует rust-based
 ``watchfiles.awatch`` — единый FS-watcher для всего проекта (см.
 ADR-041 ``fs-watcher-unification``).
 

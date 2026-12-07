@@ -1,4 +1,4 @@
-"""Настройки устойчивой инфраструктуры (W26).
+"""Настройки устойчивой инфраструктуры.
 
 Содержит per-service breaker-профили и fallback-политики для 11
 компонентов, перечисленных в плане: db_main / redis / minio /
@@ -96,7 +96,7 @@ class FallbackPolicy(BaseModel):
 
 
 class ResilienceSettings(BaseSettingsWithLoader):
-    """Настройки W26: per-service breaker-профили + fallback-политики.
+    """Настройки: per-service breaker-профили + fallback-политики.
 
     YAML-секция ``resilience:`` ожидает структуру:
 

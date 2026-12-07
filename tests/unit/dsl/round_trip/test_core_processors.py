@@ -4,7 +4,7 @@
 ``RouteBuilder → Pipeline.to_dict → load_pipeline_from_dict`` сохраняет
 эквивалентность представления (по итоговому ``to_dict``).
 
-Покрывает W25.2 supported subset: set_header / set_property / log /
+Покрывает supported subset: set_header / set_property / log /
 transform / dispatch_action / enrich / throttle / delay.
 """
 

@@ -1,7 +1,7 @@
 """route_schemas для DaData.
 
 Moved from src/backend/schemas/route_schemas/dadata.py
-to extensions/dadata/schemas/route.py per master prompt v8 P2-10.
+to extensions/dadata/schemas/route.py.
 DaData is cross-cutting (external geolocation API) — own extension.
 """
 

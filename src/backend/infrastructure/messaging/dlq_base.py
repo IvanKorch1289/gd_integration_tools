@@ -40,7 +40,7 @@ class DLQReason(StrEnum):
     """Истёк timeout backend-вызова (4XX от proxy / 5XX от upstream)."""
 
     OVERFLOW = "overflow"
-    """M5: queue overflow после backpressure (CDC/SSE/stream consumers)."""
+    """Queue overflow после backpressure (CDC/SSE/stream consumers)."""
 
     RETRIES_EXHAUSTED = "retries_exhausted"
     """Превышен max_retries; resilience-policy исчерпана."""
@@ -49,7 +49,7 @@ class DLQReason(StrEnum):
     """Response/Request не прошёл Pydantic-схему."""
 
     CAPABILITY_DENIED = "capability_denied"
-    """Capability-gate отклонил вызов (V11.1)."""
+    """Capability-gate отклонил вызов."""
 
     WAF_BLOCKED = "waf_blocked"
     """WAF-policy заблокировал external-вызов (R-V15-5)."""
@@ -96,7 +96,7 @@ class DLQEnvelope(BaseModel):
     first_failed_at: datetime = Field(default_factory=lambda: datetime.now(UTC))
     last_failed_at: datetime = Field(default_factory=lambda: datetime.now(UTC))
     dlq_class: str = "operational"
-    """S13 K3 W4: класс для policy-based retention (``financial`` / ``analytics`` / ``operational``)."""
+    """Класс для policy-based retention (``financial`` / ``analytics`` / ``operational``)."""
     metadata: dict[str, Any] = Field(default_factory=dict)
 
 

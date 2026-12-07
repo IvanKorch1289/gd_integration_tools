@@ -197,7 +197,7 @@ class AuditProcessor(BaseProcessor):
         (DSL → infrastructure напрямую).
 
         Proper fix: provider в core.di.providers.audit_store +
-        use через DI. Tracking: docs/roadmap/PRODUCTION_READINESS.md M2-#11.
+        use через DI. Tracking: docs/roadmap/PRODUCTION_READINESS.md.
         """
         # DI providers вместо inline infrastructure imports.
         from src.backend.core.di.providers.cache import (

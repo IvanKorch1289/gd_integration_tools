@@ -38,28 +38,28 @@ __all__ = (
 class ModelRouterSpec(BaseModel):
     """Описание fallback chain моделей + RLM strategy.
 
-    Attributes:
-        primary: Канонический идентификатор модели (LiteLLM-формат:
-            ``"openrouter/anthropic/claude-3.5-sonnet"``,
-            ``"openai/gpt-4o-mini"``, ``"huggingface/local-llama-3"``).
-        fallback: Список fallback-моделей в порядке убывания приоритета.
-            ``ModelRouter`` пробует их при ошибке primary (timeout,
-            rate-limit, недоступность).
-        timeout_s: Per-call таймаут в секундах.
-        retry_attempts: Количество повторных попыток primary до перехода
-            на fallback chain.
-        router_strategy: (RLM) — стратегия выбора модели.
-            ``"failover"`` (default) — primary + fallback при ошибках
-            (LiteLLMGateway.acompletion(fallbacks=...)).
-            ``"complexity"`` — weak model (``cheap_model``) для простых
-            запросов (короткий prompt, factual, single-step), primary
-            для сложных (multi-step reasoning, long context).
-            Implementation deferred (per audit backlog P1-2).
-        cheap_model: RLM weak model для ``router_strategy="complexity"``.
-            Должен быть значительно дешевле primary (например
-            ``"openai/gpt-4o-mini"`` vs ``"openai/gpt-4o"``,
-            ``"anthropic/claude-3-haiku"`` vs ``"anthropic/claude-3.5-sonnet"``).
-            Если None — strategy degrades to ``"failover"`` behaviour.
+        Attributes:
+            primary: Канонический идентификатор модели (LiteLLM-формат:
+                ``"openrouter/anthropic/claude-3.5-sonnet"``,
+                ``"openai/gpt-4o-mini"``, ``"huggingface/local-llama-3"``).
+            fallback: Список fallback-моделей в порядке убывания приоритета.
+                ``ModelRouter`` пробует их при ошибке primary (timeout,
+                rate-limit, недоступность).
+            timeout_s: Per-call таймаут в секундах.
+            retry_attempts: Количество повторных попыток primary до перехода
+                на fallback chain.
+            router_strategy: (RLM) — стратегия выбора модели.
+                ``"failover"`` (default) — primary + fallback при ошибках
+                (LiteLLMGateway.acompletion(fallbacks=...)).
+                ``"complexity"`` — weak model (``cheap_model``) для простых
+                запросов (короткий prompt, factual, single-step), primary
+                для сложных (multi-step reasoning, long context).
+    Implementation deferred.
+            cheap_model: RLM weak model для ``router_strategy="complexity"``.
+                Должен быть значительно дешевле primary (например
+                ``"openai/gpt-4o-mini"`` vs ``"openai/gpt-4o"``,
+                ``"anthropic/claude-3-haiku"`` vs ``"anthropic/claude-3.5-sonnet"``).
+                Если None — strategy degrades to ``"failover"`` behaviour.
 
     """
 
@@ -262,8 +262,8 @@ class ToolsSpec(BaseModel):
     whitelist: list[str] = Field(default_factory=list)
     blacklist: list[str] = Field(default_factory=list)
     on_violation: Literal["fail", "warn", "block"] = "fail"
-    #: S209 fail-closed: при пустых whitelist+blacklist — дефолт deny-all
-    #: (security). Для backward-compat с pre-S209 policies (allow-all при
+    #: Fail-closed: при пустых whitelist+blacklist — дефолт deny-all
+    #: (security). Для backward-compat с legacy policies (allow-all при
     #: пустых списках) установите ``allow_all_tools=True`` явно.
     allow_all_tools: bool = False
 
@@ -294,7 +294,7 @@ class AIPolicySpec(BaseModel):
         audit: :class:`AuditSpec` — audit-event extra attrs.
         tools: :class:`ToolsSpec` — (FINAL_REPORT_V2 P0-B)
             whitelist/blacklist для agent tool invocations. Default
-            empty = no restriction (backward-compat с pre-S76).
+            empty = no restriction (backward-compat).
         required: Если ``True`` — :class:`AIGateway` падает с
             :exc:`PolicyNotResolvedError` если resolver не нашёл подходящую
             политику. ``False`` — fallback default-pass-through.

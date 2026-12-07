@@ -17,7 +17,7 @@ headers добавляются). Можно: добавить headers через
 (start message), и downstream-consumers получат body как есть
 (т.к. body НЕ модифицируется, можно не suppress + re-send).
 
-P2-5 (CODE_AUDIT_2026-11-18): ETag обязан идентифицировать ТЕЛО,
+(CODE_AUDIT_2026-11-18): ETag обязан идентифицировать ТЕЛО,
 которое реально уходит клиенту. Middleware зарегистрирован на
 order=710 — ВНЕШНЕ обоих маскеров (``data_masking`` 580,
 ``pii_masking_response`` 700), поэтому хеш считается по уже

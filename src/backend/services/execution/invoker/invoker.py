@@ -74,7 +74,7 @@ class Invoker(InvokeModesMixin, DeferredMixin, TemporalMixin, RunMixin):
 
     @staticmethod
     def _build_context(request: InvocationRequest) -> DispatchContext:
-        """Строит :class:`DispatchContext` из :class:`InvocationRequest` (W22 F.2 A1).
+        """Строит :class:`DispatchContext` из :class:`InvocationRequest` (A1).
 
         Поля контекста:
         * ``correlation_id`` берётся из request.correlation_id (если задан).

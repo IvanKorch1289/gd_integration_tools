@@ -2,7 +2,6 @@
 
 Actual User SQLAlchemy model moved from
 src/backend/core/domain/models/users.py to this location per
-master prompt v8 P2-10.
 
 Раньше это был re-export shim; теперь это canonical location.
 Backward-compat re-export остаётся в src/backend/core/domain/models/users.py.
@@ -54,7 +53,7 @@ def _get_password_hasher() -> PasswordHasher:
 class User(BaseModel, TenantMixin):
     """ORM-класс таблицы учёта пользователей.
 
-    (V2 P0 #6 continue): тепер TenantMixin subclass.
+     Тепер TenantMixin subclass.
     2/7 моделей tenant-isolated (Order + User). ``tenant_id`` надається
     через mixin (не потрібен окремий mapped_column).
     """

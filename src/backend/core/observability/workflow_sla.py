@@ -14,7 +14,7 @@
 
 Labels ограничены уровнем breach'а и статусом публикации: идентификаторы
 workflow/tenant/route в Prometheus-labels не попадают (cardinality +
-PII- политика, см. audit 25.09.2026 W9).
+PII- политика, см. audit 25.09.2026).
 """
 
 from __future__ import annotations

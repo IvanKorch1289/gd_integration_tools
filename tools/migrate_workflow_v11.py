@@ -1,4 +1,4 @@
-"""Wave D.3 — Temporal-determinism validator для existing workflow-кода.
+"""Temporal-determinism validator для existing workflow-кода.
 
 ADR-045: Temporal-определения требуют детерминированного кода
 (никаких ``random.random()``, ``time.time()``, прямых IO в
@@ -7,7 +7,7 @@ ADR-045: Temporal-определения требуют детерминиров
 ручной правки при миграции на Temporal-backend.
 
 Существующий ``OrderWorkflow`` (``src/workflows/orders_dsl.py``) ОСТАЁТСЯ
-работать на ``PgRunnerWorkflowBackend`` (Wave D.1) до явной миграции.
+работать на ``PgRunnerWorkflowBackend`` до явной миграции.
 Этот скрипт — pre-flight check для будущей Wave R3 / domain-плагина.
 
 Что валидатор ловит:

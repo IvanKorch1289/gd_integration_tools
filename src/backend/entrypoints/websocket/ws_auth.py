@@ -219,7 +219,7 @@ class WSAuthenticator:
             from src.backend.core.auth.jwt_backend import JwtVerificationError
             from src.backend.core.di.providers.auth import get_jwt_backend_provider
 
-            # Prod-fix 2026-09-09 (M6-#3): DI-бэкенд (HS256 + secret из
+            # Prod-fix 2026-09-09: DI-бэкенд (HS256 + secret из
             # SecureSettings — тот же выпускатель, что /auth/login), а не
             # голый JwtBackend() (RS256-дефолт без jwks отклонял валидные
             # HS256-токены).

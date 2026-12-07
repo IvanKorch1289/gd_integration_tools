@@ -76,7 +76,7 @@ def init_sentry(
 
 
 def _scrub_pii(event: dict[str, Any], hint: Any) -> dict[str, Any] | None:
-    """Sentry ``before_send`` хук: маскирует PII перед отправкой (V15 S1).
+    """Sentry ``before_send`` хук: маскирует PII перед отправкой.
 
     Покрывает:
 

@@ -235,7 +235,7 @@ async def compile_sensor_step(decl: SensorDeclaration, ctx: dict[str, Any]) -> A
     # D-A8-10 fix: validation guards.
     if decl.timeout_s is None:
         # Function-local import to avoid circular import
-        # (same pattern as W34 governance.py fix).
+        # (same pattern as governance.py fix).
         from src.backend.dsl.workflow.compiler.step_compilers import (
             SensorTimeoutRequiredError as _SensorTimeoutRequiredError,
         )
@@ -355,7 +355,7 @@ async def compile_agent_invoke_step(
         thread_id = f"{decl.agent_id}:{correlation_id}"
 
         # Function-local imports to avoid circular import
-        # (same pattern as W34 governance.py, W35 sensor polling).
+        # (same pattern as governance.py, sensor polling).
         from src.backend.dsl.workflow.compiler.step_compilers import (
             LANGGRAPH_CHECKPOINT_GET_ACTIVITY as _GET_ACT,
         )

@@ -1,4 +1,4 @@
-"""W24/pre-W26 — smoke-test импорта OpenAPI и dispatch через action-registry.
+"""Smoke-test импорта OpenAPI и dispatch через action-registry.
 
 Сценарий:
 1. ``ImportService.import_and_register`` парсит ``petstore_minimal.yaml``.

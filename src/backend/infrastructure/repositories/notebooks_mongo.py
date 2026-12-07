@@ -135,7 +135,7 @@ class MongoNotebookRepository:
         )
         if existing is None:
             return None
-        # v6 W3: tenant filter — сравнить с metadata до мутации.
+        # tenant filter — сравнить с metadata до мутации.
         if tenant_id is not None:
             notebook = _doc_to_notebook(existing)
             if notebook.metadata.get("tenant_id", "") != tenant_id:

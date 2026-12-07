@@ -1,7 +1,7 @@
 """LangFuse 3.x cost-tracking callback для LiteLLM (spike).
 
 Параллельная реализация поверх LangFuse 3.x SDK (OTEL-native).
-Активируется при ``feature_flags.langfuse_v3 = True`` (W11 GAP-AI: default-ON).
+Активируется при ``feature_flags.langfuse_v3 = True`` (GAP-AI: default-ON).
 
 Отличия от v2 (удалён ``langfuse_callback.py``):
 - Трассировка через контекстный менеджер ``langfuse.start_as_current_span`` вместо
@@ -302,7 +302,7 @@ def _extract_cost(response_obj: Any) -> float:
 
 
 def get_langfuse_callback() -> Any:
-    """W11 GAP-AI: factory — returns v3 callback (now default-ON).
+    """GAP-AI: factory — returns v3 callback (now default-ON).
 
     v2 LangFuseCostCallback from ``langfuse_callback.py`` removed.
     For local development, set ``FEATURE_LANGFUSE_V3=false`` to fallback.

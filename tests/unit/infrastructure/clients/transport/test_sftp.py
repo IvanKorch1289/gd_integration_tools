@@ -54,7 +54,7 @@ def test_resolve_known_hosts_dev_light_without_path_returns_empty_tuple(
 def test_resolve_known_hosts_prod_without_path_raises(
     monkeypatch: pytest.MonkeyPatch,
 ) -> None:
-    """В prod без пути _resolve_known_hosts() поднимает ValueError (V1)."""
+    """В prod без пути _resolve_known_hosts() поднимает ValueError."""
     monkeypatch.setenv(APP_PROFILE_ENV, "prod")
     monkeypatch.delenv("TRANSPORT_SFTP_KNOWN_HOSTS_PATH", raising=False)
     sftp_module = _reload_sftp_module(monkeypatch)

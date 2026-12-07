@@ -1,4 +1,4 @@
-"""Inventory: plugins + routes (V11 Plugin Marketplace)."""
+"""Inventory: plugins + routes (Plugin Marketplace)."""
 
 from __future__ import annotations
 

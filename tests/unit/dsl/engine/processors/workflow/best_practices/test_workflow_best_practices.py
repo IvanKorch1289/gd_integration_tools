@@ -147,7 +147,7 @@ class TestWorkflowClaimCheckProcessor:
             WorkflowClaimCheckProcessor,
         )
 
-        # S210: mock S3 client — старая версия теста была рассчитана на
+        # Mock S3 client — старая версия теста была рассчитана на
         # scaffold-only no-op. Теперь backend реальный → нужен mock.
         put_calls: list[dict] = {}
 

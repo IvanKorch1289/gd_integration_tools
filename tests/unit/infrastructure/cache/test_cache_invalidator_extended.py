@@ -12,7 +12,7 @@
 9. `delete_by_tag` returns count.
 10. `delete_by_pattern` with multiple matches.
 
-Per Sprint 40 gap-doc §4: focused на infrastructure layer (47% → 52%).
+Gap-doc §4: focused на infrastructure layer (47% → 52%).
 Coverage ratchet: +5pp via 5 NEW tests targeting untested infrastructure modules.
 """
 

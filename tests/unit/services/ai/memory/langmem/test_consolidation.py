@@ -1,4 +1,4 @@
-"""Тесты ConsolidationEngine (Wave D.6)."""
+"""Тесты ConsolidationEngine."""
 
 from __future__ import annotations
 

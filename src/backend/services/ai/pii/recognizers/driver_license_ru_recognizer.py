@@ -11,7 +11,7 @@ Russian driver license format (национальные права):
 Context boost: "водительское удостоверение", "права", "номер удостоверения",
 "выдан", "водительские права", "категория прав", "ВУ".
 
-S218: refactored на базе :class:`RegexPiiRecognizer`.
+Refactored на базе :class:`RegexPiiRecognizer`.
 """
 
 from __future__ import annotations

@@ -1,13 +1,13 @@
 """Runtime servers cluster для ``manage.py``.
 
-P1 CLI decomposition W11 (v4 §10 P1, 2026-09-24): извлечено из
+Извлечено из
 ``manage.py`` для bounded maintainability. 5 runtime server commands
 (run / http3-serve / grpc-serve / run-frontend / run-all) + helper
 ``settings_default`` — все связаны с dev/prod startup workflow.
 
-Per v4 §10 P1 «CLI decomposition»: «декомпозировать manage.py малыми
-командами на уже используемом Typer/Rich, сохраняя CLI contract и help
-snapshots. Не создавать второй CLI».
+Принцип: ``manage.py`` декомпозирован малыми командами на уже используемом
+Typer/Rich, с сохранением CLI contract и help snapshots. Второй CLI не
+создаётся.
 
 CLI contract (preserved 100%):
 - ``python manage.py run [--host] [--port] [--workers] [--server uvicorn|granian]``
@@ -23,7 +23,7 @@ CLI contract (preserved 100%):
 NOT @app.command() decorated здесь — manage.py imports + decorates для
 сохранения CLI contract (top-level команды).
 
-Note: ``bootstrap-admin`` НЕ переехал — это auth-setup, отдельная wave (W13).
+Note: ``bootstrap-admin`` НЕ переехал — это auth-setup, отдельная wave.
 """
 
 from __future__ import annotations
@@ -123,7 +123,7 @@ def grpc_serve(
 ) -> None:
     """Запуск standalone gRPC-сервера на Unix socket (D-AUDIT-20801).
 
-    Lightweight вариант для dev/test (cycle 207b deferred — теперь
+    Lightweight вариант для dev/test (deferred — теперь
     реализовано). В production gRPC server поднимается как отдельный
     compose service или K8s pod. Использует `settings.grpc.socket_path`
     (default ``/tmp/order_service.sock``) если --socket не задан.

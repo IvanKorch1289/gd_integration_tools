@@ -27,7 +27,6 @@ class BillingFlags(BaseSettings):
         default=True,
         title="Per-tenant billing/quotas (rpm/rpd/tokens/cost_usd)",
         description=(
-            "K1 Sprint 7. Owner: K1 Security. ETA: S7. "
             "Активирует QuotasService (src/backend/services/billing/) и "
             "QuotaCheckMiddleware (src/backend/core/auth/quotas.py) — "
             "проверку per-tenant rpm/rpd/tokens/cost_usd на HTTP-уровне. "
@@ -40,7 +39,6 @@ class BillingFlags(BaseSettings):
         default=True,
         title="Supply-chain finale (cosign sign для SBOM+wheels+image)",
         description=(
-            "K1 Sprint 7. Owner: K1 Security. ETA: S7. "
             "Активирует strict-режим supply-chain-finale в "
             "tools/checks/check_supply_chain.py — cosign-sign для всех "
             "release-артефактов (SBOM, dist/*.whl, container image при "
@@ -53,7 +51,6 @@ class BillingFlags(BaseSettings):
         default=True,
         title="OpenFeature SDK через FlagsmithProvider (external)",
         description=(
-            "K1 Sprint 7. Owner: K1 Security. ETA: S7. "
             "Активирует миграцию feature-flag backend с InMemoryProvider на "
             "external Flagsmith через core/feature_flags/openfeature_provider.py. "
             "Управляется ENV FEATURE_FLAG_BACKEND=flagsmith. При False — "
@@ -66,7 +63,6 @@ class BillingFlags(BaseSettings):
         default=True,
         title="Extensions: core_entities (users/orders/orderkinds/files) вынесен",
         description=(
-            "K9 Wave 3. Owner: K9 Frontend&Ext. ETA: S2-W3. "
             "При True ядро НЕ регистрирует CRUD из extensions/core_entities/. "
             "default-OFF до golden-test migration + ядро без импортов."
         ),

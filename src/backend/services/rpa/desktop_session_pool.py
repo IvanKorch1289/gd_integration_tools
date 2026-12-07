@@ -17,7 +17,7 @@ Application() каждый запрос — массивный overhead).
 Архитектура:
     Используется как DI-инжекция в :class:`DesktopRpaClient` (carryover
     рефактор client'а на pool-aware режим). По умолчанию pool не активен;
-    feature-flag ``desktop_rpa_session_pool_enabled`` (W0) включает интеграцию.
+    feature-flag ``desktop_rpa_session_pool_enabled`` включает интеграцию.
 
 См. также:
     * :class:`src.backend.services.rpa.desktop_rpa_client.DesktopRpaClient`
@@ -136,7 +136,7 @@ class DesktopRPASessionPool:
         """Создаёт новый AsyncClient с keep-alive + headers.
 
         (WAF-coverage): создание клиента идёт через
-        :func:`make_http_client` (V15 R-V15-5). При default-OFF feature-flag
+        :func:`make_http_client` (R-V15-5). При default-OFF feature-flag
         ``waf_outbound_via_facade`` legacy-путь возвращает обычный
         ``httpx.AsyncClient`` — поведение и API сохранены полностью.
         """

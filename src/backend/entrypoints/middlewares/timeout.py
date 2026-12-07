@@ -2,7 +2,7 @@
 
 Поведение:
     * При ``per_route_timeout_enabled=False`` (default) — global timeout
-      из ``settings.secure.request_timeout`` (legacy S0+ behaviour).
+      из ``settings.secure.request_timeout`` (legacy behaviour).
     * При flag=ON и наличии ``route_timeouts`` registry — longest-prefix
       match на ``request.url.path``. Match → используется ``total`` из
       registry. Miss → fallback на global default.
@@ -45,7 +45,7 @@ class TimeoutMiddleware:
 
     Notes:
         Feature-flag ``per_route_timeout_enabled`` (default-OFF) гейтит
-        registry lookup. При OFF behaviour идентичен legacy S0+
+        registry lookup. При OFF behaviour идентичен legacy
         (single global timeout).
 
     """

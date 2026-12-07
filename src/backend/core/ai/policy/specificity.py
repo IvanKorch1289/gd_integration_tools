@@ -17,7 +17,7 @@ specific match по specificity score.
 Plus: ties resolved by workflow_pattern specificity (same logic).
 
 **Backward-compat**:
-* ``resolve()`` unchanged (first match wins) — pre-S77 callers
+* ``resolve()`` unchanged (first match wins) — существующие callers
   unaffected.
 * ``resolve_specific()`` NEW — opt-in для callers которым важна
   precedence (multi-tenant deployments).

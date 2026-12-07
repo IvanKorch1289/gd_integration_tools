@@ -47,7 +47,6 @@ class Sprint5DSLFlags(BaseSettings):
         default=True,
         title="HtmlTemplateProcessor (Jinja2 HTML rendering)",
         description=(
-            "K3 Sprint 5 Wave 1. Owner: K3 DSL. ETA: S5-W1. "
             "Активирует регистрацию HtmlTemplateProcessor в ProcessorRegistry."
         ),
     )
@@ -55,35 +54,25 @@ class Sprint5DSLFlags(BaseSettings):
     proc_jsonpath: bool = Field(
         default=True,
         title="JsonPathProcessor (jsonpath-ng query)",
-        description=(
-            "K3 Sprint 5 Wave 1. Owner: K3 DSL. ETA: S5-W1. "
-            "Активирует JsonPathProcessor для извлечения поля по JsonPath."
-        ),
+        description=("Активирует JsonPathProcessor для извлечения поля по JsonPath."),
     )
 
     proc_jq: bool = Field(
         default=True,
         title="JqProcessor (jmespath query)",
-        description=(
-            "K3 Sprint 5 Wave 1. Owner: K3 DSL. ETA: S5-W1. "
-            "Активирует JqProcessor для трансформации JSON через JMESPath."
-        ),
+        description=("Активирует JqProcessor для трансформации JSON через JMESPath."),
     )
 
     proc_regex_extractor: bool = Field(
         default=True,
         title="RegexExtractorProcessor (re.findall)",
-        description=(
-            "K3 Sprint 5 Wave 1. Owner: K3 DSL. ETA: S5-W1. "
-            "Активирует RegexExtractorProcessor (regex named-groups)."
-        ),
+        description=("Активирует RegexExtractorProcessor (regex named-groups)."),
     )
 
     proc_webhook_signature: bool = Field(
         default=True,
         title="WebhookSignatureProcessor (standardwebhooks HMAC verify)",
         description=(
-            "K3 Sprint 5 Wave 2. Owner: K3 DSL. ETA: S5-W2. "
             "Активирует WebhookSignatureProcessor — HMAC-SHA256 / JWS verify "
             "входящих webhooks (Stripe-style standardwebhooks)."
         ),
@@ -92,53 +81,37 @@ class Sprint5DSLFlags(BaseSettings):
     proc_zip_archive: bool = Field(
         default=True,
         title="ZipArchiveProcessor (stdlib zipfile pack/unpack)",
-        description=(
-            "K3 Sprint 5 Wave 2. Owner: K3 DSL. ETA: S5-W2. "
-            "Активирует ZipArchiveProcessor — pack/unpack ZIP-архивов."
-        ),
+        description=("Активирует ZipArchiveProcessor — pack/unpack ZIP-архивов."),
     )
 
     proc_pdf_template: bool = Field(
         default=True,
         title="PdfTemplateProcessor (reportlab PDF rendering)",
-        description=(
-            "K3 Sprint 5 Wave 2. Owner: K3 DSL. ETA: S5-W2. "
-            "Активирует PdfTemplateProcessor — генерация PDF из шаблона."
-        ),
+        description=("Активирует PdfTemplateProcessor — генерация PDF из шаблона."),
     )
 
     proc_ldap_query: bool = Field(
         default=True,
         title="LdapQueryProcessor (ldap3 search)",
-        description=(
-            "K3 Sprint 5 Wave 3. Owner: K3 DSL. ETA: S5-W3. "
-            "Активирует LdapQueryProcessor — async LDAP search через ldap3."
-        ),
+        description=("Активирует LdapQueryProcessor — async LDAP search через ldap3."),
     )
 
     proc_webdav: bool = Field(
         default=True,
         title="WebDavProcessor (webdav4 upload/download)",
-        description=(
-            "K3 Sprint 5 Wave 3. Owner: K3 DSL. ETA: S5-W3. "
-            "Активирует WebDavProcessor — file операции через WebDAV."
-        ),
+        description=("Активирует WebDavProcessor — file операции через WebDAV."),
     )
 
     proc_ics_calendar: bool = Field(
         default=True,
         title="IcsCalendarProcessor (ics.py calendar parse/render)",
-        description=(
-            "K3 Sprint 5 Wave 3. Owner: K3 DSL. ETA: S5-W3. "
-            "Активирует IcsCalendarProcessor — iCalendar parsing/rendering."
-        ),
+        description=("Активирует IcsCalendarProcessor — iCalendar parsing/rendering."),
     )
 
     proc_unit_conversion: bool = Field(
         default=True,
         title="UnitConversionProcessor (pint quantity convert)",
         description=(
-            "K3 Sprint 5 Wave 3. Owner: K3 DSL. ETA: S5-W3. "
             "Активирует UnitConversionProcessor — pint-based unit conversion."
         ),
     )
@@ -147,7 +120,6 @@ class Sprint5DSLFlags(BaseSettings):
         default=True,
         title="GeoProcessor (geopy distance/geocoding)",
         description=(
-            "K3 Sprint 5 Wave 3. Owner: K3 DSL. ETA: S5-W3. "
             "Активирует GeoProcessor — distance calc + geocoding (sync via thread)."
         ),
     )
@@ -156,7 +128,6 @@ class Sprint5DSLFlags(BaseSettings):
         default=True,
         title="RateConvertProcessor (currency rates через WAF httpx)",
         description=(
-            "K3 Sprint 5 Wave 4. Owner: K3 DSL. ETA: S5-W4. "
             "Активирует RateConvertProcessor — currency rates через "
             "OutboundHttpClient (WAF). default-OFF до интеграции с rate-provider."
         ),
@@ -166,7 +137,6 @@ class Sprint5DSLFlags(BaseSettings):
         default=False,
         title="DSL .db_call_procedure(name, params, schema)",
         description=(
-            "K3 Sprint 5 Wave 8. Owner: K3 DSL. ETA: S5-W8. "
             "Активирует RouteBuilder .db_call_procedure() builder method + "
             "DbCallProcedureProcessor (asyncpg execute SP). "
             "default-OFF (ADR-0380): вызов stored procedure — исполняемый "
@@ -188,7 +158,6 @@ class Sprint5DSLFlags(BaseSettings):
         default=True,
         title=".policy.cache().policy.circuit_breaker() chainable",
         description=(
-            "K3 Sprint 5 Wave 7. Owner: K3 DSL. ETA: S5-W7. "
             "Активирует chainable .policy.* API в RouteBuilder — composable "
             "policies через ResilienceCoordinator."
         ),
@@ -198,7 +167,6 @@ class Sprint5DSLFlags(BaseSettings):
         default=True,
         title=".web_search(engine, query, max_results) builder",
         description=(
-            "K3 Sprint 5 Wave 9. Owner: K3 DSL. ETA: S5-W9. "
             "Активирует RouteBuilder .web_search() поверх Tavily/Perplexity/SearXNG."
         ),
     )
@@ -207,7 +175,6 @@ class Sprint5DSLFlags(BaseSettings):
         default=True,
         title="StepAuditMiddleware → ClickHouse workflow_step_log",
         description=(
-            "K3 Sprint 5 Wave 11. Owner: K3 DSL. ETA: S5-W11. "
             "Активирует StepAuditMiddleware — запись step-execution в ClickHouse "
             "workflow_step_log + OTel custom span attributes."
         ),
@@ -216,17 +183,13 @@ class Sprint5DSLFlags(BaseSettings):
     workflow_dryrun_enabled: bool = Field(
         default=True,
         title="manage.py workflow dryrun (record/replay)",
-        description=(
-            "K3 Sprint 5 Wave 10. Owner: K3 DSL. ETA: S5-W10. "
-            "Активирует manage.py workflow dryrun subcommand + JSON-отчёт."
-        ),
+        description=("Активирует manage.py workflow dryrun subcommand + JSON-отчёт."),
     )
 
     cdc_postgres_enabled: bool = Field(
         default=True,
         title="CDC Postgres logical replication (psycopg3+pgoutput)",
         description=(
-            "K3 Sprint 5 Wave 5. Owner: K3 DSL. "
             "Активирует CdcPostgresLogicalSource + RouteBuilder .from_cdc(). "
             "default=ON (P4-D reconciliation). Требует pre-provisioned "
             "replication slot + publication в postgres (иначе runtime error "
@@ -237,17 +200,13 @@ class Sprint5DSLFlags(BaseSettings):
     result_unwrap_processor: bool = Field(
         default=True,
         title="ResultUnwrapProcessor (result>=0.17 monad)",
-        description=(
-            "K3 Sprint 5 Wave 12. Owner: K3 DSL. ETA: S5-W12. "
-            "Активирует ResultUnwrapProcessor — Ok/Err handling в pipeline."
-        ),
+        description=("Активирует ResultUnwrapProcessor — Ok/Err handling в pipeline."),
     )
 
     blueprint_cdc_enrich: bool = Field(
         default=True,
         title="Blueprint macro cdc_enrich (auto-add CDC headers to JSON)",
         description=(
-            "K3 Sprint 5 Wave 8. Owner: K3 DSL. ETA: S5-W8. "
             "При True blueprint macro `cdc_enrich` автоматически добавляет CDC headers "
             "(_cdc_op, _cdc_ts, _cdc_source) в JSON payload при route publish. "
             "Используется в banking/credit/loan routes для audit traceability. "
@@ -259,7 +218,6 @@ class Sprint5DSLFlags(BaseSettings):
         default=True,
         title="Blueprint macro ai_pipeline (LLM call → RAG → structured output)",
         description=(
-            "K4 Sprint 5 Wave 9. Owner: K4 AI. ETA: S5-W9. "
             "При True blueprint macro `ai_pipeline` предоставляет high-level DSL "
             "для: LLM call (с tool-binding) → RAG retrieval (с metadata filters) → "
             "structured output (Pydantic schema). Используется в credit_check_demo "
@@ -272,7 +230,6 @@ class Sprint5DSLFlags(BaseSettings):
         default=True,
         title="Blueprint saga_with_compensation",
         description=(
-            "K3 Sprint 5 Wave 6. Owner: K3 DSL. ETA: S5-W6. "
             "Активирует blueprint saga_with_compensation (steps + compensate stages)."
         ),
     )
@@ -281,7 +238,6 @@ class Sprint5DSLFlags(BaseSettings):
         default=True,
         title="asyncio.TaskGroup migration в parallel/streaming/batch",
         description=(
-            "K3 Sprint 5 Wave 13. Owner: K3 DSL. ETA: S5-W13. "
             "Активирует TaskGroup-based реализацию в processors. "
             "default-OFF до перформанс-baseline diff."
         ),
@@ -291,39 +247,38 @@ class Sprint5DSLFlags(BaseSettings):
         default=True,
         title=".invoke_workflow reply-channels (correlation_id routing)",
         description=(
-            "K3 Sprint 5 Wave 14. Owner: K3 DSL. ETA: S5-W14. "
             "Активирует reply-channel routing через correlation_id для "
             "async-api/signal modes invoke_workflow."
         ),
     )
 
-    # P0-NEW-2: routes/* feature flags declared.
+    # Routes/* feature flags declared.
     # DSL-3 audit: these are referenced in YAML routes (route.toml + *.dsl.yaml)
     # but missing from config — env-override не действует, fallback на YAML default.
     demo_routes_enabled: bool = Field(
         default=True,
         title="DSL-3 fix: routes/echo_demo + routes/composition_demo enabled",
-        description="P0-NEW-2. DSL-3 fix.",
+        description="Включает demo-маршруты routes/echo_demo и routes/composition_demo.",
     )
     external_health_proxy_enabled: bool = Field(
         default=False,
         title="DSL-3 fix: routes/health_proxy_demo gate",
-        description="P0-NEW-2. DSL-3 fix.",
+        description="Включает маршрут routes/health_proxy_demo.",
     )
     osint_agent_enabled: bool = Field(
         default=False,
         title="DSL-3 fix: routes/osint_agent gate",
-        description="P0-NEW-2. DSL-3 fix.",
+        description="Включает маршрут routes/osint_agent.",
     )
     hello_route_enabled: bool = Field(
         default=False,
         title="DSL-3 fix: routes/hello_route gate",
-        description="P0-NEW-2. DSL-3 fix.",
+        description="Включает маршрут routes/hello_route.",
     )
     test_route_w1_enabled: bool = Field(
         default=False,
         title="DSL-3 fix: routes/test_route_w1 gate",
-        description="P0-NEW-2. DSL-3 fix.",
+        description="Включает маршрут routes/test_route_w1.",
     )
 
 

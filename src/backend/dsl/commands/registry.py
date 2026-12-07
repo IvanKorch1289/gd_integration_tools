@@ -196,7 +196,7 @@ class RouteRegistry:
         return self._routes.pop(route_id, None) is not None
 
     def snapshot_state(self) -> dict[str, Pipeline]:
-        """Возвращает копию текущего внутреннего состояния (W25.1).
+        """Возвращает копию текущего внутреннего состояния.
 
         Используется ``DSLYamlWatcher`` для atomic reload: при ошибке
         валидации YAML-файла registry откатывается через
@@ -209,7 +209,7 @@ class RouteRegistry:
         return dict(self._routes)
 
     def restore_state(self, snapshot: dict[str, Pipeline]) -> None:
-        """Заменяет текущее состояние снимком (W25.1).
+        """Заменяет текущее состояние снимком.
 
         Args:
             snapshot: Словарь, ранее полученный из :meth:`snapshot_state`.

@@ -1,4 +1,4 @@
-"""Contract test: OTEL span-propagation шага саги (v5 P3-12).
+"""Contract test: OTEL span-propagation шага саги.
 
 Контракт: ``SagaLRA._run_step_with_deadline`` создаёт span ``saga.step``,
 который является CHILD текущего span (parent propagation сквозь DSL-шаг).

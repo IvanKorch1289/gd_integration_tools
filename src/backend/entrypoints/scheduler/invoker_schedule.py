@@ -1,4 +1,4 @@
-"""Schedule entry-point адаптер для :class:`Invoker` (W22 этап B).
+"""Schedule entry-point адаптер для :class:`Invoker`.
 
 Регистрирует recurring-триггеры (APScheduler ``CronTrigger`` /
 ``IntervalTrigger``), каждый tick которых вызывает
@@ -140,7 +140,7 @@ def register_scheduled_invocations(specs: Iterable[ScheduleSpec]) -> list[str]:
 
 
 async def _run_scheduled_invocation(spec: ScheduleSpec) -> None:
-    """Tick-handler: вызывает action через ActionGatewayDispatcher (W14.1.D).
+    """Tick-handler: вызывает action через ActionGatewayDispatcher.
 
     Для SYNC/BACKGROUND/DEFERRED-режимов scheduler-tick выполняет action
     напрямую через :class:`ActionGatewayDispatcher` — это применяет

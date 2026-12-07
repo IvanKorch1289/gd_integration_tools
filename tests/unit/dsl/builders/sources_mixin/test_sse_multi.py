@@ -54,7 +54,7 @@ def test_from_sse_multi_accepts_all_strategies() -> None:
 
     for strategy in ("interleave", "concat", "first"):
         # Validation проходит до instantiation; если __slots__=() TypeError или
-        # нет from_ в MRO — это pre-existing bug, не W4 scope.
+        # нет from_ в MRO — это pre-existing bug, не scope.
         try:
             StreamingSSEMixin.from_sse_multi(
                 f"multi.{strategy}", ["https://a/sse"], merge_strategy=strategy

@@ -1,4 +1,4 @@
-"""Тесты `create_workflow_backend` factory (Wave D.2)."""
+"""Тесты `create_workflow_backend` factory."""
 
 from __future__ import annotations
 

@@ -8,11 +8,11 @@ from src.backend.core.config.features import feature_flags
 from src.backend.core.config.features.sprint5_k2 import Sprint5K2Flags
 
 # 5 fields total, all Resilience+Perf:
-#   inbox_fail_closed (W3)
-#   tenacity_finalized (W6)
-#   per_tenant_rate_limit (W7)
-#   graylog_chain_enabled (W5)
-#   genai_chain_enabled (W5)
+# inbox_fail_closed
+# tenacity_finalized
+# per_tenant_rate_limit
+# graylog_chain_enabled
+# genai_chain_enabled
 SPRINT5_K2_FIELD_NAMES = (
     "inbox_fail_closed",
     "tenacity_finalized",
@@ -60,7 +60,7 @@ class TestSprint5K2FlagsComposition:
         from src.backend.core.config.features import FeatureFlags
 
         mro_names = [c.__name__ for c in FeatureFlags.__mro__]
-        # 2Flags must be in MRO
+        # Sprint5K2Flags must be in MRO
         assert "Sprint5K2Flags" in mro_names, "Sprint5K2Flags missing в MRO"
         # Sanity: должна стоять между Sprint5Flags и Sprint5DSLFlags
         assert (

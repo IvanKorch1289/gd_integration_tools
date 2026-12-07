@@ -18,7 +18,7 @@ domain-agnostic API в ``core/security/``, который можно безоп�
 Незакрытое:
 * Реальный wire с ``hvac`` Vault client (capability secrets.rotate).
 * Подключение CronCreate-job для periodic-rotation по schedule.
-* Подключение audit-sink в [AuditService] (К2 W8 finale).
+* Подключение audit-sink в [AuditService].
 """
 
 from __future__ import annotations

@@ -249,7 +249,7 @@ async def websocket_endpoint(websocket: WebSocket) -> None:
         Ответ: ``{"action": "route_id", "result": ..., "error": null}``
         Подписка: ``{"action": "subscribe", "groups": ["topic1"]}``
 
-    Client contract (W33):
+    Client contract:
         Connect with ``?action_id=<route_id>`` для bind к route pool.
         Без action_id — попадает в DEFAULT pool (limited by
         ``ws_settings.max_connections`` только).
@@ -257,7 +257,7 @@ async def websocket_endpoint(websocket: WebSocket) -> None:
     # Опциональная auth на handshake. Можно отключить
     # ``WSSettings.require_auth=False`` для dev/test режима.
     #
-    # Prod-fix 2026-09-09 (M6-#3): pre-auth ``websocket.accept()`` УДАЛЁН —
+    # Prod-fix 2026-09-09: pre-auth ``websocket.accept()`` УДАЛЁН
     # он был ПЕРВЫМ accept, а ``ws_manager.connect`` делал ВТОРОЙ →
     # RuntimeError «got websocket.accept» на каждом WS-соединении.
     # Единственный accept теперь в ws_manager.connect (после auth);
@@ -307,7 +307,7 @@ async def websocket_endpoint(websocket: WebSocket) -> None:
     # Клиент должен ответить {"action": "pong"} в течение message_timeout_s.
     heartbeat_task: asyncio.Task[None] | None = None
     if ws_settings.heartbeat_interval_s > 0:
-        # TaskRegistry — graceful shutdown + tracing (V22 §5).
+        # TaskRegistry — graceful shutdown + tracing.
         from src.backend.core.utils.task_registry import get_task_registry
 
         heartbeat_task = get_task_registry().create_task(

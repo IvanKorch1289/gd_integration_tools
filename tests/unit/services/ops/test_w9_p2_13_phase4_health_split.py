@@ -131,7 +131,7 @@ class TestSubmoduleSplitCompliance:
     """V15 forbidden pattern compliance — submodules < 500 LOC."""
 
     def test_all_submodules_under_500_loc(self) -> None:
-        """Каждый submodule < 500 LOC (V15 forbidden pattern)."""
+        """Каждый submodule < 500 LOC (forbidden pattern)."""
         health_pkg = Path("src/backend/services/ops/health")
         for py_file in sorted(health_pkg.glob("_*.py")):
             loc = sum(1 for _ in py_file.open())

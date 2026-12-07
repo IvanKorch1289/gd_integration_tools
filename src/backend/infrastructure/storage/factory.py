@@ -9,7 +9,7 @@
   :class:`FallbackObjectStorage` с LocalFS-secondary
   для runtime try-S3-then-fallback. ``config_profiles/base.yml`` уже
   содержит ``resilience.fallbacks.minio: {chain: ["local_fs"], mode: auto}``
-  (W26) — runtime chain теперь согласован с config. При недоступности
+  Runtime chain теперь согласован с config. При недоступности
   S3 init — bare LocalFS с warning, чтобы dev_light не падал без aioboto3.
 * :func:`get_local_fs_storage` — singleton LocalFS-backend
   (``var/storage`` по умолчанию или ``settings.storage.local_storage_path``).
@@ -173,7 +173,7 @@ def get_object_storage() -> ObjectStorage:
       :class:`S3ObjectStorage` поверх aiobotocore, **wrapped в
       :class:`FallbackObjectStorage` с LocalFS secondary**.
       Runtime try-S3-then-fallback per
-      ``resilience.fallbacks.minio: {chain: ["local_fs"]}`` (W26).
+      ``resilience.fallbacks.minio: {chain: ["local_fs"]}``.
       При отсутствии aiobotocore или ошибке инициализации — fallback
       на LocalFS с warning (чтобы dev_light не падал на свежей
       инсталляции без [sources-cdc]).
@@ -239,7 +239,7 @@ def get_object_storage() -> ObjectStorage:
 
     # Wrap S3 → FallbackObjectStorage с LocalFS secondary.
     # Runtime try-S3-then-fallback согласован с
-    # resilience.fallbacks.minio: {chain: ["local_fs"]} (W26).
+    # resilience.fallbacks.minio: {chain: ["local_fs"]}.
     # ADR-0390: LocalFS здесь — secondary (буфер runtime-fallback), а не
     # фактический backend → prod-guard НЕ применяется.
     from src.backend.infrastructure.storage.fallback import FallbackObjectStorage

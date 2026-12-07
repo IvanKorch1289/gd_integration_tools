@@ -184,11 +184,11 @@ def set_external_session_manager_provider(factory: Any) -> None:
     _overrides["external_session_manager"] = factory
 
 
-# ─────────────── Import gateway factory (W24 ImportService) ───────────────
+# ─────────────── Import gateway factory (ImportService) ───────────────
 
 
 def get_import_gateway_factory_provider() -> Any:
-    """Возвращает фабрику ``build_import_gateway(kind)`` для W24 ImportService.
+    """Возвращает фабрику ``build_import_gateway(kind)`` для ImportService.
 
     Реализация: ``infrastructure.import_gateway.build_import_gateway``.
     """

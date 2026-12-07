@@ -1,4 +1,4 @@
-"""W24/pre-W26 — :class:`ImportedActionService`: каталог + dispatch импортированных endpoint'ов.
+""":class:`ImportedActionService`: каталог + dispatch импортированных endpoint'ов.
 
 Назначение
 ==========
@@ -9,8 +9,8 @@
 действий.
 
 Stub-семантика сохранена: ``dispatch_endpoint`` возвращает метаданные endpoint'а
-и payload (round-trip smoke-тест W24). Реальный invocation через ``Invoker``
-(W22) подключается отдельно.
+и payload (round-trip smoke-тест). Реальный invocation через ``Invoker``
+Подключается отдельно.
 """
 
 from __future__ import annotations

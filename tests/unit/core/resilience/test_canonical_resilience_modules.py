@@ -4,8 +4,8 @@
 и "4× retry модулей" — оба FALSE POSITIVES.
 
 Реальная архитектура (verified 2026-06-12):
-* CB canonical: src/backend/core/resilience/breaker.py (V22.10.2, ADR-005)
-* Retry canonical: src/backend/core/resilience/retry.py (V16 single-entry)
+* CB canonical: src/backend/core/resilience/breaker.py (ADR-005)
+* Retry canonical: src/backend/core/resilience/retry.py (single-entry)
 
 Прочие файлы — facade/shim/per-route/saga — НЕ дубликаты, а
 специализированные entry-points (документировано в docstring каждого).
@@ -31,7 +31,7 @@ def _read_docstring(src: Path) -> str:
 
 
 def test_circuit_breaker_canonical_module_exists() -> None:
-    """Canonical CB: core/resilience/breaker.py (V22.10.2 single-entry)."""
+    """Canonical CB: core/resilience/breaker.py (single-entry)."""
     canonical = PROJECT_ROOT / "src/backend/core/resilience/breaker.py"
     assert canonical.exists(), f"Canonical CB module missing: {canonical}"
     docstring = _read_docstring(canonical)
@@ -58,7 +58,7 @@ def test_utils_circuit_breaker_is_deprecated_shim() -> None:
 
 
 def test_retry_canonical_module_exists() -> None:
-    """Canonical retry: core/resilience/retry.py (V16 single-entry)."""
+    """Canonical retry: core/resilience/retry.py (single-entry)."""
     canonical = PROJECT_ROOT / "src/backend/core/resilience/retry.py"
     assert canonical.exists(), f"Canonical retry module missing: {canonical}"
     docstring = _read_docstring(canonical)

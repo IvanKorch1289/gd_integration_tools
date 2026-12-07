@@ -399,7 +399,7 @@ RESOURCE_SCOPED_CAPABILITIES: Final[frozenset[str]] = frozenset(
 def _fs_read_scope() -> str:
     """Scope baseline-декларации ``fs.read`` — корень репозитория.
 
-    AI-слой читает файлы **проекта** (V15 R-V15-4): тот же корень
+    AI-слой читает файлы **проекта** (R-V15-4): тот же корень
     передаётся в :class:`core.ai.fs_facade.AIFsFacade` как
     ``allowed_read_roots``. Декларация повторяет эту политику на уровне
     capability-гейта: читать проект — можно, читать систему (``/etc``) —

@@ -1,4 +1,4 @@
-"""Express push-канал для :class:`InvocationResponse` (W22 этап B).
+"""Express push-канал для :class:`InvocationResponse`.
 
 Push-only backend: отправляет в Express Bot диалог сообщение с
 результатом через :class:`ExpressAdapter` (notifications/adapters/express.py).

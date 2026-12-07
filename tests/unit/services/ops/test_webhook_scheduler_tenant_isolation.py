@@ -1,4 +1,4 @@
-"""v6 W3.2 contract test — WebhookScheduler tenant isolation.
+"""contract test — WebhookScheduler tenant isolation.
 
 Per v6 §10 W3 spec: «Для каждого USER_DATA callsite — negative
 cross-tenant test. Erasure PASS только если данные tenant A исчезли,

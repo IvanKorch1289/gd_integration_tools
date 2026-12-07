@@ -1,7 +1,7 @@
 """Сервисный слой интеграций.
 
-W24 добавил :mod:`import_service` — orchestration над ImportGateway.
-pre-W26 добавил :mod:`imported_action_service` — каталог + единая точка
+Добавил :mod:`import_service` — orchestration над ImportGateway.
+добавил :mod:`imported_action_service` — каталог + единая точка
 диспатча импортированных endpoint'ов.
 Добавил :mod:`facade` — единый ``IntegrationFacade`` с capability
 gating для extensions/agent'ов.

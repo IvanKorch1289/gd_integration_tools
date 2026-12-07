@@ -1,4 +1,4 @@
-"""FastMCP HTTP transport (Wave D.4 / Track D AI).
+"""FastMCP HTTP transport (Track D AI).
 
 Поднимает MCP-сервер по HTTP/SSE на ``mcp_settings.bind_path``. Mount'ится
 в FastAPI через ``app.mount(...)``. Auth-стек реализован отдельным ASGI

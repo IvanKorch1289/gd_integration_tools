@@ -1,6 +1,6 @@
 """Динамическое построение gRPC Servicer'ов для авто-сгенерированных .proto.
 
-(Roadmap V10): после ``tools/codegen_proto.py`` в
+После ``tools/codegen_proto.py`` в
 ``src/entrypoints/grpc/protobuf/auto/`` появляются ``<service>_pb2.py``
 + ``<service>_pb2_grpc.py``. Этот модуль:
 
@@ -362,7 +362,7 @@ def _make_dispatch_behavior(
 def register_auto_servicers(grpc_server: Any) -> int:
     """Зарегистрировать все ``AutoServicerBundle`` в gRPC-сервере.
 
-    Prod-fix 2026-09-09 (M6-#3): генерированный
+    Prod-fix 2026-09-09: генерированный
     ``add_<Service>AutoServiceServicer_to_server`` регистрирует bare-функции
     (``servicer.Method``) — gRPC v1.66+ при dispatch читает
     ``request_streaming`` и падает
@@ -400,7 +400,7 @@ def register_auto_servicers(grpc_server: Any) -> int:
             )
             continue
 
-        # M6-#3 prod-fix (2026-09-09): классы сообщений — из дескриптора
+        # Prod-fix (2026-09-09): классы сообщений — из дескриптора
         # сервиса (pb2); методы динамического servicer'а = имена RPC.
         service_desc = bundle.pb2.DESCRIPTOR.services_by_name.get(
             f"{service_cap}AutoService"

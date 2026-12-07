@@ -302,13 +302,13 @@ def set_antivirus_service_provider(service: Any) -> None:
     _overrides["antivirus_service"] = service
 
 
-# ─────────────── Skill registry (S202 audit fix) ───────────────
+# ─────────────── Skill registry (audit fix) ───────────────
 
 
 def get_skill_registry() -> Any:
     """Возвращает singleton :class:`SkillRegistry` для DSL ``skill_invoke``.
 
-    S202 audit: ``SkillInvokeProcessor._resolve_registry`` возвращал ``None``
+    ``SkillInvokeProcessor._resolve_registry`` возвращал ``None``
     (scaffold), что делало каждый ``skill_invoke`` step silent no-op.
     Composition root должен зарегистрировать singleton через
     ``app.state.skill_registry = SkillRegistry()``.

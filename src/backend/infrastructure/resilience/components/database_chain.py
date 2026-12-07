@@ -1,4 +1,4 @@
-"""Wiring W26.4: PostgreSQL → SQLite read-only.
+"""Wiring: PostgreSQL → SQLite read-only.
 
 Контракт callable: ``async def db_query(sql: str, params: dict | None = None) -> list[dict]``.
 
@@ -6,7 +6,7 @@ Read-only операции. При OPEN-breaker'е coordinator переключ�
 SQLite-snapshot (генерируется отдельным background-job'ом из PG dumps).
 
 Write-операции в fallback-режиме блокируются на FastAPI middleware-
-уровне (см. W26.5 — ``DegradationMiddleware``): возвращается HTTP 503
+уровне (см. — ``DegradationMiddleware``): возвращается HTTP 503
 ``Retry-After``, чтобы клиент попробовал позже.
 """
 

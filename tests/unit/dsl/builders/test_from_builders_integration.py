@@ -1,7 +1,7 @@
 """DSL integration tests для 12+ from_* builders.
 
 Раньше: ``RouteBuilder`` had ``__slots__=()`` без ``__init__``, builders
-ломались. Post-S97 W1 fix builders work, но **НЕ** integration-tested.
+ломались. Post-S97 fix builders work, но **НЕ** integration-tested.
 
 Тесты для топ-5 builders (from_cdc, from_kafka, from_rabbit,
 from_file, from_webhook) + comprehensive chainable test — реальный DSL

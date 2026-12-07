@@ -92,9 +92,9 @@ class AIPolicyEnforcer(InputGuardMixin, OutputGuardMixin, HandleMixin, SanitizeM
         гарантирует agent НИКОГДА не имеет disallowed tools в своём
         toolset (fail-closed defense-in-depth).
 
-        **Note**: per-invoke enforcement (W3 stub) ещё не integrated
+        **Note**: per-invoke enforcement (stub) ещё не integrated
         в PydanticAI tool dispatch — caller должен либо
-        pre-init filter (W3 approach) либо per-invoke check (W3 stub
+        pre-init filter (approach) либо per-invoke check (stub
         → call ``enforce_tool_policy(tool_name, spec)`` перед dispatch).
 
         """

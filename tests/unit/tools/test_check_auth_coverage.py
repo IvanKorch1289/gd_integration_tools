@@ -1,4 +1,4 @@
-"""Линтер auth-покрытия endpoints (V7): что считается explicit auth-guard.
+"""Линтер auth-покрытия endpoints: что считается explicit auth-guard.
 
 Долгое время линтер видел только ``dependencies=[Depends(require_auth(...))]``
 на декораторе маршрута и помечал роутеры с guard на уровне

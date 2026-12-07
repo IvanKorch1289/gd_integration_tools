@@ -54,9 +54,9 @@ def resilient(
     Returns:
         Decorated async function с CB guard + tenacity retry.
 
-    S202 audit fix: убран ``excluded_exceptions`` параметр — он был
+    Убран ``excluded_exceptions`` параметр — он был
     silently ignored (оба branch ternary возвращали ``(Exception,)``).
-    S202: ``RetryPolicy`` не поддерживает excluded exceptions; добавление
+    ``RetryPolicy`` не поддерживает excluded exceptions; добавление
     поддержки потребует изменения ``RetryPolicy`` и ``with_retry`` — вне
     scope текущего фикса. Если нужны excluded — добавить ``excluded: tuple``
     поле в ``RetryPolicy`` и обработать в ``with_retry`` через

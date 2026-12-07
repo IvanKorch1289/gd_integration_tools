@@ -1,11 +1,11 @@
 # ruff: noqa: F401 — false positive (optional-import probe / re-export / availability check)
-"""CoquiTTSService — text-to-speech поверх Coqui ``TTS`` (K4 S7).
+"""CoquiTTSService — text-to-speech поверх Coqui ``TTS``.
 
 Назначение:
     Тонкий async-wrapper над ``TTS.api.TTS.tts_to_file()`` / ``tts()``.
     Lazy-import ``TTS`` — отсутствие пакета не ломает импорт модуля.
 
-Capabilities (V11.1):
+Capabilities:
     Сервис декларирует capability вида ``voice.tts.<provider>``
     (default provider — ``"coqui"``). Capability-gate (если передан)
     вызывается перед каждым :meth:`synthesize` для аудит-трейла.
@@ -201,7 +201,7 @@ class CoquiTTSService:
         if not text or not text.strip():
             raise ValueError("CoquiTTSService.synthesize: пустой текст")
 
-        # Capability-audit hook (V11.1) — best-effort.
+        # Capability-audit hook — best-effort.
         if self._capability_audit is not None:
             try:
                 self._capability_audit(self.capability, self._model_name)

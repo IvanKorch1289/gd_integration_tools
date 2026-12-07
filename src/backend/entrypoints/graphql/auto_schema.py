@@ -1,6 +1,6 @@
 """Динамическая генерация Strawberry Query/Mutation из ActionMetadata.
 
-(Roadmap V10): для каждой :class:`ActionMetadata`
+Для каждой :class:`ActionMetadata`
 (``"graphql" in transports``) собираем Strawberry-резолвер.
 
 Маппинг:
@@ -263,7 +263,7 @@ def auto_register_strawberry_schema(
         return result
 
     try:
-        # S204 retro-audit C-NEW-5: см. schema.py — обе GraphQL-точки
+        # Retro-audit C-NEW-5: см. schema.py — обе GraphQL-точки
         # должны требовать auth, иначе executeAction/dsl_execute доступны
         # любому клиенту.
         # P0 security: wire context_getter

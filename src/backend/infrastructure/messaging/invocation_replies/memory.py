@@ -1,4 +1,4 @@
-"""In-memory polling-канал для :class:`InvocationResponse` (W22.3).
+"""In-memory polling-канал для :class:`InvocationResponse`.
 
 Используется как backend ``api`` — REST-клиент опрашивает результат
 через ``GET /api/v1/invocations/{id}``. Хранит ответы в обычном

@@ -1,4 +1,4 @@
-"""Тесты :class:`WafPolicy` (V15 R-V15-5).
+"""Тесты :class:`WafPolicy` (R-V15-5).
 
 Покрывают пять веток ``evaluate``:
 

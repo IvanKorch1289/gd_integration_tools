@@ -1,4 +1,4 @@
-"""WorkflowLauncher —: SemVer range resolution for workflow invocation.
+"""WorkflowLauncher — SemVer range resolution for workflow invocation.
 
 Назначение:
     * Resolves workflow name + optional SemVer range to best matching version

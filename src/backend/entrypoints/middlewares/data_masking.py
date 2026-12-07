@@ -60,7 +60,7 @@ _SENSITIVE_KEYS = frozenset(
     }
 )
 
-# Prod-fix 2026-09-09 (M6-#3): ответ token-issuer'а — это сам токен;
+# Prod-fix 2026-09-09: ответ token-issuer'а — это сам токен;
 # маскирование здесь ломало контракт (клиент получал "***" вместо JWT).
 #
 # Канон для обоих response-маскеров: набор живёт здесь и импортируется
@@ -121,7 +121,7 @@ class DataMaskingMiddleware:
             await self.app(scope, receive, send)
             return
 
-        # Prod-fix 2026-09-09 (M6-#3): token-issuer endpoints исключены —
+        # Prod-fix 2026-09-09: token-issuer endpoints исключены
         # выдача access_token и есть назначение ответа; маскировка
         # превращала логин в бесполезный {"access_token": "***"}.
         path = scope.get("path", "")

@@ -53,7 +53,6 @@ class AIRAGFlags(BaseSettings):
         default=True,
         title="PII redaction в RAG retrieval pipeline",
         description=(
-            "K1 Sprint 11 Wave 1 (wave:s11/k1-w1-rag-pii-redaction). "
             "Активирует RagPIIRedactionProcessor "
             "маскирует CC/SSN/email/phone в augment_result.documents[*].content. "
             "Capability: ai.rag.pii_redaction. default-OFF до staging-smoke."
@@ -64,7 +63,6 @@ class AIRAGFlags(BaseSettings):
         default=True,
         title="Per-tenant guardrails (Lakera + NeMo)",
         description=(
-            "K1 Sprint 11 Wave 2 (wave:s11/k1-w2-guardrails-per-tenant). "
             "Подключает Lakera Guard / NeMo Colang клиенты "
             "с per-tenant thresholds (TenantSettings.guardrails). "
             "Capabilities: ai.guardrails.lakera:external, ai.guardrail.evaluate. "
@@ -77,7 +75,6 @@ class AIRAGFlags(BaseSettings):
         default=True,
         title="Distributed rate-limiter поверх Redis Cluster",
         description=(
-            "K2 Sprint 11 Wave 1 (wave:s11/k2-w1-distributed-rl-redis-cluster). "
             "DistributedRedisRateLimiter (Lua CL.THROTTLE "
             "token-bucket per-tenant) поверх RedisClusterAdapter. Активируется "
             "вместо in-memory RL. default-OFF до perf-smoke (10K req/s)."
@@ -100,7 +97,6 @@ class AIRAGFlags(BaseSettings):
         default=True,
         title="Adaptive RAG strategy selection (LLM classifier)",
         description=(
-            "K4 Sprint 11 Wave 3 (wave:s11/k4-w3-adaptive-rag-strategy). "
             "Активирует strategy=adaptive в RagQueryProcessor: "
             "LLM-classifier выбирает dense|hybrid|hyde|multi_query по типу query. "
             "Overhead < 50ms (DoD #2). default-OFF до bench-validation."
@@ -111,7 +107,6 @@ class AIRAGFlags(BaseSettings):
         default=False,
         title="LangGraph checkpoint UI (time-travel restore)",
         description=(
-            "K4 Sprint 11 Wave 4 (wave:s11/k4-w4-langgraph-checkpoint-ui). "
             "P0 fix (2026-10-14): default=False — UI endpoint /admin/langgraph/checkpoints "
             "вернёт 404 (документированное поведение при выключенном feature). "
             "Checkpoint UI требует LangGraphPostgresSaverWrapper, который удалён "
@@ -124,7 +119,6 @@ class AIRAGFlags(BaseSettings):
         default=True,
         title="DSPy feedback nightly training loop",
         description=(
-            "K4 Sprint 11 Wave 5 (wave:s11/k4-w5-ai-feedback-dspy). "
             "Cron 0 3 * * * — собирает labeled feedback из "
             "AIFeedbackService → DSPy BootstrapFewShot → LangfusePromptStorage. "
             "Capability: ai.feedback.train. default-OFF до staging-tuning."
@@ -135,7 +129,6 @@ class AIRAGFlags(BaseSettings):
         default=True,
         title="AI Model Registry UI (HF Hub + MLflow composite)",
         description=(
-            "K4 Sprint 11 Wave 6 (wave:s11/k4-w6-ai-model-registry-ui). "
             "Подключает HuggingFaceBackend параллельно MLflow "
             "через CompositeModelRegistry, + admin REST + Streamlit page 49. "
             "Capabilities: ai.model_registry.read/write. default-OFF."
@@ -146,7 +139,6 @@ class AIRAGFlags(BaseSettings):
         default=True,
         title="AI Route optimization (cost + latency aware planner)",
         description=(
-            "K4 Sprint 11 Wave 7 (wave:s11/k4-w7-ai-route-optimization). "
             "Подключает AIRoutePlanner — выбирает model + "
             "provider + tier по cost/latency budget из request.meta и "
             "AIRoutePolicy (per-tenant). Capabilities: ai.route.plan, "
@@ -158,7 +150,6 @@ class AIRAGFlags(BaseSettings):
         default=True,
         title="Embedding A/B progressive migration",
         description=(
-            "K4 Sprint 11 Wave 8 (wave:s11/k4-w8-embedding-ab-migration). "
             "Параллельная индексация двух коллекций "
             "(docs_bge_m3 + docs_bge_m3_v2), A/B retrieval split по hash(query), "
             "progressive switch через embedding_v2_traffic. default-OFF."
@@ -183,7 +174,6 @@ class AIRAGFlags(BaseSettings):
         default=True,
         title="Расширенный workflow_audit event-set",
         description=(
-            "K1 Sprint 12 Wave 1 (wave:s12/k1-w1-workflow-audit-log). "
             "Активирует расширенный event_type allowlist: "
             "workflow.start/signal/cancel/complete/fail/compensation_* + hitl.*. "
             "Колонки actor/duration_ms/parent_workflow_id. default-ON для prod."
@@ -194,7 +184,6 @@ class AIRAGFlags(BaseSettings):
         default=True,
         title="Temporal mTLS через Vault PKI engine",
         description=(
-            "K1 Sprint 12 Wave 2 (wave:s12/k1-w2-temporal-mtls-finale). "
             "Production-ready mTLS worker → server через "
             "Vault PKI; cert rotation TaskRegistry TTL 23h. default-OFF до "
             "staging-smoke."
@@ -205,7 +194,6 @@ class AIRAGFlags(BaseSettings):
         default=True,
         title="Workflow SLA Grafana dashboard + 99% SLO",
         description=(
-            "K2 Sprint 12 Wave 1 (wave:s12/k2-w1-workflow-sla-grafana). "
             "SLA compliance rate (last 24h) поверх "
             "workflow_audit ClickHouse; Prometheus counter "
             "workflow_sla_compliance_total. default-ON."
@@ -216,7 +204,6 @@ class AIRAGFlags(BaseSettings):
         default=True,
         title="TemporalWorkerPool dynamic scaling по queue depth",
         description=(
-            "K2 Sprint 12 Wave 2 (wave:s12/k2-w2-temporal-worker-autoscale). "
             "TemporalWorkerScaler min=2 max=20 + "
             "K8s HPA через PrometheusAdapter. default-OFF dev / ON prod."
         ),
@@ -226,7 +213,6 @@ class AIRAGFlags(BaseSettings):
         default=True,
         title="Workflow Diff (side-by-side Graphviz) в page 31",
         description=(
-            "K3 Sprint 12 Wave 1 (wave:s12/k3-w1-visual-workflow-diff). "
             "visualize.py:to_graphviz + structured "
             "step_diff + color-coded changes. default-ON."
         ),
@@ -236,7 +222,6 @@ class AIRAGFlags(BaseSettings):
         default=True,
         title="Visual cron builder + croniter preview (page 13)",
         description=(
-            "K3 Sprint 12 Wave 2 (wave:s12/k3-w2-cron-builder-ui). "
             "croniter dep + timezone-aware preview + "
             "dry-run; admin_cron REST. default-ON."
         ),
@@ -246,7 +231,6 @@ class AIRAGFlags(BaseSettings):
         default=True,
         title="Pre-run cost estimation (page 15)",
         description=(
-            "K3 Sprint 12 Wave 3 (wave:s12/k3-w3-workflow-cost-estimation). "
             "WorkflowCostEstimator (p50/p95 из "
             "workflow_audit) + admin_workflow_cost REST. default-ON."
         ),
@@ -262,7 +246,6 @@ class AIRAGFlags(BaseSettings):
         default=True,
         title="Workflow template library (10 templates)",
         description=(
-            "K3 Sprint 12 Wave 5 (wave:s12/k3-w5-workflow-template-library). "
             "10 yaml в dsl/workflow/templates/ + "
             "WorkflowTemplateRegistry; admin_workflow_templates REST. default-ON."
         ),
@@ -272,7 +255,6 @@ class AIRAGFlags(BaseSettings):
         default=True,
         title="BGE-M3 semantic search для template registry",
         description=(
-            "K3 Sprint 12 Wave 5 (wave:s12/k3-w5-workflow-template-library). "
             "Включает BGE-M3 semantic search; "
             "auto-ON если sentence_transformers установлен, иначе fallback на "
             "rapidfuzz. default-OFF."
@@ -283,7 +265,6 @@ class AIRAGFlags(BaseSettings):
         default=True,
         title="Saga Compensation Viewer (pages 17/19)",
         description=(
-            "K3 Sprint 12 Wave 6 (wave:s12/k3-w6-saga-compensation-viewer). "
             "SagaProcessor emit workflow.compensation_* "
             "events + timeline view в pages 17/19. default-ON."
         ),
@@ -293,7 +274,6 @@ class AIRAGFlags(BaseSettings):
         default=True,
         title=".cancel_workflow() DSL step + audit event",
         description=(
-            "K3 Sprint 12 Wave 7 (wave:s12/k3-w7-cancel-workflow-dsl). "
             ".cancel_workflow(workflow_id, reason) "
             "builder method + CancelWorkflowProcessor + manage.py workflow "
             "cancel. default-ON."
@@ -304,7 +284,6 @@ class AIRAGFlags(BaseSettings):
         default=True,
         title="UI для WorkflowVersionRegistry (page 18)",
         description=(
-            "K3 Sprint 12 Wave 8 (wave:s12/k3-w8-workflow-versioning-ui). "
             "Page 18 + admin_workflow_versioning REST: "
             "pin/rollback/history/running-count. Depends on "
             "workflow_versioning_strict ON. default-ON."
@@ -315,7 +294,6 @@ class AIRAGFlags(BaseSettings):
         default=True,
         title="3 production AI workflow examples",
         description=(
-            "K4 Sprint 12 Wave 1 (wave:s12/k4-w1-ai-workflow-examples-lib). "
             "rag_augmented_saga + multi_agent_supervisor + "
             "code_interpreter_loop в extensions/credit_pipeline/workflows/. "
             "Depends on extensions_credit_workflow ON. default-OFF."
@@ -326,7 +304,6 @@ class AIRAGFlags(BaseSettings):
         default=True,
         title="LLM cost estimation для AI workflow",
         description=(
-            "K4 Sprint 12 Wave 2 (wave:s12/k4-w2-llm-workflow-cost-est). "
             "LLMModelPricing + _estimate_llm_cost + AI "
             "breakdown tab в page 15. Depends on workflow_cost_estimation_enabled. "
             "default-ON."
@@ -337,7 +314,6 @@ class AIRAGFlags(BaseSettings):
         default=True,
         title="Workflow templates Streamlit (page 33 extension)",
         description=(
-            "K5 Sprint 12 Wave 1 (wave:s12/k5-w1-workflow-template-streamlit). "
             "Page 33 extension: route/workflow templates "
             "toggle + Mermaid render + visualize.py:to_mermaid. default-ON."
         ),
@@ -347,7 +323,6 @@ class AIRAGFlags(BaseSettings):
         default=True,
         title="HITL history viewer (page 72 tab)",
         description=(
-            "K5 Sprint 12 Wave 2 (wave:s12/k5-w2-hitl-history-viewer). "
             "HitlHistoryService + History tab в page 72 "
             "+ hitl/history endpoint + emit hitl.* events. Depends on "
             "hitl_panel_enabled. default-ON."
@@ -358,7 +333,6 @@ class AIRAGFlags(BaseSettings):
         default=True,
         title="Cron schedule dashboard (page 14)",
         description=(
-            "K5 Sprint 12 Wave 3 (wave:s12/k5-w3-cron-dashboard). "
             "Page 14 + CronDashboardService + run-now "
             "endpoint. Depends on workflow_cron_builder_enabled. default-ON."
         ),

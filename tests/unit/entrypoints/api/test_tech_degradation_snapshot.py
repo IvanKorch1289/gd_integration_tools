@@ -1,4 +1,4 @@
-"""Тесты admin-endpoint /tech/degradation/snapshot (Wave A.5).
+"""Тесты admin-endpoint /tech/degradation/snapshot.
 
 Покрывает:
     - TechService.get_degradation_snapshot() возвращает snapshot реестра.

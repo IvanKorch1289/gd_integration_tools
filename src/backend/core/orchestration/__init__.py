@@ -1,6 +1,6 @@
 """R2.2 — orchestration primitives: saga / sensor.
 
-Domain-agnostic протоколы поверх ``WorkflowBackend`` (Wave D / ADR-045).
+Domain-agnostic протоколы поверх ``WorkflowBackend`` (ADR-045).
 Default backend — Temporal (через `WorkflowFacade`); pg-runner — fallback
 для dev_light. Этот модуль — Protocol-слой ядра, без heavy SDK.
 """

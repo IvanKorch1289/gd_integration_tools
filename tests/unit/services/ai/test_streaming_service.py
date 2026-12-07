@@ -1,4 +1,4 @@
-"""Тесты LLMStreamingService (Wave D.3)."""
+"""Тесты LLMStreamingService."""
 
 from __future__ import annotations
 

@@ -3,10 +3,10 @@
 .. warning::
     **Non-production-grade fallback.** Этот backend НЕ детектирует
     non-determinism при replay (метод ``replay()`` — no-op).
-    Для production используйте ``TemporalWorkflowBackend`` (Wave D.2).
+    Для production используйте ``TemporalWorkflowBackend``.
     ``PgRunnerWorkflowBackend`` подходит только для dev/staging/CI.
 
-Wave D.1 / ADR-045 §«PgRunnerWorkflowBackend (legacy fallback)».
+ADR-045 §«PgRunnerWorkflowBackend (legacy fallback)».
 Тонкая обёртка над существующими ``WorkflowInstanceStore`` /
 ``WorkflowEventStore`` + ``DurableWorkflowRunner``: даёт ядру
 ``WorkflowBackend`` Protocol-фасад без переноса бизнес-логики.
@@ -24,7 +24,7 @@ Wave D.1 / ADR-045 §«PgRunnerWorkflowBackend (legacy fallback)».
 * ``replay`` → ``read_events`` с начала; deg-mode (нет detection
   недетерминизма, как в Temporal).
 
-Используется как dev/staging fallback до Wave D.2 (TemporalWorkflowBackend).
+Используется как fallback для dev/staging/CI, когда Temporal недоступен.
 
 Workflow-DLQ (ADR-0403, ADR-0408)
 ---------------------------------
@@ -109,7 +109,7 @@ class PgRunnerWorkflowBackend(WorkflowBackend):
     .. deprecated::
         DEPRECATED (2026-08-17) — pg-runner backend
         не реализует Temporal-совместимый replay API и не детектирует
-        non-determinism (Phase 0 verification, MULTI_SPRINT_2026-08-17.md).
+        non-determinism (verification 2026-08-17).
 
         Production callers → :class:`TemporalWorkflowBackend`.
         Dev/test/CI может продолжать использовать этот backend,
@@ -175,7 +175,7 @@ class PgRunnerWorkflowBackend(WorkflowBackend):
         }
         instance_id = await self._state_store.create(
             workflow_name=workflow_name,
-            route_id=workflow_name,  # 1:1 — Wave D.2 уточнит mapping через WorkflowRegistry
+            route_id=workflow_name,  # 1:1 — уточнит mapping через WorkflowRegistry
             input_payload=payload,
             tenant_id=tenant_id,
         )

@@ -1,4 +1,4 @@
-"""RotationScheduler — push-нотификация при ротации секрета (V15 S3).
+"""RotationScheduler — push-нотификация при ротации секрета.
 
 Поллит metadata Vault'а с интервалом ``poll_interval_seconds``; если
 ``current_version`` изменилась — читает новый ``SecretValue`` и вызывает

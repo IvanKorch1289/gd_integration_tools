@@ -296,7 +296,7 @@ def build_rate_limit_checker(
     try:
         from src.backend.core.config.settings import settings
 
-        # Prod-Readiness 2026-09-09 (M6-#3): docstring обещает Fake для
+        # Prod-Readiness 2026-09-09: docstring обещает Fake для
         # dev_light, но выбор игнорировал профиль — RedisRateLimitChecker
         # при redis.enabled=False вешал POST /auth/login на 30-90с
         # (connect retry на незарезолвленном клиенте).

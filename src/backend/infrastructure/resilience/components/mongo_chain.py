@@ -1,4 +1,4 @@
-"""Wiring W26.4: MongoDB → PostgreSQL JSONB.
+"""Wiring: MongoDB → PostgreSQL JSONB.
 
 Контракт callable: ``async def mongo_find_one(collection: str, query: dict) -> dict | None``.
 

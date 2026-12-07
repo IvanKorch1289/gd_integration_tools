@@ -1,4 +1,4 @@
-"""Контракт ``InvocationReplyChannel`` (W22.3).
+"""Контракт ``InvocationReplyChannel``.
 
 Канал доставки ответа :class:`InvocationResponse` в асинхронных режимах
 :class:`InvocationMode` (``ASYNC_API``, ``ASYNC_QUEUE``, ``BACKGROUND``,

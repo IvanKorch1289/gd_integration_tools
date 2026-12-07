@@ -1,4 +1,4 @@
-"""Тесты RLMFeedbackProcessor (Wave D.6)."""
+"""Тесты RLMFeedbackProcessor."""
 
 from __future__ import annotations
 

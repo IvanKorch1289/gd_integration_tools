@@ -48,7 +48,7 @@ class _CapabilityGateProtocol(Protocol):
 
     """Emission capability-audit события.
 
-    Cycle 172 (Wave 5): сигнатура приведена в соответствие с
+    Сигнатура приведена в соответствие с
     фактической реализацией :class:`AuditMixin._emit_audit` — раньше
     протокол объявлял ``_emit_audit(self, event: dict)``, хотя все
     17+ вызовов в миксинах передают keyword-аргументы

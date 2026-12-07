@@ -1,6 +1,6 @@
 """Unit-тесты ``services.execution`` — coverage ratchet (Post-Plan A).
 
-core/execution services package facade (W14.1 + W22): re-exports 8 symbols —
+core/execution services package facade: re-exports 8 symbols
 DefaultActionDispatcher + get_action_dispatcher + InvocationMode + Invoker
 + get_invoker + AuditMiddleware + IdempotencyMiddleware + RateLimitMiddleware.
 ~12 stmts, 0% coverage.
@@ -54,7 +54,7 @@ class TestExecutionFacadeAllExports:
         assert len(execution.__all__) == 8
 
     def test_module_docstring_present(self) -> None:
-        """Module docstring описывает execution services (W14.1, W22)."""
+        """Module docstring описывает execution services."""
         assert execution.__doc__ is not None
         assert "execution" in execution.__doc__.lower()
 

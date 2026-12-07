@@ -5,7 +5,7 @@ Classes: CertEntry.
 
 from __future__ import annotations
 
-"""CertStore — хранилище TLS-сертификатов внешних сервисов (Wave 2.1).
+"""CertStore — хранилище TLS-сертификатов внешних сервисов.
 
 Двухуровневая архитектура:
 

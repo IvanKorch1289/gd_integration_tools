@@ -1,6 +1,6 @@
 """OrchestratorEngine — runtime маршрутизация задач между агентами.
 
-План Agent DSL + Memory Orchestration Layer, Phase 4.
+План Agent DSL + Memory Orchestration Layer.
 
 -engine выполняет routing task → agent на основе :class:`OrchestratorSpec`
 и :class:`RoutingRule` с JMESPath evaluation.

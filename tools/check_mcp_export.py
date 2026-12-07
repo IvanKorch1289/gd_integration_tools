@@ -25,7 +25,7 @@ def _check(condition: bool, message: str) -> None:
 class _CountingMCP:
     """Минимальный stub FastMCP, считающий регистрации tool'ов.
 
-    Wave D.4: stub воспринимает оба параметра — legacy ``description``
+    Stub воспринимает оба параметра — legacy ``description``
     и native ``input_schema``/``inputSchema``.
     """
 

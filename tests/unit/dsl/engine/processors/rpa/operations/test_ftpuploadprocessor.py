@@ -1,4 +1,4 @@
-"""Tests for :class:`FtpUploadProcessor` (V1 hotfix).
+"""Tests for :class:`FtpUploadProcessor`.
 
 Покрывает:
 - **Default = TLS**: ``FTP_TLS`` создаётся с ``ssl.create_default_context``

@@ -69,7 +69,7 @@ class TestMongoNotebookRepositoryTenantEnforcement:
     async def test_get_legacy_fails_closed_without_tenant(
         self, mock_pydantic_settings
     ) -> None:
-        """v6 W3 (25.09 audit): ``get(notebook_id)`` без tenant_id → None.
+        """(25.09 audit): ``get(notebook_id)`` без tenant_id → None.
 
         Per ADR-0345 fail-closed: user-data API запрещает None/пустой tenant.
         Legacy-compat обратная дверь закрыта.

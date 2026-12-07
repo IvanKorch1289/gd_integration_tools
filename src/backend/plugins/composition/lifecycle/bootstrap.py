@@ -1,7 +1,7 @@
 """Bootstrap helpers — storage, cache, snapshot, resilience.
 
 Извлечён из ``src/backend/plugins/composition/lifecycle/__init__.py``
-(1142→970 LOC after W1). ADR-0105 plan.
+(ADR-0105).
 
 Scope:
 * ``_register_storage_singletons`` — 48 LOC
@@ -28,7 +28,7 @@ __all__ = (
 
 
 def register_storage_singletons(app: FastAPI) -> None:
-    """Регистрирует Mongo-реализации репозиториев в ``app.state`` (W6).
+    """Регистрирует Mongo-реализации репозиториев в ``app.state``.
 
     Bootstrap-точка для Mongo-backends: services/ai/feedback/repository.py
     и services/notebooks/service.py обращаются к ``app.state.*`` через
@@ -141,9 +141,9 @@ def bootstrap_resilience_coordinator(app: FastAPI) -> None:
     """Регистрирует 11 компонентов в ``ResilienceCoordinator``
     и подключает их к ``HealthAggregator``.
 
-    На этапе W26.1 backend'ы — stubs (``NotImplementedError``); цель —
-    чтобы health-check matrix (W26.2) сразу видела весь список из 11
-    компонентов. Реальные wiring'и подставляются в W26.3/W26.4.
+    На этапе backend'ы — stubs (``NotImplementedError``); цель
+    чтобы health-check matrix сразу видела весь список из 11
+    компонентов. Реальные wiring'и — ``infrastructure/resilience/registration.py``.
     """
     try:
         from src.backend.core.config.settings import settings as app_settings

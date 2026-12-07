@@ -1,4 +1,4 @@
-"""AuditMiddleware — журналирование вызовов action (W14.1.C).
+"""AuditMiddleware — журналирование вызовов action.
 
 Логирует:
 

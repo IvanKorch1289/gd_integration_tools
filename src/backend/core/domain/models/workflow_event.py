@@ -50,7 +50,7 @@ class WorkflowEventType(enum.StrEnum):
         * ``sub_completed`` — дочерний workflow завершился.
         * ``compensated`` — выполнена Saga-компенсация.
 
-    Backend-bridge (Wave D.1, ADR-045):
+    Backend-bridge (ADR-045):
         * ``signal_received`` — внешний сигнал (Temporal-style); payload
           содержит ``{"signal_name": ..., "data": ...}``. Для PG-runner
           этот тип используется adapter'ом ``PgRunnerWorkflowBackend``,
@@ -86,7 +86,7 @@ class WorkflowEvent(BaseModel, TenantMixin):
         step_name: Имя шага DSL (null для instance-level событий).
         occurred_at: Момент записи (timezone-aware).
 
-    (V2 P0 #6): TenantMixin добавлен для multi-tenant replay
+     TenantMixin добавлен для multi-tenant replay
     isolation. ``tenant_id`` backfilled к ``"default"`` для existing rows
     через Alembic migration ``a1b2c3d4e5f6`` (2026-06-13 12:00).
 

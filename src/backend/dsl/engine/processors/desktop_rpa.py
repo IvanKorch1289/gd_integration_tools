@@ -52,7 +52,7 @@ class DesktopRpaProcessor(BaseProcessor):
         to: Опц. путь записи ответа (``body.<field>`` / ``property:<name>``).
         name: Имя процессора для трейсов.
 
-    S202 audit fix: required_capability + auth_check для enforce
+    required_capability + auth_check для enforce
     capability gating (ранее отсутствовало).
 
     """
@@ -85,7 +85,7 @@ class DesktopRpaProcessor(BaseProcessor):
         self._to = to
 
     async def process(self, exchange: Exchange[Any], context: ExecutionContext) -> None:
-        """S202: capability gate через auth_check."""
+        """Capability gate через auth_check."""
         if not await self.auth_check(exchange, action="invoke"):
             return
         """Выполняет action через DesktopRpaClient из ExecutionContext."""

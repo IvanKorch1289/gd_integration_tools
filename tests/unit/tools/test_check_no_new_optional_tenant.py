@@ -1,6 +1,6 @@
-"""Meta-test: check_no_new_optional_tenant AST gate (audit W0).
+"""Meta-test: check_no_new_optional_tenant AST gate.
 
-Per audit W0: «Запретить новые optional tenant parameters AST-gate'ом».
+ «Запретить новые optional tenant parameters AST-gate'ом».
 
 Контракт:
 1. Baseline фиксируется при первом запуске;
@@ -199,7 +199,7 @@ def test_new_contract_is_reported_as_new_not_moved() -> None:
 
 
 def test_json_schema_separates_moved_changed_and_new() -> None:
-    """JSON обязан разделять moved / changed / new (audit W0 fix)."""
+    """JSON обязан разделять moved / changed / new."""
     data = _run_gate_json()
     for field in (
         "new_findings",
@@ -225,7 +225,7 @@ def test_baseline_entries_use_line_free_identity() -> None:
 
 
 def test_strict_gate_detects_new_optional_tenant() -> None:
-    """Audit W0: --strict FAILs при NEW optional tenant_id параметре."""
+    """--strict FAILs при NEW optional tenant_id параметре."""
     exit_code = _add_finding_and_restore()
     assert exit_code == 1, (
         f"--strict должен FAIL при new optional tenant_id параметре. "

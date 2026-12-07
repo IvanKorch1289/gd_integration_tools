@@ -1,4 +1,4 @@
-"""Unit-tests for storage factory (Wave F.5a/b)."""
+"""Unit-tests for storage factory."""
 
 from __future__ import annotations
 

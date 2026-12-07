@@ -1,6 +1,6 @@
 """Async ClickHouse client — batch insert, query, aggregations.
 
-Клиент ClickHouse (V16):
+Клиент ClickHouse:
 
 * Один singleton ``ClickHouseClient`` на процесс через ``app_state_singleton``.
 * Persistent HTTP connection pool на базе ``httpx.AsyncClient`` +
@@ -33,7 +33,7 @@ __all__ = ("MAX_INSERT_ROWS", "ClickHouseClient", "get_clickhouse_client")
 # Hard request-level safety cap; chunk size remains configurable separately.
 MAX_INSERT_ROWS = 100_000
 
-# S204 retro-audit C-NEW-9: SQL-identifier allowlist для ``aggregate()``.
+# Retro-audit C-NEW-9: SQL-identifier allowlist для ``aggregate()``.
 # Правило имени — канон ``core.utils.sql_identifiers.validate_identifier``
 # (одиночный идентификатор ``[A-Za-z_][A-Za-z0-9_]*``). Dotted-имена
 # (``db.table``) в репозитории не используются — см. отчёт Q6.
@@ -317,7 +317,7 @@ class ClickHouseClient:
     ) -> list[dict[str, Any]]:
         """Агрегация — count, sum, avg, min, max.
 
-        S204 retro-audit C-NEW-9: ``table``/``column``/``group_by`` —
+        Retro-audit C-NEW-9: ``table``/``column``/``group_by``
         SQL-identifiers, валидируются по канону
         ``core.utils.sql_identifiers.validate_identifier``. ``agg_func``
         выбирается из frozen allowlist. ``where`` передаётся как raw SQL

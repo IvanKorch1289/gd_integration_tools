@@ -54,10 +54,10 @@ class _BaseWindow(BaseProcessor):
         clock: Источник времени; default ``RealClock`` (production).
             В тестах подменяется на ``FakeClock``.
         allowed_lateness_seconds: Дополнительный допуск для late events
-            (W14.3). 0 = строгий watermark.
+            0 = строгий watermark.
         late_policy: Что делать с late events: ``DROP`` (default),
             ``SIDE_OUTPUT``, ``REPROCESS``.
-        watermark_store: Опциональный персистентный backend (W14.5).
+        watermark_store: Опциональный персистентный backend.
             При наличии вместе с ``route_id`` watermark переживает рестарт.
         route_id: Идентификатор DSL-маршрута; обязателен совместно с
             ``watermark_store`` для уникальности ключа в store.

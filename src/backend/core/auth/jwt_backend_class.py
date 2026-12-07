@@ -110,9 +110,8 @@ class JwtBackend:
                 "JwtBackend: для асимметричных алгоритмов требуется jwks-кеш "
                 "или публичный ключ (public_key)"
             )
-        # Weak-secret gate для HS256/384/512 (per
-        # pattern extension). 256-bit secret (32 bytes / 256-bit) минимум
-        # для HS256 — RFC 7518. 32+ chars обеспечивают ≥ 256 бит entropy
+        # Weak-secret gate для HS256/384/512: 256-bit secret (32 bytes)
+        # минимум для HS256 — RFC 7518. 32+ chars обеспечивают ≥ 256 бит entropy
         # при random-bytes secret. Reject trivially weak secrets.
         if symmetric and self.secret:
             strength = _validate_jwt_secret_strength(self.secret)

@@ -201,7 +201,7 @@ class AIGateway(EnforcedInvokeMixin, PipelineStepsMixin):
                 Enforcement ВСЕГДА включён — silent pass-through запрещён.
 
         Notes:
-            (V2 P0 #1): _legacy_invoke удалён. Enforcement обязателен.
+             _legacy_invoke удалён. Enforcement обязателен.
 
         """
         # Production-wiring guard ПЕРЕД enforcement
@@ -210,7 +210,7 @@ class AIGateway(EnforcedInvokeMixin, PipelineStepsMixin):
         self._enforce_production_wiring()
         from src.backend.core.config.features import feature_flags
 
-        # (V2 P0 #1): enforcement is mandatory, scaffold-режим запрещён.
+        # enforcement is mandatory, scaffold-режим запрещён.
         if not feature_flags.ai_gateway_enforce:
             from src.backend.core.ai.errors import AIGatewayEnforcementRequiredError
 

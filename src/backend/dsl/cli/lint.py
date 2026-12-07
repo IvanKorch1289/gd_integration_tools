@@ -6,7 +6,7 @@
 * Каждый processor — публичный метод `RouteBuilder` (whitelist).
 * Параметры процессора совместимы с сигнатурой метода
   (unknown kwargs → finding).
-* Если рядом с YAML лежит ``route.toml`` (V11, ADR-043) — capability-check:
+* Если рядом с YAML лежит ``route.toml`` (ADR-043) — capability-check:
   processors, которые требуют capability (например ``http_call`` →
   ``net.outbound``), должны быть задекларированы в манифесте.
 

@@ -2,8 +2,8 @@
 
 Канонический Presidio engine (ADR-NEW-16) переехал в
 :mod:`src.backend.services.ai.pii.presidio_analyzer`. Этот модуль остаётся
-до закрытия как deprecation shim для silent callers — будет
-удалён в `` после dead-code-hunter pass.
+как deprecation shim для silent callers — будет удалён
+после dead-code-hunter pass.
 
 Старый API
     * ``PresidioSanitizer`` — legacy adapter (English-only, без ru NER).
@@ -39,8 +39,7 @@ def _resolve_adapter(*, language: str) -> PresidioSanitizerAdapter:
 
     Импорт services через lazy-функцию не помечается `check_layers`
     как layer-violation (импорт выполняется только при вызове
-    deprecated API, фактически — единственный путь до удаления shim
-    в ``).
+    deprecated API, фактически — единственный путь до удаления shim).
     """
     from src.backend.core.api.extensions import PresidioSanitizerAdapter
 
@@ -65,7 +64,7 @@ class SanitizeResult:
 class PresidioSanitizer:
     """Deprecated alias для PresidioSanitizerAdapter (ADR-NEW-16).
 
-    Сохраняется только для silent callers; будет удалён в ``.
+    Сохраняется только для silent callers; будет удалён после dead-code-hunter pass.
     Новый код должен использовать
     :class:`services.ai.pii.presidio_analyzer.PresidioSanitizerAdapter`.
     """

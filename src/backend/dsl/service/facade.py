@@ -46,7 +46,7 @@ class DslService:
                 principal не прошёл :func:`check_route_permission`.
             KeyError: Маршрут не зарегистрирован.
             RoutePermissionDeniedError: principal не имеет требуемой
-                permission (V22 R-V15-1 /).
+                permission (R-V15-1).
 
         """
         if context is None:

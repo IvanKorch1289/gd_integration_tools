@@ -1,4 +1,4 @@
-"""Базовая иерархия настроек интеграций (W15.2).
+"""Базовая иерархия настроек интеграций.
 
 Назначение
 ----------
@@ -215,7 +215,7 @@ class BaseConnectorSettings(BaseIntegrationSettings):
 
     Расширяет ``BaseIntegrationSettings`` параметрами, общими для
     HTTP/DB/SOAP-коннекторов: размер пула соединений, частота
-    health-check и порог срабатывания circuit breaker (W26).
+    health-check и порог срабатывания circuit breaker.
 
     Поля:
         pool_min_size: Минимум соединений в пуле.

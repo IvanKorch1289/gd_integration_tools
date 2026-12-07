@@ -1,7 +1,7 @@
-"""LangMem hierarchical memory модули (Wave D.6 + Stream E.7).
+"""LangMem hierarchical memory модули (Stream E.7).
 
 Экспортирует:
-- ConsolidationEngine / RLMFeedbackProcessor — consolidation pipeline (Wave D.6).
+- ConsolidationEngine / RLMFeedbackProcessor — consolidation pipeline.
 - EpisodicMemory / SemanticMemory / ProceduralMemory — split memory tier
   CRUD-операции поверх Postgres (Stream E.7).
 """

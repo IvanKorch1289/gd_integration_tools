@@ -48,7 +48,7 @@ class DesktopPyAutoGUIProcessor(BaseProcessor):
             x: 100
             y: 200
 
-    S202 audit fix: required_capability + auth_check для enforce
+    required_capability + auth_check для enforce
     capability gating (ранее capability объявлен в декораторе но
     runtime check отсутствовал).
     """
@@ -88,7 +88,7 @@ class DesktopPyAutoGUIProcessor(BaseProcessor):
     async def process(self, exchange: Exchange[Any], context: ExecutionContext) -> None:
         """Выполняет desktop RPA-действие через pyautogui (screenshot/click/type/...).
 
-        S202: capability gate через auth_check.
+        Capability gate через auth_check.
 
         Поддерживаемые действия: ``screenshot``, ``click``, ``type_text``,
         ``press_key``, ``move``. Координаты, текст и клавиши берутся из

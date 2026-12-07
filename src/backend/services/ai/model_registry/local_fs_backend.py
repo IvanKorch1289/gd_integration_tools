@@ -74,7 +74,7 @@ class LocalFSModelRegistry(ModelRegistryAdapter):
 
         base = workspace_path or os.environ.get(
             # P0-S7 (audit 2026-08-19): B108 nosec — AI_WORKSPACE intentionally
-            # uses temp dir as dev fallback (V15 R-V15-4). Production uses
+            # uses temp dir as dev fallback (R-V15-4). Production uses
             # PersistentWorkspacePath (S3 / NFS).
             "AI_WORKSPACE",
             "/tmp/ai_workspace",  # nosec B108 — local dev backend

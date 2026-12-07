@@ -1,11 +1,11 @@
-"""SQLAlchemy-модели долговременной памяти LangMem (W2 tenant isolation).
+"""SQLAlchemy-модели долговременной памяти LangMem (tenant isolation).
 
 Две сущности:
 
 * :class:`LangMemEpisodic` — события / диалоги (конкретные эпизоды).
 * :class:`LangMemProcedural` — выученные процедуры / how-to / playbooks.
 
-Tenant isolation (W2, 2026-09-28)
+Tenant isolation (2026-09-28)
 --------------------------------
 Раньше обе таблицы имели только ``session_id``/``name`` + nullable ``tenant``,
 и при этом:

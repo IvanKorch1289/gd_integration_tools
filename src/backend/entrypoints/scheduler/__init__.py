@@ -1,4 +1,4 @@
-"""Scheduler entry-point для :class:`Invoker` (W22 этап B).
+"""Scheduler entry-point для :class:`Invoker`.
 
 Содержит recurring-триггеры (cron / interval), которые на каждый tick
 формируют :class:`InvocationRequest` и пробрасывают его в Invoker.

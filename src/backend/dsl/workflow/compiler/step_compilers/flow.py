@@ -38,7 +38,7 @@ async def compile_saga_step(decl: SagaDeclaration, ctx: dict[str, Any]) -> Any:
     падает — лог + продолжение (best-effort), исходный exception
     re-raise после завершения compensation.
 
-    Phase 6 fix: при наличии ``compensate_map`` используется
+    При наличии ``compensate_map`` используется
     explicit name→step mapping вместо positional ``compensate[]``.
     ``compensate_map`` validated в ``validate_compensate_map`` (Pydantic
     model_validator); ошибки валидации → ValidationError на build().
@@ -46,7 +46,7 @@ async def compile_saga_step(decl: SagaDeclaration, ctx: dict[str, Any]) -> Any:
     from temporalio import workflow
 
     completed: list[ActivityDeclaration] = []
-    # Phase 6: resolve compensation step lookup. Prefer explicit
+    # Resolve compensation step lookup. Prefer explicit
     # ``compensate_map`` (forward_name → compensate_step); fallback to
     # positional ``compensate[]`` (index-based).
     compensate_by_name: dict[str, ActivityDeclaration] = {}
@@ -78,9 +78,9 @@ async def compile_saga_step(decl: SagaDeclaration, ctx: dict[str, Any]) -> Any:
         # Запускаем compensation в reverse-порядке относительно ВЫПОЛНЕННЫХ
         # forward-шагов; compensate-цепочка декларации соответствует
         # forward индексам по позиции (best-effort при разной длине).
-        # (meta-coord P1.2 fix): log WARNING when compensate count
+        # Log WARNING when compensate count
         # does not match completed forward steps (silent skip was misleading).
-        # Phase 6: prefer explicit map when available.
+        # Prefer explicit map when available.
         if not compensate_by_name and len(decl.compensate) < len(decl.forward):
             workflow.logger.warning(
                 "saga compensate count (%d) < forward count (%d); "
@@ -89,11 +89,11 @@ async def compile_saga_step(decl: SagaDeclaration, ctx: dict[str, Any]) -> Any:
                 len(decl.compensate),
                 len(decl.forward),
             )
-        # +H2: collect all compensation errors and chain them
+        # Collect all compensation errors and chain them
         # with the original via raise ... from ... so the original
         # exception is preserved. Previously, strict_compensate=True
         # re-raised comp_exc, swallowing the original cause.
-        # Phase 6: when compensate_map is present, look up compensate step
+        # When compensate_map is present, look up compensate step
         # by forward_name; otherwise fall back to positional compensate[].
         comp_errors: list[BaseException] = []
         for completed_step in reversed(completed):
@@ -187,23 +187,23 @@ async def compile_continue_as_new_step(
 ) -> Any:
     """Continue-As-New шаг: пересоздать execution с чистой историей (D169).
 
-    P1-W1 fix (audit 2026-08-18): wire существующего
-    :class:`ContinueAsNewHandler` в workflow runtime.
+    Wire существующего
+        :class:`ContinueAsNewHandler` в workflow runtime.
 
-    Без этого шага WorkflowContinueAsNewProcessor ставил marker в exchange,
-    но никто его не читал — Temporal ``workflow.continue_as_new()`` НЕ вызывался.
-    Теперь DSL может декларировать ``- type: continue_as_new`` прямо в
-    ``WorkflowDeclaration.steps`` — handler wired и Temporal API вызывается.
+        Без этого шага WorkflowContinueAsNewProcessor ставил marker в exchange,
+        но никто его не читал — Temporal ``workflow.continue_as_new()`` НЕ вызывался.
+        Теперь DSL может декларировать ``- type: continue_as_new`` прямо в
+        ``WorkflowDeclaration.steps`` — handler wired и Temporal API вызывается.
 
-    Args:
-        decl: ContinueAsNewDeclaration (same_workflow_id, same_input, search_attributes).
-        ctx: Runtime-context workflow (нужен ``_input`` для same_input).
+        Args:
+            decl: ContinueAsNewDeclaration (same_workflow_id, same_input, search_attributes).
+            ctx: Runtime-context workflow (нужен ``_input`` для same_input).
 
-    Returns:
-        ``{"continued_as_new": True, "same_workflow_id": bool, ...}``.
+        Returns:
+            ``{"continued_as_new": True, "same_workflow_id": bool, ...}``.
 
-    Raises:
-        ImportError: Если temporalio не установлен.
+        Raises:
+            ImportError: Если temporalio не установлен.
 
     """
     from src.backend.dsl.workflow.handlers.continue_as_new_handler import (

@@ -17,7 +17,7 @@ from src.backend.core.auth.admin_roles import AdminRole, require_admin
 
 logger = logging.getLogger(__name__)
 
-# S202 audit fix: require admin role
+# Require admin role
 _ADMIN_GUARD_READ = Depends(
     require_admin((AdminRole.OPERATOR, AdminRole.READ_ONLY, AdminRole.SUPER_ADMIN))
 )

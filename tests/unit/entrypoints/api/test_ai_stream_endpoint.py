@@ -1,4 +1,4 @@
-"""Тесты /api/v1/ai/llm/stream SSE endpoint (Wave D.3)."""
+"""Тесты /api/v1/ai/llm/stream SSE endpoint."""
 
 from __future__ import annotations
 

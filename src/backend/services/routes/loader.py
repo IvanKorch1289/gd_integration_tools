@@ -56,13 +56,13 @@ _logger = get_logger("services.routes.loader")
 PipelineRegistrar = Callable[[str, Path, RouteManifest, dict[str, Any] | None], None]
 """Подпись callback'а: ``(route_name, pipeline_path, manifest, route_overrides) -> None``.
 
-S163 W20: 4-й параметр ``route_overrides`` — dict из
+4-й параметр ``route_overrides`` — dict из
 ``manifest.transport.model_dump(exclude_none=True)`` (или ``None`` если
 секция [transport] отсутствует). Регистратор применяет его к
 ``pipeline.route_overrides`` для handlers (ws_handler, grpc_server,
 graphql) через ``DslService.get_route_overrides(route_id)``.
 
-K-ARCH-4 (S17): третий параметр — полный manifest. Регистратор может
+K-ARCH-4: третий параметр — полный manifest. Регистратор может
 читать ``manifest.tenant_aware`` и пробрасывать в Pipeline.tenant_aware
 для runtime-проверки в ExecutionEngine.
 

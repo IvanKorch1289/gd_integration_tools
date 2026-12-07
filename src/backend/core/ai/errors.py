@@ -1,4 +1,4 @@
-"""Типизированные ошибки AI Safety subsystem (V15 R-V15-4)."""
+"""Типизированные ошибки AI Safety subsystem (R-V15-4)."""
 
 from __future__ import annotations
 
@@ -137,7 +137,7 @@ class AIFsError(Exception):
 
 
 class AIGatewayEnforcementRequiredError(Exception):
-    """(V2 P0 #1): AIGateway требует enforcement.
+    """AIGateway требует enforcement.
 
     Поднимается когда :data:`feature_flags.ai_gateway_enforce = False`.
     Scaffold-режим (silent pass-through) запрещён — каждый LLM call

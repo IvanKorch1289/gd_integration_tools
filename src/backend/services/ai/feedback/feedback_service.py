@@ -140,7 +140,7 @@ class AIFeedbackService:
 
     @staticmethod
     async def _maybe_apply_rlm(*, doc_id: str, label: Any) -> None:
-        """Wave D.6: оптинально подаёт feedback в RLMFeedbackProcessor."""
+        """Оптинально подаёт feedback в RLMFeedbackProcessor."""
         try:
             from src.backend.core.config.ai_stack import langmem_settings
         except Exception as _:

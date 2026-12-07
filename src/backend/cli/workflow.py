@@ -1,12 +1,12 @@
 """Workflow sub-app для ``manage.py``.
 
-P1 CLI decomposition W6 (v4 §10 P1, 2026-09-24): извлечено из ``manage.py``
+Извлечено из ``manage.py``
 для bounded maintainability. ``workflow`` — Typer sub-app с 4 subcommands
 для workflow DSL management (import/dryrun/version/cancel).
 
-Per v4 §10 P1 «CLI decomposition»: «декомпозировать manage.py малыми
-командами на уже используемом Typer/Rich, сохраняя CLI contract и help
-snapshots. Не создавать второй CLI».
+Принцип: ``manage.py`` декомпозирован малыми командами на уже используемом
+Typer/Rich, с сохранением CLI contract и help snapshots. Второй CLI не
+создаётся.
 
 CLI contract (preserved 100%):
 - ``python manage.py workflow import --file <path> [--format bpmn|yaml] [--name ...] [--show]``
@@ -17,7 +17,7 @@ CLI contract (preserved 100%):
 - ``python manage.py workflow cancel <workflow_id> [--reason ...] [--namespace ...]``
   — отменить running workflow.
 
-Typer sub-app pattern (consistent с W5 scaffold):
+Typer sub-app pattern :
 - ``workflow_app = typer.Typer(help="Workflow DSL management.")``
 - ``app.add_typer(workflow_app, name="workflow")`` в manage.py
 - Команды регистрируются через ``@workflow_app.command("name")``

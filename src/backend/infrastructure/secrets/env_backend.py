@@ -1,4 +1,4 @@
-"""Env-fallback backend для :class:`SecretBroker` (V15 S1).
+"""Env-fallback backend для :class:`SecretBroker`.
 
 Используется в dev-окружении или когда Vault недоступен. Маппит
 имя секрета в env-переменную: ``db/postgres`` → ``DB__POSTGRES``

@@ -1,4 +1,4 @@
-"""Pydantic-декларация AI-агента (AI Platform, Task 3 GAP G5).
+"""Pydantic-декларация AI-агента (AI Platform).
 
 Модуль определяет декларативное YAML-описание AI-агента для unification
 runtime'ов (LangGraph, PydanticAI, DSPy). Соответствует контракту ADR-NEW-19
@@ -240,7 +240,7 @@ class StopConditionSpec(BaseModel):
 class RLMSpec(BaseModel):
     """Reinforcement Learning Memory (RLM) контур обучения.
 
-    См. Task 4 GAP G4 + :mod:`services.ai.memory.langmem.rlm`. RLM-цикл:
+    См. :mod:`services.ai.memory.langmem.rlm`. RLM-цикл:
     feedback → score-adjustment → re-embed → upsert в vector store.
 
     Attributes:

@@ -1267,7 +1267,7 @@ class RouteBuilder:
     def from_eventbus(
         self, topic_pattern: str, *, ack_mode: str = ..., name: Union[str, None] = ...
     ) -> RouteBuilder:
-        """Subscribe маршрут на EventBus topic_pattern (V22 NEW)."""
+        """Subscribe маршрут на EventBus topic_pattern."""
         ...
 
     def from_excel(self, excel_bytes: Union[bytes, None] = ...) -> RouteBuilder:
@@ -1458,7 +1458,7 @@ class RouteBuilder:
     def from_registered_source(
         cls: Any, route_id: str, source_id: str, *, description: Union[str, None] = ...
     ) -> RouteBuilder:
-        """Точка входа W23: маршрут запитывается от зарегистрированного Source."""
+        """Точка входа: маршрут запитывается от зарегистрированного Source."""
         ...
 
     def from_s3(
@@ -1792,7 +1792,7 @@ class RouteBuilder:
         timeout: Union[float, None] = ...,
         correlation_id: Union[str, None] = ...,
     ) -> RouteBuilder:
-        """Вызывает action через :class:`Invoker` (W22) с заданным режимом."""
+        """Вызывает action через :class:`Invoker` с заданным режимом."""
         ...
 
     def invoke_workflow(
@@ -1956,7 +1956,7 @@ class RouteBuilder:
     def lookup(
         self, key_from: str, *, target: str, result_property: str = ...
     ) -> RouteBuilder:
-        """Chainable lookup DSL method (per master prompt)."""
+        """Chainable lookup DSL method."""
         ...
 
     def loop(
@@ -2000,7 +2000,7 @@ class RouteBuilder:
     def merge(
         self, source_property: str, *, target_property: str = ..., strategy: str = ...
     ) -> RouteBuilder:
-        """Chainable merge DSL method (per master prompt)."""
+        """Chainable merge DSL method."""
         ...
 
     def middleware(
@@ -3303,7 +3303,7 @@ class RouteBuilder:
     def to_eventbus(
         self, topic: str, *, payload_ref: str = ..., name: Union[str, None] = ...
     ) -> RouteBuilder:
-        """Publish текущий exchange в EventBus topic (V22 NEW)."""
+        """Publish текущий exchange в EventBus topic."""
         ...
 
     def to_excel(self, *, sheet_name: str = ...) -> RouteBuilder:

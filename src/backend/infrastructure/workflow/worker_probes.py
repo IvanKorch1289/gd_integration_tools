@@ -2,7 +2,7 @@
 
 Moved from src/backend/workflows/worker_probes.py to
 src/backend/infrastructure/workflow/worker_probes.py per master
-prompt v8 P2-7: "Delete src/backend/workflows/; merge into
+prompt: "Delete src/backend/workflows; merge into
 infrastructure/workflow/{runner,outbox,registry}/".
 
 Экспортирует три endpoint-а на отдельном порту (по умолчанию 9100):

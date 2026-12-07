@@ -54,7 +54,7 @@ class PolicyMixin:
         try:
             from src.backend.core.config.ai_stack import ai_agent_settings
         except Exception as exc:
-            # S204 retro-audit C-NEW-17: docstring обещает fail-closed
+            # Retro-audit C-NEW-17: docstring обещает fail-closed
             # «Никогда allow-on-error», но раньше здесь возвращался ``None``
             # (= allow) при ImportError модуля настроек. Это позволяло LLM-call
             # когда policy-config недоступен. Возвращаем deny-envelope.

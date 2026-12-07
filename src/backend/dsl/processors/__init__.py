@@ -1,4 +1,4 @@
-"""DSL-процессоры (d — agentic patterns, v17 §2.1).
+"""DSL-процессоры (agentic patterns).
 
 Domain-specific standalone processors (не engine-processors). Каждый
 процессор наследует :class:`BaseProcessor` из engine.processors и
@@ -11,9 +11,9 @@ Single-file + subpackage processors мигрированы в
 (как часто делается downstream tooling'ом).
 
 * :class:`BatchProcessor` — bulk insert/update/delete с chunking.
-* :class:`PlanExecuteProcessor` — Plan-and-Execute agentic pattern (v17 §2.1 #2).
-* :class:`SagaLRAProcessor` (legacy, mixin-based) — Saga LRA coordinator
-Это **другая реализация**, не дубликат — Phase 2 ADR pending.
+* :class:`PlanExecuteProcessor` — Plan-and-Execute agentic pattern.
+* :class:`SagaLRAProcessor` (legacy, mixin-based) — Saga LRA coordinator.
+  Это **другая реализация**, не дубликат — отдельный ADR pending.
 
 .. deprecated::
     :class:`ClaimCheckProcessor` more полно реализован в

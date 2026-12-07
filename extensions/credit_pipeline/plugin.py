@@ -7,7 +7,7 @@ sandbox-исполнителя и supervisor-диспетчеризации в �
 
 Связанные ADR:
 
-* ADR-042 — формат ``plugin.toml`` (V11);
+* ADR-042 — формат ``plugin.toml``;
 * ADR-044 — capability vocabulary;
 * ADR-0099 — v28 reconciliation (closeout context);
 * ADR-0409 — e2b-sandbox / supervisor-агенты.

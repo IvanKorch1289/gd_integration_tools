@@ -44,20 +44,20 @@ async def run_workflow_by_id(
 ) -> dict[str, Any]:
     """Запустить workflow по его ID (sub-workflow entry point).
 
-    Thin wrapper над orchestrator. Используется из WorkflowSubprocessProcessor
-    и может вызываться напрямую из кода.
+        Thin wrapper над orchestrator. Используется из WorkflowSubprocessProcessor
+        и может вызываться напрямую из кода.
 
-    P1-W2 fix (audit 2026-08-18): реально стартует child workflow через
-    :func:`create_workflow_backend` + :meth:`WorkflowBackend.start_child_workflow`
-    вместо stub возвращающего ``{"status": "started"}``.
+    Реально стартует child workflow через
+        :func:`create_workflow_backend` + :meth:`WorkflowBackend.start_child_workflow`
+        вместо stub возвращающего ``{"status": "started"}``.
 
-    Args:
-        workflow_id: ID workflow из registry.
-        input_data: Входные данные для workflow.
-        timeout: Таймаут в секундах.
+        Args:
+            workflow_id: ID workflow из registry.
+            input_data: Входные данные для workflow.
+            timeout: Таймаут в секундах.
 
-    Returns:
-        Результат child workflow (dict) или error-маркер.
+        Returns:
+            Результат child workflow (dict) или error-маркер.
 
     """
     from datetime import timedelta

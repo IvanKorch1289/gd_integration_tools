@@ -77,7 +77,7 @@ def render_429(exc: BudgetExceeded) -> dict[str, Any]:
 def render_503(exc: BudgetBackendUnavailable) -> dict[str, Any]:
     """Сформировать стандартный JSON для 503 при недоступном budget backend.
 
-    (P0-15): production fail-closed сценарий — Redis-outage +
+    Production fail-closed сценарий — Redis-outage +
     ``feature_flags.token_budget_fail_closed=True`` (или per-tenant
     ``fail_mode='closed'``). Endpoint-слой маппит этот body в HTTP 503
     (Service Unavailable) с ``Retry-After`` header, в отличие от

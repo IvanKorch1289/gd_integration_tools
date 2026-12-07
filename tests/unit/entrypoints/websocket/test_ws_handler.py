@@ -346,7 +346,7 @@ class TestWebsocketAuthGate:
             with patch.object(ws_handler.ws_manager, "connect", AsyncMock()):
                 with patch.object(ws_handler.ws_manager, "disconnect", MagicMock()):
                     await ws_handler.websocket_endpoint(ws)
-                # Prod-fix M6-#3: единственный accept — внутри
+                # Prod-fix: единственный accept — внутри
                 # ws_manager.connect; хендлер сам accept не вызывает
                 # (двойной accept = RuntimeError «got websocket.accept»).
                 ws.accept.assert_not_awaited()

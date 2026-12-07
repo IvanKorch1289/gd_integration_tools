@@ -1,4 +1,4 @@
-"""Queue push-канал для :class:`InvocationResponse` (W22 этап B).
+"""Queue push-канал для :class:`InvocationResponse`.
 
 Push-only backend: публикует JSON-сериализованный response в брокер
 (Redis Streams / RabbitMQ / Kafka) через :class:`StreamClient` (FastStream).

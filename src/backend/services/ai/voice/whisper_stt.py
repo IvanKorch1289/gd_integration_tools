@@ -1,11 +1,11 @@
 # ruff: noqa: F401 — false positive (optional-import probe / re-export / availability check)
-"""WhisperSTTService — speech-to-text поверх ``openai-whisper`` (K4 S7).
+"""WhisperSTTService — speech-to-text поверх ``openai-whisper``.
 
 Назначение:
     Тонкий async-wrapper над ``whisper.load_model() + model.transcribe()``.
     Lazy-import ``whisper`` — отсутствие пакета не ломает импорт модуля.
 
-Capabilities (V11.1):
+Capabilities:
     Сервис декларирует capability вида ``voice.stt.<provider>``
     (default provider — ``"whisper"``). Capability-gate (если передан)
     вызывается перед каждым :meth:`transcribe` для аудит-трейла.
@@ -210,7 +210,7 @@ class WhisperSTTService:
         if not path.exists():
             raise FileNotFoundError(f"Аудио-файл не найден: {path}")
 
-        # Capability-audit hook (V11.1) — best-effort, не ломает вызов.
+        # Capability-audit hook — best-effort, не ломает вызов.
         if self._capability_audit is not None:
             try:
                 self._capability_audit(self.capability, self._model_name)

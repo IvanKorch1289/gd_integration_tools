@@ -1,6 +1,6 @@
-"""Meta-test: quality_results_aggregator (audit W3 machine-readable format).
+"""Meta-test: quality_results_aggregator (machine-readable format).
 
-Per audit W3 spec: «Нужен machine-readable quality-results.json, который
+Spec: «Нужен machine-readable quality-results.json, который
 агрегирует command, exit, duration, tool version, HEAD, counts и
 artifact hashes».
 
@@ -45,7 +45,7 @@ def aggregator_result() -> dict[str, Any]:
 
     Exit code проверяется здесь же: иначе тесты читали бы STALE
     ``quality-results.json`` от предыдущего прогона и проходили бы
-    при упавшем aggregator — ровно тот false-green, который audit W3 запрещает.
+    при упавшем aggregator — ровно тот false-green, который audit запрещает.
 
     F-Y (аудит 2026-10-01): aggregator пишет в TRACKED-файл
     ``.audit/quality-results.json`` абсолютным путём от ``PROJECT_ROOT``.
@@ -82,7 +82,7 @@ def aggregator_result() -> dict[str, Any]:
 def test_aggregator_produces_machine_readable_json(
     aggregator_result: dict[str, Any],
 ) -> None:
-    """Aggregator writes ``.audit/quality-results.json`` per audit W3 spec."""
+    """Aggregator writes ``.audit/quality-results.json`` per spec."""
     data = aggregator_result
     assert "audit" in data
     assert "head" in data
@@ -161,14 +161,14 @@ def test_aggregator_overall_status_logic(aggregator_result: dict[str, Any]) -> N
 def test_aggregator_command_uses_venv_python(aggregator_result: dict[str, Any]) -> None:
     """Aggregator использует .venv/bin/python для stability (full deps).
 
-    Audit W3: «Неполное окружение означает UNKNOWN, а не PASS или FAIL».
-    Aggregator должен detect venv python чтобы avoid spurious ENV_FAILURE
-    когда системный python3.14 не имеет project deps.
+    «Неполное окружение означает UNKNOWN, а не PASS или FAIL».
+        Aggregator должен detect venv python чтобы avoid spurious ENV_FAILURE
+        когда системный python3.14 не имеет project deps.
 
-    Проверяются ТОЛЬКО gates, чья команда запускает python-интерпретатор.
-    Standalone-бинари (ruff, mypy) вызываются напрямую и не должны
-    подменяться на venv python — прежняя версия теста требовала python
-    в каждой команде и падала на ruff-гейтах.
+        Проверяются ТОЛЬКО gates, чья команда запускает python-интерпретатор.
+        Standalone-бинари (ruff, mypy) вызываются напрямую и не должны
+        подменяться на venv python — прежняя версия теста требовала python
+        в каждой команде и падала на ruff-гейтах.
     """
     data = aggregator_result
     venv_python = str(PROJECT_ROOT / ".venv" / "bin" / "python")

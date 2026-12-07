@@ -15,7 +15,7 @@ class AuthFlags(BaseSettings):
 
     model_config = SettingsConfigDict(env_prefix="FEATURE_", extra="forbid")
 
-    # auth_mtls_client остаётся (НЕ удалён в scope W1 — ТОЛЬКО
+    # auth_mtls_client остаётся (НЕ удалён в scope — ТОЛЬКО
     # auth_joserfc). Subagent случайно удалил оба; orchestrator
     # restore, чтобы не ломать 2 pre-existing tests.
     auth_mtls_client: bool = Field(
@@ -43,7 +43,7 @@ class AuthFlags(BaseSettings):
     )
 
     # C2 (ledger, 2026-09-04): Phase 2 protections (revocation + per-device
-    # rate limit, M1-#22) — opt-in. Включать ВМЕСТЕ с mobile_jwt_enabled в
+    # rate limit) — opt-in. Включать ВМЕСТЕ с mobile_jwt_enabled в
     # production: RedisRevocationStore fail-CLOSED при Redis outage
     # (mobile_jwt_revoc_fail_closed, default True).
     mobile_jwt_protections_enabled: bool = Field(

@@ -118,7 +118,7 @@ async def fake_manager():
 
 
 class TestSchedulerFacadeIntegration:
-    """v6 W0: end-to-end facade → real AsyncIOScheduler + real SQLite store."""
+    """end-to-end facade → real AsyncIOScheduler + real SQLite store."""
 
     @pytest.mark.asyncio
     async def test_add_job_registration_without_catchup(
@@ -309,10 +309,10 @@ class TestSchedulerFacadeIntegration:
 
 
 class TestSchedulerFacadePendingExecution:
-    """v6 W0 strict close: run_pending → executor chain verified.
+    """Strict close: run_pending → executor chain verified.
 
-    Per v6 spec: «P3-13 можно объявить закрытым только после выполнения
-    реального pending tick».
+    Пункт нельзя объявить закрытым до выполнения
+    реального pending tick.
     """
 
     @pytest.mark.asyncio
@@ -374,7 +374,7 @@ class TestSchedulerFacadePendingExecution:
 
 
 class TestSchedulerFacadeHistoryStoreFailure:
-    """v6 W0 sub-test: history store failure → catchup error captured."""
+    """sub-test: history store failure → catchup error captured."""
 
     @pytest.mark.asyncio
     async def test_catchup_with_broken_store_returns_error(
@@ -420,7 +420,7 @@ class TestSchedulerFacadeHistoryStoreFailure:
 
 
 class TestSchedulerFacadeTenantIsolation:
-    """v6 W0 sub-test: scheduler tenant isolation.
+    """sub-test: scheduler tenant isolation.
 
     Per v6 §10 W0 spec: «tenant isolation». SchedulerFacade.add_job должен
     принимать tenant context и фильтровать pending-ticks по tenant.
@@ -434,12 +434,12 @@ class TestSchedulerFacadeTenantIsolation:
     ):
         """Negative test: scheduler pending-ticks не фильтруются по tenant.
 
-        Текущее поведение (per W3.1 audit): BackfillService.run_catchup
-        НЕ фильтрует по tenant_id. Это debt marker — implementation
-        deferred до tenant context в SchedulerFacade.
+                Текущее поведение: BackfillService.run_catchup
+                НЕ фильтрует по tenant_id. Это debt marker — implementation
+                deferred до tenant context в SchedulerFacade.
 
-        Per v6 W3 + ADR-0345 Option A: должен быть tenant predicate.
-        Этот тест ДОКУМЕНТИРУЕТ gap (debt).
+        Per + ADR-0345 Option A: должен быть tenant predicate.
+                Этот тест ДОКУМЕНТИРУЕТ gap (debt).
         """
         from src.backend.services.scheduler.backfill import BackfillService
         from src.backend.services.scheduler.run_history import RunHistoryStore
@@ -489,7 +489,7 @@ class TestSchedulerFacadeTenantIsolation:
 
 
 class TestSchedulerFacadeConcurrentMaterialization:
-    """v6 W0 sub-test: concurrent materialization + lease/claim.
+    """sub-test: concurrent materialization + lease/claim.
 
     Per v6 §10 W0 spec: «concurrent materialization; уникального индекса
     недостаточно без обработки IntegrityError. Добавить retry/lease и защиту
@@ -507,7 +507,7 @@ class TestSchedulerFacadeConcurrentMaterialization:
         """Debt marker: без lease/claim, два worker'а могут execute один tick дважды.
 
         Без lease/claim + retry на IntegrityError → два worker'а выполняют
-        один tick дважды (duplicate execution). Per v6 §10 W0:
+        один tick дважды (duplicate execution). Per:
         «Добавить retry/lease и защиту от двух workers».
         """
         from src.backend.services.scheduler.backfill import BackfillService

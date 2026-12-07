@@ -1,7 +1,7 @@
 """route_schemas для File.
 
 Moved from src/backend/schemas/route_schemas/files.py
-to extensions/core_entities/files/schemas/route.py per master prompt v8 P2-10.
+to extensions/core_entities/files/schemas/route.py.
 """
 
 from datetime import datetime

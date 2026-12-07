@@ -1,4 +1,4 @@
-"""Admin REST API для Action-Bus (K5 W4).
+"""Admin REST API для Action-Bus.
 
 Эндпоинты предоставляют Streamlit-странице ``50_Action_Bus.py``
 
@@ -28,7 +28,7 @@ logger = get_logger(__name__)
 
 __all__ = ("router",)
 
-# S202 audit fix: require admin role
+# Require admin role
 _ADMIN_GUARD_OPERATOR = Depends(
     require_admin((AdminRole.OPERATOR, AdminRole.SUPER_ADMIN))
 )

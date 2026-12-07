@@ -66,11 +66,11 @@ class PluginProvides(BaseModel):
     sinks: tuple[str, ...] = ()
     schemas: tuple[str, ...] = ()
     endpoints: tuple[PluginEndpoint, ...] = ()
-    """Cycle-15 (D-AUDIT-1506): декларативные endpoint'ы плагина по протоколам.
+    """(D-AUDIT-1506): декларативные endpoint'ы плагина по протоколам.
 
     Empty tuple = плагин не предоставляет endpoints через
     auto_register (legacy plugins без protocol parity). Сейчас только
-    информационный — не блокирует load. В Wave 1.5+ планируется
+информационный — не блокирует load. В планируется
     использовать для автоматического wire-up в app_factory.
     """
 
@@ -197,8 +197,7 @@ class PluginTenantDecl(BaseModel):
 
     Минимальный slice: перечисляет **только имена** capabilities, которые
     плагин регистрирует для конкретного tenant'а. ``scope`` в этой
-    версии НЕ поддерживается (см. Open Question Q1 в KIMI-плане
-    ``/tmp/kimi-gap4-plan.md``) — будет добавлен в следующем slice как
+    версии НЕ поддерживается; планируется добавить как
     inline-таблица ``[[tenants.capabilities]] name=… scope=…``.
 
     Используется :class:`PluginLoader` для вызова
@@ -273,7 +272,7 @@ class PluginManifest(BaseModel):
     compatibility: PluginCompatibility = Field(default_factory=PluginCompatibility)
     sandbox: PluginSandbox | None = None
     trust_tier: Literal["A", "B"] = "B"
-    """Plugin trust tier (S18 W12, ADR-NEW-6).
+    """Plugin trust tier (ADR-NEW-6).
 
     * ``"A"`` — signed by org-CA cosign (production trusted): runtime
       sandbox disabled; isolation через capability-gate + code-review
@@ -286,7 +285,7 @@ class PluginManifest(BaseModel):
     декларации рассматриваются как untrusted.
     """
     models_module: tuple[str, ...] = ()
-    """Cycle-15 (D-AUDIT-1501): dotted-path SQLAlchemy ORM-модулей плагина.
+    """(D-AUDIT-1501): dotted-path SQLAlchemy ORM-модулей плагина.
 
     Каждый путь — Python-importable dotted path (``extensions.<plugin>.domain.models``
     или подобный), который содержит ``DeclarativeBase``-наследников. Используется
@@ -302,7 +301,7 @@ class PluginManifest(BaseModel):
     в :mod:`migrations.env` при Alembic-командах.
     """
     call_function_modules: tuple[str, ...] = ()
-    """Sprint 226 (D-AUDIT-call_function_whitelist, 2026-10-06).
+    """(D-AUDIT-call_function_whitelist, 2026-10-06).
 
     Dotted-path модулей, функции которых плагин разрешает вызывать из
     DSL-шага ``call_function`` (``module:fn``). Используется процессором
@@ -326,7 +325,7 @@ class PluginManifest(BaseModel):
     Связанные ADR: V21 (исходная идея), K-ARCH-5 (strict-режим).
     """
     tenants: tuple[PluginTenantDecl, ...] = ()
-    """V15 GAP Gap 4 (Sprint 36) — декларативные tenant-aware capabilities.
+    """V15 GAP Gap 4 — декларативные tenant-aware capabilities.
 
     Каждый :class:`PluginTenantDecl` указывает, какие capabilities плагин
     регистрирует для конкретного tenant'а. :class:`PluginLoader`
@@ -335,7 +334,7 @@ class PluginManifest(BaseModel):
     ``scope=None``.
 
     Backward compat (KIMI Q2): пустой ``tenants`` + ``tenant_aware=false``
-    — поведение pre-sprint-36 (system tenant), warning не эмитится.
+    — legacy-поведение (system tenant), warning не эмитится.
     Пустой ``tenants`` + ``tenant_aware=true`` — warning в loader
     (см. :meth:`PluginLoader._load_one`).
     """

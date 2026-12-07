@@ -97,7 +97,7 @@ class SkillInvokeProcessor(BaseAIProcessor):
             return
 
         # Проброс tenant/correlation в shared state и exchange properties
-        # для downstream процессоров и аудита (V2 fix)
+        # для downstream процессоров и аудита
         if exchange.meta.tenant_id:
             context.set("_skill_tenant_id", exchange.meta.tenant_id)
             exchange.set_property("_skill_tenant_id", exchange.meta.tenant_id)
@@ -145,7 +145,7 @@ class SkillInvokeProcessor(BaseAIProcessor):
 
     @staticmethod
     def _resolve_registry() -> Any | None:
-        """Lazy-резолв :class:`SkillRegistry` через DI singleton (S202 fix).
+        """Lazy-резолв :class:`SkillRegistry` через DI singleton.
 
         Returns:
             :class:`SkillRegistry` singleton или ``None`` если registry

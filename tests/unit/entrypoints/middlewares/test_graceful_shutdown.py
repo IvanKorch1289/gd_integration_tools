@@ -1,4 +1,4 @@
-"""Тесты GracefulShutdownMiddleware (W1+W2, ledger M5-#2 REOPENED).
+"""Тесты GracefulShutdownMiddleware.
 
 Pure-ASGI контракт: pass-through в норме, 503 при drain, глобальный
 счётчик in-flight, drain ждёт завершения in-flight ИЛИ timeout.
@@ -63,7 +63,7 @@ async def test_pass_through_and_counter() -> None:
 
 @pytest.mark.asyncio
 async def test_503_after_drain_even_with_zero_inflight() -> None:
-    """W1-фикс: drain() при 0 in-flight всё равно выставляет флаг → 503."""
+    """Фикс: drain() при 0 in-flight всё равно выставляет флаг → 503."""
     mw = GracefulShutdownMiddleware(_ok_app)
     await mw.drain()
     assert mw._shutting_down
@@ -136,7 +136,7 @@ async def test_instance_registered_globally() -> None:
 @pytest.mark.unit
 @pytest.mark.asyncio
 async def test_during_inflight_counter_visible() -> None:
-    """Во время обработки счётчик > 0 (W2: телеметрия не мёртвая)."""
+    """Во время обработки счётчик > 0 (телеметрия не мёртвая)."""
     seen: dict[str, int] = {}
 
     class Probe:

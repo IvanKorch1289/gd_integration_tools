@@ -157,7 +157,7 @@ class MLModelLoader:
         # SECURITY (ADR-SEC-001 Option A): fail-fast if weights_only=True
         # does not work. Accepting arbitrary code-execution risk via
         # weights_only=False was removed. The workspace mount-path restriction
-        # (V22 RLS, AI_WORKSPACE=/ai-models/) is still respected upstream.
+        # (RLS, AI_WORKSPACE=/ai-models/) is still respected upstream.
         try:
             return torch.load(path, map_location="cpu", weights_only=True)
         except Exception as exc:

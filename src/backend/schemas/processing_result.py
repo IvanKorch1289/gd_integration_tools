@@ -1,7 +1,7 @@
 """Workflow TypedDict definitions (partial).
 
 Moved from src/backend/workflows/dicts.py per master
-prompt v8 P2-7: "Delete src/backend/workflows/; merge into
+prompt: "Delete src/backend/workflows; merge into
 infrastructure/workflow/{runner,outbox,registry}/".
 
 ProcessingResult is a TypedDict — fits better in schemas/ than workflow

@@ -1,6 +1,6 @@
 """Unit-тесты ``services.execution.middlewares`` — coverage ratchet (Post-Plan A).
 
-core/execution middlewares subpackage (W14.1.C + ADR-0062): re-exports
+core/execution middlewares subpackage (ADR-0062): re-exports
 3 middleware classes (Audit, Idempotency, RateLimit). ~6 stmts, 0%.
 
 Цель slice: 0% → 100% через __all__ audit + class identity.
@@ -38,7 +38,7 @@ class TestMiddlewaresFacadeAllExports:
         assert len(middlewares.__all__) == 3
 
     def test_module_docstring_present(self) -> None:
-        """Module docstring описывает middleware subpackage (W14.1.C, ADR-0062)."""
+        """Module docstring описывает middleware subpackage (ADR-0062)."""
         assert middlewares.__doc__ is not None
         assert "middleware" in middlewares.__doc__.lower()
 

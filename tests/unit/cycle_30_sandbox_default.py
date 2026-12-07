@@ -1,6 +1,6 @@
 """Unit-тесты: ProcessPool default sandbox.
 
-Master Prompt P0-#6: «Убери возможность isolated=False →
+Требование: «Убери возможность isolated=False →
 InProcessAgentSandbox вне env-флага — сделай ProcessPoolAgentSandbox
 единственным реальным default независимо от окружения».
 

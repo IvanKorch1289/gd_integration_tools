@@ -177,7 +177,7 @@ class JwtSecretStrengthReport:
 def _validate_jwt_secret_strength(secret: str) -> JwtSecretStrengthReport:
     """Heuristic: length + blacklist + entropy.
 
-    Per S174 M9.3 lightweight scope: NOT zxcvbn-level analysis.
+    Lightweight scope: NOT zxcvbn-level analysis.
     Production-grade HS256 secret: 32+ chars random bytes
     (``secrets.token_urlsafe(32)``).
     """

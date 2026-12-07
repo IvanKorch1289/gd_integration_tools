@@ -1,6 +1,6 @@
 """Unit-тесты ``services.ai.image_generation`` — coverage ratchet (Post-Plan A).
 
-core/ai/image_generation service package facade (V11.1):
+core/ai/image_generation service package facade:
 re-exports 3 symbols (ImageGenerationUnavailable, ImageResult,
 LiteLLMImageGenerationService). ~6 stmts, 0% coverage.
 
@@ -39,7 +39,7 @@ class TestImageGenerationFacadeAllExports:
         assert len(image_generation.__all__) == 3
 
     def test_module_docstring_present(self) -> None:
-        """Module docstring описывает image generation (V11.1)."""
+        """Module docstring описывает image generation."""
         assert image_generation.__doc__ is not None
         assert (
             "image" in image_generation.__doc__.lower()

@@ -6,7 +6,7 @@
 * BATCH / STREAM сериализуются и round-trip'ятся через JSON/YAML;
 * Pydantic валидирует значение ``data_kind``.
 
-Note: ``BatchCapable`` Protocol (W14.2 opt-in) был удалён как YAGNI —
+Note: ``BatchCapable`` Protocol (opt-in) был удалён как YAGNI
 нет ни одного процессора, реализующего ``process_batch``. Оптимизация
 под batch остаётся на ответственности самого процессора (typeguard
 или явная проверка ``exchange.in_message.data_kind``).
@@ -48,7 +48,7 @@ class TestDataKindEnum:
 
 
 class TestMessageWatermarkField:
-    """W14.2/14.3: watermark — optional поле, не ломает старые Message."""
+    """Watermark — optional поле, не ломает старые Message."""
 
     def test_default_watermark_is_none(self) -> None:
         msg: Message[Any] = Message(body=42)

@@ -70,7 +70,7 @@ class LiteLLMModel(Model if HAS_PYDANTIC_AI else object):  # type: ignore[misc]
     ) -> ModelResponse:
         """Delegate to gateway.acompletion.
 
-        (V2 P0 #1): pre-flight enforcement check перед LiteLLM call.
+         Pre-flight enforcement check перед LiteLLM call.
         Bypass через LiteLLMGateway запрещён.
         """
         # Enforcement gate

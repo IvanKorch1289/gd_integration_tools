@@ -9,24 +9,24 @@ from src.backend.core.config.features.sprint5_dsl import Sprint5DSLFlags
 
 # 25 fields total, DSL+Workflow:
 SPRINT5_DSL_FIELD_NAMES = (
-    # K3 DSL+Workflow W1 (4)
+    # K3 DSL+Workflow (4)
     "proc_html_template",
     "proc_jsonpath",
     "proc_jq",
     "proc_regex_extractor",
-    # K3 DSL+Workflow W2 (3)
+    # K3 DSL+Workflow (3)
     "proc_webhook_signature",
     "proc_zip_archive",
     "proc_pdf_template",
-    # K3 DSL+Workflow W3 (5)
+    # K3 DSL+Workflow (5)
     "proc_ldap_query",
     "proc_webdav",
     "proc_ics_calendar",
     "proc_unit_conversion",
     "proc_geo",
-    # K3 DSL+Workflow W4 (1)
+    # K3 DSL+Workflow (1)
     "proc_rate_convert",
-    # K3 DSL+Workflow W5-W14 (12)
+    # K3 DSL+Workflow (12)
     "db_call_procedure_enabled",
     "policy_chainable_enabled",
     "web_search_enabled",

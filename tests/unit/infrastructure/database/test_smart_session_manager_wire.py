@@ -1,4 +1,4 @@
-"""Тесты подключения SmartSessionManager к DatabaseBundle (Wave A.4)."""
+"""Тесты подключения SmartSessionManager к DatabaseBundle."""
 
 from __future__ import annotations
 

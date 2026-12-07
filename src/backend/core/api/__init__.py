@@ -104,7 +104,7 @@ __all__ = [
     "RepositoryRegistryProtocol",  # from core.interfaces.plugin (plugin hook signature)
     "PluginContext",  # from core.interfaces.plugin (on_load signature)
     "BaseModel",  # from core.domain.models.base (8 imports)
-    "nullable_str",  # from core.domain.models.base (P2-1 fix for same import line)
+    "nullable_str",  # from core.domain.models.base
     "BaseSchema",  # from schemas.base
     "BaseService",  # from core.services.base_service (lazy proxy, 8 imports)
     "SQLAlchemyRepository",  # from core.repositories.base (9 imports)
@@ -124,8 +124,8 @@ __all__ = [
     "with_retry",
     "validate_inn",  # from dsl.helpers.banking
     "get_feature_flag_service",  # from core.feature_flags
-    "ServiceError",  # from core.errors (P2-13)
-    "NotFoundError",  # from core.errors (P2-13)
+    "ServiceError",  # from core.errors
+    "NotFoundError",  # from core.errors
     # NOTE: SchedulerManager and WorkflowBuilder are upper-layer symbols.
     # They live in src.backend.sdk (the permitted composition boundary),
     # NOT in core.api — importing dsl/infrastructure from core violates

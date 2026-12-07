@@ -1,4 +1,4 @@
-"""AI streaming endpoint (Wave D.3) — SSE token-level LLM stream.
+"""AI streaming endpoint — SSE token-level LLM stream.
 
 ``POST /api/v1/ai/llm/stream`` принимает chat-completion messages и стримит
 ответы LLM в формате SSE. Auth: API_KEY или JWT (default-настройка).
@@ -12,7 +12,6 @@
 """
 
 from __future__ import annotations
-
 
 import asyncio
 from collections.abc import AsyncIterator

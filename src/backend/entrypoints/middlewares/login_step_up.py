@@ -109,7 +109,7 @@ def issue_step_up_token(client_ip: str) -> tuple[str, int]:
 def validate_step_up_token(token: str, client_ip: str) -> bool:
     """Верифицирует X-Step-Up-Token: подпись, expiry, привязку к IP.
 
-    Prod-fix 2026-09-09 (M6-#3): раньше проверялось только наличие
+    Prod-fix 2026-09-09: раньше проверялось только наличие
     header (presence-check) — любое non-empty значение проходило.
     """
     if not token:

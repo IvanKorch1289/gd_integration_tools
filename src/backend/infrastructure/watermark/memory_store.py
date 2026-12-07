@@ -1,4 +1,4 @@
-"""In-memory реализация :class:`WatermarkStore` (W14.5).
+"""In-memory реализация :class:`WatermarkStore`.
 
 Используется в dev_light-профиле и unit-тестах. Состояние живёт в RAM
 текущего процесса и теряется при рестарте — для прода предусмотрен

@@ -1,6 +1,6 @@
 """RedisClusterAdapter — тонкая обёртка над ``redis.asyncio.RedisCluster``.
 
-К2 W1: подготовительная инфраструктура для multi-master Redis
+Подготовительная инфраструктура для multi-master Redis
 cluster (без TLS, single-DC). Полное wiring через DI выполняется в
 ``plugins/composition/`` под env-flag ``REDIS_CLUSTER_ENABLED=false``.
 

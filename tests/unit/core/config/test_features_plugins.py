@@ -14,8 +14,8 @@ class TestPluginsFlagsClass:
 
     def test_plugins_flags_instantiates(self) -> None:
         flags = PluginsFlags()
-        # (D-AUDIT-9101): credit_pipeline_v2 default-OFF per
-        # plugin.toml/README contract ("default-OFF flip ON").
+        # (D-AUDIT-9101): credit_pipeline_v2 default-OFF
+        # plugin.toml/README contract ("default-OFF, flip ON").
         # extensions_credit_workflow остаётся default-ON (активирован).
         assert flags.extensions_credit_workflow is True
         assert flags.credit_pipeline_v2 is False, (
@@ -36,7 +36,7 @@ class TestPluginsFlagsClass:
     def test_plugins_field_count(self) -> None:
         fields = PluginsFlags.model_fields
         names = list(fields.keys())
-        # 2 fields: 1 1 T3
+        # 2 fields: extensions_credit_workflow + credit_pipeline_v2
         assert len(names) == 2
 
 

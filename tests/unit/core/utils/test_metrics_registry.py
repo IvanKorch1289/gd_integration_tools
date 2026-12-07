@@ -234,7 +234,7 @@ class TestAllExports:
     def test_all(self) -> None:
         """Модуль metrics_registry экспортирует DEFAULT_LABELS, MetricsRegistry, metrics_registry.
 
-        M13.1 fix: ``from .. import metrics_registry`` shadowing модуль классом
+        ``from .. import metrics_registry`` shadowing модуль классом
         (через __init__.py re-export). Тест использует importlib.import_module
         чтобы получить НАСТОЯЩИЙ модуль, не class reference.
         """

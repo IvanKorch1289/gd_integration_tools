@@ -1,4 +1,4 @@
-"""WebSocket push-канал для :class:`InvocationResponse` (W22.3).
+"""WebSocket push-канал для :class:`InvocationResponse`.
 
 Push-only backend для режимов ``ASYNC_API``/``STREAMING``: клиент
 устанавливает WS-соединение и регистрирует ``invocation_id``;

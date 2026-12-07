@@ -11,7 +11,6 @@ Verbatim port из ``agent_security.py`` — никаких упрощений.
 References:
 - OWASP LLM Top 10 (LLM01: Prompt Injection, LLM06: Sensitive Info Disclosure)
 - NIST AI Risk Management Framework
-- Master Prompt §9.3 (AI Safety)
 """
 
 from __future__ import annotations
@@ -324,7 +323,7 @@ class AgentSecurityFramework:
             иначе ``None``. Caller должен проверить возвращаемое значение и
             вернуть denial decision если hook заблокировал.
 
-        S202 audit fix: ранее результаты hooks игнорировались — pre-made
+        Ранее результаты hooks игнорировались — pre-made
         decision возвращался без проверки hook denials.
 
         SECURITY-P0-004 (аудит 2026-10-01): раньше бросивший hook

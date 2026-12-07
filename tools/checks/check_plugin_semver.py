@@ -145,7 +145,7 @@ def _run(plugins_dir: Path, strict: bool) -> int:
 def main() -> None:
     """Точка входа CLI для проверки semver манифестов плагинов."""
     parser = argparse.ArgumentParser(
-        description="Проверка semver plugin.toml манифестов (K1 S3 W5).",
+        description="Проверка semver plugin.toml манифестов.",
         formatter_class=argparse.RawDescriptionHelpFormatter,
     )
     parser.add_argument(

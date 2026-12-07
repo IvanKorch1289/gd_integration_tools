@@ -46,7 +46,7 @@ class ExecutionContext:
     principal: str = ""
     permissions: tuple[str, ...] = ()
     properties: dict[str, Any] = field(default_factory=dict)
-    """Sprint 226 (D-AUDIT-call_function_whitelist, 2026-10-06).
+    """(D-AUDIT-call_function_whitelist, 2026-10-06).
 
     Контрактный словарь для runtime-параметров маршрута. Используется
     процессорами, которым нужен per-route контекст, не попадающий в payload

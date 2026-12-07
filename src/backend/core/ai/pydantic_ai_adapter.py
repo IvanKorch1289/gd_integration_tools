@@ -61,7 +61,7 @@ if _PYDANTIC_AI_AVAILABLE and _PydanticAIModel is not None:
         """pydantic_ai Model adapter поверх LiteLLMGateway.
 
         Реализует полный pydantic_ai.models.Model Protocol
-        (per master prompt v8 P1-5: request, request_stream,
+        (request, request_stream,
         prepare_request, supported_builtin_tools, supported_native_tools).
 
         Args:
@@ -96,7 +96,7 @@ if _PYDANTIC_AI_AVAILABLE and _PydanticAIModel is not None:
         ) -> _ModelResponse:
             """Single request через LiteLLMGateway."""
             # duck-typing: gateway с acompletion() (LiteLLMGateway живёт в
-            # core.ai.gateway.client —: перенос из services).
+            # core.ai.gateway.client — перенесён из services).
             prompt = "\n".join(
                 str(getattr(m, "content", m))
                 for m in messages
@@ -122,7 +122,7 @@ if _PYDANTIC_AI_AVAILABLE and _PydanticAIModel is not None:
         ) -> _StreamedResponse:
             """Streamed request — returns _SimpleStreamedResponse."""
             # duck-typing: gateway с acompletion() (LiteLLMGateway живёт в
-            # core.ai.gateway.client —: перенос из services).
+            # core.ai.gateway.client — перенесён из services).
             prompt = "\n".join(
                 str(getattr(m, "content", m))
                 for m in messages

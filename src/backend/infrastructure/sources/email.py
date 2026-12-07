@@ -1,5 +1,5 @@
 # ruff: noqa: F401 — false positive (optional-import probe / re-export / availability check)
-"""(V16.1 P1) — :class:`EmailSource`.
+"""EmailSource — полноценный Source для IMAP-ящиков.
 
 Полноценный Source для IMAP-ящиков. Отличия от
 :class:`entrypoints.email.imap_monitor.ImapMonitor`:

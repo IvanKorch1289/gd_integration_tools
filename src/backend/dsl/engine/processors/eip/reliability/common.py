@@ -28,7 +28,7 @@ Public API:
     - ``ExpirationResolver``
     - ``RedeliveryAttempt``
 
-Phase 2A (MINIMAX): файл переименован из ``_legacy.py``
+Файл переименован из ``_legacy.py``
 в ``common.py`` — старое имя misleading (это не legacy, это shared module
 для 4 reliability-процессоров). См. ADR-0307.
 

@@ -19,7 +19,7 @@ from src.backend.infrastructure.security.cert_store.backend_vault import (
     VaultCertBackend,
 )
 
-"""CertStore — хранилище TLS-сертификатов внешних сервисов (Wave 2.1).
+"""CertStore — хранилище TLS-сертификатов внешних сервисов.
 
 Двухуровневая архитектура:
 

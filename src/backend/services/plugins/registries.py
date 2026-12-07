@@ -51,7 +51,7 @@ __all__ = (
 
 logger = get_logger("services.plugins")
 
-# Стандартные события репозитория (V10 #3 + ADR-011).
+# Стандартные события репозитория (ADR-011).
 KNOWN_REPO_EVENTS = frozenset(
     {
         "before_create",

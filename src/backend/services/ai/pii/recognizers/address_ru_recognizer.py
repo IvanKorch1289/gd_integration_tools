@@ -14,7 +14,7 @@ Context boost words: "проживаю", "зарегистрирован", "ад
 Address detection is inherently imprecise without NER. Score is moderate (0.5)
 to allow context to influence the final verdict.
 
-S218: refactored на базе :class:`RegexPiiRecognizer`.
+Refactored на базе :class:`RegexPiiRecognizer`.
 """
 
 from __future__ import annotations

@@ -35,7 +35,7 @@ def test_dsn_map_covers_all_types() -> None:
     Pre-existing failure: падает импорт ``async_chunk_iterator``
     (не связано с предметом теста). Не новая регрессия.
     """
-    # Импортируем через sys.path (V22 layout)
+    # Импортируем через sys.path (layout)
     from src.backend.core.enums.database import DatabaseTypeChoices
 
     for db_type in DatabaseTypeChoices:

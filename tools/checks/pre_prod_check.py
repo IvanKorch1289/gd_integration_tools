@@ -12,7 +12,7 @@
     # Dry-run (scaffold, partial WARN не валит):
     python tools/checks/pre_prod_check.py --dry-run
 
-36 проверок (нумерация #14/#29 пропущена — historical, см. P2-6 ledger):
+36 проверок (нумерация #14/#29 пропущена — historical, см. ledger):
 
 1.  coverage ≥75% (ratcheting)
 2.  mypy errors ≤30 (ratcheting)
@@ -82,7 +82,7 @@ class CheckResult:
     skip_reason: str = ""
     error_msg: str = ""
     warning: bool = False
-    """S17 K-OPS-3: WARN (=partial-pass) — gate ещё не созрел, не блокирует."""
+    """K-OPS-3: WARN (=partial-pass) — gate ещё не созрел, не блокирует."""
 
 
 def _run_cmd(cmd: list[str], *, cwd: Path = ROOT) -> tuple[int, str, str]:

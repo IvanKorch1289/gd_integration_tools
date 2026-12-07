@@ -308,7 +308,7 @@ async def test_checkpoint_backend_unavailable_raised_when_durable_no_backend(
 async def test_checkpoint_backend_unavailable_with_thread_id(
     monkeypatch: pytest.MonkeyPatch, fake_chat_litellm_module: dict[str, Any]
 ) -> None:
-    """P0 fix: ``thread_id`` попадает в exception context."""
+    """``thread_id`` попадает в exception context."""
     from src.backend.core.config.features import feature_flags as ff_mod
 
     monkeypatch.setattr(ff_mod, "langgraph_postgres_checkpoint", False)
@@ -332,7 +332,7 @@ async def test_durable_false_uses_memory_saver(
     fake_litellm_gateway: Any,
     fake_chat_litellm_module: dict[str, Any],
 ) -> None:
-    """P0 fix: durable=False идёт через MemorySaver (НЕ silent None checkpointer).
+    """durable=False идёт через MemorySaver (НЕ silent None checkpointer).
 
     Проверяет, что inversion не возвращается: ``durable=False`` создаёт
     реальный MemorySaver, который попадает в ``create_react_agent``.
@@ -358,7 +358,7 @@ async def test_durable_false_uses_memory_saver(
 async def test_checkpoint_backend_unavailable_propagates_through_generic_handler(
     monkeypatch: pytest.MonkeyPatch, fake_chat_litellm_module: dict[str, Any]
 ) -> None:
-    """P0 fix: broad ``except Exception`` НЕ конвертирует CheckpointBackend
+    """Broad ``except Exception`` НЕ конвертирует CheckpointBackend
     в ``{"error": str(exc)}`` dict.
 
     До этого теста broad except глотал typed exception, и caller получал

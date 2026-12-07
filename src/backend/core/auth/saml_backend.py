@@ -1,4 +1,4 @@
-"""SAML auth backend (V15).
+"""SAML auth backend.
 
 SP-initiated SSO + SLO поверх ``python3-saml``. Метаданные IdP, ключ SP
 и x509-cert SP читаются из :class:`SecretBroker` (Vault) — для ротации

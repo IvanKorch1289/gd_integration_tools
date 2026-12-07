@@ -156,7 +156,7 @@ class InnerRequestLoggingMiddleware:
         if isinstance(cached, (bytes, bytearray)):
             body = bytes(cached)
         else:
-            # Prod-fix 2026-09-09 (M6-#3): fallback-consume receive() здесь
+            # Prod-fix 2026-09-09: fallback-consume receive() здесь
             # отъедал тело у FastAPI-парсера (422 «Field required: body»,
             # запрос логировался, но endpoint получал пустой канал).
             # Канал receive() НЕ трогаем — body не логируется.

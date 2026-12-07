@@ -387,7 +387,7 @@ class StructlogGraylogBackend(BaseLoggerBackend):
 
         # Structlog pipeline.
         #
-        # (Roadmap V10): после всех обогащающих processor'ов и
+        # После всех обогащающих processor'ов и
         # ДО ``wrap_for_formatter`` подключаем :func:`route_to_sinks`.
         # Sinks получают финальный обогащённый event_dict (с timestamp,
         # log_level, correlation_id, …) и сами решают, как сериализовать
@@ -448,7 +448,7 @@ class StructlogGraylogBackend(BaseLoggerBackend):
             # ``logger.error(..., exc_info=True)``, ни ``logger.exception()``
             # не дают стека в логах. Проверено runtime-репро на текущем HEAD.
             # Размещён ДО ``_mask_pii_lazy`` — traceback проходит ту же
-            # PII-редакцию, что и остальные значения (V15 S1).
+            # PII-редакцию, что и остальные значения.
             structlog.processors.format_exc_info,
             structlog.processors.UnicodeDecoder(),
             # V15 S1: PII redaction перед роутингом в backends.

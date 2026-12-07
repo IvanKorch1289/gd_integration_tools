@@ -19,7 +19,6 @@ class WorkflowFlags(BaseSettings):
         default=False,  # D-AUDIT-11 fix: aligned with docstring "default-OFF"
         title="Workflow: отключить legacy infrastructure/workflow/state*",
         description=(
-            "K4 Wave 1. Owner: K4 Workflow. ETA: S2-W1. "
             "При True блокирует все импорты из legacy 4 файлов "
             "(state.py/state_store.py/event_store.py/state_projector.py). "
             "default-OFF до миграции 19 импортёров на TemporalFacade."
@@ -30,7 +29,6 @@ class WorkflowFlags(BaseSettings):
         default=False,  # D-AUDIT-11 fix: aligned with docstring "default-OFF"
         title="Workflow: YAML round-trip API (to_yaml/from_yaml/diff)",
         description=(
-            "K4 Wave 2. Owner: K4 Workflow. ETA: S2-W2. "
             "Активирует to_yaml()/from_yaml()/diff() API на WorkflowBuilder. "
             "default-OFF до golden-snapshot тестов на 5 эталонных workflow."
         ),
@@ -40,7 +38,6 @@ class WorkflowFlags(BaseSettings):
         default=False,  # D-AUDIT-11 fix: aligned with docstring "default-OFF"
         title="Workflow: BPMN 2.0 import через SpiffWorkflow 3.0",
         description=(
-            "K4 Wave 3. Owner: K4 Workflow. ETA: S2-W3. "
             "Активирует SpiffWorkflow 3.0 → WorkflowSpec → Temporal compiler. "
             "default-OFF до research-spike ADR + sample-теста."
         ),
@@ -50,7 +47,6 @@ class WorkflowFlags(BaseSettings):
         default=False,  # D-AUDIT-11 fix: aligned with docstring "default-OFF"
         title="Workflow: XOR/AND/OR gateways (.gateway_xor/.gateway_and/.gateway_or)",
         description=(
-            "K3 Wave 4. Owner: K3 Workflow DSL. ETA: S3-W4. "
             "Активирует gateway-примитивы BPMN-стиля в WorkflowBuilder: "
             "XOR (exclusive branching), AND (parallel wait_all), OR (inclusive wait_any). "
             "GatewaySpec + BranchSpec → GatewayCompiler → Temporal-IR dict. "

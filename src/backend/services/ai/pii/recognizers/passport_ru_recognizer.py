@@ -1,4 +1,4 @@
-r"""Recognizer паспорт РФ (серия 4 цифры + номер 6 цифр, S218 refactor).
+r"""Recognizer паспорт РФ (серия 4 цифры + номер 6 цифр).
 
 Формат паспорта гражданина РФ: ``SSSS NNNNNN`` (серия + номер); серия отражает
 код субъекта + год бланка (без жёсткой валидации). Без context-keywords любая
@@ -7,7 +7,7 @@ r"""Recognizer паспорт РФ (серия 4 цифры + номер 6 ци�
 context-mechanism — context_similarity_factor поднимает score только если
 рядом встречаются "паспорт", "серия", "выдан", "ОВД" и т.п.
 
-S218: refactored на базе :class:`RegexPiiRecognizer` + validate_result override.
+Refactored на базе :class:`RegexPiiRecognizer` + validate_result override.
 """
 
 from __future__ import annotations

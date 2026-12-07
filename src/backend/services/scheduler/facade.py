@@ -2,7 +2,7 @@
 
 Provides capability-checked access to APScheduler for extensions.
 
-Wiring fix (v6 P3-13 regression):
+Wiring fix (regression):
     ``add_job`` переписан с реальным async orchestration:
     - cron_expr вместо trigger= + **trigger_kwargs (overload убран);
     - catchup + catchup_window_days — keyword-only, НЕ передаются в
@@ -133,7 +133,7 @@ class SchedulerFacade:
         )
 
     def get_run_history_store(self) -> Any:
-        """RunHistoryStore для backfill/catchup (ADR-0346, P3-13 wiring).
+        """RunHistoryStore для backfill/catchup (ADR-0346, wiring).
 
         25.09 audit: prefer injected ``_history_store`` (DI),
         fall-back на конструкцию из ``session_factory`` если не передан.
@@ -163,34 +163,34 @@ class SchedulerFacade:
     ) -> JobRegistrationResult:
         """Добавить cron-задачу + (опционально) материализовать catchup-окно.
 
-        Args:
-            job_id: Уникальный ID задачи.
-            func: Callable для выполнения.
-            cron_expr: cron-строка (croniter format).
-            catchup: Если True — материализовать run-history для catchup-окна
-                (pending-тики будут исполнены ``run_pending``).
-            catchup_window_days: Размер catchup-окна (дней; default=1).
-            timezone: IANA timezone для cron.
+                Args:
+                    job_id: Уникальный ID задачи.
+                    func: Callable для выполнения.
+                    cron_expr: cron-строка (croniter format).
+                    catchup: Если True — материализовать run-history для catchup-окна
+                        (pending-тики будут исполнены ``run_pending``).
+                    catchup_window_days: Размер catchup-окна (дней; default=1).
+                    timezone: IANA timezone для cron.
 
-        Returns:
-            :class:`JobRegistrationResult` с статусами registered,
-            history_materialized, catchup_scheduled, ticks_in_window, error.
+                Returns:
+                    :class:`JobRegistrationResult` с статусами registered,
+                    history_materialized, catchup_scheduled, ticks_in_window, error.
 
-            Используйте ``.to_dict()`` для backward compat с callers,
-            которые ожидали ``dict[str, Any]``.
+                    Используйте ``.to_dict()`` для backward compat с callers,
+                    которые ожидали ``dict[str, Any]``.
 
-        Raises:
-            ServiceError: при ошибке регистрации или невалидном окне
-                (date_from > date_to и т.п.).
+                Raises:
+                    ServiceError: при ошибке регистрации или невалидном окне
+                        (date_from > date_to и т.п.).
 
-        Per v6 W0: НЕ поглощать ошибки best-effort — структурный result +
-        exception raise на критичных failure modes (registration, validation).
-        Catchup-fail допустим best-effort, но ВОЗВРАЩАЕТСЯ в result.error.
+        НЕ поглощать ошибки best-effort — структурный result +
+                exception raise на критичных failure modes (registration, validation).
+                Catchup-fail допустим best-effort, но ВОЗВРАЩАЕТСЯ в result.error.
         """
         self._assert("scheduler.add_job", job_id)
 
         # 1. Регистрация через injected SchedulerBackend (25.09 audit: DI).
-        #    P0 fix: sync (APScheduler) — to_thread; async (Temporal) —
+        # Sync (APScheduler) — to_thread; async (Temporal)
         #    прямое ожидание (см. _call_backend).
         try:
             registered_job_id = await self._call_backend(
@@ -274,7 +274,7 @@ class SchedulerFacade:
         )
 
     async def run_pending(self, job_id: str, *, limit: int = 100) -> tuple[int, int]:
-        """Execute pending ticks для catchup-job (v6 W0 execution step).
+        """Execute pending ticks для catchup-job (execution step).
 
         Args:
             job_id: Идентификатор job'а.
@@ -313,7 +313,7 @@ class SchedulerFacade:
         """
         self._assert("scheduler.remove_job", job_id)
         try:
-            # P0 fix: удаление через backend-адаптер (async Temporal cancel —
+            # Удаление через backend-адаптер (async Temporal cancel
             # task при живом loop / asyncio.run вне его; sync APScheduler —
             # прямой вызов). Fallback chain: cancel → remove_job → legacy.
             backend = self._get_backend()

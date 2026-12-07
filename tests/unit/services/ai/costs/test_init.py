@@ -1,6 +1,6 @@
 """Unit-тесты ``services.ai.costs`` — coverage ratchet (Post-Plan A).
 
-core/ai/costs service package facade (Wave D.5 + dashboard):
+core/ai/costs service package facade (dashboard):
 re-exports 8 symbols (AICostDashboard, CostAlert, CostAlertService,
 CostByTenant, DashboardSnapshot, LangFuseReader, TokenRateTrend, UsageByModel).
 ~10 stmts, 0% coverage.

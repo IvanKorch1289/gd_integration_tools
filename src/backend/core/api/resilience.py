@@ -24,7 +24,7 @@ Three changes vs the pre-R13 version:
 Уже сделано (commit 94960cf4). Сейчас CircuitBreaker
 re-exported из `core.resilience.breaker` который использует
 ``from purgatory import AsyncCircuitBreakerFactory`` (line 30). Net effect:
-M2-#14 closed via existing migration. Tracking + verification comment
+Closed via existing migration. Tracking + verification comment
 добавлен.
 
 Layer policy: entrypoints → services. services → core.api (facade).
@@ -38,7 +38,7 @@ from src.backend.core.resilience.rate_limiter import RateLimiter
 from src.backend.infrastructure.resilience import Bulkhead, unified_rate_limiter
 
 # ``rate_limiter`` symbol is exposed by infrastructure.resilience via
-# ``RateLimiterPolicy`` (S217 dataclass) — but the pre-R13 code expected
+# ``RateLimiterPolicy`` (dataclass) — but the pre-R13 code expected
 # a module-level ``rate_limiter`` symbol. Preserve backward compat by
 # aliasing to the unified_rate_limiter module (which contains the
 # canonical ``get_rate_limiter()`` factory).

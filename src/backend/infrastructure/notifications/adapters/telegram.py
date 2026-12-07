@@ -1,6 +1,6 @@
 """Telegram NotificationChannel — уведомления через Telegram Bot API.
 
-Реализует протокол :class:`NotificationChannel` для Telegram. С W15.3
+Реализует протокол :class:`NotificationChannel` для Telegram:
 делегирует отправку в :class:`TelegramBotClient` (httpx, единый
 bot-channel контракт BaseBotChannelSettings — Express/Telegram).
 
@@ -8,7 +8,7 @@ bot-channel контракт BaseBotChannelSettings — Express/Telegram).
 
 1. **Через settings (рекомендуется)** —
    ``TelegramAdapter(default_bot="main_bot")``: читает токен и base_url
-   из ``telegram_bot_settings`` (W15.2). Health учитывает
+   из ``telegram_bot_settings``. Health учитывает
    ``telegram_bot_settings.enabled``.
 
 2. **Через callable-провайдер (legacy IL2.2)** —
@@ -58,10 +58,10 @@ class TelegramAdapter:
         bot_token_provider: Legacy callable, возвращающий токен
             ``{bot_id}:{secret_key}``. Если задан — используется
             вместо ``telegram_bot_settings``.
-        default_bot: Имя бота из ``telegram_bot_settings`` (W15.2).
+        default_bot: Имя бота из ``telegram_bot_settings``.
             Используется когда ``bot_token_provider`` не задан.
         upstream_name: Имя HTTP upstream-профиля (зарезервировано
-            для совместимости IL2.2; в W15.3 не используется).
+            для совместимости; не используется).
         parse_mode: Режим разметки текста по умолчанию.
 
         """

@@ -1,4 +1,4 @@
-"""MQ entry-point адаптеры для :class:`Invoker` (W22 этап B).
+"""MQ entry-point адаптеры для :class:`Invoker`.
 
 Подписчики на Redis Streams и RabbitMQ-очередь, которые принимают
 сериализованный :class:`InvocationRequest` (формат

@@ -293,7 +293,7 @@ def bridge_action_handler(
 
     Args:
         action_id: Имя action (например ``orders.create``).
-        required_capabilities: Кортеж имён capability (V15 R-V15-1).
+        required_capabilities: Кортеж имён capability (R-V15-1).
             При непустом значении функция оборачивается через
             :func:`capability_guarded_activity` ДО ``@activity.defn``.
 

@@ -1,8 +1,9 @@
-"""Настройки Telegram Bot (skeleton, W15.2 / W15.3).
+"""Настройки Telegram Bot.
 
-Класс задаёт единый bot-channel контракт для Telegram. Реализация
-HTTP-клиента и DSL-процессоров — отложена на W15.3 (pybotx-аналог /
-прямые HTTP вызовы к Bot API). Здесь только декларация settings.
+Класс задаёт единый bot-channel контракт для Telegram. Клиент —
+:class:`~src.backend.infrastructure.clients.external.telegram_bot.TelegramBotClient`
+(прямые HTTP вызовы к Bot API), DSL-процессоры —
+``dsl.engine.processors.telegram``. Здесь только декларация settings.
 """
 
 from typing import ClassVar, Literal
@@ -20,7 +21,7 @@ class TelegramBotSettings(BaseBotChannelSettings):
 
     Контракт совпадает с ``ExpressSettings`` через общий
     ``BaseBotChannelSettings``: одинаковые поля для bot-каналов
-    разных мессенджеров. Реализация Telegram-клиента появится в W15.3.
+    разных мессенджеров. Реализация клиента — ``TelegramBotClient``.
 
     Telegram Bot API использует токен формата ``{bot_id}:{secret_key}``,
     поэтому ``token`` собирается как computed property.

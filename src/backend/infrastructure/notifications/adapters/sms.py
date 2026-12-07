@@ -86,7 +86,7 @@ class SMSAdapter:
 
         # Per-provider payload. ``smsru`` полностью документирован;
         # ``mts`` и ``megafon`` используют generic httpx-POST scaffold
-        # (реализация ниже, S216) с best-effort JSON-парсингом.
+        # (реализация ниже) с best-effort JSON-парсингом.
         # Реальные API-контракты MTS/Megafon (Bearer vs X-API-Key,
         # формат status-поля) требуют верификации при production-интеграции
         # через engagement с конкретным провайдером.
@@ -108,7 +108,7 @@ class SMSAdapter:
                 raise RuntimeError(f"SMS.ru API error: {data}")
             return
 
-        # S216: реализация для MTS и Megafon через generic httpx POST.
+        # Реализация для MTS и Megafon через generic httpx POST.
         # Endpoint URL берётся из SMSSettings (см. core/config/services/sms.py),
         # payload — JSON {"to", "message", "from"}. Provider-specific схемы
         # могут отличаться (Bearer token, X-API-Key header и т.п.); этот scaffold

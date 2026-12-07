@@ -5,7 +5,7 @@
 
 (b2 partial closure): SFTP-вызовы используют
 :func:`_resolve_known_hosts` — strict-mode для production (требуется путь
-до ``known_hosts``), skip только в ``dev_light`` (V1 security constraint).
+до ``known_hosts``), skip только в ``dev_light`` (security constraint).
 
 Добавлен per-instance Circuit Breaker (canonical pattern из smtp.py).
 Каждая network-операция (upload/download/list_dir/download_bytes) обёрнута в
@@ -30,8 +30,8 @@ __all__ = ("BaseSftpClient", "SftpClient", "_resolve_known_hosts", "get_sftp_cli
 
 logger = get_logger(__name__)
 
-# Retry helper для data-transfer operations (см. ftp.py W8).
-# Module-level decorator (pattern W10).
+# Retry helper для data-transfer operations (см. ftp.py).
+# Module-level decorator (pattern).
 try:
     from src.backend.core.resilience.retry import make_async_retry
 except ImportError:  # pragma: no cover

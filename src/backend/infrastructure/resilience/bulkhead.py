@@ -113,7 +113,7 @@ class BulkheadDefaults:
 #   * http   — внешние HTTP-вызовы (httpx pool).
 #   * db     — SQLAlchemy AsyncEngine sessions.
 #   * redis  — redis.asyncio Redis connections.
-# Источник цифр: PLAN.md V15 R-V15-14 (HTTP 100/80, DB 50/40, Redis 200/160).
+# Источник цифр: R-V15-14 (HTTP 100/80, DB 50/40, Redis 200/160).
 BULKHEAD_DEFAULTS: dict[str, BulkheadDefaults] = {
     "http": BulkheadDefaults(max_concurrent=100, low_watermark=80),
     "db": BulkheadDefaults(max_concurrent=50, low_watermark=40),

@@ -121,7 +121,7 @@ class MemoryRecallProcessor(BaseAIProcessor):
             exchange.set_property(self.result_property, [])
             return
 
-        # S202 audit fix: UnifiedMemoryGateway.recall_semantic uses keyword args.
+        # UnifiedMemoryGateway.recall_semantic uses keyword args.
         try:
             facts = await backend.recall_semantic(
                 tenant_id=namespace, query=query, top_k=self.k
@@ -175,9 +175,9 @@ class MemoryRecallProcessor(BaseAIProcessor):
 
     @staticmethod
     def _resolve_backend() -> Any | None:
-        """Lazy-резолв :class:`UnifiedMemoryGateway` через app_state (S202 fix).
+        """Lazy-резолв :class:`UnifiedMemoryGateway` через app_state.
 
-        S202: теперь пытается использовать UnifiedMemoryGateway singleton
+        Теперь пытается использовать UnifiedMemoryGateway singleton
         из ``app.state.memory_gateway`` (composition root registers it).
         Возвращает ``None`` если gateway не зарегистрирован (dev_light без
         memory backends).

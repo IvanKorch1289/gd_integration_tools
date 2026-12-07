@@ -16,10 +16,10 @@ from src.backend.dsl.registry import processor
 # Sample size 1/10. Остальные 9 processors:
 # audit.py, scan_file.py, storage_ext.py, business.py, rpa/system.py,
 # external.py, cdc_capture.py, web.py, rpa_browser.py
-# → explicit deferral (roadmap M2-#11, full 73-file migration deferred).
+# → explicit deferral (roadmap, full 73-file migration deferred).
 #
 # Proper fix: provider в core.di.providers.dlq_redis + use через DI.
-# Tracking: docs/roadmap/PRODUCTION_READINESS.md M2-#11.
+# Tracking: docs/roadmap/PRODUCTION_READINESS.md.
 
 _eip_logger = get_logger("dsl.eip")
 _camel_logger = get_logger("dsl.camel")

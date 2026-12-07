@@ -1,4 +1,4 @@
-"""Unit tests for tenant-aware :class:`CapabilityGate` (V15 GAP).
+"""Unit tests for tenant-aware :class:`CapabilityGate`.
 
 Покрывает:
 * check_tenant: granted/denied, scope mismatch, default tenant, policy interaction.

@@ -111,7 +111,7 @@ def require_admin(
     allowed: frozenset[AdminRole] = frozenset(roles) | {AdminRole.SUPER_ADMIN}
 
     async def _dep(request: Request) -> AuthContext:
-        # S202 audit fix: production code sets ``request.state.auth`` (см.
+        # Production code sets ``request.state.auth`` (см.
         # ``AuthRequiredMiddleware``, ``auth_selector.require_auth``),
         # но ``admin_roles`` читал ``auth_context``. Fallback chain:
         # auth → auth_context — оба имена поддерживаются для backward-compat.

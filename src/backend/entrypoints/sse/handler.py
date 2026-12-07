@@ -4,7 +4,7 @@
 
 * ``GET /events/stream`` — однонаправленный pub/sub-стриминг событий
   сервер→клиент через ``event_bus`` (исторический endpoint).
-* ``POST /events/invoke`` — Wave 1.5: однократный вызов action через
+* ``POST /events/invoke``: однократный вызов action через
   :class:`ActionGatewayDispatcher` (с DSL fallback Tier 3) с ответом
   в SSE-формате (start → result/error → end). Симметрично
   WS/Webhook/Express.

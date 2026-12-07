@@ -1,4 +1,4 @@
-"""Wave F.8 — тесты на ActionSpec.tier + auto-inference action_id.
+"""Тесты на ActionSpec.tier + auto-inference action_id.
 
 Покрывает:
 

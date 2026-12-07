@@ -1,4 +1,4 @@
-"""Backends для :class:`InvocationReplyChannel` (W22.3 + Этап B).
+"""Backends для :class:`InvocationReplyChannel`.
 
 * :class:`MemoryReplyChannel` — in-memory polling, для dev_light/тестов.
 * :class:`WsReplyChannel` — push через активные WebSocket-соединения.

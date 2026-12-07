@@ -22,7 +22,7 @@ class ExportProcessor(BaseProcessor):
     Результат — bytes в ``exchange.properties[output_property]``.
     Поддерживаемые форматы: csv, xlsx/excel, pdf, json, parquet.
 
-    S202 audit fix: required_capability + auth_check для enforce.
+    required_capability + auth_check для enforce.
     """
 
     required_capability: ClassVar[str | None] = "data.export"
@@ -43,7 +43,7 @@ class ExportProcessor(BaseProcessor):
         self._title = title
 
     async def process(self, exchange: Exchange[Any], context: ExecutionContext) -> None:
-        """S202: capability gate."""
+        """Capability gate."""
         if not await self.auth_check(exchange, action="export"):
             return
         from src.backend.services.io.export_service import export

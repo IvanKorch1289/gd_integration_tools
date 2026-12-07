@@ -1,4 +1,4 @@
-"""Тесты :class:`OutboundHttpClient` (V15 R-V15-5, S1 DoD).
+"""Тесты :class:`OutboundHttpClient` (R-V15-5).
 
 Используем ``httpx.MockTransport`` для unit-тестов без реальной сети.
 """

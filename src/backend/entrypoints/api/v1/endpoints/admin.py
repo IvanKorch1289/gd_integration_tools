@@ -38,7 +38,7 @@ AdminToggleRouteQuerySchema = get_extension_resource(
 )
 
 
-# S202 audit fix: require admin role для всех admin-endpoints.
+# Require admin role для всех admin-endpoints.
 # Минимум OPERATOR (для non-destructive ops); SUPER_ADMIN неявно разрешён.
 _ADMIN_GUARD = Depends(
     require_admin((AdminRole.OPERATOR, AdminRole.READ_ONLY, AdminRole.TENANT_ADMIN))

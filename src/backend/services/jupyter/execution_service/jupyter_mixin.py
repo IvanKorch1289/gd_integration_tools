@@ -182,7 +182,7 @@ class JupyterBackendMixin(_NotebookExecutionProtocol):
                 ws.pong_handler = _on_pong_received  # type: ignore[attr-defined]
 
                 # Start heartbeat AFTER setting up pong handler.
-                # TaskRegistry — graceful shutdown + tracing (V22 §5).
+                # TaskRegistry — graceful shutdown + tracing.
                 from src.backend.core.utils.task_registry import get_task_registry
 
                 heartbeat_task = get_task_registry().create_task(

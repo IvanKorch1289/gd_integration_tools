@@ -1,4 +1,4 @@
-"""v6 W3.2 contract test — RedisIngestStateStore tenant isolation (negative).
+"""contract test — RedisIngestStateStore tenant isolation (negative).
 
 Per v6 §10 W3 spec: «Для каждого USER_DATA callsite — negative
 cross-tenant test».
@@ -120,11 +120,11 @@ async def test_get_returns_none_for_unrelated_task(store, fake_redis):
 async def test_get_does_not_filter_by_tenant(store, fake_redis):
     """Per W3.1 classification: RedisIngestStateStore.get НЕ фильтрует по tenant.
 
-    Этот тест документирует существующее поведение: tenant A создаёт
-    task → tenant B читает task → возвращается payload (НЕ tenant-scoped).
+        Этот тест документирует существующее поведение: tenant A создаёт
+        task → tenant B читает task → возвращается payload (НЕ tenant-scoped).
 
-    Per v6 W3.2: SHOULD return None (tenant filter). Current behavior: returns.
-    Negative test FAILS until tenant-isolation fix.
+    SHOULD return None (tenant filter). Current behavior: returns.
+        Negative test FAILS until tenant-isolation fix.
     """
     payload = {
         "tenant_id": "tenant_A",
@@ -136,7 +136,7 @@ async def test_get_does_not_filter_by_tenant(store, fake_redis):
     await store.create(task_id="task-abc-123", payload=payload)
 
     # Simulate tenant B caller attempting to read tenant A's task.
-    # Per v6 W3.2: SHOULD return None (tenant filter).
+    # SHOULD return None (tenant filter).
     # Current behavior (BUG): returns tenant A's payload.
     result = await store.get("task-abc-123")
 

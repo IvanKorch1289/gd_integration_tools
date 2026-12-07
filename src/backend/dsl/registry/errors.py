@@ -1,7 +1,6 @@
-"""Исключения для ProcessorRegistry (Stage 3, V15).
+"""Исключения для ProcessorRegistry.
 
-См. ``processor.py`` и план
-``/home/user/.claude/plans/replicated-seeking-panda.md`` (раздел A5/Stage 3).
+См. ``processor.py``.
 """
 
 from __future__ import annotations
@@ -23,7 +22,7 @@ class ProcessorConflictError(ProcessorRegistryError):
 class CapabilityDeniedError(ProcessorRegistryError):
     """Плагин обращается к ресурсу/возможности, не указанной в ``plugin.toml``.
 
-    Используется capability-gate (V11.1):
+    Используется capability-gate:
     * ``processor.override.<name>`` — для замещения встроенного процессора.
     * ``function.call.<module>`` — для разрешения вызова модуля через
       ``call_function('module:fn')``.

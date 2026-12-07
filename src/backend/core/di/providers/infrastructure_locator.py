@@ -379,7 +379,7 @@ def get_event_bus_facade_provider() -> EventBusFacade:  # type: ignore[no-redef]
     путь начинает работать. Без capability_check (default) — no-op для
     capability contract, поведение идентично legacy пути.
     """
-    # Canonical path now in core (Task 3); services/ is shim.
+    # Canonical path now in core; services/ is shim.
     from src.backend.core.messaging.eventbus.facade import get_event_bus_facade
 
     return get_event_bus_facade()

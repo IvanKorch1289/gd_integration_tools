@@ -315,8 +315,8 @@ async def test_saga_strict_compensate_raises_on_failure(
     )
     ctx: dict[str, Any] = {"_default_timeout_s": 60.0, "_input": {}}
 
-    # strict_compensate=True: production (step_compilers/flow.py,
-    # W1+H2) пере-raises ИСХОДНУЮ ошибку forward-шага, а ошибки компенсации
+    # strict_compensate=True: production (step_compilers/flow.py)
+    # пере-raises ИСХОДНУЮ ошибку forward-шага, а ошибки компенсации
     # присоединяет как __cause__. Раньше тест ждал message="inventory.release",
     # что соответствовало старому поведению «re-raise comp_exc».
     with pytest.raises(RuntimeError, match="payments.charge") as exc_info:

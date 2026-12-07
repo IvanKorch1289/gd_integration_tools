@@ -1,4 +1,4 @@
-"""DSN driver availability + declaration check (= Sprint B W2).
+"""DSN driver availability + declaration check.
 
 Added MSSQL/MySQL/DB2 DSN types (DEEP-RESEARCH D19). Drivers
 (``pyodbc``, ``aioodbc``, ``aiomysql``, ``pymysql``, ``ibm_db_sa``) are

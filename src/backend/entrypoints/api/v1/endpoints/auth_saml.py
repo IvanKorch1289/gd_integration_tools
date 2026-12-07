@@ -1,4 +1,4 @@
-"""SAML SP-initiated endpoints (Sprint 9 K1 W1).
+"""SAML SP-initiated endpoints.
 
 Эндпоинты:
 
@@ -8,12 +8,11 @@
 * ``GET /auth/saml/sls`` — SingleLogoutService (опционально, если IdP
   поддерживает).
 
-Feature-flag: ``feature_flags.saml_sp_initiated_enabled`` (Sprint 9 backbone).
+Feature-flag: ``feature_flags.saml_sp_initiated_enabled`` (backbone).
 При выключенном флаге endpoints возвращают 503.
 """
 
 from __future__ import annotations
-
 
 import urllib.parse
 

@@ -3,7 +3,7 @@
 (b2 partial closure): добавляет strict-mode для SFTP
 ``known_hosts``-валидации. По умолчанию путь не задан и в dev-профиле
 ``known_hosts``-проверка пропускается; в production без явного пути клиент
-обязан подняться с ``ValueError`` (V1 security constraint).
+обязан подняться с ``ValueError`` (security constraint).
 
 Подключается в :class:`src.backend.core.config.settings.Settings` через
 поле ``transport: TransportSettings``.

@@ -3,7 +3,7 @@
 Проверяет, что 4 флага (workflow_legacy_disabled, workflow_yaml_round_trip,
 workflow_bpmn_import, workflow_gateways_enabled) имеют ``default=False`` —
 что соответствует ``description="default-OFF ..."`` (а не default=True как
-было до фикса). PHASE-3-PLAN.md §2 T-07 / C3-07.
+было до фикса).
 """
 
 from __future__ import annotations

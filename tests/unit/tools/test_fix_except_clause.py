@@ -2,7 +2,7 @@
 
 Покрывают трансформацию ``except A, B:`` → ``except (A, B):`` для нескольких
 шаблонов: два имени, qualified-имя, три+ имени, идемпотентность, сохранение
-trailing-комментариев. PLAN.md V22.
+trailing-комментариев.
 """
 
 from __future__ import annotations

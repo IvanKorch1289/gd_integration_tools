@@ -1,6 +1,6 @@
 """Tests for ``src.backend.infrastructure.observability.pii_filter``.
 
-V15 S1, W21: PII redaction для logs/spans/metrics.
+V15 S1, PII redaction для logs/spans/metrics.
 Patterns: SNILS, CARD, RU_PASSPORT, INN, EMAIL, PHONE.
 """
 

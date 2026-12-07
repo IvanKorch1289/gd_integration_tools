@@ -1,6 +1,6 @@
 """Tests for langmem/rlm.py.
 
-Stream E.7 Wave D.6 — Reinforcement Learning from Memory feedback.
+Stream E.7 — Reinforcement Learning from Memory feedback.
 
 RLMFeedbackProcessor.apply() applies feedback events ('good'/'bad'/'unclear')
 to semantic-entry metadata. RLMConsolidator manages batch

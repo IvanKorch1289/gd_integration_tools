@@ -52,7 +52,7 @@ def _html_redirect_factory(method_name: str):  # type: ignore[no-untyped-def]
     """Возвращает endpoint-функцию, отдающую HTML-ссылку из tech-сервиса.
 
     Использование ``add_api_route`` вместо ``@router.get`` соответствует
-    DoD W26.5: маршрутный декоратор отсутствует, регистрация — явная.
+    DoD: маршрутный декоратор отсутствует, регистрация — явная.
     """
 
     async def endpoint() -> str:

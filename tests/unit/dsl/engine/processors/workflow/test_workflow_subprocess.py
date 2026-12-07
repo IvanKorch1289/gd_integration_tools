@@ -114,7 +114,7 @@ class TestRunWorkflowByIdStandaloneGuard:
 
 
 class TestRunWorkflowByIdReal:
-    """P1-W2 (audit 2026-08-18): ``run_workflow_by_id`` реально стартует child workflow."""
+    """``run_workflow_by_id`` реально стартует child workflow."""
 
     @pytest.mark.asyncio
     async def test_calls_backend_start_workflow(self) -> None:

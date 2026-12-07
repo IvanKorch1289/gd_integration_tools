@@ -1,4 +1,4 @@
-"""Unit tests for src.backend.core.di.contexts (W14.1.D dispatch context helpers)."""
+"""Unit tests for src.backend.core.di.contexts (dispatch context helpers)."""
 
 from __future__ import annotations
 

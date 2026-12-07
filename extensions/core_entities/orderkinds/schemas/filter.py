@@ -1,7 +1,7 @@
 """filter_schemas для Orderkinds.
 
 Moved from src/backend/schemas/filter_schemas/orderkinds.py
-to extensions/core_entities/orderkinds/schemas/filter.py per master prompt v8 P2-10.
+to extensions/core_entities/orderkinds/schemas/filter.py.
 """
 
 from fastapi_filter.contrib.sqlalchemy import Filter

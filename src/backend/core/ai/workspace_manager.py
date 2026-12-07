@@ -1,4 +1,4 @@
-"""AIWorkspaceManager — изолированные writable-каталоги для AI (V15 R-V15-4).
+"""AIWorkspaceManager — изолированные writable-каталоги для AI (R-V15-4).
 
 Layout::
 

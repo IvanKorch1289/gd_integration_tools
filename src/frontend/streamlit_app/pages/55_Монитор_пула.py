@@ -75,7 +75,7 @@ def _mock_pools_snapshot() -> dict[str, Any]:
     """Mock-снапшот pools для UX-демонстрации.
 
     Структура совместима с будущим контрактом
-    ``GET /api/v1/admin/pools/snapshot`` (S5 К1 / K5 Ops).
+    ``GET /api/v1/admin/pools/snapshot`` (Ops).
 
     Returns:
         Снапшот worker + connection pools.

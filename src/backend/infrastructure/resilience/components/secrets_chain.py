@@ -1,4 +1,4 @@
-"""Wiring W26.4: Vault → .env + keyring.
+"""Wiring: Vault → .env + keyring.
 
 Контракт callable: ``async def secret_resolve(ref: str) -> str | None``.
 
@@ -7,7 +7,7 @@
   только если установлен).
 
 Поскольку ABC ``SecretsBackend`` (``core/interfaces/secrets.py``) ранее был
-заблокирован permission system (см. W24 deferred), здесь используется
+заблокирован permission system (см. deferred), здесь используется
 прямой fallback без ABC. После разблокировки ABC этот wiring можно
 переключить через DI.
 

@@ -1,14 +1,14 @@
-"""Unit-тесты ``core.auth.mobile_jwt_revocation`` — Sprint C.
+"""Unit-тесты ``core.auth.mobile_jwt_revocation``.
 
-(A1 Core #1 / A9 Security #3) зафиксировал что
+Аудит (A1 Core #1 / A9 Security #3) зафиксировал, что
 ``revocation_store`` параметр в ``build_verifier_with_protections`` ранее
-был no-op (Phase 3 deferred). Sprint C verification:
+был no-op. Проверяется что:
 1. ``revocation_store`` IS used (passed to ``_WrappedMobileJwtVerifier.__init__``
    → stored as ``self._revocation_store`` → used in ``is_revoked(ctx.jti)``).
 2. Vulture finding (was в BASELINE) — false positive (variable is used
    via constructor).
 
-Sprint C scope: dedicated tests для persistence + revocation lookup
+Scope: dedicated tests для persistence + revocation lookup
 + rate limiting — establishes coverage baseline для security-critical
 ``mobile_jwt_revocation.py`` (294 LOC, 0% coverage per BASELINE).
 """

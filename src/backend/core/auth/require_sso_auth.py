@@ -2,7 +2,7 @@
 
 Service-level SSO session auth + groups-to-capabilities RBAC.
 
-Использует :class:`SsoRegistry` (W2) для resolve groups→capabilities
+Использует :class:`SsoRegistry` для resolve groups→capabilities
 per ADR-0054 §3.
 
 **Fail-closed:** decorator raise :class:`RequireSsoAuthError` при:
@@ -66,7 +66,7 @@ async def _resolve_user_capabilities(registry: SsoRegistry, auth: Any) -> list[s
     """Resolve user groups → capabilities через SsoRegistry.
 
     Args:
-        registry: :class:`SsoRegistry` instance (W2).
+        registry: :class:`SsoRegistry` instance.
         auth: :class:`AuthContext` (SAML).
 
     Returns:

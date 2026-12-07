@@ -1,4 +1,4 @@
-"""Smoke-тесты Wave A: ``init_sentry`` graceful behavior.
+"""Smoke-тесты: ``init_sentry`` graceful behavior.
 
 Цель — убедиться, что lifespan корректно работает в трёх сценариях:
 
@@ -105,7 +105,7 @@ def test_lifespan_swallows_sentry_init_failure() -> None:
 def test_secrets_backend_factory_dispatches_env(
     monkeypatch: pytest.MonkeyPatch,
 ) -> None:
-    """Wave A.3: SECRETS_BACKEND=env даёт EnvSecretsBackend через svcs."""
+    """SECRETS_BACKEND=env даёт EnvSecretsBackend через svcs."""
     monkeypatch.setenv("SECRETS_BACKEND", "env")
 
     from src.backend.core.interfaces.secrets import SecretsBackend
@@ -137,7 +137,7 @@ def test_secrets_backend_vault_raises_until_wave_k(
 
 
 def test_clamav_in_compose() -> None:
-    """ClamAV-сервис присутствует в docker-compose.yml (Wave A.5)."""
+    """ClamAV-сервис присутствует в docker-compose.yml."""
     from pathlib import Path
 
     compose_path = (

@@ -21,7 +21,7 @@ __all__ = ("AuthTokenMixin",)
 
 
 class AuthTokenMixin:
-    """Token operations mixin (M2-#1 split).
+    """Token operations mixin (split).
 
     Methods:
     - issue_token: mint новый JWT для subject

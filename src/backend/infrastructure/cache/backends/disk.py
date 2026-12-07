@@ -69,8 +69,8 @@ class DiskCacheBackend(CacheBackend):
     async def _is_expired(self, key: str) -> bool:
         """True если sidecar указывает на прошедшее время.
 
-        Отсутствие sidecar = no expiry (для backward-compat с pre-cycle-168
-        файлами).
+        Отсутствие sidecar = no expiry (для backward-compat с файлами,
+        записанными без sidecar).
         """
         ep = self._expiry_path(key)
         try:

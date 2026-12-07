@@ -25,7 +25,7 @@ class SchedulerManager:
         """Инициализирует планировщик с указанной конфигурацией.
 
         Default jobstore — SQLAlchemyJobStore поверх sync_engine (durable).
-        Если sync_engine отсутствует (Wave F.3: sync-драйвер не установлен),
+        Если sync_engine отсутствует (sync-драйвер не установлен),
         default-jobstore тоже становится MemoryJobStore — durable отсутствует,
         warning в лог.
 

@@ -101,7 +101,7 @@ def run_probes(base_url: str) -> ProbeReport:
         result = probe_get(base_url, path, name, expected=200)
         report.results.append(result)
 
-    # 2. K8s probes specific check (P0-2 fix)
+    # 2. K8s probes specific check
     #    - В OLD коде: /healthz → 401 (allowlisted, no route, falls through to auth)
     #    - В NEW коде (после redeploy): /healthz → 200 (route registered)
     #    - Это критично для production K8s probes

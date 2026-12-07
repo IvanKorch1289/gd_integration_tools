@@ -23,8 +23,8 @@ class DecryptProcessor(BaseProcessor):
 
     Args:
         key: Fernet-ключ.
-        source: W34 — где читать encrypted input.
-        target: W34 — куда писать decrypted result.
+        source: где читать encrypted input.
+        target: куда писать decrypted result.
         name: имя процессора.
 
     """

@@ -187,7 +187,7 @@ class TestPackageMetadata:
         assert dds_package is not None
 
     def test_all_submodule_split_under_500_loc(self) -> None:
-        """Каждый submodule < 500 LOC (V15 forbidden pattern compliance)."""
+        """Каждый submodule < 500 LOC (forbidden pattern compliance)."""
         from pathlib import Path
 
         dds_dir = Path("src/backend/core/privacy/delete_data_subject")

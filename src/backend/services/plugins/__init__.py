@@ -1,4 +1,4 @@
-"""(Roadmap V10) — composition root для plugin-системы.
+"""Composition root для plugin-системы.
 
 Слой `services/plugins/` склеивает `core/interfaces/plugin.py` (контракт)
 с конкретными реестрами actions/processors/repository-hooks и

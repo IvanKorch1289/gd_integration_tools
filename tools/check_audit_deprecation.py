@@ -63,7 +63,7 @@ EXCLUDE_PATH_SUBSTRINGS = (
 # вызовы, которые ЯВЛЯЮТСЯ частью dual-emit pattern: миксины
 # дополнительно пишут через canonical facade (``emit_audit``), но ВНУТРИ
 # себя всё ещё дёргают legacy ``_emit_audit`` для backward compat с
-# pre-S103 call-sites (до того, как facade был введён).
+# Legacy call-sites (до того, как facade был введён).
 #
 # Эти callsites — НЕ техдолг, а часть стабильного API миксинов. Полная
 # миграция на facade-only требует multi-sprint (TD-004 в TECH_DEBT).

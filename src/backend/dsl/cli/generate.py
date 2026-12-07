@@ -2,7 +2,7 @@
 
 K-ARCH-2: CLI tooling for developer experience.
 
-Phase 3 fix: migrated from click to typer (click→typer migration).
+Migrated from click to typer (click→typer migration).
 """
 
 from __future__ import annotations

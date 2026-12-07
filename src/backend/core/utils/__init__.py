@@ -12,7 +12,7 @@
 - ``route_timeout`` — ``RouteTimeoutSpec`` frozen dataclass;
 - ``sql_identifiers`` — allowlist-валидация SQL-идентификаторов (ADR-0112);
 - ``task_registry`` — централизованный реестр фоновых ``asyncio.Task``
-  (V15 R-V15-11);
+  (R-V15-11);
 - ``watchdog`` — deadline-эскалация для long-running async-задач.
 """
 

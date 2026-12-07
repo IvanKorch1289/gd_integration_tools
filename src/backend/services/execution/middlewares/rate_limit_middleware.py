@@ -1,4 +1,4 @@
-"""RateLimitMiddleware — применение :attr:`ActionMetadata.rate_limit` (W14.1.C).
+"""RateLimitMiddleware — применение :attr:`ActionMetadata.rate_limit`.
 
 Использует существующий ``unified_rate_limiter`` через provider
 из :mod:`core.di.providers` (lazy-resolved, чтобы не тянуть
@@ -103,8 +103,8 @@ class RateLimitMiddleware:
             # (A3 Services #14): раньше fail-open при
             # недоступности limiter'а (Redis-outage → все запросы пропускались
             # без rate-limit → brute-force protection выключена).
-            # Теперь читаем rate_limit_fail_mode (default 'closed' per
-            # resilience.py:151). При 'closed' — возвращаем rate_limited error.
+            # Теперь читаем rate_limit_fail_mode (default 'closed',
+            # ``core/config/features/resilience.py``). При 'closed' — возвращаем rate_limited error.
             fail_mode = _get_fail_mode()
             if fail_mode == "closed":
                 logger.error(

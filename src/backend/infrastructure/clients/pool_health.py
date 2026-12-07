@@ -4,7 +4,7 @@
     Централизованный фоновый компонент, реализующий V15 R-V15-14:
     idle-ping + reuse-on-demand для DB / Redis / HTTP пулов.
 
-    Запускается как background-task через TaskRegistry (V15 R-V15-11)
+    Запускается как background-task через TaskRegistry (R-V15-11)
     только при включённом feature-flag ``pool_health_monitor``.
     При default-OFF flag не создаёт ни фоновой задачи, ни соединений —
     абсолютно нулевой overhead для окружений без флага.
@@ -81,7 +81,7 @@ class PoolHealthMonitor:
     Периодически (каждые ``tick_interval`` секунд) проверяет зарегистрированные
     пулы: если время с последнего пинга превысило ``idle_timeout`` — вызывает
     ``ping_callable``. Это предотвращает разрыв idle-соединений на стороне
-    сервера и реализует паттерн «reuse-on-demand» (V15 R-V15-14).
+    сервера и реализует паттерн «reuse-on-demand» (R-V15-14).
 
     Lifecycle::
 
@@ -239,7 +239,7 @@ class PoolHealthMonitor:
         """
         try:
             await entry.ping_callable()
-            # S204 retro-audit B07: считаем elapsed ДО обновления last_ping_at,
+            # Retro-audit B07: считаем elapsed ДО обновления last_ping_at,
             # иначе разница всегда 0.0 (старый баг).
             elapsed = now - entry.last_ping_at
             entry.last_ping_at = now

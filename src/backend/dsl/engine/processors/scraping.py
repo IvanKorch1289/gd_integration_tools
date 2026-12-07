@@ -7,7 +7,7 @@ Provides web scraping capabilities within DSL routes:
 - PaginateProcessor: multi-page crawling with automatic next-page detection
 - ApiProxyProcessor: transparent API proxy with request/response transformation
 
-Capability-gate (S202 audit closure, D-4 follow-up): все три процессора
+Capability-gate (audit closure, D-4 follow-up): все три процессора
 декларируют ``required_capability = "rpa.http.request"`` (existing
 vocabulary, см. :class:`HttpRequestProcessor`) и вызывают ``auth_check``
 в начале ``process()``. При отсутствии capability — fail-closed.

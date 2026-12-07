@@ -1,4 +1,4 @@
-"""Реализации Protocol :class:`src.core.interfaces.clock.Clock` (W14 pre-step).
+"""Реализации Protocol :class:`src.core.interfaces.clock.Clock` (pre-step).
 
 * :class:`RealClock` — production-обёртка над модулем ``time``.
 * :class:`FakeClock` — controllable источник для unit-тестов и chaos-сценариев.

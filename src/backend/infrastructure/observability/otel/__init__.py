@@ -1,4 +1,4 @@
-"""OpenTelemetry baseline package (К2 W1 +).
+"""OpenTelemetry baseline package.
 
 Содержит:
 

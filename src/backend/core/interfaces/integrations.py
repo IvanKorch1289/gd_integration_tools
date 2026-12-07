@@ -325,7 +325,7 @@ class CachingDecoratorProtocol(Protocol):
 
 @runtime_checkable
 class ConnectorConfigStoreProtocol(Protocol):
-    """Контракт хранилища ``ConnectorConfig`` (W24 ImportService).
+    """Контракт хранилища ``ConnectorConfig`` (ImportService).
 
     Реализация: ``infrastructure.repositories.connector_configs_mongo
     .MongoConnectorConfigStore``.

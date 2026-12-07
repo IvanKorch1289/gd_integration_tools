@@ -1,4 +1,4 @@
-"""Wave B — Unit-тесты дебаунса DSLYamlWatcher (поверх ``watchfiles``).
+"""Unit-тесты дебаунса DSLYamlWatcher (поверх ``watchfiles``).
 
 Реальный дебаунс делегирован ``watchfiles.awatch(debounce=...)``.
 Эти тесты проверяют, что watcher корректно вызывает ``_sync_reload_all``

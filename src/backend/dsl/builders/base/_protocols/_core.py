@@ -1,4 +1,4 @@
-"""Core RouteBuilder contracts (S3-3 / M2-#21, split).
+"""Core RouteBuilder contracts (split).
 
 Базовые контракты — identity, output sink, processor chain. Эти протоколы
 лежат в фундаменте public API surface и импортируются остальными семействами

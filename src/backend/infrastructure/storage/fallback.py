@@ -1,7 +1,7 @@
 """``FallbackObjectStorage`` — runtime S3→LocalFS (или произвольный chain) fallback.
 
 Закрывает FB-1 gap: ``config_profiles/base.yml`` уже содержит
-``resilience.fallbacks.minio: {chain: ["local_fs"]}`` (W26), но runtime
+``resilience.fallbacks.minio: {chain: ["local_fs"]}``, но runtime
 try-primary-then-fallback logic в ``factory.py`` отсутствует — там только
 init-time fallback (при отсутствии aioboto3).
 
@@ -433,7 +433,7 @@ class FallbackObjectStorage(ObjectStorage):
     async def health(self, mode: Literal["fast", "deep"] = "fast") -> HealthResult:
         """Health: primary если available, иначе secondary.
 
-        Используется ``ResilienceCoordinator`` (W26) для breaker state.
+        Используется ``ResilienceCoordinator`` для breaker state.
         """
         import time
 

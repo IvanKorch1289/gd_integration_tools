@@ -69,7 +69,7 @@ class AIRpaProcessor(BaseProcessor):
         task: Описание задачи на естественном языке.
         ui_context: Dict с UI-данными (``screenshot``, ``dom_snapshot``, ``element_info``).
 
-    S202 audit fix: required_capability + auth_check для enforce gating
+    required_capability + auth_check для enforce gating
     (AI-driven RPA = sensitive, требует capability).
 
     """
@@ -112,7 +112,7 @@ class AIRpaProcessor(BaseProcessor):
         self._max_retries = max_retries
 
     async def process(self, exchange: Exchange[Any], context: ExecutionContext) -> None:
-        """S202: capability gate через auth_check."""
+        """Capability gate через auth_check."""
         if not await self.auth_check(exchange, action="decide"):
             return
         """Анализирует задачу + UI-контекст через LLM, записывает action."""

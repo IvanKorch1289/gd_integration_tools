@@ -1,4 +1,4 @@
-"""Smoke unit-тесты для ``TelegramBotClient`` (W15.3).
+"""Smoke unit-тесты для ``TelegramBotClient``.
 
 Покрытие:
     * ``send_message`` — POST /sendMessage с inline_keyboard.

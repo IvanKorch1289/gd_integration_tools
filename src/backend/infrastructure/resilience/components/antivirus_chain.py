@@ -1,4 +1,4 @@
-"""Wiring W26.3: ClamAV → HTTP-AV → skip+warn.
+"""Wiring: ClamAV → HTTP-AV → skip+warn.
 
 Контракт callable: ``async def scan(payload: bytes) -> AntivirusScanResult``.
 

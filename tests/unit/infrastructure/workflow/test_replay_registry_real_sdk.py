@@ -48,7 +48,7 @@ def fresh_registry() -> WorkflowRegistry:
 
 # === Minimal real @workflow.defn classes для теста ===
 
-# Per audit W2: «закрыть тестом на locked version» — temporalio 1.32.0.
+# «закрыть тестом на locked version» — temporalio 1.32.0.
 # Если real SDK недоступен (sys.modules polluted by test_sensor_polling_caps.py
 # module-level monkeypatch), импортируем напрямую через importlib bypass.
 T_SDK_AVAILABLE = False

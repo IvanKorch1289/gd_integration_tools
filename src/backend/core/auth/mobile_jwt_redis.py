@@ -49,7 +49,7 @@ def _is_fail_closed() -> bool:
 
 
 def _emit_revocation_fail_open_audit(reason: str) -> None:
-    """Helper: audit-event для mobile_jwt revocation fail-OPEN (W11).
+    """Helper: audit-event для mobile_jwt revocation fail-OPEN.
 
     (A9 Security #2): revocation check возвращает
     False при недоступности Redis → отозванный JWT считается валидным.

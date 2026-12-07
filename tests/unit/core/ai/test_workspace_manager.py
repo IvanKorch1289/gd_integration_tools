@@ -1,4 +1,4 @@
-"""Тесты :class:`AIWorkspaceManager` (V15 R-V15-4)."""
+"""Тесты :class:`AIWorkspaceManager` (R-V15-4)."""
 
 from __future__ import annotations
 

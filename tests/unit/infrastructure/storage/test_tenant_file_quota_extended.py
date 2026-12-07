@@ -7,7 +7,7 @@
 4. record_upload / record_delete (Redis interaction).
 5. get_usage / reset_tenant (Redis interaction).
 
-Per Sprint 41 gap-doc Item 2: coverage ratchet +5pp via infrastructure tests.
+Gap-doc Item 2: coverage ratchet +5pp via infrastructure tests.
 """
 
 from __future__ import annotations

@@ -8,7 +8,7 @@ from __future__ import annotations
 
 """Admin REST API для durable workflows (IL-WF1.5).
 
-W26.5: маршруты регистрируются декларативно через ActionSpec; per-endpoint
+Маршруты регистрируются декларативно через ActionSpec; per-endpoint
 бизнес-логика вынесена в локальный ``_AdminWorkflowsFacade``.
 
 Endpoints (под /api/v1/admin):

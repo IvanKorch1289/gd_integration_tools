@@ -1,4 +1,4 @@
-"""WAF фасад для исходящего HTTP-трафика (V15 R-V15-5, S1 DoD).
+"""WAF фасад для исходящего HTTP-трафика (R-V15-5).
 
 Перед каждым исходящим вызовом :class:`OutboundHttpClient` спрашивает
 :class:`WafPolicy.evaluate(...)` — должен ли запрос пройти. Policy
@@ -74,7 +74,7 @@ PayloadScanner = Callable[[bytes | None], str | None]
 """
 
 AsyncPayloadScanner = Callable[[bytes | None], Awaitable[str | None]]
-"""Async-сигнатура payload-scanner'а (Sprint 16 Wave 6, B-3 finale).
+"""Async-сигнатура payload-scanner'а (B-3 finale).
 
 Используется ``WafPolicy.evaluate_async(...)`` — не блокирует event-loop
 при общении с ClamAV/HTTP-AV. Возвращает ``None`` если payload чист, либо
@@ -106,7 +106,7 @@ class WafPolicy:
     max_payload_bytes: int | None = None
     payload_scanner: PayloadScanner | None = None
     async_payload_scanner: AsyncPayloadScanner | None = None
-    """Sprint 16 Wave 6 (B-3): async payload-scanner для I/O-bound
+    """Async payload-scanner для I/O-bound
     проверок (ClamAV INSTREAM/HTTP-AV). Используется только в
     :meth:`evaluate_async`; не вызывается из sync :meth:`evaluate`."""
 

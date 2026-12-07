@@ -26,7 +26,7 @@ _SOAP_BREAKER = get_breaker_registry().get_or_create(
     BreakerSpec(name="soap_async", failure_threshold=5, recovery_timeout=60.0),
 )
 
-# Retry для call(). Pattern из smtp.py:233-241 + ftp.py W8.
+# Retry для call(). Pattern из smtp.py:233-241 + ftp.py.
 # Retry при httpx/сетевых ошибках + TimeoutError. 3 попытки, exponential backoff.
 try:
     from src.backend.core.resilience.retry import make_async_retry

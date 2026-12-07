@@ -41,7 +41,6 @@ class Sprints1517Flags(BaseSettings):
         default=True,
         title="Amortised psutil snapshots в PluginSandboxAdapter (F-2)",
         description=(
-            "K1 Sprint 15 Wave 2 (wave:s15/k1-w3-sandbox-overhead-reduction). "
             "Активирует ленивые psutil snapshots в "
             "_with_resource_limits — пропуск enforcement при max_memory_mb==0, "
             "кэшируемый psutil.Process(), fire-and-forget cleanup через "
@@ -54,7 +53,6 @@ class Sprints1517Flags(BaseSettings):
         default=True,
         title="Architecture map LLM-search (semantic code navigation)",
         description=(
-            "K5 Sprint 15 Wave 4 (wave:s15/k5-w4-arch-map-llm). Owner: K5 DX. "
             "Активирует LLM-powered search по ArchitectureMap (ADR-0142) — "
             "vector index + RAG over module/symbol graph + dependency annotations. "
             "В IDE интеграция через LSP server (lsp_server_strict). "
@@ -66,7 +64,6 @@ class Sprints1517Flags(BaseSettings):
         default=True,
         title="AI PR-review (CI gate, code-suggestion diff comments)",
         description=(
-            "K4 Sprint 15 Wave 6 (wave:s15/k4-w6-ai-pr-review). Owner: K4 AI. "
             "При True `make ai-pr-review` запускает LLM PR-review через "
             "LiteLLMGateway: code-quality check + security check + test coverage "
             "suggestion. Posts inline comments to GitHub PR. CI-blocking when "
@@ -79,7 +76,6 @@ class Sprints1517Flags(BaseSettings):
         default=True,
         title="DSL Visual Editor drag-drop + BPMN export (page 31)",
         description=(
-            "K3 Sprint 15 Wave 10 (wave:s15/k3-w2-dsl-visual-editor-finale). "
             "Активирует drag-drop через streamlit-elements "
             "+ BPMN 2.0 export через lxml + undo/redo stack в session_state. "
             "При False — page 31 в read-only режиме. "
@@ -91,7 +87,6 @@ class Sprints1517Flags(BaseSettings):
         default=True,
         title="Changelog autogen из wave-tags (make release-notes)",
         description=(
-            "K5 Sprint 15 Wave 15 (wave:s15/k5-w4-changelog-autogen). "
             "Активирует tools/changelog_autogen.py "
             "парсинг тегов из git log + группировка по "
             "спринтам/командам + Conventional Commits. При False — "
@@ -143,7 +138,6 @@ class Sprints1517Flags(BaseSettings):
         title="AuthorizationGateway единый фасад (Casbin+OPA+CapabilityGate)",
         description=(
             "(ADR-NEW-1+ADR-NEW-4, K-ARCH-1+K-ARCH-2). "
-            "Owner: K1 Security. ETA: S17. "
             "Активирует core/security/authorization_gateway.py::AuthorizationGateway "
             "+ core/interfaces/capability_gateway.py::CapabilityGatewayProtocol. "
             "Цепочка: CapabilityGate → CapabilityPolicy → Casbin → OPA с единым "
@@ -156,7 +150,6 @@ class Sprints1517Flags(BaseSettings):
         default=True,
         title="audit_correlation_id required for all write-events (D12)",
         description=(
-            "K3 Sprint 17 Wave 3 (wave:s17/k3-w3-audit-correlation). Owner: K3 Observability. "
             "При True любой write-операция требует correlation_id в audit-event. "
             "Без correlation_id → audit-event DROPPED + warning в structured log. "
             "Активирует post-write validation в audit facade. default-OFF до "
@@ -168,7 +161,6 @@ class Sprints1517Flags(BaseSettings):
         default=True,
         title="APScheduler Prometheus metrics (D13b)",
         description=(
-            "K2 Sprint 17 Wave 4 (wave:s17/k2-w4-apscheduler-metrics). Owner: K2 Workflow. "
             "При True экспортирует APScheduler job execution metrics "
             "(next_run_time, last_run_duration, success/failure counts) в Prometheus. "
             "Grafana dashboard `workflow_scheduler_overview` показывает "
@@ -191,7 +183,6 @@ class Sprints1517Flags(BaseSettings):
         default=True,
         title="ResilienceCoordinator class (12 fallback chains в lifespan)",
         description=(
-            "K2 Sprint 17 Wave W5. Owner: K2 Resilience. ETA: S17. "
             "Активирует core/resilience/coordinator.py::ResilienceCoordinator — "
             "регистрация 12 fallback chains (Graylog/GenAI/Redis/ClickHouse/...) "
             "в lifespan startup. default-OFF до chaos-теста coordinator-isolation."

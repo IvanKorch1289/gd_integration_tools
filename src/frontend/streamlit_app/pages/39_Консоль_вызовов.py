@@ -1,4 +1,4 @@
-"""Invocation Console — UI для :class:`Invoker` (W22.5).
+"""Invocation Console — UI для :class:`Invoker`.
 
 Минималистичная консоль, чтобы вручную запускать action в любом из
 шести режимов :class:`InvocationMode` и видеть результаты:

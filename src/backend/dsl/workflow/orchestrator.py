@@ -1,6 +1,6 @@
 """OrchestratorSpec — декларативная спецификация multi-agent оркестратора.
 
-План Agent DSL + Memory Orchestration Layer, Phase 4.
+План Agent DSL + Memory Orchestration Layer.
 
 Orchestrator определяет правила маршрутизации задач между агентами
 на основе RoutingRule (JMESPath conditions).

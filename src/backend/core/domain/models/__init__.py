@@ -1,4 +1,4 @@
-"""Canonical SQLAlchemy ORM models (D5 B1 + W3 D5 B2a).
+"""Canonical SQLAlchemy ORM models (D5 B1 + D5 B2a).
 
 DEEP-RESEARCH D5 (🔴 High): SQLAlchemy models в ``infrastructure/`` нарушают
 layer policy V22 (extensions должны импортировать ТОЛЬКО ``core/`` +
@@ -18,7 +18,7 @@ Back-compat shim (1 sprint grace) в
 References:
 - ADR-0188 (D5 plan)
 - ``docs/migration/d5-models-to-core.md`` (B1-B3 plan)
-- ``docs/adr/0191--closure.md`` (S106 closure, planned)
+- ``docs/adr/0191-sprint-106-closure.md``
 
 """
 

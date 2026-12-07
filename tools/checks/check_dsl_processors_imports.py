@@ -2,7 +2,7 @@
 
 Legacy ``src/backend/dsl/processors/`` — это compat shim branch (ADR-0313/0314)
 с deprecation warnings. Все 24 файла там — re-export shims или SEMANTIC_KEEP
-(saga_lra_processor). Per очерёдность W4: «Добавить AST-gate, запрещающий
+(saga_lra_processor). Per очерёдность: «Добавить AST-gate, запрещающий
 новые импорты src.backend.dsl.processors».
 
 Gate policy:
@@ -36,7 +36,7 @@ PROJECT_ROOT = Path(__file__).resolve().parents[2]
 SRC_ROOT = PROJECT_ROOT / "src"
 LEGACY_MODULE = "src.backend.dsl.processors"
 
-# Per v6 W4 + 25.09 audit: 3 legacy mixin мигрированы в canonical
+# 3 legacy mixin мигрированы в canonical
 # (dsl/engine/processors/*) — allowlist обнулён. AST-gate теперь
 # запрещает ВСЕ импорты src.backend.dsl.processors.* вне legacy branch.
 LEGACY_ALLOWLIST: frozenset[tuple[str, int]] = frozenset()
@@ -72,7 +72,7 @@ def _find_legacy_imports(py: Path) -> list[Violation]:
 
     Возвращает список Violation для всех import statements, не в allowlist.
     """
-    # v6 W4 robustness: resolve path → absolute → relative_to PROJECT_ROOT.
+    # robustness: resolve path → absolute → relative_to PROJECT_ROOT.
     # Без этого relative cwd path → ValueError → silent return [] (miss violations).
     abs_py = py if py.is_absolute() else py.resolve()
     try:

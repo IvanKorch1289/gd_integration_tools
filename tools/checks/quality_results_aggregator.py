@@ -1,6 +1,6 @@
-"""Machine-readable quality-results aggregator (25.09 audit W3).
+"""Machine-readable quality-results aggregator.
 
-Per audit W3: «Нужен machine-readable quality-results.json, который
+ «Нужен machine-readable quality-results.json, который
 агрегирует command, exit, duration, tool version, HEAD, counts и
 artifact hashes. README/roadmap должны генерировать status только из
 этого файла».
@@ -22,7 +22,7 @@ Output schema (one JSON object per gate):
   \"timestamp\": \"2026-09-25T13:00:00Z\"
 }
 
-Per audit W3 spec, gate status ДОЛЖЕН быть один из:
+По спецификации gate status ДОЛЖЕН быть один из:
 - PASS — проверка выполнена и критерий соблюдён;
 - FAIL — проверка выполнена и критерий нарушен;
 - TOOL_FAILURE — анализатор упал (subprocess exception);
@@ -47,7 +47,7 @@ PROJECT_ROOT = Path(__file__).resolve().parents[2]
 AUDIT_DIR = PROJECT_ROOT / ".audit"
 OUTPUT_PATH = AUDIT_DIR / "quality-results.json"
 
-# Per audit W3 spec: «неполное окружение означает UNKNOWN, а не PASS или FAIL».
+# Spec: «неполное окружение означает UNKNOWN, а не PASS или FAIL».
 # Aggregator использует venv Python если доступен (полные deps), иначе
 # fall-back на python3.14 (может быть без deps → ENV_FAILURE).
 _VENV_PYTHON = PROJECT_ROOT / ".venv" / "bin" / "python"
@@ -141,9 +141,9 @@ def _gate_result(
 
 
 def _classify_status(exit_code: int, stderr: str) -> str:
-    """Classify gate result per audit W3 status taxonomy.
+    """Classify gate result per status taxonomy.
 
-    Per audit W3: каждый gate должен возвращать один из статусов:
+Каждый gate должен возвращать один из статусов:
     PASS / FAIL / TOOL_FAILURE / ENV_FAILURE / NOT_APPLICABLE.
     """
     if exit_code == 0:
@@ -240,7 +240,7 @@ def _make_result(
     counts: dict[str, int] | None = None,
     extra_counts: dict[str, int] | None = None,
 ) -> dict:
-    """Build final result dict per audit W3 schema."""
+    """Build final result dict per schema."""
     return {
         "gate": gate,
         "command": " ".join(command),
@@ -277,7 +277,7 @@ def main(argv: list[str] | None = None) -> int:
     parser = argparse.ArgumentParser(
         description=(
             "Machine-readable quality-results aggregator. "
-            "Per audit W3: status один из PASS/FAIL/TOOL_FAILURE/ENV_FAILURE/NOT_APPLICABLE."
+            "Status один из PASS/FAIL/TOOL_FAILURE/ENV_FAILURE/NOT_APPLICABLE."
         )
     )
     parser.add_argument(
@@ -318,7 +318,7 @@ def main(argv: list[str] | None = None) -> int:
         )
     )
 
-    # 5. check_tenant_isolation --strict (W3.5 allowlist)
+    # 5. check_tenant_isolation --strict (allowlist)
     gates.append(
         _gate_result(
             gate="check_tenant_isolation",

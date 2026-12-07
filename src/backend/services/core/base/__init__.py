@@ -108,7 +108,7 @@ class BaseService[
     class ServiceHelper:
         """Преобразование ORM-моделей в схемы + вызов repo-методов по имени.
 
-        Восстановлен из pre-S61 BaseService (2026-09-14): CrudMixin и
+        Восстановлен из прежнего BaseService (2026-09-14): CrudMixin и
         VersioningMixin вызывают helper._process_and_transfer/_transfer.
         """
 

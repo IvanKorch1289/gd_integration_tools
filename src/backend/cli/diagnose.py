@@ -1,13 +1,13 @@
 """Diagnose command для ``manage.py``.
 
-P1 CLI decomposition W4 (v4 §10 P1, 2026-09-24): извлечено из ``manage.py``
+Извлечено из ``manage.py``
 для bounded maintainability. ``diagnose`` — multi-domain aggregate
 introspection (140 LOC), собирает health/breakers/services/routes/actions/
 feature flags в один отчёт для CI pipeline.
 
-Per v4 §10 P1 «CLI decomposition»: «декомпозировать manage.py малыми
-командами на уже используемом Typer/Rich, сохраняя CLI contract и help
-snapshots. Не создавать второй CLI».
+Принцип: ``manage.py`` декомпозирован малыми командами на уже используемом
+Typer/Rich, с сохранением CLI contract и help snapshots. Второй CLI не
+создаётся.
 
 CLI contract (preserved 100%):
 - ``python manage.py diagnose [--json] [--verbose]`` —

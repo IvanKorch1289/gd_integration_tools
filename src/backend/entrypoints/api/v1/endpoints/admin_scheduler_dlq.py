@@ -12,7 +12,7 @@ Endpoints:
 Защищён ``require_admin((AdminRole.OPERATOR, AdminRole.SUPER_ADMIN))``.
 
 Feature-flag:
-    ``scheduler_dlq_enabled`` (W0). При False endpoints возвращают пустой
+    ``scheduler_dlq_enabled``. При False endpoints возвращают пустой
     список / 404 (store отсутствует).
 """
 

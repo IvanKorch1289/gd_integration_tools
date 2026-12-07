@@ -6,7 +6,7 @@
 R-V15-11: значения зеркалируются в structlog.contextvars.bind_contextvars,
 чтобы попадать в каждое лог-событие без явного logger.bind.
 
-Phase 1a (infra analysis backlog): canonical class moved here.
+Canonical class moved here (раньше жил в infrastructure).
 Бывший infra-файл стал thin re-export shim для backward-compat.
 Новый код должен импортировать из этого модуля.
 """
@@ -134,7 +134,7 @@ def start_span(name: str, attributes: dict[str, Any] | None = None) -> Any:
     При configured TracerProvider (``infrastructure/observability/otel/setup.py``)
     — returns real :class:`opentelemetry.trace.Span` через
     :func:`start_as_current_span`. При отсутствии SDK или non-initialized
-    TracerProvider — fallback ``yield None`` для backward-compat с
+    TracerProvider — fallback ``yield None`` для backward-compat с legacy
     callers (4 файла: ``services/observability/facade.py:84-91``
     и др.).
 

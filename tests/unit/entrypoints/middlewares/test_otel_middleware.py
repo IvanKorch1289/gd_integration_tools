@@ -492,7 +492,7 @@ class TestOtelMiddlewarePureASGI:
 
         middleware_with_tracer.app = downstream
 
-        # Sanity:.5 атрибут не должен существовать на middleware.
+        # Sanity: legacy-атрибут не должен существовать на middleware.
         assert not hasattr(middleware_with_tracer, "_cycle56_status"), (
             "Sprint 1.5 race-fix regression: shared self._cycle56_status "
             "must be replaced by per-request closure (status_holder)."

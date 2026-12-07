@@ -6,7 +6,7 @@ Redis ↔ memory ↔ disk fallback через единый API.
 :class:`core.cache.facade.UnifiedCacheFacade` ABC. Core ABC — canonical
 interface; services facade добавляет:
   - ``*_ns`` методы (namespace-aware variants) с CacheResult observability
-  - capability check (V15 R-V15-1 — plugin-runtime-gate)
+  - capability check (R-V15-1 — plugin-runtime-gate)
   - facade-level tag tracking для backends без native tag support
   - tiered healthcheck
 

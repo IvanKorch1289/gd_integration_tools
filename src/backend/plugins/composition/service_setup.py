@@ -24,7 +24,7 @@ _logger = get_logger("composition.service_setup")
 
 
 def register_default_action_middlewares() -> None:
-    """Регистрирует встроенные middleware action-диспетчера (W14.1.C).
+    """Регистрирует встроенные middleware action-диспетчера.
 
     Порядок: ``audit`` → ``idempotency`` → ``rate_limit``.
     Идемпотентность по факту повторного вызова: проверяем, что
@@ -48,9 +48,9 @@ def register_secrets_backend() -> None:
     """Регистрирует ``SecretsBackend`` в svcs по флагу ``SECRETS_BACKEND``.
 
     * ``env`` (по умолчанию) — :class:`EnvSecretsBackend` (os.environ).
-    * ``vault`` — заглушка: реальная реализация выполняется в Wave K вместе
-      с ``docker-compose.prod.yml``. До этого момента lookup по ключу
-      ``vault`` падает осмысленным ``NotImplementedError``.
+    * ``vault`` — заглушка: :class:`VaultSecretsBackend` реализован, но в
+    composition root не подключён; lookup по ключу ``vault`` падает
+    ``NotImplementedError``.
 
     Идемпотентно: повторный вызов не пересоздаёт фабрику.
     """
@@ -290,7 +290,7 @@ def register_all_services() -> None:
 
     register_factory("langmem", get_langmem_service)
 
-    # Wave A: SecretsBackend через svcs (env/vault dispatch).
+    # SecretsBackend через svcs (env/vault dispatch).
     register_secrets_backend()
 
     # StorageFacade для extensions.
@@ -307,7 +307,7 @@ def register_all_services() -> None:
     # Без этой регистрации ``has_service(CapabilityGate)`` → False, и
     # StorageFacade/DSL-шаги S3 создавались с ``capability_check=None``
     # → ``_assert_read/_assert_write`` молча ничего не делали, т.е.
-    # **все S3-шаги обходили capability-gate** (V11.1). Проверено
+    # **все S3-шаги обходили capability-gate**. Проверено
     # runtime: ``to_s3`` отрабатывал без единой проверки.
     #
     # Регистрируется **тот же** singleton-гейт, что и у agent_dsl,
@@ -315,5 +315,5 @@ def register_all_services() -> None:
     # снова окажутся в другом экземпляре.
     _register_capability_gate()
 
-    # W14.1.C: встроенные middleware action-диспетчера.
+    # Встроенные middleware action-диспетчера.
     register_default_action_middlewares()

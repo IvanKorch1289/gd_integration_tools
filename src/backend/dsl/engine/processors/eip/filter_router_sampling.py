@@ -123,7 +123,7 @@ class ContentBasedRouter(BaseProcessor):
 # Message Filter — НЕ дублируем: существующий FilterProcessor в core.py
 # покрывает use case (predicate + exchange.stop on no-match). Для programmatic
 # использования — импортируйте из core.py.
-# (С55 W6 dedup: MessageFilter class удалён; см. core.py::FilterProcessor)
+# (dedup: MessageFilter class удалён; см. core.py::FilterProcessor)
 
 
 # ── Sampling ────────────────────────────────────────────────────────

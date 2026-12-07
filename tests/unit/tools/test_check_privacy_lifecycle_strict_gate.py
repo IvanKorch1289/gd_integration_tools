@@ -1,6 +1,6 @@
-"""Meta-test: check_privacy_lifecycle default exit behavior (v6 W1).
+"""Meta-test: check_privacy_lifecycle default exit behavior.
 
-Per v6 W1: «Любой backend с ❌ должен давать ненулевой exit code».
+ «Любой backend с ❌ должен давать ненулевой exit code».
 Раньше default mode (без --strict) exits 0 даже с ❌ — gate FAIL-OPEN.
 
 Regression guard: проверяет что gate сейчас fail-closed by default.
@@ -49,7 +49,7 @@ def test_default_mode_exits_0_when_no_issues() -> None:
 def test_default_mode_fails_on_synthetic_issue() -> None:
     """Воспроизводим ошибку: monkeypatched backends с ❌ → gate exits 1.
 
-    Per v6 W1: «Любой backend с ❌ должен давать ненулевой exit code».
+    «Любой backend с ❌ должен давать ненулевой exit code».
     """
     # Inject a fake broken state через временный файл — без permanent
     # damage. Простой подход: проверить что gate's exit logic корректен

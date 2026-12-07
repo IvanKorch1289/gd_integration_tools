@@ -19,7 +19,6 @@ def get_outbox() -> OutboxBackend:
     """Кэшированная in-memory Fake-инстанция Outbox.
 
     В production-сборке здесь будет резолв через DI-контейнер
-    (после готовности S5 К2 ``OutboxDispatcher``).
 
     Returns:
         Инстанция OutboxBackend (Fake/Real в зависимости от среды).
@@ -48,7 +47,7 @@ def run_async(coro: Any) -> Any:
 def ensure_demo_data(outbox: OutboxBackend) -> None:
     """Однократная инициализация demo-событий для Fake-backend.
 
-    Production-backend (S5 К2) сам наполняется через ``enqueue`` из
+    Production-backend сам наполняется через ``enqueue`` из
     failed-dispatch путей; здесь — только seed для UX-демонстрации.
 
     Args:

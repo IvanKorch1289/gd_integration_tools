@@ -57,7 +57,7 @@ class MqttSettings(BaseSettingsWithLoader):
         default="", description="Путь к клиентскому ключу (для mTLS)"
     )
 
-    # W3 (ledger, M5 timeouts/backpressure): per-message timeout и ограничение
+    # Per-message timeout и ограничение
     # конкурентности — медленный action больше не блокирует цикл подписки.
     message_timeout: float = Field(
         default=30.0, gt=0, description="Таймаут обработки одного сообщения (сек)"

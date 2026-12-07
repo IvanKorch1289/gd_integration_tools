@@ -53,7 +53,7 @@ class AgentInvokeDeclaration(BaseModel):
     Temporal activity ``_agent_invoke``) возвращает :class:`AIResponse`
     объект, **не** ``str``. Caller извлекает ``.content`` для текста,
     ``.tokens_prompt``/``.tokens_completion`` для usage,
-    ``.model_used`` для observability. Backward-incompatible с pre-S83
+    ``.model_used`` для observability. Backward-incompatible со старым поведением
     поведением (где возвращался ``str`` напрямую через legacy path).
     Митигация: ``gateway_adapter.invoke_via_gateway(return_full_response=True)``
     для selective adoption в non-workflow callers.

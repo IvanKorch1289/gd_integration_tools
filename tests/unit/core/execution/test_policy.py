@@ -1,6 +1,6 @@
-"""Meta-test: ExecutionPolicy (audit W8).
+"""Meta-test: ExecutionPolicy.
 
-Per 25.09 audit W8: «Объединить политики, сейчас распределённые по
+Per audit 25.09: «Объединить политики, сейчас распределённые по
 middleware/processors/services» в единую typed ``ExecutionPolicy`` модель.
 
 Контракт:
@@ -34,7 +34,7 @@ from src.backend.core.execution.policy import (
 
 
 def test_all_10_audit_fields_present() -> None:
-    """Audit W8 spec: все 10 полей присутствуют."""
+    """Все 10 полей присутствуют."""
     required_fields = {
         "tenant_scope",
         "timeout_budget",

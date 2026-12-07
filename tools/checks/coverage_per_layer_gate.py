@@ -23,7 +23,7 @@ Usage:
   # 3. Combined:
   uv run python tools/checks/coverage_per_layer_gate.py all
 
-Layer thresholds (V22):
+Layer thresholds:
   core            >= 85%   (currently 88%, baseline ratchet 80→85)
   dsl             >= 75%   (currently 76%)
   infrastructure >= 65%   (currently 63% — below, needs work)

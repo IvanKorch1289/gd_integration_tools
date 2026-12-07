@@ -89,7 +89,7 @@ def _build_pipeline(
 
     builder = RouteBuilder.from_(route_id, source=source, description=description)
 
-    # Support both `processors` (original) and `steps` (V11 route format)
+    # Support both `processors` (original) and `steps` (route format)
     processors_spec = spec.get("processors") or spec.get("steps", [])
     if not isinstance(processors_spec, list):
         raise ValueError("'processors' must be a list")

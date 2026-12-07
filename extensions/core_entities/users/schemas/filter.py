@@ -1,7 +1,7 @@
 """filter_schemas для Users.
 
 Moved from src/backend/schemas/filter_schemas/users.py
-to extensions/core_entities/users/schemas/filter.py per master prompt v8 P2-10.
+to extensions/core_entities/users/schemas/filter.py.
 """
 
 from fastapi_filter.contrib.sqlalchemy import Filter

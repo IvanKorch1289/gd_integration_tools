@@ -222,9 +222,9 @@ class MemoryStoreProcessor(BaseAIProcessor):
 
     @staticmethod
     def _resolve_backend() -> Any | None:
-        """Lazy-резолв :class:`UnifiedMemoryGateway` через app_state (S202 fix).
+        """Lazy-резолв :class:`UnifiedMemoryGateway` через app_state.
 
-        S202: теперь пытается использовать UnifiedMemoryGateway singleton
+        Теперь пытается использовать UnifiedMemoryGateway singleton
         из ``app.state.memory_gateway`` (composition root registers it).
         """
         try:

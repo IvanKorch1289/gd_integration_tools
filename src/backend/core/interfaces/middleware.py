@@ -4,7 +4,6 @@ Originally :class:`dsl.engine.middleware.ProcessorMiddleware` — DSL layer
 определял абстракцию, которую инфраструктурные middlewares (metrics, tracing)
 импортировали. Это создавало layer violation ``infrastructure → dsl``.
 
-P1-14 fix:
 * :class:`ProcessorMiddleware` moved сюда (core/interfaces/middleware.py) —
   core layer определяет generic Protocol.
 * :mod:`dsl.engine.middleware` re-exports его для backward-compat.

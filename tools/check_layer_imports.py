@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""AST-checker cross-layer imports для extensions/ (V15 GAP capability-gate).
+"""AST-checker cross-layer imports для extensions/ (capability-gate).
 
 Мигрирован с ``argparse`` на ``typer`` + ``rich`` (libraries > custom
 per v22 п.5 — "rich/typer/click не используются"). Сохранены:
@@ -23,7 +23,7 @@ import sys
 from collections.abc import Iterable
 from pathlib import Path
 
-# Дефолтные префиксы (V15 GAP, R3.10d). Override через --config / TOML.
+# Дефолтные префиксы (R3.10d). Override через --config / TOML.
 DEFAULT_FORBIDDEN: tuple[str, ...] = (
     "src.backend.infrastructure.",
     "src.backend.services.",

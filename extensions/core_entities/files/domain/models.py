@@ -2,7 +2,6 @@
 
 Actual File SQLAlchemy model moved from
 src/backend/core/domain/models/files.py to this location per
-master prompt v8 P2-10.
 
 Раньше это был re-export shim; теперь это canonical location.
 Backward-compat re-export остаётся в src/backend/core/domain/models/files.py.
@@ -22,7 +21,7 @@ class File(BaseModel, TenantMixin):
     """
     ORM-класс таблицы учета файлов.
 
-    (V2 P0 #6 continue): тепер TenantMixin subclass.
+     Тепер TenantMixin subclass.
     3/7 моделей tenant-isolated (Order + User + File).
 
     Атрибуты:

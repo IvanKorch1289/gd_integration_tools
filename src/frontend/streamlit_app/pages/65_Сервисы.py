@@ -44,7 +44,7 @@ class ServiceInfo:
 def _ping_url(url: str, timeout: float = 3.0) -> tuple[ServiceStatus, int | None]:
     """Ping URL, return (status, latency_ms).
 
-    S106 F1: NOT migrated to BaseAPIClient — этот endpoint пингует
+    NOT migrated to BaseAPIClient — этот endpoint пингует
     arbitrary external services (не наш API). BaseAPIClient designed
     для internal API calls (с base_url + retry/JWT contract); для
     health-check произвольных external URLs raw httpx.get — корректный

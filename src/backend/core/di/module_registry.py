@@ -108,9 +108,8 @@ INFRA_MODULES: Final[dict[str, str]] = {
     "cache.rag.three_tier": f"{_INFRA}.cache.rag.three_tier",  # fix: rag_cache provider fallback (2026-09-23)
     "decorators.caching": f"{_INFRA}.decorators.caching",
     # ─── Monitoring ─────────────────────────────────────────────────
-    # T7 вариант (a): tech.py перенацелен на app.health_aggregator;
-    # стаб S107 и ключ monitoring.health_check удалены (мёртвый код) —
-    # существует (S107 stub для tech-роута /api/v1/tech/*).
+    # tech.py перенацелен на app.health_aggregator; старая заглушка и ключ
+    # monitoring.health_check удалены (мёртвый код).
     # ─── Storage clients ────────────────────────────────────────────
     "clients.storage.redis": f"{_INFRA}.clients.storage.redis",
     "clients.storage.redis_coordinator": f"{_INFRA}.clients.storage.redis_coordinator",

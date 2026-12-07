@@ -1,8 +1,8 @@
-"""Rate limiting dependency для ``POST /auth/login`` (S59 W3).
+"""Rate limiting dependency для ``POST /auth/login``.
 
 ADR-0085 Open Item: rate limiting для login endpoint (anti-brute-force).
 Реализует per-IP лимит через существующий :class:`RedisRateLimiter`
-(unified_rate_limiter.py, W14.1.C).
+(unified_rate_limiter.py).
 
 **Design decisions**:
 
@@ -27,7 +27,6 @@ ADR-0085 Open Item: rate limiting для login endpoint (anti-brute-force).
 """
 
 from __future__ import annotations
-
 
 import asyncio
 from typing import TYPE_CHECKING, Protocol, cast

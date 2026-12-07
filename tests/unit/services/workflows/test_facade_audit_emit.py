@@ -1,4 +1,4 @@
-"""Тесты audit emit интеграции в :class:`WorkflowFacade` (Wave A.2)."""
+"""Тесты audit emit интеграции в :class:`WorkflowFacade`."""
 
 from __future__ import annotations
 

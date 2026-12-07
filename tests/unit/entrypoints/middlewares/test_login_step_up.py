@@ -50,7 +50,7 @@ def _downstream_ok(status_code: int = 200, body: bytes = b"ok"):
 
 
 def _token_for(ip: str = "127.0.0.1") -> bytes:
-    """Валидный подписанный X-Step-Up-Token для данного IP (M6-#3)."""
+    """Валидный подписанный X-Step-Up-Token для данного IP."""
     from src.backend.entrypoints.middlewares.login_step_up import issue_step_up_token
 
     return issue_step_up_token(ip)[0].encode()
@@ -418,7 +418,7 @@ class TestCSRFCookieDefaults:
 
 
 class TestStepUpRequestEndpoint:
-    """Интеграция: POST /auth/step-up-request → валидный токен (M6-#3)."""
+    """Интеграция: POST /auth/step-up-request → валидный токен."""
 
     @pytest.mark.asyncio
     async def test_issued_token_validates_and_passes_middleware(self) -> None:

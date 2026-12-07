@@ -137,7 +137,7 @@ def run_cosign() -> StageResult:
 
 
 def run_cosign_all_artifacts() -> StageResult:
-    """Стадия 5 (S7 finale) — multi-artifact cosign signing.
+    """Стадия 5 — multi-artifact cosign signing.
 
     Делегирует :mod:`tools.checks.cosign_sign_all` через subprocess; ключ
     передаётся через ENV ``KEY`` (общий контракт с :func:`run_cosign`).

@@ -1,6 +1,6 @@
 """_resolve helper — restored from original entity.py.
 
-Parallel WIP создал entity/ subpackage (Phase 2), но забыл добавить
+При создании entity/ subpackage забыли добавить
 ``_resolve`` helper (функция использовалась в audit.py и других местах).
 Этот файл — минимальный patch для восстановления helper-функции.
 Подлежит удалению после физического разделения entity subpackage.

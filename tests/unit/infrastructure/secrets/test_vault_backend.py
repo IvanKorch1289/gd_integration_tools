@@ -1,4 +1,4 @@
-"""Тесты :class:`VaultBackend` (V15 S1+S3).
+"""Тесты :class:`VaultBackend`.
 
 Используем dependency-injected fake hvac.Client, чтобы не поднимать
 реальный Vault.

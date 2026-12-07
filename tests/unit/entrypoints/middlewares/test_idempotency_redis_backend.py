@@ -1,4 +1,4 @@
-"""Unit-тесты для :class:`RedisNxBackend` (V5 idempotency).
+"""Unit-тесты для :class:`RedisNxBackend` (idempotency).
 
 Покрытие:
 * ``SET NX EX`` семантика — первый запрос резервирует ключ, второй

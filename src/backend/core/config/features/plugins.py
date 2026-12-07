@@ -22,7 +22,6 @@ class PluginsFlags(BaseSettings):
         default=True,
         title="Extensions: credit_workflow первый reference plugin",
         description=(
-            "K9 Wave 4. Owner: K9 Frontend&Ext. ETA: S2-W4. "
             "Активирует extensions/credit_workflow/ как первый business plugin. "
             "default-OFF до запуска reference workflow через Temporal."
         ),

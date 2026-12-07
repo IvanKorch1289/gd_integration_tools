@@ -167,7 +167,7 @@ async def _verify_mtls(request: Request) -> AuthContext | None:
 
 
 async def _verify_saml(request: Request) -> AuthContext | None:
-    """Проверка SAML session (V15 S6) — FAIL-CLOSED.
+    """Проверка SAML session — FAIL-CLOSED.
 
     Полный SP-initiated SSO flow реализован отдельным endpoint'ом
     ``/api/v1/saml/{login,acs,sls}`` (см. :class:`SamlBackend`). Здесь

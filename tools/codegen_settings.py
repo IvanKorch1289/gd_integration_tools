@@ -1,17 +1,17 @@
-"""Settings codegen — атомарная генерация Settings-класса (W21.5a-e).
+"""Settings codegen — атомарная генерация Settings-класса.
 
 Команды
 -------
 
-* ``new`` (W21.5a) — императивный CLI: ``--name``, ``--env-prefix``,
+* ``new`` — императивный CLI: ``--name``, ``--env-prefix``,
   ``--field`` (повторяемый). Создаёт 5 артефактов за один проход.
-* ``apply`` (W21.5b) — DSL-альтернатива: применить
+* ``apply`` — DSL-альтернатива: применить
   ``config-spec/<name>.yml`` идемпотентно.
-* ``extract`` (W21.5d) — reverse-codegen: построить
+* ``extract`` — reverse-codegen: построить
   ``config-spec/<name>.yml`` из существующего ``<Name>Settings``.
-* ``wizard`` (W21.5e) — интерактивный диалог через questionary.
+* ``wizard`` — интерактивный диалог через questionary.
 
-Шаблоны (W21.5c)
+Шаблоны
 ----------------
 
 Поле ``base`` в config-spec.yml выбирает родителя:

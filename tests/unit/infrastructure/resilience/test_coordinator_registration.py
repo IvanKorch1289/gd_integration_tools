@@ -34,7 +34,7 @@ from src.backend.infrastructure.resilience.registration import (
 
 
 def test_resilience_components_canonical_11() -> None:
-    """RESILIENCE_COMPONENTS содержит ровно 11 канонических компонентов W26."""
+    """RESILIENCE_COMPONENTS содержит ровно 11 канонических компонентов."""
     expected = {
         "db_main",
         "redis",
@@ -72,7 +72,7 @@ def test_set_resilience_coordinator_resets_singleton() -> None:
 
 
 def test_register_all_components_graceful_on_wiring_failure() -> None:
-    """Wiring-failure отдельного компонента не валит весь bootstrap (W26.4 контракт)."""
+    """Wiring-failure отдельного компонента не валит весь bootstrap (контракт)."""
     coord = ResilienceCoordinator()
     settings = ResilienceSettings()
 

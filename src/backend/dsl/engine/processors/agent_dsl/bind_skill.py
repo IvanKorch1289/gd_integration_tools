@@ -1,6 +1,6 @@
 """BindSkillProcessor — привязка skill pack к агенту/workflow step.
 
-План Agent DSL + Memory Orchestration Layer, Phase 6.
+План Agent DSL + Memory Orchestration Layer.
 
 BindSkillProcessor декоративно привязывает skill pack (набор skill references)
 к агенту или workflow step. Используется когда нужно динамически расширить

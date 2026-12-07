@@ -22,7 +22,7 @@ from src.backend.core.auth.admin_roles import AdminRole, require_admin
 
 __all__ = ("router",)
 
-# S202 audit fix: require admin role для read-only endpoint.
+# Require admin role для read-only endpoint.
 _ADMIN_GUARD_READ = Depends(
     require_admin((AdminRole.OPERATOR, AdminRole.READ_ONLY, AdminRole.SUPER_ADMIN))
 )

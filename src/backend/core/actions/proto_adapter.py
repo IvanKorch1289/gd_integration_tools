@@ -1,4 +1,4 @@
-"""Адаптер Pydantic → protobuf3 schema (Roadmap V10).
+"""Адаптер Pydantic → protobuf3 schema.
 
 Используется ``tools/codegen_proto.py`` для генерации ``.proto`` файлов
 из :class:`ActionMetadata`. Поддерживает минимально достаточный

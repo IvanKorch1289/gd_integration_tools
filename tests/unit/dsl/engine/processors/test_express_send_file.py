@@ -372,9 +372,8 @@ async def test_process_s3_error_propagates_to_error_property(
     """S3 raises → propagates up to caller (no internal catch).
 
     NOTE: source _load_file_bytes() doesn't catch S3 exceptions — they
-    propagate up to process(). Per closure rules
-    (atomic commits, no source fix in coverage cycle), this test was
-    REMOVED — the propagation is documented in inline-comment.
+    propagate up to process(). Тест skipped: источник не чинился
+    (atomic commits), поведение описано в inline-комментарии.
     """
     pytest.skip(
         "S3 error propagation not handled in source _load_file_bytes — documented as known issue"

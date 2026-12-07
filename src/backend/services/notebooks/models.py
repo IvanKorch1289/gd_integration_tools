@@ -1,6 +1,6 @@
 """Pydantic-модели Notebook — re-export из core/models/.
 
-DTO перенесены в ``src.core.models.notebooks`` (W6.6), здесь
+DTO перенесены в ``src.core.models.notebooks``, здесь
 сохраняется re-export для обратной совместимости импортёров.
 """
 

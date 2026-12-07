@@ -1,7 +1,7 @@
 """Fact-check fixes: regression tests.
 
 Tests for:
-1. enforced_invoke.py security sync — tool_name mandatory + S209 fail-closed.
+1. enforced_invoke.py security sync — tool_name mandatory + fail-closed.
 2. InProcessAgentSandbox — audit event on construction (with CORRECT kwargs).
 3. SkillRegistry._validate_module_whitelist — delegates to shared utility.
 4. Redis mget/mset_pipelined — batch size limit enforcement (boundary tests).

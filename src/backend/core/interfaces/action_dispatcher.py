@@ -1,4 +1,4 @@
-"""Контракт ActionDispatcher / ActionGateway (W14.1 + W14.1.A).
+"""Контракт ActionDispatcher / ActionGateway.
 
 Action отделён от транспорта: одна и та же бизнес-команда может быть
 запущена из HTTP/gRPC/Queue/WS/Schedule. Реализация — в
@@ -164,7 +164,7 @@ class ActionMetadata:
     ``output_model`` и ``description`` отражают одноимённые поля
     ``ActionSpec``. Расширения (transports, side_effect, idempotent,
     permissions, rate_limit, timeout_ms, deprecated, since_version,
-    error_types) — для Gateway-функциональности W14.
+    error_types) — для Gateway-функциональности.
 
     Attributes:
         action: Уникальное имя action (например, ``"orders.create"``).
@@ -251,20 +251,20 @@ class ActionMiddleware(Protocol):
 
 
 # ---------------------------------------------------------------------- #
-# Protocol: ActionDispatcher (legacy, W14.1)                              #
+# Protocol: ActionDispatcher (legacy)                              #
 # ---------------------------------------------------------------------- #
 
 
 @runtime_checkable
 class ActionDispatcher(Protocol):
-    """Главный диспетчер бизнес-команд (W14.1 Gateway, legacy contract).
+    """Главный диспетчер бизнес-команд (Gateway, legacy contract).
 
     Контракт минимален и стабилен: транспорт-агностичный вызов action'а
     с произвольным payload. Все политики (idempotency, rate-limit,
     side-effect classification) применяются внутри реализации.
 
     .. note::
-       Для нового Gateway-кода (W14.1.A+) использовать
+       Для нового Gateway-кода использовать
        :class:`ActionGatewayDispatcher` — расширенный Protocol с
        :class:`DispatchContext` и :class:`ActionResult` envelope.
        Этот Protocol сохранён для обратной совместимости с
@@ -285,24 +285,24 @@ class ActionDispatcher(Protocol):
 
 
 # ---------------------------------------------------------------------- #
-# Protocol: ActionGatewayDispatcher (W14.1.A, расширенный)                #
+# Protocol: ActionGatewayDispatcher (расширенный)                #
 # ---------------------------------------------------------------------- #
 
 
 @runtime_checkable
 class ActionGatewayDispatcher(Protocol):
-    """Расширенный диспетчер action для Gateway-функциональности (W14.1.A).
+    """Расширенный диспетчер action для Gateway-функциональности.
 
-    Отличия от :class:`ActionDispatcher`:
+        Отличия от :class:`ActionDispatcher`:
 
-    * принимает ``action``, ``payload``, ``context`` отдельно
-      (без формирования :class:`ActionCommandSchema`);
-    * возвращает унифицированный :class:`ActionResult` envelope;
-    * предоставляет богатые метаданные (:class:`ActionMetadata`)
-      и фильтрацию по транспортам;
-    * поддерживает регистрацию middleware-цепочки.
+        * принимает ``action``, ``payload``, ``context`` отдельно
+          (без формирования :class:`ActionCommandSchema`);
+        * возвращает унифицированный :class:`ActionResult` envelope;
+        * предоставляет богатые метаданные (:class:`ActionMetadata`)
+          и фильтрацию по транспортам;
+        * поддерживает регистрацию middleware-цепочки.
 
-    Реализация — Phase B (следующая фаза W14.1).
+    Реализация — Phase B.
     """
 
     async def dispatch(

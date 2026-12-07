@@ -1,4 +1,4 @@
-"""Unit-тесты EmailSource (V16.1 P1).
+"""Unit-тесты EmailSource.
 
 Покрывают:
 

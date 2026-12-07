@@ -1,4 +1,4 @@
-"""Wiring W26.3: Kafka → Redis Streams → memory_mq.
+"""Wiring: Kafka → Redis Streams → memory_mq.
 
 Контракт примарного callable:
 

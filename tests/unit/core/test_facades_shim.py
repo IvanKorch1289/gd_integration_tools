@@ -1,6 +1,6 @@
 """Iteration 15: core/facades.py shim regression test.
 
-P1-18 closed by creating `src/backend/core/facades.py` as a thin
+Closed by creating `src/backend/core/facades.py` as a thin
 backward-compat shim (4 LOC re-export from `core/api/__init__.py`).
 
 The shim is referenced in 7+ docs (CLAUDE.md, AGENTS.md, PROJECT_PLAN,
@@ -25,7 +25,7 @@ import src.backend.core.facades as facades_shim
 
 @pytest.mark.unit
 def test_facades_module_exists() -> None:
-    """core.facades module должен существовать (P1-18)."""
+    """core.facades module должен существовать."""
     import src.backend.core.facades
 
     assert hasattr(src.backend.core.facades, "__all__")

@@ -21,7 +21,7 @@ __all__ = (
 )
 
 
-# Wave B: глобальный реестр созданных ActionSpec для аудита
+# Глобальный реестр созданных ActionSpec для аудита
 # explicit/inferred ``action_id``. Заполняется из ``__post_init__``;
 # используется ``manage.py actions --strict`` и аналитикой в Streamlit.
 _REGISTERED_ACTION_SPECS: list[ActionSpec] = []
@@ -49,7 +49,7 @@ class ActionSpec:
     ``since_version`` опциональны — у существующих 119 ActionSpec
     значения остаются дефолтными до явной декларации.
 
-    Wave F.8 (Roadmap V10 — 3-tier model):
+    (3-tier model):
 
     * ``tier=1`` — CRUD-actions (GET/POST/PUT/DELETE с payload-model);
       будут авторегистрироваться во всех 6 протоколах (REST/gRPC/GraphQL/
@@ -115,10 +115,10 @@ class ActionSpec:
     timeout_ms: int | None = None
     deprecated: bool = False
     since_version: str | None = None
-    # Wave F.8: 3-tier модель. Default — 2 (custom action).
+    # 3-tier модель. Default — 2 (custom action).
     tier: Literal[1, 2, 3] = 2
 
-    # Wave B: ``True`` если caller передал ``action_id`` в конструктор;
+    # ``True`` если caller передал ``action_id`` в конструктор;
     # ``False`` если значение получилось через tier-1 inference или
     # фолбэк на ``self.name``. ``manage.py actions --strict`` валит
     # exit 1 при наличии хотя бы одной spec с ``False``.
@@ -151,7 +151,7 @@ class ActionSpec:
 
 
 def iter_registered_action_specs() -> tuple[ActionSpec, ...]:
-    """Снимок реестра созданных ActionSpec (Wave B).
+    """Снимок реестра созданных ActionSpec.
 
     Возвращает копию, чтобы внешний код не мог мутировать внутренний список.
     """

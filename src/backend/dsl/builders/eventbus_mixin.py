@@ -1,4 +1,4 @@
-"""EventBus DSL mixin (V22 NEW → closeout): .to_eventbus()/.from_eventbus().
+"""EventBus DSL mixin: .to_eventbus()/.from_eventbus().
 
 Реализует chainable .to_eventbus(topic, payload_ref) и
 .from_eventbus(topic_pattern, ack_mode) методы RouteBuilder через
@@ -306,7 +306,7 @@ class EventBusMixin:
     def to_eventbus(
         self, topic: str, *, payload_ref: str = "body", name: str | None = None
     ) -> RouteBuilder:
-        """Publish текущий exchange в EventBus topic (V22 NEW).
+        """Publish текущий exchange в EventBus topic.
 
         Args:
             topic: Имя topic'а (Kafka topic / RabbitMQ exchange / NATS subject).
@@ -322,7 +322,7 @@ class EventBusMixin:
     def from_eventbus(
         self, topic_pattern: str, *, ack_mode: str = "auto", name: str | None = None
     ) -> RouteBuilder:
-        """Subscribe маршрут на EventBus topic_pattern (V22 NEW).
+        """Subscribe маршрут на EventBus topic_pattern.
 
         Args:
             topic_pattern: Wildcard pattern (``"orders.*"``,

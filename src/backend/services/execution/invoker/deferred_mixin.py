@@ -4,7 +4,7 @@ from typing import Any
 
 from src.backend.services.execution.invoker.helpers import _run_deferred_job
 
-"""Реализация Invoker (W22.1 + W22.2/W22.3 + Этап B расширения).
+"""Реализация Invoker (расширения).
 
 Поддерживает шесть режимов:
 
@@ -22,7 +22,7 @@ from src.backend.services.execution.invoker.helpers import _run_deferred_job
   ``request.metadata['delay_seconds']``). Не durable — после рестарта
   сервиса задача не восстанавливается (memory jobstore).
 * :attr:`InvocationMode.ASYNC_QUEUE` — публикация через Temporal-activity
-  adapter (Sprint 8 K2 W1: TaskIQ полностью удалён).
+  adapter (TaskIQ полностью удалён).
 """
 
 from datetime import UTC, datetime, timedelta

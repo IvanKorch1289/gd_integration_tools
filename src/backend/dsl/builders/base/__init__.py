@@ -282,7 +282,7 @@ class RouteBuilder(  # type: ignore[misc]
     def from_registered_source(
         cls, route_id: str, source_id: str, *, description: str | None = None
     ) -> RouteBuilder:
-        """Точка входа W23: маршрут запитывается от зарегистрированного Source.
+        """Точка входа: маршрут запитывается от зарегистрированного Source.
         Связь Source → DSL делается на уровне ``services.sources.lifecycle``
         через :class:`SourceToInvokerAdapter`; этот метод нужен только
         для **декларации** в DSL ("этот route ждёт события от source X")
@@ -374,7 +374,7 @@ class RouteBuilder(  # type: ignore[misc]
         )
 
 
-# S3-3 (M2-#21): Protocol-контракты вынесены в _protocols.py — ре-экспорт
+# Protocol-контракты вынесены в _protocols.py — ре-экспорт
 # для обратной совместимости (cycle_30/31 тесты импортируют из ``base``).
 from src.backend.dsl.builders.base._protocols import (  # noqa: F401
     _RouteAgentProtocol,

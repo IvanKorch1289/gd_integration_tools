@@ -1,7 +1,7 @@
 """ABC ``ObjectStorage`` для объектных хранилищ (S3 / Azure / GCS / MinIO / LocalFS).
 
 Вынесено из ``core/interfaces.py``.
-Wave F.5a: добавлен ``supports_presigned()`` — фабрика и потребители
+Добавлен ``supports_presigned()`` — фабрика и потребители
 могут проверить наличие presigned-URL до вызова метода (LocalFS отдаёт
 ``file://`` URL, который годится только локально; некоторые backend'ы
 могут вообще не поддерживать presigned).

@@ -19,9 +19,9 @@ logic — invoked from AIGateway before tool dispatch.
 **Integration**: AIGateway / PydanticAI agent tool dispatch
 calls ``enforce_tool_policy(tool_name, current_policy)`` before invoke.
 
-**Backward compat** (P0-NEW-5): если ``spec.tools.whitelist`` и
+**Backward compat**: если ``spec.tools.whitelist`` и
 ``spec.tools.blacklist`` оба empty → **deny-all** per ``spec.allow_all_tools``
-(default ``False``). Backward compat: pre-S209 policies должны
+(default ``False``). Backward compat: legacy policies должны
 явно установить ``allow_all_tools=True`` для opt-in allow-all.
 """
 
@@ -91,10 +91,10 @@ def check_tool_allowed(tool_name: str, spec: ToolsSpec) -> bool:
             fnmatch.fnmatchcase(tool_name, pattern) for pattern in spec.whitelist
         )
 
-    # P0-NEW-5: No whitelist, no blacklist → fail-closed per
-    # spec.allow_all_tools. S209 docstring says "при пустых whitelist+blacklist
-    # — дефолт deny-all (security). Для backward-compat с pre-S209 policies
-    # (allow-all при пустых списках) установите ``allow_all_tools=True`` явно."
+    # No whitelist, no blacklist → fail-closed по ``spec.allow_all_tools``:
+    # при пустых whitelist+blacklist дефолт — deny-all (security). Для
+    # backward-compat с политиками, где пустые списки означали allow-all,
+    # установите ``allow_all_tools=True`` явно.
     # Fix: honor spec.allow_all_tools instead of always-allow.
     return spec.allow_all_tools
 

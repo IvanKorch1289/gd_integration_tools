@@ -20,7 +20,7 @@ logger = get_logger(__name__)
 
 
 def _get_nats_dlq_breaker() -> Any:
-    """S204 retro-audit B23: CB singleton для NATS DLQ writer."""
+    """Retro-audit B23: CB singleton для NATS DLQ writer."""
     return get_breaker_registry().get_or_create(
         "nats_dlq_writer",
         BreakerSpec(name="nats_dlq_writer", failure_threshold=5, recovery_timeout=30.0),
@@ -45,7 +45,7 @@ class NATSDLQWriter:
         """Метод write (см. signature)."""
         subject = f"{self._subject_prefix}{envelope.transport}"
         payload = encode_json(envelope.model_dump(mode="json"))
-        # S204 retro-audit B23: wrap publish with Purgatory CB.
+        # Retro-audit B23: wrap publish with Purgatory CB.
         breaker = _get_nats_dlq_breaker()
         async with breaker.guard():
             try:

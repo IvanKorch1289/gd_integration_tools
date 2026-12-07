@@ -7,21 +7,11 @@ Integration pattern:
     DSL -> call_function('osint_agent.report', payload={'inn': '...'})
     -> osint_workflow.run_osint() -> dict с отчётом.
 
-STATUS (per master prompt v8):
-    Master prompt requested: "extensions/osint_agent lease data store
-    (move from core/storage/facade.py (deleted) to
-    extensions/osint_agent/)".
-
-    Current state (verified by grep):
-    - 0 references to ``DataStore`` / ``data_store`` в osint_agent/
-    - 0 references to core.storage.facade (deleted)
-    - osint_agent uses external API (Perplexity) + own domain models
-      (extensions/osint_agent/domain/models.py)
-
-    CONCLUSION: P2-12 is effectively already complete. Per Ponytail
-    minimum, this commit adds a documentation note; no code change
-    required. Per master prompt: lease pattern already implicitly
-    applied (extension owns its domain).
+STATUS:
+    Отдельного lease data store в расширении нет: osint_agent использует
+    внешние API (Perplexity) и собственные модели
+    (extensions/osint_agent/domain/models.py) — extension владеет своим
+    доменом, и отдельное хранилище не требуется.
 """
 
 from __future__ import annotations

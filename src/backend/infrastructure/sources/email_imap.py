@@ -18,7 +18,7 @@
 
 Безопасность:
     ssl.create_default_context() + CERT_REQUIRED — обязательно.
-    Запрещено ssl.CERT_NONE / check_hostname=False (V1).
+    Запрещено ssl.CERT_NONE / check_hostname=False.
 """
 
 from __future__ import annotations
@@ -195,7 +195,7 @@ class EmailIMAPSource:
 
         """
         ctx = ssl.create_default_context()
-        # Явная проверка: запрещено CERT_NONE / check_hostname=False (V1)
+        # Явная проверка: запрещено CERT_NONE / check_hostname=False
         ctx.verify_mode = ssl.CERT_REQUIRED
         ctx.check_hostname = True
         return ctx

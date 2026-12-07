@@ -2,8 +2,8 @@
 
 Утилиты для извлечения tenant_id / groups / permissions из
 ``AuthContext.metadata``. Вынесены в отдельный модуль для
-переиспользования между ``require_sso_auth`` (W3) и будущими
-SSO-aware слоями (W4+).
+переиспользования между ``require_sso_auth`` и будущими
+SSO-aware слоями.
 
 (L5 Security Chain): ``extract_user_permissions``
 источник прав для ``ExecutionContext.permissions``. Если в

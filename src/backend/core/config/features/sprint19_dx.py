@@ -141,7 +141,6 @@ class Sprint19DXFlags(BaseSettings):
         title="Banking AI processors - implementation layer (impl vs interface)",
         description=(
             "(S-L4-1 closure, sibling to banking_ai_processors_enabled). "
-            "Owner: K4 AI. "
             "При True указывает, что implementation-слой (LLM calls, structured output, "
             "instructor/litellm binding) активирован, в отличие от interface-флага "
             "(banking_ai_processors_enabled) который контролирует registration в DSL. "

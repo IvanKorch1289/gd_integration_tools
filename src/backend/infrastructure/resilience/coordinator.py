@@ -1,4 +1,4 @@
-"""ResilienceCoordinator — координатор fallback-политик (Wave W26).
+"""ResilienceCoordinator — координатор fallback-политик.
 
 Тонкая надстройка над ``BreakerRegistry`` (purgatory) и
 ``DegradationManager`` (graceful degradation). Не заменяет их, а
@@ -26,7 +26,7 @@
 
 Coordinator не имеет ABC в ``core/interfaces/`` — намеренно: единственная
 реализация, fallback-цепочки описываются декларативно в YAML, ABC создаст
-overhead без преимуществ (см. Правило 13 в PLAN.md).
+overhead без преимуществ.
 """
 
 from __future__ import annotations
@@ -279,7 +279,7 @@ class ResilienceCoordinator:
         """Имена всех зарегистрированных компонентов (для health-checks)."""
         return list(self._components.keys())
 
-    # ─────────── Декоративный API (V16 Single Entry) ───────────
+    # ─────────── Декоративный API (Single Entry) ───────────
 
     def apply_policy(
         self,

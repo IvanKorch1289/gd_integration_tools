@@ -41,7 +41,7 @@ class APIKeyMiddleware:
 
     M-1 (deduplication): если AuthRequiredMiddleware
     уже аутентифицировал запрос — пропускаем повторную валидацию.
-    AuthRequiredMiddleware (V7 defense-in-depth) пробует все 7 методов
+    AuthRequiredMiddleware (defense-in-depth) пробует все 7 методов
     включая API_KEY, поэтому при установленном request.state.auth
     вторая проверка избыточна (см. ADR-стек авторизации).
     """

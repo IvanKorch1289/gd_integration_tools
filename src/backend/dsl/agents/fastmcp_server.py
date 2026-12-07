@@ -109,7 +109,7 @@ class FastMCPserver:
         self._skill_registry = skill_registry or SkillRegistry()
         self._host = host
         self._port = port
-        self._module_whitelist = module_whitelist  # S2 fix (V21 + K-ARCH-5)
+        self._module_whitelist = module_whitelist  # S2 fix
         self._mcp: FastMCP | None = None
 
     # ── Properties ────────────────────────────────────────────────────────────

@@ -126,7 +126,7 @@ class AgentSecurityCheckProcessor(BaseProcessor):
             exchange.properties["agent_security_decision"] = SecurityDecision
             При block: exchange.fail()
         """
-        # Cycle 4b swarm (D418 real): cap value length to prevent
+        # (D418 real): cap value length to prevent
         # abuse via oversized security-check inputs (potential DoS via
         # huge file_path or prompt string). The actual security check
         # is delegated to AgentSecurity facade; this is just a defensive

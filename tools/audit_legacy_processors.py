@@ -202,7 +202,7 @@ def _count_importers(path: Path, all_py_files: list[Path]) -> int:
 def _module_name_from_path(path: Path) -> str:
     """`src/backend/dsl/processors/event_store/cqrs.py` → `src.backend.dsl.processors.event_store.cqrs`.
 
-    v6 W4 fix: используем ``path.resolve()`` чтобы избежать ValueError когда
+    используем ``path.resolve()`` чтобы избежать ValueError когда
     caller передаёт relative path (например из cwd != PROJECT_ROOT).
     Pre-fix: импорт ``from src.backend.dsl.processors.X`` всегда возвращал 0
     importers потому что patterns искали ``src.backend.dsl.processors.X``

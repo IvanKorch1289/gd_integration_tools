@@ -1,4 +1,4 @@
-"""Profile-based factory для `WorkflowBackend` (Wave D.2 / ADR-045).
+"""Profile-based factory для `WorkflowBackend` (ADR-045).
 
 Settings.workflow_backend = ``temporal | lite_temporal | pg_runner | fake | auto``:
 

@@ -14,7 +14,7 @@ Cyrillic filenames (e.g. ``00_Вход.py``) нарушают этот contract.
 D-AUDIT-FIX-184-3 (2026-08-05): добавлен ASCII-only gate.
 Ренейм существующих файлов отложен — ломает existing закладки + десятки
 internal ``related_pages_footer`` references. CI guard предотвращает
-появление новых non-ASCII файлов; cleanup — отдельный W5+ ADR.
+появление новых non-ASCII файлов; cleanup — отдельный ADR.
 
 Запуск:
 
@@ -50,9 +50,9 @@ def check_collisions(pages_dir: Path) -> int:
     D-AUDIT-FIX-184-3 (2026-08-05): legacy Cyrillic filenames
     помечены как warnings (not errors) для backward-compat с закладками
     и internal ``related_pages_footer`` references. Cleanup отдельный
-    W5+ ADR. New non-ASCII filenames (added after this commit) will
+    ADR. New non-ASCII filenames (added after this commit) will
     be detected separately via ``check_new_nonascii_filenames`` (TODO
-    W5+ if needed).
+    If needed).
     """
     if not pages_dir.exists():
         print(f"ERROR: pages directory not found: {pages_dir}")
@@ -81,7 +81,7 @@ def check_collisions(pages_dir: Path) -> int:
             print(f"  prefix {prefix}: {names}")
     if bad_names:
         # D-AUDIT-FIX-184-3: warn (not fail) for legacy cyrillic filenames.
-        # Renaming them all is a separate W5+ ADR.
+        # Renaming them all is a separate ADR.
         print(
             f"WARN: {len(bad_names)} non-ASCII legacy filenames (D-AUDIT-FIX-184-3 "
             f"carried over; rename via separate ADR):"

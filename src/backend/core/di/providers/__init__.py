@@ -36,7 +36,7 @@ History:
 - auth.py         ( 6 funcs) — API keys, JWT backend (joserfc), JWKS cache
 - storage.py      (3 funcs) — ObjectStorage + StorageFacade + file repo
 - workflow.py     (32 funcs) — actions, scheduler, workflow state, resilience,
-                                loggers, +workflow_factory, +notifications (W9)
+                                loggers, +workflow_factory, +notifications
 """
 
 from src.backend.core.di.module_registry import resolve_module as resolve_module

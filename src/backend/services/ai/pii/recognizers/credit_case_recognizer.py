@@ -11,7 +11,7 @@
 сильную context-зависимость («кредитное дело», «кредитный договор», «номер
 договора»), а pattern-score сам по себе намеренно низкий.
 
-S218: refactored на базе :class:`RegexPiiRecognizer` + validate_result override.
+Refactored на базе :class:`RegexPiiRecognizer` + validate_result override.
 """
 
 from __future__ import annotations

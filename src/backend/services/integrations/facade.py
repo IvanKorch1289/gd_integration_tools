@@ -1,6 +1,6 @@
 """IntegrationFacade — единая точка входа для extensions к sink/source.
 
-Закрывает gap Master Prompt §3.3 — у Integration не было facade.
+У Integration раньше не было собственного facade.
 Extension'ы раньше импортировали ``infrastructure.sinks.factory.build_sink``
 напрямую. Теперь — единый ``IntegrationFacade`` с capability-gating.
 

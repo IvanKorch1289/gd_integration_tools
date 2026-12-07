@@ -18,7 +18,7 @@ __all__ = ("CAPABILITY_NAME_PATTERN", "DEFAULT_CAPABILITY_CATALOG", "CapabilityR
 CAPABILITY_NAME_PATTERN: Final[str] = r"^[a-z][a-z0-9_]*(\.[a-z][a-z0-9_]*)+$"
 """Грамматика имени capability: ``<resource>[.<subresource>].<verb>``.
 
-Cycle 172 (Wave 5): раньше паттерн допускал ровно 2 сегмента
+Раньше паттерн допускал ровно 2 сегмента
 (``<resource>.<verb>``). Но в коде уже массово используются
 3-сегментные имена — ``rpa.file.list``, ``rpa.directory.scan``,
 ``ai.memory.read``, ``message.claim_check.store`` и ещё ~50.

@@ -2,7 +2,7 @@
 
 (ADR-NEW-20). Полная реализация YAML-loader + per-tenant override
 + RAM-cache + glob-matcher. Hot-reload через :meth:`reload` (вызывается
-из ``watchfiles.awatch``, Wave B).
+из ``watchfiles.awatch``).
 
 См. docs/adr/0067-ai-policy-spec-dsl.md.
 """
@@ -194,7 +194,7 @@ class PolicyResolver:
     def reload(self) -> None:
         """Сбросить кэш и пометить policies для повторной загрузки.
 
-        Используется hot-reload через ``watchfiles.awatch`` (Wave B)
+        Используется hot-reload через ``watchfiles.awatch``
         или административным endpoint'ом.
         """
         self._cache.clear()

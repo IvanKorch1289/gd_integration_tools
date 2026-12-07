@@ -110,7 +110,7 @@ class DatabaseInitializer:
         except Exception as exc:
             self.logger.debug("OTel asyncpg hook пропущен: %s", exc)
 
-        # Wave F.3: async-first. Sync-engine опционален — если sync-драйвер
+        # Async-first. Sync-engine опционален — если sync-драйвер
         # (psycopg/oracledb/pysqlite) не установлен, не валим старт; вместо
         # этого пишем warning и оставляем None. Потребители (APScheduler
         # SQLAlchemyJobStore) обязаны иметь fallback.
@@ -498,7 +498,7 @@ class DatabaseInitializer:
         return self.async_engine
 
     def get_sync_engine(self) -> Engine | None:
-        """Возвращает синхронный engine или ``None`` (Wave F.3 async-first).
+        """Возвращает синхронный engine или ``None`` (async-first).
 
         Sync-engine может быть ``None``, если sync-драйвер не установлен;
         вызывающие должны иметь fallback (например, memory jobstore).

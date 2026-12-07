@@ -1,4 +1,4 @@
-"""Contract test: Temporal OTEL-interception (v5 P3-12, inventory §3.1).
+"""Contract test: Temporal OTEL-interception (inventory §3.1).
 
 Контракт wiring'а: ``TemporalWorkflowBackend.connect`` прокидывает
 ``TracingInterceptor`` в ``Client.connect`` (trace-context уходит в

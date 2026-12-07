@@ -64,7 +64,7 @@ class TokenStreamLLMProcessor(BaseProcessor):
         return self._gateway
 
     def _ensure_streaming_service(self) -> Any:
-        """Wave D.3: lazy-init LLMStreamingService via DI.
+        """Lazy-init LLMStreamingService via DI.
 
         If a gateway was injected into the processor, pass it through to the
         service so that tests can inject a mock and `LITELLM_ENABLED=false`
@@ -132,7 +132,7 @@ class TokenStreamLLMProcessor(BaseProcessor):
 
     async def process(self, exchange: Exchange[Any], context: ExecutionContext) -> None:
         """Метод process (см. signature)."""
-        # S202 audit fix: capability gate
+        # Capability gate
         if not await self.auth_check(exchange, action="stream"):
             return
         """Выполняет потоковую генерацию LLM: стримит чанки через publisher и накапливает полный текст.

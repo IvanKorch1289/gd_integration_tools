@@ -62,10 +62,10 @@ class Message[T](BaseModel):
         headers: Транспортно-агностичные заголовки.
         body: Полезная нагрузка.
         data_kind: Форма payload'а — ``SINGLE`` (default), ``BATCH`` или
-            ``STREAM`` (W14.2). Процессоры, оптимизированные под batch/stream,
+            ``STREAM``. Процессоры, оптимизированные под batch/stream,
             читают это поле в ``process()`` для выбора оптимизированного пути.
         watermark: Wall-clock секунды (Unix epoch); граница "не позже"
-            для оконных процессоров (W14.3). ``None`` = watermark не
+            для оконных процессоров. ``None`` = watermark не
             эмитился источником.
 
     """

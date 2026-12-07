@@ -1,4 +1,4 @@
-"""Smoke-тесты: LangFuse v3 parallel shim (W11 GAP-AI finalized).
+"""Smoke-тесты: LangFuse v3 parallel shim (GAP-AI finalized).
 
 Покрывает:
 - ``test_factory_returns_v3`` — фабрика возвращает v3-callback (default-ON).
@@ -16,7 +16,7 @@ from unittest.mock import MagicMock, patch
 
 
 def test_factory_returns_v3() -> None:
-    """W11 GAP-AI: factory всегда возвращает v3-callback (default-ON, v2 удалён)."""
+    """GAP-AI: factory всегда возвращает v3-callback (default-ON, v2 удалён)."""
     from src.backend.services.ai.gateway.langfuse_callback_v3 import (
         LangFuseCallbackV3,
         get_langfuse_callback,

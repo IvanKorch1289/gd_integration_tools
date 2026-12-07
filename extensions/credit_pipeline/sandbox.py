@@ -8,7 +8,7 @@
 * ``E2BSandbox`` — реальный облачный sandbox (e2b.dev), если в процессе
   зарегистрирован ``CodeSandbox``-сервис (``E2B_API_KEY`` + extra ``[ai]``);
 * ``NoOpSandbox`` — явный отказ (fail-closed), без ``subprocess``-fallback
-  (V15 R-V15-4).
+  (R-V15-4).
 
 Расширение импортирует только ``src.backend.core.*`` — слой-правило
 ``extensions → core`` (ADR-042). Capability ``code.execute`` проверяется

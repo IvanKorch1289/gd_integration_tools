@@ -70,10 +70,10 @@ __all__ = (
 
 
 DEFAULT_MAX_FILES = 100_000
-"""Default max files per tenant (cycle-15 baseline)."""
+"""Default max files per tenant (baseline)."""
 
 DEFAULT_MAX_BYTES = 100 * 1024 * 1024 * 1024  # 100 GB
-"""Default max bytes per tenant (cycle-15 baseline)."""
+"""Default max bytes per tenant (baseline)."""
 
 # Redis key prefixes (D-AUDIT-1507).
 COUNT_KEY_PREFIX = "gd:tenant_file_count:"

@@ -12,7 +12,7 @@ from __future__ import annotations
 # Per-sink defaults. Documented here so changes propagate uniformly.
 DEFAULT_SINK_TIMEOUT_S: float = 10.0
 """Default timeout for synchronous HTTP/WS/gRPC/MQTT/NATS/WebHook sinks.
-Documented at S3 W1 K3 (Sink symmetry)."""
+Documented at (Sink symmetry)."""
 
 SOAP_SINK_TIMEOUT_S: float = 30.0
 """SOAP/WSDL default is longer (WSDL fetch + envelope processing)."""

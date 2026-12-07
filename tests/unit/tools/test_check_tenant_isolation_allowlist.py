@@ -1,6 +1,6 @@
-"""Meta-test: check_tenant_isolation --strict gate with versioned allowlist (W3.5).
+"""Meta-test: check_tenant_isolation --strict gate with versioned allowlist.
 
-Per 25.09 audit W3.5: «Tenant gate должен работать по versioned allowlist
+Per audit 25.09: «Tenant gate должен работать по versioned allowlist
 и падать на unclassified findings. Запретить новые optional tenant
 parameters AST-gate'ом».
 
@@ -31,7 +31,7 @@ def _run_gate(args: list[str]) -> subprocess.CompletedProcess[str]:
 
 
 def test_strict_gate_honest_on_unclassified_findings() -> None:
-    """Audit W3.5: --strict behavior.
+    """--strict behavior.
 
     State: 100% allowlist coverage (0 unclassified).
     --strict now PASSES since there are no unclassified findings.
@@ -153,7 +153,7 @@ def test_orm_models_allowlisted() -> None:
 
 
 def test_strict_gate_help_documents_v6_w35() -> None:
-    """Help text документирует W3.5 allowlist semantics."""
+    """Help text документирует allowlist semantics."""
     result = _run_gate(["--help"])
     assert "strict" in result.stdout.lower()
     assert "issues" in result.stdout.lower()

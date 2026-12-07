@@ -44,7 +44,7 @@ class WebhookVerificationError(Exception):
 
 
 class WebhookSource:
-    """Универсальный inbound webhook (W23.5).
+    """Универсальный inbound webhook.
 
     Args:
         source_id: Уникальный id (используется в SourceRegistry).

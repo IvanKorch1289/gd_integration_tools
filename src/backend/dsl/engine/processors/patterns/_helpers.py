@@ -1,6 +1,6 @@
 """_SafeDict helper — restored from original patterns.py.
 
-Parallel WIP создал patterns/ subpackage (Phase 2), но забыл добавить
+При создании patterns/ subpackage забыли добавить
 ``_SafeDict`` helper (функция используется в formatter.py для
 format_map с missing-key fallback).
 """

@@ -23,7 +23,7 @@ class DatabaseBundle:
     """Контейнер инфраструктурных объектов одной БД.
 
     Принцип проекта — async-first: все hot-path SQL-вызовы идут через
-    ``async_engine`` / ``async_session_maker``. Sync-варианты (Wave F.3
+    ``async_engine`` / ``async_session_maker``. Sync-варианты (
     F.3) опциональны и поднимаются только если установлен sync-драйвер
     (``psycopg``/``oracledb``/``pysqlite``); используются библиотеками,
     которые ещё не поддерживают async (APScheduler SQLAlchemyJobStore).

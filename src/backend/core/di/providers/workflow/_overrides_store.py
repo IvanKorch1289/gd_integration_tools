@@ -1,6 +1,6 @@
 """Aggregate-прокси над per-domain ``_overrides`` dict'ами (fix 2026-09-23).
 
-W9 Phase 7 split разнёс override-кэш по submodule (per-domain изоляция —
+Split разнёс override-кэш по submodule (per-domain изоляция
 осознанное решение, см. ``test_w9_p2_13_phase7_workflow_split``). При этом
 до-split контракт ``providers.workflow._overrides`` (агрегатная точка:
 ``.clear()`` в autouse-фикстуре тестов, прямой доступ по ключу) должен

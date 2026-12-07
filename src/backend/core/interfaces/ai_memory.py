@@ -30,8 +30,7 @@ multi-tenant изоляцию и явное scoping (например, ``"acme:c
 См. также
 ---------
 * :mod:`src.backend.core.security.capabilities.vocabulary` — capabilities
-  ``ai.memory.{read,write,delete}``.
-* docs/adr/0064-ai-memory-protocol.md.
+    ``ai.memory.{read,write,delete}``.
 """
 
 from __future__ import annotations

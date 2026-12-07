@@ -111,7 +111,7 @@ class TestCapabilityVocabulary:
         append-only лог, не даёт доступа к данным, плагина-владельца не
         имеет, а шаг ``audit:`` нужен почти каждому маршруту.
 
-        ``storage.read`` / ``storage.write`` —:
+        ``storage.read`` / ``storage.write``:
         S3-шаги DSL — core-фича без plugin-владельца (как и audit.write).
         Без public роут не может объявить capability в route.toml, а
         ``check_capabilities_subset`` отклоняет такой роут с

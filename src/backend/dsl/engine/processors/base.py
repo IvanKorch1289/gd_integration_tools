@@ -151,11 +151,11 @@ class BaseProcessor(ABC):
     """Базовый класс для всех DSL-процессоров.
 
     Class attributes:
-        side_effect: Классификация побочных эффектов (W14.4).
+        side_effect: Классификация побочных эффектов.
             Default ``PURE`` — наследник обязан переопределить, если
             читает state или производит наблюдаемый внешний эффект.
             Используется engine для retry-стратегии и Saga compensation.
-        compensatable: Можно ли откатить операцию (W14.4). Default ``True``.
+        compensatable: Можно ли откатить операцию. Default ``True``.
             ``False`` для irreversible-операций (отправка email, физическое
             действие RPA). Saga блокирует compensate-цепочку, если
             процессор без compensatable.

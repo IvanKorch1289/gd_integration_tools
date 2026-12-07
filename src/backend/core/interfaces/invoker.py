@@ -1,4 +1,4 @@
-"""Контракт Invoker (W22 — Single Invoker, главный Gateway).
+"""Контракт Invoker (Single Invoker, главный Gateway).
 
 Любая функция вызывается через ``Invoker.invoke`` с одним из шести
 режимов. Любой протокол (HTTP/SOAP/gRPC/WS/MQ/Schedule) подключается
@@ -6,9 +6,8 @@
 его в Invoker. Реальный обработчик выбирается через
 :class:`ActionDispatcher`.
 
-В этой версии (W22.1) контракт стабильный, реализован только режим
-``sync``. Остальные режимы заглушены ``NotImplementedError`` —
-прорастают в W22.2…W22.5.
+Все шесть режимов реализованы в :class:`Invoker` из
+``services.execution.invoker``; здесь — только Protocol и DTO.
 """
 
 from __future__ import annotations

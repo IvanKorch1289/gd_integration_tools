@@ -61,7 +61,7 @@ def _get_storage_facade(context: ExecutionContext) -> Any:
     — layer violation (DSL → infrastructure напрямую). Документировано
     как test fallback path. Proper fix требует DI provider
     ``core.di.providers.storage.get_object_storage_provider()`` который
-    скрывает infrastructure layer. Tracking: roadmap/PRODUCTION_READINESS.md M1-#18.
+    скрывает infrastructure layer. Tracking: roadmap/PRODUCTION_READINESS.md.
 
     Fallback path сохранён для backward-compat с test fixtures, но
     основной happy path использует core.svcs_registry (line 60) — нет

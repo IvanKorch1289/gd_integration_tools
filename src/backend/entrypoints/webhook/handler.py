@@ -233,7 +233,7 @@ async def send_webhook_event(
 
     """
     # A4 (ADR-009): aiohttp → httpx.
-    # S3 К2 W1: httpx.AsyncClient → OutboundHttpClient (WAF coverage).
+    # httpx.AsyncClient → OutboundHttpClient (WAF coverage).
     import httpx
 
     from src.backend.core.net import OutboundHttpClient

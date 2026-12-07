@@ -1,4 +1,4 @@
-"""mTLS auth backend (V15).
+"""mTLS auth backend.
 
 Поддерживает три способа получения client cert:
 

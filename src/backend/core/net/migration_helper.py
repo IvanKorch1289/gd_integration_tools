@@ -20,7 +20,7 @@ API сохраняет совместимость с ``async with`` блоком
         resp = await client.post(url, json=payload)
 
 V15 R-V15-5 — strict WAF policy для всех ``:external``.
-S1 W1.1 DoD: ``rg "httpx\\.AsyncClient\\(\\)" src/ | grep -v core/net/`` = 0.
+``rg "httpx\\.AsyncClient\\(\\)" src/ | grep -v core/net/`` = 0.
 """
 
 from __future__ import annotations

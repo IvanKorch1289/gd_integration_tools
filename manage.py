@@ -155,7 +155,7 @@ def grpc_serve(
 ) -> None:
     """Запуск standalone gRPC-сервера на Unix socket (D-AUDIT-20801).
 
-    Lightweight вариант для dev/test (cycle 207b deferred — теперь
+    Lightweight вариант для dev/test (deferred — теперь
     реализовано). В production gRPC server поднимается как отдельный
     compose service или K8s pod. Использует `settings.grpc.socket_path`
     (default ``/tmp/order_service.sock``) если --socket не задан.
@@ -314,10 +314,10 @@ def run_all(
 
 # ────────────── Database ──────────────
 
-# P1 CLI decomposition W7 (v4 §10 P1, 2026-09-24): 5 migration commands
+# 5 migration commands
 # (migrate/makemigration/downgrade/migration-history/migration-current)
 # переехали в src/backend/cli/migrations.py. Thin wrappers вокруг alembic
-# CLI subprocess — pattern consistent с W1+W3+W4 (top-level @app.command
+# CLI subprocess — тот же pattern (top-level @app.command
 # decorators в manage.py, function bodies в cli/ subpackage).
 from src.backend.cli.migrations import downgrade as _downgrade
 from src.backend.cli.migrations import make_migration as _make_migration
@@ -502,7 +502,7 @@ def validate_profile(
         typer.echo("[OK] strict-mode не применяет prod-инварианты для dev")
 
 
-# P1 CLI decomposition (v4 §10 P1, 2026-09-24): импорт функций из
+# Импорт функций из
 # ``src/backend/cli/info.py`` и регистрация как top-level команд через
 # ``app.command()(fn)`` — preserves CLI contract (python manage.py routes
 # по-прежнему работает на top-level). Typer читает docstring из функции.
@@ -532,7 +532,7 @@ def actions(
 
     В strict-режиме дополнительно аудитирует ``ActionSpec``-инстансы и
     завершает процесс с кодом 1 при наличии неявного ``action_id``
-    (Wave B — переход к обязательной декларации).
+    (переход к обязательной декларации).
     """
     _actions(strict=strict)
 
@@ -543,7 +543,7 @@ def services():
     _services()
 
 
-# P1 CLI decomposition W3 (v4 §10 P1, 2026-09-24): импорт функций из
+# Импорт функций из
 # ``src/backend/cli/health.py`` и регистрация как top-level команд через
 # ``app.command()(fn)`` — preserves CLI contract (python manage.py health
 # по-прежнему работает на top-level).
@@ -563,7 +563,7 @@ def breakers():
     _breakers()
 
 
-# P1 CLI decomposition W4 (v4 §10 P1, 2026-09-24): импорт функции из
+# Импорт функции из
 # ``src/backend/cli/diagnose.py`` и регистрация как top-level команды через
 # ``app.command()(fn)`` — preserves CLI contract (python manage.py diagnose
 # по-прежнему работает на top-level).
@@ -591,7 +591,7 @@ def diagnose(
 
 # ────────────── Scaffolding ──────────────
 
-# P1 CLI decomposition W5 (v4 §10 P1, 2026-09-24): scaffold sub-app
+# Scaffold sub-app
 # (5 commands: service/processor/route/codegen-service/codegen-extract)
 # переехал в src/backend/cli/scaffold.py. Typer sub-app pattern: register
 # через app.add_typer в manage.py для сохранения CLI contract
@@ -606,10 +606,10 @@ app.add_typer(scaffold_app, name="scaffold")
 
 # ────────────── Schema Import ──────────────
 
-# P1 CLI decomposition W8 (v4 §10 P1, 2026-09-24): import-schema sub-app
+# Import-schema sub-app
 # (3 commands: openapi/postman/wsdl, ~58 LOC) переехал в
 # src/backend/cli/import_schema.py. Typer sub-app pattern consistent
-# с W5 (scaffold) + W6 (workflow).
+# с scaffold и workflow.
 from src.backend.cli.import_schema import import_schema_app
 
 app.add_typer(import_schema_app, name="import-schema")
@@ -678,7 +678,7 @@ def expose_tool(
         typer.echo(f"Exposed: {tool.id} — {tool.description[:80]}")
 
 
-# ────────────── DSL CLI (W25.1+) ──────────────
+# ────────────── DSL CLI ──────────────
 
 
 dsl_app = typer.Typer(help="DSL operations: hot-reload, write-back, migrations.")
@@ -949,7 +949,7 @@ def validate(route_id: str):
 def _bootstrap():
     """Минимальная инициализация для introspection команд.
 
-    P1 CLI decomposition (v4 §10 P1, 2026-09-24): re-export из
+    Re-export из
     ``src.backend.cli._bootstrap`` для sharing между manage.py командами
     (``health``, ``diagnose``) и sub-app Typer группами (``info``).
     """
@@ -960,9 +960,9 @@ def _bootstrap():
 
 # ────────────── Workflow ──────────────
 
-# P1 CLI decomposition W6 (v4 §10 P1, 2026-09-24): workflow sub-app
+# Workflow sub-app
 # (4 commands: import/dryrun/version/cancel, ~284 LOC) переехал в
-# src/backend/cli/workflow.py. Typer sub-app pattern consistent с W5 (scaffold).
+# src/backend/cli/workflow.py. Typer sub-app pattern consistent с scaffold.
 from src.backend.cli.workflow import workflow_app
 
 app.add_typer(workflow_app, name="workflow")
@@ -970,9 +970,9 @@ app.add_typer(workflow_app, name="workflow")
 
 # ────────────── Plugin runtime ──────────────
 
-# P1 CLI decomposition W9 (v4 §10 P1, 2026-09-24): plugin sub-app
+# Plugin sub-app
 # (4 commands: hot-swap/new/serve/publish, ~148 LOC) переехал в
-# src/backend/cli/plugin.py. Typer sub-app pattern consistent с W5/W6/W8.
+# src/backend/cli/plugin.py. Typer sub-app pattern consistent с остальными sub-app.
 from src.backend.cli.plugin import plugin_app
 
 app.add_typer(plugin_app, name="plugin")
@@ -980,10 +980,10 @@ app.add_typer(plugin_app, name="plugin")
 
 # ────────────── AI Eval ──────────────
 
-# P1 CLI decomposition W10 (v4 §10 P1, 2026-09-24): ai-eval sub-app
+# ai-eval sub-app
 # (2 commands: nightly/suite, ~68 LOC) + completions sub-app (1 command:
 # install, ~40 LOC) переехали в src/backend/cli/{ai_eval,completions}.py.
-# Typer sub-app pattern consistent с W5/W6/W8/W9.
+# Typer sub-app pattern.
 from src.backend.cli.ai_eval import ai_eval_app
 from src.backend.cli.completions import completions_app
 

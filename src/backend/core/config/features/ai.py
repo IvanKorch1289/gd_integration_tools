@@ -41,7 +41,6 @@ class AIFlags(BaseSettings):
         default=True,
         title="MCP: строгая валидация input_schema для FastMCP tools",
         description=(
-            "K6 Wave 2. Owner: K6 AI/RAG. ETA: S3-W2. "
             "При True — validate_input_schema() поднимает ValidationError "
             "вместо возврата (False, msg) при несоответствии JSON-Schema. "
             "default-OFF до полного покрытия Tier 1+2 actions параметрами."
@@ -52,7 +51,6 @@ class AIFlags(BaseSettings):
         default=True,
         title="AI: LangFuse 3.x callbacks",
         description=(
-            "K6 Wave 1. Owner: K6 AI/RAG. ETA: S2-W1. "
             "Переключение на LangFuse 3.x SDK. default-OFF до полной "
             "миграции callbacks и smoke на 1 trace + generation."
         ),
@@ -62,7 +60,6 @@ class AIFlags(BaseSettings):
         default=True,
         title="AI: RAG cache L2 (semantic match через embeddings)",
         description=(
-            "K6 Wave 3. Owner: K6 AI/RAG. ETA: S2-W3. "
             "Активирует L2 semantic cache layer (L1 LRU уже работает). "
             "Требует sentence-transformers (или fallback-эмбеддер) в окружении. "
             "default-ON начиная; при отсутствии зависимостей "
@@ -74,7 +71,6 @@ class AIFlags(BaseSettings):
         default=True,
         title="AI: RAG cache L3 (retrieval-graph cache)",
         description=(
-            "K6 Wave 3. Owner: K6 AI/RAG. ETA: S2-W3. "
             "Активирует L3 retrieval-graph cache. default-OFF до завершения "
             "L2 stabilization."
         ),
@@ -84,26 +80,24 @@ class AIFlags(BaseSettings):
         default=False,
         title="Jupyter Hub: notifier/action endpoints для HubActionService",
         description=(
-            "K4 AI. Owner: JupyterHub. closure. "
             "Активирует HubRunNotebookAction + HubListNotebooks. "
             "production reads via getattr(flags, 'jupyter_hub_enabled', False) "
             "(safe fallback если flag отсутствует — but explicit declaration "
-            "is canonical per)."
+            "is canonical)."
         ),
     )
-    # P0-NEW-2: routes/* feature flags declared.
+    # Routes/* feature flags declared.
     # Routes use these via TenantFeatureFlagResolver; missing declarations
     # fall back to YAML default and ignore env override (DSL-3 fix).
     ai_chat_enabled: bool = Field(
         default=False,
         title="AI Chat: routes/hello_route uses this for LLM-gated endpoint",
-        description="P0-NEW-2. DSL-3 fix.",
+        description="Включает LLM-gated endpoint routes/hello_route.",
     )
     ai_workspace_ttl_cleanup: bool = Field(
         default=True,
         title="AI: TTL cleanup для ${AI_WORKSPACE}/<tenant>/<session>/",
         description=(
-            "K6 Wave 4. Owner: K6 AI/RAG. ETA: S2-W4. "
             "Активирует scheduled job (7 days TTL + size quota per tenant) "
             "для AI workspace в lifespan. default-OFF до audit-event-тестов."
         ),
@@ -113,7 +107,6 @@ class AIFlags(BaseSettings):
         default=True,
         title="AI: LangfusePromptStorage как backend для prompt-registry",
         description=(
-            "K4 Sprint 3 Wave 3. Owner: K4 AI/Data. ETA: S3-W3. "
             "Активирует LangfusePromptStorage — хранение и версионирование "
             "промптов через Langfuse SDK (get/save/list). "
             "При False — используется in-memory fallback (PromptEntry store). "

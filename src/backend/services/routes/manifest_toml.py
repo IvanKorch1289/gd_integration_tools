@@ -49,8 +49,8 @@ class _RouteTimeoutModel(BaseModel):
     def to_spec(self) -> RouteTimeoutSpec:
         """Конвертация pydantic-модели → frozen dataclass.
 
-        NOTE: после W17 (добавление _RouteTransportModel) to_spec случайно
-        попал в неправильный класс. W24 переносит обратно.
+        NOTE: при добавлении ``_RouteTransportModel`` ``to_spec`` случайно
+        попал в неправильный класс. Переносит обратно.
         """
         return RouteTimeoutSpec(
             connect=self.connect, read=self.read, write=self.write, total=self.total

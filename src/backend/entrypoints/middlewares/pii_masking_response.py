@@ -86,7 +86,7 @@ class PIIMaskingResponseMiddleware:
 
         path = scope.get("path", "")
 
-        # Prod-fix 2026-09-09 (M6-#3): token-issuer endpoints исключены —
+        # Prod-fix 2026-09-09: token-issuer endpoints исключены
         # выдача access_token и есть назначение ответа (PII-маска
         # превращала логин в {"access_token": "***"}).
         #

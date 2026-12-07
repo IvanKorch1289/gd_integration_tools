@@ -37,7 +37,7 @@ LLM-response (post-LLM). При ``BudgetExceeded`` бросает
 _enforce_token_budget_post_call, _enforced_invoke) — single class,
 single responsibility (9-step pipeline orchestrator). Split через
 PipelineStep dataclass deferred (требует multi-method refactor +
-тестовая перепроверка). Tracking: docs/roadmap/PRODUCTION_READINESS.md M2-#6.
+тестовая перепроверка). Tracking: docs/roadmap/PRODUCTION_READINESS.md.
 """
 
 from __future__ import annotations
@@ -61,7 +61,7 @@ else:
 
 
 class EnforcedInvokeMixin(_PipelineStepsMixin):
-    """9-step pipeline orchestrator (ADR-NEW-19,.W5 +.W5).
+    """9-step pipeline orchestrator (ADR-NEW-19).
 
     Mixin (без ``__init__``) — relies on facade для state injection
     (``_audit_service``, ``_policy_resolver`` и т.д.). Пайплайн-шаги —
@@ -71,10 +71,10 @@ class EnforcedInvokeMixin(_PipelineStepsMixin):
     def _enforce_tool_policy_once(
         self, request: AIRequest, policy: object | None
     ) -> None:
-        """Единая точка enforce tool whitelist/blacklist (ARC-003, S209 fix).
+        """Единая точка enforce tool whitelist/blacklist (ARC-003).
 
         Раньше проверка :func:`enforce_tool_policy` вызывалась дважды —
-        после ``_resolve_policy`` (pre-S1) и после ``_render_prompt``
+        после ``_resolve_policy`` и после ``_render_prompt``
         (follow-up). Обе делали одну и ту же работу, различаясь
         только местом в pipeline. После ARC-003 refactor вызывается
         один раз между capability check (step 2) и input sanitizers (step 3).
@@ -92,11 +92,11 @@ class EnforcedInvokeMixin(_PipelineStepsMixin):
             S1 fix semantics сохранены: ``enforced_name = request.tool_name or
             request.workflow_id``.
 
-            S209 fail-closed: если policy.tools определён, но whitelist+blacklist
+            Fail-closed: если policy.tools определён, но whitelist+blacklist
             пустые И ``allow_all_tools=False`` (default) — теперь поднимается
             :exc:`ToolPolicyViolationError` вместо silent no-op. Это закрывает
             security gap где over-permissive policy случайно разрешала все tools.
-            Backward-compat: pre-S209 policies с пустыми списками должны явно
+            Backward-compat: legacy policies с пустыми списками должны явно
             указать ``allow_all_tools=True``.
 
         """
@@ -107,8 +107,8 @@ class EnforcedInvokeMixin(_PipelineStepsMixin):
             return
         whitelist = getattr(tools, "whitelist", None) or []
         blacklist = getattr(tools, "blacklist", None) or []
-        # S209: пустые whitelist+blacklist → fail-closed default.
-        # Для backward-compat с pre-S209 policies — явный opt-in allow_all_tools.
+        # Пустые whitelist+blacklist → fail-closed default.
+        # Для backward-compat с legacy policies — явный opt-in allow_all_tools.
         if not whitelist and not blacklist:
             if not getattr(tools, "allow_all_tools", False):
                 from src.backend.core.ai.policy.enforcer.tools_policy import (
@@ -148,7 +148,7 @@ class EnforcedInvokeMixin(_PipelineStepsMixin):
         :class:`BudgetEnforcementError` через pipeline → caller endpoint
         → 429 (mapping в :mod:`tenancy.budget_enforcer`).
         При :class:`BudgetBackendUnavailable` (production fail-closed +
-        Redis-outage per) — маппит в
+        Redis-outage) — маппит в
         :class:`BudgetEnforcementError` с body для 503
         (:func:`render_503`), чтобы endpoint-слой мог различить hard_limit
         breach (429) и backend outage (503 + Retry-After).
@@ -177,7 +177,7 @@ class EnforcedInvokeMixin(_PipelineStepsMixin):
               (tenant-less invocation budget-bypass, как pre-M4).
             *: Добавлен ``except BudgetBackendUnavailable``
               ранее exception прорастал raw как bare ``Exception``,
-              ломая единый error-envelope (P0-15).
+              ломая единый error-envelope.
         """
         budget = getattr(self, "_token_budget", None)
         if budget is None:
@@ -248,7 +248,7 @@ class EnforcedInvokeMixin(_PipelineStepsMixin):
             )
             raise BudgetEnforcementError(body=render_429(exc)) from exc
         except BudgetBackendUnavailable as exc:
-            # (P0-15): fail-closed production override.
+            # Fail-closed production override.
             # TokenBudget бросил typed exception (Redis-outage + flag ON /
             # per-tenant fail_mode='closed'). Endpoint-слой маппит body в 503
             # (vs 429 для hard_limit) — разные категории ошибок.
@@ -274,7 +274,7 @@ class EnforcedInvokeMixin(_PipelineStepsMixin):
         :class:`BudgetEnforcementError` через pipeline → caller endpoint
         → 429 (mapping в :mod:`tenancy.budget_enforcer`).
         При :class:`BudgetBackendUnavailable` (production fail-closed +
-        Redis-outage per) — маппит в
+        Redis-outage) — маппит в
         :class:`BudgetEnforcementError` с body для 503
         (:func:`render_503`), симметрично с pre-call.
 
@@ -298,7 +298,7 @@ class EnforcedInvokeMixin(_PipelineStepsMixin):
               post-call correction может сорваться на refинансировании
               diff (actual > estimated) при Redis-outage; раньше
               exception прорастал raw, ломая cost-tracking error
-              envelope (P0-15).
+              envelope.
         """
         budget = getattr(self, "_token_budget", None)
         if budget is None:
@@ -343,7 +343,7 @@ class EnforcedInvokeMixin(_PipelineStepsMixin):
             )
             raise BudgetEnforcementError(body=render_429(exc)) from exc
         except BudgetBackendUnavailable as exc:
-            # (P0-15): симметрично pre-call — backend outage
+            # Симметрично pre-call — backend outage
             # в fail-closed mode маппится в 503-body, чтобы caller
             # мог отличить 429 (caller-throttling) от 503 (infrastructure).
             logger.error(
@@ -359,7 +359,7 @@ class EnforcedInvokeMixin(_PipelineStepsMixin):
             raise BudgetEnforcementError(body=render_503(exc)) from exc
 
     async def _enforced_invoke(self, request: AIRequest) -> AIResponse:
-        """Полный 9-step pipeline (impl.W5 +.W5).
+        """Полный 9-step pipeline.
 
         После каждого шага эмитит событие ``ai.invocation.*`` через
         :func:`emit_ai_invocation_event` (ADR-0071 §3):

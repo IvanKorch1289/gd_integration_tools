@@ -41,13 +41,13 @@ __all__ = [
     "Pipeline",
     "SchedulerManager",
     "WorkflowBuilder",
-    # Workflow spec types (S240) — extensions build DSL workflows
+    # Workflow spec types — extensions build DSL workflows
     # via ``from src.backend.sdk import ActivityDeclaration, ...``.
     "ActivityDeclaration",
     "SensorDeclaration",
     "SleepDeclaration",
     "WorkflowDeclaration",
-    # Admin panel base class (S240) — extensions register admin views
+    # Admin panel base class — extensions register admin views
     # via ``from src.backend.sdk import BaseAdmin``.
     "BaseAdmin",
     # App State decorator
@@ -113,14 +113,14 @@ def __getattr__(name: str):  # type: ignore[no-untyped-def]
         from src.backend.dsl.workflow.builder import WorkflowBuilder
 
         return WorkflowBuilder
-    # S240 re-audit: BaseAdmin — admin panel base class for extensions.
+    # BaseAdmin — admin panel base class for extensions.
     # 15-LOC, no deps, used by 4 extension admin.py files
     # (extensions/core_entities/{orders,users,files,orderkinds}/admin.py).
     if name == "BaseAdmin":
         from src.backend.utilities.admin_panel.base import BaseAdmin
 
         return BaseAdmin
-    # S240 re-audit: WorkflowDeclaration types (ActivityDeclaration, SensorDeclaration,
+    # WorkflowDeclaration types (ActivityDeclaration, SensorDeclaration,
     # SleepDeclaration, WorkflowDeclaration) — публичные для extensions,
     # расширение композиционного API (как WorkflowBuilder + SchedulerManager).
     if name in {

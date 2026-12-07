@@ -91,7 +91,7 @@ def _generate(output_dir: Path, fmt: str) -> None:
 def main() -> None:
     """Точка входа CLI: разбор аргументов и запуск генерации SBOM."""
     parser = argparse.ArgumentParser(
-        description="Генерация CycloneDX SBOM для supply-chain CI gate (K1 S3 W3)."
+        description="Генерация CycloneDX SBOM для supply-chain CI gate."
     )
     parser.add_argument(
         "--output-dir",

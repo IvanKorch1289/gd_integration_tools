@@ -186,7 +186,7 @@ _STEP_DISPATCH: dict[type, StepCompiler] = {
     CheckpointDeclaration: compile_checkpoint_step,
     GuardrailDeclaration: compile_guardrail_step,
     EscalateDeclaration: compile_escalate_step,
-    # P1-W1 fix (audit 2026-08-18): wire ContinueAsNewHandler.
+    # Wire ContinueAsNewHandler.
     ContinueAsNewDeclaration: compile_continue_as_new_step,
 }
 

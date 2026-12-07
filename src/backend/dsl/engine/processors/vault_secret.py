@@ -53,7 +53,7 @@ class VaultSecretProcessor(BaseProcessor):
             результата (``"value"`` по умолчанию — полный ``SecretValue``
             dict c ``path``/``value``/``version``).
 
-    S202 audit fix: required_capability + auth_check для enforce gating
+    required_capability + auth_check для enforce gating
     на чтение секретов.
 
     Attributes:
@@ -84,7 +84,7 @@ class VaultSecretProcessor(BaseProcessor):
         self._version = version
 
     async def process(self, exchange: Exchange[Any], context: ExecutionContext) -> None:
-        """S202: capability gate + Vault read."""
+        """Capability gate + Vault read."""
         if not await self.auth_check(exchange, action="read"):
             return
         try:

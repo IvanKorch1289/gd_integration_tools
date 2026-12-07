@@ -1,12 +1,12 @@
 """Plugin sub-app для ``manage.py``.
 
-P1 CLI decomposition W9 (v4 §10 P1, 2026-09-24): извлечено из ``manage.py``
+Извлечено из ``manage.py``
 для bounded maintainability. ``plugin`` — Typer sub-app с 4 subcommands
 для plugin runtime operations (hot-swap/new/serve/publish).
 
-Per v4 §10 P1 «CLI decomposition»: «декомпозировать manage.py малыми
-командами на уже используемом Typer/Rich, сохраняя CLI contract и help
-snapshots. Не создавать второй CLI».
+Принцип: ``manage.py`` декомпозирован малыми командами на уже используемом
+Typer/Rich, с сохранением CLI contract и help snapshots. Второй CLI не
+создаётся.
 
 CLI contract (preserved 100%):
 - ``python manage.py plugin hot-swap <name>`` — hot-reload плагина без рестарта.
@@ -17,7 +17,7 @@ CLI contract (preserved 100%):
   [--cosign-key PATH] [--marketplace-url URL] [--dry-run] [--skip-sbom]
   [--skip-cosign] [--skip-upload]`` — bundle + SBOM + cosign + upload.
 
-Typer sub-app pattern (consistent с W5/W6/W8):
+Typer sub-app pattern :
 - ``plugin_app = typer.Typer(help="Plugin runtime operations (hot-swap, scaffold).")``
 - ``app.add_typer(plugin_app, name="plugin")`` в manage.py
 - Команды регистрируются через ``@plugin_app.command("name")``

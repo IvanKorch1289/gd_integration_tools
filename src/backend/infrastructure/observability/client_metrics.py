@@ -4,8 +4,7 @@ RED-стандарт (Rate / Errors / Duration) + pool-saturation + circuit stat
 Все метрики имеют одинаковый label-set, что позволяет строить
 cross-client-дашборды и alerts одним запросом.
 
-Соответствует ADR-022 и плану IL1.2 (см.
-`/root/.claude/plans/tidy-jingling-map.md`).
+Соответствует ADR-022.
 
 Lables:
   * ``client`` — имя клиента (как в ConnectorRegistry), например `redis` / `postgres`.
@@ -168,11 +167,11 @@ def record_circuit_state(*, client: str, host: str, state: CircuitState) -> None
 
 
 def record_degradation_mode(*, component: str, label: DegradationLabel) -> None:
-    """Обновить gauge degradation-уровня компонента (W26).
+    """Обновить gauge degradation-уровня компонента.
 
-    Источник — ``ResilienceCoordinator.degradation_mode(component)``;
-    публикуется при каждом успешном/неуспешном вызове в pipeline'е и
-    периодически из health-aggregator (см. W26.2).
+        Источник — ``ResilienceCoordinator.degradation_mode(component)``;
+        публикуется при каждом успешном/неуспешном вызове в pipeline'е и
+    периодически из health-aggregator.
     """
     degradation_mode.labels(component=component).set(_DEGRADATION_VALUES[label])
 

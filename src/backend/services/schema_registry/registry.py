@@ -10,7 +10,7 @@ JSON-Schema метаданные DSL для экспорта в LSP/OpenAPI/Asyn
 Заполняется на lifespan startup через :mod:`populator` после загрузки
 плагинов и DSL-маршрутов.
 
-Конкурентность (К2 W1, DoD-2):
+Конкурентность:
     Реестр работает по принципу single-writer/many-reader. Запись
     выполняется один раз в стартовой фазе lifespan (populator + register
     из плагинов), после чего runtime использует только чтения.
@@ -23,7 +23,7 @@ JSON-Schema метаданные DSL для экспорта в LSP/OpenAPI/Asyn
     dict-ы целиком атомарной переустановкой ссылки.
 
     Прежний :class:`threading.RLock` создавал deadlock-риск в async-
-    контексте (см. PLAN.md V22, GAP-таблица); замена ослабляет API до
+    контексте ; замена ослабляет API до
     sync, что устраняет потребность в Lock и сохраняет совместимость
     со всеми существующими callsites (populator, exporters, event_bus,
     admin endpoints).
@@ -63,7 +63,7 @@ CURRENT_SNAPSHOT_VERSION: str = "2.0"
 """Версия snapshot-формата для :meth:`ServiceSchemaRegistry.to_snapshot`.
 
 Используется как :class:`pydantic.TypeAdapter` boundary-validation marker
-в :mod:`typed_adapter` (D-AUDIT-A5-01 fix, cycle 1).
+в :mod:`typed_adapter` (D-AUDIT-A5-01 fix).
 """
 
 
@@ -77,7 +77,7 @@ class SchemaKind(StrEnum):
     PROCESSOR = "processor"
     ACTION = "action"
     EVENT = "event"
-    """S13 K3 W3: схема payload'а для EventBus.publish() — registry-driven validation."""
+    """Схема payload'а для EventBus.publish() — registry-driven validation."""
 
 
 @dataclass(frozen=True, slots=True)
@@ -100,7 +100,7 @@ class SchemaEntry:
 
 
 class ServiceSchemaRegistry:
-    """Lock-free каталог схем (К2 W1).
+    """Lock-free каталог схем.
 
     D-AUDIT-A5-01 fix: public API использует typed wrapper
     ``SchemaTypedAdapter`` / ``SchemaEntryView`` / ``SnapshotView`` для

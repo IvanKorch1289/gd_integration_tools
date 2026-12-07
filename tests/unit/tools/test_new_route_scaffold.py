@@ -1,4 +1,4 @@
-"""Focused tests: ops/scripts/new_route.py scaffold (MINIMAX W10 DX).
+"""Focused tests: ops/scripts/new_route.py scaffold (MINIMAX DX).
 
 Генератор запускается в tmp_path (--root), результат валидируется
 настоящим RouteManifest-лоадером + yaml-парсером.

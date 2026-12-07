@@ -1,4 +1,4 @@
-"""AIWorkspaceCleaner — TTL-cleanup и size-quota для AI-workspace (V15 R-V15-11, R-V15-4).
+"""AIWorkspaceCleaner — TTL-cleanup и size-quota для AI-workspace (R-V15-11, R-V15-4).
 
 Назначение:
 

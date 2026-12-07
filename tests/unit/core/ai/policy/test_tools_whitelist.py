@@ -60,8 +60,8 @@ def test_aipolicyspec_tools_field_default() -> None:
 def test_check_tool_allowed_default_allows_all() -> None:
     """Default ToolsSpec (no whitelist, no blacklist) allows all tools.
 
-    (agent audit S209 follow-up): ToolsSpec default is deny-all
-    via ``allow_all_tools=False``. To preserve pre-S209 "empty = allow all"
+    ToolsSpec default — deny-all
+    via ``allow_all_tools=False``. Чтобы сохранить прежнюю семантику "empty = allow all"
     backward-compat contract in this test, opt-in explicitly.
     """
     spec = ToolsSpec(allow_all_tools=True)
@@ -185,7 +185,7 @@ def test_filter_tools_whitelist_removes_non_whitelisted() -> None:
 def test_filter_tools_blacklist_removes_blacklisted() -> None:
     """Blacklist filter removes blacklisted tools.
 
-    Add ``allow_all_tools=True`` to preserve pre-S209 contract
+    Add ``allow_all_tools=True`` to preserve legacy contract
     (deny-all default + blacklist would yield empty).
     """
     tools = ["db.read", "fs.write", "ai.invoke"]
@@ -197,7 +197,7 @@ def test_filter_tools_blacklist_removes_blacklisted() -> None:
 def test_filter_tools_preserves_order() -> None:
     """Filter preserves input order.
 
-    Same S209 backward-compat opt-in.
+    Same backward-compat opt-in.
     """
     tools = ["z_tool", "a_tool", "m_tool", "b_tool"]
     spec = ToolsSpec(blacklist=["m_tool"], allow_all_tools=True)
@@ -219,7 +219,7 @@ def test_filter_tools_with_iterator_input() -> None:
 def test_aipolicy_enforcer_filter_tools() -> None:
     """AIPolicyEnforcer.filter_tools работает как convenience wrapper.
 
-    Same S209 backward-compat opt-in.
+    Same backward-compat opt-in.
     """
     enforcer = AIPolicyEnforcer()
     tools = ["db.read.orders", "fs.write", "shell.execute", "ai.invoke.credit_check"]

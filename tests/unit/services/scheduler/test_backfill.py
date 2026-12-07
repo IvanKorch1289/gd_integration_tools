@@ -1,4 +1,4 @@
-"""Contract tests: run-history store + BackfillService (ADR-0346, v5 P3-13).
+"""Contract tests: run-history store + BackfillService (ADR-0346).
 
 SQLite (aiosqlite, in-memory) через Base.metadata — тот же путь, что
 dev_light (create_all). Покрытие: materialize idempotent, catchup=True/False,

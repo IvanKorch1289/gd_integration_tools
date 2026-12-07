@@ -91,7 +91,7 @@ class RenderTemplateProcessor(BaseProcessor):
         )
 
     def to_spec(self) -> dict[str, Any] | None:
-        """Сериализовать в dict для DSL round-trip (Phase 4: yaml_io)."""
+        """Сериализовать в dict для DSL round-trip."""
         return {
             "render_template": {
                 "template_string": self._template_string,
@@ -182,7 +182,7 @@ class RenderTemplateFileProcessor(BaseProcessor):
         )
 
     def to_spec(self) -> dict[str, Any] | None:
-        """Сериализовать в dict для DSL round-trip (Phase 4: yaml_io)."""
+        """Сериализовать в dict для DSL round-trip."""
         return {
             "render_template_file": {
                 "path": self._path,

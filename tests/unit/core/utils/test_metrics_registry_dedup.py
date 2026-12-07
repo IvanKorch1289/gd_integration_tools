@@ -1,6 +1,6 @@
 """Unit-тесты: metrics_registry deduplication.
 
-Per Master Prompt P1-#4: удали дублирующий metrics_registry из
+Дублирующий metrics_registry удалён из
 infrastructure/observability, оставь только core/utils/metrics_registry.
 """
 

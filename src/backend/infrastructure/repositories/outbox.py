@@ -186,9 +186,9 @@ async def claim_pending(
     """Multi-instance safe атомарный claim batch pending outbox-сообщений.
 
     История:
-    * Per-call advisory lock + SELECT-FOR-UPDATE-SKIP-LOCKED +
+    * Batch-level claim: per-call advisory lock + SELECT-FOR-UPDATE-SKIP-LOCKED +
       ``retry_count++`` (batch-level coordination).
-    * **** (TD-S64-W1, ADR-0087) — per-row claim с
+    * Per-row claim (TD-S64-W1, ADR-0087):
       ``status='processing'`` + ``claimed_by``/``claimed_at``/
       ``claimed_until`` (row-level coordination).
 
@@ -236,7 +236,7 @@ async def claim_pending(
     * **Advisory lock НЕ auto-extends** (TD-S64-W2 был для scheduler,
       outbox не критичен). Если worker держит lock > lease → другой
       worker попробует на следующем tick.
-    * **Backward compat**: existing rows (pre-S72 migration) имеют
+    * **Backward compat**: existing rows (до миграции) имеют
       ``claimed_by=NULL`` и ``status='pending'`` — claim SQL filter
       ``WHERE status='pending'`` остаётся валидным.
 
@@ -399,7 +399,7 @@ async def reset_stuck_processing(
     * **Worker_id не сохраняется** (reset clears ``claimed_by``) —
       новый worker может быть другим инстансом. Audit trail в
       ``retry_count++`` + ``last_error`` от предыдущей попытки.
-    * **Backward compat**: existing rows (pre-S72 migration) с
+    * **Backward compat**: existing rows (до миграции) с
       ``claimed_until=NULL`` НЕ затрагиваются (filter requires
       ``status='processing'``, pre-migration rows имеют ``status='pending'``).
 

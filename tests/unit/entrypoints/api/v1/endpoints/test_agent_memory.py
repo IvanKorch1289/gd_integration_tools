@@ -22,7 +22,7 @@ from src.backend.services.ai.agent_memory import AgentMemoryService
 
 
 def _override_router_auth(app: FastAPI) -> None:
-    """Роутер защищён require_auth на уровне APIRouter (V7) — в тесте подменяем."""
+    """Роутер защищён require_auth на уровне APIRouter — в тесте подменяем."""
     for dependency in endpoint_module.router.dependencies:
         app.dependency_overrides[dependency.dependency] = lambda: None  # type: ignore[misc]
 
@@ -132,7 +132,7 @@ def test_rest_tenant_a_cannot_read_tenant_b_session(
     monkeypatch.setattr(endpoint_module, "get_agent_memory_service", lambda: service)
     app = FastAPI()
     app.add_middleware(RequestContextMiddleware)
-    # Роутер защищён require_auth на уровне APIRouter (V7): в тесте подменяем.
+    # Роутер защищён require_auth на уровне APIRouter: в тесте подменяем.
     _override_router_auth(app)
     app.include_router(endpoint_module.router, prefix="/agent_memory")
 
@@ -165,7 +165,7 @@ def test_rest_missing_tenant_header_rejected(monkeypatch: pytest.MonkeyPatch) ->
     monkeypatch.setattr(endpoint_module, "get_agent_memory_service", lambda: service)
     app = FastAPI()
     app.add_middleware(RequestContextMiddleware)
-    # Роутер защищён require_auth на уровне APIRouter (V7): в тесте подменяем.
+    # Роутер защищён require_auth на уровне APIRouter: в тесте подменяем.
     _override_router_auth(app)
     app.include_router(endpoint_module.router, prefix="/agent_memory")
 

@@ -1,4 +1,4 @@
-"""Тесты native inputSchema экспорта MCP (Wave D.4)."""
+"""Тесты native inputSchema экспорта MCP."""
 
 from __future__ import annotations
 

@@ -65,7 +65,7 @@ class RepositoryHelper[ConcreteTable: BaseModel]:
         await session.flush()
 
         if load_into_memory:
-            # (V2 P0 N1): fix DetachedInstanceError.
+            # fix DetachedInstanceError.
             # session.refresh() marks all attrs as expired; после
             # @main_session_manager.connection() closes session
             # доступ к obj.field = DetachedInstanceError.

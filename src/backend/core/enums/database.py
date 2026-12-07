@@ -9,7 +9,7 @@ class DatabaseTypeChoices(StrEnum):
     Значения:
         postgresql (str): PostgreSQL.
         oracle (str): Oracle.
-        sqlite (str): SQLite (профиль dev_light, W21.2).
+        sqlite (str): SQLite (профиль dev_light).
         mssql (str): Microsoft SQL Server.
         mysql (str): MySQL / MariaDB.
         db2 (str): IBM Db2. **Недостижим через SQLAlchemy DSN**

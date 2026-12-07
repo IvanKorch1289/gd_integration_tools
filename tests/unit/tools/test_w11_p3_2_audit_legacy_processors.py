@@ -315,12 +315,12 @@ class TestRealInventory:
 
     def test_real_inventory_has_expected_files(self, real_inventory: list) -> None:
         rows = real_inventory
-        # Floor re-baselined 2026-09-28 (W5 dead-code wave): 24 → 18 files after
+        # Floor re-baselined 2026-09-28 (dead-code wave): 24 → 18 files after
         # deleting 452 LOC of proven-dead duplicates of
         # dsl/processors/idp_pipeline_processor/ (0 static callers, 0 dynamic
         # imports, 0 registry/plugin/entry-point refs, legacy public surface is
         # a strict subset of canonical). The floor previously BLOCKED deletion,
-        # which contradicts W7 ("Legacy allowlist можно только уменьшать").
+        # which contradicts ("Legacy allowlist можно только уменьшать").
         # The meaningful regression guards are the ceiling (no re-growth) plus
         # test_real_inventory_postfix_no_orphan_files (0 REMOVABLE).
         #
@@ -359,7 +359,7 @@ class TestRealInventory:
         # Re-baselined 2026-10-09: 961 → 155 LOC после удаления legacy
         # saga_lra_processor (~810 LOC, 1ccbaa957). Все оставшиеся 12 файлов —
         # тонкие SHIMMED-шимы по 3-30 LOC; пол 800 держался на мёртвых остатках
-        # и блокировал их удаление, что противоречит W7.
+        # и блокировал их удаление, что противоречит.
         # Deletion ratchet: ceiling 3000 сохранён — ловит обратный рост.
         assert 150 <= total_loc <= 3000
 

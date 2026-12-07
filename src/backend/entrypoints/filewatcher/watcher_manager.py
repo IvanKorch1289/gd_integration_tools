@@ -1,10 +1,10 @@
-"""Менеджер наблюдателей файловой системы (Wave B: ``watchfiles``-only).
+"""Менеджер наблюдателей файловой системы (``watchfiles``-only).
 
 Позволяет динамически создавать, удалять и перечислять
 наблюдатели за директориями через REST API.
 При появлении нового файла — передаёт его в DSL-маршрут.
 
-Wave B: устранён polling-цикл ``os.scandir``; используется
+Устранён polling-цикл ``os.scandir``; используется
 ``watchfiles.awatch`` (rust-based ``notify``). ``WatcherSpec.poll_interval``
 сохранён в публичном API и используется как ``debounce`` для ``awatch``
 (``poll_interval`` сек → ``debounce_ms = poll_interval * 1000``).
@@ -37,7 +37,7 @@ class WatcherSpec:
         directory: Путь к наблюдаемой директории.
         pattern: Glob-паттерн файлов (например, ``*.csv``).
         route_id: DSL-маршрут для обработки файла.
-        poll_interval: В Wave B — окно дебаунса (секунды), передаётся
+        poll_interval: окно дебаунса (секунды), передаётся
             в ``watchfiles.awatch`` как ``debounce_ms``. Имя поля сохранено
             для обратной совместимости REST API.
         active: Флаг активности.
@@ -148,7 +148,7 @@ class WatcherManager:
         """Цикл наблюдения за директорией поверх ``watchfiles.awatch``.
 
         При обнаружении нового или изменённого файла — отправляет его
-        в DSL-маршрут. Дебаунс делегирован ``awatch`` (Wave B).
+        в DSL-маршрут. Дебаунс делегирован ``awatch``.
         """
         spec = self._watchers.get(watcher_id)
         if spec is None:

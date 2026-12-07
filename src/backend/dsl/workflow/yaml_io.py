@@ -296,7 +296,7 @@ def diff(decl_a: WorkflowDeclaration, decl_b: WorkflowDeclaration) -> WorkflowDi
 
 
 def load_workflow_from_yaml(yaml_text: str) -> WorkflowDeclaration:
-    """Парсит YAML-строку в :class:`WorkflowDeclaration` (S8 fix).
+    """Парсит YAML-строку в :class:`WorkflowDeclaration`.
 
     Thin wrapper над :func:`from_yaml` для consistency с
     :func:`load_pipeline_from_yaml` API. Загрузка деклараций не зависит от
@@ -317,7 +317,7 @@ def load_workflow_from_yaml(yaml_text: str) -> WorkflowDeclaration:
 
 
 def load_workflow_from_file(path: str | Path) -> WorkflowDeclaration:
-    """Загрузить :class:`WorkflowDeclaration` из YAML-файла (S8 fix).
+    """Загрузить :class:`WorkflowDeclaration` из YAML-файла.
 
     Args:
         path: Путь к ``.workflow.yaml`` файлу.
@@ -340,7 +340,7 @@ def load_workflow_from_file(path: str | Path) -> WorkflowDeclaration:
 def load_all_workflows_from_directory(
     directory: str | Path, *, pattern: str = "*.workflow.yaml"
 ) -> list[WorkflowDeclaration]:
-    """Загрузить все workflow YAML из директории (S8 fix).
+    """Загрузить все workflow YAML из директории.
 
     Per-file errors логируются и пропускаются (не fail-fast) для
     устойчивости к одному битому файлу.

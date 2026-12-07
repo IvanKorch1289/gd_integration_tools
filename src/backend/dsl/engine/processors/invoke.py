@@ -1,7 +1,7 @@
-"""DSL processor ``invoke`` (W22.4).
+"""DSL processor ``invoke``.
 
 Связывает DSL pipeline с :class:`Invoker` — главным Gateway вызовов
-(W22). Отличается от :class:`DispatchActionProcessor` тем, что
+Отличается от :class:`DispatchActionProcessor` тем, что
 поддерживает все шесть режимов :class:`InvocationMode` и единый
 ``invocation_id`` для трассировки и polling-результата.
 

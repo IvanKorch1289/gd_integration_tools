@@ -1,4 +1,4 @@
-"""W23.5 — FastAPI inbound router для зарегистрированных :class:`WebhookSource`.
+"""FastAPI inbound router для зарегистрированных :class:`WebhookSource`.
 
 Связывает HTTP-приём с ``SourceRegistry``: каждый POST на
 ``/webhooks/sources/{source_id}`` ищет соответствующий source kind=webhook
@@ -6,7 +6,7 @@
 
 Контракт намеренно отделён от ``webhook_router`` (он же
 ``handler.py``) — тот обслуживает legacy подписки/inbound через
-``webhook_registry``. Новый router работает только с W23-Source-Registry.
+``webhook_registry``. Этот router работает только с Source Registry (``services/sources``).
 
 Layer policy: entrypoints → core/interfaces (Protocol) + services/sources
 (аксессоры). Конкретный класс ``WebhookSource`` (infrastructure) НЕ
@@ -14,7 +14,6 @@ Layer policy: entrypoints → core/interfaces (Protocol) + services/sources
 """
 
 from __future__ import annotations
-
 
 from typing import Any
 
@@ -33,8 +32,7 @@ sources_router = APIRouter(prefix="/webhooks/sources", tags=["Webhooks · W23 So
 
 
 @sources_router.post(
-    "/{source_id}",
-    summary="Inbound webhook для зарегистрированного WebhookSource (W23)",
+    "/{source_id}", summary="Inbound webhook для зарегистрированного WebhookSource"
 )
 async def receive_source_webhook(source_id: str, request: Request) -> dict[str, Any]:
     """Принять webhook и делегировать его ``WebhookSource.verify_and_dispatch``.

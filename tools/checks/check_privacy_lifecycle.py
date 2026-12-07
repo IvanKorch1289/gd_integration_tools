@@ -167,7 +167,7 @@ def _check_storage_coverage() -> dict[str, dict[str, object]]:
         "evidence": "pii_erase.py has DELETE/anonymize logic",
     }
 
-    # Erasure-адаптеры (W9 Phase 3): core/privacy/delete_data_subject/.
+    # Erasure-адаптеры: core/privacy/delete_data_subject.
     # Гейт до фикса искал в infrastructure/* и давал false negatives —
     # см. PRIVACY_BACKENDS_INVESTIGATION_2026-09-24.
     adapters_dir = SRC_ROOT / "backend/core/privacy/delete_data_subject"
@@ -244,7 +244,7 @@ def _check_storage_coverage() -> dict[str, dict[str, object]]:
         + (f"; UNRESOLVED attrs: {_missing}" if _missing else ""),
     }
 
-    # PostgreSQL: per v6 W1 spec — проверяем adapter import + contract suite
+    # PostgreSQL: per spec — проверяем adapter import + contract suite
     # (НЕ текстовые маркеры "stub"/"sleep(0)"). Adapter импортируется +
     # проверяется наличие real DELETE/tenant filter patterns.
     # 25.09: rename ``explicit_tenant_id`` → ``tenant_id`` для consistency
@@ -486,7 +486,7 @@ def main(argv: list[str] | None = None) -> int:
             print("✅ Privacy lifecycle complete")
         print()
 
-    # Per v6 W1 spec: «Любой backend с ❌ должен давать ненулевой exit code».
+    # Spec: «Любой backend с ❌ должен давать ненулевой exit code».
     # Default behavior — exit 1 on any issue. --no-strict opt-out для triage.
     if args.no_strict:
         return 0  # explicit opt-out

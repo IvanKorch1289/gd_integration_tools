@@ -1,9 +1,5 @@
 """Check для ADR collision-slots.
 
-(per master prompt v8): "Deduplicate ADRs: 11
-collision-slots → завести -v2 суффикс или -a/-b, обновить
-обратные ссылки в sprint-closure".
-
 Этот скрипт — check tool для pre-commit / CI. Если в будущем
 любой PR создаст 2+ ADR файла на один номер — script fail'ит
 с понятным сообщением.

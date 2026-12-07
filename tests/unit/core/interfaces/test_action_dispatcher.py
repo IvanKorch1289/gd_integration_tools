@@ -1,6 +1,6 @@
 """Unit tests for :class:`ActionDispatcher` / :class:`ActionGatewayDispatcher` Protocols.
 
-W14.1 + W14.1.A (Phase A) — covers:
+(Phase A) — covers:
 
 * DTOs: :class:`ActionError`, :class:`ActionResult`, :class:`DispatchContext`,
   :class:`ActionMetadata`.

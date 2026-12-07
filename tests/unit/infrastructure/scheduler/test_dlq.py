@@ -369,7 +369,7 @@ class TestSchedulerManagerDLQAttach:
     attach_scheduler_dlq чтобы /admin/scheduler/dlq endpoint работал.
 
     Без wire admin endpoint всегда возвращает 503 (default store stays None),
-    что задокументировано как P0-3 в multi-agent аудите 2026-08-05.
+    что задокументировано как в multi-agent аудите 2026-08-05.
     """
 
     async def test_start_attaches_dlq_listener(self) -> None:

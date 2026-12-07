@@ -12,7 +12,7 @@
 - ``core.auth.quotas`` -- rate-limit quotas
 - ``core.auth.admin_role_resolver`` -- admin role resolution
 
-Per master prompt §0 "Single-Entry per Concern" -- все auth operations
+Принцип "Single-Entry per Concern": все auth operations
 должны идти через единый интерфейс-фасад (как ``NotificationFacade`` или
 ``StorageFacade``). Этот модуль -- MVP-реализация facade.
 
@@ -28,9 +28,8 @@ Per master prompt §0 "Single-Entry per Concern" -- все auth operations
 
 Note:
     Не все методы реализованы в MVP -- только критичные для рефакторинга
-    endpoints. Полный перевод всех 12+ endpoints -- multi-sprint
-    effort. Текущая версия -- building block (per master prompt
-    "Single-Entry per Concern").
+    endpoints. Полный перевод всех 12+ endpoints -- отдельная работа;
+    текущая версия -- building block.
 
 """
 
@@ -66,11 +65,11 @@ class AuthFacade(AuthTokenMixin, AuthVerifyMixin, AuthCoreMixin):
     (issue_token + revoke_token в :mod:`facade_token_mixin`).
     Класс содержит 11 methods (verify_*, check_permission,
     get_tenant, properties).
-    Tracking: docs/roadmap/PRODUCTION_READINESS.md M2-#1.
+    Tracking: docs/roadmap/PRODUCTION_READINESS.md.
 
-    (predecessor): data class (:class:`AuthResult`) extracted в
-    :mod:`auth_result`. Full AuthVerifyMixin split deferred,
-    ~280 LOC careful refactor с inter-method state dependencies
+    Data class (:class:`AuthResult`) вынесена в :mod:`auth_result`.
+    Split AuthVerifyMixin отложен: ~280 LOC careful refactor с
+    inter-method state dependencies
     (self._jwt_backend, self._admin_roles, self.quotas, self._is_blacklisted).
     """
 

@@ -1,4 +1,4 @@
-"""DI-providers для invocation-сервисов (W22 техдолг).
+"""DI-providers для invocation-сервисов (техдолг).
 
 FastAPI Depends-функции и singleton-аксессоры, через которые
 ``services/`` и ``entrypoints/`` получают доступ к
@@ -90,7 +90,7 @@ def get_invoker_singleton() -> InvokerProtocol:
 
 @app_state_singleton("watermark_store")
 def get_watermark_store_singleton() -> WatermarkStore:
-    """Singleton-аксессор :class:`WatermarkStore` (W14.5).
+    """Singleton-аксессор :class:`WatermarkStore`.
 
     Lazy-резолв из ``app.state.watermark_store``. Factory не задаётся,
     т.к. PG-реализация требует ``DatabaseSessionManager`` из infra-слоя

@@ -1,18 +1,18 @@
 """Completions sub-app для ``manage.py``.
 
-P1 CLI decomposition W10 (v4 §10 P1, 2026-09-24): извлечено из ``manage.py``
+Извлечено из ``manage.py``
 для bounded maintainability. ``completions`` — Typer sub-app с 1
 subcommand для shell completions (install).
 
-Per v4 §10 P1 «CLI decomposition»: «декомпозировать manage.py малыми
-командами на уже используемом Typer/Rich, сохраняя CLI contract и help
-snapshots. Не создавать второй CLI».
+Принцип: ``manage.py`` декомпозирован малыми командами на уже используемом
+Typer/Rich, с сохранением CLI contract и help snapshots. Второй CLI не
+создаётся.
 
 CLI contract (preserved 100%):
 - ``python manage.py completions install --shell bash|zsh|fish|powershell|pwsh``
   — install shell completions.
 
-Typer sub-app pattern (consistent с W5/W6/W8/W9/W10 ai-eval):
+Typer sub-app pattern :
 - ``completions_app = typer.Typer(help="Install shell completions for gd-tools CLI")``
 - ``app.add_typer(completions_app, name="completions")`` в manage.py
 - Команды регистрируются через ``@completions_app.command("name")``

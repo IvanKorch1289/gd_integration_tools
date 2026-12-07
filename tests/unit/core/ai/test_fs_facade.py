@@ -1,4 +1,4 @@
-"""Тесты :class:`AIFsFacade` (V15 R-V15-4)."""
+"""Тесты :class:`AIFsFacade` (R-V15-4)."""
 
 from __future__ import annotations
 

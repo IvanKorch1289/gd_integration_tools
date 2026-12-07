@@ -1,4 +1,4 @@
-"""(Roadmap V10) — unit-тесты ``auto_schema.build_auto_strawberry_schema``.
+"""Unit-тесты ``auto_schema.build_auto_strawberry_schema``.
 
 Покрывает:
 

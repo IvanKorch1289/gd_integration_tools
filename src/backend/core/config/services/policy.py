@@ -75,4 +75,4 @@ class PolicySettings(BaseSettingsWithLoader):
 
 
 policy_settings = PolicySettings()
-"""Глобальный экземпляр настроек policy engines (B-12 fix, cycle 37)."""
+"""Глобальный экземпляр настроек policy engines (B-12 fix)."""

@@ -38,7 +38,7 @@ DI Registration
 ``AgentRegistry`` регистрируется как singleton в DI-контейнере
 (через ``svcs`` или аналогичный механизм).
 
-Hot-reload: при изменении ``plugin.toml`` через watchfiles.awatch (Wave B) —
+Hot-reload: при изменении ``plugin.toml`` через watchfiles.awatch
 diff + unregister/register changes (target ≤ 2s reload).
 
 Scaffold: model + methods; full implementation loader.
@@ -47,7 +47,6 @@ Scaffold: model + methods; full implementation loader.
 ---------
 * :class:`AgentSpec` — :mod:`core.ai.agent_spec`.
 * :class:`SkillRegistry` — :mod:`core.ai.skill_registry` (skill definitions).
-* docs/adr/ADR-NEW-22-agent-registry.md.
 """
 
 from __future__ import annotations

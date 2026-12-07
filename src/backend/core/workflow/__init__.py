@@ -1,11 +1,11 @@
-"""ADR-045 — workflow primitives ядра (Wave C scaffold).
+"""ADR-045 — workflow primitives ядра (scaffold).
 
 Public API подпакета. Использовать как
 ``from src.backend.core.workflow import WorkflowBackend, WorkflowHandle``.
 
-Wave C поставляет только Protocol + Pydantic-модели + in-memory Fake.
+Поставляет только Protocol + Pydantic-модели + in-memory Fake.
 Конкретные impl'ы (`TemporalWorkflowBackend`, `PgRunnerWorkflowBackend`)
-— Wave D, в `infrastructure/workflow/`.
+в `infrastructure/workflow/`.
 
 (ADR-0282 Phase B): removed ``create_workflow_backend`` lazy
 re-export (single caller ``admin_workflow_versioning.py:208`` migrated

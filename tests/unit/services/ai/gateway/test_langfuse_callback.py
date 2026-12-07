@@ -1,4 +1,4 @@
-"""Тесты LangFuseCallbackV3 (W11 GAP-AI: v2 removed).
+"""Тесты LangFuseCallbackV3 (GAP-AI: v2 removed).
 
 v2-тесты (LangFuseCostCallback) удалены — их эквиваленты есть в
 test_langfuse_v3_spike.py. Здесь только v3-специфичные smoke-тесты.

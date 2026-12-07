@@ -154,11 +154,11 @@ async def test_pipeline_passes_fallbacks_from_policy(
 ) -> None:
     """Policy.model_router.fallback передаётся в LiteLLMGateway.
 
-    (agent audit S209 follow-up): S209 deny-all default requires
+    Deny-all default требует
     explicit ``allow_all_tools=True`` on empty tool policies. This test
     uses a policy without explicit tools field, so we override the
     resolver to return one with ``allow_all_tools=True`` to preserve the
-    pre-S209 "fallbacks from policy" test intent.
+    прежнюю семантику "fallbacks from policy".
     """
     from src.backend.core.ai.policy.spec import AIPolicySpec, ModelRouterSpec, ToolsSpec
 
@@ -169,7 +169,7 @@ async def test_pipeline_passes_fallbacks_from_policy(
         model_router=ModelRouterSpec(
             primary="openai/gpt-4o-mini", fallback=["anthropic/claude-sonnet-4-6"]
         ),
-        tools=ToolsSpec(allow_all_tools=True),  # S209 hardening opt-in
+        tools=ToolsSpec(allow_all_tools=True),  # hardening opt-in
         required=False,
     )
 

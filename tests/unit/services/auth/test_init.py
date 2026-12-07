@@ -37,7 +37,7 @@ class TestAuthFacadeAllExports:
         assert len(auth.__all__) == 4
 
     def test_module_docstring_present(self) -> None:
-        """Module docstring описывает K1 S6 auth-сервисы плагин-уровня."""
+        """Module docstring описывает auth-сервисы плагин-уровня."""
         assert auth.__doc__ is not None
         assert "auth" in auth.__doc__.lower() or "K1" in auth.__doc__
 

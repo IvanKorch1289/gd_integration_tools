@@ -7,7 +7,7 @@ DX-8.1: Запускает быструю серию проверок и выв�
 * services healthcheck (PG / Redis / ClickHouse / Temporal / Vault /
   Kafka) — TCP ping с быстрым timeout;
 * environment validation (обязательные переменные);
-* TaskIQ imports = 0 (V15 R-V15-7: запрещено);
+* TaskIQ imports = 0 (R-V15-7: запрещено);
 * WAF coverage = 0 violations (R-V15-5);
 * layer violations = 0 (Clean Architecture);
 * mypy budget ≤ 5.

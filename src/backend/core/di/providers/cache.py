@@ -1,10 +1,10 @@
 """Cache domain providers — invalidation, response/RAG/redis caches.
 
-(MINIMAX plan): сокращён с 868 LOC до ~370 LOC.
-History: → 114 funcs; → 6 domain files; → + storage.
-- M2-#11 batch 7-19: providers добавлялись в cache.py вместо proper domain
+God-module (868 LOC) сокращён до тонкого back-compat shim.
+
+- Раньше providers добавлялись в cache.py вместо proper domain
   files → drift до 89 funcs в 26 concerns (god-module anti-pattern).
-- ****: misattributed providers перенесены в proper domains
+- Misattributed providers перенесены в proper domains
   (``observability``, ``security``, ``db``, ``ai``, ``workflow``); cache.py
   стал thin back-compat shim. См. ADR-0321.
 
@@ -29,7 +29,7 @@ from typing import TYPE_CHECKING, Any
 
 from src.backend.core.di.module_registry import resolve_module
 
-# Back-compat re-exports (W9 split; impl в ai/http/storage) — import-surface прежний
+# Back-compat re-exports (split; impl в ai/http/storage) — import-surface прежний
 from src.backend.core.di.providers.ai import (  # noqa: E402
     get_ai_sanitizer_provider as get_ai_sanitizer_provider,
 )

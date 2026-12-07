@@ -1,4 +1,4 @@
-"""Wave F.7 — генератор post-wave memory note (Roadmap V10 #13).
+"""Генератор post-wave memory note.
 
 Создаёт скелет файла в auto-memory сессии Claude:
 ``~/.claude/projects/<repo-slug>/memory/feedback_<name>.md`` и добавляет

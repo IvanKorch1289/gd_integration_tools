@@ -1,7 +1,6 @@
 """Connector SPI — единый интерфейс для всех infrastructure-клиентов.
 
-Соответствует ADR-022 и плану IL1 (см. `/root/.claude/plans/tidy-jingling-map.md`
-и `docs/phases/PHASE_IL1.md`).
+Соответствует ADR-022.
 
 Коммерческий референс — MuleSoft `ConnectionProvider<T>`, Apache Camel
 `Component`+`Endpoint`, WSO2 `AbstractConnector`.

@@ -37,7 +37,7 @@ def _ctx() -> ExecutionContext:
 
 
 def test_common_module_exposes_constants_and_types() -> None:
-    """Phase 2A: shared module renamed from ``_legacy.py``
+    """Shared module renamed from ``_legacy.py``
     to ``common.py``. Old ``_legacy`` name was misleading — это не legacy,
     это shared header constants + type aliases для reliability subpackage.
 

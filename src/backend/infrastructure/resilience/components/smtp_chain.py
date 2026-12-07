@@ -1,4 +1,4 @@
-"""Wiring W26.4: SMTP → file-mailer.
+"""Wiring: SMTP → file-mailer.
 
 Контракт callable: ``async def send_message(message: dict) -> None``.
 
@@ -56,7 +56,7 @@ async def _file_mailer_send(message: dict[str, Any]) -> None:
     """Fallback: дамп EML в outbox-директорию.
 
     Имя файла: ``YYYYMMDD-HHMMSS-<recipient-hash>.eml``. Восстановление
-    при возврате SMTP — через cron-job (вне scope W26).
+    при возврате SMTP — через cron-job (вне scope).
     """
     msg = _build_eml(message)
     outbox = Path("var/mail/outbox")

@@ -1,4 +1,4 @@
-"""Сервис OrderKind (V11 plugin layout, R-V15-16).
+"""Сервис OrderKind (plugin layout, R-V15-16).
 
 Каноническое расположение OrderKindService.
 """

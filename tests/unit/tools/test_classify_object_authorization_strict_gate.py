@@ -1,6 +1,6 @@
-"""Meta-test: classify_object_authorization --strict gate (v6 W1).
+"""Meta-test: classify_object_authorization --strict gate.
 
-Per v6 W1: «Object classifier strict должен падать при `unknown > 0`».
+ «Object classifier strict должен падать при `unknown > 0`».
 Gate MUST exit non-zero при любом unknown callsite (не threshold 20% как
 раньше — скрывало 23 unknown).
 
@@ -8,7 +8,7 @@ Regression guard: тест запускает script как subprocess + про�
 code + stderr message. Если кто-то ослабит strict gate (revert на 20%
 threshold) — тест упадёт.
 
-v6 W3.5 update: PATH_USER_DATA_PATTERNS теперь классифицирует
+update: PATH_USER_DATA_PATTERNS теперь классифицирует
 ``self.get(id)`` в notebooks_mongo.py / rag_ingest_store.py /
 webhook_scheduler.py как user-data (НЕ unknown) → gate PASSES.
 Все 5 бывших unknown callsites получили path-based USER_DATA detection.
@@ -35,11 +35,11 @@ def _run_strict() -> subprocess.CompletedProcess[str]:
 
 
 def test_strict_gate_passes_when_all_classified() -> None:
-    """v6 W1+W3.5: gate PASSES когда все callsites классифицированы (0 unknown).
+    """gate PASSES когда все callsites классифицированы (0 unknown).
 
-    Per v6 W3.5: PATH_USER_DATA_PATTERNS extension reclassifies 5 former
-    UNKNOWN callsites в notebooks_mongo.py / rag_ingest_store.py /
-    webhook_scheduler.py как user-data. Gate должен проходить.
+    PATH_USER_DATA_PATTERNS extension reclassifies 5 former
+        UNKNOWN callsites в notebooks_mongo.py / rag_ingest_store.py /
+        webhook_scheduler.py как user-data. Gate должен проходить.
     """
     result = _run_strict()
 
@@ -50,7 +50,7 @@ def test_strict_gate_passes_when_all_classified() -> None:
         f"stderr:\n{result.stderr[-500:]}"
     )
 
-    # stderr содержит OK message (v6 W1 strict gate OK format).
+    # stderr содержит OK message (strict gate OK format).
     assert "strict gate OK" in result.stderr, (
         f"strict gate passed but stderr missing 'strict gate OK' message:\n"
         f"stderr:\n{result.stderr[-500:]}"
@@ -80,7 +80,7 @@ def test_strict_gate_passes_when_all_classified() -> None:
 
 
 def test_path_user_data_patterns_is_optional_safety_net() -> None:
-    """v6 W3.5 + 25.09 audit: PATH_USER_DATA_PATTERNS — safety-net, не критичный.
+    """25.09 audit: PATH_USER_DATA_PATTERNS — safety-net, не критичный.
 
     После 25.09 audit fix WebhookScheduler / MongoNotebookRepository /
     RAG ingest store — все 5 callsites теперь classified корректно через
@@ -88,7 +88,7 @@ def test_path_user_data_patterns_is_optional_safety_net() -> None:
     PATH_USER_DATA_PATTERNS не должно ломать gate.
 
     Этот тест документирует, что safety-net можно безопасно удалить в
-    будущем (W4 cleanup), но оставлен на случай новых user-data paths.
+    будущем (cleanup), но оставлен на случай новых user-data paths.
     """
     code = """
 import sys
@@ -140,7 +140,7 @@ def test_strict_gate_help_documents_v6_thresholds() -> None:
 
     assert result.returncode == 0
     assert "unknown" in result.stdout.lower()
-    # Per v6 W1 — gate должен block на unknown > 0 (НЕ threshold 20%).
+    # Per — gate должен block на unknown > 0 (НЕ threshold 20%).
     assert "20" not in result.stdout or "v6" in result.stdout, (
         "Help text references 20% threshold (deprecated per v6 W1)"
     )

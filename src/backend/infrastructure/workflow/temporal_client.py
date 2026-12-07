@@ -145,7 +145,7 @@ class TemporalClientFactory:
             "temporal.client.connecting",
             extra={"namespace": namespace, "target": self._target},
         )
-        # Per v6 W2: единая фабрика interceptors (canonical SDK 1.33 path).
+        # Единая фабрика interceptors (canonical SDK 1.33 path).
         # Ранее — hardcoded import ``temporalio.opentelemetry
         # OpenTelemetryTracingInterceptor`` (НЕ существует в SDK 1.33).
         interceptors = build_temporal_interceptors()
@@ -251,7 +251,7 @@ class TemporalWorkerPool:
                     extra={"task_queue": task_queue},
                 )
                 return
-            # Per v6 W2: единая фабрика interceptors (canonical SDK 1.33 path).
+            # Единая фабрика interceptors (canonical SDK 1.33 path).
             # Ранее — hardcoded import ``temporalio.opentelemetry
             # OpenTelemetryTracingInterceptor`` (НЕ существует в SDK 1.33).
             interceptors = build_temporal_interceptors()

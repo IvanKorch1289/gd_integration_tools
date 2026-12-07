@@ -1,4 +1,4 @@
-"""Unit-тесты для :class:`InvocationReplyChannel` backends (W22.3)."""
+"""Unit-тесты для :class:`InvocationReplyChannel` backends."""
 
 from __future__ import annotations
 
@@ -208,7 +208,7 @@ class _RecordingNotifier:
 
 
 class TestEmailReplyChannel:
-    """Push-only email канал (W22 этап B)."""
+    """Push-only email канал."""
 
     async def test_kind_is_email(self) -> None:
         from src.backend.infrastructure.messaging.invocation_replies import (

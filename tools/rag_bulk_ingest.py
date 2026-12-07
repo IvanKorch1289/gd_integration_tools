@@ -1,4 +1,4 @@
-"""CLI массовой загрузки документов в RAG-индекс (Wave D.2).
+"""CLI массовой загрузки документов в RAG-индекс.
 
 Использование::
 
@@ -76,7 +76,7 @@ async def _ingest_batch(
 
 def _parse_args() -> argparse.Namespace:
     parser = argparse.ArgumentParser(
-        prog="rag_bulk_ingest", description="Bulk RAG ingest CLI (Wave D.2)"
+        prog="rag_bulk_ingest", description="Bulk RAG ingest CLI"
     )
     parser.add_argument("--dir", required=True, type=Path, help="Каталог с файлами.")
     parser.add_argument("--collection", default="default", help="Namespace RAG.")

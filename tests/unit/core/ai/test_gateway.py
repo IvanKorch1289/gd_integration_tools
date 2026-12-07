@@ -1,4 +1,4 @@
-"""Targeted unit-тесты на 3 метода :class:`AIGateway` из Task 2.
+"""Targeted unit-тесты на 3 метода :class:`AIGateway`.
 
 Покрывают:
 

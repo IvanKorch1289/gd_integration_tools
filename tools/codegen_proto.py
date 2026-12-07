@@ -1,7 +1,7 @@
 # ruff: noqa: S101
 """CLI: генерация ``.proto`` + компиляция ``_pb2.py``/``_pb2_grpc.py`` из ActionMetadata.
 
-(Roadmap V10) — компайл-тайм codegen для gRPC-транспорта.
+Компайл-тайм codegen для gRPC-транспорта.
 
 Алгоритм::
 
@@ -47,7 +47,7 @@ from typing import TYPE_CHECKING
 #
 # Также: выходная директория для авто-сгенерированных ``.proto`` +
 # ``_pb2.py`` / ``_pb2_grpc.py``. Проект использует ``src/backend/entrypoints/...``
-# layout (V22), не ``src/entrypoints/...``. Раньше codegen писал в
+# layout, не ``src/entrypoints/...``. Раньше codegen писал в
 # неправильный путь — стейт не совпадал с реальными файлами,
 # ``make grpc-codegen`` фактически не работал (создавал параллельную
 # ``src/entrypoints/`` папку, игнорируя tracked файлы).

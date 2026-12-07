@@ -5,7 +5,7 @@
 * ai_banking.py: kyc_aml_verify / antifraud_score / credit_scoring_rag /
   customer_chatbot / appeal_ai / tx_categorize / findoc_ocr_llm.
 
-Все builder-методы существовали до W29 — добавлен только ``to_spec()``.
+Все builder-методы уже существовали — добавлен только ``to_spec()``.
 
 Note: специализированные финансовые протоколы (SWIFT MT/MX, ISO 20022,
 FIX, EDIFACT) и интеграции с проприетарными ERP/CRM (1С) удалены —

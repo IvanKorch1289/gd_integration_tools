@@ -171,7 +171,7 @@ class InMemoryQdrantFallback:
 class DocsIndexer:
     """Ingest project markdown docs → Qdrant → RAG search.
 
-    Per v15 §10 W5: CLAUDE.md, .claude/CLAUDE.md, docs/users/*.md,
+    CLAUDE.md, .claude/CLAUDE.md, docs/users/*.md,
     docs/devs/*.md → Qdrant collection ``project_docs`` (default).
     Idempotent (hash-based id). Graceful: ``qdrant_client is None`` → fallback.
     """

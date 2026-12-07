@@ -97,7 +97,7 @@ class HitlPendingSignal:
 
     @classmethod
     def from_dict(cls, data: dict[str, Any]) -> HitlPendingSignal:
-        """S207: reconstruct from :meth:`to_dict` (для Redis/JSON deserialization).
+        """Reconstruct from :meth:`to_dict` (для Redis/JSON deserialization).
 
         Args:
             data: Dict из :meth:`to_dict` (например из Redis hash value).

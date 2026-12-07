@@ -1,4 +1,4 @@
-"""P1-W1 (audit 2026-08-18): verify ContinueAsNewHandler is wired in workflow runtime.
+"""Verify ContinueAsNewHandler is wired in workflow runtime.
 
 Без fix — handler существовал, но production path не вызывал его.
 С fix — DSL шаг ``- type: continue_as_new`` вызывает ``workflow.continue_as_new``.

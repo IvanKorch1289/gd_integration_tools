@@ -1,7 +1,5 @@
 """Реализации :class:`~src.core.interfaces.log_sink.LogSink`.
 
-(Roadmap V10):
-
 * :class:`ConsoleJsonLogSink` — stdout JSON через ``orjson`` (dev_light).
 * :class:`DiskRotatingLogSink` — ротируемый файл через
   ``logging.handlers.RotatingFileHandler`` в потоке.

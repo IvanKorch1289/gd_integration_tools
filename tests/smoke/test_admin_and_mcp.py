@@ -19,7 +19,7 @@ from src.backend.entrypoints.api.v1.endpoints.admin_schemas import (
     router as schemas_router,
 )
 
-# S202 audit fix добавил к admin-роутерам ``dependencies=[Depends(require_admin(...))]``.
+# Admin-роутеры объявляют ``dependencies=[Depends(require_admin(...))]``.
 # Раньше эти smoke-тесты строили голый FastAPI() без auth-middleware и ждали 200;
 # теперь guard честно fail-closed отдаёт 403. Тесты обновлены под текущий контракт:
 # аутентифицированный запрос проходит, неаутентифицированный — отклоняется.
@@ -73,13 +73,13 @@ def test_admin_capabilities_router_mounts() -> None:
 
 
 def test_admin_schemas_rejects_unauthenticated() -> None:
-    """S202: без admin-контекста admin-endpoint обязан fail-closed (403)."""
+    """Без admin-контекста admin-endpoint обязан fail-closed (403)."""
     client = TestClient(_build_app(schemas_router, auth=False))
     assert client.get("/api/v1/admin/schemas").status_code == 403
 
 
 def test_admin_capabilities_rejects_unauthenticated() -> None:
-    """S202: capabilities-endpoint также закрыт от неаутентифицированных."""
+    """Capabilities-endpoint также закрыт от неаутентифицированных."""
     client = TestClient(_build_app(admin_capabilities_router, auth=False))
     assert client.get("/api/v1/admin/capabilities").status_code == 403
 

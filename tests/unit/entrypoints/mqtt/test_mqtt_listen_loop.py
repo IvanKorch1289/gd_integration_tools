@@ -1,7 +1,7 @@
 """Тесты broker-loop `_listen` (T3 ratchet: mqtt_handler 67%→≥90%).
 
 aiomqtt-фейк: bounded-буфер kwargs, subscribe на каждый topic,
-payload size-guard, bounded concurrency (W3),
+payload size-guard, bounded concurrency,
 завершение через CancelledError-маркер конца потока сообщений.
 """
 

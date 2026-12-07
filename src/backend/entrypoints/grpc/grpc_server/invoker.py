@@ -27,7 +27,7 @@ grpc_logger = get_grpc_logger_provider()
 
 
 class InvokerGRPCServicer(InvokerServiceServicer):
-    """Универсальный gRPC-адаптер для :class:`Invoker` (W22 этап B).
+    """Универсальный gRPC-адаптер для :class:`Invoker`.
 
     Один rpc ``Invoke`` принимает :class:`InvokeRequest`, парсит JSON-поля
     payload/metadata и пробрасывает в :class:`Invoker.invoke`.

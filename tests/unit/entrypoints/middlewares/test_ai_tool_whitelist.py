@@ -248,7 +248,7 @@ class TestAIToolWhitelistMiddlewarePureASGI:
 
     @pytest.mark.asyncio
     async def test_tenant_id_from_auth_context_takes_precedence(self) -> None:
-        """tenant_id из auth context имеет приоритет над X-Tenant-ID header (S202)."""
+        """tenant_id из auth context имеет приоритет над X-Tenant-ID header."""
         app = AsyncMock()
         app.side_effect = _downstream_ok()
 

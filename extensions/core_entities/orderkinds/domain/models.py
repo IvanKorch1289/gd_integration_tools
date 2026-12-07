@@ -2,7 +2,7 @@
 
 Actual OrderKind model moved from
 src/backend/core/domain/models/orderkinds.py to this location per
-master prompt v8 P2-10: "Move ORM models from
+"Move ORM models from
 src/backend/core/domain/models/{orders,users,files,orderkinds}.py →
 extensions/core_entities/<name>/domain/".
 
@@ -25,7 +25,7 @@ class OrderKind(BaseModel, TenantMixin):
     """
     ORM-класс таблицы учета видов запросов.
 
-    (V2 P0 #6 continue): тепер TenantMixin subclass.
+     Тепер TenantMixin subclass.
     4/7 моделей tenant-isolated (Order + User + File + OrderKind).
 
     Атрибуты:

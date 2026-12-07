@@ -14,7 +14,7 @@
     :class:`src.backend.core.security.capabilities.gate.CapabilityGate`
     реализует оба Protocol'а через ``@runtime_checkable``.
 
-(V15 GAP, Subagent A) additions:
+(Subagent A) additions:
     Tenant-scoped методы вынесены в отдельный
     :class:`TenantAwareCapabilityGatewayProtocol`. Backward compat
     preserved — любой объект с 3 базовыми методами удовлетворяет

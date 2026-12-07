@@ -31,7 +31,6 @@ Single import location для всего agent-security пайплайна, чт
 Основан на:
 - OWASP LLM Top 10 (LLM01: Prompt Injection, LLM06: Sensitive Info Disclosure)
 - NIST AI Risk Management Framework
-- Master Prompt §9.3 (AI Safety)
 
 Note:
     ``PromptValidator`` объявлен в ``agent_security.__all__`` (scaffold),

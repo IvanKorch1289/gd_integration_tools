@@ -125,7 +125,7 @@ class Settings(BaseSettings):
     tasks: TasksSettings = tasks_settings
     grpc: GRPCSettings = grpc_settings
 
-    # Invoker (W22 F.2 C1-C3; TaskIQ удалён)
+    # Invoker (TaskIQ удалён)
     invoker: InvokerSettings = invoker_settings
 
     # Аналитика / поиск
@@ -154,7 +154,7 @@ class Settings(BaseSettings):
     watermark: WatermarkSettings = watermark_settings
     influxdb: InfluxDBSettings = influxdb_settings
 
-    # DSL hot-reload (W25)
+    # DSL hot-reload
     dsl: DSLSettings = dsl_settings
 
     # SMS + Lineage
@@ -167,10 +167,10 @@ class Settings(BaseSettings):
     # К3-B: bootstrap saga-деклараций по WORKFLOW_BOOTSTRAP_DEFAULTS_ENABLED.
     workflow: WorkflowSettings = workflow_settings
 
-    # Устойчивая инфраструктура (W26): per-service breaker-профили + fallback-политики
+    # Устойчивая инфраструктура: per-service breaker-профили + fallback-политики
     resilience: ResilienceSettings = resilience_settings
 
-    # PG → SQLite snapshot job (W26.8): incremental sync для resilience-fallback
+    # PG → SQLite snapshot job: incremental sync для resilience-fallback
     snapshot: SnapshotSettings = snapshot_settings
 
     # Транспортные клиенты (SFTP/FTP) — b2 partial closure

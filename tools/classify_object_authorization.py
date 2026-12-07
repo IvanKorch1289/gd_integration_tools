@@ -90,7 +90,7 @@ INFRA_REGISTRY_NAMES = (
     "_shadow",
     "dedup_",
     "by_id",
-    # v6 W3.3 heuristic upgrade per audit docs/roadmap/
+    # heuristic upgrade per audit docs/roadmap/
     # W3_UNKNOWN_OWNERSHIP_CLASSIFICATION_2026-09-24.md:
     # cert_store backends → _services (Vault/Env/Consul/File backend registry).
     "_services",
@@ -135,7 +135,7 @@ class Callsite:
     reason: str
 
 
-# v6 W3.4: FALSE_POSITIVE allowlist (.baselines/object_ownership_false_positives.yaml).
+# FALSE_POSITIVE allowlist (.baselines/object_ownership_false_positives.yaml).
 # Каждый entry классифицируется как FALSE_POSITIVE вместо UNKNOWN, что
 # разблокирует strict gate (UNKNOWN всегда блокирует per v6).
 FALSE_POSITIVE_ALLOWLIST: dict[tuple[str, int], dict[str, str]] = {}
@@ -149,8 +149,8 @@ FALSE_POSITIVE_BY_SNIPPET: dict[tuple[str, str], dict[str, str]] = {}
 def _load_false_positive_allowlist() -> dict[tuple[str, int], dict[str, str]]:
     """Load FALSE_POSITIVE allowlist из ``.baselines/...yaml``.
 
-    Per v6 W3.4: «Исключения хранятся в versioned allowlist с owner,
-    причиной и сроком пересмотра».
+    «Исключения хранятся в versioned allowlist с owner,
+        причиной и сроком пересмотра».
     """
     import logging
 
@@ -212,7 +212,7 @@ def _classify_callsite(py: Path, node: ast.Call) -> Callsite | None:
     # Try to determine receiver type via heuristic on `node.func`.
     receiver_str = ast.unparse(node.func) if hasattr(node, "func") else src
 
-    # v6 W3.3: extract full attribute chain для корректного INFRA detection.
+    # extract full attribute chain для корректного INFRA detection.
     # Пример: receiver `self._services.get` → attribute_chain = ['self', '_services'].
     # Без этого `self.get` не матчит `_services` pattern (только receiver_str).
     attribute_chain = (
@@ -235,7 +235,7 @@ def _classify_callsite(py: Path, node: ast.Call) -> Callsite | None:
             ),
         )
 
-    # v6 W3.3: path-based INFRA detection для cert_store/* — class-level
+    # path-based INFRA detection для cert_store/* — class-level
     # `self._services` registry невидим в AST (chain = ['self', 'get']),
     # но file path — strong signal. Per audit doc раздел 2.2.
     rel_path = str(py)
@@ -252,7 +252,7 @@ def _classify_callsite(py: Path, node: ast.Call) -> Callsite | None:
             ),
         )
 
-    # v6 W3.5: path-based USER_DATA detection для repositories/stores/services
+    # path-based USER_DATA detection для repositories/stores/services
     # где ``self.get(id)`` — это user-data callsite, но tenant validation
     # происходит на уровне public entry-point или per-instance scoping.
     # Классифицируем как USER_DATA вместо UNKNOWN, чтобы --strict gate
@@ -414,7 +414,7 @@ def _extract_attribute_chain(node: ast.AST) -> list[str]:
     return list(reversed(chain))
 
 
-# v6 W3.3 path-based INFRA_REGISTRY patterns. Used when AST-level heuristics
+# path-based INFRA_REGISTRY patterns. Used when AST-level heuristics
 # insufficient (e.g., ``self.get(service_id)`` в cert_store — receiver
 # type невидим без class-level analysis).
 PATH_INFRA_REGISTRY_PATTERNS: tuple[str, ...] = (
@@ -426,7 +426,7 @@ PATH_INFRA_REGISTRY_PATTERNS: tuple[str, ...] = (
     "/infrastructure/security/cert_store/",
 )
 
-# v6 W3.5: path-based USER_DATA detection для repositories/stores/services
+# path-based USER_DATA detection для repositories/stores/services
 # которые содержат ``self.get(id)`` AST-невидимый pattern. Для этих классов
 # НЕТ infra-registry short-circuit (как cert_store/*), они реально user-data,
 # НО tenant context flow уже валидирован (per caller или per-instance scoping).
@@ -435,7 +435,7 @@ PATH_USER_DATA_PATTERNS: tuple[str, ...] = (
     # NotebookRepositoryMongo — internal recursion ``self.get(notebook_id)``
     # внутри ``append_version``/``restore_version`` (lines 147, 153). Tenant
     # фильтрация валидируется на public entry-point (line 82, ADR-0345).
-    # Per v6 W3: классифицируем как user-data (НЕ unknown), debt marker
+    # Классифицируем как user-data (НЕ unknown), debt marker
     # через USER_DATA-with-tenant-validated-upstream заметку.
     "/infrastructure/repositories/notebooks_mongo.py",
     # RedisIngestStateStore / InMemoryIngestStateStore — instance-scoped state
@@ -453,7 +453,7 @@ def collect_all_callsites() -> list[Callsite]:
     """Scan all .py in src/backend (excluding tests/auth/admin) per
     ``check_object_authorization.py`` baseline logic.
 
-    v6 W3.4: После _classify_callsite, scan allowlist: matching
+    После _classify_callsite, scan allowlist: matching
     (file, line) → override type to FALSE_POSITIVE with allowlist reason.
     """
     # Lazy-load allowlist per call (single YAML load, simple data).
@@ -474,7 +474,7 @@ def collect_all_callsites() -> list[Callsite]:
             if isinstance(node, ast.Call):
                 cs = _classify_callsite(py, node)
                 if cs is not None:
-                    # v6 W3.4: allowlist override → FALSE_POSITIVE.
+                    # allowlist override → FALSE_POSITIVE.
                     rel_path = str(py.relative_to(PROJECT_ROOT))
                     key = (rel_path, cs.line)
                     entry = FALSE_POSITIVE_ALLOWLIST.get(key)
@@ -568,7 +568,7 @@ def main(argv: list[str] | None = None) -> int:
         sys.stdout.write(render_table(rows, top))
 
     if args.strict:
-        # Per v6 W1: UNKNOWN всегда блокирует strict gate. Раньше был
+        # UNKNOWN всегда блокирует strict gate. Раньше был
         # threshold 20% — слишком lenient, скрывал 23 unknown callsites.
         n_unknown = sum(1 for r in rows if r.receiver_type == "unknown")
         n_user_data = sum(1 for r in rows if r.receiver_type == "user-data")

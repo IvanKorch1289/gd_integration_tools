@@ -1,4 +1,4 @@
-"""Unit-тесты для :class:`Invoker` (W22.1+W22.2/W22.3 расширения).
+"""Unit-тесты для :class:`Invoker` (расширения).
 
 Покрывает SYNC, ASYNC_API, BACKGROUND, STREAMING режимы и заглушки
 ASYNC_QUEUE/DEFERRED.
@@ -269,7 +269,7 @@ class TestInvokerStreaming:
 
 
 class TestInvokerDeferred:
-    """W22 этап B: DEFERRED через APScheduler DateTrigger."""
+    """DEFERRED через APScheduler DateTrigger."""
 
     async def test_no_run_at_returns_error(self) -> None:
         """Без metadata.run_at и delay_seconds — ERROR с понятной диагностикой."""
@@ -304,7 +304,7 @@ class TestInvokerDeferred:
         """Подменяет DI-провайдер scheduler manager.
 
         Deferred-путь импортирует ``get_scheduler_manager_provider`` из
-        ``src.backend.core.di.providers`` (W0: сервис не ходит напрямую в
+        ``src.backend.core.di.providers`` (сервис не ходит напрямую в
         ``manager.scheduler``). Поэтому подменять нужно сам провайдер.
 
         Раньше здесь подменялся модуль

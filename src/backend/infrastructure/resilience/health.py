@@ -1,4 +1,4 @@
-"""Health-check провайдеры для ResilienceCoordinator (W26.2).
+"""Health-check провайдеры для ResilienceCoordinator.
 
 Каждая зарегистрированная функция — async callable, возвращающий dict с
 полями ``status`` / ``mode`` / ``details``, совместимый с протоколом
@@ -107,7 +107,7 @@ def build_resilience_health_check(  # type: ignore[no-untyped-def]
 def register_resilience_health_checks(
     health_aggregator: Any, coordinator: ResilienceCoordinator | None = None
 ) -> None:
-    """Регистрирует health-checks для всех 11 компонентов W26.
+    """Регистрирует health-checks для всех 11 компонентов.
 
     Идемпотентно: повторный вызов перерегистрирует callbacks.
     ``health_aggregator`` принимается типа Any, чтобы избежать

@@ -1,4 +1,4 @@
-"""Iteration 10: P1-14 Protocol conformance test.
+"""Iteration 10: Protocol conformance test.
 
 Verifies that :class:`core.interfaces.middleware.ProcessorMiddleware` is
 correctly implemented by both DSL and observability middlewares. This is an
@@ -55,7 +55,7 @@ def test_protocol_signature_matches() -> None:
 def test_dsl_middleware_implements_protocol() -> None:
     """DSL-уровень ProcessorMiddleware ABC должен имплементировать Protocol.
 
-    После P1-14: ABC в dsl.engine.middleware — thin wrapper
+    ABC в dsl.engine.middleware — thin wrapper
     с расширенными DSL-типами (Exchange, ExecutionContext).
     """
     from src.backend.dsl.engine.middleware import (
@@ -72,7 +72,7 @@ def test_dsl_middleware_implements_protocol() -> None:
 def test_observability_middlewares_implement_protocol() -> None:
     """Observability middlewares (metrics, tracing) должны implement Protocol.
 
-    Это критичный architectural invariant: после P1-14 они
+    Это критичный architectural invariant: они
     импортируют ProcessorMiddleware из core.interfaces (не из dsl).
     """
     from src.backend.infrastructure.observability.metrics import (

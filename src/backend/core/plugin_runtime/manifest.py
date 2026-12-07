@@ -25,7 +25,7 @@ Migration path:
 Related:
 - AGENTS.md (boundary rules)
 - ADR-0207
-- ADR-042 (V11 plugin manifest)
+- ADR-042 (plugin manifest)
 """
 
 from __future__ import annotations

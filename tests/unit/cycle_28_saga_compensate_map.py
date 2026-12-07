@@ -1,4 +1,4 @@
-"""Unit-тесты для Phase 6: SagaDeclaration.compensate_map (explicit mapping).
+"""Unit-тесты для SagaDeclaration.compensate_map (explicit mapping).
 
 Self-contained — does NOT import Temporal/workflow compiler (chain deps).
 Tests the Pydantic model_validator on SagaDeclaration only.
@@ -10,7 +10,7 @@ import os
 
 
 class TestCompensateMapField:
-    """SagaDeclaration must have compensate_map field (Phase 6)."""
+    """SagaDeclaration must have compensate_map field."""
 
     def test_field_present(self):
         path = "src/backend/dsl/workflow/spec/activity_declarations.py"
@@ -44,7 +44,7 @@ class TestCompilerHonorsMap:
         path = "src/backend/dsl/workflow/compiler/step_compilers.py"
         with open(path) as f:
             content = f.read()
-        # Phase 6 added compensate_by_name lookup
+        # compensate_by_name lookup присутствует в коде компилятора
         assert "compensate_by_name" in content
 
     def test_compiler_falls_back_to_positional(self):

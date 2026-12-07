@@ -1,6 +1,6 @@
 """Q9 — graceful degradation sync-engine при неразрешимом драйвере.
 
-Контракт (Wave F.3, async-first): если sync-драйвер недоступен, старт НЕ
+Контракт (async-first): если sync-драйвер недоступен, старт НЕ
 валится — ``sync_engine=None``, warning в лог, async-путь продолжает
 работать. Q9 добавил в этот сценарий ``DatabaseDriverError``
 (драйвер не объявлен ни в одном extra проекта) — раньше такой случай

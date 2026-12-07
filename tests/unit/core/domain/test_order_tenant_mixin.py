@@ -1,6 +1,6 @@
 """Regression tests для Order + TenantMixin integration.
 
-(V2 P0 #6): verify that:
+ Verify that:
 1. Order успадковує TenantMixin (MRO check)
 2. Order.tenant_id field is present with correct definition
 3. apply_tenant_filter повертає _is_tenant_aware=True для Order

@@ -6,7 +6,7 @@ Single source of truth для patterns, которые используются 
 
 Раньше эти regex были скопированы в оба файла — при изменении формата
 (например, добавление нового разделителя в SNILS) легко пропустить одно
-из мест. S219 консолидирует SNILS/INN/RU_PASSPORT, — EMAIL/PHONE.
+из мест. Консолидирует SNILS/INN/RU_PASSPORT, EMAIL/PHONE.
 
 Note: patterns могут быть вынесены в YAML config в будущем (для hot-reload),
 сейчас — hardcoded compiled regex (Python compile-once).

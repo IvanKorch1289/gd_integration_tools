@@ -33,7 +33,7 @@ class EventPublishProcessor(BaseProcessor):
 
     async def process(self, exchange: Exchange[Any], context: ExecutionContext) -> None:
         """Обработать exchange: integration call для EventPublishProcessor."""
-        # S202 audit fix: capability gate
+        # Capability gate
         if not await self.auth_check(exchange, action="publish"):
             return
         from pydantic import BaseModel

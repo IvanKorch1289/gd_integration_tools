@@ -1,7 +1,6 @@
-"""check_layers.py не находит новых violations после W2 codemod.
+"""check_layers.py не находит новых violations после миграции logging-импортов.
 
-V2 P0 #3: 274 violations (86.7% от total) должны быть устранены.
-W2 codemod заменил 254 imports. W4 проверяет что:
+Тест проверяет что:
 1. 0 новых violations (т.е. infrastructure.logging.factory только в infrastructure/*)
 2. baseline (legacy 186) не увеличился
 """

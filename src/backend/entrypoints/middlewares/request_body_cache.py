@@ -202,7 +202,7 @@ class RequestBodyCacheMiddleware:
         которым нужен raw channel.
         """
 
-        # Prod-fix 2026-09-09 (M6-#3): replay ИДЕМПОТЕНТЕН — каждое
+        # Prod-fix 2026-09-09: replay ИДЕМПОТЕНТЕН — каждое
         # потребление получает body (more_body=False завершает любой
         # чанк-цикл). Бывший one-shot + http.disconnect ломал цепочку
         # из нескольких потребителей (request_log / audit_replay /

@@ -27,7 +27,6 @@ class Sprint5K2Flags(BaseSettings):
         default=True,
         title="Inbox dedup fail-closed (Redis-error → InboxUnavailable)",
         description=(
-            "K2 Sprint 5 Wave 3. Owner: K2 Resilience. ETA: S5-W3. "
             "При True seen_or_mark() поднимает InboxUnavailable при Redis-error "
             "вместо silently-allowing duplicate. default-OFF до stress-теста."
         ),
@@ -37,7 +36,6 @@ class Sprint5K2Flags(BaseSettings):
         default=True,
         title="Tenacity unification финал (RetryPolicy/Budget → make_async_retry)",
         description=(
-            "K2 Sprint 5 Wave 6. Owner: K2 Resilience. ETA: S5-W6. "
             "Активирует строгий режим: legacy RetryPolicy/RetryBudget classes "
             "поднимают DeprecationWarning. default-OFF до миграции callsites."
         ),
@@ -47,7 +45,6 @@ class Sprint5K2Flags(BaseSettings):
         default=True,
         title="Per-tenant namespace в RateLimiter (scope=tenant)",
         description=(
-            "K2 Sprint 5 Wave 7. Owner: K2 Resilience. ETA: S5-W7. "
             "Активирует scope=tenant key prefix в RateLimiter ключах. "
             "default-OFF до интеграции с TenantContext и smoke."
         ),
@@ -57,7 +54,6 @@ class Sprint5K2Flags(BaseSettings):
         default=True,
         title="Graylog fallback chain (TCP→HTTPS→disk)",
         description=(
-            "K2 Sprint 5 Wave 5. Owner: K2 Resilience. ETA: S5-W5. "
             "Активирует graylog_chain.py — fallback при недоступности Graylog: "
             "TCP-pool → HTTPS-batch → disk-rotating buffer. "
             "default-OFF до прохождения chaos-теста."
@@ -68,7 +64,6 @@ class Sprint5K2Flags(BaseSettings):
         default=True,
         title="GenAI provider fallback chain (primary→secondary→degraded)",
         description=(
-            "K2 Sprint 5 Wave 5. Owner: K2 Resilience. ETA: S5-W5. "
             "Активирует genai_chain.py — fallback при недоступности primary "
             "LLM-провайдера: openai → anthropic → degraded local model. "
             "default-OFF до интеграции с LiteLLM gateway."

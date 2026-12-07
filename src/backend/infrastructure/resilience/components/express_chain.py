@@ -1,4 +1,4 @@
-"""Wiring W26.4: Express → SMTP → Slack.
+"""Wiring: Express → SMTP → Slack.
 
 Контракт callable: ``async def send_notification(payload: dict) -> None``.
 

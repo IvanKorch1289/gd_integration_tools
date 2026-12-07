@@ -2,7 +2,7 @@ from __future__ import annotations
 
 from typing import Any
 
-"""Реализация Invoker (W22.1 + W22.2/W22.3 + Этап B расширения).
+"""Реализация Invoker (расширения).
 
 Поддерживает шесть режимов:
 
@@ -20,7 +20,7 @@ from typing import Any
   ``request.metadata['delay_seconds']``). Не durable — после рестарта
   сервиса задача не восстанавливается (memory jobstore).
 * :attr:`InvocationMode.ASYNC_QUEUE` — публикация через Temporal-activity
-  adapter (Sprint 8 K2 W1: TaskIQ полностью удалён).
+  adapter (TaskIQ полностью удалён).
 """
 
 import asyncio
@@ -122,7 +122,7 @@ class RunMixin:
     async def _run_and_stream(
         self, request: InvocationRequest, channel: InvocationReplyChannel
     ) -> None:
-        """Стримит yield'ы action'а в reply-канал по одному InvocationResponse (W22 F.2 A3).
+        """Стримит yield'ы action'а в reply-канал по одному InvocationResponse (A3).
 
         Middleware-цепочка применяется через :meth:`_dispatch` — audit /
         rate-limit видят STREAMING-вызов так же, как SYNC.

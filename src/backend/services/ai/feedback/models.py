@@ -1,6 +1,6 @@
 """Модели AI Feedback Loop — re-export из core/models/.
 
-DTO перенесены в ``src.core.models.feedback`` (W6.6), здесь
+DTO перенесены в ``src.core.models.feedback``, здесь
 сохраняется re-export для обратной совместимости импортёров.
 """
 

@@ -1,4 +1,4 @@
-"""Email push-канал для :class:`InvocationResponse` (W22 этап B).
+"""Email push-канал для :class:`InvocationResponse`.
 
 Push-only backend: отправляет письмо с результатом через
 :class:`EmailAdapter` (notifications/adapters/email.py), который под

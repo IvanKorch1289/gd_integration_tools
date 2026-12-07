@@ -1,4 +1,4 @@
-"""Сервисы cost-аналитики AI Stack (Wave D.5 + dashboard)."""
+"""Сервисы cost-аналитики AI Stack (dashboard)."""
 
 from src.backend.services.ai.costs.alerts import CostAlert, CostAlertService
 from src.backend.services.ai.costs.dashboard import (

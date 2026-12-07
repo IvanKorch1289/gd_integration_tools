@@ -1,4 +1,4 @@
-"""Secret-broker подсистема (V15 S1+S3 DoD).
+"""Secret-broker подсистема.
 
 API:
 

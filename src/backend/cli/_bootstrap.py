@@ -1,6 +1,6 @@
 """Минимальная инициализация для introspection manage.py команд.
 
-P1 CLI decomposition (v4 §10 P1, 2026-09-24): извлечено из ``manage.py``
+Извлечено из ``manage.py``
 для sharing между корневыми командами и будущими sub-app Typer группами
 (``info``, ``migrate``, ``health``). Pure side-effect function — вызывается
 на старте каждой introspection-команды.
@@ -19,7 +19,7 @@ logger = logging.getLogger("manage.bootstrap")
 def bootstrap() -> None:
     """Регистрирует services + action handlers + DSL routes для introspection.
 
-    Per v4 §10 P1 «CLI decomposition»: extracted из ``manage.py:_bootstrap``
+    Extracted из ``manage.py:_bootstrap``
     для sharing между top-level командами и sub-app группами (Typer
     ``add_typer``). Naming: ``bootstrap`` (public) вместо ``_bootstrap``
     (private) для cross-module use — manage.py теперь re-exports.
@@ -41,7 +41,7 @@ def bootstrap() -> None:
     register_action_handlers()
     register_dsl_routes()
 
-    # (Roadmap V10): импорт v1 routers триггерит регистрацию
+    # Импорт v1 routers триггерит регистрацию
     # Tier 1 CRUD-actions через ``ActionRouterBuilder`` (в дополнение к
     # ручным action handlers выше). Без этого ``manage.py actions`` не
     # отображал бы CRUD-action_id (``orders.list``/``orders.create`` и т.п.).

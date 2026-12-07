@@ -3,13 +3,13 @@
 """Agent DSL миксин для ``RouteBuilder``.
 
 Группа: agent_run / ai_invoke / agent_branch / agent_loop / agent_parallel
-(W1); guardrails_apply / pii_mask / pii_unmask (W2); skill_invoke /
-ai_memory_recall / ai_memory_store (W3).
+guardrails_apply / pii_mask / pii_unmask; skill_invoke /
+ai_memory_recall / ai_memory_store.
 
 Контракт миксина: stateless, без ``@dataclass``, ``__slots__ = ()`` —
 см. ``base.py``. Все методы используют ``self._add(...)`` через MRO.
 
-См. ADR-NEW-19..24, docs/adr/0070-agent-dsl-processors.md.
+См. ADR-NEW-19..24.
 """
 
 from __future__ import annotations
@@ -191,11 +191,11 @@ class InfraMixin:
             result_property: Exchange property for result dict.
                 Default ``"agent_graph_result"``.
             isolated: При True запускать ReAct-агента в отдельном процессе
-                через :class:`ProcessPoolAgentSandbox`. **S3 fix: default
+                через :class:`ProcessPoolAgentSandbox`. **Default
                 теперь True** (ранее был False → ``InProcessAgentSandbox``
-                с zero process isolation). V15 R-V15-4: «прямой
+                с zero process isolation). R-V15-4: «прямой
                 ``subprocess.run`` в плагинах запрещён; код исполняется
-                в e2b/pyodide-sandbox». Для pre-S3 поведения (in-process)
+                в e2b/pyodide-sandbox». Для in-process поведения
                 передавайте ``isolated=False`` явно.
 
         """

@@ -15,7 +15,7 @@ Context boost: "расчётный счёт", "р/с", "лицевой счёт"
 "корреспондентский счёт", "к/с", "БИК", "банковский счёт",
 "номер счёта", "выставить счёт", "оплата по счёту".
 
-S218: refactored на базе :class:`RegexPiiRecognizer`.
+Refactored на базе :class:`RegexPiiRecognizer`.
 """
 
 from __future__ import annotations

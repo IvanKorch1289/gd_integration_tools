@@ -4,7 +4,7 @@ Added ``from_cdc_registry`` как preferred path для CDC source
 registration через :func:`get_cdc_source` factory (вместо bypass'а через
 concrete ``infrastructure.sources.cdc.CDCSource``).
 
-W2 coverage:
+Coverage:
 * DSL builder construction: source prefix ``cdc-registry:<backend>``.
 * ``_source_instance`` — concrete backend, Protocol-typed.
 * ``from_cdc_registry`` propagates ``ValueError`` для unknown backend.

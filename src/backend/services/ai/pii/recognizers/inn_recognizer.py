@@ -10,7 +10,7 @@
 + [3, 7, 2, 4, 10, 3, 5, 9, 4, 6, 8] для 12-знач формы. Каждая контрольная цифра =
 sum(d_i × w_i) mod 11 mod 10. Это позволяет отсеять случайные 10/12-значные числа.
 
-S218: refactored на базе :class:`RegexPiiRecognizer` + validate_result override.
+Refactored на базе :class:`RegexPiiRecognizer` + validate_result override.
 """
 
 from __future__ import annotations

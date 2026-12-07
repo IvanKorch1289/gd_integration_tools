@@ -7,7 +7,7 @@
 * ``ollama`` — HTTP к Ollama-серверу (через ``OllamaProvider.embeddings``).
 * ``openai`` — HTTP к OpenAI-compatible эндпоинту
   (через ``OpenAIProvider.embeddings``).
-* ``fastembed`` — **legacy opt-in** (ONNX). Wave F.4 / V10 #11:
+* ``fastembed`` — **legacy opt-in** (ONNX). /
   fastembed несовместим с Python 3.14 (отсутствуют wheels onnxruntime,
   см. https://github.com/microsoft/onnxruntime/issues/26473).
   Установка через extra ``embeddings-fastembed-legacy``; на Python 3.14+
@@ -101,7 +101,7 @@ class SentenceTransformerEmbeddingProvider:
 class FastembedEmbeddingProvider:
     """ONNX-эмбеддинги через ``fastembed`` (legacy opt-in).
 
-    Wave F.4 / V10 #11: fastembed помечен как legacy. На Python 3.14+
+    Fastembed помечен как legacy. На Python 3.14+
     создание провайдера сразу поднимает ``EmbeddingProviderUnavailable``
     — onnxruntime не имеет колёс для 3.14, рантайм fastembed на 3.14
     зависает на загрузке моделей. Поддерживается только на Python ≤ 3.13
@@ -118,7 +118,7 @@ class FastembedEmbeddingProvider:
 
     @staticmethod
     def _check_runtime_compatibility() -> None:
-        """Wave F.4 / V10 #11: блок-guard на Python 3.14+."""
+        """Блок-guard на Python 3.14+."""
         raise EmbeddingProviderUnavailable(
             "fastembed несовместим с Python 3.14+ "
             f"(текущий: {sys.version_info.major}.{sys.version_info.minor}). "

@@ -282,7 +282,7 @@ class SourcesMixin(_RouteBuilderProtocol):
             Использует ``@classmethod`` (в отличие от sibling-методов
             ``from_nats_js`` / ``from_webdav`` которые ошибочно используют
             ``def X(cls, ...)`` без декоратора). Pre-existing TD для них —
-            вне scope W4.
+            вне scope.
 
         """
         import importlib

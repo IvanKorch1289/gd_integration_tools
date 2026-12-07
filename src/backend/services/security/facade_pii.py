@@ -13,7 +13,7 @@ _logger = get_logger("services.security.facade")
 
 
 def _emit_pii_fail_audit(operation: str, exc: BaseException) -> None:
-    """Helper: emit audit-event для fail-open PII operations (W9).
+    """Helper: emit audit-event для fail-open PII operations.
 
     (A3 Services #5): tokenize_pii/mask_pii раньше возвращали
     raw text при exception без observability. Caller получал unmasked PII

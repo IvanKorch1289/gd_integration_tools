@@ -939,7 +939,7 @@ def register_snapshot_job(scheduler: Any, tenant_id: str | None = None) -> None:
 # SnapshotJob class wrapper (minimal class-ification).
 # ──────────────────────────────────────────────────────────────────────
 #
-# Per master prompt v8 P2-5: "wrap in SnapshotJob class with private
+# "wrap in SnapshotJob class with private
 # _persist(), _restore(), _rotate() to make state explicit and enable
 # DI for testing". This commit adds the CLASS SHELL only — module-level
 # state and functions остаются canonical (backward-compat).

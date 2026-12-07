@@ -25,7 +25,7 @@ Security (RPA1):
     In dev_light profile: auto-generates ephemeral key (logs warning).
 
 Feature-flag:
-    ``browser_cookies_redis_persist`` (W0) — default-OFF.
+    ``browser_cookies_redis_persist`` — default-OFF.
 """
 
 from __future__ import annotations

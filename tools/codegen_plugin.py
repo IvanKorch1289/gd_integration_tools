@@ -138,7 +138,7 @@ name = "{cap_name}"
 """.replace("{name}", name)
     )
 
-    # plugin.toml (V11 manifest)
+    # plugin.toml (manifest)
     (plugin_root / "plugin.toml").write_text(
         f"""# V11 plugin manifest для {name}.
 # Описание формата — docs/adr/ADR-042-plugin-toml-schema.md.

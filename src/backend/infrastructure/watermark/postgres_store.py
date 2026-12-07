@@ -1,4 +1,4 @@
-"""PostgreSQL-реализация :class:`WatermarkStore` (W14.5).
+"""PostgreSQL-реализация :class:`WatermarkStore`.
 
 Используется в prod-профилях. Запись/чтение идут через
 :class:`DatabaseSessionManager`. Таблица создаётся миграцией

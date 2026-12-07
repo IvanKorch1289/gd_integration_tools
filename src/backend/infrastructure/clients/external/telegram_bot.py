@@ -1,4 +1,4 @@
-"""Telegram Bot API клиент (W15.3).
+"""Telegram Bot API клиент.
 
 Реализует Bot API ``https://core.telegram.org/bots/api``.
 
@@ -6,7 +6,7 @@
 
 Архитектура повторяет :class:`~src.infrastructure.clients.external.express_bot.
 ExpressBotClient` — единый bot-channel контракт через
-``BaseBotChannelSettings`` (W15.2). Это упрощает миграцию между
+``BaseBotChannelSettings``. Это упрощает миграцию между
 мессенджерами и реализацию ``NotificationGateway`` адаптеров.
 
 Ограничения:

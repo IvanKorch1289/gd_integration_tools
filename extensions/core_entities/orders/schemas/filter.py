@@ -1,7 +1,7 @@
 """filter_schemas для Orders.
 
 Moved from src/backend/schemas/filter_schemas/orders.py
-to extensions/core_entities/orders/schemas/filter.py per master prompt v8 P2-10.
+to extensions/core_entities/orders/schemas/filter.py.
 """
 
 from __future__ import annotations

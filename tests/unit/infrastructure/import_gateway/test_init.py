@@ -1,6 +1,6 @@
 """Unit-тесты ``infrastructure.import_gateway`` — coverage ratchet.
 
-infrastructure/import_gateway/__init__.py — W24 import backends facade:
+infrastructure/import_gateway/__init__.py — import backends facade:
 re-exports ``build_import_gateway`` (factory for Postman/OpenAPI/WSDL
 backends). 10 statements, 0% coverage.
 
@@ -29,7 +29,7 @@ class TestImportGatewayFacadeAllExports:
         assert len(import_gateway.__all__) == 1
 
     def test_module_docstring_present(self) -> None:
-        """Module docstring описывает W24 import backends."""
+        """Module docstring описывает import backends."""
         assert import_gateway.__doc__ is not None
         assert (
             "W24" in import_gateway.__doc__ or "ImportGateway" in import_gateway.__doc__

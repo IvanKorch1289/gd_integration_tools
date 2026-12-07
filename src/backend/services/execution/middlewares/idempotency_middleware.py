@@ -1,4 +1,4 @@
-"""IdempotencyMiddleware — кэширование результата по ``idempotency_key`` (W14.1.C).
+"""IdempotencyMiddleware — кэширование результата по ``idempotency_key``.
 
 Baseline-реализация хранит ответы в in-memory dict.
 Redis-backed реализация подключается позднее через тот же интерфейс

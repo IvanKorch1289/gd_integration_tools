@@ -15,7 +15,7 @@ yaml_group + env_prefix.
 
 DSL override (per-route): ``route.toml::[transport] pool_size``,
 ``message_timeout_s``, etc. — реализуется через ``DslService.get_route_overrides``
- и применяется per-action (W25) или per-connection (W33).
+ и применяется per-action или per-connection.
 """
 
 from __future__ import annotations

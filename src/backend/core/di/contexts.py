@@ -1,4 +1,4 @@
-"""Хелперы построения :class:`DispatchContext` для entrypoint-адаптеров (W14.1.D).
+"""Хелперы построения :class:`DispatchContext` для entrypoint-адаптеров.
 
 Каждый transport (HTTP/WS/Scheduler/...) собирает свой ``DispatchContext``
 с обязательным ``correlation_id``: если он не передан вызывающей стороной

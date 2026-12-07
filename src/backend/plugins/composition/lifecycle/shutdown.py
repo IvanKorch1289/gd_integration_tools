@@ -56,7 +56,7 @@ async def run_shutdown(app: FastAPI, task_registry: Any) -> None:
 
     app.state.infrastructure_ready = False
 
-    # ── 0. Graceful drain in-flight HTTP (ledger W1: M5-#2 wire) ──
+    # ── 0. Graceful drain in-flight HTTP ──
     # In-flight запросы завершаются ДО остановки подсистем (когда им ещё
     # доступны DB/Redis), новые получают 503 от GracefulShutdownMiddleware.
     try:
@@ -71,7 +71,7 @@ async def run_shutdown(app: FastAPI, task_registry: Any) -> None:
         _logger.warning("Graceful drain error: %s", drain_exc)
 
     # ── 1. Workflow runtime / outbox worker ──
-    # К3: shutdown workflow runtime до stop_dsl_yaml_watcher, чтобы worker'ы
+    # Shutdown workflow runtime до stop_dsl_yaml_watcher, чтобы worker'ы
     # успели завершить свои workflow до закрытия DSL.
     try:
         from src.backend.infrastructure.workflow.outbox_worker import stop_outbox_worker
@@ -119,7 +119,7 @@ async def run_shutdown(app: FastAPI, task_registry: Any) -> None:
         _logger.debug("audit verify scheduler stop skipped: %s", audit_verify_stop_exc)
 
     # ── 5. V11 loaders (route → plugin order) ──
-    # R1.fin (V11): shutdown в обратном порядке (route → plugin) ДО
+    # R1.fin: shutdown в обратном порядке (route → plugin) ДО
     # PluginLoader, чтобы их on_shutdown успел отработать до закрытия общих
     # ресурсов.
     try:

@@ -1,4 +1,4 @@
-"""ASGI middleware авторизации FastMCP HTTP transport (Wave D.4).
+"""ASGI middleware авторизации FastMCP HTTP transport.
 
 Проверяет:
 

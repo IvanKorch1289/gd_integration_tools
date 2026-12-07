@@ -1,12 +1,12 @@
 # ruff: noqa: F821 — `action_handler_registry` resolved via module-level __getattr__ proxy
-"""Реализация ActionDispatcher / ActionGatewayDispatcher (W14.1, W14.1.C).
+"""Реализация ActionDispatcher / ActionGatewayDispatcher.
 
 Двойной контракт:
 
-* :class:`ActionDispatcher` (W14.1, legacy) — принимает
+* :class:`ActionDispatcher` — принимает
   :class:`ActionCommandSchema` и возвращает «сырой» результат сервиса.
   Используется существующими call sites (Invoker, DSL processors).
-* :class:`ActionGatewayDispatcher` (W14.1.A) — принимает
+* :class:`ActionGatewayDispatcher` — принимает
   ``action`` + ``payload`` + :class:`DispatchContext`, возвращает
   унифицированный :class:`ActionResult` envelope, поддерживает
   middleware-цепочку. Используется новым Gateway-слоем.
@@ -115,16 +115,16 @@ class DefaultActionDispatcher(ActionDispatcher, ActionGatewayDispatcher):
 
         Поведение зависит от типа первого аргумента:
 
-        * :class:`ActionCommandSchema` — легаси-сигнатура (W14.1).
+        * :class:`ActionCommandSchema` — легаси-сигнатура.
           При ``context is None`` вызывается реестр напрямую без
           middleware (для тестов и узких legacy-callers).
-          При наличии ``context`` (W22 F.2 A1) применяется
+          При наличии ``context`` (A1) применяется
           middleware-цепочка, но наружу возвращается «сырое» значение
           (legacy callers не работают с :class:`ActionResult`).
           ``ActionResult`` маппится так: ``success=True`` → ``data``;
           ``action_not_found`` → ``KeyError`` (контракт Invoker SYNC);
           любая другая ошибка → ``RuntimeError(message)``.
-        * ``str`` (имя action) — Gateway-режим (W14.1.A):
+        * ``str`` (имя action) — Gateway-режим:
           применяет middleware-цепочку и возвращает
           :class:`ActionResult`.
         """

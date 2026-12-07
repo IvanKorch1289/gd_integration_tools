@@ -1,6 +1,6 @@
 """Unit tests for src.backend.core.interfaces.capability_gateway.
 
-(V15 GAP, Subagent A): добавлен fake-класс с tenant-aware
+(Subagent A): добавлен fake-класс с tenant-aware
 методами для проверки расширенного протокола.
 
 X: Protocol разделён на базовый ``CapabilityGatewayProtocol``
@@ -30,7 +30,7 @@ class _BaseFake:
 
 
 class _TenantAwareFake(_BaseFake):
-    """Полный fake с tenant-aware методами (V15 GAP)."""
+    """Полный fake с tenant-aware методами."""
 
     def check_tenant(
         self, capability: str, tenant: str, principal: str, scope: str | None = None

@@ -1,4 +1,4 @@
-"""E2E тесты на ModelRouter (LiteLLM fallback chain) — Task 4 (gap-ai-7).
+"""E2E тесты на ModelRouter (LiteLLM fallback chain) .
 
 Проверяют что :meth:`AIGateway._invoke_llm` корректно:
 

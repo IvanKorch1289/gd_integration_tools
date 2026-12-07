@@ -28,7 +28,7 @@ def test_startup_phases_count() -> None:
     Добавляется ``services.phase_ai_safety_cleanup`` — cleanup-loop
     для AI-workspace (R-V15-11) больше не остаётся незапущенным.
 
-    (P2-1): добавлена фаза ``extensions.phase_extension_resources``
+    Добавлена фаза ``extensions.phase_extension_resources``
     pre-load ресурсов расширений (ADR-0457): тяжёлый импорт уходит из
     request-path, поломка расширения видна в логах старта.
 
@@ -92,7 +92,7 @@ def test_startup_phases_order_infrastructure_second() -> None:
         assert STARTUP_PHASES[i].__module__ == infrastructure.__name__, (
             f"Phase {i} should be infrastructure, got {STARTUP_PHASES[i].__module__}"
         )
-    # After infrastructure: фаза расширений (P2-1), затем services.
+    # After infrastructure: фаза расширений, затем services.
     if obs_count + infra_count < len(STARTUP_PHASES):
         assert (
             STARTUP_PHASES[obs_count + infra_count].__module__ == extensions.__name__

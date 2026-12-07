@@ -1,4 +1,4 @@
-"""Встроенные middleware для :class:`DefaultActionDispatcher` (W14.1.C).
+"""Встроенные middleware для :class:`DefaultActionDispatcher`.
 
 См. ADR-0062: этот пакет работает с типизированным
 ``DispatchContext`` — не путать с

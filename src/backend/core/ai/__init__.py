@@ -1,6 +1,6 @@
-"""AI subsystem — Safety (V15 R-V15-4 + W22) + Platform (V22.4).
+"""AI subsystem — Safety (R-V15-4) + Platform.
 
-Контракты Safety (V15):
+Контракты Safety:
 
 * :class:`AIWorkspaceManager` — выдаёт изолированные writable-каталоги
   для AI-агентов: ``${AI_WORKSPACE}/<tenant>/<session>/<artifact>``;
@@ -9,7 +9,7 @@
   ``create_new(path, content)`` через capability ``fs.create_new.<workspace>``;
 * TTL=7 дней + per-tenant quota; cleanup-loop через ``TaskRegistry``.
 
-Контракты Platform (V22.4):
+Контракты Platform:
 
 * :class:`AIGateway` (ADR-NEW-19) — единая точка входа в AI, 9-step pipeline
   (policy_resolve → sanitize → guards → render → invoke → guards →

@@ -1,4 +1,4 @@
-"""Unit-тесты :class:`WebhookSignatureMiddleware` (V9).
+"""Unit-тесты :class:`WebhookSignatureMiddleware`.
 
 Покрытие:
 * valid signature → 200 + body доходит до handler'а;

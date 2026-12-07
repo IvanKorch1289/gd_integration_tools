@@ -15,7 +15,7 @@ class TestSagaIdempotencyKeys:
     """Critical saga paths require idempotency keys."""
 
     def test_exchange_has_idempotency_key_field(self) -> None:
-        """Exchange должен иметь correlation_id (M5-#6)."""
+        """Exchange должен иметь correlation_id."""
         ex = Exchange()
         assert hasattr(ex.meta, "correlation_id")
         assert ex.meta.correlation_id is not None

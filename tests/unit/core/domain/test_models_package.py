@@ -108,7 +108,7 @@ class TestCoreDomainModelsPackage:
             "dsl_snapshot.py",
             "langmem_models.py",
             "outbox.py",
-            # users.py moved to extensions/core_entities/users/ (V11)
+            # users.py moved to extensions/core_entities/users/
         )
         # tests/unit/core/domain/test_X.py → project root = 4 levels up
         project_root = Path(__file__).parent.parent.parent.parent.parent
@@ -128,7 +128,7 @@ class TestCoreDomainModelsPackage:
 
     def test_shim_reexports_with_warning(self) -> None:
         """Shims hard deleted, canonical path is the only one."""
-        # After W5, old path does NOT exist
+        # Old path does NOT exist
         from pathlib import Path
 
         project_root = Path(__file__).parent.parent.parent.parent
@@ -204,7 +204,7 @@ class TestCoreDomainModelsPackage:
         from extensions.core_entities.orderkinds.domain.models import OrderKind
         from extensions.core_entities.orders.domain.models import Order
 
-        # Both moved (orderkinds in W1, orders in W2)
+        # Both moved
         assert hasattr(Order, "order_kind")
         assert hasattr(OrderKind, "orders")
         # FK constraint name in Order points to orderkinds.id

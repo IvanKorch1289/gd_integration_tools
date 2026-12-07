@@ -89,7 +89,7 @@ async def _import_openapi(
     file: UploadFile | None = File(default=None),
     dry_run: bool = Form(default=False),
 ) -> dict[str, Any]:
-    """Импортирует OpenAPI spec (file или URL) через W24 ImportGateway."""
+    """Импортирует OpenAPI spec (file или URL) через ImportGateway."""
     from src.backend.core.interfaces.import_gateway import (
         ImportSource,
         ImportSourceKind,
@@ -155,7 +155,7 @@ async def _import_postman(
     collection_url: str | None = Form(default=None),
     dry_run: bool = Form(default=False),
 ) -> dict[str, Any]:
-    """Импортирует Postman-коллекцию через W24 ImportGateway."""
+    """Импортирует Postman-коллекцию через ImportGateway."""
     from src.backend.core.interfaces.import_gateway import (
         ImportSource,
         ImportSourceKind,

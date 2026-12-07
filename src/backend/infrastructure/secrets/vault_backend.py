@@ -1,4 +1,4 @@
-"""HashiCorp Vault backend для :class:`SecretBroker` (V15 S1+S3).
+"""HashiCorp Vault backend для :class:`SecretBroker`.
 
 Поддерживает:
 

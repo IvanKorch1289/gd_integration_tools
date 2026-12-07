@@ -30,7 +30,7 @@ class AgentSecurityFacade:
     - Workflow integration (pre/post hooks)
     - Extension security middleware
 
-    S204 retro-audit B18: ``set_policy_for_workflow`` раньше делегировал в
+    Retro-audit B18: ``set_policy_for_workflow`` раньше делегировал в
     ``framework.set_policy(policy)``, игнорируя ``workflow_id`` → глобальная
     мутация, policy утекала между workflows. Теперь per-workflow overrides
     хранятся в ``_workflow_policies`` dict, а validation methods принимают

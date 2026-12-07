@@ -138,7 +138,7 @@ class TestProcessPoolAgentSandboxUnchanged:
 
 
 class TestInProcessAgentSandboxFeatureFlagGate:
-    """Feature-flag fail-closed regression tests (P0-1 second layer).
+    """Feature-flag fail-closed regression tests (second layer).
 
     Дополнительно к production hard-gate (тест выше): при
     ``feature_flags.ai_in_process_sandbox_disabled=True`` (default ON)

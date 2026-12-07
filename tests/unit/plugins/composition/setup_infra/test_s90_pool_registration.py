@@ -1,6 +1,6 @@
 """Pool registration regression tests (MongoDB + Elasticsearch).
 
-V3 #5: verify _register_pools_in_unified_manager registers the
+Verify _register_pools_in_unified_manager registers the
 new MongoDB and Elasticsearch pools when their respective
 enabled flags are set.
 

@@ -34,10 +34,10 @@ Use case: agent хочет invoke ``db.read.orders``:
 * Older callers (capability only OR tools only) continue to work.
 
 **Migration path**:
-* Phase 1: add :func:`check_tool_with_policy` to :class:`AIGateway`
-  invoke path.
-* Phase 2 (future): plugin authors migrate to
-  :func:`check_tool_with_policy` for both-layer enforcement.
+* Подключить :func:`check_tool_with_policy` в invoke-path
+  :class:`AIGateway` (пока не подключена — функция opt-in).
+* Авторы плагинов мигрируют на :func:`check_tool_with_policy`
+  для two-layer enforcement.
 """
 
 from __future__ import annotations
@@ -168,8 +168,8 @@ def filter_tools_with_gate(
         tools (fail-closed defense: agent НИКОГДА не получает
         disallowed tools в свой toolset).
 
-        Pre-init filter (W3 approach) — alternative к per-invoke
-        :func:`check_tool_with_policy` (W2). Оба approaches
+        Pre-init filter (approach) — alternative к per-invoke
+        :func:`check_tool_with_policy`. Оба approaches
         valid: pre-init for fail-closed, per-invoke для
         dynamic policy (hot-reload changes).
 

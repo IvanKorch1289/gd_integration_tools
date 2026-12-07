@@ -76,7 +76,7 @@ def _classify_module(path: Path, *, allow_default: bool) -> list[str]:
 
 
 def main() -> int:
-    parser = argparse.ArgumentParser(description="W14.4 audit of side-effects")
+    parser = argparse.ArgumentParser(description="Audit of side-effects")
     parser.add_argument(
         "--allow-default", action="store_true", help="не считать default PURE ошибкой"
     )

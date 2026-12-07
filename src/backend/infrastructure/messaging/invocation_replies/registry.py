@@ -1,4 +1,4 @@
-"""Registry активных :class:`InvocationReplyChannel` (W22.3).
+"""Registry активных :class:`InvocationReplyChannel`.
 
 Singleton, в котором хранится по одному backend на :class:`ReplyChannelKind`.
 Получение через :func:`get_reply_channel_registry`. По умолчанию

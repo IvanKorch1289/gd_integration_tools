@@ -2,7 +2,6 @@
 
 Actual Order SQLAlchemy model moved from
 src/backend/core/domain/models/orders.py to this location per
-master prompt v8 P2-10.
 
 Раньше это был re-export shim; теперь это canonical location.
 Backward-compat re-export остаётся в src/backend/core/domain/models/orders.py.
@@ -42,14 +41,14 @@ class Order(BaseModel, TenantMixin):
         email_for_answer (str): Email для ответа.
         order_kind (OrderKind): Связь с видом запроса.
         files (list[File]): Связь с файлами, прикрепленными к запросу.
-        tenant_id (str): Tenant identifier для multi-tenancy (V2 P0 #6).
+        tenant_id (str): Tenant identifier для multi-tenancy.
 
     History:
-        * (V2 P0 #6): tenant_id column added via Alembic migration
+        * tenant_id column added via Alembic migration
           d6e7f8a9b0c1 (2026-06-12 19:00). NOT NULL DEFAULT 'default' для
           backward-compat з existing rows. Index ix_orders_tenant_id для
           apply_tenant_filter performance.
-        * (V2 P0 #6): додано TenantMixin в MRO для auto-filter.
+        * Додано TenantMixin в MRO для auto-filter.
           apply_tenant_filter тепер буде фільтрувати Order queries
           по tenant_id коли встановлено в contextvar.
     """

@@ -1,4 +1,4 @@
-"""Настройки Outbox dispatcher (V15, L-scope).
+"""Настройки Outbox dispatcher (L-scope).
 
 Pydantic-Settings контейнер для production polling/delivery/retry/DLQ
 цикла :class:`OutboxDispatcher`. Default-OFF feature-flag: на dev_light

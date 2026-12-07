@@ -6,7 +6,7 @@
   установка ``checkpoint_id`` как активного.
 
 Эндпоинты доступны только при ``feature_flags.langgraph_checkpoint_ui=True``.
-S202 audit fix: добавлен ``require_admin`` (ранее docstring не соответствовал
+Добавлен ``require_admin`` (ранее docstring не соответствовал
 действительности — guard отсутствовал).
 """
 
@@ -19,7 +19,7 @@ from fastapi import APIRouter, Depends, HTTPException, status
 from src.backend.core.auth.admin_roles import AdminRole, require_admin
 from src.backend.core.config.features import feature_flags
 
-# S202 audit fix: LangGraph checkpoint restore — security-critical, admin only.
+# LangGraph checkpoint restore — security-critical, admin only.
 _LANGGRAPH_GUARD = Depends(require_admin((AdminRole.OPERATOR, AdminRole.SUPER_ADMIN)))
 router = APIRouter(
     prefix="/admin/langgraph",

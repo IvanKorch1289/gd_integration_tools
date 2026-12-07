@@ -1,11 +1,11 @@
-"""Wiring W26.4: Elasticsearch → SQLite FTS5.
+"""Wiring: Elasticsearch → SQLite FTS5.
 
 Контракт callable: ``async def search(index: str, query: str, *, limit: int = 20) -> list[dict]``.
 
 SQLite-FTS5 fallback ведёт минимальный snapshot-индекс. Schema
 автогенерируется при первом обращении (CREATE VIRTUAL TABLE ... USING
 fts5). Стриминг-индексирование документов — отдельный background-job
-(вне scope W26).
+(вне scope).
 
 S-30 (Q18): ``index`` подставляется и в имя файла БД, и в имя
 виртуальной таблицы FTS5 — bind-параметры к идентификаторам неприменимы,

@@ -33,7 +33,7 @@ __all__ = ("DslSnapshot",)
 class DslSnapshot(BaseModel, TenantMixin):
     """Версионированный снэпшот pipeline маршрута.
 
-    (V2 P0 #6): TenantMixin добавлен для multi-tenant blue/green
+     TenantMixin добавлен для multi-tenant blue/green
     deployments. ``tenant_id`` backfilled к ``"default"`` для existing rows
     через Alembic migration ``a1b2c3d4e5f6`` (2026-06-13 12:00).
     """

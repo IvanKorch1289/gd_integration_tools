@@ -1,4 +1,4 @@
-"""Regression: SchedulerFacade.add_job → run_pending executor wiring (P3-13).
+"""Regression: SchedulerFacade.add_job → run_pending executor wiring.
 
 Контракт docstring ``add_job``: «pending-тики будут исполнены
 ``run_pending``». Ранее ``func`` не сохранялся в ``_job_funcs`` →

@@ -8,7 +8,7 @@ PR review / sprint closure report.
 Output: human-readable table + JSON. Exit code 0 если все signals
 green, 1 если warning (degraded), 2 если critical failure.
 
-Per S175 M10.4 lightweight scope: НЕ заменяет make-цели
+Lightweight scope: НЕ заменяет make-цели
 (make test / make lint / make check-secrets-simple). Complement
 для pre-PR quick check (~5 sec).
 

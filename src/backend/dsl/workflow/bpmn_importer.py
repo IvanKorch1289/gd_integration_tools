@@ -334,7 +334,7 @@ def _build_steps(
 
     Это компромисс: WorkflowDeclaration.steps[] принимает только union
     из 5 типов (Activity/Saga/SignalWait/Sleep/Sensor). Добавлять
-    отдельный GatewayDeclaration — отдельная задача Wave C
+    отдельный GatewayDeclaration — отдельная задача
     (расширение spec.py). Маркер-step'ы безопасно компилируются как
     no-op activity, а IR-dict в args позволяет последующему этапу
     компиляции (когда GatewayDeclaration появится в spec) распознать

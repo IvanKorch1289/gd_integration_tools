@@ -100,7 +100,7 @@ class TestS3SilentErrorAuditHelper:
             assert call_kwargs["severity"] == "error"
 
     def test_emit_helper_documents_warning(self) -> None:
-        """``_emit_s3_silent_error_audit`` docstring упоминает M1-#9 + 22 callers."""
+        """``_emit_s3_silent_error_audit`` docstring упоминает 22 callers."""
         doc = S3Client._emit_s3_silent_error_audit.__doc__
         assert doc is not None
         assert "M1-#9" in doc

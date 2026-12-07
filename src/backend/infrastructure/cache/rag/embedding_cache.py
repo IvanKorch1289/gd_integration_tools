@@ -4,7 +4,7 @@ ponytail: async-native rewrite — threading.Lock blocked event loop when called
 from async context (L2SemanticRagCache._embed is async). Fixed by replacing
 with asyncio.Lock and making get/set async.
 
-P3-01 fix: custom TTL+LRU заменён на `cachetools.TTLCache` wrapped
+Custom TTL+LRU заменён на `cachetools.TTLCache` wrapped
 в `asyncio.Lock` (cachetools не thread-safe). Async API сохранён.
 """
 

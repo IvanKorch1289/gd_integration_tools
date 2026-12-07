@@ -1,4 +1,4 @@
-"""Тесты :class:`SecretBrokerImpl` (V15 S1+S3 DoD)."""
+"""Тесты :class:`SecretBrokerImpl`."""
 
 from __future__ import annotations
 

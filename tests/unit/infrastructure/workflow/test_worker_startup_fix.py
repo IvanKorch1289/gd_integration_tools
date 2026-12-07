@@ -31,7 +31,7 @@ from pathlib import Path
 def test_worker_bootstrap_calls_start_workflow_runtime() -> None:
     """``worker._bootstrap()`` triggers ``start_workflow_runtime`` via lifecycle chain (NEW-9).
 
-    P0-NEW-3: start_workflow_runtime is invoked from
+    start_workflow_runtime is invoked from
     ``startup_phases/services.py:142`` (lifecycle phase), NOT inline in
     ``worker._bootstrap()``. Test now scans BOTH paths.
     """

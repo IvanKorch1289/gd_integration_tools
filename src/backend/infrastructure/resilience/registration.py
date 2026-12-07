@@ -1,8 +1,8 @@
-"""Регистрация 11 компонентов W26 в ``ResilienceCoordinator``.
+"""Регистрация 11 компонентов в ``ResilienceCoordinator``.
 
-* Для трёх компонентов первой волны (W26.3) — реальные wiring'и:
+* Для трёх компонентов — реальные wiring'и:
   ``clickhouse`` / ``clamav`` / ``kafka``;
-* Для остальных восьми (W26.4) — wiring'и через ``components/`` модули;
+* Для остальных восьми — wiring'и через ``components/`` модули;
 * При неудачном wiring'е компонент НЕ остаётся со stub'ом, а пропускается
   с warning'ом (mode='off' через явное отсутствие primary). Это
   соответствует требованию «без техдолга»: stub-уровень устранён.
@@ -23,7 +23,7 @@ __all__ = ("RESILIENCE_COMPONENTS", "register_all_components")
 logger = get_logger(__name__)
 
 
-#: Канонический список 11 компонентов W26. Совпадает с ключами
+#: Канонический список 11 компонентов. Совпадает с ключами
 #: ``resilience.breakers`` / ``resilience.fallbacks`` в ``base.yml``.
 RESILIENCE_COMPONENTS: Final[tuple[str, ...]] = (
     "db_main",
@@ -234,7 +234,7 @@ _REGISTRARS: Final[dict[str, Any]] = {
 def register_all_components(
     coordinator: ResilienceCoordinator, settings: ResilienceSettings
 ) -> None:
-    """Регистрирует все 11 компонентов W26 в ``coordinator``.
+    """Регистрирует все 11 компонентов в ``coordinator``.
 
     Каждый компонент wire'ится через свой модуль ``components/<x>_chain``.
     При import-error или wiring-failure (например, оптeля dep не

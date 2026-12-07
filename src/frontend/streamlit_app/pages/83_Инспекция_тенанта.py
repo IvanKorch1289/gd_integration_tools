@@ -1,6 +1,6 @@
 """Tenant Inspection dashboard (read-only).
 
-Источник: PLAN.md V22.2 §4 + W9 DoD-12 (Streamlit page доступна, read-only).
+Источник: PLAN.md V22.2 §4 + (Streamlit page доступна, read-only).
 
 Назначение:
     Per-tenant read-only inspection: cache hit-rates, RLS-policy status,
@@ -9,9 +9,9 @@
 
 Источники данных:
     * ``GET /api/v1/admin/tenants`` — список tenants + per-tenant метрики.
-    * ``GET /api/v1/admin/scheduler/dlq`` — list failed scheduler jobs (W4).
+    * ``GET /api/v1/admin/scheduler/dlq`` — list failed scheduler jobs.
     * ``GET /metrics`` — Prometheus stats (cache hit-rate / RPA pool).
-    * ``current_setting('app.tenant_id')`` — RLS-state (W1).
+    * ``current_setting('app.tenant_id')`` — RLS-state.
 
 Номер 83 потому что 81/82 уже заняты Adaptive RAG + AI Feedback.
 """

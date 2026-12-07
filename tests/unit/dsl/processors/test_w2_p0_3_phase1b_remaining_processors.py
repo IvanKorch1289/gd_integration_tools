@@ -209,7 +209,7 @@ class TestDslProcessorsReExportHub:
         )
 
     def test_hub_exposes_legacy_saga_lra_processor(self) -> None:
-        """SagaLRA остаётся legacy (другая реализация) — Phase 2 ADR."""
+        """SagaLRA остаётся legacy (другая реализация, отдельный ADR pending)."""
         from src.backend.dsl.processors import SagaLRAProcessor
         from src.backend.dsl.processors.saga_lra_processor import (
             SagaLRAProcessor as Legacy,

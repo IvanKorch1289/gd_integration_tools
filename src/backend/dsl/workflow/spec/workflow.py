@@ -46,7 +46,7 @@ WorkflowStep = Annotated[
     | CheckpointDeclaration
     | GuardrailDeclaration
     | EscalateDeclaration
-    | ContinueAsNewDeclaration,  # P1-W1 fix completion
+    | ContinueAsNewDeclaration,
     Field(discriminator="type"),
 ]
 

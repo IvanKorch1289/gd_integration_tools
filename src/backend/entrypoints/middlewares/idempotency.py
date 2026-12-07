@@ -1,4 +1,4 @@
-"""Idempotency-Key middleware (V5 security constraint).
+"""Idempotency-Key middleware (security constraint).
 
 Тонкая обёртка над ``asgi_idempotency_header.IdempotencyHeaderMiddleware``
 с собственным Redis NX backend для атомарной блокировки pending-ключей.

@@ -30,7 +30,6 @@ Feature-flag
 См. также
 ---------
 * :mod:`src.backend.dsl.builders.agent_dsl` — fluent Builder mixin.
-* docs/adr/0070-agent-dsl-processors.md.
 """
 
 from __future__ import annotations

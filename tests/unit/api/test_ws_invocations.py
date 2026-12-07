@@ -1,6 +1,6 @@
-"""Unit-тесты WS-адаптера ``/ws/invocations`` (W22.2).
+"""Unit-тесты WS-адаптера ``/ws/invocations``.
 
-После рефакторинга на DI (W22 техдолг) handler читает зависимости из
+После рефакторинга на DI (техдолг) handler читает зависимости из
 ``websocket.app.state``: :class:`FakeWebSocket` принимает
 ``invoker``/``registry`` через конструктор и выставляет их как
 ``self.app.state.invoker`` / ``self.app.state.reply_registry``.

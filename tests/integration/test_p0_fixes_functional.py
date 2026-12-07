@@ -227,7 +227,7 @@ def main() -> int:
             "P1-W1 ContinueAsNew dispatched",
             test_p1_w1_continue_as_new_dispatch_registered,
         ),
-        # P1-W2 проверяется в unit test (test_workflow_subprocess.py) — здесь
+        # Проверяется в unit test (test_workflow_subprocess.py) — здесь
         # standalone run ломается на extensions.core_entities импорт из-за
         # неполного sys.path в script-mode. См. unit test для полной проверки.
         ("P2-DC Empty stubs removed", test_p2_dc_empty_stubs_removed),

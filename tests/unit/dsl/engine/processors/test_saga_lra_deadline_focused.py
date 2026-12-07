@@ -1,6 +1,6 @@
 """Focused tests: SagaLRA deadline-budget integration (ADR-0305).
 
-(MINIMAX W2 prerequisite): re-applied ADR-0305 deadline-budget
+(MINIMAX prerequisite): re-applied ADR-0305 deadline-budget
 narrowing к current branch `src/backend/dsl/engine/processors/saga_lra.py`
 (Critical Finding — work был только на LEGACY
 `dsl/processors/saga_lra_processor/`).

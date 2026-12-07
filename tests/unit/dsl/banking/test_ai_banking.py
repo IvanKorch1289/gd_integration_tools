@@ -20,7 +20,7 @@
 4. ``to_spec()`` совместим с round-trip: значение по умолчанию опускается,
    кастомное — попадает в spec.
 
-PLAN.md V16.1 §3 DSL/Workflow row: «Banking-процессоры unit-тесты
+Roadmap, DSL/Workflow: «Banking-процессоры unit-тесты
 (12 шт.)» — этот файл закрывает 7 шт. (AI-блок); RPA-блок 5 шт. — в
 ``test_rpa_banking.py``.
 """

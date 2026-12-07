@@ -8,7 +8,7 @@
 Границы:
   * один модуль, две публичные функции (``to_dict_fast``, ``from_dict_fast``);
   * НЕ глобальная миграция — точечная замена существующих сериализаторов
-    остаётся вне scope (см. PLAN.md);
+    остаётся вне scope;
   * Все typed-объекты (msgspec.Struct, dataclass, pydantic v1/v2) идут через
     единый duck-typed ``_to_dict_safe``, который пробует msgspec первым и
     валится на orjson с robust ``default=``-callback для случаев, которые

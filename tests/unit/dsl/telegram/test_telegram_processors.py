@@ -1,4 +1,4 @@
-"""Smoke unit-тесты для Telegram DSL-процессоров (W15.3).
+"""Smoke unit-тесты для Telegram DSL-процессоров.
 
 Покрытие 7 процессоров (по аналогии с Express):
     * TelegramSendProcessor

@@ -1,4 +1,4 @@
-"""Execution services — единая точка запуска бизнес-команд (W14.1, W22).
+"""Execution services — единая точка запуска бизнес-команд.
 
 Содержит:
 
@@ -6,7 +6,7 @@
   :class:`core.interfaces.action_dispatcher.ActionDispatcher` поверх
   существующего ``ActionHandlerRegistry``.
 * :mod:`services.execution.invoker` — :class:`Invoker`, главный Gateway
-  проекта (W22): любая функция вызывается через него с режимом
+  проекта: любая функция вызывается через него с режимом
   sync/async-api/async-queue/deferred/background/streaming.
 """
 

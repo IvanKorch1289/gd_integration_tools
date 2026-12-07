@@ -9,7 +9,7 @@
 3. При ``PRESIDIO_PII_ENABLED=False`` — passthrough (single source of truth
    через feature_flag, даже если sanitize_traces=True).
 
-W11 GAP-AI: v2 удалён, тесты обновлены на v3.
+GAP-AI: v2 удалён, тесты обновлены на v3.
 """
 
 from __future__ import annotations

@@ -229,7 +229,7 @@ class TestDecoratorRegistersProcessor:
 
         @processor("test_proc", namespace="k5w3_ns", tags=["test", "k5"])
         class MyProc(_StubBase):
-            """Тестовый процессор для K5 W3."""
+            """Тестовый процессор."""
 
         reg = get_processor_registry()
         assert "k5w3_ns:test_proc" in reg

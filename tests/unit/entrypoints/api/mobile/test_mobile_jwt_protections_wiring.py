@@ -2,7 +2,7 @@
 
 Флаг ``mobile_jwt_protections_enabled`` управляет сборкой verifier'а:
 - True  → ``build_verifier_with_protections`` с Redis-backed stores
-          (M1-#22 protections перестают быть мёртвым кодом);
+          (protections перестают быть мёртвым кодом);
 - False → bare ``MobileJwtVerifier`` (историческое поведение).
 """
 

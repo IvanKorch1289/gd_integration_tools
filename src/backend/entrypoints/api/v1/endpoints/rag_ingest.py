@@ -1,4 +1,4 @@
-"""RAG ingest endpoints (К4 MVP, Шаг 8; обновлено в Wave D.2).
+"""RAG ingest endpoints .
 
 * ``POST /rag/ingest/start`` — multipart upload N файлов.
 * ``GET /rag/ingest/status/{task_id}`` — текущее состояние задачи (async).

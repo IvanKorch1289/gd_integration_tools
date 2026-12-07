@@ -1,6 +1,6 @@
 """CheckTenantMixin — tenant-aware check (returns bool, не raise).
 
-(M2-#7 swarm audit): extracted из check_mixin.py для
+(swarm audit): extracted из check_mixin.py для
 single-responsibility split. check (raises) + check_tenant (bool return) —
 две distinct responsibilities, теперь в отдельных mixin'ах.
 

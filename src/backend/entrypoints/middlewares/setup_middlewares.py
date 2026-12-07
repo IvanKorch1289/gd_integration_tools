@@ -219,7 +219,7 @@ def build_default_registry() -> MiddlewareRegistry:
         },
         order=590,
     )
-    # AI tool whitelist enforcement (S-3 fix — Master Prompt §3.3).
+    # AI tool whitelist enforcement.
     # Layer 3 — после auth, до DSL execution.
     from src.backend.entrypoints.middlewares.ai_tool_whitelist import (
         AIToolWhitelistMiddleware,
@@ -231,7 +231,7 @@ def build_default_registry() -> MiddlewareRegistry:
         {"enabled": feature_flags.ai_agent_dsl_enabled},
         order=640,
     )
-    # B-04 completion (M6-#3, prod-fix 2026-09-09): step-up guard для
+    # B-04 completion (prod-fix 2026-09-09): step-up guard для
     # /auth/login — X-Step-Up-Token (подписной, TTL 600s) + rate-limit
     # 10/5min per-IP. Работает ПОСЛЕ auth_required (login — public path).
     from src.backend.entrypoints.middlewares.login_step_up import LoginStepUpMiddleware
@@ -244,7 +244,7 @@ def build_default_registry() -> MiddlewareRegistry:
 
     registry.register_builtin("ws_rate_limit", WebSocketRateLimitMiddleware, order=660)
     # Webhook signature verification (Layer 3, before auth).
-    # V9 hotfix (S204 retro-audit C-NEW-3): пробрасываем secrets из settings —
+    # V9 hotfix (retro-audit C-NEW-3): пробрасываем secrets из settings
     # раньше регистрация без kwargs оставляла self._secrets={}, что позволяло
     # каждому inbound-webhook проходить без проверки подписи.
     from src.backend.entrypoints.middlewares.webhook_signature import (
@@ -271,7 +271,7 @@ def build_default_registry() -> MiddlewareRegistry:
     registry.register_builtin(
         "pii_masking_response", PIIMaskingResponseMiddleware, order=700
     )
-    # P2-5 (CODE_AUDIT_2026-11-18): response_cache перенесён ВЫШЕ обоих
+    # (CODE_AUDIT_2026-11-18): response_cache перенесён ВЫШЕ обоих
     # маскеров (был order=520 — ВНУТРИ data_masking 580 и
     # pii_masking_response 700).
     #
@@ -292,7 +292,7 @@ def build_default_registry() -> MiddlewareRegistry:
         "response_cache", ResponseCacheMiddleware, {"max_age": 60}, order=710
     )
     # RPA policy deny-by-default (Layer 3, after auth).
-    # Per Master Prompt §3.3: обязателен для банковской шины.
+    # Обязателен для банковской шины.
     from src.backend.entrypoints.middlewares.rpa_policy import RpaPolicyMiddleware
 
     registry.register_builtin("rpa_policy", RpaPolicyMiddleware, order=720)
@@ -312,7 +312,7 @@ def build_default_registry() -> MiddlewareRegistry:
     # его метрики используют дашборды и алерты. starlette_exporter здесь не
     # регистрируется — второй сборщик инструментировал каждый запрос дважды.
     registry.register_builtin("security_headers", SecurityHeadersMiddleware, order=860)
-    # Ledger W1 (M5-#2 wire): graceful shutdown gate — outermost (880,
+    # Ledger (wire): graceful shutdown gate — outermost (880,
     # LIFO: высокий order = первый на request). Pure-ASGI — BaseHTTPMiddleware
     # несовместим с chain'ом на /docs, /redoc, /metrics (см. gzip выше).
     # Drain дергается из plugins/composition/lifecycle/shutdown.py (step 0).

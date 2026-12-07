@@ -453,7 +453,7 @@ class TestRealisticExample:
 
 
 class TestAuditReportStaleness:
-    """pip-audit отчёт старше SBOM — гейт не должен верить ему (W1).
+    """pip-audit отчёт старше SBOM — гейт не должен верить ему.
 
     Регрессия: make-цель пересобирала ``dist/pip-audit.json`` только при его
     отсутствии, поэтому отчёт из прошлого окружения молча сравнивался с

@@ -2,7 +2,7 @@
 
 (MINIMAX plan): извлечено из
 ``core/di/providers/cache.py`` (868 LOC god-module, misattributed during
-M2-#11 batch 7-19). Cache.py содержал 89 funcs в 26 concerns; observability-
+19). Cache.py содержал 89 funcs в 26 concerns; observability-
 related providers (SLO/health/audit/metrics emitters) логически отдельный
 домен.
 

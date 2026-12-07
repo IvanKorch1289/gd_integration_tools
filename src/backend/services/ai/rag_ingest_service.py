@@ -6,7 +6,7 @@
   (default);
 * **deferred**: enqueue в Temporal-activity (TaskIQ удалён).
 
-Wave D.2 / Track D AI: status-tracking вынесен в ``IngestStateStore``
+Track D AI: status-tracking вынесен в ``IngestStateStore``
 (memory / redis). ``chunker_fingerprint`` пишется в metadata каждого
 ingest'а, чтобы reindex-сервис мог обнаружить устаревшие chunks при
 смене ``RAG_INGEST_CHUNKER_FINGERPRINT_VERSION``.

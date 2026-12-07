@@ -8,7 +8,7 @@ Operational + Security GAP Carryover:
 - ``failing_tests_quarantined_off``
 - ``sandbox_amortised_final`` (ADR-NEW-6 / B-4)
 - ``core_entities_legacy_off``
-- ``eventbus_dsl_enabled`` (V22 NEW)
+- ``eventbus_dsl_enabled``
 - ``langfuse_production_wired``
 - ``opa_runtime_query_enabled``
 - ``multi_tenant_rate_limit_enabled`` (Gateway-centralization)
@@ -39,7 +39,7 @@ class Sprints1821Flags(BaseSettings):
 
     @staticmethod
     def _env_aware_default(env_var_name: str, prod_value: bool) -> bool:
-        """(V2 P0 #5): env-aware default для security flags.
+        """Env-aware default для security flags.
 
         Якщо env var не встановлена явно — повертає ``prod_value`` в production,
         ``not prod_value`` в development/staging. Дозволяє secure-by-default в prod
@@ -270,7 +270,7 @@ class Sprints1821Flags(BaseSettings):
             "Активирует обёртку send()/execute_webhook() через RPACallPolicy — "
             "tenacity retry + circuit breaker per-host + DLQ при исчерпании budget. "
             "При False — webhook вызовы используют legacy try/except (события теряются). "
-            "default-OFF до интеграции с RPACallPolicy (W3) и chaos-теста 5xx burst."
+            "default-OFF до интеграции с RPACallPolicy и chaos-теста 5xx burst."
         ),
     )
 
@@ -308,7 +308,6 @@ class Sprints1821Flags(BaseSettings):
         title="WorkflowState SQLAlchemy + saga compensating persistence (ADR-NEW-14)",
         description=(
             "(B-05 closure, ADR-NEW-14, carryover K-OPS-1). "
-            "Owner: K3 Workflow. "
             "Активирует infrastructure/workflow/saga_state.py::WorkflowState SQLAlchemy "
             "model + WorkflowStateRepository (save/load/list_compensating) + alembic "
             "migration. PGRunnerBackend checkpoint после step + restore compensating "

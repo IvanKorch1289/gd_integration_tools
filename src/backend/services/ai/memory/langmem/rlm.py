@@ -1,4 +1,4 @@
-"""RLMFeedbackProcessor — Reinforcement Learning from Memory (Wave D.6).
+"""RLMFeedbackProcessor — Reinforcement Learning from Memory.
 
 Принимает feedback-события ('good' / 'bad' / 'unclear') и применяет их
 к метаданным semantic-entry:

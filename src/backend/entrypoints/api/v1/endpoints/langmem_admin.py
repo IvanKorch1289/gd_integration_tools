@@ -1,4 +1,4 @@
-"""LangMem admin endpoints (Wave D.6).
+"""LangMem admin endpoints.
 
 * ``POST /admin/langmem/consolidate`` — manual trigger consolidate().
 * ``GET /admin/langmem/stats`` — counts по типам памяти.

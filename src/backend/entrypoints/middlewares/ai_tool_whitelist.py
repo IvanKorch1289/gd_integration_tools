@@ -13,8 +13,6 @@ ADR-NEW-20 + AGENTS.md: skill whitelist enforcement для AI agent tools.
     )
 
     app.add_middleware(AIToolWhitelistMiddleware, enabled=True)
-
-Spec: см. Master Prompt §3.3 / Plan S-3 (→).
 """
 
 import json
@@ -99,7 +97,7 @@ class AIToolWhitelistMiddleware:
         try:
             payload = json.loads(body) if body else {}
             tool_name = payload.get("tool_name") or payload.get("name")
-            # S202 audit fix: tenant_id из auth context, не из header.
+            # tenant_id из auth context, не из header.
             state = scope.get("state", {}) if "state" in scope else {}
             ctx = (
                 state.get("auth")

@@ -8,7 +8,7 @@
         --host=http://127.0.0.1:8000 --users 100 --spawn-rate 10 \\
         --run-time 3m --headless
 
-SLO (V10 #14): p95 < 200ms, RPS > 1000, error < 1%.
+SLO: p95 < 200ms, RPS > 1000, error < 1%.
 """
 
 from __future__ import annotations

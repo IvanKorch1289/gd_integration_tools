@@ -216,7 +216,7 @@ def _get_or_create_route_semaphore(route_id: str, pool_size: int) -> asyncio.Sem
 
 
 _route_semaphores: dict[str, asyncio.Semaphore] = {}
-"""S163 W25: per-route semaphores (lazy-init). Key: route_id."""
+"""Per-route semaphores (lazy-init). Key: route_id."""
 
 
 async def _try_dispatcher(

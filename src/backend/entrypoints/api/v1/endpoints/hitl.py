@@ -1,4 +1,4 @@
-"""HITL REST API endpoints (Sprint 9 K3 W2).
+"""HITL REST API endpoints.
 
 Эндпоинты:
 
@@ -8,12 +8,11 @@
 
 Auth: JWT + tenant filtering (X-Tenant-ID); permission ``hitl.resolve``.
 
-cycle-6/D-AUDIT-607: router fail-closed проверяет ``hitl.resolve``, а все
+D-AUDIT-607: router fail-closed проверяет ``hitl.resolve``, а все
 операции ограничены tenant из доверенного auth context.
 """
 
 from __future__ import annotations
-
 
 from collections.abc import Awaitable, Callable
 from typing import Any

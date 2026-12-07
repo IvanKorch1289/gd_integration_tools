@@ -2,7 +2,7 @@
 
 Camel EIP: https://camel.apache.org/components/latest/eips/message-expiration.html
 
-Phase 2 migration: класс полностью перенесён из ``_legacy.py``.
+Класс полностью перенесён из ``_legacy.py``.
 """
 
 from __future__ import annotations

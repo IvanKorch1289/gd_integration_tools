@@ -2,7 +2,7 @@
 
 Source ничего не знает про Invoker. Адаптер — единственное место, где
 ``SourceEvent`` транслируется в ``InvocationRequest`` и пушится в Invoker
-(W22). Заодно применяется dedup-helper по ``event_id``.
+Заодно применяется dedup-helper по ``event_id``.
 
 Создаётся в composition root по одному адаптеру на пару
 (``source``, ``action``); ``handle`` подставляется в ``Source.start``.

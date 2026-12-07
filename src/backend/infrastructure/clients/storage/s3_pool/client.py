@@ -289,7 +289,7 @@ class S3Client(BaseS3Client):
                 # (A2 Infra #9): silent error return
                 # {"status": "error"} вместо raise → callers могут проигнорировать
                 # → потерянные данные / потерянные удаления. Audit-event для
-                # observability (consistent с W7 pattern). Proper fix — raise
+                # observability. Proper fix — raise
                 # вместо return dict, но это breaking change для callers
                 # (22 extensions/services). Honest deferral + audit.
                 self._emit_s3_silent_error_audit("put_object", exc)

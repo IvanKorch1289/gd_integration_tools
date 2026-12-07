@@ -12,7 +12,7 @@ Live-матрица состояний resilience-блоков ядра:
 Источник данных
 ----------------
 REST endpoint ``/api/v1/admin/resilience/snapshot`` через ``APIClient``.
-Эндпоинт может ещё отсутствовать (S5 К1 будет owner) — UI gracefully
+Эндпоинт может ещё отсутствовать (будет owner) — UI gracefully
 деградирует на mock-snapshot для UX-демонстрации.
 
 Активация
@@ -86,7 +86,7 @@ def _mock_snapshot() -> dict[str, Any]:
     """Mock-данные resilience snapshot для UX-демонстрации.
 
     Структура совместима с будущим контрактом
-    ``GET /api/v1/admin/resilience/snapshot`` (S5 К1).
+    ``GET /api/v1/admin/resilience/snapshot``.
 
     Returns:
         Снапшот по 4 категориям resilience-блоков.

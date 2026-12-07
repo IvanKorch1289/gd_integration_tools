@@ -12,7 +12,7 @@ Per ADR-0054 §2: Vault audit-log invalidation (``secret_modified`` event)
 **Graceful degradation:** если Vault недоступен (ENV ``VAULT_ADDR`` или
 ``VAULT_TOKEN`` отсутствуют, или ``hvac`` не установлен) — registry
 возвращает ``None`` из :meth:`get` без crash'а. Caller решает: fail-open
-(pass-through) или fail-closed (401). В :class:`require_sso_auth` (W3)
+(pass-through) или fail-closed (401). В :class:`require_sso_auth`
 используется fail-closed для admin endpoints.
 
 **Concurrency:** per-tenant ``asyncio.Lock`` (как :class:`JwksCache._lock`)

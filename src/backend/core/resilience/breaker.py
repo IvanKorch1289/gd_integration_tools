@@ -156,7 +156,7 @@ class Breaker:
             yield
 
 
-# Канонический alias по PLAN.md V16 §3.2.
+# Канонический alias.
 CircuitBreaker = Breaker
 
 

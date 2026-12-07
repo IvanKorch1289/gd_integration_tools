@@ -18,7 +18,7 @@
     * ``retry_count`` — сколько раз делался retry через admin (default 0).
 
 Feature-flag:
-    ``scheduler_dlq_enabled`` (W0) — default-OFF. При False listener
+    ``scheduler_dlq_enabled`` — default-OFF. При False listener
     не регистрируется (legacy logging-only behaviour).
 
 См. также:

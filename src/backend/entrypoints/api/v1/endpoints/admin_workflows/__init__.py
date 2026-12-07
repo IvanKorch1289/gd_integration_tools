@@ -90,7 +90,7 @@ __all__ = (
 # --- Router ----------------------------------------------------------------
 
 
-# S202 audit fix: workflow lifecycle (retry/cancel/resume/trigger) — admin role required.
+# Workflow lifecycle (retry/cancel/resume/trigger) — admin role required.
 _WORKFLOWS_GUARD = Depends(require_admin((AdminRole.OPERATOR, AdminRole.SUPER_ADMIN)))
 router = APIRouter(tags=["Admin · Workflows"], dependencies=[_WORKFLOWS_GUARD])
 builder = ActionRouterBuilder(router)

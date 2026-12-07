@@ -47,7 +47,7 @@ __all__ = ("DEFAULT_FALLBACK_SPECS", "KernelSpecDiscovery")
 
 
 # Default fallback если jupyter_client не установлен — single python3
-# spec для backward compat с pre-S75 кодом.
+# spec для backward compat с legacy-кодом.
 DEFAULT_FALLBACK_SPECS: dict[str, dict[str, Any]] = {
     "python3": {
         "resource_dir": "",

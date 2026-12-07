@@ -5,7 +5,7 @@
 keeping ``lifespan`` orchestrator в ``lifecycle/__init__.py``.
 
 Scope: ТОЛЬКО ``_register_protocol_providers`` (175 LOC).
-Остальные concerns (storage, cache, resilience, v11, watchers) — W2+.
+Остальные concerns (storage, cache, resilience, v11, watchers).
 """
 
 from __future__ import annotations
@@ -163,7 +163,7 @@ async def register_protocol_providers() -> None:
         # hub — мультиплексор, полезно иметь как отдельную реализацию.
         register_provider("notifier", "hub", get_notification_hub())
         # gateway — единый фасад для services/ops/notify_actions и
-        # services/health/alert_subscriber (см. W6.3).
+        # services/health/alert_subscriber.
         register_provider("notifier", "gateway", get_gateway())
     except Exception as exc:
         app_logger.debug("Notifier registration skipped: %s", exc)

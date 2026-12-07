@@ -19,7 +19,6 @@ class ExperimentalFlags(BaseSettings):
         default=True,
         title="EventBus: единая абстракция (Kafka/RabbitMQ/NATS)",
         description=(
-            "K7 Wave 1. Owner: K7 EventBus. ETA: S2-W1. "
             "Активирует EventBusBackend ABC + 3 backend'а. "
             "default-OFF до прохождения shared protocol-тестов."
         ),
@@ -29,7 +28,6 @@ class ExperimentalFlags(BaseSettings):
         default=True,
         title="EventBus: FileWatcherSource через watchfiles.awatch",
         description=(
-            "K7 Wave 4. Owner: K7 EventBus. ETA: S2-W4. "
             "Активирует регистрацию FileWatcherSource в routes-discovery. "
             "default-OFF до подключения в reference route."
         ),
@@ -61,7 +59,6 @@ class ExperimentalFlags(BaseSettings):
         default=False,  # D-AUDIT-FIX-184-2 (2026-08-05): code matches doc
         title="OpenFeature external provider (Flagsmith)",
         description=(
-            "Sprint 7 Team T5. Owner: T5 Plugin/Platform. ETA: S7. "
             "При True FlagsmithProvider начинает резолвить feature-flag из "
             "external Flagsmith instance (per-tenant scope через "
             "EvaluationContext). При False — все resolve_* возвращают default, "
@@ -85,7 +82,6 @@ class ExperimentalFlags(BaseSettings):
         default=True,
         title="Plugin Marketplace Streamlit UI (таблица плагинов + toggle)",
         description=(
-            "K5 Wave 3. Owner: K5 DSL. ETA: S3-W3. "
             "Активирует страницу 60_Plugin_Marketplace.py — список installed plugins, "
             "фильтр по status (active/all/disabled), manifest-expander, action-toggle. "
             "default-OFF до staging-smoke + REST /api/v1/admin/plugins/* endpoints."

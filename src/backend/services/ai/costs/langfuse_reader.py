@@ -1,4 +1,4 @@
-"""LangFuse REST API reader для cost-дашборда (Wave D.5).
+"""LangFuse REST API reader для cost-дашборда.
 
 Тонкая обёртка над ``langfuse.Langfuse.fetch_traces(...)``. Аналитика
 группируется по ``route|tenant|provider`` и сортируется по убыванию

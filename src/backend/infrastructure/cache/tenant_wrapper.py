@@ -5,7 +5,7 @@
 Назначение:
     Оборачивает любой :class:`CacheBackend` (Redis/KeyDB/Memcached/Memory) и
     автоматически добавляет префикс ``tenant:{id}:`` ко всем cache-keys.
-    Это закрывает B-03 (cache poisoning) — defence-in-depth поверх PG RLS (W1).
+    Это закрывает B-03 (cache poisoning) — defence-in-depth поверх PG RLS.
 
 Поведение:
     * При наличии tenant в ContextVar — ключ ``foo`` → ``tenant:bank_a:foo``.

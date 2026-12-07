@@ -245,7 +245,7 @@ class TestSessionWindowDurable:
 
 
 class TestWatermarkFactoryAndBuilder:
-    """W14.5 DI: фабрика по конфигу + автоподхват store в RouteBuilder."""
+    """DI: фабрика по конфигу + автоподхват store в RouteBuilder."""
 
     def test_factory_returns_memory_by_default(self) -> None:
         from src.backend.core.config.services.watermark import WatermarkSettings

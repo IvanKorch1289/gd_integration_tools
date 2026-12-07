@@ -4,7 +4,7 @@
 (playwright/patchright не запускается); проверяют контракт и обработку
 ошибок (exchange.fail) каждого из 8 процессоров.
 
-S202 audit closure (D-4): каждый процессор имеет ``required_capability``
+(D-4): каждый процессор имеет ``required_capability``
 в формате ``rpa.browser.<verb>`` (per ``docs/rpa/RPA_GUIDE.md`` vocabulary).
 Capability-facade stub возвращает denied в unit-тестах, поэтому
 ``auth_check`` подменяется на no-op через ``_bypass_auth_check`` fixture.
@@ -35,7 +35,7 @@ from src.backend.dsl.engine.processors.rpa_browser import (
     WaitForProcessor,
 )
 
-# All 8 processors — bypass auth_check in unit tests (S202 audit pattern).
+# All 8 processors — bypass auth_check in unit tests (audit pattern).
 _BYPASS_AUTH_TARGETS = (
     BrowserLaunchProcessor,
     NavigateProcessor,
@@ -86,7 +86,7 @@ def _empty_exchange() -> Exchange[Any]:
     return Exchange(in_message=Message(body={}, headers={}))
 
 
-# ── required_capability round-trip (S202 audit, D-4 closure) ────────────
+# ── required_capability round-trip (audit, D-4 closure) ────────────
 
 
 @pytest.mark.unit

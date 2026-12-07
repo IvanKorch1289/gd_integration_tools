@@ -1,6 +1,6 @@
-"""Unit-тесты для REST-адаптера ``/api/v1/invocations`` (W22.2).
+"""Unit-тесты для REST-адаптера ``/api/v1/invocations``.
 
-После рефакторинга на FastAPI Depends (W22 техдолг) тесты вызывают
+После рефакторинга на FastAPI Depends (техдолг) тесты вызывают
 handler-функции с явно переданными ``invoker`` / ``registry`` —
 зависимости резолвятся через :mod:`src.core.di.dependencies`.
 """

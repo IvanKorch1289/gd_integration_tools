@@ -318,7 +318,7 @@ class SecureSettings(BaseSettingsWithLoader):
         examples=[True, False],
     )
 
-    # S204 retro-audit C-NEW-7: allowlist для MCP stdio-серверов.
+    # Retro-audit C-NEW-7: allowlist для MCP stdio-серверов.
     # ``LocalMCPClient.connect_stdio`` запускает subprocess по ``command[0]`` —
     # без allowlist это RCE-поверхность. Список содержит абсолютные пути или
     # имена в PATH. Пустой список = deny all (безопасный default).
@@ -331,7 +331,7 @@ class SecureSettings(BaseSettingsWithLoader):
         examples=["/usr/local/bin/mcp-filesystem", "/opt/mcp/servers/git-server"],
     )
 
-    # S204 retro-audit C-NEW-2: inline notebook-content — RCE-поверхность
+    # Retro-audit C-NEW-2: inline notebook-content — RCE-поверхность
     # (произвольный Python в JupyterHub kernel). Default False = deny;
     # admin явным образом включает только если доверяет всем callers с
     # capability ``jupyter.hub.run``. Registry-based notebooks остаются

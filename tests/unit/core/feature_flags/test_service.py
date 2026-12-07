@@ -85,7 +85,7 @@ def test_get_int_falls_back_to_default_on_bad_value(svc: FeatureFlagService) -> 
 def test_static_registry_replaced_after_import_is_visible(
     svc: FeatureFlagService, monkeypatch: pytest.MonkeyPatch
 ) -> None:
-    """Подмена реестра после импорта видна сервису (регресс P1-3, /35).
+    """Подмена реестра после импорта видна сервису (регресс, /35).
 
     Сервис не должен кэшировать объект ``feature_flags`` на этапе импорта:
     автофикстуры подменяют атрибут

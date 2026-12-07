@@ -9,7 +9,7 @@ maxPoolSize / ...). Все клиенты, наследующие `Infrastructur
 Коммерческий референс — MuleSoft `<pooling-profile>` element, Apache Commons
 Pool `GenericObjectPoolConfig`.
 
-См. ADR-022 и план IL1 в ``/root/.claude/plans/tidy-jingling-map.md``.
+См. ADR-022.
 """
 
 from __future__ import annotations

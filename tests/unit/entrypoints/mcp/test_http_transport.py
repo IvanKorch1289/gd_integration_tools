@@ -1,4 +1,4 @@
-"""Тесты FastMCP HTTP transport + auth middleware (Wave D.4)."""
+"""Тесты FastMCP HTTP transport + auth middleware."""
 
 from __future__ import annotations
 

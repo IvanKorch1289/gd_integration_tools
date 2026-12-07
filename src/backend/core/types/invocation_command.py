@@ -1,4 +1,4 @@
-"""DTO для контракта :class:`ActionDispatcher` (W14.1).
+"""DTO для контракта :class:`ActionDispatcher`.
 
 Перемещены из ``src.schemas.invocation`` в ``core/types`` для устранения
 зависимости ``core/interfaces`` → ``schemas`` (нарушение layer policy

@@ -12,9 +12,6 @@
 ``from src.backend.core.ai.gateway import AIGateway`` резолвится в
 subpackage. Re-export здесь сохраняет backward-compat.
 
-Migration roadmap (post-S175 #8):
-- #? tools/, prompts/, pii/, audit/ sub-modules (PipelineStepsMixin split)
-- #? Sandbox integration → :mod:`src.backend.core.ai.gateway.sandbox`
 """
 
 from __future__ import annotations

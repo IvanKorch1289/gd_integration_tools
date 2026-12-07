@@ -1,4 +1,4 @@
-"""(Roadmap V10) — unit-тесты Pydantic→protobuf адаптера.
+"""Unit-тесты Pydantic→protobuf адаптера.
 
 Покрывает:
 

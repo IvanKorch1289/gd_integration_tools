@@ -1,4 +1,4 @@
-"""Unit tests for watcher_manager (Wave B: watchfiles-based file watcher)."""
+"""Unit tests for watcher_manager (watchfiles-based file watcher)."""
 
 from __future__ import annotations
 

@@ -67,7 +67,7 @@ class FeedbackRepository(Protocol):
             tenant_id: Optional tenant filter — fail-closed per ADR-0345.
                 Compares against ``doc.metadata["tenant_id"]`` (Pydantic
                 ``AIFeedbackDoc`` has no typed tenant_id field; uses
-                ``metadata`` dict per W6.6 design).
+                ``metadata`` dict per design).
 
         Returns:
             Документ либо ``None``, если не найден OR tenant mismatch.
@@ -274,7 +274,7 @@ def _default_repository_factory() -> FeedbackRepository:
 
     Mongo-реализация (``MongoFeedbackRepository``) регистрируется в
     ``app.state.ai_feedback_repository`` через
-    ``infrastructure/application/lifecycle.py`` (W6). Этот fallback
+    ``infrastructure/application/lifecycle.py``. Этот fallback
     используется только в non-FastAPI контекстах (CLI, scripts, unit-tests).
     """
     return InMemoryFeedbackRepository()

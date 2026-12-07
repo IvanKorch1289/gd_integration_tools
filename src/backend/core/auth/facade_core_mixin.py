@@ -25,7 +25,7 @@ __all__ = ("AuthCoreMixin",)
 
 
 class AuthCoreMixin:
-    """Core auth methods mixin (M2-#1 final split).
+    """Core auth methods mixin (final split).
 
     Methods:
     - verify_request: dispatcher для всех 4 auth methods (jwt/api_key/saml/mtls)

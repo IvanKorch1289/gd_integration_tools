@@ -109,7 +109,7 @@ def register_app_state(app: FastAPI) -> None:
 
     app.state.ai_gateway = get_ai_gateway_provider()
 
-    # W22 техдолг: composition root для Invoker + ReplyChannelRegistry.
+    # Техдолг: composition root для Invoker + ReplyChannelRegistry.
     # Concrete реализация регистрируется здесь, чтобы services/execution
     # и entrypoints зависели только от Protocol через core/di.dependencies.
     from src.backend.infrastructure.messaging.invocation_replies import (

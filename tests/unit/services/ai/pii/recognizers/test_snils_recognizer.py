@@ -1,6 +1,6 @@
 """Tests for ``src.backend.services.ai.pii.recognizers.snils_recognizer``.
 
-S218: Presidio recognizer для СНИЛС с ПФР checksum-валидацией.
+Presidio recognizer для СНИЛС с ПФР checksum-валидацией.
 Алгоритм: 11 цифр, 9 серийных + 2 контрольные.
 """
 

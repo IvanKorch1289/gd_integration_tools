@@ -7,7 +7,7 @@
 * business.py: tenant_scope / cost_tracker / outbox / mask /
   compliance_labels.
 
-HumanApprovalProcessor пропущен из W28: ``approval_store`` (Any-объект)
+HumanApprovalProcessor исключён: ``approval_store`` (Any-объект)
 и ``notifier`` (callable) не сериализуются. OutboxProcessor возвращает
 ``None`` при наличии custom ``outbox_writer``.
 

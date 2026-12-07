@@ -120,7 +120,7 @@ def test_disabled_when_flag_off(monkeypatch: pytest.MonkeyPatch) -> None:
 
 
 def test_no_context_failclosed(monkeypatch: pytest.MonkeyPatch) -> None:
-    """Без активного контекста — fail-CLOSED (V22 R-V15-1).
+    """Без активного контекста — fail-CLOSED (R-V15-1).
 
     Legacy fail-open был отключён в V22 R-V15-1 (см. комментарий в
     ``activity_capability_guard.py:212``). Тест переименован + переписан:

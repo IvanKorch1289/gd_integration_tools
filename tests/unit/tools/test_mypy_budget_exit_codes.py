@@ -1,6 +1,6 @@
-"""Meta-test: mypy_budget exit codes per v6 W1 spec.
+"""Meta-test: mypy_budget exit codes per spec.
 
-Per v6 W1: «Mypy wrapper должен различать:
+ «Mypy wrapper должен различать:
 - type errors (exit 1),
 - tool failure (exit 2),
 - environment failure (exit 3),
@@ -30,7 +30,7 @@ def module_under_test():
 
 
 class TestMypyBudgetExitCodes:
-    """Per v6 W1: 4 distinct exit codes for distinct failure modes."""
+    """4 distinct exit codes for distinct failure modes."""
 
     def test_exit_0_on_success(self, module_under_test, monkeypatch) -> None:
         """Ошибки в пределах baseline → exit 0.

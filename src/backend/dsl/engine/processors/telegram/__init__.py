@@ -1,4 +1,4 @@
-"""Telegram DSL процессоры (W15.3).
+"""Telegram DSL процессоры.
 
 Публичный re-export::
 

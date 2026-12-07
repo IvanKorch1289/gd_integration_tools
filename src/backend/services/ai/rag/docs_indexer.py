@@ -160,7 +160,7 @@ class InMemoryQdrantFallback:
 class DocsIndexer:
     """Ingest project markdown docs → Qdrant → RAG search.
 
-    Per v15 §10 W5: CLAUDE.md, .claude/CLAUDE.md, docs/users/*.md,
+    CLAUDE.md, .claude/CLAUDE.md, docs/users/*.md,
     docs/devs/*.md → Qdrant collection ``project_docs`` (default).
 
     Idempotent: chunk id = sha256(content)[:16] — повторный ingest не

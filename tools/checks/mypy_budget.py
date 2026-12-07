@@ -4,7 +4,7 @@
 ``MAX_MYPY_ERRORS`` или сохранённого ratcheting baseline. С ``--ratchet``
 обновляет ``.baselines/mypy.json`` только новым меньшим значением.
 
-Per v6 W1: различает 4 exit codes:
+ Различает 4 exit codes:
 
 - ``0`` — OK (errors <= max и baseline).
 - ``1`` — type errors (errors > max или errors > baseline).

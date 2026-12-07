@@ -132,7 +132,7 @@ class DurableSubscriberProcessor(BaseProcessor):
 
     async def process(self, exchange: Exchange[Any], context: ExecutionContext) -> None:
         """Метод process (см. signature)."""
-        # ADR-0305/P3-12: admission control + graceful degradation.
+        # ADR-0305: admission control + graceful degradation.
         try:
             from src.backend.core.async_utils.deadline_budget import (
                 DeadlineExpiredError,

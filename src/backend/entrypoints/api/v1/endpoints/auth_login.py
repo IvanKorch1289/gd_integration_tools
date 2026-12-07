@@ -58,7 +58,7 @@ AuthMethodLiteral = Literal["password", "ldap"]
 
 
 class StepUpTokenResponse(BaseModel):
-    """Ответ ``POST /auth/step-up-request`` (B-04 completion, M6-#3)."""
+    """Ответ ``POST /auth/step-up-request`` (B-04 completion)."""
 
     step_up_token: str = Field(
         ..., description="Кладётся в X-Step-Up-Token для POST /auth/login."

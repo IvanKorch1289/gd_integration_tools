@@ -30,7 +30,7 @@ def _make_request(workflow_id: str = "wf-1") -> AIRequest:
 
 
 class TestS209FailClosed:
-    """S209: пустые whitelist+blacklist → deny-all by default."""
+    """Пустые whitelist+blacklist → deny-all by default."""
 
     def test_empty_lists_no_optin_raises(self) -> None:
         """Default: empty lists без allow_all_tools → ToolPolicyViolationError."""

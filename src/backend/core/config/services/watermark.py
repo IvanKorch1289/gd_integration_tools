@@ -17,7 +17,7 @@ __all__ = ("WatermarkSettings", "watermark_settings")
 
 
 class WatermarkSettings(BaseSettingsWithLoader):
-    """Конфигурация бэкенда :class:`WatermarkStore` (W14.5).
+    """Конфигурация бэкенда :class:`WatermarkStore`.
 
     Поля:
 

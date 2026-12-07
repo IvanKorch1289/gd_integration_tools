@@ -1,4 +1,4 @@
-"""Тесты /admin/ai-costs (Wave D.5)."""
+"""Тесты /admin/ai-costs."""
 
 from __future__ import annotations
 

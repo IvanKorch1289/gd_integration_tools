@@ -6,10 +6,9 @@ identity (для backward-compat).
 
 Note:
 
-* Это pilot для batch_processor — следующие процессоры (strangler_fig,
-  data_lineage, plan_execute, reflection_loop, router_specialist,
-  event_store, idp_pipeline) будут мигрированы в Phase 1B/C отдельными
-  коммитами (см. ADR-0313 roadmap).
+* Остальные процессоры (strangler_fig, data_lineage, plan_execute,
+reflection_loop, router_specialist, event_store, idp_pipeline)
+мигрированы позже отдельными коммитами (ADR-0313, ADR-0314, ADR-0315).
 """
 
 from __future__ import annotations

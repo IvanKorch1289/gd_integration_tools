@@ -1,4 +1,4 @@
-"""v6 W3.2 contract test (5/6) — RedisIngestStateStore.list_recent tenant isolation.
+"""contract test (5/6) — RedisIngestStateStore.list_recent tenant isolation.
 
 Per v6 §10 W3 spec: «Для каждого USER_DATA callsite — negative
 cross-tenant test».

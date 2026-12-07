@@ -1,4 +1,4 @@
-"""Тесты IngestStateStore (Wave D.2)."""
+"""Тесты IngestStateStore."""
 
 from __future__ import annotations
 

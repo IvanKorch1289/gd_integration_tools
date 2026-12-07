@@ -228,7 +228,7 @@ class CardTokenizeProcessor(BaseProcessor):
         Production: заменить на PCI-DSS vault FF1/FF3 encryption.
         Генерируем cryptographically secure digit string с BIN prefix.
 
-        S202 audit fix: использует ``secrets.randbelow(10)`` чтобы получить
+        Использует ``secrets.randbelow(10)`` чтобы получить
         digits вместо hex chars (0-9 + a-f), которые ломали PAN validation
         в downstream системах.
         """
@@ -247,7 +247,7 @@ class CardTokenizeProcessor(BaseProcessor):
         return self._format_preserving_token(pan, "")
 
     async def _store_mapping(self, token_id: str, pan: str, token: str) -> None:
-        """Store token→PAN mapping (S202 audit fix).
+        """Store token→PAN mapping (audit fix).
 
         Раньше был stub ``pass`` — token возвращался без backing mapping,
         делая detokenization невозможной. Теперь persist через

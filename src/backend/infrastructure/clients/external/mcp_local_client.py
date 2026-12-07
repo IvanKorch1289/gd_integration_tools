@@ -27,7 +27,7 @@ class LocalMCPClient:
     async def connect_stdio(self, command: list[str]) -> None:
         """Подключение через stdio (subprocess).
 
-        S204 retro-audit C-NEW-7: ``command[0]`` валидируется против
+        Retro-audit C-NEW-7: ``command[0]`` валидируется против
         ``secure_settings.mcp_stdio_allowed_commands``. Пустой allowlist =
         deny all (fail-closed). Логируется hash команды, а не args.
         """

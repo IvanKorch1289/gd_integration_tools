@@ -24,7 +24,7 @@ __all__ = ("router",)
 
 logger = get_logger("entrypoints.admin_capabilities")
 
-# S202 audit fix: require admin role
+# Require admin role
 _ADMIN_GUARD_READ = Depends(
     require_admin((AdminRole.OPERATOR, AdminRole.READ_ONLY, AdminRole.SUPER_ADMIN))
 )

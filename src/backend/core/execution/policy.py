@@ -1,6 +1,6 @@
-"""ExecutionPolicy — единая typed модель execution governance (audit W8).
+"""ExecutionPolicy — единая typed модель execution governance.
 
-Per 25.09 audit W8: «Объединить политики, сейчас распределённые по
+Per audit 25.09: «Объединить политики, сейчас распределённые по
 middleware/processors/services»:
 
     text
@@ -138,7 +138,7 @@ class CompensationPolicy(BaseModel):
 
 
 class ExecutionPolicy(BaseModel):
-    """Unified execution policy (audit W8).
+    """Unified execution policy.
 
     Поля соотнесены с audit spec:
     - tenant_scope: TenantScope
@@ -162,7 +162,7 @@ class ExecutionPolicy(BaseModel):
 
     model_config = ConfigDict(extra="forbid", frozen=True)
 
-    # Per audit W8 fields:
+    # Fields:
     tenant_scope: TenantScope = TenantScope.GLOBAL
     timeout_budget: int = Field(default=30, ge=1, le=3600)  # seconds
     retry_budget: RetryBudget = Field(default_factory=RetryBudget)
@@ -180,8 +180,8 @@ class ExecutionPolicy(BaseModel):
     def default(cls) -> "ExecutionPolicy":
         """Default policy для system-wide non-tenant-scoped actions.
 
-        Per audit W8: «Одна policy одинаково применяется REST/MQ/Temporal/RPA».
-        Default values соответствуют baseline для большинства actions.
+        «Одна policy одинаково применяется REST/MQ/Temporal/RPA».
+                Default values соответствуют baseline для большинства actions.
         """
         return cls()
 
@@ -198,7 +198,7 @@ class ExecutionPolicy(BaseModel):
     def sensitive_pii_action(cls) -> "ExecutionPolicy":
         """Strict policy для sensitive PII actions (audit, redact, log).
 
-        Per audit W8: «data_classification: pii | sensitive_pii».
+        «data_classification: pii | sensitive_pii».
         """
         return cls(
             tenant_scope=TenantScope.TENANT,

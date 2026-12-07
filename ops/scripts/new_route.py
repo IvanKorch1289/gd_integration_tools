@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Scaffold generator for new light route (MINIMAX W10 DX).
+"""Scaffold generator for new light route (MINIMAX DX).
 
 Создаёт `routes/<name>/` (V11.1a «лёгкий плагин»):
 - ``route.toml``     — манифест (name/version/capabilities/feature_flag/slo);

@@ -1,8 +1,8 @@
-"""Kubernetes probes: liveness, readiness, startup, components (W26.2).
+"""Kubernetes probes: liveness, readiness, startup, components.
 
 Эндпоинты без аутентификации для оркестратора контейнеров.
 
-Семантика по правилам W26 (см. ADR-036):
+Семантика по правилам (см. ADR-036):
 
 * ``/liveness`` — process-only. 200 пока процесс жив. Не вызывает БД,
   Redis или иные внешние зависимости — иначе K8s рестартит контейнер
@@ -19,7 +19,6 @@
 """
 
 from __future__ import annotations
-
 
 from datetime import UTC, datetime
 from typing import Any

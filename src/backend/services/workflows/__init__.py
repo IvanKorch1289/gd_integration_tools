@@ -1,4 +1,4 @@
-"""Service-слой workflow-orchestration (Wave D.2 / ADR-045).
+"""Service-слой workflow-orchestration (ADR-045).
 
 `WorkflowFacade` оборачивает `WorkflowBackend` Protocol с
 capability-gate проверкой (`workflow.start` / `workflow.signal`),

@@ -127,7 +127,7 @@ class LiteLLMGateway:
         return litellm
 
     def _select_cost_callback(self) -> Any:
-        """Wave D.5: LangFuse как primary cost-tracker если включён."""
+        """LangFuse как primary cost-tracker если включён."""
         try:
             from src.backend.core.config.ai_stack import langfuse_settings
         except Exception as _:

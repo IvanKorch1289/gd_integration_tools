@@ -92,7 +92,7 @@ class LLMResult:
 
 # ── PydanticAI Model adapter ──────────────────────────────
 #
-# Per master prompt v8 P1-5: "implement full pydantic_ai.models.Model
+# "implement full pydantic_ai.models.Model
 # Protocol (missing request/request_stream)".
 #
 # LiteLLMModelAdapter wraps the existing LiteLLMGateway и
@@ -175,7 +175,7 @@ class PydanticAIClient:
         except (AttributeError, TypeError, ValueError) as exc:
             # Metrics registration is best-effort — не должен ломать init клиента.
             # Раньше except Exception: pass — скрывал TypeError при None
-            # metrics_registry (V22 K-OP-1).
+            # metrics_registry.
             logger.debug("PydanticAIClient metrics registration failed: %s", exc)
 
     # ── public API ─────────────────────────────────────────────────────────
@@ -212,7 +212,7 @@ class PydanticAIClient:
 
         """
         if stream:
-            # Fail-fast (S210 fix, REPORT.md gap #3): нельзя валиться на 100-ой
+            # Fail-fast (REPORT.md gap #3): нельзя валиться на 100-ой
             # строке метода после дорогих setup-вызовов. Caller получит
             # ошибку ДО любых side-effects (logger emit, feature-flag check).
             raise NotImplementedError(
@@ -307,7 +307,7 @@ class PydanticAIClient:
 
                 return LLMResult(
                     content=content,
-                    structured=None,  # structured output в W2
+                    structured=None,  # fallback не возвращает structured output
                     tokens_prompt=tokens_prompt,
                     tokens_completion=tokens_completion,
                     cost_usd=0.0,  # cost tracking через LiteLLM callback

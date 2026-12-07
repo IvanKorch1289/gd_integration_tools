@@ -1,4 +1,4 @@
-"""(Roadmap V10) — unit-тесты ``tools/codegen_proto.py`` CLI.
+"""Unit-тесты ``tools/codegen_proto.py`` CLI.
 
 Покрывает:
 

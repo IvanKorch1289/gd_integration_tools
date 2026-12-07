@@ -8,7 +8,7 @@
 * rpa_banking.py (5): citrix / terminal_3270 / appium_mobile /
   email_driven / keystroke_replay.
 
-Все builder-методы существовали до W30 — добавлен только ``to_spec()``.
+Все builder-методы уже существовали — добавлен только ``to_spec()``.
 
 Замечания по контракту:
 
@@ -17,7 +17,7 @@
 * ``ShellExecProcessor.allowed_commands`` хранится как ``set`` —
   ``to_spec`` отдаёт ``sorted(list(...))`` для детерминизма.
 * ``encrypt`` / ``decrypt`` сохраняют ключ как literal в YAML — для
-  production нужны SecretRef-маркеры (см. W28 секрет-note в audit.md).
+  production нужны SecretRef-маркеры (см. секрет-note в audit.md).
 """
 
 from __future__ import annotations

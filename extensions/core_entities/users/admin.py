@@ -1,7 +1,7 @@
 """UserAdmin для модели User.
 
 Moved from src/backend/utilities/admin_panel/users.py
-to extensions/core_entities/users/admin.py per master prompt v8 P2-10.
+to extensions/core_entities/users/admin.py.
 """
 
 from sqladmin import ModelView

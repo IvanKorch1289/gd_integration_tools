@@ -50,7 +50,7 @@ class CoreDispatchMixin:
         timeout: float | None = None,
         correlation_id: str | None = None,
     ) -> RouteBuilder:
-        """Вызывает action через :class:`Invoker` (W22) с заданным режимом.
+        """Вызывает action через :class:`Invoker` с заданным режимом.
 
         В отличие от :meth:`dispatch_action`, поддерживает шесть режимов
         (``sync``/``async-api``/``async-queue``/``deferred``/``background``/

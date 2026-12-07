@@ -14,7 +14,7 @@ from __future__ import annotations
 
 from typing import TYPE_CHECKING as TYPE_CHECKING
 
-"""PipelineStepsMixin для :class:`AIGateway` (S38 P1.1b, v9 P1 split).
+"""PipelineStepsMixin для :class:`AIGateway` (v9 P1 split).
 
 Извлечено из ``core/ai/gateway.py`` в рамках T-P1.1b (v9 P1 God-объекты
 split, Variant C mixin, maximal scope) для уменьшения god-файла

@@ -1,4 +1,4 @@
-"""Admin endpoints для runtime управления feature-flags (Sprint 16 Wave 9, CP-15).
+"""Admin endpoints для runtime управления feature-flags (CP-15).
 
 Эндпоинты:
     * ``GET /admin/feature-flags`` — снимок всех runtime overrides
@@ -37,7 +37,7 @@ __all__ = ("router",)
 
 _logger = get_logger("entrypoints.api.v1.admin.feature_flags")
 
-# S202 audit fix: feature flags runtime override — production-critical.
+# Feature flags runtime override — production-critical.
 _FEATURE_FLAGS_GUARD = Depends(
     require_admin((AdminRole.OPERATOR, AdminRole.SUPER_ADMIN))
 )

@@ -1,6 +1,6 @@
 """Region health checker.
 
-Extracted from region_routing.py per master prompt v8 P2-6:
+Extracted from region_routing.py:
 "split region_router.py into region_router.py + region_health.py +
 region_selector.py per Strategy pattern".
 

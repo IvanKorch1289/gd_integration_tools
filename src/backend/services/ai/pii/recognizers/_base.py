@@ -1,10 +1,10 @@
-r"""Base class для PII recognizer'ов (S218).
+r"""Base class для PII recognizer'ов.
 
 ADR-018 PII layer: 8 recognizers в ``services/ai/pii/recognizers/`` следуют
 единому паттерну — class attributes (PATTERNS, CONTEXT) + ``__init__``
 конструирующий ``PatternRecognizer``. Этот base class выносит boilerplate.
 
-Пример (S218 — после refactor)::
+Пример::
 
     class InnRecognizer(RegexPiiRecognizer):
         SUPPORTED_ENTITY = "INN_RU"

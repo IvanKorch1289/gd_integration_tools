@@ -1,6 +1,6 @@
 """Базовая настройка OpenTelemetry TracerProvider + MeterProvider + Propagators.
 
-К2 W1: установка единого ``TracerProvider`` с резервным
+Установка единого ``TracerProvider`` с резервным
 ``ConsoleSpanExporter`` и composite-propagator из W3C TraceContext + B3
 (если установлен ``opentelemetry-propagator-b3``).
 

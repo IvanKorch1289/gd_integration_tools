@@ -80,7 +80,7 @@ class TestSprint19DXFlagsComposition:
         from src.backend.core.config.features import FeatureFlags
 
         mro_names = [c.__name__ for c in FeatureFlags.__mro__]
-        # 9DXFlags must be in MRO alongside its parallel siblings
+        # Sprint19DXFlags must be in MRO alongside its parallel siblings
         # (_k2, _ai) and earlier splits.
         for cls in (
             "Sprint19DXFlags",

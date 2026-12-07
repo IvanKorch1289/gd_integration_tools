@@ -103,7 +103,7 @@ class FilteredDirectoryScanProcessor(BaseProcessor):
             if not root.exists():
                 return []
             results: list[str] = []
-            # Safety cap: prevent OOM/hang on large trees (P0-1 fix)
+            # Safety cap: prevent OOM/hang on large trees
             for path in root.glob(self.pattern):
                 if len(results) >= self.max_results:
                     _rpa_logger.warning(
@@ -155,7 +155,7 @@ class FilteredDirectoryScanProcessor(BaseProcessor):
             # Не ломаем directory_scan при недоступности RequestContext.
             pass
 
-        # Timeout protection (P0-1 fix)
+        # Timeout protection
         try:
             files = await asyncio.wait_for(
                 asyncio.to_thread(_scan, safe_directory), timeout=effective_timeout

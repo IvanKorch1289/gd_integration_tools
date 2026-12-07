@@ -116,7 +116,7 @@ def _sign(artifact_path: Path, key_path: Path) -> None:
 def main() -> None:
     """Точка входа CLI: разбор аргументов и запуск подписания артефакта."""
     parser = argparse.ArgumentParser(
-        description="cosign artifact signing для supply-chain CI gate (K1 S3 W3)."
+        description="cosign artifact signing для supply-chain CI gate."
     )
     parser.add_argument(
         "--artifact",

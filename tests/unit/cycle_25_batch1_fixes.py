@@ -1,4 +1,4 @@
-"""Unit-тесты для batch 1 фиксов (I1, I2, W4, S1, D6).
+"""Unit-тесты для batch 1 фиксов (I1, I2, D6).
 
 Self-contained — does NOT import modules with chain deps.
 Tests the LOGIC of each fix.

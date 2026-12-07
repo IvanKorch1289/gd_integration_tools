@@ -1,7 +1,7 @@
 """LocalProcessScaler — Granian SIGUSR1 fork-worker scaler (D).
 
 Назначение:
-    Process-level автоскалирование Granian (V15 R-V15-10 уровень 1).
+    Process-level автоскалирование Granian (R-V15-10 уровень 1).
     SIGUSR1 → fork нового worker'а, SIGUSR2 → graceful-shutdown worker'а.
     При отсутствии Granian (dev_light) — NoOp fallback с WARNING.
 

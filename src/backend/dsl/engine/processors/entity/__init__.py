@@ -11,8 +11,8 @@ Modules:
 - :mod:`delete` — :class:`EntityDeleteProcessor`
 - :mod:`list` — :class:`EntityListProcessor`
 
-Ponytail: Phase 1 = re-export из legacy godfile (zero-risk).
-Phase 2 = физическое разделение в thematic files.
+Ponytail: сначала re-export из legacy godfile (zero-risk), затем
+физическое разделение в thematic files.
 
 Backward-compat:
     ``from src.backend.dsl.engine.processors.entity import X``
@@ -21,7 +21,7 @@ Backward-compat:
 
 from __future__ import annotations
 
-# Phase 1: re-export из legacy godfile (этот sprint)
+# Re-export из legacy godfile
 from src.backend.dsl.engine.processors.entity._legacy import (
     _BaseEntityProcessor as _BaseEntityProcessor,
 )

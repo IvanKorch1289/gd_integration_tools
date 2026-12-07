@@ -48,7 +48,7 @@ def test_glob_blacklist_blocks_nested_namespace() -> None:
 def test_glob_blacklist_allows_non_matching() -> None:
     """Blacklist ``fs.*`` — tool ``db.read`` НЕ blocked (different ns).
 
-    (agent audit S209 follow-up): S209 added
+    Аудит добавил
     ``ToolsSpec.allow_all_tools: bool = False`` default for security
     hardening. Tests must explicitly opt-in via ``allow_all_tools=True``
     to preserve the "empty policy = allow all" backward-compat intent.
@@ -90,9 +90,9 @@ def test_glob_brackets_range() -> None:
 def test_no_whitelist_no_blacklist_allows_all() -> None:
     """Backward-compat: empty whitelist + empty blacklist → allow any tool.
 
-    (agent audit S209 follow-up): explicit ``allow_all_tools=True``
-    needed to preserve legacy "no policy = allow all" semantic. Without
-    it (S209 hardening default), deny by default for security.
+    Deny-all default требует явного ``allow_all_tools=True``,
+    чтобы сохранить legacy-семантику
+    "no policy = allow all". Без него — deny по умолчанию (security).
     """
     spec = ToolsSpec(allow_all_tools=True)
     assert check_tool_allowed("any.tool", spec) is True

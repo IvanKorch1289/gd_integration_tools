@@ -170,7 +170,7 @@ async def run_hub_notebook(
         # Явный путь — без обращения к реестру
         actual_path = notebook_path_override
     elif notebook_content is not None:
-        # S204 retro-audit C-NEW-2: inline notebook (multipart upload, base64 в
+        # Retro-audit C-NEW-2: inline notebook (multipart upload, base64 в
         # SOAP/GraphQL) — выполняет произвольный Python в Hub kernel. Требуем
         # явного admin-opt-in через secure_settings.jupyter_inline_content_enabled.
         # Default False = deny (fail-closed). Registry-based notebooks остаются
