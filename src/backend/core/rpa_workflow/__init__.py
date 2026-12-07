@@ -33,7 +33,7 @@
 
     # Workflow.
     run = await wf.start(workflow_id="payment-flow")
-    state = await wf.run_step(run, "navigate", navigate_fn)
+    checkpoint = await wf.run_step(run, "navigate")  # шаг выполняет сам скрипт
     await wf.pause(run, reason="MFA required")
     # ... operator action ...
     await wf.resume(run)

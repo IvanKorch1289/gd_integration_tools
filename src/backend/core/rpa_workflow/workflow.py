@@ -83,7 +83,10 @@ class RPAWorkflow:
         screenshot_path: str | None = None,
         data: dict[str, Any] | None = None,
     ) -> Checkpoint:
-        """Execute a step + create checkpoint."""
+        """Создаёт checkpoint шага и добавляет его в ``run.checkpoints``.
+
+        Сам шаг выполняет вызывающий: ``step_fn`` не вызывается.
+        """
         import time
 
         if run.state not in (RPAState.RUNNING, RPAState.PAUSED):
