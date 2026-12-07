@@ -17,9 +17,9 @@ Each step is wrapped in ``try/except`` to ensure startup is **best-effort**:
 only hard failures (DI registry broken, etc.) propagate. Missing optional
 deps (aioboto3, asyncssh, OTel, Sentry) log a warning and continue.
 
-The original ``_register_outbox_dispatcher()`` (cutover) lives here
-and is re-exported from ``lifespan.py`` for backward compatibility
-(existing test ``test_outbox_dispatcher_cutover.py`` references it).
+``_register_outbox_dispatcher()`` (cutover) объявлена в ``outbox_setup.py``;
+здесь она реэкспортирована под старым именем, ``lifespan.py`` реэкспортирует
+её отсюда для backward compatibility.
 """
 
 from __future__ import annotations
@@ -28,6 +28,9 @@ import asyncio
 from typing import TYPE_CHECKING
 
 from src.backend.core.logging import get_logger
+from src.backend.plugins.composition.lifecycle.outbox_setup import (
+    register_outbox_dispatcher as _register_outbox_dispatcher,
+)
 
 if TYPE_CHECKING:
     from fastapi import FastAPI
@@ -43,7 +46,7 @@ __all__ = ("_register_outbox_dispatcher", "run_startup")
 
 
 # ─────────────────────────────────────────────────────────────────────────────
-# Outbox dispatcher cutover — moved from lifespan.py
+# EventBus
 # ─────────────────────────────────────────────────────────────────────────────
 
 
@@ -78,129 +81,6 @@ async def _start_event_bus(app: FastAPI) -> None:
         _logger.info("EventBus started on %s", settings.redis.redis_url_masked)
     except BaseException as exc:
         _logger.warning("EventBus startup skipped: %s", exc)
-
-
-async def _register_outbox_dispatcher(app: FastAPI) -> None:
-    """Outbox dispatcher cutover: legacy worker ↔ new dispatcher.
-
-    Под feature flag-ом ``outbox_settings.enabled`` (default OFF):
-
-    * **False** (default) → ``start_outbox_worker()`` (legacy APScheduler,
-      не multi-instance safe, см. ``outbox_worker.py``).
-    * **True** → ``start_outbox_dispatcher()`` (multi-instance
-      safe через ``claim_pending`` с advisory lock + FOR UPDATE SKIP LOCKED).
-
-    Adapter-ы (claim_pending → OutboxEvent, OutboxEvent → mark_sent)
-    инкапсулированы внутри этой функции. ``_outbox_msg_id`` кодируется
-    в ``correlation_id`` (формат ``outbox_msg_id:<N>``) для ack-mapping.
-
-    **NB**: исключения НЕ raise'ятся наружу — outbox не блокирует
-    startup (best-effort), аналогично legacy поведению.
-    """
-    try:
-        from src.backend.core.config.services.outbox import outbox_settings
-
-        if outbox_settings.enabled:
-            # Новый OutboxDispatcher path (multi-instance safe).
-            # Worker ID: HOSTNAME env (K8s pod name) → socket.gethostname()
-            import os as _os
-            import socket as _socket
-            from collections.abc import Sequence as _Sequence
-            from uuid import uuid4
-
-            from src.backend.core.messaging.outbox import FakeOutbox, OutboxEvent
-            from src.backend.infrastructure.messaging.outbox.lifecycle import (
-                start_outbox_dispatcher,
-            )
-            from src.backend.infrastructure.repositories import outbox as outbox_repo
-            from src.backend.infrastructure.workflow.outbox_worker import _publish
-
-            _worker_id = _os.environ.get("HOSTNAME") or _socket.gethostname()
-
-            def _topic_to_transport(topic: str) -> str:
-                """``kafka:orders.created`` → ``kafka`` для OutboxEvent.transport."""
-                if ":" in topic:
-                    proto = topic.split(":", 1)[0].lower()
-                    if proto in ("kafka", "rabbit", "redis", "nats", "http"):
-                        return proto
-                return "kafka"  # default (legacy worker)
-
-            async def _pending_source(limit: int) -> _Sequence[OutboxEvent]:
-                """Adapter: claim_pending → OutboxEvent list.
-
-                Использует claim_pending (advisory lock +
-                FOR UPDATE SKIP LOCKED) → multi-instance safe.
-                Кодирует ``outbox_msg_id:<N>`` в ``correlation_id``
-                для последующего ack (OutboxEvent не имеет ``id``/``headers``).
-                """
-                msgs = await outbox_repo.claim_pending(
-                    limit=limit, worker_id=_worker_id
-                )
-                result: list[OutboxEvent] = []
-                for m in msgs:
-                    # Prefer original correlation_id from headers;
-                    # else use the outbox_msg_id marker (для ack).
-                    original_cid = (m.headers or {}).get("correlation_id")
-                    cid = original_cid or f"outbox_msg_id:{m.id}"
-                    result.append(
-                        OutboxEvent(
-                            event_id=uuid4().hex,
-                            transport=_topic_to_transport(m.topic),
-                            action=m.topic,
-                            payload=m.payload,
-                            correlation_id=cid,
-                        )
-                    )
-                return result
-
-            async def _ack(event: OutboxEvent) -> None:
-                """Adapter: OutboxEvent → mark_sent (по ``correlation_id``).
-
-                Приоритет: если ``correlation_id`` начинается с
-                ``outbox_msg_id:`` — это marker, ack по msg.id.
-                Иначе (original CID) — нет msg.id, skip ack (safety).
-                """
-                cid = event.correlation_id or ""
-                if cid.startswith("outbox_msg_id:"):
-                    raw_id = cid.removeprefix("outbox_msg_id:")
-                    try:
-                        await outbox_repo.mark_sent(int(raw_id))
-                    except ValueError, TypeError:
-                        return
-
-            async def _deliverer(event: OutboxEvent) -> None:
-                """Adapter: reuse legacy ``_publish`` (K8/F2)."""
-                await _publish(
-                    event.action,
-                    event.payload,
-                    {"correlation_id": event.correlation_id or ""},
-                )
-
-            await start_outbox_dispatcher(
-                app=app,
-                backend=FakeOutbox(),
-                pending_source=_pending_source,
-                ack=_ack,
-                deliverer=_deliverer,
-            )
-            _logger.info(
-                "OutboxDispatcher started (worker_id=%s, outbox_settings.enabled=True)",
-                _worker_id,
-            )
-        else:
-            # Legacy APScheduler worker (default, backwards-compat).
-            from src.backend.infrastructure.workflow.outbox_worker import (
-                start_outbox_worker,
-            )
-
-            start_outbox_worker(interval_seconds=5, batch_size=100)
-            _logger.info(
-                "Legacy outbox worker registered (outbox_settings.enabled=False)."
-            )
-    except Exception as exc:
-        # Outbox-worker не критичен для базовой работоспособности
-        # (например, dev_light без RabbitMQ) — startup продолжается.
-        _logger.warning("Outbox worker registration skipped: %s", exc)
 
 
 # ─────────────────────────────────────────────────────────────────────────────

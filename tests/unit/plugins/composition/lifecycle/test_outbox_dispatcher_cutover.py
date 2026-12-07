@@ -357,6 +357,51 @@ async def test_cutover_dispatcher_path_when_enabled(
 
 
 @pytest.mark.asyncio
+async def test_ack_marks_row_sent_when_message_has_real_correlation_id(
+    enable_dispatcher: None, mock_lifespan_logger: MagicMock
+) -> None:
+    """Ack определяет id строки по отдельному полю, а не по ``correlation_id``.
+
+    Функция регистрации на startup должна быть той же, что в ``outbox_setup.py``
+    (исправление ack + фабрика DLQ-сессий). В startup.py оставалась старая
+    копия: при реальном ``correlation_id`` маркер ``outbox_msg_id:`` не
+    проставлялся, ``mark_sent`` не вызывался, lease истекал — и событие
+    доставлялось бесконечно, а DLQ попадал в общую таблицу ``outbox_messages``.
+    """
+    from types import SimpleNamespace
+
+    # Настоящий namespace вместо MagicMock: атрибут state существует, только если его выставили.
+    app = SimpleNamespace(state=SimpleNamespace())
+    msg = SimpleNamespace(
+        id=41,
+        topic="kafka:orders.created",
+        payload={"n": 1},
+        headers={"correlation_id": "req-777"},
+    )
+    with (
+        patch(
+            "src.backend.infrastructure.messaging.outbox.lifecycle.start_outbox_dispatcher",
+            new=AsyncMock(),
+        ) as dispatcher,
+        patch(
+            "src.backend.infrastructure.repositories.outbox.claim_pending",
+            new=AsyncMock(return_value=[msg]),
+        ),
+        patch(
+            "src.backend.infrastructure.repositories.outbox.mark_sent", new=AsyncMock()
+        ) as mark_sent,
+    ):
+        await _lifespan._register_outbox_dispatcher(app)
+
+        kwargs = dispatcher.await_args.kwargs
+        events = await kwargs["pending_source"](10)
+        assert events[0].correlation_id == "req-777"
+        await kwargs["ack"](events[0])
+        mark_sent.assert_awaited_once_with(41)
+    assert callable(app.state.outbox_dlq_session_factory)
+
+
+@pytest.mark.asyncio
 async def test_cutover_legacy_worker_exception_does_not_raise(
     fresh_app: MagicMock, disable_dispatcher: None, mock_lifespan_logger: MagicMock
 ) -> None:
