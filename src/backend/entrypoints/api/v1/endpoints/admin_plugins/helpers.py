@@ -42,7 +42,9 @@ def _check_flag_enabled() -> None:
 def _get_plugin_registry() -> Any:
     """Возвращает PluginRegistry/PluginLoader, если доступен.
 
-    При недоступности возвращает None — эндпоинты используют mock.
+    Реестр с методами ``list_all``/``get``/``activate``/``deactivate`` не подключён:
+    ``PluginLoader`` не имеет ``get_instance``, поэтому всегда возвращается ``None``,
+    и эндпоинты отдают демонстрационные данные (``_mock_plugins``).
 
     D-AUDIT-11401 fix: канонический путь
     src.backend.services.plugins.loader (НЕ src.backend.core.
@@ -53,6 +55,10 @@ def _get_plugin_registry() -> Any:
 
         get_instance = getattr(PluginLoader, "get_instance", None)
         if get_instance is None:  # ponytail: нет singleton-фабрики → mock fallback
+            logger.warning(
+                "Admin plugins API отдаёт демонстрационные данные: реестр плагинов "
+                "с list_all/get/activate/deactivate не подключён"
+            )
             return None
         return get_instance()
     except ImportError, AttributeError, RuntimeError:
