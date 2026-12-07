@@ -10,6 +10,8 @@
 7. ``ShellProcessor`` (rpa/system.py) — narrow `timeout_seconds` + admission.
 8. ``TerminalExecProcessor`` (rpa/system.py) — narrow `timeout` + admission.
 9. ``FilteredDirectoryScanProcessor`` (rpa/operations/filtereddirectoryscanprocessor.py) — narrow + admission.
+10. ``FileWatchProcessor`` (rpa/operations/filewatchprocessor.py) — narrow ``timeout`` + admission.
+11. ``ImageOcrProcessor`` (rpa/operations/imageocrprocessor.py) — narrow ``_timeout`` + admission.
 
 Паттерн тестов (для каждого):
 - Без deadline → legacy path.
@@ -22,7 +24,11 @@
 from __future__ import annotations
 
 import asyncio
+import io
+import time
+from pathlib import Path
 from typing import Any
+from unittest.mock import AsyncMock
 
 import pytest
 
@@ -513,3 +519,128 @@ class TestInvokeWorkflowDeadline:
             assert ex.error is None or "deadline" in (ex.error or "").lower()
         finally:
             clear_request_context(token)
+
+
+# ============================================================================
+# 10. FileWatchProcessor (rpa/operations/filewatchprocessor.py)
+# ============================================================================
+
+
+class TestFileWatchDeadline:
+    """``FileWatchProcessor.timeout`` сужается через deadline budget."""
+
+    @pytest.mark.asyncio
+    async def test_expired_budget_admission_control(
+        self, tmp_path: Path, monkeypatch: pytest.MonkeyPatch
+    ) -> None:
+        """Budget expired → exchange.fail без запуска наблюдателя и без ожидания."""
+        from src.backend.dsl.engine.processors.rpa.operations.filewatchprocessor import (
+            FileWatchProcessor,
+        )
+
+        monkeypatch.setenv("DSL_ALLOWED_PATHS", str(tmp_path))
+        proc = FileWatchProcessor(directory=str(tmp_path), timeout=6.0)
+        proc.auth_check = AsyncMock(return_value=True)
+        budget = DeadlineBudget(
+            deadline_ts=time.monotonic() - 1.0, original_timeout=1.0
+        )
+        token = _bind_ctx(budget)
+        try:
+            ex = _make_exchange()
+            await proc.process(ex, ExecutionContext())
+        finally:
+            clear_request_context(token)
+        assert ex.error is not None
+        assert "deadline" in ex.error.lower()
+
+    @pytest.mark.asyncio
+    async def test_active_budget_narrows_wait(
+        self, tmp_path: Path, monkeypatch: pytest.MonkeyPatch
+    ) -> None:
+        """Остаток бюджета меньше таймаута шага → ждём не дольше остатка."""
+        from src.backend.dsl.engine.processors.rpa.operations.filewatchprocessor import (
+            FileWatchProcessor,
+        )
+
+        monkeypatch.setenv("DSL_ALLOWED_PATHS", str(tmp_path))
+        proc = FileWatchProcessor(directory=str(tmp_path), timeout=6.0)
+        proc.auth_check = AsyncMock(return_value=True)
+        budget = DeadlineBudget(
+            deadline_ts=time.monotonic() + 0.2, original_timeout=0.2
+        )
+        token = _bind_ctx(budget)
+        try:
+            ex = _make_exchange()
+            started = time.monotonic()
+            await proc.process(ex, ExecutionContext())
+        finally:
+            clear_request_context(token)
+        assert time.monotonic() - started < 3.0
+        assert ex.error is None
+
+
+# ============================================================================
+# 11. ImageOcrProcessor (rpa/operations/imageocrprocessor.py)
+# ============================================================================
+
+
+class TestImageOcrDeadline:
+    """``ImageOcrProcessor._timeout`` сужается через deadline budget."""
+
+    @pytest.mark.asyncio
+    async def test_expired_budget_admission_control(self) -> None:
+        """Budget expired → exchange.fail до загрузки изображения и запуска OCR."""
+        from src.backend.dsl.engine.processors.rpa.operations.imageocrprocessor import (
+            ImageOcrProcessor,
+        )
+
+        proc = ImageOcrProcessor()
+        proc.auth_check = AsyncMock(return_value=True)
+        ex = _make_exchange()
+        ex.in_message.body = b"not-an-image"
+        budget = DeadlineBudget(
+            deadline_ts=time.monotonic() - 1.0, original_timeout=1.0
+        )
+        token = _bind_ctx(budget)
+        try:
+            await proc.process(ex, ExecutionContext())
+        finally:
+            clear_request_context(token)
+        assert ex.error is not None
+        assert "deadline" in ex.error.lower()
+
+    @pytest.mark.asyncio
+    async def test_active_budget_narrows_wait(
+        self, monkeypatch: pytest.MonkeyPatch
+    ) -> None:
+        """Остаток бюджета меньше таймаута шага → медленный OCR срывается по остатку."""
+        import pytesseract
+        from PIL import Image
+
+        from src.backend.dsl.engine.processors.rpa.operations.imageocrprocessor import (
+            ImageOcrProcessor,
+        )
+
+        def slow_ocr(*args: Any, **kwargs: Any) -> str:
+            time.sleep(5.0)
+            return "never"
+
+        monkeypatch.setattr(pytesseract, "image_to_string", slow_ocr)
+        buf = io.BytesIO()
+        Image.new("RGB", (4, 4)).save(buf, format="PNG")
+        proc = ImageOcrProcessor(timeout=30.0)
+        proc.auth_check = AsyncMock(return_value=True)
+        ex = _make_exchange()
+        ex.in_message.body = buf.getvalue()
+        budget = DeadlineBudget(
+            deadline_ts=time.monotonic() + 0.2, original_timeout=0.2
+        )
+        token = _bind_ctx(budget)
+        try:
+            started = time.monotonic()
+            await proc.process(ex, ExecutionContext())
+        finally:
+            clear_request_context(token)
+        assert time.monotonic() - started < 3.0
+        assert ex.error is not None
+        assert "timed out" in ex.error

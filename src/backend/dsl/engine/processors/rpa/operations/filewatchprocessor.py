@@ -121,6 +121,27 @@ class FileWatchProcessor(BaseProcessor):
             )
             return
 
+        # ADR-0305: ожидание шага не дольше остатка бюджета deadline запроса.
+        effective_timeout = self.timeout
+        try:
+            from src.backend.core.async_utils.deadline_budget import (
+                DeadlineExpiredError,
+            )
+            from src.backend.core.request_context import RequestContext
+
+            request_ctx = RequestContext.current()
+            if request_ctx is not None and request_ctx.deadline_budget is not None:
+                remaining = request_ctx.deadline_budget.remaining()
+                if remaining <= 0.0:
+                    exchange.fail("file_watch skipped: deadline budget exhausted")
+                    return
+                effective_timeout = min(self.timeout, remaining)
+        except DeadlineExpiredError:
+            raise
+        except Exception:
+            # Не ломаем шаг при недоступном RequestContext.
+            pass
+
         try:
             from watchdog.events import FileSystemEventHandler
             from watchdog.observers import Observer
@@ -159,7 +180,7 @@ class FileWatchProcessor(BaseProcessor):
         try:
             # ADR-0368: ранний выход по первому подходящему изменению
             # (иначе всегда ждём полный timeout).
-            await asyncio.wait_for(first_change.wait(), timeout=self.timeout)
+            await asyncio.wait_for(first_change.wait(), timeout=effective_timeout)
         except TimeoutError:
             pass
         finally:

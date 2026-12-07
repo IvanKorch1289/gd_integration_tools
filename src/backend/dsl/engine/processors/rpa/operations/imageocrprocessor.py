@@ -61,6 +61,28 @@ class ImageOcrProcessor(BaseProcessor):
         if not isinstance(body, bytes):
             exchange.fail("ocr expects image bytes")
             return
+
+        # ADR-0305: оба предела ожидания — не дольше остатка бюджета deadline запроса.
+        effective_timeout = self._timeout
+        try:
+            from src.backend.core.async_utils.deadline_budget import (
+                DeadlineExpiredError,
+            )
+            from src.backend.core.request_context import RequestContext
+
+            request_ctx = RequestContext.current()
+            if request_ctx is not None and request_ctx.deadline_budget is not None:
+                remaining = request_ctx.deadline_budget.remaining()
+                if remaining <= 0.0:
+                    exchange.fail("ocr skipped: deadline budget exhausted")
+                    return
+                effective_timeout = min(self._timeout, remaining)
+        except DeadlineExpiredError:
+            raise
+        except Exception:
+            # Не ломаем шаг при недоступном RequestContext.
+            pass
+
         try:
             import pytesseract
         except ImportError:
@@ -84,9 +106,9 @@ class ImageOcrProcessor(BaseProcessor):
                         pytesseract.image_to_string,
                         img,
                         lang=self._lang,
-                        timeout=self._timeout,
+                        timeout=effective_timeout,
                     ),
-                    timeout=self._timeout,
+                    timeout=effective_timeout,
                 )
         except UnsafeImageError as exc:
             # Отклонено политикой безопасной загрузки (ADR-0388):
@@ -97,7 +119,7 @@ class ImageOcrProcessor(BaseProcessor):
             # ADR-0393: OCR не уложился в лимит — понятная ошибка шага
             # вместо бесконечного ожидания маршрута.
             exchange.fail(
-                f"ocr timed out after {self._timeout:.1f}s "
+                f"ocr timed out after {effective_timeout:.1f}s "
                 "(ADR-0368/ADR-0393): увеличьте timeout шага или уменьшите "
                 "изображение"
             )
