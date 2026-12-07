@@ -10,8 +10,6 @@
 # composition root, а не долг — но класс «контракт» (ADR-0348) закреплён
 # за services → dsl, поэтому записи лежат здесь. Новая запись = ревью;
 # исчезнувшая зависимость = stale, запись удалить.
-src/backend/core/api/__init__.py	core	src.backend.dsl.helpers.banking
-src/backend/core/api/__init__.py	core	src.backend.schemas.base
 src/backend/core/api/__init__.py	core	src.backend.services.core.base_external_api
 src/backend/core/api/cache.py	core	src.backend.infrastructure.cache
 src/backend/core/api/cache.py	core	src.backend.infrastructure.cache.rag

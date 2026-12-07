@@ -42,17 +42,13 @@ class TestCacheFacadeAllExports:
         )
 
     def test_all_declared_count(self) -> None:
-        """``__all__`` содержит 4 символа (down from 6 — REMOVE)."""
+        """``__all__`` содержит 4 символа."""
         assert len(core_cache.__all__) == 4
 
     def test_module_docstring_present(self) -> None:
-        """Module docstring описывает / Stage 4."""
+        """Module docstring описывает canonical entry point (ADR-0352)."""
         assert core_cache.__doc__ is not None
-        assert (
-            "S165" in core_cache.__doc__
-            or "S171" in core_cache.__doc__
-            or "Cycle 167" in core_cache.__doc__
-        )
+        assert "ADR-0352" in core_cache.__doc__
 
     def test_deprecated_concrete_impls_not_exported(self) -> None:
         """(Stage 4): MemoryCacheFacade/FallbackCacheFacade/RedisCacheFacade

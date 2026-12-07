@@ -1,4 +1,4 @@
-"""Cache domain primitives (D293 /).
+"""Cache domain primitives.
 
 Canonical entry point for the cache capability in core/.
 

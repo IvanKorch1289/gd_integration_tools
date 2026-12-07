@@ -103,7 +103,6 @@ class TestS3SilentErrorAuditHelper:
         """``_emit_s3_silent_error_audit`` docstring упоминает 22 callers."""
         doc = S3Client._emit_s3_silent_error_audit.__doc__
         assert doc is not None
-        assert "M1-#9" in doc
         assert "22 callers" in doc
         assert "raise вместо dict" in doc
 

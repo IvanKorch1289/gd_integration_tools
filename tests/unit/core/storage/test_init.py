@@ -50,7 +50,7 @@ class TestStorageFacadeAllExports:
     def test_module_docstring_present(self) -> None:
         """Module docstring описывает capability facade."""
         assert core_storage.__doc__ is not None
-        assert "S123" in core_storage.__doc__ or "S36-W23" in core_storage.__doc__
+        assert "StorageFacade" in core_storage.__doc__
 
 
 @pytest.mark.unit

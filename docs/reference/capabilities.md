@@ -7,25 +7,25 @@
 | `agent.run` | ✅ | `GlobScopeMatcher` | ➖ | Запуск AI-агента (langgraph_agent). |
 | `agent.security.check` | ➖ | `GlobScopeMatcher` | ➖ | Мигрированная декларация процессора (ADR-0451). |
 | `ai.branch` | ➖ | `GlobScopeMatcher` | ➖ | Мигрированная декларация процессора (ADR-0451). |
-| `ai.feedback.train` | ✅ | `ExactAliasMatcher` | ➖ | Запуск DSPy training-loop по labeled feedback + публикация prompt-version (S11 K4 W5). |
-| `ai.guardrail.evaluate` | ✅ | `GlobScopeMatcher` | ➖ | Вызов defense-in-depth guardrails pipeline (NeMo Colang input rails + Llama Guard 3 output classifier); scope = tenant-id или '*' (S24 W2, ADR-NEW-17). |
-| `ai.guardrail.policy_read` | ✅ | `GlobScopeMatcher` | ➖ | Чтение per-tenant guardrail policy (NeMo/LlamaGuard/Lakera enable map) из tenant_config.py; scope = tenant-id или '*' (S24 W2, ADR-NEW-17, S172: Rebuff заменён на NeMo, F4.2). |
-| `ai.guardrails.lakera` | ✅ | `GlobScopeMatcher` | ➖ | Вызов Lakera Guard prompt-injection / PII detector. scope = '*' или конкретный provider-id (S11 K1 W2). |
-| `ai.guardrails.nemo` | ✅ | `GlobScopeMatcher` | ➖ | Вызов NeMo Colang self-check guard (S172, replaces Rebuff). scope = '*' или provider-id. research/agent-framework/REPORT.md F4.2. |
-| `ai.guardrails.rebuff` | ✅ | `GlobScopeMatcher` | ➖ | [DEPRECATED S172] Вызов Rebuff prompt-injection detector — upstream archived 2026; capability сохранён для backward-compat grants in existing roles. Migrate to ai.guardrails.nemo. research/agent-framework/REPORT.md F4.2. |
-| `ai.invoke` | ✅ | `GlobScopeMatcher` | ➖ | Вызов LLM через единую точку входа AIGateway (ADR-NEW-19). Проверяется на каждый AIGateway.invoke(request.workflow_id); scope = workflow_id pattern или '*' (S25 W1). |
+| `ai.feedback.train` | ✅ | `ExactAliasMatcher` | ➖ | Запуск DSPy training-loop по labeled feedback + публикация prompt-version. |
+| `ai.guardrail.evaluate` | ✅ | `GlobScopeMatcher` | ➖ | Вызов defense-in-depth guardrails pipeline (NeMo Colang input rails + Llama Guard 3 output classifier); scope = tenant-id или '*' (ADR-NEW-17). |
+| `ai.guardrail.policy_read` | ✅ | `GlobScopeMatcher` | ➖ | Чтение per-tenant guardrail policy (NeMo/LlamaGuard/Lakera enable map) из tenant_config.py; scope = tenant-id или '*' (ADR-NEW-17, Rebuff заменён на NeMo, F4.2). |
+| `ai.guardrails.lakera` | ✅ | `GlobScopeMatcher` | ➖ | Вызов Lakera Guard prompt-injection / PII detector. scope = '*' или конкретный provider-id. |
+| `ai.guardrails.nemo` | ✅ | `GlobScopeMatcher` | ➖ | Вызов NeMo Colang self-check guard (replaces Rebuff). scope = '*' или provider-id. research/agent-framework/REPORT.md F4.2. |
+| `ai.guardrails.rebuff` | ✅ | `GlobScopeMatcher` | ➖ | [DEPRECATED] Вызов Rebuff prompt-injection detector upstream archived 2026; capability сохранён для backward-compat grants in existing roles. Migrate to ai.guardrails.nemo. research/agent-framework/REPORT.md F4.2. |
+| `ai.invoke` | ✅ | `GlobScopeMatcher` | ➖ | Вызов LLM через единую точку входа AIGateway (ADR-NEW-19). Проверяется на каждый AIGateway.invoke(request.workflow_id); scope = workflow_id pattern или '*'. |
 | `ai.llm.litellm` | ➖ | `GlobScopeMatcher` | ➖ | Мигрированная декларация процессора (ADR-0451). |
 | `ai.loop` | ➖ | `GlobScopeMatcher` | ➖ | Мигрированная декларация процессора (ADR-0451). |
-| `ai.memory.delete` | ✅ | `GlobScopeMatcher` | ➖ | Удаление user-memory из MemoryProtocol (GDPR / 152-ФЗ user-erasure); scope = tenant-id или '*' (S24 W3, ADR-NEW-18). |
-| `ai.memory.read` | ✅ | `GlobScopeMatcher` | ➖ | Чтение из MemoryProtocol (LangGraph Checkpointer / Mem0 / AgentMemory); namespace = '<tenant_id>:<scope>'; scope = tenant-id или '*' (S24 W3, ADR-NEW-18). |
-| `ai.memory.write` | ✅ | `GlobScopeMatcher` | ➖ | Запись в MemoryProtocol; namespace = '<tenant_id>:<scope>'; scope = tenant-id или '*' (S24 W3, ADR-NEW-18). |
-| `ai.model_registry.read` | ✅ | `GlobScopeMatcher` | ➖ | Чтение из AI Model Registry (MLflow + HF Hub composite); scope = backend-id или '*' (S11 K4 W6). |
-| `ai.model_registry.write` | ✅ | `GlobScopeMatcher` | ➖ | Запись/promote в AI Model Registry. scope = backend-id или '*' (S11 K4 W6). |
+| `ai.memory.delete` | ✅ | `GlobScopeMatcher` | ➖ | Удаление user-memory из MemoryProtocol (GDPR / 152-ФЗ user-erasure); scope = tenant-id или '*' (ADR-NEW-18). |
+| `ai.memory.read` | ✅ | `GlobScopeMatcher` | ➖ | Чтение из MemoryProtocol (LangGraph Checkpointer / Mem0 / AgentMemory); namespace = '<tenant_id>:<scope>'; scope = tenant-id или '*' (ADR-NEW-18). |
+| `ai.memory.write` | ✅ | `GlobScopeMatcher` | ➖ | Запись в MemoryProtocol; namespace = '<tenant_id>:<scope>'; scope = tenant-id или '*' (ADR-NEW-18). |
+| `ai.model_registry.read` | ✅ | `GlobScopeMatcher` | ➖ | Чтение из AI Model Registry (MLflow + HF Hub composite); scope = backend-id или '*'. |
+| `ai.model_registry.write` | ✅ | `GlobScopeMatcher` | ➖ | Запись/promote в AI Model Registry. scope = backend-id или '*'. |
 | `ai.optimize` | ➖ | `GlobScopeMatcher` | ➖ | Мигрированная декларация процессора (ADR-0451). |
 | `ai.parallel` | ➖ | `GlobScopeMatcher` | ➖ | Мигрированная декларация процессора (ADR-0451). |
-| `ai.policy.read` | ✅ | `GlobScopeMatcher` | ➖ | Чтение AIPolicySpec из ai_policies/*.policy.yaml через PolicyResolver (ADR-NEW-20); scope = policy-name pattern или '*' (S25 W2). |
-| `ai.rag.pii_redaction` | ✅ | `ExactAliasMatcher` | ➖ | Применение PII-маскера к augment_result.documents[*].content в RAG retrieval pipeline (S11 K1 W1). |
-| `ai.route.optimize` | ✅ | `GlobScopeMatcher` | ➖ | AI-анализ route-метрик + генерация PR markdown (S11 K4 W7); scope = route-name или '*'. |
+| `ai.policy.read` | ✅ | `GlobScopeMatcher` | ➖ | Чтение AIPolicySpec из ai_policies/*.policy.yaml через PolicyResolver (ADR-NEW-20); scope = policy-name pattern или '*'. |
+| `ai.rag.pii_redaction` | ✅ | `ExactAliasMatcher` | ➖ | Применение PII-маскера к augment_result.documents[*].content в RAG retrieval pipeline. |
+| `ai.route.optimize` | ✅ | `GlobScopeMatcher` | ➖ | AI-анализ route-метрик + генерация PR markdown scope = route-name или '*'. |
 | `ai.stream` | ✅ | `SegmentedGlobMatcher` | ➖ | Token-level streaming LLM (SSE/WS) через LLMStreamingService (scope = 'model:<prefix>', optional). |
 | `ai.tool.dispatch` | ✅ | `GlobScopeMatcher` | ➖ | Диспетчеризация вызова AI-инструмента. |
 | `analytics.read` | ➖ | `GlobScopeMatcher` | ➖ | Мигрированная декларация процессора (ADR-0451). |
@@ -52,7 +52,7 @@
 | `dsl.eip.timeout` | ➖ | `GlobScopeMatcher` | ➖ | Мигрированная декларация процессора (ADR-0451). |
 | `event.publish` | ✅ | `GlobScopeMatcher` | ➖ | Публикация события в шину (integration-процессор). |
 | `fs.read` | ✅ | `SegmentedGlobMatcher` | ➖ | Чтение файлов через FSFacade (path-glob по '/'). |
-| `fs.watch` | ✅ | `SegmentedGlobMatcher` | ➖ | Наблюдение за файловой системой (watchdog) через FSFacade / FileWatchProcessor; scope = glob по пути наблюдаемого каталога (Cycle 172, Wave 5). |
+| `fs.watch` | ✅ | `SegmentedGlobMatcher` | ➖ | Наблюдение за файловой системой (watchdog) через FSFacade / FileWatchProcessor; scope = glob по пути наблюдаемого каталога. |
 | `fs.write` | ✅ | `SegmentedGlobMatcher` | ➖ | Унифицированная запись файлов. fs.create_new — deprecated alias (post-S20 removal). Scope: fs.write.workspace.<session_id> для AI-workspaces; fs.write.tenant.<tenant_id> / fs.write.repo.<area> для системных. |
 | `function.call` | ➖ | `GlobScopeMatcher` | ✅ | Мигрированная декларация процессора (ADR-0451). |
 | `guardrails.apply` | ➖ | `GlobScopeMatcher` | ➖ | Мигрированная декларация процессора (ADR-0451). |
@@ -65,7 +65,7 @@
 | `llm.stream` | ✅ | `GlobScopeMatcher` | ➖ | Streaming-вызов LLM (streaming_llm-процессор). |
 | `log.write` | ➖ | `GlobScopeMatcher` | ➖ | Мигрированная декларация процессора (ADR-0451). |
 | `mcp.call` | ✅ | `GlobScopeMatcher` | ➖ | Вызов MCP-инструмента (mcp_tool-процессор). |
-| `mcp.gateway.invoke` | ✅ | `GlobScopeMatcher` | ➖ | Вызов tool через MCPGateway namespace (credit/analytics/system) с auth + WAF (ADR-NEW-23); scope = namespace-name или '*' (S27 W4). |
+| `mcp.gateway.invoke` | ✅ | `GlobScopeMatcher` | ➖ | Вызов tool через MCPGateway namespace (credit/analytics/system) с auth + WAF (ADR-NEW-23); scope = namespace-name или '*'. |
 | `mcp.gateway.invoke.analytics` | ✅ | `GlobScopeMatcher` | ➖ | Вызов tool в namespace 'analytics' через MCPGateway (ADR-0070, S27 W4); scope = tool-name или '*'. |
 | `mcp.gateway.invoke.credit` | ✅ | `GlobScopeMatcher` | ➖ | Вызов tool в namespace 'credit' через MCPGateway (ADR-0070, S27 W4); scope = tool-name или '*'. |
 | `mcp.gateway.invoke.system` | ✅ | `GlobScopeMatcher` | ➖ | Вызов tool в namespace 'system' через MCPGateway (ADR-0070, S27 W4); scope = tool-name или '*'. |
@@ -82,12 +82,12 @@
 | `net.outbound.nominatim` | ➖ | `GlobScopeMatcher` | ➖ | Мигрированная декларация процессора (ADR-0451). |
 | `net.outbound.search` | ➖ | `GlobScopeMatcher` | ➖ | Мигрированная декларация процессора (ADR-0451). |
 | `net.outbound.webdav` | ➖ | `GlobScopeMatcher` | ➖ | Мигрированная декларация процессора (ADR-0451). |
-| `pii.audit` | ✅ | `GlobScopeMatcher` | ➖ | Запись audit-event pii.{detected,anonymized,blocked} с tenant_id + entity_type + redacted_hash в immutable Postgres audit-sink; scope = tenant-id или '*' (S24 W1, ADR-NEW-16). |
-| `pii.read` | ✅ | `GlobScopeMatcher` | ➖ | Чтение текста через PII-detector pipeline (Presidio + ru NER) перед маскированием/anonymize; scope = tenant-id или '*' (S24 W1, ADR-NEW-16). |
-| `pii.tokenize.reversible` | ✅ | `GlobScopeMatcher` | ➖ | Reversible PII-токенизация через PIITokenizer (Presidio + AES-GCM TokenRegistry); обязательна для unmask round-trip (ADR-NEW-21). scope = domain-id (banking, hr, medical) или '*' (S25 W4). |
-| `pii.tokenize.reversible.agent_actions` | ✅ | `GlobScopeMatcher` | ➖ | PII-токенизация параметров tool/action-вызовов агента (AgentDictPIIMaskProcessor в режиме agent_actions); scope = domain-id (banking, hr, medical) или '*' (Cycle 172, Wave 5). |
-| `pii.tokenize.reversible.agent_tools` | ✅ | `GlobScopeMatcher` | ➖ | PII-токенизация аргументов tool-вызовов агента (AgentDictPIIMaskProcessor в режиме agent_tools); scope = domain-id (banking, hr, medical) или '*' (Cycle 172, Wave 5). |
-| `pii.write` | ✅ | `GlobScopeMatcher` | ➖ | Запись маскированных payload-ов в outbound LLM / RAG / DLQ / Langfuse traces; scope = tenant-id или '*' (S24 W1, ADR-NEW-16). |
+| `pii.audit` | ✅ | `GlobScopeMatcher` | ➖ | Запись audit-event pii.{detected,anonymized,blocked} с tenant_id + entity_type + redacted_hash в immutable Postgres audit-sink; scope = tenant-id или '*' (ADR-NEW-16). |
+| `pii.read` | ✅ | `GlobScopeMatcher` | ➖ | Чтение текста через PII-detector pipeline (Presidio + ru NER) перед маскированием/anonymize; scope = tenant-id или '*' (ADR-NEW-16). |
+| `pii.tokenize.reversible` | ✅ | `GlobScopeMatcher` | ➖ | Reversible PII-токенизация через PIITokenizer (Presidio + AES-GCM TokenRegistry); обязательна для unmask round-trip (ADR-NEW-21). scope = domain-id (banking, hr, medical) или '*' . |
+| `pii.tokenize.reversible.agent_actions` | ✅ | `GlobScopeMatcher` | ➖ | PII-токенизация параметров tool/action-вызовов агента (AgentDictPIIMaskProcessor в режиме agent_actions); scope = domain-id (banking, hr, medical) или '*'. |
+| `pii.tokenize.reversible.agent_tools` | ✅ | `GlobScopeMatcher` | ➖ | PII-токенизация аргументов tool-вызовов агента (AgentDictPIIMaskProcessor в режиме agent_tools); scope = domain-id (banking, hr, medical) или '*'. |
+| `pii.write` | ✅ | `GlobScopeMatcher` | ➖ | Запись маскированных payload-ов в outbound LLM / RAG / DLQ / Langfuse traces; scope = tenant-id или '*' (ADR-NEW-16). |
 | `queue.produce.kafka` | ➖ | `GlobScopeMatcher` | ➖ | Мигрированная декларация процессора (ADR-0451). |
 | `rpa.ai.decide` | ✅ | `GlobScopeMatcher` | ➖ | AI-принятие решения внутри RPA-сценария. |
 | `rpa.appium.invoke` | ✅ | `GlobScopeMatcher` | ➖ | Вызов Appium-драйвера (мобильная автоматизация). |
@@ -135,7 +135,7 @@
 | `security.waf.check` | ✅ | `GlobScopeMatcher` | ➖ | Проверка запроса WAF-движком. |
 | `settings.read` | ➖ | `GlobScopeMatcher` | ➖ | Мигрированная декларация процессора (ADR-0451). |
 | `sink.send` | ➖ | `GlobScopeMatcher` | ➖ | Мигрированная декларация процессора (ADR-0451). |
-| `skill.invoke` | ✅ | `GlobScopeMatcher` | ➖ | Вызов AI skill через SkillRegistry (ADR-NEW-22, S26 W5); scope = skill-id pattern (``credit.score.calculate``, ``credit.*``) или '*' (S27 W3 DSL .skill_invoke()). |
+| `skill.invoke` | ✅ | `GlobScopeMatcher` | ➖ | Вызов AI skill через SkillRegistry (ADR-NEW-22); scope = skill-id pattern (``credit.score.calculate``, ``credit.*``) или '*' (DSL .skill_invoke()). |
 | `storage.presign` | ✅ | `SegmentedGlobMatcher` | ✅ | Выдача presigned-ссылки на объектное хранилище через StorageFacade (key). Ссылка даёт клиенту прямой доступ к бакету, поэтому выдаётся по отдельной capability, а не по storage.read. |
 | `storage.read` | ✅ | `SegmentedGlobMatcher` | ✅ | Чтение из объектного хранилища через StorageFacade (key/prefix). |
 | `storage.write` | ✅ | `SegmentedGlobMatcher` | ✅ | Запись/удаление в объектное хранилище через StorageFacade (key). |
