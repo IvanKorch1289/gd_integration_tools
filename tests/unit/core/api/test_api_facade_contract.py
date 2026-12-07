@@ -226,3 +226,35 @@ class TestFacadeLayerBoundariesCycle59:
                 f"Found {len(violations)} extensions violations (> 3 known). "
                 f"New violations: {violations}"
             )
+
+
+class TestFacadeLazyTable:
+    """Таблица ленивых импортов — единый источник имён для ``__getattr__`` и ``__dir__``."""
+
+    def test_lazy_table_entries_are_well_formed(self) -> None:
+        """Каждая запись таблицы — «модуль:атрибут» с непустым атрибутом."""
+        import src.backend.core.api as api
+
+        for name, target in api._LAZY.items():
+            module_name, sep, attr_path = target.partition(":")
+            assert sep and module_name.startswith("src.backend."), (name, target)
+            assert attr_path and all(
+                part.isidentifier() for part in attr_path.split(".")
+            ), (name, target)
+
+    def test_every_exported_name_is_eager_or_lazy(self) -> None:
+        """Каждое имя из ``__all__`` либо импортировано на уровне модуля, либо есть в таблице."""
+        import src.backend.core.api as api
+
+        eager = set(vars(api))
+        resolvable = eager | set(api._LAZY) | set(api._LAZY_INLINE)
+        missing = [name for name in api.__all__ if name not in resolvable]
+        assert not missing, f"__all__ содержит имена без источника: {missing}"
+
+    def test_dir_is_sorted_union_without_duplicates(self) -> None:
+        """``dir()`` — отсортированное объединение ``__all__`` и ленивых имён, без дублей."""
+        import src.backend.core.api as api
+
+        listed = dir(api)
+        assert listed == sorted(set(listed))
+        assert set(api.__all__) | set(api._LAZY) | set(api._LAZY_INLINE) <= set(listed)

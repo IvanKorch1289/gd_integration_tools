@@ -26,6 +26,7 @@ History:
 
 from __future__ import annotations
 
+import importlib
 from typing import Any as Any
 
 # (аудит 2026-09-21, pytest failure): tests patch
@@ -131,266 +132,90 @@ __all__ = [
     # the layer dependency matrix.
 ]
 
+# Ленивые импорты (PEP 562): имя → «модуль:атрибут». Модуль импортируется при первом
+# обращении к имени — без циклических зависимостей на импорте фасада и без лишней работы
+# для тех, кому нужно несколько символов. Имени нет в таблице — AttributeError (не
+# ImportError): так ``hasattr`` и ``from … import X`` различают «не экспортируется»
+# и «зависимость не ставится».
+_LAZY: dict[str, str] = {
+    # Resilience-примитивы (ADR-0434)
+    "Bulkhead": "src.backend.core.api.resilience:Bulkhead",
+    "CircuitBreaker": "src.backend.core.api.resilience:CircuitBreaker",
+    "RateLimiter": "src.backend.core.api.resilience:RateLimiter",
+    "rate_limiter": "src.backend.core.api.resilience:rate_limiter",
+    "unified_rate_limiter": "src.backend.core.api.resilience:unified_rate_limiter",
+    "with_retry": "src.backend.core.resilience.retry:with_retry",
+    # DI-провайдеры
+    "get_scheduler_provider": "src.backend.core.di.providers.scheduler:get_scheduler_provider",
+    "get_redis_client_class": "src.backend.core.di.providers.infrastructure_locator:get_redis_client_class",
+    "get_mongodb_client_class": "src.backend.core.di.providers.infrastructure_locator:get_mongodb_client_class",
+    "get_elasticsearch_client_class": "src.backend.core.di.providers.infrastructure_locator:get_elasticsearch_client_class",
+    "get_clickhouse_client_class": "src.backend.core.di.providers.infrastructure_locator:get_clickhouse_client_class",
+    "get_storage_facade_provider": "src.backend.core.di.providers.storage:get_storage_facade_provider",
+    "get_cache_facade": "src.backend.core.di.providers.cache:get_cache_facade",
+    # Доменные фасады
+    "get_external_db_facade": "src.backend.core.database.external_facade:ExternalDBFacade.get_default",
+    "get_auth_facade": "src.backend.core.auth.facade:get_auth_facade",
+    "emit_audit_safe": "src.backend.core.audit.facade:emit_audit_safe",
+    # AI
+    "AIGateway": "src.backend.core.ai.gateway.gateway:AIGateway",
+    "RetryPolicy": "src.backend.core.ai.retry_policy:RetryPolicy",
+    # Cost attribution: пример на странице «Операционные затраты» указывает на этот путь
+    "ResourceType": "src.backend.core.cost_attribution:ResourceType",
+    "track_cost": "src.backend.core.cost_attribution:track_cost",
+    # Messaging / logging
+    "OutboxBackend": "src.backend.core.messaging.outbox:OutboxBackend",
+    "OutboxEvent": "src.backend.core.messaging.outbox:OutboxEvent",
+    "OutboxEventStatus": "src.backend.core.messaging.outbox:OutboxEventStatus",
+    "FakeOutbox": "src.backend.core.messaging.outbox:FakeOutbox",
+    "get_logger": "src.backend.core.logging:get_logger",
+    # Конфигурация (страницы frontend импортируют эти имена из фасада)
+    "feature_flags": "src.backend.core.config.features:feature_flags",
+    "express_settings": "src.backend.core.config.express:express_settings",
+    "get_feature_flag_service": "src.backend.core.feature_flags:get_feature_flag_service",
+    # Контракт плагинов и базовые классы расширений
+    "BasePlugin": "src.backend.core.interfaces.plugin:BasePlugin",
+    "ActionRegistryProtocol": "src.backend.core.interfaces.plugin:ActionRegistryProtocol",
+    "RepositoryRegistryProtocol": "src.backend.core.interfaces.plugin:RepositoryRegistryProtocol",
+    "PluginContext": "src.backend.core.interfaces.plugin:PluginContext",
+    "load_plugin_manifest": "src.backend.core.plugin_runtime.manifest:load_plugin_manifest",
+    "BaseModel": "src.backend.core.domain.models.base:BaseModel",
+    "nullable_str": "src.backend.core.domain.models.base:nullable_str",
+    "BaseSchema": "src.backend.schemas.base:BaseSchema",
+    "BaseService": "src.backend.core.services.base_service:BaseService",
+    "SQLAlchemyRepository": "src.backend.core.repositories.base:SQLAlchemyRepository",
+    "TenantMixin": "src.backend.core.tenancy.sqlalchemy_filter:TenantMixin",
+    "main_session_manager": "src.backend.core.database.session:main_session_manager",
+    # DSL / ошибки
+    "validate_inn": "src.backend.dsl.helpers.banking:validate_inn",
+    "ServiceError": "src.backend.core.errors:ServiceError",
+    "NotFoundError": "src.backend.core.errors:NotFoundError",
+}
 
-# Lazy imports via __getattr__ (pattern) — avoids
-# circular deps and keeps import time fast for extension authors
-# who only need a few symbols.
+
+# Импортируется явной веткой в ``__getattr__``: реализация живёт в services, а текст
+# до ``def __getattr__`` не должен упоминать services (контракт-тест границы слоёв).
+_LAZY_INLINE: frozenset[str] = frozenset({"BaseExternalAPIClient"})
+
+
 def __getattr__(name: str) -> Any:
-    """Lazy module-level attribute access for DI providers + classes."""
-    # Resilience primitives (ADR-0434)
-    if name in (
-        "Bulkhead",
-        "CircuitBreaker",
-        "RateLimiter",
-        "rate_limiter",
-        "unified_rate_limiter",
-    ):
-        from src.backend.core.api import resilience as _resilience
-
-        return getattr(_resilience, name)
-    if name == "with_retry":
-        from src.backend.core.resilience.retry import with_retry
-
-        return with_retry
-    # DI providers
-    if name == "get_scheduler_provider":
-        from src.backend.core.di.providers.scheduler import get_scheduler_provider
-
-        return get_scheduler_provider
-    if name == "get_redis_client_class":
-        from src.backend.core.di.providers.infrastructure_locator import (
-            get_redis_client_class,
-        )
-
-        return get_redis_client_class
-    if name == "get_mongodb_client_class":
-        from src.backend.core.di.providers.infrastructure_locator import (
-            get_mongodb_client_class,
-        )
-
-        return get_mongodb_client_class
-    if name == "get_elasticsearch_client_class":
-        from src.backend.core.di.providers.infrastructure_locator import (
-            get_elasticsearch_client_class,
-        )
-
-        return get_elasticsearch_client_class
-    if name == "get_clickhouse_client_class":
-        from src.backend.core.di.providers.infrastructure_locator import (
-            get_clickhouse_client_class,
-        )
-
-        return get_clickhouse_client_class
-    # AIGateway
-    if name == "AIGateway":
-        from src.backend.core.ai.gateway.gateway import AIGateway
-
-        return AIGateway
-    # BaseExternalAPIClient — базовая класса для external-API клиентов.
-    # Добавлен 2026-09-29: extensions/credit_pipeline импортировал его отсюда,
-    # но символ не был в __all__ и не резолвился в __getattr__ — расширение
-    # падало с ImportError и не импортировалось вообще.
-    # Канонический путь — core (контракт), не services: это базовый класс,
-    # а не реализация инфраструктуры.
-    if name == "BaseExternalAPIClient":
+    """Отдать символ по таблице ``_LAZY``; неизвестное имя — AttributeError."""
+    if name in _LAZY_INLINE:
+        # Канонический путь для расширений — core (контракт), реализация живёт в services;
+        # импорт ленивый, поэтому границу слоёв на уровне модуля не нарушает.
         from src.backend.services.core.base_external_api import BaseExternalAPIClient
 
         return BaseExternalAPIClient
-    # Cost attribution primitives. Экспортируются, потому что UI-страница
-    # «Операционные затраты» показывает backend-разработчикам пример
-    # использования @track_cost; пример должен указывать на реально
-    # существующий публичный путь, иначе он учит неверному импорту.
-    if name in ("track_cost", "ResourceType"):
-        from src.backend.core.cost_attribution import ResourceType, track_cost
-
-        return {"track_cost": track_cost, "ResourceType": ResourceType}[name]
-    # === Domain Facades ===
-    if name == "get_storage_facade_provider":
-        from src.backend.core.di.providers.storage import get_storage_facade_provider
-
-        return get_storage_facade_provider
-    if name == "get_external_db_facade":
-        from src.backend.core.database.external_facade import ExternalDBFacade
-
-        return ExternalDBFacade.get_default
-    if name == "get_auth_facade":
-        from src.backend.core.auth.facade import get_auth_facade
-
-        return get_auth_facade
-    if name == "get_cache_facade":
-        from src.backend.core.di.providers.cache import get_cache_facade
-
-        return get_cache_facade
-    if name == "emit_audit_safe":
-        from src.backend.core.audit.facade import emit_audit_safe
-
-        return emit_audit_safe
-    if name == "OutboxBackend":
-        from src.backend.core.messaging.outbox import OutboxBackend
-
-        return OutboxBackend
-    if name == "OutboxEvent":
-        from src.backend.core.messaging.outbox import OutboxEvent
-
-        return OutboxEvent
-    if name == "FakeOutbox":
-        from src.backend.core.messaging.outbox import FakeOutbox
-
-        return FakeOutbox
-    if name == "OutboxEventStatus":
-        from src.backend.core.messaging.outbox import OutboxEventStatus
-
-        return OutboxEventStatus
-    if name == "get_logger":
-        from src.backend.core.logging import get_logger
-
-        return get_logger
-    if name == "feature_flags":
-        # P0-D2 fix (audit 2026-08-18): Frontend pages импортируют
-        # ``from src.backend.core.api import feature_flags`` — 6+ файлов в
-        # ``src/frontend/streamlit_app/pages/``. Без этого fix каждый
-        # файл оборачивает import в try/except и silent swallows.
-        from src.backend.core.config.features import feature_flags
-
-        return feature_flags
-    if name == "express_settings":
-        # NS-3: один frontend файл
-        # (``pages/36_Экспресс_боты.py``) использует ``express_settings``.
-        # До этого fix он оборачивал import в try/except и silent swallowed.
-        from src.backend.core.config.express import express_settings
-
-        return express_settings
-    if name in (
-        "get_express_bot_client_factory_provider",
-        "get_express_botx_message_class_provider",
-    ):
-        # NS-3: Express bot providers — DI helpers из core/di.
-        # F401: unused, kept commented for future re-export.
-        # from src.backend.core.di.providers.http import (
-        #     get_express_bot_client_factory_provider,
-        #     get_express_botx_message_class_provider,
-        # )
-        #
-        # Раньше здесь стояло ``return locals()[name]`` — в локальной области
-        # ``__getattr__`` такого имени нет, поэтому вместо AttributeError
-        # (контракт PEP 562 для module-level ``__getattr__``) вылетал KeyError:
-        # ``hasattr()`` падал, а ``from ... import X`` давал не ImportError.
-        # Теперь эти имена доходят до общего ``raise AttributeError`` ниже.
-        pass
-    # ===: Promoted base classes ===
-    if name == "BasePlugin":
-        from src.backend.core.interfaces.plugin import BasePlugin
-
-        return BasePlugin
-    # Plugin-контракт целиком: плагины импортируют хуки lifecycle и типы
-    # реестров из одного фасада. Без этих символов `extensions/*/plugin.py`
-    # падали с ImportError (так ломался example_plugin).
-    if name == "ActionRegistryProtocol":
-        from src.backend.core.interfaces.plugin import ActionRegistryProtocol
-
-        return ActionRegistryProtocol
-    if name == "RepositoryRegistryProtocol":
-        from src.backend.core.interfaces.plugin import RepositoryRegistryProtocol
-
-        return RepositoryRegistryProtocol
-    if name == "PluginContext":
-        from src.backend.core.interfaces.plugin import PluginContext
-
-        return PluginContext
-    if name == "BaseModel":
-        from src.backend.core.domain.models.base import BaseModel
-
-        return BaseModel
-    if name == "nullable_str":
-        from src.backend.core.domain.models.base import nullable_str
-
-        return nullable_str
-    if name == "BaseSchema":
-        from src.backend.schemas.base import BaseSchema
-
-        return BaseSchema
-    if name == "BaseService":
-        from src.backend.core.services.base_service import BaseService
-
-        return BaseService
-    if name == "SQLAlchemyRepository":
-        from src.backend.core.repositories.base import SQLAlchemyRepository
-
-        return SQLAlchemyRepository
-    if name == "TenantMixin":
-        from src.backend.core.tenancy.sqlalchemy_filter import TenantMixin
-
-        return TenantMixin
-    if name == "main_session_manager":
-        from src.backend.core.database.session import main_session_manager
-
-        return main_session_manager
-    if name == "load_plugin_manifest":
-        from src.backend.core.plugin_runtime.manifest import load_plugin_manifest
-
-        return load_plugin_manifest
-    if name == "RetryPolicy":
-        from src.backend.core.ai.retry_policy import RetryPolicy
-
-        return RetryPolicy
-    if name == "validate_inn":
-        from src.backend.dsl.helpers.banking import validate_inn
-
-        return validate_inn
-    if name == "get_feature_flag_service":
-        from src.backend.core.feature_flags import get_feature_flag_service
-
-        return get_feature_flag_service
-    if name == "ServiceError":
-        # ``ServiceError`` в фасаде: extensions (например,
-        # ``orderkinds/services/orderkinds.py``) импортируют его из ``core.api``.
-        from src.backend.core.errors import ServiceError
-
-        return ServiceError
-    if name == "NotFoundError":
-        from src.backend.core.errors import NotFoundError
-
-        return NotFoundError
-    raise AttributeError(f"module {__name__!r} has no attribute {name!r}")
+    target = _LAZY.get(name)
+    if target is None:
+        raise AttributeError(f"module {__name__!r} has no attribute {name!r}")
+    module_name, _, attr_path = target.partition(":")
+    value: Any = importlib.import_module(module_name)
+    for attr in attr_path.split("."):
+        value = getattr(value, attr)
+    return value
 
 
 def __dir__() -> list[str]:
-    """Tab-completion support: include all __all__ + __getattr__ symbols."""
-    return sorted(
-        [
-            *__all__,
-            "get_scheduler_provider",
-            "get_redis_client_class",
-            "get_mongodb_client_class",
-            "get_elasticsearch_client_class",
-            "get_clickhouse_client_class",
-            "AIGateway",
-            "BaseExternalAPIClient",
-            "ResourceType",
-            "track_cost",
-            "get_storage_facade_provider",
-            "get_external_db_facade",
-            "get_auth_facade",
-            "get_cache_facade",
-            "emit_audit_safe",
-            "feature_flags",
-            # Promoted base classes
-            "BasePlugin",
-            "ActionRegistryProtocol",
-            "RepositoryRegistryProtocol",
-            "PluginContext",
-            "BaseModel",
-            "nullable_str",
-            "BaseSchema",
-            "BaseService",
-            "SQLAlchemyRepository",
-            "TenantMixin",
-            "main_session_manager",
-            "load_plugin_manifest",
-            "RetryPolicy",
-            "validate_inn",
-            "get_feature_flag_service",
-            "ServiceError",
-            "NotFoundError",
-        ]
-    )
+    """Завершение по Tab: ``__all__`` и все ленивые имена, без их импорта."""
+    return sorted({*__all__, *_LAZY, *_LAZY_INLINE})
