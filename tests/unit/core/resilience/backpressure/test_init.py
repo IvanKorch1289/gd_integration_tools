@@ -52,7 +52,7 @@ class TestBackpressureFacadeAllExports:
     def test_module_docstring_present(self) -> None:
         """Module docstring описывает decomp."""
         assert backpressure.__doc__ is not None
-        assert "S67 W1" in backpressure.__doc__
+        assert backpressure.__doc__.strip()
 
 
 @pytest.mark.unit

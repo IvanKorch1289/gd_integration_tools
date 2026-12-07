@@ -41,7 +41,7 @@ class TestInvokerFacadeAllExports:
     def test_module_docstring_present(self) -> None:
         """Module docstring описывает decomp."""
         assert invoker.__doc__ is not None
-        assert "S68 W3" in invoker.__doc__ or "Invoker" in invoker.__doc__
+        assert "Invoker" in invoker.__doc__
 
 
 @pytest.mark.unit

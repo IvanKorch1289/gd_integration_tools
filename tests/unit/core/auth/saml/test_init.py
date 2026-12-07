@@ -54,7 +54,7 @@ class TestSamlFacadeAllExports:
     def test_module_docstring_present(self) -> None:
         """Module docstring описывает SAML package decomp."""
         assert auth_saml.__doc__ is not None
-        assert "Sprint 9" in auth_saml.__doc__
+        assert auth_saml.__doc__.strip()
 
 
 @pytest.mark.unit

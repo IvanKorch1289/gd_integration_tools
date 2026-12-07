@@ -127,7 +127,7 @@ class TestAddDocstringsCLI:
         )
         assert proc.returncode == 0
         # argparse description берётся из первой строки module docstring.
-        assert "S46 W1" in proc.stdout or "add_docstrings" in proc.stdout
+        assert "add_docstrings" in proc.stdout
 
     def test_dry_run_with_summary(self, tmp_path: Path) -> None:
         """CLI dry-run mode: file unchanged, prints count."""

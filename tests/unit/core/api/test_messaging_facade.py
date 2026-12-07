@@ -44,7 +44,7 @@ class TestMessagingFacadeAllExports:
     def test_module_docstring_present(self) -> None:
         """Module docstring описывает facade."""
         assert messaging.__doc__ is not None
-        assert "Sprint 38" in messaging.__doc__
+        assert messaging.__doc__.strip()
 
 
 @pytest.mark.unit

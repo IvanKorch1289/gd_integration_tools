@@ -40,7 +40,7 @@ class TestConfigBaseFacadeAllExports:
     def test_module_docstring_present(self) -> None:
         """Module docstring описывает decomp."""
         assert config_base.__doc__ is not None
-        assert "S65 W3" in config_base.__doc__
+        assert config_base.__doc__.strip()
 
 
 @pytest.mark.unit

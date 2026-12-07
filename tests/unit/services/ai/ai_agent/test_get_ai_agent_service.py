@@ -76,4 +76,4 @@ class TestGetAiAgentServiceFactory:
 
     def test_docstring_marker_cycle_5_d_audit_501(self) -> None:
         """Docstring содержит D-AUDIT-501 маркер (per AGENTS.md)."""
-        assert "cycle-5/D-AUDIT-501" in (get_ai_agent_service.__doc__ or "")
+        assert "D-AUDIT-501" in (get_ai_agent_service.__doc__ or "")

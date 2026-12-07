@@ -28,7 +28,7 @@ class TestServicesProxy:
     def test_module_docstring_present(self) -> None:
         """Module docstring описывает lazy proxy."""
         assert services.__doc__ is not None
-        assert "Sprint 225" in services.__doc__ or "lazy" in services.__doc__.lower()
+        assert "lazy" in services.__doc__.lower()
 
     def test_getattr_resolves_base_external_api_client(self) -> None:
         """``services.BaseExternalAPIClient`` → lazy resolves to actual class."""

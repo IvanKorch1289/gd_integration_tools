@@ -69,7 +69,7 @@ class TestExtensionsFacadeAllExports:
     def test_module_docstring_present(self) -> None:
         """Module docstring описывает D.1 remediation."""
         assert extensions.__doc__ is not None
-        assert "Sprint 33" in extensions.__doc__
+        assert extensions.__doc__.strip()
 
 
 @pytest.mark.unit

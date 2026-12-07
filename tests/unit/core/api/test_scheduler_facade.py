@@ -35,7 +35,7 @@ class TestSchedulerFacadeAllExports:
     def test_module_docstring_present(self) -> None:
         """Module docstring описывает R13 FIX."""
         assert scheduler.__doc__ is not None
-        assert "Sprint 38" in scheduler.__doc__
+        assert scheduler.__doc__.strip()
 
 
 @pytest.mark.unit

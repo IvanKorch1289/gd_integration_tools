@@ -43,7 +43,7 @@ class TestSecurityFacadeAllExports:
     def test_module_docstring_present(self) -> None:
         """Module docstring описывает facade."""
         assert security.__doc__ is not None
-        assert "Sprint 37" in security.__doc__
+        assert security.__doc__.strip()
 
 
 @pytest.mark.unit

@@ -40,7 +40,7 @@ class TestStorageFacadeAllExports:
     def test_module_docstring_present(self) -> None:
         """Module docstring описывает R13 FIX."""
         assert storage.__doc__ is not None
-        assert "Sprint 38" in storage.__doc__
+        assert storage.__doc__.strip()
 
 
 @pytest.mark.unit

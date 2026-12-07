@@ -30,7 +30,7 @@ class TestActionsFacadeAllExports:
     def test_module_docstring_present(self) -> None:
         """Module docstring описывает action adapters."""
         assert actions.__doc__ is not None
-        assert "Wave 14.1.B" in actions.__doc__ or "action" in actions.__doc__.lower()
+        assert "action" in actions.__doc__.lower()
 
 
 @pytest.mark.unit

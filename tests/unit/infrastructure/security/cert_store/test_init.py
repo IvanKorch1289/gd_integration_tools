@@ -55,7 +55,7 @@ class TestCertStoreFacadeAllExports:
     def test_module_docstring_present(self) -> None:
         """Module docstring описывает decomp (7 classes в 7 files)."""
         assert cert_store.__doc__ is not None
-        assert "S55 W1" in cert_store.__doc__ or "CertStore" in cert_store.__doc__
+        assert "CertStore" in cert_store.__doc__
 
 
 @pytest.mark.unit

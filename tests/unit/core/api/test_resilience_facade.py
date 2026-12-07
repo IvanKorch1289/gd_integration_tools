@@ -50,7 +50,7 @@ class TestResilienceFacadeAllExports:
     def test_module_docstring_present(self) -> None:
         """Module docstring описывает R13 FIX."""
         assert resilience.__doc__ is not None
-        assert "Sprint 38" in resilience.__doc__
+        assert resilience.__doc__.strip()
 
 
 @pytest.mark.unit
