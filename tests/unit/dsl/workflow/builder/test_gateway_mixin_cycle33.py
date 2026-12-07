@@ -1,4 +1,4 @@
-"""Тесты :class:`GatewayMixin` (restore, closes P0 #8 + #9).
+"""Тесты :class:`GatewayMixin`.
 
 Три теста покрывают:
     * XOR (exclusive) — первая ветка с истинным ``condition``,

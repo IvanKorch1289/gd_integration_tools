@@ -215,6 +215,6 @@ def render_dlq_replay() -> None:
                 }
             )
         st.caption(
-            "Когда S5 К2 закоммитит OutboxDispatcher, DI-контейнер автоматически "
-            "заменит Fake на production-backend (Postgres-table dlq_events)."
+            "Страница работает с локальным in-memory FakeOutbox (demo-данные); "
+            "реальные DLQ-события приложения здесь не отображаются."
         )

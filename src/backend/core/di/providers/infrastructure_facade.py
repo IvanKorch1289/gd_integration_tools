@@ -41,7 +41,7 @@ if TYPE_CHECKING:
 # Emit DeprecationWarning on import
 warnings.warn(
     "src.backend.core.di.providers.infrastructure_facade is DEPRECATED "
-    "(renamed to infrastructure_locator in S31 Task 5 — module is a "
+    "(renamed to infrastructure_locator — module is a "
     "service locator, not a capability-checked facade). "
     "Update your imports to infrastructure_locator.",
     DeprecationWarning,

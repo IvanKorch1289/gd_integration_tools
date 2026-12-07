@@ -1,10 +1,9 @@
-"""LiteLLM Gateway pool registration (FINAL_REPORT_V2 направление #3).
+"""LiteLLM Gateway pool registration.
 
-FINAL_REPORT_V2 P1 #6: "Добавить connection pool для LiteLLM Gateway".
-Раньше: LiteLLM Gateway (services/ai/gateway/client.py) использовал
-``litellm.acompletion()`` напрямую — НЕ был зарегистрирован в
-:func:`PoolHealthMonitor`, health checks НЕ выполнялись,
-unified monitor reports "0 pools registered для AI services".
+LiteLLM Gateway (services/ai/gateway/client.py) вызывает
+``litellm.acompletion()`` напрямую; без регистрации в
+:func:`PoolHealthMonitor` health checks не выполняются, и unified
+monitor показывает "0 pools registered для AI services".
 
 Добавляет :func:`register_litellm_pool` helper, который
 регистрирует LiteLLM Gateway в :class:`PoolHealthMonitor` с
@@ -17,7 +16,7 @@ custom ping callable (model list query как liveness check).
 * PoolHealthMonitor tracks liveness через ``ping_callable`` (async).
 * Health check frequency: 60s (default :data:`idle_timeout`).
 
-**Use case** (FINAL_REPORT_V2 P1 #6):
+**Use case**:
 ```python
 from src.backend.services.ai.gateway.client import LiteLLMGateway
 from src.backend.services.ai.gateway.pool_registration import (

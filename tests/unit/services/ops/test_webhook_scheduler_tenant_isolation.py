@@ -1,11 +1,11 @@
 """contract test — WebhookScheduler tenant isolation.
 
-Per v6 §10 W3 spec: «Для каждого USER_DATA callsite — negative
+Spec (v6 §10): «Для каждого USER_DATA callsite — negative
 cross-tenant test. Erasure PASS только если данные tenant A исчезли,
 tenant B сохранились».
 
 WebhookScheduler.get() в src/backend/services/ops/webhook_scheduler.py
-классифицирован как USER_DATA в W3.1 — после 25.09 audit fix
+классифицирован как USER_DATA — после audit fix (25.09)
 реализована tenant isolation (ADR-0345 Option A): Redis keys
 namespaced per tenant, ``get``/``cancel``/``list_scheduled``/
 ``execute_webhook`` требуют ``tenant_id`` и фильтруют по namespace.

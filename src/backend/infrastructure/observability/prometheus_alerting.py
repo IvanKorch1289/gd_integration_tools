@@ -33,13 +33,13 @@ class PrometheusAlertManager:
         "cert_expired_total": {
             "condition": "cert_expired_total > 0",
             "severity": "warning",
-            "summary": "TLS certificates expired (S171 M16 D245)",
+            "summary": "TLS certificates expired",
             "description": "One or more TLS certificates have expired and need immediate rotation. Check cert_watcher status via /admin/certs/expiring.",
         },
         "cert_rotation_failures_total": {
             "condition": "cert_rotation_failures_total > 0",
             "severity": "critical",
-            "summary": "Certificate rotation failures (S171 M24 D274)",
+            "summary": "Certificate rotation failures",
             "description": "Auto-rotation of expired certificates is failing. Check CertRotationWatcher logs.",
         },
         # (D-XXX-6): alert when any circuit breaker is in OPEN state
@@ -48,7 +48,7 @@ class PrometheusAlertManager:
         "circuit_breaker_open": {
             "condition": "circuit_breaker_state == 2",
             "severity": "critical",
-            "summary": "Circuit breaker OPEN (D-XXX-6, after S58 W2 metrics wiring)",
+            "summary": "Circuit breaker OPEN (D-XXX-6)",
             "description": "One or more circuit breakers have transitioned to OPEN state (state=2). Check route breaker state via /admin/feature-flags. The breaker auto-recovers via HALF_OPEN → CLOSED transitions; sustained OPEN requires manual investigation.",
         },
     }

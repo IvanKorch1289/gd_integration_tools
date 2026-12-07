@@ -36,9 +36,9 @@ def test_strict_gate_honest_on_unclassified_findings() -> None:
     State: 100% allowlist coverage (0 unclassified).
     --strict now PASSES since there are no unclassified findings.
 
-    До W3.5 fix: --strict exit 0 при 1966 candidates (false PASS).
-    После W3.5 fix: --strict FAILs честно при unclassified > 0.
-    После W3.5 complete: --strict PASSes при unclassified == 0.
+        До fix: --strict exit 0 при 1966 candidates (false PASS).
+        После fix: --strict FAILs честно при unclassified > 0.
+        После complete: --strict PASSes при unclassified == 0.
     """
     result = _run_gate(["--strict"])
     # Per audit: gate exit code reflects state:

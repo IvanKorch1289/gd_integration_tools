@@ -1,6 +1,6 @@
-"""Browser session cookies Redis-persistence (G-06 closure).
+"""Browser session cookies Redis-persistence (G-06).
 
-Источник: PLAN.md V22.2 §4 + G-06 closure (browser cookies leak on worker restart).
+Источник: G-06 (browser cookies leak on worker restart).
 
 Назначение:
     Сохраняет playwright/patchright BrowserContext.cookies() в Redis hash

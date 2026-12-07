@@ -131,7 +131,7 @@ def _synth_op_id(method: str, path: str) -> str:
 def _render_actions_module(connector: str, endpoints: list[dict[str, Any]]) -> str:
     """Рендерит Python-модуль с ActionMetadata + ActionHandlerSpec."""
     lines = [
-        f'"""Auto-generated OpenAPI connector "{connector}" (S33 W4)."""',
+        f'"""Auto-generated OpenAPI connector "{connector}"."""',
         "",
         "from __future__ import annotations",
         "",
@@ -246,12 +246,12 @@ def main(argv: list[str] | None = None) -> int:
     init_path = output_dir.parent / "__init__.py"
     if not init_path.exists():
         init_path.write_text(
-            '"""Auto-generated actions modules (S33 W4)."""\n', encoding="utf-8"
+            '"""Auto-generated actions modules."""\n', encoding="utf-8"
         )
 
     if args.split:
         (output_dir / "__init__.py").write_text(
-            f'"""Actions for connector "{args.connector}" (S33 W4)."""\n'
+            f'"""Actions for connector "{args.connector}"."""\n'
             + "from __future__ import annotations\n"
             + "__all__ = ()\n",
             encoding="utf-8",

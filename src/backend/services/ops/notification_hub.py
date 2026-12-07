@@ -63,10 +63,9 @@ logger = get_logger(__name__)
 # registers_workflow) ещё не мигрировали → multi-file 4h task.
 # Migration target: src.backend.infrastructure.notifications.gateway.
 warnings.warn(
-    "`app.services.ops.notification_hub` deprecated in IL2.2 (ADR-023). "
-    "Migration target: src.backend.infrastructure.notifications.gateway."
-    ".get_gateway() — 5 consumers listed in M1 W17 roadmap."
-    "Hard removal: после M1 W17 (4h estimate).",
+    "`app.services.ops.notification_hub` deprecated (ADR-023). "
+    "Migration target: src.backend.infrastructure.notifications.gateway"
+    ".get_gateway().",
     DeprecationWarning,
     stacklevel=2,
 )

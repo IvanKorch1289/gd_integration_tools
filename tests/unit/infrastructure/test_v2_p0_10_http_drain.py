@@ -1,4 +1,4 @@
-"""V2 P0 #10 HTTP drain verification.
+"""HTTP drain verification.
 
 DEEP-RESEARCH claim "HTTP drain ⏳" (2026-06-12) был УСТАРЕВШИМ.
 Реальная картина:
@@ -88,7 +88,7 @@ def test_starting_function_exists() -> None:
 
 
 def test_v2_p0_10_closure_documented() -> None:
-    """V2 P0 #10 closed: HTTP drain (uvicorn lifespan + HTTP/3 explicit).
+    """HTTP drain: uvicorn lifespan + HTTP/3 explicit.
 
     Сводка:
     * uvicorn handles SIGTERM → triggers lifespan shutdown → finally block

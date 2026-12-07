@@ -2,7 +2,7 @@
 
 """RPACallPolicy — единый resilience-фасад для RPA/CDC/FileWatcher/Webhook/DesktopRPA.
 
-Источник: PLAN.md V22.2 §4 + ADR-NEW-13 + B-02 closure.
+Источник: ADR-NEW-13.
 
 Назначение:
     Композирует retry (exponential backoff) + circuit breaker + DLQ + audit

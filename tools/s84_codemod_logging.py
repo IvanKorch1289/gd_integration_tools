@@ -1,7 +1,7 @@
 """Codemod: redirect infrastructure.logging imports → core.logging.
 
-V2 P0 #3: 257 файлов импортируют infrastructure.logging.{factory,base,router}
-напрямую → layer violations.
+Модули импортируют infrastructure.logging.{factory,base,router}
+напрямую — это даёт layer violations.
 
 Правила:
 1. `from src.backend.infrastructure.logging.factory import X` →

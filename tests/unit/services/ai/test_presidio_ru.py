@@ -135,7 +135,7 @@ def test_di_provider_uses_presidio_adapter_when_flag_on(
 
 def test_deprecation_shim_emits_warning() -> None:
     """Legacy `PresidioSanitizer` из infra поднимает DeprecationWarning."""
-    with pytest.warns(DeprecationWarning, match="deprecated с S24 W1"):
+    with pytest.warns(DeprecationWarning, match=r"deprecated \(ADR-NEW-16\)"):
         from src.backend.infrastructure.security.presidio_sanitizer import (
             PresidioSanitizer,
         )

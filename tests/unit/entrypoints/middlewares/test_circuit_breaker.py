@@ -1,7 +1,7 @@
 """Tests для CircuitBreakerMiddleware (P1 направление #16 closure).
 
-FINAL_REPORT_V2 P1 #8 closure: 'Вернуть CircuitBreakerMiddleware'.
-Design: per-route state, sliding window, BreakerPolicy config.
+Покрывает CircuitBreakerMiddleware: per-route state, sliding window,
+BreakerPolicy config.
 """
 
 from __future__ import annotations

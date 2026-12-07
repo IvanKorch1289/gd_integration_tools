@@ -71,7 +71,7 @@ def _emit_revocation_fail_open_audit(reason: str) -> None:
                     "Mobile JWT revocation check returned False due to "
                     "Redis unavailability. Revoked JWT may be accepted. "
                     "Set FEATURE_MOBILE_JWT_REVOC_FAIL_CLOSED=true for "
-                    "fail-CLOSED behavior (Sprint 49 default)."
+                    "fail-CLOSED behavior."
                 ),
             },
         )

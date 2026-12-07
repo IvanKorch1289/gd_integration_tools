@@ -293,7 +293,7 @@ def build_route_toml(
     feat_str = ", ".join(f'"{f}"' for f in (enabled_features or ["default"]))
 
     return f"""\
-# route.toml (V11): manifest для route '{name}'.
+# route.toml: manifest для route '{name}'.
 #
 # ADR-0405/ADR-0415: capability объявляются структурированно —
 # [[route.capabilities]] с отдельными полями name/scope (ADR-0078).

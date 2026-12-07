@@ -1,4 +1,4 @@
-"""TDD: PdfExtractProcessor (M24 P2 #5, D273).
+"""PdfExtractProcessor (D273).
 
 Извлечение текста из PDF (pypdf).
 Pattern (D273, Ponytail): thin wrapper + skip если pypdf нет.

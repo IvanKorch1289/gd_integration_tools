@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Guard для W26: проверяет, что 11 fallback chain'ов корректно описаны.
+"""Guard: проверяет, что 11 fallback chain'ов корректно описаны.
 
 Контракт (см. ADR-036 / docs/reference/dsl/resilience.md):
 

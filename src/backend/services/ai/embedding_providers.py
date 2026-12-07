@@ -123,7 +123,7 @@ class FastembedEmbeddingProvider:
             "fastembed несовместим с Python 3.14+ "
             f"(текущий: {sys.version_info.major}.{sys.version_info.minor}). "
             "Используйте embedding_provider=sentence-transformers / ollama / "
-            "openai. См. Wave F.4 / Roadmap V10 #11."
+            "openai."
         )
 
     def _ensure_model(self) -> Any:

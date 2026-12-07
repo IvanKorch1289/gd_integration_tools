@@ -150,7 +150,7 @@ async def run_workflow_by_id(
                         "parent_handle is None. "
                         "Set workflow_subprocess_require_parent=False "
                         "for dev/test, or wire parent context via "
-                        "CompositionRoot (see Sprint 4 backlog)."
+                        "CompositionRoot (see backlog)."
                     ),
                 }
             # Dev/test: логируем warning и стартуем без parent linkage.

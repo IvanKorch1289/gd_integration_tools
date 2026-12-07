@@ -38,12 +38,12 @@ def _ensure_metrics() -> dict[str, Any]:
         _metrics = {
             "task_queue_depth": metrics_registry.gauge(
                 "temporal_task_queue_depth",
-                "Pending tasks per Temporal task queue (S12 K2 W2)",
+                "Pending tasks per Temporal task queue",
                 labels=("task_queue",),
             ),
             "workers_active": metrics_registry.gauge(
                 "temporal_workers_active",
-                "Active Temporal workers per task queue (S12 K2 W2)",
+                "Active Temporal workers per task queue",
                 labels=("task_queue",),
             ),
             "scale_events": metrics_registry.counter(

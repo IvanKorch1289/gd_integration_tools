@@ -6,7 +6,7 @@
 ``typer`` + ``rich``.
 
 Назначение: blocking-проверка покрытия тестами модулей ``src/backend``.
-Целевой порог — **75%** (ratchet: 70% → 75% per PLAN.md V22).
+Целевой порог — **75%** (ratchet: 70% → 75%).
 
 Источник данных: ``coverage.xml`` (формат cobertura), создаваемый
 ``pytest --cov=src/backend --cov-report=xml``.
@@ -63,7 +63,7 @@ _BASELINE_DROP_TOLERANCE = 0.5  # допустимое снижение от bas
 
 app = typer.Typer(
     name="check_coverage_gate",
-    help="Sprint 6 K3 coverage gate (≥75% blocking).",
+    help="Coverage gate (≥75% blocking).",
     no_args_is_help=True,
     add_completion=False,
 )
@@ -184,10 +184,10 @@ def check_per_layer_thresholds(
 ) -> int:
     """Проверяет coverage каждого layer против threshold из файла.
 
-    Per ADR-0285 §1.3 (implementation). Per-layer breakdown
-    выводится через rich console. NOT wired to CI by default (ADR-0285 §2:
-    gradual rollout). (Item 5): добавлен `strict` param для
-    Phase 2 CI enforcement.
+        Per ADR-0285 §1.3. Per-layer breakdown
+        выводится через rich console. NOT wired to CI by default (ADR-0285 §2:
+        gradual rollout). Параметр `strict` включает
+        Phase 2 CI enforcement.
 
     Args:
         coverage_xml: Путь к coverage.xml (cobertura формат).
@@ -263,13 +263,13 @@ def main(
     update_ratchet: bool = typer.Option(
         False,
         "--update-ratchet",
-        help="Sprint 41 W1 (Item 5): bump coverage_percent + append к "
-        "ratchet_history (Phase 0 §3.1 formula, gradual rollout).",
+        help="Bump coverage_percent + append к "
+        "ratchet_history.",
     ),
     sprint_label: str = typer.Option(
         "S41",
         "--sprint-label",
-        help="Sprint label для ratchet_history entry (Sprint 41 W1 default).",
+        help="Метка записи в ratchet_history.",
     ),
     strict: bool = typer.Option(
         False,
@@ -316,7 +316,7 @@ def main(
         console.print(f"[green]baseline обновлён: {baseline_path}[/green]")
         raise typer.Exit(EXIT_OK)
 
-    # (Item 5): --update-ratchet bumps coverage_percent + appends
+    # --update-ratchet bumps coverage_percent + appends
     # ratchet_history entry (per Phase 0 §3.1 formula, gradual rollout).
     if update_ratchet:
         baseline_data["coverage_percent"] = current
@@ -380,7 +380,7 @@ def per_layer(
     strict: bool = typer.Option(
         False,
         "--strict",
-        help="Sprint 41 W1 (Item 5): Phase 2 strict gate — enable CI enforcement "
+        help="Phase 2 strict gate — enable CI enforcement "
         "(default OFF per ADR-0285 §2 gradual rollout).",
     ),
 ) -> None:

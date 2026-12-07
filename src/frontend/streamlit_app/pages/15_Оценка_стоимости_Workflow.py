@@ -27,7 +27,7 @@ st.header("Оценка стоимости Workflow")
 st.caption(
     "Pre-run estimation для workflow на основе p50/p95 historical "
     "duration_ms из workflow_audit. AI breakdown по моделям (gpt-4o / "
-    "claude-sonnet / opus) — K4 W2."
+    "claude-sonnet / opus)."
 )
 
 client = get_api_client()

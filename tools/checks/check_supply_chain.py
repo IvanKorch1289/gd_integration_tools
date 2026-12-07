@@ -178,7 +178,7 @@ def main() -> int:
         "--all-artifacts",
         action="store_true",
         help=(
-            "S7 K1 finale: после base-стадий запустить cosign_sign_all "
+            "После base-стадий запустить cosign_sign_all "
             "(SBOM+wheels+plugin manifests+container image)"
         ),
     )

@@ -79,7 +79,7 @@ def _resolve_known_hosts() -> tuple[()] | str:
         return ()
     raise ValueError(
         "TRANSPORT_SFTP_KNOWN_HOSTS_PATH обязателен в профиле "
-        f"'{get_active_profile().value}' (V1: запрещено отключать проверку "
+        f"'{get_active_profile().value}' (запрещено отключать проверку "
         "серверного ключа SFTP без явной декларации)."
     )
 

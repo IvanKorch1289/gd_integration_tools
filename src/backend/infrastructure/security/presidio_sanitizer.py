@@ -72,7 +72,7 @@ class PresidioSanitizer:
     def __init__(self, *, language: str = "en") -> None:
         warnings.warn(
             "infrastructure.security.presidio_sanitizer.PresidioSanitizer "
-            "deprecated с S24 W1 (ADR-NEW-16). Используйте "
+            "deprecated (ADR-NEW-16). Используйте "
             "services.ai.pii.presidio_analyzer.PresidioSanitizerAdapter.",
             DeprecationWarning,
             stacklevel=2,
@@ -125,7 +125,7 @@ def get_presidio_sanitizer(*, language: str = "en") -> PresidioSanitizer:
     """
     warnings.warn(
         "infrastructure.security.presidio_sanitizer.get_presidio_sanitizer "
-        "deprecated с S24 W1 (ADR-NEW-16). Используйте "
+        "deprecated (ADR-NEW-16). Используйте "
         "services.ai.pii.presidio_analyzer.get_presidio_sanitizer_adapter.",
         DeprecationWarning,
         stacklevel=2,

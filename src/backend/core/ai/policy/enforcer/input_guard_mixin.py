@@ -17,7 +17,7 @@ class InputGuardMixin:
     """input guard mixin для AIPolicyEnforcer. extraction.
 
     (2026-07-16): Rebuff + llm_guard + nemo fallback paths removed
-    (upstream archived 2026-07-16; см. ``research/agent-framework/REPORT.md`` F4.1, F4.2).
+    (upstream архивирован 2026-07-16).
     Only ``lakera:<variant>`` remains as external provider.
     """
 
@@ -61,14 +61,14 @@ class InputGuardMixin:
         on_block = ref.on_block
 
         # Nemo runtime call deferred — requires architecturally clean
-        # integration path. See research/agent-framework/REPORT.md F4.1.
+        # integration path.
         # P0-S3 fix (audit 2026-08-18): fail-closed — guard не выполняется,
         # но если политика требует ``on_block="fail"``, raise GuardrailViolationError
         # вместо silent skip. Иначе credit_check_strict.policy.yaml декларирует
         # ``nemo:colang:topics``, guard never runs, политика молча нарушается.
         if name.startswith("nemo:"):
             logger.warning(
-                "AIPolicyEnforcer: nemo guard %r skipped (S172 deferred integration)",
+                "AIPolicyEnforcer: nemo guard %r skipped (deferred)",
                 name,
                 extra={"guard_ref": name, "category": "policy_deferred"},
             )
@@ -84,7 +84,7 @@ class InputGuardMixin:
         # llm_guard archived 2026-07-16 (upstream gone).
         if name.startswith(("llm_guard:", "llm-guard:")):
             logger.warning(
-                "AIPolicyEnforcer: llm_guard %r не поддерживается (S172 — "
+                "AIPolicyEnforcer: llm_guard %r не поддерживается ("
                 "upstream archived 2026-07-16). Используйте lakera:.",
                 name,
                 extra={"guard_ref": name, "category": "policy_degraded"},
@@ -103,7 +103,7 @@ class InputGuardMixin:
         # Rebuff archived 2026-07-16 (upstream gone).
         if name.startswith("rebuff:"):
             logger.warning(
-                "AIPolicyEnforcer: rebuff guard %r не поддерживается (S172 — "
+                "AIPolicyEnforcer: rebuff guard %r не поддерживается ("
                 "upstream archived 2026-07-16). Используйте lakera:.",
                 name,
                 extra={"guard_ref": name, "category": "policy_degraded"},

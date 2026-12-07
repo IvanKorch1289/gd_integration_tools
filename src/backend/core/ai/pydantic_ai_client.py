@@ -216,8 +216,8 @@ class PydanticAIClient:
             # строке метода после дорогих setup-вызовов. Caller получит
             # ошибку ДО любых side-effects (logger emit, feature-flag check).
             raise NotImplementedError(
-                "PydanticAIClient.run(stream=True) пока не реализован "
-                "(deadline S32 W2+). Используйте stream=False или "
+                "PydanticAIClient.run(stream=True) не реализован"
+                ". Используйте stream=False или "
                 "напрямую LiteLLMGateway.astream_completion()."
             )
 

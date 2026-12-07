@@ -126,12 +126,10 @@ async def test_saml_rejection_emits_error_log(caplog: pytest.LogCaptureFixture) 
         r
         for r in caplog.records
         if r.levelno == logging.ERROR
-        and "cycle-6/D-AUDIT-601" in r.getMessage()
+        and "D-AUDIT-601" in r.getMessage()
         and "SECURITY-P0-001" in r.getMessage()
     ]
-    assert error_records, (
-        "Expected logger.error с marker 'cycle-6/D-AUDIT-601 SECURITY-P0-001'"
-    )
+    assert error_records, "Expected logger.error с marker 'D-AUDIT-601 SECURITY-P0-001'"
 
 
 @pytest.mark.unit

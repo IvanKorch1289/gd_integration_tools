@@ -1,4 +1,4 @@
-"""TDD: auto_rotate для CertRotationWatcher (M24 P2 #11, D274).
+"""auto_rotate для CertRotationWatcher (D274).
 
 При days_remaining <= 0 (cert expired) И auto_rotate=True —
 вызвать set() с renewal callback. По умолчанию False (D260 Ponytail YAGNI).

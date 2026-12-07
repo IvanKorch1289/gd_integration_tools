@@ -367,7 +367,7 @@ def main(argv: list[str] | None = None) -> int:
         issues.append(
             f"Direct TenantContext.get() (unclassified): {len(direct_get_unclassified)} "
             "— bypasses async context cleanup. Use 'with TenantContext(...)' instead. "
-            "Document in allowlist или fix per audit W3.5."
+            "Document in allowlist или fix."
         )
     if missing_filter_unclassified:
         issues.append(
@@ -381,7 +381,7 @@ def main(argv: list[str] | None = None) -> int:
         issues.append(
             f"ORM models without tenant_id (unclassified): {len(no_tenant_id_unclassified)} — "
             "per ADR-0345 все ORM models с user-data должны иметь tenant_id column. "
-            "Document в allowlist или fix per audit W3.5."
+            "Document в allowlist или fix."
         )
 
     # Diagnostic info: total findings vs allowlisted.
@@ -427,7 +427,7 @@ def main(argv: list[str] | None = None) -> int:
         print(json.dumps(result, indent=2))
     else:
         print(f"{'=' * 60}")
-        print("Tenant Isolation Check (P0 audit 2026-09-22 + W3.5 allowlist)")
+        print("Tenant Isolation Check (allowlist)")
         print(f"{'=' * 60}")
         print()
         for n in notes:

@@ -66,8 +66,8 @@ def register(vocab: CapabilityVocabulary) -> None:
             description=(
                 "Чтение per-tenant guardrail policy "
                 "(NeMo/LlamaGuard/Lakera enable map) из tenant_config.py; "
-                "scope = tenant-id или '*' (ADR-NEW-17, "
-                "Rebuff заменён на NeMo, F4.2)."
+                "scope = tenant-id или '*' (ADR-NEW-17; "
+                "Rebuff заменён на NeMo)."
             ),
         )
     )

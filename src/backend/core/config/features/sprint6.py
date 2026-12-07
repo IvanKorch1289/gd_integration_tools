@@ -84,7 +84,7 @@ class Sprint6Flags(BaseSettings):
         description=(
             "Активирует .github/workflows/security.yml OWASP ZAP baseline scan "
             "против main-endpoints (5-10 reference targets из tests/security/zap_targets.yml). "
-            "Warn-only по решению пользователя — blocking откладывается до Sprint 9."
+            "Warn-only по решению пользователя."
         ),
     )
 
@@ -115,7 +115,7 @@ class Sprint6Flags(BaseSettings):
         description=(
             "Переключает perf-gate в blocking режим: p95<200ms / RPS>1000 для "
             "reference endpoints через k6+locust в docker-compose.perf.yml. "
-            "Warn-only по решению пользователя — blocking откладывается до Sprint 9."
+            "Warn-only по решению пользователя."
         ),
     )
 

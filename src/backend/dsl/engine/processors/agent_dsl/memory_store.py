@@ -136,7 +136,7 @@ class MemoryStoreProcessor(BaseAIProcessor):
         ):
             _logger.warning(
                 "%s: value may contain PII (card/email/SSN/INN) — "
-                "consider routing via pii_mask processor first (S227 cycle 4)",
+                "consider routing via pii_mask processor first",
                 self.name,
             )
 

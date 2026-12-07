@@ -123,7 +123,7 @@ def _scan_metric_labels(file: Path) -> list[dict]:
                         "reason": (
                             f"label {label_name!r} is high-cardinality "
                             f"(per-tenant/per-user/per-request). "
-                            f"Per audit W9: «Запретить tenant_id, user_id, raw "
+                            f"Правило: «Запретить tenant_id, user_id, raw "
                             f"route parameters как Prometheus labels. Их можно "
                             f"помещать в traces/logs с policy-controlled hashing»."
                         ),

@@ -126,7 +126,7 @@ class NatsSource:
         except ImportError as exc:
             raise ImportError(
                 "nats-py not installed. Add 'nats-py>=2.7' to dependencies "
-                "(S3 Wave 3 cutover). For now: pip install nats-py."
+                "For now: pip install nats-py."
             ) from exc
 
         # Capability check на старте stream-сессии.

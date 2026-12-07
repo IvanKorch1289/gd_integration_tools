@@ -1,4 +1,4 @@
-"""PdfExtractProcessor (M24 P2 #5, D273).
+"""PdfExtractProcessor (D273).
 
 Извлечение текста из PDF (pypdf, lazy import).
 Pattern (D273, Ponytail): thin wrapper, skip if pypdf not installed.

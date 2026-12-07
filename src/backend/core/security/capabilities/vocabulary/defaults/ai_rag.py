@@ -46,8 +46,7 @@ def register(vocab: CapabilityVocabulary) -> None:
             matcher=dot_glob,
             description=(
                 "Вызов NeMo Colang self-check guard (replaces Rebuff). "
-                "scope = '*' или provider-id. "
-                "research/agent-framework/REPORT.md F4.2."
+                "scope = '*' или provider-id."
             ),
         )
     )
@@ -56,11 +55,10 @@ def register(vocab: CapabilityVocabulary) -> None:
             name="ai.guardrails.rebuff",
             matcher=dot_glob,
             description=(
-                "[DEPRECATED] Вызов Rebuff prompt-injection detector "
-                "upstream archived 2026; capability сохранён для backward-compat "
+                "[DEPRECATED] Вызов Rebuff prompt-injection detector — "
+                "upstream архивирован 2026; capability сохранён для backward-compat "
                 "grants in existing roles. "
-                "Migrate to ai.guardrails.nemo. "
-                "research/agent-framework/REPORT.md F4.2."
+                "Migrate to ai.guardrails.nemo."
             ),
         )
     )
@@ -98,7 +96,7 @@ def register(vocab: CapabilityVocabulary) -> None:
             name="ai.route.optimize",
             matcher=dot_glob,
             description=(
-                "AI-анализ route-метрик + генерация PR markdown "
+                "AI-анализ route-метрик + генерация PR markdown; "
                 "scope = route-name или '*'."
             ),
         )

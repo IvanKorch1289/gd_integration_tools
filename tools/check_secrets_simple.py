@@ -191,7 +191,7 @@ def main(argv: list[str] | None = None) -> int:
     parser.add_argument(
         "--json",
         action="store_true",
-        help="Output as JSON для CI integration (S176 M11.3).",
+        help="Output as JSON для CI integration.",
     )
     args = parser.parse_args(argv)
 

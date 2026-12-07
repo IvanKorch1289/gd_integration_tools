@@ -166,7 +166,7 @@ class BasePydanticAgent[ResultT: BaseModel]:
         if not feature_flags.ai_gateway_enforce:
             raise AIGatewayEnforcementRequiredError(
                 "agents_pydantic.BasePydanticAgent requires ai_gateway_enforce=True "
-                "(S85 W2: bypass via LiteLLMGateway is no longer supported)"
+                "(bypass via LiteLLMGateway is no longer supported)"
             )
         from src.backend.services.ai.gateway.client import get_litellm_gateway
 

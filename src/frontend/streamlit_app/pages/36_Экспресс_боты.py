@@ -149,8 +149,6 @@ with tab_metrics:
         "- ``express_commands_received_total`` — входящие команды\n"
         "- ``express_delivery_latency_seconds`` — задержка ``read_at - sent_at``\n"
     )
-    st.info(
-        "Открыть в Prometheus / Grafana: см. дашборд ``Integration Bots`` (Wave 5.2)."
-    )
+    st.info("Открыть в Prometheus / Grafana: см. дашборд ``Integration Bots``.")
 
 related_pages_footer("36_Экспресс_боты")

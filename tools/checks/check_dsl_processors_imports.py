@@ -157,7 +157,7 @@ def render_table(violations: list[Violation]) -> str:
     )
     lines.append(
         "Allowlist: 3 lines in src/backend/dsl/builders/base/__init__.py "
-        "(PlanExecute, ReflectionLoop, RouterSpecialist mixin) — Sprint 7 migration."
+        "(PlanExecute, ReflectionLoop, RouterSpecialist mixin)."
     )
     return "\n".join(lines) + "\n"
 
@@ -172,7 +172,7 @@ def main(argv: list[str] | None = None) -> int:
     parser.add_argument(
         "--strict",
         action="store_true",
-        help="Exit 1 если есть violations (CI gate per v6 W4).",
+        help="Exit 1 если есть violations (CI gate).",
     )
     parser.add_argument(
         "--json",

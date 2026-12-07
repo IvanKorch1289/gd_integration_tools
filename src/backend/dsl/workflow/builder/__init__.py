@@ -28,7 +28,7 @@ from src.backend.dsl.workflow.builder.ai_mixin import (
     AiAgentMixin,  # MRO as AiAgentMixin  # MRO
 )
 from src.backend.dsl.workflow.builder.gateway_mixin import (
-    GatewayMixin,  # restore: BPMN gateway DSL (P0 #8 + #9)
+    GatewayMixin,  # BPMN gateway DSL (XOR/AND/OR)
 )
 from src.backend.dsl.workflow.builder.lifecycle_mixin import LifecycleMixin  # MRO
 from src.backend.dsl.workflow.builder.sla_mixin import (

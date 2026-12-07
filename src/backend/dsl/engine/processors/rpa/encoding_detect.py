@@ -1,4 +1,4 @@
-"""EncodingDetectProcessor (M25 P3 #8, D277).
+"""EncodingDetectProcessor (D277).
 
 Encoding detection по BOM + UTF-8 validation (Ponytail YAGNI: stdlib only).
 Pattern (D277): thin wrapper.

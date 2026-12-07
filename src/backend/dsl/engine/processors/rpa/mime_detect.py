@@ -1,4 +1,4 @@
-"""MimeDetectProcessor (M25 P3 #7, D276).
+"""MimeDetectProcessor (D276).
 
 MIME-type detection по magic bytes (Ponytail YAGNI: stdlib only).
 Pattern (D276): thin wrapper.

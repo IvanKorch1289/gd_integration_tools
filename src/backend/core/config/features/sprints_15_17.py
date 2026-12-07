@@ -22,7 +22,7 @@ GAP P0 Closure + Centralization Hardening:
 - ``routes_capability_gate_strict`` (K-ARCH-3)
 - ``routes_tenant_aware_strict`` (K-ARCH-4)
 - ``call_function_whitelist_strict`` (K-ARCH-5)
-- ``saga_state_persistence_enabled`` (K-OPS-1)
+- ``saga_state_persistence_enabled``
 """
 
 from __future__ import annotations
@@ -44,7 +44,7 @@ class Sprints1517Flags(BaseSettings):
             "Активирует ленивые psutil snapshots в "
             "_with_resource_limits — пропуск enforcement при max_memory_mb==0, "
             "кэшируемый psutil.Process(), fire-and-forget cleanup через "
-            "TaskRegistry. Снимает F-2 carryover (overhead 137% → <5%). "
+            "TaskRegistry. Снимает F-2 (overhead 137% → <5%). "
             "default-OFF до validation perf-bench и ADR-0063 Accepted."
         ),
     )
@@ -91,7 +91,7 @@ class Sprints1517Flags(BaseSettings):
             "парсинг тегов из git log + группировка по "
             "спринтам/командам + Conventional Commits. При False — "
             "make release-notes возвращает no-op. "
-            "default-OFF до calibration на S0-S14 истории."
+            "default-OFF до calibration на истории коммитов."
         ),
     )
 

@@ -1,4 +1,4 @@
-"""Verification tests: V2 P0 #6 closure — все 7 моделей tenant-isolated.
+"""Verification tests: все 7 моделей tenant-isolated.
 
 Honest verification: DEEP-RESEARCH claim "4/7 моделей tenant-isolated"
 (2026-06-12) устарел. Миграции закрыли ВСЕ 7/7.
@@ -81,7 +81,7 @@ def test_model_has_tenant_mixin(model_name: str) -> None:
 
 
 def test_v2_p0_6_closure_seven_of_seven() -> None:
-    """V2 P0 #6 closed: 7/7 моделей tenant-isolated (100% coverage)."""
+    """7/7 моделей tenant-isolated (100% coverage)."""
     covered = sum(
         1
         for name in ALL_TENANT_AWARE_MODELS

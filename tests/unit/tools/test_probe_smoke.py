@@ -207,7 +207,7 @@ class TestRunProbes:
         """Mock all endpoints to return 200 — pass rate should be high."""
 
         def handler(request: httpx.Request) -> httpx.Response:
-            # K8s probes now return 200 (after P0-2 fix deployed)
+            # K8s probes return 200
             if request.url.path in (
                 "/healthz",
                 "/readyz",

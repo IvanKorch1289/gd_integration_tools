@@ -137,7 +137,7 @@ class ImapMonitor:
         ctx = ssl.create_default_context()
         if not self.config.verify_cert:
             logger.warning(
-                "IMAP monitor: verify_cert=False игнорируется (V1 policy: "
+                "IMAP monitor: verify_cert=False игнорируется ("
                 "ssl.CERT_NONE / check_hostname=False запрещены). "
                 "Используйте кастомный CA через secrets capability."
             )

@@ -1,6 +1,6 @@
-"""Desktop RPA session pool (F-12 + B-09 closure).
+"""Desktop RPA session pool (F-12 + B-09).
 
-Источник: PLAN.md V22.2 §4 + B-09 closure (Desktop RPA создаёт новый
+Источник: B-09 (Desktop RPA создаёт новый
 Application() каждый запрос — массивный overhead).
 
 Назначение:

@@ -198,7 +198,7 @@ async def _verify_saml(request: Request) -> AuthContext | None:
     # to prevent impersonation (CVE).
     logger.error(
         "SAML verification not wired in core auth_selector "
-        "(cycle-6/D-AUDIT-601 SECURITY-P0-001); rejecting unvalidated "
+        "(D-AUDIT-601 SECURITY-P0-001); rejecting unvalidated "
         "session_id to prevent impersonation. Use JWT or wire "
         "SamlBackend via core/auth/saml_backend.py."
     )
@@ -324,7 +324,7 @@ def require_auth(
         raise RuntimeError(
             "auth_selector: require_auth() вызван без explicit methods, "
             "но _default_auth не configured (set_default_auth() не вызывался). "
-            "S49 W2 fail-CLOSED: production startup MUST вызвать "
+            "Fail-CLOSED: production startup MUST вызвать "
             "set_default_auth(AuthMethod.JWT) (или list) до первого request."
         )
 

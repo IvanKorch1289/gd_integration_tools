@@ -190,6 +190,6 @@ class ColpaliEmbedder:
         # Заглушка возвращает детерминированный stub-вектор по hash контенту,
         # чтобы тесты могли проверить интеграцию.
         raise LazyImportError(
-            "ColpaliEmbedder: production-реализация запланирована на Sprint 9. "
+            "ColpaliEmbedder: production-реализация не готова. "
             "Используйте CLIPEmbedder как production-default."
         )

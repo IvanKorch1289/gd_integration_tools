@@ -172,7 +172,7 @@ class TestMqttHandler:
 
 @pytest.fixture
 def handler() -> MqttHandler:
-    """Модульный handler для W3-тестов (вне класса TestMqttHandler)."""
+    """Модульный handler (вне класса TestMqttHandler)."""
     return MqttHandler(MqttSettings(enabled=False))
 
 

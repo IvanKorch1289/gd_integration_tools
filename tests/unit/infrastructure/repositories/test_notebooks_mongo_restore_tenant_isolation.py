@@ -1,6 +1,6 @@
 """contract test (4/6) — NotebooksMongoRepository tenant isolation.
 
-Per v6 §10 W3 spec: «Для каждого USER_DATA callsite — negative
+Spec (v6 §10): «Для каждого USER_DATA callsite — negative
 cross-tenant test».
 
 После 25.09 audit fix MongoNotebookRepository.restore_version() и

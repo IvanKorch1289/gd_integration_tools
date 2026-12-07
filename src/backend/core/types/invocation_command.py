@@ -2,7 +2,7 @@
 
 Перемещены из ``src.schemas.invocation`` в ``core/types`` для устранения
 зависимости ``core/interfaces`` → ``schemas`` (нарушение layer policy
-после Wave 22.2-22.5). ``schemas/invocation.py`` оставлен как
+(layer policy). ``schemas/invocation.py`` оставлен как
 переэкспорт для обратной совместимости.
 
 Модели наследуются напрямую от ``pydantic.BaseModel`` (без

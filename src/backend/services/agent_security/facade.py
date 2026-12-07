@@ -154,7 +154,7 @@ class AgentSecurityFacade:
             raise NotImplementedError(
                 "AgentSecurityFramework.validate_sql does not yet support "
                 f"policy_override (workflow_id={workflow_id!r}); "
-                "see cycle-5/D-AUDIT-502"
+                "see D-AUDIT-502"
             )
         # Без override — passthrough на framework (common path).
         return self.framework.validate_sql(query)

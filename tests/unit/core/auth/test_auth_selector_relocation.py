@@ -130,11 +130,9 @@ def test_entrypoints_shim_is_deprecated() -> None:
         w for w in caught if issubclass(w.category, DeprecationWarning)
     ]
     assert any(
-        "S96 W1" in str(w.message) and "core.auth.gateway" in str(w.message)
+        "deprecated" in str(w.message) and "core.auth.gateway" in str(w.message)
         for w in deprecation_warnings
-    ), (
-        f"Expected S96 W1 deprecation, got: {[str(w.message) for w in deprecation_warnings]}"
-    )
+    ), f"Expected deprecation, got: {[str(w.message) for w in deprecation_warnings]}"
 
 
 def test_entrypoints_shim_re_exports_core() -> None:

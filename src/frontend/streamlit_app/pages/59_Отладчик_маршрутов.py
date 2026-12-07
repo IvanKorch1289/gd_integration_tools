@@ -42,7 +42,7 @@ _ = get_api_client()  # warm-up singleton init (back-compat)
 st.header("Route Debugger — визуальная трассировка")
 st.caption(
     "Таймлайн процессоров с timing, status, input/output snapshot. "
-    "S44 W1: реальные данные через /api/v1/admin/dsl-routes/{id}/traces. "
+    "Реальные данные через /api/v1/admin/dsl-routes/{id}/traces. "
     "Fallback на demo data, если backend недоступен."
 )
 
@@ -119,7 +119,7 @@ events, source = _fetch_traces(route_filter, limit=int(limit_input))
 if source == "backend" and not events:
     st.info(
         f"Маршрут {route_filter!r} ещё не выполнялся или буфер очищен "
-        "(post-restart). Persistent storage = TD-026 (S45+ D)."
+        "(post-restart). Persistent storage = TD-026 (не реализовано)."
     )
 
 # Normalize: backend returns TraceEvent.to_dict() (route_id, processor_name,
@@ -179,8 +179,8 @@ else:
     st.caption("Нет событий для сводки.")
 
 st.caption(
-    "S42 W4 базовая версия + S44 W1 backend-обвязка. "
-    "Persistent trace storage = TD-026 (S45+ D)."
+    "Отладчик маршрутов: таймлайн шагов и трейсы. "
+    "Persistent trace storage = TD-026 (не реализовано)."
 )
 
 related_pages_footer("59_Отладчик_маршрутов")

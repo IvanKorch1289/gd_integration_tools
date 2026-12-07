@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""DSL Usage Audit — (PLAN.md V22).
+"""DSL Usage Audit.
 
 Собирает статистику использования DSL процессоров:
 - top-20 steps (по частоте использования в маршрутах);
@@ -274,7 +274,7 @@ def _format_report(
     # Text format
     lines: list[str] = []
     lines.append("=" * 70)
-    lines.append("DSL Usage Audit Report (K3 S19 W6)")
+    lines.append("DSL Usage Audit Report")
     lines.append("=" * 70)
     lines.append(f"Total processors tracked: {len(stats)}")
     lines.append("-" * 70)

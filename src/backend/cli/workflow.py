@@ -17,7 +17,7 @@ CLI contract (preserved 100%):
 - ``python manage.py workflow cancel <workflow_id> [--reason ...] [--namespace ...]``
   — отменить running workflow.
 
-Typer sub-app pattern :
+Typer sub-app pattern:
 - ``workflow_app = typer.Typer(help="Workflow DSL management.")``
 - ``app.add_typer(workflow_app, name="workflow")`` в manage.py
 - Команды регистрируются через ``@workflow_app.command("name")``
@@ -29,7 +29,7 @@ from pathlib import Path
 
 import typer
 
-workflow_app = typer.Typer(help="Workflow DSL management (Sprint 4).")
+workflow_app = typer.Typer(help="Workflow DSL management.")
 
 
 @workflow_app.command("import")

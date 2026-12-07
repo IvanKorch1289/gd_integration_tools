@@ -1,4 +1,4 @@
-"""Tests for manage.py ``validate-profile`` command (cycle 220c2).
+"""Tests for manage.py ``validate-profile`` command.
 
 Ponytail/YAGNI:
 - Pure typer.testing.CliRunner pattern

@@ -74,11 +74,10 @@ class InProcessAgentSandbox:
                 "defaulting to BLOCKED for safety. Use ProcessPoolAgentSandbox."
             )
         warnings.warn(
-            "InProcessAgentSandbox is DEPRECATED since Sprint 172 (ARC-008). "
+            "InProcessAgentSandbox is DEPRECATED (ARC-008). "
             "Zero process isolation — same memory + file descriptors as parent. "
             "Use ProcessPoolAgentSandbox (default) or E2BAgentSandbox (opt-in) "
-            "for any production / dev_shared workload. "
-            "Will be removed in Sprint 175.",
+            "for any production / dev_shared workload.",
             DeprecationWarning,
             stacklevel=2,
         )

@@ -408,7 +408,7 @@ class AgentGraphProcessor(BaseAIProcessor):
         if len(prompt) > self._MAX_PROMPT_LEN:
             # Use module-level canonical logger.
             _logger.warning(
-                "%s: prompt truncated from %d to %d chars (S227 cycle 4 hardening)",
+                "%s: prompt truncated from %d to %d chars",
                 self.name,
                 len(prompt),
                 self._MAX_PROMPT_LEN,
@@ -432,7 +432,7 @@ class AgentGraphProcessor(BaseAIProcessor):
         if len(prompt) > self._MAX_PROMPT_LEN:
             # Use module-level canonical logger.
             _logger.warning(
-                "%s: composed prompt truncated from %d to %d chars (S227 cycle 4 hardening)",
+                "%s: composed prompt truncated from %d to %d chars",
                 self.name,
                 len(prompt),
                 self._MAX_PROMPT_LEN,

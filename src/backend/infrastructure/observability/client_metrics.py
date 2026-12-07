@@ -79,7 +79,7 @@ circuit_state: Final = metrics_registry.gauge(
 degradation_mode: Final = metrics_registry.gauge(
     "app_degradation_mode",
     (
-        "Component-level degradation indicator (W26 ResilienceCoordinator): "
+        "Component-level degradation indicator (ResilienceCoordinator): "
         "0=normal, 1=degraded (fallback active), 2=down (all backends "
         "exhausted)."
     ),

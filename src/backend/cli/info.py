@@ -54,7 +54,7 @@ def actions(
         False,
         "--strict",
         help=(
-            "Wave B: завершиться с exit 1, если хоть один ActionSpec получил "
+            "Завершиться с exit 1, если хоть один ActionSpec получил "
             "action_id неявно (через tier-1 inference или fallback на name)."
         ),
     ),

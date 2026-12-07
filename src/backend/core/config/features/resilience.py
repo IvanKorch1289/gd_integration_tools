@@ -82,7 +82,7 @@ class ResilienceFlags(BaseSettings):
     # Default OFF — gradual rollout per ADR-0268 §1 Phase 2b.
     circuit_breaker_use_registry: bool = Field(
         default=False,
-        title="Phase 2b: middleware → BreakerRegistry via adapter",
+        title="Middleware → BreakerRegistry via adapter",
         description=(
             "When ON, CircuitBreakerMiddleware records failures via "
             "BreakerPolicyAdapter → BreakerRegistry (multi-pod safe when "

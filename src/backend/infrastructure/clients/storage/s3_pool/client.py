@@ -616,7 +616,7 @@ class S3Client(BaseS3Client):
                     "warning": (
                         f"S3 {operation} returned silent error dict. Caller "
                         "should explicitly check 'status' field. Consider "
-                        "raising instead — tracked in M1-#9."
+                        "raising instead."
                     ),
                 },
             )

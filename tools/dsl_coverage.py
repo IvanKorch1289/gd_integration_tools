@@ -2,7 +2,7 @@
 
 Сверяет фактически зарегистрированные процессоры из
 ``src/dsl/engine/processors/`` с минимально требуемой матрицей kind-ов
-из PLAN.md. Выводит компактный отчёт и завершается с exit code 1,
+из этого файла. Выводит компактный отчёт и завершается с exit code 1,
 если какой-то обязательный kind отсутствует.
 
 Запуск::
@@ -11,7 +11,7 @@
 
 Секции (по умолчанию — все)::
 
-* ``core``  — обязательные kind-ы PLAN.md
+* ``core``  — обязательные kind-ы
   (``scan_file``, ``audit``, ``auth``, ``notify``,
   ``cedrus_query``, ``get_feedback_examples``);
 * ``rpa``   — RPA-процессоры.
@@ -74,8 +74,8 @@ class CoverageReport:
 
 # ──────────────────── Manifest ────────────────────
 
-# Минимально требуемая матрица из PLAN.md. Расширять при добавлении
-# ключевых kind-ов в новых wave.
+# Минимально требуемая матрица. Расширять при добавлении
+# ключевых kind-ов.
 _W11_CORE: list[KindSpec] = [
     KindSpec("scan_file", "ScanFileProcessor"),
     KindSpec("audit", "AuditProcessor"),
@@ -85,7 +85,7 @@ _W11_CORE: list[KindSpec] = [
         "cedrus_query",
         "CedrusQueryProcessor",
         deferred_reason=(
-            "Cedrus-коннектор не реализован (отнесён к W10). "
+            "Cedrus-коннектор не реализован. "
             "Kind будет зарегистрирован после появления коннектора."
         ),
     ),

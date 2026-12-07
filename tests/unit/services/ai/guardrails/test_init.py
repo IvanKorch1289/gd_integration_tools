@@ -6,8 +6,8 @@ LakeraClient class + LakeraResult dataclass). ~5 stmts, 0% coverage.
 
 Цель slice: 0% → 100% через __all__ audit + class identity.
 
-NOTE: LLM Guard и Rebuff удалены 2026-07-16 (upstream archived, см.
-``research/agent-framework/REPORT.md`` F4.1, F4.2). Остаются Lakera + NeMo.
+NOTE: LLM Guard и Rebuff удалены 2026-07-16 (upstream archived).
+Остаются Lakera + NeMo.
 """
 
 from __future__ import annotations

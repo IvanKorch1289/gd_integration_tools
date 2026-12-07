@@ -35,7 +35,7 @@ ROOT = Path(__file__).resolve().parents[1]
 
 app = typer.Typer(
     name="codegen-service",
-    help="Codegen service+repo+schema+action skeleton (Wave 5.1).",
+    help="Codegen service+repo+schema+action skeleton.",
     no_args_is_help=True,
     add_completion=False,
 )

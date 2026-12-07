@@ -245,7 +245,7 @@ class PgRunnerWorkflowBackend(WorkflowBackend):
             эмитит ``DeprecationWarning`` на каждом вызове.
         """
         warnings.warn(
-            "PgRunnerBackend.await_completion deprecated since Sprint 217; "
+            "PgRunnerBackend.await_completion deprecated; "
             "мигрируйте на TemporalWorkflowBackend для production use.",
             DeprecationWarning,
             stacklevel=2,
@@ -414,7 +414,7 @@ class PgRunnerWorkflowBackend(WorkflowBackend):
 
         """
         warnings.warn(
-            "PgRunnerBackend.await_external_signal deprecated since Sprint 217; "
+            "PgRunnerBackend.await_external_signal deprecated; "
             "мигрируйте на TemporalWorkflowBackend для production use.",
             DeprecationWarning,
             stacklevel=2,

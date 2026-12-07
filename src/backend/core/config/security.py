@@ -188,8 +188,7 @@ class SecureSettings(BaseSettingsWithLoader):
         if env is None:
             if legacy_app_env is not None or legacy_environment is not None:
                 _warnings.warn(
-                    "APP_ENV/ENVIRONMENT deprecated; use APP_ENVIRONMENT "
-                    "instead. Удаление в cycle-10.",
+                    "APP_ENV/ENVIRONMENT deprecated; use APP_ENVIRONMENT instead.",
                     DeprecationWarning,
                     stacklevel=2,
                 )

@@ -1,11 +1,11 @@
 """contract test (5/6) — RedisIngestStateStore.list_recent tenant isolation.
 
-Per v6 §10 W3 spec: «Для каждого USER_DATA callsite — negative
+Spec (v6 §10): «Для каждого USER_DATA callsite — negative
 cross-tenant test».
 
 RedisIngestStateStore.list_recent в rag_ingest_store.py:276
 (``for tid in ids: snap = await self.get(tid)``) был классифицирован
-как USER_DATA в W3.1 — нет tenant filter на Redis lookup.
+как USER_DATA — нет tenant filter на Redis lookup.
 
 Standalone verification (uv run python -c ...) подтвердил REAL BUG:
 list_recent возвращает tenant_A tasks для tenant_B caller.

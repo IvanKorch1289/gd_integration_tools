@@ -62,7 +62,7 @@ class ActivityDeclaration(BaseModel):
         default=None, description="Имя property для сохранения результата activity."
     )
     required_capabilities: tuple[str, ...] = Field(
-        default=(), description="Capability'и, требуемые для активности (V15 R-V15-1)."
+        default=(), description="Capability'и, требуемые для активности (R-V15-1)."
     )
 
 

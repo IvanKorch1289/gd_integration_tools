@@ -309,7 +309,7 @@ class TestRequestBodyCacheMiddlewarePureASGI:
     async def test_replay_receive_is_scope_receive_for_downstream(
         self, middleware: RequestBodyCacheMiddleware
     ) -> None:
-        """2026-08-14 fix (Task 4 unblock): scope['receive'] = replay_receive.
+        """scope['receive'] = replay_receive.
 
         Pre-fix: scope['receive'] = original_receive → FastAPI body-parser
         hangs 10 сек на consumed channel → 400 "error parsing the body".

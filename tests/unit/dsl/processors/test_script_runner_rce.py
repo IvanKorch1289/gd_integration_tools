@@ -47,7 +47,7 @@ class TestScriptRunnerRCERejection:
             with pytest.raises(NotImplementedError) as excinfo:
                 await proc.process(exchange, MagicMock())
 
-            assert "cycle-6/D-AUDIT-602" in str(excinfo.value)
+            assert "D-AUDIT-602" in str(excinfo.value)
             mock_subproc.assert_not_called()
             mock_tmp.assert_not_called()
 
@@ -124,7 +124,7 @@ class TestScriptRunnerRCERejection:
             log_format = mock_logger.error.call_args[0][0]
             log_args = mock_logger.error.call_args[0][1:]
             assert "script_runner_disabled" in log_format
-            assert "cycle-6/D-AUDIT-602" in log_format
+            assert "D-AUDIT-602" in log_format
             # args = (language, code_len, allowed)
             assert log_args[0] == "python"
             assert log_args[1] == len(code)

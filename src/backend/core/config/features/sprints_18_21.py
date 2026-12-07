@@ -77,7 +77,6 @@ class Sprints1821Flags(BaseSettings):
         default=True,
         title="WAF strict — нулевой allowlist (все :external через make_http_client)",
         description=(
-            "(PLAN.md V22). "
             "При True tools/check_waf_coverage.py требует пустой allowlist; "
             "23 callsites из tools/check_waf_coverage_allowlist.txt должны быть "
             "мигрированы на OutboundHttpClient через core.net.make_http_client(). "
@@ -91,7 +90,6 @@ class Sprints1821Flags(BaseSettings):
         default=True,
         title="Failing tests quarantine off (~91 pre-existing tests triage)",
         description=(
-            "(PLAN.md V22). "
             "При True CI требует zero quarantined pre-existing failing tests; "
             "каждый тест должен быть либо fix / либо xfail-с-ADR / либо skip-под-FF. "
             "default-OFF до завершения triage ~91 теста (coverage ratchet 50→70%)."
@@ -102,11 +100,11 @@ class Sprints1821Flags(BaseSettings):
         default=True,
         title="Plugin trust 2-tier (Tier-A signed / Tier-B sandboxed) — ADR-NEW-6",
         description=(
-            "(ADR-NEW-6 / B-4, PLAN.md V22). "
+            "(ADR-NEW-6). "
             "При True plugin.toml::trust_tier = 'A' | 'B' обязателен. Tier-A (signed by "
             "org-CA cosign) — runtime sandbox disabled; isolation через capability-gate "
             "+ code-review CI + supply-chain. Tier-B (untrusted/external) — strict e2b/"
-            "pyodide. F-2 closure через model change, не sandbox-tuning. "
+            "pyodide. F-2 закрыт через model change, не sandbox-tuning. "
             "default-OFF до cosign-signing pipeline integration в make security."
         ),
     )
@@ -115,9 +113,8 @@ class Sprints1821Flags(BaseSettings):
         default=True,
         title="core_entities legacy removal (users/orders/orderkinds final cleanup)",
         description=(
-            "(PLAN.md V22). "
             "При True services/core/{users.py,orders.py,orderkinds.py} удаляются; "
-            "все импортёры переключены на extensions/core_entities/ (carryover). "
+            "все импортёры переключены на extensions/core_entities/. "
             "default-OFF до 0 импортов legacy путей в src/backend/."
         ),
     )
@@ -126,10 +123,9 @@ class Sprints1821Flags(BaseSettings):
         default=True,
         title="RouteBuilder .to_eventbus()/.from_eventbus() DSL",
         description=(
-            "(V22 NEW, PLAN.md). "
             "При True активирует RouteBuilder.to_eventbus(topic, payload_ref) + "
             ".from_eventbus(topic_pattern, ack_mode) + 2 step-type (eventbus_publish / "
-            "eventbus_subscribe). EventBus production backend — (R1.8)."
+            "eventbus_subscribe). EventBus production backend — отдельная настройка."
         ),
     )
 
@@ -137,7 +133,6 @@ class Sprints1821Flags(BaseSettings):
         default=True,
         title="LangFuse production wiring + cost dashboard",
         description=(
-            "(PLAN.md V22). "
             "При True LangFuse callbacks v3 подключены в production (ai_workflow_handlers "
             "rag_query/multi_agent_supervisor/e2b_execute); AI cost dashboard собирает "
             "tokens × cost_usd per tenant/workflow. default-OFF до staging-smoke "
@@ -147,9 +142,8 @@ class Sprints1821Flags(BaseSettings):
 
     opa_runtime_query_enabled: bool = Field(
         default=True,
-        title="OPA runtime-query + Casbin tenant-scoped enforcer (S-L8-1/S-L8-2)",
+        title="OPA runtime-query + Casbin tenant-scoped enforcer",
         description=(
-            "(PLAN.md V22, S-L8-1, S-L8-2). "
             "При True CapabilityPolicy интегрирован с Casbin tenant-scoped enforcer; "
             "AuthorizationGateway.opa_step() выполняет runtime-query к OPA-серверу; "
             "политики живут в infrastructure/policy/opa/policies/*.rego. "
@@ -163,11 +157,10 @@ class Sprints1821Flags(BaseSettings):
         ),
         title="Global rate-limit middleware (fastapi-limiter + per-tenant)",
         description=(
-            "(PLAN.md V22  Gateway-centralization). "
             "При True entrypoints/middlewares/global_rate_limit.py "
             "RateLimitMiddleware активна: global default + per-route override + per-tenant "
             "namespace через Casbin/OPA. Базируется на fastapi-limiter (Redis backend). "
-            "(V2 P0 #5 HIGH): env-aware default — production → True, "
+            "Env-aware default — production → True, "
             "development/staging → False. Override через "
             "FEATURE_MULTI_TENANT_RATE_LIMIT_ENABLED env var."
         ),
@@ -175,9 +168,8 @@ class Sprints1821Flags(BaseSettings):
 
     pii_response_middleware_enabled: bool = Field(
         default=True,
-        title="PIIMaskingResponseMiddleware (S-L8-4) — глобальная маскировка JSON-ответов",
+        title="PIIMaskingResponseMiddleware — глобальная маскировка JSON-ответов",
         description=(
-            "(PLAN.md V22, S-L8-4). "
             "При True entrypoints/middlewares/pii_masking_response.py применяет "
             "core.security.pii_masker.default_masker к JSON-телам ответов на "
             "configurable path patterns (8 типов PII: jwt/iban/snils/card/passport/"
@@ -192,7 +184,6 @@ class Sprints1821Flags(BaseSettings):
         default=True,
         title="Per-route timeout (route.toml [timeout] + DSL .policy.timeout)",
         description=(
-            "(PLAN.md V22  Gateway-centralization gap). "
             "При True TimeoutMiddleware читает per-route "
             "registry (path-prefix → total seconds) и применяет route-specific cap "
             "вместо global settings.secure.request_timeout. Fallback на global "
@@ -223,7 +214,6 @@ class Sprints1821Flags(BaseSettings):
         default=True,
         title="TenantCacheBackend wrapper с auto-prefix tenant:{id}:",
         description=(
-            "(B-03 closure). "
             "Активирует infrastructure/cache/tenant_wrapper.py::TenantCacheBackend — "
             "auto-prefix всех cache-keys через tenant ContextVar. "
             "При False — wrapping no-op (прямая делегация в underlying backend)."
@@ -238,7 +228,7 @@ class Sprints1821Flags(BaseSettings):
         default=True,
         title="RPACallPolicy единый resilience-фасад для RPA/CDC/FileWatcher",
         description=(
-            "(B-02 closure, ADR-NEW-13). "
+            "(ADR-NEW-13). "
             "Активирует core/resilience/rpa_policy.py::RPACallPolicy — композиция "
             "tenacity retry + circuit breaker + DLQ для browser_pool/cdc/file_watcher/"
             "webhook_scheduler/desktop_rpa_client. При False — call-сайты используют "
@@ -254,7 +244,6 @@ class Sprints1821Flags(BaseSettings):
         default=True,
         title="APScheduler EVENT_JOB_ERROR → DLQ writer (G-09)",
         description=(
-            "(G-09 closure). "
             "Активирует infrastructure/scheduler/dlq.py — listener для "
             "EVENT_JOB_ERROR пишет failed job в DLQWriter с kind='scheduler_job'. "
             "Admin endpoint /admin/scheduler/dlq (list/retry/delete) — RBAC OPERATOR/SUPER_ADMIN. "
@@ -266,7 +255,6 @@ class Sprints1821Flags(BaseSettings):
         default=True,
         title="WebhookSink + webhook_scheduler через RPACallPolicy (G-07)",
         description=(
-            "(G-07 closure). "
             "Активирует обёртку send()/execute_webhook() через RPACallPolicy — "
             "tenacity retry + circuit breaker per-host + DLQ при исчерпании budget. "
             "При False — webhook вызовы используют legacy try/except (события теряются). "
@@ -278,7 +266,6 @@ class Sprints1821Flags(BaseSettings):
         default=True,
         title="DesktopRPASessionPool persistent httpx-AsyncClient (F-12/B-09)",
         description=(
-            "(F-12 + B-09 closure). "
             "Активирует services/rpa/desktop_session_pool.py — pool persistent "
             "httpx-clients с session affinity по app_name, auto-reconnect на stale "
             "handle, TTL 30 min через TaskRegistry. При False — DesktopRpaClient "
@@ -293,10 +280,9 @@ class Sprints1821Flags(BaseSettings):
         default=True,
         title="Browser session cookies persistence через Redis hash (G-06)",
         description=(
-            "(G-06 closure). "
             "Активирует services/rpa/browser_pool.py::save_cookies/restore_cookies "
             "через Redis hash 'browser:session:{tenant}:{user}:{domain}' c TTL 24h. "
-            "При False — каждый acquire() = новый login (S-L5-2). "
+            "При False — каждый acquire() = новый login. "
             "NB: описание раньше утверждало «default-OFF до integration-теста на "
             "browser restart preservation», что противоречило фактическому значению "
             "поля. Значение по умолчанию — ``True`` (cookies персистятся)."
@@ -307,7 +293,7 @@ class Sprints1821Flags(BaseSettings):
         default=True,
         title="WorkflowState SQLAlchemy + saga compensating persistence (ADR-NEW-14)",
         description=(
-            "(B-05 closure, ADR-NEW-14, carryover K-OPS-1). "
+            "(ADR-NEW-14). "
             "Активирует infrastructure/workflow/saga_state.py::WorkflowState SQLAlchemy "
             "model + WorkflowStateRepository (save/load/list_compensating) + alembic "
             "migration. PGRunnerBackend checkpoint после step + restore compensating "

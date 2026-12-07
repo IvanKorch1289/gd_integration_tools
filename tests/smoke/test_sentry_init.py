@@ -122,7 +122,7 @@ def test_secrets_backend_factory_dispatches_env(
 def test_secrets_backend_vault_raises_until_wave_k(
     monkeypatch: pytest.MonkeyPatch,
 ) -> None:
-    """SECRETS_BACKEND=vault до Wave K — осмысленный NotImplementedError."""
+    """SECRETS_BACKEND=vault без подключённого VaultSecretsBackend — NotImplementedError."""
     monkeypatch.setenv("SECRETS_BACKEND", "vault")
 
     from src.backend.core.interfaces.secrets import SecretsBackend
@@ -132,7 +132,7 @@ def test_secrets_backend_vault_raises_until_wave_k(
     clear_registry()
     register_secrets_backend()
 
-    with pytest.raises(NotImplementedError, match="Wave K"):
+    with pytest.raises(NotImplementedError, match="пока не подключён"):
         get_service(SecretsBackend)
 
 

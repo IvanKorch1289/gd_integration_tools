@@ -34,7 +34,7 @@ __all__: tuple[str, ...] = ()
 
 setup_page()
 require_auth(label="write action")
-st.header(":zap: Консоль вызовов (W22)")
+st.header(":zap: Консоль вызовов")
 
 BASE_URL = os.environ.get("API_BASE_URL", "http://localhost:8000")
 WS_URL = os.environ.get(

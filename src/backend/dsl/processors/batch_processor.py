@@ -24,7 +24,7 @@ warnings.warn(
     "src.backend.dsl.processors.batch_processor — legacy путь, DEPRECATED "
     "(ADR-0313). Используйте canonical "
     "src.backend.dsl.engine.processors.batch_processor. "
-    "Remove date: cycle 156 (telemetry audit).",
+    "Удалить после миграции callers.",
     DeprecationWarning,
     stacklevel=2,
 )

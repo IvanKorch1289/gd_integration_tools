@@ -21,7 +21,7 @@ def render_import_tab() -> None:
     st.subheader(":inbox_tray: Импорт OpenAPI / Postman / WSDL → ConnectorSpec")
     st.caption(
         "Загрузите OpenAPI 3.x (YAML/JSON), Postman Collection v2.1 (JSON) или "
-        "WSDL (XML) — W24 ImportGateway распарсит и сохранит ConnectorSpec в "
+        "WSDL (XML) — ImportGateway распарсит и сохранит ConnectorSpec в "
         "MongoDB-коллекцию ``connector_configs``."
     )
 

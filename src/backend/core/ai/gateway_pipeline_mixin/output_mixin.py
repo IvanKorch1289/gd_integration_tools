@@ -74,9 +74,7 @@ class OutputMixin(_PipelineStepsProtocol):
             results = await guard(response, policy)
             return results if results is not None else []
         except NotImplementedError:
-            logger.debug(
-                "AIGateway: output guards не реализованы (Wave S24 W2 deferred)"
-            )
+            logger.debug("AIGateway: output guards не реализованы (deferred)")
             return []
 
     async def _apply_output_sanitizers(

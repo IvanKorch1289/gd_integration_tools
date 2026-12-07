@@ -75,8 +75,7 @@ except ImportError, AttributeError, ModuleNotFoundError:
 setup_page()
 st.title("Отслеживание затрат AI")
 st.caption(
-    "K4 Sprint 6 Wave 3 — финальный дашборд cost-аналитики "
-    "(LangFuse + per-tenant + token trends + alerts)."
+    "Финальный дашборд cost-аналитики (LangFuse + per-tenant + token trends + alerts)."
 )
 
 

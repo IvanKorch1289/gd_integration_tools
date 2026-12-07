@@ -1,7 +1,7 @@
 """Core logging facade.
 
-V2 P0 #3: 260 файлов импортируют ``infrastructure.logging.factory``
-напрямую → 274 layer violations (86.7% от total).
+Прямой импорт ``infrastructure.logging.factory`` из ``core`` и ``services``
+даёт layer violations — доступ идёт через этот фасад.
 
 Решение: lazy re-exports ``get_logger`` + configuration utilities —
 ``core`` и ``services`` слои НЕ зависят от ``infrastructure/logging``

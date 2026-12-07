@@ -278,7 +278,7 @@ class LoaderMixin(_LoadingProtocol):
             pages_count=pages_count,
         )
         _logger.info(
-            "Plugin loaded (V11): %s v%s (%s) pages=%d",
+            "Plugin loaded: %s v%s (%s) pages=%d",
             manifest.name,
             manifest.version,
             manifest_path,

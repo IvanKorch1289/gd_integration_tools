@@ -165,7 +165,7 @@ class MongoSource:
         except ImportError as exc:
             raise ImportError(
                 "motor not installed. Add 'motor>=3.3' to dependencies "
-                "(S3 Wave 3 cutover). For now: pip install motor."
+                "For now: pip install motor."
             ) from exc
 
         async with self._lock:

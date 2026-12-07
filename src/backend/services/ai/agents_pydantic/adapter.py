@@ -80,7 +80,7 @@ class LiteLLMModel(Model if HAS_PYDANTIC_AI else object):  # type: ignore[misc]
         if not feature_flags.ai_gateway_enforce:
             raise AIGatewayEnforcementRequiredError(
                 "agents_pydantic.LiteLLMModel requires ai_gateway_enforce=True "
-                "(S85 W2: bypass via LiteLLMGateway is no longer supported)"
+                "(bypass via LiteLLMGateway is no longer supported)"
             )
 
         # Convert ModelMessage → dict for gateway

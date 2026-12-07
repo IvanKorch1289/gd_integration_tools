@@ -177,12 +177,12 @@ class InfraDbQueryProcessor(BaseProcessor):
         if not self._flag_enabled():
             _logger.error(
                 "infra_db_query disabled by feature flag "
-                "'infra_db_query_enabled' (Wave 13/Q13, S-27): SQL не исполняется"
+                "'infra_db_query_enabled': SQL не исполняется"
             )
             exchange.fail(
                 "infra_db_query is disabled: feature flag "
                 "'infra_db_query_enabled' is OFF (arbitrary SQL against the "
-                "internal DB is disabled by default — see Wave 13/Q13, S-27)"
+                "internal DB is disabled by default)"
             )
             return
 

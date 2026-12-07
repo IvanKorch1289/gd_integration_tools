@@ -1,6 +1,6 @@
-"""Async runtime compilers для BPMN gateways (restore, closes P0 #8 + #9).
+"""Async runtime compilers для BPMN gateways.
 
-PLAN V17 — runtime-часть.
+Runtime-часть BPMN gateway DSL (:mod:`dsl.workflow.builder.gateway_mixin`).
 
 Три компилятора соответствуют BPMN 2.0 gateway-элементам, сериализованным
 BPMN-импортёром в ``ActivityDeclaration.args["gateway"]`` (либо как

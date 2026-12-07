@@ -1,4 +1,4 @@
-"""TDD: Default sandbox type (M24 P0 #2, D270).
+"""Default sandbox type (D270).
 
 Per M14 audit: InProcessAgentSandbox — default, no process isolation.
 Fix: change default to ProcessPoolAgentSandbox (P0 security).

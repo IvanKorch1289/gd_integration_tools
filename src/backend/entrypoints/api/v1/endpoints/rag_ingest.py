@@ -1,4 +1,4 @@
-"""RAG ingest endpoints .
+"""RAG ingest endpoints.
 
 * ``POST /rag/ingest/start`` — multipart upload N файлов.
 * ``GET /rag/ingest/status/{task_id}`` — текущее состояние задачи (async).

@@ -60,7 +60,7 @@ CREDIT_RISK_AGENT_YAML = dedent(
 
 
 def test_loads_example_yaml_from_task() -> None:
-    """Эталонный пример из Task 3 загружается без ошибок и валиден."""
+    """Эталонный пример (CREDIT_RISK_AGENT_YAML) загружается без ошибок и валиден."""
     agent = load_agent_yaml(CREDIT_RISK_AGENT_YAML)
 
     assert isinstance(agent, AgentDefinition)

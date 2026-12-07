@@ -1,6 +1,6 @@
 """PostgreSQL Row-Level Security isolation tests.
 
-Источник: PLAN.md V22.2 §4 + ADR-NEW-12 + gap-analysis/DEEP-RESEARCH-2026-05-20.md.
+Источник: ADR-NEW-12 + gap-analysis/DEEP-RESEARCH-2026-05-20.md.
 Закрывает: B-03 cache poisoning + G-08 RLS missing.
 
 Сценарии (5 штук, 4 pass + 1 xfail):

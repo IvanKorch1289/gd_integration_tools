@@ -1,6 +1,6 @@
 """TenantCacheBackend isolation tests.
 
-Источник: PLAN.md V22.2 §4 + B-03 cache poisoning closure.
+Источник: B-03 (cache poisoning).
 
 Покрытие:
     * cross-tenant isolation — tenant A не видит ключи tenant B при get.

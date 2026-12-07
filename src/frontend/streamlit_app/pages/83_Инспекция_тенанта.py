@@ -1,6 +1,6 @@
 """Tenant Inspection dashboard (read-only).
 
-Источник: PLAN.md V22.2 §4 + (Streamlit page доступна, read-only).
+Read-only Streamlit page.
 
 Назначение:
     Per-tenant read-only inspection: cache hit-rates, RLS-policy status,
@@ -114,7 +114,7 @@ rls_rows = [
         "policy": "tenant_isolation_wfi (USING tenant_id = current_setting)",
     },
     {
-        "table": "workflow_state (S21 W8)",
+        "table": "workflow_state",
         "rls_enabled": "✅ ON",
         "policy": "tenant_isolation_workflow_state",
     },
@@ -125,7 +125,7 @@ rls_rows = [
     },
     {
         "table": "orders / users / files",
-        "rls_enabled": "⏳ S22 carryover",
+        "rls_enabled": "⏳ не реализовано",
         "policy": "(требует preceding add-tenant-id migration)",
     },
 ]
@@ -193,7 +193,7 @@ st.caption(
 )
 st.write(
     f"Selected tenant scope: `{selected_id}` — детальный просмотр persisted "
-    "cookies требует прямого Redis-доступа (S22 K3 carryover)."
+    "cookies требует прямого Redis-доступа."
 )
 
 
@@ -202,7 +202,7 @@ st.write(
 # ─────────────────────────────────────────────────────────────────────────
 st.divider()
 st.caption(
-    "Sprint 21 — Resilience & Multi-tenancy Hardening. Read-only dashboard. "
+    "Resilience & Multi-tenancy Hardening. Read-only dashboard. "
     "Все feature-flags default-OFF; sections отражают runtime state "
     "(пустые секции = feature inactive)."
 )

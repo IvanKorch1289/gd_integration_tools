@@ -18,7 +18,7 @@
 * Open → Half-Open → Closed state machine.
 * Per-route config (thresholds, reset_timeout) from BreakerPolicy.
 
-**Use case** (FINAL_REPORT_V2 P1 #8):
+**Use case**:
 * /api/v1/slow_external_route frequently 503s
 * CircuitBreakerMiddleware tracks failures, opens circuit
   after threshold → returns 503 immediately без upstream call

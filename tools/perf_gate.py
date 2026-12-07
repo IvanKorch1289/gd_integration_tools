@@ -266,7 +266,7 @@ def main(
         None,
         "--baseline",
         help=(
-            "Sprint 6 K2: путь к tests/perf/baseline.json — "
+            "Путь к tests/perf/baseline.json — "
             "пороги читаются оттуда вместо --rps-floor/--p95-max-ms."
         ),
     ),
@@ -274,7 +274,7 @@ def main(
         False,
         "--strict",
         help=(
-            "Sprint 6 K2: переопределяет feature-flag perf_gate_strict — "
+            "Переопределяет feature-flag perf_gate_strict — "
             "exit 1 при нарушении порогов."
         ),
     ),

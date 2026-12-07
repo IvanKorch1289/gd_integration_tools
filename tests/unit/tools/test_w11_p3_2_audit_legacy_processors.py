@@ -301,9 +301,8 @@ class TestShimIntegration:
         deprecations = [
             str(w.message) for w in caught if issubclass(w.category, DeprecationWarning)
         ]
-        assert any("cycle 156" in m for m in deprecations), (
-            f"Deprecation should mention cycle 156 (telemetry audit milestone), "
-            f"got: {deprecations}"
+        assert any("DEPRECATED" in m for m in deprecations), (
+            f"Deprecation should mention DEPRECATED, got: {deprecations}"
         )
         assert any("ADR-0313" in m or "ADR-0314" in m for m in deprecations), (
             f"Deprecation should reference ADR-0313/0314, got: {deprecations}"

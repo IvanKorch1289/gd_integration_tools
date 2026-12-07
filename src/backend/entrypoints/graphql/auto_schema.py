@@ -138,7 +138,7 @@ def _build_resolver(action_id: str) -> Callable[..., Any]:
         "return": JSON,
     }
     resolver.__name__ = f"auto_{_action_to_field_name(action_id)}"
-    resolver.__doc__ = f"Авто-резолвер для action '{action_id}' (Wave 1.4)."
+    resolver.__doc__ = f"Авто-резолвер для action '{action_id}'"
     return resolver
 
 
@@ -176,12 +176,8 @@ def build_auto_strawberry_schema(metadatas: Any | None = None) -> AutoSchemaResu
         data: JSON | None = None
         error: str | None = None
 
-    query_attrs: dict[str, Any] = {
-        "__doc__": "Авто-сгенерированный Query (Wave 1.4 Roadmap V10)."
-    }
-    mutation_attrs: dict[str, Any] = {
-        "__doc__": "Авто-сгенерированный Mutation (Wave 1.4 Roadmap V10)."
-    }
+    query_attrs: dict[str, Any] = {"__doc__": "Авто-сгенерированный Query."}
+    mutation_attrs: dict[str, Any] = {"__doc__": "Авто-сгенерированный Mutation."}
     query_count = 0
     mutation_count = 0
     skipped: list[tuple[str, str]] = []
@@ -293,7 +289,7 @@ def auto_register_strawberry_schema(
         )
         app.include_router(router)
         logger.info(
-            "Wave 1.4: auto-schema подключена на %s (queries=%d, mutations=%d)",
+            "Auto-schema подключена на %s (queries=%d, mutations=%d)",
             path,
             result.query_count,
             result.mutation_count,

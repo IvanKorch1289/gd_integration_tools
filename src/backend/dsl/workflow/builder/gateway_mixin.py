@@ -1,4 +1,4 @@
-"""BPMN Gateway DSL (restore, closes P0 #8 + #9)."""
+"""BPMN Gateway DSL: шаги XOR/AND/OR для :class:`WorkflowBuilder`."""
 
 from __future__ import annotations
 

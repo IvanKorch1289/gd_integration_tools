@@ -60,7 +60,7 @@ try:  # pragma: no cover - prometheus_client optional
     _STUCK_PENDING_GAUGE = _PromGauge(
         "outbox_stuck_pending_count",
         "Number of pending outbox messages older than threshold_seconds "
-        "(worker not picking up = stuck). S81 W2 (ND-001 step 5): per-transport "
+        "(worker not picking up = stuck). Per-transport "
         "breakdown via label.",
         ["transport"],
     )

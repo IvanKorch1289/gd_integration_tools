@@ -71,7 +71,7 @@ def register_secrets_backend() -> None:
                 return EnvSecretsBackend()
             case "vault":
                 raise NotImplementedError(
-                    "VaultSecretsBackend будет реализован в Wave K. "
+                    "SECRETS_BACKEND=vault пока не подключён в composition root. "
                     "До этого момента используйте SECRETS_BACKEND=env."
                 )
             case _:
@@ -111,7 +111,7 @@ def _register_capability_gate() -> None:
         return get_capability_gate()
 
     register_factory(CapabilityGate, _factory)
-    _logger.info("CapabilityGate registered (singleton, Wave 7a)")
+    _logger.info("CapabilityGate registered (singleton)")
 
 
 def _register_storage_facade() -> None:

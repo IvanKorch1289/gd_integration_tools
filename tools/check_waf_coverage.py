@@ -78,7 +78,7 @@ _TRANSPORT_HTTP_DIR: str = "src/backend/infrastructure/clients/transport/http/"
 
 app = typer.Typer(
     name="check-waf-coverage",
-    help="WAF coverage check (V15 S1) — сканирует src/backend на прямые httpx.AsyncClient/Client usage.",
+    help="WAF coverage check — сканирует src/backend на прямые httpx.AsyncClient/Client usage.",
     add_completion=False,
 )
 _err_console = Console(stderr=True, style="red")

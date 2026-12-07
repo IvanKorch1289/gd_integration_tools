@@ -15,7 +15,7 @@ _root = Path(__file__).resolve().parents[4]
 setup_page()
 st.header("Чек-лист онбординга")
 st.caption(
-    "Sprint 10 K5 W5 — путь от чистого clone до первого route и плагина "
+    "Путь от чистого clone до первого route и плагина "
     "за ~1 час. Каждый шаг помечен ✅ когда выполнен (state в session)."
 )
 

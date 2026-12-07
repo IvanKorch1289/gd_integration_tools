@@ -201,7 +201,7 @@ import typer  # noqa: E402
 app = typer.Typer(
     name="check_layer_imports",
     help=(
-        "AST-checker cross-layer imports в extensions/ (V15 GAP capability-gate). "
+        "AST-checker cross-layer imports в extensions/ (capability-gate). "
         "Запрещает прямой импорт src.backend.infrastructure.* и "
         "src.backend.services.* (default)."
     ),

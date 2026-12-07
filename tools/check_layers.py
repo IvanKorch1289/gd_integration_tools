@@ -70,7 +70,7 @@ FIRST_PARTY_ROOTS: frozenset[str] = frozenset(
 ALLOWED: dict[str, set[str]] = {
     "core": set(),
     # ADR-0286: infrastructure → services allowance для
-    # Phase B Item 6 prune (`core/observability/log_indexer.py`).
+    # Prune (`core/observability/log_indexer.py`).
     # NOTE: layer check extracts top-level layer name (`services`), not
     # sub-path (`services.io`). So `services` target covers all
     # `services.*` submodules. Future drift prevention: any new

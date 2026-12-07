@@ -1,6 +1,6 @@
-"""Workflow saga state persistence (B-05 closure + K-OPS-1 carryover).
+"""Workflow saga state persistence (B-05).
 
-Источник: PLAN.md V22.2 §4 + ADR-NEW-14 + B-05 closure (in-flight workflows lost).
+Источник: ADR-NEW-14 (in-flight workflows терялись при рестарте).
 
 Назначение:
     Persistent saga state для долгоиграющих workflow в PostgreSQL:

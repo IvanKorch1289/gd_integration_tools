@@ -112,7 +112,7 @@ class PolicyChain:
         import warnings
 
         warnings.warn(
-            "PolicyMixin.cache() is deprecated since cycle 170 (ADR-0355). "
+            "PolicyMixin.cache() is deprecated (ADR-0355). "
             "Use PolicyMixin.cache_policy() for the marker, or "
             "RouteBuilder.cache(key_fn=..., ttl=...) for real CacheProcessor. "
             "The old name collides with RouteBuilder.cache via MRO and creates "

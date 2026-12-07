@@ -242,7 +242,7 @@ async def compile_sensor_step(decl: SensorDeclaration, ctx: dict[str, Any]) -> A
 
         raise _SensorTimeoutRequiredError(
             f"sensor {decl.predicate!r} requires explicit timeout_s "
-            f"(D-A8-10 cycle 1 — default-OFF, иначе infinite polling)."
+            f"(D-A8-10 — default-OFF, иначе infinite polling)."
         )
     if decl.poll_interval_s <= 0:
         from src.backend.dsl.workflow.compiler.step_compilers import (
@@ -251,7 +251,7 @@ async def compile_sensor_step(decl: SensorDeclaration, ctx: dict[str, Any]) -> A
 
         raise _SensorPollIntervalError(
             f"sensor {decl.predicate!r} poll_interval_s={decl.poll_interval_s} "
-            f"must be > 0 (D-A8-10 cycle 1 — иначе tight loop DoS)."
+            f"must be > 0 (D-A8-10 — иначе tight loop DoS)."
         )
     # Function-local imports to avoid circular import
     from src.backend.dsl.workflow.compiler.step_compilers import (
@@ -272,7 +272,7 @@ async def compile_sensor_step(decl: SensorDeclaration, ctx: dict[str, Any]) -> A
             raise _SensorMaxIterationsError(
                 f"sensor {decl.predicate!r} exceeded max_iterations={max_iterations} "
                 f"(elapsed={elapsed}s, timeout_s={decl.timeout_s}s) "
-                f"(D-A8-10 cycle 1)."
+                f"(D-A8-10)."
             )
         result = await workflow.execute_activity(
             decl.predicate,

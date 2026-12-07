@@ -133,7 +133,7 @@ def main() -> None:
     st.title("⏯️ Воспроизведение Workflow")
     st.caption(
         "Drill-down на event-timeline конкретного Temporal-workflow для "
-        "отладки и audit-трейла. Sprint 4 Wave F."
+        "отладки и audit-трейла."
     )
 
     with st.sidebar:
@@ -184,7 +184,7 @@ main()
 st.divider()
 st.subheader("🔄 Saga Compensation")
 st.caption(
-    "Sprint 12 K3 W6 — timeline saga compensation events. Полный анализ "
+    "Timeline saga compensation events. Полный анализ "
     "→ page 19 (Saga Compensation Viewer)."
 )
 

@@ -308,7 +308,7 @@ def cli(
 
     # ── Interactive mode ───────────────────────────────────────────────────
     if is_interactive:
-        console.print("[bold cyan]== Route Wizard (S33 W1) ==[/bold cyan]")
+        console.print("[bold cyan]== Route Wizard ==[/bold cyan]")
 
         name = questionary.text(
             "Route name (snake_case, e.g. credit_check):", validate=_validate_name

@@ -76,7 +76,7 @@ class PluginProvides(BaseModel):
 
 
 class PluginEndpoint(BaseModel):
-    """(D-AUDIT-1506): декларация endpoint'а плагина для протокола.
+    """Декларация endpoint'а плагина для протокола (D-AUDIT-1506).
 
     Используется в :attr:`PluginProvides.endpoints` для cross-protocol
     parity gate (:func:`tools.check_protocol_sync`).
@@ -193,7 +193,7 @@ class PluginSandbox(BaseModel):
 
 
 class PluginTenantDecl(BaseModel):
-    """V15 GAP Gap 4 — декларация tenant-aware capabilities.
+    """Декларация tenant-aware capabilities.
 
     Минимальный slice: перечисляет **только имена** capabilities, которые
     плагин регистрирует для конкретного tenant'а. ``scope`` в этой
@@ -325,7 +325,7 @@ class PluginManifest(BaseModel):
     Связанные ADR: V21 (исходная идея), K-ARCH-5 (strict-режим).
     """
     tenants: tuple[PluginTenantDecl, ...] = ()
-    """V15 GAP Gap 4 — декларативные tenant-aware capabilities.
+    """Декларативные tenant-aware capabilities.
 
     Каждый :class:`PluginTenantDecl` указывает, какие capabilities плагин
     регистрирует для конкретного tenant'а. :class:`PluginLoader`
@@ -351,7 +351,7 @@ class PluginManifest(BaseModel):
 
     @model_validator(mode="after")
     def _validate_tenants_against_catalog(self) -> PluginManifest:
-        """V15 GAP Gap 4: проверить ``tenants.capabilities`` против каталога.
+        """Проверить ``tenants.capabilities`` против каталога.
 
         Если секция ``[[tenants]]`` присутствует (т.е. ``self.tenants``
         непуст), каждое имя в :attr:`PluginTenantDecl.capabilities`

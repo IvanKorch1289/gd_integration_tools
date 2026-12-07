@@ -72,7 +72,7 @@ class TestInfrastructureLocatorMigrated:
 
 
 class TestAllowlistReduction:
-    """Verify 3 entries removed (Phase B Item 1, gap-agent over-estimated to 4)."""
+    """Verify: 3 CDC bridge entries удалены из allowlist."""
 
     def test_cdc_bridge_entries_removed(self) -> None:
         """3 cdc_bridge entries removed from allowlist (gap-agent estimated 4)."""

@@ -92,7 +92,7 @@ class PluginLoaderSettings(BaseSettingsWithLoader):
     )
     route_loader_enabled: bool = Field(
         default=True,
-        title="Включить RouteLoader (V11 routes/<name>/)",
+        title="Включить RouteLoader (routes/<name>/)",
         description=(
             "Если True — на startup сканируется routes/<name>/route.toml. "
             "Включено по умолчанию с 2026-10-06: подсистема V11-роутов была "

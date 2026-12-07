@@ -37,9 +37,9 @@ class BillingFlags(BaseSettings):
 
     supply_chain_finale_strict: bool = Field(
         default=True,
-        title="Supply-chain finale (cosign sign для SBOM+wheels+image)",
+        title="Supply-chain: cosign sign для SBOM+wheels+image",
         description=(
-            "Активирует strict-режим supply-chain-finale в "
+            "Активирует strict-режим в "
             "tools/checks/check_supply_chain.py — cosign-sign для всех "
             "release-артефактов (SBOM, dist/*.whl, container image при "
             "наличии docker buildx). default-OFF до проверки полного pipeline "

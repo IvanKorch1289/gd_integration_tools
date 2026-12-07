@@ -1,4 +1,4 @@
-"""AST-aware проверка запрещённых паттернов PLAN.md V22 §5.
+"""AST-aware проверка запрещённых паттернов (8 правил, см. ниже).
 
 Покрытие (8 правил):
     1. orphan-create-task        — ``asyncio.create_task`` без TaskRegistry.
@@ -81,7 +81,7 @@ class Violation:
         file: путь к исходному файлу (как строка для JSON-сериализации).
         line: номер строки 1-based.
         rule: идентификатор правила (см. константы ``RULE_*``).
-        message: человекочитаемое описание со ссылкой на PLAN.md V22 §5.
+        message: человекочитаемое описание правила.
     """
 
     file: str
@@ -233,7 +233,7 @@ class _ViolationVisitor(ast.NodeVisitor):
                 self._add(
                     kw.value.lineno,
                     RULE_SSL_INSECURE,
-                    "check_hostname=False запрещён (V22 §5)",
+                    "check_hostname=False запрещён",
                 )
 
         self.generic_visit(node)
@@ -244,7 +244,7 @@ class _ViolationVisitor(ast.NodeVisitor):
             self._add(
                 lineno,
                 RULE_EVAL_EXEC,
-                f"{func.id}() запрещён без явного sandbox (V22 §5)",
+                f"{func.id}() запрещён без явного sandbox",
             )
             return
 
@@ -254,7 +254,7 @@ class _ViolationVisitor(ast.NodeVisitor):
                 RULE_INLINE_METRIC,
                 (
                     f"{func.id}() вне MetricsRegistry — регистрируйте метрику "
-                    "через core.metrics.MetricsRegistry (V22 §5)"
+                    "через core.metrics.MetricsRegistry"
                 ),
             )
 
@@ -269,7 +269,7 @@ class _ViolationVisitor(ast.NodeVisitor):
                 RULE_ORPHAN_TASK,
                 (
                     "asyncio.create_task без TaskRegistry — используйте "
-                    "TaskRegistry.create_task (V22 §5)"
+                    "TaskRegistry.create_task"
                 ),
             )
 
@@ -277,14 +277,14 @@ class _ViolationVisitor(ast.NodeVisitor):
             self._add(
                 lineno,
                 RULE_THREADING_LOCK,
-                (f"{chain}() — в async-коде используйте asyncio.Lock (V22 §5)"),
+                (f"{chain}() — в async-коде используйте asyncio.Lock"),
             )
 
         if chain in {"pickle.loads", "pickle.load", "marshal.loads", "marshal.load"}:
             self._add(
                 lineno,
                 RULE_PICKLE_UNSAFE,
-                f"{chain}() для untrusted данных запрещён (V22 §5)",
+                f"{chain}() для untrusted данных запрещён",
             )
 
         if (
@@ -297,7 +297,7 @@ class _ViolationVisitor(ast.NodeVisitor):
                 RULE_YAML_UNSAFE,
                 (
                     f"{func.value.id}.load() — используйте "
-                    f"{func.value.id}.safe_load() (V22 §5)"
+                    f"{func.value.id}.safe_load()"
                 ),
             )
 
@@ -312,7 +312,7 @@ class _ViolationVisitor(ast.NodeVisitor):
                 RULE_INLINE_METRIC,
                 (
                     f"{chain}() вне MetricsRegistry — регистрируйте через "
-                    "MetricsRegistry (V22 §5)"
+                    "MetricsRegistry"
                 ),
             )
 
@@ -320,7 +320,7 @@ class _ViolationVisitor(ast.NodeVisitor):
     def visit_Attribute(self, node: ast.Attribute) -> None:  # noqa: N802
         chain = _attr_chain(node)
         if chain == "ssl.CERT_NONE":
-            self._add(node.lineno, RULE_SSL_INSECURE, "ssl.CERT_NONE запрещён (V22 §5)")
+            self._add(node.lineno, RULE_SSL_INSECURE, "ssl.CERT_NONE запрещён")
         self.generic_visit(node)
 
     # --- Except-узлы ------------------------------------------------------- #
@@ -331,7 +331,7 @@ class _ViolationVisitor(ast.NodeVisitor):
                 RULE_EXCEPT_PASS,
                 (
                     "except: pass проглатывает ошибку без логирования "
-                    "(V22 §5; залогируйте или re-raise)"
+                    "(залогируйте или re-raise)"
                 ),
             )
         self.generic_visit(node)
@@ -395,7 +395,7 @@ def iter_python_files(root: Path) -> Iterator[Path]:
 def main(argv: list[str] | None = None) -> int:
     """CLI: обойти ``--root`` и вывести нарушения; exit 1 если найдены."""
     parser = argparse.ArgumentParser(
-        description="AST-aware проверка запрещённых паттернов PLAN.md V22 §5"
+        description="AST-aware проверка запрещённых паттернов"
     )
     parser.add_argument(
         "--root",

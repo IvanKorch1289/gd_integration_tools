@@ -41,12 +41,12 @@ def test_inject_parameters_appends_repr_lines() -> None:
     assert result.startswith("x = 0")
     assert "customer_id = 42" in result
     assert "name = 'op'" in result
-    assert "# S75 W1: injected parameters" in result
+    assert "# injected parameters" in result
 
 
 def test_inject_parameters_empty_params() -> None:
     backend = E2BExecutionBackend(api_key="k")
-    assert "# S75 W1: injected parameters" in backend._inject_parameters("src", {})
+    assert "# injected parameters" in backend._inject_parameters("src", {})
 
 
 def test_convert_results_text_wrapped() -> None:

@@ -164,7 +164,7 @@ def register(vocab: CapabilityVocabulary) -> None:
             aliases=("fs.create_new",),
             description=(
                 "Унифицированная запись файлов. "
-                "fs.create_new — deprecated alias (post-S20 removal). "
+                "fs.create_new — deprecated alias (в пользу fs.write). "
                 "Scope: fs.write.workspace.<session_id> для AI-workspaces; "
                 "fs.write.tenant.<tenant_id> / fs.write.repo.<area> для системных."
             ),
@@ -231,7 +231,7 @@ def register(vocab: CapabilityVocabulary) -> None:
             matcher=exact,
             description=(
                 "Запуск пользовательского кода в sandbox (e2b/pyodide) через "
-                "CodeSandbox; прямой subprocess запрещён (V15 R-V15-4)."
+                "CodeSandbox; прямой subprocess запрещён (R-V15-4)."
             ),
         )
     )

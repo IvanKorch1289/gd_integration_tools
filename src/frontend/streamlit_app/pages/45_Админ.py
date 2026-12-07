@@ -33,7 +33,7 @@ require_auth(label="admin")
 st.header(":wrench: Админ-консоль")
 st.caption(
     "Управление плагинами, пользователями и feature-flags. Все операции "
-    "журналируются в audit (Sprint 2)."
+    "журналируются в audit."
 )
 
 client = get_api_client()

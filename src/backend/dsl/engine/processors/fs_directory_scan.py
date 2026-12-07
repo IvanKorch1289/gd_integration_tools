@@ -116,12 +116,12 @@ class DirectoryScanProcessor(BaseProcessor):
         # Emit DeprecationWarning при инстанциировании.
         warnings.warn(
             (
-                "DirectoryScanProcessor is deprecated since Sprint 172 "
+                "DirectoryScanProcessor is deprecated "
                 "(blocking I/O in async context). "
-                "Use FilteredDirectoryScanProcessor (S171 M7) instead: "
+                "Use FilteredDirectoryScanProcessor instead: "
                 "supports asyncio.to_thread, max_results cap, timeout, "
                 "and size/mtime filters. Backward-compat shim оставлен "
-                "на Sprint 174 — удалится в Sprint 175."
+                "до миграции callers."
             ),
             DeprecationWarning,
             stacklevel=2,
@@ -129,9 +129,8 @@ class DirectoryScanProcessor(BaseProcessor):
         if not _DeprecationAuditEmitted._emitted:
             _DeprecationAuditEmitted._emitted = True
             _logger.warning(
-                "DirectoryScanProcessor used (DEPRECATED, S172 M1.2). "
-                "Will be removed in Sprint 175. "
-                "Migrate to FilteredDirectoryScanProcessor (S171 M7)."
+                "DirectoryScanProcessor used (DEPRECATED). "
+                "Migrate to FilteredDirectoryScanProcessor."
             )
 
     async def process(self, exchange: Exchange[Any], context: ExecutionContext) -> None:

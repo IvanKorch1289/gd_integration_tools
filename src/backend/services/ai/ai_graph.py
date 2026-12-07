@@ -201,7 +201,7 @@ async def build_and_run_agent(
 
         raise AIGatewayEnforcementRequiredError(
             "ai_graph.build_and_run_agent requires ai_gateway_enforce=True "
-            "(S85 W2: bypass via LiteLLMGateway is no longer supported)"
+            "(bypass via LiteLLMGateway is no longer supported)"
         )
     ai_gateway = (  # noqa: F841  # enforce instance для downstream hooks
         get_ai_gateway()

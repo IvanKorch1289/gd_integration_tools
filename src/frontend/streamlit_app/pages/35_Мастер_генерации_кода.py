@@ -38,7 +38,7 @@ def _run(args: list[str]) -> tuple[int, str, str]:
     return result.returncode, result.stdout, result.stderr
 
 
-st.header("Мастер Codegen (Wave 5.6)")
+st.header("Мастер Codegen")
 st.caption(
     "Wizard для запуска codegen-инструментов из UI: "
     "создание нового service, импорт swagger.json, "

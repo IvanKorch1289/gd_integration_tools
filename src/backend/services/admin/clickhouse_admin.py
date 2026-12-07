@@ -1,7 +1,7 @@
 """ClickHouse admin client facade (capability-checked entrypoint).
 
-To DEEP-AUDIT-2026-06-22.md P0 #3 (entrypoints → infrastructure
-cross-layer violation).
+Закрывает находку DEEP-AUDIT-2026-06-22.md:
+(entrypoints → infrastructure cross-layer violation).
 
 Refactor: convert direct re-export to ``__getattr__``-based lazy
 proxy (ponytail: thin proxy). Устраняет layer-violation

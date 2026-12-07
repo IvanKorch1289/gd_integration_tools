@@ -206,7 +206,7 @@ def main(argv: list[str] | None = None) -> int:
         print(json.dumps(output, indent=2))
     else:
         print(f"{'=' * 60}")
-        print("Flaky-Test Budget Policy (Sprint 10 — audit 2026-09-22 P2)")
+        print("Flaky-Test Budget Policy")
         print(f"{'=' * 60}")
         print()
         for n in notes:

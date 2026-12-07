@@ -1,6 +1,6 @@
 """Iteration 14: step_compilers subpackage conformance test.
 
-After P1-11 split step_compilers.py (885 LOC) into 4 files
+step_compilers разложен на 4 файла
 (__init__.py + activity.py + flow.py + governance.py), verify the
 contract is preserved:
 * 13 compile functions registered

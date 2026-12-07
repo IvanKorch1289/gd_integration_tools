@@ -135,7 +135,7 @@ class DatabaseConnectionSettings(BaseSettingsWithLoader):
         default=True,
         title="Pool pre-ping",
         description=(
-            "SQLAlchemy ``pool_pre_ping`` (V15 R-V15-14). При "
+            "SQLAlchemy ``pool_pre_ping`` (R-V15-14). При "
             "True перед выдачей connection из pool выполняется лёгкий ping "
             "(SELECT 1) для отсева умерших соединений. Рекомендован для "
             "production (нагрузочные DB через proxy/load-balancer). На dev_light "

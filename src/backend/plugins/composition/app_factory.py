@@ -426,7 +426,7 @@ def _configure_auto_registered_actions(app: FastAPI) -> None:
 
     if added:
         get_logger("app_factory").info(
-            "Wave 1.2: авто-зарегистрировано %d REST-роутов для action-handlers", added
+            "Авто-зарегистрировано %d REST-роутов для action-handlers", added
         )
 
     # Legacy URL-алиасы для frontend contract.
@@ -439,7 +439,7 @@ def _configure_auto_registered_actions(app: FastAPI) -> None:
 
         legacy_added = register_legacy_aliases(app)
         get_logger("app_factory").info(
-            "P0-2: legacy URL aliases registered: %d routes", legacy_added
+            "Legacy URL aliases registered: %d routes", legacy_added
         )
     except Exception as exc:
         get_logger("app_factory").warning(
@@ -462,7 +462,7 @@ def _configure_auto_graphql_schema(app: FastAPI) -> None:
 
         auto_register_strawberry_schema(app, path="/api/v1/graphql")
     except Exception as exc:
-        get_logger("app_factory").warning("Wave 1.4 auto-schema пропущена: %s", exc)
+        get_logger("app_factory").warning("Auto-schema пропущена: %s", exc)
 
 
 def _configure_root_endpoint(app: FastAPI) -> None:

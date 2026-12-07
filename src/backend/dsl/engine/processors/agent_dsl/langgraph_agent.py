@@ -81,9 +81,7 @@ class LangGraphAgentProcessor(BaseAIProcessor):
         if self.query and len(self.query) > 4000:
             # Use module-level canonical logger.
             _logger.warning(
-                "%s: query truncated from %d to 4000 chars (S227 cycle 4)",
-                self.name,
-                len(self.query),
+                "%s: query truncated from %d to 4000 chars", self.name, len(self.query)
             )
             self.query = self.query[:4000]
 

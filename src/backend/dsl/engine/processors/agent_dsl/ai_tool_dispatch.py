@@ -366,7 +366,7 @@ class AIToolDispatchProcessor(BaseAIProcessor):
             return None
         if len(raw) > self._MAX_QUERY_LEN:
             _logger.warning(
-                "%s: query truncated from %d to %d chars (S227 cycle 4 hardening)",
+                "%s: query truncated from %d to %d chars",
                 self.name,
                 len(raw),
                 self._MAX_QUERY_LEN,

@@ -65,7 +65,7 @@ def _ensure_metrics() -> tuple[Any | None, Any | None]:
     if _JOB_STARTED is None:
         _JOB_STARTED = metrics_registry.counter(
             "scheduler_jobs_started_total",
-            "Кол-во submit'ов APScheduler-job (S17 K2 W4).",
+            "Кол-во submit'ов APScheduler-job.",
             labels=("job_id",),
         )
 

@@ -165,7 +165,7 @@ def test_register_secrets_backend_vault_raises_on_use(
     service_setup.register_secrets_backend()
 
     assert clean_registry.has_service(SecretsBackend)
-    with pytest.raises(NotImplementedError, match="Vault"):
+    with pytest.raises(NotImplementedError, match="vault"):
         clean_registry.get_service(SecretsBackend)
 
 

@@ -279,7 +279,7 @@ def _check_disk_cache_uniqueness(
                         message=(
                             f"class {node.name} must NOT be defined in "
                             f"'{rel}' (DiskCacheBackend is the canonical disk-tier, "
-                            f"per ADR-0352 cycle 164 consolidation)."
+                            f"per ADR-0352)."
                         ),
                         snippet=f"class {node.name}:",
                     )
@@ -296,8 +296,8 @@ def _check_disk_cache_uniqueness(
                     file=rel,
                     line=node.lineno,
                     message=(
-                        f"class {node.name} is forbidden (ADR-0352 cycle 164 "
-                        f"consolidation). Use infrastructure.cache.backends.disk."
+                        f"class {node.name} is forbidden (ADR-0352). "
+                        f"Use infrastructure.cache.backends.disk."
                         f"DiskCacheBackend instead."
                     ),
                     snippet=snippet,

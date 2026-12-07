@@ -55,10 +55,10 @@ def _emit_deprecation_once() -> None:
         if getattr(feature_flags, "dsl_blueprints_migrate", False):
             warnings.warn(
                 "src.backend.dsl.macros перемещён в "
-                "src.backend.dsl.blueprints.macros (Sprint 7 K3). "
+                "src.backend.dsl.blueprints.macros. "
                 "Импортируй через 'from src.backend.dsl.blueprints "
                 "import <name>' либо 'from src.backend.dsl.blueprints.macros "
-                "import <name>'. Shim будет удалён в Sprint 9.",
+                "import <name>'. Shim будет удалён после миграции callers.",
                 DeprecationWarning,
                 stacklevel=3,
             )

@@ -24,7 +24,7 @@ from src.frontend.streamlit_app.shared.components import (
 )
 
 setup_page()
-st.header("Маркетплейс плагинов (V11)")
+st.header("Маркетплейс плагинов")
 st.caption(
     "Inventory загруженных в-tree плагинов из ``extensions/<name>/`` "
     "(см. ADR-042). Данные — ``/api/v1/plugins/inventory``."
@@ -115,9 +115,7 @@ with tabs[0]:
 
 with tabs[1]:
     st.markdown("### Граф зависимостей плагинов")
-    st.caption(
-        "Mermaid-визуализация ``compatibility.requires_plugins`` (Sprint 14 K5 W3)."
-    )
+    st.caption("Mermaid-визуализация ``compatibility.requires_plugins``.")
     graph = client.get_dependency_graph()
     if graph.get("error"):
         st.warning(f"Backend недоступен: {graph['error']}")

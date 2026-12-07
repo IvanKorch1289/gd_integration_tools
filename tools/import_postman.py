@@ -28,7 +28,7 @@ ROOT = Path(__file__).resolve().parents[1]
 
 app = typer.Typer(
     name="import-postman",
-    help="Postman v2.1 → actions (Wave 5.3).",
+    help="Postman v2.1 → actions.",
     no_args_is_help=True,
     add_completion=False,
 )
@@ -127,7 +127,7 @@ def _run_postman_import(
         init_path = target.parent / "__init__.py"
         if not init_path.exists():
             init_path.write_text(
-                '"""Auto-generated actions modules (Wave 5.3)."""\n', encoding="utf-8"
+                '"""Auto-generated actions modules."""\n', encoding="utf-8"
             )
         code = _render_actions_module(connector, requests)
         eng.write(target, code, overwrite=True)

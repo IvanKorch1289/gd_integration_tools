@@ -142,9 +142,8 @@ class DSLFlags(BaseSettings):
 
     infra_db_query_enabled: bool = Field(
         default=False,
-        title="Q13: DSL-шаг infra_db_query (произвольный SQL к внутренней БД)",
+        title="DSL-шаг infra_db_query (произвольный SQL к внутренней БД)",
         description=(
-            "(Q13), аудит S-27. "
             "Активирует DSL-процессор infra_db_query — произвольный SQL "
             "(SELECT/DML) к ВНУТРЕННЕЙ БД через инфраструктурный session manager. "
             "Тот же класс риска, что и отключённый script_runner (RCE), поэтому "

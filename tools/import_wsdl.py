@@ -26,7 +26,7 @@ ROOT = Path(__file__).resolve().parents[1]
 
 app = typer.Typer(
     name="import-wsdl",
-    help="WSDL → actions (Wave 5.3).",
+    help="WSDL → actions.",
     no_args_is_help=True,
     add_completion=False,
 )
@@ -105,7 +105,7 @@ def _run_wsdl_import(url: str, connector: str, write: bool, output_dir: str) -> 
         init_path = target.parent / "__init__.py"
         if not init_path.exists():
             init_path.write_text(
-                '"""Auto-generated actions modules (Wave 5.3)."""\n', encoding="utf-8"
+                '"""Auto-generated actions modules."""\n', encoding="utf-8"
             )
         code = _render_actions_module(connector, operations)
         eng.write(target, code, overwrite=True)
@@ -131,7 +131,7 @@ def _run_wsdl_import(url: str, connector: str, write: bool, output_dir: str) -> 
         init_path = target.parent / "__init__.py"
         if not init_path.exists():
             init_path.write_text(
-                '"""Auto-generated actions modules (Wave 5.3)."""\n', encoding="utf-8"
+                '"""Auto-generated actions modules."""\n', encoding="utf-8"
             )
         code = _render_actions_module(connector, operations)
         eng.write(target, code, overwrite=True)

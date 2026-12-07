@@ -26,7 +26,7 @@ def test_bulkhead_defaults_known_presets() -> None:
 
 
 def test_bulkhead_defaults_values() -> None:
-    """Значения соответствуют PLAN.md V15 R-V15-14."""
+    """Значения соответствуют R-V15-14."""
     assert BULKHEAD_DEFAULTS["http"].max_concurrent == 100
     assert BULKHEAD_DEFAULTS["http"].low_watermark == 80
     assert BULKHEAD_DEFAULTS["db"].max_concurrent == 50

@@ -60,7 +60,7 @@ class Sprints2427Flags(BaseSettings):
             "input rails, jailbreak detection, banking topic filter) + Llama Guard 3 "
             "output classifier (vLLM/TGI). Per-tenant policy через tenant_config.py. "
             "При False — только Lakera SaaS-вызовы по существующим capabilities "
-            "(Rebuff удалён — research/agent-framework/REPORT.md F4.2). "
+            "(Rebuff удалён: upstream архивирован). "
             "default-OFF до 100/100 jailbreak gold-set (block rate >= 95%) + p95 <= 80ms."
         ),
     )
@@ -83,12 +83,12 @@ class Sprints2427Flags(BaseSettings):
         default=True,
         title="AIGateway единая точка входа в AI (ADR-NEW-19)",
         description=(
-            "(ADR-NEW-19, PLAN.md V22.4). "
+            "(ADR-NEW-19). "
             "При True все LLM-вызовы проходят через AIGateway.invoke() pipeline "
             "(policy_resolve → sanitize → guards → render → invoke_llm → "
             "output_guards → output_sanitize → audit → cost). При False — "
             "legacy fallback для экстренных отключений. "
-            "default-ON начиная с closure: все callsites обёрнуты."
+            "default-ON: все callsites обёрнуты."
         ),
     )
 
@@ -123,13 +123,12 @@ class Sprints2427Flags(BaseSettings):
     # ─── Prompts Pipeline + Skills Registry (ADR-NEW-22) ──────
     ai_prompt_sweep_strict: bool = Field(
         default=True,
-        title="AST-checker блокирует hardcoded `system_prompt=` (sweep)",
+        title="AST-checker блокирует hardcoded `system_prompt=`",
         description=(
-            "(PLAN.md V22.4). "
             "При True `tools/checks/check_hardcoded_prompts.py` валит CI при наличии "
             'литералов `system_prompt=`, `system_message=`, `system="..."` длиннее '
             "50 символов в src/backend/ (вне allowlist). При False — warn-only. "
-            "default-OFF первый месяц после sweep → ON в closure."
+            "default-OFF; включается после первого месяца наблюдения."
         ),
     )
 
@@ -137,10 +136,9 @@ class Sprints2427Flags(BaseSettings):
         default=True,
         title="RAGAS CI-gate blocking mode (faithfulness/answer_relevancy)",
         description=(
-            "(PLAN.md V22.4). "
             "При True `make ai-prompt-eval` валит PR при `faithfulness < 0.8` "
             "или `answer_relevancy < 0.75` на 500 gold-set. При False — warn-only "
-            "(nightly cron). default-OFF первый месяц после S26 W4 → ON в S27 closure."
+            "(nightly cron). default-OFF; включается после первого месяца наблюдения."
         ),
     )
 
@@ -148,7 +146,7 @@ class Sprints2427Flags(BaseSettings):
         default=True,
         title="Skills Registry TOML frontmatter (ADR-NEW-22)",
         description=(
-            "(PLAN.md V22.4, ADR-NEW-22). "
+            "(ADR-NEW-22). "
             "При True `core/skills/registry.py` загружает skill definitions из "
             "TOML-файлов с frontmatter (name/description/policy/runtime) вместо "
             "legacy Python-маркеров. CI check `tools/checks/check_skill_format.py` "
@@ -162,7 +160,6 @@ class Sprints2427Flags(BaseSettings):
         default=True,
         title="Agent DSL processors (agent_run/branch/loop/parallel)",
         description=(
-            "(PLAN.md V22.4). "
             "При True регистрирует 9 новых DSL processors: agent_run, agent_branch, "
             "agent_loop, agent_parallel, guardrails_apply, pii_mask, pii_unmask, "
             "skill_invoke, memory_recall/store. Все через AIGateway. Builder fluent "

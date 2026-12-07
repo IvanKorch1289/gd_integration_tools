@@ -77,7 +77,7 @@ class ExternalDatabaseConnectionSettings(ExternalDatabaseItemSettings):
         description=(
             "SQLAlchemy ``pool_pre_ping`` для resolved-config "
             "external connection. Перед выдачей connection из pool выполняется "
-            "SELECT 1 для отсева умерших соединений (V15 R-V15-14)."
+            "SELECT 1 для отсева умерших соединений (R-V15-14)."
         ),
         examples=[True],
     )

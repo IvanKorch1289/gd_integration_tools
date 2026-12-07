@@ -117,7 +117,7 @@ class EnforcedInvokeMixin(_PipelineStepsMixin):
 
                 raise ToolPolicyViolationError(
                     f"Tool policy for workflow_id={request.workflow_id!r} has empty "
-                    f"whitelist AND empty blacklist — deny-all by default (S209). "
+                    f"whitelist AND empty blacklist — deny-all by default. "
                     f"Set tools.allow_all_tools=True to opt into allow-all behavior."
                 )
             return

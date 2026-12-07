@@ -199,7 +199,7 @@ async def _register_pools_in_unified_manager() -> None:
     except Exception as exc:
         app_logger.debug("UnifiedPoolManager eventbus skipped: %s", exc)
 
-    # LiteLLM Gateway (FINAL_REPORT_V2 P1 #6).
+    # LiteLLM Gateway.
     # LiteLLM SDK manages connections internally (no native pool),
     # so we register as LOGICAL pool with custom ping (model list
     # query as liveness check).

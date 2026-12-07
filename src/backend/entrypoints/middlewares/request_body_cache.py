@@ -137,7 +137,7 @@ class RequestBodyCacheMiddleware:
                 self.max_body_size,
             )
             replay_receive = self._install_replay_receive(scope, receive, body)
-            # 2026-08-14 fix (Task 4 unblock): downstream ДОЛЖЕН получать
+            # Downstream ДОЛЖЕН получать
             # replay_receive, не consumed original (см. нормальный путь ниже).
             await self.app(scope, replay_receive, send)
             return
@@ -148,7 +148,7 @@ class RequestBodyCacheMiddleware:
         scope["state"]["body"] = body
         replay_receive = self._install_replay_receive(scope, receive, body)
 
-        # 2026-08-14 fix (Task 4 unblock): downstream ДОЛЖЕН получать
+        # Downstream ДОЛЖЕН получать
         # replay_receive, не consumed original — иначе FastAPI body-parser
         # (``fastapi/routing.py:451`` JSON-decode) hangs 30 сек и
         # возвращает ``400 "There was an error parsing the body"``.
@@ -192,7 +192,7 @@ class RequestBodyCacheMiddleware:
         First receive() returns http.request with cached body,
         subsequent return http.disconnect (ASGI protocol).
 
-        2026-08-14 fix (Task 4 unblock): возвращает replay_receive
+        Возвращает replay_receive
         callable, который caller ДОЛЖЕН передать в ``self.app(scope,
         replay_receive, send)``. Без этого downstream FastAPI
         body-parser получает consumed original_receive →

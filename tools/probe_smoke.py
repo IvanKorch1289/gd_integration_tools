@@ -4,7 +4,7 @@
 Проверяет:
 1. Public endpoints (no auth) — должны return 200
 2. Auth-required endpoints без токена — должны return 401 (fail-closed)
-3. K8s probe routes — должны return 200 после P0-2 fix (на OLD коде — 401/404)
+3. K8s probe routes — должны return 200
 4. CSRF behavior на POST — должен return 403 csrf_token_missing (security)
 
 Использование:
@@ -88,9 +88,9 @@ def run_probes(base_url: str) -> ProbeReport:
         ("/health/live", "Liveness alias (K8s convention)"),
         ("/ready", "Readiness probe"),
         ("/health/ready", "Readiness alias"),
-        ("/healthz", "K8s livenessProbe alias (P0-2 fix)"),
-        ("/readyz", "K8s readinessProbe alias (P0-2 fix)"),
-        ("/livez", "K8s liveness alias (P0-2 fix)"),
+        ("/healthz", "K8s livenessProbe alias"),
+        ("/readyz", "K8s readinessProbe alias"),
+        ("/livez", "K8s liveness alias"),
         ("/metrics", "Prometheus metrics"),
         ("/docs", "Swagger UI"),
         ("/redoc", "ReDoc UI"),
@@ -106,14 +106,14 @@ def run_probes(base_url: str) -> ProbeReport:
     #    - В NEW коде (после redeploy): /healthz → 200 (route registered)
     #    - Это критично для production K8s probes
     k8s_probes = [
-        ("/healthz", "P0-2 K8s livenessProbe"),
-        ("/readyz", "P0-2 K8s readinessProbe"),
-        ("/livez", "P0-2 K8s liveness alias"),
+        ("/healthz", "K8s livenessProbe"),
+        ("/readyz", "K8s readinessProbe"),
+        ("/livez", "K8s liveness alias"),
     ]
     for path, name in k8s_probes:
         result = probe_get(base_url, path, name, expected=200)
         # Mark expected for old-code scenario
-        result.detail = "P0-2 fix: route должен быть 200 (was 401/404 before fix)"
+        result.detail = "Route должен быть 200"
         report.results.append(result)
 
     # 3. Auth-required GET endpoints — должны fail-closed (401)

@@ -1,6 +1,6 @@
 """Deadlock detection via sys._current_frames().
 
-(PLAN.md V22, F-6 carryover).
+(F-6).
 
 Использование::
 
@@ -183,7 +183,7 @@ def check_deadlock() -> int:
 
 def main(argv: list[str] | None = None) -> int:
     """CLI entrypoint."""
-    print("tools/checks/check_deadlock.py — K1 S19 W2 deadlock detector")
+    print("tools/checks/check_deadlock.py — deadlock detector")
     print(f"Python: {sys.version}")
     print(f"Platform: {sys.platform}")
     print(f"PyPy detected: {hasattr(sys, 'pypy_version_info')}")

@@ -56,7 +56,7 @@ def main() -> int:
     for rel, line_no, module in violations:
         print(f"  {rel}:{line_no} → src.backend.workflows.{module}")
     print()
-    print("Shims удалены в S10. Импортируйте из extensions/ напрямую.")
+    print("Shims удалены. Импортируйте из extensions/ напрямую.")
     return 1
 
 

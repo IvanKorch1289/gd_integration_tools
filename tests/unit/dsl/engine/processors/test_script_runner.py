@@ -41,7 +41,7 @@ class TestScriptRunnerProcessor:
         with pytest.raises(NotImplementedError) as excinfo:
             await proc.process(exchange, MagicMock())
 
-        assert "cycle-6/D-AUDIT-602" in str(excinfo.value)
+        assert "D-AUDIT-602" in str(excinfo.value)
         assert "RCE" in str(excinfo.value)
 
     @pytest.mark.asyncio
@@ -82,7 +82,7 @@ class TestScriptRunnerProcessor:
             call_args = mock_logger.error.call_args
             # Первый positional arg = format string, второй = args
             assert "script_runner_disabled" in call_args[0][0]
-            assert "cycle-6/D-AUDIT-602" in call_args[0][0]
+            assert "D-AUDIT-602" in call_args[0][0]
 
     @pytest.mark.asyncio
     async def test_malicious_payload_rejected_before_execution(self) -> None:

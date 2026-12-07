@@ -36,7 +36,7 @@ import warnings as _warnings
 # stacklevel=2 указывает на caller import site.
 _warnings.warn(
     "src.backend.core.facades is deprecated; use src.backend.core.api instead. "
-    "See ADR-0307 (W3 P0-4 shim cleanup). Removal planned: cycle 156.",
+    "See ADR-0307.",
     DeprecationWarning,
     stacklevel=2,
 )

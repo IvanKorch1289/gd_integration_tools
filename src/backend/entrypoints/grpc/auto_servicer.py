@@ -174,7 +174,7 @@ def _build_rpc_method(action_id: str) -> Callable[..., Any]:
         return msg
 
     rpc_impl.__name__ = action_id.replace(".", "_")
-    rpc_impl.__doc__ = f"Авто-RPC для action '{action_id}' (Wave 1.3)."
+    rpc_impl.__doc__ = f"Авто-RPC для action '{action_id}'"
     return rpc_impl
 
 
@@ -259,9 +259,7 @@ def _build_servicer_class(service: str, base_cls: type, pb2: Any) -> type:
         "_response_cls_for": lambda self, action_id: response_cls_by_action.get(
             action_id
         ),
-        "__doc__": (
-            f"Авто-сгенерированный Servicer для домена '{service}' (Wave 1.3)."
-        ),
+        "__doc__": (f"Авто-сгенерированный Servicer для домена '{service}'"),
     }
 
     for rpc_name, action_id in action_by_rpc.items():
@@ -467,7 +465,7 @@ def register_auto_servicers(grpc_server: Any) -> int:
         grpc_server.add_generic_rpc_handlers((generic_handler,))
         registered += 1
         logger.info(
-            "Wave 1.3: gRPC auto-servicer зарегистрирован для домена '%s' "
+            "gRPC auto-servicer зарегистрирован для домена '%s' "
             "(%d RPC через add_generic_rpc_handlers)",
             bundle.service,
             len(method_handlers),

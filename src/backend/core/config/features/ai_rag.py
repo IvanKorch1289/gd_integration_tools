@@ -66,7 +66,7 @@ class AIRAGFlags(BaseSettings):
             "Подключает Lakera Guard / NeMo Colang клиенты "
             "с per-tenant thresholds (TenantSettings.guardrails). "
             "Capabilities: ai.guardrails.lakera:external, ai.guardrail.evaluate. "
-            "Rebuff удалён (archived upstream) — research/agent-framework/REPORT.md F4.2. "
+            "Rebuff удалён (upstream архивирован). "
             "default-OFF до coordination с tenant-config."
         ),
     )

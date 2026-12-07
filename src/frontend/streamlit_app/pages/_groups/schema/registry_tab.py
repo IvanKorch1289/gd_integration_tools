@@ -121,7 +121,7 @@ def render_registry_tab() -> None:
             "frontend_schema_registry_ui",
             value=_FLAG_ENABLED,
             help=(
-                "Feature-flag K5 W1. Production-значение задаётся через "
+                "Feature-flag. Production-значение задаётся через "
                 "переменную окружения FEATURE_FRONTEND_SCHEMA_REGISTRY_UI."
             ),
             key="reg_flag",

@@ -38,7 +38,7 @@ class ExperimentalFlags(BaseSettings):
         title="E: capability-проверка для Temporal activities",
         description=(
             "E. Включает CapabilityGate-проверку до вызова "
-            "Temporal-activity (V15 R-V15-1). При False декоратор "
+            "Temporal-activity (R-V15-1). При False декоратор "
             "capability_guarded_activity превращается в NoOp. "
             "default-OFF до интеграции с PluginLoader runtime-контекстом."
         ),
@@ -71,7 +71,6 @@ class ExperimentalFlags(BaseSettings):
         default=True,
         title="Plugin semver strict-режим (requires_core обязан иметь верхний bound)",
         description=(
-            "(S3-W5). "
             "При True check_plugin_semver() и semver_checker дополнительно проверяют, "
             "что requires_core содержит явный верхний ограничитель (<X.Y или ~=X.Y). "
             "default-OFF до завершения аудита всех plugin.toml манифестов."
@@ -90,12 +89,11 @@ class ExperimentalFlags(BaseSettings):
 
     workflow_exchange_wrapping: bool = Field(
         default=True,
-        title="B1-phase-2: опциональный Exchange wrapping в workflow executor",
+        title="Опциональный Exchange wrapping в workflow executor",
         description=(
             "Default True — все процессоры мигрированы на Exchange API. "
             "Если False — fallback к dict→dict (legacy processors). "
-            "Production читает через getattr(..., True) — теперь match. "
-            "B1-phase-2 closure."
+            "Production читает через getattr(..., True) — теперь match."
         ),
     )
 

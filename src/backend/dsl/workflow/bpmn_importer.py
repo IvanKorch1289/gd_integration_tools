@@ -300,8 +300,7 @@ def _topological_order(
         )
     if len(starts) > 1:
         raise BpmnImportError(
-            f"Найдено {len(starts)} startEvent; "
-            "Sprint 4 поддерживает ровно один startEvent."
+            f"Найдено {len(starts)} startEvent; Поддерживается ровно один startEvent."
         )
 
     # graph[node] = множество предшественников (формат TopologicalSorter).

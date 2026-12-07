@@ -223,7 +223,7 @@ def get_object_storage() -> ObjectStorage:
                 logger.warning(msg, provider)
     except ImportError as exc:
         logger.warning(
-            "ObjectStorage provider=%r требует aiobotocore (S61 W1, install "
+            "ObjectStorage provider=%r требует aiobotocore (install "
             "[sources-cdc]); fallback на LocalFS. cause=%s",
             provider,
             exc,

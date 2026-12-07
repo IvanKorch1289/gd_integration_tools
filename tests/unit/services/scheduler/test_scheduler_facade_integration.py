@@ -13,7 +13,7 @@ Verifies the regression fix:
 
 Real AsyncIOScheduler через lightweight FakeSchedulerManager (SchedulerManager
 имеет db_initializer-coupled SQLAlchemyJobStore что не запускается без
-sync_engine; для W0 wiring fix достаточно проверить contract facade ↔
+sync_engine; достаточно проверить contract facade ↔
 schedule_cron path + SQLite store, что и делает FakeSchedulerManager ниже).
 
 SQLite через Base.metadata.create_all + Continuum table shim (тот же
@@ -382,7 +382,7 @@ class TestSchedulerFacadeHistoryStoreFailure:
     ):
         """Если history store возвращает ошибку → catchup error, registration OK.
 
-        Per v6 §10 W0 spec: «history store failure → pending execution
+        Spec (v6 §10): «history store failure → pending execution
         success/failure/retry». Pending-tick registration прошла, но catchup
         failed — НЕ должно падать с неструктурным exception.
         """
@@ -422,7 +422,7 @@ class TestSchedulerFacadeHistoryStoreFailure:
 class TestSchedulerFacadeTenantIsolation:
     """sub-test: scheduler tenant isolation.
 
-    Per v6 §10 W0 spec: «tenant isolation». SchedulerFacade.add_job должен
+    Spec (v6 §10): «tenant isolation». SchedulerFacade.add_job должен
     принимать tenant context и фильтровать pending-ticks по tenant.
     Текущая реализация НЕ имеет tenant filter (debt marker — реальная
     реализация deferred до появления facade tenant context).
@@ -463,7 +463,7 @@ class TestSchedulerFacadeTenantIsolation:
         assert result["ticks_in_window"] > 0
 
         # Tenant B reading → должно вернуть 0 pending-ticks (tenant filter).
-        # Per W3 + ADR-0345: BackfillService должен проверять tenant_id в
+        # Per ADR-0345: BackfillService должен проверять tenant_id в
         # pending-tick. Текущая реализация — без фильтра (BUG).
         store = RunHistoryStore(store_setup)
         service = BackfillService(store, max_window_days=2)
@@ -491,7 +491,7 @@ class TestSchedulerFacadeTenantIsolation:
 class TestSchedulerFacadeConcurrentMaterialization:
     """sub-test: concurrent materialization + lease/claim.
 
-    Per v6 §10 W0 spec: «concurrent materialization; уникального индекса
+    Spec (v6 §10): «concurrent materialization; уникального индекса
     недостаточно без обработки IntegrityError. Добавить retry/lease и защиту
     от двух workers, одновременно выбирающих одну pending-запись».
 

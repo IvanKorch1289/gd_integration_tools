@@ -1,4 +1,4 @@
-"""BatchAggregatorProcessor (M24 P3 #6, D275).
+"""BatchAggregatorProcessor (D275).
 
 Windowed aggregation Apache Flink-style: tumbling/sliding/session.
 Pattern (D275, Ponytail): thin wrapper, stdlib only.

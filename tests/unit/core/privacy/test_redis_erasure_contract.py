@@ -1,4 +1,4 @@
-"""Contract tests: RedisErasureAdapter (privacy lifecycle, v5 P0 #2).
+"""Contract tests: RedisErasureAdapter (privacy lifecycle).
 
 Per PRIVACY_REDIS_INVESTIGATION_2026-09-24 §4: контракт-тест
 «insert + erase + verify absence» отсутствовал. Здесь фиксируется

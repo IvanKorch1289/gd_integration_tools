@@ -157,7 +157,7 @@ async def main() -> int:
         server.stop()
 
     print()
-    print("S3 handshake measurement (cycle 172, HIGH-01)")
+    print("S3 handshake measurement (HIGH-01)")
     print(f"  operations:           {OPERATIONS}")
     print("  max_pool_connections: 20")
     print()

@@ -1,6 +1,6 @@
 """Iteration 17: step_compilers subpackage exports test.
 
-After P1-11 split step_compilers.py into 4 files
+step_compilers разложен на 4 файла
 (__init__.py + activity.py + flow.py + governance.py), verify that:
 * Each subpackage exports the expected compile_* functions
 * Functions are importable and callable

@@ -845,7 +845,7 @@ ROUTE_COMPLETIONS: tuple[tuple[str, str], ...] = (
     ("schedule", "Cron / interval для scheduled-route"),
     ("requires_core", "SemVer-ограничение ядра"),
     ("requires_plugins", "Список плагинов с SemVer"),
-    ("capabilities", "Список capabilities (V11) — db.read/net.outbound/..."),
+    ("capabilities", "Список capabilities — db.read/net.outbound/..."),
     ("tenant_aware", "Bool — учитывать tenant-контекст"),
     ("feature_flag", "Имя feature_flag для default-OFF включения"),
     ("slo", "Service Level Objective: latency_p95_ms, error_budget_pct"),

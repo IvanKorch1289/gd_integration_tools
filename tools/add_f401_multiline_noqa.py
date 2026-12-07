@@ -116,7 +116,7 @@ def main(argv: list[str] | None = None) -> int:
 
 app = typer.Typer(
     name="add-f401-multiline-noqa",
-    help="Silence F401 in multi-line parenthesized imports (D-AUDIT-3024 cycle-49).",
+    help="Silence F401 in multi-line parenthesized imports (D-AUDIT-3024).",
     add_completion=False,
 )
 _console = Console()

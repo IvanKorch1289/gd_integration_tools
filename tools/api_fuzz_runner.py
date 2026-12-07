@@ -46,7 +46,7 @@ def _parse_args() -> argparse.Namespace:
     parser = argparse.ArgumentParser(
         description=(
             "Schemathesis API fuzzing runner. "
-            "Warn-only до Sprint 7 (feature_flag schemathesis_gate_enabled)."
+            "Warn-only (feature_flag schemathesis_gate_enabled)."
         )
     )
     parser.add_argument(
@@ -85,7 +85,7 @@ def _parse_args() -> argparse.Namespace:
     parser.add_argument(
         "--strict",
         action="store_true",
-        help="Sprint 6 K2: --strict переопределяет feature_flag schemathesis_gate_enabled.",
+        help="--strict переопределяет feature_flag schemathesis_gate_enabled.",
     )
     parser.add_argument(
         "--schemathesis-cmd",

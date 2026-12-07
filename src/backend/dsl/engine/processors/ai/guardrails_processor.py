@@ -17,7 +17,7 @@ class GuardrailsProcessor(BaseProcessor):
 
     Валидации: max_length, blocklist regex, required dict keys,
     + опциональные внешние провайдеры Lakera Guard / NeMo Guardrails (
-    Rebuff удалён — см. research/agent-framework/REPORT.md F4.2)
+    Rebuff удалён: upstream архивирован)
     с per-tenant конфигурацией через TenantContext.
 
     Активация внешних провайдеров: ``feature_flags.guardrails_per_tenant=True``;
@@ -77,7 +77,7 @@ class GuardrailsProcessor(BaseProcessor):
             # skipped without audit. Operators can correlate via processor name.
             logger.warning(
                 "%s: guardrails_per_tenant feature flag disabled — "
-                "external provider checks skipped (S227 cycle 14 D433)",
+                "external provider checks skipped (D433)",
                 self.name,
                 extra={"guard_name": "feature_flag_off"},
             )
@@ -90,7 +90,7 @@ class GuardrailsProcessor(BaseProcessor):
             # processor name + tenant id from context.
             logger.warning(
                 "%s: no guardrails providers configured — "
-                "external provider checks skipped (S227 cycle 14 D433)",
+                "external provider checks skipped (D433)",
                 self.name,
                 extra={"guard_name": "no_providers_configured"},
             )
@@ -117,7 +117,7 @@ class GuardrailsProcessor(BaseProcessor):
                 # and the request continues — operators need visibility.
                 logger.warning(
                     "%s: Lakera provider error (block_on_failure=False, "
-                    "continuing without check): %s (S227 cycle 14 D433)",
+                    "continuing without check): %s (D433)",
                     self.name,
                     exc,
                     extra={"guard_name": "lakera", "error": str(exc)},
@@ -127,14 +127,12 @@ class GuardrailsProcessor(BaseProcessor):
                     return
 
         if "rebuff" in config.enabled_providers:
-            # Rebuff archived 2025-05-16 — see
-            # research/agent-framework/REPORT.md F4.2.
+            # Rebuff provider удалён: upstream архивирован.
             # Provider removed; tenant-config retains legacy field
             # ``rebuff_threshold`` for audit back-compat but does not invoke.
             logger.warning(
                 "guardrails: rebuff provider requested but archived "
-                "(S172). Configure lakera/nemo instead. See "
-                "research/agent-framework/REPORT.md F4.2.",
+                "Configure lakera/nemo instead.",
                 extra={"guard_name": "rebuff", "category": "guardrail_legacy"},
             )
 
@@ -152,7 +150,7 @@ class GuardrailsProcessor(BaseProcessor):
                     # Use module-level canonical logger.
                     logger.warning(
                         "%s: NeMo guardrails runtime unavailable (GPU/FF); "
-                        "skipping NeMo check (S227 cycle 10 hardening)",
+                        "skipping NeMo check",
                         self.name,
                     )
                     return  # GPU/FF unavailable — skip NeMo silently
@@ -169,7 +167,7 @@ class GuardrailsProcessor(BaseProcessor):
                 # and the request continues — operators need visibility.
                 logger.warning(
                     "%s: NeMo provider error (block_on_failure=False, "
-                    "continuing without check): %s (S227 cycle 14 D433)",
+                    "continuing without check): %s (D433)",
                     self.name,
                     exc,
                     extra={"guard_name": "nemo", "error": str(exc)},

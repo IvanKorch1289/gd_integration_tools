@@ -74,10 +74,7 @@ with tabs[0]:
             rows.append(row)
         st.dataframe(rows, width="stretch", hide_index=True)
     else:
-        st.info(
-            "Heatmap пуст: нет vocabulary или нет загруженных плагинов "
-            "(ожидает Sprint 3 К1 plugin loader v11)."
-        )
+        st.info("Heatmap пуст: нет vocabulary или нет загруженных плагинов.")
 
 # ────────────── Tab 2: Capability Graph ──────────
 

@@ -110,7 +110,7 @@ class UserService(
         """
         warnings.warn(
             "UserService.login() is deprecated; use login_with_method() instead. "
-            "See ADR-0085 (S58 W6) for migration plan.",
+            "See ADR-0085.",
             DeprecationWarning,
             stacklevel=2,
         )

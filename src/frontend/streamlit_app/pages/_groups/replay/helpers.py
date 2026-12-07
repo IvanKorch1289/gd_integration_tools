@@ -18,7 +18,7 @@ from src.backend.core.api import FakeOutbox, OutboxBackend, OutboxEvent
 def get_outbox() -> OutboxBackend:
     """Кэшированная in-memory Fake-инстанция Outbox.
 
-    В production-сборке здесь будет резолв через DI-контейнер
+    Инстанция локальная для страницы: с outbox приложения не связана,
 
     Returns:
         Инстанция OutboxBackend (Fake/Real в зависимости от среды).
@@ -47,8 +47,8 @@ def run_async(coro: Any) -> Any:
 def ensure_demo_data(outbox: OutboxBackend) -> None:
     """Однократная инициализация demo-событий для Fake-backend.
 
-    Production-backend сам наполняется через ``enqueue`` из
-    failed-dispatch путей; здесь — только seed для UX-демонстрации.
+    События добавляются однократно как seed для демонстрации.
+    Реальный DLQ приложения (``dlq_inbox``) страница не показывает.
 
     Args:
         outbox: backend-инстанция.

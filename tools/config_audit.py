@@ -122,7 +122,7 @@ SCOPE_ORPHANS = "orphans"
 SCOPE_MISSING = "missing"
 SCOPE_ALL = "all"
 
-_DEFAULT_REASON = "известный долг конфига (baseline Wave 13 Q16)"
+_DEFAULT_REASON = "известный долг конфига (baseline)"
 
 #: Имена полей-секретов и эвристика их распознавания вынесены в
 #: ``tools/config_secret_rules.py`` (ADR-0373) — общий источник правды для

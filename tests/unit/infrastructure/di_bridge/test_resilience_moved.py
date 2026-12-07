@@ -2,7 +2,7 @@ r"""Regression tests для resilience_bridge relocation.
 
 Покрывает:
 1. `src/backend/infrastructure/di_bridge/resilience.py` exists (NOT
-   `core/di/providers/resilience_bridge.py` — moved per Phase B Item 8).
+   `core/di/providers/resilience_bridge.py`).
 2. `infrastructure_locator` imports 10 functions из new location.
 3. `get_bulkhead_class` / `get_bulkhead_attr` / etc. still callable.
 4. NO new layer violation (resilience_bridge moved to infrastructure layer).

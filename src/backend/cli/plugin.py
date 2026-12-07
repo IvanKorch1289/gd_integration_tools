@@ -17,7 +17,7 @@ CLI contract (preserved 100%):
   [--cosign-key PATH] [--marketplace-url URL] [--dry-run] [--skip-sbom]
   [--skip-cosign] [--skip-upload]`` — bundle + SBOM + cosign + upload.
 
-Typer sub-app pattern :
+Typer sub-app pattern:
 - ``plugin_app = typer.Typer(help="Plugin runtime operations (hot-swap, scaffold).")``
 - ``app.add_typer(plugin_app, name="plugin")`` в manage.py
 - Команды регистрируются через ``@plugin_app.command("name")``

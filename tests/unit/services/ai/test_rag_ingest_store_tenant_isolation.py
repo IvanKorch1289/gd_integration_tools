@@ -1,11 +1,11 @@
 """contract test — RedisIngestStateStore tenant isolation (negative).
 
-Per v6 §10 W3 spec: «Для каждого USER_DATA callsite — negative
+Spec (v6 §10): «Для каждого USER_DATA callsite — negative
 cross-tenant test».
 
 RedisIngestStateStore.get(task_id) в src/backend/services/ai/
 rag_ingest_store.py:214 (update → get) и :276 (list_recent → get)
-были классифицированы как USER_DATA в W3.1 — нет tenant filter
+были классифицированы как USER_DATA — нет tenant filter
 на Redis lookup. Per ADR-0345 Option A требуется tenant predicate.
 
 Этот тест ДОКУМЕНТИРУЕТ gap (debt) — не fix.
@@ -118,7 +118,7 @@ async def test_get_returns_none_for_unrelated_task(store, fake_redis):
 
 @pytest.mark.asyncio
 async def test_get_does_not_filter_by_tenant(store, fake_redis):
-    """Per W3.1 classification: RedisIngestStateStore.get НЕ фильтрует по tenant.
+    """RedisIngestStateStore.get НЕ фильтрует по tenant.
 
         Этот тест документирует существующее поведение: tenant A создаёт
         task → tenant B читает task → возвращается payload (НЕ tenant-scoped).

@@ -82,14 +82,13 @@ class ScriptRunnerProcessor(BaseProcessor):
         """
         code_len = len(self._code)
         _logger.error(
-            "script_runner_disabled: language=%s code_len=%d allowed=%s "
-            "(cycle-6/D-AUDIT-602 RCE fix)",
+            "script_runner_disabled: language=%s code_len=%d allowed=%s (D-AUDIT-602)",
             self._language,
             code_len,
             sorted(self._allowed) if self._allowed else None,
         )
         raise NotImplementedError(
-            "ScriptRunnerProcessor disabled (cycle-6/D-AUDIT-602): "
+            "ScriptRunnerProcessor disabled (D-AUDIT-602): "
             "arbitrary subprocess execution exposes RCE on production routes. "
             "Move shell/python scripts to extensions/<name>/ with "
             "explicit capability 'script_runner.execute' and audit-event."

@@ -181,7 +181,7 @@ class SkillRegistry:
 
         """
         del func
-        raise NotImplementedError("S26 W5: bridge с services/ai/tools/registry")
+        raise NotImplementedError("Bridge с services/ai/tools/registry")
 
     @staticmethod
     def _validate_module_whitelist(

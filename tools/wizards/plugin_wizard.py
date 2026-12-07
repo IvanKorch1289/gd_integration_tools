@@ -309,7 +309,7 @@ def cli(
 
     # ── Interactive mode ───────────────────────────────────────────────────
     if is_interactive:
-        console.print("[bold cyan]== Plugin Wizard (S33 W2) ==[/bold cyan]")
+        console.print("[bold cyan]== Plugin Wizard ==[/bold cyan]")
 
         name = questionary.text(
             "Plugin name (snake_case, e.g. credit_pipeline):", validate=_validate_name

@@ -263,7 +263,7 @@ class APIKeyAuth:
             logger.warning(
                 "API key verify matched against legacy SHA-256 hash. "
                 "Run 'tools/migrations/migrate_api_keys_to_argon2.py' to "
-                "upgrade stored hashes to Argon2id. (S172 M2 ARC-004)"
+                "upgrade stored hashes to Argon2id. (ARC-004)"
             )
         return match
 

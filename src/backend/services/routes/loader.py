@@ -512,7 +512,7 @@ class RouteLoader:
             registered_pipelines=tuple(registered),
         )
         _logger.info(
-            "Route enabled (V11): %s v%s (%d pipeline%s)",
+            "Route enabled: %s v%s (%d pipeline%s)",
             manifest.name,
             manifest.version,
             len(registered),

@@ -1,4 +1,4 @@
-"""Offline-валидация deploy-манифестов (K-OPS-4 audit + Devops 2).
+"""Offline-валидация deploy-манифестов.
 
 Проверяет критичные deployment-blockers без поднятия Docker/k8s/Helm:
 
@@ -76,7 +76,7 @@ HELM_SERVICEMONITOR_FILE: Path = (
 )
 
 # Устаревшие пути, которые в любых deploy-манифестах считаем deployment-blocker.
-# Зафиксированы в K-OPS-4 audit (2026-08-03): оба модуля реально
+# Зафиксированы аудитом 2026-08-03: оба модуля реально
 # отсутствуют, контейнер падает в CrashLoopBackOff.
 DEPRECATED_WORKER_PATHS: frozenset[str] = frozenset(
     {"src.workflows.worker", "src.backend.workflows.worker"}

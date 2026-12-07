@@ -40,7 +40,7 @@ with st.spinner("Загрузка тенантов..."):
 
 if tenants_payload.get("stub"):
     st.info(
-        "Tenant registry в stub-режиме (Sprint 7 К3). "
+        "Tenant registry в stub-режиме. "
         "Страница рендерит структуру для будущей интеграции."
     )
 

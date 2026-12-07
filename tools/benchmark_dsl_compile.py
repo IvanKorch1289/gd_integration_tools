@@ -136,7 +136,7 @@ def _main(argv: list[str] | None = None) -> int:
         single = results["s172_m7.3_benchmark"]["compile_workflow"]
         bulk = results["s172_m7.3_benchmark"]["compile_workflows_bulk"]
         print(
-            f"S172 M7.3 benchmark ({args.iterations} iterations):\n"
+            f"benchmark ({args.iterations} iterations):\n"
             f"  compile_workflow:     "
             f"{single['per_call_ms']:.3f}ms/call "
             f"(min={single['min_ms']:.3f}, max={single['max_ms']:.3f}, "

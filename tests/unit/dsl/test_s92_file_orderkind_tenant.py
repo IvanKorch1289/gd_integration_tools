@@ -1,6 +1,6 @@
 """File + OrderKind TenantMixin regression tests.
 
-V2 P0 #6 continue: 4/7 models tenant-isolated (Order + User + File + OrderKind).
+4 модели tenant-isolated (Order + User + File + OrderKind).
 """
 
 from __future__ import annotations

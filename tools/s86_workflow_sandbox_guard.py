@@ -135,7 +135,7 @@ def main(argv: list[str] | None = None) -> int:
 
 app = typer.Typer(
     name="s86-workflow-sandbox-guard",
-    help="S86 — Temporal sandbox guard (static analyzer).",
+    help="Temporal sandbox guard (static analyzer).",
     add_completion=False,
 )
 _console = Console()

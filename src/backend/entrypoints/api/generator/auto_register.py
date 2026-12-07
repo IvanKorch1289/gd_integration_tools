@@ -339,9 +339,7 @@ def _build_auto_endpoint(
         return jsonable_encoder(_jsonable(result))
 
     endpoint.__name__ = f"auto_{action.replace('.', '_')}"
-    endpoint.__doc__ = (
-        f"Авто-зарегистрированный endpoint для action '{action}' (Wave 1.2)."
-    )
+    endpoint.__doc__ = f"Авто-зарегистрированный endpoint для action '{action}'"
     return endpoint
 
 
@@ -402,7 +400,7 @@ def auto_register_unrouted_actions(
             summary=f"Auto-registered action '{action}'",
             description=(
                 f"Авто-зарегистрированный endpoint для action '{action}' "
-                f"(Wave 1.2 REST auto-loop). "
+                f"(REST auto-loop). "
                 f"Делегирует в ActionHandlerRegistry.dispatch."
             ),
             tags=["Auto-Registered"],

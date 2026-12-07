@@ -1,4 +1,4 @@
-"""OfficeExtractProcessor (M25 P3 #9, D278).
+"""OfficeExtractProcessor (D278).
 
 Извлечение текста из .docx/.xlsx (Ponytail YAGNI: lazy imports).
 Pattern (D278): thin wrapper, skip if not installed.

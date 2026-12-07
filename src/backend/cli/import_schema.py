@@ -16,7 +16,7 @@ CLI contract (preserved 100%):
 - ``python manage.py import-schema wsdl <source> [--prefix soap] [--dry-run]``
   — WSDL → ConnectorSpec.
 
-Typer sub-app pattern :
+Typer sub-app pattern:
 - ``import_schema_app = typer.Typer(help="Импорт OpenAPI/Postman → ..." )``
 - ``app.add_typer(import_schema_app, name="import-schema")`` в manage.py
 - Команды регистрируются через ``@import_schema_app.command("name")``

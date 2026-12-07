@@ -219,7 +219,7 @@ class EmailSource:
         ctx = ssl.create_default_context()
         if not self._cfg.verify_cert:
             logger.warning(
-                "EmailSource(%s): verify_cert=False игнорируется (V1 policy: "
+                "EmailSource(%s): verify_cert=False игнорируется ("
                 "ssl.CERT_NONE / check_hostname=False запрещены). "
                 "Используйте кастомный CA через secrets capability.",
                 self.source_id,

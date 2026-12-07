@@ -396,8 +396,8 @@ def main(argv: list[str] | None = None) -> int:
         "--strict",
         action="store_true",
         help=(
-            "Deprecated alias — exit 1 on any ❌ is now DEFAULT (per v6 W1: "
-            "'Любой backend с ❌ должен давать ненулевой exit code'). "
+            "Deprecated alias — exit 1 on any ❌ is now DEFAULT: "
+            "'Любой backend с ❌ должен давать ненулевой exit code'. "
             "Keep flag для backwards compat со старыми CI pipelines."
         ),
     )

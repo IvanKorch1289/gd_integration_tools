@@ -87,7 +87,7 @@ def __dir__() -> list[str]:
 warnings.warn(
     "Importing from src.backend.entrypoints.api.dependencies.auth_selector "
     "is deprecated. Use src.backend.core.auth.gateway instead "
-    "(S96 W1 — implementation relocated to core.auth.auth_selector).",
+    "(implementation relocated to core.auth.auth_selector).",
     DeprecationWarning,
     stacklevel=2,
 )

@@ -17,7 +17,7 @@ from src.frontend.streamlit_app.shared.components import (
 setup_page()
 st.header("Пробный прогон DSL")
 st.caption(
-    "Sprint 10 K3 W4: вставь YAML маршрута, sample JSON-payload и нажми "
+    "Вставь YAML маршрута, sample JSON-payload и нажми "
     "'Выполнить (dry-run)' — посмотришь waterfall с per-step latency."
 )
 

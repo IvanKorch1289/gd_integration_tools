@@ -46,8 +46,7 @@ def register(vocab: CapabilityVocabulary) -> None:
             description=(
                 "Reversible PII-токенизация через PIITokenizer (Presidio + "
                 "AES-GCM TokenRegistry); обязательна для unmask round-trip "
-                "(ADR-NEW-21). scope = domain-id (banking, hr, medical) или '*' "
-                "."
+                "(ADR-NEW-21); scope = domain-id (banking, hr, medical) или '*'."
             ),
         )
     )
@@ -92,7 +91,7 @@ def register(vocab: CapabilityVocabulary) -> None:
                 matcher=dot_glob,
                 description=(
                     f"Вызов tool в namespace '{_ns_name}' через MCPGateway "
-                    f"(ADR-0070, S27 W4); scope = tool-name или '*'."
+                    f"(ADR-0070); scope = tool-name или '*'."
                 ),
             )
         )

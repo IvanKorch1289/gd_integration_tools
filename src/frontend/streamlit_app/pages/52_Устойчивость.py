@@ -307,7 +307,7 @@ _render_dashboard()
 with st.expander("О странице"):
     st.write(
         "Дашборд использует REST endpoint "
-        "`/api/v1/admin/resilience/snapshot` (S5 К1). "
+        "`/api/v1/admin/resilience/snapshot`. "
         "При отсутствии endpoint UI показывает mock-данные для UX-демонстрации."
     )
     st.write("Авто-обновление через `@st.fragment(run_every=5)` каждые 5 секунд.")

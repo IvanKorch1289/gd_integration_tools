@@ -208,7 +208,7 @@ def main() -> int:
 
     if args.strict:
         return 1
-    print("(warn-only mode; strict ожидается с Sprint 27 closure)")
+    print("(warn-only mode)")
     return 0
 
 

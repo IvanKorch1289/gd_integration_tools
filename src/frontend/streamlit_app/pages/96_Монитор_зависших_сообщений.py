@@ -262,8 +262,8 @@ st.markdown(
 # Footer
 st.divider()
 st.caption(
-    "S75 W1 + S80 W2 + S81 W4 — Streamlit page для S72 W2 (gauge) + "
-    "S73 W1 (alerts) + S81 W2 (per-transport label) + S81 W4 (per-transport section). "
+    "Streamlit page: gauge зависших outbox-сообщений, alerts, "
+    "per-transport label и per-transport section. "
     "Chain: count_stuck_pending() → Prometheus gauge (per-transport) → "
     "Grafana alerts (3 rules) → this page."
 )

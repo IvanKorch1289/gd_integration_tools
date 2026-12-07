@@ -235,7 +235,7 @@ def main(argv: list[str] | None = None) -> int:
 
 app = typer.Typer(
     name="migrate-to-structlog",
-    help="S60 W2 codemod: migrate logging.getLogger() → factory.get_logger().",
+    help="Codemod: migrate logging.getLogger() → factory.get_logger().",
     add_completion=False,
 )
 _console = Console()

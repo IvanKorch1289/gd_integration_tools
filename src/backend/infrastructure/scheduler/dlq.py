@@ -1,6 +1,6 @@
-"""APScheduler EVENT_JOB_ERROR → DLQ writer (G-09 closure).
+"""APScheduler EVENT_JOB_ERROR → DLQ writer (G-09).
 
-Источник: PLAN.md V22.2 §4 + ADR-NEW-13 (RPACallPolicy) ассоциированно.
+Источник: ADR-NEW-13 (RPACallPolicy).
 
 Назначение:
     Захватывает все APScheduler ``EVENT_JOB_ERROR`` события и пишет их в

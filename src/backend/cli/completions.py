@@ -12,7 +12,7 @@ CLI contract (preserved 100%):
 - ``python manage.py completions install --shell bash|zsh|fish|powershell|pwsh``
   — install shell completions.
 
-Typer sub-app pattern :
+Typer sub-app pattern:
 - ``completions_app = typer.Typer(help="Install shell completions for gd-tools CLI")``
 - ``app.add_typer(completions_app, name="completions")`` в manage.py
 - Команды регистрируются через ``@completions_app.command("name")``

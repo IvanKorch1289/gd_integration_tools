@@ -59,7 +59,7 @@ def test_validate_sql_with_policy_override_raises_not_implemented(
             facade.validate_sql("SELECT 1", workflow_id="wf-critical")
 
     assert "policy_override" in str(exc_info.value)
-    assert "cycle-5/D-AUDIT-502" in str(exc_info.value)
+    assert "D-AUDIT-502" in str(exc_info.value)
     assert "wf-critical" in str(exc_info.value)
     # error-лог должен содержать объяснение
     assert any(

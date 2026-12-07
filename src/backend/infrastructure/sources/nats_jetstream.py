@@ -94,7 +94,7 @@ class NATSJetStreamSource:
         except ImportError as exc:
             raise ImportError(
                 "nats-py не установлен. Добавьте 'nats-py>=2.7' в зависимости "
-                "(S3 Wave 3 cutover). Временно используйте pytest.importorskip('nats')."
+                "Временно используйте pytest.importorskip('nats')."
             ) from exc
 
         # Capability check на старте stream-сессии.

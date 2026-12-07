@@ -329,12 +329,12 @@ class AuditDeprecationChecker:
         """Human-readable отчёт (default mode)."""
         lines: list[str] = []
         lines.append("=" * 70)
-        lines.append("Audit Deprecation Check (S105 W2 soft-deprecation)")
+        lines.append("Audit Deprecation Check (soft-deprecation)")
         lines.append("=" * 70)
         lines.append(f"Files scanned: {self._scanned_files}")
         lines.append(f"Files with legacy callsites: {self.total_files}")
         lines.append(f"Total legacy callsites: {self.total_callsites}")
-        lines.append(f"Allowlisted (mixin-internal, S111 W3): {len(LEGITIMATE_MIXIN_FILES)} files")
+        lines.append(f"Allowlisted (mixin-internal): {len(LEGITIMATE_MIXIN_FILES)} files")
         lines.append("")
 
         if not self._results:
@@ -408,7 +408,7 @@ def main() -> int:
     parser.add_argument(
         "--show-allowlist",
         action="store_true",
-        help="Показать LEGITIMATE_MIXIN_FILES (S111 W3) и выйти.",
+        help="Показать LEGITIMATE_MIXIN_FILES и выйти.",
     )
     args = parser.parse_args()
 

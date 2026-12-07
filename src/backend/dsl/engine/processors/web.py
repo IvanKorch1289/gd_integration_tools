@@ -28,9 +28,9 @@ _warn_logger = get_logger("dsl.legacy.web")
 
 # P4-A: module-level deprecation warning при первом импорте.
 _warn_logger.warning(
-    "dsl.engine.processors.web is DEPRECATED since 2026-08-27 (P4-A cycle 21). "
+    "dsl.engine.processors.web is DEPRECATED since 2026-08-27 (P4-A). "
     "Используйте rpa_browser (Playwright) для navigate/click/extract/screenshot. "
-    "FillFormProcessor/RunScenarioProcessor остаются — миграция в Sprint 180+."
+    "FillFormProcessor/RunScenarioProcessor остаются до миграции."
 )
 # (A4 DSL #6): module-level DeprecationWarning spammил
 # при каждом import — даже если web.py фактически не использовался
@@ -41,7 +41,7 @@ _warn_logger.warning(
 _DEPRECATION_MSG = (
     "dsl.engine.processors.web module is deprecated; "
     "use dsl.engine.processors.rpa_browser for Playwright-based web automation. "
-    "FillFormProcessor/RunScenarioProcessor remain until Sprint 180+ migration."
+    "FillFormProcessor/RunScenarioProcessor remain until migration."
 )
 
 from src.backend.dsl.engine.context import ExecutionContext

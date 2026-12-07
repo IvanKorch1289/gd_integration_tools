@@ -1,6 +1,6 @@
 """TenantCacheBackend — multi-tenant cache wrapper с auto-prefix.
 
-Источник: PLAN.md V22.2 §4 + B-03 cache poisoning closure.
+Источник: B-03 (cache poisoning).
 
 Назначение:
     Оборачивает любой :class:`CacheBackend` (Redis/KeyDB/Memcached/Memory) и

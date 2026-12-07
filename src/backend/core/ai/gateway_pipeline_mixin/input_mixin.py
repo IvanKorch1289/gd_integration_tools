@@ -133,9 +133,7 @@ class InputMixin(_PipelineStepsProtocol):
             results = await guard(sanitized, policy)
             return results if results is not None else []
         except NotImplementedError:
-            logger.debug(
-                "AIGateway: input guards не реализованы (Wave S24 W2 deferred)"
-            )
+            logger.debug("AIGateway: input guards не реализованы (deferred)")
             return []
 
     def _resolve_sanitizer(self) -> Any | None:

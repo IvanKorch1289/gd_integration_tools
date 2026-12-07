@@ -1,7 +1,7 @@
 """User TenantMixin + processors 'del context' fix regression tests.
 
-V2 P0 #6 continue: User тепер TenantMixin subclass (2/7 моделей).
-V2 P0 #7 fix: 10 processors замість 'del context' використовують '_ = context'.
+User — TenantMixin subclass (tenant-isolated).
+10 processors используют '_ = context' вместо 'del context'.
 """
 
 from __future__ import annotations
@@ -9,7 +9,7 @@ from __future__ import annotations
 import pytest
 
 # ---------------------------------------------------------------------------
-# V2 P0 #6: User TenantMixin
+# User TenantMixin
 # ---------------------------------------------------------------------------
 
 
@@ -47,7 +47,7 @@ def test_user_tenant_id_column_present() -> None:
 
 
 # ---------------------------------------------------------------------------
-# V2 P0 #7: 10 processors 'del context' → '_ = context'
+# 10 processors: 'del context' → '_ = context'
 # ---------------------------------------------------------------------------
 
 

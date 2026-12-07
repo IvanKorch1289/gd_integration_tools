@@ -75,7 +75,7 @@ from ..activity_bridge import (
     LANGGRAPH_CHECKPOINT_PUT_ACTIVITY,
 )
 
-# Restore: gateway runtime compilers (P0 #8 + #9).
+# Gateway runtime compilers.
 # Lazy import inside compile_activity_step to avoid circular import at module
 # load time (gateways.py imports from spec.py which is already in MRO).
 from ..gateways import (  # noqa: F401 — backward-compat re-export

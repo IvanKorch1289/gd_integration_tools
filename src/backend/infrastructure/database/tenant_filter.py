@@ -52,7 +52,7 @@ def _warn_deprecation_once() -> None:
     _deprecation_warned = True
     warnings.warn(
         "src.backend.infrastructure.database.tenant_filter is deprecated; "
-        "use src.backend.core.tenancy.sqlalchemy_filter (S107 W1, TD-002).",
+        "use src.backend.core.tenancy.sqlalchemy_filter (TD-002).",
         DeprecationWarning,
         stacklevel=2,
     )

@@ -94,7 +94,7 @@ async def publish_hitl_resolved(
         logger.warning(
             "hitl.pubsub.publish_failed: channel=%s error=%s "
             "(push waiter — event-driven wakeup — continues to work, "
-            "this is additive only; см. Cycle 2 P2-D audit)",
+            "this is additive only)",
             channel,
             exc,
         )

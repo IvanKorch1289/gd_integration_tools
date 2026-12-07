@@ -171,7 +171,7 @@ def main(argv: list[str] | None = None) -> int:
         print(json.dumps(output, indent=2))
     else:
         print(f"{'=' * 60}")
-        print("Feature-Flag Debt Policy (Sprint 11 — audit 2026-09-22 P2)")
+        print("Feature-Flag Debt Policy")
         print(f"{'=' * 60}")
         print()
         for n in notes:

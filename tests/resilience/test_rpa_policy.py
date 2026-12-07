@@ -1,6 +1,6 @@
 """RPACallPolicy resilience tests.
 
-Источник: PLAN.md V22.2 §4 + ADR-NEW-13 + B-02 closure.
+Источник: ADR-NEW-13.
 
 Сценарии (5 transport-failure без toxiproxy через synthetic exceptions):
     1. network partition (httpx.ConnectError) — retry до exhausted → DLQ.

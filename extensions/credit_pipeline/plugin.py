@@ -138,7 +138,7 @@ class CreditPipelinePlugin(BasePlugin):
         """Defer: DB repository hooks для credit_applications / reports.
 
         Capabilities ``db.read/write credit_applications`` уже
-        задекларированы в plugin.toml — сразу готовы к W3+.
+        задекларированы в plugin.toml.
         """
 
     async def on_register_processors(self, registry: ProcessorRegistryProtocol) -> None:

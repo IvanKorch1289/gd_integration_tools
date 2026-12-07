@@ -1,4 +1,4 @@
-"""pre-prod-check gate — 36/36 BLOCKING (K-OPS-3 / DoD-13, +8).
+"""pre-prod-check gate — 36/36 BLOCKING.
 
 Запускает 36 проверок и репортит итог. Любая failed проверка → exit 1.
 
@@ -34,15 +34,15 @@
 19. startup-time <3s
 20. Streamlit page collisions = 0
 21. ConfigValidator startup gate (K-ARCH-1; D14)
-22. TaskRegistry orphans count = 0 (K-OPS-1; leak prevention)
+22. TaskRegistry orphans count = 0 (leak prevention)
 23. OTel route coverage ≥80% (carryover full enforce)
 24. APScheduler observability metrics expose
-25. AuthorizationGateway audit emit (K-ARCH-2; carryover)
-26. MetricsRegistry default_labels coverage (K-OPS-2; D11 sweep)
-27. Feature-flags default-OFF audit (carryover)
+25. AuthorizationGateway audit emit (K-ARCH-2)
+26. MetricsRegistry default_labels coverage (D11 sweep)
+27. Feature-flags default-OFF audit
 28. Sphinx docs coverage ≥95% (target)
 29. Numeric perf p95 ≤80ms (target; warn-only)
-30. DR backup freshness check (K-OPS-5)
+30. DR backup freshness check
 31. chaos-suite integration (tests/chaos/ + workflow)
 32. ADR freshness <90 days (docs/adr/ mtime check)
 33. plugin-trust-tier validation (ADR-NEW-6; extensions/*/plugin.toml)
@@ -142,7 +142,7 @@ def _check_optional(name: str, reason: str) -> CheckResult:
 
 
 def _check_warning(name: str, reason: str) -> CheckResult:
-    """K-OPS-3: scaffold-чек, partial=PASS с warning-flag.
+    """Scaffold-чек, partial=PASS с warning-flag.
 
     Используется для новых gates #21-#30, которые ещё не имеют полной
     реализации. В normal-run отображаются как WARN (не валят
@@ -201,20 +201,20 @@ def _check_config_validator() -> CheckResult:
 
 
 def _check_task_registry_orphans() -> CheckResult:
-    """#22 TaskRegistry orphans count (K-OPS-1; leak prevention).
+    """#22 TaskRegistry orphans count (leak prevention).
 
     Реальная проверка orphaned-tasks в runtime — через
     make memory-leak-check (psutil snapshot + asyncio.all_tasks diff).
     """
     return _check_warning(
-        "task-registry-orphans", "runtime-проверка orphans в S20 (memory-leak-check)"
+        "task-registry-orphans", "runtime-проверка orphans (memory-leak-check)"
     )
 
 
 def _check_otel_route_coverage() -> CheckResult:
     """#23 OTel route coverage ≥80% (full enforce)."""
     return _check_warning(
-        "otel-route-coverage", "coverage метрика появится после S20 OTel sweep"
+        "otel-route-coverage", "coverage метрика появится после OTel sweep"
     )
 
 
@@ -247,8 +247,8 @@ def _check_apscheduler_metrics() -> CheckResult:
 
 
 def _check_authorization_audit() -> CheckResult:
-    """#25 AuthorizationGateway audit emit (K-ARCH-2; carryover)."""
-    return _check_warning("authorization-audit", "full audit-emit покрытие — S20")
+    """#25 AuthorizationGateway audit emit (K-ARCH-2)."""
+    return _check_warning("authorization-audit", "full audit-emit покрытие")
 
 
 def _check_metrics_registry_labels() -> CheckResult:
@@ -275,8 +275,7 @@ def _check_feature_flags_default_off() -> CheckResult:
             code, _, _ = _run_cmd([sys.executable, str(candidate)])
             if code != 0:
                 return _check_warning(
-                    "feature-flags-default-off",
-                    "check_feature_flags returned non-zero (S17 baseline)",
+                    "feature-flags-default-off", "check_feature_flags returned non-zero"
                 )
             return CheckResult(
                 name="feature-flags-default-off",
@@ -290,11 +289,11 @@ def _check_feature_flags_default_off() -> CheckResult:
 
 def _check_numeric_perf() -> CheckResult:
     """#29 Numeric perf p95 ≤80ms (target; warn-only)."""
-    return _check_warning("numeric-perf-p95", "k6/locust p95 ≤80ms gate — S20")
+    return _check_warning("numeric-perf-p95", "k6/locust p95 ≤80ms gate")
 
 
 def _check_dr_backup_freshness() -> CheckResult:
-    """#30 DR backup freshness check (K-OPS-5).
+    """#30 DR backup freshness check.
 
     Проверяет наличие скриптов в ``ops/backup/`` и runbook в
     ``docs/runbooks/``. Реальная freshness-проверка (last_modified < N
@@ -710,7 +709,7 @@ def _check_p95_perf_blocking() -> CheckResult:
 
 
 def define_checks() -> list[tuple[str, Callable[[], CheckResult]]]:
-    """Список 36 проверок (20 base + 10 K-OPS-3 + 6)."""
+    """Список 36 проверок."""
     return [
         (
             "01 coverage ≥50%",
@@ -798,7 +797,7 @@ def define_checks() -> list[tuple[str, Callable[[], CheckResult]]]:
             "20 Streamlit pages",
             lambda: _check_python_script("streamlit-pages", "streamlit_pages.py"),
         ),
-        # K-OPS-3 (DoD #13): новые 10 gates, partial=PASS в warn-режиме.
+        # Gates #21-#30: partial=PASS в warn-режиме.
         ("21 ConfigValidator", _check_config_validator),
         ("22 TaskRegistry orphans", _check_task_registry_orphans),
         ("23 OTel route coverage", _check_otel_route_coverage),
@@ -837,13 +836,13 @@ def main() -> int:
         "--dry-run",
         action="store_true",
         help=(
-            "S17 K-OPS-3: выводит список 36 gates без полного исполнения. "
-            "Новые gates #21-#30 (warn-only) явно помечаются WARN/SKIP."
+            "Выводит список gates без полного исполнения. "
+            "Gates в режиме warn-only помечаются WARN/SKIP."
         ),
     )
     args = parser.parse_args()
 
-    title = "pre-prod-check gate (S17 K-OPS-3 / DoD-13)"
+    title = "pre-prod-check gate"
     if args.dry_run:
         title += " — DRY-RUN"
     print("=" * 70)

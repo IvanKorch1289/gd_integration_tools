@@ -301,7 +301,7 @@ class E2BExecutionBackend:
             New source с parameter assignment lines appended.
 
         """
-        lines = [source, "", "# S75 W1: injected parameters"]
+        lines = [source, "", "# injected parameters"]
         for key, value in parameters.items():
             # repr() для safe Python literal representation
             lines.append(f"{key} = {value!r}")

@@ -17,7 +17,7 @@ pipeline steps — в :mod:`PipelineStepsMixin` (``gateway_pipeline_mixin``).
 
 Feature-flag: :envvar:`FEATURE_AI_GATEWAY_ENFORCE` (default-ON, см.
 ADR-NEW-19). При ``False`` — :meth:`AIGateway.invoke` бросает
-``AIGatewayEnforcementRequiredError`` (V2 P0 #1 — silent
+``AIGatewayEnforcementRequiredError`` (silent
 pass-through удалён).
 
 Backward-compat: ``from src.backend.core.ai.gateway import AIGateway``
@@ -215,7 +215,7 @@ class AIGateway(EnforcedInvokeMixin, PipelineStepsMixin):
             from src.backend.core.ai.errors import AIGatewayEnforcementRequiredError
 
             raise AIGatewayEnforcementRequiredError(
-                "ai_gateway_enforce=False is no longer supported (S85). "
+                "ai_gateway_enforce=False is no longer supported. "
                 "Set feature_flags.ai_gateway_enforce=True."
             )
         # На production require обязательные DI-инъекции

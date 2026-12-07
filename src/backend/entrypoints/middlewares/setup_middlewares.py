@@ -117,7 +117,7 @@ def build_default_registry() -> MiddlewareRegistry:
     registry.register_builtin("api_key", APIKeyMiddleware, order=110)
 
     # Layer 2: request management (250-499) -------------------------------- #
-    # CircuitBreakerMiddleware RESTORED (FINAL_REPORT_V2 P1 #8).
+    # CircuitBreakerMiddleware.
     # Removed в A2 (ADR-005) — global-state bug. design:
     # per-route state, sliding window, BreakerPolicy config (NO global).
     # Order=250: early enough to reject unhealthy upstreams before

@@ -205,8 +205,7 @@ async def register_outbox_dispatcher(app: FastAPI) -> None:
                 deliverer=_deliverer,
             )
             _logger.info(
-                "S64 W3: OutboxDispatcher started (worker_id=%s, "
-                "outbox_settings.enabled=True)",
+                "OutboxDispatcher started (worker_id=%s, outbox_settings.enabled=True)",
                 _worker_id,
             )
         else:
@@ -217,8 +216,7 @@ async def register_outbox_dispatcher(app: FastAPI) -> None:
 
             start_outbox_worker(interval_seconds=5, batch_size=100)
             _logger.info(
-                "Legacy outbox worker registered "
-                "(outbox_settings.enabled=False, S64 W3 cutover not active)."
+                "Legacy outbox worker registered (outbox_settings.enabled=False)."
             )
     except Exception as exc:
         # Outbox-worker не критичен для базовой работоспособности

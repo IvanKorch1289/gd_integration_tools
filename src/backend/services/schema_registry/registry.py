@@ -23,7 +23,7 @@ JSON-Schema метаданные DSL для экспорта в LSP/OpenAPI/Asyn
     dict-ы целиком атомарной переустановкой ссылки.
 
     Прежний :class:`threading.RLock` создавал deadlock-риск в async-
-    контексте ; замена ослабляет API до
+    контексте; замена ослабляет API до
     sync, что устраняет потребность в Lock и сохраняет совместимость
     со всеми существующими callsites (populator, exporters, event_bus,
     admin endpoints).

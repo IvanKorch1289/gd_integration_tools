@@ -70,7 +70,7 @@ def export_capability_catalog(target: Path = CAPABILITIES_MD) -> Path:
     target.parent.mkdir(parents=True, exist_ok=True)
     vocab = build_default_vocabulary()
     rows: list[str] = []
-    rows.append("# Capability catalog (V11 / ADR-044)")
+    rows.append("# Capability catalog (ADR-044)")
     rows.append("")
     rows.append(
         "Сгенерировано `tools/export_v11_artefacts.py capability-catalog`. "

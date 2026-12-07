@@ -118,7 +118,7 @@ with tab_step:
 
     if rows and any(r.get("__stub__") for r in rows):
         st.info(
-            ":information_source: К3 W11 endpoint /api/v1/admin/workflow/step-logs "
+            ":information_source: Endpoint /api/v1/admin/workflow/step-logs "
             "ещё не зарегистрирован — показываются stub-данные."
         )
 

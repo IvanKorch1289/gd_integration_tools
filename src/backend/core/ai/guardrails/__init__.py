@@ -2,7 +2,7 @@
 
 .. note::
     ``LLMGuardClient`` был удалён 2026-07-16: upstream ``protectai/llm-guard``
-    архивирован 2026-07-09 (см. ``research/agent-framework/REPORT.md`` F4.1).
+    архивирован 2026-07-09.
     ``LlamaGuardRuntime`` объявлен как canonical replacement (см. docstring),
     но соответствующий ``llamaguard.py`` submodule не реализован — на
     момент это TODO (см. retro).

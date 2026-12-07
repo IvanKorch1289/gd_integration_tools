@@ -125,7 +125,7 @@ async def compile_guardrail_step(
             f"Guardrail {decl.rule!r} target={target!r} value type "
             f"{type(raw_value).__name__} (value={raw_value!r}) — "
             f"expected numeric (int/float) для banking-context cost safety. "
-            f"Fallback к 0.0 был silent fail-OPEN (D-A8-07 cycle 1)."
+            f"Fallback к 0.0 был silent fail-OPEN (D-A8-07)."
         )
 
     value: float = float(raw_value)

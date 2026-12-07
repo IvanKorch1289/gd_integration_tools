@@ -102,7 +102,7 @@ def _resolve_gateway() -> Any:
     except Exception as exc:
         raise RuntimeError(
             "LiteLLMGateway недоступен (lifespan не поднят либо модуль "
-            "отсутствует). Sprint 4 Wave C: lazy-resolve provoked."
+            "отсутствует). Lazy-resolve provoked."
         ) from exc
 
 
@@ -134,9 +134,7 @@ async def _execute_llm_call(
         effective_max_tokens = 4096
         # Use module-level _logger (canonical facade) instead
         # of local stdlib bypass.
-        _logger.debug(
-            "workflow_activities: max_tokens not set, defaulting to 4096 (S227 cycle 4)"
-        )
+        _logger.debug("workflow_activities: max_tokens not set, defaulting to 4096")
 
     # acompletion API: prompt → response
     response = await gateway.acompletion(

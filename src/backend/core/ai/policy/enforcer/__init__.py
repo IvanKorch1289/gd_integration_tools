@@ -8,8 +8,8 @@
 
 Core (1) remains in __init__.py: __init__.
 
-(2026-07-16): Removed Rebuff, llm_guard, nemo-fallback methods per
-research/agent-framework/REPORT.md F4.1, F4.2.
+(2026-07-16): удалены методы Rebuff, llm_guard и nemo-fallback
+(upstream Rebuff и llm-guard архивированы).
 
 Backward-compat: ``from src.backend.core.ai.policy.enforcer import AIPolicyEnforcer`` works.
 """

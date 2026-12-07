@@ -268,7 +268,7 @@ def _classify_callsite(py: Path, node: ast.Call) -> Callsite | None:
                 f"file '{rel_path}' in PATH_USER_DATA_PATTERNS; "
                 f"self.get(id) в repository/state-store/service — user-data "
                 f"с tenant validation upstream или per-instance scoping. "
-                f"Per v6 W3: USER_DATA допустим (только UNKNOWN блокирует gate)."
+                f"USER_DATA допустим (только UNKNOWN блокирует gate)."
             ),
         )
 
@@ -547,9 +547,9 @@ def main(argv: list[str] | None = None) -> int:
         "--strict",
         action="store_true",
         help=(
-            "Exit 1 if any unknown callsite present (CI gate per v6 W1). "
-            "Per v6: UNKNOWN всегда блокирует strict gate; USER_DATA без "
-            "ownership check — отдельная wave."
+            "Exit 1 if any unknown callsite present (CI gate). "
+            "UNKNOWN всегда блокирует strict gate; USER_DATA без "
+            "ownership check — отдельная задача."
         ),
     )
     args = parser.parse_args(argv)

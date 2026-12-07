@@ -134,7 +134,7 @@ class MultimodalPipeline:
                 # вместо bare NotImplementedError. Callers могут явно
                 # обработать (REST → 501 Not Implemented, batch ingest →
                 # skip с WARNING-логом, etc).
-                raise UnsupportedModalityError("video", planned_release="S12")
+                raise UnsupportedModalityError("video")
             case _:
                 raise ValueError(f"unknown modality: {modal}")
         return chunk_id
