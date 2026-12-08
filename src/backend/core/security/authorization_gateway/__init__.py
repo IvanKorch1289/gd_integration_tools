@@ -1,9 +1,12 @@
 """Пакет предоставляет :class:`AuthorizationGateway` — авторизацию запросов.
 ``authorize()`` идёт по цепочке: capability-gateway, затем ``PolicyDecider``
 (например, ``permission_step``) до первого запрета; решение уходит в
-audit-callback. Синхронные ``check()``/``add_policy()``/``remove_policy()``
-работают только с in-memory правилами (отказ по умолчанию): фабрики
-``casbin_step``/``opa_step`` нигде не регистрируются. Типы — ``state.py``.
+audit-callback. Casbin/OPA decider'ы регистрируются в composition-root
+(``plugins/composition/di.py`` через ``build_*_policy_decider``) именно для
+этой цепочки. Синхронные ``check()``/``add_policy()``/``remove_policy()``
+работают только с in-memory правилами (отказ по умолчанию): mixins не
+реализуют ``_casbin_check``/``_opa_check``, поэтому зарегистрированные
+decider'ы sync-путь не видит. Типы — ``state.py``.
 """
 
 from __future__ import annotations
