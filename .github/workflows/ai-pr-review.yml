@@ -70,9 +70,6 @@ jobs:
     - name: Run security scan
       run: uv run bandit -r src/ -f json -o bandit_report.json
       continue-on-error: true
-    - name: Run tests
-      run: uv run pytest tests/ -x -q --tb=short
-      continue-on-error: true
     - name: Check coverage delta
       run: uv run pytest tests/ --cov=. --cov-report=json:coverage.json -q
       continue-on-error: true
@@ -90,17 +87,6 @@ jobs:
       #   security.yml → bandit (HIGH — blocking), pip-audit, uv audit
       run: |
         echo "::warning::AI Layer/Security/Performance checks are not implemented — no signal produced (see lint.yml / security.yml for the real gates)"
-    - name: Generate AI Review Comment
-      if: github.event_name == 'pull_request'
-      run: uv run python -c "from datetime import datetime; open('review_comment.md','w').write('##
-        AI PR Review Summary\\n\\nAll checks completed.\\n\\n---\\n*AI-generated*')"
-    - name: Post Review Comment
-      if: github.event_name == 'pull_request'
-      uses: actions/github-script@v7
-      with:
-        script: 'const fs = require(''fs''); const comment = fs.readFileSync(''review_comment.md'',
-          ''utf8''); github.rest.issues.createComment({ issue_number: context.issue.number,
-          owner: context.repo.owner, repo: context.repo.repo, body: comment });'
     - name: Upload Artifacts
       uses: actions/upload-artifact@v7
       if: always()
@@ -108,7 +94,5 @@ jobs:
         name: pr-review-artifacts
         path: 'bandit_report.json
 
-          coverage.json
-
-          review_comment.md'
+          coverage.json'
         retention-days: 7
