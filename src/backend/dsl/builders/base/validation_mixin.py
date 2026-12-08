@@ -1,3 +1,9 @@
+"""Миксин шагов инспекции exchange для :class:`RouteBuilder`.
+
+Добавляет fluent-методы ``log``, ``validate`` и ``set_property`` — тонкие
+обёртки над соответствующими процессорами.
+"""
+
 from __future__ import annotations
 
 from typing import Any, Self
@@ -11,7 +17,7 @@ from src.backend.dsl.engine.processors import (
 
 
 class ValidationMixin(_RouteBuilderProtocol):
-    """logging + validation + property setters для RouteBuilder. extraction."""
+    """Logging + validation + property setters для RouteBuilder."""
 
     __slots__ = ()
 

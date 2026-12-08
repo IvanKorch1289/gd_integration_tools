@@ -1,4 +1,8 @@
-"""HTTPSink — отправка REST-запроса через ``httpx``."""
+"""HTTPSink — отправка REST-запроса через ``httpx``.
+
+Модульная функция :func:`head_health` — общий HEAD-health для HTTP-каналов
+(используется также :class:`WebhookSink`).
+"""
 
 from __future__ import annotations
 
@@ -27,7 +31,7 @@ _RETRYABLE_TRANSPORT_ERRORS = (
     httpx.TransportError,
 )
 
-__all__ = ("HttpSink",)
+__all__ = ("HttpSink", "head_health")
 
 
 @dataclass(slots=True)

@@ -1,3 +1,10 @@
+"""Механика применения DQ-правил для :class:`DataQualityMonitor`.
+
+ApplyMixin содержит ``_apply_rule`` (диспетчер по типу проверки) и
+вспомогательные методы проверки значений; сами правила и типы — в
+``__init__.py`` пакета.
+"""
+
 from __future__ import annotations
 
 from typing import TYPE_CHECKING, Any
@@ -12,7 +19,7 @@ from src.backend.services.ops.data_quality._protocol import _DataQualityProtocol
 
 
 class ApplyMixin(_DataQualityProtocol):
-    """rule application (_apply_rule — the BIG method, 263 LOC) для DataQualityMonitor. extraction."""
+    """Применение DQ-правил к значению для DataQualityMonitor."""
 
     __slots__ = ()
 
