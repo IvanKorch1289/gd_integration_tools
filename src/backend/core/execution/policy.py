@@ -189,6 +189,11 @@ class ExecutionPolicy(BaseModel):
     def tenant_scoped(cls, tenant_id: str) -> "ExecutionPolicy":
         """Per-tenant scoped policy (для tenant-specific actions).
 
+        ``tenant_id`` — маркер вызова: policy различает только scope
+        (``GLOBAL``/``TENANT``), сам идентификатор не сохраняется — поля
+        и читателей для него нет, конкретный тенант определяется в
+        runtime через :class:`~src.backend.core.tenancy.TenantContext`.
+
         Args:
             tenant_id: tenant identifier (произвольная строка).
         """
