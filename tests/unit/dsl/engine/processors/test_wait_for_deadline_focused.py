@@ -614,7 +614,9 @@ class TestImageOcrDeadline:
         self, monkeypatch: pytest.MonkeyPatch
     ) -> None:
         """Остаток бюджета меньше таймаута шага → медленный OCR срывается по остатку."""
-        import pytesseract
+        # CI-профиль без extra ``rpa`` не ставит pytesseract — как и сам процессор,
+        # тест честно пропускается (образец: test_imageocrprocessor.py).
+        pytesseract = pytest.importorskip("pytesseract")
         from PIL import Image
 
         from src.backend.dsl.engine.processors.rpa.operations.imageocrprocessor import (
