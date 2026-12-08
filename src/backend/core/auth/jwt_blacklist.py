@@ -3,7 +3,7 @@
 V7 R1 — отзыв токенов до истечения срока ``exp``. Используется при
 logout, compromised-key rotation, force-logout по требованию админа.
 
-(S-L8-5) — batch-revocation при JWKS rotation: один атомарный
+ — batch-revocation при JWKS rotation: один атомарный
 вызов :meth:`RedisJwtBlacklist.revoke_before_time` делает невалидными
 все ранее выданные токены (по ``iat``) без необходимости знать их
 ``jti``-список. Соответствующая проверка :meth:`is_iat_revoked`

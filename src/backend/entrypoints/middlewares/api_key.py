@@ -7,7 +7,7 @@ Middleware для проверки API-ключа в заголовках зап
 - Исключение определенных маршрутов из проверки
 - Гибкую настройку через конфигурацию приложения
 
-M-1 dedup: если AuthRequiredMiddleware уже аутентифицировал запрос
+Если AuthRequiredMiddleware уже аутентифицировал запрос
 (state.auth установлен) — пропускаем повторную валидацию.
 
 Critical: dedup с AuthRequiredMiddleware.
@@ -39,7 +39,7 @@ __all__ = ("APIKeyMiddleware",)
 class APIKeyMiddleware:
     """Pure ASGI middleware для проверки API-ключа.
 
-    M-1 (deduplication): если AuthRequiredMiddleware
+    Deduplication: если AuthRequiredMiddleware
     уже аутентифицировал запрос — пропускаем повторную валидацию.
     AuthRequiredMiddleware (defense-in-depth) пробует все 7 методов
     включая API_KEY, поэтому при установленном request.state.auth
@@ -70,7 +70,7 @@ class APIKeyMiddleware:
             await self.app(scope, receive, send)
             return
 
-        # M-1 dedup: если AuthRequiredMiddleware уже аутентифицировал —
+        # Если AuthRequiredMiddleware уже аутентифицировал —
         # пропускаем. state.auth хранится в scope['state']['auth'] (pure ASGI)
         # или в request.state.auth (FastAPI алиас). Проверяем обе.
         state = scope.get("state", {}) if "state" in scope else {}

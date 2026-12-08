@@ -1,4 +1,4 @@
-"""DSL processor ``infra_db`` — fail-closed (Q13).
+"""DSL processor ``infra_db`` — fail-closed.
 
 SQL query к ВНУТРЕННЕЙ БД через инфраструктурный facade session manager::
 
@@ -7,7 +7,7 @@ SQL query к ВНУТРЕННЕЙ БД через инфраструктурны
         params: {id: 42}
         to: body.result
 
-Security (Q13, аудит S-27 — критическая находка):
+Security (критическая находка аудита):
 
 * **feature-flag, default-OFF** — ``feature_flags.infra_db_query_enabled``.
   Произвольный SQL к внутренней БД — тот же класс риска, что и отключённый

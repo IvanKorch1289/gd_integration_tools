@@ -258,7 +258,7 @@ class DatabaseConnectionSettings(BaseSettingsWithLoader):
             Для Oracle поле `name` трактуется как `service_name`.
             Для SQLite используется ``path`` (для ``:memory:`` префикс пустой).
 
-        Q9: перед сборкой DSN драйвер проверяется на
+        Перед сборкой DSN драйвер проверяется на
         объявленность/наличие (``ensure_driver_available``) — иначе
         неразрешимый драйвер падал бы в рантайме как ``ModuleNotFoundError``
         внутри SQLAlchemy.

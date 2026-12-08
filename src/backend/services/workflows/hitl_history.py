@@ -66,7 +66,7 @@ class HitlHistoryService:
 
         Raises:
             ClickHouseDriverError: Драйвер ``clickhouse_connect`` не установлен
-                (Q8: fail-loud — молчаливая потеря HITL-истории хуже
+                (fail-loud — молчаливая потеря HITL-истории хуже
                 явной ошибки).
 
         """

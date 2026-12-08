@@ -4,7 +4,7 @@ Security (OWASP 2026 baseline):
 * Argon2id — память-устойкий хеш (PHC string format ``$argon2id$v=19$...``).
   Параметры: ``time_cost=2``, ``memory_cost=64MB``, ``parallelism=2``.
   Per-key salt (16 bytes default) встроен в PHC string.
-* Backward-compat: SHA-256 хеши (legacy, ``S-7 tech debt``) принимаются
+* Backward-compat: SHA-256 хеши (legacy) принимаются
   через :meth:`APIKeyAuth.verify` для плавной миграции (grace
   period ~2 спринта). После миграции Redis hashes (см. ``migration_key_hash.py``)
   все legacy окажутся upgraded → SHA-256 path станет dead code.
@@ -120,7 +120,6 @@ class APIKeyAuth:
         Без этого патча каждый ``verify()`` вызов пересоздаёт hasher
         (5-10µs overhead поверх Argon2 ~50ms CPU). При high-RPS
         (100+ WS handshakes/sec) это устраняет до 1ms/sec wasted memory.
-        После M2.3 review (S-2 fix).
 
         Также инициализируем per-instance ``_legacy_warning_emitted``
         flag (A-1 review fix). Cross-tenant noise устранён.
@@ -143,7 +142,7 @@ class APIKeyAuth:
 
     @staticmethod
     def _legacy_sha256_hash(raw: str) -> str:
-        """Legacy SHA-256 без соли (S-7 tech debt). Используется только
+        """Legacy SHA-256 без соли. Используется только
         для backward-compat verification — НЕ для новых ключей.
         """
         return hashlib.sha256(raw.encode("utf-8")).hexdigest()
@@ -237,7 +236,7 @@ class APIKeyAuth:
                 )
                 return False
             except Exception as exc:
-                # M2.3 review S-1 fix: любой неожиданный Exception
+                # Любой неожиданный Exception
                 # (HashingError, ParameterError) логируется как ERROR
                 # (не swallowed) → distributed tracing видит.
                 logger.exception("API key verify: Argon2 unexpected error (%s)", exc)

@@ -73,7 +73,7 @@ class DLQCleanupJob:
 
     Raises:
         ValueError: Если ``table_name`` — не валидный SQL-идентификатор
-            (S-30, Q18 — fail-fast на старте).
+            (fail-fast на старте).
 
     """
 
@@ -87,7 +87,7 @@ class DLQCleanupJob:
     ) -> None:
         self._client = ch_client
         self._registry = registry
-        # S-30 (Q18): имя таблицы подставляется в SQL
+        # имя таблицы подставляется в SQL
         # (ALTER TABLE ... DROP PARTITION / SELECT count() FROM ...) через
         # f-string — bind-параметры применимы только к значениям.
         self._table = validate_identifier(table_name, context="dlq.cleanup_job.table")

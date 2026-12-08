@@ -15,7 +15,7 @@ class OpaMixin:
 
     @staticmethod
     def opa_step(opa_client: Any, policy_name: str) -> PolicyDecider:
-        """Фабрика :data:`PolicyDecider` для OPA runtime-query step (S-L8-2).
+        """Фабрика :data:`PolicyDecider` для OPA runtime-query step.
 
         Args:
             opa_client: Объект, реализующий duck-type интерфейс

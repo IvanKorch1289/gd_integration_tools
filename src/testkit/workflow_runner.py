@@ -1,6 +1,6 @@
 """WorkflowRunner — thin wrapper over DurableWorkflowRunner for unit tests.
 
-(S-L10-1). Provides a simplified test interface for workflow
+. Provides a simplified test interface for workflow
 execution without requiring a real Temporal cluster or Postgres database.
 
 :class:`WorkflowRunner` wraps :class:`DurableWorkflowRunner

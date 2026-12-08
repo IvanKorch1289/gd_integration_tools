@@ -60,7 +60,7 @@ class AgentSandboxSelector:
         if chosen == "process_pool":
             return get_process_pool_agent_sandbox()
         if chosen == "e2b":
-            # ARC-008 M5 S-2: warning если нет API key.
+            # ARC-008: warning если нет API key.
             if not self._e2b_api_key and not os.getenv("E2B_API_KEY"):
                 _logger.warning(
                     "AgentSandboxSelector: e2b backend selected but "

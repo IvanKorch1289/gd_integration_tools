@@ -9,7 +9,7 @@ Single-entry facade здесь позволяет extensions импортиро�
 layer-linter violation. См. layer-linter exception для
 ``core/integrations/web_search.py → infrastructure.clients.external.search_providers``.
 
-Goal: закрыть 2 extensions violations (Q1 audit catch).
+Goal: закрыть 2 extensions violations внешнего аудита.
 """
 
 from __future__ import annotations

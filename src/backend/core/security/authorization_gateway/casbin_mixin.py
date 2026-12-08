@@ -15,7 +15,7 @@ class CasbinMixin:
 
     @staticmethod
     def casbin_step(casbin_enforcer: Any) -> PolicyDecider:
-        """Фабрика :data:`PolicyDecider` для Casbin RBAC step (S-L8-1).
+        """Фабрика :data:`PolicyDecider` для Casbin RBAC step.
 
         Args:
             casbin_enforcer: Объект, реализующий duck-type интерфейс

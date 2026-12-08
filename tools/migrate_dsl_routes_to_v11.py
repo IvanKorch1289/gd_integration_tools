@@ -1,4 +1,4 @@
-"""Wave R1.2a.b — конвертация ``dsl_routes/<x>.yaml`` → ``routes/<x>/``.
+"""Конвертация ``dsl_routes/<x>.yaml`` → ``routes/<x>/``.
 
 Каждый legacy YAML-маршрут (плоский ``dsl_routes/credit_pipeline.yaml``)
 оборачивается в новую структуру ``routes/credit_pipeline/`` с manifest
@@ -30,18 +30,18 @@ def render_toml(*, name: str, version: str, requires_core: str) -> str:
         f'name = "{name}"\n'
         f'version = "{version}"\n'
         f'requires_core = "{requires_core}"\n'
-        "tenant_aware = false  # TODO Wave R1: подтвердить multi-tenancy semantics\n"
-        '# TODO Wave R1: feature_flag = "ROUTE_<NAME>_ENABLED"\n'
-        '# TODO Wave R1: tags = ["..."]\n'
+        "tenant_aware = false  # TODO: подтвердить multi-tenancy semantics\n"
+        '# TODO: feature_flag = "ROUTE_<NAME>_ENABLED"\n'
+        '# TODO: tags = ["..."]\n'
         "\n"
         "# Главный pipeline-файл; добавить fragment-файлы в порядке загрузки.\n"
         'pipelines = ["pipeline.dsl.yaml"]\n'
         "\n"
-        "# TODO Wave R1: задекларировать requires_plugins.\n"
+        "# TODO: задекларировать requires_plugins.\n"
         "# [requires_plugins]\n"
         '# bki_connector = ">=0.4,<1.0"\n'
         "\n"
-        "# TODO Wave R1: capabilities ⊆ union(plugins).\n"
+        "# TODO: capabilities ⊆ union(plugins).\n"
         "# [[capabilities]]\n"
         '# name = "db.read"\n'
         '# scope = "<dsn-alias>"\n'

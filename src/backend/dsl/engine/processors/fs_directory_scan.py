@@ -161,7 +161,7 @@ class DirectoryScanProcessor(BaseProcessor):
             exchange.fail("DirectoryScanProcessor: no path provided")
             return
 
-        # Q7 (A): path-traversal guard — сканировать можно только
+        # path-traversal guard — сканировать можно только
         # каталоги из allowlist (``settings.dsl.allowed_paths``). Проверка
         # идёт ДО existence-check, чтобы нарушение allowlist не маскировалось
         # сообщением «not a directory».

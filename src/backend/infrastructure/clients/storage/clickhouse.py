@@ -36,7 +36,7 @@ MAX_INSERT_ROWS = 100_000
 # Retro-audit C-NEW-9: SQL-identifier allowlist для ``aggregate()``.
 # Правило имени — канон ``core.utils.sql_identifiers.validate_identifier``
 # (одиночный идентификатор ``[A-Za-z_][A-Za-z0-9_]*``). Dotted-имена
-# (``db.table``) в репозитории не используются — см. отчёт Q6.
+# (``db.table``) в репозитории не используются (внешний аудит).
 _ALLOWED_AGG = frozenset(
     {"count", "sum", "avg", "min", "max", "uniq", "uniqExact", "median", "quantile"}
 )
@@ -265,11 +265,11 @@ class ClickHouseClient:
 
         Raises:
             ValueError: Если ``table`` — не валидный SQL-идентификатор
-                (S-30, Q18), превышен ``MAX_INSERT_ROWS`` или
+                , превышен ``MAX_INSERT_ROWS`` или
                 ``batch_size <= 0``.
 
         """
-        # S-30 (Q18): имя таблицы подставляется в SQL через
+        # имя таблицы подставляется в SQL через
         # f-string — bind-параметры применимы только к значениям.
         # Allowlist-валидация выполняется ДО похода в БД (fail-fast).
         validate_identifier(table, context="clickhouse.insert.table")

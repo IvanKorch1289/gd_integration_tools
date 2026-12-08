@@ -202,7 +202,7 @@ class ExternalDatabaseConnectionSettings(ExternalDatabaseItemSettings):
     def _build_dsn(self, is_async: bool) -> str:
         """Внутренний метод генерации строки подключения.
 
-        Q9: драйвер проверяется на объявленность/наличие до сборки
+        Драйвер проверяется на объявленность/наличие до сборки
         DSN — иначе необъявленный драйвер падал бы в рантайме как
         ``ModuleNotFoundError`` внутри SQLAlchemy.
 

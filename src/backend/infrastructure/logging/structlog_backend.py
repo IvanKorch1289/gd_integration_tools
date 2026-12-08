@@ -414,7 +414,7 @@ class StructlogGraylogBackend(BaseLoggerBackend):
 
             return mask_pii(logger, method_name, event_dict)
 
-        # Q2 — required_fields: каждый log-event обязан содержать все
+        # required_fields: каждый log-event обязан содержать все
         # поля, объявленные в конфиге (``log.required_fields``). Отсутствующие
         # дозаполняются ``"unknown"`` — та же семантика, что и в legacy-пути
         # (``external_apis/logging_service.SafeFormatter``).
@@ -512,7 +512,7 @@ class StructlogGraylogBackend(BaseLoggerBackend):
     def shutdown(self) -> None:
         """Завершает работу — flush всех handler'ов + sync-close GELF sink'ов.
 
-        S-L7-3 (GELF FD leak): вызывает
+        GELF FD leak: вызывает
         :meth:`GraylogGelfLogSink.close_sync` для всех активных sink'ов,
         зарегистрированных в :class:`SinkRouter` (без event loop, sync
         path). Это гарантирует закрытие persistent UDP/TCP сокетов

@@ -73,7 +73,7 @@ class SchedulerManager:
     async def start(self):
         """Запускает планировщик при старте приложения.
 
-        (M-9/CP-22): подключает Prometheus-listeners для
+        Подключает Prometheus-listeners для
         ``scheduler_job_executions_total`` + регистрирует тип jobstore
         (CRITICAL alert при ``MemoryJobStore`` в production).
 

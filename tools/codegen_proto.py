@@ -168,7 +168,7 @@ def _build_proto_file_for_group(group: _ServiceGroup) -> _ProtoBuildResult:
                 rpcs=rpcs,
                 comment=(
                     f"Авто-сгенерированный сервис для домена '{group.service}' "
-                    f"(Wave 1.3 Roadmap V10)."
+                    f"(см. docs/PROJECT_PLAN.md)."
                 ),
             )
         ]

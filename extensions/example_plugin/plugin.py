@@ -1,4 +1,4 @@
-"""Reference V11 demo-plugin (Wave R1.fin).
+"""Reference V11 demo-plugin.
 
 Минимальный пример плагина для in-tree формата ``extensions/<name>/``
 (см. ADR-042). Не зависит от инфраструктуры, не подключает БД и сетевые
@@ -20,11 +20,7 @@ from __future__ import annotations
 import logging
 from typing import Any
 
-from src.backend.core.api import (
-    ActionRegistryProtocol,
-    BasePlugin,
-    PluginContext,
-)
+from src.backend.core.api import ActionRegistryProtocol, BasePlugin, PluginContext
 
 __all__ = ("ExamplePlugin",)
 

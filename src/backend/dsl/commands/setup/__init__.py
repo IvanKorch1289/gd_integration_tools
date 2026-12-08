@@ -14,12 +14,12 @@ from src.backend.dsl.commands.setup.registers_domains import (
     _register_admin,
     _register_dadata,
     _register_files,
-    _register_orderkinds,  # ITER 15: DSL-2 fix
+    _register_orderkinds,
     _register_orders,
     _register_servicedsl_auto_register,
     _register_skb_api,
     _register_tech,
-    _register_users,  # ITER 15: DSL-2 fix
+    _register_users,
 )
 from src.backend.dsl.commands.setup.registers_integrations import (
     _register_agent_memory,
@@ -58,7 +58,7 @@ __all__ = (
     "_register_message_replay",
     "_register_notebooks_wave_9_1",
     "_register_notifications_email_express_webhook_telegram",
-    "_register_orderkinds",  # ITER 15: DSL-2 fix
+    "_register_orderkinds",
     "_register_orders",
     "_register_rag_vector_db_llm",
     "_register_scheduled_reports",
@@ -66,7 +66,7 @@ __all__ = (
     "_register_servicedsl_auto_register",
     "_register_skb_api",
     "_register_tech",
-    "_register_users",  # ITER 15: DSL-2 fix
+    "_register_users",
     "_register_web_automation_multi_protocol",
     "_register_web_search_perplexity_tavily",
     "_register_webhook_relay",

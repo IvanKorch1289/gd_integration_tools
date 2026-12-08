@@ -8,7 +8,7 @@ ADR-045: Temporal-определения требуют детерминиров
 
 Существующий ``OrderWorkflow`` (``src/workflows/orders_dsl.py``) ОСТАЁТСЯ
 работать на ``PgRunnerWorkflowBackend`` до явной миграции.
-Этот скрипт — pre-flight check для будущей Wave R3 / domain-плагина.
+Этот скрипт — pre-flight check для будущего domain-плагина.
 
 Что валидатор ловит:
 

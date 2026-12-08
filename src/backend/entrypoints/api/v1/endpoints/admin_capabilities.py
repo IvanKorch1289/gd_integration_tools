@@ -1,4 +1,4 @@
-"""К5 (Wave K5/docs-tenants-caps) — admin REST API для capabilities.
+"""Admin REST API для capabilities.
 
 Endpoints (под ``/api/v1/admin``):
 

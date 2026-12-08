@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Гейт: third-party импорты объявлены в ``pyproject.toml`` (Q8).
+"""Гейт: third-party импорты объявлены в ``pyproject.toml``.
 
 Зачем
 ----
@@ -8,7 +8,7 @@
 ``[project.optional-dependencies]``. Итог — ``ModuleNotFoundError`` в
 рантайме (когда пакет не установлен) либо «висячий» mypy-override.
 
-Живой пример (Q8): ``clickhouse_connect`` использовался в 6 местах
+Живой пример: ``clickhouse_connect`` использовался в 6 местах
 ``src/``, но не был объявлен нигде — только как mypy-override.
 
 Что делает гейт
@@ -361,7 +361,7 @@ def save_allowlist(path: Path, names: set[str]) -> None:
     """
     existing = _read_allowlist_entries(path)
     header = (
-        "# Baseline необъявленных зависимостей (Wave 13 Q8).\n"
+        "# Baseline необъявленных зависимостей.\n"
         "# Формат: <import_name>  # комментарий\n"
         "# Каждая запись — известный долг манифеста: пакет импортируется в коде,\n"
         "# но не объявлен в [project].dependencies / [project.optional-dependencies].\n"
@@ -379,7 +379,7 @@ def save_allowlist(path: Path, names: set[str]) -> None:
 def _build_parser() -> argparse.ArgumentParser:
     """Собирает CLI-парсер гейта."""
     parser = argparse.ArgumentParser(
-        description="Q8 — гейт объявленных third-party зависимостей."
+        description="Гейт объявленных third-party зависимостей."
     )
     parser.add_argument(
         "--root",

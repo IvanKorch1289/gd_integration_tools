@@ -6,7 +6,7 @@ Pydantic-модель + TOML-loader для V11-манифеста плагина
 Migration path).
 
 Этот модуль **не подключается** к :class:`PluginLoader` в текущей
-итерации — Wave R1.2-импл произведёт дисcovery + интеграцию с
+итерации — загрузчик маршрутов произведёт discovery + интеграцию с
 `CapabilityGate`.
 
 Связанные ADR: ADR-042, ADR-043, ADR-044.
@@ -333,7 +333,7 @@ class PluginManifest(BaseModel):
     каждого имени вызывает :meth:`CapabilityGate.declare_tenant` с
     ``scope=None``.
 
-    Backward compat (KIMI Q2): пустой ``tenants`` + ``tenant_aware=false``
+    Backward compat: пустой ``tenants`` + ``tenant_aware=false``
     — legacy-поведение (system tenant), warning не эмитится.
     Пустой ``tenants`` + ``tenant_aware=true`` — warning в loader
     (см. :meth:`PluginLoader._load_one`).

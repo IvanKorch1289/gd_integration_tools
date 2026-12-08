@@ -1,6 +1,6 @@
 """Re-export of :class:`FakeWorkflowBackend <src.backend.core.workflow.fake_backend.FakeWorkflowBackend>`.
 
-(S-L10-1). This module re-exports the in-memory
+. This module re-exports the in-memory
 :class:`WorkflowBackend <src.backend.core.workflow.backend.WorkflowBackend>`
 implementation from the core package for convenient access via
 ``src.testkit.FakeWorkflowBackend``.

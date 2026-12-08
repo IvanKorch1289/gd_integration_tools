@@ -245,7 +245,7 @@ def _register_servicedsl_auto_register() -> None:
 
 
 def _register_users() -> None:
-    """ITER 15 DSL-2 fix: register users CRUD actions.
+    """Register users CRUD actions.
 
     Previously missing — legacy_aliases calls users.get/users.add/etc.
     which returned 404 because no _register_users() existed in orchestrator.
@@ -256,7 +256,7 @@ def _register_users() -> None:
 
 
 def _register_orderkinds() -> None:
-    """ITER 15 DSL-2 fix: register orderkinds CRUD actions."""
+    """Register orderkinds CRUD actions."""
     get_order_kind_service = get_extension_resource(
         "orderkinds", "service", "orderkinds"
     )

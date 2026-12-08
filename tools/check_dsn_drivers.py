@@ -10,7 +10,7 @@ Added MSSQL/MySQL/DB2 DSN types (DEEP-RESEARCH D19). Drivers
 (и то через obscure ``ImportError``). Tool даёт fail-fast на этапе
 bootstrap/CI.
 
-Q9 добавляет вторую проверку — **декларативную**: драйвер,
+Гейт добавляет вторую проверку — **декларативную**: драйвер,
 упомянутый в DSN-конструкторе/настройках, должен быть объявлен хотя бы в
 одном extra проекта (``[project.dependencies]`` или
 ``[project.optional-dependencies]``). Раньше ``psycopg2`` был дефолтом
@@ -452,9 +452,7 @@ _console = Console()
 def _main(
     ctx: typer.Context,
     ci: bool = typer.Option(
-        False,
-        "--ci",
-        help="Exit code 1 on missing drivers (for CI gates).",
+        False, "--ci", help="Exit code 1 on missing drivers (for CI gates)."
     ),
     scope: str = typer.Option(
         "all",

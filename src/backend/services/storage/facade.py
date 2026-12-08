@@ -11,7 +11,7 @@
   ``storage.write.<key>``;
 * выдача presigned-ссылки (presign) требует capability
   ``storage.presign.<key>`` — ссылка даёт клиенту прямой доступ
-  к бакету, поэтому это не чтение (Q6).
+  к бакету, поэтому это не чтение.
 
 При отсутствии ``capability_check`` (unit-тесты) — capability-проверка
 пропускается.
@@ -202,7 +202,7 @@ class StorageFacade:
             self._check(effective_plugin(self._plugin), "storage.write", key)
 
     def _assert_presign(self, key: str) -> None:
-        """Проверка capability для выдачи presigned-ссылки (Q6)."""
+        """Проверка capability для выдачи presigned-ссылки."""
         if self._check is not None:
             self._check(effective_plugin(self._plugin), "storage.presign", key)
 
@@ -384,7 +384,7 @@ class StorageFacade:
         """Сгенерировать presigned URL.
 
         Требует capability ``storage.presign.<key>``: ссылка даёт клиенту
-        прямой доступ к бакету (Q6).
+        прямой доступ к бакету.
 
         Raises:
             CapabilityDeniedError: недостаточно прав.

@@ -337,7 +337,7 @@ class _PollingStrategy(_CDCStrategy):
             ValueError: Если имена таблиц/колонок не проходят allowlist.
 
         """
-        # S-17: fail-fast валидация идентификаторов до обращения к БД —
+        # fail-fast валидация идентификаторов до обращения к БД —
         # недоверенное имя не должно доходить до SQL (f-string).
         validate_subscription_identifiers(sub)
 
@@ -569,7 +569,7 @@ class _LogMinerStrategy(_CDCStrategy):
                 профиль не является Oracle.
 
         """
-        # S-17: fail-fast валидация идентификаторов до обращения к БД —
+        # fail-fast валидация идентификаторов до обращения к БД —
         # имена таблиц подставляются в строковые литералы SQL.
         validate_subscription_identifiers(sub)
 
@@ -599,7 +599,7 @@ class _LogMinerStrategy(_CDCStrategy):
                 "Use strategy='polling' or 'kafka' for other databases."
             )
 
-        # S-17: имена таблиц провалидированы allowlist-ом; escape — второй слой.
+        # имена таблиц провалидированы allowlist-ом; escape — второй слой.
         table_list = ", ".join(f"'{escape_sql_literal(t.upper())}'" for t in sub.tables)
 
         while sub.active:

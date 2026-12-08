@@ -80,7 +80,7 @@ class ClickHouseBulkWriter:
 
     Raises:
         ValueError: Если ``table`` — не валидный SQL-идентификатор
-            (S-30, Q18 — fail-fast до старта фонового flusher'а).
+            (fail-fast до старта фонового flusher'а).
 
     """
 
@@ -95,7 +95,7 @@ class ClickHouseBulkWriter:
         on_failure: Any = None,
     ) -> None:
         self._client = client
-        # S-30 (Q18): имя таблицы уходит в ``client.insert(table)``
+        # имя таблицы уходит в ``client.insert(table)``
         # → в SQL через f-string. Allowlist-валидация — fail-fast.
         self._table = validate_identifier(table, context="clickhouse_bulk_writer.table")
         self._max_buffer_size = max_buffer_size

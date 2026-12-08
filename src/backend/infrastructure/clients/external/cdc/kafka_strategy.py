@@ -259,7 +259,7 @@ class _KafkaDebeziumStrategy(_CDCStrategy):
                     last_successful_offset: int | None = None
                     for msg in messages:
                         try:
-                            # S-L7-5: extract W3C TraceContext
+                            # extract W3C TraceContext
                             # from message headers for end-to-end distributed
                             # tracing (producer → broker → consumer).
                             # Set as current OTel context if available;

@@ -1,6 +1,6 @@
 """MockCapabilityGateway — configurable test double for CapabilityGatewayProtocol.
 
-(S-L10-1). Implements :class:`CapabilityGatewayProtocol
+. Implements :class:`CapabilityGatewayProtocol
 <src.backend.core.interfaces.capability_gateway.CapabilityGatewayProtocol>`
 with programmable behavior for unit tests.
 

@@ -26,7 +26,7 @@ router = APIRouter(
     dependencies=[
         Depends(
             require_admin(
-                # REVIEW_2026-08-27 W-3: cost telemetry — sensitive
+                # Cost telemetry — sensitive
                 # financial data. READ_ONLY выдаётся dashboards / monitoring
                 # tools, которые НЕ должны видеть billing-level data.
                 # Restrict до OPERATOR+SUPER_ADMIN (write-capable roles).

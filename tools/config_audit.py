@@ -1,4 +1,4 @@
-"""Двусторонний аудит конфигурации + CI-гейт (Q16).
+"""Двусторонний аудит конфигурации + CI-гейт.
 
 Сверяет YAML-конфигурацию (``config_profiles/base.yml`` + overlay активного
 профиля) с моделями ``BaseSettingsWithLoader`` из ``src/backend/core/config/``.
@@ -13,7 +13,7 @@
     * missing-secret: secret-поле (по имени или ``SecretStr``),
       отсутствующее в ``.env.example``.
 
-Зачем гейт (Q16)
+Зачем гейт
 ------------------------
 Механизм загрузки конфигурации ТИХО отбрасывает неизвестные YAML-ключи
 (``FilteredSettingsSource._filter_data``): опечатка в имени = тихая потеря
@@ -82,7 +82,7 @@ from tools.config_secret_rules import (  # noqa: E402
     is_secret_field,
 )
 
-#: Baseline известного долга (Q16).
+#: Baseline известного долга.
 ALLOWLIST_PATH = ROOT / "tools" / "config_audit_allowlist.txt"
 
 #: ADR-0403: явный allowlist класса ``missing-secret`` (с обоснованиями).
@@ -660,8 +660,7 @@ def save_allowlist(path: Path, findings: list[Finding]) -> None:
     """
     existing = load_allowlist(path)
     header = (
-        "# Baseline рассинхронизации YAML-конфига и моделей настроек "
-        "(Wave 13 Q16).\n"
+        "# Baseline рассинхронизации YAML-конфига и моделей настроек.\n"
         "# Формат: <kind>:<profile>:<group>:<name>  # owner=<team> | reason=<note>\n"
         "# Для orphan-группа формат короче: <kind>:<profile>:<section>\n"
         "# kind ∈ {orphan-group, orphan-key, missing-non-secret, missing-secret}.\n"

@@ -1,4 +1,4 @@
-"""К5 (Wave K5/docs-tenants-caps) — admin-страница per-tenant дашбордов.
+"""Admin-страница per-tenant дашбордов.
 
 Источник данных:
 

@@ -280,7 +280,7 @@ class GraylogGelfLogSink(LogSink):
     def close_sync(self) -> None:
         """Sync-закрытие сокетов без event loop.
 
-        S-L7-3 (GELF FD leak ≥10K RPS).
+        GELF FD leak ≥10K RPS.
         Вызывается из ``atexit`` / signal-handler / sync-контекста,
         когда ``asyncio.to_thread`` уже не сработает (loop остановлен
         или недоступен). Гарантирует, что persistent UDP/TCP сокеты

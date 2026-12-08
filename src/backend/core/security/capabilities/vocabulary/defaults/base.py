@@ -218,7 +218,7 @@ def register(vocab: CapabilityVocabulary) -> None:
                 "к бакету, поэтому выдаётся по отдельной capability, "
                 "а не по storage.read."
             ),
-            # (Q6): public по аналогии с storage.read/storage.write
+            # public по аналогии с storage.read/storage.write
             # presign используют core-шаги DSL (s3_presign) без plugin-владельца.
             # Публичность снимает только declaration-time проверку манифеста
             # роута; рантайм-контроль (scope=key) сохраняется.

@@ -106,7 +106,7 @@ class TimeSeriesWriteProcessor(BaseProcessor):
 
     Raises:
         ValueError: Если ``table``/``tags``/``field``/``timestamp_field`` —
-            не валидные SQL-идентификаторы (S-30, Q18).
+            не валидные SQL-идентификаторы.
 
     """
 
@@ -127,7 +127,7 @@ class TimeSeriesWriteProcessor(BaseProcessor):
         self._timestamp_field = timestamp_field
         self._backend = backend
 
-        # S-30 (Q18): table/tags/field/timestamp_field попадают
+        # table/tags/field/timestamp_field попадают
         # в SQL как идентификаторы (bind-параметры применимы только к
         # значениям) → allowlist-валидация fail-fast в конструкторе.
         try:

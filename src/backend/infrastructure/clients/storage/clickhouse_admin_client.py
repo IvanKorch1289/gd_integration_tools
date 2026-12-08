@@ -38,7 +38,7 @@ async def get_admin_clickhouse_client() -> AdminClickHouseClient | None:
     runtime object is narrowed to the query-only protocol used by admin pages.
 
     Admin pages are a read-only UI path: if the optional
-    ``clickhouse_connect`` driver is missing (Q8 — the package is not
+    ``clickhouse_connect`` driver is missing (the package is not
     declared in the manifest yet) or ClickHouse is down, the helper degrades
     to ``None`` with a warning instead of failing the request.
     """

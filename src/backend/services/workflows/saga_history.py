@@ -45,7 +45,7 @@ async def _get_clickhouse_client(factory: Any | None = None) -> Any:
 
     Raises:
         ClickHouseDriverError: Драйвер ``clickhouse_connect`` не установлен
-            (Q8: fail-loud — молчаливая потеря истории хуже явной
+            (fail-loud — молчаливая потеря истории хуже явной
             ошибки).
 
     """

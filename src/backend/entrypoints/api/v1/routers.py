@@ -251,7 +251,7 @@ def get_v1_routers() -> APIRouter:
     api_router_v1.include_router(
         admin_workflow_versioning_router, tags=["Admin · Workflow Versioning"]
     )
-    # К5 (Wave K5/docs-tenants-caps): admin endpoints for tenants & capabilities.
+    # Admin endpoints for tenants & capabilities.
     api_router_v1.include_router(
         admin_tenants_router, prefix="/admin", tags=["Admin · Tenants"]
     )

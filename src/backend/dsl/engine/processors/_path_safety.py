@@ -5,7 +5,7 @@
 - Начинается с allowed префикса (allowlist)
 - Не абсолютный путь вне allowed областей
 
-Allowed префиксы (Q7 A) конфигурируются в конфиг-системе:
+Allowed префиксы конфигурируются в конфиг-системе:
 ``settings.dsl.allowed_paths`` (секция ``dsl:`` в ``config_profiles/*.yml``).
 Env var ``DSL_ALLOWED_PATHS`` (разделитель ``:``) остаётся override'ом
 поверх конфига.

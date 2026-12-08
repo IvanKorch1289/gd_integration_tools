@@ -7,7 +7,7 @@ SQLite-FTS5 fallback ведёт минимальный snapshot-индекс. Sc
 fts5). Стриминг-индексирование документов — отдельный background-job
 (вне scope).
 
-S-30 (Q18): ``index`` подставляется и в имя файла БД, и в имя
+``index`` подставляется и в имя файла БД, и в имя
 виртуальной таблицы FTS5 — bind-параметры к идентификаторам неприменимы,
 поэтому имя валидируется allowlist-регексом ``validate_identifier``
 ДО создания файла/таблицы.
@@ -60,7 +60,7 @@ async def _sqlite_fts5_search(
         ValueError: Если ``index`` не является валидным SQL-идентификатором.
 
     """
-    # S-30 (Q18): валидация ДО создания файла/таблицы.
+    # валидация ДО создания файла/таблицы.
     validate_identifier(index, context="search_chain.sqlite_fts5.index")
     db_path = Path("var/db/search") / f"{index}.sqlite"
     db_path.parent.mkdir(parents=True, exist_ok=True)

@@ -198,7 +198,7 @@ def request_response_with_compensation(
         for p in extra_processors:
             builder = builder.to(p)
     # max_retries сейчас не передаётся в SagaStep (нет такого поля);
-    # повторы обеспечивает upstream RetryProcessor (Wave R3 расширит
+    # повторы обеспечивает upstream RetryProcessor (будущие версии добавят
     # SagaStep полем `max_retries`). Параметр сохранён в API для
     # forward-compat — фактический retry задаётся pipeline'ом.
     _ = max_retries

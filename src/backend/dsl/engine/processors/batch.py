@@ -39,7 +39,7 @@ from src.backend.dsl.engine.processors.base import BaseProcessor, handle_process
 
 # Канонический квотер идентификаторов — тот же, что в ``db_crud``
 # (ADR-0382): кавычки по правилам диалекта целевой СУБД. Дублировать
-# реализацию в третьем месте нельзя (Q13 — канонизация
+# реализацию в третьем месте нельзя (канонизация
 # SQL-хелперов). Приватное имя — сознательный компромисс: оба модуля в
 # одном пакете ``dsl.engine.processors``.
 from src.backend.dsl.engine.processors.db_crud import _quote_identifier as _quote

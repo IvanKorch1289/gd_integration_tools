@@ -66,7 +66,7 @@ class CapabilityFacade:
             True если capability granted.
 
         Raises:
-            CapabilityDeniedError: S-2 fix — fail-closed на deny.
+            CapabilityDeniedError: fail-closed на deny.
 
         """
         try:
@@ -208,7 +208,7 @@ class CapabilityFacade:
             scope: Optional scope.
 
         Raises:
-            CapabilityDeniedError: если check fails (S-2 fix).
+            CapabilityDeniedError: если check fails.
 
         """
         from src.backend.core.security.capabilities import CapabilityDeniedError

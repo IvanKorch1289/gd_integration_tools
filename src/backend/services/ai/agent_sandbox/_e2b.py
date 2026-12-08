@@ -123,7 +123,7 @@ class E2BAgentSandbox:
             2. Run agent code через ``sandbox.run_code``.
             3. ``sandbox.kill()`` — destroy (zero state-leak).
 
-            Per ARC-008 M5 review S-1: failed ``kill()`` emits audit-event
+            Per ARC-008: failed ``kill()`` emits audit-event
             ``e2b.sandbox.kill_failed`` (R5 OTel trace) для мониторинга
             orphaned cloud VMs.
             """

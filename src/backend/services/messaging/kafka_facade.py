@@ -164,7 +164,7 @@ class KafkaFacade:
         try:
             producer = self._get_producer()
             payload = self._serialize(value)
-            # S-L7-5: inject W3C TraceContext into headers for
+            # inject W3C TraceContext into headers for
             # end-to-end distributed tracing through Kafka. Lazy import to
             # avoid circular dependency with observability package.
             if headers is None:

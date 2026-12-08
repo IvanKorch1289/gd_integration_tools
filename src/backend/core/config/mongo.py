@@ -1,7 +1,7 @@
 """Настройки подключения к MongoDB.
 
 Выделено из ``core/config/database.py`` для разделения SQL/NoSQL слоёв
-конфигурации (pre-Wave 9 подготовка).
+конфигурации (заранее, до появления потребителей).
 """
 
 from typing import ClassVar

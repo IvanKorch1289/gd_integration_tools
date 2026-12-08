@@ -79,7 +79,7 @@ def actions(
     typer.echo(f"\nActionSpec audit: explicit={len(explicit)} inferred={len(inferred)}")
 
     if inferred:
-        typer.echo("\nInferred action_id (Wave B fallback):")
+        typer.echo("\nInferred action_id (fallback):")
         for spec in sorted(inferred, key=lambda s: (s.path, s.method)):
             typer.echo(
                 f"  - {spec.method:<7} {spec.path:<60} "

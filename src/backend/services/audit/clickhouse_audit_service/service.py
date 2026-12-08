@@ -106,7 +106,7 @@ class ClickHouseAuditService:
 
         Raises:
             ClickHouseDriverError: Драйвер ``clickhouse_connect`` не
-                установлен (Q8: fail-loud — потеря audit-событий
+                установлен (fail-loud — потеря audit-событий
                 недопустима; вызывающий код уводит событие в DLQ).
 
         """
@@ -116,7 +116,7 @@ class ClickHouseAuditService:
             if self._client is not None:
                 return self._client
             # Lazy-импорт тяжёлой зависимости только при включённом flag.
-            # Q8: единая точка импорта драйвера — required=True
+            # Единая точка импорта драйвера — required=True
             # даёт доменную ошибку вместо ModuleNotFoundError из ниоткуда.
             from src.backend.infrastructure.clients.storage.clickhouse_driver import (
                 create_clickhouse_async_client,

@@ -187,7 +187,7 @@ def _summary(checks: dict[str, bool]) -> None:
         Panel.fit(
             "[bold green]✓ Onboarding complete![/bold green]\n\n"
             "[bold]Next steps:[/bold]\n"
-            "  1. Прочитай [cyan]AGENTS.md[/cyan] и [cyan]PLAN.md[/cyan] (V22+).\n"
+            "  1. Прочитай [cyan]AGENTS.md[/cyan] и [cyan]docs/PROJECT_PLAN.md[/cyan].\n"
             "  2. Посмотри [cyan]docs/tutorials/15_dependency_injection.md[/cyan]\n"
             "     для DI DSL (S40).\n"
             "  3. Попробуй:\n"

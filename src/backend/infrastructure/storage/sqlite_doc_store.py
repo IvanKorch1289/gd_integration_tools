@@ -10,7 +10,7 @@
 Фильтры применяются на python-стороне (для простоты — на dev-объёмах
 до 10^4 документов это нормально). Для production остаются Mongo-репы.
 
-S-30 (Q18): имена, подставляемые в SQL, валидируются allowlist'ом.
+имена, подставляемые в SQL, валидируются allowlist'ом.
 Имя namespace — по канону ``core.utils.sql_identifiers.validate_identifier``
 (ADR-0112), ключ фильтра — ``validate_path_key`` (JSON-путь
 ``parent.child``), т.к. bind-параметры применимы только к значениям, но не
@@ -159,7 +159,7 @@ class SqliteDocStore(DocStoreBackend):
             ValueError: Если ключ фильтра не является валидным JSON-путём.
 
         """
-        # S-30 (Q18): ключ фильтра подставляется в JSON-путь
+        # ключ фильтра подставляется в JSON-путь
         # ('$.<key>') — bind-параметры к пути неприменимы, поэтому
         # allowlist-валидация ДО построения where_clause и до запроса.
         validated_filters = (

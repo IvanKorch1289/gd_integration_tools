@@ -1,4 +1,4 @@
-"""Wave R1.2 — экспорт V11-артефактов в ``docs/reference/``.
+"""Экспорт V11-артефактов в ``docs/reference/``.
 
 Три цели Makefile:
 

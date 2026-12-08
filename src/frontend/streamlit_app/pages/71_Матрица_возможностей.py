@@ -1,4 +1,4 @@
-"""К5 (Wave K5/docs-tenants-caps) — admin-страница capabilities heatmap.
+"""Admin-страница capabilities heatmap.
 
 Источник данных:
 

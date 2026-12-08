@@ -229,7 +229,7 @@ class {class_name}(BasePlugin):
     (plugin_root / "README.md").write_text(
         f"""# Plugin: {name}
 
-Reference V11 plugin (Sprint 7 scaffold).
+Reference V11 plugin.
 
 ## Структура
 
@@ -407,7 +407,7 @@ def _interactive_prompts() -> dict[str, object] | None:
             "with_frontend": with_frontend,
             "overwrite": overwrite,
         }
-    except (KeyboardInterrupt, EOFError):
+    except KeyboardInterrupt, EOFError:
         return None
 
 

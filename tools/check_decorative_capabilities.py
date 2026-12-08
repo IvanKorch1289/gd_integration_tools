@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Гейт декоративных capability-деклараций процессоров (Q15).
+"""Гейт декоративных capability-деклараций процессоров.
 
 Класс дефекта
 -------------
@@ -66,7 +66,7 @@ DEFAULT_ROOT = _ROOT / "src"
 #: Baseline известного долга.
 ALLOWLIST_PATH = _ROOT / "tools" / "check_decorative_capabilities_allowlist.txt"
 
-_DEFAULT_REASON = "S-18 baseline: capability проверяется только в метаданных"
+_DEFAULT_REASON = "Baseline: capability проверяется только в метаданных"
 
 
 @dataclass(frozen=True, slots=True)
@@ -358,7 +358,7 @@ def save_allowlist(path: Path, declarations: Iterable[DecorativeDeclaration]) ->
     """
     existing = load_allowlist(path)
     header = (
-        "# Baseline декоративных capability-деклараций процессоров (Wave 13 Q15).\n"
+        "# Baseline декоративных capability-деклараций процессоров.\n"
         "# Формат: <path>::<ClassName>  # owner=<team> | reason=<note>\n"
         "# Каждая запись — известный долг: capabilities есть в метаданных,\n"
         "# но required_capability не включает runtime capability-gate.\n"
@@ -378,7 +378,7 @@ def save_allowlist(path: Path, declarations: Iterable[DecorativeDeclaration]) ->
 def _build_parser() -> argparse.ArgumentParser:
     """Собирает CLI-парсер гейта."""
     parser = argparse.ArgumentParser(
-        description="Q15 — гейт декоративных capability-деклараций."
+        description="Гейт декоративных capability-деклараций."
     )
     parser.add_argument(
         "--root",

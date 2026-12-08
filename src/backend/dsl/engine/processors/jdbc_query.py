@@ -138,7 +138,7 @@ class JdbcQueryProcessor(BaseProcessor):
     def _validate_sql(sql: str) -> None:
         """Block dangerous SQL: multi-statement, DDL, privilege commands.
 
-        Delegated в общий helper (Q13) — канонизация копий
+        Delegated в общий helper — канонизация копий
         ``_validate_sql`` из ``jdbc_query`` / ``databasequeryprocessor`` /
         ``infra_db`` в один модуль.
         """

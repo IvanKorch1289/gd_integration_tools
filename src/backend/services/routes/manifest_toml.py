@@ -5,7 +5,7 @@ Pydantic-модель + TOML-loader для V11-манифеста маршрут
 поддерживается через ``pipelines``).
 
 Этот модуль **не подключается** к DSL-движку в текущей итерации —
-:class:`RouteLoader` будет реализован в Wave R1.2a-импл и
+:class:`RouteLoader` будет реализован в следующей итерации и
 интегрирован в lifespan после :class:`PluginLoader`.
 
 Связанные ADR: ADR-042, ADR-043, ADR-044, ADR-0405.

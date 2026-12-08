@@ -1,4 +1,4 @@
-"""Public testkit API for plugin authors (S-L10-1).
+"""Public testkit API for plugin authors.
 
 This package provides a stable public API for writing tests against
 GD Integration Tools plugins and extensions. It re-exports the most

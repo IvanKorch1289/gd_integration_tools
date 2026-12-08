@@ -512,7 +512,7 @@ def _save_allowlist(keys: Iterable[str]) -> None:
     merged = existing | new_keys
     sorted_keys = sorted(merged)
     body = (
-        "# Allowlist архитектурных нарушений (Wave 1.3 baseline).\n"
+        "# Allowlist архитектурных нарушений.\n"
         "# Формат: <rel_path>\\t<importer_layer>\\t<imported_module>\n"
         "# Цель — постепенно сокращать.\n"
         "# S110 W2: --update-allowlist MERGES (was REPLACE).\n"
@@ -546,7 +546,7 @@ def _prune_allowlist(keys: Iterable[str]) -> int:
         return 0
     fresh = existing & current
     body = (
-        "# Allowlist архитектурных нарушений (Wave 1.3 baseline).\n"
+        "# Allowlist архитектурных нарушений.\n"
         "# Формат: <rel_path>\\t<importer_layer>\\t<imported_module>\n"
         "# Цель — постепенно сокращать.\n"
         "# S110 W2: --update-allowlist MERGES (was REPLACE).\n"

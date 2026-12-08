@@ -5,8 +5,8 @@
 Назначение:
     Сохраняет playwright/patchright BrowserContext.cookies() в Redis hash
     ``browser:session:{tenant}:{user}:{domain}`` с TTL 24h для восстановления
-    логин-сессии после рестарта worker'а. Закрывает S-L5-2 (нет session
-    persistence) и часть G-17 (browser leak при scaling).
+    логин-сессии после рестарта worker'а: устраняет потерю session
+    persistence и смягчает browser leak при масштабировании worker'ов.
 
 Архитектура:
     Standalone helper класс — НЕ модифицирует PlaywrightBrowserPool (избегаем

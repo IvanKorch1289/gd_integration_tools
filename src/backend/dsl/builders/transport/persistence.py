@@ -299,7 +299,7 @@ class PersistenceMixin:
         Тем самым заявленная в документации возможность была недостижима из
         маршрута.
 
-        Q13 (S-27): шаг за feature-флагом
+        Шаг доступен за feature-флагом
         ``feature_flags.infra_db_query_enabled`` (default-OFF) — без флага
         шаг fail-closed. ``params`` — bind-параметры для ``:name``-
         плейсхолдеров (значения не конкатенируются в SQL).

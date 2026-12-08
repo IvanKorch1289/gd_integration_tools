@@ -75,7 +75,7 @@ class WorkflowCostEstimator:
 
         Raises:
             ClickHouseDriverError: Драйвер ``clickhouse_connect`` не установлен
-                (Q8: fail-loud — молчаливый учёт стоимости хуже
+                (fail-loud — молчаливый учёт стоимости хуже
                 явной ошибки).
 
         """

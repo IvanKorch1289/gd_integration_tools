@@ -1,6 +1,6 @@
 """Pytest entry-point plugin for ``src.testkit`` fixtures.
 
-(S-L10-1). Registers :mod:`src.testkit.fixtures` so that
+. Registers :mod:`src.testkit.fixtures` so that
 ``har_recorder``, ``har_cassette_path``, ``memory_metrics``, and
 ``audit_events`` fixtures are automatically available to tests without
 explicit imports.

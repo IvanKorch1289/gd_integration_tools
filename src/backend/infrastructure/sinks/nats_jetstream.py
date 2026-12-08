@@ -35,7 +35,7 @@ class NATSJetStreamSink(Sink):
 
     Каждый вызов ``send``/``publish`` создаёт кратковременное соединение
     с NATS-сервером (connect → publish → drain → close). Для высоконагруженных
-    сценариев рекомендуется использовать connection pool (Wave R2).
+    сценариев рекомендуется использовать connection pool.
 
     Args:
         sink_id: Уникальный идентификатор.

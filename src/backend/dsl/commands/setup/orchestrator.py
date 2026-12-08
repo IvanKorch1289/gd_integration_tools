@@ -12,12 +12,12 @@ from src.backend.dsl.commands.setup.registers_domains import (
     _register_admin,
     _register_dadata,
     _register_files,
-    _register_orderkinds,  # ITER 15: DSL-2 fix
+    _register_orderkinds,
     _register_orders,
     _register_servicedsl_auto_register,
     _register_skb_api,
     _register_tech,
-    _register_users,  # ITER 15: DSL-2 fix
+    _register_users,
 )
 from src.backend.dsl.commands.setup.registers_integrations import (
     _register_agent_memory,
@@ -98,8 +98,8 @@ def register_action_handlers() -> None:
     _collect_call_function_whitelist_from_manifests()
     _register_orders()
     _register_files()
-    _register_users()  # ITER 15: DSL-2 fix
-    _register_orderkinds()  # ITER 15: DSL-2 fix
+    _register_users()
+    _register_orderkinds()
     _register_skb_api()
     _register_dadata()
     _register_tech()

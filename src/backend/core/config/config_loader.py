@@ -424,7 +424,7 @@ class FilteredSettingsSource(PydanticBaseSettingsSource, ABC):
         super().__init__(settings_cls)
         self.yaml_group = settings_cls.yaml_group  # type: ignore
         self.model_fields = settings_cls.model_fields.keys()
-        # Q16: флаг «уже предупреждали про неизвестные ключи»
+        # Флаг «уже предупреждали про неизвестные ключи»
         # (одно WARNING на источник — без log spam при повторных вызовах).
         self._unknown_keys_warned = False
 
@@ -451,7 +451,7 @@ class FilteredSettingsSource(PydanticBaseSettingsSource, ABC):
     def _filter_data(self, raw_data: dict[str, Any]) -> dict[str, Any]:
         """Filter data using model fields.
 
-        Неизвестные ключи отбрасываются, но НЕ молча (Q16):
+        Неизвестные ключи отбрасываются, но НЕ молча:
         опечатка в имени YAML-ключа иначе приводит к тихой потере
         настройки. ``extra="forbid"`` в моделях на YAML не действует —
         фильтр отбрасывает ключ ДО валидации pydantic, поэтому опечатку

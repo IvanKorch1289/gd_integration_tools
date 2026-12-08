@@ -100,7 +100,7 @@ CORE_CAPABILITIES: tuple[str, ...] = (
     # работающий S3 в blanket-deny.
     "storage.read",
     "storage.write",
-    # Presigned-ссылка (Q6) — отдельная capability: ссылка даёт
+    # Presigned-ссылка — отдельная capability: ссылка даёт
     # клиенту прямой доступ к бакету, поэтому выдаётся не по storage.read.
     "storage.presign",
     # Кэш и внешняя БД — сервисные фасады, которые в production

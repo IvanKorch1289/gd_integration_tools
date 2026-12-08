@@ -1,4 +1,4 @@
-"""SBOM Diff Gate — supply-chain CI enforcement (Wave OP-3 / ADR-0296).
+"""SBOM Diff Gate — supply-chain CI enforcement (ADR-0296).
 
 Назначение:
     Сравнивает текущий SBOM (CycloneDX JSON) с baseline и фейлит CI при:
@@ -22,7 +22,7 @@
 
 References:
     - .security/sbom.policy.md
-    - Sprint K5 (Wave K5/supply-chain)
+    - Supply-chain hardening
     - ADR-0296 (SBOM diff gate requirement)
 """
 
@@ -36,15 +36,20 @@ from pathlib import Path
 
 # License IDs, запрещённые к добавлению (copyleft / commercial-restricted).
 # Формат: SPDX license identifier (https://spdx.org/licenses/).
-DEFAULT_DENY_LICENSES = frozenset({
-    "GPL-2.0", "GPL-3.0",
-    "AGPL-3.0", "AGPL-3.0-only", "AGPL-3.0-or-later",
-    "SSPL-1.0",
-    "BUSL-1.1",
-    "Commons-Clause",
-    "Elastic-2.0",
-    "SSPL",
-})
+DEFAULT_DENY_LICENSES = frozenset(
+    {
+        "GPL-2.0",
+        "GPL-3.0",
+        "AGPL-3.0",
+        "AGPL-3.0-only",
+        "AGPL-3.0-or-later",
+        "SSPL-1.0",
+        "BUSL-1.1",
+        "Commons-Clause",
+        "Elastic-2.0",
+        "SSPL",
+    }
+)
 
 
 @dataclass(slots=True)
@@ -102,9 +107,7 @@ def _requirements_path() -> Path:
     return Path(__file__).resolve().parents[2] / "dist" / "audit-requirements.txt"
 
 
-def _audit_report_is_stale(
-    audit_path: Path, requirements_path: Path
-) -> bool:
+def _audit_report_is_stale(audit_path: Path, requirements_path: Path) -> bool:
     """True, если pip-audit JSON старше списка зависимостей, который сканировался.
 
     Эталон свежести — не SBOM, а ``dist/audit-requirements.txt``: именно он
@@ -149,7 +152,9 @@ def _parse_components(sbom_path: Path) -> list[SBOMComponent]:
             lic_id = (
                 license_obj.get("id")
                 or license_obj.get("name")
-                or lic.get("expression")  # CycloneDX expression-form (e.g. "MIT OR Apache-2.0")
+                or lic.get(
+                    "expression"
+                )  # CycloneDX expression-form (e.g. "MIT OR Apache-2.0")
             )
             if lic_id:
                 licenses.append(str(lic_id))
@@ -286,16 +291,10 @@ def main() -> int:
         description="SBOM Diff Gate — supply-chain CI enforcement"
     )
     parser.add_argument(
-        "--current",
-        type=Path,
-        required=True,
-        help="Current SBOM (CycloneDX JSON)",
+        "--current", type=Path, required=True, help="Current SBOM (CycloneDX JSON)"
     )
     parser.add_argument(
-        "--baseline",
-        type=Path,
-        required=True,
-        help="Baseline SBOM (CycloneDX JSON)",
+        "--baseline", type=Path, required=True, help="Baseline SBOM (CycloneDX JSON)"
     )
     parser.add_argument(
         "--threshold-new-components",
@@ -353,11 +352,7 @@ def main() -> int:
         print("[WARN] Treating baseline как empty (first run).", file=sys.stderr)
 
     # Compute diff.
-    diff = diff_sboms(
-        current=current,
-        baseline=baseline,
-        deny_licenses=deny_licenses,
-    )
+    diff = diff_sboms(current=current, baseline=baseline, deny_licenses=deny_licenses)
     diff.fail_on_unknown = args.fail_on_unknown
 
     # CVE diff (P1-дополнение): новые vuln ID vs baseline, минус allowlist.

@@ -1,4 +1,4 @@
-"""Recorder / replay public API re-exported from testkit (S-L10-1).
+"""Recorder / replay public API re-exported from testkit.
 
 This module re-exports the HAR-based HTTP recorder and VCR-style
 cassette functionality from :mod:`testkit.recorder` and :mod:`testkit.replay`

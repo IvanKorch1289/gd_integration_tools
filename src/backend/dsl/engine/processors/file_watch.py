@@ -153,7 +153,7 @@ class FileWatchProcessor(BaseProcessor):
         Поддерживает multi-directory + multi-pattern + max_results.
         Blocking filesystem I/O (isdir/listdir/walk/stat) обёрнуты
         в ``asyncio.to_thread`` чтобы не блокировать event loop.
-        Q7 (A): каждый сканируемый каталог проверяется
+        Каждый сканируемый каталог проверляется
         ``validate_path`` — вне allowlist → ``exchange.fail``.
 
         Args:
@@ -186,7 +186,7 @@ class FileWatchProcessor(BaseProcessor):
         for directory in effective_dirs:
             if directory is None:
                 continue  # None-каталог (legacy tuple) — skip
-            # Q7 (A): path-traversal guard — сканировать можно только
+            # path-traversal guard — сканировать можно только
             # каталоги из allowlist (``settings.dsl.allowed_paths``).
             try:
                 directory = validate_path(directory)

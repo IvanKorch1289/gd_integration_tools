@@ -48,14 +48,14 @@ def render_toml(
         f'version = "{version}"',
         f'requires_core = "{requires_core}"',
         f'entry_class = "{entry_class}"',
-        "tenant_aware = false  # TODO Wave R1: подтвердить multi-tenancy semantics",
+        "tenant_aware = false  # TODO: подтвердить multi-tenancy semantics",
     ]
     if description:
         lines.append(f'description = "{description}"')
     lines.extend(
         [
             "",
-            "# TODO Wave R1: задекларировать capabilities для capability-gate.",
+            "# TODO: задекларировать capabilities для capability-gate.",
             "# [[capabilities]]",
             '# name = "db.read"',
             '# scope = "<dsn-alias>"',

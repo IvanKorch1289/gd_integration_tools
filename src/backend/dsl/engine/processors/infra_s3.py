@@ -6,7 +6,7 @@ S3/MinIO operations через StorageFacade::
         key: reports/2026.pdf
         to: body.content
 
-(Q6): процессор больше не обходит фасад. Раньше storage
+Процессор больше не обходит фасад. Раньше storage
 поднимался напрямую через ``get_object_storage_class()(context)``
 (и вообще был нерабочим — модуль ``infrastructure.storage.object_storage``
 не существует), из-за чего ``_assert_read`` не вызывался и capability

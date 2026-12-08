@@ -1,4 +1,4 @@
-"""Contract-diff gate — multi-protocol schema compatibility (Wave OP-6).
+"""Contract-diff gate — multi-protocol schema compatibility.
 
 Назначение:
     Сравнивает snapshots REST (OpenAPI), GraphQL (introspection), gRPC
@@ -106,7 +106,9 @@ def _load_json(path: Path) -> dict[str, Any]:
         sys.exit(2)
 
 
-def _diff_rest(current: dict[str, Any], baseline: dict[str, Any]) -> tuple[list[ContractBreakingChange], int]:
+def _diff_rest(
+    current: dict[str, Any], baseline: dict[str, Any]
+) -> tuple[list[ContractBreakingChange], int]:
     """Diff OpenAPI schemas.
 
     Detects:
@@ -125,7 +127,10 @@ def _diff_rest(current: dict[str, Any], baseline: dict[str, Any]) -> tuple[list[
     for path, methods in baseline_paths.items():
         for method in methods:
             if method.lower() not in ("parameters",):
-                if path not in current_paths or method.lower() not in current_paths[path]:
+                if (
+                    path not in current_paths
+                    or method.lower() not in current_paths[path]
+                ):
                     breaking.append(
                         ContractBreakingChange(
                             protocol="rest",
@@ -142,7 +147,9 @@ def _diff_rest(current: dict[str, Any], baseline: dict[str, Any]) -> tuple[list[
             if method.lower() == "parameters":
                 continue
             baseline_op = baseline_methods.get(method.lower(), {})
-            del baseline_op  # Reserved for future use (currently unused but clear intent).
+            del (
+                baseline_op
+            )  # Reserved for future use (currently unused but clear intent).
             # Request body.
             current_req = _get_request_body_schema(current, path, method)
             baseline_req = _get_request_body_schema(baseline, path, method)
@@ -174,7 +181,9 @@ def _diff_rest(current: dict[str, Any], baseline: dict[str, Any]) -> tuple[list[
     return breaking, non_breaking
 
 
-def _get_request_body_schema(spec: dict[str, Any], path: str, method: str) -> dict[str, Any]:
+def _get_request_body_schema(
+    spec: dict[str, Any], path: str, method: str
+) -> dict[str, Any]:
     """Extract request body schema из OpenAPI spec."""
     op = spec.get("paths", {}).get(path, {}).get(method.lower(), {})
     request_body = op.get("requestBody", {})
@@ -183,7 +192,9 @@ def _get_request_body_schema(spec: dict[str, Any], path: str, method: str) -> di
     return json_content.get("schema", {})
 
 
-def _get_response_schema(spec: dict[str, Any], path: str, method: str) -> dict[str, Any]:
+def _get_response_schema(
+    spec: dict[str, Any], path: str, method: str
+) -> dict[str, Any]:
     """Extract response schema из OpenAPI spec (200 status)."""
     op = spec.get("paths", {}).get(path, {}).get(method.lower(), {})
     responses = op.get("responses", {})
@@ -200,7 +211,9 @@ def _diff_required(current: dict[str, Any], baseline: dict[str, Any]) -> list[st
     return sorted(current_required - baseline_required)
 
 
-def _diff_removed_fields(current: dict[str, Any], baseline: dict[str, Any]) -> list[str]:
+def _diff_removed_fields(
+    current: dict[str, Any], baseline: dict[str, Any]
+) -> list[str]:
     """Return fields removed from response (in baseline but not in current)."""
     current_props = set(current.get("properties", {}).keys())
     baseline_props = set(baseline.get("properties", {}).keys())
@@ -220,9 +233,7 @@ def _diff_graphql(
     breaking: list[ContractBreakingChange] = []
     non_breaking = 0
 
-    current_types = {
-        t["name"]: t for t in current.get("__schema", {}).get("types", [])
-    }
+    current_types = {t["name"]: t for t in current.get("__schema", {}).get("types", [])}
     baseline_types = {
         t["name"]: t for t in baseline.get("__schema", {}).get("types", [])
     }
@@ -247,12 +258,8 @@ def _diff_graphql(
             continue  # Already flagged as removed.
         current_type = current_types[type_name]
         # null-guard: скаляры/enum в интроспекции имеют fields=null.
-        baseline_fields = {
-            f["name"]: f for f in (baseline_type.get("fields") or [])
-        }
-        current_fields = {
-            f["name"]: f for f in (current_type.get("fields") or [])
-        }
+        baseline_fields = {f["name"]: f for f in (baseline_type.get("fields") or [])}
+        current_fields = {f["name"]: f for f in (current_type.get("fields") or [])}
         for field_name in baseline_fields:
             if field_name not in current_fields:
                 breaking.append(
@@ -281,12 +288,8 @@ def _diff_grpc(
     breaking: list[ContractBreakingChange] = []
     non_breaking = 0
 
-    current_services = {
-        s["name"]: s for s in current.get("services", [])
-    }
-    baseline_services = {
-        s["name"]: s for s in baseline.get("services", [])
-    }
+    current_services = {s["name"]: s for s in current.get("services", [])}
+    baseline_services = {s["name"]: s for s in baseline.get("services", [])}
 
     # 1. Services removed.
     for svc_name in baseline_services:
@@ -356,8 +359,7 @@ def _diff_action_matrix(
                         change_type="protocol_coverage_lost",
                         location=f"{action}.{proto}",
                         description=(
-                            f"Action {action} потерял протокол {proto} "
-                            f"(был в baseline)"
+                            f"Action {action} потерял протокол {proto} (был в baseline)"
                         ),
                     )
                 )
@@ -401,9 +403,7 @@ def _diff_mcp_tools(
     ]
 
 
-def diff_contracts(
-    *, current_dir: Path, baseline_dir: Path
-) -> ContractDiff:
+def diff_contracts(*, current_dir: Path, baseline_dir: Path) -> ContractDiff:
     """Diff all 3 protocols."""
     current_rest = _load_json(current_dir / "rest_openapi.json")
     baseline_rest = _load_json(baseline_dir / "rest_openapi.json")
@@ -424,21 +424,21 @@ def diff_contracts(
         current_m = _load_json(current_matrix)
         baseline_path = baseline_dir / "action_matrix.json"
         baseline_m = (
-            _load_json(baseline_path)
-            if baseline_path.exists()
-            else {"actions": {}}
+            _load_json(baseline_path) if baseline_path.exists() else {"actions": {}}
         )
-        matrix_breaking, matrix_nb = _diff_action_matrix(
-            current_m, baseline_m
+        matrix_breaking, matrix_nb = _diff_action_matrix(current_m, baseline_m)
+        matrix_breaking.extend(
+            _diff_asyncapi_channels(
+                current_m.get("asyncapi_channels", {})
+                and {"channels": current_m.get("asyncapi_channels", [])},
+                {"channels": baseline_m.get("asyncapi_channels", [])},
+            )
+            if baseline_m.get("asyncapi_channels")
+            else []
         )
-        matrix_breaking.extend(_diff_asyncapi_channels(
-            current_m.get("asyncapi_channels", {})
-            and {"channels": current_m.get("asyncapi_channels", [])},
-            {"channels": baseline_m.get("asyncapi_channels", [])},
-        ) if baseline_m.get("asyncapi_channels") else [])
-        matrix_breaking.extend(_diff_mcp_tools(
-            current_m.get("mcp", {}), baseline_m.get("mcp", {})
-        ))
+        matrix_breaking.extend(
+            _diff_mcp_tools(current_m.get("mcp", {}), baseline_m.get("mcp", {}))
+        )
 
     return ContractDiff(
         rest_breaking=rest_breaking,
@@ -465,7 +465,9 @@ def _format_report(diff: ContractDiff) -> str:
     lines.append(f"Matrix breaking:   {len(diff.matrix_breaking)}")
     lines.append("---")
     lines.append(f"Total breaking:    {diff.total_breaking}")
-    lines.append(f"Non-breaking ops:  {diff.rest_non_breaking + diff.graphql_non_breaking + diff.grpc_non_breaking}")
+    lines.append(
+        f"Non-breaking ops:  {diff.rest_non_breaking + diff.graphql_non_breaking + diff.grpc_non_breaking}"
+    )
     lines.append("")
 
     for protocol, changes in [

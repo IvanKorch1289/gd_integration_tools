@@ -23,7 +23,7 @@ from src.backend.infrastructure.clients.external.cdc._dlq_writer_guard import (
     mark_cdc_dlq_writer_wired,  # B-17 fix: fail-loud DLQ wiring
 )
 from src.backend.infrastructure.clients.external.cdc._identifiers import (
-    validate_subscription_identifiers,  # S-17: allowlist для SQL-идентификаторов
+    validate_subscription_identifiers,  # allowlist для SQL-идентификаторов
 )
 from src.backend.infrastructure.clients.external.cdc.events import (
     CDCEvent,
@@ -171,7 +171,7 @@ class CDCClient:
 
         Raises:
             ValueError: Если стратегия неизвестна, имена таблиц/колонок
-                не проходят allowlist-валидацию (S-17) либо параметры
+                не проходят allowlist-валидацию  либо параметры
                 подписки вне допустимых лимитов (ADR-0384).
 
         """
@@ -191,7 +191,7 @@ class CDCClient:
             target_action=target_action,
             primary_key=primary_key,
         )
-        # S-17: fail-fast валидация идентификаторов на этапе подписки —
+        # fail-fast валидация идентификаторов на этапе подписки —
         # недоверенное имя таблицы/колонки отклоняется сразу, а не
         # в середине polling-цикла (там имена попадают в SQL через f-string).
         validate_subscription_identifiers(sub)

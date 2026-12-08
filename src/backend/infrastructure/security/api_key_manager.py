@@ -126,7 +126,7 @@ class APIKeyManager:
         # 1. Проверка глобального ключа (fallback).
         #    Argon2 verify — non-trivial CPU cost (~50ms на 64MB);
         #    если stored hash — Argon2, делаем один verify.
-        #    M2.3 review S-3 fix: error path emits audit-event (Redis-stream),
+        #    Error path emits audit-event (Redis-stream),
         #    не silent swallow.
         if self._global_key_hash:
             try:

@@ -41,13 +41,13 @@ class InboxDLQWriter:
 
     Raises:
         ValueError: Если ``table_name`` — не валидный SQL-идентификатор
-            (S-30, Q18 — fail-fast до первого INSERT).
+            (fail-fast до первого INSERT).
 
     """
 
     def __init__(self, *, session_factory: Any, table_name: str = "dlq_inbox") -> None:
         self._session_factory = session_factory
-        # S-30 (Q18): имя таблицы подставляется в SQL через
+        # имя таблицы подставляется в SQL через
         # f-string — bind-параметры применимы только к значениям.
         self._table = validate_identifier(table_name, context="dlq.inbox_writer.table")
 

@@ -229,7 +229,7 @@ class JwtBackend:
                 _logger.error("JWT blacklist check failed (fail-closed): %s", exc)
                 raise JwtVerificationError("JWT blacklist недоступен") from exc
 
-        # (S-L8-5): batch-revoke barrier по iat. Проверяется
+        #: batch-revoke barrier по iat. Проверяется
         # независимо от jti — токен может иметь iat без jti. hasattr-guard
         # для backward-compat с blacklist-mock'ами без is_iat_revoked.
         if self.blacklist is not None and hasattr(self.blacklist, "is_iat_revoked"):

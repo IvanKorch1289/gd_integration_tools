@@ -114,7 +114,7 @@ class DatabaseInitializer:
         # (psycopg/oracledb/pysqlite) не установлен, не валим старт; вместо
         # этого пишем warning и оставляем None. Потребители (APScheduler
         # SQLAlchemyJobStore) обязаны иметь fallback.
-        # Q9: DatabaseDriverError — драйвер не объявлен в проекте
+        # DatabaseDriverError — драйвер не объявлен в проекте
         # либо не установлен (core/config/db_drivers.py); тот же контракт
         # graceful-degradation, но с понятным сообщением.
         self.sync_engine: Engine | None
