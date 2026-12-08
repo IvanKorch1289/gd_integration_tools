@@ -7,9 +7,40 @@ if TYPE_CHECKING:
 
 
 class MessagingSourcesMixin:
-    """messaging source registration (Kafka, Rabbit, MQTT) для RouteBuilder. extraction."""
+    """messaging source registration (Kafka, Rabbit, MQTT) для ``RouteBuilder``."""
 
     __slots__ = ()
+
+    @classmethod
+    def _from_mq(
+        cls,
+        route_id: str,
+        *,
+        transport: str,
+        source_label: str,
+        topic: str,
+        connect_url: str,
+        group: str | None = None,
+        **kwargs: Any,
+    ) -> RouteBuilder:
+        """Общий каркас from_kafka/from_rabbit: MQSource + ``<label>:<topic>``."""
+        import importlib
+
+        mod = importlib.import_module("src.backend.infrastructure.sources.mq")
+        MQSource = mod.MQSource
+        source_instance = MQSource(
+            source_id=route_id,
+            transport=transport,  # type: ignore[arg-type]
+            topic=topic,
+            group=group,
+            connect_url=connect_url,
+            **kwargs,
+        )
+        builder: RouteBuilder = cls(  # type: ignore[call-arg]
+            route_id=route_id, source=f"{source_label}:{topic}"
+        )
+        object.__setattr__(builder, "_source_instance", source_instance)
+        return builder
 
     @classmethod
     def from_kafka(
@@ -49,21 +80,15 @@ class MessagingSourcesMixin:
             )
 
         """
-        import importlib
-
-        mod = importlib.import_module("src.backend.infrastructure.sources.mq")
-        MQSource = mod.MQSource
-        source_instance = MQSource(
-            source_id=route_id,
+        return cls._from_mq(
+            route_id,
             transport="kafka",
+            source_label="kafka",
             topic=topic,
-            group=group_id,
             connect_url=bootstrap_servers,
+            group=group_id,
             **kwargs,
         )
-        builder: RouteBuilder = cls(route_id=route_id, source=f"kafka:{topic}")  # type: ignore[call-arg,assignment]
-        object.__setattr__(builder, "_source_instance", source_instance)
-        return builder
 
     @classmethod
     def from_rabbit(
@@ -96,20 +121,14 @@ class MessagingSourcesMixin:
             )
 
         """
-        import importlib
-
-        mod = importlib.import_module("src.backend.infrastructure.sources.mq")
-        MQSource = mod.MQSource
-        source_instance = MQSource(
-            source_id=route_id,
+        return cls._from_mq(
+            route_id,
             transport="rabbitmq",
+            source_label="rabbitmq",
             topic=queue,
             connect_url=url,
             **kwargs,
         )
-        builder: RouteBuilder = cls(route_id=route_id, source=f"rabbitmq:{queue}")  # type: ignore[call-arg,assignment]
-        object.__setattr__(builder, "_source_instance", source_instance)
-        return builder
 
     @classmethod
     def from_mqtt(
