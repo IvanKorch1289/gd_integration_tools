@@ -1,31 +1,14 @@
-"""Определяет перечисление :class:`InvocationMode` — режимы вызова action.
+"""Реэкспорт канонического :class:`InvocationMode` из ``core.interfaces.invoker``.
 
-Члены — ``SYNC``, ``ASYNC_API``, ``BACKGROUND``, ``STREAMING``,
-``DEFERRED``, ``ASYNC_QUEUE``; значения — те же имена в нижнем регистре.
-``Invoker`` ветвится по enum из ``core.interfaces.invoker`` (значения
-``async-api`` и ``async-queue``), а не по этому перечислению.
+Раньше здесь объявлялся второй enum со значениями ``async_api``/
+``async_queue`` (подчёркивания), тогда как ``Invoker.invoke`` ветвится по
+каноническим ``async-api``/``async-queue``: запрос с теневым членом не
+совпадал ни с одной веткой и invoke молча возвращал ``None``. Отдельный
+enum удалён; прежний путь импорта сохранён (O14, вариант A).
 """
 
 from __future__ import annotations
 
-from enum import StrEnum
+from src.backend.core.interfaces.invoker import InvocationMode
 
-
-class InvocationMode(StrEnum):
-    """Режимы вызова через Invoker (decomp + InvocationMode enum defined).
-
-    Атрибуты:
-        SYNC: блокирующий вызов через ActionDispatcher.
-        ASYNC_API: fire-and-forget, результат публикуется в polling-канал.
-        BACKGROUND: fire-and-forget без отслеживания результата.
-        STREAMING: action возвращает AsyncIterator.
-        DEFERRED: однократный отложенный запуск через APScheduler.
-        ASYNC_QUEUE: публикация через Temporal-activity adapter.
-    """
-
-    SYNC = "sync"
-    ASYNC_API = "async_api"
-    BACKGROUND = "background"
-    STREAMING = "streaming"
-    DEFERRED = "deferred"
-    ASYNC_QUEUE = "async_queue"
+__all__ = ["InvocationMode"]
