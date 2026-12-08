@@ -58,11 +58,11 @@ Inline-числа в тексте README могут разойтись с фак
      Проверка актуальности (CI-гейт): `... --check` → exit 1 при расхождении с кодом.
      Правьте код, а не этот блок. -->
 
-**Снимок кода:** `dbd75065799b` · сгенерировано 2026-12-07 13:10 UTC
+**Снимок кода:** `c3da6e821024` · сгенерировано 2026-12-08 07:08 UTC
 
 | Метрика | Значение | Источник |
 |---|---:|---|
-| HEAD | `dbd75065799b` | `git rev-parse HEAD` |
+| HEAD | `c3da6e821024` | `git rev-parse HEAD` |
 | Actions (после create_app) | 132 | `ActionHandlerRegistry.list_actions()` после `create_app()` (без ASGI lifespan — см. `--json`) |
 | DSL-маршрутов (после create_app) | 0 | `RouteRegistry.list_routes()` после `create_app()` (без ASGI lifespan — см. `--json`) |
 | Плагинов загружено | n/a | манифестов в extensions/: 12 |
@@ -71,9 +71,9 @@ Inline-числа в тексте README могут разойтись с фак
 | Протоколов | 17 | пакеты entrypoints: api, asyncapi, cdc, email, express, filewatcher, graphql, grpc, http3, mcp, mqtt, scheduler, soap, sse, stream, webhook, websocket |
 | Middleware в стеке | 36 | `len(app.user_middleware)` |
 | OpenAPI paths / schemas | 447 / 146 | `app.openapi()` |
-| Тестов собрано | 26301 | `pytest --collect-only -q` |
+| Тестов собрано | 26319 | `pytest --collect-only -q` |
 | Порог покрытия | 70% | `[tool.coverage.report] fail_under` |
-| Layer baseline | Нарушений: 0 новых  (файлов: 2599; debt: 56 legacy; contract: 3) | `tools/check_layers.py` |
+| Layer baseline | Нарушений: 0 новых  (файлов: 2599; debt: 58 legacy; contract: 3) | `tools/check_layers.py` |
 
 <!-- END GENERATED METRICS -->
 
