@@ -124,7 +124,8 @@ class Pipeline:
     def to_dict(self) -> dict[str, Any]:
         """Сериализует Pipeline в словарь совместимый с YAML-лоадером.
 
-        Процессоры без реализации ``to_spec()`` пропускаются. Поле
+        Процессоры без реализации ``to_spec()`` пропускаются с WARN-логом
+        (имена классов). Поле
         ``apiVersion`` всегда выставляется равным ``CURRENT_VERSION`` —
         новая запись на диск или БД считается актуальной.
 
@@ -147,12 +148,28 @@ class Pipeline:
             result["feature_flag"] = self.feature_flag
 
         specs = []
+        dropped: list[str] = []
         for proc in self.processors:
             spec = proc.to_spec()
-            if spec is not None:
-                specs.append(spec)
+            if spec is None:
+                dropped.append(type(proc).__name__)
+                continue
+            specs.append(spec)
         if specs:
             result["processors"] = specs
+        if dropped:
+            # Молчаливая потеря шагов делала экспорт «почти полным» без
+            # признаков проблемы: YAML собирался, а маршрут при загрузке
+            # терял процессоры. WARN с именами классов — видимый сигнал
+            # (полный round-trip — O26/программа to_spec).
+            from src.backend.core.logging import get_logger
+
+            get_logger("dsl.pipeline").warning(
+                "to_dict: теряны %d/%d процессоров без to_spec: %s",
+                len(dropped),
+                len(self.processors),
+                ", ".join(sorted(set(dropped))[:10]),
+            )
 
         return result
 
