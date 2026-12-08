@@ -308,17 +308,19 @@ class NotifyMixin:
     def notify_cascade(
         self,
         *,
-        adapters: list[Any] | None = None,
-        adapter_names: list[str] | None = None,
+        adapters: list[Any],
         recipient_path: str = "body.recipient",
         subject: str = "",
         body_path: str = "body",
     ) -> RouteBuilder:
         """Fire-and-forget cascade notification with fallback channels.
 
+        ``adapters`` обязателен (процессор отклоняет пустой список — каскад
+        без каналов бессмыслен); в YAML-DSL шаг не выражается, только
+        программно с adapter-инстансами.
+
         Args:
             adapters: List of NotificationAdapter instances.
-            adapter_names: DI-registered adapter names (alternative to adapters).
             recipient_path: dotted-path to recipient identifier.
             subject: Notification subject.
             body_path: dotted-path to message body.
@@ -327,8 +329,7 @@ class NotifyMixin:
         return self._add_lazy(  # type: ignore[attr-defined]
             "src.backend.dsl.engine.processors.notify_cascade",
             "NotifyCascadeProcessor",
-            adapters=adapters or [],
-            adapter_names=adapter_names or [],
+            adapters=adapters,
             recipient_path=recipient_path,
             subject=subject,
             body_path=body_path,

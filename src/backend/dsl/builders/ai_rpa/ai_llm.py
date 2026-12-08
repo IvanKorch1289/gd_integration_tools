@@ -290,25 +290,28 @@ class AILlMMixin:
     def rerank(
         self,
         *,
-        query_from: str = "body.query",
-        documents_from: str = "body.documents",
+        query_field: str = "question",
+        input_property: str = "vector_results",
+        output_property: str = "reranked_results",
         top_k: int = 5,
-        result_property: str = "body.reranked_documents",
+        latency_budget_ms: float = 50.0,
     ) -> RouteBuilder:
         """Rerank documents by relevance to query.
 
         Args:
-            query_from: dotted-path to query string.
-            documents_from: dotted-path to list of documents.
+            query_field: Key in exchange body dict to extract query string.
+            input_property: Property with candidate documents.
+            output_property: Property for reranked results.
             top_k: Number of top documents to return.
-            result_property: Property name for reranked results.
+            latency_budget_ms: Soft budget for the rerank call.
 
         """
         return self._add_lazy(  # type: ignore[attr-defined]
             "src.backend.dsl.engine.processors.ai.reranker",
             "RerankerProcessor",
-            query_from=query_from,
-            documents_from=documents_from,
+            query_field=query_field,
+            input_property=input_property,
+            output_property=output_property,
             top_k=top_k,
-            result_property=result_property,
+            latency_budget_ms=latency_budget_ms,
         )
