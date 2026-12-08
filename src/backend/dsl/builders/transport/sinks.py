@@ -1,10 +1,10 @@
 # ruff: noqa: S107 — false positive (config field default, not a password)
 
-"""Sinks mixin: 10 sink_* fluent методов для outbound публикации.
+"""Sinks mixin: sink_* fluent-методы для outbound публикации.
 
 Часть TransportMixin (ADR-0107 pending).
-10 методов: sink_grpc, sink_soap, sink_mq, sink_ws, sink_mqtt, sink_email,
-sink_webhook, sink_file, sink_http, sink_s3.
+Методы: sink_grpc, sink_soap, sink_mq, sink_ws, sink_mqtt, sink_email,
+sink_webhook, sink_file, sink_http, sink_s3 + обобщённый sink_publish.
 
 Все методы — тонкие wrappers над :class:`GenericSinkPublishProcessor`
 (или специализированные :class:`GrpcCallProcessor` / :class:`SoapCallProcessor`
@@ -20,7 +20,7 @@ if TYPE_CHECKING:
 
 
 class SinksMixin:
-    """Mixin: 10 sink_* методов для outbound публикации (B1 extraction)."""
+    """Mixin: sink_* методы для outbound публикации (B1 extraction)."""
 
     __slots__ = ()
 
@@ -182,6 +182,44 @@ class SinksMixin:
                 config=config,
                 payload_property=payload_property,
                 result_property=result_property,
+            )
+        )
+
+    def sink_publish(
+        self,
+        kind: str,
+        config: dict[str, Any] | None = None,
+        *,
+        payload_property: str | None = None,
+        result_property: str = "sink_publish_result",
+        name: str | None = None,
+    ) -> RouteBuilder:
+        """Опубликовать payload в обобщённый sink: kind + config фабрики.
+
+        Обратная сторона :meth:`GenericSinkPublishProcessor.to_spec`: ключ
+        ``sink_publish`` в YAML round-trip собирается этим методом (закрывает
+        разрыв, когда выгруженный YAML нельзя было собрать обратно).
+
+        Args:
+            kind: ``"http"`` | ``"webhook"`` | ``"file"`` | ``"email"`` |
+                ``"s3"`` | ``"nats_js"``.
+            config: Параметры Sink-класса (url/topic/bucket и т.п.).
+            payload_property: Откуда брать payload (None → ``in_message.body``).
+            result_property: Куда писать результат публикации.
+            name: Имя шага в pipeline.
+
+        """
+        from src.backend.dsl.engine.processors.sink_publish.generic import (
+            GenericSinkPublishProcessor,
+        )
+
+        return self._add(
+            GenericSinkPublishProcessor(
+                kind=kind,
+                config=dict(config or {}),
+                payload_property=payload_property,
+                result_property=result_property,
+                name=name,
             )
         )
 
