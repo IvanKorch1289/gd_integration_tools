@@ -2223,3 +2223,67 @@ O27 (``secret_key`` в ``to_spec``), O28 (layer-долг 58 — честная �
 Каждый пункт — отдельный коммит, ``git revert <sha>`` точечно; вся волна —
 revert ``fc4a3b3a4..10b0c6f48`` в обратном порядке. Поведенческих изменений
 runtime нет, кроме WARN-лога ``to_dict`` (шум, не семантика).
+
+## Волна улучшений 2: дедупликация кластеров нулевого покрытия, ремонт blueprint'ов (2026-12-08)
+
+Продолжение плана: тесты поведения для кластеров без покрытия → дедупликация;
+параметрический ремонт библиотеки blueprint'ов. Worktree ``/tmp/wt_plan2``,
+ветка ``plan/improvements-wave-2``, база ``92b30ed5f``.
+
+### 1) SHA до / после
+
+| | SHA |
+|---|---|
+| ``master`` до | ``92b30ed5f`` |
+| ``plan/improvements-wave-2`` | 8 коммитов: ``033e8178c`` … ``7e52e6006`` |
+| ``master`` после | fast-forward до вершины ветки |
+
+### 2) Что сделано
+
+| Коммит | Содержание |
+|---|---|
+| ``033e8178c`` | дедуп MCP namespace-регистрации: механика в ``namespaces/_common.py`` (``register_namespaced_tools`` + ``register_one_namespaced_tool``), credit/analytics/system — тонкие обёртки; ``ai_mcp.py`` (уникальная null-обработка) и патч-точки ``_register_*_tool`` сохранены; −188/+27 строк |
+| ``3555c7cf1`` | 14 поведенческих тестов BankingScriptsMixin (кластер с нулевым покрытием) + дедуп ``script_python/node/ruby/shell`` через приватный ``_script()`` |
+| ``cdd3a664a`` | 5 поведенческих тестов MessagingSourcesMixin + дедуп ``from_kafka``/``from_rabbit`` через classmethod ``_from_mq`` (``from_mqtt`` без source-класса не тронут) |
+| ``ef51da4a5`` | 19 тестов таблиц регистраторов + дедуп ``registers_workflow``/``registers_integrations`` (17 функций, 79 пар action→method) через ``_register_service_actions`` в ``helpers.py``: −308 строк, ленивые импорты и ``try/except`` webhook_relay сохранены; ``registers_domains`` (неоднородный) не тронут |
+| ``c34cb7a67`` | два мёртвых builder-шага: ``rerank`` пересылал процессору не принятые kwargs (``query_from``/``documents_from``/``result_property``) — выровнен по ``RerankerProcessor``; ``notify_cascade`` пересылал ``adapter_names`` и позволял пустой ``adapters`` — ``adapter_names`` удалён, ``adapters`` обязателен (шаг только программный). Любой вызов обоих шагов до фикса падал TypeError |
+| ``bc0ada071`` | параметрический ремонт 11 blueprint'ов (``to:``→``result_property``, ``transform(set:)``→JMESPath expression, ``publish_event(topic:)``→``channel``, ``audit(event:)``→``action``, choice→``expr``/``processors`` с JMESPath-компараторами, ``llm_call``→``call_llm`` и др.); рэтчет исполняемости **1 → 12 из 19**; оставшиеся 7 и их блокеры (отсутствующие шаги ``dlq_scan``/``parse_file``/``detect_modality``/``browser_*``/``saml_assertion_parse``/``es_delete``, HITL service-object) — в комментарии теста |
+| ``e60d748af`` | метрики README: 26 349 тестов (+40) |
+| ``7e52e6006`` | по ревью: возвращён ``noqa``-маркер except-pass в ``_common.py`` |
+
+### 3) Тесты и коды выхода
+
+- Новые тесты: 5 (messaging) + 14 (banking) + 19 (registers) + 2 (rerank/notify) = 40.
+- Затронутые наборы: ``tests/unit/dsl`` 5 662 passed; ``tests/unit/services/ops`` +
+  ``tests/unit/entrypoints/mcp`` 407 passed; ``tests/unit/plugins/composition`` в
+  составе 257 passed; ``tests/integration/test_dsl2_legacy_aliases_wired`` passed.
+- Гейты (read_gates, 14): ruff check/format, check-layers, deadline, compat,
+  streamlit, docstrings, except, v11-artefacts, python3-syntax, secrets,
+  sprint-health, gen-dsl-stubs, readme-metrics — все exit 0.
+- mypy по 6 изменённым модулям — no issues. D281-рэтчет — 30 passed.
+- Независимое ревью read-only субагентом: **MAJOR = 0**, MINOR = 1 (noqa-маркер,
+  исправлен ``7e52e6006``), INFO = 7. Эквивалентность дедупов подтверждена
+  программно (AST-сверка таблиц регистраторов master↔HEAD: все 79 пар и
+  порядок сохранены).
+
+### 4) Влияние на безопасность
+
+Публичные API не переименовывались (мёртвые ``rerank``/``notify_cascade``
+меняли сигнатуру — вызовов со старыми kwargs не существует, оба шага были
+недоступны из-за TypeError). Whitelist YAML-лоадера не расширялся. Секреты и
+lock-файл не тронуты.
+
+### 5) Что не проверено и почему
+
+- Рантайм-исполнение 12 собирающихся blueprint'ов end-to-end не гонялось —
+  материализатор проверяет конструкцию Pipeline; известные семантические
+  потолки перечислены ревью (literal-шаблон compose_prompt, property-vs-body
+  у scheduled_report, неиспользуемые параметры saga) — кандидаты в след. волну.
+- 7 несобирающихся blueprint'ов требуют новых шагов или сервисных объектов —
+  вне объёма параметрического ремонта.
+
+### 6) План откката
+
+Каждый пункт — отдельный коммит, ``git revert <sha>`` точечно; вся волна —
+revert диапазона в обратном порядке. Поведенческие изменения runtime: два
+ранее мёртвых шага (``rerank``, ``notify_cascade``) стали конструктуруемыми.
