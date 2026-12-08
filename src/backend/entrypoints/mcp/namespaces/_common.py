@@ -38,7 +38,12 @@ def register_namespaced_tools(
 
 
 def register_one_namespaced_tool(
-    mcp: FastMCP, action_name: str, *, namespace: str
+    mcp: FastMCP,
+    action_name: str,
+    *,
+    namespace: str,
+    label: str | None = None,
+    null_is_error: bool = False,
 ) -> None:
     """Зарегистрировать один action как MCP tool namespace.
 
@@ -48,7 +53,11 @@ def register_one_namespaced_tool(
     Args:
         mcp: Экземпляр FastMCP.
         action_name: Полное имя action (``credit.score``).
-        namespace: Имя namespace для описания tool и меты команды.
+        namespace: Имя namespace для меты команды (``meta.namespace``).
+        label: Подпись namespace в description tool (default —
+            ``namespace.capitalize()``; ``"AI"`` не выводится из ``"ai"``).
+        null_is_error: Возвращать ``{"error": "action_returned_null"}``
+            вместо JSON ``null`` при None-результате dispatch.
 
     """
     import inspect
@@ -59,7 +68,7 @@ def register_one_namespaced_tool(
     schema = _action_input_schema_json(action_name)
 
     tool_name = action_name.replace(".", "_")
-    description = f"{namespace.capitalize()} namespace: {action_name}"
+    description = f"{label or namespace.capitalize()} namespace: {action_name}"
 
     tool_kwargs: dict[str, object] = {"name": tool_name, "description": description}
     if schema is not None:
@@ -100,6 +109,10 @@ def register_one_namespaced_tool(
 
         try:
             result = await action_handler_registry.dispatch(command)
+            if result is None and null_is_error:
+                return orjson.dumps(
+                    {"error": "action_returned_null", "action": _action}
+                ).decode()
             if hasattr(result, "model_dump"):
                 return orjson.dumps(result.model_dump(mode="json")).decode()
             return orjson.dumps(result).decode()

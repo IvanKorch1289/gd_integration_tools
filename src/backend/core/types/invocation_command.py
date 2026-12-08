@@ -114,6 +114,11 @@ class ActionCommandMetaSchema(_CoreBaseModel):
         default_factory=list,
         description="Permissions текущего principal'а (для Tier-1/2 checks).",
     )
+    namespace: str | None = Field(
+        default=None,
+        description="Namespace вызова (например, MCP namespace 'ai'/'credit'). "
+        "До добавления поля extra='ignore' молча отбрасывал его из meta.",
+    )
 
 
 class ActionCommandSchema(_CoreBaseModel):

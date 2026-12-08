@@ -252,6 +252,55 @@ class TestRegisterAiTool:
         call_args = mock_registry.dispatch.call_args
         assert call_args[0][0].payload == {}
 
+    @pytest.mark.asyncio
+    @patch(
+        "src.backend.entrypoints.mcp.mcp_server._action_input_schema_json",
+        return_value=None,
+    )
+    @patch(
+        "src.backend.entrypoints.mcp.mcp_server._check_mcp_tool_authz",
+        return_value=None,
+    )
+    async def test_meta_namespace_is_ai(
+        self,
+        _mock_authz: Any,
+        _mock_schema: Any,
+        fake_mcp: FakeMcp,
+        mock_registry: MagicMock,
+    ) -> None:
+        from src.backend.entrypoints.mcp.namespaces.ai_mcp import _register_ai_tool
+
+        _register_ai_tool(fake_mcp, "ai.predict")
+
+        mock_registry.dispatch = AsyncMock(return_value={"result": "ok"})
+        await fake_mcp.tools["ai_predict"](payload="{}")
+        command = mock_registry.dispatch.call_args[0][0]
+        assert command.meta.namespace == "ai"
+        assert command.meta.source == "mcp"
+
+    @patch(
+        "src.backend.entrypoints.mcp.mcp_server._action_input_schema_json",
+        return_value=None,
+    )
+    def test_description_literal_ai(self, _mock_schema: Any, fake_mcp: FakeMcp) -> None:
+        """Description — literal 'AI namespace' (не 'Ai' от capitalize)."""
+        from src.backend.entrypoints.mcp.namespaces.ai_mcp import _register_ai_tool
+
+        _register_ai_tool(fake_mcp, "ai.predict")
+        # FakeMcp не хранит description — перехватываем через MagicMock
+        captured: dict[str, Any] = {}
+
+        def tool(**kwargs: Any) -> Any:
+            def decorator(fn: Any) -> Any:
+                captured.update(kwargs)
+                return fn
+
+            return decorator
+
+        fake_mcp.tool = tool  # type: ignore[method-assign]
+        _register_ai_tool(fake_mcp, "ai.predict")
+        assert captured["description"] == "AI namespace: ai.predict"
+
     @patch(
         "src.backend.entrypoints.mcp.mcp_server._action_input_schema_json",
         return_value={"type": "object"},
