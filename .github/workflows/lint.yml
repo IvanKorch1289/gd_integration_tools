@@ -312,6 +312,41 @@ jobs:
         timeout-minutes: 5
         run: uv run python tools/check_action_ownership.py
 
+      # ─── Гейты вне CI (подключение warn-first, план улучшений 2026-12-08) ──
+      # Инструменты написаны и протестированы, но в CI не запускались
+      # (docs/analysis/2026-12-01-project-review.md, A17). Первый этап —
+      # continue-on-error: скрипты выполняются и логируются, но не блокируют;
+      # флаг снимается по одному, когда шаг стабильно зелёный.
+      - name: RouteBuilder MRO budget gate (check_routebuilder_mro)
+        # Бюджет глубины MRO RouteBuilder (79 топ-уровневых миксинов).
+        continue-on-error: true
+        run: uv run python tools/checks/check_routebuilder_mro.py
+
+      - name: DSL complexity gate (dsl_complexity)
+        # Цикломатическая сложность YAML-маршрутов и расширений.
+        continue-on-error: true
+        run: uv run python tools/checks/dsl_complexity.py routes/ extensions/ --strict
+
+      - name: DSL processors legacy imports gate (check_dsl_processors_imports)
+        # AST-гейт: новые импорты legacy src.backend.dsl.processors.
+        continue-on-error: true
+        run: uv run python tools/checks/check_dsl_processors_imports.py
+
+      - name: High-cardinality metrics gate (check_no_high_cardinality_metrics)
+        continue-on-error: true
+        run: uv run python tools/checks/check_no_high_cardinality_metrics.py --strict
+
+      - name: Routes capability gate (check_routes_capability_gate)
+        # declare() ДО registrar() + audit-event route.capabilities.allocated.
+        continue-on-error: true
+        run: uv run python tools/checks/check_routes_capability_gate.py
+
+      - name: Feature flag debt gate (check_feature_flag_debt)
+        # 121 expired / 2 без owner-expires: требуются metadata в реестре,
+        # поэтому дольше остальных остаётся warn-only.
+        continue-on-error: true
+        run: uv run python tools/checks/check_feature_flag_debt.py
+
   # ─── Mutation score gate (ADR-0452) ──────────────────────────────────
   # Вынесен в ОТДЕЛЬНЫЙ job (аудит 2026-11-18). Причина: полный прогон
   # мутаций занимает ЧАСЫ, а шаг внутри job'а `lint` жил с общим
