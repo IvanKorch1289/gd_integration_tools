@@ -65,14 +65,14 @@ class Pipeline:
             invariant в начале ``execute()`` и валит с
             :class:`TenantContextRequiredError` если tenant_id
             отсутствует.
-        route_overrides: — per-route override settings
+        route_overrides: per-route override settings
             (``pool_size``, ``max_message_size``, ``message_timeout_s``).
             Устанавливаются через ``RouteBuilder.with_pool_size()`` и т.п.
             (см. ``dsl/builders/base/config_mixin.py``). Читаются handlers
             (ws_handler, grpc_server, graphql) для override стандартных
             settings (``WSSettings``, ``GRPCSettings``, ``GraphQLSettings``).
             Дефолт — пустой dict (handlers используют settings defaults).
-        security: — кортеж ``requires_permission`` из
+        security: кортеж ``requires_permission`` из
             ``route.toml [security]``. Непустое значение активирует
             enforcement в :class:`src.backend.dsl.service.DslService.dispatch`
             через :func:`src.backend.services.routes.route_authz.check_route_permission`.

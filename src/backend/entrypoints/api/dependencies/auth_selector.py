@@ -7,7 +7,7 @@
 переведены на ``src.backend.core.auth.gateway`` или
 ``src.backend.core.auth.auth_selector``.
 
-Issue: — downward layer violation ``core/auth/gateway.py →
+Issue: downward layer violation ``core/auth/gateway.py →
 entrypoints/api/dependencies/auth_selector``. Resolved by relocating
 implementation to core.
 

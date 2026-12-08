@@ -78,9 +78,9 @@ class TemporalClientFactory:
             tls: dict с TLS config или None.
             recycle_seconds: TTL client'а.
             pki_backend/pki_role/pki_common_name/pki_ttl: PKI параметры.
-            deployment_name: — имя deployment для Worker Versioning.
-            build_id: — Build ID этой версии worker.
-            use_versioning: — включить Worker Versioning
+            deployment_name: имя deployment для Worker Versioning.
+            build_id: Build ID этой версии worker.
+            use_versioning: включить Worker Versioning
                 (см. core.config.features.temporal_worker_versioning_enabled).
                 Default False — backward-compat; опт-ин через explicit
                 factory-args или settings.

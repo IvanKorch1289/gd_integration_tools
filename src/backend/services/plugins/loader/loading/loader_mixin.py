@@ -49,7 +49,7 @@ class LoaderMixin(_LoadingProtocol):
             blocked: Имена плагинов, которые compat-чекер забраковал.
             parse_failures: Mapping ``manifest_path → ошибка`` парсинга,
                 переданный из discover_and_load.
-            cycle_blocked: — имена плагинов, попавших в
+            cycle_blocked: имена плагинов, попавших в
                 цикл зависимостей; помечаются ``status="failed"`` с
                 ``reason=cycle_reason`` до import_module.
             cycle_reason: Текст причины для cycle_blocked плагинов.

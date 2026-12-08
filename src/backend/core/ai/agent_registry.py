@@ -98,7 +98,7 @@ class AgentRegistry:
 
         Raises:
             ValueError: TOML syntax error или missing required fields.
-            NotImplementedError: — полная реализация.
+            NotImplementedError: полная реализация.
 
         """
         import tomllib

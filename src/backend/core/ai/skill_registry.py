@@ -177,7 +177,7 @@ class SkillRegistry:
             ``typing.get_type_hints``.
 
         Raises:
-            NotImplementedError: — bridge с existing registry.
+            NotImplementedError: bridge с existing registry.
 
         """
         del func

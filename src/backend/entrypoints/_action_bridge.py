@@ -103,14 +103,14 @@ async def dispatch_action_or_dsl(
         idempotency_key: Ключ идемпотентности (если транспорт его передаёт).
         attributes: Произвольные атрибуты транспорта (sync_id, client_id,
             event_type и т.п.) — попадут в ``DispatchContext.attributes``.
-        principal: — идентификатор текущего principal'а для
+        principal: идентификатор текущего principal'а для
             DSL-fallback path (``DslService.dispatch`` →
             ``check_route_permission``). Если не задан (по умолчанию
             ``""``) — downstream трактует как ``"anonymous"`` и
             protected routes fail-closed (403). Backward-compat
             preserved: callers, которые не передают principal, получают
             ту же семантику, что раньше.
-        permissions: — кортеж permissions principal'а для
+        permissions: кортеж permissions principal'а для
             DSL-fallback path. Используется
             ``check_route_permission`` при enforce
             ``route.toml [security] requires_permission``.

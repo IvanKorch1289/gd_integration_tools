@@ -207,7 +207,7 @@ class EventBus:
 
         Raises:
             EventSchemaValidationError: If schema validation fails.
-            QuotaExceeded: — если rate limit exceeded (1000 msg/min per channel).
+            QuotaExceeded: если rate limit exceeded (1000 msg/min per channel).
 
         """
         # Rate limit check

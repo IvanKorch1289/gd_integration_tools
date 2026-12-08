@@ -100,7 +100,7 @@ class SmartSessionManager:
             cooldown_seconds: Длительность open-state.
             lag_budget_bytes: Макс. допустимый replication lag в байтах.
             lag_check_interval_seconds: Интервал проверки lag.
-            use_breaker_facade: — если True, использовать
+            use_breaker_facade: если True, использовать
                 :class:`ReplicaFailoverBreaker` из unified facade.
                 Если False — legacy manual counter (backward-compat).
 

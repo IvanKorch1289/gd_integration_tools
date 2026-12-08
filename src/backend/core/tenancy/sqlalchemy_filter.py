@@ -174,7 +174,7 @@ _TENANT_AWARE_CLASSES: set[type[Any]] = set()
 
 #: Имена tenant-aware таблиц, discovered по колонке ``tenant_id`` в
 #: metadata (ADR-0393). Наполняется событием ``Table.after_parent_attach``
-#: — срабатывает в момент создания таблицы, независимо от того,
+#: срабатывает в момент создания таблицы, независимо от того,
 #: сконфигурирован ли mapper.
 _TENANT_AWARE_TABLES: set[str] = set()
 

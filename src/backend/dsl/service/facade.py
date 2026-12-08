@@ -41,7 +41,7 @@ class DslService:
 
         Raises:
             RouteDisabledError: Маршрут заблокирован feature-флагом.
-            RoutePermissionDeniedError: — маршрут декларирует
+            RoutePermissionDeniedError: маршрут декларирует
                 ``requires_permission`` в ``route.toml [security]``, но
                 principal не прошёл :func:`check_route_permission`.
             KeyError: Маршрут не зарегистрирован.

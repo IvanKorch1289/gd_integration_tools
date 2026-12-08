@@ -19,9 +19,6 @@ Migration path (P1-#1):
 - ``from src.backend.core.X import Y`` (for X in {auth, config, ...}) →
   add to this facade's ``__all__`` → use ``from src.backend.core.api import Y``.
 - If Y is in ``src.backend.sdk``, prefer SDK import (less overhead).
-
-History:
-  pattern) to avoid circular dependencies.
 """
 
 from __future__ import annotations

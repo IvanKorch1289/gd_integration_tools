@@ -181,7 +181,7 @@ class CircuitBreakerMiddleware:
             app: ASGI-приложение.
             default_policy: Политика по умолчанию для всех routes.
             route_policies: Словарь prefix → BreakerPolicy для per-route конфигурации.
-            use_breaker_registry: — if True, use
+            use_breaker_registry: if True, use
                 BreakerPolicyAdapter (state in BreakerRegistry, multi-pod
                 safe via Redis UOW). If False or None, use SlidingWindowBreaker.
                 Default None = read feature flag.

@@ -138,7 +138,7 @@ class PollCDCBackend(CDCSource):
         :param batch_size: максимальное число записей за один poll.
         :param feed: опциональный async iter dict'ов для test/dev mode
             (in-memory event injection без БД).
-        :param sql_executor: — optional callable для polling
+        :param sql_executor: optional callable для polling
             mode. Принимает ``(sql: str, params: list)`` и возвращает list of
             dicts (rows). Если None — polling mode не реализован (ADR-0384).
         :param table: имя таблицы для polling. Если None — используется
