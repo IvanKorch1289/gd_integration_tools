@@ -189,7 +189,7 @@ def _summary(checks: dict[str, bool]) -> None:
             "[bold]Next steps:[/bold]\n"
             "  1. Прочитай [cyan]AGENTS.md[/cyan] и [cyan]docs/PROJECT_PLAN.md[/cyan].\n"
             "  2. Посмотри [cyan]docs/tutorials/15_dependency_injection.md[/cyan]\n"
-            "     для DI DSL (S40).\n"
+            "     для DI DSL.\n"
             "  3. Попробуй:\n"
             "     • [cyan]make lsp-server[/cyan] (DSL LSP для VS Code)\n"
             "     • [cyan]make doctor[/cyan] (повторный health check)\n"

@@ -179,7 +179,7 @@
     "file": "src/backend/core/security/authorization_gateway/__init__.py",
     "full_call": "authz_check_engine_failed_total.labels(engine='casbin')",
     "label": "engine",
-    "line": 291,
+    "line": 294,
     "reason": "label 'engine' — verify cardinality. If high (per-tenant, per-user), move to traces/logs.",
     "severity": "WARNING"
   },
@@ -187,7 +187,7 @@
     "file": "src/backend/core/security/authorization_gateway/__init__.py",
     "full_call": "authz_check_engine_failed_total.labels(engine='opa')",
     "label": "engine",
-    "line": 302,
+    "line": 305,
     "reason": "label 'engine' — verify cardinality. If high (per-tenant, per-user), move to traces/logs.",
     "severity": "WARNING"
   },

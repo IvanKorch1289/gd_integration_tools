@@ -360,7 +360,7 @@
     "annotation": "str | None",
     "arg": "tenant_id",
     "file": "src/backend/core/ai/gateway/gateway.py",
-    "line": 116,
+    "line": 118,
     "qualified_name": "AIGateway.get_policy"
   },
   {

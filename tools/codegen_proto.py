@@ -166,10 +166,7 @@ def _build_proto_file_for_group(group: _ServiceGroup) -> _ProtoBuildResult:
             ProtoService(
                 name=f"{group.service.capitalize()}AutoService",
                 rpcs=rpcs,
-                comment=(
-                    f"Авто-сгенерированный сервис для домена '{group.service}' "
-                    f"(см. docs/PROJECT_PLAN.md)."
-                ),
+                comment=f"Авто-сгенерированный сервис для домена '{group.service}'.",
             )
         ]
         if rpcs

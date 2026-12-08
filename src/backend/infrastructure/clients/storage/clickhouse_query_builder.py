@@ -149,8 +149,7 @@ class ClickHouseQueryBuilder:
             Self for chaining.
 
         Raises:
-            ValueError: Если ``name`` — не валидный SQL-идентификатор
-                .
+            ValueError: Если ``name`` — не валидный SQL-идентификатор.
 
         """
         validate_identifier(name, context="clickhouse_query_builder.cte.name")
@@ -206,8 +205,7 @@ class ClickHouseQueryBuilder:
             Self for chaining.
 
         Raises:
-            ValueError: Если колонка — не валидный SQL-идентификатор
-                .
+            ValueError: Если колонка — не валидный SQL-идентификатор.
 
         """
         # GROUP BY попадает в SQL через f-string
