@@ -22,7 +22,7 @@ if TYPE_CHECKING:
 
 
 class BankingScriptsMixin:
-    """banking AI + script execution (kyc_aml / antifraud / credit / customer / appeal / tx / findoc + script_* методы) для ``RouteBuilder``. extraction."""
+    """banking AI + script execution для ``RouteBuilder`` (kyc_aml, antifraud, credit, customer, appeal, tx, findoc + script_*)."""
 
     __slots__ = ()
 
@@ -88,6 +88,30 @@ class BankingScriptsMixin:
             FinDocOcrLlmProcessor(doc_type=doc_type)
         )
 
+    def _script(
+        self,
+        code: str,
+        language: str,
+        *,
+        timeout_seconds: float,
+        env: dict[str, str] | None,
+        allowed_languages: list[str] | None,
+    ) -> RouteBuilder:
+        """Общий каркас script_*-шагов: один ScriptRunnerProcessor с языком."""
+        from src.backend.dsl.engine.processors.script_runner import (
+            ScriptRunnerProcessor,
+        )
+
+        return self._add(  # type: ignore[attr-defined]
+            ScriptRunnerProcessor(
+                language=language,
+                code=code,
+                timeout_seconds=timeout_seconds,
+                env=env,
+                allowed_languages=allowed_languages,
+            )
+        )
+
     def script_python(
         self,
         code: str,
@@ -101,18 +125,12 @@ class BankingScriptsMixin:
         Результат пишется в exchange body как
         ``{"stdout", "stderr", "exit_code", "language"}``.
         """
-        from src.backend.dsl.engine.processors.script_runner import (
-            ScriptRunnerProcessor,
-        )
-
-        return self._add(  # type: ignore[attr-defined]
-            ScriptRunnerProcessor(
-                language="python",
-                code=code,
-                timeout_seconds=timeout_seconds,
-                env=env,
-                allowed_languages=allowed_languages,
-            )
+        return self._script(
+            code,
+            "python",
+            timeout_seconds=timeout_seconds,
+            env=env,
+            allowed_languages=allowed_languages,
         )
 
     def script_node(
@@ -124,18 +142,12 @@ class BankingScriptsMixin:
         allowed_languages: list[str] | None = None,
     ) -> RouteBuilder:
         """Выполнить inline Node.js-код (требует ``node`` в PATH)."""
-        from src.backend.dsl.engine.processors.script_runner import (
-            ScriptRunnerProcessor,
-        )
-
-        return self._add(  # type: ignore[attr-defined]
-            ScriptRunnerProcessor(
-                language="node",
-                code=code,
-                timeout_seconds=timeout_seconds,
-                env=env,
-                allowed_languages=allowed_languages,
-            )
+        return self._script(
+            code,
+            "node",
+            timeout_seconds=timeout_seconds,
+            env=env,
+            allowed_languages=allowed_languages,
         )
 
     def script_ruby(
@@ -147,18 +159,12 @@ class BankingScriptsMixin:
         allowed_languages: list[str] | None = None,
     ) -> RouteBuilder:
         """Выполнить inline Ruby-код (требует ``ruby`` в PATH)."""
-        from src.backend.dsl.engine.processors.script_runner import (
-            ScriptRunnerProcessor,
-        )
-
-        return self._add(  # type: ignore[attr-defined]
-            ScriptRunnerProcessor(
-                language="ruby",
-                code=code,
-                timeout_seconds=timeout_seconds,
-                env=env,
-                allowed_languages=allowed_languages,
-            )
+        return self._script(
+            code,
+            "ruby",
+            timeout_seconds=timeout_seconds,
+            env=env,
+            allowed_languages=allowed_languages,
         )
 
     def script_shell(
@@ -170,16 +176,10 @@ class BankingScriptsMixin:
         allowed_languages: list[str] | None = None,
     ) -> RouteBuilder:
         """Выполнить shell-скрипт через ``/bin/sh`` (whitelist рекомендуется)."""
-        from src.backend.dsl.engine.processors.script_runner import (
-            ScriptRunnerProcessor,
-        )
-
-        return self._add(  # type: ignore[attr-defined]
-            ScriptRunnerProcessor(
-                language="shell",
-                code=code,
-                timeout_seconds=timeout_seconds,
-                env=env,
-                allowed_languages=allowed_languages,
-            )
+        return self._script(
+            code,
+            "shell",
+            timeout_seconds=timeout_seconds,
+            env=env,
+            allowed_languages=allowed_languages,
         )
