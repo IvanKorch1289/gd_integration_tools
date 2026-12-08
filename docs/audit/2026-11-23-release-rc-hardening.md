@@ -2287,3 +2287,56 @@ lock-файл не тронуты.
 Каждый пункт — отдельный коммит, ``git revert <sha>`` точечно; вся волна —
 revert диапазона в обратном порядке. Поведенческие изменения runtime: два
 ранее мёртвых шага (``rerank``, ``notify_cascade``) стали конструктуруемыми.
+
+## Волна улучшений 3: ai_mcp, O14 InvocationMode, O18 TenantSLO/Quotas (2026-12-08)
+
+Worktree ``/tmp/wt_plan3``, ветка ``plan/improvements-wave-3``, база
+``6896cf472``.
+
+### 1) SHA до / после
+
+| | SHA |
+|---|---|
+| ``master`` до | ``6896cf472`` |
+| ``plan/improvements-wave-3`` | 6 коммитов: ``c9d50ebf6`` … ``docs(mcp)`` |
+| ``master`` после | fast-forward до вершины ветки |
+
+### 2) Что сделано
+
+| Коммит | Содержание |
+|---|---|
+| ``c9d50ebf6`` | ai_mcp дедуплицирован через ``_common`` (96 → 40 строк): уникальности сведены к ``label="AI"`` (не выводится из capitalize) и ``null_is_error=True`` (None-dispatch → ``action_returned_null``). Попутно закрыт дефект: ``ActionCommandMetaSchema`` (extra=ignore) молча отбрасывала ``namespace`` из meta всех namespace-модулей — поле добавлено опционально (default None); pin-тест красный на старом коде |
+| ``490703c18`` | O14: теневой ``InvocationMode`` в ``services/execution/invoker/types.py`` (значения ``async_api``/``async_queue``) заменён реэкспортом канонического (``async-api``/``async-queue``): запрос с теневым членом проваливался мимо всех веток ``Invoker.invoke`` (нет default) и молча возвращал None. Пользователей теневых значений в репо нет (ревью: grep пуст). 7 тестов (identity + все 6 значений), красные на старом коде |
+| ``5d7c88f3a`` | O18 (вариант C матрицы обзора): ``ExecutionPolicy.tenant_scoped`` docstring честно раскрывает, что ``tenant_id`` — маркер (идентификатор не хранится, поля/читателей нет; тенант — через TenantContext). ``TenantSLO.for_tenant`` и ``QuotasService`` уже раскрыты (default-only SLO; raising-stub с NoOpBillingFacade); per-tenant overrides и billing-интеграция — решение владельца. Реальные per-tenant квоты существуют: ``QuotaTracker`` (Redis) |
+| метрики + docstring | README 26 358 тестов (+9); docstring ``_common`` актуализирован по ревью |
+
+### 3) Тесты и коды выхода
+
+- Затронутые наборы: mcp+execution+tenancy 427 passed; grep-набор потребителей
+  ActionCommandSchema 192 passed; 3 падения
+  ``tests/integration/ai/test_agent_tool_authorization.py`` предсуществуют
+  на чистом дереве (проверено git stash).
+- Гейты (read_gates, 14) — все exit 0. Ruff/mypy: изменённые файлы чисты,
+  mypy-дельта против master — 0 (13 предсуществующих ошибок в чужих файлах,
+  package mode).
+- Независимое ревью read-only: **MAJOR = 0**, MINOR = 1 (устаревший
+  docstring ``_common``, исправлен), INFO — эквивалентность ai_mcp
+  подтверждена построчно; влияние поля ``namespace`` на сериализацию
+  отсутствует (строгих snapshot-потребителей meta нет); wire-формат
+  invoker не менялся.
+
+### 4) Влияние на безопасность
+
+Authz-gate MCP не менялся. Новое поле meta — опциональное (None),
+обратно-совместимо. Публичные значения enum меняются только у мёртвого
+теневого пути (пользователей нет).
+
+### 5) Что не проверено и почему
+
+- Реальная интеграция billing-квот (QuotasService) — решение владельца,
+  требует внешнего backend.
+
+### 6) План откката
+
+Точечный ``git revert`` по коммитам; поведенческие изменения: MCP meta
+теперь сохраняет namespace; теневой enum возвращает канонические значения.
