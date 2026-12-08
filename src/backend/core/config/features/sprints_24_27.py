@@ -86,11 +86,12 @@ class Sprints2427Flags(BaseSettings):
             "(ADR-NEW-19). "
             "При True все LLM-вызовы проходят через AIGateway.invoke() pipeline "
             "(policy_resolve → sanitize → guards → render → invoke_llm → "
-            "output_guards → output_sanitize → audit → cost). При False — "
-            "только dev-fallback гибридного адаптера (с warning); "
-            "AIGateway.invoke и production бросают "
-            "AIGatewayEnforcementRequiredError. "
-            "default-ON: все callsites обёрнуты."
+            "output_guards → output_sanitize → audit → cost). При False "
+            "AIGateway.invoke() и production-wiring бросают "
+            "AIGatewayEnforcementRequiredError; гибридный адаптер уходит в "
+            "dev-fallback (с warning); DSL-шаг .llm_call идёт legacy-путём "
+            "напрямую в AI-агент сервис — без policy/sanitize/cost pipeline. "
+            "default-ON: основные callsites обёрнуты."
         ),
     )
 

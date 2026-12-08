@@ -60,9 +60,11 @@ class AIGateway(EnforcedInvokeMixin, PipelineStepsMixin):
 
     Pass-through (scaffold)
     -----------------------
-    При :data:`feature_flags.ai_gateway_enforce = False` (default) метод
+    При :data:`feature_flags.ai_gateway_enforce = False` (default True) метод
     :meth:`invoke` бросает ``AIGatewayEnforcementRequiredError`` —
-    silent pass-through запрещён.
+    silent pass-through запрещён. Исключение — DSL-шаг ``.llm_call``
+    (:class:`LLMCallProcessor`): при ``False`` он идёт legacy-путём напрямую
+    в AI-агент, минуя pipeline.
 
     Шаги pipeline реализованы в mixins:
     * ``PipelineStepsMixin`` — sanitizers, guards, render, cost_track
