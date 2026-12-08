@@ -2150,3 +2150,76 @@ YAML-spec — существующее поведение, вынесено вл
 O14–O28 — перечень в отчёте (раздел 12). Новые в этой волне: O25 (ARC/D-AGENTS
 идентификаторы без документа-цели), O26 (round-trip разрыв ``sink_publish``),
 O27 (``secret_key`` в ``to_spec``), O28 (layer-долг 58 — честная цифра).
+
+
+## Волна улучшений по плану: CI-гейты, материализатор blueprint'ов, round-trip (2026-12-08)
+
+Исполнение приоритизированного плана (топ-5) тремя потоками: CI, DSL-воркфлоу,
+читаемость. Подробности — `docs/analysis/2026-12-07-readability-review.md`
+(раздел 10) и план-сводка ниже.
+
+### 1) SHA до / после
+
+| | SHA |
+|---|---|
+| ``master`` до | ``fc4a3b3a4`` |
+| ``plan/improvements-wave-1``, код | ``10b0c6f48`` (9 коммитов) |
+| ``master`` после | fast-forward до ``10b0c6f48`` |
+
+### 2) Что сделано
+
+| Коммит | Поток | Содержание |
+|---|---|---|
+| ``71f0ecffd`` | CI | ``ai-pr-review.yml``: один полный прогон тестов вместо двух (Run tests дублировал Check coverage delta); удалены шаги с фиктивным комментарием-ревью «All checks completed» |
+| ``e1c37b587`` | CI | 6 гейтов вне CI подключены в ``lint.yml`` warn-first (``continue-on-error``): check_routebuilder_mro, dsl_complexity, check_dsl_processors_imports, check_no_high_cardinality_metrics, check_routes_capability_gate, check_feature_flag_debt — все локально exit 0 |
+| ``a6cba5932`` | CI | ночной ``pre-prod-nightly.yml`` (cron 05:00, без коллизий): 36 проверок ``pre_prod_check.py --skip-optional``; ``--dry-run`` не использован — он только печатает список без исполнения |
+| ``4a67adc4a`` | DSL | ``RouteBuilder.sink_publish(kind, config)`` — закрывает разрыв round-trip O26: ``to_spec`` эмитил ключ, который нельзя было собрать; 3 теста (красные до метода) |
+| ``69e9cfabe`` | DSL | материализатор ``instantiate(spec, params)``: подстановка ``${blueprint.*}``, ``to.response`` → response-binding, сборка штатным лоадером. Дрейф имён шагов 26 → 17 (validate_request→schema_validate ×4, ml_inference→ml_predict, rag_rerank→rerank, sink_publish стал реальным). Рэтчет-тест исполняемости библиотеки: **0/19** — у всех файлов расходятся и параметры шагов (sanitize_pii/target, transform/set, call_function/to, parallel/timeout_ms, choice-ветки, saga.steps, …); инвентарь в тесте, новый дрейф падает проверкой. После фиксов ревью — **1/19**: request_reply_async собирается end-to-end |
+| ``7518f7fbf`` | DSL | ``Pipeline.to_dict``: WARN с числом и именами классов вместо молчаливой потери процессоров без ``to_spec`` |
+| ``9a9555162`` | читаемость | 9 поведенческих тестов PIIMask/PIIUnmask (кластер с нулевым покрытием, перед будущей дедупликацией): маскировка в target/in-place по dot-path, pass-through при недоступном токенайзере, strict-режим unmask |
+| ``c636ee863`` | — | регенерация ``builders/base.pyi`` (sink_publish; гейт gen-dsl-stubs) и блока метрик README |
+| ``10b0c6f48`` | DSL | по ревью: колл-сайт ``pii_mask`` на реальный контракт ``PIITokenizer`` (PIIPolicy; тесты красные на старом коде) — маскировка PII заработала впервые; kafka-``sink_publish`` трёх blueprint'ов → ``sink_mq``; рэтчет 0/19 → 1/19 |
+
+Отклонение от плана: план предполагал «каждый blueprint инстанцируется» —
+проверка материализатором показала, что дрейф глубже имён (параметры шагов
+расходятся во всех 19 файлах). Исполняемость библиотеки зафиксирована
+рэтчетом 0/19 с инвентарём причин; параметрический ремонт — следующая волна.
+
+### 3) Тесты и коды выхода
+
+- Затронутые наборы: dsl-дерево 5 610 passed / 1 timing-чейн OCR-deadline под
+  нагрузкой (standalone 20 passed стабильно); round_trip+services+engine 3 118
+  passed; blueprints+builders 102 passed; agent_dsl 193 passed.
+- Гейты (``c636ee863``): ruff check/format, check_layers (0 новых, debt 58),
+  deadline --strict, compat, streamlit, docstrings, except, v11-artefacts,
+  python3-syntax, secrets, sprint-health, gen-dsl-stubs, readme-metrics — все
+  exit 0. Новые CI-workflows валидированы YAML-парсером; ночной прогон —
+  впервые выполнит 36 проверок в CI (до слияния локально не гнался целиком).
+- Повторное независимое ревью: **MAJOR = 1, MINOR = 1, INFO = 4**; оба
+  исправлены (``10b0c6f48``), повторных замечаний нет. MAJOR — предсуществующий
+  дефект, вскрытый ревью: ``pii_mask`` вызывал ``mask_reversible(text,
+  language=...)`` против реального контракта ``(text, policy, ...)`` — маскировка
+  PII никогда не работала (silent pass-through); починено построением
+  ``PIIPolicy`` как в ``facade_pii``, тесты переведены на реальный контракт
+  (красные на старом коде). MINOR — kafka-шаги трёх blueprint'ов переписаны с
+  несуществующего ``sink_publish {sink_kind: kafka}`` на реальный ``sink_mq``.
+
+### 4) Влияние на безопасность
+
+Новых внешних интерфейсов нет; ``sink_publish`` — обёртка существующего
+процессора (kind-allowlist фабрики, fail-fast). Workflow несут
+``permissions: contents: read``. Секреты не тронуты.
+
+### 5) Что не проверено и почему
+
+- Ночные workflow и warn-first гейты не выполнялись в реальном GitHub Actions
+  (нет доступа к раннерам) — валидация синтаксисом и локальными прогонами тех
+  же команд.
+- Параметрический дрейф blueprint'ов (19/19) не чинился — отдельная волна;
+  инвентарь заморожен рэтчетом.
+
+### 6) План откката
+
+Каждый пункт — отдельный коммит, ``git revert <sha>`` точечно; вся волна —
+revert ``fc4a3b3a4..10b0c6f48`` в обратном порядке. Поведенческих изменений
+runtime нет, кроме WARN-лога ``to_dict`` (шум, не семантика).
