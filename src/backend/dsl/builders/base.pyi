@@ -2975,6 +2975,18 @@ class RouteBuilder:
         """Camel-style fluent для публикации в MQTT-брокер."""
         ...
 
+    def sink_publish(
+        self,
+        kind: str,
+        config: Union[dict[str, Any], None] = ...,
+        *,
+        payload_property: Union[str, None] = ...,
+        result_property: str = ...,
+        name: Union[str, None] = ...,
+    ) -> RouteBuilder:
+        """Опубликовать payload в обобщённый sink: kind + config фабрики."""
+        ...
+
     def sink_s3(
         self,
         *,
