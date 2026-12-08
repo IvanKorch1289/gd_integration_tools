@@ -95,3 +95,16 @@ class HttpCallProcessor(BaseProcessor):
 
         except Exception as exc:
             exchange.fail(f"HTTP {self._method} {url} failed: {exc}")
+
+    def to_spec(self) -> dict[str, Any] | None:
+        """Сериализовать шаг как ``{"http_call": {url, method, ...}}``."""
+        return {
+            "http_call": {
+                "url": self._url,
+                "method": self._method,
+                "headers": self._headers,
+                "auth_token": self._auth_token,
+                "timeout": self._timeout,
+                "result_property": self._result_property,
+            }
+        }

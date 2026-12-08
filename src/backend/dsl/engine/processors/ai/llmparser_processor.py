@@ -49,3 +49,13 @@ class LLMParserProcessor(BaseProcessor):
                 exchange.fail(f"LLM output schema validation failed: {exc}")
                 return
         exchange.in_message.set_body(parsed)
+
+    def to_spec(self) -> dict[str, Any] | None:
+        """Сериализовать шаг как ``{"parse_llm_output": {}}``.
+
+        ``schema`` (Pydantic-класс) не сериализуется — при его наличии
+        шаг в round-trip не участвует (возврат ``None``).
+        """
+        if self._schema is not None:
+            return None
+        return {"parse_llm_output": {}}

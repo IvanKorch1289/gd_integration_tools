@@ -28,3 +28,7 @@ class RestorePIIProcessor(BaseProcessor):
         exchange.in_message.set_body(body)
         exchange.properties.pop("_pii_mapping", None)
         exchange.properties.pop("_pii_original", None)
+
+    def to_spec(self) -> dict[str, Any] | None:
+        """Сериализовать шаг как ``{"restore_pii": {}}``."""
+        return {"restore_pii": {}}

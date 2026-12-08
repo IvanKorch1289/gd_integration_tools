@@ -86,6 +86,20 @@ class ExposeProxyProcessor(BaseProcessor):
         exchange.in_message.headers = self._spec.header_policy.apply(headers)
         exchange.set_property("_proxy_inbound", self._spec)
 
+    def to_spec(self) -> dict[str, Any] | None:
+        """Сериализовать шаг как ``{"expose_proxy": {src, methods}}``.
+
+        ``header_policy`` (объект) сериализуется только в default-форме —
+        кастомная политика возвращает ``None``.
+        """
+        methods = list(self._spec.methods) or None
+        return {
+            "expose_proxy": {
+                "src": f"{self._spec.protocol}:{self._spec.address}",
+                "methods": methods,
+            }
+        }
+
 
 def _split_endpoint(raw: str) -> tuple[ProtocolLiteral, str]:
     if ":" not in raw:

@@ -208,3 +208,14 @@ class MLPredictProcessor(BaseProcessor):
                 exchange.set_property(self._output_property, None)
                 return
             exchange.fail(msg)
+
+    def to_spec(self) -> dict[str, Any] | None:
+        """Сериализовать шаг как ``{"ml_predict": {model, ...}}``."""
+        return {
+            "ml_predict": {
+                "model": self._model_endpoint,
+                "input_field": self._input_field,
+                "output_property": self._output_property,
+                "model_type": self._model_type,
+            }
+        }

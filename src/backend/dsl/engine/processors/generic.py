@@ -261,6 +261,10 @@ class SchemaValidateProcessor(BaseProcessor):
             if missing:
                 raise ValueError(f"Missing required fields: {missing}")
 
+    def to_spec(self) -> dict[str, Any] | None:
+        """Сериализовать шаг как ``{"schema_validate": {schema}}``."""
+        return {"schema_validate": {"schema": self.schema}}
+
 
 class AbTestRouterProcessor(BaseProcessor):
     """Стабильная маршрутизация X% трафика на вариант B.

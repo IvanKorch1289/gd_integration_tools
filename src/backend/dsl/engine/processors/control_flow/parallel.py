@@ -218,6 +218,10 @@ class ParallelProcessor(BaseProcessor):
             ``{"parallel": {branches: {name: [...]}, strategy}}`` или ``None``.
 
         """
+        # Битая конфигурация (branches не dict) не сериализуется — None
+        # вместо AttributeError (конструктор конфигурацию не валидирует).
+        if not isinstance(self._branches, dict):
+            return None
         branches_spec: dict[str, list[dict[str, Any]]] = {}
         for name, procs in self._branches.items():
             sub = _serialize_sub(procs)

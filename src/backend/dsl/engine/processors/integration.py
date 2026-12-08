@@ -54,6 +54,16 @@ class EventPublishProcessor(BaseProcessor):
         event = type("PipelineEvent", (BaseModel,), data)()
         await bus.publish(self._channel, event)
 
+    def to_spec(self) -> dict[str, Any] | None:
+        """Сериализовать шаг как ``{"publish_event": {channel}}``.
+
+        ``event_factory`` (callable) не сериализуется — при его наличии
+        шаг в round-trip не участвует (возврат ``None``).
+        """
+        if self._event_factory is not None:
+            return None
+        return {"publish_event": {"channel": self._channel}}
+
 
 class MemoryLoadProcessor(BaseProcessor):
     """Загружает conversation + facts из AgentMemoryService."""

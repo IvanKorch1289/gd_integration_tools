@@ -223,6 +223,28 @@ class ForwardToProcessor(BaseProcessor):
                 stream=self._spec.target, message=payload, headers=headers
             )
 
+    def to_spec(self) -> dict[str, Any] | None:
+        """Сериализовать шаг как ``{"forward_to": {dst, ...}}``.
+
+        ``header_policy`` (объект) сериализуется только в default-форме —
+        кастомная политика возвращает ``None``.
+        """
+        spec = self._spec
+        sep = (
+            ":"
+            if spec.protocol in {"kafka", "rabbit", "redis", "grpc", "soap"}
+            else "://"
+        )
+        dst = f"{spec.protocol}{sep}{spec.target}"
+        return {
+            "forward_to": {
+                "dst": dst,
+                "pass_headers": spec.pass_headers,
+                "rewrite_path": spec.rewrite_path,
+                "timeout": spec.timeout_s,
+            }
+        }
+
 
 def _split_target(raw: str) -> tuple[str, str]:
     if "://" in raw:
