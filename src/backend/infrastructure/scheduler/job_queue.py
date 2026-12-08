@@ -91,7 +91,7 @@ class JobQueue:
             )
             logger.info("Задача %s поставлена по cron: %s", final_job_id, cron)
         elif delay is not None:
-            # ITER 9: use UTC-aware datetime. APScheduler timezone
+            # UTC-aware datetime: APScheduler timezone
             # config is settings.scheduler.timezone (default "UTC" per base.yml).
             # Mixing naive datetime with configured-tz scheduler causes off-by-hours
             # when local tz != scheduler tz. Use datetime.now(UTC) to match.

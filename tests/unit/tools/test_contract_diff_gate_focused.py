@@ -1,4 +1,4 @@
-"""Focused tests for ``tools/checks/contract_diff_gate`` (Wave OP-6)."""
+"""Focused tests for ``tools/checks/contract_diff_gate``."""
 
 from __future__ import annotations
 

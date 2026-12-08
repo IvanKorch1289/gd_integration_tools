@@ -1,4 +1,4 @@
-"""К5 (Wave K5/chaos-tests) — chaos для ``antivirus_chain``.
+"""Chaos для ``antivirus_chain``.
 
 3 сценария (parametrize): slow / error / disconnect.
 

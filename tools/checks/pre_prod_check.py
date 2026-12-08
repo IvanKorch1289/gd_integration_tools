@@ -82,7 +82,7 @@ class CheckResult:
     skip_reason: str = ""
     error_msg: str = ""
     warning: bool = False
-    """K-OPS-3: WARN (=partial-pass) — gate ещё не созрел, не блокирует."""
+    """WARN (=partial-pass) — gate ещё не созрел, не блокирует."""
 
 
 def _run_cmd(cmd: list[str], *, cwd: Path = ROOT) -> tuple[int, str, str]:

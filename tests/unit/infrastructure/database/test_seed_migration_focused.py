@@ -1,4 +1,4 @@
-"""Focused tests for OP-1 — initial seed migration (Wave OP).
+"""Focused tests for OP-1 — initial seed migration .
 
 Цель: подтвердить идемпотентность seed-миграции (admin user + default orderkinds)
 и безопасность downgrade.

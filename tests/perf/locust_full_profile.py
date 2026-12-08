@@ -1,4 +1,4 @@
-"""К5 (Wave K5/perf-gate) — расширенный locust-профиль.
+"""Расширенный locust-профиль.
 
 Имитирует более правдоподобный mix запросов: orders / health / admin-routes.
 

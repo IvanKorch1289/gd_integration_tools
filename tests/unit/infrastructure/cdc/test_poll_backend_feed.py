@@ -127,7 +127,7 @@ async def test_poll_cdc_close_sets_stopped() -> None:
 
 @pytest.mark.asyncio
 async def test_poll_cdc_polling_scaffold_no_events() -> None:
-    """Polling mode (scaffold) генерирует no events (Wave R3)."""
+    """Polling mode (scaffold) генерирует no events (отдельная итерация)."""
     backend = PollCDCBackend(profile="test", interval_s=0.01)
     events: list[CDCEvent] = []
 

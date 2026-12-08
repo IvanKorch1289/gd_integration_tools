@@ -1,4 +1,4 @@
-"""Chaos test for Saga double-fault scenario (Wave OP-4 / ADR-0296).
+"""Chaos test for Saga double-fault scenario (ADR-0296).
 
 Сценарий: payment-processing Saga где compensate-шаг сам падает.
 

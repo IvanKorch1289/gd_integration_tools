@@ -119,7 +119,7 @@ class ExternalDBObjectMeta(BaseModel):
     model_config = ConfigDict(
         frozen=True,
         arbitrary_types_allowed=True,
-        # ITER 19: model_config для ExternalDBObjectMeta. `schema` field
+        # model_config для ExternalDBObjectMeta. `schema` field
         # is canonical domain term (DB namespace) per ADR-2026-01. Using
         # `populate_by_name=True` + `validate_by_name=True` to allow access by
         # either the alias or the field name. The Pydantic UserWarning on

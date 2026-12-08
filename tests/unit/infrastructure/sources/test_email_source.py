@@ -7,7 +7,7 @@
 * совместимость EmailTriggerProcessor с парсенным IMAP-payload.
 
 Сетевая часть (IDLE/polling-loop) НЕ тестируется здесь — для неё нужен
-интеграционный тест с фейковым IMAP-сервером (отдельно, Wave R3).
+интеграционный тест с фейковым IMAP-сервером (отдельная итерация).
 """
 
 from __future__ import annotations

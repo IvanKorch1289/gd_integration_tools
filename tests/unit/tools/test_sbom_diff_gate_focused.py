@@ -1,4 +1,4 @@
-"""Focused tests for ``tools/checks/sbom_diff_gate`` (Wave OP-3)."""
+"""Focused tests for ``tools/checks/sbom_diff_gate``."""
 
 from __future__ import annotations
 

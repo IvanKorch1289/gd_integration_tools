@@ -185,8 +185,9 @@ src/frontend/streamlit_app/  ─►  src/backend/entrypoints/  ─►  src/backe
 - Secrets в коде, логах, коммитах (только через Vault);
 - PII в логах (`detect-secrets` в CI).
 - Координаты процесса в комментариях и docstring (номера спринтов, волн, циклов,
-  задач, `S.. W..`, `[wave:…]`) — история живёт в git, не в коде (D281; рэтчет —
-  `tests/unit/test_history_marker_ratchet.py`);
+  задач, `S.. W..`, `[wave:…]`, дефисные идентификаторы находок `S-30`/`S-L7-5`,
+  `ITER N`, «раунд N») — история живёт в git, не в коде (D281; рэтчет —
+  `tests/unit/test_history_marker_ratchet.py`; строгие правила — вне `tests/`);
 
 ### Обязательно
 - Type hints везде (Python 3.14+ синтаксис: `int | str`, generic `class Foo[T]`);

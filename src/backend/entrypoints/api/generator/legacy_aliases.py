@@ -111,7 +111,7 @@ async def _dispatch_with(
 _ALIASES: list[tuple[str, dict[str, str], list[str]]] = [
     # (path, handler_args, action_name, http_methods)
     # path : /api/v1/{resource}/{verb}[/{item_id}]
-    # ITER 15: action names aligned with actual CRUD registration
+    # Action names aligned with actual CRUD registration
     # (src/backend/dsl/service_dsl.py _CRUD_METHODS = ("add", "get", "update", "delete")).
     # Was: orders.list / orders.create (404 — not registered). Now: orders.get / orders.add.
     ("/orders/all/", {"action": "orders.get"}, ["GET"]),

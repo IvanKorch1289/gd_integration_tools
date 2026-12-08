@@ -1,4 +1,4 @@
-"""Unit-тесты ``tools/codegen_plugin.py`` (Wave K5/devx-codegen)."""
+"""Unit-тесты ``tools/codegen_plugin.py``."""
 
 from __future__ import annotations
 

@@ -1,4 +1,4 @@
-"""К5 (Wave K5/chaos-tests) — chaos для ``search_chain``.
+"""Chaos для ``search_chain``.
 
 3 сценария (parametrize): slow / error / disconnect.
 
