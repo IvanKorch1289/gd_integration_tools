@@ -51,7 +51,7 @@ from:
 
 steps:
   # 1. Validate request schema
-  - validate_request:
+  - schema_validate:
       schema:
         type: object
         properties:

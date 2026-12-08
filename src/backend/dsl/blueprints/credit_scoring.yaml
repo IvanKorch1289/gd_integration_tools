@@ -19,17 +19,17 @@ from:
     path: /api/v1/credit/${blueprint.route_id}
 
 steps:
-  - validate_request:
+  - schema_validate:
       schema:
         type: object
         required: [customer_id, amount]
   - http_call:
       url: "${bki.${blueprint.bki_provider}.url}/query/${body.customer_id}"
       to: body.bki_report
-  - ml_inference:
+  - ml_predict:
       model: "${blueprint.score_model}"
-      input: "${body.bki_report}"
-      to: body.score
+      input_field: body.bki_report
+      output_property: body.score
   - choice:
       when:
         - condition: "body.score >= ${blueprint.threshold_approve}"

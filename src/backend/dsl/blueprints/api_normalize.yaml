@@ -7,7 +7,7 @@
 #
 # Pipeline steps:
 #   1. get_setting — читает source/webhook URLs из конфигурации;
-#   2. proxy/validate_request — забирает данные и валидирует входной формат;
+#   2. proxy/schema_validate — забирает данные и валидирует входной формат;
 #   3. transform — нормализует payload к канонической форме;
 #   4. validate_response — Pydantic-проверка нормализованного объекта;
 #   5. crud_create — сохраняет в БД через универсальный CRUD-pass-through;
@@ -62,7 +62,7 @@ steps:
       to: body.webhook_url
 
   # 2. Валидировать входной запрос
-  - validate_request:
+  - schema_validate:
       schema:
         type: object
         properties:

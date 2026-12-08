@@ -23,7 +23,7 @@ steps:
       secret_setting: ${blueprint.hmac_secret_setting}
       algorithm: sha256
       on_invalid: fail
-  - validate_request:
+  - schema_validate:
       schema: { type: object, required: [event_type, payload] }
   - sink_publish:
       sink_kind: kafka

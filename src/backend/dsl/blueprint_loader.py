@@ -1,8 +1,11 @@
-"""Loader для R2 blueprint YAML-файлов.
+"""Loader и материализатор blueprint YAML-файлов.
 
 Сканирует ``src/backend/dsl/blueprints/*.yaml``, парсит manifest каждого
 blueprint и возвращает list[BlueprintSpec] для регистрации в
 :class:`ServiceDSLRegistry` или :class:`ProcessorRegistry`.
+:func:`instantiate` превращает blueprint в исполняемый
+:class:`~src.backend.dsl.engine.pipeline.Pipeline` подстановкой параметров
+и сборкой через YAML-лоадер.
 
 Контракт YAML файла blueprint::
 
@@ -24,6 +27,8 @@ blueprint и возвращает list[BlueprintSpec] для регистрац�
 
 from __future__ import annotations
 
+import re
+from collections.abc import Mapping
 from dataclasses import dataclass, field
 from pathlib import Path
 from typing import Any
@@ -37,6 +42,7 @@ __all__ = (
     "BlueprintParam",
     "BlueprintSpec",
     "discover_blueprints",
+    "instantiate",
     "load_blueprint",
 )
 
@@ -167,3 +173,82 @@ def discover_blueprints(
         except (ValueError, yaml.YAMLError) as exc:
             _logger.error("Failed to load blueprint %s: %s", yaml_path, exc)
     return specs
+
+
+_PLACEHOLDER_RX = re.compile(r"\$\{blueprint\.([A-Za-z_]\w*)\}")
+
+
+def _substitute(value: Any, params: Mapping[str, Any]) -> Any:
+    """Рекурсивно подставить ``${blueprint.<name>}`` в строках/dict/list.
+
+    Raises:
+        ValueError: Объявленный в тексте параметр не передан.
+    """
+    if isinstance(value, str):
+
+        def _repl(match: re.Match[str]) -> str:
+            name = match.group(1)
+            if name not in params:
+                raise ValueError(
+                    f"Blueprint parameter '{name}' referenced in YAML but not provided"
+                )
+            return str(params[name])
+
+        return _PLACEHOLDER_RX.sub(_repl, value)
+    if isinstance(value, dict):
+        return {k: _substitute(v, params) for k, v in value.items()}
+    if isinstance(value, list):
+        return [_substitute(v, params) for v in value]
+    return value
+
+
+def instantiate(spec: BlueprintSpec, params: Mapping[str, Any] | None = None) -> Any:
+    """Собрать :class:`Pipeline` из blueprint подстановкой параметров.
+
+    Раньше blueprint'ы были только документацией: loader парсил YAML, но
+    никто не строил Pipeline. ``instantiate`` подставляет значения
+    ``${blueprint.<name>}`` (required-параметры обязательны), приводит
+    ``to.response`` к формату response-binding лоадера и собирает маршрут
+    штатным :mod:`~src.backend.dsl.yaml_loader`.
+
+    Args:
+        spec: Blueprint из :func:`load_blueprint` / :func:`discover_blueprints`.
+            Файл не перечитывается — используются поля spec'а.
+        params: Значения параметров; отсутствующие required → ``ValueError``.
+
+    Returns:
+        Готовый ``Pipeline``.
+
+    Raises:
+        ValueError: Нет required-параметра, ссылка на неизвестный параметр
+            или неизвестный шаг (ругается YAML-лоадер).
+
+    """
+    from src.backend.dsl.yaml_loader import load_pipeline_from_yaml
+
+    provided = dict(params or {})
+    missing = [p.name for p in spec.params if p.required and p.name not in provided]
+    if missing:
+        raise ValueError(
+            f"Blueprint '{spec.name}' missing required params: {', '.join(missing)}"
+        )
+
+    build_spec: dict[str, Any] = {
+        "route_id": f"blueprint.{spec.name}",
+        "from": _substitute(spec.source, provided),
+        "steps": _substitute(list(spec.steps), provided),
+        "description": spec.description or None,
+    }
+    # Blueprint-форма ``to.response.{code, body}`` → response-binding лоадера
+    # (``{body, headers}``); HTTP-код фиксирует транспорт, binding — тело.
+    to = _substitute(spec.destination, provided)
+    response = to.get("response") if isinstance(to, dict) else None
+    if isinstance(response, dict) and ("body" in response or "headers" in response):
+        build_spec["to"] = {
+            "body": response.get("body", {}),
+            "headers": response.get("headers", {}),
+        }
+
+    return load_pipeline_from_yaml(
+        yaml.safe_dump(build_spec, allow_unicode=True, sort_keys=False)
+    )

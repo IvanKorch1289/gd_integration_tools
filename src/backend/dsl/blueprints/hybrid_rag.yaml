@@ -10,7 +10,6 @@ params:
   - { name: collection, type: string, required: true }
   - { name: query_field, type: string, required: false }
   - { name: top_k, type: number, required: false }
-  - { name: reranker_model, type: string, required: false }
   - { name: llm_model, type: string, required: true }
 
 from:
@@ -25,10 +24,9 @@ steps:
       query: ${body.query}
       top_k: ${blueprint.top_k}
       to: body.candidates
-  - rag_rerank:
-      model: ${blueprint.reranker_model}
-      input: body.candidates
-      to: body.context_top
+  - rerank:
+      documents_from: body.candidates
+      result_property: body.context_top
   - prompt_composer:
       template: |
         Контекст:

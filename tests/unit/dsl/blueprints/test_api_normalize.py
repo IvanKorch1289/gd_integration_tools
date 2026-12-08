@@ -62,7 +62,7 @@ def test_blueprint_steps_include_crud_pass_through(blueprint: dict[str, Any]) ->
 
     Reference-pattern обязан содержать минимум:
         * get_setting — чтение URL/secret из конфигурации;
-        * validate_request — входная валидация;
+        * schema_validate — входная валидация;
         * crud_create — собственно pass-through сохранение;
         * publish_event — оповещение Sink;
         * audit — фиксация в audit-журнале.
@@ -76,7 +76,7 @@ def test_blueprint_steps_include_crud_pass_through(blueprint: dict[str, Any]) ->
         step_keys.append(next(iter(step)))
     expected_subset = {
         "get_setting",
-        "validate_request",
+        "schema_validate",
         "crud_create",
         "publish_event",
         "audit",
