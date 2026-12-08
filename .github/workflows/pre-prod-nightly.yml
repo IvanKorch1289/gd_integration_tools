@@ -1,0 +1,62 @@
+name: pre-prod-nightly
+
+# Ночной pre-prod-check (план улучшений 2026-12-08, топ-5).
+# 36 блокирующих проверок из tools/checks/pre_prod_check.py запускал только
+# разработчик вручную (make/docs.mk). ``--dry-run`` не подходит: он лишь
+# печатает список gates, не исполняя их (pre_prod_check.py:846-857), —
+# ночной прогон в этом режиме не даёт сигнала. Поэтому запускаем реальные
+# проверки с ``--skip-optional`` (без внешних сетевых зависимостей:
+# pip-audit vulnerability DB, OWASP ZAP-контейнер); красный ночной run —
+# это сигнал, PR-путь workflow не блокирует.
+
+on:
+  schedule:
+    # 05:00 — не пересекается с chaos (04:00), ai-eval/perf (03:00),
+    # security (пн 03:00).
+    - cron: "0 5 * * *"
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: pre-prod-nightly
+  cancel-in-progress: true
+
+jobs:
+  pre-prod-check:
+    runs-on: ubuntu-latest
+    timeout-minutes: 90
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+
+      - name: Setup Python 3.14
+        uses: actions/setup-python@v6
+        with:
+          python-version: "3.14"
+
+      - name: Install uv
+        uses: astral-sh/setup-uv@v3
+        with:
+          enable-cache: true
+          cache-dependency-glob: "uv.lock"
+
+      - name: Sync deps
+        # Набор extras как у test.yml: coverage/mypy/линтеры нужны реальные
+        # пакеты, иначе проверки пройдут по «пакет не установлен».
+        run: >
+          uv sync --locked --extra sources-cdc --extra db_drivers
+          --extra workflow --extra dsl-extras-2 --extra mcp
+
+      - name: Run pre-prod-check (skip network-dependent)
+        run: uv run python tools/checks/pre_prod_check.py --skip-optional
+
+      - name: Upload report artifact
+        if: always()
+        uses: actions/upload-artifact@v7
+        with:
+          name: pre-prod-report
+          path: .pre-prod-baseline.json
+          if-no-files-found: ignore
+          retention-days: 14
