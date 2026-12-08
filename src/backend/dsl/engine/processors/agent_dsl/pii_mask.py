@@ -121,7 +121,18 @@ class PIIMaskProcessor(BaseAIProcessor):
             return
 
         try:
-            result = await tokenizer.mask_reversible(text, language=self.language)
+            # Контракт PIITokenizer.mask_reversible(text, policy, ...) —
+            # language/scope передаются внутри PIIPolicy (как в facade_pii).
+            # До 2026-12-08 шаг вызывал mask_reversible(text, language=...):
+            # TypeError → except → silent pass-through (маскировка не работала).
+            from src.backend.core.security.pii_tokenizer import PIIPolicy
+
+            policy = PIIPolicy(
+                name=f"dsl_pii_mask_{self.scope}",
+                language=self.language,
+                scope=self.scope,
+            )
+            result = await tokenizer.mask_reversible(text, policy)
         except Exception as exc:
             _logger.warning(
                 "%s: mask_reversible failed (%s) — pass-through", self.name, exc

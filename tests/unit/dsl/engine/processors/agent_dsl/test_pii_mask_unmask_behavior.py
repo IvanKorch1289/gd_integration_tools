@@ -21,14 +21,26 @@ class _FakeTokenizer:
     """Двойник PIITokenizer: детерминированная замена по префиксу."""
 
     def __init__(self) -> None:
-        self.mask_calls: list[tuple[str, str]] = []
+        self.mask_calls: list[tuple[str, Any]] = []
         self.unmask_calls: list[tuple[str, dict[str, str]]] = []
 
-    async def mask_reversible(self, text: str, *, language: str = "ru") -> Any:
-        """Заменяет каждое слово вида secret:* на токен (объект, как MaskResult)."""
-        from types import SimpleNamespace
+    async def mask_reversible(
+        self,
+        text: str,
+        policy: Any,
+        *,
+        tenant_id: str | None = None,
+        correlation_id: str | None = None,
+        persist_to_redis: bool = True,
+        require_capability: bool = False,
+    ) -> tuple[str, dict[str, str]]:
+        """Заменяет secret:* на токены; policy фиксируется (реальный контракт).
 
-        self.mask_calls.append((text, language))
+        Контракт сверяет с ``PIITokenizer.mask_reversible(text, policy, ...)``,
+        возвращающим ``tuple[str, TokenMap]``: тест вскрывает расхождение
+        сигнатуры, а не подтверждает удобную фиктивную.
+        """
+        self.mask_calls.append((text, policy))
         tokens: dict[str, str] = {}
         words = []
         for i, word in enumerate(text.split()):
@@ -38,9 +50,7 @@ class _FakeTokenizer:
                 words.append(token)
             else:
                 words.append(word)
-        return SimpleNamespace(
-            masked_text=" ".join(words), token_map=tokens, pii_detected=bool(tokens)
-        )
+        return " ".join(words), tokens
 
     async def unmask(self, text: str, token_map: dict[str, str]) -> str:
         """Возвращает подстановку токенов обратно."""
@@ -85,7 +95,10 @@ async def test_mask_replaces_pii_and_sets_token_map(context: ExecutionContext) -
     assert ex.in_message.body["keep"] == 1
     assert ex.get_property("pii_token_map") == {"<TOKEN_1>": "secret:7701234567"}
     assert ex.get_property("pii_detected") is True
-    assert tok.mask_calls == [("клиент secret:7701234567 платит", "ru")]
+    assert len(tok.mask_calls) == 1
+    assert tok.mask_calls[0][0] == "клиент secret:7701234567 платит"
+    assert tok.mask_calls[0][1].language == "ru"
+    assert tok.mask_calls[0][1].scope == "banking"
 
 
 @pytest.mark.asyncio

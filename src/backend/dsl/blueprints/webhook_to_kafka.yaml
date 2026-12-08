@@ -11,6 +11,7 @@ params:
   - { name: webhook_path, type: string, required: true }
   - { name: hmac_secret_setting, type: string, required: true }
   - { name: target_topic, type: string, required: true }
+  - { name: kafka_url, type: string, required: true }
 
 from:
   webhook:
@@ -25,11 +26,13 @@ steps:
       on_invalid: fail
   - schema_validate:
       schema: { type: object, required: [event_type, payload] }
-  - sink_publish:
-      sink_kind: kafka
+  - sink_mq:
+      broker: kafka
+      url: ${blueprint.kafka_url}
       topic: ${blueprint.target_topic}
-      key: ${body.event_type}
-      payload: ${body}
+      extra:
+        key: ${body.event_type}
+      payload_property: body
   - audit: { action: blueprint.webhook_to_kafka.received }
 
 to: { response: { code: 202, body: { status: queued } } }

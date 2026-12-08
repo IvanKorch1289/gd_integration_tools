@@ -82,7 +82,9 @@ def test_instantiate_unknown_step_reports_loader_error() -> None:
 #      call_function/to, http_call/to, parallel/timeout_ms, rag_query/collection,
 #      choice-ветки, saga.steps, db_query_external, policy).
 # Починка шага = удалить имя из множества ниже (тест покажет дельту).
-BASELINE_BUILDABLE: frozenset[str] = frozenset()
+# 2026-12-08: первый исполняемый blueprint — request_reply_async (schema_validate
+# + sink_mq); остальные 18 падают на дрейфе имён (17 шагов) или параметров.
+BASELINE_BUILDABLE: frozenset[str] = frozenset({"request_reply_async"})
 
 
 @pytest.mark.unit

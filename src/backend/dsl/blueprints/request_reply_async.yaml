@@ -12,6 +12,7 @@ tags: [eip, async, queue]
 params:
   - { name: route_id, type: string, required: true }
   - { name: queue, type: string, required: true }
+  - { name: broker_url, type: string, required: true }
   - { name: callback_url_field, type: string, required: false }
 
 from:
@@ -21,10 +22,11 @@ from:
 
 steps:
   - get_setting: { path: app.base_url, to: body.base_url }
-  - sink_publish:
-      sink_kind: kafka
+  - sink_mq:
+      broker: kafka
+      url: ${blueprint.broker_url}
       topic: ${blueprint.queue}
-      payload: ${body}
+      payload_property: body
   - audit: { action: blueprint.request_reply_async.queued }
 
 to:

@@ -7,6 +7,7 @@ description: "DLQ scan → filter → re-dispatch in target queue."
 tags: [resilience, dlq]
 
 params:
+  - { name: broker_url, type: string, required: true }
   - { name: route_id, type: string, required: true }
   - { name: source_dlq, type: string, required: true }
   - { name: target_queue, type: string, required: true }
@@ -30,10 +31,11 @@ steps:
   - for_each:
       list: body.eligible
       steps:
-        - sink_publish:
-            sink_kind: kafka
+        - sink_mq:
+            broker: kafka
+            url: ${blueprint.broker_url}
             topic: ${blueprint.target_queue}
-            payload: ${item}
+            payload_property: body.item
         - audit:
             action: blueprint.dlq_replay.requeued
             metadata_from: { dlq: blueprint.source_dlq, id: item.id }
