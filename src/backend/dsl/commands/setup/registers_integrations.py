@@ -1,276 +1,127 @@
 """Модуль регистрирует action-обработчики AI-сервисов, поиска и аналитики.
 Каждая функция ``_register_*`` лениво импортирует getter сервиса и
-добавляет его методы в ``action_handler_registry`` под своим префиксом:
-``ai`` и ``agent_memory`` (агент, память агента), ``rag``, ``search``,
-``web_search``, ``analytics``, ``notebooks`` и ``anomaly``.
+передаёт в ``_register_service_actions`` таблицу пар
+``(action, service_method)``: префиксы ``ai`` и ``agent_memory``
+(агент, память агента), ``rag``, ``search``, ``web_search``,
+``analytics``, ``notebooks`` и ``anomaly``.
 """
 
 from __future__ import annotations
 
-from src.backend.dsl.commands.registry import ActionHandlerSpec, action_handler_registry
+from src.backend.dsl.commands.setup.helpers import _register_service_actions
 
 
 def _register_ai() -> None:
     from src.backend.services.ai.ai_agent import get_ai_agent_service
 
-    action_handler_registry.register_many(
-        [
-            ActionHandlerSpec(
-                action="ai.search_web",
-                service_getter=get_ai_agent_service,
-                service_method="search_web",
-            ),
-            ActionHandlerSpec(
-                action="ai.parse_webpage",
-                service_getter=get_ai_agent_service,
-                service_method="parse_webpage",
-            ),
-            ActionHandlerSpec(
-                action="ai.chat",
-                service_getter=get_ai_agent_service,
-                service_method="chat",
-            ),
-            ActionHandlerSpec(
-                action="ai.run_agent",
-                service_getter=get_ai_agent_service,
-                service_method="run_agent",
-            ),
-        ]
+    _register_service_actions(
+        get_ai_agent_service,
+        (
+            ("ai.search_web", "search_web"),
+            ("ai.parse_webpage", "parse_webpage"),
+            ("ai.chat", "chat"),
+            ("ai.run_agent", "run_agent"),
+        ),
     )
 
 
 def _register_analytics_clickhouse() -> None:
-
     from src.backend.services.ops.analytics import get_analytics_service
 
-    action_handler_registry.register_many(
-        [
-            ActionHandlerSpec(
-                action="analytics.insert_event",
-                service_getter=get_analytics_service,
-                service_method="insert_event",
-            ),
-            ActionHandlerSpec(
-                action="analytics.insert_batch",
-                service_getter=get_analytics_service,
-                service_method="insert_batch",
-            ),
-            ActionHandlerSpec(
-                action="analytics.query",
-                service_getter=get_analytics_service,
-                service_method="query",
-            ),
-            ActionHandlerSpec(
-                action="analytics.count",
-                service_getter=get_analytics_service,
-                service_method="count",
-            ),
-            ActionHandlerSpec(
-                action="analytics.aggregate",
-                service_getter=get_analytics_service,
-                service_method="aggregate",
-            ),
-        ]
+    _register_service_actions(
+        get_analytics_service,
+        (
+            ("analytics.insert_event", "insert_event"),
+            ("analytics.insert_batch", "insert_batch"),
+            ("analytics.query", "query"),
+            ("analytics.count", "count"),
+            ("analytics.aggregate", "aggregate"),
+        ),
     )
 
 
 def _register_search_elasticsearch() -> None:
-
     from src.backend.services.io.search import get_search_service
 
-    action_handler_registry.register_many(
-        [
-            ActionHandlerSpec(
-                action="search.index_document",
-                service_getter=get_search_service,
-                service_method="index_document",
-            ),
-            ActionHandlerSpec(
-                action="search.bulk_index",
-                service_getter=get_search_service,
-                service_method="bulk_index",
-            ),
-            ActionHandlerSpec(
-                action="search.query",
-                service_getter=get_search_service,
-                service_method="search",
-            ),
-            ActionHandlerSpec(
-                action="search.aggregate",
-                service_getter=get_search_service,
-                service_method="aggregate",
-            ),
-            ActionHandlerSpec(
-                action="search.delete_document",
-                service_getter=get_search_service,
-                service_method="delete_document",
-            ),
-        ]
+    _register_service_actions(
+        get_search_service,
+        (
+            ("search.index_document", "index_document"),
+            ("search.bulk_index", "bulk_index"),
+            ("search.query", "search"),
+            ("search.aggregate", "aggregate"),
+            ("search.delete_document", "delete_document"),
+        ),
     )
 
 
 def _register_notebooks_wave_9_1() -> None:
-
     from src.backend.services.notebooks import get_notebook_service
 
-    action_handler_registry.register_many(
-        [
-            ActionHandlerSpec(
-                action="notebooks.create",
-                service_getter=get_notebook_service,
-                service_method="create",
-            ),
-            ActionHandlerSpec(
-                action="notebooks.get",
-                service_getter=get_notebook_service,
-                service_method="get",
-            ),
-            ActionHandlerSpec(
-                action="notebooks.update_content",
-                service_getter=get_notebook_service,
-                service_method="update_content",
-            ),
-            ActionHandlerSpec(
-                action="notebooks.restore_version",
-                service_getter=get_notebook_service,
-                service_method="restore_version",
-            ),
-            ActionHandlerSpec(
-                action="notebooks.list",
-                service_getter=get_notebook_service,
-                service_method="list_all",
-            ),
-            ActionHandlerSpec(
-                action="notebooks.delete",
-                service_getter=get_notebook_service,
-                service_method="delete",
-            ),
-        ]
+    _register_service_actions(
+        get_notebook_service,
+        (
+            ("notebooks.create", "create"),
+            ("notebooks.get", "get"),
+            ("notebooks.update_content", "update_content"),
+            ("notebooks.restore_version", "restore_version"),
+            ("notebooks.list", "list_all"),
+            ("notebooks.delete", "delete"),
+        ),
     )
 
 
 def _register_rag_vector_db_llm() -> None:
-
     from src.backend.services.ai.rag_service import get_rag_service
 
-    action_handler_registry.register_many(
-        [
-            ActionHandlerSpec(
-                action="rag.ingest",
-                service_getter=get_rag_service,
-                service_method="ingest",
-            ),
-            ActionHandlerSpec(
-                action="rag.search",
-                service_getter=get_rag_service,
-                service_method="search",
-            ),
-            ActionHandlerSpec(
-                action="rag.augment_prompt",
-                service_getter=get_rag_service,
-                service_method="augment_prompt",
-            ),
-            ActionHandlerSpec(
-                action="rag.delete",
-                service_getter=get_rag_service,
-                service_method="delete",
-            ),
-            ActionHandlerSpec(
-                action="rag.count",
-                service_getter=get_rag_service,
-                service_method="count",
-            ),
-        ]
+    _register_service_actions(
+        get_rag_service,
+        (
+            ("rag.ingest", "ingest"),
+            ("rag.search", "search"),
+            ("rag.augment_prompt", "augment_prompt"),
+            ("rag.delete", "delete"),
+            ("rag.count", "count"),
+        ),
     )
 
 
 def _register_agent_memory() -> None:
-
     from src.backend.services.ai.agent_memory import get_agent_memory_service
 
-    action_handler_registry.register_many(
-        [
-            ActionHandlerSpec(
-                action="agent_memory.load",
-                service_getter=get_agent_memory_service,
-                service_method="load_memory",
-            ),
-            ActionHandlerSpec(
-                action="agent_memory.save",
-                service_getter=get_agent_memory_service,
-                service_method="save_memory",
-            ),
-            ActionHandlerSpec(
-                action="agent_memory.add_message",
-                service_getter=get_agent_memory_service,
-                service_method="add_message",
-            ),
-            ActionHandlerSpec(
-                action="agent_memory.get_conversation",
-                service_getter=get_agent_memory_service,
-                service_method="get_conversation",
-            ),
-            ActionHandlerSpec(
-                action="agent_memory.clear",
-                service_getter=get_agent_memory_service,
-                service_method="clear_conversation",
-            ),
-            ActionHandlerSpec(
-                action="agent_memory.set_fact",
-                service_getter=get_agent_memory_service,
-                service_method="set_fact",
-            ),
-            ActionHandlerSpec(
-                action="agent_memory.get_facts",
-                service_getter=get_agent_memory_service,
-                service_method="get_facts",
-            ),
-        ]
+    _register_service_actions(
+        get_agent_memory_service,
+        (
+            ("agent_memory.load", "load_memory"),
+            ("agent_memory.save", "save_memory"),
+            ("agent_memory.add_message", "add_message"),
+            ("agent_memory.get_conversation", "get_conversation"),
+            ("agent_memory.clear", "clear_conversation"),
+            ("agent_memory.set_fact", "set_fact"),
+            ("agent_memory.get_facts", "get_facts"),
+        ),
     )
 
 
 def _register_web_search_perplexity_tavily() -> None:
-
     from src.backend.infrastructure.clients.external.search_providers import (
         get_web_search_service,
     )
 
-    action_handler_registry.register_many(
-        [
-            ActionHandlerSpec(
-                action="web_search.query",
-                service_getter=get_web_search_service,
-                service_method="query",
-            ),
-            ActionHandlerSpec(
-                action="web_search.deep_research",
-                service_getter=get_web_search_service,
-                service_method="deep_research",
-            ),
-        ]
+    _register_service_actions(
+        get_web_search_service,
+        (("web_search.query", "query"), ("web_search.deep_research", "deep_research")),
     )
 
 
 def _register_anomaly_detection() -> None:
-
     from src.backend.services.ops.anomaly_detector import get_anomaly_detector
 
-    action_handler_registry.register_many(
-        [
-            ActionHandlerSpec(
-                action="anomaly.observe",
-                service_getter=get_anomaly_detector,
-                service_method="observe",
-            ),
-            ActionHandlerSpec(
-                action="anomaly.stats",
-                service_getter=get_anomaly_detector,
-                service_method="get_stats",
-            ),
-            ActionHandlerSpec(
-                action="anomaly.list_metrics",
-                service_getter=get_anomaly_detector,
-                service_method="list_metrics",
-            ),
-        ]
+    _register_service_actions(
+        get_anomaly_detector,
+        (
+            ("anomaly.observe", "observe"),
+            ("anomaly.stats", "get_stats"),
+            ("anomaly.list_metrics", "list_metrics"),
+        ),
     )
