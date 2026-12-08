@@ -9,6 +9,8 @@ tags: [scheduler, report, business]
 params:
   - { name: route_id, type: string, required: true }
   - { name: cron_expr, type: string, required: true }
+  - { name: db_profile, type: string, required: true,
+      description: "Имя профиля внешней БД в ExternalDatabaseRegistry" }
   - { name: query, type: string, required: true }
   - { name: template, type: string, required: true }
   - { name: format, type: string, required: true,
@@ -20,30 +22,30 @@ from:
 
 steps:
   - db_query_external:
+      profile: ${blueprint.db_profile}
       sql: ${blueprint.query}
-      to: body.rows
+      result_property: rows
+  # expr — JMESPath: literal-сравнение значения параметра format
   - choice:
       when:
-        - condition: "${blueprint.format} == 'pdf'"
-          steps:
+        - expr: "`${blueprint.format}` == 'pdf'"
+          processors:
             - pdf_template:
-                template_path: ${blueprint.template}
-                context: { rows: body.rows }
+                template: ${blueprint.template}
                 to: body.binary
-        - condition: "${blueprint.format} == 'html'"
-          steps:
+        - expr: "`${blueprint.format}` == 'html'"
+          processors:
             - html_template:
-                template_path: ${blueprint.template}
-                context: { rows: body.rows }
+                template: ${blueprint.template}
                 to: body.binary
-        - condition: "${blueprint.format} == 'csv'"
-          steps:
-            - csv_export: { rows: body.rows, to: body.binary }
-        - condition: "${blueprint.format} == 'xlsx'"
-          steps:
-            - xlsx_export: { rows: body.rows, to: body.binary }
-  - notify_cascade:
-      recipients: ${blueprint.recipients}
-      subject: "Report ${blueprint.route_id}"
-      attachment: ${body.binary}
+        - expr: "`${blueprint.format}` == 'csv'"
+          processors:
+            - to_csv: {}
+        - expr: "`${blueprint.format}` == 'xlsx'"
+          processors:
+            - to_excel: {}
+  # notify_cascade требует adapter-инстансы (в YAML не выражается) —
+  # доставка email через зарегистрированный action notify.email
+  - dispatch_action:
+      action: notify.email
   - audit: { action: blueprint.scheduled_report.delivered }

@@ -19,18 +19,20 @@ from:
     path: ${blueprint.inbound_path}
 
 steps:
+  # transformer получает body на вход, результат — в property "transformed"
+  # (call_function/http_call пишут ответ и в body, и в result_property)
   - call_function:
       ref: "${blueprint.transformer}"
-      to: body.transformed
+      result_property: transformed
   - http_call:
       url: "${blueprint.outbound_url}"
       method: "${blueprint.outbound_method}"
-      payload: "${body.transformed}"
-      to: body.response
+      result_property: response
   - audit:
       action: blueprint.api_to_api_bridge.relayed
 
 to:
   response:
     code: 200
-    body: "${body.response}"
+    body:
+      result: "${body.response}"

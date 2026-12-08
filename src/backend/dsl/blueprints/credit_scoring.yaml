@@ -23,34 +23,30 @@ steps:
       schema:
         type: object
         required: [customer_id, amount]
+  # url подставляется оператором при instantiate (settings-плейсхолдеры вне
+  # scope ${blueprint.*}); ответ — в body + property "bki_report"
   - http_call:
       url: "${bki.${blueprint.bki_provider}.url}/query/${body.customer_id}"
-      to: body.bki_report
+      result_property: bki_report
   - ml_predict:
       model: "${blueprint.score_model}"
       input_field: body.bki_report
-      output_property: body.score
+      output_property: score
+  # expr — JMESPath над body (ordering-компараторы поддерживаются);
+  # hitl_approval требует service-object и в YAML не выражается
   - choice:
       when:
-        - condition: "body.score >= ${blueprint.threshold_approve}"
-          steps:
-            - set_property:
-                decision: approve
-        - condition: "body.score <= ${blueprint.threshold_decline}"
-          steps:
-            - set_property:
-                decision: decline
-        - condition: "true"
-          steps:
-            - set_property:
-                decision: manual_review
-            - hitl_request:
-                topic: credit.manual_review
+        - expr: "score >= `${blueprint.threshold_approve}`"
+          processors:
+            - set_property: { key: decision, value: approve }
+        - expr: "score <= `${blueprint.threshold_decline}`"
+          processors:
+            - set_property: { key: decision, value: decline }
+        - expr: "`true`"
+          processors:
+            - set_property: { key: decision, value: manual_review }
   - audit:
       action: blueprint.credit_scoring.decided
-      metadata_from:
-        score: body.score
-        decision: exchange.decision
 
 to:
   response:

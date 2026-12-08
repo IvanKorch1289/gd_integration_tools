@@ -24,17 +24,19 @@ from:
     path: /api/v1/${blueprint.route_id}/fan
 
 steps:
+  # branches — map имя → подсписок шагов (YAML-форма parallel);
+  # timeout-per-branch задаётся через fork_join, здесь strategy: all
   - parallel:
       branches: ${blueprint.branches}
-      timeout_ms: ${blueprint.timeout_ms}
-      on_partial_failure: continue
+      strategy: all
   - call_function:
       ref: ${blueprint.aggregator}
-      to: body.aggregate
+      result_property: aggregate
   - audit:
       action: blueprint.fan_out_fan_in.completed
 
 to:
   response:
     code: 200
-    body: "${body.aggregate}"
+    body:
+      aggregate: "${body.aggregate}"

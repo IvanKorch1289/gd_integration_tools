@@ -18,33 +18,31 @@ from:
     path: /api/v1/rag/hybrid/${blueprint.collection}/query
 
 steps:
+  # namespace = коллекция; query_field — имя поля с вопросом в body
   - rag_query:
       strategy: hybrid
-      collection: ${blueprint.collection}
-      query: ${body.query}
+      namespace: ${blueprint.collection}
+      query_field: query
       top_k: ${blueprint.top_k}
-      to: body.candidates
+      output_property: candidates
   - rerank:
-      documents_from: body.candidates
-      result_property: body.context_top
-  - prompt_composer:
+      query_field: query
+      input_property: candidates
+      output_property: context_top
+  # compose_prompt принимает literal-шаблон; контекст берёт из property
+  - compose_prompt:
       template: |
         Контекст:
         {context}
 
         Вопрос: {query}
         Ответ:
-      variables:
-        context: ${body.context_top}
-        query: ${body.query}
-      to: body.prompt
-  - llm_call:
+      context_property: context_top
+  # call_llm берёт промпт из body (результат LLM пишет в body)
+  - call_llm:
       model: ${blueprint.llm_model}
-      prompt: ${body.prompt}
-      to: body.answer
   - audit:
       action: blueprint.hybrid_rag.answered
-      metadata_from: { collection: blueprint.collection, top_k: body.context_top | length }
 
 to:
   response:

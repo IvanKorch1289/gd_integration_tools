@@ -2128,8 +2128,7 @@ class RouteBuilder:
     def notify_cascade(
         self,
         *,
-        adapters: Union[list[Any], None] = ...,
-        adapter_names: Union[list[str], None] = ...,
+        adapters: list[Any],
         recipient_path: str = ...,
         subject: str = ...,
         body_path: str = ...,
@@ -2572,10 +2571,11 @@ class RouteBuilder:
     def rerank(
         self,
         *,
-        query_from: str = ...,
-        documents_from: str = ...,
+        query_field: str = ...,
+        input_property: str = ...,
+        output_property: str = ...,
         top_k: int = ...,
-        result_property: str = ...,
+        latency_budget_ms: float = ...,
     ) -> RouteBuilder:
         """Rerank documents by relevance to query."""
         ...

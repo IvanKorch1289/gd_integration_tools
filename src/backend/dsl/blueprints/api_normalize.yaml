@@ -69,36 +69,33 @@ steps:
           payload: { type: object }
         required: [payload]
 
-  # 3. Нормализация payload
+  # 3. Нормализация payload: body = {normalized: payload, source_url: ...}
   - transform:
-      set:
-        body.normalized: ${body.payload}
-        body.normalized.source: ${body.source_url}
+      expression: "{normalized: payload, source_url: source_url}"
 
   # 4. Validate response (опционально — если задан blueprint.schema)
   - validate_response:
       schema: ${blueprint.schema}
       on_error: dlq
 
-  # 5. CRUD-сохранение
+  # 5. CRUD-сохранение (payload берётся из body.normalized)
   - crud_create:
       entity: ${blueprint.entity}
-      body: ${body.normalized}
+      body: body.normalized
 
-  # 6. Publish event в Sink (Kafka/Rabbit/Redis Streams — выбор по DI)
+  # 6. Publish event через EventBus
   - publish_event:
-      topic: "${blueprint.entity}.created"
-      payload: ${body.normalized}
+      channel: "${blueprint.entity}.created"
 
-  # 7. Webhook notify
+  # 7. Webhook notify (dst — URL цели, подставляемый оператором)
   - proxy:
-      src: /internal/notify
-      dst: ${body.webhook_url}
-      method: POST
+      src: http:/internal/notify
+      dst: "http://${body.webhook_url}"
+      methods: [POST]
 
   # 8. Audit
   - audit:
-      event: "blueprint.api_normalize.${blueprint.route_id}.success"
+      action: "blueprint.api_normalize.${blueprint.route_id}.success"
 
 to:
   response:

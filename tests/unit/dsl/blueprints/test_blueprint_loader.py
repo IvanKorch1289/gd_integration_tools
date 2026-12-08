@@ -37,7 +37,8 @@ def test_load_ai_pipeline_blueprint() -> None:
     spec = load_blueprint(path)
     assert spec.name == "ai_pipeline"
     assert spec.steps  # должны быть шаги
-    assert any("llm_call" in str(step) for step in spec.steps)
+    # llm_call → call_llm: реальное имя шага (ремонт дрейфа blueprint'ов)
+    assert any("call_llm" in str(step) for step in spec.steps)
 
 
 def test_load_saga_with_compensation_blueprint() -> None:

@@ -56,43 +56,36 @@ from:
 steps:
   # 1. Нормализация CDC-payload (распаковка поля data / lsn / wal_end)
   - transform:
-      set:
-        body.cdc_event:
-          lsn: ${body.lsn}
-          wal_end: ${body.wal_end}
-          data: ${body.data}
+      expression: "{cdc_event: {lsn: lsn, wal_end: wal_end, data: data}}"
 
   # 2. Получить URL enrich из настроек
   - get_setting:
       path: ${blueprint.enrich_url_setting}
       to: body.enrich_url
 
-  # 3. Enrich через внешний HTTP lookup
+  # 3. Enrich через внешний HTTP lookup (dst — URL цели, подставляемый
+  # оператором; динамический dst из body не поддерживается proxy)
   - proxy:
-      src: /internal/enrich
-      dst: ${body.enrich_url}
-      method: POST
+      src: http:/internal/enrich
+      dst: "http://${body.enrich_url}"
+      methods: [POST]
 
   # 4. Мерж enrich-результата с CDC-event
   - transform:
-      set:
-        body.enriched:
-          cdc_event: ${body.cdc_event}
-          enrichment: ${body.proxy_response}
+      expression: "{enriched: {cdc_event: cdc_event, enrichment: proxy_response}}"
 
   # 5. Валидация финального события (опц.)
   - validate_response:
       schema: ${blueprint.schema}
       on_error: dlq
 
-  # 6. Публикация в Sink (Kafka/Rabbit/Redis Streams — выбор по DI)
+  # 6. Публикация события через EventBus (транспорт выбирает шина)
   - publish_event:
-      topic: ${blueprint.sink_topic}
-      payload: ${body.enriched}
+      channel: ${blueprint.sink_topic}
 
   # 7. Audit
   - audit:
-      event: "blueprint.cdc_enrich.${blueprint.route_id}.published"
+      action: "blueprint.cdc_enrich.${blueprint.route_id}.published"
 
 to:
   response:

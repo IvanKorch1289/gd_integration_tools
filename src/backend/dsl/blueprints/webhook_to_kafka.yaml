@@ -19,11 +19,13 @@ from:
     method: POST
 
 steps:
-  - webhook_signature_verify:
+  # secret — значение HMAC-ключа (хранится в Vault; сюда подставляет
+  # оператор при instantiate)
+  - webhook_verify:
       header: X-Signature
-      secret_setting: ${blueprint.hmac_secret_setting}
+      secret: ${blueprint.hmac_secret_setting}
       algorithm: sha256
-      on_invalid: fail
+      on_mismatch: fail
   - schema_validate:
       schema: { type: object, required: [event_type, payload] }
   - sink_mq:

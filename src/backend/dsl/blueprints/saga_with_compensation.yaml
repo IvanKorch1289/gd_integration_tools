@@ -53,51 +53,37 @@ from:
     path: /api/v1/saga/${blueprint.route_id}
 
 steps:
-  # SAGA-обёртка с явными compensate-действиями
+  # SAGA-обёртка с явными compensate-действиями;
+  # dispatch_action(action) — payload берётся из body, результат в property
   - saga:
-      timeout_seconds: ${blueprint.timeout_seconds}
       steps:
         - name: step_1
           forward:
             dispatch_action:
-              name: ${blueprint.step_1_action}
-              mode: sync
-              payload: ${body.input}
+              action: ${blueprint.step_1_action}
           compensate:
             dispatch_action:
-              name: ${blueprint.step_1_compensate}
-              mode: sync
-              payload: ${properties.step_1_result}
+              action: ${blueprint.step_1_compensate}
 
         - name: step_2
           forward:
             dispatch_action:
-              name: ${blueprint.step_2_action}
-              mode: sync
-              payload: ${properties.step_1_result}
+              action: ${blueprint.step_2_action}
           compensate:
             dispatch_action:
-              name: ${blueprint.step_2_compensate}
-              mode: sync
-              payload: ${properties.step_2_result}
+              action: ${blueprint.step_2_compensate}
 
         - name: step_3
           forward:
             dispatch_action:
-              name: ${blueprint.step_3_action}
-              mode: sync
-              payload: ${properties.step_2_result}
+              action: ${blueprint.step_3_action}
           compensate:
             dispatch_action:
-              name: ${blueprint.step_3_compensate}
-              mode: sync
-              payload: ${properties.step_3_result}
+              action: ${blueprint.step_3_compensate}
 
   # Audit success
   - audit:
-      event: "blueprint.saga.${blueprint.route_id}.completed"
-      payload:
-        steps_completed: 3
+      action: "blueprint.saga.${blueprint.route_id}.completed"
 
 to:
   response:

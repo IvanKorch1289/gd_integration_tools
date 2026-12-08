@@ -76,21 +76,50 @@ def test_instantiate_unknown_step_reports_loader_error() -> None:
 
 
 # ─── Рэтчет исполняемости библиотеки ─────────────────────────────────────────
-# Заморожено 2026-12-08: 0 из 19 файлов собираются. Две группы причин:
-#  (а) дрейф имён (17 шагов: llm_call, hitl_*, browser_*, crud_upsert, ...);
-#  (б) дрейф параметров у существующих шагов (sanitize_pii/target, transform/set,
-#      call_function/to, http_call/to, parallel/timeout_ms, rag_query/collection,
-#      choice-ветки, saga.steps, db_query_external, policy).
-# Починка шага = удалить имя из множества ниже (тест покажет дельту).
-# 2026-12-08: первый исполняемый blueprint — request_reply_async (schema_validate
-# + sink_mq); остальные 18 падают на дрейфе имён (17 шагов) или параметров.
-BASELINE_BUILDABLE: frozenset[str] = frozenset({"request_reply_async"})
+# Заморожено 2026-12-08: 12 из 19 файлов собираются. История: 0/19 → 1/19
+# (первый исполняемый request_reply_async) → 12/19 после параметрического
+# ремонта: дрейф kwargs у transform/call_function/http_call/rag_query/
+# sanitize_pii/parallel/saga/dispatch_action/db_query_external/publish_event/
+# proxy/audit/choice-веток + мёртвые builder'ы rerank/notify_cascade
+# (kwargs не совпадали с процессорами — любой вызов падал TypeError).
+# Оставшиеся 7 и их первые блокеры:
+#   cdc_to_search_index — es_delete (нет шага), choice-форма;
+#   dlq_replay — dlq_scan (нет шага);
+#   file_to_db_pipeline — parse_file (нет шага);
+#   hitl_approval — hitl_request/hitl_wait (требуют service-object);
+#   multimodal_ingest — detect_modality (нет шага);
+#   rpa_web_scrape — browser_open/extract/close → rpa_* + sink-семантика;
+#   saml_user_sync — saml_assertion_parse (нет шага).
+# Починка шага = добавить имя в множество ниже (тест покажет дельту).
+BASELINE_BUILDABLE: frozenset[str] = frozenset(
+    {
+        "ai_pipeline",
+        "api_normalize",
+        "api_to_api_bridge",
+        "cdc_enrich",
+        "credit_scoring",
+        "fan_out_fan_in",
+        "hybrid_rag",
+        "rate_limit_burst",
+        "request_reply_async",
+        "saga_with_compensation",
+        "scheduled_report",
+        "webhook_to_kafka",
+    }
+)
 
 
 @pytest.mark.unit
 def test_blueprint_library_materialization_ratchet() -> None:
     """Множество собирающихся blueprint'ов равно замороженному baseline."""
-    dummy = {"string": "test_value", "integer": 1, "number": 1.0, "boolean": True}
+    # строковый dummy валиден как module:fn (call_function) и как имя
+    # entity (crud_create: без точек) — коллизий с валидаторами нет
+    dummy = {
+        "string": "test_module:test_fn",
+        "integer": 1,
+        "number": 1.0,
+        "boolean": True,
+    }
     buildable: list[str] = []
     failures: list[str] = []
     for spec in discover_blueprints():

@@ -21,19 +21,19 @@ from:
     path: /api/v1/${blueprint.route_id}
 
 steps:
-  - policy:
-      rate_limit:
-        key: "${blueprint.bucket_key}"
-        burst: "${blueprint.burst}"
-        sustained_per_sec: "${blueprint.sustained_per_sec}"
-        on_exceeded: "${blueprint.on_exceeded}"
+  # policy-цепочка (.policy.rate_limit) не выражается в YAML —
+  # используется прямой шаг throttle (ThrottlerProcessor)
+  - throttle:
+      rate: "${blueprint.sustained_per_sec}"
+      burst: "${blueprint.burst}"
   - call_function:
       ref: "extensions.${blueprint.route_id}.handler:process"
-      to: body.result
+      result_property: result
   - audit:
       action: blueprint.rate_limit_burst.processed
 
 to:
   response:
     code: 200
-    body: "${body.result}"
+    body:
+      result: "${body.result}"

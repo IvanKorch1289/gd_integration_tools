@@ -59,38 +59,29 @@ steps:
         required: [input]
 
   # 2. PII sanitize (если plugin presidio активен)
-  - sanitize_pii:
-      target: body.input
+  - sanitize_pii: {}
 
-  # 3. Normalize input (lowercase keys, strip whitespace)
+  # 3. Normalize input: body = {normalized: <input>}
   - transform:
-      set:
-        body.normalized: ${body.input}
+      expression: "{normalized: input}"
 
   # 4. Получить prompt template из settings
   - get_setting:
       path: ${blueprint.prompt_template_setting}
       to: body.prompt_template
 
-  # 5. Compose prompt (через PromptComposerProcessor)
-  - prompt_composer:
-      template: ${body.prompt_template}
-      variables: ${body.normalized}
-      to: body.composed_prompt
+  # 5. Compose prompt (template — literal-строка, контекст из property)
+  - compose_prompt:
+      template: "${body.prompt_template}"
+      context_property: normalized
 
-  # 6. LLM call (через LiteLLM gateway)
-  - llm_call:
+  # 6. LLM call (промпт берётся из body)
+  - call_llm:
       model: ${blueprint.llm_model}
       provider: ${blueprint.llm_provider}
-      prompt: ${body.composed_prompt}
-      cost_budget_usd: ${blueprint.cost_budget_usd}
-      to: body.llm_response
 
   # 7. Parse JSON output
-  - llm_parser:
-      input: ${body.llm_response}
-      output_format: json
-      to: body.parsed
+  - parse_llm_output: {}
 
   # 8. Pydantic validation structured output
   - validate_response:
@@ -98,14 +89,12 @@ steps:
       on_error: dlq
 
   # 9. Restore PII (vault-key)
-  - restore_pii:
-      target: body.parsed
+  - restore_pii: {}
 
   # 10. Audit (включая cost-tracker)
-  - cost_tracker:
-      track: ${body.llm_response.usage}
+  - cost_tracker: {}
   - audit:
-      event: "blueprint.ai_pipeline.${blueprint.route_id}.completed"
+      action: "blueprint.ai_pipeline.${blueprint.route_id}.completed"
 
 to:
   response:
