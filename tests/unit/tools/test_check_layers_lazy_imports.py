@@ -367,3 +367,43 @@ def test_framework_exception_does_not_apply_to_other_layers() -> None:
 
         violations = check_layers._check_file(svc_file, root)
         assert len(violations) == 0
+
+
+def test_lazy_table_string_is_detected_as_dependency() -> None:
+    """Строка таблицы ленивых импортов ``"модуль:attr"`` видна гейту.
+
+    Перевод ``from X import Y`` в запись ``_LAZY``-таблицы не должен прятать
+    зависимость из гейта: это полноценная runtime-зависимость.
+    """
+    import tempfile
+
+    with tempfile.TemporaryDirectory() as tmp:
+        root = Path(tmp)
+        facade = root / "core" / "api" / "__init__.py"
+        facade.parent.mkdir(parents=True)
+        facade.write_text(
+            '_LAZY = {"validate_inn": "src.backend.dsl.helpers.banking:validate_inn"}\n',
+            encoding="utf-8",
+        )
+
+        violations = check_layers._check_file(facade, root)
+
+        assert violations == [
+            (facade.as_posix(), "core", "src.backend.dsl.helpers.banking")
+        ]
+
+
+def test_lazy_table_same_layer_module_is_not_violation() -> None:
+    """Запись таблицы на модуль своего слоя — не нарушение."""
+    import tempfile
+
+    with tempfile.TemporaryDirectory() as tmp:
+        root = Path(tmp)
+        facade = root / "core" / "api" / "__init__.py"
+        facade.parent.mkdir(parents=True)
+        facade.write_text(
+            '_LAZY = {"get_logger": "src.backend.core.logging:get_logger"}\n',
+            encoding="utf-8",
+        )
+
+        assert check_layers._check_file(facade, root) == []

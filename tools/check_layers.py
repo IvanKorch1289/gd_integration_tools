@@ -40,6 +40,7 @@
 from __future__ import annotations
 
 import ast
+import re
 import sys
 from collections.abc import Iterable
 from pathlib import Path
@@ -280,6 +281,31 @@ def _imports(tree: ast.AST) -> Iterable[tuple[str, int, bool]]:
         yield module, node.lineno, is_lazy
 
 
+#: Формат значений ленивых таблиц (PEP 562): ``модуль:атрибут``.
+_LAZY_TABLE_RX = re.compile(r"^(src\.backend\.[\w.]+):[\w.]+$")
+
+
+def _lazy_table_modules(tree: ast.AST) -> list[tuple[str, int]]:
+    """Модули из строковых таблиц ленивых импортов вида ``_LAZY = {name: "модуль:attr"}``.
+
+    Строки таблицы — полноценные runtime-зависимости (модуль импортируется при
+    первом обращении к имени), но для AST-сканера импортов они невидимы. Без
+    этого хелпера перевод ``from X import Y`` в запись таблицы незаметно
+    прятал зависимость из гейта, а её allowlist-запись ревела как stale.
+    """
+    out: list[tuple[str, int]] = []
+    for node in ast.walk(tree):
+        if not isinstance(node, ast.Dict):
+            continue
+        for value in node.values:
+            if not (isinstance(value, ast.Constant) and isinstance(value.value, str)):
+                continue
+            match = _LAZY_TABLE_RX.match(value.value)
+            if match:
+                out.append((match.group(1), value.lineno))
+    return out
+
+
 def _is_lazy_import(tree: ast.AST, import_node: ast.AST) -> bool:
     """Проверяет, является ли import lazy (внутри тела функции).
 
@@ -396,7 +422,9 @@ def _check_file(path: Path, root: Path) -> list[tuple[str, str, str]]:
         return violations
 
     allowed = ALLOWED.get(layer, set())
-    for module, lineno, is_lazy in _imports(tree):
+    deps: list[tuple[str, int, bool]] = list(_imports(tree))
+    deps.extend((m, ln, False) for m, ln in _lazy_table_modules(tree))
+    for module, lineno, is_lazy in deps:
         # Marker удалён: lazy imports ДОЛЖНЫ проверяться
         # (раньше их skip'ал, создавая blind spot). Теперь они
         # проходят через allowlist/fail-CI как обычные нарушения.
