@@ -69,7 +69,7 @@ def register_one_namespaced_tool(
                 tool_kwargs["input_schema"] = schema
             elif "inputSchema" in tool_sig.parameters:
                 tool_kwargs["inputSchema"] = schema
-        except TypeError, ValueError:
+        except TypeError, ValueError:  # noqa: violation-check
             # Best-effort kwargs-инъекция: не все версии fastmcp принимают schema.
             pass
 
