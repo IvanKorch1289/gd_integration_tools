@@ -1,8 +1,9 @@
 """Общая механика namespace-MCP: регистрация actions как tools.
 
-Три namespace-модуля (credit/analytics/system) различаются только набором
-префиксов и именем namespace — листинг действий, schema-инъекция, authz-gate,
-разбор payload и dispatch здесь. Модули делегируют сюда, сохраняя собственные
+Namespace-модули (credit/analytics/system/ai) различаются набором префиксов,
+именем namespace и опциями (``label`` для description, ``null_is_error``) —
+листинг действий, schema-инъекция, authz-gate, разбор payload и dispatch
+здесь. Модули делегируют сюда, сохраняя собственные
 ``register_*_tools``/``_register_*_tool`` (на них завязаны тесты и gateway).
 """
 
