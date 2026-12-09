@@ -111,7 +111,8 @@ def test_to_spec_minimal() -> None:
     proc = WebhookSignVerifyProcessor(secret="x")
     spec = proc.to_spec()
     assert spec is not None
-    assert spec["webhook_sign_verify"] == {"secret": "x"}
+    # ключ = имя builder-метода webhook_verify (round-trip собираемость)
+    assert spec["webhook_verify"] == {"secret": "x"}
 
 
 def test_to_spec_full() -> None:
@@ -124,8 +125,8 @@ def test_to_spec_full() -> None:
     )
     spec = proc.to_spec()
     assert spec is not None
-    body = spec["webhook_sign_verify"]
+    body = spec["webhook_verify"]
     assert body["header"] == "X-Stripe"
     assert body["algorithm"] == "sha512"
     assert body["prefix"] == "v1="
-    assert body["on_invalid"] == "dlq"
+    assert body["on_mismatch"] == "dlq"
