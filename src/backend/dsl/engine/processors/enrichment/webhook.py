@@ -147,7 +147,13 @@ class WebhookSignVerifyProcessor(BaseProcessor):
         logger.warning("webhook.signature_invalid", extra={"reason": reason})
 
     def to_spec(self) -> dict[str, Any] | None:
-        """Сериализовать конфигурацию процессора в dict (для YAML/JSON spec). Returns None для non-serializable state."""
+        """Сериализовать шаг как ``{"webhook_verify": {secret, ...}}``.
+
+        Ключ и kwargs соответствуют builder-методу ``webhook_verify``
+        (security.py): раньше эмитился несуществующий ключ
+        ``webhook_sign_verify`` с kwarg ``on_invalid`` (у builder —
+        ``on_mismatch``) — экспортированный шаг нельзя было собрать обратно.
+        """
         spec: dict[str, Any] = {"secret": self._secret}
         if self._header != "X-Webhook-Signature":
             spec["header"] = self._header
@@ -156,5 +162,5 @@ class WebhookSignVerifyProcessor(BaseProcessor):
         if self._prefix:
             spec["prefix"] = self._prefix
         if self._on_invalid != "fail":
-            spec["on_invalid"] = self._on_invalid
-        return {"webhook_sign_verify": spec}
+            spec["on_mismatch"] = self._on_invalid
+        return {"webhook_verify": spec}

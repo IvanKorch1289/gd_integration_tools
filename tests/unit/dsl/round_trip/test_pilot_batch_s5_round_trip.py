@@ -1,6 +1,10 @@
-"""Pilot batch — YAML round-trip тесты для 4 новых builder-методов.
+"""Pilot batch — YAML round-trip тесты для builder-методов S5.
 
-Покрывает: ``webhook_verify``, ``jsonpath``, ``convert_units``, ``parse_ics``.
+Покрывает реально реализованные: ``webhook_verify`` (security),
+``jsonpath`` (utils_mixin). ``convert_units`` / ``parse_ics`` из
+первоначального плана НЕ реализованы (процессоров нет — Planned в
+converters.py); ``ics_calendar`` указывает на несуществующий модуль —
+мёртвый метод, отдельная задача.
 """
 
 from __future__ import annotations
@@ -20,56 +24,40 @@ def _round_trip(builder: RouteBuilder) -> tuple[dict, dict]:
     return dump, rebuilt.to_dict()
 
 
-@pytest.mark.xfail(
-    reason="S5 pilot processors (webhook_verify/jsonpath/convert_units/parse_ics) "
-    "not fully implemented — to_spec() missing, round-trip blocked; S30 carryover"
-)
 @pytest.mark.parametrize(
     "method,kwargs",
     [
         ("webhook_verify", {"secret": "K"}),
         ("webhook_verify", {"secret": "K", "header": "X-Sig", "algorithm": "sha512"}),
         ("webhook_verify", {"secret": "K", "prefix": "v1", "on_mismatch": "warn"}),
-        ("jsonpath", {"expression": "$.user.email"}),
-        ("jsonpath", {"expression": "$.x", "single": True, "to_property": "x"}),
-        ("jsonpath", {"expression": "$.status", "mode": "update", "value": "approved"}),
-        ("jsonpath", {"expression": "$.b", "mode": "exists", "stop_on_missing": True}),
-        ("convert_units", {"to_unit": "mile", "from_unit": "km"}),
-        (
-            "convert_units",
-            {"to_unit": "fahrenheit", "precision": 2, "to_property": "temp_f"},
-        ),
-        ("parse_ics", {}),
-        ("parse_ics", {"mode": "build", "prodid": "-//demo//RU"}),
-        ("parse_ics", {"only_first": True}),
+        ("jsonpath", {"expr": "$.user.email"}),
+        ("jsonpath", {"expr": "$.x", "to": "props.x", "mode": "first"}),
+        ("jsonpath", {"expr": "$.status", "mode": "scalar", "default": "unknown"}),
     ],
 )
 def test_pilot_batch_s5_round_trip(method: str, kwargs: dict) -> None:
-    """Builder → YAML → builder идентичен для 4 новых процессоров."""
+    """Builder → YAML → builder идентичен для реализованных процессоров."""
     builder = RouteBuilder.from_(f"rt.s5.{method}", source="test:rt.s5")
     getattr(builder, method)(**kwargs)
     original, rebuilt = _round_trip(builder)
+    assert any(method in p for p in original["processors"]), (
+        f"{method}: шаг потерян в to_dict (to_spec вернул None): {original}"
+    )
     assert original == rebuilt, (
         f"Round-trip mismatch for {method}({kwargs}): {original} != {rebuilt}"
     )
 
 
-@pytest.mark.xfail(
-    reason="S5 pilot processors (webhook_verify/jsonpath/convert_units/parse_ics) "
-    "not fully implemented — to_spec() missing, round-trip blocked; S30 carryover"
-)
 def test_pilot_batch_s5_full_chain() -> None:
-    """Полный pipeline: webhook_verify → jsonpath → convert_units → parse_ics."""
+    """Полный pipeline: webhook_verify → jsonpath."""
     builder = (
         RouteBuilder.from_(
             "rt.s5.full", source="test:rt.s5.full", description="pilot batch"
         )
         .webhook_verify(secret="K", header="X-Hub-Signature-256", prefix="sha256")
-        .jsonpath("$.payload.distance_km", single=True, to_property="distance_km")
-        .convert_units(from_unit="km", to_unit="mile", precision=2)
-        .parse_ics(only_first=True)
+        .jsonpath("$.payload.distance_km", to="props.distance_km", mode="first")
     )
     original, rebuilt = _round_trip(builder)
     assert original == rebuilt
     methods = [next(iter(p)) for p in original["processors"]]
-    assert methods == ["webhook_verify", "jsonpath", "convert_units", "parse_ics"]
+    assert methods == ["webhook_verify", "jsonpath"]

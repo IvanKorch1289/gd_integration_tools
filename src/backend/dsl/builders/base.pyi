@@ -1595,6 +1595,16 @@ class RouteBuilder:
         """Geocoding, reverse geocoding, or distance calculation."""
         ...
 
+    def geoip(
+        self,
+        *,
+        ip_field: str = ...,
+        ip_header: Union[str, None] = ...,
+        output_property: str = ...,
+    ) -> RouteBuilder:
+        """GeoIP-обогащение (MaxMind GeoLite2): IP → country/city/ISP."""
+        ...
+
     def get_feedback_examples(
         self,
         *,
