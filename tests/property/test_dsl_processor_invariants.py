@@ -179,8 +179,10 @@ class TestExchangeRoundTrip:
         for k, v in data.items():
             exc.set_property(k, v)
 
-        # Clone via as_dict + re-apply
-        snapshot = exc.to_dict()
+        # Клон (реальный API параллельной обработки) и model_dump-round-trip:
+        # оба пути обязаны сохранять каждое свойство без потерь.
+        cloned = exc.clone()
+        snapshot = exc.model_dump()
 
         new_exc = Exchange()
         for k, v in snapshot.get("properties", {}).items():
@@ -188,6 +190,9 @@ class TestExchangeRoundTrip:
 
         # All original keys should survive round-trip
         for k, v in data.items():
+            assert cloned.get_property(k) == v, (
+                f"[Clone] key={k!r}: expected {v!r}, got {cloned.get_property(k)!r}"
+            )
             assert new_exc.get_property(k) == v, (
                 f"[RoundTrip] key={k!r}: expected {v!r}, got {new_exc.get_property(k)!r}"
             )

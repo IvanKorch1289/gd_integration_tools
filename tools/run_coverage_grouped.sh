@@ -56,8 +56,16 @@ shopt -s nullglob
 #     сьютов вынесена в отдельный workflow (sentinel-integration.yml);
 #   * tests/perf — требует optional pytest-benchmark; под xdist benchmark
 #     отключается;
-#   * tests/{property,security,smoke,tools,workflow} — pre-existing падения
-#     вне CI-скоупа, зафиксированные в ADR-0453 и роевом отчёте волны 33.
+#   * tests/smoke — поднимает реальные ASGI-серверы/браузеры (smoke-набор
+#     живых endpoint'ов); отдельный job — по образцу sentinel-integration.
+#
+# tests/{property,security,tools,workflow} ВОЗВРАЩЕНЫ в CI-прогон
+# (2026-12-08): падения починены (дрейф тестов от контрактов ADR-0395/
+# fail-fast F-AT3, dead API Exchange.to_dict → clone/model_dump, метка
+# runtime в generate_current_metrics, CSP-тест переведён на ASGITransport
+# без subprocess-сервера). Единственное исключение внутри — маркер
+# `security_env` (make cve-gate: результат зависит от CVE-состояния
+# lock-файла — блокировщик задокументирован в pyproject, ADR-0455).
 #
 # Список хранится структурно (массив), а не в `case`-паттерне: из него же
 # собираются машинно-читаемый отчёт о НЕ выполненных наборах и план
@@ -66,11 +74,7 @@ EXCLUDED_SUITES=(
     tests/chaos
     tests/integration
     tests/perf
-    tests/property
-    tests/security
     tests/smoke
-    tests/tools
-    tests/workflow
 )
 
 # Есть ли в каталоге тесты. Пустая группа → pytest «no tests ran» (exit 5)
@@ -171,6 +175,7 @@ run_group() {
         --maxfail=20 \
         -n 2 \
         --dist loadfile \
+        -m "not security_env" \
         "${PYTEST_ARGS[@]}" < /dev/null
     local rc=$?
     set -e

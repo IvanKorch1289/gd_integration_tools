@@ -25,6 +25,19 @@ ASSIGNMENT_PATTERNS = (
     re.compile(r"check_hostname\s*=\s*False"),
 )
 
+#: Осознанные opt-out'ы: присвоение существует, но закрыто явным флагом
+#: с безопасным дефолтом и логируется WARNING. Запись, переставшая
+#: совпадать с реальной строкой (stale), роняет тест — как и новое
+#: присвоение вне списка.
+ALLOWED_DELIBERATE_OPTOUTS: frozenset[tuple[str, int]] = frozenset(
+    {
+        # graylog GELF: tls_verify=False — явный параметр (default True,
+        # проверка включена), отключение логируется WARNING.
+        ("infrastructure/logging/backends/graylog_gelf.py", 445),
+        ("infrastructure/logging/backends/graylog_gelf.py", 446),
+    }
+)
+
 
 def _iter_python_files(root: Path) -> list[Path]:
     """Вернуть все ``*.py`` файлы под ``root`` без ``__pycache__``."""
@@ -60,6 +73,7 @@ def test_no_cert_none_assignment_in_backend() -> None:
     реальное присвоение.
     """
     offenders: list[tuple[Path, int, str]] = []
+    used_optouts: set[tuple[str, int]] = set()
 
     for file_path in _iter_python_files(BACKEND_ROOT):
         try:
@@ -68,6 +82,7 @@ def test_no_cert_none_assignment_in_backend() -> None:
             continue
 
         literal_lines = _string_literal_lines(text)
+        rel_path = str(file_path.relative_to(BACKEND_ROOT))
 
         for lineno, line in enumerate(text.splitlines(), start=1):
             stripped = line.strip()
@@ -77,12 +92,17 @@ def test_no_cert_none_assignment_in_backend() -> None:
 
             for pattern in ASSIGNMENT_PATTERNS:
                 if pattern.search(line):
-                    offenders.append((file_path, lineno, line.rstrip()))
+                    if (rel_path, lineno) in ALLOWED_DELIBERATE_OPTOUTS:
+                        used_optouts.add((rel_path, lineno))
+                    else:
+                        offenders.append((file_path, lineno, line.rstrip()))
 
     assert not offenders, (
         "Найдены реальные присвоения ssl.CERT_NONE / check_hostname=False:\n"
         + "\n".join(f"  {p}:{ln}: {src}" for p, ln, src in offenders)
     )
+    stale = ALLOWED_DELIBERATE_OPTOUTS - used_optouts
+    assert not stale, f"Stale-записи allowlist (строки ушли): {sorted(stale)}"
 
 
 def test_email_imap_uses_safe_default_context() -> None:

@@ -151,6 +151,7 @@ def test_optional_extra_not_in_runtime_export(extra_pkg: str) -> None:
     )
 
 
+@pytest.mark.security_env
 def test_make_cve_gate_passes() -> None:
     """End-to-end: `make cve-gate` ДОЛЖЕН проходить без уязвимостей.
 

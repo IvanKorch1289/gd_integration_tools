@@ -70,7 +70,12 @@ class TestBuildTemporalActivities:
 
     @pytest.mark.asyncio
     async def test_returns_two_checkpoint_activities(self) -> None:
-        """Bridge с LangGraph checkpoint registration → 2 activities в cache."""
+        """Bridge с LangGraph checkpoint registration → checkpoint activities в списке.
+
+        ADR-0395: список включает ВСЕ activity скомпилированных деклараций
+        плюс LangGraph-checkpoint — точный размер зависит от деклараций,
+        поэтому пинируются имена checkpoint-обёрток, а не count.
+        """
         from src.backend.plugins.composition.setup_infra import lifecycle
 
         fake_activity = _patch_temporalio_activity()
@@ -79,12 +84,12 @@ class TestBuildTemporalActivities:
         ):
             activities = await lifecycle._build_temporal_activities()
 
-        assert len(activities) == 2
         # Identity-match (как в test_langgraph_checkpoint.py):
         # cache entry == module-level function reference.
         names = {getattr(fn, "__name__", None) for fn in activities}
         # decorated MagicMock wraps fn → __name__ от inner fn
-        assert any(n is not None for n in names)
+        assert "_langgraph_checkpoint_get_activity" in names
+        assert "_langgraph_checkpoint_put_activity" in names
 
     @pytest.mark.asyncio
     async def test_registers_langgraph_checkpoint_activities(self) -> None:
@@ -201,6 +206,9 @@ class TestWrapperInStartingOperations:
                 new=AsyncMock(return_value=fake_activities),
             ),
             patch.object(
+                temporal_worker_runtime, "temporal_worker_enabled", return_value=True
+            ),
+            patch.object(
                 temporal_worker_runtime,
                 "start_temporal_worker_runtime",
                 new=AsyncMock(),
@@ -263,44 +271,29 @@ class TestStartTemporalWorkerRuntimeActivitiesParam:
 
     @pytest.mark.asyncio
     async def test_default_activities_is_empty_list(self) -> None:
-        """Backward-compat: без kwarg → activities=[] (поведение)."""
+        """Сигнатура: default ``activities=()``/``[]``; runtime пустой список fail-fast.
+
+        Пустой activities больше не доходит до Worker — runtime поднимает
+        RuntimeError (воркер без activity не обслужит ни один workflow).
+        """
+        import inspect
+
         from src.backend.infrastructure.workflow import temporal_worker_runtime as mod
 
-        fake_worker_instance = MagicMock(name="Worker-instance")
-        fake_worker_instance.shutdown = AsyncMock(return_value=None)
-        fake_worker_instance.run = MagicMock(return_value=MagicMock())
+        sig = inspect.signature(mod.start_temporal_worker_runtime)
+        default = sig.parameters["activities"].default
+        assert not default, f"default activities должен быть пустым, got {default!r}"
 
-        fake_worker_cls = MagicMock(return_value=fake_worker_instance)
-
-        fake_worker_mod = MagicMock()
-        fake_worker_mod.Worker = fake_worker_cls
-
-        fake_factory = MagicMock()
-        fake_factory.get_client = AsyncMock(return_value=MagicMock())
-
+        # fail-fast ветка активна только при включённом feature-flag
+        # (default-OFF → легитимный no-op, см. докстринг функции);
+        # функция читает флаг inline через FeatureFlags()
         fake_flags = MagicMock()
         fake_flags.workflow_use_temporal = True
-
-        with (
-            patch(
-                "src.backend.core.config.features.FeatureFlags", return_value=fake_flags
-            ),
-            patch(
-                "src.backend.infrastructure.workflow.temporal_client.TemporalClientFactory",
-                return_value=fake_factory,
-            ),
-            patch.dict(
-                "sys.modules",
-                {
-                    "temporalio.worker": fake_worker_mod,
-                    "temporalio.contrib.opentelemetry": MagicMock(),
-                },
-            ),
+        with patch(
+            "src.backend.core.config.features.FeatureFlags", return_value=fake_flags
         ):
-            await mod.start_temporal_worker_runtime()
-
-        kwargs = fake_worker_mod.Worker.call_args.kwargs
-        assert kwargs["activities"] == []
+            with pytest.raises(RuntimeError, match="activities пуст"):
+                await mod.start_temporal_worker_runtime()
 
 
 # --- (4) end-to-end: checkpoint identity match ------------------------------

@@ -445,7 +445,7 @@ def render_block(metrics: dict[str, object]) -> str:
         f"| Actions (после create_app) | {metrics.get('action_count')} | "
         "`ActionHandlerRegistry.list_actions()` после `create_app()` "
         "(без ASGI lifespan — см. `--json`) |",
-        f"| DSL-маршрутов (после create_app) | {metrics.get('dsl_route_count')} | "
+        f"| DSL-маршрутов (runtime) после create_app | {metrics.get('dsl_route_count')} | "
         "`RouteRegistry.list_routes()` после `create_app()` "
         "(без ASGI lifespan — см. `--json`) |",
         f"| Плагинов загружено | {metrics.get('plugins_loaded')} | "
