@@ -195,12 +195,18 @@ suites:
         group: top_security
 
   tests/smoke:
-    status: not_run
+    status: run
     reason: >-
-      pre-existing падения вне CI-скоупа (ADR-0453); основной прогон исключает
-      каталог. В CI выполняются одноимённые, но НЕ связанные с этим каталогом
-      проверки tools/checks/http_contract_smoke.py и tools/checks/skb_mock_e2e.py
-      (шаг release evidence) — сам набор tests/smoke не запускается
+      возвращён в основной прогон 2026-12-09: granian-тесты дополнены
+      graceful_shutdown_timeout, ws-тест приведён к контракту auth
+      (аноним → close 1008). Две обёртки над сервероподнимающими
+      скриптами (http_contract_smoke, skb_mock_e2e) помечены integration
+      и отфильтрованы -m: сами скрипты выполняются в CI шагом release
+      evidence (test.yml), где skb-скрипт выходит через os._exit
+      (библиотечная гонка финализации anyio/tenacity на CPython 3.14)
+    executions:
+      - <<: *main_execution
+        group: top_smoke
 
   tests/tools:
     status: run

@@ -66,6 +66,7 @@ def test_run_granian_configures_granian_correctly() -> None:
                 mock_settings.app.granian_runtime_threads = 8
                 mock_settings.app.listen_backlog = 2048
                 mock_settings.app.debug_mode = False
+                mock_settings.app.graceful_shutdown_timeout = 0
 
                 _run_granian()
 
@@ -101,6 +102,7 @@ def test_run_granian_st_mode() -> None:
                 mock_settings.app.granian_runtime_threads = 1
                 mock_settings.app.listen_backlog = 128
                 mock_settings.app.debug_mode = True
+                mock_settings.app.graceful_shutdown_timeout = 30
 
                 _run_granian()
 
@@ -108,6 +110,8 @@ def test_run_granian_st_mode() -> None:
                 assert init_kwargs["runtime_mode"] == RuntimeModes.st
                 assert init_kwargs["http"] == HTTPModes.http2
                 assert init_kwargs["log_level"] == LogLevels.debug
+                # graceful_shutdown_timeout > 0 → пробрасывается в Granian
+                assert init_kwargs["workers_kill_timeout"] == 30
 
 
 def test_run_granian_blocking_threads_optional() -> None:
@@ -126,6 +130,7 @@ def test_run_granian_blocking_threads_optional() -> None:
                 mock_settings.app.granian_runtime_threads = 4
                 mock_settings.app.listen_backlog = 512
                 mock_settings.app.debug_mode = False
+                mock_settings.app.graceful_shutdown_timeout = 0
                 mock_settings.app.granian_blocking_threads = None
 
                 _run_granian()
@@ -150,6 +155,7 @@ def test_run_granian_blocking_threads_when_set() -> None:
                 mock_settings.app.granian_runtime_threads = 4
                 mock_settings.app.listen_backlog = 512
                 mock_settings.app.debug_mode = False
+                mock_settings.app.graceful_shutdown_timeout = 0
                 mock_settings.app.granian_blocking_threads = 16
 
                 _run_granian()

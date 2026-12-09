@@ -56,16 +56,22 @@ shopt -s nullglob
 #     сьютов вынесена в отдельный workflow (sentinel-integration.yml);
 #   * tests/perf — требует optional pytest-benchmark; под xdist benchmark
 #     отключается;
-#   * tests/smoke — поднимает реальные ASGI-серверы/браузеры (smoke-набор
-#     живых endpoint'ов); отдельный job — по образцу sentinel-integration.
-#
 # tests/{property,security,tools,workflow} ВОЗВРАЩЕНЫ в CI-прогон
 # (2026-12-08): падения починены (дрейф тестов от контрактов ADR-0395/
 # fail-fast F-AT3, dead API Exchange.to_dict → clone/model_dump, метка
 # runtime в generate_current_metrics, CSP-тест переведён на ASGITransport
-# без subprocess-сервера). Единственное исключение внутри — маркер
-# `security_env` (make cve-gate: результат зависит от CVE-состояния
-# lock-файла — блокировщик задокументирован в pyproject, ADR-0455).
+# без subprocess-сервера).
+#
+# tests/smoke ВОЗВРАЩЁН в CI-прогон (2026-12-09): granian/ws-тесты
+# приведены к контрактам (graceful_shutdown_timeout, ws-auth 1008),
+# skb/http_contract-обёртки поднимают реальные ASGI-серверы в потоках
+# (loop-интерференция синглтонов resilience) — отфильтрованы маркером
+# `integration`; сами скрипты выполняются в CI отдельными шагами
+# release evidence. Маркер `security_env` (make cve-gate, зависит от
+# CVE-состояния lock — ADR-0455) исключается тем же -m-фильтром.
+#
+# Фильтр `-m 'not security_env and not integration'` покрывает оба
+# исключения; явный `-m` из --pytest-args осознанно перекрывает его.
 #
 # Список хранится структурно (массив), а не в `case`-паттерне: из него же
 # собираются машинно-читаемый отчёт о НЕ выполненных наборах и план
@@ -74,7 +80,6 @@ EXCLUDED_SUITES=(
     tests/chaos
     tests/integration
     tests/perf
-    tests/smoke
 )
 
 # Есть ли в каталоге тесты. Пустая группа → pytest «no tests ran» (exit 5)
@@ -175,7 +180,7 @@ run_group() {
         --maxfail=20 \
         -n 2 \
         --dist loadfile \
-        -m "not security_env" \
+        -m "not security_env and not integration" \
         "${PYTEST_ARGS[@]}" < /dev/null
     # NB: `-m` стоит ДО PYTEST_ARGS намеренно — явный `-m` из
     # --pytest-args осознанно перекрывает фильтр security_env

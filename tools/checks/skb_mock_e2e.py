@@ -53,6 +53,7 @@ from __future__ import annotations
 import argparse
 import hashlib
 import json
+import os
 import socket
 import sys
 import threading
@@ -667,4 +668,13 @@ def main(argv: list[str] | None = None) -> int:
 
 
 if __name__ == "__main__":
-    raise SystemExit(main())
+    code = main()
+    # os._exit вместо SystemExit: uvicorn-in-thread оставляет после
+    # should_exit спящие anyio/tenacity worker-потоки, которые на
+    # CPython 3.14 недетерминированно роняют процесс при финализации
+    # интерпретатора (segfault ПОСЛЕ успешного workflow). Минуем
+    # финализацию — код возврата всегда честный. Потоки daemon, сокеты
+    # закрыты в finally (server_close/join) — утечки ресурсов нет.
+    sys.stdout.flush()
+    sys.stderr.flush()
+    os._exit(code)

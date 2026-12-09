@@ -5,15 +5,22 @@
 workflow «создать заказ → получить id → дождаться результата → скачать
 документ» и проверяет идемпотентность и recovery.
 
+Скрипт запускается в ДОЧЕРНЕМ процессе (``sys.executable -m``):
+uvicorn-in-thread оставляет спящие anyio/tenacity worker-потоки, которые на
+CPython 3.14 недетерминированно роняли интерпретатор ПРИ ВЫХОДЕ (segfault
+после успешного workflow, rc=139) — изоляция процесса защищает pytest-сессию;
+сам скрипт выходит через os._exit с честным кодом.
+
 Тест падает, если workflow не пройден, — то есть это блокирующая
 проверка целостности бизнес-пути, а не «зелёный фон».
 """
 
 from __future__ import annotations
 
-import pytest
+import subprocess
+import sys
 
-from tools.checks import skb_mock_e2e
+import pytest
 
 pytestmark = [pytest.mark.smoke, pytest.mark.integration]
 
@@ -21,13 +28,17 @@ pytestmark = [pytest.mark.smoke, pytest.mark.integration]
 class TestSkbMockE2E:
     """Бизнес-workflow СКБ на детерминированном mock'е."""
 
-    def test_business_workflow_passes(self, capsys: pytest.CaptureFixture[str]) -> None:
-        """Полный workflow проходит: заказ → результат → документ.
-
-        Args:
-            capsys: Захват вывода.
-        """
-        code = skb_mock_e2e.main([])
-        captured = capsys.readouterr()
-        assert code == 0, captured.out + captured.err
-        assert "Workflow пройден полностью" in captured.out
+    def test_business_workflow_passes(self) -> None:
+        """Полный workflow проходит: заказ → результат → документ."""
+        proc = subprocess.run(
+            [sys.executable, "-m", "tools.checks.skb_mock_e2e"],
+            capture_output=True,
+            text=True,
+            timeout=180,
+        )
+        assert proc.returncode == 0, (
+            f"skb_mock_e2e exit {proc.returncode}:\n"
+            f"--- stdout ---\n{proc.stdout[-2000:]}\n"
+            f"--- stderr ---\n{proc.stderr[-2000:]}"
+        )
+        assert "Workflow пройден полностью" in proc.stdout
