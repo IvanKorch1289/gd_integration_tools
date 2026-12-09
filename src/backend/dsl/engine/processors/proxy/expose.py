@@ -87,18 +87,24 @@ class ExposeProxyProcessor(BaseProcessor):
         exchange.set_property("_proxy_inbound", self._spec)
 
     def to_spec(self) -> dict[str, Any] | None:
-        """Сериализовать шаг как ``{"expose_proxy": {src, methods}}``.
+        """Сериализовать шаг как ``{"expose_proxy": {src, methods, ...}}``.
 
-        ``header_policy`` (объект) сериализуется только в default-форме —
-        кастомная политика возвращает ``None``.
+        Кастомная ``header_policy`` сериализуется в kwargs-форму builder'а
+        (``header_map: {add, drop, override}``).
         """
         methods = list(self._spec.methods) or None
-        return {
-            "expose_proxy": {
-                "src": f"{self._spec.protocol}:{self._spec.address}",
-                "methods": methods,
-            }
+        spec: dict[str, Any] = {
+            "src": f"{self._spec.protocol}:{self._spec.address}",
+            "methods": methods,
         }
+        policy = self._spec.header_policy
+        if policy.add or policy.drop or policy.override:
+            spec["header_map"] = {
+                "add": dict(policy.add),
+                "drop": list(policy.drop),
+                "override": dict(policy.override),
+            }
+        return {"expose_proxy": spec}
 
 
 def _split_endpoint(raw: str) -> tuple[ProtocolLiteral, str]:

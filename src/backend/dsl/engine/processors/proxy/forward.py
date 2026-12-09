@@ -226,8 +226,8 @@ class ForwardToProcessor(BaseProcessor):
     def to_spec(self) -> dict[str, Any] | None:
         """Сериализовать шаг как ``{"forward_to": {dst, ...}}``.
 
-        ``header_policy`` (объект) сериализуется только в default-форме —
-        кастомная политика возвращает ``None``.
+        Кастомная ``header_policy`` сериализуется в kwargs-форму builder'а
+        (``header_map: {add, drop, override}``).
         """
         spec = self._spec
         sep = (
@@ -236,14 +236,23 @@ class ForwardToProcessor(BaseProcessor):
             else "://"
         )
         dst = f"{spec.protocol}{sep}{spec.target}"
-        return {
-            "forward_to": {
-                "dst": dst,
-                "pass_headers": spec.pass_headers,
-                "rewrite_path": spec.rewrite_path,
-                "timeout": spec.timeout_s,
-            }
+        result: dict[str, Any] = {
+            "dst": dst,
+            "pass_headers": spec.pass_headers,
+            "rewrite_path": spec.rewrite_path,
+            "timeout": spec.timeout_s,
         }
+        if (
+            spec.header_policy.add
+            or spec.header_policy.drop
+            or spec.header_policy.override
+        ):
+            result["header_map"] = {
+                "add": dict(spec.header_policy.add),
+                "drop": list(spec.header_policy.drop),
+                "override": dict(spec.header_policy.override),
+            }
+        return {"forward_to": result}
 
 
 def _split_target(raw: str) -> tuple[str, str]:

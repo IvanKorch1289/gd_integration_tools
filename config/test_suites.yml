@@ -153,10 +153,13 @@ suites:
         note: "локальная make-цель perf-plugin-sandbox; в CI не вызывается"
 
   tests/property:
-    status: not_run
+    status: run
     reason: >-
-      property-тесты (hypothesis) имеют pre-existing падения вне CI-скоупа
-      (ADR-0453, роевой отчёт волны 33); основной прогон исключает каталог
+      hypothesis-инварианты герметичны; возвращены в основной прогон
+      2026-12-09 (починен дрейф Exchange.to_dict → clone/model_dump)
+    executions:
+      - <<: *main_execution
+        group: top_property
 
   tests/resilience:
     status: run
@@ -181,11 +184,15 @@ suites:
         group: top_scheduler
 
   tests/security:
-    status: not_run
+    status: run
     reason: >-
-      требует живого PostgreSQL с RLS-ролями и TLS-сертификатов; pre-existing
-      падения вне CI-скоупа (ADR-0453). OWASP ZAP (.github/workflows/zap.yml)
-      сканирует живой API, но pytest-набор этого каталога не выполняет
+      статические security-инварианты герметичны; возвращены в основной
+      прогон 2026-12-09 (TLS-гейт: явный allowlist осознанного opt-out
+      graylog tls_verify=False со stale-контролем). OWASP ZAP
+      (.github/workflows/zap.yml) остаётся отдельным живым сканом
+    executions:
+      - <<: *main_execution
+        group: top_security
 
   tests/smoke:
     status: not_run
@@ -196,10 +203,15 @@ suites:
       (шаг release evidence) — сам набор tests/smoke не запускается
 
   tests/tools:
-    status: not_run
+    status: run
     reason: >-
-      pre-existing падения гейт-тестов вне CI-скоупа (ADR-0453): часть тестов
-      читает allowlist/lock-файл и чувствительна к churn окружения
+      возвращены в основной прогон 2026-12-09: CSP-тест герметизирован
+      (ASGITransport вместо subprocess-uvicorn), метка (runtime) в
+      generate_current_metrics; make cve-gate вынесен под маркер
+      security_env (исключён фильтром -m, зависит от CVE-состояния lock)
+    executions:
+      - <<: *main_execution
+        group: top_tools
 
   tests/unit:
     status: run
@@ -216,7 +228,11 @@ suites:
         group: top_webhook
 
   tests/workflow:
-    status: not_run
+    status: run
     reason: >-
-      pre-existing падения workflow-тестов вне CI-скоупа (ADR-0453); основной
-      прогон исключает каталог
+      возвращены в основной прогон 2026-12-09: тесты activity-bridge
+      приведены к контрактам ADR-0395 (все activity деклараций) и
+      fail-fast F-AT3 (пустые activities → RuntimeError)
+    executions:
+      - <<: *main_execution
+        group: top_workflow

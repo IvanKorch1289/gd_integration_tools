@@ -89,6 +89,28 @@ def test_proxy_pair_round_trip() -> None:
 
 
 @pytest.mark.unit
+def test_proxy_header_map_round_trip() -> None:
+    """Кастомная header-политика (strip-auth/tenant-inject) переживает round-trip.
+
+    Проверка security-инварианта: экспортированный маршрут обязан сохранять
+    drop=["Authorization"] — молчаливая потеря политики в to_spec означала бы
+    утечку авторизационных заголовков в upstream после reload из YAML.
+    """
+    original, rebuilt = _round_trip(
+        _builder().proxy(
+            src="http:/internal/notify",
+            dst="http://upstream/api",
+            header_map={"drop": ["Authorization"], "add": {"X-Tenant": "acme"}},
+        )
+    )
+    assert original == rebuilt
+    expose = original["processors"][0]["expose_proxy"]
+    forward = original["processors"][1]["forward_to"]
+    assert expose["header_map"]["drop"] == ["Authorization"]
+    assert forward["header_map"]["add"] == {"X-Tenant": "acme"}
+
+
+@pytest.mark.unit
 def test_parallel_branches_round_trip() -> None:
     """parallel с ветками из сериализуемых шагов проходит round-trip."""
     spec = """

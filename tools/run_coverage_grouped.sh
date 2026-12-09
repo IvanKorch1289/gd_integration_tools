@@ -177,6 +177,9 @@ run_group() {
         --dist loadfile \
         -m "not security_env" \
         "${PYTEST_ARGS[@]}" < /dev/null
+    # NB: `-m` стоит ДО PYTEST_ARGS намеренно — явный `-m` из
+    # --pytest-args осознанно перекрывает фильтр security_env
+    # (в pytest побеждает последний `-m`).
     local rc=$?
     set -e
     # 5 = «no tests ran» (например, каталог есть, а собираемых тестов в нём
