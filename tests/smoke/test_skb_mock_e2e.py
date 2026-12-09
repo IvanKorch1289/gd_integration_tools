@@ -30,12 +30,17 @@ class TestSkbMockE2E:
 
     def test_business_workflow_passes(self) -> None:
         """Полный workflow проходит: заказ → результат → документ."""
-        proc = subprocess.run(
-            [sys.executable, "-m", "tools.checks.skb_mock_e2e"],
-            capture_output=True,
-            text=True,
-            timeout=180,
-        )
+        try:
+            proc = subprocess.run(
+                [sys.executable, "-m", "tools.checks.skb_mock_e2e"],
+                capture_output=True,
+                text=True,
+                timeout=180,
+            )
+        except subprocess.TimeoutExpired as exc:
+            pytest.fail(
+                f"skb_mock_e2e timeout 180s: stdout={exc.stdout!r} stderr={exc.stderr!r}"
+            )
         assert proc.returncode == 0, (
             f"skb_mock_e2e exit {proc.returncode}:\n"
             f"--- stdout ---\n{proc.stdout[-2000:]}\n"

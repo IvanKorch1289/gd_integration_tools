@@ -84,6 +84,8 @@ def test_run_granian_configures_granian_correctly() -> None:
                 assert init_kwargs["http"] == HTTPModes.auto
                 assert init_kwargs["backlog"] == 2048
                 assert init_kwargs["log_level"] == LogLevels.info
+                # graceful_shutdown_timeout == 0 → ключ не передаётся
+                assert "workers_kill_timeout" not in init_kwargs
 
 
 def test_run_granian_st_mode() -> None:

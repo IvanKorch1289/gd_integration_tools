@@ -78,11 +78,11 @@ class WebhookSignVerifyProcessor(BaseProcessor):
 
     Usage::
 
-        .webhook_sign_verify(
+        .webhook_verify(
             secret="whsec_xxx",
             header="X-Hub-Signature-256",
             algorithm="sha256",
-            on_invalid="fail",  # fail | dlq | warn
+            on_mismatch="fail",  # fail | dlq | warn
         )
 
     Закрывает A-8 техдолг (отсутствие класса в enrichment.py).
@@ -141,7 +141,7 @@ class WebhookSignVerifyProcessor(BaseProcessor):
         exchange.set_property("webhook_signature_error", reason)
         exchange.set_property("webhook_signature_verified", False)
         if self._on_invalid == "fail":
-            exchange.fail(f"webhook_sign_verify: {reason}")
+            exchange.fail(f"webhook_verify: {reason}")
         elif self._on_invalid == "dlq":
             exchange.set_property("webhook_signature_dlq", True)
         logger.warning("webhook.signature_invalid", extra={"reason": reason})

@@ -46,6 +46,7 @@ def test_ws_endpoint_rejects_anonymous_connection() -> None:
         with client.websocket_connect("/ws"):
             pass
     assert exc_info.value.code == 1008
+    assert exc_info.value.reason == "auth_required"
 
 
 def test_ws_endpoint_accepts_authenticated_connection() -> None:

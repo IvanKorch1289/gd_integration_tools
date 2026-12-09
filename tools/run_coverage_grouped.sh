@@ -65,13 +65,10 @@ shopt -s nullglob
 # tests/smoke ВОЗВРАЩЁН в CI-прогон (2026-12-09): granian/ws-тесты
 # приведены к контрактам (graceful_shutdown_timeout, ws-auth 1008),
 # skb/http_contract-обёртки поднимают реальные ASGI-серверы в потоках
-# (loop-интерференция синглтонов resilience) — отфильтрованы маркером
-# `integration`; сами скрипты выполняются в CI отдельными шагами
-# release evidence. Маркер `security_env` (make cve-gate, зависит от
-# CVE-состояния lock — ADR-0455) исключается тем же -m-фильтром.
-#
-# Фильтр `-m 'not security_env and not integration'` покрывает оба
-# исключения; явный `-m` из --pytest-args осознанно перекрывает его.
+# (loop-интерференция синглтонов resilience) — сняты точечным
+# --deselect по файлам; сами скрипты выполняются в CI отдельными
+# шагами release evidence. Маркер `security_env` (make cve-gate,
+# зависит от CVE-состояния lock — ADR-0455) исключается -m-фильтром.
 #
 # Список хранится структурно (массив), а не в `case`-паттерне: из него же
 # собираются машинно-читаемый отчёт о НЕ выполненных наборах и план
@@ -180,9 +177,14 @@ run_group() {
         --maxfail=20 \
         -n 2 \
         --dist loadfile \
-        -m "not security_env and not integration" \
+        -m "not security_env" \
+        --deselect tests/smoke/test_http_contract_smoke.py \
+        --deselect tests/smoke/test_skb_mock_e2e.py \
         "${PYTEST_ARGS[@]}" < /dev/null
-    # NB: `-m` стоит ДО PYTEST_ARGS намеренно — явный `-m` из
+    # Две сервероподнимающие обёртки smoke снимаются ТОЧЕЧНО по файлам,
+    # а не маркером integration: `-m 'not integration'` выкидывал и 8
+    # зелёных штаб-тестов tests/e2e (regression покрытия, находка
+    # ревью). NB: `-m` стоит ДО PYTEST_ARGS намеренно — явный `-m` из
     # --pytest-args осознанно перекрывает фильтр security_env
     # (в pytest побеждает последний `-m`).
     local rc=$?
