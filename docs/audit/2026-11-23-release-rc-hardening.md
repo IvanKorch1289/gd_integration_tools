@@ -2340,3 +2340,60 @@ Authz-gate MCP не менялся. Новое поле meta — опциона�
 
 Точечный ``git revert`` по коммитам; поведенческие изменения: MCP meta
 теперь сохраняет namespace; теневой enum возвращает канонические значения.
+
+## Волна улучшений 4: to_spec процессоров blueprint'ов, герметичные наборы в CI (2026-12-09)
+
+Worktree ``/tmp/wt_plan4``, ветка ``plan/improvements-wave-4``, база
+``f49e28c9c``.
+
+### 1) SHA до / после
+
+| | SHA |
+|---|---|
+| ``master`` до | ``f49e28c9c`` |
+| ``plan/improvements-wave-4`` | 5 коммитов: ``ebb6673d6`` … метрики |
+| ``master`` после | fast-forward до вершины ветки |
+
+### 2) Что сделано
+
+| Коммит | Содержание |
+|---|---|
+| ``ebb6673d6`` | ``to_spec()`` 8 процессоров, задействованных в 12 исполняемых blueprint'ах (http_call, ml_predict, schema_validate, parse_llm_output, restore_pii, publish_event, expose_proxy/forward_to; dst-реконструкция по протоколу). ParallelProcessor.to_spec перестал падать на не-dict branches. 9 round-trip тестов (8 красных на прежнем коде — шаги молча выпадали из to_dict) |
+| ``73af755b2`` | герметичные наборы ``property``/``security``/``tools``/``workflow`` (13 файлов) починены и возвращены в основной CI-прогон: EXCLUDED_SUITES сокращён до chaos/integration/perf/smoke; маркер ``security_env`` (make cve-gate — зависит от CVE-состояния lock, блокировщик ADR-0455) исключается ``-m 'not security_env'``. Пять починок дрейфа тестов: Exchange.clone/model_dump, TLS-allowlist осознанного graylog-opt-out со stale-контролем, activity-bridge к контрактам ADR-0395/F-AT3, CSP через ASGITransport (без subprocess-uvicorn), метка (runtime) в generate_current_metrics |
+| ``aff4e400c`` | по ревью: MAJOR-1 — карта ``config/test_suites.yml`` переведена в ``run`` (гейт check_test_suite_map PASS); MAJOR-2 — кастомная header-политика proxy сериализуется в ``header_map`` (раньше молча терялась: экспорт+reload маршрута со strip-auth переставал дропать Authorization); тест header_map round-trip красный на промежуточном коде |
+| метрики ×2 | README 26 358 → 26 368 тестов |
+
+### 3) Тесты и коды выхода
+
+- ``tests/unit/dsl`` 5 671 passed; ``tests/unit/dsl/engine/processors`` 2 703
+  passed; round_trip+blueprints+4-наборов финально 277 passed / 0 failed;
+  D281-рэтчет 30 passed.
+- Гейты (read_gates, 14) — exit 0; ``check_test_suite_map.py`` — PASS
+  (21 наборов, 52 группы, 4 исключено); ``--list-groups`` показывает
+  top_property/top_security/top_tools/top_workflow.
+- Независимое ревью read-only: MAJOR = 2, MINOR = 1, INFO — оба MAJOR и
+  MINOR закрыты ``aff4e400c``; форматы всех 8 to_spec сверены с сигнатурами
+  builder'ов, dst-реконструкция обратно проверена для 7 протоколов,
+  8/9 тестов подтверждены красными на master.
+
+### 4) Влияние на безопасность
+
+M2-фикс закрывает молчаливую потерю security-политики (drop Authorization)
+при экспорте/reload маршрута. TLS-гейт ослаблен точечно: единственный
+осознанный opt-out (graylog ``tls_verify=False``, default True, WARNING-лог)
+в явном allowlist со stale-контролем — новые CERT_NONE-присвоения по-прежнему
+роняют тест.
+
+### 5) Что не проверено и почему
+
+- Реальный GitHub Actions прогон новых групп — нет доступа к раннерам;
+  локально те же команды (раннер + карта + наборы) зелёные.
+- tests/smoke (13 файлов) и tests/integration (52) — вне этой волны:
+  требуют живых сервисов/ASGI-серверов, отдельный job по образцу
+  sentinel-integration.yml.
+
+### 6) План откката
+
+Точечный ``git revert`` по коммитам. Поведенческие изменения: to_dict
+перестаёт терять 8+2 процессорных конфигураций (включая header_map);
+4 набора возвращаются в CI-отчёт покрытия.
