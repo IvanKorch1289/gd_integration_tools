@@ -2513,3 +2513,66 @@ healthcheck-сервисом Redis; secrets не задействованы.
 в EXCLUDED (карта → not_run); revert ``0b1b5f2bd`` возвращает loop-гонку
 (известна как KNOWN_ISSUES) — откатывать только вместе с deselect skb
 в раннере (иначе обёртки в прогоне упадут).
+
+## Волна улучшений 7: баг-фиксы анализа 2026-12-10, от сложных к простым (2026-12-10)
+
+Worktree ``/tmp/wt_plan7``, ветка ``plan/improvements-wave-7``, база
+``e86820e75``. Источник — повторный анализ проекта с позиции
+человека-разработчика (3 исследовательских отчёта 2026-12-10): исправление
+подтверждённых потенциальных багов в порядке убывания сложности.
+
+### 1) SHA до / после
+
+| | SHA |
+|---|---|
+| ``master`` до | ``e86820e75`` |
+| ``plan/improvements-wave-7`` | 6 коммитов: ``cb6a9bf84`` … метрики/style |
+| ``master`` после | fast-forward до вершины ветки |
+
+### 2) Что сделано
+
+| Коммит | Содержание |
+|---|---|
+| ``cb6a9bf84`` | HTTP-клиенты: rebind-подход волны 6 заменён per-loop контекстами — ``HttpClient._LoopContext``/``HttpxClient._HttpxLoopState`` в ``WeakKeyDictionary[loop]`` (каждому loop свой клиент/lock/purger; мёртвый loop не удерживается). Устранены: флип-флоп пересозданий при interleaved, окно «запрос loop A получает клиент loop B» (``make_request`` держит локальную ссылку), закрытие чужих клиентов без aclose. Purger-гонка (воспроизводима в однопоточном проде): ``_purger_should_close()`` перепроверяется под ``session_lock``; инкремент ``active_requests`` до ``ensure``. ``close()`` закрывает все живые контексты (чужие через их loop threadsafely). ``_metrics_lock`` → ``threading.Lock`` |
+| ``3ce509029`` | CancelledError не глотается: ``_start_event_bus`` (re-raise — graceful shutdown не «пропускает» фазу), ``DurableSubscriberProcessor`` (отменённый publish = неуспешный durable-publish; в 3.14 CancelledError — BaseException), ``FanoutDLQWriter._safe_write`` (re-raise) |
+| ``300ba9de0`` | ``_JOB_SUBMIT_TIMES`` bounded (10k; ghost-записи удалённых job'ов не утекают); ``MiddlewareChain``: сбой ``before()`` очередного middleware не оставляет предыдущие без ``after()`` (закрытие span'ов с error; утечка ``_spans`` в TracingMiddleware) |
+| ``d86198806`` | docs DI: предупреждение о loop-шаринге синглтонов (``get_http_client_provider`` + раздел в ``core/di/README.md``); ``__all__`` providers/http.py в конец файла; чистка артефактных r-докстрингов |
+| метрики + style | README-снимок (26373 тестов); ruff format по итогам гейтов |
+
+### 3) Тесты и коды выхода
+
+- Red/green: purger-гонка — смысловой красный на старом коде
+  («purger закрыл сессию активного запроса», отдельное дерево e86820e75);
+  CancelledError ×3 — красные через stash, зелёные после; middleware
+  after-on-before-fail — красный через stash. skb-стресс: **10/10 rc=0**.
+- Контрольные прогоны: ``tests/unit/infrastructure/clients`` 434 passed;
+  ``tests/unit/services`` + clients 3435 passed; ``tests/unit/dsl/engine``
+  2986 passed; integration (фильтр раннера) 716 passed / 0 failed;
+  smoke skb зелёный.
+- Гейты read_gates — 14/14 exit 0; mypy (7 изменённых модулей) — no issues.
+
+### 4) Влияние на безопасность
+
+Поведенческие изменения только в путях shutdown/ошибок: отмена теперь
+дходит до вызывающего (раньше — мнимый успех фазы старта, тихая потеря
+durable-publish). Поверхность атаки не расширена; per-loop кэш не меняет
+прод-режим (один loop — один контекст, путь тот же).
+
+### 5) Что не проверено и почему
+
+- Interleaved-мини-тест HttpClient не воспроизводит httpcore-биндинг в
+  мини-среде (зелёный и на старом коде) — доказательство перенесено на
+  skb-стресс 10/10 + контрактные тесты изоляции; тест оставлен как
+  регрессионный страховочный.
+- ``test_zip_create_does_not_block_event_loop`` — предсуществующий
+  тайминговый flaky (красный 4/4 на чистом master при локальной нагрузке;
+  порог baseline*1.7) — вне скоупа волны, кандидат в следующий список.
+- Order-dependent ``auth_policies_wiring`` — без изменений (волна 6).
+
+### 6) План откката
+
+``git revert`` в обратном порядке; ``cb6a9bf84`` откатывать только
+вместе с тестами per-loop (``test_http_client_loop_contexts``,
+``test_httpx_client_loop_rebind``, mtls-тест вернутся к ``self._client``).
+Revert ``cb6a9bf84`` возвращает флип-флоп/окно кросс-loop (не SIGSEGV —
+rebind-механика волны 6 перед этим уже удалена).
