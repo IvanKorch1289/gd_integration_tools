@@ -55,6 +55,7 @@ class HttpClient(SessionMixin, PrepMixin, RequestMixin, ObservabilityMixin):
     """
 
     __slots__ = (
+        "_bound_loop",
         "_metrics_lock",
         "active_requests",
         "circuit_breaker",
@@ -109,17 +110,26 @@ class HttpClient(SessionMixin, PrepMixin, RequestMixin, ObservabilityMixin):
         ``read_event`` TCP-соединений к loop создания, а session_lock —
         к loop первого acquire. Второй loop получал
         ``... is bound to a different event loop`` (KNOWN_ISSUES
-        2026-12-09). Закрыть старую сессию нельзя (её loop мёртв) —
-        соединения освободятся GC-сокетом. Прод-режим: один loop,
-        поведение не меняется.
+        2026-12-09). Старый purger отменяется через его loop (иначе он
+        мог acquire'нуть новый session_lock со старого loop); старую
+        сессию закрыть нельзя — её loop мёртв, соединения освободятся
+        GC-сокетом (при двух живых loop'ах старый клиент живёт до GC —
+        осознанный потолок). Прод-режим: один loop, поведение не меняется.
         """
         loop = asyncio.get_running_loop()
         if self._bound_loop is loop:
             return
+        if self.purger_task is not None:
+            old_loop = self.purger_task.get_loop()
+            if not old_loop.is_closed():
+                try:
+                    old_loop.call_soon_threadsafe(self.purger_task.cancel)
+                except RuntimeError:
+                    pass  # loop закрылся между проверкой и вызовом
+            self.purger_task = None
         self.session_lock = asyncio.Lock()
         self._metrics_lock = asyncio.Lock()
         self.client = None
-        self.purger_task = None
         self._bound_loop = loop
 
     async def close(self) -> None:
