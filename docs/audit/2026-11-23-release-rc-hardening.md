@@ -2463,7 +2463,7 @@ Worktree ``/tmp/wt_plan6``, ветка ``plan/improvements-wave-6``, база
 | | SHA |
 |---|---|
 | ``master`` до | ``411097a6b`` |
-| ``plan/improvements-wave-6`` | 3 коммита: ``0b1b5f2bd`` … ``a0118fee0`` |
+| ``plan/improvements-wave-6`` | 6 коммитов: ``0b1b5f2bd`` … ``829374736`` (+ журнал) |
 | ``master`` после | fast-forward до вершины ветки |
 
 ### 2) Что сделано
@@ -2473,6 +2473,8 @@ Worktree ``/tmp/wt_plan6``, ветка ``plan/improvements-wave-6``, база
 | ``0b1b5f2bd`` | закрыта loop-гонка ``skb_mock_e2e`` (MAJOR-2 волны 5, KNOWN_ISSUES 2026-12-09). Корень по полному стеку: httpcore (anyio-backend) биндит ``read_event`` TCP-соединения к event loop создания; DI-синглтоны ``HttpxClient``/``HttpClient``, разделённые между двумя uvicorn-in-thread приложениями, отдавали второму loop keep-alive соединения первого → ``RuntimeError … bound to a different event loop`` → иногда mid-run SIGSEGV. Фикс — rebind loop-привязанного состояния при смене loop: ``HttpxClient._loop_local_lock`` (новый Lock + пересоздание клиента), ``HttpClient.rebind_to_current_loop`` (Lock'и, сброс client/purger_task; вызов из ``_ensure_session``), объявление в ``_HttpClientProtocol`` (mypy). Контрактный тест ``test_httpx_client_loop_rebind`` (два loop — клиент пересоздаётся). Стресс-скрипт skb: 1/6 → 10/10 rc=0. KNOWN_ISSUES — запись о закрытии |
 | ``c54e823ac`` | набор ``tests/integration`` (52 файла, ~716 герметичных тестов) включён в основной CI-прогон. Точечная починка 5 дрейфов: ``test_mcp_tool_authz`` (deny-reason ``capability_denied:<ns>``), ``test_base_external_api_outbound`` (envelope-контракт, MINOR-8 ревью 2026-11-23), ``test_workflow_registry_replay`` (мок ``workflow_runner``, идемпотентность по ADR-0395), ``test_agent_tool_authorization`` (подмена ``langchain_core`` в фейке langgraph), гварды окружения (playwright-бинарники, socket-проба Redis). Раннер: integration из EXCLUDED, фильтр ``requires_pg/testcontainers/postgres``, skb-обёртки возвращены (гонка закрыта; deselect — только http_contract). Новый workflow ``integration-services.yml`` (образец sentinel-integration): Redis-сервис + playwright chromium + pytest по сервис-маркерам. Карта: ``tests/integration`` → run |
 | ``a0118fee0`` | метрики README — снимок вершины волны |
+| ``aebd9a4c6`` | по ревью: ``_bound_loop`` в ``__slots__`` HttpClient; отмена старого purger_task при rebind (``call_soon_threadsafe`` на его loop — иначе при включённом purging и двух живых loop'ах acquire нового session_lock со старого loop); docstring-потолок interleaved; KNOWN_ISSUES — уточнение |
+| ``829374736`` | по ревью: браузерный шаг ``integration-services.yml`` больше не глотает провал (``\|\| echo`` убран — гвард внутри pytest уже страхует отсутствие бинарников) |
 
 ### 3) Тесты и коды выхода
 
@@ -2482,6 +2484,10 @@ Worktree ``/tmp/wt_plan6``, ветка ``plan/improvements-wave-6``, база
 - mypy (3 transport-файла): Success, no issues; ruff check/format — чисто.
 - Гейты (read_gates, 14) — exit 0; карта наборов PASS (54 группы,
   2 исключено: chaos/perf).
+- Независимое ревью: **MAJOR = 0**, годно к слиянию; 4 MINOR — все закрыты
+  коммитами ``aebd9a4c6``/``829374736`` (``__slots__``, отмена purger,
+  docstring-потолок, ``\|\| echo`` в workflow); пины 5 integration-фиксов
+  подтверждены построчно против прод-кода (подгонки нет).
 
 ### 4) Влияние на безопасность
 
