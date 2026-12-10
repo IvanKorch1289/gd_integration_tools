@@ -2604,6 +2604,7 @@ Worktree ``/tmp/wt_plan8``, ветка ``plan/improvements-wave-8``, база
 | Коммит | Содержание |
 |---|---|
 | ``ee2fbccfa`` | рэтчет материализации 12/19 → **19/19**. Новые процессоры: ``es_delete``, ``dlq_scan`` (reader ``'dlq_reader'`` в svcs_registry; отсутствие — ``exchange.fail``, не тихий успех), ``parse_file`` (csv/json/xml/parquet; defusedxml; pyarrow lazy), ``saml_assertion_parse`` (base64/raw, defusedxml), ``crud_upsert`` (глагол upsert, fail-fast по ``key_field``), ``crud_bulk_create`` (последовательные create), ``assign_group`` (in-flight, без скрытой записи), ``hitl_request``/``hitl_wait`` (двухфазный HITL поверх HitlService), ``detect_modality``, ``markitdown_extract``, ``chunk_text``, ``clip_embed``/``blip2_caption``/``whisper_transcribe`` (litellm), ``rag_ingest`` builder, ``browser_open``/``browser_extract``/``browser_close`` (маппинг на rpa-пул). Лоадер: blueprint-формы ``choice{condition,steps}``, ``for_each{list,steps}``, ``parallel{branches-list,for_each}`` (материализация через ``for_each`` — последовательное выполнение, задокументированный потолок), шаг ``to{response}`` внутри steps (``RespondProcessor``; приоритет топ-секции response по ADR-0349 сохранён), алиасы параметров (``from``/``input``/``body``/``sink_kind``/``payload``); ``call_function`` — ``input``/``to`` (запись в body) |
+| ``6d92bbd4f`` | по ревью: HITL ambient-tenant (store fail-closed — пустой tenant делал wait/get всегда пустыми), общий резолвер ``resolve_path_or_literal``/``resolve_template`` (дубли слиты, ``\${}``- и dict-шаблоны), jmespath-префикс ``body.`` срезается (тихие 0 итераций), docstring-правки |
 | метрики | README-снимок (26400 тестов) + DSL-стабы |
 
 ### 3) Тесты и коды выхода
@@ -2617,6 +2618,10 @@ Worktree ``/tmp/wt_plan8``, ветка ``plan/improvements-wave-8``, база
   round_trip/services/core: **10 843 passed**; blueprint-набор 104.
 - Гейты read_gates — 14/14 exit 0; mypy новых модулей — no issues
   (pre-existing ``_add`` в миксинах вне скоупа); ruff — чисто.
+- Независимое ревью: MAJOR-2 / MINOR-3. MAJOR-1 (Py2-except) — ложный:
+  ast.parse OK на Python 3.14 (PEP 758), гейт зелёный (ревьюер
+  парсил системным 3.12). MAJOR-2 (HITL tenant) и все 3 MINOR закрыты
+  коммитом ``6d92bbd4f`` (+3 теста, 107 passed).
 
 ### 4) Влияние на безопасность
 
