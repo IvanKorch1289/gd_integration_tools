@@ -125,9 +125,7 @@ def test_blueprint_library_materialization_ratchet() -> None:
 
     if "notify.email" not in action_handler_registry.list_actions():
         action_handler_registry.register(
-            action="notify.email",
-            service_getter=lambda: None,
-            service_method="email",
+            action="notify.email", service_getter=lambda: None, service_method="email"
         )
     # строковый dummy валиден как module:fn (call_function) и как имя
     # entity (crud_create: без точек) — коллизий с валидаторами нет;
