@@ -335,6 +335,26 @@ def _validate_jmespath_expression(proc_name: str, expression: object) -> None:
         ) from exc
 
 
+# blueprint-алиасы имён параметров YAML-шагов → канонические kwargs
+# builder-методов (``from`` — Python keyword; ``input``/``body`` —
+# доменные формы blueprint-библиотеки)
+_YAML_PARAM_ALIASES: dict[str, dict[str, str]] = {
+    "detect_modality": {"from": "source_from"},
+    "markitdown_extract": {"input": "source_from"},
+    "chunk_text": {"input": "source_from"},
+    "clip_embed": {"input": "source_from"},
+    "blip2_caption": {"input": "source_from"},
+    "whisper_transcribe": {"input": "source_from"},
+    "hitl_request": {"context": "context_from"},
+    "hitl_wait": {"request_id": "request_id_from"},
+    "saml_assertion_parse": {"raw_xml": "raw_xml_from"},
+    "assign_group": {"user_id": "user_id_from", "group": "group_from"},
+    "crud_upsert": {"body": "payload_from", "to": "result_property"},
+    "crud_bulk_create": {"body": "payload_from"},
+    "sink_publish": {"sink_kind": "kind"},
+}
+
+
 def _apply_processor(builder: RouteBuilder, spec: Any) -> None:
     """Применяет один процессор к builder.
 
@@ -361,6 +381,30 @@ def _apply_processor(builder: RouteBuilder, spec: Any) -> None:
         params = raw_params if isinstance(raw_params, dict) else {}
     else:
         raise ValueError(f"Invalid processor spec: {spec}")
+
+    # blueprint-форма ``for_each: {list, steps}`` → канонические kwargs
+    if proc_name == "for_each":
+        if "list" in params and "items_path" not in params:
+            params["items_path"] = params.pop("list")
+        if "steps" in params and "processors" not in params:
+            params["processors"] = params.pop("steps")
+
+    # blueprint-алиасы имён параметров (``from``/``input`` — keywords или
+    # доменные формы; канонические имена — в сигнатурах builder'ов)
+    aliases = _YAML_PARAM_ALIASES.get(proc_name)
+    if aliases:
+        for yaml_name, canonical in aliases.items():
+            if yaml_name in params and canonical not in params:
+                params[canonical] = params.pop(yaml_name)
+
+    # шаг ``to: {response: {...}}`` внутри steps — декларация ответа ветки
+    if proc_name == "to" and isinstance(params.get("response"), dict):
+        from src.backend.dsl.engine.processors.respond import RespondProcessor
+
+        builder._add(  # type: ignore[attr-defined]
+            RespondProcessor(response=params["response"])
+        )
+        return
 
     if not _is_allowed_processor(builder, proc_name):
         raise ValueError(

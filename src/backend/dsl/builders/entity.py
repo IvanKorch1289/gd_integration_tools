@@ -198,3 +198,70 @@ class EntityMixin:
             size=size,
             result_property=result_property,
         )
+
+    def crud_upsert(
+        self,
+        entity: str,
+        *,
+        key_field: str = "id",
+        payload_from: str = "body",
+        body: str | None = None,
+        result_property: str = "action_result",
+    ) -> RouteBuilder:
+        """Upsert сущности через action ``<entity>.upsert`` (по ``key_field``).
+
+        ``body`` — YAML-алиас ``payload_from`` (форма blueprint'ов).
+        """
+        from src.backend.dsl.engine.processors.entity.upsert import (
+            EntityUpsertProcessor,
+        )
+
+        return self._add(  # type: ignore[attr-defined]
+            EntityUpsertProcessor(
+                entity=entity,
+                key_field=key_field,
+                payload_from=body if body is not None else payload_from,
+                result_property=result_property,
+            )
+        )
+
+    def crud_bulk_create(
+        self,
+        entity: str,
+        *,
+        payload_from: str = "body",
+        body: str | None = None,
+        result_property: str = "action_result",
+    ) -> RouteBuilder:
+        """Создать список записей (последовательные ``<entity>.create``)."""
+        from src.backend.dsl.engine.processors.entity.upsert import (
+            EntityBulkCreateProcessor,
+        )
+
+        return self._add(  # type: ignore[attr-defined]
+            EntityBulkCreateProcessor(
+                entity=entity,
+                payload_from=body if body is not None else payload_from,
+                result_property=result_property,
+            )
+        )
+
+    def assign_group(
+        self,
+        user_id: str = "body.user.id",
+        group: str = "body.group",
+        *,
+        user_id_from: str | None = None,
+        group_from: str | None = None,
+    ) -> RouteBuilder:
+        """Назначить группу пользователю in-flight (SAML group-sync).
+
+        Персистенция — отдельным ``crud_upsert``-шагом (без скрытой записи).
+        """
+        from src.backend.dsl.engine.processors.entity.upsert import AssignGroupProcessor
+
+        return self._add(  # type: ignore[attr-defined]
+            AssignGroupProcessor(
+                user_id_from=user_id_from or user_id, group_from=group_from or group
+            )
+        )

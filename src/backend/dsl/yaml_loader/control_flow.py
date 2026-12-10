@@ -55,6 +55,9 @@ def _materialize_control_flow_params(
                     name: _build_sub(builder, sub_specs)
                     for name, sub_specs in branches.items()
                 }
+            elif isinstance(branches, list):
+                # blueprint-форма: безымянные ветки + for_each
+                materialized["branches"] = _build_sub(builder, branches)
         case "saga":
             steps = materialized.get("steps")
             if isinstance(steps, list):
@@ -76,15 +79,20 @@ def _materialize_control_flow_params(
             if isinstance(when, list):
                 branches_obj: list[ChoiceBranch] = []
                 for entry in when:
-                    if not isinstance(entry, dict) or "expr" not in entry:
+                    # две документированные формы: ``{expr, processors}`` и
+                    # blueprint-форма ``{condition, steps}`` — эквивалентны
+                    expr = entry.get("expr") if isinstance(entry, dict) else None
+                    if expr is None and isinstance(entry, dict):
+                        expr = entry.get("condition")
+                    if not isinstance(entry, dict) or expr is None:
                         raise ValueError(
-                            "Choice branch must be a mapping with 'expr' (JMESPath)"
+                            "Choice branch must be a mapping with 'expr' "
+                            "(JMESPath) or blueprint-form 'condition'"
                         )
-                    sub_specs = entry.get("processors", []) or []
+                    sub_specs = entry.get("processors") or entry.get("steps") or []
                     branches_obj.append(
                         ChoiceBranch(
-                            expr=entry["expr"],
-                            processors=_build_sub(builder, sub_specs),
+                            expr=expr, processors=_build_sub(builder, sub_specs)
                         )
                     )
                 materialized["when"] = branches_obj

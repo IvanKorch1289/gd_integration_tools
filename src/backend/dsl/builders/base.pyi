@@ -237,6 +237,17 @@ class RouteBuilder:
         """Создать или распаковать архив (ZIP/TAR)."""
         ...
 
+    def assign_group(
+        self,
+        user_id: str = ...,
+        group: str = ...,
+        *,
+        user_id_from: Union[str, None] = ...,
+        group_from: Union[str, None] = ...,
+    ) -> RouteBuilder:
+        """Назначить группу пользователю in-flight (SAML group-sync)."""
+        ...
+
     def audit(
         self,
         *,
@@ -307,8 +318,30 @@ class RouteBuilder:
         """Batch UPDATE через SQLAlchemy core."""
         ...
 
+    def blip2_caption(
+        self, source_from: str = ..., *, model: Union[str, None] = ..., to: str = ...
+    ) -> RouteBuilder:
+        """Caption изображения через vision-completion litellm."""
+        ...
+
+    def browser_close(self) -> RouteBuilder:
+        """Закрыть текущую страницу (пул-контекст вернёт finalizer)."""
+        ...
+
+    def browser_extract(
+        self, selectors: dict[str, str], *, to: str = ...
+    ) -> RouteBuilder:
+        """Извлечь текст по нескольким селекторам ``{name: css}`` → dict."""
+        ...
+
     def browser_launch(self, *, url: Union[str, None] = ...) -> RouteBuilder:
         """Запустить browser-сессию через Playwright pool (P3 gap closure)."""
+        ...
+
+    def browser_open(
+        self, url: str, *, headless: bool = ..., timeout_ms: float = ...
+    ) -> RouteBuilder:
+        """Открыть страницу (launch + goto; blueprint-шаг)."""
         ...
 
     def build(self, *, validate_actions: bool = ...) -> Pipeline:
@@ -346,6 +379,8 @@ class RouteBuilder:
         payload_from: str = ...,
         result_property: str = ...,
         inject: Union[list[str], None] = ...,
+        input: Union[str, None] = ...,
+        to: Union[str, None] = ...,
     ) -> RouteBuilder:
         """Вызов Python-функции ``module:fn`` (R-V15-6, V21 security)."""
         ...
@@ -415,6 +450,12 @@ class RouteBuilder:
         """When/Otherwise: ветвление по JMESPath-веткам или предикатам."""
         ...
 
+    def chunk_text(
+        self, source_from: str, *, chunk_size: int = ..., to: str = ...
+    ) -> RouteBuilder:
+        """Разбить текст на чанки по границе слов (до ``chunk_size``)."""
+        ...
+
     def circuit_breaker(
         self,
         processors: list[BaseProcessor],
@@ -449,6 +490,12 @@ class RouteBuilder:
         self, table: str, *, batch_size: int = ..., rows_from: str = ...
     ) -> RouteBuilder:
         """Batch INSERT в ClickHouse ``table`` из exchange body."""
+        ...
+
+    def clip_embed(
+        self, source_from: str = ..., *, model: Union[str, None] = ..., to: str = ...
+    ) -> RouteBuilder:
+        """Эмбеддинг изображения через litellm (image-embedding)."""
         ...
 
     def collect(
@@ -545,6 +592,17 @@ class RouteBuilder:
         """DSL-шаг ``cron_schedule``: запуск workflow по cron-расписанию."""
         ...
 
+    def crud_bulk_create(
+        self,
+        entity: str,
+        *,
+        payload_from: str = ...,
+        body: Union[str, None] = ...,
+        result_property: str = ...,
+    ) -> RouteBuilder:
+        """Создать список записей (последовательные ``<entity>.create``)."""
+        ...
+
     def crud_create(
         self,
         entity: str,
@@ -590,6 +648,18 @@ class RouteBuilder:
         result_property: str = ...,
     ) -> RouteBuilder:
         """Алиас к :meth:`entity_update` (R-V15-12)."""
+        ...
+
+    def crud_upsert(
+        self,
+        entity: str,
+        *,
+        key_field: str = ...,
+        payload_from: str = ...,
+        body: Union[str, None] = ...,
+        result_property: str = ...,
+    ) -> RouteBuilder:
+        """Upsert сущности через action ``<entity>.upsert`` (по ``key_field``)."""
         ...
 
     def csv_read(
@@ -766,6 +836,10 @@ class RouteBuilder:
         """Desktop UI-автоматизация через windows-worker sidecar."""
         ...
 
+    def detect_modality(self, source_from: str = ..., *, to: str = ...) -> RouteBuilder:
+        """Определить модальность файла (расширение/MIME → имя)."""
+        ...
+
     def diff(self, other: list[Any]) -> RouteBuilder:
         """Разность body с другим списком."""
         ...
@@ -791,6 +865,12 @@ class RouteBuilder:
         result_property: str = ...,
     ) -> RouteBuilder:
         """Вызывает зарегистрированный action (Service Activator)."""
+        ...
+
+    def dlq_scan(
+        self, queue: str, *, limit: Union[int, None] = ..., to: str = ...
+    ) -> RouteBuilder:
+        """Считать записи DLQ ``queue`` (до ``limit``) в ``to`` (replay)."""
         ...
 
     def do_try(
@@ -905,10 +985,19 @@ class RouteBuilder:
         """Обновить сущность через action ``<entity>.update``."""
         ...
 
+    def es_delete(self, index: str, *, id: Union[str, None] = ...) -> RouteBuilder:
+        """Удаляет документ из ES ``index`` по ``id`` (CDC delete)."""
+        ...
+
     def es_index(
-        self, index: str, *, doc_id_from: Union[str, None] = ...
+        self,
+        index: str,
+        *,
+        doc_id_from: Union[str, None] = ...,
+        id: Union[str, None] = ...,
+        doc: Union[dict[str, Any], str, None] = ...,
     ) -> RouteBuilder:
-        """Индексирует документ из body в ES ``index``."""
+        """Индексирует документ в ES ``index`` (YAML-формы: ``doc``/``id``)."""
         ...
 
     def es_search(self, index: str, query: dict, *, size: int = ...) -> RouteBuilder:
@@ -1702,6 +1791,29 @@ class RouteBuilder:
         """HITL-approval: приостанавливает pipeline, ожидает approve/reject от оператора."""
         ...
 
+    def hitl_request(
+        self,
+        topic: str,
+        *,
+        context_from: Union[str, None] = ...,
+        timeout_minutes: Union[float, None] = ...,
+        to: str = ...,
+        hitl_service: Union[Any, None] = ...,
+    ) -> RouteBuilder:
+        """Зарегистрировать HITL-запрос (id в ``to``) без ожидания."""
+        ...
+
+    def hitl_wait(
+        self,
+        request_id_from: str = ...,
+        *,
+        to: str = ...,
+        timeout_minutes: Union[float, None] = ...,
+        hitl_service: Union[Any, None] = ...,
+    ) -> RouteBuilder:
+        """Дождаться решения HITL-запроса ({approved, action, timed_out})."""
+        ...
+
     def html_template(
         self,
         template: str,
@@ -1980,6 +2092,12 @@ class RouteBuilder:
         """Loop — execute sub-processors N times or until condition."""
         ...
 
+    def markitdown_extract(
+        self, source_from: str = ..., *, to: str = ...
+    ) -> RouteBuilder:
+        """Извлечь текст из документа через markitdown."""
+        ...
+
     def mask(
         self, *, patterns: Union[list[str], None] = ..., replacement: str = ...
     ) -> Self:
@@ -2213,9 +2331,19 @@ class RouteBuilder:
         ...
 
     def parallel(
-        self, branches: dict[str, list[BaseProcessor]], *, strategy: str = ...
+        self,
+        branches: Union[dict[str, list[BaseProcessor]], list[BaseProcessor]],
+        *,
+        strategy: str = ...,
+        for_each: Union[str, None] = ...,
     ) -> RouteBuilder:
         """Параллельное выполнение именованных веток. strategy: all|first."""
+        ...
+
+    def parse_file(
+        self, format: str, *, to: str = ..., source_from: str = ...
+    ) -> RouteBuilder:
+        """Разобрать файл (csv/json/xml/parquet) в список записей ``to``."""
         ...
 
     def parse_llm_output(self, schema: Union[type, None] = ...) -> RouteBuilder:
@@ -2355,13 +2483,13 @@ class RouteBuilder:
 
     def rag_ingest(
         self,
-        *,
         collection: str = ...,
-        source_property: Union[str, None] = ...,
-        modal: str = ...,
-        output_property: str = ...,
+        *,
+        modality: str = ...,
+        content: Union[str, None] = ...,
+        tenant_id: Union[str, None] = ...,
     ) -> RouteBuilder:
-        """RAG ingest: добавление документа из body/property в vector store."""
+        """Индексировать контент в RAG-коллекцию (PII-masking, как bulk)."""
         ...
 
     def rag_query(
@@ -2708,6 +2836,12 @@ class RouteBuilder:
         """Saga LRA: долгоживущая сага с persistent checkpoints."""
         ...
 
+    def saml_assertion_parse(
+        self, raw_xml_from: str = ..., *, to: str = ...
+    ) -> RouteBuilder:
+        """Разобрать SAML assertion (base64/XML) в nameID + attributes."""
+        ...
+
     def sample(self, probability: float = ...) -> RouteBuilder:
         """Вероятностный сэмплинг (A/B, canary, debug-sampling)."""
         ...
@@ -2991,6 +3125,7 @@ class RouteBuilder:
         config: Union[dict[str, Any], None] = ...,
         *,
         payload_property: Union[str, None] = ...,
+        payload: Union[str, None] = ...,
         result_property: str = ...,
         name: Union[str, None] = ...,
     ) -> RouteBuilder:
@@ -3566,6 +3701,12 @@ class RouteBuilder:
         on_mismatch: str = ...,
     ) -> RouteBuilder:
         """Верификация HMAC-подписи входящего webhook'а (timing-safe)."""
+        ...
+
+    def whisper_transcribe(
+        self, source_from: str = ..., *, model: Union[str, None] = ..., to: str = ...
+    ) -> RouteBuilder:
+        """Транскрипция аудио через litellm.atranscription."""
         ...
 
     def windowed_collect(

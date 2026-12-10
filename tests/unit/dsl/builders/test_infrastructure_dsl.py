@@ -126,11 +126,12 @@ class TestDeletedStubsRegression:
             )
 
     def test_all_public_exports_only_kept_stubs(self) -> None:
-        """`__all__` содержит только 10 KEPT классов."""
+        """`__all__` содержит только KEPT-классы (+ es_delete, 2026-12-10)."""
         from src.backend.dsl.builders import infrastructure_dsl
 
         expected = {
             "ClickHouseInsertProcessor",
+            "ElasticsearchDeleteProcessor",
             "ElasticsearchIndexProcessor",
             "ElasticsearchSearchProcessor",
             "InfrastructureDSL",
@@ -180,7 +181,7 @@ class TestKeptElasticsearchMethods:
     def test_es_index_auto_id(self, builder: RouteBuilder) -> None:
         builder.es_index("idx", doc_id_from=None)
         proc = builder._processors[-1]
-        assert proc.params["doc_id_from"] is None
+        assert "doc_id_from" not in proc.params  # не задан → ES auto-_id
 
     def test_es_search(self, builder: RouteBuilder) -> None:
         builder.es_search("idx", {"query": {"match_all": {}}}, size=20)

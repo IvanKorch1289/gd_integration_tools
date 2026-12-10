@@ -46,6 +46,7 @@ from typing import TYPE_CHECKING, Any, ClassVar
 from src.backend.core.logging import get_logger
 from src.backend.core.types.side_effect import SideEffectKind
 from src.backend.dsl.engine.processors.base import BaseProcessor
+from src.backend.dsl.engine.processors.dlq_scan import DlqScanProcessor
 
 # Module-level logger for phantom-stub observability
 _stub_logger = get_logger("dsl.infrastructure_dsl.stub")
@@ -57,6 +58,7 @@ if TYPE_CHECKING:
 
 __all__ = (
     "ClickHouseInsertProcessor",
+    "ElasticsearchDeleteProcessor",
     "ElasticsearchIndexProcessor",
     "ElasticsearchSearchProcessor",
     "InfrastructureDSL",
@@ -282,9 +284,54 @@ class ElasticsearchIndexProcessor(_InfraOp):
 
         client = get_elasticsearch_client()
         index = self.params.get("index", "")
-        document = self.params.get("document", {})
-        await client.index_document(index, document)
+        # YAML-формы: doc/document — тело; id/doc_id — ключ документа
+        document = _maybe_resolve(
+            exchange, self.params.get("doc", self.params.get("document", {}))
+        )
+        doc_id = _maybe_resolve(
+            exchange, self.params.get("id", self.params.get("doc_id"))
+        )
+        await client.index_document(index, document, doc_id=doc_id)
         exchange.set_property(f"{self.op_name}_result", "indexed")
+
+
+def _maybe_resolve(exchange: Exchange[Any], value: Any) -> Any:
+    """``${expr}`` или dotted-путь (``body.x``) → значение; literal — как есть."""
+    from src.backend.dsl.engine.processors.entity._resolve_helper import _resolve
+
+    if not isinstance(value, str):
+        return value
+    if value.startswith("${") and value.endswith("}"):
+        return _resolve(exchange, value[2:-1])
+    if value.startswith(("body.", "properties.", "header.", "result.")):
+        return _resolve(exchange, value)
+    return value
+
+
+class ElasticsearchDeleteProcessor(_InfraOp):
+    """Elasticsearch DELETE документа по id (CDC delete-операции)."""
+
+    op_name: ClassVar[str] = "es_delete"
+    compensatable: ClassVar[bool] = False  # удаление из индекса необратимо
+
+    async def _execute(
+        self, exchange: Exchange[Any], context: ExecutionContext
+    ) -> None:
+        """Реальный Elasticsearch DELETE через DI facade."""
+        from src.backend.infrastructure.clients.storage.elasticsearch import (
+            get_elasticsearch_client,
+        )
+
+        client = get_elasticsearch_client()
+        index = self.params.get("index", "")
+        doc_id = _maybe_resolve(exchange, self.params.get("id"))
+        if doc_id is None:
+            exchange.fail(f"es_delete: id не задан/не разрешён (index={index!r})")
+            return
+        deleted = await client.delete_document(index, str(doc_id))
+        exchange.set_property(
+            f"{self.op_name}_result", "deleted" if deleted else "missing"
+        )
 
 
 class ElasticsearchSearchProcessor(_InfraOp):
@@ -421,19 +468,50 @@ class InfrastructureDSL:
 
     # ── Elasticsearch (2) ──
 
-    def es_index(self, index: str, *, doc_id_from: str | None = None) -> RouteBuilder:
-        """Индексирует документ из body в ES ``index``.
+    def es_index(
+        self,
+        index: str,
+        *,
+        doc_id_from: str | None = None,
+        id: str | None = None,  # noqa: A002 — YAML-имя шага
+        doc: dict[str, Any] | str | None = None,
+    ) -> RouteBuilder:
+        """Индексирует документ в ES ``index`` (YAML-формы: ``doc``/``id``).
 
-        ``doc_id_from=None`` → ES auto-generates ``_id``.
+        ``doc``/``id`` без значений → ES auto-generates ``_id``.
         """
+        params: dict[str, Any] = {"index": index}
+        if doc_id_from is not None:
+            params["doc_id_from"] = doc_id_from
+        if id is not None:
+            params["id"] = id
+        if doc is not None:
+            params["doc"] = doc
         return self._add(  # type: ignore[attr-defined]
-            ElasticsearchIndexProcessor(index=index, doc_id_from=doc_id_from)
+            ElasticsearchIndexProcessor(**params)
+        )
+
+    def es_delete(self, index: str, *, id: str | None = None) -> RouteBuilder:  # noqa: A002
+        """Удаляет документ из ES ``index`` по ``id`` (CDC delete)."""
+        params: dict[str, Any] = {"index": index}
+        if id is not None:
+            params["id"] = id
+        return self._add(  # type: ignore[attr-defined]
+            ElasticsearchDeleteProcessor(**params)
         )
 
     def es_search(self, index: str, query: dict, *, size: int = 10) -> RouteBuilder:
         """Поиск в ES; hits в ``exchange.properties["_es_hits"]``."""
         return self._add(  # type: ignore[attr-defined]
             ElasticsearchSearchProcessor(index=index, query=query, size=size)
+        )
+
+    def dlq_scan(
+        self, queue: str, *, limit: int | None = None, to: str = "body.batch"
+    ) -> RouteBuilder:
+        """Считать записи DLQ ``queue`` (до ``limit``) в ``to`` (replay)."""
+        return self._add(  # type: ignore[attr-defined]
+            DlqScanProcessor(queue=queue, limit=limit, to=to)
         )
 
     # ── MongoDB (2) ──

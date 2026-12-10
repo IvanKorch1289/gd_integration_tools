@@ -169,9 +169,26 @@ class ControlFlowMixin:
     # ── Concurrent / parallel / saga ──
 
     def parallel(
-        self, branches: dict[str, list[BaseProcessor]], *, strategy: str = "all"
+        self,
+        branches: dict[str, list[BaseProcessor]] | list[BaseProcessor],
+        *,
+        strategy: str = "all",
+        for_each: str | None = None,
     ) -> RouteBuilder:
-        """Параллельное выполнение именованных веток. strategy: all|first."""
+        """Параллельное выполнение именованных веток. strategy: all|first.
+
+        Blueprint-форма ``{branches: [шаги], for_each: <путь>}``: для
+        каждого элемента выполняются ветки — материализуется как
+        последовательный :meth:`for_each` (copy_exchange); параллельное
+        веерное выполнение — осознанный потолок (апгрейд — fan-out池).
+        """
+        if isinstance(branches, list):
+            if for_each is None:
+                raise ValueError(
+                    "parallel: список-ветки требует for_each (или передайте "
+                    "именованные ветки dict)"
+                )
+            return self.for_each(items_path=for_each, processors=branches)
         return self._add(  # type: ignore[attr-defined]
             ParallelProcessor(branches=branches, strategy=strategy)
         )
@@ -416,6 +433,53 @@ class ControlFlowMixin:
                 timeout_seconds=timeout_seconds,
                 payload_path=payload_path,
                 request_info_processors=request_info_processors,
+            )
+        )
+
+    def hitl_request(
+        self,
+        topic: str,
+        *,
+        context_from: str | None = None,
+        timeout_minutes: float | None = None,
+        to: str = "body.hitl_request_id",
+        hitl_service: Any | None = None,
+    ) -> RouteBuilder:
+        """Зарегистрировать HITL-запрос (id в ``to``) без ожидания.
+
+        Пара к :meth:`hitl_wait` — двухшаговый HITL (ответ клиенту сразу,
+        решение — асинхронно). Сервис берётся из svcs_registry, если не
+        передан явно.
+        """
+        from src.backend.dsl.engine.processors.hitl_steps import HitlRequestProcessor
+
+        return self._add(  # type: ignore[attr-defined]
+            HitlRequestProcessor(
+                topic=topic,
+                context_from=context_from,
+                timeout_minutes=timeout_minutes,
+                to=to,
+                hitl_service=hitl_service,
+            )
+        )
+
+    def hitl_wait(
+        self,
+        request_id_from: str = "body.hitl_request_id",
+        *,
+        to: str = "body.decision",
+        timeout_minutes: float | None = None,
+        hitl_service: Any | None = None,
+    ) -> RouteBuilder:
+        """Дождаться решения HITL-запроса ({approved, action, timed_out})."""
+        from src.backend.dsl.engine.processors.hitl_steps import HitlWaitProcessor
+
+        return self._add(  # type: ignore[attr-defined]
+            HitlWaitProcessor(
+                request_id_from=request_id_from,
+                to=to,
+                timeout_minutes=timeout_minutes,
+                hitl_service=hitl_service,
             )
         )
 

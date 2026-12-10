@@ -86,6 +86,8 @@ class CallFunctionProcessor(BaseProcessor):
         payload_from: str = "body",
         result_property: str = "function_result",
         inject: list[str] | None = None,
+        input: str | None = None,  # noqa: A002 — YAML-имя шага (алиас payload_from)
+        to: str | None = None,
     ) -> None:
         super().__init__(name=f"call_function:{ref}")
         if ":" not in ref:
@@ -98,8 +100,11 @@ class CallFunctionProcessor(BaseProcessor):
         self.ref = ref
         self.module_name = module_name
         self.fn_name = fn_name
-        self.payload_from = payload_from
-        self.result_property = result_property
+        # YAML-формы blueprint'ов: ``input`` — источник, ``to`` — приёмник
+        # (``body.<field>`` или property)
+        self.payload_from = input if input is not None else payload_from
+        self.result_property = to if to is not None else result_property
+        self._to_body = to is not None and to.startswith("body.")
         self._inject = inject or []
 
     @staticmethod
@@ -287,7 +292,10 @@ class CallFunctionProcessor(BaseProcessor):
         result = fn(payload)
         if hasattr(result, "__await__"):
             result = await result
-        exchange.set_property(self.result_property, result)
+        if self._to_body:
+            self.set_result(exchange, self.result_property, result)
+        else:
+            exchange.set_property(self.result_property, result)
 
     def to_spec(self) -> dict[str, Any] | None:
         """Round-trip DSL-спецификация ``{"call_function": {...}}``."""

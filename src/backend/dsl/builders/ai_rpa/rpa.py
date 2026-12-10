@@ -319,6 +319,125 @@ class RPAMixin:
             **kwargs,
         )
 
+    # ── Blueprint-браузерные шаги (browser_*) ──
+
+    def browser_open(
+        self, url: str, *, headless: bool = True, timeout_ms: float = 30_000
+    ) -> RouteBuilder:
+        """Открыть страницу (launch + goto; blueprint-шаг).
+
+        ``timeout_ms`` — таймаут goto; ``headless`` — режимом управляет
+        пул (см. настройки PlaywrightBrowserPool), параметр принят для
+        совместимости blueprint-формы.
+        """
+        return self._add_lazy(  # type: ignore[attr-defined]
+            "src.backend.dsl.engine.processors.rpa_browser",
+            "BrowserLaunchProcessor",
+            url=url,
+            goto_timeout_ms=timeout_ms,
+            headless=headless,
+        )
+
+    def browser_extract(
+        self, selectors: dict[str, str], *, to: str = "body.extracted"
+    ) -> RouteBuilder:
+        """Извлечь текст по нескольким селекторам ``{name: css}`` → dict."""
+        return self._add_lazy(  # type: ignore[attr-defined]
+            "src.backend.dsl.engine.processors.rpa_browser",
+            "MultiExtractProcessor",
+            selectors=selectors,
+            to=to,
+        )
+
+    def browser_close(self) -> RouteBuilder:
+        """Закрыть текущую страницу (пул-контекст вернёт finalizer)."""
+        return self._add_lazy(  # type: ignore[attr-defined]
+            "src.backend.dsl.engine.processors.rpa_browser", "BrowserCloseProcessor"
+        )
+
+    # ── Медиа-AI (litellm) ──
+
+    def clip_embed(
+        self,
+        source_from: str = "body.file",
+        *,
+        model: str | None = None,
+        to: str = "body.embedding",
+    ) -> RouteBuilder:
+        """Эмбеддинг изображения через litellm (image-embedding)."""
+        return self._add_lazy(  # type: ignore[attr-defined]
+            "src.backend.dsl.engine.processors.multimodal_steps",
+            "ClipEmbedProcessor",
+            source_from=source_from,
+            model=model,
+            to=to,
+        )
+
+    def blip2_caption(
+        self,
+        source_from: str = "body.file",
+        *,
+        model: str | None = None,
+        to: str = "body.caption",
+    ) -> RouteBuilder:
+        """Caption изображения через vision-completion litellm."""
+        return self._add_lazy(  # type: ignore[attr-defined]
+            "src.backend.dsl.engine.processors.multimodal_steps",
+            "Blip2CaptionProcessor",
+            source_from=source_from,
+            model=model,
+            to=to,
+        )
+
+    def whisper_transcribe(
+        self,
+        source_from: str = "body.file",
+        *,
+        model: str | None = None,
+        to: str = "body.text",
+    ) -> RouteBuilder:
+        """Транскрипция аудио через litellm.atranscription."""
+        return self._add_lazy(  # type: ignore[attr-defined]
+            "src.backend.dsl.engine.processors.multimodal_steps",
+            "WhisperTranscribeProcessor",
+            source_from=source_from,
+            model=model,
+            to=to,
+        )
+
+    def rag_ingest(
+        self,
+        collection: str = "default",
+        *,
+        modality: str = "text",
+        content: str | None = None,
+        tenant_id: str | None = None,
+        modal: str | None = None,
+        source_property: str | None = None,
+        output_property: str = "ingest_doc_id",
+    ) -> RouteBuilder:
+        """Индексировать контент в RAG-коллекцию (PII-masking, как bulk).
+
+        Канонические параметры (round-trip, см.
+        :meth:`RagIngestProcessor.to_spec`): ``modal``/``source_property``/
+        ``output_property``. Blueprint-алиасы: ``modality``/``content``/
+        ``tenant_id`` (tenant-изоляция в RAG-сервисе по TenantContext).
+        """
+        from src.backend.dsl.engine.processors.ai.ragingest_processor import (
+            RagIngestProcessor,
+        )
+
+        return self._add(  # type: ignore[attr-defined]
+            RagIngestProcessor(
+                source_property=source_property
+                if source_property is not None
+                else content,
+                modal=modal if modal is not None else modality,
+                collection=collection,
+                output_property=output_property,
+            )
+        )
+
     def run_scenario(self, steps: list[dict] | None = None) -> RouteBuilder:
         """Multi-step web сценарий (navigate/click/fill/extract).
 

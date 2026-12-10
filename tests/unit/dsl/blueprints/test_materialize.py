@@ -76,33 +76,35 @@ def test_instantiate_unknown_step_reports_loader_error() -> None:
 
 
 # ─── Рэтчет исполняемости библиотеки ─────────────────────────────────────────
-# Заморожено 2026-12-08: 12 из 19 файлов собираются. История: 0/19 → 1/19
-# (первый исполняемый request_reply_async) → 12/19 после параметрического
-# ремонта: дрейф kwargs у transform/call_function/http_call/rag_query/
-# sanitize_pii/parallel/saga/dispatch_action/db_query_external/publish_event/
-# proxy/audit/choice-веток + мёртвые builder'ы rerank/notify_cascade
-# (kwargs не совпадали с процессорами — любой вызов падал TypeError).
-# Оставшиеся 7 и их первые блокеры:
-#   cdc_to_search_index — es_delete (нет шага), choice-форма;
-#   dlq_replay — dlq_scan (нет шага);
-#   file_to_db_pipeline — parse_file (нет шага);
-#   hitl_approval — hitl_request/hitl_wait (требуют service-object);
-#   multimodal_ingest — detect_modality (нет шага);
-#   rpa_web_scrape — browser_open/extract/close → rpa_* + sink-семантика;
-#   saml_user_sync — saml_assertion_parse (нет шага).
-# Починка шага = добавить имя в множество ниже (тест покажет дельту).
+# История: 0/19 → 12/19 (параметрический ремонт) → 19/19 (2026-12-10:
+# реализованы шаги es_delete/dlq_scan/parse_file/saml_assertion_parse/
+# hitl_request/hitl_wait/detect_modality/markitdown_extract/chunk_text/
+# clip_embed/blip2_caption/whisper_transcribe/rag_ingest/browser_open/
+# browser_extract/browser_close/crud_upsert/crud_bulk_create/assign_group +
+# лоадер: blueprint-формы choice{condition,steps}, for_each{list,steps},
+# шаг to{response}, алиасы параметров from/input/body/sink_kind).
+# Известное расхождение: описание sink_kind в rpa_web_scrape обещает
+# kafka|db|log, GenericSinkPublish поддерживает email|file|http|nats_js|
+# s3|webhook (kafka — шаг sink_mq); решение за владельцем blueprint'а.
 BASELINE_BUILDABLE: frozenset[str] = frozenset(
     {
         "ai_pipeline",
         "api_normalize",
         "api_to_api_bridge",
         "cdc_enrich",
+        "cdc_to_search_index",
         "credit_scoring",
+        "dlq_replay",
         "fan_out_fan_in",
+        "file_to_db_pipeline",
+        "hitl_approval",
         "hybrid_rag",
+        "multimodal_ingest",
         "rate_limit_burst",
         "request_reply_async",
+        "rpa_web_scrape",
         "saga_with_compensation",
+        "saml_user_sync",
         "scheduled_report",
         "webhook_to_kafka",
     }
@@ -113,17 +115,24 @@ BASELINE_BUILDABLE: frozenset[str] = frozenset(
 def test_blueprint_library_materialization_ratchet() -> None:
     """Множество собирающихся blueprint'ов равно замороженному baseline."""
     # строковый dummy валиден как module:fn (call_function) и как имя
-    # entity (crud_create: без точек) — коллизий с валидаторами нет
+    # entity (crud_create: без точек) — коллизий с валидаторами нет;
+    # для *kind*-параметров (create-time валидация enum'ом) — «file»
     dummy = {
         "string": "test_module:test_fn",
         "integer": 1,
         "number": 1.0,
         "boolean": True,
     }
+
+    def _value_for(param: BlueprintParam) -> object:
+        if "kind" in param.name:
+            return "file"
+        return dummy.get(param.type, "test_value")
+
     buildable: list[str] = []
     failures: list[str] = []
     for spec in discover_blueprints():
-        params = {p.name: dummy.get(p.type, "test_value") for p in spec.params}
+        params = {p.name: _value_for(p) for p in spec.params}
         try:
             instantiate(spec, params)
             buildable.append(spec.name)

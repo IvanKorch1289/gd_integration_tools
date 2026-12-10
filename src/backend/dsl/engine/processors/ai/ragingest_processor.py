@@ -51,7 +51,15 @@ class RagIngestProcessor(BaseProcessor):
     async def process(self, exchange: Exchange[Any], context: ExecutionContext) -> None:
         """Метод process (см. signature)."""
         if self._source_property:
-            content = exchange.get_property(self._source_property)
+            if self._source_property.startswith("body."):
+                # blueprint-форма: dotted-path по body (``body.chunks``)
+                from src.backend.dsl.engine.processors.entity._resolve_helper import (
+                    _resolve,
+                )
+
+                content = _resolve(exchange, self._source_property)
+            else:
+                content = exchange.get_property(self._source_property)
         else:
             content = exchange.in_message.body
         if not content:

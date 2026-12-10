@@ -1,0 +1,57 @@
+"""DSL processor ``to`` — декларация ответа ветки внутри steps.
+
+Форма ``- to: {response: {code, body, headers}}`` в blueprint'ах:
+устанавливает out_message (строки ``${expr}`` в body рендерятся через
+``_resolve``). Финальная топ-секция ``to:`` маршрута имеет приоритет
+(ADR-0349 response-binding).
+"""
+
+from __future__ import annotations
+
+from typing import TYPE_CHECKING, Any
+
+from src.backend.dsl.engine.processors.base import BaseProcessor
+
+if TYPE_CHECKING:
+    from src.backend.dsl.engine.context import ExecutionContext
+    from src.backend.dsl.engine.exchange import Exchange
+
+__all__ = ("RespondProcessor",)
+
+
+def _render(exchange: Exchange[Any], node: Any) -> Any:
+    """Рекурсивный рендер ``${expr}``-строк через ``_resolve``."""
+    from src.backend.dsl.engine.processors.entity._resolve_helper import _resolve
+
+    if isinstance(node, str) and node.startswith("${") and node.endswith("}"):
+        return _resolve(exchange, node[2:-1])
+    if isinstance(node, dict):
+        return {key: _render(exchange, val) for key, val in node.items()}
+    if isinstance(node, list):
+        return [_render(exchange, item) for item in node]
+    return node
+
+
+class RespondProcessor(BaseProcessor):
+    """Установить ответ (код/body/headers) из декларации ``to.response``."""
+
+    def __init__(self, *, response: dict[str, Any], name: str | None = None) -> None:
+        super().__init__(name=name or "respond")
+        self._response = response
+
+    async def process(self, exchange: Exchange[Any], context: ExecutionContext) -> None:
+        """Отрендерить и записать ответ в out_message/property."""
+        rendered = _render(exchange, self._response.get("body"))
+        out = exchange.out_message or type(exchange.in_message)()
+        out.body = rendered
+        exchange.out_message = out
+        code = self._response.get("code")
+        if code is not None:
+            exchange.set_property("response_code", code)
+        headers = self._response.get("headers")
+        if headers:
+            exchange.set_property("response_headers", _render(exchange, headers))
+
+    def to_spec(self) -> dict[str, Any] | None:
+        """YAML-spec round-trip."""
+        return {"to": {"response": dict(self._response)}}

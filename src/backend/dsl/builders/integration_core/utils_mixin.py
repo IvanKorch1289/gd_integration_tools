@@ -38,6 +38,8 @@ class UtilsMixin:
         payload_from: str = "body",
         result_property: str = "function_result",
         inject: list[str] | None = None,
+        input: str | None = None,  # noqa: A002 — YAML-алиас payload_from
+        to: str | None = None,
     ) -> RouteBuilder:
         """Вызов Python-функции ``module:fn`` (R-V15-6, V21 security).
 
@@ -50,6 +52,8 @@ class UtilsMixin:
             ref: ``module.path:fn_name``.
             payload_from: ``body`` | ``body.<field>`` | ``properties.<name>``.
             result_property: Имя property для результата.
+            input: YAML-алиас ``payload_from`` (форма blueprint'ов).
+            to: YAML-приёмник результата (``body.<field>`` или property).
 
         """
         from src.backend.dsl.engine.processors.function_call import (
@@ -62,6 +66,8 @@ class UtilsMixin:
                 payload_from=payload_from,
                 result_property=result_property,
                 inject=inject,
+                input=input,
+                to=to,
             )
         )
 
@@ -311,6 +317,67 @@ class UtilsMixin:
             file_path_from=file_path_from,
             content_type=content_type,
             chunk_size=chunk_size,
+        )
+
+    def parse_file(
+        self,
+        format: str,  # noqa: A002 — YAML-имя шага
+        *,
+        to: str = "body.records",
+        source_from: str = "body",
+    ) -> RouteBuilder:
+        """Разобрать файл (csv/json/xml/parquet) в список записей ``to``."""
+        return self._add_lazy(  # type: ignore[attr-defined]
+            "src.backend.dsl.engine.processors.parse_file",
+            "ParseFileProcessor",
+            format=format,
+            to=to,
+            source_from=source_from,
+        )
+
+    def saml_assertion_parse(
+        self, raw_xml_from: str = "body.SAMLResponse", *, to: str = "body.assertion"
+    ) -> RouteBuilder:
+        """Разобрать SAML assertion (base64/XML) в nameID + attributes."""
+        return self._add_lazy(  # type: ignore[attr-defined]
+            "src.backend.dsl.engine.processors.saml_assertion_parse",
+            "SamlAssertionParseProcessor",
+            raw_xml_from=raw_xml_from,
+            to=to,
+        )
+
+    def detect_modality(
+        self, source_from: str = "body.file", *, to: str = "body.modality"
+    ) -> RouteBuilder:
+        """Определить модальность файла (расширение/MIME → имя)."""
+        return self._add_lazy(  # type: ignore[attr-defined]
+            "src.backend.dsl.engine.processors.multimodal_steps",
+            "DetectModalityProcessor",
+            source_from=source_from,
+            to=to,
+        )
+
+    def markitdown_extract(
+        self, source_from: str = "body.file", *, to: str = "body.text"
+    ) -> RouteBuilder:
+        """Извлечь текст из документа через markitdown."""
+        return self._add_lazy(  # type: ignore[attr-defined]
+            "src.backend.dsl.engine.processors.multimodal_steps",
+            "MarkitdownExtractProcessor",
+            source_from=source_from,
+            to=to,
+        )
+
+    def chunk_text(
+        self, source_from: str, *, chunk_size: int = 1000, to: str = "body.chunks"
+    ) -> RouteBuilder:
+        """Разбить текст на чанки по границе слов (до ``chunk_size``)."""
+        return self._add_lazy(  # type: ignore[attr-defined]
+            "src.backend.dsl.engine.processors.multimodal_steps",
+            "ChunkTextProcessor",
+            source_from=source_from,
+            chunk_size=chunk_size,
+            to=to,
         )
 
     def regex_extract(

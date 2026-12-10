@@ -1,0 +1,340 @@
+"""DSL processors multimodal-ingest: modality/markitdown/chunk/медиа-AI.
+
+- ``detect_modality`` — расширение/MIME → строка модальности;
+- ``markitdown_extract`` — текст из pdf/docx/html через markitdown;
+- ``chunk_text`` — разбивка текста на чанки по границе слов;
+- ``clip_embed`` / ``blip2_caption`` / ``whisper_transcribe`` — медиа-AI
+  через litellm (модели по умолчанию — из настроек AI; провайдер может
+  не поддерживать операцию — тогда шаг честно fail'ит с сообщением).
+"""
+
+from __future__ import annotations
+
+from typing import TYPE_CHECKING, Any
+
+from src.backend.dsl.engine.processors.base import BaseProcessor
+
+if TYPE_CHECKING:
+    from src.backend.dsl.engine.context import ExecutionContext
+    from src.backend.dsl.engine.exchange import Exchange
+
+__all__ = (
+    "Blip2CaptionProcessor",
+    "ChunkTextProcessor",
+    "ClipEmbedProcessor",
+    "DetectModalityProcessor",
+    "MarkitdownExtractProcessor",
+    "WhisperTranscribeProcessor",
+)
+
+_EXT_TO_MODALITY = {
+    ".pdf": "pdf",
+    ".docx": "docx",
+    ".doc": "docx",
+    ".html": "html",
+    ".htm": "html",
+    ".md": "html",
+    ".png": "png",
+    ".jpg": "jpeg",
+    ".jpeg": "jpeg",
+    ".webp": "webp",
+    ".gif": "image",
+    ".wav": "audio",
+    ".mp3": "audio",
+    ".ogg": "audio",
+    ".m4a": "audio",
+    ".mp4": "video",
+}
+
+
+def _resolve_value(exchange: Exchange[Any], expr: str | None) -> Any:
+    """``${expr}`` или dotted-путь (``body.x``) → значение; literal — как есть."""
+    from src.backend.dsl.engine.processors.entity._resolve_helper import _resolve
+
+    if not isinstance(expr, str):
+        return expr
+    if expr.startswith("${") and expr.endswith("}"):
+        return _resolve(exchange, expr[2:-1])
+    if expr.startswith(("body.", "properties.", "header.", "result.")):
+        return _resolve(exchange, expr)
+    return expr
+
+
+class DetectModalityProcessor(BaseProcessor):
+    """Определить модальность файла (расширение → имя модальности)."""
+
+    def __init__(
+        self,
+        *,
+        source_from: str = "body.file",
+        to: str = "body.modality",
+        name: str | None = None,
+    ) -> None:
+        super().__init__(name=name or "detect_modality")
+        self._source_from = source_from
+        self._to = to
+
+    async def process(self, exchange: Exchange[Any], context: ExecutionContext) -> None:
+        """Расширение/MIME источника → модальность в ``to``."""
+        import mimetypes
+        from pathlib import PurePosixPath
+
+        source = _resolve_value(exchange, self._source_from)
+        if not isinstance(source, str):
+            exchange.fail(f"detect_modality: {self._source_from!r} не строка-имя файла")
+            return
+        suffix = PurePosixPath(source).suffix.lower()
+        modality = _EXT_TO_MODALITY.get(suffix)
+        if modality is None:
+            mime, _ = mimetypes.guess_type(source)
+            modality = mime.split("/")[0] if mime else None
+        if modality is None:
+            exchange.fail(f"detect_modality: неизвестное расширение {suffix!r}")
+            return
+        self.set_result(exchange, self._to, modality)
+
+    def to_spec(self) -> dict[str, Any] | None:
+        """YAML-spec round-trip."""
+        return {"detect_modality": {"from": self._source_from, "to": self._to}}
+
+
+class MarkitdownExtractProcessor(BaseProcessor):
+    """Извлечь текст из документа через markitdown (pdf/docx/html/…)."""
+
+    def __init__(
+        self,
+        *,
+        source_from: str = "body.file",
+        to: str = "body.text",
+        name: str | None = None,
+    ) -> None:
+        super().__init__(name=name or "markitdown_extract")
+        self._source_from = source_from
+        self._to = to
+
+    async def process(self, exchange: Exchange[Any], context: ExecutionContext) -> None:
+        """markitdown.convert(path) → text."""
+        import asyncio
+
+        source = _resolve_value(exchange, self._source_from)
+        if not isinstance(source, str):
+            exchange.fail(f"markitdown_extract: {self._source_from!r} не путь (str)")
+            return
+        try:
+            from markitdown import MarkItDown
+        except ImportError as exc:
+            exchange.fail(f"markitdown_extract: markitdown недоступен ({exc})")
+            return
+
+        def convert() -> str:
+            result = MarkItDown().convert(source)
+            text = getattr(result, "text_content", None) or getattr(result, "text", "")
+            return str(text or "")
+
+        try:
+            text = await asyncio.to_thread(convert)
+        except Exception as exc:
+            exchange.fail(f"markitdown_extract: {type(exc).__name__}: {exc}")
+            return
+        self.set_result(exchange, self._to, text)
+
+    def to_spec(self) -> dict[str, Any] | None:
+        """YAML-spec round-trip."""
+        return {"markitdown_extract": {"input": self._source_from, "to": self._to}}
+
+
+class ChunkTextProcessor(BaseProcessor):
+    """Разбить текст на чанки до ``chunk_size`` по границе слов."""
+
+    def __init__(
+        self,
+        *,
+        source_from: str,
+        chunk_size: int = 1000,
+        to: str = "body.chunks",
+        name: str | None = None,
+    ) -> None:
+        super().__init__(name=name or f"chunk_text:{chunk_size}")
+        if chunk_size <= 0:
+            raise ValueError(f"chunk_text: chunk_size должен быть > 0 ({chunk_size})")
+        self._source_from = source_from
+        self._chunk_size = chunk_size
+        self._to = to
+
+    async def process(self, exchange: Exchange[Any], context: ExecutionContext) -> None:
+        """Простой word-boundary сплит (без токенизатора — ceiling: длинные
+        неразрывные слова дают чанк длиннее chunk_size; апгрейд — tiktoken)."""
+        text = _resolve_value(exchange, self._source_from)
+        if not isinstance(text, str):
+            exchange.fail(f"chunk_text: {self._source_from!r} не строка")
+            return
+        chunks: list[str] = []
+        current = ""
+        for word in text.split():
+            candidate = f"{current} {word}".strip()
+            if len(candidate) > self._chunk_size and current:
+                chunks.append(current)
+                current = word
+            else:
+                current = candidate
+        if current:
+            chunks.append(current)
+        self.set_result(exchange, self._to, chunks)
+
+    def to_spec(self) -> dict[str, Any] | None:
+        """YAML-spec round-trip."""
+        return {
+            "chunk_text": {
+                "input": self._source_from,
+                "chunk_size": self._chunk_size,
+                "to": self._to,
+            }
+        }
+
+
+class ClipEmbedProcessor(BaseProcessor):
+    """Эмбеддинг изображения через litellm (image-embedding модель)."""
+
+    def __init__(
+        self,
+        *,
+        source_from: str = "body.file",
+        model: str | None = None,
+        to: str = "body.embedding",
+        name: str | None = None,
+    ) -> None:
+        super().__init__(name=name or "clip_embed")
+        self._source_from = source_from
+        self._model = model
+        self._to = to
+
+    async def process(self, exchange: Exchange[Any], context: ExecutionContext) -> None:
+        """litellm.aembedding(input=[image_path_or_b64])."""
+        source = _resolve_value(exchange, self._source_from)
+        if not isinstance(source, str):
+            exchange.fail(f"clip_embed: {self._source_from!r} не путь (str)")
+            return
+        try:
+            import litellm
+        except ImportError as exc:
+            exchange.fail(f"clip_embed: litellm недоступен ({exc})")
+            return
+        model = self._model or "text-embedding-3-small"
+        try:
+            response = await litellm.aembedding(model=model, input=[source])
+        except Exception as exc:
+            exchange.fail(f"clip_embed: {type(exc).__name__}: {exc}")
+            return
+        data = getattr(response, "data", None) or []
+        embedding = data[0].get("embedding") if data else None
+        self.set_result(exchange, self._to, embedding)
+
+    def to_spec(self) -> dict[str, Any] | None:
+        """YAML-spec round-trip."""
+        spec: dict[str, Any] = {"input": self._source_from}
+        if self._model:
+            spec["model"] = self._model
+        spec["to"] = self._to
+        return {"clip_embed": spec}
+
+
+class Blip2CaptionProcessor(BaseProcessor):
+    """Описание изображения (caption) через vision-completion litellm."""
+
+    def __init__(
+        self,
+        *,
+        source_from: str = "body.file",
+        model: str | None = None,
+        to: str = "body.caption",
+        name: str | None = None,
+    ) -> None:
+        super().__init__(name=name or "blip2_caption")
+        self._source_from = source_from
+        self._model = model
+        self._to = to
+
+    async def process(self, exchange: Exchange[Any], context: ExecutionContext) -> None:
+        """Vision-модель описывает изображение (image_url из пути/b64)."""
+        source = _resolve_value(exchange, self._source_from)
+        if not isinstance(source, str):
+            exchange.fail(f"blip2_caption: {self._source_from!r} не путь (str)")
+            return
+        try:
+            import litellm
+        except ImportError as exc:
+            exchange.fail(f"blip2_caption: litellm недоступен ({exc})")
+            return
+        model = self._model or "gpt-4o-mini"
+        messages = [
+            {
+                "role": "user",
+                "content": [
+                    {"type": "text", "text": "Опиши изображение одним абзацем."},
+                    {"type": "image_url", "image_url": {"url": source}},
+                ],
+            }
+        ]
+        try:
+            response = await litellm.acompletion(model=model, messages=messages)
+        except Exception as exc:
+            exchange.fail(f"blip2_caption: {type(exc).__name__}: {exc}")
+            return
+        caption = response.choices[0].message.content if response.choices else None
+        self.set_result(exchange, self._to, caption)
+
+    def to_spec(self) -> dict[str, Any] | None:
+        """YAML-spec round-trip."""
+        spec: dict[str, Any] = {"input": self._source_from}
+        if self._model:
+            spec["model"] = self._model
+        spec["to"] = self._to
+        return {"blip2_caption": spec}
+
+
+class WhisperTranscribeProcessor(BaseProcessor):
+    """Транскрипция аудио через litellm.atranscription (whisper-семейство)."""
+
+    def __init__(
+        self,
+        *,
+        source_from: str = "body.file",
+        model: str | None = None,
+        to: str = "body.text",
+        name: str | None = None,
+    ) -> None:
+        super().__init__(name=name or "whisper_transcribe")
+        self._source_from = source_from
+        self._model = model
+        self._to = to
+
+    async def process(self, exchange: Exchange[Any], context: ExecutionContext) -> None:
+        """litellm.atranscription(file=path, model=whisper)."""
+        source = _resolve_value(exchange, self._source_from)
+        if not isinstance(source, str):
+            exchange.fail(f"whisper_transcribe: {self._source_from!r} не путь (str)")
+            return
+        try:
+            import litellm
+        except ImportError as exc:
+            exchange.fail(f"whisper_transcribe: litellm недоступен ({exc})")
+            return
+        model = self._model or "whisper-1"
+        try:
+            with open(source, "rb") as audio:  # noqa: ASYNC230 — litellm требует file-object
+                response = await litellm.atranscription(model=model, file=audio)
+        except OSError as exc:
+            exchange.fail(f"whisper_transcribe: файл недоступен: {exc}")
+            return
+        except Exception as exc:
+            exchange.fail(f"whisper_transcribe: {type(exc).__name__}: {exc}")
+            return
+        self.set_result(exchange, self._to, getattr(response, "text", None))
+
+    def to_spec(self) -> dict[str, Any] | None:
+        """YAML-spec round-trip."""
+        spec: dict[str, Any] = {"input": self._source_from}
+        if self._model:
+            spec["model"] = self._model
+        spec["to"] = self._to
+        return {"whisper_transcribe": spec}

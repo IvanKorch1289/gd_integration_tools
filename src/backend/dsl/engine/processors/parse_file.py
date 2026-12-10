@@ -1,0 +1,140 @@
+"""DSL processor ``parse_file`` — разбор файла в записи (ETL-шаг).
+
+Форматы: csv / json / xml / parquet. Источник — выражение (``body`` из
+file-watch: путь/bytes/str). Результат — ``list[dict]`` в ``body.<to>``.
+"""
+
+from __future__ import annotations
+
+import asyncio
+import csv
+import io
+import json
+import xml.etree.ElementTree as ET
+from pathlib import Path
+from typing import TYPE_CHECKING, Any
+
+import defusedxml.ElementTree as SafeET
+
+from src.backend.dsl.engine.processors.base import BaseProcessor
+
+if TYPE_CHECKING:
+    from src.backend.dsl.engine.context import ExecutionContext
+    from src.backend.dsl.engine.exchange import Exchange
+
+__all__ = ("ParseFileProcessor",)
+
+_SUPPORTED = ("csv", "json", "xml", "parquet")
+
+
+class ParseFileProcessor(BaseProcessor):
+    """Разобрать файл ``source_from`` по ``format`` в список записей."""
+
+    def __init__(
+        self,
+        *,
+        format: str,  # noqa: A002 — YAML-имя шага
+        to: str = "body.records",
+        source_from: str = "body",
+        name: str | None = None,
+    ) -> None:
+        super().__init__(name=name or f"parse_file:{format}")
+        self._format = str(format).lower()
+        self._to = to
+        self._source_from = source_from
+
+    async def process(self, exchange: Exchange[Any], context: ExecutionContext) -> None:
+        """Разобрать источник (path/bytes/str) в записи."""
+        from src.backend.dsl.engine.processors.entity._resolve_helper import _resolve
+
+        if self._format not in _SUPPORTED:
+            exchange.fail(
+                f"parse_file: format={self._format!r} не поддерживается "
+                f"({', '.join(_SUPPORTED)})"
+            )
+            return
+        source = _resolve(exchange, self._source_from)
+        data = await self._load_bytes(source)
+        if data is None:
+            exchange.fail(
+                f"parse_file: источник {self._source_from!r} не читается "
+                f"({type(source).__name__})"
+            )
+            return
+        try:
+            records = await asyncio.to_thread(self._parse_sync, data)
+        except Exception as exc:
+            exchange.fail(f"parse_file: {type(exc).__name__}: {exc}")
+            return
+        self.set_result(exchange, self._to, records)
+
+    @staticmethod
+    async def _load_bytes(source: Any) -> bytes | None:
+        """path/str/bytes → bytes (str трактуется как содержимое для json/xml)."""
+        if isinstance(source, bytes):
+            return source
+        if isinstance(source, Path):
+            return await asyncio.to_thread(source.read_bytes)
+        if isinstance(source, str):
+            if "\n" in source or source.startswith(("{", "[", "<")):
+                return source.encode()
+            path = Path(source)
+            if await asyncio.to_thread(path.exists):
+                return await asyncio.to_thread(path.read_bytes)
+            return source.encode()
+        return None
+
+    def _parse_sync(self, data: bytes) -> list[dict[str, Any]]:
+        """Синхронный парсинг (выполняется в to_thread)."""
+        if self._format == "csv":
+            with io.StringIO(data.decode()) as handle:
+                return [dict(row) for row in csv.DictReader(handle)]
+        if self._format == "json":
+            parsed = json.loads(data)
+            if isinstance(parsed, list):
+                return [row for row in parsed if isinstance(row, dict)]
+            if isinstance(parsed, dict):
+                return [parsed]
+            raise ValueError("json-корень не object/array")
+        if self._format == "xml":
+            return [self._xml_to_dict(SafeET.fromstring(data))]
+        # parquet
+        try:
+            import pyarrow.parquet as pq  # lazy: extra-зависимость
+        except ImportError as exc:
+            raise ValueError(
+                "parse_file: parquet требует pyarrow (extra db_drivers)"
+            ) from exc
+        table = pq.read_table(io.BytesIO(data))
+        return table.to_pylist()
+
+    @staticmethod
+    def _xml_to_dict(node: ET.Element) -> dict[str, Any]:
+        """Element → dict (дети с одинаковыми именами — список)."""
+
+        def convert(element: ET.Element) -> Any:
+            children = list(element)
+            if not children:
+                return element.text if element.text is not None else ""
+            result: dict[str, Any] = {}
+            for child in children:
+                value = convert(child)
+                if child.tag in result:
+                    if not isinstance(result[child.tag], list):
+                        result[child.tag] = [result[child.tag]]
+                    result[child.tag].append(value)
+                else:
+                    result[child.tag] = value
+            return result
+
+        return {node.tag: convert(node)}
+
+    def to_spec(self) -> dict[str, Any] | None:
+        """YAML-spec round-trip."""
+        return {
+            "parse_file": {
+                "format": self._format,
+                "to": self._to,
+                "source_from": self._source_from,
+            }
+        }

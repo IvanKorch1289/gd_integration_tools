@@ -160,10 +160,16 @@ class BrowserLaunchProcessor(BaseProcessor):
         url: str | None = None,
         name: str | None = None,
         cookie_store: BrowserCookieStore | None = None,
+        goto_timeout_ms: float | None = None,
+        headless: bool | None = None,
     ) -> None:
         super().__init__(name=name or self.name)
         self._url = url
         self._cookie_store = cookie_store
+        # goto_timeout_ms → page.goto(timeout=...); headless — управляется
+        # настройками пула (принят для совместимости blueprint-формы)
+        self._goto_timeout_ms = goto_timeout_ms
+        self._headless = headless
 
     async def process(self, exchange: Exchange[Any], context: ExecutionContext) -> None:
         """Получает context из pool, открывает page, опц. переходит на URL.
@@ -196,7 +202,14 @@ class BrowserLaunchProcessor(BaseProcessor):
             # (domain ещё неизвестен в момент browser_launch)
 
             if self._url:
-                await _guarded_goto(page, self._url)
+                if self._goto_timeout_ms is not None:
+                    from src.backend.core.net.url_guard import assert_safe_url
+
+                    await page.goto(
+                        assert_safe_url(self._url), timeout=self._goto_timeout_ms
+                    )
+                else:
+                    await _guarded_goto(page, self._url)
         except Exception as exc:
             exchange.fail(f"browser_launch failed: {exc}")
 
@@ -533,13 +546,100 @@ class PdfProcessor(BaseProcessor):
             exchange.fail(f"rpa_pdf failed: {exc}")
 
 
+@processor(name="rpa_multi_extract")
+class MultiExtractProcessor(BaseProcessor):
+    """Извлечение по нескольким селекторам ``{name: selector}`` → dict.
+
+    Blueprint-шаг ``browser_extract``: результаты — ``{name: text}``
+    в ``to``; отсутствующий элемент → значение ``None`` (не fail —
+    scrape-сценарии терпимы к необязательных блоках).
+    """
+
+    name = "rpa_multi_extract"
+    required_capability: ClassVar[str | None] = "rpa.browser.extract"
+    audit_event: str | None = "rpa.browser.extract"
+
+    def __init__(
+        self,
+        *,
+        selectors: dict[str, str],
+        to: str = "body.extracted",
+        name: str | None = None,
+    ) -> None:
+        super().__init__(name=name or self.name)
+        self._selectors = selectors
+        self._to = to
+
+    async def process(self, exchange: Exchange[Any], context: ExecutionContext) -> None:
+        """Собрать text по каждому селектору."""
+        if not await self.auth_check(exchange, action="read"):
+            return
+        try:
+            page = _get_or_create_page(exchange)
+            results: dict[str, Any] = {}
+            for field, selector in self._selectors.items():
+                element = await page.query_selector(selector)
+                results[field] = (
+                    await element.inner_text() if element is not None else None
+                )
+            self._write(exchange, results)
+        except Exception as exc:
+            exchange.fail(f"rpa_multi_extract failed: {exc}")
+
+    def _write(self, exchange: Exchange[Any], value: Any) -> None:
+        if self._to.startswith("body."):
+            body = exchange.in_message.body
+            if not isinstance(body, dict):
+                body = {}
+            body[self._to[len("body.") :]] = value
+            exchange.in_message.body = body
+            return
+        exchange.set_property(self._to, value)
+
+    def to_spec(self) -> dict[str, Any] | None:
+        """YAML-spec round-trip."""
+        return {"browser_extract": {"selectors": dict(self._selectors), "to": self._to}}
+
+
+@processor(name="rpa_browser_close")
+class BrowserCloseProcessor(BaseProcessor):
+    """Закрыть текущую страницу RPA (browser_close blueprint-шаг).
+
+    Пул-контекст возвращается штатным finalizer'ом (см.
+    :class:`BrowserLaunchProcessor`), поэтому шаг закрывает только page.
+    """
+
+    name = "rpa_browser_close"
+    required_capability: ClassVar[str | None] = "rpa.browser.launch"
+    audit_event: str | None = "rpa.browser.launch"
+
+    async def process(self, exchange: Exchange[Any], context: ExecutionContext) -> None:
+        """page.close() с допуском «уже закрыта»."""
+        if not await self.auth_check(exchange, action="execute"):
+            return
+        try:
+            page = exchange.properties.get("rpa.page")
+            if page is None:
+                return  # страницы нет — шаг no-op (идемпотентность)
+            await page.close()
+            exchange.set_property("rpa.page", None)
+        except Exception as exc:
+            exchange.fail(f"rpa_browser_close failed: {exc}")
+
+    def to_spec(self) -> dict[str, Any] | None:
+        """YAML-spec round-trip."""
+        return {"browser_close": {}}
+
+
 RPA_BROWSER_PROCESSORS = (
     BrowserLaunchProcessor,
     NavigateProcessor,
     ClickProcessor,
     FillProcessor,
     ExtractProcessor,
+    MultiExtractProcessor,
     WaitForProcessor,
     ScreenshotProcessor,
     PdfProcessor,
+    BrowserCloseProcessor,
 )

@@ -191,6 +191,7 @@ class SinksMixin:
         config: dict[str, Any] | None = None,
         *,
         payload_property: str | None = None,
+        payload: str | None = None,
         result_property: str = "sink_publish_result",
         name: str | None = None,
     ) -> RouteBuilder:
@@ -205,6 +206,8 @@ class SinksMixin:
                 ``"s3"`` | ``"nats_js"``.
             config: Параметры Sink-класса (url/topic/bucket и т.п.).
             payload_property: Откуда брать payload (None → ``in_message.body``).
+            payload: YAML-алиас ``payload_property`` (dotted-путь, форма
+                blueprint'ов).
             result_property: Куда писать результат публикации.
             name: Имя шага в pipeline.
 
@@ -217,7 +220,7 @@ class SinksMixin:
             GenericSinkPublishProcessor(
                 kind=kind,
                 config=dict(config or {}),
-                payload_property=payload_property,
+                payload_property=payload if payload is not None else payload_property,
                 result_property=result_property,
                 name=name,
             )
