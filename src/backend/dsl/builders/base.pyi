@@ -2488,6 +2488,9 @@ class RouteBuilder:
         modality: str = ...,
         content: Union[str, None] = ...,
         tenant_id: Union[str, None] = ...,
+        modal: Union[str, None] = ...,
+        source_property: Union[str, None] = ...,
+        output_property: str = ...,
     ) -> RouteBuilder:
         """Индексировать контент в RAG-коллекцию (PII-masking, как bulk)."""
         ...
