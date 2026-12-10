@@ -83,6 +83,6 @@ jobs:
           uv run python -m pytest tests/integration/sources/test_mq_redis_streams.py -q --timeout=120
 
       - name: Run real-browser RPA tests
-        run: |
-          uv run python -m pytest tests/integration/rpa/test_browser_pool_real_browser.py -q --timeout=300 || \
-            echo "браузерные бинарники недоступны — тесты пропущены гвардом"
+        # отсутствие бинарников гвард скипает внутри pytest (exit 0);
+        # реальный провал шага не глотаем
+        run: uv run python -m pytest tests/integration/rpa/test_browser_pool_real_browser.py -q --timeout=300
