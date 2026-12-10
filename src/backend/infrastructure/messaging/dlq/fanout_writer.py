@@ -68,6 +68,10 @@ class FanoutDLQWriter:
         try:
             await writer.write(envelope)
             return True, None
+        except asyncio.CancelledError:
+            # отмена — не «сбой writer'а»: в DLQ-пути терять её нельзя,
+            # иначе shutdown молча до-запишет остальные ветки
+            raise
         except BaseException as exc:
             logger.warning(
                 "dlq.fanout.writer_failed",

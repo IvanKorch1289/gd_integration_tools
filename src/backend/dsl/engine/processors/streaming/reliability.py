@@ -160,7 +160,9 @@ class DurableSubscriberProcessor(BaseProcessor):
         failed = [
             sub
             for sub, res in zip(self._subscribers, results, strict=True)
-            if isinstance(res, Exception)
+            # BaseException: CancelledError в 3.14 — не Exception, но
+            # отменённый publish — тоже неуспешный durable-publish
+            if isinstance(res, BaseException)
         ]
         if failed:
             exchange.fail(f"Durable publish failed for: {failed}")

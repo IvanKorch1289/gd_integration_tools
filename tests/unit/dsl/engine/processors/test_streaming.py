@@ -474,6 +474,21 @@ async def test_durable_subscriber_partial_failure() -> None:
     assert "s2" in (e.error or "")
 
 
+@pytest.mark.asyncio
+async def test_durable_subscriber_cancelled_counts_failed() -> None:
+    """Отмена publish (CancelledError — BaseException) тоже = неуспешный durable-publish."""
+    import asyncio
+
+    broker = AsyncMock()
+    broker.publish.side_effect = [None, asyncio.CancelledError()]
+    proc = DurableSubscriberProcessor(broker=broker, subscribers=["s1", "s2"])
+    e = _ex(body={"event": 1})
+    await proc.process(e, None)  # type: ignore[arg-type]
+
+    assert e.status.value == "failed"
+    assert "s2" in (e.error or "")
+
+
 # =============================================================================
 # ChannelPurgerProcessor
 # =============================================================================

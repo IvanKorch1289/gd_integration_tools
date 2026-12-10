@@ -7,6 +7,8 @@
 
 from __future__ import annotations
 
+import asyncio
+
 import pytest
 
 from src.backend.infrastructure.messaging.dlq import (
@@ -91,3 +93,15 @@ async def test_fanout_require_all_strict(envelope: DLQEnvelope) -> None:
 def test_fanout_rejects_empty_writers() -> None:
     with pytest.raises(ValueError, match="at least one"):
         FanoutDLQWriter(writers=[])
+
+
+@pytest.mark.asyncio
+async def test_fanout_cancel_is_not_writer_failure(envelope: DLQEnvelope) -> None:
+    """CancelledError пробрасывается, а не считается «сбоем writer'а»."""
+
+    class _CancelledWriter:
+        async def write(self, _env: DLQEnvelope) -> None:
+            raise asyncio.CancelledError()
+
+    with pytest.raises(asyncio.CancelledError):
+        await FanoutDLQWriter._safe_write(_CancelledWriter(), envelope)

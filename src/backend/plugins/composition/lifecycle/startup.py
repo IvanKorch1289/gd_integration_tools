@@ -62,6 +62,10 @@ async def _start_event_bus(app: FastAPI) -> None:
             return
         app.state.event_bus = bus
         _logger.info("EventBus started on %s", settings.redis.redis_url_masked)
+    except (asyncio.CancelledError, KeyboardInterrupt):
+        # отмена должна дойти до вызывающего lifecycle, иначе graceful
+        # shutdown «пропускает» фазу и старт завершается мнимо успешно
+        raise
     except BaseException as exc:
         _logger.warning("EventBus startup skipped: %s", exc)
 
