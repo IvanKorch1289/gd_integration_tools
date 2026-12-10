@@ -102,6 +102,38 @@ def test_duration_metric_observed_on_executed() -> None:
     assert "job-duration-test" not in obs._JOB_SUBMIT_TIMES
 
 
+def test_submit_times_store_is_bounded() -> None:
+    """Submit-времена не растут бесконечно (утечка удалённых job'ов)."""
+    pytest.importorskip("apscheduler")
+    pytest.importorskip("prometheus_client")
+    from apscheduler.events import EVENT_JOB_SUBMITTED
+    from apscheduler.schedulers.asyncio import AsyncIOScheduler
+
+    from src.backend.infrastructure.scheduler.observability import (
+        _JOB_SUBMIT_TIMES,
+        _JOB_SUBMIT_TIMES_MAX,
+    )
+
+    scheduler = AsyncIOScheduler()
+    attach_scheduler_metrics(scheduler)
+    submitted = [cb for cb, mask in scheduler._listeners if mask == EVENT_JOB_SUBMITTED]
+    assert submitted, "listener EVENT_JOB_SUBMITTED не подключён"
+    on_submitted = submitted[0]
+
+    class _Ev:
+        def __init__(self, job_id: str) -> None:
+            self.job_id = job_id
+
+    _JOB_SUBMIT_TIMES.clear()
+    for i in range(_JOB_SUBMIT_TIMES_MAX + 500):
+        on_submitted(_Ev(f"ghost-job-{i}"))
+    assert len(_JOB_SUBMIT_TIMES) <= _JOB_SUBMIT_TIMES_MAX, (
+        "store submit-времён растёт без предела — ghost-записи удалённых "
+        "job'ов утекают"
+    )
+    _JOB_SUBMIT_TIMES.clear()
+
+
 def test_emit_handles_unknown_job_id_label() -> None:
     """job_id=None превращается в 'unknown' label."""
     from src.backend.infrastructure.scheduler.observability import _emit

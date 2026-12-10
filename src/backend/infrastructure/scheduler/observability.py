@@ -40,7 +40,11 @@ _PROMETHEUS_INIT_FAILED: Final[bool] = False
 # Внутренний store submit-времён для расчёта duration. APScheduler не
 # передаёт submit-time в EVENT_JOB_EXECUTED, поэтому фиксируем его в
 # listener'е EVENT_JOB_SUBMITTED и снимаем в executed/error.
+# Bounded: job, удалённый/перезаписанный между submit и выполнением,
+# никогда не «снимается» — без предела это медленная утечка памяти
+# в длинноживущем воркере.
 _JOB_SUBMIT_TIMES: dict[str, float] = {}
+_JOB_SUBMIT_TIMES_MAX: Final[int] = 10_000
 
 
 def _ensure_metrics() -> tuple[Any | None, Any | None]:
@@ -96,6 +100,19 @@ def _emit(counter: Any | None, *, job_id: str, status: str) -> None:
         _logger.debug("scheduler counter inc failed: %s", exc)
 
 
+def _record_submit(job_id: str) -> None:
+    """Зафиксировать submit-время (bounded, см. ``_JOB_SUBMIT_TIMES_MAX``).
+
+    Потолок: при переполнении выкидывается одна старейшая запись —
+    O(n) на редком переполнении; апгрейд при необходимости — OrderedDict
+    с evict слева.
+    """
+    if len(_JOB_SUBMIT_TIMES) >= _JOB_SUBMIT_TIMES_MAX:
+        oldest = min(_JOB_SUBMIT_TIMES, key=_JOB_SUBMIT_TIMES.__getitem__)
+        _JOB_SUBMIT_TIMES.pop(oldest, None)
+    _JOB_SUBMIT_TIMES[job_id] = time.monotonic()
+
+
 def attach_scheduler_metrics(scheduler: AsyncIOScheduler) -> None:
     """Подключает Prometheus-listeners к APScheduler.
 
@@ -138,7 +155,7 @@ def attach_scheduler_metrics(scheduler: AsyncIOScheduler) -> None:
             _logger.debug("scheduler duration observe failed: %s", exc)
 
     def _on_submitted(event: Any) -> None:
-        _JOB_SUBMIT_TIMES[str(event.job_id)] = time.monotonic()
+        _record_submit(str(event.job_id))
         if _JOB_STARTED is not None:
             try:
                 _JOB_STARTED.labels(job_id=str(event.job_id or "unknown")).inc()

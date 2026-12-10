@@ -186,11 +186,16 @@ class MiddlewareChain:
     ) -> None:
         """Выполнить операцию execute."""
         name = getattr(processor, "name", processor.__class__.__name__)
-        for mw in self._middlewares:
-            await mw.before(name, exchange, context)
-        start = time.monotonic()
+        executed: list[ProcessorMiddleware] = []
         error: Exception | None = None
+        start = time.monotonic()
         try:
+            for mw in self._middlewares:
+                await mw.before(name, exchange, context)
+                # после() обязаны получить и те mw, чей before() уже прошёл:
+                # исключение в before() следующего middleware не должно
+                # оставлять открытые span'ы/ресурсы предыдущих
+                executed.append(mw)
             if timeout:
                 await asyncio.wait_for(
                     processor.process(exchange, context), timeout=timeout
@@ -205,7 +210,7 @@ class MiddlewareChain:
             raise
         finally:
             duration_ms = (time.monotonic() - start) * 1000
-            for mw in reversed(self._middlewares):
+            for mw in reversed(executed):
                 try:
                     await mw.after(name, exchange, context, error, duration_ms)
                 except Exception as exc:
