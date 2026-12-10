@@ -21,6 +21,7 @@ class SessionMixin(_HttpClientProtocol):
         purger_task: Any | None
 
     async def _ensure_session(self) -> None:
+        self.rebind_to_current_loop()
         async with self.session_lock:
             now = monotonic()
             if self.client is None or self.client.is_closed:

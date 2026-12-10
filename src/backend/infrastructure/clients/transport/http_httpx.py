@@ -152,13 +152,35 @@ class HttpxClient:
     def __init__(self) -> None:
         self._client: httpx.AsyncClient | None = None
         self._lock = asyncio.Lock()
+        self._bound_loop: asyncio.AbstractEventLoop | None = None
         self._time_limiter = TimeLimiter(name="httpx-global")
         self._rate_limiter = ResourceRateLimiter()
         self._http_settings = settings.http_base_settings
         self._cert_subscribed: bool = False
 
+    def _loop_local_lock(self) -> asyncio.Lock:
+        """Lock текущего event loop; при смене loop — rebind клиента.
+
+        httpcore (anyio-backend) биндит ``read_event`` каждого
+        TCP-соединения к loop, в котором соединение установлено.
+        DI-синглтон ``HttpxClient``, разделённый между несколькими
+        приложениями (uvicorn-in-thread, integration-тесты), отдаёт
+        второму loop'у keep-alive соединения первого —
+        ``... is bound to a different event loop`` (KNOWN_ISSUES
+        2026-12-09). При смене loop клиент пересоздаётся; закрывать
+        старый нельзя (его loop уже мёртв) — соединения освобождаются
+        сборщиком/GC-сокетом. Прод-режим: один loop, поведение не
+        меняется.
+        """
+        loop = asyncio.get_running_loop()
+        if self._bound_loop is not loop:
+            self._lock = asyncio.Lock()
+            self._client = None
+            self._bound_loop = loop
+        return self._lock
+
     async def _ensure_client(self) -> httpx.AsyncClient:
-        async with self._lock:
+        async with self._loop_local_lock():
             if self._client is None or self._client.is_closed:
                 limits = httpx.Limits(
                     max_connections=self._http_settings.limit,
@@ -324,7 +346,7 @@ class HttpxClient:
 
     async def close(self) -> None:
         """Метод close (см. signature)."""
-        async with self._lock:
+        async with self._loop_local_lock():
             if self._client is not None and not self._client.is_closed:
                 await self._client.aclose()
             self._client = None

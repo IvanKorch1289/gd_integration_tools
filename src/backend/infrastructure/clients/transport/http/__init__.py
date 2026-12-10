@@ -78,6 +78,7 @@ class HttpClient(SessionMixin, PrepMixin, RequestMixin, ObservabilityMixin):
         self.active_requests: int = 0
         self.session_lock = asyncio.Lock()
         self._metrics_lock = asyncio.Lock()
+        self._bound_loop: asyncio.AbstractEventLoop | None = None
         self.purger_task: asyncio.Task | None = None
 
         self.metrics: dict[str, Any] = {
@@ -99,6 +100,27 @@ class HttpClient(SessionMixin, PrepMixin, RequestMixin, ObservabilityMixin):
                 recovery_timeout=self.settings.circuit_breaker_reset_timeout,
             ),
         )
+
+    def rebind_to_current_loop(self) -> None:
+        """Пересоздать loop-привязанное состояние под текущий event loop.
+
+        DI-синглтон ``HttpClient`` разделяется несколькими приложениями
+        (uvicorn-in-thread, integration-тесты): httpcore-anyio биндит
+        ``read_event`` TCP-соединений к loop создания, а session_lock —
+        к loop первого acquire. Второй loop получал
+        ``... is bound to a different event loop`` (KNOWN_ISSUES
+        2026-12-09). Закрыть старую сессию нельзя (её loop мёртв) —
+        соединения освободятся GC-сокетом. Прод-режим: один loop,
+        поведение не меняется.
+        """
+        loop = asyncio.get_running_loop()
+        if self._bound_loop is loop:
+            return
+        self.session_lock = asyncio.Lock()
+        self._metrics_lock = asyncio.Lock()
+        self.client = None
+        self.purger_task = None
+        self._bound_loop = loop
 
     async def close(self) -> None:
         """Метод close (см. signature)."""

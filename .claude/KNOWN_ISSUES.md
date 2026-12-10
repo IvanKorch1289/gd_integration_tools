@@ -2186,3 +2186,21 @@ bare-`async_sessionmaker` в обход фабрики.
   не локализована — требует стека краша на воспроизводимой машине; CI-шаг
   release evidence (test.yml) может флакать. Кандидат на расследование:
   loop-зависимые синглтоны в пути `BaseClient._request`/resilience.
+
+---
+
+## skb_mock_e2e loop-гонка — ЗАКРЫТА (2026-12-10)
+
+Корень локализован стеком (перехват в BaseExternalAPIClient._request):
+httpcore (anyio-backend) биндит `read_event` TCP-соединения к event
+loop, в котором соединение установлено. DI-синглтоны `HttpClient`
+(clients/transport/http) и `HttpxClient` (clients/transport/http_httpx)
+разделялись двумя uvicorn-in-thread приложениями скрипта — второй loop
+получал из keep-alive пула соединения первого: `... is bound to a
+different event loop` → последующий краш в C-стеке (SIGSEGV mid-run).
+
+Фикс: `rebind_to_current_loop()` — при смене loop пересоздаются lock'и,
+httpx-клиент и purger-task (закрыть старую сессию нельзя — её loop
+мёртв; прод-режим один loop, поведение не меняется). Стресс скрипта:
+1/6 → **10/10 rc=0**. Сегфолт «после успеха» не воспроизводится и без
+os._exit; CLI-выход через os._exit оставлен как страховка.
