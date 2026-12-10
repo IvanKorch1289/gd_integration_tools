@@ -46,8 +46,11 @@ async def test_request_uses_facade_when_flag_enabled(
     client.client = MagicMock()
     client.client.make_request = AsyncMock(side_effect=AssertionError("no legacy"))
 
+    # Обёртка-конверт единая с legacy-веткой: payload в response["data"]
+    # (сырой возврат ломал СКБ PDF-ветку — ревью 2026-11-23, MINOR-8)
     result = await client._request("GET", "https://api.example.com/items")
-    assert result == {"ok": True}
+    assert result["data"] == {"ok": True}
+    assert "status_code" in result and "headers" in result
     facade.request.assert_awaited_once()
 
 
@@ -81,7 +84,8 @@ async def test_request_text_response_from_facade(
     result = await client._request(
         "GET", "https://api.example.com/items", response_type="text"
     )
-    assert result == "stub"
+    # текстовый ответ — тоже в конверте (единый контракт с legacy-веткой)
+    assert result["data"] == "stub"
 
 
 @pytest.mark.asyncio

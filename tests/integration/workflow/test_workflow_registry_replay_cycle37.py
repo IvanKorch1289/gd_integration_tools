@@ -83,8 +83,10 @@ def test_compile_workflow_idempotent_on_duplicate_name() -> None:
     # Оба раза один и тот же workflow_name — класс может быть разным
     # (type() создаёт новый объект каждый раз), но имя в реестре одно.
     assert first.name == second.name == "replay.deterministic"
-    # В реестре остался первый класс (ValueError при повторе → skip).
-    assert workflow_registry.get("replay.deterministic") is first.cls
+    # ADR-0395: повторная компиляция ЗАМЕНЯЕТ класс в реестре (worker и
+    # replay не должны видеть устаревшую версию; контракт B-15 «skip»
+    # заменён на replace).
+    assert workflow_registry.get("replay.deterministic") is second.cls
 
 
 def test_resolve_workflows_for_replay_returns_class_for_known_name() -> None:
@@ -153,8 +155,11 @@ def test_replay_uses_compiled_class_from_registry() -> None:
     class _RecordingReplayer:
         instances: list[_RecordingReplayer] = []
 
-        def __init__(self, *, workflows: list[type]) -> None:
+        def __init__(
+            self, *, workflows: list[type], workflow_runner: Any = None
+        ) -> None:
             self.workflows = list(workflows)
+            self.workflow_runner = workflow_runner
             _RecordingReplayer.instances.append(self)
 
         async def replay_workflow(self, history: Any) -> None:

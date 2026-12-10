@@ -159,6 +159,42 @@ def fake_langgraph_react(monkeypatch: pytest.MonkeyPatch) -> dict[str, Any]:
         captured["max_iterations"] = kwargs.get("max_iterations")
         return _FakeAgent()
 
+    # langchain_core тоже отсутствует в базовом наборе extras —
+    # подменяем минимальные сообщения и StructuredTool.from_function
+    # (реальный корутин передаётся напрямую, обёртка не нужна).
+    from dataclasses import dataclass, field
+
+    @dataclass
+    class _FakeAIMessage:
+        content: Any = ""
+        tool_calls: list[dict[str, Any]] = field(default_factory=list)
+
+    @dataclass
+    class _FakeToolMessage:
+        content: Any = ""
+        tool_call_id: str = ""
+
+    fake_lcm_msgs = ModuleType("langchain_core.messages")
+    fake_lcm_msgs.AIMessage = _FakeAIMessage  # type: ignore[attr-defined]
+    fake_lcm_msgs.ToolMessage = _FakeToolMessage  # type: ignore[attr-defined]
+
+    class _FakeStructuredTool:
+        @staticmethod
+        def from_function(*, coroutine: Any, name: str, description: str) -> Any:
+            return type(
+                "Tool", (), {"coroutine": staticmethod(coroutine), "name": name}
+            )()
+
+    fake_lcm_tools = ModuleType("langchain_core.tools")
+    fake_lcm_tools.StructuredTool = _FakeStructuredTool  # type: ignore[attr-defined]
+
+    fake_lcm_core = ModuleType("langchain_core")
+    fake_lcm_core.messages = fake_lcm_msgs  # type: ignore[attr-defined]
+    fake_lcm_core.tools = fake_lcm_tools  # type: ignore[attr-defined]
+    monkeypatch.setitem(sys.modules, "langchain_core", fake_lcm_core)
+    monkeypatch.setitem(sys.modules, "langchain_core.messages", fake_lcm_msgs)
+    monkeypatch.setitem(sys.modules, "langchain_core.tools", fake_lcm_tools)
+
     fake_lp = ModuleType("langgraph.prebuilt")
     fake_lp.create_react_agent = _fake_create  # type: ignore[attr-defined]
     fake_lcm = ModuleType("langgraph.checkpoint")

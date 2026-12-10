@@ -52,8 +52,9 @@ shopt -s nullglob
 #   * tests/chaos — свой workflow (.github/workflows/chaos.yml) с живыми
 #     брокерами и toxiproxy; фикстуры toxiproxy_* недоступны в обычном
 #     прогоне (pytest-toxiproxy не в lock-файле) → «fixture not found»;
-#   * tests/integration — требует живых PostgreSQL/Redis/браузеров; часть
-#     сьютов вынесена в отдельный workflow (sentinel-integration.yml);
+#     (testcontainers/pg/redis/browser-кейсы tests/integration — отдельный
+#     workflow integration-services.yml; sentinel-integration.yml остаётся
+#     под Redis Sentinel failover)
 #   * tests/perf — требует optional pytest-benchmark; под xdist benchmark
 #     отключается;
 # tests/{property,security,tools,workflow} ВОЗВРАЩЕНЫ в CI-прогон
@@ -75,7 +76,6 @@ shopt -s nullglob
 # `--list-groups` (единый источник правды о том, что вообще выполняется).
 EXCLUDED_SUITES=(
     tests/chaos
-    tests/integration
     tests/perf
 )
 
@@ -177,14 +177,14 @@ run_group() {
         --maxfail=20 \
         -n 2 \
         --dist loadfile \
-        -m "not security_env" \
+        -m "not security_env and not requires_pg and not testcontainers and not postgres and not chaos" \
         --deselect tests/smoke/test_http_contract_smoke.py \
-        --deselect tests/smoke/test_skb_mock_e2e.py \
         "${PYTEST_ARGS[@]}" < /dev/null
-    # Две сервероподнимающие обёртки smoke снимаются ТОЧЕЧНО по файлам,
-    # а не маркером integration: `-m 'not integration'` выкидывал и 8
-    # зелёных штаб-тестов tests/e2e (regression покрытия, находка
-    # ревью). NB: `-m` стоит ДО PYTEST_ARGS намеренно — явный `-m` из
+    # Обёртка http_contract_smoke снимается ТОЧЕЧНО по файлу, а не
+    # маркером integration: `-m 'not integration'` выкидывал и 8 зелёных
+    # штаб-тестов tests/e2e (regression покрытия, находка ревью).
+    # skb_mock_e2e вернул в прогон: loop-гонка закрыта rebind'ом
+    # HttpClient (10/10 rc=0), обёртка изолирована subprocess'ом. NB: `-m` стоит ДО PYTEST_ARGS намеренно — явный `-m` из
     # --pytest-args осознанно перекрывает фильтр security_env
     # (в pytest побеждает последний `-m`).
     local rc=$?

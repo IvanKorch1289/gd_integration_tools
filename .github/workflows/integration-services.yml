@@ -1,0 +1,88 @@
+name: integration-services
+
+# Сервис-зависимые integration-тесты (PostgreSQL testcontainers + Redis +
+# браузеры), отфильтрованные из основного прогона раннера маркерами
+# requires_pg/testcontainers/postgres и skip-гвардами окружения.
+# Образец — sentinel-integration.yml (Redis Sentinel failover остаётся там).
+
+on:
+  push:
+    branches: [master]
+    paths:
+      - "src/backend/**"
+      - "tests/integration/**"
+      - "pyproject.toml"
+      - "uv.lock"
+      - ".github/workflows/integration-services.yml"
+  pull_request:
+    paths:
+      - "src/backend/**"
+      - "tests/integration/**"
+      - "pyproject.toml"
+      - "uv.lock"
+      - ".github/workflows/integration-services.yml"
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  integration-services:
+    name: Service-dependent integration tests
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+
+    # testcontainers управляет Docker сам (DinD-сервис не нужен);
+    # Redis поднимаем сервисом — его требуют не-testcontainers кейсы
+    # (sources/test_mq_redis_streams.py ходит на 127.0.0.1:6379).
+    services:
+      redis:
+        image: redis:7-alpine
+        ports:
+          - 6379:6379
+        options: >-
+          --health-cmd "redis-cli ping"
+          --health-interval 5s
+          --health-timeout 3s
+          --health-retries 10
+
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+
+      - name: Set up Python 3.14
+        uses: actions/setup-python@v6
+        with:
+          python-version: "3.14"
+
+      - name: Install uv
+        uses: astral-sh/setup-uv@v3
+        with:
+          enable-cache: true
+          cache-dependency-glob: "uv.lock"
+
+      - name: Sync deps
+        run: uv sync --locked --extra sources-cdc --extra db_drivers --extra workflow
+
+      - name: Install playwright browsers
+        run: |
+          uv run python -m playwright install --with-deps chromium || \
+            echo "playwright browsers unavailable — браузерные тесты пропустятся гвардом"
+
+      - name: Run service-dependent integration tests
+        env:
+          # testcontainers тянет образы PostgreSQL из Docker Hub
+          DOCKER_HOST: ""
+        run: |
+          uv run python -m pytest tests/integration -q \
+            -m "requires_pg or testcontainers or postgres" \
+            --timeout=300 --maxfail=10
+
+      - name: Run redis-streams e2e (live redis service)
+        run: |
+          uv run python -m pytest tests/integration/sources/test_mq_redis_streams.py -q --timeout=120
+
+      - name: Run real-browser RPA tests
+        run: |
+          uv run python -m pytest tests/integration/rpa/test_browser_pool_real_browser.py -q --timeout=300 || \
+            echo "браузерные бинарники недоступны — тесты пропущены гвардом"

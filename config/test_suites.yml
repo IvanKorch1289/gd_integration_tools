@@ -91,10 +91,15 @@ suites:
       является и прогоном не выполняется
 
   tests/integration:
-    status: not_run
+    status: run
     reason: >-
-      требует живых PostgreSQL/Redis/браузеров; основной прогон исключает
-      каталог (ADR-0453). В CI выполняются только отдельные части набора
+      возвращён в основной прогон 2026-12-10: 716 герметичных тестов зелёные
+      (дрейфы починены: authz deny-формат capability_denied, envelope-контракт
+      BaseExternalAPI, ADR-0395 replace-контракт реестра workflow, мок
+      langchain_core/Replayer); сервис-зависимые кейсы отфильтрованы
+      маркерами requires_pg/testcontainers/postgres и выполняются в отдельном
+      workflow integration-services.yml (PostgreSQL/Redis/playwright);
+      sentinel-integration.yml остаётся под Redis Sentinel failover
     executions:
       - file: .github/workflows/sentinel-integration.yml
         workflow: .github/workflows/sentinel-integration.yml
@@ -109,6 +114,16 @@ suites:
           tests/integration/test_ai_safety_lifecycle.py
         evidence: "tests/integration/test_ai_safety_lifecycle.py"
         note: "частичный прогон: только AI safety lifecycle"
+      - <<: *main_execution
+        group: top_integration
+      - file: .github/workflows/integration-services.yml
+        workflow: .github/workflows/integration-services.yml
+        job: integration-services
+        command: >-
+          uv run python -m pytest tests/integration -q
+          -m "requires_pg or testcontainers or postgres"
+        evidence: "Service-dependent integration tests"
+        note: "сервис-зависимые кейсы: PostgreSQL testcontainers + Redis + браузеры"
 
   tests/mcp:
     status: run

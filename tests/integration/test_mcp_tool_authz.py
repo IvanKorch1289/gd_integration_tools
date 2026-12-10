@@ -29,6 +29,24 @@ def test_authz_passthrough_when_disabled(monkeypatch: pytest.MonkeyPatch) -> Non
     assert _check_mcp_tool_authz("admin.purge") is None
 
 
+def _assert_deny(reason: str | None, *, capability_ns: bool = False) -> None:
+    """Deny-контракт: allow-list-тесты проверяют сам отказ.
+
+    Для namespace с ``capabilities_required`` (credit, admin — ADR-0070 §3)
+    отказ приходит как ``capability_denied:<cap>`` (если capability не
+    выдана окружением) либо как ``not_in_allowlist_or_public_ns``.
+    """
+    assert reason is not None, "ожидали deny, получен allow"
+    if capability_ns:
+        assert reason.startswith("capability_denied:") or (
+            reason == "not_in_allowlist_or_public_ns"
+        ), f"неожиданный deny-reason: {reason!r}"
+    else:
+        assert reason == "not_in_allowlist_or_public_ns", (
+            f"неожиданный deny-reason: {reason!r}"
+        )
+
+
 def test_authz_deny_when_enabled_and_not_in_allowlist(
     monkeypatch: pytest.MonkeyPatch,
 ) -> None:
@@ -45,11 +63,8 @@ def test_authz_deny_when_enabled_and_not_in_allowlist(
         raising=True,
     )
 
-    reason = _check_mcp_tool_authz("credit.score.calculate")
-    assert reason == "not_in_allowlist_or_public_ns"
-
-    reason = _check_mcp_tool_authz("admin.dlq.replay")
-    assert reason == "not_in_allowlist_or_public_ns"
+    _assert_deny(_check_mcp_tool_authz("credit.score.calculate"), capability_ns=True)
+    _assert_deny(_check_mcp_tool_authz("admin.dlq.replay"), capability_ns=True)
 
 
 def test_authz_allow_when_in_explicit_allowlist(
@@ -72,7 +87,7 @@ def test_authz_allow_when_in_explicit_allowlist(
 
     assert _check_mcp_tool_authz("credit.score.calculate") is None
     assert _check_mcp_tool_authz("rag.retrieve") is None
-    assert _check_mcp_tool_authz("other.action") == "not_in_allowlist_or_public_ns"
+    _assert_deny(_check_mcp_tool_authz("other.action"))
 
 
 def test_authz_allow_when_namespace_is_public(monkeypatch: pytest.MonkeyPatch) -> None:
@@ -92,7 +107,7 @@ def test_authz_allow_when_namespace_is_public(monkeypatch: pytest.MonkeyPatch) -
     assert _check_mcp_tool_authz("system.status") is None
     assert _check_mcp_tool_authz("health.live") is None
     assert _check_mcp_tool_authz("tech.metrics") is None
-    assert _check_mcp_tool_authz("credit.score") == "not_in_allowlist_or_public_ns"
+    _assert_deny(_check_mcp_tool_authz("credit.score"), capability_ns=True)
 
 
 def test_authz_handles_action_without_namespace(
@@ -111,4 +126,4 @@ def test_authz_handles_action_without_namespace(
     )
 
     assert _check_mcp_tool_authz("legacy_action") is None
-    assert _check_mcp_tool_authz("other_action") == "not_in_allowlist_or_public_ns"
+    _assert_deny(_check_mcp_tool_authz("other_action"))

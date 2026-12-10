@@ -46,6 +46,27 @@ pytestmark = pytest.mark.skipif(
 )
 
 
+def _browser_executable_exists() -> bool:
+    """Библиотека есть, а бинарник браузера — не обязательно (playwright install).
+
+    Дешёвая проверка без запуска браузера: путь исполняемого файла
+    headless-shell из внутреннего API playwright.
+    """
+    try:
+        from playwright._impl._driver import compute_driver_executable
+
+        driver = compute_driver_executable()
+        return driver is not None and driver.exists()
+    except Exception:
+        return False
+
+
+if _PW_AVAILABLE and not _browser_executable_exists():
+    pytestmark = pytest.mark.skip(
+        reason="браузерные бинарники playwright не установлены (python -m playwright install chromium)"
+    )
+
+
 @pytest.fixture
 async def real_browser_pool():
     """Реальный PlaywrightBrowserPool с настоящим chromium.
