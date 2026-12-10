@@ -36,6 +36,18 @@
 никакой другой код не должен регистрировать сервисы в процессе
 работы приложения (только при startup).
 
+## Синглтоны и event loop'ы
+
+DI-синглтон может делиться несколькими event loop'ами (uvicorn-in-thread,
+интеграционные тесты в одном процессе). `asyncio.Lock`, keep-alive пулы
+httpcore и фоновые задачи привязаны к loop создания — клиент без
+изоляции отдаёт второму loop соединения первого и падает
+`... is bound to a different event loop` (KNOWN_ISSUES 2026-12-09).
+Клиенты HTTP-транспорта решают это per-loop контекстами
+(`HttpClient._context()` / `HttpxClient._state()`). Новый клиент с
+loop-bound состоянием обязан предусматривать ту же изоляцию;
+провайдеры отмечают это в docstring (см. `get_http_client_provider`).
+
 ## Public API for extensions
 
 Расширения импортируют только `src.backend.sdk` + `src.backend.core.api`

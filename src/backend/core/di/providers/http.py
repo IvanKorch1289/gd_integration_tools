@@ -20,7 +20,14 @@ _overrides: dict[str, Any] = {}
 
 
 def get_http_client_provider() -> Any:
-    """Возвращает singleton ``HttpClient`` (см. ``HttpClientProtocol``)."""
+    """Возвращает singleton ``HttpClient`` (см. ``HttpClientProtocol``).
+
+    ВНИМАНИЕ: синглтон может делиться несколькими event loop'ами
+    (uvicorn-in-thread, интеграционные тесты) — loop-bound состояние
+    изолируется per-loop контекстами клиента (KNOWN_ISSUES 2026-12-09).
+    Новые клиенты с внутренним ``asyncio.Lock``/keep-alive пулом должны
+    предусматривать ту же изоляцию.
+    """
     if "http_client" in _overrides:
         return _overrides["http_client"]
     module = resolve_module("clients.transport.http")
@@ -274,6 +281,77 @@ def set_stream_client_provider(client: Any) -> None:
     _overrides["stream_client"] = client
 
 
+# ─── HTTP transport providers (migrated from cache.py) ──────────
+
+
+def get_httpx_client_provider() -> Any:
+    """Возвращает singleton ``get_httpx_client`` (HTTP transport).
+
+    Lazy resolve для dsl/processors/graphql_query.py.
+    Перенесено из cache.py → http.py (HTTP concern).
+    """
+    if "httpx_client" in _overrides:
+        return _overrides["httpx_client"]
+    module = resolve_module("clients.transport.http_httpx")
+    return module.get_httpx_client
+
+
+def set_httpx_client_provider(client: Any) -> None:
+    """Test-override для httpx client."""
+    _overrides["httpx_client"] = client
+
+
+def get_http_client_dependency_provider() -> Any:
+    """Возвращает singleton HTTP client (httpx-based).
+
+    Lazy resolve для dsl/processors/scraping.py.
+    Перенесено из cache.py → http.py.
+    """
+    if "http_client_dependency" in _overrides:
+        return _overrides["http_client_dependency"]
+    module = resolve_module("clients.transport.http")
+    return module.get_http_client_dependency
+
+
+def set_http_client_dependency_provider(client: Any) -> None:
+    """Test-override для HTTP client dependency."""
+    _overrides["http_client_dependency"] = client
+
+
+def get_http_client_typed_provider() -> Any:
+    """Возвращает ``get_http_client_typed`` (typed HTTP client factory).
+
+    Accelerated batch: lazy resolve для dsl/processors/eip/api_composition.py.
+    Перенесено из cache.py → http.py.
+    """
+    if "http_client_typed" in _overrides:
+        return _overrides["http_client_typed"]
+    module = resolve_module("clients.transport.http.factory")
+    return module.get_http_client_typed
+
+
+def set_http_client_typed_provider(client: Any) -> None:
+    """Test-override для HTTP client typed."""
+    _overrides["http_client_typed"] = client
+
+
+def get_stream_provider() -> Any:
+    """Возвращает ``stream`` module (messaging stream).
+
+    (legacy): lazy resolve для dsl/processors/proxy/forward.py.
+    Перенесено из cache.py → http.py (streaming = HTTP concern).
+    """
+    if "stream" in _overrides:
+        return _overrides["stream"]
+    module = resolve_module("clients.messaging.stream")
+    return module
+
+
+def set_stream_provider(stream: Any) -> None:
+    """Test-override."""
+    _overrides["stream"] = stream
+
+
 __all__ = (
     "get_browser_client_provider",
     "get_express_bot_client_factory_provider",
@@ -315,74 +393,3 @@ __all__ = (
     "set_stream_client_provider",
     "set_stream_provider",
 )
-
-
-# ─── HTTP transport providers (migrated from cache.py) ──────────
-
-
-def get_httpx_client_provider() -> Any:
-    r"""Возвращает singleton :func:\`get_httpx_client\` (HTTP transport).
-
-    Lazy resolve для dsl/processors/graphql_query.py.
-    Перенесено из cache.py → http.py (HTTP concern).
-    """
-    if "httpx_client" in _overrides:
-        return _overrides["httpx_client"]
-    module = resolve_module("clients.transport.http_httpx")
-    return module.get_httpx_client
-
-
-def set_httpx_client_provider(client: Any) -> None:
-    """Test-override для httpx client."""
-    _overrides["httpx_client"] = client
-
-
-def get_http_client_dependency_provider() -> Any:
-    """Возвращает singleton HTTP client (httpx-based).
-
-    Lazy resolve для dsl/processors/scraping.py.
-    Перенесено из cache.py → http.py.
-    """
-    if "http_client_dependency" in _overrides:
-        return _overrides["http_client_dependency"]
-    module = resolve_module("clients.transport.http")
-    return module.get_http_client_dependency
-
-
-def set_http_client_dependency_provider(client: Any) -> None:
-    """Test-override для HTTP client dependency."""
-    _overrides["http_client_dependency"] = client
-
-
-def get_http_client_typed_provider() -> Any:
-    r"""Возвращает \`get_http_client_typed\` (typed HTTP client factory).
-
-    Accelerated batch: lazy resolve для dsl/processors/eip/api_composition.py.
-    Перенесено из cache.py → http.py.
-    """
-    if "http_client_typed" in _overrides:
-        return _overrides["http_client_typed"]
-    module = resolve_module("clients.transport.http.factory")
-    return module.get_http_client_typed
-
-
-def set_http_client_typed_provider(client: Any) -> None:
-    """Test-override для HTTP client typed."""
-    _overrides["http_client_typed"] = client
-
-
-def get_stream_provider() -> Any:
-    r"""Возвращает \`stream\` module (messaging stream).
-
-    (legacy): lazy resolve для dsl/processors/proxy/forward.py.
-    Перенесено из cache.py → http.py (streaming = HTTP concern).
-    """
-    if "stream" in _overrides:
-        return _overrides["stream"]
-    module = resolve_module("clients.messaging.stream")
-    return module
-
-
-def set_stream_provider(stream: Any) -> None:
-    """Test-override."""
-    _overrides["stream"] = stream

@@ -22,9 +22,7 @@ class _RecordingMiddleware:
         self.fail_before = fail_before
         self.after_calls: list[dict[str, Any]] = []
 
-    async def before(
-        self, processor_name: str, exchange: Any, context: Any
-    ) -> None:
+    async def before(self, processor_name: str, exchange: Any, context: Any) -> None:
         if self.fail_before:
             raise RuntimeError(f"before failed: {self.name}")
 
