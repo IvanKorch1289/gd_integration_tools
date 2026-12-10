@@ -128,8 +128,7 @@ def test_submit_times_store_is_bounded() -> None:
     for i in range(_JOB_SUBMIT_TIMES_MAX + 500):
         on_submitted(_Ev(f"ghost-job-{i}"))
     assert len(_JOB_SUBMIT_TIMES) <= _JOB_SUBMIT_TIMES_MAX, (
-        "store submit-времён растёт без предела — ghost-записи удалённых "
-        "job'ов утекают"
+        "store submit-времён растёт без предела — ghost-записи удалённых job'ов утекают"
     )
     _JOB_SUBMIT_TIMES.clear()
 
