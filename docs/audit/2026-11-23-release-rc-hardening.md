@@ -2648,3 +2648,57 @@ saml_assertion_parse не проверяет подпись (задокумен�
 ``git revert`` метрики-коммита и ``ee2fbccfa``; рэтчет вернётся к
 12/19 (BASELINE_BUILDABLE в revert-диапазоне). Внешних потребителей
 новых шагов нет (API аддитивное).
+
+## Волна улучшений 9: формат-конвертеры — последние xfail round_trip сняты (2026-12-10)
+
+Worktree ``/tmp/wt_plan9``, ветка ``plan/improvements-wave-9``, база
+``d6528e572``. Очередной пункт плана «от сложных к простым»: весь остаток
+xfail round-trip (14) — нереализованные формат-конвертеры.
+
+### 1) SHA до / после
+
+| | SHA |
+|---|---|
+| ``master`` до | ``d6528e572`` |
+| ``plan/improvements-wave-9`` | 4 коммита: ``940ab2d92`` … журнал |
+| ``master`` после | fast-forward до вершины ветки |
+
+### 2) Что сделано
+
+| Коммит | Содержание |
+|---|---|
+| ``940ab2d92`` | 10 builder-методов: ``avro_encode``/``avro_decode`` (реальный fastavro OCF; schema обязательна для encode, декодер читает schema из контейнера), ``protobuf_encode``/``protobuf_decode`` (реальный protobuf: ``message_class='module:Class'``, ParseDict/MessageToDict), ``toml_encode``/``toml_decode`` (делегаты), ``markdown_to_html`` (``markdown`` lib; preset — имя расширения), ``html_to_markdown`` (BeautifulSoup/lxml; потолок задокументирован), ``jsonl_encode``/``jsonl_decode`` (``ignore_blank_lines``). Generic ``to_spec()`` у ``FormatConvertProcessor`` (имя шага = direction; не-default параметры); 40 существующих конвертеров стали round-trip-способны |
+| ``022f8123f`` | метрики README (26411) + DSL-стабы |
+| ``e0e49e6a7`` | по ревью: module-whitelist на ``protobuf.message_class`` (паттерн call_function: route-scoped ``properties.call_function_modules`` / plugin.toml / settings; strict в prod/staging → PermissionError до импорта); ``to_spec`` JWT → None (secret не сериализуем — YAML не собирался; прежний WARN-drop экспорта возвращён); ``html_to_markdown`` не пропускает HTML-комментарии |
+
+### 3) Тесты и коды выхода
+
+- ``round_trip/test_format_converters``: xfail снят — **14 passed**
+  (13 параметризаций + full-pipeline); runtime-контракты — **9 passed**
+  (encode→decode через Exchange; динамический protobuf-message через
+  descriptor-pool без protoc; whitelist-гейт PermissionError).
+- ``tests/unit/dsl`` целиком: **5765 passed / 0 failed**; смежные
+  builders+round_trip 874. Гейты read_gates — 14/14; mypy/ruff — чисто;
+  D281-рэтчет — 30 passed.
+- Независимое ревью: MAJOR-1 (произвольный import по ``message_class``
+  без whitelist — реальный security-пробел) и MINOR-1/2 закрыты
+  ``e0e49e6a7``; верификации ревьюера: 45/45 направлений резолвятся в
+  методы builder'а, to_spec-kwargs биндятся в 43/45 (JWT — осознанно
+  None), контракты avro/protobuf/jsonl подтверждены; ассерты xfail
+  не ослаблялись.
+
+### 4) Влияние на безопасность
+
+``secret`` (JWT) не сериализуется; protobuf-импорт гейтится тем же
+module-whitelist, что и ``call_function`` (strict-режим prod/staging).
+
+### 5) Что не проверено и почему
+
+- Пресеты markdown-расширений кроме протестированных — делегировано
+  библиотеке; таблицы/скрипты в ``html_to_markdown`` — потолок
+  (апгрейд html2text отсутствует в lock).
+
+### 6) План откката
+
+``git revert`` диапазона: xfail-маркеры возвращаются вместе с методами;
+``to_spec`` → None → WARN-drop (прежнее поведение экспорта).
