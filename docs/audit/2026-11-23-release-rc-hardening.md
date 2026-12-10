@@ -2538,6 +2538,13 @@ Worktree ``/tmp/wt_plan7``, ветка ``plan/improvements-wave-7``, база
 | ``300ba9de0`` | ``_JOB_SUBMIT_TIMES`` bounded (10k; ghost-записи удалённых job'ов не утекают); ``MiddlewareChain``: сбой ``before()`` очередного middleware не оставляет предыдущие без ``after()`` (закрытие span'ов с error; утечка ``_spans`` в TracingMiddleware) |
 | ``d86198806`` | docs DI: предупреждение о loop-шаринге синглтонов (``get_http_client_provider`` + раздел в ``core/di/README.md``); ``__all__`` providers/http.py в конец файла; чистка артефактных r-докстрингов |
 | метрики + style | README-снимок (26373 тестов); ruff format по итогам гейтов |
+| ``0b3c1ffc2`` | по ревью: ``close()`` обоих клиентов устойчив к гонке закрытия чужих loop'ов (per-iteration try/except) и к закрытому task_registry на shutdown |
+
+Независимое ревью: **MAJOR = 0**, годно к слиянию; 2 MINOR (edge-case'ы
+shutdown-пути закрытия чужих loop'ов) закрыты ``0b3c1ffc2``; INFO: PEP 758
+беспарентезисный except — только Python 3.14+ (бейзлайн проекта), мёртвая
+защитная ветка ``client is None`` (осознанная), неточный комментарий про
+3.8/3.14 у CancelledError — принято без правок.
 
 ### 3) Тесты и коды выхода
 
