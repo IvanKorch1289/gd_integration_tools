@@ -17,6 +17,8 @@ from __future__ import annotations
 
 import asyncio
 import logging  # keep for DEBUG constant; get_logger from factory below
+import threading
+import weakref
 from collections.abc import Mapping
 from typing import Any
 
@@ -146,42 +148,49 @@ def build_unified_transport(
     return base
 
 
+class _HttpxLoopState:
+    """Loop-привязанное состояние синглона ``HttpxClient``.
+
+    httpcore (anyio-backend) биндит ``read_event`` TCP-соединений к loop
+    создания, ``asyncio.Lock`` — к loop первого acquire: один клиент/lock
+    не обслуживает два event loop'а (KNOWN_ISSUES 2026-12-09). Каждый loop
+    получает своё состояние lazily; ключ — слабая ссылка на loop.
+    """
+
+    __slots__ = ("client", "lock")
+
+    def __init__(self) -> None:
+        self.client: httpx.AsyncClient | None = None
+        self.lock = asyncio.Lock()
+
+
 class HttpxClient:
     """Thin async HTTP/2 клиент поверх httpx + resilience."""
 
     def __init__(self) -> None:
-        self._client: httpx.AsyncClient | None = None
-        self._lock = asyncio.Lock()
-        self._bound_loop: asyncio.AbstractEventLoop | None = None
+        self._states_guard = threading.Lock()
+        self._states: weakref.WeakKeyDictionary[
+            asyncio.AbstractEventLoop, _HttpxLoopState
+        ] = weakref.WeakKeyDictionary()
         self._time_limiter = TimeLimiter(name="httpx-global")
         self._rate_limiter = ResourceRateLimiter()
         self._http_settings = settings.http_base_settings
         self._cert_subscribed: bool = False
 
-    def _loop_local_lock(self) -> asyncio.Lock:
-        """Lock текущего event loop; при смене loop — rebind клиента.
-
-        httpcore (anyio-backend) биндит ``read_event`` каждого
-        TCP-соединения к loop, в котором соединение установлено.
-        DI-синглтон ``HttpxClient``, разделённый между несколькими
-        приложениями (uvicorn-in-thread, integration-тесты), отдаёт
-        второму loop'у keep-alive соединения первого —
-        ``... is bound to a different event loop`` (KNOWN_ISSUES
-        2026-12-09). При смене loop клиент пересоздаётся; закрывать
-        старый нельзя (его loop уже мёртв) — соединения освобождаются
-        сборщиком/GC-сокетом. Прод-режим: один loop, поведение не
-        меняется.
-        """
+    def _state(self) -> _HttpxLoopState:
+        """Состояние текущего event loop (lazily; прод-режим — одно)."""
         loop = asyncio.get_running_loop()
-        if self._bound_loop is not loop:
-            self._lock = asyncio.Lock()
-            self._client = None
-            self._bound_loop = loop
-        return self._lock
+        with self._states_guard:
+            state = self._states.get(loop)
+            if state is None:
+                state = _HttpxLoopState()
+                self._states[loop] = state
+            return state
 
     async def _ensure_client(self) -> httpx.AsyncClient:
-        async with self._loop_local_lock():
-            if self._client is None or self._client.is_closed:
+        state = self._state()
+        async with state.lock:
+            if state.client is None or state.client.is_closed:
                 limits = httpx.Limits(
                     max_connections=self._http_settings.limit,
                     max_keepalive_connections=self._http_settings.limit_per_host,
@@ -219,9 +228,9 @@ class HttpxClient:
                             "unified transport build failed, fallback: %s", exc
                         )
 
-                self._client = httpx.AsyncClient(**kwargs)
+                state.client = httpx.AsyncClient(**kwargs)
                 self._maybe_subscribe_rotation()
-            return self._client
+            return state.client
 
     @staticmethod
     def _is_unified_transport_enabled() -> bool:
@@ -319,20 +328,26 @@ class HttpxClient:
                 return
 
     def _on_cert_rotated(self, *_args: Any, **_kwargs: Any) -> None:
-        """Callback ротации: закрыть старый client (next _ensure_client пересоздаст)."""
-        client = self._client
-        self._client = None
-        if client is None or client.is_closed:
-            return
-        try:
-            asyncio.get_running_loop()
-        except RuntimeError:
-            return
-        from src.backend.core.utils.task_registry import get_task_registry
+        """Callback ротации: сбросить клиенты всех loop'ов (next ``_ensure_client`` пересоздаст)."""
+        with self._states_guard:
+            states = list(self._states.items())
+        for loop, state in states:
+            client, state.client = state.client, None
+            if client is None or client.is_closed or loop.is_closed():
+                continue
 
-        get_task_registry().create_task(
-            client.aclose(), name="httpx-rotate-close", deadline_seconds=30.0
-        )
+            def _close_rotated(client: httpx.AsyncClient = client) -> None:
+                from src.backend.core.utils.task_registry import get_task_registry
+
+                get_task_registry().create_task(
+                    client.aclose(), name="httpx-rotate-close", deadline_seconds=30.0
+                )
+
+            try:
+                # aclose в loop клиента (callback может прийти из любого потока)
+                loop.call_soon_threadsafe(_close_rotated)
+            except RuntimeError:
+                pass  # loop закрылся — клиент уйдёт GC-сокетом
 
     def _breaker_for(self, host: str) -> Breaker:
         return breaker_registry.get_or_create(
@@ -345,11 +360,30 @@ class HttpxClient:
         )
 
     async def close(self) -> None:
-        """Метод close (см. signature)."""
-        async with self._loop_local_lock():
-            if self._client is not None and not self._client.is_closed:
-                await self._client.aclose()
-            self._client = None
+        """Метод close (см. signature): закрыть клиентов всех живых loop'ов."""
+        current = asyncio.get_running_loop()
+        with self._states_guard:
+            states = list(self._states.items())
+        for loop, state in states:
+            if loop is current:
+                await self._close_state(state)
+            elif not loop.is_closed():
+                loop.call_soon_threadsafe(self._schedule_state_close, state)
+
+    async def _close_state(self, state: _HttpxLoopState) -> None:
+        """Закрыть клиент состояния (в loop состояния)."""
+        async with state.lock:
+            if state.client is not None and not state.client.is_closed:
+                await state.client.aclose()
+            state.client = None
+
+    def _schedule_state_close(self, state: _HttpxLoopState) -> None:
+        """Запланировать ``_close_state`` в текущем loop (threadsafely)."""
+        from src.backend.core.utils.task_registry import get_task_registry
+
+        get_task_registry().create_task(
+            self._close_state(state), name="httpx-state-close"
+        )
 
     async def request(
         self,

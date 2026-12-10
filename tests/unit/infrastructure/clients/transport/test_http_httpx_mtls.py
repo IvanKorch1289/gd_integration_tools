@@ -2,6 +2,7 @@
 
 from __future__ import annotations
 
+import asyncio
 from pathlib import Path
 from typing import Any
 from unittest.mock import MagicMock, patch
@@ -105,7 +106,7 @@ async def test_cert_only_one_path_no_op() -> None:
 
 @pytest.mark.asyncio
 async def test_cert_rotation_resets_client() -> None:
-    """Callback ротации сбрасывает self._client (next ensure пересоздаст)."""
+    """Callback ротации сбрасывает клиент loop-состояния (next ensure пересоздаст)."""
     client = HttpxClient()
     client._http_settings = _StubSettings(  # type: ignore[assignment]
         client_cert_path=Path("/c.crt"), client_key_path=Path("/k.key")
@@ -117,6 +118,9 @@ async def test_cert_rotation_resets_client() -> None:
         fake_old_client.aclose_called = True
 
     fake_old_client.aclose = _fake_aclose
-    client._client = fake_old_client
+    state = client._state()
+    state.client = fake_old_client
     client._on_cert_rotated()
-    assert client._client is None
+    assert state.client is None
+    await asyncio.sleep(0.05)  # aclose спланирован через очередь loop'а
+    assert fake_old_client.aclose_called

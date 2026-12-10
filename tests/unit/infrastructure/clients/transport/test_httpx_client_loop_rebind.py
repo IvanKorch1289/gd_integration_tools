@@ -1,12 +1,12 @@
-"""Loop-rebind контракт HttpxClient (singleton DI, несколько event loop'ов).
+"""Loop-изоляция HttpxClient (singleton DI, несколько event loop'ов).
 
 Сценарий skb_mock_e2e и других integration-тестов: два приложения
 (uvicorn-in-thread) в одном процессе делят DI-синглтон ``HttpxClient``.
 httpcore (anyio-backend) биндит ``read_event`` TCP-соединения к loop,
 в котором оно установлено: второй loop, получив из keep-alive пула
 соединение первого, падал с ``... is bound to a different event loop``
-(KNOWN_ISSUES 2026-12-09, mid-run SIGSEGV). Контракт: при смене loop
-клиент пересоздаётся и запросы идут заново.
+(KNOWN_ISSUES 2026-12-09, mid-run SIGSEGV). Контракт: каждому loop —
+собственное состояние (клиент + lock).
 """
 
 from __future__ import annotations
@@ -65,28 +65,25 @@ class _ThreadedHttpServer:
         self._thread.join(timeout=5)
 
 
-def test_client_rebinds_across_event_loops() -> None:
-    """Два последовательных loop'а: keep-alive соединение не течёт в чужой loop."""
+def test_each_loop_gets_own_client_state() -> None:
+    """Два последовательных loop'а: у каждого своё состояние и клиент."""
     server = _ThreadedHttpServer()
     url = f"http://127.0.0.1:{server.port}/"
     shared = HttpxClient()
 
-    async def fetch() -> dict[str, object]:
-        http = await shared._ensure_client()
-        response = await http.get(url)
-        return {"status": response.status_code, "json": response.json()}
+    async def fetch() -> tuple[int, int, dict[str, object]]:
+        state = shared._state()
+        client = await shared._ensure_client()
+        response = await client.get(url)
+        return id(state), id(client), {"status": response.status_code}
 
     try:
-        # loop №1: соединение устанавливается и остаётся в keep-alive пуле
-        first = asyncio.run(fetch())
+        first_state, first_client, first = asyncio.run(fetch())
         assert first["status"] == 200
-        client_after_first = shared._client
-        # loop №2: прежний код падал «bound to a different event loop» на
-        # переиспользованном соединении; после rebind — новый клиент/пул
-        second = asyncio.run(fetch())
+        second_state, second_client, second = asyncio.run(fetch())
         assert second["status"] == 200
-        # контракт rebind: клиент пересоздан, привязка ушёл на новый loop
-        assert shared._client is not client_after_first
-        assert shared._bound_loop is not None
+        # контракт изоляции: loop'ы не делят ни lock, ни клиент
+        assert first_state != second_state
+        assert first_client != second_client
     finally:
         server.stop()

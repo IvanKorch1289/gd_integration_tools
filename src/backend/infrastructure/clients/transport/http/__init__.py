@@ -9,6 +9,8 @@ circuit breaker), ``observability_mixin`` (логи, метрики); ``base.py`
 from __future__ import annotations
 
 import asyncio
+import threading
+import weakref
 from typing import TYPE_CHECKING as TYPE_CHECKING
 from typing import Any as Any
 
@@ -46,6 +48,25 @@ __all__ = (
 )
 
 
+class _LoopContext:
+    """Loop-привязанное состояние синглтона ``HttpClient``.
+
+    httpcore (anyio-backend) биндит ``read_event`` TCP-соединений к loop
+    создания, а ``asyncio.Lock`` — к loop первого acquire: один клиент/lock
+    не может обслуживать два event loop'а (KNOWN_ISSUES 2026-12-09 —
+    loop-гонка skb_mock_e2e). Каждый loop получает собственный контекст
+    lazily; ключ — слабая ссылка, мёртвый loop не удерживается, его контекст
+    (и клиент) освобождается GC-сокетом.
+    """
+
+    __slots__ = ("client", "purger_task", "session_lock")
+
+    def __init__(self) -> None:
+        self.client: httpx.AsyncClient | None = None
+        self.purger_task: asyncio.Task | None = None
+        self.session_lock = asyncio.Lock()
+
+
 class HttpClient(SessionMixin, PrepMixin, RequestMixin, ObservabilityMixin):
     """HTTP client (4 mixins = 15 methods + 2 core).
 
@@ -55,16 +76,14 @@ class HttpClient(SessionMixin, PrepMixin, RequestMixin, ObservabilityMixin):
     """
 
     __slots__ = (
-        "_bound_loop",
+        "_contexts",
+        "_contexts_guard",
         "_metrics_lock",
         "active_requests",
         "circuit_breaker",
-        "client",
         "last_activity",
         "logger",
         "metrics",
-        "purger_task",
-        "session_lock",
         "settings",
     )
 
@@ -73,14 +92,15 @@ class HttpClient(SessionMixin, PrepMixin, RequestMixin, ObservabilityMixin):
         self.settings = settings.http_base_settings
         self.logger = get_logger("request")
 
-        self.client: httpx.AsyncClient | None = None  # type: ignore[assignment]
-
         self.last_activity: float = 0.0
         self.active_requests: int = 0
-        self.session_lock = asyncio.Lock()
-        self._metrics_lock = asyncio.Lock()
-        self._bound_loop: asyncio.AbstractEventLoop | None = None
-        self.purger_task: asyncio.Task | None = None
+        # threading.Lock вместо asyncio.Lock: критические секции короткие,
+        # без await внутри, и не привязаны к event loop (см. _LoopContext)
+        self._metrics_lock = threading.Lock()
+        self._contexts_guard = threading.Lock()
+        self._contexts: weakref.WeakKeyDictionary[
+            asyncio.AbstractEventLoop, _LoopContext
+        ] = weakref.WeakKeyDictionary()
 
         self.metrics: dict[str, Any] = {
             "total_requests": 0,
@@ -102,47 +122,52 @@ class HttpClient(SessionMixin, PrepMixin, RequestMixin, ObservabilityMixin):
             ),
         )
 
-    def rebind_to_current_loop(self) -> None:
-        """Пересоздать loop-привязанное состояние под текущий event loop.
+    def _context(self) -> _LoopContext:
+        """Контекст текущего event loop (lazily; прод-режим — один контекст).
 
-        DI-синглтон ``HttpClient`` разделяется несколькими приложениями
-        (uvicorn-in-thread, integration-тесты): httpcore-anyio биндит
-        ``read_event`` TCP-соединений к loop создания, а session_lock —
-        к loop первого acquire. Второй loop получал
-        ``... is bound to a different event loop`` (KNOWN_ISSUES
-        2026-12-09). Старый purger отменяется через его loop (иначе он
-        мог acquire'нуть новый session_lock со старого loop); старую
-        сессию закрыть нельзя — её loop мёртв, соединения освободятся
-        GC-сокетом (при двух живых loop'ах старый клиент живёт до GC —
-        осознанный потолок). Прод-режим: один loop, поведение не меняется.
+        Изолирует loop-bound состояние (клиент, session_lock, purger)
+        между приложениями, разделяющими DI-синглтон (uvicorn-in-thread,
+        integration-тесты): каждому loop'у — свой клиент.
         """
         loop = asyncio.get_running_loop()
-        if self._bound_loop is loop:
-            return
-        if self.purger_task is not None:
-            old_loop = self.purger_task.get_loop()
-            if not old_loop.is_closed():
-                try:
-                    old_loop.call_soon_threadsafe(self.purger_task.cancel)
-                except RuntimeError:
-                    pass  # loop закрылся между проверкой и вызовом
-            self.purger_task = None
-        self.session_lock = asyncio.Lock()
-        self._metrics_lock = asyncio.Lock()
-        self.client = None
-        self._bound_loop = loop
+        with self._contexts_guard:
+            ctx = self._contexts.get(loop)
+            if ctx is None:
+                ctx = _LoopContext()
+                self._contexts[loop] = ctx
+            return ctx
 
     async def close(self) -> None:
         """Метод close (см. signature)."""
         try:
-            if self.purger_task:
-                self.purger_task.cancel()
-                try:
-                    await self.purger_task
-                except asyncio.CancelledError:
-                    pass
-                self.purger_task = None
-            async with self.session_lock:
-                await self._close_session()
+            current = asyncio.get_running_loop()
+            with self._contexts_guard:
+                snapshots = list(self._contexts.items())
+            for loop, ctx in snapshots:
+                if loop is current:
+                    await self._close_context(ctx)
+                elif not loop.is_closed():
+                    # чужой живой loop: cancel/lock выполняются в его потоке
+                    loop.call_soon_threadsafe(self._schedule_context_close, ctx)
         except Exception as exc:
             self.logger.error(f"Ошибка закрытия сетевых ресурсов: {exc}", exc_info=True)
+
+    async def _close_context(self, ctx: _LoopContext) -> None:
+        """Отменить purger контекста и закрыть его сессию (в loop контекста)."""
+        if ctx.purger_task is not None:
+            ctx.purger_task.cancel()
+            try:
+                await ctx.purger_task
+            except asyncio.CancelledError:
+                pass
+            ctx.purger_task = None
+        async with ctx.session_lock:
+            await self._close_session(ctx)
+
+    def _schedule_context_close(self, ctx: _LoopContext) -> None:
+        """Запланировать ``_close_context`` в текущем loop (threadsafely)."""
+        from src.backend.core.utils.task_registry import get_task_registry
+
+        get_task_registry().create_task(
+            self._close_context(ctx), name="http-client-ctx-close"
+        )

@@ -2,7 +2,7 @@ from __future__ import annotations
 
 import asyncio
 from time import monotonic
-from typing import TYPE_CHECKING, Any
+from typing import TYPE_CHECKING
 
 import httpx
 
@@ -18,21 +18,23 @@ class SessionMixin(_HttpClientProtocol):
     __slots__ = ()
 
     if TYPE_CHECKING:
-        purger_task: Any | None
+        from src.backend.infrastructure.clients.transport.http import _LoopContext
 
-    async def _ensure_session(self) -> None:
-        self.rebind_to_current_loop()
-        async with self.session_lock:
+    async def _ensure_session(self) -> httpx.AsyncClient:
+        """Вернуть живой клиент контекста текущего loop (создать при необходимости)."""
+        ctx = self._context()
+        async with ctx.session_lock:
             now = monotonic()
-            if self.client is None or self.client.is_closed:
-                self._create_new_session()
+            if ctx.client is None or ctx.client.is_closed:
+                self._create_new_session(ctx)
                 self.logger.debug(
-                    "Создана новая HTTP-сессия", extra={"session_id": id(self.client)}
+                    "Создана новая HTTP-сессия", extra={"session_id": id(ctx.client)}
                 )
             self.last_activity = now
-            self._start_purger_if_needed()
+            self._start_purger_if_needed(ctx)
+            return ctx.client
 
-    def _create_new_session(self) -> None:
+    def _create_new_session(self, ctx: _LoopContext) -> None:
         limits = httpx.Limits(
             max_connections=self.settings.limit,
             max_keepalive_connections=self.settings.limit_per_host,
@@ -44,7 +46,7 @@ class SessionMixin(_HttpClientProtocol):
             write=self.settings.sock_read_timeout,
             pool=self.settings.total_timeout,
         )
-        self.client = httpx.AsyncClient(
+        ctx.client = httpx.AsyncClient(
             limits=limits,
             timeout=timeout,
             http2=True,
@@ -54,31 +56,42 @@ class SessionMixin(_HttpClientProtocol):
             follow_redirects=True,
         )
 
-    def _start_purger_if_needed(self) -> None:
-        if self.purger_task is None or self.purger_task.done():
-            self.purger_task = get_task_registry().create_task(
-                self._connection_purger(), name="http-client-connection-purger"
+    def _start_purger_if_needed(self, ctx: _LoopContext) -> None:
+        if ctx.purger_task is None or ctx.purger_task.done():
+            ctx.purger_task = get_task_registry().create_task(
+                self._connection_purger(ctx), name="http-client-connection-purger"
             )
 
-    async def _close_session(self) -> None:
-        if self.client and not self.client.is_closed:
-            await self.client.aclose()
+    async def _close_session(self, ctx: _LoopContext) -> None:
+        if ctx.client and not ctx.client.is_closed:
+            await ctx.client.aclose()
             self.logger.debug(
-                "HTTP-сессия закрыта", extra={"session_id": id(self.client)}
+                "HTTP-сессия закрыта", extra={"session_id": id(ctx.client)}
             )
-        self.client = None  # type: ignore[assignment]
+        ctx.client = None  # type: ignore[assignment]
 
-    async def _connection_purger(self) -> None:
+    def _purger_should_close(self) -> bool:
+        """Условие закрытия idle-сессии; вызывается и ПОД ``session_lock``."""
+        return (
+            self.active_requests == 0
+            and monotonic() - self.last_activity > self.settings.keepalive_timeout
+        )
+
+    async def _connection_purger(self, ctx: _LoopContext) -> None:
         while True:
             try:
                 await asyncio.sleep(self.settings.purging_interval)
                 if not self.settings.enable_connection_purging:
                     continue
-                if self.active_requests != 0:
+                if not self._purger_should_close():
                     continue
-                if monotonic() - self.last_activity > self.settings.keepalive_timeout:
-                    async with self.session_lock:
-                        await self._close_session()
+                async with ctx.session_lock:
+                    # перепроверка под lock: пока purger ждал acquire, мог
+                    # прийти запрос и создать/начать использовать сессию —
+                    # закрывать её в этом окне нельзя
+                    if not self._purger_should_close():
+                        continue
+                    await self._close_session(ctx)
             except asyncio.CancelledError:
                 break
             except Exception as exc:

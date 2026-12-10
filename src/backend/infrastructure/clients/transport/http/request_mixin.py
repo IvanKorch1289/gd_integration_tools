@@ -103,13 +103,16 @@ class RequestMixin(_HttpClientProtocol):
 
         @retry_policy
         async def _do_request() -> dict[str, Any]:
-            await self._ensure_session()
-            if self.client is None:
-                raise httpx.RequestError("Session not initialized")
-
-            async with self._metrics_lock:
+            # инкремент ДО ensure: пока запрос «в полёте», purger не должен
+            # закрыть сессию (его проверка идёт под session_lock после этого
+            # инкремента; если закрыл раньше — ensure пересоздаст сессию)
+            with self._metrics_lock:
                 self.active_requests += 1
             try:
+                client = await self._ensure_session()
+                if client is None:
+                    raise httpx.RequestError("Session not initialized")
+
                 await self._log_request(
                     method=method,
                     url=url,
@@ -118,7 +121,9 @@ class RequestMixin(_HttpClientProtocol):
                     data=data,
                     files=files,
                 )
-                response = await self.client.request(
+                # локальная ссылка: между ensure и send другие loop'ы могут
+                # создать свой контекст — self-атрибутов клиента больше нет
+                response = await client.request(
                     method=method.upper(),
                     url=url,
                     headers=headers,
@@ -137,7 +142,7 @@ class RequestMixin(_HttpClientProtocol):
                     response=response, content=content, start_time=start_time
                 )
             finally:
-                async with self._metrics_lock:
+                with self._metrics_lock:
                     self.active_requests -= 1
                 self.last_activity = monotonic()
 
