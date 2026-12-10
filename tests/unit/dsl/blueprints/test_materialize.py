@@ -86,6 +86,9 @@ def test_instantiate_unknown_step_reports_loader_error() -> None:
 # Известное расхождение: описание sink_kind в rpa_web_scrape обещает
 # kafka|db|log, GenericSinkPublish поддерживает email|file|http|nats_js|
 # s3|webhook (kafka — шаг sink_mq); решение за владельцем blueprint'а.
+# Известные runtime-расхождения (сборка ≠ исполнение): choice-условия
+# multimodal_ingest ("modality in [...]") — не JMESPath; jmespath-пути
+# for_each/parallel нормализуются со срезом префикса body. в лоадере.
 BASELINE_BUILDABLE: frozenset[str] = frozenset(
     {
         "ai_pipeline",

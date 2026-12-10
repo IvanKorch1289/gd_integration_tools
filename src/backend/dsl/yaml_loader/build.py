@@ -382,12 +382,17 @@ def _apply_processor(builder: RouteBuilder, spec: Any) -> None:
     else:
         raise ValueError(f"Invalid processor spec: {spec}")
 
-    # blueprint-форма ``for_each: {list, steps}`` → канонические kwargs
+    # blueprint-форма ``for_each: {list, steps}`` → канонические kwargs;
+    # jmespath в items_path вычисляется от in_message.body, поэтому
+    # blueprint-префикс ``body.`` срезаем (иначе — тихие 0 итераций)
     if proc_name == "for_each":
         if "list" in params and "items_path" not in params:
             params["items_path"] = params.pop("list")
         if "steps" in params and "processors" not in params:
             params["processors"] = params.pop("steps")
+        path = params.get("items_path")
+        if isinstance(path, str) and path.startswith("body."):
+            params["items_path"] = path[len("body.") :]
 
     # blueprint-алиасы имён параметров (``from``/``input`` — keywords или
     # доменные формы; канонические имена — в сигнатурах builder'ов)

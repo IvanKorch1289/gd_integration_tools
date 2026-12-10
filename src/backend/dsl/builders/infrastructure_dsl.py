@@ -296,16 +296,12 @@ class ElasticsearchIndexProcessor(_InfraOp):
 
 
 def _maybe_resolve(exchange: Exchange[Any], value: Any) -> Any:
-    """``${expr}`` или dotted-путь (``body.x``) → значение; literal — как есть."""
-    from src.backend.dsl.engine.processors.entity._resolve_helper import _resolve
+    """``${expr}``/dotted → значение (общий резолвер, см. ``_resolve_helper``)."""
+    from src.backend.dsl.engine.processors.entity._resolve_helper import (
+        resolve_path_or_literal,
+    )
 
-    if not isinstance(value, str):
-        return value
-    if value.startswith("${") and value.endswith("}"):
-        return _resolve(exchange, value[2:-1])
-    if value.startswith(("body.", "properties.", "header.", "result.")):
-        return _resolve(exchange, value)
-    return value
+    return resolve_path_or_literal(exchange, value)
 
 
 class ElasticsearchDeleteProcessor(_InfraOp):

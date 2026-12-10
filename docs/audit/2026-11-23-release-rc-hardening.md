@@ -2583,3 +2583,63 @@ durable-publish). Поверхность атаки не расширена; per
 ``test_httpx_client_loop_rebind``, mtls-тест вернутся к ``self._client``).
 Revert ``cb6a9bf84`` возвращает флип-флоп/окно кросс-loop (не SIGSEGV —
 rebind-механика волны 6 перед этим уже удалена).
+
+## Волна улучшений 8: все 19 blueprint'ов собираются (2026-12-10)
+
+Worktree ``/tmp/wt_plan8``, ветка ``plan/improvements-wave-8``, база
+``097877739``. Порядок волны 7 продолжен «от сложных к простым»: главный
+блокер доработки без агентов — 37% библиотеки blueprint'ов не
+инстанцировалась (инвентарь анализа 2026-12-10, задача №1).
+
+### 1) SHA до / после
+
+| | SHA |
+|---|---|
+| ``master`` до | ``097877739`` |
+| ``plan/improvements-wave-8`` | 3 коммита: ``ee2fbccfa`` … метрики |
+| ``master`` после | fast-forward до вершины ветки |
+
+### 2) Что сделано
+
+| Коммит | Содержание |
+|---|---|
+| ``ee2fbccfa`` | рэтчет материализации 12/19 → **19/19**. Новые процессоры: ``es_delete``, ``dlq_scan`` (reader ``'dlq_reader'`` в svcs_registry; отсутствие — ``exchange.fail``, не тихий успех), ``parse_file`` (csv/json/xml/parquet; defusedxml; pyarrow lazy), ``saml_assertion_parse`` (base64/raw, defusedxml), ``crud_upsert`` (глагол upsert, fail-fast по ``key_field``), ``crud_bulk_create`` (последовательные create), ``assign_group`` (in-flight, без скрытой записи), ``hitl_request``/``hitl_wait`` (двухфазный HITL поверх HitlService), ``detect_modality``, ``markitdown_extract``, ``chunk_text``, ``clip_embed``/``blip2_caption``/``whisper_transcribe`` (litellm), ``rag_ingest`` builder, ``browser_open``/``browser_extract``/``browser_close`` (маппинг на rpa-пул). Лоадер: blueprint-формы ``choice{condition,steps}``, ``for_each{list,steps}``, ``parallel{branches-list,for_each}`` (материализация через ``for_each`` — последовательное выполнение, задокументированный потолок), шаг ``to{response}`` внутри steps (``RespondProcessor``; приоритет топ-секции response по ADR-0349 сохранён), алиасы параметров (``from``/``input``/``body``/``sink_kind``/``payload``); ``call_function`` — ``input``/``to`` (запись в body) |
+| метрики | README-снимок (26400 тестов) + DSL-стабы |
+
+### 3) Тесты и коды выхода
+
+- Контрактные тесты новых шагов: **27 passed**
+  (``test_blueprint_steps``: форматы parse_file, модальность, чанки,
+  SAML base64, dlq_scan ±reader, HITL round-trip + таймаут, respond
+  ${}-рендер, call_function input/to, лоадер-формы, es_delete,
+  crud_upsert валидация ключа, browser multi-extract/close).
+- ``tests/unit/dsl`` целиком: **5739 passed / 0 failed**; смежные
+  round_trip/services/core: **10 843 passed**; blueprint-набор 104.
+- Гейты read_gates — 14/14 exit 0; mypy новых модулей — no issues
+  (pre-existing ``_add`` в миксинах вне скоупа); ruff — чисто.
+
+### 4) Влияние на безопасность
+
+XML — defusedxml (XXE-safe, паттерн B314-фикса проекта); call_function
+whitelist/capability не ослаблены (алиасы только параметры);
+saml_assertion_parse не проверяет подпись (задокументировано —
+парсинг, не валидация); новые AI-шаги не расширяют модельные права
+(litellm по тем же провайдерским ключам).
+
+### 5) Что не проверено и почему
+
+- Runtime-исполнение blueprint'ов end-to-end с живой инфраструктурой
+  (ES/Kafka/markitdown/litellm) — герметичные тесты проверяют
+  контракты; живые прогоны — ``integration-services.yml``/staging.
+- ``sink_kind`` в описании ``rpa_web_scrape`` обещает kafka|db|log;
+  ``GenericSinkPublish`` поддерживает email|file|http|nats_js|s3|webhook
+  (kafka — шаг ``sink_mq``): расхождение зафиксировано в рэтчете,
+  решение за владельцем blueprint'а.
+- ``parallel`` blueprint-формы выполняются последовательно через
+  ``for_each`` (потолок задокументирован).
+
+### 6) План откката
+
+``git revert`` метрики-коммита и ``ee2fbccfa``; рэтчет вернётся к
+12/19 (BASELINE_BUILDABLE в revert-диапазоне). Внешних потребителей
+новых шагов нет (API аддитивное).

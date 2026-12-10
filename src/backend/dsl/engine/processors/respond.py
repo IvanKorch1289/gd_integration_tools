@@ -20,16 +20,12 @@ __all__ = ("RespondProcessor",)
 
 
 def _render(exchange: Exchange[Any], node: Any) -> Any:
-    """Рекурсивный рендер ``${expr}``-строк через ``_resolve``."""
-    from src.backend.dsl.engine.processors.entity._resolve_helper import _resolve
+    """Рекурсивный рендер шаблона (общий резолвер, см. ``_resolve_helper``)."""
+    from src.backend.dsl.engine.processors.entity._resolve_helper import (
+        resolve_template,
+    )
 
-    if isinstance(node, str) and node.startswith("${") and node.endswith("}"):
-        return _resolve(exchange, node[2:-1])
-    if isinstance(node, dict):
-        return {key: _render(exchange, val) for key, val in node.items()}
-    if isinstance(node, list):
-        return [_render(exchange, item) for item in node]
-    return node
+    return resolve_template(exchange, node)
 
 
 class RespondProcessor(BaseProcessor):

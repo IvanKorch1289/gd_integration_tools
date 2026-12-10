@@ -39,9 +39,12 @@ class EntityUpsertProcessor(BaseProcessor):
     async def process(self, exchange: Exchange[Any], context: ExecutionContext) -> None:
         """Проверить ключ, диспетчеризовать upsert."""
         from src.backend.core.logging import get_logger
-        from src.backend.dsl.engine.processors.entity._resolve_helper import _resolve
+        from src.backend.dsl.engine.processors.entity._resolve_helper import (
+            resolve_template,
+        )
 
-        payload = _resolve(exchange, self._payload_from)
+        # payload_from: dotted-путь ИЛИ dict-шаблон blueprint'а с ${...}-values
+        payload = resolve_template(exchange, self._payload_from)
         if not isinstance(payload, dict):
             exchange.fail(
                 f"EntityUpsertProcessor: payload {self._payload_from!r} не dict"

@@ -57,7 +57,10 @@ class HitlRequestProcessor(BaseProcessor):
 
     async def process(self, exchange: Exchange[Any], context: ExecutionContext) -> None:
         """Создать HitlPendingSignal и зарегистрировать в сервисе."""
-        from src.backend.dsl.engine.processors.entity._resolve_helper import _resolve
+        from src.backend.core.tenancy import get_tenant_id
+        from src.backend.dsl.engine.processors.entity._resolve_helper import (
+            resolve_path_or_literal,
+        )
         from src.backend.services.workflows.hitl_models import HitlPendingSignal
 
         service = self._service or _resolve_service()
@@ -67,14 +70,16 @@ class HitlRequestProcessor(BaseProcessor):
             )
             return
         payload = (
-            _resolve(exchange, self._context_from)
+            resolve_path_or_literal(exchange, self._context_from)
             if self._context_from
             else dict(exchange.in_message.body or {})
         )
         signal = HitlPendingSignal(
             signal_id=str(uuid4()),
             workflow_id=str(exchange.get_property("workflow_id") or "dsl-route"),
-            tenant_id="",
+            # ambient-tenant: store fail-closed по tenant (ADR-0345) —
+            # регистрация с пустым tenant делала wait/get всегда пустыми
+            tenant_id=get_tenant_id(),
             signal_name="hitl_approve",
             initiator="dsl",
             title=self._topic,
@@ -118,13 +123,15 @@ class HitlWaitProcessor(BaseProcessor):
 
     async def process(self, exchange: Exchange[Any], context: ExecutionContext) -> None:
         """wait_for + get → решение {approved, action, resolved_by, timed_out}."""
-        from src.backend.dsl.engine.processors.entity._resolve_helper import _resolve
+        from src.backend.dsl.engine.processors.entity._resolve_helper import (
+            resolve_path_or_literal,
+        )
 
         service = self._service or _resolve_service()
         if service is None:
             exchange.fail("hitl_wait: HitlService не зарегистрирован в svcs_registry")
             return
-        request_id = _resolve(exchange, self._request_id_from)
+        request_id = resolve_path_or_literal(exchange, self._request_id_from)
         if not isinstance(request_id, str) or not request_id:
             exchange.fail(
                 f"hitl_wait: request_id {self._request_id_from!r} не разрешён"

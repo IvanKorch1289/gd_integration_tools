@@ -253,6 +253,77 @@ async def test_hitl_wait_timeout_decision() -> None:
     assert decision["timed_out"] is True
 
 
+@pytest.mark.asyncio
+async def test_hitl_request_uses_ambient_tenant(
+    monkeypatch: pytest.MonkeyPatch,
+) -> None:
+    """Сигнал регистрируется с tenant текущего контекста (fail-closed store)."""
+    from src.backend.core import tenancy
+    from src.backend.dsl.engine.processors.hitl_steps import HitlRequestProcessor
+
+    captured: dict[str, str] = {}
+
+    class _TenantService(_FakeHitlService):
+        async def register_pending(self, signal: Any) -> None:
+            captured["tenant_id"] = signal.tenant_id
+            await super().register_pending(signal)
+
+    monkeypatch.setattr(tenancy, "get_tenant_id", lambda: "tenant-42")
+    req = HitlRequestProcessor(
+        topic="approve", to="body.rid", hitl_service=_TenantService()
+    )
+    ex = _ex({})
+    await req.process(ex, _ctx())
+    assert captured["tenant_id"] == "tenant-42"
+
+
+@pytest.mark.asyncio
+async def test_hitl_wait_accepts_template_form() -> None:
+    """Blueprint-форма request_id: ${body.hitl_request_id} разворачивается."""
+    from src.backend.dsl.engine.processors.hitl_steps import HitlWaitProcessor
+
+    service = _FakeHitlService()
+    service.signals["sig-1"] = type(
+        "S",
+        (),
+        {"resolved_at": object(), "resolved_action": "approve", "resolved_by": "m"},
+    )()
+    wait = HitlWaitProcessor(
+        request_id_from="${body.hitl_request_id}",
+        to="body.decision",
+        hitl_service=service,
+    )
+    ex = _ex({"hitl_request_id": "sig-1"})
+    await wait.process(ex, _ctx())
+    assert ex.in_message.body["decision"]["approved"] is True
+
+
+@pytest.mark.asyncio
+async def test_crud_upsert_renders_dict_payload_template() -> None:
+    """Blueprint body-шаблон с ${...}-values рендерится в payload."""
+    from src.backend.core.types.invocation_command import ActionCommandSchema
+    from src.backend.dsl.engine.processors.entity.upsert import EntityUpsertProcessor
+
+    seen: list[ActionCommandSchema] = []
+
+    class _Registry:
+        async def dispatch(self, command: ActionCommandSchema) -> Any:
+            seen.append(command)
+            return command.payload
+
+    proc = EntityUpsertProcessor(
+        entity="users",
+        key_field="nameID",
+        payload_from={
+            "nameID": "${body.assertion.nameID}",
+            "email": "${body.assertion.attributes.mail}",
+        },
+    )
+    ex = _ex({"assertion": {"nameID": "u@bank", "attributes": {"mail": "u@bank"}}})
+    await proc.process(ex, _ctx(action_registry=_Registry()))
+    assert seen[0].payload == {"nameID": "u@bank", "email": "u@bank"}
+
+
 # ── RespondProcessor (шаг to внутри steps) ──
 
 

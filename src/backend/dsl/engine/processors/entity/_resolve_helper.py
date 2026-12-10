@@ -67,3 +67,32 @@ def _resolve(exchange: Exchange[Any], expression: str | None) -> Any:
         result = exchange.get_property("action_result")
         return _walk(result, tail) if tail else result
     return _walk(exchange.properties, parts)
+
+
+def resolve_path_or_literal(exchange: Exchange[Any], value: Any) -> Any:
+    """``${expr}`` или dotted-путь → значение из exchange; прочее — как есть.
+
+    Единый резолвер DSL-шагов для аргументов из YAML/blueprint'ов: обе
+    документированные формы ссылок (``${body.x}`` и ``body.x``) дают
+    значение; строки без префиксов namespaces остаются literal'ом.
+    """
+    if not isinstance(value, str):
+        return value
+    if value.startswith("${") and value.endswith("}"):
+        return _resolve(exchange, value[2:-1])
+    if value in ("body", "properties"):
+        return _resolve(exchange, value)
+    if value.startswith(("body.", "properties.", "header.", "result.")):
+        return _resolve(exchange, value)
+    return value
+
+
+def resolve_template(exchange: Exchange[Any], node: Any) -> Any:
+    """Рекурсивный рендер ``${expr}``/dotted-строк в dict/list (payload-шаблоны)."""
+    if isinstance(node, str):
+        return resolve_path_or_literal(exchange, node)
+    if isinstance(node, dict):
+        return {key: resolve_template(exchange, val) for key, val in node.items()}
+    if isinstance(node, list):
+        return [resolve_template(exchange, item) for item in node]
+    return node

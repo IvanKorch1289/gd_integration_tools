@@ -4,8 +4,9 @@
 - ``markitdown_extract`` — текст из pdf/docx/html через markitdown;
 - ``chunk_text`` — разбивка текста на чанки по границе слов;
 - ``clip_embed`` / ``blip2_caption`` / ``whisper_transcribe`` — медиа-AI
-  через litellm (модели по умолчанию — из настроек AI; провайдер может
-  не поддерживать операцию — тогда шаг честно fail'ит с сообщением).
+  через litellm (модель по умолчанию задаётся параметром ``model``,
+  фолбэки — text-embedding-3-small / gpt-4o-mini / whisper-1; провайдер
+  может не поддерживать операцию — шаг честно fail'ит с сообщением).
 """
 
 from __future__ import annotations
@@ -48,16 +49,12 @@ _EXT_TO_MODALITY = {
 
 
 def _resolve_value(exchange: Exchange[Any], expr: str | None) -> Any:
-    """``${expr}`` или dotted-путь (``body.x``) → значение; literal — как есть."""
-    from src.backend.dsl.engine.processors.entity._resolve_helper import _resolve
+    """``${expr}``/dotted → значение (общий резолвер, см. ``_resolve_helper``)."""
+    from src.backend.dsl.engine.processors.entity._resolve_helper import (
+        resolve_path_or_literal,
+    )
 
-    if not isinstance(expr, str):
-        return expr
-    if expr.startswith("${") and expr.endswith("}"):
-        return _resolve(exchange, expr[2:-1])
-    if expr.startswith(("body.", "properties.", "header.", "result.")):
-        return _resolve(exchange, expr)
-    return expr
+    return resolve_path_or_literal(exchange, expr)
 
 
 class DetectModalityProcessor(BaseProcessor):

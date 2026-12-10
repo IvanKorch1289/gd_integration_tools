@@ -56,8 +56,12 @@ def _materialize_control_flow_params(
                     for name, sub_specs in branches.items()
                 }
             elif isinstance(branches, list):
-                # blueprint-форма: безымянные ветки + for_each
+                # blueprint-форма: безымянные ветки + for_each;
+                # jmespath вычисляется от body — срезаем blueprint-префикс
                 materialized["branches"] = _build_sub(builder, branches)
+                each = materialized.get("for_each")
+                if isinstance(each, str) and each.startswith("body."):
+                    materialized["for_each"] = each[len("body.") :]
         case "saga":
             steps = materialized.get("steps")
             if isinstance(steps, list):
