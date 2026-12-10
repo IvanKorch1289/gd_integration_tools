@@ -1,4 +1,4 @@
-# Baseline необъявленных зависимостей (Wave 13 Q8).
+# Baseline необъявленных зависимостей.
 # Формат: <import_name>  # комментарий
 # Каждая запись — известный долг манифеста: пакет импортируется в коде,
 # но не объявлен в [project].dependencies / [project.optional-dependencies].
@@ -44,6 +44,7 @@ langchain_litellm  # langchain-litellm (services/ai/ai_graph.py)
 libcst  # кодогенерация (tests/unit/codegen)
 lightgbm  # ML-модель (services/ai/ml/model_loader.py)
 lsprotocol  # LSP-сервер (dsl/cli/lsp_server.py); extra lsp его не покрывает
+markdown  # markdown-рендер (dsl format_convert) — в lock транзитивно; объявить в pyproject при следующем согласованных lock-изменении
 markdown_it  # markdown-it-py (dsl/codec/format_converters)
 markdownify  # HTML→Markdown (dsl/codec/format_converters)
 mcp  # MCP-клиент (infrastructure/clients/external/mcp_local_client.py)

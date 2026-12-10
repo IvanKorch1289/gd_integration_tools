@@ -117,6 +117,18 @@ BASELINE_BUILDABLE: frozenset[str] = frozenset(
 @pytest.mark.unit
 def test_blueprint_library_materialization_ratchet() -> None:
     """Множество собирающихся blueprint'ов равно замороженному baseline."""
+    # dispatch_action-шаги валидируются по action-реестру; без явной
+    # регистрации 'notify.email' тест order-зависим от того, импортировал
+    # ли соседний тест воркера настройку actions (наблюдалось под
+    # xdist --dist loadfile: scheduled_report «не собрался»)
+    from src.backend.dsl.commands.action_registry import action_handler_registry
+
+    if "notify.email" not in action_handler_registry.list_actions():
+        action_handler_registry.register(
+            action="notify.email",
+            service_getter=lambda: None,
+            service_method="email",
+        )
     # строковый dummy валиден как module:fn (call_function) и как имя
     # entity (crud_create: без точек) — коллизий с валидаторами нет;
     # для *kind*-параметров (create-time валидация enum'ом) — «file»
@@ -145,6 +157,8 @@ def test_blueprint_library_materialization_ratchet() -> None:
     assert not extra, (
         f"Новые исполняемые blueprint'ы (обновить BASELINE_BUILDABLE): {extra}"
     )
+    missing = sorted(BASELINE_BUILDABLE - set(buildable))
     assert not buildable or set(buildable) == BASELINE_BUILDABLE, (
-        f"Собрались: {sorted(buildable)}; baseline: {sorted(BASELINE_BUILDABLE)}"
+        f"Собрались: {sorted(buildable)}; baseline: {sorted(BASELINE_BUILDABLE)}; "
+        f"не собрались: {missing}; причины: {failures}"
     )
