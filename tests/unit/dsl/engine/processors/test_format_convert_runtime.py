@@ -26,11 +26,17 @@ def _ex(body: Any) -> Exchange[Any]:
     return Exchange(in_message=Message(body=body, headers={}))
 
 
-async def _run(builder: RouteBuilder, body: Any) -> Exchange[Any]:
+async def _run(
+    builder: RouteBuilder, body: Any, *, allow_modules: list[str] | None = None
+) -> Exchange[Any]:
     pipeline = builder.build()
     exchange = _ex(body)
+    context = ExecutionContext()
+    if allow_modules:
+        # route-scoped whitelist (тот же механизм, что у call_function)
+        context.properties["call_function_modules"] = allow_modules
     for processor in pipeline.processors:
-        await processor.process(exchange, ExecutionContext())
+        await processor.process(exchange, context)
     return exchange
 
 
@@ -65,11 +71,13 @@ async def test_avro_encode_requires_schema() -> None:
 @pytest.mark.asyncio
 async def test_protobuf_encode_decode_roundtrip() -> None:
     message_class = "tests.unit.dsl.engine.processors.test_pb_order:OrderMessage"
+    allowed = ["tests.unit.dsl.engine.processors.test_pb_order"]
     encoded = await _run(
         RouteBuilder.from_("t.pb.enc", source="test:t").protobuf_encode(
             message_class=message_class
         ),
         {"order_id": 42, "amount": 99.5},
+        allow_modules=allowed,
     )
     assert encoded.out_message is not None
     raw = encoded.out_message.body
@@ -80,6 +88,7 @@ async def test_protobuf_encode_decode_roundtrip() -> None:
             message_class=message_class
         ),
         raw,
+        allow_modules=allowed,
     )
     assert decoded.out_message is not None
     assert float(decoded.out_message.body["amount"]) == 99.5
@@ -94,12 +103,26 @@ async def test_protobuf_encode_decode_roundtrip() -> None:
 
 
 @pytest.mark.asyncio
+async def test_protobuf_module_whitelist_gates_import() -> None:
+    """message_class без whitelist — PermissionError ДО любого импорта."""
+    builder = RouteBuilder.from_("t.pb.bad", source="test:t").protobuf_decode(
+        message_class="no.such.module:Message"
+    )
+    pipeline = builder.build()
+    exchange = _ex(b"")
+    with pytest.raises(PermissionError, match="whitelist"):
+        for processor in pipeline.processors:
+            await processor.process(exchange, ExecutionContext())
+
+
+@pytest.mark.asyncio
 async def test_protobuf_missing_class_fails() -> None:
     result = await _run(
         RouteBuilder.from_("t.pb.bad", source="test:t").protobuf_decode(
-            message_class="no.such.module:Message"
+            message_class="os:DoesNotExist"
         ),
         b"",
+        allow_modules=["os"],
     )
     assert result.status.value == "failed"
 

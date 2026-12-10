@@ -164,6 +164,16 @@ class FormatConvertProcessor(
 
     async def process(self, exchange: Exchange[Any], context: ExecutionContext) -> None:
         """Метод process (см. signature)."""
+        # protobuf message_class импортирует модуль по имени — тот же
+        # module-whitelist, что и call_function (V21 + K-ARCH-5)
+        if self.direction.startswith("protobuf") and self.message_class:
+            from src.backend.dsl.engine.processors.function_call import (
+                CallFunctionProcessor,
+            )
+
+            module_name = self.message_class.split(":", 1)[0]
+            CallFunctionProcessor._validate_module_whitelist(module_name, context)
+
         # 1. resolve input
         if self.source_value is not None:
             data: Any = self.source_value
@@ -192,12 +202,15 @@ class FormatConvertProcessor(
         """YAML-спецификация ``{<direction>: {не-default параметры}}``.
 
         Имя шага = имя builder-метода (``to_json`` / ``avro_encode`` / …).
-        ``secret`` намеренно не сериализуется: секреты не попадают в
-        YAML/логи (ключ ``to_jwt`` инжектится в runtime). ``source_value``
-        (литеральный вход ``from_*``) тоже не сериализуется: имена
-        литеральных параметров у builder-методов различаются — такие
-        конвертеры остаются runtime-only.
+        JWT-направления возвращают ``None`` (WARN-drop): ``secret`` —
+        обязательный и не сериализуемый kwargs, YAML без него не
+        собирается; секрет задаётся только в runtime-цепочке.
+        ``source_value`` (литеральный вход ``from_*``) тоже не
+        сериализуется: имена литеральных параметров у builder-методов
+        различаются — такие конвертеры остаются runtime-only.
         """
+        if self.direction in ("to_jwt", "from_jwt"):
+            return None
         params: dict[str, Any] = {}
         if self.indent is not None:
             params["indent"] = self.indent

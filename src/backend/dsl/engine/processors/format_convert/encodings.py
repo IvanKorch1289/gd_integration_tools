@@ -164,6 +164,10 @@ class EncodingsMixin:
 
     def _html_node_to_md(self, node: Any) -> str:
         """Один HTML-узел → markdown-строка (теги → синтаксис md)."""
+        from bs4 import Comment
+
+        if isinstance(node, Comment):
+            return ""
         if getattr(node, "name", None) is None:  # NavigableString
             return str(node).strip()
 
