@@ -127,3 +127,67 @@ class EncodingsMixin:
         if current_key is not None:
             out[current_key] = "\n".join(current_lines).strip()
         return out
+
+    def _markdown_to_html(self, data: Any) -> str:
+        """Markdown → HTML через ``markdown`` (lazy; ``preset`` — расширения)."""
+        text = _to_text(data)
+        try:
+            import markdown as md_lib
+        except ImportError as exc:
+            raise ImportError(
+                "markdown_to_html requires 'markdown' (pip install markdown)"
+            ) from exc
+        preset = getattr(self, "preset", None)
+        # "basic"/"default" — пресеты без расширений (библиотека markdown
+        # не принимает extensions=None, только список)
+        if preset and preset not in ("basic", "default"):
+            return md_lib.markdown(text, extensions=[preset])
+        return md_lib.markdown(text)
+
+    def _html_to_markdown(self, data: Any) -> str:
+        """HTML → Markdown (BeautifulSoup; заголовки/списки/ссылки/жирный).
+
+        Потолок: таблицы/скрипты/вложенные структуры сложнее списков не
+        конвертируются (текст сохраняется); апгрейд — html2text.
+        """
+        from bs4 import BeautifulSoup
+
+        html = _to_text(data)
+        soup = BeautifulSoup(html, "lxml")
+        for tag in soup(["script", "style"]):
+            tag.decompose()
+
+        lines: list[str] = []
+        for element in soup.body.children if soup.body else soup.children:
+            lines.append(self._html_node_to_md(element))
+        return "\n\n".join(part for part in (line.strip() for line in lines) if part)
+
+    def _html_node_to_md(self, node: Any) -> str:
+        """Один HTML-узел → markdown-строка (теги → синтаксис md)."""
+        if getattr(node, "name", None) is None:  # NavigableString
+            return str(node).strip()
+
+        name = node.name
+        heading = {
+            "h1": "#",
+            "h2": "##",
+            "h3": "###",
+            "h4": "####",
+            "h5": "#####",
+            "h6": "######",
+        }
+        prefix = f"{heading[name]} " if name in heading else ""
+        if name in {"h1", "h2", "h3", "h4", "h5", "h6", "p"}:
+            return prefix + node.get_text(" ", strip=True)
+        if name == "li":
+            bullet = "- " if getattr(node.parent, "name", None) != "ol" else "1. "
+            return bullet + node.get_text(" ", strip=True)
+        if name == "a":
+            return f"[{node.get_text(strip=True)}]({node.get('href', '')})"
+        if name == "strong" or name == "b":
+            return f"**{node.get_text(strip=True)}**"
+        if name == "em" or name == "i":
+            return f"*{node.get_text(strip=True)}*"
+        if name == "pre":
+            return f"```\n{node.get_text()}\n```"
+        return node.get_text(" ", strip=True)

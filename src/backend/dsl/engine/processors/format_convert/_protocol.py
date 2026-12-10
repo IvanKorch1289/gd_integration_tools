@@ -16,3 +16,4 @@ class _FormatConvertProtocol(Protocol):
     algorithm: str | None
     claims: Any
     schema: Any
+    message_class: str | None

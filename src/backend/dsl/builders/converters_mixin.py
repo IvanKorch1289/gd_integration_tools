@@ -374,3 +374,77 @@ class FormatConvertersMixin:
                 direction="to_avro_like", fmt="avro_like", schema=schema
             )
         )
+
+    # ── Blueprint-конвертеры (avro/protobuf — реальные кодеки; см. specialized) ──
+
+    def avro_encode(self, schema: dict[str, Any] | None = None) -> RouteBuilder:
+        """Записать body (dict/list) в Avro Object Container File (fastavro)."""
+        return self._add(  # type: ignore[attr-defined]
+            FormatConvertProcessor(direction="avro_encode", fmt="avro", schema=schema)
+        )
+
+    def avro_decode(self, schema: dict[str, Any] | None = None) -> RouteBuilder:
+        """Прочитать Avro OCF → dict/list (schema встроена в контейнер)."""
+        return self._add(  # type: ignore[attr-defined]
+            FormatConvertProcessor(direction="avro_decode", fmt="avro", schema=schema)
+        )
+
+    def protobuf_encode(self, message_class: str) -> RouteBuilder:
+        """``dict`` → protobuf-байты; ``message_class`` = ``module:Class``."""
+        return self._add(  # type: ignore[attr-defined]
+            FormatConvertProcessor(
+                direction="protobuf_encode", fmt="protobuf", message_class=message_class
+            )
+        )
+
+    def protobuf_decode(self, message_class: str) -> RouteBuilder:
+        """Protobuf-байты → ``dict``; ``message_class`` = ``module:Class``."""
+        return self._add(  # type: ignore[attr-defined]
+            FormatConvertProcessor(
+                direction="protobuf_decode", fmt="protobuf", message_class=message_class
+            )
+        )
+
+    # ── Blueprint-алиасы TOML/JSONL/Markdown ──
+
+    def toml_encode(self) -> RouteBuilder:
+        """``dict`` → TOML (алиас ``to_toml``, blueprint-имя)."""
+        return self._add(  # type: ignore[attr-defined]
+            FormatConvertProcessor(direction="toml_encode", fmt="toml")
+        )
+
+    def toml_decode(self) -> RouteBuilder:
+        """TOML → ``dict`` (алиас ``from_toml``, blueprint-имя)."""
+        return self._add(  # type: ignore[attr-defined]
+            FormatConvertProcessor(direction="toml_decode", fmt="toml")
+        )
+
+    def jsonl_encode(self) -> RouteBuilder:
+        """Список записей → JSONL (одна JSON-строка на запись)."""
+        return self._add(  # type: ignore[attr-defined]
+            FormatConvertProcessor(direction="jsonl_encode", fmt="jsonl")
+        )
+
+    def jsonl_decode(self, *, ignore_blank_lines: bool = True) -> RouteBuilder:
+        """JSONL → список записей (пустые строки пропускаются по умолчанию)."""
+        return self._add(  # type: ignore[attr-defined]
+            FormatConvertProcessor(
+                direction="jsonl_decode",
+                fmt="jsonl",
+                ignore_blank_lines=ignore_blank_lines,
+            )
+        )
+
+    def markdown_to_html(self, *, preset: str | None = None) -> RouteBuilder:
+        """Markdown → HTML (``markdown``; ``preset`` — имя расширения)."""
+        return self._add(  # type: ignore[attr-defined]
+            FormatConvertProcessor(
+                direction="markdown_to_html", fmt="html", preset=preset
+            )
+        )
+
+    def html_to_markdown(self) -> RouteBuilder:
+        """HTML → Markdown (BeautifulSoup; заголовки/списки/ссылки/жирный)."""
+        return self._add(  # type: ignore[attr-defined]
+            FormatConvertProcessor(direction="html_to_markdown", fmt="markdown")
+        )

@@ -72,6 +72,17 @@ _DIRECTIONS: frozenset[str] = frozenset(
         "to_protobuf_like",
         "from_protobuf_like",
         "to_avro_like",
+        # blueprint-имена (делегируют каноническим или реализованы напрямую)
+        "avro_encode",
+        "avro_decode",
+        "protobuf_encode",
+        "protobuf_decode",
+        "toml_encode",
+        "toml_decode",
+        "markdown_to_html",
+        "html_to_markdown",
+        "jsonl_encode",
+        "jsonl_decode",
     }
 )
 
@@ -105,6 +116,9 @@ class FormatConvertProcessor(
     algorithm: str | None
     claims: Any
     schema: Any
+    message_class: str | None
+    preset: str | None
+    ignore_blank_lines: bool
 
     def __init__(
         self,
@@ -125,6 +139,10 @@ class FormatConvertProcessor(
         claims: dict[str, Any] | None = None,
         # Avro-like
         schema: dict[str, Any] | None = None,
+        # blueprint-конвертеры
+        message_class: str | None = None,
+        preset: str | None = None,
+        ignore_blank_lines: bool = True,
     ) -> None:
         super().__init__(name=name or f"format:{direction}:{fmt}")
         self.direction = direction
@@ -140,6 +158,9 @@ class FormatConvertProcessor(
         self.algorithm = algorithm
         self.claims = claims
         self.schema = schema
+        self.message_class = message_class
+        self.preset = preset
+        self.ignore_blank_lines = ignore_blank_lines
 
     async def process(self, exchange: Exchange[Any], context: ExecutionContext) -> None:
         """Метод process (см. signature)."""
@@ -166,6 +187,43 @@ class FormatConvertProcessor(
         if self.direction not in _DIRECTIONS:
             raise ValueError(f"unknown direction: {self.direction!r}")
         return getattr(self, f"_{self.direction}")(data)
+
+    def to_spec(self) -> dict[str, Any] | None:
+        """YAML-спецификация ``{<direction>: {не-default параметры}}``.
+
+        Имя шага = имя builder-метода (``to_json`` / ``avro_encode`` / …).
+        ``secret`` намеренно не сериализуется: секреты не попадают в
+        YAML/логи (ключ ``to_jwt`` инжектится в runtime). ``source_value``
+        (литеральный вход ``from_*``) тоже не сериализуется: имена
+        литеральных параметров у builder-методов различаются — такие
+        конвертеры остаются runtime-only.
+        """
+        params: dict[str, Any] = {}
+        if self.indent is not None:
+            params["indent"] = self.indent
+        if self.headers is not None:
+            params["headers"] = self.headers
+        if self.root_tag != "root":
+            params["root_tag"] = self.root_tag
+        if self.sheet_name != "Sheet1":
+            params["sheet_name"] = self.sheet_name
+        if self.compression != "snappy":
+            params["compression"] = self.compression
+        if self.from_property != "body":
+            params["from_property"] = self.from_property
+        if self.algorithm != "HS256":
+            params["algorithm"] = self.algorithm
+        if self.claims is not None:
+            params["claims"] = self.claims
+        if self.schema is not None:
+            params["schema"] = self.schema
+        if self.message_class is not None:
+            params["message_class"] = self.message_class
+        if self.preset is not None:
+            params["preset"] = self.preset
+        if not self.ignore_blank_lines:
+            params["ignore_blank_lines"] = self.ignore_blank_lines
+        return {self.direction: params}
 
     def _to_json(self, data: Any) -> str:
         if isinstance(data, (bytes, bytearray)):

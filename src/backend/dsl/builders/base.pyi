@@ -276,6 +276,14 @@ class RouteBuilder:
         """Проверяет авторизацию запроса."""
         ...
 
+    def avro_decode(self, schema: Union[dict[str, Any], None] = ...) -> RouteBuilder:
+        """Прочитать Avro OCF → dict/list (schema встроена в контейнер)."""
+        ...
+
+    def avro_encode(self, schema: Union[dict[str, Any], None] = ...) -> RouteBuilder:
+        """Записать body (dict/list) в Avro Object Container File (fastavro)."""
+        ...
+
     def batch(
         self,
         *,
@@ -1825,6 +1833,10 @@ class RouteBuilder:
         """Render Jinja2 HTML template (async DSL processor)."""
         ...
 
+    def html_to_markdown(self) -> RouteBuilder:
+        """HTML → Markdown (BeautifulSoup; заголовки/списки/ссылки/жирный)."""
+        ...
+
     def http_call(
         self,
         url: str,
@@ -1974,6 +1986,14 @@ class RouteBuilder:
         """JMESPath query via jq processor."""
         ...
 
+    def jsonl_decode(self, *, ignore_blank_lines: bool = ...) -> RouteBuilder:
+        """JSONL → список записей (пустые строки пропускаются по умолчанию)."""
+        ...
+
+    def jsonl_encode(self) -> RouteBuilder:
+        """Список записей → JSONL (одна JSON-строка на запись)."""
+        ...
+
     def jsonpath(
         self, expr: str, *, to: str = ..., mode: str = ..., default: Any = ...
     ) -> RouteBuilder:
@@ -2090,6 +2110,10 @@ class RouteBuilder:
         max_iterations: int = ...,
     ) -> RouteBuilder:
         """Loop — execute sub-processors N times or until condition."""
+        ...
+
+    def markdown_to_html(self, *, preset: Union[str, None] = ...) -> RouteBuilder:
+        """Markdown → HTML (``markdown``; ``preset`` — имя расширения)."""
         ...
 
     def markitdown_extract(
@@ -2451,6 +2475,14 @@ class RouteBuilder:
         self, func: ProcessorCallable, *, name: Union[str, None] = ...
     ) -> Self:
         """Добавляет обычную функцию или coroutine как процессор."""
+        ...
+
+    def protobuf_decode(self, message_class: str) -> RouteBuilder:
+        """Protobuf-байты → ``dict``; ``message_class`` = ``module:Class``."""
+        ...
+
+    def protobuf_encode(self, message_class: str) -> RouteBuilder:
+        """``dict`` → protobuf-байты; ``message_class`` = ``module:Class``."""
         ...
 
     def protocol(self, proto: ProtocolType) -> RouteBuilder:
@@ -3561,6 +3593,14 @@ class RouteBuilder:
 
     def token_budget(self, max_tokens: int = ...) -> RouteBuilder:
         """Ограничение по токенам (tiktoken) — обрезка текста до лимита."""
+        ...
+
+    def toml_decode(self) -> RouteBuilder:
+        """TOML → ``dict`` (алиас ``from_toml``, blueprint-имя)."""
+        ...
+
+    def toml_encode(self) -> RouteBuilder:
+        """``dict`` → TOML (алиас ``to_toml``, blueprint-имя)."""
         ...
 
     def transform(self, expression: str) -> RouteBuilder:

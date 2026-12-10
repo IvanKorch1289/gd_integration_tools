@@ -154,3 +154,56 @@ class SpecializedFormatsMixin(_FormatConvertProtocol):
             "data": data,
         }
         return json.dumps(envelope, default=str, ensure_ascii=False)
+
+    def _avro_encode(self, data: Any) -> bytes:
+        """Запись в Avro Object Container File (fastavro, schema обязательна)."""
+        if not self.schema:
+            raise ValueError("avro_encode requires 'schema' (Avro schema dict)")
+        import io
+
+        import fastavro
+
+        buffer = io.BytesIO()
+        records = data if isinstance(data, list) else [data]
+        fastavro.writer(buffer, self.schema, records)
+        return buffer.getvalue()
+
+    def _avro_decode(self, data: Any) -> Any:
+        """Чтение из Avro OCF (fastavro); schema в файле, аргумент не нужен."""
+        import io
+
+        import fastavro
+
+        raw = data if isinstance(data, (bytes, bytearray)) else str(data).encode()
+        records = list(fastavro.reader(io.BytesIO(raw)))
+        return records[0] if len(records) == 1 else records
+
+    def _protobuf_encode(self, data: Any) -> bytes:
+        """``dict`` → protobuf-байты (``message_class`` = ``module:Class``)."""
+        message = self._resolve_protobuf_class()
+        from google.protobuf.json_format import ParseDict
+
+        return ParseDict(
+            data if isinstance(data, dict) else {"value": data}, message
+        ).SerializeToString()
+
+    def _protobuf_decode(self, data: Any) -> dict[str, Any]:
+        """Protobuf-байты → ``dict`` (``message_class`` = ``module:Class``)."""
+        message = self._resolve_protobuf_class()
+        from google.protobuf.json_format import MessageToDict
+
+        raw = data if isinstance(data, (bytes, bytearray)) else str(data).encode()
+        message.ParseFromString(raw)
+        return MessageToDict(message, preserving_proto_field_name=True)
+
+    def _resolve_protobuf_class(self) -> Any:
+        """Импортировать message-класс по ``message_class='module:Class'``."""
+        if not self.message_class or ":" not in self.message_class:
+            raise ValueError(
+                "protobuf requires 'message_class' ('module.path:MessageClass')"
+            )
+        import importlib
+
+        module_name, class_name = self.message_class.split(":", 1)
+        module = importlib.import_module(module_name)
+        return getattr(module, class_name)()

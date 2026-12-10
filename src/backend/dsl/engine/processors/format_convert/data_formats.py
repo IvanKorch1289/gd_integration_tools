@@ -28,7 +28,7 @@ from __future__ import annotations
 import csv
 import io
 import json
-from typing import Any
+from typing import TYPE_CHECKING, Any
 
 # D-AUDIT-103 — defusedxml drop-in удалён: dead ``_xml_to_dict_stdlib``
 # (ранее вызывала ``ET.fromstring`` — XXE-unsafe через stdlib ElementTree)
@@ -73,6 +73,10 @@ from src.backend.dsl.engine.processors.format_convert._helpers import (
 
 class DataFormatsMixin:
     """Data formats (CSV, XML, YAML, Excel, Parquet, Msgpack, TOML, INI) для FormatConvertProcessor. extraction."""
+
+    # state FormatConvertProcessor (MRO-финальный класс)
+    if TYPE_CHECKING:
+        ignore_blank_lines: bool
 
     # State attrs (declared on FormatConvertProcessor; mypy needs hint)
     headers: list[str] | None
@@ -264,12 +268,38 @@ class DataFormatsMixin:
             import tomllib
         except ImportError:  # Python < 3.11
             try:
-                import tomli as tomllib  # type: ignore[import-untyped,no-redef]  # type: ignore  # type: ignore[unused-ignore]
+                import tomli as tomllib  # type: ignore[import-untyped,no-redef]  # type: ignore  # type: ignore
             except ImportError as exc:
                 raise ImportError(
                     "from_toml requires 'tomllib' (stdlib 3.11+) or 'tomli'"
                 ) from exc
         return tomllib.loads(text)
+
+    def _toml_encode(self, data: Any) -> str:
+        """Blueprint-имя ``toml_encode`` — делегирует ``_to_toml``."""
+        return self._to_toml(data)
+
+    def _toml_decode(self, data: Any) -> dict[str, Any]:
+        """Blueprint-имя ``toml_decode`` — делегирует ``_from_toml``."""
+        return self._from_toml(data)
+
+    def _jsonl_encode(self, data: Any) -> str:
+        """Список записей → JSONL (одна JSON-строка на запись)."""
+        records = data if isinstance(data, list) else [data]
+        return "\n".join(
+            json.dumps(record, default=str, ensure_ascii=False) for record in records
+        )
+
+    def _jsonl_decode(self, data: Any) -> list[Any]:
+        """JSONL → список записей; пустые строки пропускаются по умолчанию."""
+        text = _to_text(data)
+        records: list[Any] = []
+        for line in text.splitlines():
+            stripped = line.strip()
+            if not stripped and self.ignore_blank_lines:
+                continue
+            records.append(json.loads(stripped) if stripped else None)
+        return records
 
     def _to_ini(self, data: Any) -> str:
         import configparser
