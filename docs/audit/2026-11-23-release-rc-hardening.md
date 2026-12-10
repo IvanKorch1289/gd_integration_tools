@@ -2734,3 +2734,14 @@ module-whitelist, что и ``call_function`` (strict-режим prod/staging).
        идемпотентно; assert-сообщение дополнено ``missing``/``failures``
        (диагностика flaky); стабильность 4/4 полных прогонов
        cov+xdist (было 2/4 красных).
+
+### Контрольный раннер после фиксов
+
+Рэтчет материализации зелёный; ``unit_dsl`` единожды упал на
+``test_audit_versioning_user_integration::test_update_user_active_flag_audit_trail``
+— тайминговый flaky под пиковой нагрузкой полного раннера (0/7
+повторений в серийных полных прогонах; в один ряд с
+``test_zip_create_does_not_block_event_loop``). Предсуществующие группы
+(clients/deploy/docs/lsp/top_mcp) — без изменений, состав как на базе.
+Регенерированы ``.baselines/{high_cardinality,optional_tenant}``
+(line-drift observability.py после волны 7).

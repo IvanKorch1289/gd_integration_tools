@@ -380,6 +380,13 @@
   {
     "annotation": "str | None",
     "arg": "tenant_id",
+    "file": "src/backend/dsl/builders/ai_rpa/rpa.py",
+    "line": 408,
+    "qualified_name": "RPAMixin.rag_ingest"
+  },
+  {
+    "annotation": "str | None",
+    "arg": "tenant_id",
     "file": "src/backend/dsl/builders/agent_dsl/infra.py",
     "line": 534,
     "qualified_name": "InfraMixin.optimize_prompt"

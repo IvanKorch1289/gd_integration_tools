@@ -795,7 +795,7 @@
     "file": "src/backend/infrastructure/scheduler/observability.py",
     "full_call": "counter.labels(job_id=job_id or 'unknown', status=status)",
     "label": "job_id",
-    "line": 94,
+    "line": 98,
     "reason": "label 'job_id' — verify cardinality. If high (per-tenant, per-user), move to traces/logs.",
     "severity": "WARNING"
   },
@@ -803,7 +803,7 @@
     "file": "src/backend/infrastructure/scheduler/observability.py",
     "full_call": "_JOB_DURATION.labels(job_id=job_id, status=status)",
     "label": "job_id",
-    "line": 136,
+    "line": 153,
     "reason": "label 'job_id' — verify cardinality. If high (per-tenant, per-user), move to traces/logs.",
     "severity": "WARNING"
   },
@@ -811,7 +811,7 @@
     "file": "src/backend/infrastructure/scheduler/observability.py",
     "full_call": "_JOB_STARTED.labels(job_id=str(event.job_id or 'unknown'))",
     "label": "job_id",
-    "line": 144,
+    "line": 161,
     "reason": "label 'job_id' — verify cardinality. If high (per-tenant, per-user), move to traces/logs.",
     "severity": "WARNING"
   },
