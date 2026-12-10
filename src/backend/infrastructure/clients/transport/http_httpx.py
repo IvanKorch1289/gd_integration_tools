@@ -368,7 +368,12 @@ class HttpxClient:
             if loop is current:
                 await self._close_state(state)
             elif not loop.is_closed():
-                loop.call_soon_threadsafe(self._schedule_state_close, state)
+                # гонка «loop закрылся между проверкой и вызовом» не должна
+                # прерывать закрытие остальных состояний
+                try:
+                    loop.call_soon_threadsafe(self._schedule_state_close, state)
+                except RuntimeError:
+                    pass  # loop закрылся — клиент уйдёт GC-сокетом
 
     async def _close_state(self, state: _HttpxLoopState) -> None:
         """Закрыть клиент состояния (в loop состояния)."""
@@ -381,9 +386,12 @@ class HttpxClient:
         """Запланировать ``_close_state`` в текущем loop (threadsafely)."""
         from src.backend.core.utils.task_registry import get_task_registry
 
-        get_task_registry().create_task(
-            self._close_state(state), name="httpx-state-close"
-        )
+        try:
+            get_task_registry().create_task(
+                self._close_state(state), name="httpx-state-close"
+            )
+        except RuntimeError:
+            pass  # loop/registry уже закрываются на shutdown — клиент уйдёт GC
 
     async def request(
         self,

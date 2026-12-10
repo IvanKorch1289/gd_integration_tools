@@ -147,8 +147,13 @@ class HttpClient(SessionMixin, PrepMixin, RequestMixin, ObservabilityMixin):
                 if loop is current:
                     await self._close_context(ctx)
                 elif not loop.is_closed():
-                    # чужой живой loop: cancel/lock выполняются в его потоке
-                    loop.call_soon_threadsafe(self._schedule_context_close, ctx)
+                    # чужой живой loop: cancel/lock выполняются в его потоке;
+                    # закрытие остальных контекстов не должно прерываться
+                    # гонкой «loop закрылся между проверкой и вызовом»
+                    try:
+                        loop.call_soon_threadsafe(self._schedule_context_close, ctx)
+                    except RuntimeError:
+                        pass  # loop закрылся — контекст уйдёт GC-сокетом
         except Exception as exc:
             self.logger.error(f"Ошибка закрытия сетевых ресурсов: {exc}", exc_info=True)
 
@@ -168,6 +173,9 @@ class HttpClient(SessionMixin, PrepMixin, RequestMixin, ObservabilityMixin):
         """Запланировать ``_close_context`` в текущем loop (threadsafely)."""
         from src.backend.core.utils.task_registry import get_task_registry
 
-        get_task_registry().create_task(
-            self._close_context(ctx), name="http-client-ctx-close"
-        )
+        try:
+            get_task_registry().create_task(
+                self._close_context(ctx), name="http-client-ctx-close"
+            )
+        except RuntimeError:
+            pass  # loop/registry уже закрываются на shutdown — контекст уйдёт GC
