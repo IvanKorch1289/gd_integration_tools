@@ -20,12 +20,37 @@ __all__ = ("RespondProcessor",)
 
 
 def _render(exchange: Exchange[Any], node: Any) -> Any:
-    """Рекурсивный рендер шаблона (общий резолвер, см. ``_resolve_helper``)."""
+    """Рекурсивный рендер шаблона; ссылки — только на ``body.*``.
+
+    Ответ уходит клиенту: ``${properties.auth_token}`` / bare-``${...}``
+    (properties) / ``${header.*}`` отражали бы sensitive-данные наружу
+    в обход PII-маскирования — такие namespace'ы отклоняются. Топ-секция
+    маршрута ``to:`` (ADR-0349) рендерится другим кодом и не затронута.
+    """
     from src.backend.dsl.engine.processors.entity._resolve_helper import (
         resolve_template,
     )
 
-    return resolve_template(exchange, node)
+    if isinstance(node, str):
+        if node.startswith("${") and node.endswith("}"):
+            expr: str | None = node[2:-1]
+        elif node.startswith(
+            ("body.", "properties.", "header.", "result.")
+        ) or node in ("body", "properties", "header", "result"):
+            expr = node
+        else:
+            return node  # literal без ссылки на exchange
+        if expr != "body" and not expr.startswith("body."):
+            raise PermissionError(
+                f"to.response: ссылка {node!r} вне namespace body.* — "
+                "ответ клиенту не может читать properties/header/result"
+            )
+        return resolve_template(exchange, node)
+    if isinstance(node, dict):
+        return {key: _render(exchange, val) for key, val in node.items()}
+    if isinstance(node, list):
+        return [_render(exchange, item) for item in node]
+    return node
 
 
 class RespondProcessor(BaseProcessor):
@@ -37,7 +62,11 @@ class RespondProcessor(BaseProcessor):
 
     async def process(self, exchange: Exchange[Any], context: ExecutionContext) -> None:
         """Отрендерить и записать ответ в out_message/property."""
-        rendered = _render(exchange, self._response.get("body"))
+        try:
+            rendered = _render(exchange, self._response.get("body"))
+        except PermissionError as exc:
+            exchange.fail(f"respond: {exc}")
+            return
         out = exchange.out_message or type(exchange.in_message)()
         out.body = rendered
         exchange.out_message = out
@@ -46,7 +75,12 @@ class RespondProcessor(BaseProcessor):
             exchange.set_property("response_code", code)
         headers = self._response.get("headers")
         if headers:
-            exchange.set_property("response_headers", _render(exchange, headers))
+            try:
+                rendered_headers = _render(exchange, headers)
+            except PermissionError as exc:
+                exchange.fail(f"respond: {exc}")
+                return
+            exchange.set_property("response_headers", rendered_headers)
 
     def to_spec(self) -> dict[str, Any] | None:
         """YAML-spec round-trip."""
