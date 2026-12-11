@@ -5,7 +5,9 @@
 +10 chainable методов (URL/HTML/Markdown/UUID/JWT/Bencode).
 +5 chainable методов (from_jwt/to_compact_json/to|from_protobuf_like/
                                     to_avro_like).
-Итого 40/40 converters.
++10 chainable методов (Avro OCF/protobuf/markdown/html/TOML/JSONL —
+  encode/decode пары; см. ``_DIRECTIONS`` в format_convert).
+Итого 45/45 converters.
 
 Назван ``FormatConvertersMixin`` (не ``ConvertersMixin``) чтобы не конфликтовать
 с Phase-2.1 :class:`dsl.builders.converters.ConvertersMixin` (hash/encrypt/
