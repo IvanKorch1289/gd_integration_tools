@@ -2854,3 +2854,55 @@ MINOR-3 (третья версия ``step_notify_cascade`` в gd_dsl.yaml + YAML
 
 ``git revert`` диапазона ``3f1dd0bc1..86c748c9a``; поведение прод-кода
 волной не менялось (тесты/доки/инструменты).
+
+## Волна улучшений 12: надёжность нового кода процессоров (2026-12-11)
+
+Раунд-2, финал тройки волн: средне-приоритетные находки баг-ханта
+(частичные отказы, race, ресурсные утечки, OOM-поверхность). Worktree
+``/tmp/wt_plan12``, ветка ``plan/improvements-wave-12``, база ``83d7658cb``.
+
+### 1) SHA до / после
+
+| | SHA |
+|---|---|
+| ``master`` до | ``83d7658cb`` |
+| ``plan/improvements-wave-12`` | 6 коммитов: ``f090de4e0`` … журнал |
+| ``master`` после | fast-forward до вершины ветки |
+
+### 2) Что сделано
+
+| Коммит | Содержание |
+|---|---|
+| ``f090de4e0`` | ``crud_bulk_create``: при частичном отказе публикует ``<result_property>_created``/``_failed_row`` до ``exchange.fail`` (транзакции нет — повтор вслепую дублировал созданные записи); ошибка содержит прогресс N/M |
+| ``e4652824f`` | ``to.response`` (шаг в steps): ссылки только ``body.*`` — ``${auth_token}``/``${properties.*}``/``${header.*}`` отражали sensitive-данные клиенту в обход PII-маскирования; PermissionError → fail; топ-секция ``to:`` (ADR-0349) не затронута (другой код рендера) |
+| ``a8b5c628d`` | ``hitl_wait``: ``timed_out`` по итоговому состоянию сигнала (race wait_for→get больше не даёт ``{approved: true, timed_out: true}``); store: event не создаётся для несуществующего id (перебор request_id не раздувает ``_events``), ``mark_resolved`` удаляет event |
+| ``9a859603e`` | ``dlq_scan``: KeyError-контракт ``get_service`` (без TOCTOU), sync-ридер в ``to_thread`` (``await list`` — TypeError), исключение reader'а → fail; ``parse_file``: потолок 256 MiB, stat-чек ДО ``read_bytes`` |
+| ``894703396`` | метрики README |
+| ``9a713eaee`` | MINOR ревью: диагностика фабрики dlq_reader; respond — оба рендера до мутации exchange; parse_file — OSError/TOCTOU; тест-csv-блок возвращён |
+
+### 3) Известный tradeoff
+
+Коммит ``f090de4e0`` захватил тесты последующих фиксов (respond/hitl/
+dlq) вместе с правкой dlq-тестов под новый контракт — красное bisect-окно
+из 3 промежуточных коммитов (зелено с ``9a859603e``). Волна вливается
+целиком; урок — коммитить тесты вместе с соответствующим кодом.
+
+### 4) Тесты и коды выхода
+
+RED→GREEN на всех шести фиксов (9 новых red до правок). Серии:
+processors+workflows+blueprints — **2967 passed / 0 failed**; гейты
+read_gates — 14/14; mypy (6 модулей) — 0; ruff — чисто.
+
+### 5) Независимое ревью
+
+MAJOR — **0**; верифицированы: ``_publish_partial`` публикует срез на
+момент fail (return сразу после); CancelledError не глотается (3.14
+BaseException); blueprint-плейсхолдеры подставляются до процессора
+(``_substitute`` на instantiate); топ-секция идёт через
+``builder.to_response`` — RespondProcessor только из шага; step-level
+``to:response`` в репо — 2, оба literal/без body. MINOR-1..6 закрыты
+``9a713eaee``; stat-race best-effort задокументирован.
+
+### 6) План откката
+
+``git revert`` диапазона ``83d7658cb..HEAD``; фиксы независимы.
