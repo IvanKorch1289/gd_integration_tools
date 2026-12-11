@@ -21,7 +21,8 @@ Public API:
 Submodules:
     _types.py — ErasureStrategy, ErasureResultStatus, AdapterResult,
                 OrchestratorResult, ErasureAdapter (Protocol)
-    _postgres.py — PostgresErasureAdapter (stub)
+    _postgres.py — PostgresErasureAdapter (DELETE/anonymize; tenant-фильтр —
+                при наличии колонки tenant_id)
     _redis.py — RedisErasureAdapter (SCAN + UNLINK)
     _s3.py — S3ErasureAdapter (delete objects + versions)
     _qdrant.py — QdrantErasureAdapter (delete vectors)

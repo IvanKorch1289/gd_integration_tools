@@ -154,7 +154,8 @@ class TenantResourceIsolationMiddleware:
 
         Checker обязан опираться на реальный tenant-scoped стор (БД/фасад),
         а не на client-supplied данные: tenant_id сюда приходит после
-        резолва идентичности (header → state), ресурс — по resource_id.
+        резолва идентичности (аутентифицированный tenant → state; заголовок
+        не участвует), ресурс — по resource_id.
         """
         self._checkers[resource_type] = checker
 

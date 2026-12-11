@@ -1,7 +1,9 @@
 """Multi-tenancy — TenantContext + RLS + Redis prefix (G1).
 
-Tenant resolver читает header ``X-Tenant-ID`` или subdomain, устанавливает
-``TenantContext.current``. Все нижележащие слои (DB, Redis, logs,
+Tenant resolver (``TenantMiddleware``) устанавливает
+``TenantContext.current``: аутентифицированный tenant приоритетен, header
+``X-Tenant-ID`` доверен только без аутентификации (расхождение с
+аутентифицированным tenant — 403). Все нижележащие слои (DB, Redis, logs,
 metrics) используют контекст для изоляции.
 
 Канонический тип контекста — :class:`src.backend.core.tenancy.context.TenantContext`
