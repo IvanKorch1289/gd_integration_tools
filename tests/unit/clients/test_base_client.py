@@ -8,13 +8,15 @@
   ``tenacity``), circuit-breaker fail counter, проброс custom headers,
   поведение на retry-able vs non-retry-able ошибках.
 
-Для retry/CB-тестов используется ``httpx.MockTransport``: реальный
-``httpx.AsyncClient`` создаётся через ``HttpClient._create_new_session``
-и заменяется уже сконфигурированным транспортом.
+Для retry/CB-тестов используется ``httpx.MockTransport``: в per-loop
+контекст ``HttpClient`` подкладывается готовый ``httpx.AsyncClient`` с
+mock-транспортом (``make_request`` берёт клиента через
+``_ensure_session() → _context().client``).
 """
 
 from __future__ import annotations
 
+import asyncio
 import contextlib
 from typing import Any
 from unittest.mock import AsyncMock, MagicMock
@@ -245,11 +247,22 @@ def fast_retry(monkeypatch: pytest.MonkeyPatch) -> None:
 
 
 def _patched_http_client(handler: httpx.MockTransport):
-    """Создаёт HttpClient с подменённым ``client`` под MockTransport."""
-    from src.backend.infrastructure.clients.transport.http import HttpClient
+    """HttpClient с loop-контекстом, чей клиент — MockTransport.
+
+    ``make_request`` берёт клиента через ``_ensure_session() →
+    _context().client`` (self-атрибута ``client`` больше нет) — кладём
+    готовый контекст в ``_contexts`` текущего event loop; ``close()``
+    закроет его штатно.
+    """
+    from src.backend.infrastructure.clients.transport.http import (
+        HttpClient,
+        _LoopContext,
+    )
 
     client = HttpClient()
-    client.client = httpx.AsyncClient(transport=handler)
+    ctx = _LoopContext()
+    ctx.client = httpx.AsyncClient(transport=handler)
+    client._contexts[asyncio.get_running_loop()] = ctx
     return client
 
 
