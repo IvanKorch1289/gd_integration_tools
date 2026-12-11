@@ -6,6 +6,8 @@ admin-эндпоинтов backend'а (`/api/v1/admin/queues/summary`).
 
 from __future__ import annotations
 
+from typing import Any
+
 import streamlit as st
 
 from src.frontend.streamlit_app.api_clients import get_api_client
@@ -40,7 +42,7 @@ def _render_queue_monitor() -> None:
         "— новая подсистема без потребителя. Доступен только NATS-специфичный "
         "`GET /api/v1/admin/nats/consumers`."
     )
-    summary: dict[str, object] = {}
+    summary: dict[str, dict[str, Any]] = {}
 
     if not summary:
         st.info("Нет данных от backend. Проверьте регистрацию queue-адаптеров.")

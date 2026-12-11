@@ -52,7 +52,7 @@ def _resolve_default_environment() -> str:
         # источник (тот же singleton ``app_base_settings``).
         pass
     try:
-        from src.backend.core.config.base.app_base import app_base_settings
+        from src.backend.core.config.base import app_base_settings
 
         value = app_base_settings.environment
         if isinstance(value, str) and value:

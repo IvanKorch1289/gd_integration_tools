@@ -124,7 +124,9 @@ class CDCSource:
             except Exception as exc:
                 # Slot уже существует — нормально для повторного запуска.
                 logger.debug("CDCSource %s: slot create skipped: %s", self._slot, exc)
-            cursor = conn.cursor()
+            # psycopg replication-API (start_replication/send_feedback)
+            # не покрыт types-psycopg — работаем через Any
+            cursor: Any = conn.cursor()
             await cursor.start_replication(
                 slot_name=self._slot, options=options, decode=False
             )

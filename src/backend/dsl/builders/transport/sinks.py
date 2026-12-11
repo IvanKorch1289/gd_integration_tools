@@ -216,7 +216,7 @@ class SinksMixin:
             GenericSinkPublishProcessor,
         )
 
-        return self._add(
+        return self._add(  # type: ignore[attr-defined]
             GenericSinkPublishProcessor(
                 kind=kind,
                 config=dict(config or {}),

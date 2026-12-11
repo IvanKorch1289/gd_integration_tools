@@ -37,11 +37,12 @@ from typing import Final, Protocol, runtime_checkable
 # ``core.resilience.circuit_breaker`` падал, а вместе с ним — сбор всего
 # дерева тестов, импортирующих этот модуль после подмены.
 try:
-    HAS_PURGATORY: Final = importlib.util.find_spec("purgatory") is not None
+    _has_purgatory = importlib.util.find_spec("purgatory") is not None
 except ImportError, ValueError:
     # Пакет либо отсутствует, либо уже импортирован как подмена — в обоих
     # случаях считаем его доступным и полагаемся на реальный импорт ниже.
-    HAS_PURGATORY = "purgatory" in sys.modules
+    _has_purgatory = "purgatory" in sys.modules
+HAS_PURGATORY: Final = _has_purgatory
 
 
 # ────────────────── Minimal contract (для RPA / non-purgatory consumers) ───

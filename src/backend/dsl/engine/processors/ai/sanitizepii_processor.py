@@ -42,8 +42,14 @@ class SanitizePIIProcessor(BaseProcessor):
             result = sanitizer.sanitize_text(body)
             if inspect.isawaitable(result):
                 result = await result
-        else:
+        elif sanitize is not None:
             result = await sanitize(body)
+        else:
+            exchange.fail(
+                "SanitizePIIProcessor: sanitizer не имеет ни async sanitize, "
+                "ни sanitize_text"
+            )
+            return
         exchange.set_property("_pii_original", exchange.in_message.body)
         exchange.set_property("_pii_mapping", result.replacements)
         exchange.in_message.set_body(result.sanitized_text)
