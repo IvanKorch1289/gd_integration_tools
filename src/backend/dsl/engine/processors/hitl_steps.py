@@ -12,6 +12,7 @@ injected-инстанс приоритетнее (python-builder путь).
 
 from __future__ import annotations
 
+import math
 from typing import TYPE_CHECKING, Any
 from uuid import uuid4
 
@@ -149,19 +150,33 @@ class HitlWaitProcessor(BaseProcessor):
             )
             return
         timeout = self._timeout_minutes
+        timeout_is_legacy = False
         if timeout is None:
             signal_seconds = getattr(signal, "timeout_seconds", None)
-            timeout = (
-                float(signal_seconds) / 60
-                if isinstance(signal_seconds, (int, float))
-                else None
-            )
+            if isinstance(signal_seconds, (int, float)):
+                timeout = float(signal_seconds) / 60
+            else:
+                # сигнал создан до появления поля timeout_seconds
+                timeout_is_legacy = True
         if timeout is None:
             # без таймаута wait_for(timeout=None) блокирует маршрут навсегда;
             # fail-fast с диагностикой вместо неограниченного ожидания
+            detail = (
+                "сигнал создан до апгрейда (без timeout_seconds) — укажите "
+                "timeout_minutes в hitl_wait"
+                if timeout_is_legacy
+                else "укажите timeout_minutes в hitl_wait или hitl_request "
+                "(иначе ожидание бессрочно)"
+            )
+            exchange.fail(f"hitl_wait: таймаут не задан — {detail}")
+            return
+        if timeout < 0 or not math.isfinite(timeout * 60):
+            # inf/гигантский таймаут: asyncio.wait_for(timeout=inf) не
+            # таймаутится вовсе — вечная блокировка в обход fail-fast
+            # (проверяем секунды: минуты*60 могут переполниться в inf)
             exchange.fail(
-                "hitl_wait: таймаут не задан — укажите timeout_minutes в "
-                "hitl_wait или hitl_request (иначе ожидание бессрочно)"
+                f"hitl_wait: таймаут {timeout!r} мин невалиден — конечное "
+                "неотрицательное число"
             )
             return
         resolved = await service.wait_for(request_id, timeout=timeout * 60)

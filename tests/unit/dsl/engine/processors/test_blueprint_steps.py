@@ -472,6 +472,64 @@ async def test_hitl_wait_unknown_signal_fails_distinctly() -> None:
 
 
 @pytest.mark.asyncio
+@pytest.mark.parametrize("bad_timeout", [float("inf"), 1e307, -5.0])
+async def test_hitl_wait_rejects_degenerate_timeout(bad_timeout: float) -> None:
+    """inf/гигантский/отрицательный таймаут — fail, а не вечное ожидание.
+
+    ``asyncio.wait_for(timeout=inf)`` не таймаутится вовсе — обходил
+    fail-fast «таймаут не задан» (вечная блокировка маршрута).
+    """
+    from src.backend.dsl.engine.processors.hitl_steps import HitlWaitProcessor
+
+    service = _FakeHitlService()
+    service.signals["pending-1"] = type(
+        "S",
+        (),
+        {
+            "resolved_at": None,
+            "resolved_action": None,
+            "resolved_by": None,
+            "timeout_seconds": 60,
+        },
+    )()
+    wait = HitlWaitProcessor(
+        request_id_from="body.rid",
+        to="body.decision",
+        timeout_minutes=bad_timeout,
+        hitl_service=service,
+    )
+    ex = _ex({"rid": "pending-1"})
+    await wait.process(ex, _ctx())
+    assert ex.status.value == "failed", bad_timeout
+    assert "таймаут" in (ex.error or ""), bad_timeout
+
+
+@pytest.mark.asyncio
+async def test_hitl_wait_legacy_signal_without_timeout_distinct_message() -> None:
+    """Сигнал без timeout_seconds (создан до апгрейда) — свой диагноз."""
+    from src.backend.dsl.engine.processors.hitl_steps import HitlWaitProcessor
+
+    service = _FakeHitlService()
+    service.signals["legacy-1"] = type(
+        "S",
+        (),
+        {
+            "resolved_at": None,
+            "resolved_action": None,
+            "resolved_by": None,
+            "timeout_seconds": None,  # legacy: до поля timeout_seconds
+        },
+    )()
+    wait = HitlWaitProcessor(
+        request_id_from="body.rid", to="body.decision", hitl_service=service
+    )
+    ex = _ex({"rid": "legacy-1"})
+    await wait.process(ex, _ctx())
+    assert ex.status.value == "failed"
+    assert "до апгрейда" in (ex.error or "")
+
+
+@pytest.mark.asyncio
 async def test_hitl_wait_no_contradictory_verdict_on_race() -> None:
     """Резолв между wait_for и get не даёт {approved: true, timed_out: true}.
 
