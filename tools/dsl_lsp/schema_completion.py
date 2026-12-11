@@ -118,7 +118,7 @@ _STATIC_STEP_COMPLETIONS: tuple[tuple[str, str, str], ...] = (
     (
         "notify_cascade",
         "Email/SMS/Telegram cascade notification",
-        "notify_cascade:\n  adapter_names: ${1:email}\n  recipient_path: ${2:body.recipient}\n  subject: ${3:тема}",
+        "notify_cascade:\n  adapters: ${1:email}\n  recipient_path: ${2:body.recipient}\n  subject: ${3:тема}",
     ),
     (
         "audit",
@@ -489,7 +489,7 @@ STEP_SCHEMA_SNIPPETS: dict[str, dict[str, object]] = {
         "type": "object",
         "required": [],
         "properties": {
-            "adapter_names": {"type": "array", "items": {"type": "string"}},
+            "adapters": {"type": "array", "items": {"type": "string"}},
             "recipient_path": {"type": "string"},
             "subject": {"type": "string"},
             "body_path": {"type": "string"},

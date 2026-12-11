@@ -35,7 +35,7 @@ make schemas   # → tools/dsl_export_schemas.py --output docs/reference/schemas
   получают **реестровую** схему, а не сигнатурный каркас — сопоставление
   идёт по классу процессора (ADR-0399);
 * LSP-completion строится из того же каталога
-  (`src/backend/dsl/builders/step_catalog.py`) — 438 шагов, поэтому
+  (`src/backend/dsl/builders/step_catalog.py`) — 468 шагов, поэтому
   подсказки редактора и опубликованные схемы не расходятся;
 * процессоры реестра `@processor`, не представленные публичным методом
   `RouteBuilder` (5 штук), перечисляются отдельно — линтер сообщает о

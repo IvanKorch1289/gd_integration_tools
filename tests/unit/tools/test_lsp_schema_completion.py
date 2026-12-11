@@ -75,7 +75,9 @@ class TestStepCompletionApiFidelity:
         from tools.dsl_lsp.schema_completion import STEP_COMPLETIONS
 
         labels = {label for label, _, _ in STEP_COMPLETIONS}
-        for phantom in ("validate_request", "try_catch", "sink_publish"):
+        # sink_publish исключён из фантомов: с появлением GenericSinkPublish
+        # (transport/sinks.py) это реальный метод RouteBuilder
+        for phantom in ("validate_request", "try_catch"):
             assert phantom not in labels, f"{phantom} не существует в RouteBuilder"
 
     def test_snippet_params_are_accepted_by_builder_method(self) -> None:

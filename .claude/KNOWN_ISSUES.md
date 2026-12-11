@@ -2205,3 +2205,20 @@ httpx-клиент, старый purger-task отменяется через е�
 прод-режим один loop, поведение не меняется). Стресс скрипта:
 1/6 → **10/10 rc=0**. Сегфолт «после успеха» не воспроизводится и без
 os._exit; CLI-выход через os._exit оставлен как страховка.
+
+---
+
+## Re-замер устаревших позиций (2026-12-11, HEAD 3f1dd0bc1)
+
+Свежая верификация двух давних записей раздела 2026-09-23/24:
+
+- **docstrings baseline — устарела.** «250 missing, exit 1» более не
+  воспроизводится: `python tools/check_docstrings.py` → **0 missing /
+  2607 файлов, exit 0**; гейт `make check-docstrings MAX_ALLOWED=0`
+  каноничен (рэтчет докторов закрыт ранее, drift 2026-09-24 вычищен).
+- **ruff format drift 210 файлов — устарела.** `ruff format --check
+  src tests` → **2444 files already formatted, 0 drift** (читается
+  гейтом read_gates/ruff-format, exit 0).
+- Остальные позиции раздела 2026-09-23 (object authorization 133,
+  X-Tenant-ID header trust, privacy-остатки, mypy budget) — без
+  изменений, статус сохранён.

@@ -86,6 +86,9 @@ def test_not_run_without_reason_is_reported(
     map_data: dict[str, Any], plan: tuple[dict[str, str], set[str]]
 ) -> None:
     """not_run без причины → нарушение."""
+    # tests/smoke в базовой карте status=run — reason не проверяется;
+    # мутация обязана перевести suite в not_run, чтобы детект был честным
+    map_data["suites"]["tests/smoke"]["status"] = "not_run"
     map_data["suites"]["tests/smoke"]["reason"] = "   "
     issues = _issues(map_data, plan)
     assert any("tests/smoke" in issue and "причина" in issue for issue in issues)
@@ -152,6 +155,7 @@ def test_cli_rejects_not_run_without_reason(
     map_data: dict[str, Any], plan: tuple[dict[str, str], set[str]], tmp_path: Path
 ) -> None:
     """not_run без причины → non-zero exit."""
+    map_data["suites"]["tests/smoke"]["status"] = "not_run"
     map_data["suites"]["tests/smoke"]["reason"] = ""
     proc = _run_cli(_write_map(tmp_path, map_data))
     assert proc.returncode != 0
