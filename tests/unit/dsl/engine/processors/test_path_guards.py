@@ -251,10 +251,10 @@ async def test_media_processors_pass_url_and_b64(
 ) -> None:
     """http(s)-URL и inline base64 проходят guard (ошибка — от litellm,
     не «blocked»)."""
-    from src.backend.dsl.engine.processors import multimodal_steps as mod
-
     import base64 as _b64
     import secrets as _secrets
+
+    from src.backend.dsl.engine.processors import multimodal_steps as mod
 
     _allow_tmp(monkeypatch)
     proc_cls = getattr(mod, factory_name)
