@@ -4,14 +4,14 @@
 
 ## Содержание
 
-- [Как написать кастомный процессор](01_add_processor.md)
+- [Как добавить кастомную логику в DSL-маршрут](01_add_processor.md)
 - [Run perf locally](run_perf_locally.md)
 - [Run chaos locally](run_chaos_locally.md)
 - [Sign release](sign_release.md)
 
 ## Часто решаемые задачи
 
-- [Написать кастомный процессор](01_add_processor.md) — регистрация через `@processor`
+- [Добавить кастомную логику в маршрут](01_add_processor.md) — `call_function` / `@processor` / builder-шаг
 - [Запуск perf-тестов локально](run_perf_locally.md) — k6 + locust
 - [Запуск chaos-тестов локально](run_chaos_locally.md) — fallback chains V15
 - [Подписать релиз](sign_release.md) — cosign supply-chain V4
