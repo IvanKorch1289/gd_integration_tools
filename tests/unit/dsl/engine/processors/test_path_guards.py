@@ -223,11 +223,41 @@ async def test_media_processors_pass_url_and_b64(
     не «blocked»)."""
     from src.backend.dsl.engine.processors import multimodal_steps as mod
 
+    import base64 as _b64
+    import secrets as _secrets
+
     _allow_tmp(monkeypatch)
     proc_cls = getattr(mod, factory_name)
-    b64 = "A" * 512  # длинная alnum-строка — inline base64
+    # реальный base64 бинарного шума: '/'+padding в середине неизбежны
+    b64 = _b64.b64encode(_secrets.token_bytes(512)).decode()
     for source in ("https://cdn.example.com/img.png", b64):
         proc = proc_cls(source_from="body.file")
         ex = _ex({"file": source})
         await proc.process(ex, _ctx())
         assert "blocked" not in (ex.error or ""), source
+
+
+@pytest.mark.asyncio
+@pytest.mark.parametrize(
+    ("processor_name", "factory_name"),
+    [("clip_embed", "ClipEmbedProcessor"), ("blip2_caption", "Blip2CaptionProcessor")],
+)
+async def test_media_processors_block_slashy_b64_lookalike(
+    monkeypatch: pytest.MonkeyPatch, processor_name: str, factory_name: str
+) -> None:
+    """Абсолютный путь 256+ из b64-символов — не «base64»: guard.
+
+    Путь ``/root/``+252 буквы матчится b64-классом (в нём есть ``/``),
+    но отсекается ДО матча признаком абсолютности — иначе уходил в
+    litellm без validate_path (эксфильтрация).
+    """
+    from src.backend.dsl.engine.processors import multimodal_steps as mod
+
+    _allow_tmp(monkeypatch)
+    proc_cls = getattr(mod, factory_name)
+    source = "/root/" + "s" * 252
+    proc = proc_cls(source_from="body.file")
+    ex = _ex({"file": source})
+    await proc.process(ex, _ctx())
+    assert ex.status.value == "failed"
+    assert "blocked" in (ex.error or "")

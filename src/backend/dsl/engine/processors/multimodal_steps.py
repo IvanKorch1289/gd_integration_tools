@@ -33,8 +33,14 @@ __all__ = (
     "WhisperTranscribeProcessor",
 )
 
-_B64_RE = re.compile(r"[A-Za-z0-9+/=\s]{256,}")
-"""Выглядит как inline base64 (полноценное изображение), а не путь."""
+_B64_RE = re.compile(r"[A-Za-z0-9+/=]{256,}")
+"""Inline base64 (полноценное изображение: binary ≥ ~200 байт содержит
+``/`` с вероятностью ~1), а не путь.
+
+Пути отсекаются ДО матча — признаком абсолютности (``/``, ``~``):
+``/root/``+252 буквы не «base64», хотя и матчится классом. Потолок:
+относительный путь из 256+ b64-символов пройдёт как b64, но такого
+файла под cwd не бывает (лимит имени 255) — litellm зафейлится сам."""
 
 
 def _guarded_image_source(
@@ -48,7 +54,9 @@ def _guarded_image_source(
     короткое имя без ``/`` (не b64, не URL) пропускается как есть —
     litellm не найдёт такой файл относительно cwd и зафейлится сам.
     """
-    if source.startswith(("http://", "https://")) or _B64_RE.fullmatch(source):
+    if source.startswith(("http://", "https://")):
+        return source
+    if not source.startswith(("/", "~")) and _B64_RE.fullmatch(source):
         return source
     try:
         return validate_path(source)
