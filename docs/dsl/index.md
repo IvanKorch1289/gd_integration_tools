@@ -7,12 +7,12 @@
 ```
 src/backend/dsl/
 ├── builders/          # Fluent API (RouteBuilder, WorkflowBuilder)
-│   ├── base.py        # + 13 mixin files
+│   ├── base.py        # миксины шагов (MRO ~80 классов)
 │   └── *.py           # agent_dsl, data_store, template_engine, etc.
 ├── engine/            # Runtime
 │   ├── exchange.py    # Message envelope
 │   ├── context.py     # Execution context
-│   ├── processors/    # 18 processor dirs (cdc, ai, eip, etc.)
+│   ├── processors/    # 25 категорий (agent_dsl, ai, eip, entity, rpa, …)
 │   ├── versioning.py
 │   └── trace_storage.py
 ├── yaml_loader/       # YAML DSL parser
@@ -28,7 +28,7 @@ src/backend/dsl/
 
 | Builder | Описание | Mixin count |
 |---|---|---|
-| `RouteBuilder` | Single integration route | 13 mixins |
+| `RouteBuilder` | Single integration route | ~80 mixin-классов в MRO |
 | `WorkflowBuilder` | Multi-step Temporal workflow | workflow_mixin |
 | `AgentDSLMixin` | LangGraph agent route | orchestration + infra |
 
