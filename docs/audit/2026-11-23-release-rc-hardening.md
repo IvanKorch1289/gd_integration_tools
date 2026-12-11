@@ -2995,3 +2995,21 @@ X-Tenant-ID/privacy устарели и помечены re-замером).
 Ревью: MAJOR-1 закрыт ``7ebfdbe60``; эквивалентность сообщений,
 guard-порядок, отсутствие циклов, how-to-факты, D281 — подтверждены.
 Серии: processors+docs 2924 passed / 0 failed; гейты 14/14.
+
+## Волна улучшений 17: mypy budget 13 → 1 (2026-12-11)
+
+Гейт ``tools/checks/mypy_budget.py --max 5`` красный с 2026-09-23
+(54→12→13). База ``fe706e4c7``.
+
+| Файл | Фикс |
+|---|---|
+| ``core/resilience/circuit_breaker.py`` | ``Final`` без переприсвоения: значение в ``try/except`` — промежуточная переменная |
+| ``dsl/builders/infra_logging_mixin.py`` | убран дублирующий TYPE_CHECKING-стаб (no-redef) и неиспользуемый ``Self`` |
+| ``dsl/engine/processors/ai/sanitizepii_processor.py`` | явный None-guard ветки ``sanitize`` — типы + честный ``exchange.fail`` вместо AttributeError в рантайме |
+| ``infrastructure/sources/cdc.py`` | replication-API psycopg (``start_replication``/``send_feedback``) вне стабов types-psycopg — локальная ``Any``-аннотация с комментарием |
+| ``infrastructure/logging/structlog_backend.py`` | ``app_base_settings`` импортируется из пакета ``config.base.__init__`` (fallback был мёртв — AttributeError) |
+| ``dsl/builders/transport/sinks.py`` | ``_add`` с ``type: ignore[attr-defined]`` — образец всех builder-миксинов |
+| ``streamlit 53_Монитор_очереди.py`` | значения summary — ``dict``, не ``object`` (5× attr-defined) |
+
+Итог: ``mypy errors: 1 (max=5)`` — гейт зелёный (осталась 1 известная,
+не блокирует). Серии: 1257 passed затронутых; гейты 14/14.
