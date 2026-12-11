@@ -176,10 +176,12 @@ async def test_media_processors_block_local_path(
     from src.backend.dsl.engine.processors import multimodal_steps as mod
 
     _allow_tmp(monkeypatch)
-    proc_cls = getattr(mod, {
-        "clip_embed": "ClipEmbedProcessor",
-        "blip2_caption": "Blip2CaptionProcessor",
-    }[processor_name])
+    proc_cls = getattr(
+        mod,
+        {"clip_embed": "ClipEmbedProcessor", "blip2_caption": "Blip2CaptionProcessor"}[
+            processor_name
+        ],
+    )
     proc = proc_cls(source_from="body.file")
     ex = _ex({"file": "/etc/passwd"})
     await proc.process(ex, _ctx())
@@ -193,9 +195,7 @@ async def test_media_processors_block_local_path(
     [("clip_embed", "ClipEmbedProcessor"), ("blip2_caption", "Blip2CaptionProcessor")],
 )
 async def test_media_processors_pass_url_and_b64(
-    monkeypatch: pytest.MonkeyPatch,
-    processor_name: str,
-    factory_name: str,
+    monkeypatch: pytest.MonkeyPatch, processor_name: str, factory_name: str
 ) -> None:
     """http(s)-URL и inline base64 проходят guard (ошибка — от litellm,
     не «blocked»)."""
