@@ -1889,7 +1889,7 @@ class RouteBuilder:
         """SQL-запрос через инфраструктурный facade session manager."""
         ...
 
-    def infra_log_write(self, level: str, message: str) -> Any:
+    def infra_log_write(self, level: str, message: str) -> Self:
         """Add :class:`InfraLogWriteProcessor` в pipeline."""
         ...
 
