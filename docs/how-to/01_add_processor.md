@@ -25,8 +25,12 @@ steps:
   - call_function:
       ref: extensions.<name>.functions.normalize:normalize_customer
       input: body
-      to: body
+      to: body.normalized   # запись в body требует формы body.<field>
 ```
+
+Примечание: голое ``to: body`` кладёт результат в exchange-property
+``body``, а не в тело сообщения (``to`` без ``body.``-префикса —
+property-имя).
 
 Вызов модуля проходит module-whitelist (`call_function_modules` в
 properties маршрута, plugin.toml или settings; в prod/staging — strict).
