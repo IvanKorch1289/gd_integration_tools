@@ -16,6 +16,10 @@ from typing import TYPE_CHECKING, Any
 
 import defusedxml.ElementTree as SafeET
 
+from src.backend.dsl.engine.processors._path_safety import (
+    PathTraversalError,
+    validate_path,
+)
 from src.backend.dsl.engine.processors.base import BaseProcessor
 
 if TYPE_CHECKING:
@@ -54,7 +58,11 @@ class ParseFileProcessor(BaseProcessor):
             )
             return
         source = _resolve(exchange, self._source_from)
-        data = await self._load_bytes(source)
+        try:
+            data = await self._load_bytes(source)
+        except PathTraversalError as exc:
+            exchange.fail(f"parse_file blocked: {exc}")
+            return
         if data is None:
             exchange.fail(
                 f"parse_file: источник {self._source_from!r} не читается "
@@ -70,15 +78,22 @@ class ParseFileProcessor(BaseProcessor):
 
     @staticmethod
     async def _load_bytes(source: Any) -> bytes | None:
-        """path/str/bytes → bytes (str трактуется как содержимое для json/xml)."""
+        """path/str/bytes → bytes (str трактуется как содержимое для json/xml).
+
+        Пути (Path / path-подобный str) проходят ``validate_path`` —
+        allowlist-префиксы + запрет ``..`` (тот же guard, что в file_watch
+        и fs_directory_scan); иначе шаг читал бы произвольный файл ФС.
+        """
         if isinstance(source, bytes):
             return source
         if isinstance(source, Path):
-            return await asyncio.to_thread(source.read_bytes)
+            safe = validate_path(str(source))
+            return await asyncio.to_thread(Path(safe).read_bytes)
         if isinstance(source, str):
             if "\n" in source or source.startswith(("{", "[", "<")):
                 return source.encode()
-            path = Path(source)
+            safe = validate_path(source)
+            path = Path(safe)
             if await asyncio.to_thread(path.exists):
                 return await asyncio.to_thread(path.read_bytes)
             return source.encode()

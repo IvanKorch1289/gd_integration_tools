@@ -1,0 +1,137 @@
+"""Path-safety guard в файловых DSL-процессорах (parse_file, multimodal).
+
+Путь из недоверенного body обязан проходить ``validate_path`` (allowlist
+``DSL_ALLOWED_PATHS``, запрет ``..``) — как file_watch/fs_directory_scan/
+rpa/documents. Без guard'а процессор читал произвольный файл ФС
+(эксфильтрация в body / отправка внешнему LLM-API).
+"""
+
+from __future__ import annotations
+
+import tempfile
+from typing import Any
+
+import pytest
+
+from src.backend.dsl.engine.context import ExecutionContext
+from src.backend.dsl.engine.exchange import Exchange, Message
+
+
+def _ex(body: Any = None) -> Exchange[Any]:
+    return Exchange(in_message=Message(body=body, headers={}))
+
+
+def _ctx(**kwargs: Any) -> ExecutionContext:
+    return ExecutionContext(**kwargs)
+
+
+def _allow_tmp(monkeypatch: pytest.MonkeyPatch) -> str:
+    """Разрешить tempdir (там же пишем fixture-файлы)."""
+    monkeypatch.setenv("DSL_ALLOWED_PATHS", tempfile.gettempdir())
+    return tempfile.gettempdir()
+
+
+# ── parse_file ──
+
+
+@pytest.mark.asyncio
+async def test_parse_file_blocks_path_outside_allowlist(
+    monkeypatch: pytest.MonkeyPatch,
+) -> None:
+    """Путь вне allowlist (/etc/passwd) → exchange.fail, файл не читается."""
+    from src.backend.dsl.engine.processors.parse_file import ParseFileProcessor
+
+    _allow_tmp(monkeypatch)
+    proc = ParseFileProcessor(format="json", source_from="body.path")
+    ex = _ex({"path": "/etc/passwd"})
+    await proc.process(ex, _ctx())
+    assert ex.status.value == "failed"
+    assert "blocked" in (ex.error or "")
+    assert "records" not in (ex.in_message.body or {})
+
+
+@pytest.mark.asyncio
+async def test_parse_file_blocks_traversal(
+    monkeypatch: pytest.MonkeyPatch, tmp_path: Any
+) -> None:
+    """``..`` в пути → fail даже когда база внутри allowlist."""
+    from src.backend.dsl.engine.processors.parse_file import ParseFileProcessor
+
+    monkeypatch.setenv("DSL_ALLOWED_PATHS", str(tmp_path))
+    proc = ParseFileProcessor(format="json", source_from="body.path")
+    ex = _ex({"path": str(tmp_path / ".." / "secret.json")})
+    await proc.process(ex, _ctx())
+    assert ex.status.value == "failed"
+    assert "traversal" in (ex.error or "").lower()
+
+
+@pytest.mark.asyncio
+async def test_parse_file_reads_allowed_path(
+    monkeypatch: pytest.MonkeyPatch, tmp_path: Any
+) -> None:
+    """Путь внутри allowlist читается как раньше (regression-guard фикса)."""
+    from src.backend.dsl.engine.processors.parse_file import ParseFileProcessor
+
+    target = tmp_path / "rows.json"
+    target.write_text('[{"x": 1}]')
+    monkeypatch.setenv("DSL_ALLOWED_PATHS", str(tmp_path))
+    proc = ParseFileProcessor(format="json", source_from="body.path")
+    ex = _ex({"path": str(target)})
+    await proc.process(ex, _ctx())
+    assert ex.status.value != "failed", ex.error
+    assert ex.in_message.body["records"] == [{"x": 1}]
+
+
+@pytest.mark.asyncio
+async def test_parse_file_content_string_not_validated(
+    monkeypatch: pytest.MonkeyPatch,
+) -> None:
+    """str-контент (json/xml-эвристика) — не путь, guard не применяется."""
+    from src.backend.dsl.engine.processors.parse_file import ParseFileProcessor
+
+    # allowlist = заведомо пустой префикс: если контент уйдёт в validate_path — fail
+    monkeypatch.setenv("DSL_ALLOWED_PATHS", "/nonexistent")
+    proc = ParseFileProcessor(format="json", source_from="body.data")
+    ex = _ex({"data": '{"x": 1}'})
+    await proc.process(ex, _ctx())
+    assert ex.status.value != "failed", ex.error
+    assert ex.in_message.body["records"] == [{"x": 1}]
+
+
+# ── markitdown_extract ──
+
+
+@pytest.mark.asyncio
+async def test_markitdown_blocks_path_outside_allowlist(
+    monkeypatch: pytest.MonkeyPatch,
+) -> None:
+    from src.backend.dsl.engine.processors.multimodal_steps import (
+        MarkitdownExtractProcessor,
+    )
+
+    _allow_tmp(monkeypatch)
+    proc = MarkitdownExtractProcessor(source_from="body.file")
+    ex = _ex({"file": "/etc/passwd"})
+    await proc.process(ex, _ctx())
+    assert ex.status.value == "failed"
+    assert "blocked" in (ex.error or "")
+
+
+# ── whisper_transcribe ──
+
+
+@pytest.mark.asyncio
+async def test_whisper_blocks_path_outside_allowlist(
+    monkeypatch: pytest.MonkeyPatch,
+) -> None:
+    """Произвольный путь не уходит внешнему LLM-API (guard до litellm)."""
+    from src.backend.dsl.engine.processors.multimodal_steps import (
+        WhisperTranscribeProcessor,
+    )
+
+    _allow_tmp(monkeypatch)
+    proc = WhisperTranscribeProcessor(source_from="body.file")
+    ex = _ex({"file": "/etc/passwd"})
+    await proc.process(ex, _ctx())
+    assert ex.status.value == "failed"
+    assert "blocked" in (ex.error or "")

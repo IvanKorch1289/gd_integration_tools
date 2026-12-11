@@ -13,6 +13,10 @@ from __future__ import annotations
 
 from typing import TYPE_CHECKING, Any
 
+from src.backend.dsl.engine.processors._path_safety import (
+    PathTraversalError,
+    validate_path,
+)
 from src.backend.dsl.engine.processors.base import BaseProcessor
 
 if TYPE_CHECKING:
@@ -116,6 +120,13 @@ class MarkitdownExtractProcessor(BaseProcessor):
         source = _resolve_value(exchange, self._source_from)
         if not isinstance(source, str):
             exchange.fail(f"markitdown_extract: {self._source_from!r} не путь (str)")
+            return
+        try:
+            # guard до импорта библиотеки: путь из недоверенного body —
+            # только внутри path-allowlist (иначе чтение произвольного файла ФС)
+            source = validate_path(source)
+        except PathTraversalError as exc:
+            exchange.fail(f"markitdown_extract blocked: {exc}")
             return
         try:
             from markitdown import MarkItDown
@@ -310,6 +321,13 @@ class WhisperTranscribeProcessor(BaseProcessor):
         source = _resolve_value(exchange, self._source_from)
         if not isinstance(source, str):
             exchange.fail(f"whisper_transcribe: {self._source_from!r} не путь (str)")
+            return
+        try:
+            # guard до litellm: путь из недоверенного body — только внутри
+            # path-allowlist (иначе произвольный файл уходит внешнему LLM-API)
+            source = validate_path(source)
+        except PathTraversalError as exc:
+            exchange.fail(f"whisper_transcribe blocked: {exc}")
             return
         try:
             import litellm
