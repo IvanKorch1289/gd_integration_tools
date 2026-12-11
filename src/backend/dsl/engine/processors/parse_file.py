@@ -118,9 +118,11 @@ class ParseFileProcessor(BaseProcessor):
         Пути (Path / path-подобный str: абсолютный или с ``os.sep``)
         проходят ``validate_path`` — allowlist-префиксы + запрет ``..``
         (тот же guard, что в file_watch и fs_directory_scan); иначе шаг
-        читал бы произвольный файл ФС. Str без признаков пути — контент.
-        Размер файла проверяется ДО read_bytes (иначе потолок ловил бы
-        OOM уже случившийся).
+        читал бы произвольный файл ФС. Path-подобная строка, которой
+        НЕТ на диске, трактуется как контент (однострочный csv с '/'
+        в дате — не атака); fail-closed — только для существующих
+        путей вне allowlist. Размер файла проверяется ДО read_bytes
+        (иначе потолок ловил бы OOM уже случившийся).
         """
         if isinstance(source, bytes):
             return source
@@ -133,11 +135,13 @@ class ParseFileProcessor(BaseProcessor):
             if not (os.path.isabs(source) or os.sep in source):
                 # не path-подобная (нет '/' и не абсолютная) — контент
                 return source.encode()
+            path_like = Path(source)
+            if not await asyncio.to_thread(path_like.exists):
+                # path-подобная, но файла нет — контент (csv-дата с '/'):
+                # нечего читать — нечего и блокировать
+                return source.encode()
             safe = validate_path(source)
-            path = Path(safe)
-            if await asyncio.to_thread(path.exists):
-                return await _read_capped(path)
-            return source.encode()
+            return await _read_capped(Path(safe))
         return None
 
     def _parse_sync(self, data: bytes) -> list[dict[str, Any]]:

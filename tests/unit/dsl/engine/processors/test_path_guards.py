@@ -54,12 +54,18 @@ async def test_parse_file_blocks_path_outside_allowlist(
 async def test_parse_file_blocks_traversal(
     monkeypatch: pytest.MonkeyPatch, tmp_path: Any
 ) -> None:
-    """``..`` в пути → fail даже когда база внутри allowlist."""
+    """``..`` в пути к СУЩЕСТВУЮЩЕМУ файлу → fail (несуществующий
+    path-подобный — контент, читать нечего)."""
+    from pathlib import Path as _P
+
     from src.backend.dsl.engine.processors.parse_file import ParseFileProcessor
 
+    secret = _P(str(tmp_path) + "-sibling") / "secret.json"
+    secret.parent.mkdir(exist_ok=True)
+    secret.write_text("{}")
     monkeypatch.setenv("DSL_ALLOWED_PATHS", str(tmp_path))
     proc = ParseFileProcessor(format="json", source_from="body.path")
-    ex = _ex({"path": str(tmp_path / ".." / "secret.json")})
+    ex = _ex({"path": str(tmp_path / ".." / secret.parent.name / "secret.json")})
     await proc.process(ex, _ctx())
     assert ex.status.value == "failed"
     assert "traversal" in (ex.error or "").lower()
@@ -130,17 +136,41 @@ async def test_parse_file_rejects_oversized_input(
 
 @pytest.mark.asyncio
 async def test_parse_file_relative_path_like_blocked(
-    monkeypatch: pytest.MonkeyPatch,
+    monkeypatch: pytest.MonkeyPatch, tmp_path: Any
 ) -> None:
-    """str с os.sep — путь: вне allowlist блокируется (fail-closed)."""
+    """str с os.sep к СУЩЕСТВУЮЩЕМУ файлу вне allowlist — blocked."""
     from src.backend.dsl.engine.processors.parse_file import ParseFileProcessor
 
-    monkeypatch.setenv("DSL_ALLOWED_PATHS", "/nonexistent")
+    outside = tmp_path / "secret.json"
+    outside.write_text("{}")
+    monkeypatch.setenv("DSL_ALLOWED_PATHS", str(tmp_path / "allowed"))
     proc = ParseFileProcessor(format="json", source_from="body.path")
-    ex = _ex({"path": "some/dir/secret.json"})
+    ex = _ex({"path": str(outside)})
     await proc.process(ex, _ctx())
     assert ex.status.value == "failed"
     assert "blocked" in (ex.error or "")
+
+
+@pytest.mark.asyncio
+async def test_parse_file_nonexistent_path_like_is_content(
+    monkeypatch: pytest.MonkeyPatch,
+) -> None:
+    """path-подобная строка, которой НЕТ на диске — контент, не атака.
+
+    «1,2,01/02/2026» (однострочная csv-строка с '/' в дате, без
+    переводов строк) — легитимный контент; после path-эвристики ложно
+    блокировался как путь вне allowlist. Fail-closed остаётся для
+    СУЩЕСТВУЮЩИХ путей вне allowlist.
+    """
+    from src.backend.dsl.engine.processors.parse_file import ParseFileProcessor
+
+    monkeypatch.setenv("DSL_ALLOWED_PATHS", "/nonexistent")
+    proc = ParseFileProcessor(format="csv", source_from="body.data")
+    ex = _ex({"data": "1,2,01/02/2026"})  # однострочный, без \n
+    await proc.process(ex, _ctx())
+    assert ex.status.value != "failed", ex.error
+    # первая строка — header, строк данных нет; важно — не «blocked»
+    assert ex.in_message.body["records"] == []
 
 
 # ── markitdown_extract ──
