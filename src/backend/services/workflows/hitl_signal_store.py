@@ -187,7 +187,7 @@ class InMemoryHitlSignalStore:
             signal.resolved_at = datetime.now(UTC)
             signal.resolved_action = action
             signal.resolved_by = resolved_by
-            event = self._events.get(signal_id)
+            event = self._events.pop(signal_id, None)
         if event is not None:
             event.set()
         return signal
@@ -207,18 +207,22 @@ class InMemoryHitlSignalStore:
         Per ADR-0345 Option A: fail-closed tenant check. If tenant_id
         provided AND signal.tenant_id differs → return False immediately
         (don't wait for event).
+
+        Event не создаётся для несуществующего signal_id: request_id —
+        runtime-ввод, перебор id не должен раздувать ``_events``.
         """
         async with self._lock:
-            event = self._events.setdefault(signal_id, asyncio.Event())
             signal = self._store.get(signal_id)
-            if signal is not None and signal.is_resolved:
+            if signal is None:
+                return False
+            if signal.is_resolved:
                 if tenant_id is not None and signal.tenant_id != tenant_id:
                     return False
                 return True
             # Not resolved yet — check tenant before waiting.
-            if tenant_id is not None:
-                if signal is None or signal.tenant_id != tenant_id:
-                    return False
+            if tenant_id is not None and signal.tenant_id != tenant_id:
+                return False
+            event = self._events.setdefault(signal_id, asyncio.Event())
         try:
             await asyncio.wait_for(event.wait(), timeout=timeout)
         except TimeoutError:

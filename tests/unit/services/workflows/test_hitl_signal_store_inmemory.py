@@ -70,6 +70,29 @@ async def test_wait_for_already_resolved_returns_true_immediately() -> None:
 
 
 @pytest.mark.asyncio
+async def test_wait_for_unknown_id_does_not_grow_events() -> None:
+    """Перебор несуществующих id не раздувает _events навсегда.
+
+    request_id приходит из body: злонамеренный/ошибочный перебор id не
+    должен оставлять Event на каждый запрос (in-memory leak).
+    """
+    store = InMemoryHitlSignalStore()
+    assert await store.wait_for("ghost-1", timeout=0.01) is False
+    assert await store.wait_for("ghost-2", timeout=0.01) is False
+    assert store._events == {}
+
+
+@pytest.mark.asyncio
+async def test_mark_resolved_cleans_up_event() -> None:
+    """Резолв удаляет event: dict не растёт с числом обработанных сигналов."""
+    store = InMemoryHitlSignalStore()
+    await store.put(_signal("s1"))
+    assert "s1" in store._events
+    await store.mark_resolved("s1", action="approve", resolved_by="op")
+    assert store._events == {}
+
+
+@pytest.mark.asyncio
 async def test_list_pending_filters_tenant_and_sorts() -> None:
     store = InMemoryHitlSignalStore()
     # s3 создан «раньше» всех, s2 — из другого тенанта.

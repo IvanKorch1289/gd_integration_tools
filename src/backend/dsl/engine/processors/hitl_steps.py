@@ -168,11 +168,17 @@ class HitlWaitProcessor(BaseProcessor):
         signal = await service.get(request_id)
         action = getattr(signal, "resolved_action", None) if signal else None
         action_value = getattr(action, "value", action)
+        # источник истины для timed_out — итоговое состояние сигнала:
+        # резолв в окне между wait_for и get не даёт противоречия
+        # {approved: true, timed_out: true}
+        finally_resolved = (
+            getattr(signal, "resolved_at", None) is not None if signal else False
+        )
         decision = {
             "approved": bool(action_value == "approve"),
             "action": action_value,
             "resolved_by": getattr(signal, "resolved_by", None) if signal else None,
-            "timed_out": not resolved,
+            "timed_out": not resolved and not finally_resolved,
         }
         self.set_result(exchange, self._to, decision)
 
