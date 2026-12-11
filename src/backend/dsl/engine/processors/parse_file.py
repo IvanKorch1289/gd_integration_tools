@@ -33,8 +33,10 @@ _SUPPORTED = ("csv", "json", "xml", "parquet")
 
 _MAX_INPUT_BYTES: int = 256 * 1024 * 1024
 """Потолок входа (байт): без него гигантский файл = OOM при read_bytes.
-Апгрейд — стриминг по чанкам (csv итеративен; json/xml/parquet парсятся
-целиком — для них лимит единственная защита)."""
+Best-effort: файл, выросший между stat() и read_bytes(), прочитается
+целиком — добьёт post-factum len-чек в process(). Апгрейд — стриминг
+по чанкам (csv итеративен; json/xml/parquet парсятся целиком — для них
+лимит единственная защита)."""
 
 
 async def _read_capped(path: Path) -> bytes:
@@ -85,6 +87,10 @@ class ParseFileProcessor(BaseProcessor):
             return
         except ValueError as exc:
             exchange.fail(f"parse_file: {exc}")
+            return
+        except OSError as exc:
+            # файл исчез между exists()/stat() и read — TOCTOU-окно
+            exchange.fail(f"parse_file: файл недоступен: {exc}")
             return
         if data is not None and len(data) > _MAX_INPUT_BYTES:
             exchange.fail(

@@ -97,6 +97,14 @@ async def test_parse_file_content_string_not_validated(
     assert ex.status.value != "failed", ex.error
     assert ex.in_message.body["records"] == [{"x": 1}]
 
+    # однострочный csv-контент без признаков пути тоже не guard'ится
+    # (первая строка — header, данных нет: важно, что не «blocked»)
+    csv_proc = ParseFileProcessor(format="csv", source_from="body.data")
+    ex2 = _ex({"data": "1,foo"})
+    await csv_proc.process(ex2, _ctx())
+    assert ex2.status.value != "failed", ex2.error
+    assert ex2.in_message.body["records"] == []
+
 
 @pytest.mark.asyncio
 async def test_parse_file_rejects_oversized_input(
@@ -118,14 +126,6 @@ async def test_parse_file_rejects_oversized_input(
     await proc.process(ex, _ctx())
     assert ex.status.value == "failed"
     assert "max" in (ex.error or "").lower()
-
-    # однострочный csv-контент без признаков пути тоже не guard'ится
-    # (первая строка — header, данных нет: важно, что не «blocked»)
-    csv_proc = ParseFileProcessor(format="csv", source_from="body.data")
-    ex2 = _ex({"data": "1,foo"})
-    await csv_proc.process(ex2, _ctx())
-    assert ex2.status.value != "failed", ex2.error
-    assert ex2.in_message.body["records"] == []
 
 
 @pytest.mark.asyncio

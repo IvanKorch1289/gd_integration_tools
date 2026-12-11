@@ -54,6 +54,11 @@ class DlqScanProcessor(BaseProcessor):
                 "svcs_registry (dev/test: InMemoryDLQReader)"
             )
             return
+        except Exception as exc:  # noqa: BLE001 — фабрика упала при инстанцировании
+            exchange.fail(
+                f"dlq_scan: DLQ-reader недоступен: {type(exc).__name__}: {exc}"
+            )
+            return
         try:
             if inspect.iscoroutinefunction(reader.scan):
                 records = await reader.scan(self._queue, limit=self._limit)
