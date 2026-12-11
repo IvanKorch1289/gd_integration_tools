@@ -2217,8 +2217,8 @@ os._exit; CLI-выход через os._exit оставлен как страх�
   2607 файлов, exit 0**; гейт `make check-docstrings MAX_ALLOWED=0`
   каноничен (рэтчет докторов закрыт ранее, drift 2026-09-24 вычищен).
 - **ruff format drift 210 файлов — устарела.** `ruff format --check
-  src tests` → **2444 files already formatted, 0 drift** (читается
-  гейтом read_gates/ruff-format, exit 0).
+  src tests` → **5230 files already formatted (src 2600 + tests 2630),
+  0 drift** (читается гейтом read_gates/ruff-format, exit 0).
 - Остальные позиции раздела 2026-09-23 (object authorization 133,
   X-Tenant-ID header trust, privacy-остатки, mypy budget) — без
   изменений, статус сохранён.

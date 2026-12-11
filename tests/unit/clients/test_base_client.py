@@ -295,6 +295,9 @@ async def test_http_client_retries_until_success(fast_retry: None) -> None:
         assert result["data"] == {"ok": True}
         assert handler.calls == 3
     finally:
+        # точка уступки циклу: purger-таска успевает стартовать,
+        # иначе cancel до первого await даёт RuntimeWarning
+        await asyncio.sleep(0)
         await client.close()
 
 
@@ -310,6 +313,9 @@ async def test_http_client_exhausts_retries_and_raises(fast_retry: None) -> None
         # max_retries (3) + 1 = 4 итоговых попытки
         assert handler.calls == 4
     finally:
+        # точка уступки циклу: purger-таска успевает стартовать,
+        # иначе cancel до первого await даёт RuntimeWarning
+        await asyncio.sleep(0)
         await client.close()
 
 
@@ -326,6 +332,9 @@ async def test_http_client_does_not_retry_on_non_retryable_status(
             await client.make_request(method="GET", url="http://x.test/p")
         assert handler.calls == 1
     finally:
+        # точка уступки циклу: purger-таска успевает стартовать,
+        # иначе cancel до первого await даёт RuntimeWarning
+        await asyncio.sleep(0)
         await client.close()
 
 
@@ -342,6 +351,9 @@ async def test_http_client_circuit_breaker_records_failures(fast_retry: None) ->
         assert client.circuit_breaker is not None
         assert hasattr(client.circuit_breaker, "state")
     finally:
+        # точка уступки циклу: purger-таска успевает стартовать,
+        # иначе cancel до первого await даёт RuntimeWarning
+        await asyncio.sleep(0)
         await client.close()
 
 
@@ -356,6 +368,9 @@ async def test_http_client_circuit_breaker_resets_on_success(fast_retry: None) -
         assert result["status_code"] == 200
         assert client.circuit_breaker.state == "closed"
     finally:
+        # точка уступки циклу: purger-таска успевает стартовать,
+        # иначе cancel до первого await даёт RuntimeWarning
+        await asyncio.sleep(0)
         await client.close()
 
 
@@ -378,6 +393,9 @@ async def test_http_client_circuit_breaker_opens_after_threshold(
                 await client.make_request(method="GET", url="http://x.test/p")
         assert client.circuit_breaker is not None
     finally:
+        # точка уступки циклу: purger-таска успевает стартовать,
+        # иначе cancel до первого await даёт RuntimeWarning
+        await asyncio.sleep(0)
         await client.close()
 
 
@@ -404,6 +422,9 @@ async def test_http_client_passes_custom_headers(fast_retry: None) -> None:
         # default User-Agent тоже выставлен
         assert "user-agent" in captured
     finally:
+        # точка уступки циклу: purger-таска успевает стартовать,
+        # иначе cancel до первого await даёт RuntimeWarning
+        await asyncio.sleep(0)
         await client.close()
 
 
@@ -424,6 +445,9 @@ async def test_http_client_auth_token_sets_authorization(fast_retry: None) -> No
         )
         assert captured.get("authorization") == "Bearer my-token"
     finally:
+        # точка уступки циклу: purger-таска успевает стартовать,
+        # иначе cancel до первого await даёт RuntimeWarning
+        await asyncio.sleep(0)
         await client.close()
 
 
@@ -450,6 +474,7 @@ class TestCircuitBreakerIsolationBetweenTests:
                     await client.make_request(method="GET", url="http://x.test/p")
             assert get_breaker_registry().list_states().get("http_client") == "open"
         finally:
+            await asyncio.sleep(0)
             await client.close()
 
     async def test_then_circuit_is_closed_for_next_test(self, fast_retry: None) -> None:
@@ -459,5 +484,6 @@ class TestCircuitBreakerIsolationBetweenTests:
         try:
             result = await client.make_request(method="GET", url="http://x.test/p")
         finally:
+            await asyncio.sleep(0)
             await client.close()
         assert result["status_code"] == 200
