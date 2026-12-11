@@ -58,11 +58,11 @@ Inline-числа в тексте README могут разойтись с фак
      Проверка актуальности (CI-гейт): `... --check` → exit 1 при расхождении с кодом.
      Правьте код, а не этот блок. -->
 
-**Снимок кода:** `ce4987b37d2e` · сгенерировано 2026-12-11 13:52 UTC
+**Снимок кода:** `8ab708d2b3d7` · сгенерировано 2026-12-11 14:10 UTC
 
 | Метрика | Значение | Источник |
 |---|---:|---|
-| HEAD | `ce4987b37d2e` | `git rev-parse HEAD` |
+| HEAD | `8ab708d2b3d7` | `git rev-parse HEAD` |
 | Actions (после create_app) | 132 | `ActionHandlerRegistry.list_actions()` после `create_app()` (без ASGI lifespan — см. `--json`) |
 | DSL-маршрутов (runtime) после create_app | 0 | `RouteRegistry.list_routes()` после `create_app()` (без ASGI lifespan — см. `--json`) |
 | Плагинов загружено | n/a | манифестов в extensions/: 12 |

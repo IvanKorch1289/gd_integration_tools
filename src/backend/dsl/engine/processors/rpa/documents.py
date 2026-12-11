@@ -34,10 +34,7 @@ _MAX_EXCEL_ROWS = 100_000
 
 
 def _safe_body_path(exchange: Exchange[Any], body: Any, *, label: str) -> str | None:
-    """Провалидировать путь из тела запроса по path-allowlist.
-
-    Единая точка для PDF/Word/Excel-процессоров: путь из тела запроса —
-    недоверенный ввод, capability-гейт ограничивает только факт вызова.
+    """Провалидировать путь из тела запроса (делегат общего ``guarded_path``).
 
     Args:
         exchange: Текущий exchange (при нарушении — ``exchange.fail``).
@@ -48,16 +45,9 @@ def _safe_body_path(exchange: Exchange[Any], body: Any, *, label: str) -> str | 
         Нормализованный абсолютный путь либо ``None`` (exchange помечен failed).
 
     """
-    from src.backend.dsl.engine.processors._path_safety import (
-        PathTraversalError,
-        validate_path,
-    )
+    from src.backend.dsl.engine.processors._path_safety import guarded_path
 
-    try:
-        return validate_path(body)
-    except PathTraversalError as exc:
-        exchange.fail(f"{label} blocked: {exc}")
-        return None
+    return guarded_path(exchange, body, label=label)
 
 
 class PdfReadProcessor(BaseProcessor):

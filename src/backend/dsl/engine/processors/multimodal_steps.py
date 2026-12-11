@@ -14,10 +14,7 @@ from __future__ import annotations
 import re
 from typing import TYPE_CHECKING, Any
 
-from src.backend.dsl.engine.processors._path_safety import (
-    PathTraversalError,
-    validate_path,
-)
+from src.backend.dsl.engine.processors._path_safety import guarded_path
 from src.backend.dsl.engine.processors.base import BaseProcessor
 
 if TYPE_CHECKING:
@@ -61,11 +58,7 @@ def _guarded_image_source(
         return source
     if not source.startswith(("/", "~")) and _B64_RE.fullmatch(source):
         return source
-    try:
-        return validate_path(source)
-    except PathTraversalError as exc:
-        exchange.fail(f"{label} blocked: {exc}")
-        return None
+    return guarded_path(exchange, source, label=label)
 
 
 _EXT_TO_MODALITY = {
@@ -161,12 +154,10 @@ class MarkitdownExtractProcessor(BaseProcessor):
         if not isinstance(source, str):
             exchange.fail(f"markitdown_extract: {self._source_from!r} не путь (str)")
             return
-        try:
-            # guard до импорта библиотеки: путь из недоверенного body —
-            # только внутри path-allowlist (иначе чтение произвольного файла ФС)
-            source = validate_path(source)
-        except PathTraversalError as exc:
-            exchange.fail(f"markitdown_extract blocked: {exc}")
+        # guard до импорта библиотеки: путь из недоверенного body —
+        # только внутри path-allowlist (иначе чтение произвольного файла ФС)
+        source = guarded_path(exchange, source, label="markitdown_extract")
+        if source is None:
             return
         try:
             from markitdown import MarkItDown
@@ -368,12 +359,10 @@ class WhisperTranscribeProcessor(BaseProcessor):
         if not isinstance(source, str):
             exchange.fail(f"whisper_transcribe: {self._source_from!r} не путь (str)")
             return
-        try:
-            # guard до litellm: путь из недоверенного body — только внутри
-            # path-allowlist (иначе произвольный файл уходит внешнему LLM-API)
-            source = validate_path(source)
-        except PathTraversalError as exc:
-            exchange.fail(f"whisper_transcribe blocked: {exc}")
+        # guard до litellm: путь из недоверенного body — только внутри
+        # path-allowlist (иначе произвольный файл уходит внешнему LLM-API)
+        source = guarded_path(exchange, source, label="whisper_transcribe")
+        if source is None:
             return
         try:
             import litellm

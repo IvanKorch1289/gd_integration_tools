@@ -92,6 +92,22 @@ YAML-шаг резолвится лоадером в **метод RouteBuilder**
 4. Каталог/число шагов: `docs/reference/index.md` обновляется гейтом
    (`tests/unit/docs/test_workflow_docs_wave20.py` подскажет).
 
+Как шаг выглядит в YAML (ключ шага = имя метода builder'а):
+
+```yaml
+steps:
+  - normalize_customer: {}      # -> RouteBuilder.normalize_customer(...)
+```
+
+Контрактный тест добавляйте в `tests/unit/dsl/engine/processors/
+test_blueprint_steps.py` — там готовы хелперы `_ex(body)` / `_ctx(**kw)`
+и примеры на каждый шаг (имя теста = поведение).
+
+Feature-flag нужен не каждому шагу: флаги `proc_*` в
+`core/config/features/` — для процессоров с optional-зависимостью
+(pint, webdav4) или повышенным риском; обычные шаги (hitl_*, parse_file,
+format-конвертеры) идут без флага.
+
 После правки:
 
 ```bash

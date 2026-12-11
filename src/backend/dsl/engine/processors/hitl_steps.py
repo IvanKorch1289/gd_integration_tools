@@ -149,16 +149,20 @@ class HitlWaitProcessor(BaseProcessor):
                 "(tenant) — ожидание невозможно"
             )
             return
-        timeout = self._timeout_minutes
+        # работаем в секундах (в сигнале поле тоже секундное) — без
+        # круговой конвертации минуты→секунды→минуты
+        timeout_seconds: float | None = (
+            self._timeout_minutes * 60 if self._timeout_minutes is not None else None
+        )
         timeout_is_legacy = False
-        if timeout is None:
+        if timeout_seconds is None:
             signal_seconds = getattr(signal, "timeout_seconds", None)
             if isinstance(signal_seconds, (int, float)):
-                timeout = float(signal_seconds) / 60
+                timeout_seconds = float(signal_seconds)
             else:
                 # сигнал создан до появления поля timeout_seconds
                 timeout_is_legacy = True
-        if timeout is None:
+        if timeout_seconds is None:
             # без таймаута wait_for(timeout=None) блокирует маршрут навсегда;
             # fail-fast с диагностикой вместо неограниченного ожидания
             detail = (
@@ -170,16 +174,16 @@ class HitlWaitProcessor(BaseProcessor):
             )
             exchange.fail(f"hitl_wait: таймаут не задан — {detail}")
             return
-        if timeout < 0 or not math.isfinite(timeout * 60):
+        if timeout_seconds < 0 or not math.isfinite(timeout_seconds):
             # inf/гигантский таймаут: asyncio.wait_for(timeout=inf) не
             # таймаутится вовсе — вечная блокировка в обход fail-fast
-            # (проверяем секунды: минуты*60 могут переполниться в inf)
+            # (минуты*60 могли переполниться в inf — потому проверка здесь)
             exchange.fail(
-                f"hitl_wait: таймаут {timeout!r} мин невалиден — конечное "
-                "неотрицательное число"
+                f"hitl_wait: таймаут {self._timeout_minutes!r} мин невалиден — "
+                "конечное неотрицательное число"
             )
             return
-        resolved = await service.wait_for(request_id, timeout=timeout * 60)
+        resolved = await service.wait_for(request_id, timeout=timeout_seconds)
         signal = await service.get(request_id)
         action = getattr(signal, "resolved_action", None) if signal else None
         action_value = getattr(action, "value", action)

@@ -16,8 +16,12 @@ from __future__ import annotations
 import os
 import tempfile
 from pathlib import Path
+from typing import TYPE_CHECKING, Any
 
-__all__ = ("PathTraversalError", "is_path_allowed", "validate_path")
+if TYPE_CHECKING:
+    from src.backend.dsl.engine.exchange import Exchange
+
+__all__ = ("PathTraversalError", "guarded_path", "is_path_allowed", "validate_path")
 
 
 class PathTraversalError(ValueError):
@@ -133,3 +137,27 @@ def is_path_allowed(path: str) -> bool:
     except PathTraversalError:
         return False
     return True
+
+
+def guarded_path(exchange: Exchange[Any], raw: Any, *, label: str) -> str | None:
+    """Провалидировать путь из недоверенного ввода; при нарушении — ``exchange.fail``.
+
+    Единая точка конвенции ``f"{label} blocked: ..."`` для файловых
+    процессоров (pdf/word/excel, markitdown, whisper, clip/blip2): путь
+    из body — недоверенный ввод, capability-гейт ограничивает только факт
+    вызова.
+
+    Args:
+        exchange: Текущий exchange (при нарушении помечается failed).
+        raw: Значение из body (ожидается str-путь).
+        label: Префикс сообщения об ошибке (имя процессора).
+
+    Returns:
+        Нормализованный абсолютный путь либо ``None`` (exchange failed).
+
+    """
+    try:
+        return validate_path(raw)
+    except PathTraversalError as exc:
+        exchange.fail(f"{label} blocked: {exc}")
+        return None

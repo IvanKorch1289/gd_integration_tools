@@ -56,7 +56,7 @@ def _builtin_markdown_extensions() -> frozenset[str]:
 
 
 class EncodingsMixin:
-    """Text encodings (Base64, URL, HTML, Markdown) для FormatConvertProcessor. extraction."""
+    """Text encodings (Base64, URL, HTML, Markdown) для FormatConvertProcessor."""
 
     __slots__ = ()
 
