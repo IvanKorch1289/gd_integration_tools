@@ -1,10 +1,11 @@
 """Multi-tenancy — TenantContext + RLS + Redis prefix (G1).
 
-Tenant resolver (``TenantMiddleware``) устанавливает
-``TenantContext.current``: аутентифицированный tenant приоритетен, header
+Tenant resolver (``TenantMiddleware``) устанавливает контекст, доступный
+через :func:`current_tenant`: аутентифицированный tenant приоритетен, header
 ``X-Tenant-ID`` доверен только без аутентификации (расхождение с
-аутентифицированным tenant — 403). Все нижележащие слои (DB, Redis, logs,
-metrics) используют контекст для изоляции.
+аутентифицированным tenant — 403, если на principal не объявлена явная
+impersonation-capability). Все нижележащие слои (DB, Redis, logs, metrics)
+используют контекст для изоляции.
 
 Канонический тип контекста — :class:`src.backend.core.tenancy.context.TenantContext`
 (единый источник правды, аудит Z-07). В ContextVar кладётся **только** он:
