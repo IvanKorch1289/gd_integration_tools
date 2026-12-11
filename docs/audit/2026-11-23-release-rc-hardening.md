@@ -2745,3 +2745,71 @@ module-whitelist, что и ``call_function`` (strict-режим prod/staging).
 (clients/deploy/docs/lsp/top_mcp) — без изменений, состав как на базе.
 Регенерированы ``.baselines/{high_cardinality,optional_tenant}``
 (line-drift observability.py после волны 7).
+
+## Волна улучшений 10: безопасность нового кода процессоров (2026-12-11)
+
+Раунд-2 анализа (3 read-агента + верификация): топ-находки — path-
+traversal в файловых шагах, HITL-таймаут/tenant, мёртвый ``doc_id_from``,
+markdown-preset как import-примитив. Worktree ``/tmp/wt_plan10``, ветка
+``plan/improvements-wave-10``, база ``e7185a9ae``.
+
+### 1) SHA до / после
+
+| | SHA |
+|---|---|
+| ``master`` до | ``e7185a9ae`` |
+| ``plan/improvements-wave-10`` | 7 коммитов: ``b75cdd3b2`` … ``f673cd412`` |
+| ``master`` после | fast-forward до вершины ветки |
+
+### 2) Что сделано
+
+| Коммит | Содержание |
+|---|---|
+| ``b75cdd3b2`` | path-allowlist guard (``validate_path``) в ``parse_file`` (Path-ветка + str-path-ветка; контент-строки json/xml/csv — не guard'ятся), ``markitdown_extract``, ``whisper_transcribe`` — до lazy-импорта библиотек; тесты ``test_path_guards.py`` |
+| ``b668d65cb`` | ``HitlPendingSignal.timeout_seconds`` (round-trip to_dict/from_dict); ``hitl_request`` пишет таймаут в сигнал (общий exchange-property удалён — коллизия двух request + потеря в async-сценарии); ``hitl_wait``: таймаут из аргумента → сигнала → иначе fail-fast (вместо ``wait_for(timeout=None)`` = вечная блокировка); ``hitl_service.wait_for`` нормализует пустой ambient-tenant в no-filter (семантика ``get()``; раньше мгновенный False от mismatch маскировался под таймаут) |
+| ``9ce0e2e8a`` | ``es_index``: цепочка разрешения ``id → doc_id → doc_id_from`` (раньше ``doc_id_from`` не читался — ES генерил ``_id``, дубли при переиндексации) |
+| ``e658cec1f`` | ``markdown_to_html`` preset — только встроенные ``markdown.extensions`` (pkgutil, ``lru_cache``-frozenset); иначе ValueError (markdown импортирует extension-модуль по имени — тот же класс риска, что protobuf ``message_class``) |
+| ``885206850`` | метрики README (line-drift) |
+| ``24afa96b7`` | MINOR ревью: parse_file path-эвристика (``os.sep``/абсолютность); guard ``clip_embed``/``blip2_caption`` (http/b64 — как есть, путь — allowlist; litellm кодирует локальные пути в base64); ``hitl_wait`` разделяет «сигнал не найден» и «таймаут не задан»; docstring markitdown (URL блокируется — SSRF) |
+| ``f673cd412`` | ruff format + метрики (26430 тестов) |
+
+### 3) Тесты и коды выхода
+
+- RED→GREEN на каждом фиксе (traversal /etc/passwd + ``..``, timeout в
+  сигнале, fail-fast без таймаута, tenant ""→no-filter, ``doc_id_from``,
+  unknown preset). Серии: processors+workflows — **2882 passed / 0
+  failed**; ``dsl`` blueprints/hitl/format_convert — зелёные.
+- Гейты read_gates — **14/14**; mypy (6 изменённых модулей) — 0;
+  D281-рэтчет — 30 passed.
+
+### 4) Влияние на безопасность
+
+- Произвольное чтение ФС закрыто в 5 шагах (parse_file, markitdown,
+  whisper, clip, blip2): путь из body — только внутри
+  ``DSL_ALLOWED_PATHS`` (запрет ``..``, symlink-resolve внутри allowlist).
+- whisper/clip/blip2: произвольный файл больше не уходит внешнему
+  LLM-API (litellm b64-кодирует локальные пути).
+- markdown-preset: import-примитив в обход module-whitelist закрыт.
+- HITL: вечная блокировка маршрута и ложный «таймаут» при пустом
+  ambient-tenant устранены; fail-closed сохранён.
+
+### 5) Независимое ревью
+
+MAJOR — **0**; MINOR-1…6 закрыты ``24afa96b7``. Верификации ревьюера:
+guard до ``open()``/``convert()``; ``hitl_timeout_seconds`` больше нигде
+не читается; ``cdc_to_search_index.yaml`` использует ``id:`` — приоритет
+не сломан; to_spec round-trip ``doc_id_from``; рабочие пресеты
+(``extra``/``toc``) входят в builtin.
+
+### 6) Что не проверено и почему
+
+- happy-path markitdown/whisper/clip/blip2 с реальными библиотеками —
+  litellm/markitdown вне venv (import-fail ветки покрыты, guard — до
+  импорта). Потолок ``clip/blip2``: короткое имя без ``/`` (не b64, не
+  URL) пропускается — litellm сам не найдёт файл относительно cwd.
+
+### 7) План откката
+
+``git revert`` диапазона ``e7185a9ae..f673cd412``; отдельные фиксы
+независимы (каждый — атомарный коммит). ``hitl_timeout_seconds``
+property возвращается вместе с ``b668d65cb``.
