@@ -1,20 +1,24 @@
 """Converters / format / data-quality / transform-helpers миксин.
 
-**Реализовано в Stage 2.1 PoC (5 методов):**
+**Реализовано (6 методов):**
 - :meth:`ConvertersMixin.hash` — SHA-256/MD5/SHA-1/etc.
+- :meth:`ConvertersMixin.geoip` — GeoIP lookup.
 - :meth:`ConvertersMixin.encrypt` / :meth:`ConvertersMixin.decrypt` — Fernet AES.
 - :meth:`ConvertersMixin.compress` / :meth:`ConvertersMixin.decompress` —
   gzip/zlib/brotli.
 
-**Planned для Stage 2.1 продолжения (НЕ реализовано):**
-- convert / convert_units / parse_ics (jsonpath/ics_calendar — в utils_mixin) / regex
+Формат-конвертеры (json/csv/xml/yaml/excel/parquet/msgpack/toml/ini/
+base64/url/html/markdown/avro/protobuf/jsonl и др.) живут отдельным
+миксином :class:`FormatConvertersMixin` (``converters_mixin.py``).
+
+**Planned (НЕ реализовано):**
+- convert / convert_units / regex
 - render_template / format_text / pdf_* / word_* / excel_* / ocr
 - image_resize / archive / dq_check / export / web_search
-- markdown_to_html / html_to_markdown / avro_* / protobuf_* / toml_* / jsonl_*
 - polars_* / dask_compute / duckdb_query
 - transform helpers: as_ / pick / drop / merge / batch_window / deduplicate /
   debounce / batch_by_field / poll_and_aggregate / filter_dispatch /
-  cache_response (geoip реализован выше)
+  cache_response
 
 Stateless — см. контракт в ``base.py``.
 """

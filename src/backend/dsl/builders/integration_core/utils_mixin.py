@@ -435,25 +435,6 @@ class UtilsMixin:
             default=default,
         )
 
-    def ics_calendar(
-        self, mode: str, *, source: str = "body", to: str = "body.events"
-    ) -> RouteBuilder:
-        """Parse/render iCalendar (RFC 5545) data.
-
-        Args:
-            mode: ``"parse"`` (ICS bytes → events) or ``"render"`` (events → ICS bytes).
-            source: Source dotted-path.
-            to: Destination dotted-path.
-
-        """
-        return self._add_lazy(  # type: ignore[attr-defined]
-            "src.backend.dsl.engine.processors.ics_calendar",
-            "IcsCalendarProcessor",
-            mode=mode,
-            source=source,
-            to=to,
-        )
-
     def send_via_sink(
         self,
         sink_id: str,

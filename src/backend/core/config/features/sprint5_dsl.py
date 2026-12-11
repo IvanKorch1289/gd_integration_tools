@@ -13,7 +13,6 @@ DSL+Workflow:
 - ``proc_pdf_template``
 - ``proc_ldap_query``
 - ``proc_webdav``
-- ``proc_ics_calendar``
 - ``proc_unit_conversion``
 - ``proc_geo``
 - ``proc_rate_convert``
@@ -100,12 +99,6 @@ class Sprint5DSLFlags(BaseSettings):
         default=True,
         title="WebDavProcessor (webdav4 upload/download)",
         description=("Активирует WebDavProcessor — file операции через WebDAV."),
-    )
-
-    proc_ics_calendar: bool = Field(
-        default=True,
-        title="IcsCalendarProcessor (ics.py calendar parse/render)",
-        description=("Активирует IcsCalendarProcessor — iCalendar parsing/rendering."),
     )
 
     proc_unit_conversion: bool = Field(

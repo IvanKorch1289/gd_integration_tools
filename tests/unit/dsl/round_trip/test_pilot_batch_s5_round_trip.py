@@ -3,8 +3,7 @@
 Покрывает реально реализованные: ``webhook_verify`` (security),
 ``jsonpath`` (utils_mixin). ``convert_units`` / ``parse_ics`` из
 первоначального плана НЕ реализованы (процессоров нет — Planned в
-converters.py); ``ics_calendar`` указывает на несуществующий модуль —
-мёртвый метод, отдельная задача.
+converters.py).
 """
 
 from __future__ import annotations

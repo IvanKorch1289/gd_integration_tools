@@ -335,13 +335,12 @@ rpa-windows = [
 http3 = [
     "aioquic>=1.1.0,<2.0.0",
 ]
-# Sprint 5 — DSL pilot batch: JsonPath / UnitConversion / IcsCalendar.
-# Все три зависимости pure-Python (без C-extensions) и совместимы с Python 3.14.
+# Sprint 5 — DSL pilot batch: JsonPath / UnitConversion.
+# Зависимости pure-Python (без C-extensions), совместимы с Python 3.14.
 # Lazy-import внутри процессоров — установка extra нужна только при реальном использовании.
 dsl-extras = [
     "jsonpath-ng>=1.6.0,<2.0.0",
     "pint>=0.24.0,<1.0.0",
-    "icalendar>=5.0.0,<8.0.0",  # S44 W12b: widened <7.0.0 -> <8.0.0 to allow icalendar 7.2.x (dependabot #126)
 ]
 # S169: analytics pipeline libs. Moved from [project.dependencies] to
 # optional-dependencies — install with `pip install -e ".[analytics]"`.

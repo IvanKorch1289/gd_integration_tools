@@ -1,4 +1,4 @@
-"""12 banking-domain unit-тестов для DSL-процессоров.
+"""11 banking-domain unit-тестов для DSL-процессоров.
 
 Покрытие banking-namespace ≥85%:
 
@@ -11,9 +11,8 @@
 7. ``regex_extractor`` — извлечение account_number / IBAN.
 8. ``jsonpath`` — выборка транзакций из bank statement JSON.
 9. ``unit_conversion`` — конвертация валют/единиц (через pint).
-10. ``ics_calendar`` — расписание платежей.
-11. ``webdav`` — загрузка/выгрузка документов на DMS (mock).
-12. ``geo`` — геокодинг адреса клиента (через geopy).
+10. ``webdav`` — загрузка/выгрузка документов на DMS (mock).
+11. ``geo`` — геокодинг адреса клиента (через geopy).
 """
 
 from __future__ import annotations
@@ -339,49 +338,7 @@ async def test_banking_unit_conversion_meter_to_foot(
     assert 327 < feet < 329
 
 
-# ──────────────────────────── 10. ics_calendar ────────────────────────────
-
-
-@pytest.mark.asyncio
-async def test_banking_ics_calendar_payment_schedule(
-    monkeypatch: pytest.MonkeyPatch,
-) -> None:
-    """ICS calendar: render расписания платежей в iCalendar."""
-    pytest.importorskip("icalendar")
-    # D-WALKNESS-007 fix: ``ics_calendar`` модуль НЕ реализован в
-    # production (есть только dotted-string упоминание в
-    # integration_core/utils_mixin.py:388). Тест test'ировал фичу,
-    # которой нет в коде. Skip'аем через importorskip — тест остаётся
-    # как regression-block на будущее.
-    pytest.importorskip("src.backend.dsl.engine.processors.ics_calendar")
-    from src.backend.core.config.features import feature_flags
-    from src.backend.dsl.engine.processors.ics_calendar import IcsCalendarProcessor
-
-    monkeypatch.setattr(feature_flags, "proc_ics_calendar", True)
-
-    proc = IcsCalendarProcessor(mode="render", source="body.events", to="body.ics")
-    exchange = _make_exchange(
-        body={
-            "events": [
-                {
-                    "uid": "payment-001",
-                    "summary": "Платёж по кредиту 12345",
-                    "dtstart": "2026-06-01T10:00:00",
-                    "dtend": "2026-06-01T10:30:00",
-                }
-            ]
-        }
-    )
-
-    await proc.process(exchange, context=AsyncMock())
-
-    ics = exchange.in_message.body["ics"]
-    text = ics if isinstance(ics, str) else ics.decode("utf-8")
-    assert "BEGIN:VCALENDAR" in text
-    assert "Платёж по кредиту" in text
-
-
-# ──────────────────────────── 11. webdav ────────────────────────────
+# ──────────────────────────── 10. webdav ────────────────────────────
 
 
 @pytest.mark.asyncio
@@ -415,7 +372,7 @@ async def test_banking_webdav_processor_constructs_valid_spec(
     assert "webdav_io" in spec
 
 
-# ──────────────────────────── 12. geo ────────────────────────────
+# ──────────────────────────── 11. geo ────────────────────────────
 
 
 @pytest.mark.asyncio
