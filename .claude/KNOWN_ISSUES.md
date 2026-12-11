@@ -2074,8 +2074,9 @@ falsifiable reference.
    gateway, может подменить tenant-идентичность. Митигируется на границе
    (gateway перезаписывает header из токена). Смена приоритета — отдельное
    security-решение (не делать точечно).
-   **Статус на 2026-12-11**: исправлено (`7806bdf76`, `c894e27cb`) — см.
-   «Re-замер позиций 2026-09-23» в конце файла.
+   **Статус на 2026-12-11**: исправлено (TenantMiddleware — `7806bdf76`,
+   `c894e27cb`; TenantResourceIsolationMiddleware — `5687a1a8d`,
+   `3b77edef1`) — см. «Re-замер позиций 2026-09-23» в конце файла.
 
 6. **Внешние аудиты на Python < 3.14 дают ложные «блокеры компиляции».**
    Аудит-клоны с системным Python 3.12/3.13 сообщают «N модулей не
@@ -2094,6 +2095,8 @@ tests/unit/entrypoints (1176+ passed / 26 failed). Весь остаток — �
 1. **mypy 0→54** — fallout W9-сплитов (storage/s3.py ×8, audit.py ×7,
    jupyter mixins ×11, ingest/scan ×5, ...). Блокирующий гейт
    `type-check-budget` (max 5) красный. Владелец: W9-волна.
+   **Статус на 2026-12-11**: закрыт (`28300fb23`) — см. «Re-замер
+   позиций 2026-09-23» в конце файла.
 2. **ruff format drift: 210 файлов** (G3 FAIL в CURRENT_STATUS,
    114 auto-fixable) — W9/W6 массовые правки без `make format`.
    Владелец: W9/W6 волны; `make format` + ruff --fix закрывают.
@@ -2229,22 +2232,37 @@ os._exit; CLI-выход через os._exit оставлен как страх�
 
 ---
 
-## Re-замер позиций 2026-09-23 (2026-12-11, HEAD a3740c261)
+## Re-замер позиций 2026-09-23 (2026-12-11; код на `8525ada4d`)
 
 Статус позиций раздела «Re-verification 2026-09-23» перепроверен по коду
-(первоначальная редакция этого раздела объявляла privacy закрытым —
-ошибка, исправлена ретро-ревью того же дня).
+(первоначальная редакция этого раздела — на `a3740c261` — объявляла
+privacy закрытым; ошибка исправлена ретро-ревью того же дня).
 
-- **X-Tenant-ID header trust — ИСПРАВЛЕНО** (TenantMiddleware,
-  SECURITY-P0-002, `7806bdf76`, 2026-10-01; TenantResourceIsolationMiddleware,
-  D-4, `c894e27cb`, 2026-10-05): приоритет `AuthContext.metadata
-  ['tenant_id']` → state → header (header доверен только без
-  аутентификации); mismatch аутентифицированного tenant и заголовка —
-  403 + impersonation-контракт; аутентифицированный запрос без tenant —
-  403 (fail-closed). Тесты: `tests/unit/entrypoints/middlewares/
-  test_tenant_auth_precedence_security.py`, `test_tenant_impersonation_*`.
-  Заголовок по-прежнему читают не-авторизационные потребители (ключ
-  rate-limit-бакета, атрибут span'а, whitelist AI-инструментов).
+- **X-Tenant-ID header trust — ИСПРАВЛЕНО.** TenantMiddleware:
+  SECURITY-P0-002 — `7806bdf76` (2026-10-01), привязка tenant для
+  principal без `tenant_id` — F-D1, `c894e27cb` (2026-10-05);
+  TenantResourceIsolationMiddleware — D-4, `5687a1a8d` (2026-10-05),
+  уровень лога — `3b77edef1`. Приоритет `AuthContext.metadata['tenant_id']`
+  → state → header (header доверен только без аутентификации).
+  Поведение:
+  - mismatch tenant'а аутентифицированного principal и заголовка — 403
+    `tenant_mismatch`; исключение — явная impersonation-capability
+    (`metadata['tenant_impersonation']`): effective tenant переключается
+    на target с warning-аудитом;
+  - principal аутентифицирован, tenant не заявлен: с заголовком, отличным
+    от `default`, — 403; без заголовка — tenant `default` (заголовок
+    tenant не расширяет).
+  Тесты: `tests/unit/entrypoints/middlewares/
+  test_tenant_auth_precedence_security.py`,
+  `test_tenant_context_propagation_d1.py`, `test_tenant_impersonation_*`,
+  `test_tenant_resource_isolation.py`, `test_ownership_deny_by_default_d4.py`.
+  Заголовок по-прежнему читают потребители вне авторизации tenant:
+  ключ rate-limit-бакета (`global_ratelimit.py`,
+  `per_protocol_ratelimit.py`), атрибут span'а (`otel_middleware.py`) и
+  whitelist AI-инструментов (`ai_tool_whitelist.py`, order 640 — раньше
+  TenantMiddleware): для principal без tenant в metadata решает allow/deny
+  по сырому заголовку; итог тот же (403), но тело отказа различается —
+  оракул per-tenant whitelist.
 - **Privacy lifecycle — ЧАСТИЧНО** (уточнение пункта 3 выше). Закрыты два
   его остатка: postgres-адаптер — полная реализация (DELETE/anonymize),
   адаптеры принимают `tenant_id` (резолвит orchestrator, ADR-0345
@@ -2255,7 +2273,8 @@ os._exit; CLI-выход через os._exit оставлен как страх�
   `build_anonymize_sql(table)` с дефолтом `tenant_scoped=False`, то есть
   `WHERE entity_id = …` без tenant-фильтра;
   (б) postgres-адаптер fail-closed только при отсутствии tenant; если в
-  таблице нет колонки `tenant_id` — DELETE без tenant-фильтра (warning);
+  таблице нет колонки `tenant_id` — DELETE/анонимизация без tenant-фильтра
+  (warning), результат — SUCCESS;
   (в) qdrant/langmem: tenant-условие добавляется лишь при резолвленном
   tenant (`if resolved_tenant_id`); qdrant без клиента пишет в
   `QdrantClient(":memory:")` и возвращает SUCCESS;
