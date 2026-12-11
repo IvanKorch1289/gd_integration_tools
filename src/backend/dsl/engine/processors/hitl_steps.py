@@ -178,8 +178,10 @@ class HitlWaitProcessor(BaseProcessor):
             # inf/гигантский таймаут: asyncio.wait_for(timeout=inf) не
             # таймаутится вовсе — вечная блокировка в обход fail-fast
             # (минуты*60 могли переполниться в inf — потому проверка здесь)
+            # источник значения может быть signal.timeout_seconds (минут
+            # нет вовсе) — печатаем фактические секунды
             exchange.fail(
-                f"hitl_wait: таймаут {self._timeout_minutes!r} мин невалиден — "
+                f"hitl_wait: таймаут {timeout_seconds!r} с невалиден — "
                 "конечное неотрицательное число"
             )
             return
