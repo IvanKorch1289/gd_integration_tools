@@ -2813,3 +2813,44 @@ guard до ``open()``/``convert()``; ``hitl_timeout_seconds`` больше ни�
 ``git revert`` диапазона ``e7185a9ae..f673cd412``; отдельные фиксы
 независимы (каждый — атомарный коммит). ``hitl_timeout_seconds``
 property возвращается вместе с ``b668d65cb``.
+
+## Волна улучшений 11: инвентарные дрейфы — инвентарь догнал код (2026-12-11)
+
+Раунд-2, продолжение: 4 предсуществующих красных CI-группы (clients/
+deploy/docs/lsp) — «инвентарь отстал от кода», не прод-баги. Worktree
+``/tmp/wt_plan11``, ветка ``plan/improvements-wave-11``, база ``3f1dd0bc1``.
+
+### 1) SHA до / после
+
+| | SHA |
+|---|---|
+| ``master`` до | ``3f1dd0bc1`` |
+| ``plan/improvements-wave-11`` | 3 коммита: ``7f78014c1`` … ``86c748c9a`` |
+| ``master`` после | fast-forward до вершины ветки |
+
+### 2) Что сделано
+
+| Коммит | Содержание |
+|---|---|
+| ``7f78014c1`` | ``test_base_client``: хелпер кладёт готовый ``_LoopContext`` (клиент на ``httpx.MockTransport``) в ``_contexts`` текущего loop — подмена несуществующего ``self.client`` после per-loop рефактора; покрытие retry/circuit-breaker/auth HttpClient восстановлено (16→23 passed) |
+| ``7814fe7b4`` | LSP: ``notify_cascade`` snippet/схема — ``adapters`` (сигнатура builder'а), ``sink_publish`` исключён из фантомов (метод реален, YAML-форма есть); ``test_test_suite_map``: мутации not_run меняют и ``status`` (в карте tests/smoke снова ``run``); ``docs/reference/index.md`` 438→468; KNOWN_ISSUES: re-замер — docstrings 0/2607 и ruff 0 drift, записи 2026-09-23 устарели |
+| ``86c748c9a`` | MINOR ревью: точное число ruff-файлов (5230); ``sleep(0)`` перед ``close()`` — purger-таска стартует до cancel (RuntimeWarning-шум в single-request тестах, не утечка) |
+
+### 3) Тесты и коды выхода
+
+Ранее-красные группы: ``clients`` 23 passed (было 16/23), ``deploy``
+20 passed, ``docs`` 149 passed, ``lsp`` 11 passed — суммарно с базой
+волновых проверок **394 passed / 0 failed**. Гейты read_gates — 14/14.
+
+### 4) Независимое ревью
+
+MAJOR — **0**; верифицировано, что на базе красили 11 тестов (хелпер —
+AttributeError по ``__slots__``), на HEAD все зелёные — волна честно
+чинит инвентарь, не маскирует. MINOR-1/2 закрыты ``86c748c9a``;
+MINOR-3 (третья версия ``step_notify_cascade`` в gd_dsl.yaml + YAML-
+невыражаемость шага) — pre-existing, follow-up.
+
+### 5) План откката
+
+``git revert`` диапазона ``3f1dd0bc1..86c748c9a``; поведение прод-кода
+волной не менялось (тесты/доки/инструменты).
