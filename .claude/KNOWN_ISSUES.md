@@ -2222,3 +2222,23 @@ os._exit; CLI-выход через os._exit оставлен как страх�
 - Остальные позиции раздела 2026-09-23 (object authorization 133,
   X-Tenant-ID header trust, privacy-остатки, mypy budget) — без
   изменений, статус сохранён.
+
+---
+
+## Re-замер позиций 2026-09-23 (2026-12-11, HEAD a3740c261)
+
+Две позиции раздела «Re-verification 2026-09-23» устарели — код их
+закрыл, записи держали открытыми:
+
+- **X-Tenant-ID header trust — ИСПРАВЛЕНО ранее** (TenantMiddleware,
+  SECURITY-P0-002, 2026-10-01): приоритет `AuthContext.metadata
+  ['tenant_id']` → state → header (header доверен только без
+  аутентификации); mismatch аутентифицированного tenant и заголовка —
+  403 + impersonation-контракт (см. docstring
+  `entrypoints/middlewares/tenant.py` с воспроизведением до/после).
+- **Privacy-остатки — ЗАКРЫТО**: postgresql erasure-адаптер полон
+  (`core/privacy/delete_data_subject/_postgres.py`, 215 LOC,
+  DELETE/anonymize, tenant-scoping fail-closed); адаптеры tenant-aware
+  (ADR-0345 Option A — TenantContext резолвится orchestrator'ом).
+- Позиции «Object authorization» и «mypy budget» — актуальны (130
+  lookup'ов без tenant-фильтра; mypy 12 > бюджета 5 — работа продолжается).

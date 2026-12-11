@@ -294,22 +294,16 @@
 ## GAP-WF-4.5. SLA-алертинг workflow не реализован (`SlaTracker` мёртв)
 
 - **Тип**: code (P1). **Owner**: K3 DSL+Workflow.
-- **Статус**: 🟡 ЗАФИКСИРОВАН (волна 20, инвентаризация кластера W5).
-- **Причина**: класс `SlaTracker`
-  (`src/backend/services/workflows/sla_alerting.py`) существует, но **не
-  инстанцируется нигде в `src/`** — ни в `lifespan`, ни в worker'ах, ни в
-  composition root. `WorkflowFacade` принимает `sla_tracker` только как
-  опциональный параметр, а сам фасад в `src/` не создаётся. Email/Slack-
-  эскалация по `soft_limit_seconds` / `hard_limit_seconds` в рантайме не
-  работает.
-- **Шаг (требует владельца)**: зарегистрировать `WorkflowFacade` (+
-  `SlaTracker`) в composition root **либо** удалить класс и опциональный
-  параметр фасада. Документация не может закрыть позицию: отсутствие
-  инстанцирования — следствие неполной интеграции сервисного слоя.
-- **Done**: `SlaTracker` инстанцируется в composition root **или** класс
-  удалён; утверждение в
-  [runbook'е HITL](../runbooks/hitl-stuck-workflow.md) соответствует коду.
-- **Сводка**: [OWNER_TASKS.md](OWNER_TASKS.md) § 8.
+- **Статус**: 🟢 ЗАКРЫТО (2026-11-02, `d06526789` — ADR-0403;
+  метрика `workflow_sla_compliance_total` — `2b6ceb149`, ADR-0408).
+- **Решение**: мёртвый класс `SlaTracker` удалён вместе с
+  эскалационной логикой; контракт заменён измеримым — метрика
+  `workflow_sla_compliance_total` эмитится на каждом терминальном
+  переходе workflow (бюджеты `__sla_hard_limit_s` /
+  `__execution_timeout_s`), см. `core/observability/workflow_sla.py` и
+  `docs/ops/workflow-sla-alerts.md`. Остаток за владельцем: доставить
+  Prometheus-правила алертинга (rule-файлов в репо нет).
+- **Сводка**: [OWNER_TASKS.md](OWNER_TASKS.md) § 8 (актуален).
 
 ---
 
