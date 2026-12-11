@@ -294,16 +294,22 @@
 ## GAP-WF-4.5. SLA-алертинг workflow не реализован (`SlaTracker` мёртв)
 
 - **Тип**: code (P1). **Owner**: K3 DSL+Workflow.
-- **Статус**: 🟢 ЗАКРЫТО (2026-11-02, `d06526789` — ADR-0403;
-  метрика `workflow_sla_compliance_total` — `2b6ceb149`, ADR-0408).
+- **Статус**: 🟢 ЗАКРЫТО (2026-10-30, `d06526789` — ADR-0403;
+  2026-11-02, `2b6ceb149` — ADR-0408).
 - **Решение**: мёртвый класс `SlaTracker` удалён вместе с
-  эскалационной логикой; контракт заменён измеримым — метрика
-  `workflow_sla_compliance_total` эмитится на каждом терминальном
-  переходе workflow (бюджеты `__sla_hard_limit_s` /
-  `__execution_timeout_s`), см. `core/observability/workflow_sla.py` и
-  `docs/ops/workflow-sla-alerts.md`. Остаток за владельцем: доставить
-  Prometheus-правила алертинга (rule-файлов в репо нет).
-- **Сводка**: [OWNER_TASKS.md](OWNER_TASKS.md) § 8 (актуален).
+  эскалационной логикой; контракт заменён измеримым — pg-runner
+  (`infrastructure/workflow/runner.py`, `_record_sla_compliance`) при
+  наличии бюджета времени (маркеры инстанса `__sla_hard_limit_s` /
+  `__execution_timeout_s` → `run_timeout_s` спеки) эмитит
+  `workflow_sla_compliance_total` на завершениях succeeded и failed; при
+  cancel и без бюджета метрика не эмитится. См.
+  `core/observability/workflow_sla.py` и `docs/ops/workflow-sla-alerts.md`.
+  Email/Slack-эскалации по-прежнему нет. Остаток за владельцем: включить
+  поставляемые с helm-чартом Prometheus-правила
+  (`deploy/helm/gd-integration-tools/templates/prometheusrule.yaml`,
+  ADR-0440) — `prometheusRule.enabled` по умолчанию `false`.
+- **Сводка**: [OWNER_TASKS.md](OWNER_TASKS.md) § 8 (формула остатка
+  «rule-файлов в репо нет» устарела — файлы поставляются с 2026-11-10).
 
 ---
 
@@ -361,7 +367,8 @@
 | G10 nav debt — доказательство мёртвости кандидатов (`core/tool_sandbox`, `dsl/audit_versioning`, `dsl/setup`, `entrypoints/email`, `entrypoints/scheduler`): production-импортёров нет, только собственный тест | 📋 в работу |
 | G13 / G12 — статус без изменений | — |
 
-Актуальный статус: **G8 закрыт**; остальные кодовые позиции — G5(a) proto v2,
-G10 nav debt, GAP-WF-4.5 (`SlaTracker`), G12 (app-level OPA/Casbin gateway).
+Актуальный статус: **G8 закрыт**, GAP-WF-4.5 закрыт (см. выше); остальные
+кодовые позиции — G5(a) proto v2, G10 nav debt, G12 (app-level
+OPA/Casbin gateway).
 Инфраструктурные G1/G2/G6/G9 — вне репозитория (CI-runner, prod-стенд,
 брокеры, прод-трафик).

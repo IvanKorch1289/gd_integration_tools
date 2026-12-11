@@ -417,15 +417,20 @@ workflow; для workflow используйте admin-API (см. выше).
 
 ## Не реализовано {#не-реализовано}
 
-* SLA-алертинг **не реализован** (ADR-0403): исполнитель трекинга
+* SLA-эскалация **не реализована** (ADR-0403): исполнитель трекинга
   (`SlaTracker`) и протокол диспетчера (`SlaAlertDispatcher`) удалены как
   мёртвый код — они не инстанцировались нигде в `src/`, поэтому эскалация
   по `soft_limit_seconds` / `hard_limit_seconds` в рантайме не
-  работала. Осталась только чистая оценка SLA (`evaluate_sla`).
+  работала. Вместо эскалации — метрика `workflow_sla_compliance_total`
+  (ADR-0408: pg-runner эмитит её на завершениях succeeded/failed при
+  наличии бюджета времени) и поставляемые с helm-чартом Prometheus-правила
+  (`prometheusrule.yaml`; `prometheusRule.enabled` по умолчанию `false`).
+  Чистая оценка SLA — `evaluate_sla` (вызовов в `src/` нет).
   `WorkflowFacade` больше не принимает `sla_tracker` (остался
   `sla_resolver` — SLA hard-limit как бюджет времени), а сам фасад в `src/`
   пока не создаётся: production-путь старта workflow идёт напрямую через
-  `WorkflowBackend`. Owner-задача: **GAP-WF-4.5** (ADR-0403 §Открытое).
+  `WorkflowBackend`. **GAP-WF-4.5** закрыт в коде; остаток — включить
+  правила алертинга в окружении.
 * `escalate` (`type: escalate`) и downstream-эскалация — объявлены в
   union шагов, но отдельного исполнителя эскалации в проде нет.
 * Audit-события **по шагам** в ClickHouse/Redis не пишутся: middleware

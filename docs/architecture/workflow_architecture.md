@@ -60,7 +60,7 @@ BPMN-импортёр и Python-builder (`gateway_xor`/`gateway_and`/`gateway_or
 |---|---|
 | `hitl_service.py` + `hitl_signal_store*.py` | Pending-сигналы HITL (in-memory / Redis), resolve, pub/sub. |
 | `facade.py` | `WorkflowFacade` — запуск/сигнал/отмена workflow. |
-| `sla_alerting.py` | `SlaPolicy` / `SlaTracker` — **трекер нигде не инстанцируется** (см. ниже). |
+| `sla_alerting.py` | `SlaBreachRecord`, чистая оценка `evaluate_sla` (вызовов в `src/` нет); `SlaTracker` удалён (ADR-0403). |
 | `saga_history.py` | Timeline saga-компенсаций для admin-API. |
 | `cost_estimator.py`, `template_registry.py` | Оценка стоимости и шаблоны workflow. |
 
@@ -91,9 +91,11 @@ BPMN-импортёр и Python-builder (`gateway_xor`/`gateway_and`/`gateway_or
 
 ## Не реализовано (owner-задачи)
 
-* `SlaTracker` (`services/workflows/sla_alerting.py`) — класс есть,
-  инстанцирования нет: SLA-алертинг и email/Slack-эскалация в рантайме
-  не работают. Owner: K3 DSL+Workflow (GAP-WF-4.5).
+* SLA-эскалация (email/Slack) — `SlaTracker` удалён как мёртвый код
+  (ADR-0403); вместо неё метрика `workflow_sla_compliance_total`
+  (ADR-0408) и Prometheus-правила helm-чарта (`prometheusRule.enabled`, по
+  умолчанию `false`). Остаток — включить правила в окружении.
+  GAP-WF-4.5 закрыт в коде.
 * Step-level audit-события (по шагам) — не эмитятся ни в ClickHouse, ни
   в Redis. `StepAuditMiddleware`
   (`infrastructure/workflow/middlewares/step_audit.py`) существует, но не
