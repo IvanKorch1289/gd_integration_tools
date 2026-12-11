@@ -176,7 +176,9 @@
   `docs/ops/workflow-sla-alerts.md`), runbook `docs/runbooks/hitl-stuck-workflow.md`
   переписан под фактическую семантику.
 * **Осталось владельцу.** ⚙️ инженерно: включить `prometheusRule.enabled`
-  (по умолчанию `false`) и настроить маршрутизацию алерта.
+  (по умолчанию `false`) и настроить маршрутизацию алерта. ⚙️ в коде:
+  слепая зона метрики — при падении runner'а с неожиданным исключением
+  (`_execute_one`) инстанс помечается failed без оценки SLA.
 
 ## 9. Step-level audit-события workflow
 

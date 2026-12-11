@@ -19,6 +19,9 @@ Labels ограничены уровнем/статусом: `workflow_id`, `ten
 
 Эмиссия происходит в pg-runner runner'е
 (`src/backend/infrastructure/workflow/runner.py`, `_record_sla_compliance`).
+Уровень определяется только временем относительно бюджета
+(`elapsed >= hard_limit` → `hard`) и не зависит от статуса: workflow,
+завершившийся `succeeded` с опозданием, тоже даёт `hard`.
 Метрика **не** эмитится: при cancel; без бюджета времени; когда runner
 падает с неожиданным исключением (`_execute_one` помечает инстанс `failed`
 без оценки SLA — такое нарушение бюджета в метрике не видно). Счётчики
@@ -158,7 +161,9 @@ helm upgrade --install gd deploy/helm/gd-integration-tools \
 `prometheus/rules/workflow-sla.yml` и подключить в `prometheus.yml`
 (`rule_files`). Альтернатива — отрендерить правила через реестр
 приложения (`PrometheusAlertManager`,
-`src/backend/infrastructure/observability/prometheus_alerting.py`):
+`src/backend/infrastructure/observability/prometheus_alerting.py`); путь
+отличается от helm-набора параметрами — `interval: 30s` и `for: 5m` для
+всех алертов (`render_rules_yaml`):
 
 ```python
 from src.backend.infrastructure.observability.prometheus_alerting import (
@@ -196,10 +201,12 @@ workflow_dlq_publish_total{status="published"} 3.0
 
 ## Что делать при срабатывании
 
-1. `WorkflowSlaHardBreach` — найти workflow'и в статусе `failed` с
-   ошибкой `max_attempts exceeded` (admin-API
-   `/api/v1/admin/workflows/<wf_id>`), разобрать их в DLQ (transport
-   `workflow`), починить первопричину шага.
+1. `WorkflowSlaHardBreach` — найти workflow'и, превысившие бюджет:
+   со статусом `failed` и ошибкой `max_attempts exceeded` — по DLQ-записи
+   (transport `workflow`); завершившиеся `succeeded`, но не уложившиеся в
+   бюджет, — по времени инстанса (admin-API
+   `/api/v1/admin/workflows/<wf_id>`). Починить первопричину шага либо
+   пересмотреть бюджет.
 2. `WorkflowSlaSoftBreach` — workflow'и близки к бюджету: проверить
    задержки внешних зависимостей; если workflow ждёт сигнал (HITL) — см.
    runbook [hitl-stuck-workflow.md](../runbooks/hitl-stuck-workflow.md).
