@@ -2286,3 +2286,48 @@ privacy закрытым; ошибка исправлена ретро-ревь�
 - **Object authorization — открыто**: 130 lookup'ов без tenant-фильтра.
 - **mypy budget — закрыт** (`28300fb23`): 1 ошибка при бюджете 5, гейт
   зелёный.
+
+## orjson: критические уязвимости без патча (2026-12-11)
+
+**Статус: ОТКРЫТО; блокирует release-RC.** `orjson==3.12.0` — прямая
+зависимость (`pyproject.toml`: `orjson>=3.11.8,<4.0.0`). Патча нет:
+затронуты 3.13.0, все 3.12.x/3.11.x и минимум с 3.10.6 — даунгрейд не
+помогает; maintainer не ответил. Источники: OSV/GHSA (запрос 2026-12-11),
+разбор Trail of Bits (2026-12-10):
+<https://blog.trailofbits.com/2026/12/10/unpatched-critical-vulnerabilities-in-orjson/>.
+
+| CVE (PYSEC) | Механизм | Последствие |
+|---|---|---|
+| CVE-2026-111182 (2026-4403) | `orjson.loads` кэширует ключи по 64-битному хешу без сверки строк; кэш живёт между вызовами в worker'е | подмена/перезапись поля в разбираемом JSON, в том числе в последующих запросах — вплоть до обхода авторизации |
+| CVE-2026-111186 (2026-4404) | `orjson.dumps`: в list/tuple строки съедают место под следующие числа | heap buffer overflow: падение, утечка данных чужого запроса, возможен RCE |
+| CVE-2026-111189 (2026-4405) | `orjson.loads` по освобождённому memoryview | use-after-free |
+| CVE-2026-120506 (2026-4406) | `orjson.dumps`: вложенные массивы исчерпывают место под закрывающие скобки | запись за границей буфера, повреждение кучи |
+
+В статье Trail of Bits назван также CVE-2026-120505; в ответе OSV для
+3.12.0 его нет.
+
+Экспозиция в проекте (замер по `80028f437`): `orjson` —
+`default_response_class` REST-слоя
+(`src/backend/plugins/composition/app_factory.py`); 75 вызовов
+`orjson.loads` и 89 `orjson.dumps` в 102 модулях `src/backend`. Прямо на
+пути недоверенного ввода:
+
+- `entrypoints/webhook/handler.py` — `orjson.loads(raw_body)` тела
+  webhook-запроса (CVE-2026-111182);
+- канонизация подписи — `infrastructure/security/signatures.py`,
+  `dsl/engine/processors/webhook_signature.py` (CVE-2026-111186,
+  CVE-2026-120506);
+- все JSON-ответы REST — через `ORJSONResponse` (те же два CVE).
+
+`make cve-gate` красный: 34 advisory — filelock 30 (закрывается версией
+>= 4.3.0) и orjson 4 (см. выше). Разбор с доказательствами —
+`docs/audit/2026-11-23-release-rc-hardening.md`, разделы «Самопроверка
+после волн 14–17» и «orjson: критические уязвимости без патча».
+
+Что не сделано: код и зависимости не менялись. Путь закрытия — решение
+владельца: stdlib `json` на границе доверия (парсинг недоверенного ввода,
+`default_response_class`, канонизация подписи — после побайтовой сверки
+формы); полная замена orjson на stdlib `json` или `jiter`; форк
+`meteorjson` с `exclude-dependencies` (новая сторонняя зависимость).
+Транзитивно orjson требуется пакетам chromadb, dspy, gd-advanced-tools,
+langgraph-sdk, langsmith — при любом пути, кроме шима, останется в lock.
