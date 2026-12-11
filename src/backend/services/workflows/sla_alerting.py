@@ -12,12 +12,15 @@
 Состояние (ADR-0408)
 -----------------------------------
 **Gap GAP-WF-4.5 закрыт метрикой + alert-рулом.** Метрика больше не
-мёртвая: pg-runner runner' (``infrastructure/workflow/runner.py``)
-оценивает SLA каждого терминального перехода workflow'а по бюджету
-времени (``__execution_timeout_s`` = SLA hard-limit, ADR-0396) и
-инкрементит ``workflow_sla_compliance_total{level}``. Правило алерта
-(Prometheus/alertmanager) — ``docs/ops/workflow-sla-alerts.md``; порог
-нарушения — из настроек SLO роутов (``route.toml::slo``).
+мёртвая: pg-runner (``infrastructure/workflow/runner.py``) при наличии
+бюджета времени (``__sla_hard_limit_s`` → ``__execution_timeout_s`` =
+SLA hard-limit, ADR-0396 → ``run_timeout_s`` спеки) оценивает SLA на
+завершениях workflow'а ``succeeded``/``failed`` (cancel и падение runner'а
+с неожиданным исключением не оцениваются) и инкрементит
+``workflow_sla_compliance_total{level}``. Правила алерта поставляются с
+helm-чартом (ADR-0440); их копия и разбор срабатываний —
+``docs/ops/workflow-sla-alerts.md``; порог нарушения — из настроек SLO
+роутов (``route.toml::slo``).
 
 Что по-прежнему **не реализовано**: автоматическая эскалация
 (email/Slack) — канала эскалации в репозитории нет. Уведомление об SLA
@@ -26,7 +29,7 @@
 Исполнитель трекинга (``SlaTracker``) и протокол диспетчера
 (``SlaAlertDispatcher``) остались удалёнными как мёртвый код (ADR-0403) —
 оценка SLA не требует фонового трекера, потому что выполняется в точке
-терминального перехода workflow'а.
+завершения workflow'а.
 """
 
 from __future__ import annotations
