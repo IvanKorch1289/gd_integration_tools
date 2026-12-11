@@ -141,17 +141,15 @@ async def test_dlq_scan_requires_registered_reader(
     from src.backend.core import svcs_registry
     from src.backend.dsl.engine.processors.dlq_scan import DlqScanProcessor
 
-    saved = (
-        dict(svcs_registry._factories) if hasattr(svcs_registry, "_factories") else {}
-    )
-    monkeypatch.setattr(svcs_registry, "has_service", lambda key: False)
+    def _no_reader(key: object) -> object:
+        raise KeyError(str(key))
+
+    monkeypatch.setattr(svcs_registry, "get_service", _no_reader)
     proc = DlqScanProcessor(queue="orders.dlq")
     ex = _ex({})
     await proc.process(ex, _ctx())
     assert ex.status.value == "failed"
     assert "dlq_reader" in (ex.error or "")
-    if saved and hasattr(svcs_registry, "_factories"):
-        svcs_registry._factories.update(saved)
 
 
 @pytest.mark.asyncio
@@ -165,7 +163,6 @@ async def test_dlq_scan_reads_records(monkeypatch: pytest.MonkeyPatch) -> None:
         ) -> list[dict[str, Any]]:
             return [{"dlq_id": "1", "queue": queue, "limit": limit}]
 
-    monkeypatch.setattr(svcs_registry, "has_service", lambda key: True)
     monkeypatch.setattr(svcs_registry, "get_service", lambda key: _Reader())
     proc = DlqScanProcessor(queue="orders.dlq", limit=5)
     ex = _ex({})
@@ -173,6 +170,49 @@ async def test_dlq_scan_reads_records(monkeypatch: pytest.MonkeyPatch) -> None:
     assert ex.in_message.body["batch"] == [
         {"dlq_id": "1", "queue": "orders.dlq", "limit": 5}
     ]
+
+
+@pytest.mark.asyncio
+async def test_dlq_scan_supports_sync_reader(monkeypatch: pytest.MonkeyPatch) -> None:
+    """Sync-ридер (scan → list) не роняет маршрут TypeError'ом.
+
+    ``await list`` — TypeError; раньше это падало без exchange.fail.
+    """
+    from src.backend.core import svcs_registry
+    from src.backend.dsl.engine.processors.dlq_scan import DlqScanProcessor
+
+    class _SyncReader:
+        def scan(self, queue: str, limit: int | None = None) -> list[dict[str, Any]]:
+            return [{"dlq_id": "9", "queue": queue, "sync": True}]
+
+    monkeypatch.setattr(svcs_registry, "get_service", lambda key: _SyncReader())
+    proc = DlqScanProcessor(queue="orders.dlq")
+    ex = _ex({})
+    await proc.process(ex, _ctx())
+    assert ex.status.value != "failed", ex.error
+    assert ex.in_message.body["batch"] == [
+        {"dlq_id": "9", "queue": "orders.dlq", "sync": True}
+    ]
+
+
+@pytest.mark.asyncio
+async def test_dlq_scan_reader_error_fails_exchange(
+    monkeypatch: pytest.MonkeyPatch,
+) -> None:
+    """Исключение reader'а — exchange.fail с контекстом, не падение маршрута."""
+    from src.backend.core import svcs_registry
+    from src.backend.dsl.engine.processors.dlq_scan import DlqScanProcessor
+
+    class _BrokenReader:
+        async def scan(self, queue: str, limit: int | None = None) -> list[Any]:
+            raise RuntimeError("backend lost")
+
+    monkeypatch.setattr(svcs_registry, "get_service", lambda key: _BrokenReader())
+    proc = DlqScanProcessor(queue="orders.dlq")
+    ex = _ex({})
+    await proc.process(ex, _ctx())
+    assert ex.status.value == "failed"
+    assert "backend lost" in (ex.error or "")
 
 
 # ── hitl_request / hitl_wait ──
@@ -411,6 +451,59 @@ async def test_hitl_wait_unknown_signal_fails_distinctly() -> None:
 
 
 @pytest.mark.asyncio
+async def test_hitl_wait_no_contradictory_verdict_on_race() -> None:
+    """Резолв между wait_for и get не даёт {approved: true, timed_out: true}.
+
+    Race: оператор approves в момент, когда wait_for уже вернул False —
+    вердикт обязан опираться на итоговое состояние сигнала.
+    """
+    from src.backend.dsl.engine.processors.hitl_steps import HitlWaitProcessor
+
+    class _RaceService(_FakeHitlService):
+        """wait_for возвращает False, но к моменту get сигнал уже resolved."""
+
+        def __init__(self) -> None:
+            super().__init__()
+            self._waited = False
+
+        async def wait_for(
+            self,
+            signal_id: str,
+            *,
+            timeout: float | None = None,
+            tenant_id: str | None = None,
+        ) -> bool:
+            self._waited = True
+            # сигнал резолвится «между» вызовами
+            sig = self.signals[signal_id]
+            sig.resolved_at = object()
+            sig.resolved_action = "approve"
+            sig.resolved_by = "op"
+            return False  # wait_for этого не увидел
+
+    service = _RaceService()
+    service.signals["sig-1"] = type(
+        "S",
+        (),
+        {
+            "resolved_at": None,
+            "resolved_action": None,
+            "resolved_by": None,
+            "timeout_seconds": 60,
+            "is_resolved": False,
+        },
+    )()
+    wait = HitlWaitProcessor(
+        request_id_from="body.rid", to="body.decision", hitl_service=service
+    )
+    ex = _ex({"rid": "sig-1"})
+    await wait.process(ex, _ctx())
+    decision = ex.in_message.body["decision"]
+    assert decision["approved"] is True
+    assert decision["timed_out"] is False  # не противоречие
+
+
+@pytest.mark.asyncio
 async def test_crud_upsert_renders_dict_payload_template() -> None:
     """Blueprint body-шаблон с ${...}-values рендерится в payload."""
     from src.backend.core.types.invocation_command import ActionCommandSchema
@@ -628,6 +721,68 @@ async def test_crud_upsert_validates_key_and_dispatches() -> None:
     ex2 = _ex({"email": "u@bank"})
     await missing.process(ex2, _ctx(action_registry=_Registry()))
     assert ex2.status.value == "failed"
+
+
+@pytest.mark.asyncio
+async def test_crud_bulk_create_publishes_partial_on_failure() -> None:
+    """Частичный отказ bulk_create не теряет созданные записи.
+
+    Транзакции нет (последовательные create): записи до отказа уже в БД —
+    без partial-property повтор вслепую даёт дубли.
+    """
+    from src.backend.core.types.invocation_command import ActionCommandSchema
+    from src.backend.dsl.engine.processors.entity.upsert import (
+        EntityBulkCreateProcessor,
+    )
+
+    class _FailingOnSecond:
+        def __init__(self) -> None:
+            self.calls = 0
+
+        async def dispatch(self, command: ActionCommandSchema) -> Any:
+            self.calls += 1
+            if self.calls == 2:
+                raise RuntimeError("db down")
+            return {"ok": True, "n": self.calls}
+
+    proc = EntityBulkCreateProcessor(entity="payments", result_property="bulk_result")
+    ex = _ex([{"a": 1}, {"b": 2}, {"c": 3}])
+    await proc.process(ex, _ctx(action_registry=_FailingOnSecond()))
+    assert ex.status.value == "failed"
+    assert "2/3" in (ex.error or "")
+    # созданные до отказа записи и строка-виновник доступны для компенсации
+    assert ex.get_property("bulk_result_created") == [{"ok": True, "n": 1}]
+    assert ex.get_property("bulk_result_failed_row") == {"b": 2}
+
+
+# ── to{response}: namespace-whitelist рендера ──
+
+
+@pytest.mark.asyncio
+async def test_respond_renders_only_body_namespace() -> None:
+    """Шаг to{response} рендерит только body.*; properties/header — отказ.
+
+    ``${auth_token}`` (bare → properties) и ``${header.Authorization}``
+    отражали sensitive-данные в ответ, обходя PII-маскирование.
+    """
+    from src.backend.dsl.engine.processors.respond import RespondProcessor
+
+    ok = RespondProcessor(response={"code": 200, "body": {"echo": "${body.x}"}})
+    ex = _ex({"x": 42})
+    ex.set_property("auth_token", "s3cr3t")
+    await ok.process(ex, _ctx())
+    assert ex.status.value != "failed", ex.error
+    assert ex.out_message is not None
+    assert ex.out_message.body == {"echo": 42}
+
+    for bad in ("${auth_token}", "${properties.auth_token}", "${header.Authorization}"):
+        leak = RespondProcessor(response={"code": 200, "body": {"t": bad}})
+        ex2 = _ex({})
+        ex2.set_property("auth_token", "s3cr3t")
+        ex2.in_message.headers["Authorization"] = "Bearer x"
+        await leak.process(ex2, _ctx())
+        assert ex2.status.value == "failed", bad
+        assert "body" in (ex2.error or ""), bad
 
 
 # ── browser multi-extract / close ──

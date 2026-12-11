@@ -88,7 +88,10 @@ class EntityBulkCreateProcessor(BaseProcessor):
     """Создать список записей через последовательный ``<entity>.create``.
 
     Использует только create-глагол (bulk-глагола в контракте сервисов
-    нет); частичный отказ останавливает пакет с ``exchange.fail``.
+    нет). Частичный отказ останавливает пакет с ``exchange.fail``;
+    созданные до отказа записи и строка-виновник публикуются в
+    properties ``<result_property>_created`` / ``_failed_row`` — без них
+    повтор вслепую дублировал бы уже созданное.
     """
 
     def __init__(
@@ -116,14 +119,27 @@ class EntityBulkCreateProcessor(BaseProcessor):
             )
             return
         created: list[Any] = []
+
+        def _publish_partial(failed_row: Any, reason: str) -> None:
+            """Зафиксировать результат части пакета до fail."""
+            exchange.set_property(f"{self._result_property}_created", created)
+            exchange.set_property(f"{self._result_property}_failed_row", failed_row)
+            exchange.fail(
+                f"EntityBulkCreateProcessor: {reason} на записи "
+                f"{len(created) + 1}/{len(rows)} (создано {len(created)}; см. "
+                f"properties {self._result_property}_created/_failed_row)"
+            )
+
         for row in rows:
             if not isinstance(row, dict):
-                exchange.fail(
-                    f"EntityBulkCreateProcessor: запись не dict ({type(row).__name__})"
-                )
+                _publish_partial(row, f"запись не dict ({type(row).__name__})")
                 return
             command = ActionCommandSchema(action=f"{self._entity}.create", payload=row)
-            created.append(await context.action_registry.dispatch(command))
+            try:
+                created.append(await context.action_registry.dispatch(command))
+            except Exception as exc:  # noqa: BLE001 — partial-результат важнее типа
+                _publish_partial(row, f"{type(exc).__name__}: {exc}")
+                return
         exchange.set_property(self._result_property, created)
         exchange.out_message = exchange.out_message or type(exchange.in_message)()
         exchange.out_message.body = created
