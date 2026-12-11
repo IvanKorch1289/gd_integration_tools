@@ -24,8 +24,10 @@ def _render(exchange: Exchange[Any], node: Any) -> Any:
 
     Ответ уходит клиенту: ``${properties.auth_token}`` / bare-``${...}``
     (properties) / ``${header.*}`` отражали бы sensitive-данные наружу
-    в обход PII-маскирования — такие namespace'ы отклоняются (включая
-    ``${}`` и literal-строки, равные имени namespace). Топ-секция
+    в обход PII-маскирования — такие namespace'ы отклоняются. Что считать
+    ссылкой — ровно reference-множество общего резолвера
+    (``${...}``-форма и dotted-префиксы/имена ``body``/``properties``):
+    bare-слова «header»/«result» — literal, как и везде в DSL. Топ-секция
     маршрута ``to:`` (ADR-0349) рендерится другим кодом и не затронута.
     """
     from src.backend.dsl.engine.processors.entity._resolve_helper import (
@@ -37,7 +39,9 @@ def _render(exchange: Exchange[Any], node: Any) -> Any:
             expr: str | None = node[2:-1]
         elif node.startswith(
             ("body.", "properties.", "header.", "result.")
-        ) or node in ("body", "properties", "header", "result"):
+        ) or node in ("body", "properties"):
+            # dotted-префиксы и голые body/properties — ссылки и без ${}
+            # (как в resolve_path_or_literal); голые header/result — literal
             expr = node
         else:
             return node  # literal без ссылки на exchange

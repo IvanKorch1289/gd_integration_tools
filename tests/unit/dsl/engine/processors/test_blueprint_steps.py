@@ -864,6 +864,33 @@ async def test_respond_renders_only_body_namespace() -> None:
         assert "body" in (ex2.error or ""), bad
 
 
+@pytest.mark.asyncio
+async def test_respond_bare_namespace_words_are_literals() -> None:
+    """Bare «header»/«result» — обычные слова, literal (как в общем резолвере).
+
+    Reference-множество резолвера: ``body.*``/``properties.*``/``header.*``/
+    ``result.*`` префиксы + голые ``body``/``properties``; голые
+    «header»/«result» ссылками не являются — ответ ``{"section": "result"}``
+    не должен падать PermissionError.
+    """
+    from src.backend.dsl.engine.processors.respond import RespondProcessor
+
+    proc = RespondProcessor(
+        response={"code": 200, "body": {"section": "result", "part": "header"}}
+    )
+    ex = _ex({})
+    await proc.process(ex, _ctx())
+    assert ex.status.value != "failed", ex.error
+    assert ex.out_message is not None
+    assert ex.out_message.body == {"section": "result", "part": "header"}
+
+    # но ${...}-форма даже без префикса — ссылка (properties) → запрещена
+    leak = RespondProcessor(response={"code": 200, "body": {"t": "${result.x}"}})
+    ex2 = _ex({})
+    await leak.process(ex2, _ctx())
+    assert ex2.status.value == "failed"
+
+
 # ── browser multi-extract / close ──
 
 
