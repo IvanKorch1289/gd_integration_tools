@@ -259,7 +259,10 @@ async def test_media_processors_pass_url_and_b64(
     _allow_tmp(monkeypatch)
     proc_cls = getattr(mod, factory_name)
     # реальный base64 бинарного шума: '/'+padding в середине неизбежны
-    b64 = _b64.b64encode(_secrets.token_bytes(512)).decode()
+    # (первый байт фиксирован: старшие 6 бит дают 'L' — фикстура не
+    # флакает на законный блок b64-с-первым-'/', это отдельный кейс)
+    b64 = _b64.b64encode(b"/" + _secrets.token_bytes(511)).decode()
+    assert b64[0] == "L"
     for source in ("https://cdn.example.com/img.png", b64):
         proc = proc_cls(source_from="body.file")
         ex = _ex({"file": source})
