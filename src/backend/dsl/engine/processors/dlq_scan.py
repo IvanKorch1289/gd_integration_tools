@@ -1,10 +1,10 @@
 """DSL processor ``dlq_scan`` — чтение записей DLQ для replay-сценариев.
 
 Источник — сервис ``"dlq_reader"`` в ``svcs_registry`` с методом
-``scan(queue, limit) -> list[dict]`` (dev/test — in-memory реализация,
-prod — Kafka/ClickHouse-backed reader). Без зарегистрированного reader'а
-шаг делает ``exchange.fail`` с инструкцией — тихо «успешный» пустой
-replay недопустим.
+``scan(queue, limit) -> list[dict]`` (prod — Kafka/ClickHouse-backed
+reader). Без зарегистрированного reader'а шаг делает ``exchange.fail``
+с инструкцией — тихо «успешный» пустой replay недопустим; ``None``
+вместо списка — тоже fail (контракт читателя).
 """
 
 from __future__ import annotations
@@ -50,8 +50,9 @@ class DlqScanProcessor(BaseProcessor):
         except KeyError:
             exchange.fail(
                 "dlq_scan: DLQ-reader не зарегистрирован — зарегистрируйте "
-                "сервис 'dlq_reader' с методом scan(queue, limit) в "
-                "svcs_registry (dev/test: InMemoryDLQReader)"
+                "фабрику в svcs_registry: register_factory('dlq_reader', "
+                "<ваша фабрика читателя DLQ>) с методом scan(queue, limit) "
+                "-> list[dict]"
             )
             return
         except Exception as exc:  # noqa: BLE001 — фабрика упала при инстанцировании
@@ -67,6 +68,14 @@ class DlqScanProcessor(BaseProcessor):
                 records = await asyncio.to_thread(
                     reader.scan, self._queue, limit=self._limit
                 )
+            if records is None:
+                # None — нарушение контракта scan -> list (пустая DLQ — []),
+                # а не «молча пустой replay»
+                exchange.fail(
+                    "dlq_scan: reader вернул None — контракт scan(queue, limit) "
+                    "требует list (пустая очередь — пустой список)"
+                )
+                return
         except Exception as exc:  # noqa: BLE001 — шаг обязан fail, не ронять маршрут
             exchange.fail(f"dlq_scan: {type(exc).__name__}: {exc}")
             return

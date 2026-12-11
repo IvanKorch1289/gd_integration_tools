@@ -215,6 +215,27 @@ async def test_dlq_scan_reader_error_fails_exchange(
     assert "backend lost" in (ex.error or "")
 
 
+@pytest.mark.asyncio
+async def test_dlq_scan_none_result_fails_not_crashes(
+    monkeypatch: pytest.MonkeyPatch,
+) -> None:
+    """Reader вернул None (нарушение контракта scan -> list) — fail,
+    а не TypeError «'NoneType' object is not iterable» мимо exchange."""
+    from src.backend.core import svcs_registry
+    from src.backend.dsl.engine.processors.dlq_scan import DlqScanProcessor
+
+    class _NoneReader:
+        async def scan(self, queue: str, limit: int | None = None) -> list[Any]:
+            return None  # type: ignore[return-value]
+
+    monkeypatch.setattr(svcs_registry, "get_service", lambda key: _NoneReader())
+    proc = DlqScanProcessor(queue="orders.dlq")
+    ex = _ex({})
+    await proc.process(ex, _ctx())
+    assert ex.status.value == "failed"
+    assert "None" in (ex.error or "") or "list" in (ex.error or "")
+
+
 # ── hitl_request / hitl_wait ──
 
 
