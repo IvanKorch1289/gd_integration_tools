@@ -3020,3 +3020,151 @@ guard-порядок, отсутствие циклов, how-to-факты, D281
 глотался try/except). MINOR закрыты: тест fail-ветки sanitizepii
 (override-инстанс без контракта → честный exchange.fail);
 ``infra_log_write`` возвращает ``Self`` (chaining остаётся в типах).
+
+## Самопроверка после волн 14–17: полный CI-раннер (2026-12-11)
+
+Раннер ``tools/run_coverage_grouped.sh`` на ``8525ada4d`` (offline-окружение
+CI): 54 группы — 53 passed, ``top_mcp`` skipped (как на базе), **``top_tools``
+failed** («5 failed, 28 passed»): 5 параметризаций
+``tests/tools/test_cve_gate_runtime_only.py::test_optional_extra_not_in_runtime_export``
+(``deepteam``/``dspy-ai``/``fastmcp``/``langgraph``/``patchright``) —
+``uv export`` вернул exit 1.
+
+### Диагноз (исправление первоначального заключения)
+
+Первоначально падение было ошибочно отнесено к свежим CVE в зависимостях.
+Разбор с доказательствами:
+
+1. **Причина — регрессия волны 13, не среда.** ``uv lock --check``:
+   ``f981a7162`` → rc=0; ``81de37403`` (волна 13), ``45bf15c4e``, ``8525ada4d``
+   → rc=1 («lockfile needs to be updated»). Коммит ``4421df4b2`` удалил
+   ``icalendar`` из ``[project.optional-dependencies] dsl-extras``, не
+   синхронизировав ``uv.lock`` (решение «синхронизировать при следующем
+   согласованном lock-изменении» оказалось ошибочным: CI-раннер идёт
+   offline).
+2. **Механизм.** При рассинхронизированном lock ``uv export`` вынужден
+   пересчитывать зависимости, а offline читает пакеты только из кэша:
+   «No solution found … was not found in the cache and your project depends
+   on …; the network was disabled».
+3. **A/B тем же способом, что раннер** (offline, тот же ``-m``), файл теста
+   целиком: база ``f981a7162`` → **6 passed**; HEAD ``8525ada4d`` →
+   **5 failed** (ровно те же пять).
+4. ``test_make_cve_gate_passes`` помечен ``security_env`` и исключён
+   фильтром раннера — ``make cve-gate`` в раннере не выполнялся.
+5. **Почему не воспроизводилось напрямую.** Ручной онлайн-``uv export``
+   после раннера пополнил uv-кэш (1456 объектов; за время раннера — 0) и
+   переписал ``uv.lock`` в рабочем дереве. Переписанный lock откачен
+   (``git checkout -- uv.lock``): дерево чистое, изменение lock не
+   коммитилось.
+
+### ``make cve-gate`` вне раннера (``security_env``) — среда, не регрессия
+
+A/B на базе ``45bf15c4e``: тот же rc=2, «Found 34 known vulnerabilities in
+2 packages». Состав (runtime-only экспорт, 211 пакетов):
+``filelock==4.2.10`` — 30 advisory (фикс от 4.2.12; в lock доступно до
+4.5.0, резолв чистый); ``orjson==3.12.0`` — 4 advisory без fix-версий
+(доступна 3.13.0, закрывает ли advisory — не проверено). ``virtualenv``
+— dev-зависимость (через ``pre-commit``), в runtime-экспорт не входит.
+
+Гейт fail-closed подтверждён: при упавшем ``uv export`` список в
+``dist/audit-requirements.txt`` пустеет (конвейер в ``audit-deps`` без
+``pipefail``), но ``tools/pip_audit_gate.py`` отклоняет отчёт без
+``dependencies``. Замечание: ветка «uv export … failed; exit 2» в
+``make/security.mk`` недостижима — статус конвейера равен статусу
+``awk``; диагностика откладывается до следующего шага.
+
+### Состояние
+
+- ``.baselines/*.json`` не дрейфовали; временный worktree субагента
+  ``/tmp/wt_base2`` удалён.
+- **Не закрыто:** HEAD красный по ``top_tools`` в offline-раннере до
+  синхронизации ``uv.lock``. Изменение lock-файла требует согласования
+  (правило Sprint 36) — запрос передан владельцу. Минимальная
+  синхронизация (``uv lock`` без обновлений) = удаление 15 строк
+  (только ``icalendar``); ``filelock`` → 4.5.0 добавляет +3/−18.
+
+### Ретро-ревью волны 15 и коммита ``7ebfdbe60``
+
+Независимое ревью (субагент, с прогонами): **MAJOR-1** — запись
+«Privacy-остатки — ЗАКРЫТО» (``8ab708d2b``) скрывала реальные долги
+erasure-пути. Подтверждено по коду: подключённый production-путь
+(``security/pii_erase.py``) строит SQL через ``build_*_sql(table)`` с
+дефолтом ``tenant_scoped=False``; ``DeleteDataSubject`` вне ``core/privacy``
+не импортируется; postgres-адаптер без колонки ``tenant_id`` удаляет без
+tenant-фильтра; qdrant/langmem добавляют tenant-условие лишь при
+резолвленном tenant (qdrant без клиента пишет в ``:memory:``);
+``TombstonePublisher.publish`` — заглушка; ``reconcile`` при
+FAILED-адаптере возвращает ``[]``; гейт ``check_privacy_lifecycle.py``
+этого не видит. MINOR: ложный факт «rule-файлов в репо нет» (поставляются
+с 2026-11-10, ADR-0440), дата не тому коммиту, обобщение «на каждом
+терминальном переходе», противоречия в сводках и других доках, три
+устаревших docstring, нет теста на signal-ветку. Закрытие GAP-WF-4.5 и
+X-Tenant-ID подтверждено (``class SlaTracker`` — 0 в ``src/``; tenant-тесты
+— 63 passed); багов в ``7ebfdbe60`` нет.
+
+Причина ошибки процесса: в волне 15 позиция безопасности закрыта по выводу
+инвентарь-агента после поверхностной проверки (существование и размер
+файла). Для закрытия позиций в трекерах нужна проверка подключённого пути
+(wiring) и fail-closed веток — записано как правило.
+
+## Волна улучшений 18: fix-up по ретро-ревью волны 15 (2026-12-11)
+
+База ``8525ada4d``. Поведение кода не менялось (документация, docstring,
+тесты).
+
+| Коммит | Содержание |
+|---|---|
+| known-issues | Privacy — «ЧАСТИЧНО» с перечнем открытых пунктов (а)–(е); X-Tenant-ID — оба middleware с хешами фиксов и тестами; mypy budget — закрыт; сняты самопротиворечия (старые пункты 3 и 5 получили статусные пометки) |
+| roadmap | GAP-WF-4.5: даты ``2026-10-30``/``2026-11-02`` по коммитам, точный механизм эмита (pg-runner, succeeded/failed, при наличии бюджета; cancel и без бюджета — нет), остаток — включить ``prometheusRule.enabled``; сводка; ``docs/workflows/index.md`` и ``workflow_architecture.md`` |
+| docstring | ``core/tenancy/__init__`` (порядок приоритета tenant, без «subdomain»), ``tenant_resource_isolation.py`` (не «header → state»), ``delete_data_subject/__init__`` (postgres-адаптер не stub) |
+| test | ``hitl_wait``: невалидный таймаут из ``signal.timeout_seconds`` (−30, inf, nan) — fail с фактическим значением, ``wait_for`` не вызывается |
+
+Серии: docs + middlewares + privacy + tenancy — **1151 passed / 0 failed**;
+hitl-тесты — 16 passed.
+
+### Повторное ревью волны 18 (тот же ревьюер, с прогонами)
+
+Вердикт: **MAJOR закрыты — да**. В правках найдены одна фактическая
+ошибка и остаточные противоречия; обе группы закрыты follow-up коммитами
+поверх таблицы выше:
+
+- хеши: D-4 для ``TenantResourceIsolationMiddleware`` — ``5687a1a8d``
+  (+ ``3b77edef1``, уровень лога); ``c894e27cb`` — F-D1, правка только
+  ``tenant.py`` (в первой редакции стоял как фикс D-4 — ошибка);
+- X-Tenant-ID: 403 для principal без tenant — только при заголовке,
+  отличном от ``default`` (без заголовка — tenant ``default``); явная
+  impersonation-capability — исключение из 403; добавлен оракул
+  per-tenant whitelist AI-инструментов (``ai_tool_whitelist``, order 640 —
+  раньше TenantMiddleware; замер: ``tool_not_whitelisted`` для tenant вне
+  whitelist против ``tenant_mismatch`` для tenant внутри);
+- mypy budget: статусная пометка у исходного пункта «0→54» (перемер в
+  worktree: 1 ошибка, max=5, baseline=12, rc=0);
+- docstring ``core/tenancy/__init__``: доступ — ``current_tenant()``
+  (``TenantContext.current`` не существует);
+- step-level audit: события эмитятся pg-runner'ом (``emit_step_audit``,
+  ADR-0414), не подключён только ClickHouse-путь ``StepAuditMiddleware``;
+  исправлено в ``docs/workflows/index.md``,
+  ``docs/architecture/workflow_architecture.md`` и runbook
+  ``docs/runbooks/hitl-stuck-workflow.md``;
+- ``docs/ops/workflow-sla-alerts.md``: правило поставляется с helm-чартом
+  (ADR-0440). Дополнительно к замечаниям ревьюера: YAML-блок содержал
+  имена алертов, которых нет в поставляемом наборе
+  (``WorkflowSlaComplianceDegraded`` / ``WorkflowDlqNotWired`` /
+  ``WorkflowDlqPublishErrors`` — встречаются только в этом doc), и не
+  содержал ``WorkflowSlaSoftBreach`` и recording rule. Блок заменён на
+  поставляемый набор; сверка с шаблоном механическая (рендер
+  ``prometheusrule.yaml`` значениями ``values.yaml`` == блок doc);
+  правило «5 % error budget» оставлено как опциональное (в helm не
+  входит). Метрика не эмитится и при падении runner'а с неожиданным
+  исключением — отмечено в doc, ``OWNER_TASKS`` § 8 и
+  ``PROD_READINESS_GAPS``.
+
+Проверки follow-up: ruff/docstring-гейт/рэтчет D281 — чисто;
+docs + tenancy + workflows + deploy — 501 passed; middlewares + privacy +
+step-audit + infrastructure/workflow — 1082 passed / 1 xfailed;
+``mkdocs build --strict`` — rc=0.
+
+Остаток (не менялся): ``StepAuditMiddleware`` с флагом
+``workflow_step_log_enabled`` — класс нигде не инстанцируется в ``src/``
+(кандидат на удаление — за решением владельца); пропуск SLA-метрики на
+пути неожиданного исключения ``_execute_one``.
