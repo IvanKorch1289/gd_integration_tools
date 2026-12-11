@@ -548,6 +548,37 @@ async def test_es_delete_dispatch(monkeypatch: pytest.MonkeyPatch) -> None:
     assert ex.get_property("es_delete_result") == "deleted"
 
 
+@pytest.mark.asyncio
+async def test_es_index_resolves_doc_id_from(monkeypatch: pytest.MonkeyPatch) -> None:
+    """builder-параметр doc_id_from резолвится в doc_id (upsert-идемпотентность).
+
+    Раньше параметр клёлся в params и не читался: ES генерировал _id сам —
+    повторная индексация того же документа создавала дубли.
+    """
+    captured: dict[str, Any] = {}
+
+    class _Client:
+        async def index_document(
+            self, index: str, document: Any, *, doc_id: str | None = None
+        ) -> None:
+            captured.update(index=index, doc_id=doc_id)
+
+    import src.backend.infrastructure.clients.storage.elasticsearch as es_mod
+
+    monkeypatch.setattr(es_mod, "get_elasticsearch_client", lambda: _Client())
+    from src.backend.dsl.builder import RouteBuilder
+
+    pipeline = (
+        RouteBuilder.from_("t.es", source="test:t")
+        .es_index("events-2026", doc_id_from="body.id", doc={"a": 1})
+        .build()
+    )
+    proc = pipeline.processors[0]
+    ex = _ex({"id": "doc-9"})
+    await proc.process(ex, _ctx())
+    assert captured == {"index": "events-2026", "doc_id": "doc-9"}
+
+
 # ── crud_upsert ──
 
 

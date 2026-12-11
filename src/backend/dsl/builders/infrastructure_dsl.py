@@ -284,12 +284,17 @@ class ElasticsearchIndexProcessor(_InfraOp):
 
         client = get_elasticsearch_client()
         index = self.params.get("index", "")
-        # YAML-формы: doc/document — тело; id/doc_id — ключ документа
+        # YAML-формы: doc/document — тело; id/doc_id/doc_id_from — ключ
+        # документа (doc_id_from — builder-параметр с dotted/${}-выражением;
+        # без него ES генерирует _id сам и повторная индексация даёт дубли)
         document = _maybe_resolve(
             exchange, self.params.get("doc", self.params.get("document", {}))
         )
         doc_id = _maybe_resolve(
-            exchange, self.params.get("id", self.params.get("doc_id"))
+            exchange,
+            self.params.get(
+                "id", self.params.get("doc_id", self.params.get("doc_id_from"))
+            ),
         )
         await client.index_document(index, document, doc_id=doc_id)
         exchange.set_property(f"{self.op_name}_result", "indexed")
