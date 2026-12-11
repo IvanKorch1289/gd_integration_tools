@@ -530,6 +530,55 @@ async def test_hitl_wait_legacy_signal_without_timeout_distinct_message() -> Non
 
 
 @pytest.mark.asyncio
+@pytest.mark.parametrize("bad_seconds", [-30.0, float("inf"), float("nan")])
+async def test_hitl_wait_rejects_degenerate_signal_timeout(bad_seconds: float) -> None:
+    """Невалидный таймаут из signal.timeout_seconds — fail с фактическим значением.
+
+    В signal-ветке у процессора нет ``timeout_minutes``: сообщение
+    печатало «таймаут None мин» (атрибут процессора, здесь всегда None).
+    Теперь — фактические секунды сигнала; ``wait_for`` не вызывается.
+    """
+    from src.backend.dsl.engine.processors.hitl_steps import HitlWaitProcessor
+
+    class _RecordingService(_FakeHitlService):
+        def __init__(self) -> None:
+            super().__init__()
+            self.waited = 0
+
+        async def wait_for(
+            self,
+            signal_id: str,
+            *,
+            timeout: float | None = None,
+            tenant_id: str | None = None,
+        ) -> bool:
+            self.waited += 1
+            return False
+
+    service = _RecordingService()
+    service.signals["pending-1"] = type(
+        "S",
+        (),
+        {
+            "resolved_at": None,
+            "resolved_action": None,
+            "resolved_by": None,
+            "timeout_seconds": bad_seconds,
+        },
+    )()
+    wait = HitlWaitProcessor(
+        request_id_from="body.rid", to="body.decision", hitl_service=service
+    )
+    ex = _ex({"rid": "pending-1"})
+    await wait.process(ex, _ctx())
+    assert ex.status.value == "failed", bad_seconds
+    assert "таймаут" in (ex.error or ""), bad_seconds
+    assert "None" not in (ex.error or ""), bad_seconds
+    assert repr(bad_seconds) in (ex.error or ""), bad_seconds  # фактическое значение
+    assert service.waited == 0, "невалидный таймаут не должен доходить до wait_for"
+
+
+@pytest.mark.asyncio
 async def test_hitl_wait_no_contradictory_verdict_on_race() -> None:
     """Резолв между wait_for и get не даёт {approved: true, timed_out: true}.
 
