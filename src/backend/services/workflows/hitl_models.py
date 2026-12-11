@@ -48,6 +48,7 @@ class HitlPendingSignal:
         resolved_at: timestamp разрешения (None если pending).
         resolved_action: :class:`HitlAction` или None.
         resolved_by: имя оператора, который разрешил.
+        timeout_seconds: сколько ждать решения (None — решает caller).
 
     """
 
@@ -62,6 +63,7 @@ class HitlPendingSignal:
     resolved_at: datetime | None = None
     resolved_action: str | None = None
     resolved_by: str | None = None
+    timeout_seconds: float | None = None
 
     @property
     def is_resolved(self) -> bool:
@@ -92,6 +94,7 @@ class HitlPendingSignal:
             "resolved_at": (self.resolved_at.isoformat() if self.resolved_at else None),
             "resolved_action": self.resolved_action,
             "resolved_by": self.resolved_by,
+            "timeout_seconds": self.timeout_seconds,
             "is_resolved": self.is_resolved,
         }
 
@@ -124,4 +127,5 @@ class HitlPendingSignal:
             resolved_at=resolved,
             resolved_action=data.get("resolved_action"),
             resolved_by=data.get("resolved_by"),
+            timeout_seconds=data.get("timeout_seconds"),
         )

@@ -130,3 +130,25 @@ class TestHitlTenantEnforcement:
         # Same-tenant wait_for returns False too (signal not resolved yet).
         result_same = await svc.wait_for("s-1", timeout=0.1, tenant_id="t-a")
         assert result_same is False  # timeout reached, signal not resolved
+
+    async def test_wait_for_empty_ambient_tenant_matches_get_semantics(self) -> None:
+        """``wait_for()`` без tenant-контекста (ambient "") — как ``get()``:
+        no-filter, а не мгновенный False от tenant-mismatch.
+
+        Раньше пустой ambient-tenant передавался в store как ``""``:
+        resolved-сигнал чужого тенанта давал wait_for → False (ложный
+        «таймаут» для background-воркера без тенанта), при этом get()
+        тот же сигнал возвращал (no-filter) — противоречие.
+        """
+        from datetime import UTC, datetime
+
+        store = InMemoryHitlSignalStore()
+        svc = HitlService(store=store)
+        resolved = _signal("s-1", tenant="t-a")
+        resolved.resolved_at = datetime.now(UTC)
+        resolved.resolved_action = "approve"
+        await store.put(resolved)
+
+        # Вне set_tenant: ambient get_tenant_id() == "" → no-filter (как get).
+        assert await svc.get("s-1") is not None
+        assert await svc.wait_for("s-1", timeout=0.1) is True

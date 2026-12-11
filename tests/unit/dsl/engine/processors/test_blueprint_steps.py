@@ -209,6 +209,7 @@ async def test_hitl_request_wait_roundtrip() -> None:
     req = HitlRequestProcessor(
         topic="approve",
         context_from="body.order",
+        timeout_minutes=5,
         to="body.hitl_request_id",
         hitl_service=service,
     )
@@ -244,7 +245,10 @@ async def test_hitl_wait_timeout_decision() -> None:
         "S", (), {"resolved_at": None, "resolved_action": None, "resolved_by": None}
     )()
     wait = HitlWaitProcessor(
-        request_id_from="body.rid", to="body.decision", hitl_service=service
+        request_id_from="body.rid",
+        to="body.decision",
+        timeout_minutes=0.01,
+        hitl_service=service,
     )
     ex = _ex({"rid": "pending-1"})
     await wait.process(ex, _ctx())
@@ -286,7 +290,12 @@ async def test_hitl_wait_accepts_template_form() -> None:
     service.signals["sig-1"] = type(
         "S",
         (),
-        {"resolved_at": object(), "resolved_action": "approve", "resolved_by": "m"},
+        {
+            "resolved_at": object(),
+            "resolved_action": "approve",
+            "resolved_by": "m",
+            "timeout_seconds": 60,
+        },
     )()
     wait = HitlWaitProcessor(
         request_id_from="${body.hitl_request_id}",
@@ -296,6 +305,90 @@ async def test_hitl_wait_accepts_template_form() -> None:
     ex = _ex({"hitl_request_id": "sig-1"})
     await wait.process(ex, _ctx())
     assert ex.in_message.body["decision"]["approved"] is True
+
+
+@pytest.mark.asyncio
+async def test_hitl_request_stores_timeout_in_signal() -> None:
+    """timeout_minutes пишется в сам сигнал — переживает exchange/воркер.
+
+    Общий exchange-property «hitl_timeout_seconds» коллодировал при двух
+    hitl_request в маршруте и терялся в async-сценарии (ответ клиенту,
+    продолжение в другом exchange) — wait оставался без таймаута навсегда.
+    """
+    from src.backend.dsl.engine.processors.hitl_steps import HitlRequestProcessor
+
+    service = _FakeHitlService()
+    req = HitlRequestProcessor(
+        topic="approve", timeout_minutes=5, to="body.rid", hitl_service=service
+    )
+    ex = _ex({})
+    await req.process(ex, _ctx())
+    signal = service.signals[ex.in_message.body["rid"]]
+    assert signal.timeout_seconds == 300.0
+    assert ex.get_property("hitl_timeout_seconds") is None  # общий property удалён
+
+
+@pytest.mark.asyncio
+async def test_hitl_wait_uses_timeout_from_signal() -> None:
+    """wait берёт таймаут из своего сигнала (не из общего property)."""
+    from src.backend.dsl.engine.processors.hitl_steps import (
+        HitlRequestProcessor,
+        HitlWaitProcessor,
+    )
+
+    class _RecordingService(_FakeHitlService):
+        def __init__(self) -> None:
+            super().__init__()
+            self.timeouts: list[float | None] = []
+
+        async def wait_for(
+            self,
+            signal_id: str,
+            *,
+            timeout: float | None = None,
+            tenant_id: str | None = None,
+        ) -> bool:
+            self.timeouts.append(timeout)
+            return True
+
+    service = _RecordingService()
+    req = HitlRequestProcessor(
+        topic="a", timeout_minutes=2, to="body.rid", hitl_service=service
+    )
+    ex = _ex({})
+    await req.process(ex, _ctx())
+    service.signals[ex.in_message.body["rid"]].resolved_at = object()
+
+    wait = HitlWaitProcessor(
+        request_id_from="body.rid", to="body.decision", hitl_service=service
+    )
+    await wait.process(ex, _ctx())
+    assert service.timeouts == [120.0]
+
+
+@pytest.mark.asyncio
+async def test_hitl_wait_without_timeout_fails_fast() -> None:
+    """Таймаута нет нигде → fail с диагностикой (а не бесконечное ожидание)."""
+    from src.backend.dsl.engine.processors.hitl_steps import HitlWaitProcessor
+
+    service = _FakeHitlService()
+    service.signals["pending-1"] = type(
+        "S",
+        (),
+        {
+            "resolved_at": None,
+            "resolved_action": None,
+            "resolved_by": None,
+            "timeout_seconds": None,
+        },
+    )()
+    wait = HitlWaitProcessor(
+        request_id_from="body.rid", to="body.decision", hitl_service=service
+    )
+    ex = _ex({"rid": "pending-1"})
+    await wait.process(ex, _ctx())
+    assert ex.status.value == "failed"
+    assert "таймаут" in (ex.error or "")
 
 
 @pytest.mark.asyncio

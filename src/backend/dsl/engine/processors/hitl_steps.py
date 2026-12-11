@@ -84,12 +84,16 @@ class HitlRequestProcessor(BaseProcessor):
             initiator="dsl",
             title=self._topic,
             payload=payload if isinstance(payload, dict) else {},
+            # таймаут живёт в сигнале (а не в exchange-property): переживает
+            # async-сценарий «ответили клиенту, ждём в другом exchange» и
+            # не коллодирует при двух hitl_request в одном маршруте
+            timeout_seconds=(
+                float(self._timeout_minutes) * 60
+                if self._timeout_minutes is not None
+                else None
+            ),
         )
         await service.register_pending(signal)
-        if self._timeout_minutes is not None:
-            exchange.set_property(
-                "hitl_timeout_seconds", float(self._timeout_minutes) * 60
-            )
         self.set_result(exchange, self._to, signal.signal_id)
 
     def to_spec(self) -> dict[str, Any] | None:
@@ -137,17 +141,24 @@ class HitlWaitProcessor(BaseProcessor):
                 f"hitl_wait: request_id {self._request_id_from!r} не разрешён"
             )
             return
+        signal = await service.get(request_id)
         timeout = self._timeout_minutes
         if timeout is None:
-            timeout_seconds = exchange.get_property("hitl_timeout_seconds")
+            signal_seconds = getattr(signal, "timeout_seconds", None)
             timeout = (
-                float(timeout_seconds) / 60
-                if isinstance(timeout_seconds, (int, float))
+                float(signal_seconds) / 60
+                if isinstance(signal_seconds, (int, float))
                 else None
             )
-        resolved = await service.wait_for(
-            request_id, timeout=None if timeout is None else timeout * 60
-        )
+        if timeout is None:
+            # без таймаута wait_for(timeout=None) блокирует маршрут навсегда;
+            # fail-fast с диагностикой вместо неограниченного ожидания
+            exchange.fail(
+                "hitl_wait: таймаут не задан — укажите timeout_minutes в "
+                "hitl_wait или hitl_request (иначе ожидание бессрочно)"
+            )
+            return
+        resolved = await service.wait_for(request_id, timeout=timeout * 60)
         signal = await service.get(request_id)
         action = getattr(signal, "resolved_action", None) if signal else None
         action_value = getattr(action, "value", action)

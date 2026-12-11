@@ -143,6 +143,11 @@ class HitlService:
         from src.backend.core.tenancy import get_tenant_id
 
         effective_tenant = tenant_id if tenant_id is not None else get_tenant_id()
+        # "" (нет tenant-контекста) — no-filter, той же семантикой, что get():
+        # иначе пустой ambient-тенант даёт мгновенный False от mismatch
+        # (маскируется под таймаут), при том что get() сигнал возвращает
+        if effective_tenant == "":
+            effective_tenant = None
         return await self._store.wait_for(
             signal_id, timeout=timeout, tenant_id=effective_tenant
         )
