@@ -86,7 +86,7 @@ async def test_parse_file_reads_allowed_path(
 async def test_parse_file_content_string_not_validated(
     monkeypatch: pytest.MonkeyPatch,
 ) -> None:
-    """str-контент (json/xml-эвристика) — не путь, guard не применяется."""
+    """str-контент (json/xml-эвристика и не-path-подобные) — не путь."""
     from src.backend.dsl.engine.processors.parse_file import ParseFileProcessor
 
     # allowlist = заведомо пустой префикс: если контент уйдёт в validate_path — fail
@@ -96,6 +96,29 @@ async def test_parse_file_content_string_not_validated(
     await proc.process(ex, _ctx())
     assert ex.status.value != "failed", ex.error
     assert ex.in_message.body["records"] == [{"x": 1}]
+
+    # однострочный csv-контент без признаков пути тоже не guard'ится
+    # (первая строка — header, данных нет: важно, что не «blocked»)
+    csv_proc = ParseFileProcessor(format="csv", source_from="body.data")
+    ex2 = _ex({"data": "1,foo"})
+    await csv_proc.process(ex2, _ctx())
+    assert ex2.status.value != "failed", ex2.error
+    assert ex2.in_message.body["records"] == []
+
+
+@pytest.mark.asyncio
+async def test_parse_file_relative_path_like_blocked(
+    monkeypatch: pytest.MonkeyPatch,
+) -> None:
+    """str с os.sep — путь: вне allowlist блокируется (fail-closed)."""
+    from src.backend.dsl.engine.processors.parse_file import ParseFileProcessor
+
+    monkeypatch.setenv("DSL_ALLOWED_PATHS", "/nonexistent")
+    proc = ParseFileProcessor(format="json", source_from="body.path")
+    ex = _ex({"path": "some/dir/secret.json"})
+    await proc.process(ex, _ctx())
+    assert ex.status.value == "failed"
+    assert "blocked" in (ex.error or "")
 
 
 # ── markitdown_extract ──
@@ -135,3 +158,54 @@ async def test_whisper_blocks_path_outside_allowlist(
     await proc.process(ex, _ctx())
     assert ex.status.value == "failed"
     assert "blocked" in (ex.error or "")
+
+
+# ── clip_embed / blip2_caption (guard медиа-источников) ──
+
+
+@pytest.mark.asyncio
+@pytest.mark.parametrize(
+    ("processor_name", "label"),
+    [("clip_embed", "clip_embed"), ("blip2_caption", "blip2_caption")],
+)
+async def test_media_processors_block_local_path(
+    monkeypatch: pytest.MonkeyPatch, processor_name: str, label: str
+) -> None:
+    """Локальный путь вне allowlist не уходит litellm (он бы b64-кодировал
+    файл и отправил внешнему API)."""
+    from src.backend.dsl.engine.processors import multimodal_steps as mod
+
+    _allow_tmp(monkeypatch)
+    proc_cls = getattr(mod, {
+        "clip_embed": "ClipEmbedProcessor",
+        "blip2_caption": "Blip2CaptionProcessor",
+    }[processor_name])
+    proc = proc_cls(source_from="body.file")
+    ex = _ex({"file": "/etc/passwd"})
+    await proc.process(ex, _ctx())
+    assert ex.status.value == "failed"
+    assert f"{label} blocked" in (ex.error or "")
+
+
+@pytest.mark.asyncio
+@pytest.mark.parametrize(
+    ("processor_name", "factory_name"),
+    [("clip_embed", "ClipEmbedProcessor"), ("blip2_caption", "Blip2CaptionProcessor")],
+)
+async def test_media_processors_pass_url_and_b64(
+    monkeypatch: pytest.MonkeyPatch,
+    processor_name: str,
+    factory_name: str,
+) -> None:
+    """http(s)-URL и inline base64 проходят guard (ошибка — от litellm,
+    не «blocked»)."""
+    from src.backend.dsl.engine.processors import multimodal_steps as mod
+
+    _allow_tmp(monkeypatch)
+    proc_cls = getattr(mod, factory_name)
+    b64 = "A" * 512  # длинная alnum-строка — inline base64
+    for source in ("https://cdn.example.com/img.png", b64):
+        proc = proc_cls(source_from="body.file")
+        ex = _ex({"file": source})
+        await proc.process(ex, _ctx())
+        assert "blocked" not in (ex.error or ""), source

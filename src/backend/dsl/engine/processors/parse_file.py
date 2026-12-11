@@ -10,6 +10,7 @@ import asyncio
 import csv
 import io
 import json
+import os
 import xml.etree.ElementTree as ET
 from pathlib import Path
 from typing import TYPE_CHECKING, Any
@@ -78,11 +79,12 @@ class ParseFileProcessor(BaseProcessor):
 
     @staticmethod
     async def _load_bytes(source: Any) -> bytes | None:
-        """path/str/bytes → bytes (str трактуется как содержимое для json/xml).
+        """path/str/bytes → bytes (str-контент — json/xml/csv-текст).
 
-        Пути (Path / path-подобный str) проходят ``validate_path`` —
-        allowlist-префиксы + запрет ``..`` (тот же guard, что в file_watch
-        и fs_directory_scan); иначе шаг читал бы произвольный файл ФС.
+        Пути (Path / path-подобный str: абсолютный или с ``os.sep``)
+        проходят ``validate_path`` — allowlist-префиксы + запрет ``..``
+        (тот же guard, что в file_watch и fs_directory_scan); иначе шаг
+        читал бы произвольный файл ФС. Str без признаков пути — контент.
         """
         if isinstance(source, bytes):
             return source
@@ -91,6 +93,9 @@ class ParseFileProcessor(BaseProcessor):
             return await asyncio.to_thread(Path(safe).read_bytes)
         if isinstance(source, str):
             if "\n" in source or source.startswith(("{", "[", "<")):
+                return source.encode()
+            if not (os.path.isabs(source) or os.sep in source):
+                # не path-подобная (нет '/' и не абсолютная) — контент
                 return source.encode()
             safe = validate_path(source)
             path = Path(safe)

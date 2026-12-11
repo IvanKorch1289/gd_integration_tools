@@ -86,7 +86,7 @@ class HitlRequestProcessor(BaseProcessor):
             payload=payload if isinstance(payload, dict) else {},
             # таймаут живёт в сигнале (а не в exchange-property): переживает
             # async-сценарий «ответили клиенту, ждём в другом exchange» и
-            # не коллодирует при двух hitl_request в одном маршруте
+            # не коллидирует при двух hitl_request в одном маршруте
             timeout_seconds=(
                 float(self._timeout_minutes) * 60
                 if self._timeout_minutes is not None
@@ -142,6 +142,12 @@ class HitlWaitProcessor(BaseProcessor):
             )
             return
         signal = await service.get(request_id)
+        if signal is None:
+            exchange.fail(
+                f"hitl_wait: сигнал {request_id!r} не найден или недоступен "
+                "(tenant) — ожидание невозможно"
+            )
+            return
         timeout = self._timeout_minutes
         if timeout is None:
             signal_seconds = getattr(signal, "timeout_seconds", None)

@@ -311,7 +311,7 @@ async def test_hitl_wait_accepts_template_form() -> None:
 async def test_hitl_request_stores_timeout_in_signal() -> None:
     """timeout_minutes пишется в сам сигнал — переживает exchange/воркер.
 
-    Общий exchange-property «hitl_timeout_seconds» коллодировал при двух
+    Общий exchange-property «hitl_timeout_seconds» коллидировал при двух
     hitl_request в маршруте и терялся в async-сценарии (ответ клиенту,
     продолжение в другом exchange) — wait оставался без таймаута навсегда.
     """
@@ -389,6 +389,25 @@ async def test_hitl_wait_without_timeout_fails_fast() -> None:
     await wait.process(ex, _ctx())
     assert ex.status.value == "failed"
     assert "таймаут" in (ex.error or "")
+
+
+@pytest.mark.asyncio
+async def test_hitl_wait_unknown_signal_fails_distinctly() -> None:
+    """Несуществующий/невидимый сигнал — своя диагностика (не «нет таймаута»)."""
+    from src.backend.dsl.engine.processors.hitl_steps import HitlWaitProcessor
+
+    service = _FakeHitlService()  # сигналов нет вообще
+    wait = HitlWaitProcessor(
+        request_id_from="body.rid",
+        to="body.decision",
+        timeout_minutes=1,
+        hitl_service=service,
+    )
+    ex = _ex({"rid": "no-such-signal"})
+    await wait.process(ex, _ctx())
+    assert ex.status.value == "failed"
+    assert "не найден" in (ex.error or "")
+    assert "таймаут" not in (ex.error or "")
 
 
 @pytest.mark.asyncio

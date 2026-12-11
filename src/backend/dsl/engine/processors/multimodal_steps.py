@@ -11,6 +11,7 @@
 
 from __future__ import annotations
 
+import re
 from typing import TYPE_CHECKING, Any
 
 from src.backend.dsl.engine.processors._path_safety import (
@@ -31,6 +32,30 @@ __all__ = (
     "MarkitdownExtractProcessor",
     "WhisperTranscribeProcessor",
 )
+
+_B64_RE = re.compile(r"[A-Za-z0-9+/=\s]{256,}")
+"""Выглядит как inline base64 (полноценное изображение), а не путь."""
+
+
+def _guarded_image_source(
+    exchange: Exchange[Any], label: str, source: str
+) -> str | None:
+    """Медиа-источник для litellm: http(s)/base64 — как есть, путь — guard.
+
+    Локальный путь из недоверенного body проходит ``validate_path``
+    (allowlist): litellm кодирует локальные пути в base64 и отправляет
+    внешнему API — иначе произвольный файл ФС уходит наружу. Потолок:
+    короткое имя без ``/`` (не b64, не URL) пропускается как есть —
+    litellm не найдёт такой файл относительно cwd и зафейлится сам.
+    """
+    if source.startswith(("http://", "https://")) or _B64_RE.fullmatch(source):
+        return source
+    try:
+        return validate_path(source)
+    except PathTraversalError as exc:
+        exchange.fail(f"{label} blocked: {exc}")
+        return None
+
 
 _EXT_TO_MODALITY = {
     ".pdf": "pdf",
@@ -100,7 +125,11 @@ class DetectModalityProcessor(BaseProcessor):
 
 
 class MarkitdownExtractProcessor(BaseProcessor):
-    """Извлечь текст из документа через markitdown (pdf/docx/html/…)."""
+    """Извлечь текст из документа через markitdown (pdf/docx/html/…).
+
+    Источник — только локальный путь внутри path-allowlist; URL (http…)
+    блокируется тем же guard'ом — внешних fetch'ей шаг не делает (SSRF).
+    """
 
     def __init__(
         self,
@@ -222,6 +251,9 @@ class ClipEmbedProcessor(BaseProcessor):
         if not isinstance(source, str):
             exchange.fail(f"clip_embed: {self._source_from!r} не путь (str)")
             return
+        source = _guarded_image_source(exchange, "clip_embed", source)
+        if source is None:
+            return
         try:
             import litellm
         except ImportError as exc:
@@ -267,6 +299,9 @@ class Blip2CaptionProcessor(BaseProcessor):
         source = _resolve_value(exchange, self._source_from)
         if not isinstance(source, str):
             exchange.fail(f"blip2_caption: {self._source_from!r} не путь (str)")
+            return
+        source = _guarded_image_source(exchange, "blip2_caption", source)
+        if source is None:
             return
         try:
             import litellm

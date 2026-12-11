@@ -25,6 +25,7 @@
 from __future__ import annotations
 
 import base64
+import functools
 import html
 import json
 import re
@@ -40,17 +41,18 @@ from src.backend.dsl.engine.processors.format_convert._helpers import (
 )
 
 
-def _is_builtin_markdown_extension(name: str) -> bool:
-    """``True`` — имя модуля из ``markdown.extensions`` (без dotted-путей).
+@functools.lru_cache(maxsize=1)
+def _builtin_markdown_extensions() -> frozenset[str]:
+    """Имена модулей ``markdown.extensions`` (без dotted-путей).
 
-    Список читается у установленной библиотеки (pkgutil) — без хардкода,
-    drifting вместе с версией markdown.
+    Список читается у установленной библиотеки (pkgutil, кэш — раз за
+    процесс) — без хардкода, дрейфует вместе с версией markdown.
     """
     import pkgutil
 
     import markdown.extensions as md_ext
 
-    return any(m.name == name for m in pkgutil.iter_modules(md_ext.__path__))
+    return frozenset(m.name for m in pkgutil.iter_modules(md_ext.__path__))
 
 
 class EncodingsMixin:
@@ -161,7 +163,7 @@ class EncodingsMixin:
         # "basic"/"default" — пресеты без расширений (библиотека markdown
         # не принимает extensions=None, только список)
         if preset and preset not in ("basic", "default"):
-            if not _is_builtin_markdown_extension(preset):
+            if preset not in _builtin_markdown_extensions():
                 raise ValueError(
                     f"markdown_to_html: unknown preset {preset!r} — разрешены "
                     "только встроенные расширения markdown "
