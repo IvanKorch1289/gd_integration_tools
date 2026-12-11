@@ -12,7 +12,7 @@
 
 from __future__ import annotations
 
-from typing import Any
+from typing import Self
 
 from src.backend.dsl.engine.processors.infra_log import InfraLogWriteProcessor
 
@@ -20,7 +20,7 @@ from src.backend.dsl.engine.processors.infra_log import InfraLogWriteProcessor
 class InfraLoggingMixin:
     """Mixin добавляет infrastructure logging processors в builder."""
 
-    def infra_log_write(self, level: str, message: str) -> Any:
+    def infra_log_write(self, level: str, message: str) -> Self:
         """Add :class:`InfraLogWriteProcessor` в pipeline.
 
         Args:

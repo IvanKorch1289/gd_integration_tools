@@ -44,3 +44,27 @@ class TestSanitizePIIProcessor:
         spec = processor.to_spec()
         assert spec is not None
         assert "sanitize_pii" in spec
+
+
+@pytest.mark.asyncio
+async def test_sanitize_fails_when_sanitizer_has_no_contract() -> None:
+    """Sanitizer без sanitize/sanitize_text — честный fail, не TypeError."""
+    from src.backend.core.di.providers.ai import _overrides, set_ai_sanitizer_provider
+    from src.backend.dsl.engine.context import ExecutionContext
+    from src.backend.dsl.engine.exchange import Exchange, Message
+    from src.backend.dsl.engine.processors.ai.sanitizepii_processor import (
+        SanitizePIIProcessor,
+    )
+
+    class _Bare:
+        """Ни sanitize, ни sanitize_text."""
+
+    ex = Exchange(in_message=Message(body={"a": 1}, headers={}))
+    set_ai_sanitizer_provider(_Bare())
+    try:
+        proc = SanitizePIIProcessor()
+        await proc.process(ex, ExecutionContext())
+    finally:
+        _overrides.pop("ai_sanitizer", None)  # restore провайдера по умолчанию
+    assert ex.status.value == "failed"
+    assert "sanitize" in (ex.error or "")

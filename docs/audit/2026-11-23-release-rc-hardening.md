@@ -3011,5 +3011,12 @@ guard-порядок, отсутствие циклов, how-to-факты, D281
 | ``dsl/builders/transport/sinks.py`` | ``_add`` с ``type: ignore[attr-defined]`` — образец всех builder-миксинов |
 | ``streamlit 53_Монитор_очереди.py`` | значения summary — ``dict``, не ``object`` (5× attr-defined) |
 
-Итог: ``mypy errors: 1 (max=5)`` — гейт зелёный (осталась 1 известная,
-не блокирует). Серии: 1257 passed затронутых; гейты 14/14.
+Итог: ``mypy errors: 1 (max=5)`` — гейт зелёный (осталась 1 известная:
+``infrastructure/repositories/base/sqlalchemy.py:52 arg-type`` — не из
+этой волны). Серии: 1257 passed затронутых; гейты 14/14.
+
+Ревью: MAJOR — 0; подтверждён скрытый баг-фикс (fallback-импорт
+``app_base_settings`` из несуществующего модуля был мёртв — ImportError
+глотался try/except). MINOR закрыты: тест fail-ветки sanitizepii
+(override-инстанс без контракта → честный exchange.fail);
+``infra_log_write`` возвращает ``Self`` (chaining остаётся в типах).
