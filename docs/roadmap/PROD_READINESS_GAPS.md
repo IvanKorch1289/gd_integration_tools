@@ -1,4 +1,4 @@
-# PROD_READINESS_GAPS — 2026-09-14 (обновлено 2026-11-18, волна 34)
+# PROD_READINESS_GAPS — 2026-09-14 (обновлено 2026-12-11)
 
 > Реестр позиций, не позволяющих заявить «ГОТОВ К ПРОДУ» без оговорок, либо
 > требующих внешних условий. Каждая: owner, тип, причина, минимальный шаг,
@@ -302,14 +302,14 @@
   наличии бюджета времени (маркеры инстанса `__sla_hard_limit_s` /
   `__execution_timeout_s` → `run_timeout_s` спеки) эмитит
   `workflow_sla_compliance_total` на завершениях succeeded и failed; при
-  cancel и без бюджета метрика не эмитится. См.
+  cancel, без бюджета и при падении runner'а с неожиданным исключением
+  (инстанс помечается failed без оценки SLA) метрика не эмитится. См.
   `core/observability/workflow_sla.py` и `docs/ops/workflow-sla-alerts.md`.
   Email/Slack-эскалации по-прежнему нет. Остаток за владельцем: включить
   поставляемые с helm-чартом Prometheus-правила
   (`deploy/helm/gd-integration-tools/templates/prometheusrule.yaml`,
   ADR-0440) — `prometheusRule.enabled` по умолчанию `false`.
-- **Сводка**: [OWNER_TASKS.md](OWNER_TASKS.md) § 8 (формула остатка
-  «rule-файлов в репо нет» устарела — файлы поставляются с 2026-11-10).
+- **Сводка**: [OWNER_TASKS.md](OWNER_TASKS.md) § 8.
 
 ---
 

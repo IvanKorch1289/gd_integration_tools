@@ -165,13 +165,18 @@
 
 * **Статус.** ✅ **ЗАКРЫТО** (ADR-0403 + ADR-0408, GAP-WF-4.5). Мёртвый
   `SlaTracker` удалён; контракт заменён на измеримый: метрика
-  `workflow_sla_compliance_total` эмитится в рантайме на каждом терминальном
-  переходе workflow (бюджет: `__sla_hard_limit_s` → `__execution_timeout_s` →
-  `run_timeout_s` спеки), 4 правила Prometheus/alertmanager в
-  `docs/ops/workflow-sla-alerts.md`, runbook `docs/runbooks/hitl-stuck-workflow.md`
+  `workflow_sla_compliance_total` эмитится pg-runner'ом при наличии
+  бюджета времени (`__sla_hard_limit_s` → `__execution_timeout_s` →
+  `run_timeout_s` спеки) на завершениях succeeded и failed. Не эмитится
+  при cancel, без бюджета и при падении runner'а с неожиданным
+  исключением (инстанс помечается failed без оценки SLA). Правила
+  Prometheus поставляются с helm-чартом (ADR-0440,
+  `deploy/helm/gd-integration-tools/templates/prometheusrule.yaml`;
+  их копия со значениями по умолчанию и разбор срабатываний — в
+  `docs/ops/workflow-sla-alerts.md`), runbook `docs/runbooks/hitl-stuck-workflow.md`
   переписан под фактическую семантику.
-* **Осталось владельцу.** ⚙️ инженерно: доставить правила в Prometheus
-  (в репозитории нет rule-файлов) и настроить маршрутизацию алерта.
+* **Осталось владельцу.** ⚙️ инженерно: включить `prometheusRule.enabled`
+  (по умолчанию `false`) и настроить маршрутизацию алерта.
 
 ## 9. Step-level audit-события workflow
 
