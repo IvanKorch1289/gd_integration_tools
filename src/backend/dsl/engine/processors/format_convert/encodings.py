@@ -40,6 +40,19 @@ from src.backend.dsl.engine.processors.format_convert._helpers import (
 )
 
 
+def _is_builtin_markdown_extension(name: str) -> bool:
+    """``True`` — имя модуля из ``markdown.extensions`` (без dotted-путей).
+
+    Список читается у установленной библиотеки (pkgutil) — без хардкода,
+    drifting вместе с версией markdown.
+    """
+    import pkgutil
+
+    import markdown.extensions as md_ext
+
+    return any(m.name == name for m in pkgutil.iter_modules(md_ext.__path__))
+
+
 class EncodingsMixin:
     """Text encodings (Base64, URL, HTML, Markdown) для FormatConvertProcessor. extraction."""
 
@@ -129,7 +142,14 @@ class EncodingsMixin:
         return out
 
     def _markdown_to_html(self, data: Any) -> str:
-        """Markdown → HTML через ``markdown`` (lazy; ``preset`` — расширения)."""
+        """Markdown → HTML через ``markdown`` (lazy; ``preset`` — расширение).
+
+        ``preset`` — только имя встроенного расширения markdown (список
+        берётся из установленной библиотеки): markdown импортирует
+        extension-модуль по имени, произвольное значение открывало бы
+        import-примитив в обход module-whitelist (тот же класс риска,
+        что protobuf ``message_class``).
+        """
         text = _to_text(data)
         try:
             import markdown as md_lib
@@ -141,6 +161,12 @@ class EncodingsMixin:
         # "basic"/"default" — пресеты без расширений (библиотека markdown
         # не принимает extensions=None, только список)
         if preset and preset not in ("basic", "default"):
+            if not _is_builtin_markdown_extension(preset):
+                raise ValueError(
+                    f"markdown_to_html: unknown preset {preset!r} — разрешены "
+                    "только встроенные расширения markdown "
+                    "(markdown.extensions.*)"
+                )
             return md_lib.markdown(text, extensions=[preset])
         return md_lib.markdown(text)
 

@@ -175,6 +175,35 @@ async def test_markdown_html_roundtrip() -> None:
 
 
 @pytest.mark.asyncio
+async def test_markdown_preset_allowlist() -> None:
+    """preset валидируется: только встроенные расширения markdown.
+
+    Имя extension'а markdown-либа импортирует как модуль — произвольное
+    значение (например, dotted-путь) обходит module-whitelist тем же
+    примитивом, что protobuf message_class. Разрешены только имена
+    встроенных модулей markdown.extensions.
+    """
+    built_in = await _run(
+        RouteBuilder.from_("t.md.ext", source="test:t").markdown_to_html(
+            preset="tables"
+        ),
+        "| a | b |\n|---|---|\n| 1 | 2 |",
+    )
+    assert built_in.out_message is not None
+    assert "<table>" in built_in.out_message.body
+
+    for bad in ("os", "os.path", "some_custom_ext"):
+        rejected = await _run(
+            RouteBuilder.from_("t.md.bad", source="test:t").markdown_to_html(
+                preset=bad
+            ),
+            "# x",
+        )
+        assert rejected.status.value == "failed", bad
+        assert "preset" in (rejected.error or ""), bad
+
+
+@pytest.mark.asyncio
 async def test_toml_roundtrip() -> None:
     data = {"title": "demo", "owner": {"name": "bank"}}
     encoded = await _run(
