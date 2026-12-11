@@ -433,17 +433,21 @@ workflow; для workflow используйте admin-API (см. выше).
   правила алертинга в окружении.
 * `escalate` (`type: escalate`) и downstream-эскалация — объявлены в
   union шагов, но отдельного исполнителя эскалации в проде нет.
-* Audit-события **по шагам** в ClickHouse/Redis не пишутся: middleware
-  `StepAuditMiddleware`
-  (`src/backend/infrastructure/workflow/middlewares/step_audit.py`)
-  существует, но нигде не инстанцируется и не подключён к runner'у —
-  записи в `workflow_step_log` не уходят (флаг
-  `feature_flags.workflow_step_log_enabled` это не меняет — включать
-  нечего). Instance-level event log (`workflow_events`) при этом
-  работает.
+* Audit-события **по шагам** эмитит pg-runner (ADR-0414):
+  `emit_step_audit` (`pg_runner_internals/step_audit.py`) отправляет
+  `workflow.step.started` и `.succeeded` / `.failed` / `.cancelled` в
+  unified audit-service (`core.audit.facade.emit_audit`) — только
+  метаданные, без значений данных шага; гейт — декларация роутом
+  capability `audit.write` (без декларации событий нет). Побочный
+  ClickHouse-путь не подключён: `StepAuditMiddleware`
+  (`src/backend/infrastructure/workflow/middlewares/step_audit.py`,
+  таблица `workflow_step_log`) нигде не инстанцируется — флаг
+  `feature_flags.workflow_step_log_enabled` на это не влияет.
+  Instance-level event log (`workflow_events`) работает независимо.
 
-Owner-задачи: SLA-alerting и step-level audit — K3 DSL+Workflow
-(GAP-WF-4.5 и follow-up wave 18); точные идентификаторы — в
+Owner-задачи из этого списка закрыты в коде (GAP-WF-4.5 — метрика и
+правила, step-level audit — ADR-0414); остаток за владельцем окружения —
+включить `prometheusRule.enabled`. Точные идентификаторы — в
 `docs/roadmap/PROD_READINESS_GAPS.md`, сводка — в
 [OWNER_TASKS.md](../roadmap/OWNER_TASKS.md).
 

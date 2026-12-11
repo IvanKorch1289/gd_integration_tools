@@ -96,12 +96,15 @@ BPMN-импортёр и Python-builder (`gateway_xor`/`gateway_and`/`gateway_or
   (ADR-0408) и Prometheus-правила helm-чарта (`prometheusRule.enabled`, по
   умолчанию `false`). Остаток — включить правила в окружении.
   GAP-WF-4.5 закрыт в коде.
-* Step-level audit-события (по шагам) — не эмитятся ни в ClickHouse, ни
-  в Redis. `StepAuditMiddleware`
-  (`infrastructure/workflow/middlewares/step_audit.py`) существует, но не
-  инстанцируется и не подключён к runner'у; instance-level event log
-  (`workflow_events`) при этом есть. Owner: K3 DSL+Workflow, follow-up
-  wave 18.
+* Step-level audit в ClickHouse — таблица `workflow_step_log` не
+  заполняется: `StepAuditMiddleware`
+  (`infrastructure/workflow/middlewares/step_audit.py`) нигде не
+  инстанцируется. Сами события шагов эмитятся pg-runner'ом
+  (`pg_runner_internals/step_audit.py`, `emit_step_audit`, ADR-0414) в
+  unified audit-service — `workflow.step.started` / `.succeeded` /
+  `.failed` / `.cancelled`, только метаданные, при декларации роутом
+  capability `audit.write`. Instance-level event log (`workflow_events`)
+  работает независимо.
 * `escalate` (`type: escalate`) — объявлен в union шагов, но отдельного
   исполнителя эскалации нет.
 

@@ -196,12 +196,13 @@ old = [s for s in await svc.list_pending() if (now - s.created_at).days > 7]
   бюджет превышен (порог — из настроек SLO роутов, см.
   [workflow-sla-alerts.md](../ops/workflow-sla-alerts.md)).
 
-> **Не эмитится:** audit-event `hitl.signal.resolved` в отдельном
-> audit-sink не пишется. Step-level audit-события по шагам workflow
-> вообще не эмится: `StepAuditMiddleware`
+> **Не пишется:** audit-event `hitl.signal.resolved` в отдельный
+> audit-sink не эмитится. Audit-события шагов pg-runner отправляет в
+> unified audit-service (`workflow.step.*`, ADR-0414; только при
+> декларации роутом capability `audit.write`), а в ClickHouse
+> `workflow_step_log` не пишет: `StepAuditMiddleware`
 > (`src/backend/infrastructure/workflow/middlewares/step_audit.py`)
-> существует, но не инстанцируется и не подключён к runner'у (см.
-> раздел про нереализованные возможности в
+> нигде не инстанцируется (см. раздел про нереализованные возможности в
 > [Workflows](../workflows/index.md#не-реализовано)).
 > Не стройте детекцию на «audit → ClickHouse».
 
