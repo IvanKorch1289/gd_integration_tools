@@ -31,6 +31,25 @@ __all__ = ("ParseFileProcessor",)
 
 _SUPPORTED = ("csv", "json", "xml", "parquet")
 
+_MAX_INPUT_BYTES: int = 256 * 1024 * 1024
+"""Потолок входа (байт): без него гигантский файл = OOM при read_bytes.
+Апгрейд — стриминг по чанкам (csv итеративен; json/xml/parquet парсятся
+целиком — для них лимит единственная защита)."""
+
+
+async def _read_capped(path: Path) -> bytes:
+    """Прочитать файл, отказав ДО чтения, если размер сверх потолка."""
+
+    def _checked_read() -> bytes:
+        size = path.stat().st_size
+        if size > _MAX_INPUT_BYTES:
+            raise ValueError(
+                f"вход {size} байт превышает max-bytes ({_MAX_INPUT_BYTES})"
+            )
+        return path.read_bytes()
+
+    return await asyncio.to_thread(_checked_read)
+
 
 class ParseFileProcessor(BaseProcessor):
     """Разобрать файл ``source_from`` по ``format`` в список записей."""
@@ -64,6 +83,15 @@ class ParseFileProcessor(BaseProcessor):
         except PathTraversalError as exc:
             exchange.fail(f"parse_file blocked: {exc}")
             return
+        except ValueError as exc:
+            exchange.fail(f"parse_file: {exc}")
+            return
+        if data is not None and len(data) > _MAX_INPUT_BYTES:
+            exchange.fail(
+                f"parse_file: вход {len(data)} байт превышает max-bytes "
+                f"({_MAX_INPUT_BYTES}) — стриминга нет, парсинг целиком"
+            )
+            return
         if data is None:
             exchange.fail(
                 f"parse_file: источник {self._source_from!r} не читается "
@@ -85,12 +113,14 @@ class ParseFileProcessor(BaseProcessor):
         проходят ``validate_path`` — allowlist-префиксы + запрет ``..``
         (тот же guard, что в file_watch и fs_directory_scan); иначе шаг
         читал бы произвольный файл ФС. Str без признаков пути — контент.
+        Размер файла проверяется ДО read_bytes (иначе потолок ловил бы
+        OOM уже случившийся).
         """
         if isinstance(source, bytes):
             return source
         if isinstance(source, Path):
             safe = validate_path(str(source))
-            return await asyncio.to_thread(Path(safe).read_bytes)
+            return await _read_capped(Path(safe))
         if isinstance(source, str):
             if "\n" in source or source.startswith(("{", "[", "<")):
                 return source.encode()
@@ -100,7 +130,7 @@ class ParseFileProcessor(BaseProcessor):
             safe = validate_path(source)
             path = Path(safe)
             if await asyncio.to_thread(path.exists):
-                return await asyncio.to_thread(path.read_bytes)
+                return await _read_capped(path)
             return source.encode()
         return None
 

@@ -97,6 +97,28 @@ async def test_parse_file_content_string_not_validated(
     assert ex.status.value != "failed", ex.error
     assert ex.in_message.body["records"] == [{"x": 1}]
 
+
+@pytest.mark.asyncio
+async def test_parse_file_rejects_oversized_input(
+    monkeypatch: pytest.MonkeyPatch, tmp_path: Any
+) -> None:
+    """Вход сверх max-bytes — fail до парсинга (OOM-guard).
+
+    Гигантский файл (или сконструированный bytes в body) не должен
+    попадать целиком в память без отказа.
+    """
+    from src.backend.dsl.engine.processors import parse_file
+    from src.backend.dsl.engine.processors.parse_file import ParseFileProcessor
+
+    monkeypatch.setenv("DSL_ALLOWED_PATHS", str(tmp_path))
+    monkeypatch.setattr(parse_file, "_MAX_INPUT_BYTES", 64)
+    big = b"x" * 65
+    proc = ParseFileProcessor(format="json", source_from="body.data")
+    ex = _ex({"data": big})
+    await proc.process(ex, _ctx())
+    assert ex.status.value == "failed"
+    assert "max" in (ex.error or "").lower()
+
     # однострочный csv-контент без признаков пути тоже не guard'ится
     # (первая строка — header, данных нет: важно, что не «blocked»)
     csv_proc = ParseFileProcessor(format="csv", source_from="body.data")

@@ -9,6 +9,7 @@ replay недопустим.
 
 from __future__ import annotations
 
+import asyncio
 from typing import TYPE_CHECKING, Any
 
 from src.backend.dsl.engine.processors.base import BaseProcessor
@@ -40,17 +41,30 @@ class DlqScanProcessor(BaseProcessor):
 
     async def process(self, exchange: Exchange[Any], context: ExecutionContext) -> None:
         """Считать DLQ-записи через зарегистрированный reader."""
-        from src.backend.core.svcs_registry import get_service, has_service
+        import inspect
 
-        if not has_service(_READER_KEY):
+        from src.backend.core.svcs_registry import get_service
+
+        try:
+            reader = get_service(_READER_KEY)
+        except KeyError:
             exchange.fail(
                 "dlq_scan: DLQ-reader не зарегистрирован — зарегистрируйте "
                 "сервис 'dlq_reader' с методом scan(queue, limit) в "
                 "svcs_registry (dev/test: InMemoryDLQReader)"
             )
             return
-        reader = get_service(_READER_KEY)
-        records = await reader.scan(self._queue, limit=self._limit)
+        try:
+            if inspect.iscoroutinefunction(reader.scan):
+                records = await reader.scan(self._queue, limit=self._limit)
+            else:
+                # sync-ридер (scan → list): в поток, «await list» — TypeError
+                records = await asyncio.to_thread(
+                    reader.scan, self._queue, limit=self._limit
+                )
+        except Exception as exc:  # noqa: BLE001 — шаг обязан fail, не ронять маршрут
+            exchange.fail(f"dlq_scan: {type(exc).__name__}: {exc}")
+            return
         self.set_result(exchange, self._to, list(records))
 
     def to_spec(self) -> dict[str, Any] | None:
