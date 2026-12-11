@@ -2054,6 +2054,8 @@ falsifiable reference.
    (б) адаптеры не tenant-aware (subject_id без TenantContext) — дизайн
    tenant-scoping под privacy-ADR (PRIVACY_REDIS_INVESTIGATION_2026-09-24);
    (в) контракт-тесты redis добавлены (5, FakeRedis).
+   **Статус на 2026-12-11**: остатки (а) и (б) закрыты, позиция в целом
+   открыта — см. «Re-замер позиций 2026-09-23» в конце файла.
 
 4. **Alembic migrations vs SQLite — RESOLVED (2026-09-23).**
    Circular import в `core/config` (config_loader → core.logging →
@@ -2072,6 +2074,8 @@ falsifiable reference.
    gateway, может подменить tenant-идентичность. Митигируется на границе
    (gateway перезаписывает header из токена). Смена приоритета — отдельное
    security-решение (не делать точечно).
+   **Статус на 2026-12-11**: исправлено (`7806bdf76`, `c894e27cb`) — см.
+   «Re-замер позиций 2026-09-23» в конце файла.
 
 6. **Внешние аудиты на Python < 3.14 дают ложные «блокеры компиляции».**
    Аудит-клоны с системным Python 3.12/3.13 сообщают «N модулей не
@@ -2219,26 +2223,47 @@ os._exit; CLI-выход через os._exit оставлен как страх�
 - **ruff format drift 210 файлов — устарела.** `ruff format --check
   src tests` → **5230 files already formatted (src 2600 + tests 2630),
   0 drift** (читается гейтом read_gates/ruff-format, exit 0).
-- Остальные позиции раздела 2026-09-23 (object authorization 133,
-  X-Tenant-ID header trust, privacy-остатки, mypy budget) — без
-  изменений, статус сохранён.
+- Остальные позиции раздела 2026-09-23 — см. следующий раздел
+  (X-Tenant-ID и privacy уточнены, mypy budget закрыт; object
+  authorization открыт).
 
 ---
 
 ## Re-замер позиций 2026-09-23 (2026-12-11, HEAD a3740c261)
 
-Две позиции раздела «Re-verification 2026-09-23» устарели — код их
-закрыл, записи держали открытыми:
+Статус позиций раздела «Re-verification 2026-09-23» перепроверен по коду
+(первоначальная редакция этого раздела объявляла privacy закрытым —
+ошибка, исправлена ретро-ревью того же дня).
 
-- **X-Tenant-ID header trust — ИСПРАВЛЕНО ранее** (TenantMiddleware,
-  SECURITY-P0-002, 2026-10-01): приоритет `AuthContext.metadata
+- **X-Tenant-ID header trust — ИСПРАВЛЕНО** (TenantMiddleware,
+  SECURITY-P0-002, `7806bdf76`, 2026-10-01; TenantResourceIsolationMiddleware,
+  D-4, `c894e27cb`, 2026-10-05): приоритет `AuthContext.metadata
   ['tenant_id']` → state → header (header доверен только без
   аутентификации); mismatch аутентифицированного tenant и заголовка —
-  403 + impersonation-контракт (см. docstring
-  `entrypoints/middlewares/tenant.py` с воспроизведением до/после).
-- **Privacy-остатки — ЗАКРЫТО**: postgresql erasure-адаптер полон
-  (`core/privacy/delete_data_subject/_postgres.py`, 215 LOC,
-  DELETE/anonymize, tenant-scoping fail-closed); адаптеры tenant-aware
-  (ADR-0345 Option A — TenantContext резолвится orchestrator'ом).
-- Позиции «Object authorization» и «mypy budget» — актуальны (130
-  lookup'ов без tenant-фильтра; mypy 12 > бюджета 5 — работа продолжается).
+  403 + impersonation-контракт; аутентифицированный запрос без tenant —
+  403 (fail-closed). Тесты: `tests/unit/entrypoints/middlewares/
+  test_tenant_auth_precedence_security.py`, `test_tenant_impersonation_*`.
+  Заголовок по-прежнему читают не-авторизационные потребители (ключ
+  rate-limit-бакета, атрибут span'а, whitelist AI-инструментов).
+- **Privacy lifecycle — ЧАСТИЧНО** (уточнение пункта 3 выше). Закрыты два
+  его остатка: postgres-адаптер — полная реализация (DELETE/anonymize),
+  адаптеры принимают `tenant_id` (резолвит orchestrator, ADR-0345
+  Option A). Открыто:
+  (а) **wiring** — `DeleteDataSubject` и адаптеры не импортируются
+  production-модулями; подключённый путь — DSL-процессор
+  `security/pii_erase.py` — строит SQL через `build_delete_sql(table)` /
+  `build_anonymize_sql(table)` с дефолтом `tenant_scoped=False`, то есть
+  `WHERE entity_id = …` без tenant-фильтра;
+  (б) postgres-адаптер fail-closed только при отсутствии tenant; если в
+  таблице нет колонки `tenant_id` — DELETE без tenant-фильтра (warning);
+  (в) qdrant/langmem: tenant-условие добавляется лишь при резолвленном
+  tenant (`if resolved_tenant_id`); qdrant без клиента пишет в
+  `QdrantClient(":memory:")` и возвращает SUCCESS;
+  (г) `TombstonePublisher.publish` — заглушка (лог + True, без MQ);
+  (д) `DeleteDataSubject.reconcile` при FAILED-адаптере только логирует и
+  возвращает `[]`;
+  (е) гейт `tools/checks/check_privacy_lifecycle.py` рапортует «complete»
+  по строковым эвристикам — позиции (а)–(д) не видит.
+- **Object authorization — открыто**: 130 lookup'ов без tenant-фильтра.
+- **mypy budget — закрыт** (`28300fb23`): 1 ошибка при бюджете 5, гейт
+  зелёный.
