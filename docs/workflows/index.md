@@ -52,7 +52,6 @@ src/backend/infrastructure/workflow/  # бэкенды исполнения + р
 ├── pg_runner_backend.py              # durable-runner на Postgres
 ├── registry.py                       # workflow_registry (descriptor + route_id)
 ├── executor/, pg_runner_internals/   # исполнение шагов и работа с event log
-├── middlewares/                      # step_audit (не подключён — см. «Не реализовано»)
 └── worker.py, temporal_worker_runtime.py, versioning/
 
 src/backend/services/workflows/       # прикладные сервисы поверх workflow

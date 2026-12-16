@@ -140,7 +140,7 @@ class FeatureFlags(
     - ``BillingFlags`` — billing и расширения (``billing.py``, 4 поля)
     - ``Sprint5Flags`` — security и DLQ (``sprint5.py``, 4 поля)
     - ``Sprint5K2Flags`` — resilience и производительность (``sprint5_k2.py``, 5 полей)
-    - ``Sprint5DSLFlags`` — DSL-процессоры и workflow (``sprint5_dsl.py``, 30 полей)
+    - ``Sprint5DSLFlags`` — DSL-процессоры и workflow (``sprint5_dsl.py``, 28 полей)
     - ``Sprint6Flags`` — security, resilience, DSL, AI и frontend (``sprint6.py``, 20 полей)
     - ``Sprint7Flags`` — AI/RAG и DSL/workflow (``sprint7.py``, 5 полей)
     - ``Sprint19AIFlags`` — resilience, AI safety и frontend/DX (``sprint19_ai.py``, 11 полей)
