@@ -14,6 +14,10 @@ NB: `spacy` (ai-safety extra) и `streamlit` (frontend extra)
 появляются в runtime export как transitive deps (`presidio-analyzer`
 тянет spacy, `gd-advanced-tools` тянет streamlit). Это легитимные
 runtime-deps, не extras. Тест не должен их блокировать.
+
+Экспорт везде идёт с `--locked`: при рассинхронизации `uv.lock` с
+`pyproject.toml` и цель make, и тест падают с явной ошибкой вместо того,
+чтобы молча переписывать lock-файл в рабочем дереве.
 """
 
 from __future__ import annotations
@@ -103,6 +107,34 @@ def test_audit_deps_uses_uv_export_not_uv_freeze() -> None:
     )
 
 
+def test_audit_requirements_never_rewrites_lockfile() -> None:
+    """Рецепт ``audit-requirements`` экспортирует с ``--locked`` и ``pipefail``.
+
+    Без ``--locked`` ``uv export`` при рассинхронизированном ``uv.lock``
+    молча перезаписывает lock-файл в рабочем дереве, а изменение lock-файла
+    — только явное решение. Без ``pipefail`` падение export маскируется
+    статусом ``awk``, и pip-audit получает пустой файл.
+    """
+    lines = SECURITY_MK.read_text(encoding="utf-8").splitlines()
+    recipe = "\n".join(_target_recipe(lines, "audit-requirements"))
+    export_command = recipe.split("|", 1)[0]
+
+    assert re.search(
+        r"uv\s+export\s+--no-dev\s+--no-all-extras\s+--locked\b", export_command
+    ), (
+        "uv export в audit-requirements должен идти с --locked: иначе при "
+        "рассинхронизации uv.lock с pyproject.toml цель молча переписывает lock."
+    )
+    assert "set -o pipefail" in recipe, (
+        "без pipefail статус конвейера равен статусу awk — падение uv export "
+        "не замечается, pip-audit получает пустой файл"
+    )
+    assert "$(UV_RUN)" not in recipe, (
+        "uv export не нуждается в uv run: uv run при рассинхронизации сам "
+        "обновляет uv.lock и синхронизирует окружение"
+    )
+
+
 @pytest.mark.parametrize(
     "extra_pkg",
     [
@@ -127,7 +159,15 @@ def test_optional_extra_not_in_runtime_export(extra_pkg: str) -> None:
     они легитимные runtime-deps. Этот тест проверяет только direct extras.
     """
     proc = subprocess.run(
-        ["uv", "export", "--no-dev", "--no-all-extras", "--format", "requirements-txt"],
+        [
+            "uv",
+            "export",
+            "--no-dev",
+            "--no-all-extras",
+            "--locked",
+            "--format",
+            "requirements-txt",
+        ],
         capture_output=True,
         text=True,
         cwd=REPO,

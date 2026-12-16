@@ -48,7 +48,7 @@ sbom: ## D-AUDIT-11-5 fix (cycle 1): canonical path — dist/sbom/sbom.cdx.json.
 	@$(INFO) "Generating CycloneDX SBOM via pip-audit (dist/sbom/sbom.cdx.json)..."
 	@mkdir -p dist/sbom
 	@$(UV_RUN) uv pip freeze --exclude-editable > dist/audit-requirements.txt 2>/dev/null || \
-	  $(UV_RUN) uv export --no-dev --format requirements-txt > dist/audit-requirements.txt
+	  $(UV_RUN) uv export --no-dev --format requirements-txt --locked -q > dist/audit-requirements.txt
 	@ALLOW=""; \
 	if [ -f .security/pip-audit-allowlist.txt ]; then \
 		for v in $$(grep -v '^#' .security/pip-audit-allowlist.txt | grep -v '^$$' || true); do \
@@ -151,13 +151,17 @@ audit-requirements: ## Подготовить dist/audit-requirements.txt (runti
 	# («Cannot install click==8.3.3 and click==8.5.0»), т.е. CVE-гейт не
 	# доходил до отчёта. Оставляем максимальную версию (sort -V + последняя
 	# строка по имени).
-	@$(UV_RUN) sh -c 'uv export --no-dev --no-all-extras 2>/dev/null \
+	# --locked: uv export не обновляет uv.lock молча — при рассинхронизации с
+	# pyproject.toml цель падает (изменение lock-файла — только явное решение).
+	# pipefail: иначе статус конвейера равен статусу awk, и падение export
+	# остаётся незамеченным (pip-audit получил бы пустой файл).
+	@bash -c 'set -o pipefail; uv export --no-dev --no-all-extras --locked -q \
 	  | awk "/^[a-zA-Z]/ {print \$$1}" \
 	  | sed "s/;$$//" \
 	  | sort -V \
 	  | awk -F"==" "{v[\$$1]=\$$2} END {for (p in v) print p \"==\" v[p]}" \
 	  > dist/audit-requirements.txt' || \
-	  { $(ERROR) "uv export --no-dev --no-all-extras failed"; exit 2; }
+	  { $(ERROR) "uv export --locked failed — uv.lock рассинхронизирован с pyproject.toml? Проверка: uv lock --check"; exit 2; }
 
 cve-gate: ## Audit 2026-10-09 (DEPENDENCIES-P0-002) — fail-stop CVE-гейт для make ci
 	@$(INFO) "Running CVE gate (pip-audit + tools/pip_audit_gate.py)..."
