@@ -2332,7 +2332,7 @@ CVE-2026-111189) — пути относительно `src/backend/`:
 | CDC | `infrastructure/cdc/debezium_events_backend.py`, `infrastructure/clients/external/cdc/` (Kafka; Postgres LISTEN/NOTIFY — `strategies.py`) |
 | импорт спецификаций REST (upload или URL) | `infrastructure/import_gateway/postman.py`, `infrastructure/import_gateway/openapi.py` |
 | тело обмена в DSL | `dsl/engine/processors/converters.py`, `dsl/engine/processors/eip/transformation.py` (`NormalizerProcessor`), `dsl/engine/processors/eip/windowed_dedup.py` (через `dsl/codec/json.py` → `core/codec/json.py`) |
-| кэш результатов функций | `infrastructure/decorators/caching/` (через `core/codec/json.py`) — `@response_cache` на CRUD-миксинах `services/core/base/`, `metadata_cache` / `existence_cache` в `infrastructure/external_apis/s3.py`; ключи записей — имена полей схемы, поэтому путь слабее остальных |
+| кэш результатов функций | `infrastructure/decorators/caching/` (через `core/codec/json.py`) — `@response_cache` на CRUD-миксинах `services/core/base/`, `metadata_cache` / `existence_cache` в `infrastructure/external_apis/s3.py`; верхнеуровневые ключи фиксированы приложением (поля схемы; для S3 — `original-filename` / `content-type` / `av-status`), вложенные dict-поля и `extra_metadata` при загрузке могут нести произвольные ключи — путь слабее остальных |
 | ответы внешних систем и моделей | `dsl/engine/processors/graphql_query.py`, `dsl/engine/processors/ai/llmparser_processor.py`, `dsl/engine/processors/ai_rlm.py`, `dsl/engine/processors/ai_banking/_base.py`, `services/ai/workflow_activities.py`, `services/ai/memory/langmem/consolidation.py`, `services/ai/dspy/pipelines/` (алиас) |
 | Jupyter | inline-содержимое notebook (только при `secure.jupyter_inline_content_enabled`, по умолчанию `False`) — `services/jupyter/hub_run_orchestrator.py`; локальный `.ipynb` по пути из реестра, DSL или от вызывающего (orjson — только fallback без `nbformat`) — `services/jupyter/execution_service/io_mixin.py`; сообщения ядра по WS — `services/jupyter/execution_service/jupyter_mixin.py` |
 | собственные исходящие ответы REST (маскирование PII) | `entrypoints/middlewares/pii_masking_response.py`, `entrypoints/middlewares/data_masking.py` |
@@ -2349,8 +2349,9 @@ CVE-2026-111189) — пути относительно `src/backend/`:
 (`infrastructure/security/api_key_manager.py`) и хранилище
 PII-токенизации (`infrastructure/security/token_registry.py`). По разбору
 Trail of Bits кэш ключей живёт между вызовами в worker'е: отравить его
-можно через любой вход из таблицы, а сработает отравление в последующем
-разборе — в том числе при чтении сессии.
+можно через любой из этих входов, где ключи контролирует отправитель, а
+сработает отравление в последующем разборе — в том числе при чтении
+сессии.
 
 Сериализация (`orjson.dumps`; CVE-2026-111186, CVE-2026-120506): ответы
 REST по умолчанию (`ORJSONResponse`), результат SOAP, SSE
