@@ -2338,8 +2338,9 @@ CVE-2026-111189) — пути относительно `src/backend/`:
 | собственные исходящие ответы REST (маскирование PII) | `entrypoints/middlewares/pii_masking_response.py`, `entrypoints/middlewares/data_masking.py` |
 
 Из разобранных вызовов не используются в `src/backend` вне тестов:
-`decode_as` (`dsl/codec/__init__.py`), `CodecFacade`
-(`services/codec/facade.py`), `loads` (`core/utils/json_utils.py`); в
+`decode_as` (`dsl/codec/__init__.py`), `loads`
+(`core/utils/json_utils.py`); `CodecFacade` (`services/codec/facade.py`)
+без потребителей удалён; в
 `core/serialization/msgspec_hotpath.py` orjson — только fallback при
 отсутствии msgspec (msgspec — прямая зависимость).
 

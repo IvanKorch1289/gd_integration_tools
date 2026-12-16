@@ -126,7 +126,6 @@ src/backend/services/ai/ai_graph.py,services,src.backend.dsl.commands.registry,l
 src/backend/services/authorization/facade.py,services,src.backend.infrastructure.clients.storage.redis,lazy,_check_cookie_session,trivial,migrate-top-level,376,
 src/backend/services/cache/metrics.py,services,src.backend.infrastructure.cache.metrics_collector,eager,,moderate,facade-needed,18,
 src/backend/services/cache/metrics.py,services,src.backend.infrastructure.cache.rag.metrics,eager,,moderate,facade-needed,21,
-src/backend/services/codec/facade.py,services,src.backend.dsl.codec.json,lazy,_encode_json,trivial,migrate-top-level,102,
 src/backend/services/core/admin.py,services,src.backend.dsl.commands.action_registry,eager,,moderate,facade-needed,13,
 src/backend/services/core/admin.py,services,src.backend.dsl.commands.registry,eager,,moderate,facade-needed,14,
 src/backend/services/core/tech.py,services,src.backend.dsl.codec.converters,eager,,moderate,facade-needed,19,
