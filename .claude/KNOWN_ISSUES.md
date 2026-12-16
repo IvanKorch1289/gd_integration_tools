@@ -2337,10 +2337,9 @@ CVE-2026-111189) — пути относительно `src/backend/`:
 | Jupyter | inline-содержимое notebook (только при `secure.jupyter_inline_content_enabled`, по умолчанию `False`) — `services/jupyter/hub_run_orchestrator.py`; локальный `.ipynb` по пути из реестра, DSL или от вызывающего (orjson — только fallback без `nbformat`) — `services/jupyter/execution_service/io_mixin.py`; сообщения ядра по WS — `services/jupyter/execution_service/jupyter_mixin.py` |
 | собственные исходящие ответы REST (маскирование PII) | `entrypoints/middlewares/pii_masking_response.py`, `entrypoints/middlewares/data_masking.py` |
 
-Из разобранных вызовов не используются в `src/backend` вне тестов:
-`decode_as` (`dsl/codec/__init__.py`), `loads`
-(`core/utils/json_utils.py`); `CodecFacade` (`services/codec/facade.py`)
-без потребителей удалён; в
+Из разобранных вызовов не используется в `src/backend` вне тестов только
+`loads` (`core/utils/json_utils.py`); мёртвые `decode_as` (`dsl/codec/__init__.py`)
+и `CodecFacade` (`services/codec/facade.py`) удалены; в
 `core/serialization/msgspec_hotpath.py` orjson — только fallback при
 отсутствии msgspec (msgspec — прямая зависимость).
 
