@@ -19,7 +19,6 @@ DSL+Workflow:
 - ``db_call_procedure_enabled``
 - ``policy_chainable_enabled``
 - ``web_search_enabled``
-- ``workflow_step_log_enabled``
 - ``workflow_dryrun_enabled``
 - ``cdc_postgres_enabled``
 - ``result_unwrap_processor``
@@ -161,15 +160,6 @@ class Sprint5DSLFlags(BaseSettings):
         title=".web_search(engine, query, max_results) builder",
         description=(
             "Активирует RouteBuilder .web_search() поверх Tavily/Perplexity/SearXNG."
-        ),
-    )
-
-    workflow_step_log_enabled: bool = Field(
-        default=True,
-        title="StepAuditMiddleware → ClickHouse workflow_step_log",
-        description=(
-            "Активирует StepAuditMiddleware — запись step-execution в ClickHouse "
-            "workflow_step_log + OTel custom span attributes."
         ),
     )
 

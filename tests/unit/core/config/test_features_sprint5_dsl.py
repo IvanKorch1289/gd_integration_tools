@@ -7,7 +7,7 @@ import os
 from src.backend.core.config.features import feature_flags
 from src.backend.core.config.features.sprint5_dsl import Sprint5DSLFlags
 
-# 29 fields total, DSL+Workflow:
+# 28 fields total, DSL+Workflow:
 SPRINT5_DSL_FIELD_NAMES = (
     # K3 DSL+Workflow (4)
     "proc_html_template",
@@ -25,11 +25,10 @@ SPRINT5_DSL_FIELD_NAMES = (
     "proc_geo",
     # K3 DSL+Workflow (1)
     "proc_rate_convert",
-    # K3 DSL+Workflow (12)
+    # K3 DSL+Workflow (11)
     "db_call_procedure_enabled",
     "policy_chainable_enabled",
     "web_search_enabled",
-    "workflow_step_log_enabled",
     "workflow_dryrun_enabled",
     "cdc_postgres_enabled",
     "result_unwrap_processor",
@@ -44,7 +43,7 @@ SPRINT5_DSL_FIELD_NAMES = (
     "hello_route_enabled",
     "test_route_w1_enabled",
 )
-EXPECTED_SPRINT5_DSL_FIELD_COUNT = 29
+EXPECTED_SPRINT5_DSL_FIELD_COUNT = 28
 
 
 class TestSprint5DSLFlagsClass:

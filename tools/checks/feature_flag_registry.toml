@@ -137,7 +137,6 @@ created = "2026-09-22"
 "webhook_resilience_policy_enabled" = { owner = "TBD@bank.local", issue = "https://github.com/bank/platform/issues/TBD", expires = "2026-10-22", reason = "auto-extracted, awaiting owner registration" }
 "workflow_bpmn_import" = { owner = "TBD@bank.local", issue = "https://github.com/bank/platform/issues/TBD", expires = "2026-10-22", reason = "auto-extracted, awaiting owner registration" }
 "workflow_dryrun_enabled" = { owner = "TBD@bank.local", issue = "https://github.com/bank/platform/issues/TBD", expires = "2026-10-22", reason = "auto-extracted, awaiting owner registration" }
-"workflow_step_log_enabled" = { owner = "TBD@bank.local", issue = "https://github.com/bank/platform/issues/TBD", expires = "2026-10-22", reason = "auto-extracted, awaiting owner registration" }
 "workflow_subprocess_require_parent" = { owner = "TBD@bank.local", issue = "https://github.com/bank/platform/issues/TBD", expires = "2026-10-22", reason = "auto-extracted, awaiting owner registration" }
 "workflow_template_semantic_search" = { owner = "TBD@bank.local", issue = "https://github.com/bank/platform/issues/TBD", expires = "2026-10-22", reason = "auto-extracted, awaiting owner registration" }
 "workflow_versioning_routes" = { owner = "TBD@bank.local", issue = "https://github.com/bank/platform/issues/TBD", expires = "2026-10-22", reason = "auto-extracted, awaiting owner registration" }
