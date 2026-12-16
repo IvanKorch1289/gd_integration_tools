@@ -2304,30 +2304,57 @@ privacy закрытым; ошибка исправлена ретро-ревь�
 | CVE-2026-120506 (2026-4406) | `orjson.dumps`: вложенные массивы исчерпывают место под закрывающие скобки | запись за границей буфера, повреждение кучи |
 
 В статье Trail of Bits назван также CVE-2026-120505; в ответе OSV для
-3.12.0 его нет.
+3.12.0 его нет. Перепроверка 2026-12-16: на PyPI последняя версия —
+3.13.0 (2026-10-07), патча нет; OSV — те же 4 advisory.
 
 Экспозиция в проекте (замер по `80028f437`): `orjson` —
 `default_response_class` REST-слоя
 (`src/backend/plugins/composition/app_factory.py`); 75 вызовов
-`orjson.loads` и 89 `orjson.dumps` в 102 модулях `src/backend`. Прямо на
-пути недоверенного ввода:
+`orjson.loads` и 89 `orjson.dumps` в 102 модулях `src/backend`.
 
-- `entrypoints/webhook/handler.py` — `orjson.loads(raw_body)` тела
-  webhook-запроса (CVE-2026-111182);
-- канонизация подписи — `infrastructure/security/signatures.py`,
-  `dsl/engine/processors/webhook_signature.py` (CVE-2026-111186,
-  CVE-2026-120506);
-- все JSON-ответы REST — через `ORJSONResponse` (те же два CVE).
+Разбор недоверенных байтов (`orjson.loads`; CVE-2026-111182,
+CVE-2026-111189) — на входе всех протоколов (пути относительно
+`src/backend/`):
+
+| Протокол / источник | Точка |
+|---|---|
+| webhook | `entrypoints/webhook/handler.py`, `entrypoints/webhook/sources_router.py` |
+| WebSocket | `infrastructure/sources/websocket.py` |
+| MQ | `infrastructure/sources/mq.py` |
+| MQTT | `entrypoints/mqtt/mqtt_handler.py` |
+| gRPC | `entrypoints/grpc/grpc_server/invoker.py` (payload и metadata) |
+| SOAP | `entrypoints/soap/soap_handler.py` (конверт invoker) |
+| MCP | `entrypoints/mcp/` — аргументы tool-вызовов (6 файлов) |
+| CDC / Kafka | `infrastructure/cdc/debezium_events_backend.py`, `infrastructure/clients/external/cdc/` |
+| DSL-конвертеры и кодек | `dsl/engine/processors/converters.py`, `dsl/codec/__init__.py`, `core/codec/json.py`, `core/utils/json_utils.py`, `core/serialization/msgspec_hotpath.py`, `services/codec/facade.py` |
+| ответы внешних систем и моделей | `dsl/engine/processors/graphql_query.py`, `dsl/engine/processors/ai/llmparser_processor.py`, `dsl/engine/processors/ai_rlm.py`, `dsl/engine/processors/ai_banking/_base.py`, `entrypoints/middlewares/pii_masking_response.py`, `entrypoints/middlewares/data_masking.py` |
+
+Тот же `orjson.loads` разбирает состояние авторизации из Redis — записи
+API-ключей и токенов (`infrastructure/security/api_key_manager.py`,
+`infrastructure/security/token_registry.py`). По разбору Trail of Bits
+кэш ключей живёт между вызовами в worker'е: отравить его можно через
+любой вход, а сработает отравление в последующем разборе, в том числе при
+чтении key/token-записи.
+
+Сериализация (`orjson.dumps`; CVE-2026-111186, CVE-2026-120506): все
+JSON-ответы REST (`ORJSONResponse`), результат SOAP, SSE
+(`entrypoints/api/v1/endpoints/ai_stream.py`), канонизация подписи
+(`infrastructure/security/signatures.py`,
+`dsl/engine/processors/webhook_signature.py`), исходящие webhook
+(`dsl/engine/processors/enrichment/webhook.py`).
 
 `make cve-gate` красный: 34 advisory — filelock 30 (закрывается версией
 >= 4.3.0) и orjson 4 (см. выше). Разбор с доказательствами —
 `docs/audit/2026-11-23-release-rc-hardening.md`, разделы «Самопроверка
 после волн 14–17» и «orjson: критические уязвимости без патча».
 
-Что не сделано: код и зависимости не менялись. Путь закрытия — решение
-владельца: stdlib `json` на границе доверия (парсинг недоверенного ввода,
-`default_response_class`, канонизация подписи — после побайтовой сверки
-формы); полная замена orjson на stdlib `json` или `jiter`; форк
-`meteorjson` с `exclude-dependencies` (новая сторонняя зависимость).
+Что не сделано: код и зависимости не менялись. Частичный контур (stdlib
+`json` только на входе протоколов) риск не закрывает: кэш ключей общий на
+процесс, а ключи недоверенного JSON попадают в `orjson.loads` и через
+универсальные конвертеры, кодек, ответы моделей и записи авторизации.
+Надёжные пути — решение владельца: полная замена прямых вызовов на stdlib
+`json` / `jiter`; либо shim-форк `meteorjson[orjson]` с
+`exclude-dependencies` под `[tool.uv]` (новая сторонняя зависимость).
 Транзитивно orjson требуется пакетам chromadb, dspy, gd-advanced-tools,
-langgraph-sdk, langsmith — при любом пути, кроме шима, останется в lock.
+langgraph-sdk, langsmith — без шима останется в lock и в рантайме этих
+пакетов.
