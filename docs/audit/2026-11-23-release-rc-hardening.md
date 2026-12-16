@@ -3264,7 +3264,7 @@ masking-мидлвари (парсят собственный ответ); пр�
 | ``c9ff4113f`` | пакет ``infrastructure/workflow/middlewares`` (``StepAuditMiddleware``, 326 строк), два теста класса (9 тестов), поле ``FeatureFlags.workflow_step_log_enabled`` и его записи в реестре флагов и в allow-non-off manifest (``.baselines/feature_flags_allow_non_off.txt``; в сообщении коммита файл назван неточно — «allowlist default-OFF») | класс нигде не инстанцируется (орфан с аудита D-A8-28), функция закрыта ADR-0414; флаг имел ``default=True`` при описании «default-OFF» и ничего не включал |
 
 Коммит ``9e31a11d3`` непреднамеренно переконвертировал окончания всех строк
-``tools/triage_allowlist.csv`` (CRLF → LF); восстановления — ``cda5a9c73``,
+``tools/triage_allowlist.csv`` (CRLF → LF); восстановление — ``cda5a9c73``,
 итоговый diff файла относительно master — одна удалённая строка.
 
 Сопутствующее: audit-события шагов перенесены из раздела «Не реализовано» в
@@ -3279,14 +3279,15 @@ rc=0 без ``--strict`` (со ``--strict`` красный из-за предс�
 с истёкшим ``expires``); ``check_declared_dependencies`` — 0 новых;
 ``tests/unit/services`` — 3030 passed; ``dsl/codec`` + ``tools`` — 1606
 passed (7 падений — тесты, которые запускают ``.venv/bin/…`` относительно
-корня репозитория; в worktree нет ``.venv``, на master те же 43 теста
-проходят); ``core/config`` + ``dsl/workflow`` + ``infrastructure/workflow``
+корня репозитория; на момент этих прогонов в worktree не было ``.venv`` —
+симлинк на основное окружение добавлен позже, для полного раннера; на
+master те же 43 теста проходят); ``core/config`` + ``dsl/workflow`` + ``infrastructure/workflow``
 + ``docs`` — 1870 passed; ``mkdocs build --strict`` — rc=0.
 
 Полный CI-раннер на дереве волны (54 группы): **53 passed / 0 failed**,
 ``top_mcp`` skipped, ``tests/chaos`` и ``tests/perf`` not_run (исключены по
 ADR-0453). Код выхода 1 раннера — от порога покрытия при сокращённом наборе
-(итог 40 % при ``fail_under=70``), не от падений тестов. Ограничение
+(line-rate 40,95 % при ``fail_under=70``), не от падений тестов. Ограничение
 прогона: ``top_tools`` прошла при ``.venv``-симлинке на основное окружение;
 ``tests/tools/test_cve_gate_runtime_only.py`` на восстановленном
 устаревшем ``uv.lock`` — 6 passed / 1 failed (``test_make_cve_gate_passes``,
@@ -3299,15 +3300,16 @@ ADR-0453). Код выхода 1 раннера — от порога покры
 коммитами ``cda5a9c73`` (CRLF), ``501fe5425`` (неиспользуемый импорт
 ``Any`` в ``dsl/codec/__init__.py``) и ``6dfb07bca`` (дерево каталогов;
 счётчик полей ``Sprint5DSLFlags`` в docstring ``FeatureFlags`` — 28 вместо
-30).
+30). Контр-проверка правок тем же ревьюером: **MAJOR — 0**.
 
 Не удалялись: ``dsl/codec/json.py`` (re-export shim, два
-production-импортёра — ``windowed_dedup.py`` и ``entrypoints/webhook/
-handler.py``) и ``core/utils/json_utils.py::loads``. Кандидаты следующей
-волны (production-импортёров нет, только тесты): ``dsl/codec/base64.py``
-(оригинал; S3 использует копию ``infrastructure/external_apis/
-_base64_codec.py``, docstring «используется S3-клиентом» ложен),
-``dsl/codec/converters.py``, re-export'ы фасада ``dsl/codec/__init__.py``.
+production-импортёра — ``windowed_dedup.py`` и
+``entrypoints/webhook/handler.py``) и ``core/utils/json_utils.py::loads``.
+Кандидаты следующей волны (production-импортёров нет, только тесты):
+``dsl/codec/base64.py`` (оригинал; S3 использует копию
+``infrastructure/external_apis/_base64_codec.py``, docstring «используется
+S3-клиентом» ложен), ``dsl/codec/converters.py``, re-export'ы фасада
+``dsl/codec/__init__.py``.
 Исторические снимки не правились: ``tools/triage_allowlist_report.md``
 (строка про facade и счётчики 15/169 устарели), ``docs/clone-baseline.json``.
 Предсуществующее, не менялось: ``tools/check_feature_flags.py`` красный на
