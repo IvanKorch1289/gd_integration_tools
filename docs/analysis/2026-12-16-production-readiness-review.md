@@ -1,0 +1,463 @@
+# Повторный многоагентный анализ перед production: сводка, фактчек и план доработки
+
+Дата: 2026-12-16. Ветка `master`, HEAD `6da640e04` (дерево чистое, `uv.lock` не
+изменялся). Документ описывает только анализ: ни одна правка кода, профиля или
+манифеста не вносилась. План в разделе 9 — предложение, исполнение начинается
+после согласования владельцем.
+
+## 0. Резюме
+
+| # | Главный факт | Доказательство |
+|---|---|---|
+| 1 | Проект к production не готов. Блокируют не бизнес-логика, а слой развёртывания и доставки: helm-чарт запускает приложение на dev-профиле, воркер workflow сразу выходит, оркестрация workflow в отгружаемой конфигурации не работает, диспетчер outbox тихо теряет события | разделы 3.1, 3.2 |
+| 2 | Каждый валидный API-ключ получает роли `operator` и `super_admin`; снять это настройкой нельзя. Через эти роли открываются CRUD пользователей, запись DSL-маршрутов с inline-исполнением и панель `/admin` над базой без аутентификации | раздел 3.3 |
+| 3 | CI на текущем коммите красный: упали 12 workflow из 14. Девять — на шаге окружения из-за рассинхронизации `uv.lock` | раздел 2.1 |
+| 4 | Сквозной корень большинства находок — «заявлено, но не подключено»: настройки без читателя, флаги без потребителя, runbook'и без эндпоинтов, дашборды без эмиттеров метрик, гейты, которые не блокируют | раздел 4 |
+| 5 | Метод: 7 аналитиков с чистым контекстом, затем 7 независимых перепроверщиков. Из 82 находок подтверждено 39, уточнено 43, опровергнуто 0; перепроверчики добавили 36 упущений. 19 пунктов реестра (12 из 21 P0 и 7 P1) дополнительно проверены главным агентом: 17 по коду, 2 — по данным CI и PyPI/OSV | разделы 1, 5 |
+
+Оценки блоков по первым отчётам (шкала 1–10, до перепроверки; приведены как
+ориентир, не как вердикт): документация 3, production-практики 3, читаемость 5,
+архитектура 5, безопасность 5, функционал 6. Перепроверка ни одну оценку не
+повысила: уточнения снимали отдельные преувеличения и добавляли более тяжёлые
+дефекты в тех же блоках.
+
+## 1. Метод и границы
+
+**Ступень 1 — анализ.** Семь агентов в режиме «только чтение», по одному на блок:
+документация; читаемость и поддержка человеком; богатство функционала; баги
+безопасности и целостности данных; баги корректности и конкурентности;
+архитектурные нарушения; production-готовность по современным практикам
+(OWASP ASVS/SSDF, SLSA, Google SRE, Twelve-Factor).
+
+**Ступень 2 — перепроверка.** Каждый отчёт передан отдельному агенту с чистым
+контекстом (только путь к файлу). Вердикт на каждую находку: CONFIRMED, PARTLY,
+REFUTED, UNVERIFIABLE; дополнительно — пересчёт чисел, проверка раздела «Что в
+порядке», проверка гипотез и поиск упущений.
+
+**Фактчек главного агента.** То, что агентам недоступно или что входит в верхушку
+реестра: статус CI на HEAD (GitHub API, только чтение), актуальность данных об
+orjson (PyPI, OSV), чтение кода по 17 пунктам (отмечено «лично» в таблицах
+раздела 3; ещё два пункта с этой меткой, F1 и F2, подтверждены данными CI и PyPI/OSV).
+
+**Ограничения.** Репозиторий не изменялся; `uv`, `make`, `pip`, `pytest` в основном
+дереве не запускались; файлы секретов не читались. Сырые отчёты (14 файлов)
+лежат вне репозитория в `/tmp/hardening_logs/analysis_20261216/` и не являются
+долговечным артефактом; этот документ — самодостаточная выжимка с доказательствами.
+
+**Отклонения агентов от ограничений (раскрыты сами агентами, на результат не
+влияют):**
+- аналитик по production-практикам открыл два шаблона с `secret` в имени
+  (`deploy/helm/gd-integration-tools/templates/secret.yaml`, `deploy/k8s/secret.yaml`) —
+  это шаблоны с заглушками, не секреты; перепроверщику эти файлы были закрыты;
+- аналитик по документации вызвал `create_app()` в памяти без lifespan, чтобы
+  собрать таблицу маршрутов; перепроверщик повторил это статически (AST);
+- перепроверщик по функционалу запустил пробу с Presidio, завис и завершил свой
+  процесс; выводы по SSE сделаны статически; он же импортировал модули проекта (все модули `src/backend/dsl`, `TemporalWorkflowBackend`, `graphql/schema.py`);
+- перепроверщик по production-практикам выполнил один `git ls-remote` (чтение);
+- перепроверщик по архитектуре запускал `tools/check_layers.py` и импортировал
+  `RouteBuilder`, `dsl.engine.processors`, `core.tenancy.sqlalchemy_filter`
+  (вероятная причина изменения `logs/app.log`);
+- перепроверщик по безопасности запустил `tools/check_auth_coverage.py --strict`;
+- перепроверщик по читаемости использовал Python-сниппеты (AST, grep) после
+  `source ci_env.sh`;
+- аналитик по функционалу запускал сниппеты `.venv/bin/python -c` с импортом модулей
+  проекта.
+
+## 2. Состояние CI и зависимостей на 2026-12-16
+
+### 2.1 CI на HEAD `6da640e04` (проверено главным агентом)
+
+Коммиты запушены; на коммите 14 запусков, 12 завершились ошибкой. Тезис журнала
+hardening «CI на актуальном SHA не существует, коммиты не запушены» устарел по
+предпосылке — и усугубился по сути.
+
+| Workflow | Итог | Причина |
+|---|---|---|
+| `test`, `lint`, `type`, `security`, `sbom`, `stubs-drift`, `integration-services`, `sprint-health`, `docs-publish` | ошибка | шаг синхронизации зависимостей: `uv sync --locked` — «lockfile needs to be updated… removed: icalendar>=5, <8; extra == 'dsl-extras'» |
+| `image` | ошибка | сборка образа прошла; `Run Trivy image scan` — exit 1 при пороге HIGH/CRITICAL; Sign, Verify, Promote пропущены |
+| `zap-api` | ошибка | падает всегда: образ `zaproxy/zap-stable:2025-01-20` не существует, файла `.zap/api-rules.yaml` в репозитории нет |
+| `release-gate` | ошибка | агрегация упавших |
+| `perf-gate`, `api-fuzz` | успех | приложение в job не поднимается — продукт они не проверяют |
+
+### 2.2 Зависимости
+
+- orjson: последняя версия на PyPI — 3.13.0 (2026-10-07). Записи CVE-2026-111182
+  (правка 2026-12-15) и CVE-2026-120506 (правка 2026-12-16) по-прежнему без
+  исправленной версии: «unfixed in upstream orjson as of 3.13.0». Открытый PR
+  dependabot #182 (3.12.0 → 3.13.0) уязвимости не закрывает.
+- `meteorjson` 3.13.0 (2026-12-09) — drop-in замена от Trail of Bits, extra `orjson`.
+- filelock 4.2.10 в lock — 30 advisory. `make cve-gate` красный (34 advisory в двух
+  пакетах) — по локальному прогону в worktree 2026-12-11, в этом раунде не повторялся.
+- `uv.lock` рассинхронизирован с `pyproject.toml`; открыто 7 PR dependabot, у всех
+  9–10 красных проверок.
+
+## 3. Сводный реестр
+
+Приоритеты: **P0** — блокирует запуск либо ведёт к потере данных или компрометации;
+**P1** — обязательно до боевой нагрузки; **P2** — первые месяцы эксплуатации;
+**P3** — долг. В колонке «Проверено»: «лично» — главный агент читал код или
+воспроизводил командой; иначе — вердикт перепроверщика. Источники: ID находок
+первого этапа (BC, BS, FT, DOC, RD, AR, PR) и упущений перепроверщиков (префикс
+K — корректность, S — безопасность, F — функционал, D — документация,
+R — читаемость, A — архитектура, P — production).
+
+### 3.1 Развёртывание и запуск (helm, raw-манифесты, compose)
+
+| ID | Находка | Приор. | Доказательство | Источники | Проверено |
+|---|---|---|---|---|---|
+| A1 | Helm и raw ConfigMap не задают `APP_PROFILE` — приложение стартует на dev-профиле (`debug_mode: true`, `ssl_mode: prefer`); передаётся только `APP_ENV`, который читает один legacy-валидатор. В compose-поставке `APP_PROFILE: prod` есть | P0 | `src/backend/core/config/profile.py:63`; `grep -rn APP_PROFILE deploy/` — пусто; `deploy/helm/gd-integration-tools/values.yaml:44,80` | P-MISS-02 | лично |
+| A2 | Воркер workflow запускается без подкоманды `run` (helm и raw) — процесс сразу выходит; `CMD ["run"]` образа при явном `command` отбрасывается | P0 | `templates/deployment-worker.yaml:54-57`; `deploy/k8s/deployment-worker.yaml:66-69`; `src/backend/infrastructure/workflow/worker.py:362,435-437` | P-MISS-01, BC-02 | лично |
+| A3 | Оркестрация workflow в prod не работает целиком: адрес Temporal читается из несуществующих полей (`localhost:7233`), `TEMPORAL_*` не читает ни один модуль; флаг `workflow_use_temporal` выключен и не задан ни в одном профиле — воркер Temporal не стартует; фабрика для prod выбирает Temporal и запрещает откат, поэтому `invoke_workflow`, `sub_workflow`, `cancel_workflow` падают; шаг `workflow_subprocess` гасит сбой и возвращает `status: failed` с советом снять защиту (что даёт запуск на fake-бэкенде) | P0 | `temporal_worker_runtime.py:312-314`; `core/config/workflow.py:24-33`; `features/infrastructure.py:401-412`; `workflow/factory.py:100-110,167-184`; `processors/workflow/workflow_subprocess.py:79-94,141-162` | RD-01, R-MISS-02, R-MISS-03, FT-04 | лично |
+| A4 | NetworkPolicy: нет правила DNS, создаётся всегда (ключ `enabled` мёртвый), ingress только от `ingress-nginx` (Prometheus не пройдёт), worker вне селектора, не открыты порты ClickHouse, Mongo, RabbitMQ, SMTP, внешних API | P0 | `templates/networkpolicy.yaml:9-40` | PR-08 | перепроверка |
+| A5 | Ключи включения в values мёртвые (`namespace.create`, `ingress.enabled`, `pdb.enabled`, `hpa.*.enabled`, `serviceAccount.create`, `migration.*`, `worker.env.*`); шаблон `prometheusrule.yaml` читает `selectorLabels.release`, которого в values нет, — включение `prometheusRule.enabled=true`, по всей видимости, роняет рендер | P1 | `values.yaml:4-6,39-41,65-127,160-166`; `templates/prometheusrule.yaml:26` | P-MISS-03 | перепроверка |
+| A6 | Миграции: hook только `pre-upgrade` (первый install проходит без схемы); при занятом локе выход с кодом 0; лок миграций fail-open при недоступном Redis; нет `activeDeadlineSeconds`; ключи `migration.*` не используются | P0 | `templates/job-migration.yaml:9-14`; `migrations/env.py:154,166-170`; `clients/storage/redis_lock.py:84-90` | PR-04 | перепроверка |
+| A7 | Метрики и пробы: Service и ServiceMonitor указывают порт 9090, который не слушает ни приложение (`/metrics` на порту приложения), ни воркер (проба-сервер 9100 на loopback, у CLI нет `--probes-host`); в helm у воркера нет проб; в raw — несуществующие пути `/probe/*` | P1 | `templates/service-app.yaml:16-18`; `templates/servicemonitor.yaml:57-58`; `workflow/worker_probes.py:79-80`; `application/monitoring.py:186` | PR-02 | перепроверка |
+| A8 | Readiness возвращает 503 при ошибке или деградации любого включённого компонента (Redis, БД, S3, ClickHouse, Kafka, клиенты ConnectorRegistry) — сбой одной зависимости выводит из Service все реплики; startupProbe и readinessProbe на одном пути, startupProbe без `timeoutSeconds`. Liveness не затронута | P0 | `plugins/composition/app_factory.py:511-515`; `health_aggregator.py:212-218`; `templates/deployment-app.yaml:68-81` | PR-01 | перепроверка |
+| A9 | ConfigMap передаёт хосты и порты, но не учётные данные; `GD_*_URL`, `TEMPORAL_*` и (кроме legacy-валидатора CORS) `APP_ENV` приложением не читаются | P1 | `core/config/database.py:29,96-108`; `templates/configmap.yaml:10-29` | PR-03 | перепроверка (Secret закрыт правилами) |
+| A10 | compose-prod: Vault в режиме `-dev`, Kafka PLAINTEXT с репликацией 1, сервис `postgres` наследует `postgres/postgres`; нет `read_only`, `cap_drop`, `no-new-privileges` | P1 | `ops/compose/docker-compose.prod.yml:76-79,191-193`; `ops/compose/docker-compose.yml:134-135` | P (вне лимита) | перепроверка |
+| A11 | PDB один на app и worker; токен ServiceAccount монтируется без необходимости; HTTP-запросам на drain остаётся около 15 с | P2 | `templates/pdb.yaml:9-12`; `templates/deployment-app.yaml:36,104-106` | PR-11 | перепроверка |
+
+### 3.2 Доставка сообщений и workflow
+
+| ID | Находка | Приор. | Доказательство | Источники | Проверено |
+|---|---|---|---|---|---|
+| B1 | Диспетчер outbox (путь по умолчанию, `outbox.enabled: true`) навсегда оставляет захваченные строки в `processing`: повторно выбираются только `pending`; при остановке посреди пакета, при исчерпании попыток и уходе в DLQ статус не меняется и ничего не освобождает; сброс зависших строк подключён только в legacy-режиме; монитор считает только `pending`; ошибка `mark_sent` обрывает весь пакет | P0 | `repositories/outbox.py:302-321,489-495`; `messaging/outbox/dispatcher.py:279-283,319-327,345-346`; `workflow/outbox_worker.py:132-140`; `lifecycle/shutdown.py:55-58,250` | BC-01 | лично |
+| B2 | Outbox-DLQ пишет запись без ссылки на строку и топик (`outbox:unknown`, NULL); у `dlq_inbox` нет читателей и replay | P0 | `messaging/outbox/lifecycle.py:154-170`; `core/messaging/outbox.py:73-88` | K-MISS-01 | перепроверка |
+| B3 | MQ-консьюмеры глотают любое исключение и подтверждают сообщение; DLQ writer не подключён в composition root — команды DSL из RabbitMQ/Redis при сбое обработки теряются | P0 | `entrypoints/stream/subscribers.py:36-98`; `entrypoints/stream/_dlq_helper.py:67-81` | K-MISS-02 | перепроверка |
+| B4 | `WebhookScheduler.schedule` не регистрирует задание ни в одном планировщике: API возвращает 201, отложенные и периодические webhook'и не отправляются никогда | P0 | `services/ops/webhook_scheduler.py:54-89`; `endpoints/webhook_scheduler.py:111-118` | K-MISS-03 | перепроверка |
+| B5 | Лидер планировщика: при потере лока scheduler не останавливается (два лидера, дубли заданий); достаточно одного сбойного heartbeat; при недоступном Redis лок «получают» все инстансы | P0 | `setup_infra/scheduler_leader.py:82-92,141-155,194-200`; `redis_lock.py:114-121` | BC-03, P-MISS-04 | перепроверка |
+| B6 | pg-runner: потеря lease во время шага не останавливает шаг и не блокирует запись (нет fencing); catch-all переводит в терминальный `failed` любые ошибки, в том числе до первого effect; LISTEN-соединение не переподключается, `/readyz` остаётся 200; полный snapshot на каждом шаге и перечитывание всего журнала; бюджет graceful shutdown 30 с меньше таймаута шага 300 с | P1 | `workflow/runner.py:398-422,479-505,1072-1102,1141-1175`; `worker.py:306,315` | BC-04…06, 09, 12 | перепроверка |
+| B7 | Temporal: компилятор не использует patching, Worker Versioning выключен — изменение DSL-декларации ломает replay выполняющихся workflow; activity без явной retry policy (уверенность перепроверщика средняя: поведение сервера Temporal в коде проекта не проверялось) | P1 | `dsl/workflow/compiler/emitter.py:109-125,161-183`; `workflow/temporal_client.py:72`; `step_compilers/_retry.py:25-49` | K-MISS-04, K-MISS-05 | перепроверка |
+| B8 | Webhook: подписки только in-memory (`RedisWebhookRegistry` не подключён), доставка без retry и DLQ; inline-HMAC в handler мёртв и использует схему, несовместимую с собственным middleware; без `webhook_signature_secrets` все `/webhooks/*` в prod отвечают 503 вопреки docstring | P1 | `entrypoints/webhook/registry.py:37-42`; `webhook/handler.py:171-185,254-262`; `core/config/security.py:279,289` | FT-02 (уточнена), F-MISS-03 | перепроверка |
+| B9 | Глобальный `TimeoutMiddleware` обрывает любой стриминг через 20 с (30 с в prod) и нарушает протокол (второй `http.response.start` после начатого ответа) — SSE и поток токенов LLM дольше не работают | P1 | `middlewares/timeout.py:143-151,210-226`; `config_profiles/base.yml:59`, `prod.yml:62` | F-MISS-01 | лично |
+| B10 | Идемпотентность по `Idempotency-Key` при недоступном Redis fail-open (защита от дублей исчезает именно при сбоях); тело и статус ответа пишутся двумя ключами; метрики degraded нет | P1 | `middlewares/idempotency.py:132-135,217-232` | BC-10 | перепроверка |
+| B11 | HTTP circuit breaker: неограниченный словарь по сырому path; путь через реестр глотает исключения, считает 5xx успехом и не восстанавливается (флаг выключен) | P2 | `middlewares/circuit_breaker.py:325-334,353-393`; `core/resilience/breaker_policy_adapter.py:101-176` | BC-07 | перепроверка |
+| B12 | Outbox: последовательные inline-ретраи блокируют пакет — короткий сбой брокера отправляет в DLQ до всего batch на реплику | P1 | `dispatcher.py:293-323,369`; `core/config/services/outbox.py:82-99` | BC-08 | перепроверка |
+
+### 3.3 Безопасность и изоляция
+
+| ID | Находка | Приор. | Доказательство | Источники | Проверено |
+|---|---|---|---|---|---|
+| C1 | Каждый валидный API-ключ получает роли `operator` и `super_admin`; пустой `SEC_API_KEY_ADMIN_ROLES` возвращается к прежнему списку, то есть снять роли настройкой нельзя; при недоступности настроек — тот же список (fail-open); проверка ключа — синхронный Argon2 в event loop со сканированием всех ключей на каждую неверную попытку | P0 | `core/config/security.py:238-247`; `core/auth/auth_selector.py:66`; `core/auth/admin_roles.py:111-126` | BS-03 | лично |
+| C2 | CRUD пользователей доступен по одному факту валидности API-ключа (создание, смена `username`/`password`, удаление) | P0 | `entrypoints/api/v1/endpoints/users.py:36`; `entrypoints/api/dependencies/auth.py:28-50` | S-MISS-03 | лично |
+| C3 | Роль OPERATOR (есть у каждого ключа) позволяет сохранять DSL-маршруты и исполнять inline-DSL; `/dsl/execute-registered` исполняет маршрут напрямую, в обход его политики прав (`pipeline.security` проверяется только в `DslService.dispatch`) | P0 | `endpoints/dsl_routes.py:257-267`; `endpoints/dsl_console.py:241-242` | S-MISS-04 | лично |
+| C4 | `/api/v1/import/*` доступен любому аутентифицированному: `bulk-objects` исполняет любой зарегистрированный маршрут в обход политики прав; `openapi`/`postman` пишут включённую конфигурацию коннектора и перезаписывают реестр actions-заглушек (dispatch не выполняется) | P0 | `endpoints/imports.py:34,145,204,261,329-334,361` | BS-01 | лично |
+| C5 | Панель `/admin` (sqladmin над таблицами users, orders, orderkinds, files) без собственного провайдера аутентификации и без проверки роли; в prod `admin_enabled: true` | P0 | `utilities/admin_panel/setup_admin.py:44`; `config_profiles/prod.yml:25` | S-MISS-01 | лично |
+| C6 | Guard сырого SQL, заявленный fail-closed, пропускает `tenant_id <> 'x'`, `!=`, `= 'x' OR 1=1` и предикат на другой таблице: регулярное выражение одинаково принимает `=`, `<>`, `!=`. Подключён в event-listener и в шаг DSL для произвольного SQL. Ограничение: защита второго уровня, при включённом RLS база смягчает | P1 | `core/tenancy/sqlalchemy_filter.py:310-312,646-665`; `processors/components/databasequeryprocessor.py:225-227` | A-MISS-01 | лично |
+| C7 | Auto-actions: права проверяются только при явной декларации (иначе allow); роль `read_only` получает `role:admin`; `resolved_by` в HITL берётся из тела запроса | P1 | `dsl/commands/action_registry.py:118-160`; `api/generator/auto_register.py:274-296`; `endpoints/hitl.py:193-196` | S-MISS-06 | перепроверка |
+| C8 | WAF/SSRF: `strict=True` с пустым allowlist разрешает всё (против docstring); при недоступном конфиге — разрешающая политика; резолва DNS нет; allowlist в prod сам содержит внутренние хосты (`clickhouse`, `jupyterhub`); фрагмент ответа отражается в тексте 400 | P1 | `core/net/waf.py:190`; `core/net/outbound_http.py:63,77`; `core/net/url_guard.py:315-328`; `config_profiles/prod.yml:271-272` | BS-02 | перепроверка |
+| C9 | Сессии JWT нельзя отозвать: у login-токенов нет `jti`, blacklist выключен по умолчанию, endpoint'а logout нет, механизмы отзыва в `decode` никем не вызываются; step-up подписан тем же секретом и имеет захардкоженный fallback-ключ | P1 | `core/auth/jwt_backend.py:98`; `core/config/security.py:128`; `middlewares/login_step_up.py:67-81` | BS-06 | перепроверка |
+| C10 | Client IP определяется несовместимо: rate-limit входа доверяет `X-Forwarded-For` (обходится заголовком), admin-allowlist смотрит только peer IP (в prod — loopback); механизма доверенного прокси нет | P1 | `middlewares/login_step_up.py:167-174,280`; `dependencies/login_ratelimit.py:94-97`; `middlewares/admin_ip.py:72-73` | BS-04 | перепроверка |
+| C11 | PII в потоках: `_safe_sanitize` fail-open всегда; флаг `pii_streaming_fail_closed` по умолчанию выключен и отсутствует в профилях; AI-стрим идёт без редактирования | P1 | `security/pii_streaming.py:140-175`; `features/security.py:42-54`; `endpoints/ai_stream.py` | FT-03 (уточнена) | перепроверка |
+| C12 | `RestrictedUnpickler` разрешает `builtins` и блокирует только шесть имён (`getattr`, `open` проходят); формат pickle доступен из DSL | P1 | `core/security/restricted_unpickler.py:45-64,88-117` | S-MISS-05 | перепроверка |
+| C13 | WebSocket не биндит tenant: для маршрутов с ORM-шагами без `tenant_aware` и без политики прав principal работает без фильтра | P2 | `entrypoints/websocket/ws_handler.py`; `sqlalchemy_filter.py:893-895` | BS-07 (уточнена) | перепроверка |
+| C14 | Гейт `check_auth_coverage.py --strict` на HEAD выходит с кодом 1 (18 строк, часть — ложные: router-level `dependencies` не распознаются) — барьером не является | P1 | `tools/check_auth_coverage.py:240-296` | S-MISS-02 | лично |
+| C15 | Прочее: `AuthValidateProcessor` при `required=True` без `request` молча пропускает; тело POST логируется в base/dev (пароль логина в открытом виде, уровень debug); `ShellExecProcessor` проверяет только `argv[0]`; `audit_log` буферизует тело до аутентификации; `RpaPolicyMiddleware` защищает префикс без HTTP-роутов | P2 | `processors/security.py:124,133-137`; `middlewares/request_log.py:89,181`; `rpa/system.py:97-111`; `middlewares/audit_log.py:81-90` | BS-09, BS-11, гипотезы 7, 8, 11 отчёта BS | перепроверка |
+
+Проверено и признано работающим: глобальный HTTP-guard; tenant-разрешение
+fail-closed на заголовках; ORM tenant-фильтр и RLS-скоуп; JWT с whitelist
+алгоритмов; Argon2id для ключей; HMAC для webhook'ов с окном 300 с; CSRF
+double-submit; defusedxml везде; параметризованный SQL; `SandboxedEnvironment`
+для шаблонов DSL; security headers; restricted Pod SecurityContext; подпись и
+верификация образа в конвейере (на HEAD шаги пропущены из-за Trivy); hash-chain аудита.
+
+### 3.4 Конфигурация и флаги
+
+| ID | Находка | Приор. | Доказательство | Источники | Проверено |
+|---|---|---|---|---|---|
+| D1 | У 175 из 365 булевых настроек описание говорит «default-OFF» при `default=True` (среди них `inbox_fail_closed`, `rls_postgres_enforce`, `routes_capability_gate_strict`, `clamav_enabled`); обратных расхождений 0; docstring `FeatureFlags` обещает «все default-OFF» при 226 из 262 включённых | P1 | `core/config/services/outbox.py:45-51`; `core/config/waf.py:60-64`; `features/__init__.py:123` | RD-03 | перепроверка |
+| D2 | До 127 из 262 feature-флагов не имеют потребителя, в том числе с security-семантикой (`auth_mtls_client`, `workflow_mtls_enabled`, `vault_rotation_enabled`, `dlq_replay_rbac`, `cdc_enabled`); runbook по mTLS советует включить нерабочий флаг | P1 | `features/auth.py:18-20`; `docs/runbooks/temporal-mtls-rotation.md:42`; `core/cdc/registry.py:32` | RD-02 (уточнена) | перепроверка |
+| D3 | 227 полей настроек без читателя; 113 прямых `os.getenv` вне `core/config` в 67 файлах; `cb_failure_threshold`, `cb_recovery_seconds` задаются в профиле впустую | P2 | `core/config/integration_base.py:254,262`; `services/llm.py:72,77`; `config_profiles/base.yml:885-886` | RD-07 | перепроверка |
+| D4 | Валидатор профиля `validate_profile_config` (включая проверки CRITICAL для prod) на старте приложения не вызывается — только из тестов и ручной команды `manage.py` | P1 | `core/config/validator/profile_merge.py`; `manage.py:475`; в `src` вызовов нет | RD-08 | лично |
+| D5 | Настройки-фантомы: `graphql_settings.max_query_depth/max_query_complexity/query_timeout_s` не используются; `grpc.max_message_size_bytes` не используется; `MCP__HTTP_ENABLED` из README не работает (нужно `MCP_HTTP_ENABLED`) | P2 | `core/config/services/graphql.py:29-32`; `core/config/services/queue.py:255`; `README.md:140` | FT-05, FT-10, DOC-06 | перепроверка |
+| D6 | Старт «best-effort»: 113 из 133 широких `except` в composition root гасят сбой; `/ready` не видит деградации старта (workflow-рантайм, загрузчики, `register_app_state`) | P1 | `plugins/composition/lifecycle/startup.py:83`; `setup_infra/health.py:216-222` | RD-05 (уточнена) | перепроверка |
+
+### 3.5 Наблюдаемость и эксплуатация
+
+| ID | Находка | Приор. | Доказательство | Источники | Проверено |
+|---|---|---|---|---|---|
+| E1 | Дашборды и runbook по DLQ построены на метриках без эмиттеров (`dlq_depth`, `dlq_writes_total`, `dlq_replay_total`, `outbox_*_total`); зарегистрирована только `queue_dlq_depth` — рост очереди недоставленных сообщений не виден | P0 | `observability/grafana/dlq_per_transport.json`, `outbox_dlq_depth.json`; `observability/metrics.py:183` | D-MISS-01 | лично |
+| E2 | SLO-алерты не поставляются: `slo_burn.yaml` только ручным копированием; recording rule фильтрует по метке `status`, тогда как метрика объявлена с `status_code`; имена алертов в runbook'ах не совпадают с правилами; `prometheusRule.enabled: false` | P1 | `observability/alerts/slo_burn.yaml:18`; `ops/prometheus/rules/…recording-rules.yaml:64-67`; `application/monitoring.py:27` | PR-06 | перепроверка |
+| E3 | Backup/restore: CronJob'а нет ни в чарте, ни в compose; `backup_pg.sh` выходит с кодом 0 без выгрузки; каталог не смонтирован при read-only ФС; runbook ссылается на несуществующие скрипты; restore только в `_restore` и без GRANT. RPO ≤ 1 ч / RTO ≤ 30 мин ничем не обеспечены | P0 | `ops/backup/backup_pg.sh:65-74`; `docs/runbooks/disaster_recovery.md:4,50,80,150-151` | P-MISS-05, DOC-09 | перепроверка |
+| E4 | HPA воркера смотрит на внешнюю метрику без источника — масштабирование не происходит никогда | P1 | `templates/hpa-worker.yaml:15-24` | P-MISS-04 | перепроверка |
+| E5 | Ответы 401/403/503/504 формируются 27 middleware, стоящими внутри request-id, — клиент не может назвать идентификатор запроса, аудит пишет `n/a`; имена слоёв в docstring инвертированы относительно фактического порядка | P1 | `middlewares/setup_middlewares.py:29-31`; `middlewares/registry.py:75-84`; `middlewares/auth_required.py:216-232` | RD-04 | перепроверка |
+| E6 | Сбои фоновых задач логируются без stack trace | P2 | `core/utils/task_registry.py:124-131`; `dispatcher.py:258-261` | BC-11 | перепроверка |
+
+### 3.6 CI/CD и supply chain
+
+| ID | Находка | Приор. | Доказательство | Источники | Проверено |
+|---|---|---|---|---|---|
+| F1 | `uv.lock` рассинхронизирован с `pyproject.toml` — 9 workflow падают на шаге окружения | P0 | раздел 2.1 | — | лично |
+| F2 | orjson 3.12.0 — критические CVE без исправленной версии; filelock 4.2.10 — 30 advisory; `image` падает на Trivy (порог HIGH/CRITICAL) | P0 | раздел 2.2 | — | лично |
+| F3 | Семь шагов `lint.yml` (все DSL-гейты, кардинальность метрик, долг флагов) стоят с `continue-on-error: true` — merge не блокируют | P1 | `.github/workflows/lint.yml:202-207,320-347` | F-MISS-02 | лично |
+| F4 | `integration-services.yml` не входит в `REQUIRED`, запускается по фильтру путей, без `merge_group`; живые testcontainers-тесты Kafka/RabbitMQ всегда skip — `pika` и `kafka-python` не объявлены; Oracle-тест skip с моком; chaos-тесты для брокеров — тавтология `X or not X` | P1 | `.github/workflows/release-gate.yml:109-117`; `tests/integration/test_testcontainers_smoke.py:95-186` | PR-05, FT-01, F-MISS-05 | перепроверка |
+| F5 | `zap-api` падает всегда; `perf-gate` и `api-fuzz` не проверяют продукт; `perf.yml` запускает несуществующие `manage.py serve` и ждёт `/api/v1/health`; baseline `.baselines/perf.json` — заглушка | P1 | `.github/workflows/zap.yml:45`; `perf.yml:46,49`; `.baselines/perf.json:5,11` | PR-07 | лично |
+| F6 | Релизный путь не проходил ни разу: тегов `v*.*.*` нет; chart 1.0.0 при пакете 0.20.0; Trivy блокирует Sign/Verify/Promote | P1 | `Chart.yaml:7-8`; `values.yaml:10`; `pyproject.toml:3` | PR-09 | лично |
+| F7 | Карантин flaky-тестов просрочен (12 `expires` в прошлом) и чекер нигде не вызывается; SKIPPED в mutation-гейте даёт зелёный job; глобального `--timeout` нет | P2 | `tools/checks/flaky_allowlist.toml:35-62`; `lint.yml:417-440` | PR-10 | перепроверка |
+| F8 | GitHub Actions закреплены по тегам, а не по SHA (в конвейере с правами `packages: write`); dependabot без экосистемы `docker` | P2 | `grep -rE "uses: .*@[0-9a-f]{40}" .github/` — пусто | P (чеклист) | перепроверка |
+
+### 3.7 Документация и поддержка человеком
+
+Из 31 проверяемого утверждения в документации верно 15 (48 %), неверно 13,
+устарело 3; почти все неверные — то, что человек копирует: маршруты, команды, имена.
+
+| ID | Находка | Приор. | Доказательство | Источники | Проверено |
+|---|---|---|---|---|---|
+| G1 | Аварийные runbook'и опираются на несуществующее: не менее 18 эндпоинтов (`/api/v1/admin/dlq*`, `feature-flags/disable`, `system/info`, `api-keys/{id}/revoke`), 10 make-целей (`freeze-tenant`, `security-review`, `test-e2e`), 5 файлов, метрики. Замена «на `/api/v1/auto/replay.*`» неверна — это in-memory буфер, а не DLQ | P1 | `docs/runbooks/feature-flag-kill-switch.md:55,61,79`; `docs/runbooks/dlq-replay.md:25,39` | DOC-01 | перепроверка |
+| G2 | Про DLQ/replay workflow документы противоречат коду: `docs/workflows/index.md` и `dlq-replay.md` отрицают переигровку шага, HITL-runbook описывает её верно; код реализует ADR-0408; ADR-0403 без пометки о замене; docstring `pg_runner_backend.py:47,116` устарел и воспроизводит ошибку | P1 | `docs/workflows/index.md:448-463`; `workflow/pg_runner_backend.py:284-314` | DOC-02 | перепроверка |
+| G3 | README ведёт на несуществующие `POST /api/v1/dsl/dispatch` и `POST /api/v1/orders/`; smoke-проверка `tools/probe_smoke.py:134-135` проходит на несуществующих путях (401 приходит до маршрутизации) | P1 | `README.md:145,389,410-415` | DOC-03 | перепроверка |
+| G4 | Туториалы 00/01/02 и CONTRIBUTING: `manage.py serve`, `GET /api/v1/health`, `make test`, `make test-cov` не существуют; `make new-service` пишет в каталоги `src/services/`…, которых нет; `manifest_v11` отсутствует | P1 | `docs/tutorials/00_getting_started.md:30,34-35`; `tools/codegen_service.py:76-83`; `CONTRIBUTING.md:36-42` | DOC-05 | перепроверка |
+| G5 | Kill switch: `POST /admin/feature-flags/toggle` меняет состояние одного процесса (в поде 4 worker'а, состояние теряется при рестарте); распространение через Redis есть только для другого переключателя; 4 из 7 «критических» флагов в таблице не существуют | P1 | `core/state/runtime.py:12`; `values.yaml:58`; `endpoints/admin_feature_flags.py:47-64` | DOC-04 (уточнена) | перепроверка |
+| G6 | Backup/DR: расписания нет, отметки о выполненной DR-проверке (restore) в runbook нет (см. E3) | P0 | `docs/runbooks/disaster_recovery.md:154` | DOC-09 | перепроверка |
+| G7 | Admin-API плагинов всегда отдаёт демонстрационные данные — реестр не подключён, признака mock в ответе нет | P1 | `endpoints/admin_plugins/helpers.py:42-66`; `endpoints.py:53-70` | R-MISS-01 | перепроверка |
+| G8 | Индекс ADR: 241 слот из 397; генератор матчит только `ADR-NNNN — ` (тире), 159 файлов с двоеточием выпадают; статусы Superseded не проставлены | P2 | `docs/adr/INDEX.md`; `tools/generate_adr_index.py:26` | DOC-08 (уточнена) | перепроверка |
+| G9 | Сайт документации: 777 из 1133 страниц недостижимы из навигации, но публикуются; пять разделов навигации — заглушки с остатком shell-команды в заголовке | P2 | `mkdocs.yml:21-26,76-85`; `docs/security/index.md` | DOC-11, D-MISS-05 | перепроверка |
+| G10 | `routes/README.md`: несуществующие `/api/v1/demo/echo`, `/api/v1/demo/health`, 4 битые ссылки; `source:` в YAML не подключает HTTP-путь | P2 | `routes/README.md:6,37-48` | RD-06 | перепроверка |
+| G11 | Сложность: `_load_one` 243 и 254 строки, `_patch_rpc_methods` 286, `_register_pools_in_unified_manager` 320; `FormatConvertProcessor.__init__` — 17 параметров | P2 | `services/routes/loader.py:278`; `entrypoints/grpc/grpc_server/__init__.py:38` | RD-09 | перепроверка |
+| G12 | Тесты держатся на 13 autouse-сбросах глобального состояния; 7 констант вида `EXPECTED_*_FIELD_COUNT` (на HEAD; перепроверщик насчитал 6 — седьмая записана в скобках); рэтчет координат процесса смотрит только `*.py` (93 упоминания в toml/yaml/md/json/sh внутри сканируемых корней, 35 в `ops/`) | P2 | `tests/unit/conftest.py`; `tests/unit/test_history_marker_ratchet.py:118-122` | RD-10, RD-11 | перепроверка |
+| G13 | Параметры приняты и игнорируются: `.variable(key, default)`, `should_allow(route, policy)`, `TenantSLO.for_tenant(tenant_id)` | P2 | `dsl/builders/variable_mixin.py:38-57`; `breaker_policy_adapter.py:170-175` | R-MISS-04 | перепроверка |
+
+### 3.8 Архитектура
+
+| ID | Находка | Приор. | Доказательство | Источники | Проверено |
+|---|---|---|---|---|---|
+| H1 | Ядро не domain-agnostic: банковский домен в `src/backend` (`ai_banking`, `services/integrations/{skb,dadata}.py`…), composition root импортирует три reference-плагина `core_entities` (orders, users, orderkinds); параллельно в `extensions/` плагины `credit_pipeline`, `skb`, `dadata` уже есть, клиент СКБ продублирован | P2 | `dsl/engine/processors/ai_banking/credit.py:1`; `plugins/composition/service_setup.py:254-258` | AR-01 (уточнена) | перепроверка |
+| H2 | `core` зависит от 64 нижележащих модулей: 56 в allowlist (58 записей), 7 в исключениях, 1 невидима гейту; пределы рэтчета 167/250 при долге 58 | P2 | `tools/check_layers_allowlist.txt`; `tests/unit/test_layer_violations_count.py:30,33` | AR-03 | перепроверка |
+| H3 | Гейт слоёв не проверяет `ast.Import` (каждый `import src.backend.x` пропускается); шесть корней (`sdk`, `cli`, `ai`, …) вне матрицы | P2 | `tools/check_layers.py:273-278,219-221` | AR-04 | перепроверка |
+| H4 | `RouteBuilder`: 37 прямых баз, MRO 83, 467 методов, 12 публичных коллизий имён (по уточнённой формулировке перепроверщика — 11 реальных, с разными сигнатурами) | P2 | `dsl/builders/base/__init__.py:96-134` | AR-06 (уточнена) | перепроверка |
+| H5 | 145 классов исключений вне таксономии `BaseError` — теряется детерминированный маппинг кодов | P2 | `core/errors.py`; `infrastructure/registry.py:63,67` | AR-08 | перепроверка |
+| H6 | Процессоры, зарегистрированные плагином, недоступны из YAML-маршрутов; `.routing_slip()` передаёт процессору реестр с несовместимым контрактом; capability `processor.override` нигде не проверяется; у `EventBusFacade` и фасада СКБ проверка capability не подключена | P2 | `dsl/yaml_loader/build.py:131-158,414-428`; `dsl/builders/eip/routing.py:149-160`; `core/messaging/eventbus/facade.py:14-15` | A-MISS-02, A-MISS-03, A-MISS-05, AR-02 | перепроверка |
+| H7 | `temporalio` импортируется в 9 файлах `dsl` вне слоя workflow; фактический путь регистрации процессоров — deprecated-реестр | P3 | `dsl/workflow/compiler/emitter.py`; `dsl/engine/plugin_registry.py:37-41` | AR-09 | перепроверка |
+| H8 | Два пакета testkit, два pytest11 entry-point, коллизии фикстур `har_recorder`, `har_cassette_path` | P3 | `pyproject.toml:796-798` | AR-10 | перепроверка |
+| H9 | Admin-API плагинов читает `app.state.plugin_loader_v1`, который никто не устанавливает; `helpers.py:121` импортирует `src.backend.main`, где на уровне модуля создаётся приложение | P2 | `endpoints/admin_plugins/helpers.py:121-123`; `endpoints/plugin_inventory.py:43` | A-MISS-04 | перепроверка |
+
+### 3.9 Функционал и зрелость
+
+| ID | Находка | Приор. | Доказательство | Источники | Проверено |
+|---|---|---|---|---|---|
+| I1 | Шлюзы Tier-A (Oracle, RabbitMQ, Kafka, S3/MinIO) не проверяются на живых системах ни в обязательном, ни в необязательном CI | P1 | см. F4 | FT-01 (уточнена) | перепроверка |
+| I2 | 153 из ~421 процессора наследуют `to_spec → None`; `Pipeline.to_dict` молча теряет их с warning (известно с 2026-12-01); `docs/dsl/index.md` обещает несуществующие `route.invoke_llm()`, `route.from_db()`, категорию `calendar_ics` | P2 | `dsl/engine/processors/base.py:594-602`; `dsl/engine/pipeline.py:151-173`; `docs/dsl/index.md:35,42-43,54,89` | FT-08 (уточнена) | перепроверка |
+| I3 | MQTT-вход не стартует (handler создаётся, `start()` не вызывается); `entrypoints/scheduler` и `ImapMonitor` — legacy без потребителей; входящая почта работает через `EmailSource` | P3 | `plugins/composition/di.py:246`; `entrypoints/mqtt/mqtt_handler.py:50-53` | FT-06 (уточнена) | перепроверка |
+| I4 | MCP выключен во всех YAML-профилях и в helm (G7 в `PROD_READINESS_GAPS.md`); README называет неверное имя переменной | P3 | `config_profiles/base.yml:712-715` | FT-07 (уточнена) | перепроверка |
+| I5 | GraphQL: hand-written схема мертва (классы без декораторов), `/api/v1/graphql` строится только из actions с graphql-транспортом — таких нет | P3 | `entrypoints/graphql/schema.py:134,197` | FT-05 (уточнена) | перепроверка |
+| I6 | Портал: 9 страниц показывают «endpoint не реализован» по ADR-0425, включая операторские (очереди брокеров, деградация, RLS-инспекция) | P3 | `src/frontend/streamlit_app/pages/67_Задачи.py:45-47` | FT-09 (уточнена) | перепроверка |
+
+## 4. Сквозные корневые причины
+
+1. **«Заявлено, но не подключено».** Самый частый паттерн — он есть в каждом блоке:
+   настройки без читателя (A3, D3, D5), флаги без потребителя (D2), runbook'и без
+   эндпоинтов (G1), дашборды без эмиттеров (E1), hook без `pre-install` (A6), CLI без
+   подкоманды (A2), DLQ writer и планировщик webhook'ов не подключены (B3, B4),
+   валидатор профиля только в тестах (D4), capability-check не подключён (H6),
+   MQTT не стартует (I3), гейты не блокируют (F3, F4, C14).
+2. **Fail-open по умолчанию.** Лок в Redis (A6, B5), идемпотентность (B10), WAF-политика
+   (C8), роли API-ключей (C1), редактор PII (C11), MQ-консьюмеры (B3), старт
+   приложения (D6), чтение флагов в процессорах.
+3. **Привилегии по умолчанию.** Модель «валидный ключ = super_admin» (C1) превращает
+   любую точку входа в админскую (C2–C5, C7).
+4. **Защиты второго уровня слабее заявленного.** Guard сырого SQL (C6), таймаут,
+   обрывающий стриминг (B9), kill switch на один процесс (G5).
+5. **CI не является барьером.** Рассинхронизация lock (F1), warn-only гейты (F3),
+   сломанные workflow'ы (F5), необязательная интеграция (F4).
+
+## 5. Статистика перепроверки
+
+| Блок | Находок 1-й ступени | CONFIRMED | PARTLY | REFUTED | Добавлено перепроверщиками |
+|---|---|---|---|---|---|
+| Документация | 12 | 6 | 6 | 0 | 5 |
+| Читаемость и поддержка | 12 | 7 | 5 | 0 | 5 |
+| Функционал | 11 | 1 | 10 | 0 | 5 |
+| Безопасность | 11 | 6 | 5 | 0 | 6 |
+| Корректность и конкурентность | 12 | 11 | 1 | 0 | 5 |
+| Архитектура | 12 | 5 | 7 | 0 | 5 |
+| Production-готовность | 12 | 3 | 9 | 0 | 5 |
+| **Итого** | **82** | **39** | **43** | **0** | **36** |
+
+Типовые причины уточнений (по замечаниям перепроверщиков): вывод без чтения
+потребителя (AR-02, AR-07, FT-02 — «HMAC опционален» опровергнут глобальным
+middleware); remediation без трассировки ветви «пустое значение» (предложенный
+фикс BS-03 оставил бы ключи админами); проверка отсутствия по точному имени (шимы,
+файлы `ADR-NNNN-*`); преувеличенные последствия при верном факте (FT-04, BS-01);
+«минимальный шаг», который является сменой публичного API или реорганизацией
+(AR-06, AR-07, RD-04).
+
+Скорректированные приоритеты: повышены — BS-03 (HIGH → CRITICAL), PR-08 (MEDIUM →
+HIGH), DOC-09 (MEDIUM → HIGH); понижены — FT-02, FT-03, FT-04 (HIGH → MEDIUM),
+FT-05…FT-07, FT-09, FT-10 (MEDIUM → LOW), AR-01…AR-03 (HIGH → MEDIUM), RD-05 (HIGH → MEDIUM-HIGH), BS-02 (HIGH → MEDIUM),
+BS-05, BS-07, BS-08 (MEDIUM → LOW), AR-07 (MEDIUM → LOW), BC-12 (LOW → MEDIUM).
+
+## 6. Статус известных открытых вопросов
+
+| Вопрос | Статус на 2026-12-16 |
+|---|---|
+| orjson: критические CVE без патча | Открыт; патча по-прежнему нет; путь закрытия ждёт решения (решение 2) |
+| `uv.lock` рассинхронизирован | Открыт; теперь блокирует 9 из 14 workflow (решение 1) |
+| Вердикт release-RC `BLOCKED` | Подтверждён; предпосылка «коммиты не запушены» устарела, CI на SHA существует и красный |
+| Реестр feature-флагов («TBD», сроки) | Подтверждён и расширен: до 127 флагов без потребителя (D2) |
+| Privacy lifecycle, 130 lookup'ов без tenant-фильтра | Не пересматривались в этом раунде |
+| Кандидаты на удаление (`dsl/codec/base64.py`, `converters.py`, `json_utils.py::loads`) | Не опровергнуты; решения не требуют |
+| SLA-метрика при падении `_execute_one` | Родственный дефект уточнён: catch-all портит статус инстанса (B6) |
+| `AGENTS.md`: «10 из 14 позиций открыты» | Не перепроверялся |
+
+## 7. Что проверено и работает
+
+Перечислено, чтобы следующие раунды не переоткрывали: гейт слоёв зелёный и
+fail-closed; `extensions/` не импортируют `infrastructure`/`services`;
+ContextVar-ы централизованы в `core`;
+Protocol-first (195 Protocol против 43 ABC); гейт запрета деградации Temporal в
+фабрике; outbox-claim `FOR UPDATE SKIP LOCKED`; token-bucket одним Lua-скриптом;
+`TaskRegistry` — единая точка создания задач; движок DSL — fail-and-break с
+finalizers под shield; таймзоны — `datetime.now(UTC)`; образ — non-root, digest-pin,
+multi-stage; конвейер образа — push по digest, Trivy, keyless sign, verify;
+security headers; трассировка OTel; hash-chain аудита; 45 make-целей из README
+существуют; `docs/how-to/01_add_processor.md` верен по всем ссылкам;
+`core/api/__init__.py` — 52 имени, 100 % с docstring.
+
+## 8. Решения за владельцем
+
+Без решений 1–3 работа стоит: они блокируют CI, поставку и модель доступа.
+
+| # | Решение | Варианты | Рекомендация |
+|---|---|---|---|
+| 1 | `uv.lock` | A — синхронизировать (удаление `icalendar` из lock, −15 строк); B — то же и поднять filelock; C — не трогать (CI остаётся красным) | A |
+| 2 | orjson | A — `meteorjson[orjson]` как drop-in замена с `exclude-dependencies`; B — stdlib `json` на границах доверия и перевод транзитивных потребителей; C — принять риск с компенсирующими мерами; D — отложить | A |
+| 3 | Движок workflow для prod | A — Temporal (нужен кластер; реализовать настройки, старт воркера, versioning); B — pg-runner (разрешить в фабрике для prod, закрыть B6); C — оба по профилю | A, если кластер Temporal есть в целевом контуре; иначе B |
+| 4 | Модель API-ключей | A — роли хранятся в записи ключа, по умолчанию без ролей (нужен список интеграций, зависящих от админ-прав по ключу); B — оставить как есть до аудита потребителей | A |
+| 5 | Панель `/admin` (sqladmin) в prod | A — выключить; B — провайдер аутентификации и `SUPER_ADMIN` | A |
+| 6 | Удаления и переименования (флаги-пустышки, legacy-пакеты, `ai_banking`, testkit) | A — только пометки и `DeprecationWarning`; B — удалять по ADR | A до стабилизации |
+| 7 | Объём первой итерации | A — волны 1–2; B — волны 1–4; C — весь план | A |
+| 8 | Backup/DR: расписание, S3-бакет, учения restore | решение инфраструктуры | — |
+
+## 9. План доработки
+
+Каждая волна — отдельная ветка и worktree, атомарные коммиты, тест «до/после»
+на каждый пункт, полный набор локальных гейтов (ruff, границы слоёв, совместимость,
+docstring, секреты, метрики README), независимое ревью (MAJOR = 0), полный CI-раннер,
+ff-merge. Удаления, переименования и смена публичных API — только по решению 6.
+
+### Волна 1. CI снова становится барьером
+
+| # | Правка | Закрывает |
+|---|---|---|
+| 1.1 | Синхронизация `uv.lock` (решение 1); шаг `uv lock --check` в начале каждого workflow — из ветки `fix/uv-export-locked` | F1 |
+| 1.2 | `zap-api`: рабочий job с приложением либо `workflow_dispatch` на стенд; убрать ссылку на отсутствующий файл правил | F5 |
+| 1.3 | `perf.yml`: `manage.py run` и `/api/v1/health/liveness`; `perf-gate`, `api-fuzz` — поднимать приложение или перевести в ручные; реальный baseline | F5 |
+| 1.4 | `lint.yml`: снять `continue-on-error` с `dsl_complexity --strict` и `check_routes_capability_gate`; остальным — срок в реестре | F3 |
+| 1.5 | `check_auth_coverage.py`: учитывать router-level `dependencies` и публичные префиксы; `--strict` зелёный и блокирующий | C14 |
+| 1.6 | `integration-services.yml` в `REQUIRED` и `merge_group`; testcontainers-тесты на `aio_pika`/`aiokafka`; отказ от тавтологии в chaos-тестах | F4, I1 |
+| 1.7 | Разбор находок Trivy в образе (зависит от решения 2) | F2 |
+| 1.8 | Согласовать версии chart и пакета; после зелёного Trivy — пробный релизный прогон с тегом `v*.*.*` (Sign, Verify, Promote, evidence) | F6 |
+
+Выход: все обязательные workflow зелёные на HEAD; `release-gate` проходит.
+
+### Волна 2. Штатный запуск в кластере
+
+| # | Правка | Закрывает |
+|---|---|---|
+| 2.1 | `APP_PROFILE` в ConfigMap helm и raw; `args: ["run"]` для воркера | A1, A2 |
+| 2.2 | Мёртвые ключи values → условия в шаблонах; `prometheusRule.selectorLabels`; `helm lint` и `helm template` в CI | A5 |
+| 2.3 | NetworkPolicy: DNS, параметризованный egress, селектор worker, рабочий `enabled`, ingress для Prometheus | A4 |
+| 2.4 | Порты метрик и проб: `--probes-host` в CLI, Service и ServiceMonitor на реальные порты, пробы воркера | A7 |
+| 2.5 | Миграции: `pre-install,pre-upgrade`; ненулевой код при занятом локе; fail-closed лок; `activeDeadlineSeconds` | A6 |
+| 2.6 | Readiness: обязательные проверки (БД) против информационных; `timeoutSeconds` у startupProbe | A8 |
+| 2.7 | Workflow (решение 3): поля адреса и namespace в `WorkflowSettings`, единый источник для воркера, фабрики и scheduler; явное значение флага в профилях; понятная ошибка шага `workflow_subprocess` без совета снимать защиту; убрать мёртвые `GD_*_URL`; сверить ключи Secret с именами настроек (`DB_USERNAME`, `DB_PASSWORD`, `REDIS_PASSWORD`) | A3, A9 |
+| 2.8 | compose-prod: убрать Vault `-dev`, PLAINTEXT и учётные данные по умолчанию | A10 |
+| 2.9 | HPA воркера: метрика с реальным источником (глубина очереди pg-runner) или CPU | E4 |
+
+Выход: `helm template` с включёнными ключами проходит; на стенде под Ready за 60 с;
+workflow запускается end-to-end; миграции применяются при первом install.
+
+### Волна 3. Не терять сообщения
+
+| # | Правка | Закрывает |
+|---|---|---|
+| 3.1 | Outbox: release/nack при stop, cancel и после DLQ-handoff; `_ack` без обрыва пакета; сброс зависших строк в режиме диспетчера; gauge `processing`; DLQ со ссылкой на строку и replay; ретраи диспетчера вынести из пакетного цикла (backoff не блокирует batch) | B1, B2, B12 |
+| 3.2 | MQ-консьюмеры: DLQ writer в composition root; nack/requeue для неклассифицированных ошибок; poison — в DLQ | B3 |
+| 3.3 | `WebhookScheduler`: регистрация в leader-elected scheduler | B4 |
+| 3.4 | Лидер планировщика: остановка при потере лока, повторный acquire, fail-closed лок в prod | B5 |
+| 3.5 | pg-runner: fencing при записи; ошибки до шага без смены статуса; reconnect LISTEN; бюджет graceful shutdown | B6 |
+| 3.6 | Эмиттеры метрик под дашборды DLQ; SLO-правила в чарте; сверка имён меток и алертов с runbook'ами | E1, E2 |
+| 3.7 | Идемпотентность: метрика degraded (или 503 для критичных маршрутов); тело и статус одним ключом | B10 |
+| 3.8 | Доставка webhook через outbox; реестр подписок в Redis или PG; удалить мёртвый inline-HMAC | B8 |
+
+Выход: интеграционные тесты на реальном PostgreSQL/RabbitMQ/Kafka — 0 потерянных
+событий при остановке посреди пакета и при сбое брокера; панель DLQ показывает
+реальную глубину.
+
+### Волна 4. Минимальные привилегии
+
+| # | Правка | Закрывает |
+|---|---|---|
+| 4.1 | API-ключи (решение 4): убрать fallback на legacy-роли; роли, tenant, `expires_at` в записи ключа; `verify_async` и прямой lookup по `key_id` | C1 |
+| 4.2 | users-CRUD — admin на мутациях; auto-actions deny-by-default; `read_only` без `role:admin`; `resolved_by` из auth-контекста | C2, C7 |
+| 4.3 | `dsl-routes` и `execute-inline` — `SUPER_ADMIN`; `execute-registered`, `/import/bulk-objects`, MCP `route_execute` — через `DslService.dispatch`; `/import` — admin-guard | C3, C4 |
+| 4.4 | Панель `/admin` (решение 5) | C5 |
+| 4.5 | Guard сырого SQL: предикат — только `=`; тесты на `<>`, `!=`, `OR`, другую таблицу; случай `OR` — отдельное решение | C6 |
+| 4.6 | Стриминг: таймаут до первого байта либо исключение `text/event-stream`; без второго `response.start`; `_safe_sanitize` fail-closed по флагу; флаг в prod/staging; AI-стрим с редактированием | B9, C11 |
+| 4.7 | JWT: `jti`, logout и отзыв, blacklist в prod; отдельный ключ step-up | C9 |
+| 4.8 | Client IP: доверенные прокси, единый резолвер для rate-limit и allowlist | C10 |
+| 4.9 | WAF: strict с пустым allowlist — deny; fail-closed при недоступном конфиге; убрать внутренние хосты из allowlist prod; не отражать ответ в 400 | C8 |
+| 4.10 | `RestrictedUnpickler`: убрать `builtins`, расширить запрет | C12 |
+| 4.11 | `validate_profile_config` на старте в prod/staging; startup degraded → `/ready`; request-id выше отвечающих слоёв; docstring слоёв middleware | D4, D6, E5 |
+
+Выход: `check_auth_coverage --strict` зелёный и блокирующий; тест на каждый пункт;
+ключ без ролей получает 403 на всех admin-поверхностях.
+
+### Волна 5. Истинность конфигурации
+
+| # | Правка | Закрывает |
+|---|---|---|
+| 5.1 | Привести 175 описаний «default-OFF» к факту (или значения к описанию — по группам); гейт «описание default-OFF ⇔ `default=False`» | D1 |
+| 5.2 | Флаги без потребителя: пометить в реестре после исключения динамических; по security-флагам — решение; исправить runbook mTLS | D2 |
+| 5.3 | Рэтчет «поле настроек без читателя»; убрать из профиля поля без читателя | D3 |
+| 5.4 | Настройки-фантомы GraphQL и gRPC — использовать или удалить описания; исправить имя переменной MCP в README | D5 |
+| 5.5 | Admin-API плагинов — 503 вместо mock; атрибут загрузчика — одно имя | G7, H9 |
+
+### Волна 6. Эксплуатация и документация
+
+| # | Правка | Закрывает |
+|---|---|---|
+| 6.1 | Backup: CronJob в чарте с монтированием и учётными данными из Vault; ненулевой код без выгрузки; ночной restore с отчётом; GRANT в дампе (решение 8) | E3, G6 |
+| 6.2 | Runbook'и: заменить фантомные команды; DLQ/replay привести к ADR-0408; kill switch по факту с проверкой на каждом поде; DR | G1, G2, G5 |
+| 6.3 | Docs-гейт: статическая сверка эндпоинтов, make-целей и имён env из `docs/{runbooks,ops,tutorials,how-to,security}` и README с кодом | G1, G3, G4, G10 |
+| 6.4 | README, туториалы 00/01/02/06/12, CONTRIBUTING, `routes/README.md` | G3, G4, G10 |
+| 6.5 | Индекс ADR: regex генератора, пометки Superseded; mkdocs: `exclude_docs`, заполнить или убрать разделы-заглушки | G8, G9 |
+| 6.6 | Тесты: счётчики полей → множества имён; рэтчет координат на не-Python файлах и `ops/` | G12 |
+
+### Волна 7. Архитектурный долг (по ADR на пункт)
+
+| # | Правка | Закрывает |
+|---|---|---|
+| 7.1 | Гейт слоёв: `ast.Import`, шесть корней в матрице, пределы рэтчета к факту | H2, H3 |
+| 7.2 | `RouteBuilder`: устранить коллизии (тест на отсутствие публичных коллизий, ratchet 83) | H4 |
+| 7.3 | Исключения: 10 самых частых → `BaseError` с сохранением совместимости | H5 |
+| 7.4 | Банковский домен → `extensions/` с ADR; дублирование клиента СКБ | H1 |
+| 7.5 | Контракт `.routing_slip()`; проверка `processor.override`; capability-check фасадов | H6 |
+| 7.6 | Temporal: patching в компиляторе, Worker Versioning, retry policy по умолчанию | B7 |
+| 7.7 | testkit: один пакет | H8 |
+| 7.8 | `to_spec` у процессоров, strict-режим экспорта; `docs/dsl/index.md` | I2 |
+
+## 10. Что не покрыто и ограничения
+
+- Реальный кластер, CI-раннеры и настройки branch protection не наблюдались; выводы
+  о deploy — по манифестам и коду; фактический способ запуска воркеров в кластере
+  неизвестен.
+- Streamlit-портал: сессия между UI и backend, XSS, CSRF портала — не разбирались.
+- AI/RAG: intake по URL, изоляция workspace, prompt injection, лимиты инструментов MCP.
+- DLQ-replay и saga: идемпотентность повторов — только структура.
+- Temporal: детерминизм единственной workflow-функции — на уровне структуры.
+- Циклы на уровне пакетов: перепроверщик воспроизвёл 3 SCC на module-level (крупнейший —
+  `core` ↔ `dsl` ↔ `infrastructure`) и ещё 3 SCC размера 2 среди листовых модулей (AR-05);
+  утверждение «пакетный граф ацикличен, 0 SCC» не подтверждено.
+- Осознанно не включены в реестр: AR-05 (обратные зависимости `entrypoints` →
+  `main` и composition root; частично отражён в H9), DOC-07, DOC-10 (MEDIUM без изменений),
+  пониженные BS-05, BS-08, AR-07, LOW-находки BS-10, RD-12, FT-11 (частично отражён в F3),
+  AR-11, AR-12, DOC-12, PR-12 и упущения R-MISS-05, D-MISS-02, D-MISS-03 (MEDIUM).
+- Фронтенд, `.gitlab/` CI, нагрузочные тесты, региональная DR.
+- Числа, которые не воспроизвели перепроверщики: 438/271/167 процессоров (по импорту —
+  421/268/153), 57 блокирующих вызовов (по более широкому списку — 75–80), 146
+  координат в не-Python файлах (пересчёт — 93), 227 полей без читателя и 226 включённых флагов
+  (полный пересчёт не выполнялся). В реестре приведены пересчитанные значения там, где
+  пересчёт был.
+- Журнал `logs/app.log` (в `.gitignore`) изменился во время работы агентов —
+  побочный эффект чьего-то импорта модуля; на tracked-файлы не повлияло.
