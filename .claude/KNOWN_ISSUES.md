@@ -2309,12 +2309,15 @@ privacy закрытым; ошибка исправлена ретро-ревь�
 
 Экспозиция в проекте (замер по `80028f437`): `orjson` —
 `default_response_class` REST-слоя
-(`src/backend/plugins/composition/app_factory.py`); 75 вызовов
-`orjson.loads` и 89 `orjson.dumps` в 102 модулях `src/backend`.
+(`src/backend/plugins/composition/app_factory.py`; 34 явных
+`JSONResponse` в 10 файлах идут через stdlib). Вызовов `loads` — 86,
+`dumps` — 104 (напрямую 75 и 88, остальные — через алиас
+`import orjson as json` / `_json` / `_orjson`). Импортируют orjson 102
+модуля `src/backend`. Тела REST-запросов orjson не разбирает (custom
+request-класса нет).
 
 Разбор недоверенных байтов (`orjson.loads`; CVE-2026-111182,
-CVE-2026-111189) — на входе всех протоколов (пути относительно
-`src/backend/`):
+CVE-2026-111189) — пути относительно `src/backend/`:
 
 | Протокол / источник | Точка |
 |---|---|
@@ -2325,23 +2328,38 @@ CVE-2026-111189) — на входе всех протоколов (пути о�
 | gRPC | `entrypoints/grpc/grpc_server/invoker.py` (payload и metadata) |
 | SOAP | `entrypoints/soap/soap_handler.py` (конверт invoker) |
 | MCP | `entrypoints/mcp/` — аргументы tool-вызовов (6 файлов) |
-| CDC / Kafka | `infrastructure/cdc/debezium_events_backend.py`, `infrastructure/clients/external/cdc/` |
-| DSL-конвертеры и кодек | `dsl/engine/processors/converters.py`, `dsl/codec/__init__.py`, `core/codec/json.py`, `core/utils/json_utils.py`, `core/serialization/msgspec_hotpath.py`, `services/codec/facade.py` |
-| ответы внешних систем и моделей | `dsl/engine/processors/graphql_query.py`, `dsl/engine/processors/ai/llmparser_processor.py`, `dsl/engine/processors/ai_rlm.py`, `dsl/engine/processors/ai_banking/_base.py`, `entrypoints/middlewares/pii_masking_response.py`, `entrypoints/middlewares/data_masking.py` |
+| CDC | `infrastructure/cdc/debezium_events_backend.py`, `infrastructure/clients/external/cdc/` (Kafka; Postgres LISTEN/NOTIFY — `strategies.py`) |
+| импорт спецификаций REST (upload или URL) | `infrastructure/import_gateway/postman.py`, `infrastructure/import_gateway/openapi.py` |
+| тело обмена в DSL | `dsl/engine/processors/converters.py`, `dsl/engine/processors/eip/transformation.py` (`NormalizerProcessor`), `dsl/engine/processors/eip/windowed_dedup.py` (через `dsl/codec/json.py` → `core/codec/json.py`), кэш-декоратор (`infrastructure/decorators/caching/`, через `core/codec/json.py`) |
+| ответы внешних систем и моделей | `dsl/engine/processors/graphql_query.py`, `dsl/engine/processors/ai/llmparser_processor.py`, `dsl/engine/processors/ai_rlm.py`, `dsl/engine/processors/ai_banking/_base.py`, `services/ai/workflow_activities.py`, `services/ai/memory/langmem/consolidation.py`, `services/ai/dspy/pipelines/` (алиас) |
+| Jupyter | загруженный notebook — `services/jupyter/hub_run_orchestrator.py`, `services/jupyter/execution_service/io_mixin.py`; сообщения ядра по WS — `services/jupyter/execution_service/jupyter_mixin.py` |
+| собственные исходящие ответы REST (маскирование PII) | `entrypoints/middlewares/pii_masking_response.py`, `entrypoints/middlewares/data_masking.py` |
 
-Тот же `orjson.loads` разбирает состояние авторизации из Redis — записи
-API-ключей и токенов (`infrastructure/security/api_key_manager.py`,
-`infrastructure/security/token_registry.py`). По разбору Trail of Bits
-кэш ключей живёт между вызовами в worker'е: отравить его можно через
-любой вход, а сработает отравление в последующем разборе, в том числе при
-чтении key/token-записи.
+Из разобранных вызовов не используются в `src/backend` вне тестов:
+`decode_as` (`dsl/codec/__init__.py`), `CodecFacade`
+(`services/codec/facade.py`), `loads` (`core/utils/json_utils.py`); в
+`core/serialization/msgspec_hotpath.py` orjson — только fallback при
+отсутствии msgspec (msgspec — прямая зависимость).
 
-Сериализация (`orjson.dumps`; CVE-2026-111186, CVE-2026-120506): все
-JSON-ответы REST (`ORJSONResponse`), результат SOAP, SSE
-(`entrypoints/api/v1/endpoints/ai_stream.py`), канонизация подписи
-(`infrastructure/security/signatures.py`,
-`dsl/engine/processors/webhook_signature.py`), исходящие webhook
-(`dsl/engine/processors/enrichment/webhook.py`).
+Тот же `orjson.loads` (в `services/authorization/facade.py` — через
+алиас) разбирает из Redis **сессию авторизации** —
+`services/authorization/facade.py` (`session:{id}` → `subject`,
+`tenant_id`), а также записи API-ключей
+(`infrastructure/security/api_key_manager.py`) и хранилище
+PII-токенизации (`infrastructure/security/token_registry.py`). По разбору
+Trail of Bits кэш ключей живёт между вызовами в worker'е: отравить его
+можно через любой вход из таблицы, а сработает отравление в последующем
+разборе — в том числе при чтении сессии.
+
+Сериализация (`orjson.dumps`; CVE-2026-111186, CVE-2026-120506): ответы
+REST по умолчанию (`ORJSONResponse`), результат SOAP, SSE
+(`entrypoints/api/v1/endpoints/ai_stream.py`), исходящие webhook
+(`infrastructure/sinks/webhook_sink.py` → `core/codec/json.py`),
+повторная сериализация тела входящего webhook при проверке подписи
+(`dsl/engine/processors/webhook_signature.py`,
+`dsl/engine/processors/enrichment/webhook.py`). В
+`infrastructure/security/signatures.py` ветка `orjson.dumps` недостижима:
+все производственные вызывающие передают сырые bytes.
 
 `make cve-gate` красный: 34 advisory — filelock 30 (закрывается версией
 >= 4.3.0) и orjson 4 (см. выше). Разбор с доказательствами —
@@ -2351,7 +2369,8 @@ JSON-ответы REST (`ORJSONResponse`), результат SOAP, SSE
 Что не сделано: код и зависимости не менялись. Частичный контур (stdlib
 `json` только на входе протоколов) риск не закрывает: кэш ключей общий на
 процесс, а ключи недоверенного JSON попадают в `orjson.loads` и через
-универсальные конвертеры, кодек, ответы моделей и записи авторизации.
+конвертеры и нормализатор тела обмена, окно дедупликации, кэш, ответы
+моделей и записи авторизации.
 Надёжные пути — решение владельца: полная замена прямых вызовов на stdlib
 `json` / `jiter`; либо shim-форк `meteorjson[orjson]` с
 `exclude-dependencies` под `[tool.uv]` (новая сторонняя зависимость).

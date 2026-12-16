@@ -3207,28 +3207,43 @@ orjson сверены по OSV и разбору Trail of Bits (2026-12-10): э�
 - CVE-2026-111189 — use-after-free по освобождённому memoryview.
 
 Экспозиция (замер по ``80028f437``): ``orjson`` —
-``default_response_class`` REST-слоя; 75 вызовов ``orjson.loads`` и 89
-``orjson.dumps`` в 102 модулях ``src/backend``. Недоверенный ввод
-попадает в orjson напрямую: ``entrypoints/webhook/handler.py``
-(``orjson.loads(raw_body)``), канонизация подписи
-(``infrastructure/security/signatures.py``,
-``dsl/engine/processors/webhook_signature.py``), все JSON-ответы REST.
+``default_response_class`` REST-слоя; вызовов ``loads`` — 86, ``dumps`` —
+104 (напрямую 75 и 88, остальные — через алиас ``import orjson as json`` /
+``_json`` / ``_orjson``) в 102 модулях ``src/backend``. Полный
+инвентарь точек — в ``.claude/KNOWN_ISSUES.md``, раздел «orjson:
+критические уязвимости без патча»; кратко: разбор недоверенных байтов
+идёт на входе всех протоколов (webhook, WebSocket, MQ, MQTT, gRPC, SOAP,
+MCP, CDC), при импорте спецификаций, в конвертерах и нормализаторе тела
+обмена, в окне дедупликации и кэше, на ответах внешних систем и моделей.
+Тот же ``orjson.loads`` (через алиас) разбирает из Redis сессию
+авторизации (``services/authorization/facade.py`` — ``session:{id}`` →
+``subject``, ``tenant_id``) и записи API-ключей
+(``infrastructure/security/api_key_manager.py``). Сериализация: ответы
+REST по умолчанию, результат SOAP, SSE, исходящие webhook, повторная
+сериализация тела при проверке подписи входящего webhook.
 
 Значение для вердикта: усиливает ``OWNER_DECISION`` O1 — часть advisory
 достижима на границе доверия, вариант «расширить allowlist» для этих ID
-означает принять достижимый риск. Код и зависимости не менялись. Запись в
-трекере — ``.claude/KNOWN_ISSUES.md``, раздел «orjson: критические
-уязвимости без патча».
+означает принять достижимый риск. Код и зависимости не менялись.
 
-Дополнение 2026-12-16 — полный инвентарь 75 вызовов ``orjson.loads``.
-Разбор недоверенных байтов идёт на входе всех протоколов (webhook,
-WebSocket, MQ, MQTT, gRPC, SOAP, MCP, CDC/Kafka), в универсальных
-DSL-конвертерах и кодеке, на ответах внешних систем и моделей; тот же
-``orjson.loads`` читает из Redis записи API-ключей и токенов
-(``infrastructure/security/api_key_manager.py``, ``token_registry.py``).
-Кэш ключей по разбору Trail of Bits общий на worker, поэтому частичный
-контур (stdlib ``json`` только на входе протоколов) риск не закрывает —
-надёжны полная замена прямых вызовов (stdlib ``json`` / ``jiter``) либо
-shim-форк ``meteorjson[orjson]``; выбор — за владельцем. Перепроверка
-2026-12-16: патча нет (PyPI — 3.13.0 от 2026-10-07; OSV — те же 4
-advisory).
+Дополнение 2026-12-16. Перепроверка: патча нет (PyPI — 3.13.0 от
+2026-10-07; OSV — те же 4 advisory). Кэш ключей по разбору Trail of Bits
+общий на worker, поэтому частичный контур (stdlib ``json`` только на
+входе протоколов) риск не закрывает — надёжны полная замена прямых
+вызовов (stdlib ``json`` / ``jiter``) либо shim-форк
+``meteorjson[orjson]`` с ``exclude-dependencies``; выбор — за
+владельцем.
+
+Независимый фактчек записи (субагент, с прогонами): в первой редакции
+найдено 8 фактических ошибок и упущений — ``token_registry.py`` назван
+хранилищем авторизационных токенов (это PII-токенизация), пропущены разбор
+сессии авторизации в ``services/authorization/facade.py`` и вызовы через
+алиас; ``infrastructure/security/signatures.py`` назван точкой
+сериализации, хотя его ветка ``orjson.dumps`` недостижима (вызывающие
+передают сырые bytes); ``enrichment/webhook.py:129`` — проверка подписи
+входящего, а не исходящий webhook; «все ответы REST» — 34 явных
+``JSONResponse`` идут через stdlib; в таблицу попали модули без
+вызывающих (``decode_as``, ``CodecFacade``, ``json_utils.loads``) и
+masking-мидлвари (парсят собственный ответ); пропущены импорт
+спецификаций, ``NormalizerProcessor`` и Jupyter. Все исправлено, пути и
+счётчики сверены повторно.
