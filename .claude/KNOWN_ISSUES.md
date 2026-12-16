@@ -2313,8 +2313,9 @@ privacy закрытым; ошибка исправлена ретро-ревь�
 `JSONResponse` в 10 файлах идут через stdlib). Вызовов `loads` — 86,
 `dumps` — 104 (напрямую 75 и 88, остальные — через алиас
 `import orjson as json` / `_json` / `_orjson`). Импортируют orjson 102
-модуля `src/backend`. Тела REST-запросов orjson не разбирает (custom
-request-класса нет).
+модуля `src/backend`. Общий разбор тел REST-запросов идёт без orjson
+(custom request-класса нет); исключения — webhook-эндпоинты и импорт
+спецификаций (строки в таблице ниже).
 
 Разбор недоверенных байтов (`orjson.loads`; CVE-2026-111182,
 CVE-2026-111189) — пути относительно `src/backend/`:
@@ -2330,9 +2331,10 @@ CVE-2026-111189) — пути относительно `src/backend/`:
 | MCP | `entrypoints/mcp/` — аргументы tool-вызовов (6 файлов) |
 | CDC | `infrastructure/cdc/debezium_events_backend.py`, `infrastructure/clients/external/cdc/` (Kafka; Postgres LISTEN/NOTIFY — `strategies.py`) |
 | импорт спецификаций REST (upload или URL) | `infrastructure/import_gateway/postman.py`, `infrastructure/import_gateway/openapi.py` |
-| тело обмена в DSL | `dsl/engine/processors/converters.py`, `dsl/engine/processors/eip/transformation.py` (`NormalizerProcessor`), `dsl/engine/processors/eip/windowed_dedup.py` (через `dsl/codec/json.py` → `core/codec/json.py`), кэш-декоратор (`infrastructure/decorators/caching/`, через `core/codec/json.py`) |
+| тело обмена в DSL | `dsl/engine/processors/converters.py`, `dsl/engine/processors/eip/transformation.py` (`NormalizerProcessor`), `dsl/engine/processors/eip/windowed_dedup.py` (через `dsl/codec/json.py` → `core/codec/json.py`) |
+| кэш результатов функций | `infrastructure/decorators/caching/` (через `core/codec/json.py`) — `@response_cache` на CRUD-миксинах `services/core/base/`, `metadata_cache` / `existence_cache` в `infrastructure/external_apis/s3.py`; ключи записей — имена полей схемы, поэтому путь слабее остальных |
 | ответы внешних систем и моделей | `dsl/engine/processors/graphql_query.py`, `dsl/engine/processors/ai/llmparser_processor.py`, `dsl/engine/processors/ai_rlm.py`, `dsl/engine/processors/ai_banking/_base.py`, `services/ai/workflow_activities.py`, `services/ai/memory/langmem/consolidation.py`, `services/ai/dspy/pipelines/` (алиас) |
-| Jupyter | загруженный notebook — `services/jupyter/hub_run_orchestrator.py`, `services/jupyter/execution_service/io_mixin.py`; сообщения ядра по WS — `services/jupyter/execution_service/jupyter_mixin.py` |
+| Jupyter | inline-содержимое notebook (только при `secure.jupyter_inline_content_enabled`, по умолчанию `False`) — `services/jupyter/hub_run_orchestrator.py`; локальный `.ipynb` по пути из реестра, DSL или от вызывающего (orjson — только fallback без `nbformat`) — `services/jupyter/execution_service/io_mixin.py`; сообщения ядра по WS — `services/jupyter/execution_service/jupyter_mixin.py` |
 | собственные исходящие ответы REST (маскирование PII) | `entrypoints/middlewares/pii_masking_response.py`, `entrypoints/middlewares/data_masking.py` |
 
 Из разобранных вызовов не используются в `src/backend` вне тестов:
@@ -2341,10 +2343,9 @@ CVE-2026-111189) — пути относительно `src/backend/`:
 `core/serialization/msgspec_hotpath.py` orjson — только fallback при
 отсутствии msgspec (msgspec — прямая зависимость).
 
-Тот же `orjson.loads` (в `services/authorization/facade.py` — через
-алиас) разбирает из Redis **сессию авторизации** —
-`services/authorization/facade.py` (`session:{id}` → `subject`,
-`tenant_id`), а также записи API-ключей
+Тот же `orjson.loads` разбирает из Redis **сессию авторизации**
+(`services/authorization/facade.py`, через алиас: `session:{id}` →
+`subject`, `tenant_id`), а также записи API-ключей
 (`infrastructure/security/api_key_manager.py`) и хранилище
 PII-токенизации (`infrastructure/security/token_registry.py`). По разбору
 Trail of Bits кэш ключей живёт между вызовами в worker'е: отравить его
@@ -2369,8 +2370,8 @@ REST по умолчанию (`ORJSONResponse`), результат SOAP, SSE
 Что не сделано: код и зависимости не менялись. Частичный контур (stdlib
 `json` только на входе протоколов) риск не закрывает: кэш ключей общий на
 процесс, а ключи недоверенного JSON попадают в `orjson.loads` и через
-конвертеры и нормализатор тела обмена, окно дедупликации, кэш, ответы
-моделей и записи авторизации.
+конвертеры и нормализатор тела обмена, окно дедупликации, ответы моделей
+и записи авторизации.
 Надёжные пути — решение владельца: полная замена прямых вызовов на stdlib
 `json` / `jiter`; либо shim-форк `meteorjson[orjson]` с
 `exclude-dependencies` под `[tool.uv]` (новая сторонняя зависимость).
