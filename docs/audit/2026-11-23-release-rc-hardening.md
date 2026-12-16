@@ -3250,3 +3250,67 @@ masking-мидлвари (парсят собственный ответ); пр�
 (``loads`` 86, ``dumps`` 104), оставшиеся три неточности в новых
 формулировках (общий разбор тел REST, кэш результатов функций, роль
 ``io_mixin.py``) исправлены до слияния записи.
+
+## Волна улучшений 19: удаление фантомов, найденных при инвентаре orjson (2026-12-16)
+
+База ``21d40881f``. Поведение работающих путей не менялось — удалён только
+код без вызовов (постоянное указание владельца удалять фантомы).
+
+| Коммит | Что удалено | Доказательство |
+|---|---|---|
+| ``9e31a11d3`` | ``services/codec/facade.py`` (``CodecFacade``, 175 строк) и его запись в ``tools/triage_allowlist.csv`` | 0 импортёров и 0 тестов во всём репозитории; ADR-0223 уже фиксирует удаление как dead code |
+| ``612d2da3f`` | ``decode_as`` / ``encode_as`` / ``supported_formats`` / ``_decode_banking`` в ``dsl/codec/__init__.py`` | 0 вызывающих и 0 тестов; ``supported_formats`` объявлял форматы, которые функции не разбирали; банковская ветка ссылалась на пакеты, не объявленные в манифесте (``swiftmt``, ``hl7apy``, ``iso8583``) — три записи убраны из allowlist необъявленных зависимостей |
+| ``5066b87d1`` | ``.baselines/optional_tenant_baseline.json``: строка ``evaluate_sla`` 91 → 94 | сдвиг после правки docstring в волне 18; гейт сопоставляет записи без номера строки, baseline приведён к коду |
+| ``c9ff4113f`` | пакет ``infrastructure/workflow/middlewares`` (``StepAuditMiddleware``, 326 строк), два теста класса (9 тестов), поле ``FeatureFlags.workflow_step_log_enabled`` и его записи в реестре флагов и в allow-non-off manifest (``.baselines/feature_flags_allow_non_off.txt``; в сообщении коммита файл назван неточно — «allowlist default-OFF») | класс нигде не инстанцируется (орфан с аудита D-A8-28), функция закрыта ADR-0414; флаг имел ``default=True`` при описании «default-OFF» и ничего не включал |
+
+Коммит ``9e31a11d3`` непреднамеренно переконвертировал окончания всех строк
+``tools/triage_allowlist.csv`` (CRLF → LF); восстановления — ``cda5a9c73``,
+итоговый diff файла относительно master — одна удалённая строка.
+
+Сопутствующее: audit-события шагов перенесены из раздела «Не реализовано» в
+раздел event log (``docs/workflows/index.md``), правки
+``workflow_architecture.md`` и runbook'а; счётчики ``.py`` в README
+infrastructure (``workflow/`` 35 → 33, всего 459 → 457; убрано неверное
+«458 подкаталогов»); заметка в ``KNOWN_ISSUES``; метрики README.
+
+Проверки: ruff; ``check_feature_flag_usage`` — все 263 флагов используются;
+``check_feature_flag_dependencies`` — rc=0; ``check_feature_flag_debt`` —
+rc=0 без ``--strict`` (со ``--strict`` красный из-за предсуществующих флагов
+с истёкшим ``expires``); ``check_declared_dependencies`` — 0 новых;
+``tests/unit/services`` — 3030 passed; ``dsl/codec`` + ``tools`` — 1606
+passed (7 падений — тесты, которые запускают ``.venv/bin/…`` относительно
+корня репозитория; в worktree нет ``.venv``, на master те же 43 теста
+проходят); ``core/config`` + ``dsl/workflow`` + ``infrastructure/workflow``
++ ``docs`` — 1870 passed; ``mkdocs build --strict`` — rc=0.
+
+Полный CI-раннер на дереве волны (54 группы): **53 passed / 0 failed**,
+``top_mcp`` skipped, ``tests/chaos`` и ``tests/perf`` not_run (исключены по
+ADR-0453). Код выхода 1 раннера — от порога покрытия при сокращённом наборе
+(итог 40 % при ``fail_under=70``), не от падений тестов. Ограничение
+прогона: ``top_tools`` прошла при ``.venv``-симлинке на основное окружение;
+``tests/tools/test_cve_gate_runtime_only.py`` на восстановленном
+устаревшем ``uv.lock`` — 6 passed / 1 failed (``test_make_cve_gate_passes``,
+``security_env``), причём сам прогон переписывает ``uv.lock`` в рабочем
+дереве (−15 строк, только ``icalendar``) — откачен, не коммитился.
+
+Независимое ревью (субагент, с прогонами): MAJOR — 2 (остаток строки
+удалённого каталога в дереве ``docs/workflows/index.md``; в журнале
+мёртвый ``dsl/codec/base64.py`` был назван shim'ом), MINOR — 12. Закрыты
+коммитами ``cda5a9c73`` (CRLF), ``501fe5425`` (неиспользуемый импорт
+``Any`` в ``dsl/codec/__init__.py``) и ``6dfb07bca`` (дерево каталогов;
+счётчик полей ``Sprint5DSLFlags`` в docstring ``FeatureFlags`` — 28 вместо
+30).
+
+Не удалялись: ``dsl/codec/json.py`` (re-export shim, два
+production-импортёра — ``windowed_dedup.py`` и ``entrypoints/webhook/
+handler.py``) и ``core/utils/json_utils.py::loads``. Кандидаты следующей
+волны (production-импортёров нет, только тесты): ``dsl/codec/base64.py``
+(оригинал; S3 использует копию ``infrastructure/external_apis/
+_base64_codec.py``, docstring «используется S3-клиентом» ложен),
+``dsl/codec/converters.py``, re-export'ы фасада ``dsl/codec/__init__.py``.
+Исторические снимки не правились: ``tools/triage_allowlist_report.md``
+(строка про facade и счётчики 15/169 устарели), ``docs/clone-baseline.json``.
+Предсуществующее, не менялось: ``tools/check_feature_flags.py`` красный на
+master — ``routes_v11_1a_discovery`` имеет ``default=True`` вне allowlist;
+caption и docstring Streamlit-страницы ``66_Логи_Воркфлоу.py`` заявляют
+ClickHouse-таблицу ``workflow_step_log``, которой нет.
