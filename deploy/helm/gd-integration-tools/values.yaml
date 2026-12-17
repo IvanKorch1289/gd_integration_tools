@@ -16,6 +16,8 @@ image:
   # По умолчанию пуст — рендер падает с подсказкой вместо ImagePullBackOff.
   tag: ""
   pullPolicy: IfNotPresent
+  # Имена Secret'ов с правами на pull из приватного registry (создаёт оператор).
+  pullSecrets: []
 
 app:
   name: gd-app

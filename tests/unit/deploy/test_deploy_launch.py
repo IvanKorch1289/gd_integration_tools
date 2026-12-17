@@ -1257,6 +1257,15 @@ def test_helm_pods_read_operator_secrets_after_chart_secret() -> None:
         ], f"{name}: другой набор Secret в envFrom"
 
 
+def test_helm_pull_secrets_are_wired_into_pods() -> None:
+    """``image.pullSecrets`` попадает в спецификацию каждого пода."""
+    for name in _WORKLOAD_TEMPLATES:
+        text = (HELM_TEMPLATES_DIR / name).read_text(encoding="utf-8")
+        assert re.search(
+            r"imagePullSecrets:\s*\n\s*\{\{-? *range \.Values\.image\.pullSecrets", text
+        ), f"{name}: imagePullSecrets не подключён"
+
+
 def test_raw_migration_job_waits_with_app_credentials() -> None:
     """InitContainer ожидания БД читает тот же ключ, что приложение.
 

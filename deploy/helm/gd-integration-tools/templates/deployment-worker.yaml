@@ -37,6 +37,12 @@ spec:
     spec:
       serviceAccountName: {{ .Values.app.serviceAccount.name }}
       automountServiceAccountToken: true
+      {{- if .Values.image.pullSecrets }}
+      imagePullSecrets:
+        {{- range .Values.image.pullSecrets }}
+        - name: {{ . | quote }}
+        {{- end }}
+      {{- end }}
       securityContext:
         runAsNonRoot: {{ .Values.securityContext.runAsNonRoot }}
         runAsUser: {{ .Values.securityContext.runAsUser }}
