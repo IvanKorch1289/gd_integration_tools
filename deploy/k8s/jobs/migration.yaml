@@ -1,16 +1,18 @@
 # Alembic migration Job для Kubernetes deploy
 #
-# Запуск:
-#   kubectl apply -f deploy/k8s/jobs/migration.yaml
-#   kubectl wait --for=condition=complete --timeout=600s job/gd-migration
+# Запуск (тег образа подставляется envsubst):
+#   envsubst < deploy/k8s/jobs/migration.yaml | kubectl apply -f -
+#   kubectl wait --for=condition=complete --timeout=600s job/gd-migration -n gd-integration
 #
-# Зависит от: Secret `gd-app-secrets` (DB_DSN), ConfigMap `gd-app-config`
-# (APP_ENV / LOG_LEVEL). Контейнер использует тот же image что и app.
+# Зависит от: Secret `gd-app-secrets` и ConfigMap `gd-app-config` — те же
+# источники окружения, что и у приложения: миграции читают настройки БД
+# (DB_HOST, DB_PORT, DB_NAME, DB_USERNAME, DB_PASSWORD). Образ — тот же,
+# что и у приложения.
 #
-# Стратегия деплоя:
-#   1. CI/CD pre-deploy step: applies этот Job, ждёт complete;
-#   2. Helm pre-install/pre-upgrade hook (S18) использует тот же manifest;
-#   3. После успеха — rollout app/workflow-worker Deployment.
+# Порядок деплоя:
+#   1. этот Job — дождаться complete;
+#   2. rollout Deployment'ов приложения и воркера.
+# В helm-чарте тот же Job — hook `pre-upgrade` (templates/job-migration.yaml).
 apiVersion: batch/v1
 kind: Job
 metadata:
@@ -19,11 +21,6 @@ metadata:
     app.kubernetes.io/name: gd-integration-tools
     app.kubernetes.io/component: db-migration
     app.kubernetes.io/managed-by: kubectl
-  annotations:
-    # Helm hooks (для S18 chart):
-    #   helm.sh/hook: pre-install,pre-upgrade
-    #   helm.sh/hook-weight: "-5"
-    #   helm.sh/hook-delete-policy: before-hook-creation
 spec:
   # Не пытаться restart-нуть после успеха.
   backoffLimit: 2

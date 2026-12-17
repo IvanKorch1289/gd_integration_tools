@@ -1,10 +1,7 @@
-# K-OPS-2 (Sprint 17 W17): HPA для main app (CPU + memory based).
+# HPA для main app: CPU 70% + memory 80% utilization.
 #
-# Worker HPA — отдельно (`temporal-worker-hpa.yaml`, Sprint 12 K2 W2)
-# с custom metric `temporal_task_queue_depth`.
-#
-# Для app: scale на основе CPU 70% + memory 80% utilization.
-# Carryover S18: custom metric `http_request_rate` через PrometheusAdapter.
+# HPA воркера — отдельно (`temporal-worker-hpa.yaml`), по глубине очереди
+# Temporal (`temporal_task_queue_depth`).
 apiVersion: autoscaling/v2
 kind: HorizontalPodAutoscaler
 metadata:
@@ -13,8 +10,6 @@ metadata:
   labels:
     app.kubernetes.io/name: gd-integration-tools
     app.kubernetes.io/component: app
-    sprint: s17
-    wave: k5-w2-k8s-manifests
 spec:
   scaleTargetRef:
     apiVersion: apps/v1

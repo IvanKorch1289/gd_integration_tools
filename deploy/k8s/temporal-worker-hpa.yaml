@@ -1,8 +1,10 @@
 ---
-# Sprint 12 K2 W2 — HPA для Temporal worker pool через PrometheusAdapter.
+# HPA для пула воркеров workflow по глубине очереди Temporal.
 #
-# Использует custom metric ``temporal_task_queue_depth`` (Gauge),
-# экспонированную :mod:`infrastructure.observability.prometheus_temporal_exporter`.
+# Источник метрики — ``type: Pods``: среднее по подам ``temporal_task_queue_depth``
+# (экспортирует ``infrastructure/observability/prometheus_temporal_exporter.py``).
+# HPA читает её не из Prometheus напрямую: нужен PrometheusAdapter с правилом,
+# которое отдаёт эту метрику через API ``pods.metrics.k8s.io``.
 #
 # Pre-requisites:
 #   * Prometheus + PrometheusAdapter в кластере (с правилом для
@@ -16,8 +18,6 @@ metadata:
   namespace: gd-integration
   labels:
     app: temporal-worker
-    sprint: s12
-    wave: s12-k2-w2
 spec:
   scaleTargetRef:
     apiVersion: apps/v1

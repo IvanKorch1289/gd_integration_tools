@@ -1,9 +1,7 @@
-# K-OPS-2 (Sprint 17 W17): namespace для gd-integration-tools.
+# Namespace для gd-integration-tools.
 #
-# Все ресурсы в namespace `gd-integration` для:
-#   * NetworkPolicy isolation (deny-all + explicit allow);
-#   * ResourceQuota / LimitRange (carryover S18);
-#   * Multi-tenant overlay (carryover S18 K1 Helm chart).
+# Все ресурсы в namespace `gd-integration` для NetworkPolicy isolation
+# (deny-all + explicit allow).
 apiVersion: v1
 kind: Namespace
 metadata:

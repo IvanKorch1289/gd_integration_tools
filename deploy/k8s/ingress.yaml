@@ -1,4 +1,4 @@
-# K-OPS-2 (Sprint 17 W17): Ingress (TLS + nginx) для main app.
+# Ingress (TLS + nginx) для main app.
 #
 # Pre-requisites:
 #   * ingress-nginx controller в кластере;

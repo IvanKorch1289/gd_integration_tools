@@ -338,6 +338,35 @@ def test_raw_manifests_survive_envsubst() -> None:
     }
 
 
+# Метки процесса в комментариях и лейблах манифестов (D281: история — в git).
+_PROCESS_MARKER = re.compile(
+    r"(?i)\bsprint\b|\bcycle\s+\d|\bwave:|\bS\d{2,3}\b(?=[\s:)/])|\bB\d{2}\b|спринт|цикл\s+\d"
+)
+
+
+def test_deploy_manifests_have_no_process_markers() -> None:
+    """В манифестах нет координат процесса — номеров спринтов, волн, циклов.
+
+    Комментарий и лейбл описывают текущее состояние ресурса, а не историю
+    правки. Рэтчет D281 разбирает только Python, манифесты закрывает эта
+    проверка.
+    """
+    files = [
+        *sorted(K8S_DIR.rglob("*.yaml")),
+        *sorted(HELM_DIR.rglob("*.yaml")),
+        *sorted(HELM_DIR.rglob("*.tpl")),
+    ]
+    assert len(files) > 10
+    offenders = [
+        f"{path.relative_to(PROJECT_ROOT)}:{number}"
+        for path in files
+        if "secret" not in path.name.lower()  # Secret кладёт оператор
+        for number, line in enumerate(path.read_text(encoding="utf-8").splitlines(), 1)
+        if _PROCESS_MARKER.search(line)
+    ]
+    assert offenders == [], f"координаты процесса в манифестах: {offenders}"
+
+
 def test_prometheusrule_values_define_selector_labels() -> None:
     """``prometheusRule.selectorLabels`` есть в values и совпадает с ServiceMonitor.
 
