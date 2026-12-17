@@ -26,6 +26,7 @@
 from __future__ import annotations
 
 import ast
+import json
 import re
 from collections.abc import Iterator
 from pathlib import Path
@@ -56,7 +57,10 @@ VALID_PROFILES: frozenset[str] = frozenset({"dev", "dev_light", "staging", "prod
 # Порт, на котором raw-манифесты отдают пробы и метрики воркера.
 RAW_WORKER_PROBES_PORT: int = 9100
 
-_VALUES_EXPR = re.compile(r"\{\{\s*\.Values\.([A-Za-z_][A-Za-z0-9_.]*)\s*\}\}")
+# ``{{ .Values.a.b }}`` и ``{{ .Values.a.b | quote }}``.
+_VALUES_EXPR = re.compile(
+    r"\{\{\s*\.Values\.([A-Za-z_][A-Za-z0-9_.]*)\s*(\|\s*quote)?\s*\}\}"
+)
 # Тело цикла: от строки с range до первой строки с end (без учёта вложенности;
 # остаток вложенности вырезает общий strip).
 _LOOP_BLOCK = re.compile(
@@ -91,6 +95,8 @@ def _render_offline(text: str) -> str:
             node = node[part]
         if isinstance(node, bool):
             return "true" if node else "false"
+        if match.group(2):  # | quote — строка в кавычках, как в реальном рендере
+            return '""' if node is None else json.dumps(str(node))
         return "" if node is None else str(node)
 
     text = _VALUES_EXPR.sub(substitute, text)
@@ -822,3 +828,19 @@ def test_app_startup_probe_has_explicit_timeout() -> None:
         assert (startup.get("timeoutSeconds") or 1) >= 3, (
             f"{origin}: timeoutSeconds у startupProbe не задан"
         )
+
+
+def test_helm_worker_hpa_matches_autoscaling_v2_schema() -> None:
+    """Селектор внешней метрики лежит в ``external.metric``.
+
+    У ``ExternalMetricSource`` есть только ``metric`` и ``target``; ``selector``
+    принадлежит идентификатору метрики. На уровне ``external`` API-сервер такое
+    поле отвергает.
+    """
+    hpa = _load_helm_yaml("hpa-worker.yaml")[0]
+    external = hpa["spec"]["metrics"][0]["external"]
+    assert set(external) == {"metric", "target"}, sorted(external)
+    assert external["metric"]["selector"]["matchLabels"], (
+        "у внешней метрики нет селектора"
+    )
+    assert external["target"]["type"] == "AverageValue"

@@ -66,7 +66,7 @@ spec:
             - --probes-host
             - 0.0.0.0
             - --probes-port
-            - {{ .Values.worker.probesPort }}
+            - {{ .Values.worker.probesPort | quote }}
           ports:
             # Единственный порт воркера: сервер проб и /metrics (WorkerProbesServer).
             - name: metrics

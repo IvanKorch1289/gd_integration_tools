@@ -16,11 +16,13 @@ spec:
   metrics:
     - type: External
       external:
+        # selector относится к идентификатору метрики (external.metric.selector):
+        # на уровне external такого поля нет, и API-сервер отвергает HPA.
         metric:
           name: temporal_task_queue_depth
-        selector:
-          matchLabels:
-            task_queue: gd-integration
+          selector:
+            matchLabels:
+              task_queue: gd-integration
         target:
           type: AverageValue
           averageValue: {{ .Values.hpa.worker.targetQueueDepth }}
