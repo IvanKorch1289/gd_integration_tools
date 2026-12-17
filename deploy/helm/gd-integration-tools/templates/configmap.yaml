@@ -7,6 +7,7 @@ metadata:
     app.kubernetes.io/name: gd-integration-tools
     app.kubernetes.io/component: config
 data:
+  APP_PROFILE: {{ .Values.app.env.APP_PROFILE | quote }}
   APP_ENV: {{ .Values.app.env.APP_ENV | quote }}
   LOG_LEVEL: {{ .Values.app.env.LOG_LEVEL | quote }}
   LOG_FORMAT: {{ .Values.app.env.LOG_FORMAT | quote }}

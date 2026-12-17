@@ -41,6 +41,10 @@ app:
     name: gd-app
 
   env:
+    # Профиль приложения (core/config/profile.py). Из APP_ENV не выводится:
+    # без APP_PROFILE действует dev — с debug_mode и ssl_mode=prefer.
+    # Для dev/staging: --set app.env.APP_PROFILE=staging.
+    APP_PROFILE: prod
     APP_ENV: production
     LOG_LEVEL: INFO
     LOG_FORMAT: json

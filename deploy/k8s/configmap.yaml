@@ -13,6 +13,10 @@ metadata:
     app.kubernetes.io/component: config
 data:
   APP_ENV: "production"
+  # Профиль приложения задаёт только APP_PROFILE (core/config/profile.py); без
+  # него действует dev. Raw-манифесты — путь dev/staging, для prod — Helm-чарт
+  # (app.env.APP_PROFILE=prod).
+  APP_PROFILE: "staging"
   LOG_LEVEL: "INFO"
   LOG_FORMAT: "json"
   # Database
