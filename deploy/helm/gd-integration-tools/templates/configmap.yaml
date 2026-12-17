@@ -29,6 +29,11 @@ data:
   ROUTES_CAPABILITY_GATE_STRICT: {{ .Values.app.env.ROUTES_CAPABILITY_GATE_STRICT | quote }}
   CONFIG_VALIDATOR_ENABLED: {{ .Values.app.env.CONFIG_VALIDATOR_ENABLED | quote }}
   # Дополнительные переменные (app.extraEnv) — например, Sentinel-режим Redis.
+{{- range $key, $_ := .Values.app.extraEnv }}
+  {{- if hasKey $.Values.app.env $key }}
+    {{- fail (printf "app.extraEnv.%s дублирует app.env.%s: оставьте одно значение" $key $key) }}
+  {{- end }}
+{{- end }}
 {{- range $key, $value := .Values.app.extraEnv }}
   {{ $key }}: {{ $value | quote }}
 {{- end }}

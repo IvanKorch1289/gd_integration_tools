@@ -1266,6 +1266,13 @@ def test_helm_pull_secrets_are_wired_into_pods() -> None:
         ), f"{name}: imagePullSecrets не подключён"
 
 
+def test_helm_extra_env_cannot_shadow_app_env() -> None:
+    """Дубль ключа ``app.extraEnv`` ↔ ``app.env`` роняет рендер, а не молчит."""
+    text = (HELM_TEMPLATES_DIR / "configmap.yaml").read_text(encoding="utf-8")
+    assert re.search(r"hasKey \$\.Values\.app\.env \$key", text), "нет проверки дубля"
+    assert re.search(r"\{\{-? *fail ", text), "дубль не останавливает рендер"
+
+
 def test_raw_migration_job_waits_with_app_credentials() -> None:
     """InitContainer ожидания БД читает тот же ключ, что приложение.
 
