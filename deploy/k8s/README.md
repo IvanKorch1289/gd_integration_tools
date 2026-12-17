@@ -34,15 +34,34 @@ helm upgrade --install gd deploy/helm/gd-integration-tools \
 
    Метка действует на всё в namespace: если PostgreSQL, Redis и Temporal
    ставятся сюда же, их поды обязаны проходить restricted. Иначе — отдельный
-   namespace для инфраструктуры или уровень `baseline`. При
-   `namespace.create=true` чарт создаёт namespace с меткой `restricted` сам —
-   но только если его ещё нет.
+   namespace для инфраструктуры или уровень `baseline`.
+
+   `namespace.create=true` — только для namespace, которого ещё нет, и без
+   `--create-namespace`: для существующего namespace Helm отказывает установку
+   («cannot be imported into the current release»), а вместе с флагом падает
+   с AlreadyExists.
 2. **Secret с учётными данными** `gd-app-credentials` (имя —
    `secrets.extraSecrets`): ключи перечислены ниже. Поды читают его через
    `envFrom` вместе с Secret чарта.
 3. **ServiceAccount** `gd-app` — при `app.serviceAccount.create=false` (по
    умолчанию) создаёт оператор.
-4. **Значения стенда** — таблица ниже.
+4. **Зависимости профиля `prod`** — включены в YAML-профиле, чарт их не
+   поднимает:
+
+   * **OPA и Casbin** (`policy.engine_enabled`): OPA — по `opa_url`
+     (`POLICY_OPA_URL`), Casbin — из файлов `/etc/casbin/model.conf` и
+     `/etc/casbin/policies.csv`. Файлы положите в Secret и смонтируйте через
+     `app.extraVolumes` / `app.extraVolumeMounts`. Без файлов цепочка политик
+     авторизации остаётся пустой — в логе `policy engines NOT wired`.
+   * **ClamAV** (`waf.clamav_enabled`, в prod `clamav_fail_open: false`):
+     при недоступном `clamd` (`WAF_CLAMAV_HOST`/`WAF_CLAMAV_PORT`) загрузки
+     отклоняются.
+   * **HTTPS в частные адреса** (S3 `fs.endpoint`, `antivirus.base_url`):
+     правило `externalHttps` частные диапазоны исключает — задайте
+     `networkPolicy.egressCidrs`.
+   * **MongoDB, RabbitMQ, ClickHouse, SMTP** — включены в профиле; адреса и
+     учётные данные — ниже.
+5. **Значения стенда** — таблица ниже.
 
 | Значение | Зачем |
 |---|---|
@@ -84,6 +103,20 @@ kubectl -n gd-integration create secret generic gd-app-credentials \
 Ключи `GD_DATABASE_URL`, `GD_REDIS_URL`, `GD_TEMPORAL_URL` в Secret чарта
 кодом не читаются — соединения собираются из `DB_*`, `REDIS_*`, `TEMPORAL_*`.
 
+Для включённых бэкендов нужны их учётные данные. Под стартует и без них, но
+операции с этими системами падают или работают не так:
+
+| Ключ | Бэкенд | Что без него |
+|---|---|---|
+| `FS_ACCESS_KEY`, `FS_SECRET_KEY` | S3/MinIO (`fs.endpoint`) | в логе «ObjectStorage запущен БЕЗ credentials», клиент anonymous |
+| `REDIS_PASSWORD` | Redis | отказ аутентификации, если Redis требует пароль |
+| `QUEUE_USERNAME`, `QUEUE_PASSWORD` | RabbitMQ (`queue.enabled`) | отказ аутентификации |
+| `MAIL_USERNAME`, `MAIL_PASSWORD` | SMTP (`mail.host`) | отказ аутентификации |
+| `CLICKHOUSE_USER`, `CLICKHOUSE_PASSWORD` | ClickHouse (в prod) | значения профиля (`user: default`) |
+
+Их кладут в тот же `gd-app-credentials`. Перечень сверяйте с профилем: ключ —
+префикс класса настроек плюс имя поля.
+
 Позже в `envFrom` — выше приоритет: ключ из `gd-app-credentials` перекрывает
 одноимённый из `gd-app-secrets`.
 
@@ -97,7 +130,7 @@ kubectl -n gd-integration create secret generic gd-app-credentials \
 | `app.env.APP_PROFILE` | `prod` | Профиль приложения. Для стендов — `staging`/`dev`. |
 | `namespace.create` | `false` | `true` — чарт рендерит Namespace с PodSecurity restricted (с оговоркой выше). |
 | `networkPolicy.enabled` | `true` | Политика для подов приложения и воркера. |
-| `networkPolicy.egressPorts` | 587, 3000, 4317, 5432, 5672, 6379, 7233, 8000, 8123, 8200, 9000, 27017 | TCP-порты инфраструктуры в любом namespace. Список заменяется целиком. |
+| `networkPolicy.egressPorts` | 587, 3000, 3310, 4317, 5432, 5672, 6379, 7233, 8000, 8123, 8181, 8200, 9000, 27017 | TCP-порты инфраструктуры в любом namespace — все включённые бэкенды профиля (проверяет тест против YAML-профиля). Список заменяется целиком. |
 | `networkPolicy.externalHttps` | `true` | Внешние HTTPS-вызовы; частные диапазоны и metadata-эндпоинт исключены. |
 | `networkPolicy.probeSourceCIDRs` | `[]` | CIDR'ы узлов кластера: kubelet делает HTTP-пробы с IP узла (нужно на Calico, не нужно на Cilium). |
 | `networkPolicy.egressCidrs` | `[]` | CIDR'ы вне кластера с теми же портами и 443 (управляемая БД или S3 в VPC). |
@@ -109,6 +142,7 @@ kubectl -n gd-integration create secret generic gd-app-credentials \
 | `app.extraEnv` | `{}` | Дополнительные non-secret переменные в ConfigMap (пример — `values-sentinel.example.yaml`). Ключ, дублирующий `app.env`, роняет рендер. |
 | `serviceMonitor.enabled` / `prometheusRule.enabled` | `true` / `false` | Scrape метрик приложения и воркера, алерты SLA/DLQ. Требуют CRD Prometheus Operator. |
 | `secrets.extraSecrets` | `[gd-app-credentials]` | Secret'ы оператора, которые поды читают через `envFrom`. |
+| `app.extraVolumes` / `app.extraVolumeMounts` | `[]` / `[]` | Дополнительные тома пода и монтирования в приложение и воркер (Secret с файлами Casbin). |
 
 ### Особенности
 
@@ -133,6 +167,8 @@ kubectl -n gd-integration create secret generic gd-app-credentials \
   `serviceMonitor.enabled=false` / `prometheusRule.enabled=false`.
 * **Логи** — stdout в JSON; `kubectl logs` для подов `component=app` и
   `component=worker`. Graylog: TCP + TLS на порт 9000 (`log.*` в профиле).
+  Известный дубль: WARNING и выше от stdlib-логгеров без обработчиков
+  печатаются в stderr как Python-dict (`logging.lastResort`).
 * **Воркер**: сервер проб и метрик — порт `worker.probesPort` (9100),
   `/readyz`, `/healthz`, `/metrics`; startupProbe даёт до 300 с на подключение
   коннекторов.
@@ -146,7 +182,7 @@ kubectl -n gd-integration create secret generic gd-app-credentials \
 | Файл | Назначение |
 |---|---|
 | `namespace.yaml` | Namespace `gd-integration` с pod-security: restricted |
-| `configmap.yaml` | Non-secret env: DB/Redis/Temporal hosts, OTEL, sidecar'ы, feature-flags; профиль — `staging` |
+| `configmap.yaml` | Non-secret env: DB/Redis hosts, адрес сервера, OTEL, sidecar'ы; профиль — `staging` |
 | `secret.yaml` | Secret с плейсхолдерами — заменить до применения |
 | `deployment-app.yaml` | FastAPI app — 3 реплики, RollingUpdate, пробы, securityContext |
 | `deployment-worker.yaml` | Воркер workflow — 2 реплики, graceful drain 300 с, сервер проб на 9100 |
@@ -158,10 +194,11 @@ kubectl -n gd-integration create secret generic gd-app-credentials \
 | `temporal-worker-hpa.yaml` | HPA для worker по `temporal_task_queue_depth` (`type: Pods` — нужен Prometheus Adapter) |
 | `jobs/migration.yaml` | Alembic Job с ожиданием PostgreSQL, ограничен 600 с |
 
-В raw-манифестах ровно одна ссылка на переменную окружения — `${GD_IMAGE:-…}`
-(тег образа); `envsubst` без списка переменных безопасен. Скрипты в
-контейнерах читают переменные pod'а через `printenv` — их `envsubst` не
-трогает.
+В raw-манифестах две ссылки на переменные окружения — теги образов:
+`${GD_IMAGE:-…}` (приложение, воркер, Job миграций) и `${GD_INIT_IMAGE:-…}`
+(init-контейнер ожидания PostgreSQL; задайте для приватного registry).
+`envsubst` без списка переменных безопасен: скрипты в контейнерах читают
+переменные pod'а через `printenv` — их `envsubst` не трогает.
 
 `secret.yaml`: замените плейсхолдеры. Обязательные ключи — таблица в разделе
 «Секреты» (для staging — восемь). Ключ `DB_USER` в файле приложением не
@@ -170,6 +207,8 @@ kubectl -n gd-integration create secret generic gd-app-credentials \
 ```bash
 # Тег опубликованного образа (sha-<commit> из image.yml)
 export GD_IMAGE="ghcr.io/ivankorch1289/gd-integration-tools:sha-<commit>"
+# Для приватного registry — образ с pg_isready для init-контейнера Job миграций
+# export GD_INIT_IMAGE="registry.internal/postgres:16-alpine"
 
 # 1) Namespace + конфиг
 kubectl apply -f deploy/k8s/namespace.yaml

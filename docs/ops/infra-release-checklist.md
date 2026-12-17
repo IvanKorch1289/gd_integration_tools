@@ -51,10 +51,12 @@ docker compose -f ops/compose/docker-compose.light.yml config --quiet
 ```bash
 # локальный стенд (dev-light, без Temporal SDK — LiteTemporalBackend)
 docker build --network=host -f ops/compose/Dockerfile -t gd-integration-tools:light .
-# prod-образ: extra `workflow` (temporalio) обязателен (ADR-0442)
+# prod-образ: extra `workflow` (temporalio) обязателен (ADR-0442). Тег здесь
+# локальный; в кластер образ публикует image.yml как sha-<commit>
+# (deploy/k8s/README.md).
 docker build --network=host -f ops/compose/Dockerfile \
   --build-arg UV_EXTRAS="dev-light sources-cdc workflow" \
-  -t gd-integration-tools:1.0.0 .
+  -t gd-integration-tools:local .
 docker image inspect gd-integration-tools:light --format '{{.Created}} {{.Id}}'
 docker compose -f ops/compose/docker-compose.light.yml up -d --force-recreate app workflow-worker
 ```
