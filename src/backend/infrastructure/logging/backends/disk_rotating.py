@@ -25,6 +25,21 @@ _DEFAULT_BACKUP_COUNT: Final[int] = 7
 _ORJSON_OPTS: Final[int] = orjson.OPT_NAIVE_UTC
 
 
+class _RotatingFileHandlerWithHealth(RotatingFileHandler):
+    """``RotatingFileHandler``, отдающий ошибки I/O владельцу, а не в stderr.
+
+    Стандартный ``handleError`` печатает traceback на каждую запись. Владелец
+    вместо этого помечает sink нездоровым — router видит ``is_healthy=False``.
+    """
+
+    def __init__(self, owner: DiskRotatingLogSink, *args: Any, **kwargs: Any) -> None:
+        super().__init__(*args, **kwargs)
+        self._owner = owner
+
+    def handleError(self, record: logging.LogRecord) -> None:
+        self._owner.is_healthy = False
+
+
 class DiskRotatingLogSink(LogSink):
     """Файловый sink с ротацией по размеру.
 
@@ -39,8 +54,10 @@ class DiskRotatingLogSink(LogSink):
         * каждая запись сериализуется как одна JSON-строка через ``orjson``;
         * сама запись делегируется в :class:`RotatingFileHandler` через
           :func:`asyncio.to_thread`, чтобы не блокировать event loop;
-        * при ошибке I/O sink помечается ``is_healthy = False`` —
-          router может переключиться на другой backend.
+        * файл открывается при создании: если каталог недоступен для записи
+          (под с ``readOnlyRootFilesystem``), конструктор бросает ``OSError``;
+        * при ошибке I/O во время работы sink помечается ``is_healthy = False``
+          — router может переключиться на другой backend.
     """
 
     def __init__(
@@ -56,18 +73,19 @@ class DiskRotatingLogSink(LogSink):
         self.is_healthy = True
         self._path = Path(path)
         self._path.parent.mkdir(parents=True, exist_ok=True)
-        self._handler: RotatingFileHandler = RotatingFileHandler(
+        self._handler: RotatingFileHandler = _RotatingFileHandlerWithHealth(
+            self,
             filename=str(self._path),
             maxBytes=max_bytes,
             backupCount=backup_count,
             encoding=encoding,
-            delay=True,
+            delay=False,
         )
         # форматирование делаем сами — handler работает как «голый» writer
         self._handler.setFormatter(logging.Formatter("%(message)s"))
 
     async def write(self, record: dict[str, Any]) -> None:
-        """Записать ``record`` в файл; ошибки I/O ловятся внутри."""
+        """Записать ``record`` в файл; ошибки I/O помечают sink нездоровым."""
         try:
             payload = orjson.dumps(
                 record, default=_default_serializer, option=_ORJSON_OPTS
@@ -99,16 +117,14 @@ class DiskRotatingLogSink(LogSink):
             args=None,
             exc_info=None,
         )
-        try:
-            self._handler.emit(record)
-        except OSError:
-            self.is_healthy = False
+        self._handler.emit(record)
 
     def _safe_flush(self) -> None:
         """Сбросить буфер с подавлением I/O ошибок."""
         try:
             self._handler.flush()
-        except OSError:
+        except OSError, ValueError:
+            # ValueError — поток закрыт после неудачной записи.
             self.is_healthy = False
 
 

@@ -17,6 +17,7 @@
 from __future__ import annotations
 
 import io
+import logging
 import socket
 from pathlib import Path
 from typing import Any
@@ -94,6 +95,36 @@ async def test_disk_rotating_close_idempotent(tmp_path: Path) -> None:
     await sink.close()
     await sink.close()
     assert sink.name == "disk_rotating"
+
+
+def _readonly_mkdir(self: Path, *args: Any, **kwargs: Any) -> None:
+    raise OSError(30, "Read-only file system")
+
+
+def test_disk_rotating_fails_fast_on_unwritable_dir(
+    tmp_path: Path, monkeypatch: pytest.MonkeyPatch
+) -> None:
+    """Недоступный каталог — ``OSError`` при создании sink, а не при первой записи."""
+    monkeypatch.setattr(Path, "mkdir", _readonly_mkdir)
+    with pytest.raises(OSError):
+        DiskRotatingLogSink(path=tmp_path / "app.log")
+
+
+@pytest.mark.asyncio
+async def test_disk_rotating_io_error_marks_sink_unhealthy(
+    tmp_path: Path, monkeypatch: pytest.MonkeyPatch, capsys: pytest.CaptureFixture[str]
+) -> None:
+    """Ошибка I/O помечает sink нездоровым вместо traceback на каждую запись."""
+
+    class _BrokenStream:
+        def write(self, data: str) -> None:
+            raise OSError(28, "No space left on device")
+
+    sink = DiskRotatingLogSink(path=tmp_path / "app.log")
+    monkeypatch.setattr(sink._handler, "stream", _BrokenStream())
+    await sink.write({"event": "x", "level": "info"})
+    assert sink.is_healthy is False
+    assert "Logging error" not in capsys.readouterr().err
 
 
 # ---------------------------------------------------------------------- Graylog
@@ -174,7 +205,7 @@ def test_build_sinks_dev(tmp_path: Path) -> None:
 
 
 def test_build_sinks_prod(tmp_path: Path) -> None:
-    """``prod`` → ``[Graylog, Disk]``."""
+    """``prod`` → ``[Console, Graylog, Disk]``."""
     with patch.object(socket, "gethostname", return_value="test-host"):
         sinks = build_sinks_for_profile(
             AppProfileChoices.prod,
@@ -183,9 +214,45 @@ def test_build_sinks_prod(tmp_path: Path) -> None:
             graylog_port=12201,
             graylog_protocol="udp",
         )
-    assert len(sinks) == 2
-    assert isinstance(sinks[0], GraylogGelfLogSink)
-    assert isinstance(sinks[1], DiskRotatingLogSink)
+    assert [type(sink) for sink in sinks] == [
+        ConsoleJsonLogSink,
+        GraylogGelfLogSink,
+        DiskRotatingLogSink,
+    ]
+
+
+@pytest.mark.parametrize("profile", [AppProfileChoices.staging, AppProfileChoices.prod])
+def test_build_sinks_staging_and_prod_write_to_stdout(
+    profile: AppProfileChoices, tmp_path: Path
+) -> None:
+    """``staging``/``prod`` пишут в stdout — его читают kubectl logs и docker logs.
+
+    Без консольного sink при недоступном файле логов (``readOnlyRootFilesystem``)
+    и недоступном Graylog записи пропадали целиком.
+    """
+    with patch.object(socket, "gethostname", return_value="test-host"):
+        sinks = build_sinks_for_profile(
+            profile, disk_path=str(tmp_path / "app.jsonl"), graylog_host="graylog.local"
+        )
+    assert sum(isinstance(sink, ConsoleJsonLogSink) for sink in sinks) == 1
+
+
+def test_build_sinks_skips_disk_sink_when_log_dir_is_unwritable(
+    tmp_path: Path, monkeypatch: pytest.MonkeyPatch, caplog: pytest.LogCaptureFixture
+) -> None:
+    """Каталог логов недоступен для записи — sink отключён одним предупреждением."""
+    monkeypatch.setattr(Path, "mkdir", _readonly_mkdir)
+    with (
+        caplog.at_level(logging.WARNING, logger="logging.router"),
+        patch.object(socket, "gethostname", return_value="test-host"),
+    ):
+        sinks = build_sinks_for_profile(
+            AppProfileChoices.prod,
+            disk_path=str(tmp_path / "app.jsonl"),
+            graylog_host="graylog.local",
+        )
+    assert not any(isinstance(sink, DiskRotatingLogSink) for sink in sinks)
+    assert any("Файловый лог недоступен" in record.message for record in caplog.records)
 
 
 # ---------------------------------------------------------------------- router

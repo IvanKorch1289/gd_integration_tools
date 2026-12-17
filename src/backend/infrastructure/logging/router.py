@@ -169,6 +169,21 @@ atexit.register(_shutdown_sync_writer)
 
 
 # ---------------------------------------------------------------------- factory
+def _disk_sink_if_writable(path: str) -> list[LogSink]:
+    """Файловый sink, если каталог доступен для записи, иначе — пустой список.
+
+    В поде с ``readOnlyRootFilesystem`` запись в файл невозможна: sink
+    отключается одним предупреждением, а не ошибкой на каждую запись.
+    """
+    try:
+        return [DiskRotatingLogSink(path=path)]
+    except OSError as exc:
+        _INTERNAL_LOG.warning(
+            "Файловый лог недоступен (%s): %s — sink отключён", path, exc
+        )
+        return []
+
+
 def build_sinks_for_profile(
     profile: AppProfileChoices | None = None,
     *,
@@ -186,7 +201,12 @@ def build_sinks_for_profile(
 
     * ``dev_light`` → ``[ConsoleJsonLogSink]``;
     * ``dev`` → ``[ConsoleJsonLogSink, DiskRotatingLogSink]``;
-    * ``staging`` / ``prod`` → ``[GraylogGelfLogSink, DiskRotatingLogSink]``.
+    * ``staging`` / ``prod`` → ``[ConsoleJsonLogSink, GraylogGelfLogSink,
+      DiskRotatingLogSink]``.
+
+    ``ConsoleJsonLogSink`` есть в каждом профиле: stdout — единственный канал,
+    который читают ``kubectl logs`` и ``docker logs``. Файловый sink в список
+    не попадает, если каталог логов недоступен для записи.
 
     Аргументы:
         profile: явный профиль; если ``None`` — берётся
@@ -207,9 +227,10 @@ def build_sinks_for_profile(
         case AppProfileChoices.dev_light:
             return [ConsoleJsonLogSink()]
         case AppProfileChoices.dev:
-            return [ConsoleJsonLogSink(), DiskRotatingLogSink(path=disk_path)]
+            return [ConsoleJsonLogSink(), *_disk_sink_if_writable(disk_path)]
         case AppProfileChoices.staging | AppProfileChoices.prod:
             return [
+                ConsoleJsonLogSink(),
                 GraylogGelfLogSink(
                     host=graylog_host,
                     port=graylog_port,
@@ -218,7 +239,7 @@ def build_sinks_for_profile(
                     ca_bundle=graylog_ca_bundle,
                     tls_verify=graylog_tls_verify,
                 ),
-                DiskRotatingLogSink(path=disk_path),
+                *_disk_sink_if_writable(disk_path),
             ]
         case _:
             return [ConsoleJsonLogSink()]
