@@ -1517,7 +1517,7 @@ def test_helm_extra_volumes_are_wired_into_pods() -> None:
     """``app.extraVolumes``/``extraVolumeMounts`` подключаются к приложению и воркеру.
 
     Файлы Casbin (``policy.engine_enabled`` в prod) приходят из Secret — без
-    возможности смонтировать том цепочка политик авторизации остаётся пустой.
+    возможности смонтировать том проверки ``authorize()`` отвечают deny.
     """
     for name in ("deployment-app.yaml", "deployment-worker.yaml"):
         text = (HELM_TEMPLATES_DIR / name).read_text(encoding="utf-8")

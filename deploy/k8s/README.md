@@ -51,8 +51,9 @@ helm upgrade --install gd deploy/helm/gd-integration-tools \
    * **OPA и Casbin** (`policy.engine_enabled`): OPA — по `opa_url`
      (`POLICY_OPA_URL`), Casbin — из файлов `/etc/casbin/model.conf` и
      `/etc/casbin/policies.csv`. Файлы положите в Secret и смонтируйте через
-     `app.extraVolumes` / `app.extraVolumeMounts`. Без файлов цепочка политик
-     авторизации остаётся пустой — в логе `policy engines NOT wired`.
+     `app.extraVolumes` / `app.extraVolumeMounts`. Без файлов Casbin и без
+     доступного OPA проверки `authorize()` отвечают deny — функции, требующие
+     политик, недоступны.
    * **ClamAV** (`waf.clamav_enabled`, в prod `clamav_fail_open: false`):
      при недоступном `clamd` (`WAF_CLAMAV_HOST`/`WAF_CLAMAV_PORT`) загрузки
      отклоняются.
@@ -67,7 +68,7 @@ helm upgrade --install gd deploy/helm/gd-integration-tools \
 |---|---|
 | `image.tag` | Тег опубликованного образа (`sha-<commit>` из `image.yml`). Без него рендер падает с подсказкой. |
 | `image.pullSecrets` | Secret'ы для pull из приватного registry; пусто для публичного. |
-| `secrets.*` | `VAULT_TOKEN`, `OPENAI_API_KEY`, `ANTHROPIC_API_KEY`. При `secrets.allowPlaceholders=false` (по умолчанию) рендер требует реальные значения — передавать из хранилища секретов, не коммитить. |
+| `secrets.*` | `VAULT_TOKEN`, `OPENAI_API_KEY`, `ANTHROPIC_API_KEY`. При `secrets.allowPlaceholders=false` (по умолчанию) рендер падает на пустом `vaultToken`; пустые `OPENAI_API_KEY`/`ANTHROPIC_API_KEY` рендер пропускает. Значения передавать из хранилища секретов, не коммитить. |
 | `app.env.*` | Адреса PostgreSQL, Redis, Vault, OTLP, среда (`APP_ENVIRONMENT`) и адрес сервера (`APP_HOST`, `APP_PORT`) — по составу стенда. Каждая переменная читается приложением: имя — префикс класса настроек плюс имя поля. |
 | `networkPolicy.*` | см. ниже. |
 
@@ -101,7 +102,7 @@ kubectl -n gd-integration create secret generic gd-app-credentials \
 дополните таблицу.
 
 Ключи `GD_DATABASE_URL`, `GD_REDIS_URL`, `GD_TEMPORAL_URL` в Secret чарта
-кодом не читаются — соединения собираются из `DB_*`, `REDIS_*`, `TEMPORAL_*`.
+кодом не читаются — соединения собираются из `DB_*` и `REDIS_*`.
 
 Для включённых бэкендов нужны их учётные данные. Под стартует и без них, но
 операции с этими системами падают или работают не так:

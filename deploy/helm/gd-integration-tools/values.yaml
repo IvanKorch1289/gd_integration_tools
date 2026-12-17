@@ -91,8 +91,8 @@ app:
 
   # Дополнительные тома пода и их монтирование в контейнер — полные
   # спецификации Kubernetes. Например, Secret с файлами Casbin: в профиле prod
-  # включён policy.engine_enabled, и без /etc/casbin/model.conf цепочка
-  # политик авторизации остаётся пустой (в логе «policy engines NOT wired»).
+  # включён policy.engine_enabled, и без /etc/casbin/model.conf проверки
+  # authorize() отвечают deny.
   extraVolumes: []
   extraVolumeMounts: []
 
