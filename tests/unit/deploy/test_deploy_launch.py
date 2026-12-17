@@ -300,6 +300,44 @@ def test_helm_migration_job_is_bounded_and_switchable() -> None:
     )
 
 
+def test_raw_migration_job_is_bounded() -> None:
+    """Raw Job миграций ограничен по времени, как helm.
+
+    Job, зависший на ожидании базы, иначе не завершается никогда.
+    """
+    job = _load_yaml(K8S_DIR / "jobs" / "migration.yaml")[0]
+    assert job["spec"].get("activeDeadlineSeconds"), "у raw Job нет предела времени"
+
+
+# ``$VAR`` и ``${VAR…}`` — то, что заменяет envsubst.
+_ENV_REFERENCE = re.compile(r"\$\{?([A-Za-z_][A-Za-z0-9_]*)")
+
+
+def test_raw_manifests_survive_envsubst() -> None:
+    """В raw-манифестах одна ссылка на переменную окружения — ``GD_IMAGE``.
+
+    README предлагает ``envsubst < манифест | kubectl apply -f -``: envsubst
+    без списка переменных заменяет каждую ссылку значением из среды того, кто
+    запускает kubectl. Скрипт ожидания PostgreSQL в initContainer Job миграций
+    терял ``DB_HOST`` и ``DB_USER`` и ждал базу на пустом хосте. Переменные
+    pod'а читаются через ``printenv`` внутри ``"$( ... )"`` — это envsubst не
+    трогает.
+    """
+    references = {
+        str(path.relative_to(K8S_DIR)): sorted(
+            set(_ENV_REFERENCE.findall(path.read_text(encoding="utf-8")))
+        )
+        for path in sorted(K8S_DIR.rglob("*.yaml"))
+        if "secret" not in path.name.lower()  # Secret кладёт оператор
+    }
+    assert references
+    assert {name: refs for name, refs in references.items() if refs} == {
+        "deployment-app.yaml": ["GD_IMAGE"],
+        "deployment-worker.yaml": ["GD_IMAGE"],
+        "jobs/migration.yaml": ["GD_IMAGE"],
+    }
+
+
 def test_prometheusrule_values_define_selector_labels() -> None:
     """``prometheusRule.selectorLabels`` есть в values и совпадает с ServiceMonitor.
 

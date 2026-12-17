@@ -27,6 +27,9 @@ metadata:
 spec:
   # Не пытаться restart-нуть после успеха.
   backoffLimit: 2
+  # Верхняя граница времени: иначе зависший Job (например, PostgreSQL недоступен)
+  # ждёт вечно, а миграции не выполняются.
+  activeDeadlineSeconds: 600
   # Удалить Job через 1ч после complete (для CI cleanup).
   ttlSecondsAfterFinished: 3600
   template:
@@ -72,12 +75,18 @@ spec:
                 secretKeyRef:
                   name: gd-app-secrets
                   key: DB_USER
+          # Манифест перед kubectl проходит envsubst, а тот заменяет каждую
+          # ссылку на переменную окружения (доллар перед именем) значением из
+          # среды того, кто запускает kubectl. Поэтому переменные pod'а читаются
+          # только через printenv внутри "командной подстановки" — её envsubst
+          # не трогает.
           command:
             - sh
             - -c
             - |
-              until pg_isready -h "$DB_HOST" -p "${DB_PORT:-5432}" -U "$DB_USER"; do
-                echo "Waiting for postgres at $DB_HOST:${DB_PORT:-5432}..."
+              if [ -z "$(printenv DB_PORT)" ]; then export PGPORT=5432; else export PGPORT="$(printenv DB_PORT)"; fi
+              until pg_isready -h "$(printenv DB_HOST)" -U "$(printenv DB_USER)"; do
+                echo "Waiting for postgres..."
                 sleep 2
               done
               echo "Postgres ready"
