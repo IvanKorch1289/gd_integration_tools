@@ -177,6 +177,9 @@ serviceMonitor:
   enabled: true
   selectorLabels:
     release: prometheus
+  # Как часто Prometheus опрашивает /metrics и сколько ждёт ответа.
+  interval: 30s
+  scrapeTimeout: 10s
 
 # PrometheusRule (SLA/DLQ-алерты, ADR-0440). Opt-in: включается флагом.
 prometheusRule:

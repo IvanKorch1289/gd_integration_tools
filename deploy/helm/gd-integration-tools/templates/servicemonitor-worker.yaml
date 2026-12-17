@@ -1,6 +1,6 @@
 # ServiceMonitor воркера: /metrics отдаёт сервер проб (WorkerProbesServer)
 # на порту worker.probesPort.
-{{- if .Values.serviceMonitor.enabled | default true }}
+{{- if .Values.serviceMonitor.enabled }}
 apiVersion: monitoring.coreos.com/v1
 kind: ServiceMonitor
 metadata:

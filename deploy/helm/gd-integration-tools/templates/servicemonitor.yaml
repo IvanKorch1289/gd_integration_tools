@@ -12,7 +12,7 @@
 # Opt-out: `--set serviceMonitor.enabled=false`. Интервалы задаются через
 # `serviceMonitor.interval` и `serviceMonitor.scrapeTimeout`.
 # См. docs/integration/INTEGRATION_GUIDE.md (Prometheus Operator conventions).
-{{- if .Values.serviceMonitor.enabled | default true }}
+{{- if .Values.serviceMonitor.enabled }}
 apiVersion: monitoring.coreos.com/v1
 kind: ServiceMonitor
 metadata:

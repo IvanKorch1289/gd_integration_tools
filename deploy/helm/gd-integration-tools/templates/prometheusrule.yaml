@@ -1,4 +1,4 @@
-{{- if .Values.prometheusRule.enabled | default false }}
+{{- if .Values.prometheusRule.enabled }}
 # PrometheusRule: SLA-алерты workflow (ADR-0440).
 #
 # До ADR-0440 в репозитории не было ни одного rule-файла: метрики

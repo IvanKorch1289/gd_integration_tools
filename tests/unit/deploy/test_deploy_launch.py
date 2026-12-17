@@ -185,14 +185,17 @@ def test_worker_is_started_with_run_subcommand() -> None:
 # Ресурс целиком зависит от переключателя: шаблон обязан начинаться условием
 # (после ведущих комментариев) и заканчиваться ``{{- end }}`` — иначе
 # «выключенный» ресурс всё равно попадает в рендер.
-TOGGLED_TEMPLATES: dict[str, str] = {
-    "ingress.enabled": "ingress.yaml",
-    "networkPolicy.enabled": "networkpolicy.yaml",
-    "pdb.enabled": "pdb.yaml",
-    "hpa.app.enabled": "hpa-app.yaml",
-    "hpa.worker.enabled": "hpa-worker.yaml",
-    "migration.enabled": "job-migration.yaml",
-}
+TOGGLED_TEMPLATES: list[tuple[str, str]] = [
+    ("ingress.enabled", "ingress.yaml"),
+    ("networkPolicy.enabled", "networkpolicy.yaml"),
+    ("pdb.enabled", "pdb.yaml"),
+    ("hpa.app.enabled", "hpa-app.yaml"),
+    ("hpa.worker.enabled", "hpa-worker.yaml"),
+    ("migration.enabled", "job-migration.yaml"),
+    ("serviceMonitor.enabled", "servicemonitor.yaml"),
+    ("serviceMonitor.enabled", "servicemonitor-worker.yaml"),
+]
+
 
 _GUARD_START = re.compile(
     r"(?:\s*#[^\n]*\n)*\s*\{\{-?\s*if\s+\.Values\.(?P<path>[A-Za-z0-9_.]+)"
@@ -259,7 +262,7 @@ def test_helm_values_keys_are_read_by_templates() -> None:
 
 def test_helm_toggles_guard_whole_template() -> None:
     """Переключатель оберегает ресурс целиком, а не часть шаблона."""
-    for path, name in TOGGLED_TEMPLATES.items():
+    for path, name in TOGGLED_TEMPLATES:
         text = (HELM_TEMPLATES_DIR / name).read_text(encoding="utf-8")
         match = _GUARD_START.match(text)
         assert match and match["path"] == path, (
@@ -844,3 +847,23 @@ def test_helm_worker_hpa_matches_autoscaling_v2_schema() -> None:
         "у внешней метрики нет селектора"
     )
     assert external["target"]["type"] == "AverageValue"
+
+
+def test_helm_toggles_do_not_use_default_filter() -> None:
+    """К переключателю не применяется фильтр ``default``.
+
+    ``false | default true`` даёт ``true``: так ``serviceMonitor.enabled=false``
+    не выключал ServiceMonitor.
+    """
+    offenders = []
+    for template in sorted(HELM_TEMPLATES_DIR.glob("*.yaml")):
+        for number, line in enumerate(
+            template.read_text(encoding="utf-8").splitlines(), 1
+        ):
+            if line.strip().startswith("#"):
+                continue
+            if re.search(
+                r"\.Values\.[A-Za-z0-9_.]*\.(enabled|create)\s*\|\s*default", line
+            ):
+                offenders.append(f"{template.name}:{number}")
+    assert offenders == [], f"фильтр default на переключателе: {offenders}"
