@@ -72,6 +72,8 @@ spec:
               port: http
             failureThreshold: {{ .Values.app.probes.startupFailureThreshold }}
             periodSeconds: {{ .Values.app.probes.startupPeriodSeconds }}
+            # Дефолт kubelet — 1 с: медленный первый ответ считался бы отказом.
+            timeoutSeconds: 5
           readinessProbe:
             httpGet:
               path: /health/ready

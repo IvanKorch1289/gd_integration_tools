@@ -806,3 +806,19 @@ def test_helm_sentinel_example_env_is_accepted_by_settings(
     settings = RedisSettings(_env_file=None)
     assert settings.sentinel_mode is True
     assert len(settings.sentinel_nodes) >= 3
+
+
+def test_app_startup_probe_has_explicit_timeout() -> None:
+    """У startupProbe задан ``timeoutSeconds``.
+
+    Дефолт kubelet — 1 с: медленный первый ответ при старте считался бы
+    отказом, и под перезапускался бы, не успев подняться.
+    """
+    for origin, app in (
+        ("helm", _load_helm_yaml("deployment-app.yaml")[0]),
+        ("k8s", _load_yaml(K8S_DIR / "deployment-app.yaml")[0]),
+    ):
+        startup = _first_container(app)["startupProbe"]
+        assert (startup.get("timeoutSeconds") or 1) >= 3, (
+            f"{origin}: timeoutSeconds у startupProbe не задан"
+        )

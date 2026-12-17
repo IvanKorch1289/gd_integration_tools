@@ -83,6 +83,8 @@ spec:
               port: http
             failureThreshold: 30
             periodSeconds: 2
+            # Дефолт kubelet — 1 с: медленный первый ответ считался бы отказом.
+            timeoutSeconds: 5
           readinessProbe:
             httpGet:
               path: /health/ready
