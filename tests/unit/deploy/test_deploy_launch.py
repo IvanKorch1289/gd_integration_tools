@@ -241,3 +241,28 @@ def test_prometheusrule_values_define_selector_labels() -> None:
         values["prometheusRule"]["selectorLabels"]["release"]
         == values["serviceMonitor"]["selectorLabels"]["release"]
     )
+
+
+def test_helm_pdb_covers_each_deployment_separately() -> None:
+    """Каждый Deployment покрыт собственным PodDisruptionBudget.
+
+    Один PDB по общей метке name считал ``minAvailable`` по подам приложения и
+    воркера вместе: все поды приложения можно было вывести из строя, пока
+    оставался один под воркера.
+    """
+    deployments = [
+        (name, _load_helm_yaml(name)[0]["spec"]["template"]["metadata"]["labels"])
+        for name in ("deployment-app.yaml", "deployment-worker.yaml")
+    ]
+    covered_by_budget = []
+    for budget in _load_helm_yaml("pdb.yaml"):
+        selector = budget["spec"]["selector"]["matchLabels"].items()
+        covered = [name for name, labels in deployments if selector <= labels.items()]
+        assert len(covered) == 1, (
+            f"{budget['metadata']['labels']['app.kubernetes.io/component']}: бюджет "
+            f"должен покрывать ровно один Deployment, покрыто {covered}"
+        )
+        covered_by_budget.extend(covered)
+    assert sorted(covered_by_budget) == sorted(name for name, _ in deployments), (
+        "каждый Deployment покрыт ровно одним PDB"
+    )

@@ -109,7 +109,10 @@ networkPolicy:
 
 pdb:
   enabled: true
+  # minAvailable для подов приложения; воркер считается отдельно.
   minAvailable: 1
+  worker:
+    minAvailable: 1
 
 hpa:
   app:

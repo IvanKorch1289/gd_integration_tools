@@ -6,9 +6,29 @@ metadata:
   namespace: {{ .Values.namespace.name }}
   labels:
     app.kubernetes.io/name: gd-integration-tools
+    app.kubernetes.io/component: app
 spec:
   minAvailable: {{ .Values.pdb.minAvailable }}
   selector:
     matchLabels:
       app.kubernetes.io/name: gd-integration-tools
+      app.kubernetes.io/component: app
+---
+# Воркер — отдельный бюджет: общий по метке name считал minAvailable по подам
+# приложения и воркера вместе и позволял вывести из строя все поды приложения,
+# пока оставался один под воркера.
+apiVersion: policy/v1
+kind: PodDisruptionBudget
+metadata:
+  name: gd-worker-pdb
+  namespace: {{ .Values.namespace.name }}
+  labels:
+    app.kubernetes.io/name: gd-integration-tools
+    app.kubernetes.io/component: worker
+spec:
+  minAvailable: {{ .Values.pdb.worker.minAvailable }}
+  selector:
+    matchLabels:
+      app.kubernetes.io/name: gd-integration-tools
+      app.kubernetes.io/component: worker
 {{- end }}
