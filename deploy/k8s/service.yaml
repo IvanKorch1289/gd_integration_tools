@@ -1,7 +1,8 @@
-# K-OPS-2 (Sprint 17 W17): Services для app + worker metrics.
+# Services для приложения и метрик.
 #
-# `gd-app` — ClusterIP для FastAPI app (8000:http + 9090:metrics);
-# `temporal-worker-metrics` — headless для scrape Prometheus.
+# `gd-app` — ClusterIP для FastAPI app: API и /metrics на одном порту Granian;
+# `temporal-worker-metrics` — headless для scrape Prometheus (сервер проб
+# воркера, порт 9100).
 #
 # ADR-0412: sidecar'ы и внутренние сервисы, к которым обращается приложение
 # по конфигурации (`config_profiles/*.yml`), объявлены как отдельные
@@ -24,7 +25,7 @@ metadata:
     app.kubernetes.io/name: gd-integration-tools
     app.kubernetes.io/component: app
   annotations:
-    # ServiceMonitor (Prometheus Operator) — carryover S18.
+    # Для discovery по аннотациям: порт Service, на котором отдаются метрики.
     prometheus.io/scrape: "true"
     prometheus.io/port: "9090"
 spec:
@@ -37,9 +38,10 @@ spec:
       port: 80
       targetPort: http
       protocol: TCP
+    # /metrics отдаёт тот же Granian, что и API, — отдельного порта метрик нет.
     - name: metrics
       port: 9090
-      targetPort: metrics
+      targetPort: http
       protocol: TCP
   sessionAffinity: None
 ---
@@ -59,8 +61,9 @@ spec:
     app.kubernetes.io/name: gd-integration-tools
     app.kubernetes.io/component: workflow-worker
   ports:
+    # Порт сервера проб и метрик воркера (WorkerProbesServer).
     - name: metrics
-      port: 9090
+      port: 9100
       targetPort: metrics
       protocol: TCP
 ---

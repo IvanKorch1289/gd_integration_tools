@@ -52,11 +52,9 @@ spec:
           image: {{ printf "%s:%s" .Values.image.repository .Values.image.tag }}
           imagePullPolicy: {{ .Values.image.pullPolicy }}
           ports:
+            # /metrics отдаёт Granian на порту API — отдельного порта метрик нет.
             - name: http
-              containerPort: 8000
-              protocol: TCP
-            - name: metrics
-              containerPort: 9090
+              containerPort: {{ .Values.app.env.GRANIAN_PORT }}
               protocol: TCP
           envFrom:
             - configMapRef:

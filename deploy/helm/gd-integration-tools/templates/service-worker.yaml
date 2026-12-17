@@ -6,14 +6,15 @@ metadata:
   labels:
     app.kubernetes.io/name: gd-integration-tools
     app.kubernetes.io/component: worker
-    prometheus.io/scrape: "true"
 spec:
   type: ClusterIP
   clusterIP: None
   ports:
+    # Порт сервера проб и метрик воркера (WorkerProbesServer).
     - name: metrics
-      port: 9090
-      targetPort: 9090
+      port: {{ .Values.worker.probesPort }}
+      targetPort: metrics
+      protocol: TCP
   selector:
     app.kubernetes.io/name: gd-integration-tools
     app.kubernetes.io/component: worker

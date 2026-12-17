@@ -9,7 +9,9 @@
 * ключи-переключатели ``values.yaml`` работают — мёртвый ключ создаёт
   иллюзию, что ресурс можно выключить;
 * NetworkPolicy пускает DNS и Prometheus, покрывает воркера и открывает
-  порты всех бэкендов, к которым обращается конфигурация.
+  порты всех бэкендов, к которым обращается конфигурация;
+* Service метрик, пробы и ServiceMonitor указывают на порты, которые реально
+  слушают приложение и сервер проб воркера.
 
 Шаблоны Helm разбираются офлайн (без Helm CLI): простые выражения
 ``{{ .Values.a.b }}`` подставляются из values.yaml, остальные Go-template
@@ -458,3 +460,152 @@ def test_raw_networkpolicy_prometheus_reaches_metrics_ports() -> None:
     assert RAW_WORKER_PROBES_PORT in prometheus_ports("workflow-worker"), (
         "Prometheus не допущен к серверу проб воркера"
     )
+
+
+# ── Метрики и пробы ────────────────────────────────────────────────────
+
+
+def _container_ports(container: dict[str, Any]) -> dict[str | int, int]:
+    """Имя или номер порта контейнера → номер ``containerPort``."""
+    resolved: dict[str | int, int] = {}
+    for port in container.get("ports", []):
+        resolved[port["containerPort"]] = port["containerPort"]
+        if "name" in port:
+            resolved[port["name"]] = port["containerPort"]
+    return resolved
+
+
+def _option_value(command: list[str], option: str) -> str:
+    return command[command.index(option) + 1]
+
+
+def _pod_labels(deployment: dict[str, Any]) -> dict[str, Any]:
+    return deployment["spec"]["template"]["metadata"]["labels"]
+
+
+def _resolve_target_port(
+    service: dict[str, Any], deployment: dict[str, Any], port_name: str
+) -> int:
+    """Контейнерный порт, куда ведёт ``targetPort`` (имя или номер) Service."""
+    port = next(item for item in service["spec"]["ports"] if item["name"] == port_name)
+    target = port["targetPort"]
+    if isinstance(target, int):
+        return target
+    for container in deployment["spec"]["template"]["spec"]["containers"]:
+        for container_port in container.get("ports", []):
+            if container_port.get("name") == target:
+                return container_port["containerPort"]
+    raise AssertionError(f"у контейнеров нет порта с именем {target!r}")
+
+
+def test_metrics_services_target_listening_ports() -> None:
+    """Порт ``metrics`` у Service ведёт туда, где метрики реально отдаются.
+
+    Приложение отдаёт ``/metrics`` на порту Granian, воркер — на порту сервера
+    проб. Service приложения указывал на 9090 — порт, который никто не слушал.
+    """
+    raw_configmap = _load_yaml(K8S_DIR / "configmap.yaml")[0]["data"]
+    values = _helm_values()
+    suites = (
+        (
+            "helm",
+            _load_helm_yaml("service-app.yaml")
+            + _load_helm_yaml("service-worker.yaml"),
+            [
+                _load_helm_yaml("deployment-app.yaml")[0],
+                _load_helm_yaml("deployment-worker.yaml")[0],
+            ],
+            (int(values["app"]["env"]["GRANIAN_PORT"]), values["worker"]["probesPort"]),
+        ),
+        (
+            "k8s",
+            _load_yaml(K8S_DIR / "service.yaml"),
+            [
+                _load_yaml(K8S_DIR / "deployment-app.yaml")[0],
+                _load_yaml(K8S_DIR / "deployment-worker.yaml")[0],
+            ],
+            (int(raw_configmap["GRANIAN_PORT"]), RAW_WORKER_PROBES_PORT),
+        ),
+    )
+    for origin, services, deployments, expected in suites:
+        assert services and deployments
+        for service in services:
+            if service.get("kind") != "Service":
+                continue
+            selector = service["spec"]["selector"]
+            owners = [
+                deployment
+                for deployment in deployments
+                if selector.items() <= _pod_labels(deployment).items()
+            ]
+            if not owners:
+                continue  # Service sidecar'ов (clamd, otel, open-webui)
+            assert len(owners) == 1, (
+                f"{origin}: Service обслуживает несколько Deployment"
+            )
+            is_app = _pod_labels(owners[0])["app.kubernetes.io/component"] == "app"
+            listening = _resolve_target_port(service, owners[0], "metrics")
+            assert listening == expected[0 if is_app else 1], (
+                f"{origin}: Service metrics ведёт на порт {listening}"
+            )
+
+
+def test_worker_probes_reach_probes_server() -> None:
+    """Пробы воркера совпадают с сервером проб, и он слушает pod IP.
+
+    Сервер проб по умолчанию слушает loopback; raw-манифесты ходили по путям
+    ``/probe/ready`` и ``/probe/live``, которых на нём нет.
+    """
+    manifests = (
+        ("helm", _first_container(_load_helm_yaml("deployment-worker.yaml")[0])),
+        ("k8s", _first_container(_load_yaml(K8S_DIR / "deployment-worker.yaml")[0])),
+    )
+    for origin, container in manifests:
+        ports = _container_ports(container)
+        probes_port = (
+            _helm_values()["worker"]["probesPort"]
+            if origin == "helm"
+            else RAW_WORKER_PROBES_PORT
+        )
+        assert probes_port in ports.values(), (
+            f"{origin}: у контейнера воркера нет порта {probes_port}"
+        )
+        for probe_name, expected_path in (
+            ("readinessProbe", "/readyz"),
+            ("livenessProbe", "/healthz"),
+        ):
+            probe = container.get(probe_name)
+            assert probe, f"{origin}: у воркера нет {probe_name}"
+            assert probe["httpGet"]["path"] == expected_path, (
+                f"{origin}: {probe_name} идёт по {probe['httpGet']['path']}"
+            )
+            assert ports[probe["httpGet"]["port"]] == probes_port, (
+                f"{origin}: {probe_name} идёт не на тот порт"
+            )
+        effective = _effective_command(container)
+        assert _option_value(effective, "--probes-host") == "0.0.0.0", (
+            f"{origin}: без --probes-host 0.0.0.0 kubelet не достучится до сервера проб"
+        )
+        if "--probes-port" in effective:
+            assert int(_option_value(effective, "--probes-port")) == probes_port
+
+
+def test_helm_servicemonitors_match_services() -> None:
+    """Каждый ServiceMonitor выбирает ровно один Service и его именованный порт."""
+    services = _load_helm_yaml("service-app.yaml") + _load_helm_yaml(
+        "service-worker.yaml"
+    )
+    monitors = _load_helm_yaml("servicemonitor.yaml") + _load_helm_yaml(
+        "servicemonitor-worker.yaml"
+    )
+    assert len(monitors) == len(services) == 2
+    for monitor in monitors:
+        selector = monitor["spec"]["selector"]["matchLabels"]
+        matched = [
+            service
+            for service in services
+            if selector.items() <= service["metadata"]["labels"].items()
+        ]
+        assert len(matched) == 1, f"ServiceMonitor выбирает {len(matched)} Service"
+        port_names = {port["name"] for port in matched[0]["spec"]["ports"]}
+        assert monitor["spec"]["endpoints"][0]["port"] in port_names

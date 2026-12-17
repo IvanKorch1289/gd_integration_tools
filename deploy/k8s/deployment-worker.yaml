@@ -39,7 +39,7 @@ spec:
         app.kubernetes.io/component: workflow-worker
       annotations:
         prometheus.io/scrape: "true"
-        prometheus.io/port: "9090"
+        prometheus.io/port: "9100"
     spec:
       serviceAccountName: gd-app
       automountServiceAccountToken: true
@@ -71,9 +71,14 @@ spec:
             - src.backend.infrastructure.workflow.worker
           args:
             - run
+            # Сервер проб по умолчанию слушает loopback, а kubelet обращается
+            # к pod IP — поэтому 0.0.0.0.
+            - --probes-host
+            - 0.0.0.0
           ports:
+            # Единственный порт воркера: сервер проб и /metrics (WorkerProbesServer).
             - name: metrics
-              containerPort: 9090
+              containerPort: 9100
               protocol: TCP
           envFrom:
             - configMapRef:
@@ -104,9 +109,11 @@ spec:
             preStop:
               exec:
                 command: ["sleep", "30"]
+          # /readyz — runner запущен и БД отвечает (503 во время drain);
+          # /healthz — процесс жив (200 и во время drain).
           readinessProbe:
             httpGet:
-              path: /probe/ready
+              path: /readyz
               port: metrics
             initialDelaySeconds: 10
             periodSeconds: 15
@@ -114,7 +121,7 @@ spec:
             failureThreshold: 3
           livenessProbe:
             httpGet:
-              path: /probe/live
+              path: /healthz
               port: metrics
             initialDelaySeconds: 60
             periodSeconds: 60

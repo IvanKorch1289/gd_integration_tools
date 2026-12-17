@@ -1,0 +1,27 @@
+# ServiceMonitor воркера: /metrics отдаёт сервер проб (WorkerProbesServer)
+# на порту worker.probesPort.
+{{- if .Values.serviceMonitor.enabled | default true }}
+apiVersion: monitoring.coreos.com/v1
+kind: ServiceMonitor
+metadata:
+  name: {{ .Values.worker.name }}-metrics
+  namespace: {{ .Values.namespace.name }}
+  labels:
+    {{- $releaseLabel := .Values.serviceMonitor.selectorLabels.release | default "prometheus" }}
+    release: {{ $releaseLabel | quote }}
+    app.kubernetes.io/name: gd-integration-tools
+    app.kubernetes.io/component: worker
+spec:
+  selector:
+    matchLabels:
+      app.kubernetes.io/name: gd-integration-tools
+      app.kubernetes.io/component: worker
+  namespaceSelector:
+    matchNames:
+      - {{ .Values.namespace.name }}
+  endpoints:
+    - port: metrics
+      path: /metrics
+      interval: {{ .Values.serviceMonitor.interval | default "30s" }}
+      scrapeTimeout: {{ .Values.serviceMonitor.scrapeTimeout | default "10s" }}
+{{- end }}

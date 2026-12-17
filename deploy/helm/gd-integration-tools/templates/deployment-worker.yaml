@@ -34,7 +34,7 @@ spec:
         app.kubernetes.io/version: {{ .Values.image.tag | quote }}
       annotations:
         prometheus.io/scrape: "true"
-        prometheus.io/port: 9090
+        prometheus.io/port: "{{ .Values.worker.probesPort }}"
         prometheus.io/path: "/metrics"
     spec:
       serviceAccountName: {{ .Values.app.serviceAccount.name }}
@@ -63,9 +63,16 @@ spec:
             - src.backend.infrastructure.workflow.worker
           args:
             - run
+            # Сервер проб по умолчанию слушает loopback, а kubelet обращается
+            # к pod IP — поэтому 0.0.0.0.
+            - --probes-host
+            - 0.0.0.0
+            - --probes-port
+            - {{ .Values.worker.probesPort }}
           ports:
+            # Единственный порт воркера: сервер проб и /metrics (WorkerProbesServer).
             - name: metrics
-              containerPort: 9090
+              containerPort: {{ .Values.worker.probesPort }}
               protocol: TCP
           envFrom:
             - configMapRef:
@@ -79,6 +86,24 @@ spec:
             limits:
               cpu: {{ .Values.worker.resources.limits.cpu }}
               memory: {{ .Values.worker.resources.limits.memory }}
+          # /readyz — runner запущен и БД отвечает (503 во время drain);
+          # /healthz — процесс жив (200 и во время drain).
+          readinessProbe:
+            httpGet:
+              path: /readyz
+              port: metrics
+            initialDelaySeconds: 10
+            periodSeconds: 15
+            timeoutSeconds: 5
+            failureThreshold: 3
+          livenessProbe:
+            httpGet:
+              path: /healthz
+              port: metrics
+            initialDelaySeconds: 60
+            periodSeconds: 60
+            timeoutSeconds: 10
+            failureThreshold: 3
           lifecycle:
             preStop:
               exec:

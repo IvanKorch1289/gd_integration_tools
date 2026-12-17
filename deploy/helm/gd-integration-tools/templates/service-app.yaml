@@ -11,11 +11,12 @@ spec:
   ports:
     - name: http
       port: 80
-      targetPort: 8000
+      targetPort: http
       protocol: TCP
+    # /metrics отдаёт тот же Granian, что и API, — отдельного порта метрик нет.
     - name: metrics
       port: 9090
-      targetPort: 9090
+      targetPort: http
       protocol: TCP
   selector:
     app.kubernetes.io/name: gd-integration-tools
