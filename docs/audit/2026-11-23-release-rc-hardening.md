@@ -3316,3 +3316,214 @@ S3-клиентом» ложен), ``dsl/codec/converters.py``, re-export'ы ф�
 master — ``routes_v11_1a_discovery`` имеет ``default=True`` вне allowlist;
 caption и docstring Streamlit-страницы ``66_Логи_Воркфлоу.py`` заявляют
 ClickHouse-таблицу ``workflow_step_log``, которой нет.
+
+## Волна улучшений 20: запуск в кластере — helm-чарт, raw-манифесты, логирование (2026-12-17)
+
+База ``58422327e``. Волна 2 плана
+(``docs/analysis/2026-12-16-production-readiness-review.md``) в части, не
+зависящей от решений владельца: ``uv.lock``, orjson, движок workflow, модель
+API-ключей, панель ``/admin``, удаления — не трогались. 51 коммит, 49 файлов.
+Вне кластера поведение изменили правки в пяти модулях: CLI воркера
+(``--probes-host``, слив логов при остановке), stdout-логирование в
+staging/prod, sync-записи через batching-роутер, здоровье файлового sink и
+guard plaintext-паролей (ниже).
+
+### Что сделано
+
+| Коммит | Дефект | Правка |
+|---|---|---|
+| ``ecbfcdda8`` | Без ``APP_PROFILE`` действует профиль ``dev`` (``debug_mode``, ``ssl_mode=prefer``); ``APP_ENV`` его не задаёт | helm ``app.env.APP_PROFILE=prod``, raw ``staging`` |
+| ``e83dfbc91`` | ``command`` в K8s заменяет ENTRYPOINT образа, ``CMD ["run"]`` не применялся; CLI без подкоманды выходит с кодом 2 — CrashLoopBackOff | ``args: [run]`` (helm, raw) |
+| ``91e61bcc0`` | ``ingress.enabled``, ``networkPolicy.enabled``, ``pdb.enabled``, ``hpa.*.enabled``, ``migration.enabled`` шаблонами не читались; ``prometheusRule.selectorLabels`` отсутствовал (nil pointer); Job миграций без предела времени; ``replicas`` при HPA сбрасывался на каждом upgrade | условия в шаблонах; ``activeDeadlineSeconds=migration.timeout``; ``replicas`` только при выключенном HPA или на install |
+| ``8213c2ea5`` | Один PDB по общей метке считал ``minAvailable`` по подам приложения и воркера вместе | ``gd-app-pdb`` и ``gd-worker-pdb`` |
+| ``56ac83e97`` | Namespace без ``resource-policy``: ``helm uninstall`` удалил бы его вместе с PostgreSQL, Redis, Temporal в том же namespace | ``helm.sh/resource-policy: keep`` |
+| ``2177f3aae`` | Устаревшая аннотация ``kubernetes.io/ingress.class``; ``clusterIssuer`` зашит в шаблон | удалена; ``ingress.tls.clusterIssuer`` |
+| ``900491766`` | Helm-политика не открывала DNS; воркер вне политики; Prometheus не допущен; raw ``default-deny`` с пустым селектором резал входящие соединения инфраструктуры; Prometheus пущен на 9090; ClamAV и OpenWebUI закрыты на выход | egress на CoreDNS; селектор по общей метке; ingress от Prometheus; ``egressPorts``/``egressCidrs``/``externalHttps``/``probeSourceCIDRs``; raw — селектор только подов приложения, порты 8000 и 9100, egress 3310 и 3000 |
+| ``01b5b8f5a`` | Сервер проб воркера слушал только ``127.0.0.1`` — kubelet до него не достучится; docstring CLI содержал несуществующие пути модуля | ``run --probes-host`` (default ``127.0.0.1``); пути в docstring исправлены |
+| ``200f94fbe`` | У воркера в helm не было проб; raw ходил по ``/probe/ready`` и ``/probe/live`` на 9090; Service ``metrics`` приложения вёл на 9090, который никто не слушал; ServiceMonitor воркера отсутствовал | пробы ``/readyz`` и ``/healthz`` на ``worker.probesPort``; Service приложения ``targetPort: http``; ``servicemonitor-worker.yaml``; мёртвый containerPort 9090 убран |
+| ``9bac08550`` | В staging/prod не было консольного sink: при недоступном файле логов (``readOnlyRootFilesystem``) и недоступном Graylog записи INFO пропадали, WARNING уходили в stderr без форматирования; ошибку файлового sink печатали traceback'ом на каждую запись, ``is_healthy`` оставался ``True`` | ``ConsoleJsonLogSink`` в staging/prod; файл открывается при создании, фабрика отключает sink одним предупреждением; ошибка I/O помечает sink нездоровым |
+| ``ffa9c1a4e`` | Namespace включает PodSecurity restricted, но контейнер воркера (helm) и Job миграций (helm, raw) не имели обязательных полей — admission отклонил бы поды | ``securityContext`` pod и контейнеров; воркеру — тома для ``/tmp`` и ai-workspaces |
+| ``381580f93``, ``f327be186`` | Метки ``sprint``/``wave`` и номера спринтов, ретро-аудитов и циклов в заголовках и комментариях (D281) | убраны; тест-рэтчет по манифестам (D281 разбирает только Python) |
+| ``2d830c42f`` | ``ServiceAccount gd-app`` рендерился дважды; ``app.serviceAccount.create`` не читался | дубль убран; шаблон под условием |
+| ``7995adb54`` | ``image.tag`` по умолчанию ``1.0.0`` — образа в registry нет | тег обязателен (``required`` в ``_helpers.tpl``) |
+| ``d09d95ccf`` | Мёртвые ключи values: ``worker.env``, ``migration.image``, ``migration.dbName``, ``securityContext.capabilitiesDrop`` | удалены; тест обобщён на все листья values |
+| ``6963e52ed``, ``51aea551b`` | ``values-sentinel.example.yaml`` состоял из ключей, которых чарт не читает; задавал две реплики при минимуме HPA три | переписан по схеме чарта; ``app.extraEnv``; переменные сверяются с полями ``RedisSettings`` |
+| ``3bb6d385c``, ``0b4a2c6e4`` | ``deploy/k8s/README.md`` описывал несуществующие ``values.{dev,staging,prod}.yaml`` и ненастроенные инструменты как «production deployment» | переписан: подготовка к install, секреты, переключатели, зависимости профиля, ограничения |
+| ``224c13fa2`` | ``startupProbe`` без ``timeoutSeconds`` (дефолт kubelet 1 с) | ``timeoutSeconds: 5`` (helm, raw) |
+| ``2cb9a706e`` | Селектор внешней метрики HPA воркера лежал на уровне ``external`` — API-сервер такое поле отвергает; ``--probes-port`` в ``args`` рендерился числом | селектор под ``external.metric``; ``| quote`` |
+| ``d565d98b3`` | ``serviceMonitor.enabled | default true`` не выключал ServiceMonitor (``false | default true`` даёт ``true``); ``prometheusRule`` — то же | условия ``if .Values.X.enabled``; тест против фильтра ``default`` |
+| ``8a5213f5f`` | Воркер настраивал только ``basicConfig``: записи шли в stderr обычным текстом, минуя sink-и профиля (stdout JSON, Graylog, файл) | ``_init_logging`` — тот же стек, что приложение; ``--log-level`` по умолчанию из настроек |
+| ``89b697a54`` | В sync-контексте запись через batching-роутер терялась: задача слива создавалась в loop, живущий один вызов | sync-записи идут сразу в sink-и |
+| ``5d4e73bd5`` | ``envsubst < deploy/k8s/jobs/migration.yaml`` заменял ``$DB_HOST``/``$DB_USER`` пустотой — initContainer ждал базу на пустом хосте; raw Job без предела времени | переменные через ``printenv`` в ``"$( ... )"``; ``activeDeadlineSeconds: 600`` |
+| ``dc3b4092b`` | Тест «файл недоступен» подменял ``mkdir`` и проходил на коде с отложенным открытием файла; переход sink в нездоровое состояние не логировался | подмена ``logging.FileHandler._open``; одно предупреждение с причиной |
+| ``fd2c5845d`` | ``namespace.create`` не читался: при ``false`` Namespace всё равно рендерился, honoring ``false`` удалил бы его при upgrade | opt-in: ``false`` — namespace создаёт оператор; ``true`` — с меткой restricted и ``keep`` |
+| ``fb774ae1c``, ``8b35e2084`` | ``egressPorts`` — пять портов при включённых в профилях MongoDB, RabbitMQ, ClickHouse, SMTP, JupyterHub, Graylog, OpenWebUI, ClamAV (fail-closed), OPA; для ``egressCidrs`` не был открыт 443 | состав сверяется с сетевыми адресами YAML-профиля ``APP_PROFILE`` тестом; ``app.extraVolumes``/``extraVolumeMounts`` (файлы Casbin) |
+| ``208174442`` | Secret чарта содержит только ключи провайдеров AI и Vault; ``DatabaseConnectionSettings`` требует ``DB_USERNAME``/``DB_PASSWORD`` на любом профиле, на staging/prod обязательны ещё ``MONGO_*``, ``DADATA_API_KEY``, ``SKB_API_KEY``, ``SEC_*``, на prod — ``JUPYTER_HUB_API_TOKEN``: поды падали на импорте | ``secrets.extraSecrets`` (default ``gd-app-credentials``) → ``envFrom`` приложения, воркера и Job миграций; raw Job читает ``DB_USERNAME``; README — таблица ключей |
+| ``ac147d04b`` | Для приватного registry негде задать pull-secret | ``image.pullSecrets`` |
+| ``934b3a71e`` | Дубль ключа ``app.extraEnv`` ↔ ``app.env`` попадал в ConfigMap дважды | рендер останавливается с сообщением |
+| ``a34bad90d`` | У воркера нет startupProbe: медленный старт диагностирует liveness (перезапуск через 180 с) | startupProbe ``/healthz``, окно 300 с (helm, raw) |
+| ``50b34287f``, ``75bc5645c`` | CI-шаг проверял только lint, рендер и исчезновение пяти ресурсов | ``tools/checks/check_helm_chart.py``: переключатели, ``replicas``/HPA, значения оператора, дубль, остановка рендера без секретов, opt-in ресурсы, kubeconform strict по рендерам и raw |
+| ``b921ff034`` | ConfigMap задаёт десять переменных, которых приложение не читает (``GRANIAN_*``, ``TEMPORAL_*``, ``LOG_FORMAT``, ``ROUTES_CAPABILITY_GATE_STRICT``, ``CONFIG_VALIDATOR_ENABLED``), ``APP_ENV`` устарел, а адрес и порт сервера (``APP_HOST``/``APP_PORT``) не заданы | аудит «переменная → класс настроек» (``tools/check_env_example.py``); ``APP_ENVIRONMENT``, ``APP_HOST``, ``APP_PORT``; из raw-воркера убраны ``GD_ROLE``, ``TEMPORAL_TASK_QUEUE`` |
+| ``19b858fd9`` | Guard plaintext-паролей ``_dev_only_password`` (``ftp_upload``, ``email_read``) узнавал prod только по устаревшему ``APP_ENV``: при каноническом ``APP_ENVIRONMENT=production`` guard выключен | среда читается как в ``core/config/security.py``: ``APP_ENVIRONMENT`` → ``APP_ENV`` → ``ENVIRONMENT`` |
+| ``1cfaa9ac4`` | При остановке воркера задачи доставки логов отменялись: записи остановки, включая «worker shutdown complete», не доходили до sink-ов (``BatchingSinkRouter.dispatch was never awaited``) | ``_flush_logging``: ждёт задачи доставки, закрывает sink-и |
+| ``eee31f22d`` | ``command`` обходил ENTRYPOINT с tini: воркер — PID 1 без reaper'а, хотя ScriptRunner и RPA порождают процессы | ``/usr/bin/tini --`` в command (helm, raw); тест сверяет с ENTRYPOINT образа |
+| ``148196876``, ``9d0919ade`` | Образ init-контейнера raw Job зашит — для приватного registry не подставить; GNU envsubst не раскрывает запись с дефолтом: ``${GD_IMAGE:-…}`` оставался в ``image`` литералом (дефект с master), поды по документированной команде не стартуют | ``${GD_IMAGE}`` и ``${GD_INIT_IMAGE}`` без дефолтов, обе экспортируются (README); тест и гейт гоняют envsubst со значениями и требуют отсутствия ссылок в выводе |
+| ``a43028424`` | Raw-политика открывала десять портов при включённых в профиле ``staging`` MongoDB, RabbitMQ, OPA (fail-closed), SMTP и Graylog | правила по меткам подов; тест применяет к raw-политике критерий helm-политики |
+| ``bb1a69444`` | У слива логов нет общего предела: ``aclose`` и ``flush``/``close`` sink-ов без таймаута | ``wait_for(10 с)`` |
+| ``43e5e6c94`` | README/values обещали «цепочка политик пустая» без файлов Casbin (adapter ленивый: wiring проходит, ``authorize()`` отвечает deny); неточные строки про ``secrets.*`` и ``TEMPORAL_*`` | уточнены |
+| ``48c68824a`` | Профиль ``staging`` включает ``fs.enabled`` (MinIO, порт
+9000), а raw-политика открывала 9000 только для Graylog; ``fs.endpoint`` не
+был в тесте портов | правило для подов ``minio``; тест сверяет и адресата по
+метке пода (до правки порт считался открытым из-за соседнего бэкенда на том
+же порту); README |
+| ``56ac365fb``, ``01119d53a``, ``eb7411679`` | — | тест старта изолирован от Vault (``VAULT_ENABLED=false``); NOTES про hook ``pre-upgrade``; values читаются один раз на шаблон |
+
+### Доказательства «до» (master ``58422327e``)
+
+* ``tests/unit/deploy/test_deploy_launch.py`` (50 тестов, финальная версия)
+  на полном срезе master (``git archive master`` в каталог вне репозитория):
+  **47 failed / 3 passed**. Прошли только контроли условий (namespace включает
+  restricted, ``namespace.create=false``) и проверка селектора raw-политик.
+* ``tests/unit/dsl/builders/test_rpa_dev_only_password.py`` (8 тестов) на
+  срезе master: **4 failed** — guard выключен при ``APP_ENVIRONMENT=production``
+  и при ``ENVIRONMENT=prod``, каноническое имя не побеждает устаревшее.
+* Воркер с batching-роутером и sink-ом-рекордером, остановка сразу после
+  старта: на срезе master до sink-а дошло **0** записей (``BatchingSinkRouter._run
+  was never awaited``), после ``1cfaa9ac4`` — 3, последняя
+  «worker shutdown complete».
+* ``tests/unit/log_sinks/test_log_sinks.py`` на срезе master — 6 failed
+  (файловый sink создаётся «здоровым» при недоступном файле, консольного
+  sink в prod нет).
+* Реальный Helm 3.15 (``alpine/helm:3.15``): master рендерит
+  ``ServiceAccount/gd-app`` дважды; kubeconform strict — Deployment
+  ``gd-worker`` невалиден (аннотация ``prometheus.io/port`` числом).
+* Логирование, эмуляция read-only (cwd ``/proc``): до правки stdout — 0
+  записей, в файле — по две копии каждой записи, при недоступном каталоге —
+  ``--- Logging error ---`` на каждую запись и ``is_healthy=True``; после — по
+  одной JSON-записи в stdout, одно предупреждение, 0 traceback.
+* Гейт ``tools/checks/check_helm_chart.py`` на срезе master: 5 нарушений —
+  переключатели не убирают ресурсы, upgrade рендерит ``replicas``, нет
+  pull-secret'ов и секретов оператора, дубль ``app.extraEnv`` не останавливает
+  рендер, после envsubst в raw-манифестах остаётся ссылка на переменную.
+* Registry: анонимный ``docker manifest inspect`` для ``1.0.0``, ``latest``,
+  ``master`` — ``manifest unknown``; git-тегов ``v*`` нет; последние запуски
+  ``image.yml`` на master упали на шаге Trivy, до ``Promote`` дело не дошло.
+
+### Проверки «после»
+
+* ``tests/unit/deploy`` — 261 passed; ``tests/unit/tools/test_check_helm_chart.py``
+  — 5 passed; ``dsl/builders`` + ``workflows`` + ``infrastructure/workflow`` +
+  ``infrastructure/logging`` — 1117 passed, 14 skipped; ``tests/unit/docs`` —
+  149 passed.
+* Каждый коммит серии проверен отдельно в чистом worktree (deploy-тесты,
+  тесты гейта, rpa, воркера): 244 → 299 passed без падений.
+* Реальный Helm: ``lint`` и ``template`` — rc=0; гейт ``check_helm_chart.py`` —
+  ИТОГ OK (12 проверок): переключатели выключены (нет Ingress, NetworkPolicy,
+  PDB, HPA, Job, ServiceMonitor, PrometheusRule, Namespace, ServiceAccount),
+  upgrade без ``replicas`` / install с ``replicas``, значения оператора
+  доходят до подов (pull-secret'ы, два секрета, ``extraEnv``, CIDR'ы, тома,
+  Namespace с ``keep``), дубль ``app.extraEnv`` останавливает рендер, рендер
+  без секретов остановлен, ``prometheusRule.enabled=true`` и Sentinel-пример
+  рендерятся. kubeconform strict: все рендеры и raw — Invalid 0.
+* Гейты worktree: ruff-check, ruff-format, check-layers, check-deadline,
+  check-compat, check-streamlit, check-docstrings, check-except,
+  v11-artefacts, check-python3-syntax, check-secrets, verify-sprint-health,
+  gen-dsl-stubs — rc=0; ``readme-metrics`` — блок перегенерирован, ``--check``
+  rc=0. ``mypy`` по изменённым модулям — 0 ошибок; бюджет mypy — 1 ошибка
+  (max 12, baseline 12), rc=0. ``mkdocs build --strict`` — rc=0.
+* Полный CI-раннер, 54 группы — **53 passed / 0 failed / 1 skipped**
+  (``top_mcp``), ``tests/chaos`` и ``tests/perf`` — not_run (ADR-0453):
+  на ``50b34287f`` — 26151 passed, 0 failed; на ``b921ff034`` — 26153 passed,
+  225 skipped; на финальном дереве ``4612b9316`` — 26166
+  passed, 225 skipped, 0 failed. После него менялись только raw-политика, её
+  тест и README (``48c68824a``): повторены ``tests/unit/deploy`` с тестами
+  гейта (266 passed) и ``check_helm_chart.py`` (ИТОГ OK). Код выхода 1
+  раннера — от порога покрытия (около 41 % при ``fail_under=70``; на
+  дереве волны 19 было 40,95 %), не от падений тестов.
+
+### Независимое ревью
+
+Первое ревью (субагент, с прогонами): **MAJOR — 5, MINOR — 14**. MAJOR: HPA
+воркера не соответствовал схеме ``autoscaling/v2`` (``2cb9a706e``);
+``serviceMonitor.enabled`` не выключал ServiceMonitor (``d565d98b3``); логи
+воркера миновали sink-и профиля (``8a5213f5f``); ``envsubst`` портил raw Job
+(``5d4e73bd5``); тест файлового sink проходил на неполадке (``dc3b4092b``).
+Закрыты все, включая находку ревьюера о потере sync-записей (``89b697a54``).
+
+Второе ревью (тот же ревьюер): **MAJOR — 1, MINOR — 10**. MAJOR: guard
+plaintext-паролей читал только устаревший ``APP_ENV`` — найден при проверке
+коммита ``b921ff034`` и существовал на master (``19b858fd9``). MINOR: порты
+OPA и ClamAV, рантайм-учётные данные в README, границы ``namespace.create``,
+сетевая изоляция теста, дубль WARNING+ в stderr, потеря последних записей
+воркера, покрытие гейта, NOTES, образ init-контейнера, tini — закрыты
+(``8b35e2084``…``0b4a2c6e4``).
+
+Третье ревью (тот же ревьюер): **MAJOR — 1, MINOR — 3**. MAJOR: GNU envsubst не
+подставляет ``${VAR:-default}`` — документированная команда raw-пути
+оставляла в ``image`` литерал, поды app, воркера и Job миграций не стартуют
+(для ``GD_IMAGE`` дефект существовал на master). MINOR: порты профиля
+``staging`` в raw-политике, неверное обещание про Casbin, две устаревшие
+строки README. Закрыты ``9d0919ade``, ``a43028424``, ``43e5e6c94``;
+замечание без дефекта (общий дедлайн слива) — ``bb1a69444``.
+
+Четвёртое ревью (тот же ревьюер): **MAJOR — 0, MINOR — 1**. MINOR: raw-политика
+не открывала MinIO профиля ``staging`` — порт 9000 был открыт только для
+Graylog, ``fs.endpoint`` отсутствовал в тесте портов, README перечислял
+бэкендов без MinIO. Закрыто ``48c68824a``.
+
+### Что не проверено и что осталось
+
+* **На кластере ничего не запускалось.** Проверены офлайн-разбор шаблонов,
+  реальный ``helm lint``/``template``, kubeconform strict и юнит-тесты кода.
+  Поведение CNI (``probeSourceCIDRs`` нужно на Calico и не нужно на Cilium),
+  admission (PodSecurity), порядок хуков, pull-secret'ы и старт образов
+  проверяются только на стенде.
+* Миграции: hook остаётся ``pre-upgrade`` — на первом install не выполняется;
+  ``pre-install`` hook требует Secret до его создания; ожидание занятого лока
+  и fail-closed лок не сделаны.
+* Temporal: воркер чарта выполняет workflow через pg-runner; Temporal-путь
+  приложения выключен флагом ``workflow_use_temporal`` и адресует Temporal
+  кодом (``localhost:7233``) — через переменные окружения адрес не задаётся.
+  HPA воркера использует внешнюю метрику ``temporal_task_queue_depth``:
+  источник метрики не подтверждён и зависит от решения о движке workflow.
+* Файлы с секретами не редактировались (правило проекта), найденное в них не
+  исправлено: ключи ``GD_DATABASE_URL``, ``GD_REDIS_URL``, ``GD_TEMPORAL_URL``
+  в Secret чарта кодом не читаются (``TEMPORAL_HOST``/``TEMPORAL_PORT`` из
+  values нужны только шаблону Secret); guard плейсхолдеров проверяет только
+  ``vaultToken`` — пустые ``OPENAI_API_KEY``/``ANTHROPIC_API_KEY`` проходят; в
+  raw ``secret.yaml`` ключ называется ``DB_USER``, а приложение читает
+  ``DB_USERNAME`` (README предупреждает).
+* Логирование: каждый structlog-event идёт двумя конвейерами (stdlib-
+  обработчики бэкенда и ``SinkRouter``) — в ``dev`` запись пишется в
+  ``logs/app.log`` дважды; ``graypy`` не установлен, stdlib root остаётся без
+  обработчиков, и WARNING+ дублируются в stderr как Python-dict.
+* Найдено, не менялось: ``GranianTuningSettings`` (``core/scaling``) не имеет
+  потребителей; описания ``config_validator_enabled`` и
+  ``routes_capability_gate_strict`` обещают «default-OFF» при ``default=True``;
+  в ``prod.yml`` у ClickHouse ``user: default``; ``WORKFLOW_WORKER_ID`` можно
+  задавать из ``metadata.name`` через Downward API — не сделано, семантика
+  lease по владельцу не проверялась.
+* Без решений владельца (волна 1 плана): Trivy-скан блокирует публикацию
+  образа (теги не выдаются), ZAP, ``perf.yml``, блокирующие гейты lint,
+  ``check_auth_coverage``; ``uv.lock`` и orjson — только по решению.
+
+### Отклонения и ограничения процесса
+
+* Один ``grep`` по шаблонам чарта задел ``templates/secret.yaml`` (в вывод
+  попали только имена ключей); при аудите переменных — ``grep -c`` по именам
+  ``app.env.*`` в ``templates/secret.yaml`` и по ``DB_USER``/``DB_USERNAME``/
+  ``DB_HOST`` в ``deploy/k8s/secret.yaml``: только счётчики, без строк. Файлы
+  не редактировались.
+* Одна команда ``rm -rf`` по несуществующему пути
+  ``/tmp/hardening_logs/wave2/notes_chart`` (без эффекта); ревьюер в своих
+  временных копиях чарта пересоздавал каталоги через ``shutil.rmtree``.
+  Для проверки ``NOTES.txt`` (``helm template`` его не печатает) делались
+  копии чарта в ``/tmp/hardening_logs/wave2/notes_check_*``.
+* Коммит ``8b35e2084`` был сначала создан с финальной версией тест-файла и
+  исправлен amend'ом; для проверки в чистом worktree все коммиты серии
+  перебраны отдельно.
+* Прогоны раннера четырежды переписывали ``uv.lock`` в worktree (−15 строк,
+  ``icalendar``; как в волне 19) — восстановлен ``git checkout -- uv.lock``,
+  не коммитился; контроль sha ``b44a5ee2637f27f8``.
+* Для полного раннера в worktree добавлен симлинк ``.venv`` → основное
+  окружение (в ``.gitignore``).
