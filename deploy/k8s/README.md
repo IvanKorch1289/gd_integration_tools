@@ -20,46 +20,121 @@ helm upgrade --install gd deploy/helm/gd-integration-tools \
   -f values-env.yaml
 ```
 
-Что обязательно задаёт оператор:
+### Что подготовить до install
+
+1. **Namespace.** По умолчанию (`namespace.create=false`) чарт его не создаёт:
+   используйте `--create-namespace` или `kubectl create namespace`. Метка
+   PodSecurity — на усмотрение оператора:
+
+   ```bash
+   kubectl label namespace gd-integration \
+     pod-security.kubernetes.io/enforce=restricted \
+     pod-security.kubernetes.io/enforce-version=latest
+   ```
+
+   Метка действует на всё в namespace: если PostgreSQL, Redis и Temporal
+   ставятся сюда же, их поды обязаны проходить restricted. Иначе — отдельный
+   namespace для инфраструктуры или уровень `baseline`. При
+   `namespace.create=true` чарт создаёт namespace с меткой `restricted` сам —
+   но только если его ещё нет.
+2. **Secret с учётными данными** `gd-app-credentials` (имя —
+   `secrets.extraSecrets`): ключи перечислены ниже. Поды читают его через
+   `envFrom` вместе с Secret чарта.
+3. **ServiceAccount** `gd-app` — при `app.serviceAccount.create=false` (по
+   умолчанию) создаёт оператор.
+4. **Значения стенда** — таблица ниже.
 
 | Значение | Зачем |
 |---|---|
 | `image.tag` | Тег опубликованного образа (`sha-<commit>` из `image.yml`). Без него рендер падает с подсказкой. |
-| `secrets.*` | При `secrets.allowPlaceholders=false` (по умолчанию) рендер требует реальные значения — передавать из хранилища секретов, не коммитить. |
+| `image.pullSecrets` | Secret'ы для pull из приватного registry; пусто для публичного. |
+| `secrets.*` | `VAULT_TOKEN`, `OPENAI_API_KEY`, `ANTHROPIC_API_KEY`. При `secrets.allowPlaceholders=false` (по умолчанию) рендер требует реальные значения — передавать из хранилища секретов, не коммитить. |
 | `app.env.*` | Адреса PostgreSQL, Redis, Temporal, Vault, OTLP — по составу стенда. |
 | `networkPolicy.*` | см. ниже. |
 
-Основные переключатели (все читаются шаблонами; полный список — `values.yaml`):
+### Секреты
+
+Secret чарта (`gd-app-secrets`) содержит только ключи провайдеров AI и Vault.
+Остальные учётные данные приложение требует на staging/prod, но чарт их не
+создаёт — оператор кладёт их в отдельный Secret:
+
+```bash
+kubectl -n gd-integration create secret generic gd-app-credentials \
+  --from-literal=DB_USERNAME=... --from-literal=DB_PASSWORD=... \
+  --from-literal=MONGO_USERNAME=... --from-literal=MONGO_PASSWORD=... \
+  --from-literal=DADATA_API_KEY=... --from-literal=SKB_API_KEY=... \
+  --from-literal=SEC_SECRET_KEY=... --from-literal=SEC_API_KEY=... \
+  --from-literal=JUPYTER_HUB_API_TOKEN=...
+```
+
+| Ключ | Профиль | Назначение |
+|---|---|---|
+| `DB_USERNAME`, `DB_PASSWORD` | все | PostgreSQL (`DatabaseConnectionSettings`; для `type=sqlite` не нужны) |
+| `MONGO_USERNAME`, `MONGO_PASSWORD` | staging, prod | MongoDB (`mongo.enabled` в профиле) |
+| `DADATA_API_KEY` | staging, prod | API DaData |
+| `SKB_API_KEY` | staging, prod | API СКБ Контур |
+| `SEC_SECRET_KEY`, `SEC_API_KEY` | staging, prod | Внутренняя аутентификация сервис-сервис (`SecureSettings`) |
+| `JUPYTER_HUB_API_TOKEN` | prod | JupyterHub (`jupyter_hub.enabled` в профиле prod) |
+
+Список закреплён тестом `test_worker_starts_with_chart_environment`: каждый
+ключ обязателен, без него под падает на импорте настроек. Изменение профилей
+или настроек, добавляющее обязательное поле, падает этим тестом — тогда
+дополните таблицу.
+
+Ключи `GD_DATABASE_URL`, `GD_REDIS_URL`, `GD_TEMPORAL_URL` в Secret чарта
+кодом не читаются — соединения собираются из `DB_*`, `REDIS_*`, `TEMPORAL_*`.
+
+Позже в `envFrom` — выше приоритет: ключ из `gd-app-credentials` перекрывает
+одноимённый из `gd-app-secrets`.
+
+### Переключатели
+
+Все ключи `values.yaml` читаются шаблонами (проверяет
+`test_helm_values_keys_are_read_by_templates`).
 
 | Ключ | По умолчанию | Действие |
 |---|---|---|
 | `app.env.APP_PROFILE` | `prod` | Профиль приложения. Для стендов — `staging`/`dev`. |
+| `namespace.create` | `false` | `true` — чарт рендерит Namespace с PodSecurity restricted (с оговоркой выше). |
 | `networkPolicy.enabled` | `true` | Политика для подов приложения и воркера. |
-| `networkPolicy.egressPorts` | 5432, 6379, 7233, 8200, 4317 | TCP-порты инфраструктуры в любом namespace. Список заменяется целиком. |
+| `networkPolicy.egressPorts` | 587, 3000, 4317, 5432, 5672, 6379, 7233, 8000, 8123, 8200, 9000, 27017 | TCP-порты инфраструктуры в любом namespace. Список заменяется целиком. |
 | `networkPolicy.externalHttps` | `true` | Внешние HTTPS-вызовы; частные диапазоны и metadata-эндпоинт исключены. |
-| `networkPolicy.probeSourceCIDRs` | `[]` | Pod CIDR'ы узлов для HTTP-проб kubelet (нужно на Calico, не нужно на Cilium). |
-| `networkPolicy.egressCidrs` | `[]` | CIDR'ы вне кластера с теми же портами (управляемая БД в VPC). |
+| `networkPolicy.probeSourceCIDRs` | `[]` | CIDR'ы узлов кластера: kubelet делает HTTP-пробы с IP узла (нужно на Calico, не нужно на Cilium). |
+| `networkPolicy.egressCidrs` | `[]` | CIDR'ы вне кластера с теми же портами и 443 (управляемая БД или S3 в VPC). |
 | `ingress.enabled` / `ingress.tls.clusterIssuer` | `true` / `letsencrypt-prod` | Ingress и ClusterIssuer cert-manager. |
 | `pdb.enabled` | `true` | Отдельные бюджеты приложения и воркера. |
 | `hpa.app.enabled` / `hpa.worker.enabled` | `true` / `true` | Автоскейлинг; при включённом HPA `replicas` рендерится только на install. |
 | `migration.enabled` | `true` | Job миграций как hook `pre-upgrade`, ограничен `migration.timeout`. |
 | `app.serviceAccount.create` | `false` | `false` — ServiceAccount создаёт оператор заранее. |
-| `app.extraEnv` | `{}` | Дополнительные non-secret переменные в ConfigMap (пример — `values-sentinel.example.yaml`). |
-| `serviceMonitor.enabled` / `prometheusRule.enabled` | `true` / `false` | Scrape метрик приложения и воркера, алерты SLA/DLQ. |
+| `app.extraEnv` | `{}` | Дополнительные non-secret переменные в ConfigMap (пример — `values-sentinel.example.yaml`). Ключ, дублирующий `app.env`, роняет рендер. |
+| `serviceMonitor.enabled` / `prometheusRule.enabled` | `true` / `false` | Scrape метрик приложения и воркера, алерты SLA/DLQ. Требуют CRD Prometheus Operator. |
+| `secrets.extraSecrets` | `[gd-app-credentials]` | Secret'ы оператора, которые поды читают через `envFrom`. |
 
-Особенности:
+### Особенности
 
 * **Миграции на первом install.** Hook срабатывает только на `pre-upgrade`;
   перед первым запуском выполните миграции вручную (`deploy/k8s/jobs/migration.yaml`
   или `alembic upgrade head`).
-* **Namespace** помечен `helm.sh/resource-policy: keep` — `helm uninstall` его
-  не удалит.
+* **Namespace** при `namespace.create=true` помечен `helm.sh/resource-policy:
+  keep` — `helm uninstall` его не удалит.
 * **ServiceAccount.** Если релиз уже установлен со старым чартом, первый
   upgrade делайте с `--set app.serviceAccount.create=true`.
+* **HPA воркера** масштабирует по внешней метрике `temporal_task_queue_depth`
+  (источник `External`) — нужен Prometheus Adapter (или другой
+  источник external metrics), который её отдаёт. Без адаптера HPA сообщает
+  `FailedGetExternalMetric`.
+* **ServiceMonitor / PrometheusRule** — CRD Prometheus Operator. Без CRD
+  API-сервер отклонит эти ресурсы из рендера — отключите
+  `serviceMonitor.enabled=false` / `prometheusRule.enabled=false`.
 * **Логи** — stdout в JSON; `kubectl logs` для подов `component=app` и
-  `component=worker`.
+  `component=worker`. Graylog: TCP + TLS на порт 9000 (`log.*` в профиле).
 * **Воркер**: сервер проб и метрик — порт `worker.probesPort` (9100),
-  `/readyz`, `/healthz`, `/metrics`.
+  `/readyz`, `/healthz`, `/metrics`; startupProbe даёт до 150 с на подключение
+  коннекторов.
+* **`app.env` и `app.extraEnv`** — имена переменных окружения приложения
+  (`DB_HOST`, `REDIS_HOST`, …): они попадают в ConfigMap и читаются
+  pydantic-settings. Переменная, которой нет ни в одной модели настроек, молча
+  игнорируется — сверяйте имена с классами настроек (`src/backend/core/config/`).
 
 ## Raw-манифесты (dev/staging)
 
@@ -75,8 +150,17 @@ helm upgrade --install gd deploy/helm/gd-integration-tools \
 | `networkpolicy.yaml` | Default-deny для подов приложения и воркера, DNS, Prometheus, egress к инфраструктуре |
 | `pdb.yaml` | PodDisruptionBudget minAvailable=1 для app и worker |
 | `hpa-app.yaml` | HPA для app (CPU 70% + memory 80%) |
-| `temporal-worker-hpa.yaml` | HPA для worker (внешняя метрика `temporal_task_queue_depth`) |
-| `jobs/migration.yaml` | Alembic Job с ожиданием PostgreSQL |
+| `temporal-worker-hpa.yaml` | HPA для worker по `temporal_task_queue_depth` (`type: Pods` — нужен Prometheus Adapter) |
+| `jobs/migration.yaml` | Alembic Job с ожиданием PostgreSQL, ограничен 600 с |
+
+В raw-манифестах ровно одна ссылка на переменную окружения — `${GD_IMAGE:-…}`
+(тег образа); `envsubst` без списка переменных безопасен. Скрипты в
+контейнерах читают переменные pod'а через `printenv` — их `envsubst` не
+трогает.
+
+`secret.yaml`: замените плейсхолдеры. Обязательные ключи — таблица в разделе
+«Секреты» (для staging — восемь). Ключ `DB_USER` в файле приложением не
+читается — настройка называется `DB_USERNAME`.
 
 ```bash
 # Тег опубликованного образа (sha-<commit> из image.yml)
@@ -85,7 +169,7 @@ export GD_IMAGE="ghcr.io/ivankorch1289/gd-integration-tools:sha-<commit>"
 # 1) Namespace + конфиг
 kubectl apply -f deploy/k8s/namespace.yaml
 kubectl apply -f deploy/k8s/configmap.yaml
-kubectl apply -f deploy/k8s/secret.yaml  # замените плейсхолдеры!
+kubectl apply -f deploy/k8s/secret.yaml  # замените плейсхолдеры и добавьте DB_USERNAME
 
 # 2) Миграции
 envsubst < deploy/k8s/jobs/migration.yaml | kubectl apply -f -
@@ -95,7 +179,7 @@ kubectl wait --for=condition=complete --timeout=600s job/gd-migration -n gd-inte
 kubectl apply -f deploy/k8s/networkpolicy.yaml
 kubectl apply -f deploy/k8s/pdb.yaml
 kubectl apply -f deploy/k8s/hpa-app.yaml
-kubectl apply -f deploy/k8s/temporal-worker-hpa.yaml
+kubectl apply -f deploy/k8s/temporal-worker-hpa.yaml   # нужен Prometheus Adapter
 
 # 4) Workloads + Services
 envsubst < deploy/k8s/deployment-app.yaml | kubectl apply -f -
@@ -118,9 +202,20 @@ Raw-политики рассчитаны на PostgreSQL, Redis и Temporal в 
 ## Dry-run валидация
 
 ```bash
-kubectl apply --dry-run=server -f deploy/k8s/ -R   # с кластером
-kubectl apply --dry-run=client -f deploy/k8s/ -R   # без кластера
+# Helm: рендер + проверка API-сервером, ничего не применяется
+helm upgrade --install gd deploy/helm/gd-integration-tools \
+  --namespace gd-integration --set image.tag=sha-<commit> --dry-run=server
+
+# Raw: файлы без подстановок — как есть, с подстановкой — через envsubst
+kubectl apply --dry-run=client -f deploy/k8s/namespace.yaml -f deploy/k8s/configmap.yaml \
+  -f deploy/k8s/networkpolicy.yaml -f deploy/k8s/pdb.yaml -f deploy/k8s/hpa-app.yaml \
+  -f deploy/k8s/temporal-worker-hpa.yaml -f deploy/k8s/service.yaml -f deploy/k8s/ingress.yaml
+envsubst < deploy/k8s/deployment-worker.yaml | kubectl apply --dry-run=client -f -
+envsubst < deploy/k8s/jobs/migration.yaml | kubectl apply --dry-run=client -f -
 ```
+
+`--dry-run=server` — то же самое с проверкой API-сервером (нужен доступ к
+кластеру и существующий namespace).
 
 ## Что не входит в репозиторий
 

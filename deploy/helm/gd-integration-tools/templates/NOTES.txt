@@ -1,19 +1,31 @@
 {{- printf "gd-integration-tools %s" .Chart.Version }}
 {{- " — Internal integration platform" }}
 
-Deploy:
-  helm install gd-integration ./deploy/helm/gd-integration-tools \
-    --namespace {{ .Values.namespace.name }} \
-    --create-namespace \
-    --set image.tag={{ .Values.image.tag }}
+Перед запуском:
+  - Secret с учётными данными (DB_USERNAME, DB_PASSWORD, ... — список в
+    deploy/k8s/README.md) должен существовать в namespace:
+    {{- range .Values.secrets.extraSecrets }}
+    {{ . }}
+    {{- end }}
+  - Namespace создаётся вне чарта, если namespace.create=false.
 
-Upgrade:
-  helm upgrade gd-integration ./deploy/helm/gd-integration-tools \
-    --namespace {{ .Values.namespace.name }}
+Install:
+  helm install gd ./deploy/helm/gd-integration-tools \
+    --namespace {{ .Values.namespace.name }} \
+    {{- if not .Values.namespace.create }}
+    --create-namespace \
+    {{- end }}
+    --set image.tag=<тег опубликованного образа>
+
+Upgrade (миграции выполняются hook'ом pre-upgrade до обновления Deployment'ев):
+  helm upgrade gd ./deploy/helm/gd-integration-tools \
+    --namespace {{ .Values.namespace.name }} \
+    --set image.tag=<тег опубликованного образа>
 
 Uninstall:
-  helm uninstall gd-integration --namespace {{ .Values.namespace.name }}
+  helm uninstall gd --namespace {{ .Values.namespace.name }}
 
 Verify:
   kubectl get pods -n {{ .Values.namespace.name }}
   kubectl get hpa -n {{ .Values.namespace.name }}
+  kubectl logs -n {{ .Values.namespace.name }} -l app.kubernetes.io/component=app --tail=50

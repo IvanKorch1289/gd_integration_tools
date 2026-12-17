@@ -151,6 +151,8 @@ groups:
 Prometheus Operator CRD):
 
 ```bash
+# До запуска: Secret с учётными данными (deploy/k8s/README.md, «Секреты»)
+# и namespace должны существовать.
 helm upgrade --install gd deploy/helm/gd-integration-tools \
   --set image.tag=sha-<commit> \
   --set prometheusRule.enabled=true

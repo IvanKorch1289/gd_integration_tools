@@ -6,8 +6,8 @@
 #
 # Зависит от: Secret `gd-app-secrets` и ConfigMap `gd-app-config` — те же
 # источники окружения, что и у приложения: миграции читают настройки БД
-# (DB_HOST, DB_PORT, DB_NAME, DB_USERNAME, DB_PASSWORD). Образ — тот же,
-# что и у приложения.
+# (DB_HOST, DB_PORT, DB_NAME — ConfigMap; DB_USERNAME, DB_PASSWORD — Secret).
+# Образ — тот же, что и у приложения.
 #
 # Порядок деплоя:
 #   1. этот Job — дождаться complete;
@@ -67,11 +67,13 @@ spec:
                   name: gd-app-config
                   key: DB_PORT
                   optional: true
-            - name: DB_USER
+            # То же имя, что читает приложение (DB_USERNAME): один ключ в Secret
+            # и для миграций, и для приложения.
+            - name: DB_USERNAME
               valueFrom:
                 secretKeyRef:
                   name: gd-app-secrets
-                  key: DB_USER
+                  key: DB_USERNAME
           # Манифест перед kubectl проходит envsubst, а тот заменяет каждую
           # ссылку на переменную окружения (доллар перед именем) значением из
           # среды того, кто запускает kubectl. Поэтому переменные pod'а читаются
@@ -82,7 +84,7 @@ spec:
             - -c
             - |
               if [ -z "$(printenv DB_PORT)" ]; then export PGPORT=5432; else export PGPORT="$(printenv DB_PORT)"; fi
-              until pg_isready -h "$(printenv DB_HOST)" -U "$(printenv DB_USER)"; do
+              until pg_isready -h "$(printenv DB_HOST)" -U "$(printenv DB_USERNAME)"; do
                 echo "Waiting for postgres..."
                 sleep 2
               done

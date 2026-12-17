@@ -27,8 +27,12 @@ from __future__ import annotations
 
 import ast
 import json
+import os
 import re
+import subprocess
+import sys
 from collections.abc import Iterator
+from concurrent.futures import ThreadPoolExecutor
 from pathlib import Path
 from typing import Any
 from urllib.parse import urlparse
@@ -1086,3 +1090,192 @@ def test_helm_toggles_do_not_use_default_filter() -> None:
             ):
                 offenders.append(f"{template.name}:{number}")
     assert offenders == [], f"фильтр default на переключателе: {offenders}"
+
+
+# ── Окружение пода и старт приложения ─────────────────────────────────
+
+# Шаблоны с подами: приложение, воркер, Job миграций.
+_WORKLOAD_TEMPLATES: tuple[str, ...] = (
+    "deployment-app.yaml",
+    "deployment-worker.yaml",
+    "job-migration.yaml",
+)
+
+# Ключи Secret чарта. Шаблон с секретами тест не читает — список задан явно.
+_CHART_SECRET_KEYS: tuple[str, ...] = (
+    "ANTHROPIC_API_KEY",
+    "GD_DATABASE_URL",
+    "GD_REDIS_URL",
+    "GD_TEMPORAL_URL",
+    "OPENAI_API_KEY",
+    "VAULT_TOKEN",
+)
+
+# Учётные данные, обязательные сверх ConfigMap и Secret чарта (раздел
+# «Секреты» в deploy/k8s/README.md). Значения — заглушки из CI: проверяется
+# достаточность и необходимость набора имён, а не значения.
+_CREDENTIALS: dict[str, str] = {
+    "DB_USERNAME": "ci_user",
+    "DB_PASSWORD": "ci_password",
+    "MONGO_USERNAME": "ci_user",
+    "MONGO_PASSWORD": "ci_password",
+    "DADATA_API_KEY": "0" * 32,
+    "SKB_API_KEY": "0" * 32,
+    "SEC_SECRET_KEY": "test_secure_secret_key_with_sufficient_length_xxxxx",
+    "SEC_API_KEY": "test_secure_api_key_with_sufficient_length_xxxxxx",
+    # Требуется только на prod: в профиле jupyter_hub.enabled=true.
+    "JUPYTER_HUB_API_TOKEN": "stub-jupyter-token",
+}
+_CREDENTIALS_BY_PROFILE: dict[str, frozenset[str]] = {
+    "staging": frozenset(_CREDENTIALS) - {"JUPYTER_HUB_API_TOKEN"},
+    "prod": frozenset(_CREDENTIALS),
+}
+_START_CHECK = "import src.backend.infrastructure.workflow.worker"
+
+
+def _hermetic_repo_root(repo: Path, scratch: Path) -> Path:
+    """Корень репозитория без ``.env``: симлинки на все остальные записи.
+
+    ``.env`` разработчика не должен ни закрыть недостающий ключ, ни добавить
+    лишний: иначе проверка окружения чарта зависела бы от машины.
+    """
+    root = scratch / "repo"
+    root.mkdir()
+    for entry in repo.iterdir():
+        if not entry.name.startswith(".env"):
+            (root / entry.name).symlink_to(entry)
+    return root
+
+
+def _chart_environment(root: Path, profile: str, without: str = "") -> dict[str, str]:
+    """Окружение пода: ConfigMap чарта, ключи Secret чарта, учётные данные."""
+    values = _helm_values()
+    env = {
+        "PATH": os.environ["PATH"],
+        "HOME": str(root),
+        "LANG": "C.UTF-8",
+        "PYTHONDONTWRITEBYTECODE": "1",
+        "PYTHONPATH": str(root),
+        "GD_REPO_ROOT": str(root),
+        **values["app"]["env"],
+        **values["app"]["extraEnv"],
+        **dict.fromkeys(_CHART_SECRET_KEYS, "stub"),
+        **{key: _CREDENTIALS[key] for key in _CREDENTIALS_BY_PROFILE[profile]},
+    }
+    return {key: str(value) for key, value in env.items() if key != without}
+
+
+def _start_in_environment(
+    root: Path, env: dict[str, str], code: str
+) -> subprocess.CompletedProcess[str]:
+    return subprocess.run(
+        [sys.executable, "-B", "-c", code],
+        cwd=root,
+        env=env,
+        capture_output=True,
+        text=True,
+        timeout=300,
+        check=False,
+    )
+
+
+@pytest.mark.parametrize("profile", sorted(_CREDENTIALS_BY_PROFILE))
+def test_worker_starts_with_chart_environment(tmp_path: Path, profile: str) -> None:
+    """Окружение чарта с документированными учётными данными достаточно воркеру.
+
+    ConfigMap задаёт адреса, но не учётные данные: ``DatabaseConnectionSettings``
+    требует ``DB_USERNAME`` и ``DB_PASSWORD`` на любом профиле, и ещё часть
+    настроек не имеет значений по умолчанию. Без этих ключей под падает на
+    импорте с ValidationError — CrashLoopBackOff. Каждый ключ списка обязателен:
+    без него импорт ломается.
+    """
+    root = _hermetic_repo_root(PROJECT_ROOT, tmp_path)
+    env = _chart_environment(root, profile)
+    env["APP_PROFILE"] = profile
+    started = _start_in_environment(root, env, _START_CHECK)
+    assert started.returncode == 0, f"{profile}: {started.stderr[-1200:]}"
+
+    with ThreadPoolExecutor(max_workers=len(env)) as pool:
+        broken = list(
+            pool.map(
+                lambda key: (
+                    _start_in_environment(
+                        root,
+                        _chart_environment(root, profile, without=key),
+                        _START_CHECK,
+                    ).returncode
+                ),
+                sorted(_CREDENTIALS_BY_PROFILE[profile]),
+            )
+        )
+    assert all(code != 0 for code in broken), "какой-то ключ списка не обязателен"
+
+
+def test_app_starts_with_chart_environment(tmp_path: Path) -> None:
+    """Фабрика приложения работает на окружении чарта (профиль из values).
+
+    Та же проверка, что у воркера, плюс ``create_app()``: маршрутам и
+    расширениям нужны настройки, которых у воркера нет.
+    """
+    root = _hermetic_repo_root(PROJECT_ROOT, tmp_path)
+    env = _chart_environment(root, _helm_values()["app"]["env"]["APP_PROFILE"])
+    started = _start_in_environment(
+        root,
+        env,
+        "from src.backend.main import create_app; app = create_app(); print('STARTED', len(app.routes))",
+    )
+    assert started.returncode == 0, started.stderr[-1500:]
+    assert "STARTED" in started.stdout
+
+
+def test_readme_lists_required_credentials() -> None:
+    """Каждый обязательный ключ назван в README — оператор узнаёт о нём до запуска."""
+    readme = (K8S_DIR / "README.md").read_text(encoding="utf-8")
+    missing = [key for key in _CREDENTIALS if f"`{key}`" not in readme]
+    assert missing == [], f"в deploy/k8s/README.md нет ключей: {missing}"
+
+
+def test_helm_pods_read_operator_secrets_after_chart_secret() -> None:
+    """Поды читают секреты оператора через ``envFrom`` — после Secret чарта.
+
+    В Secret чарта нет учётных данных БД и внешних систем; значения оператор
+    кладёт в собственный Secret. Позже в ``envFrom`` — выше приоритет.
+    """
+    assert _helm_values()["secrets"]["extraSecrets"], (
+        "без секретов оператора поды не стартуют"
+    )
+    for name in _WORKLOAD_TEMPLATES:
+        text = (HELM_TEMPLATES_DIR / name).read_text(encoding="utf-8")
+        chart_secret = text.index("name: gd-app-secrets")
+        operator_secrets = text.index("range .Values.secrets.extraSecrets")
+        assert chart_secret < operator_secrets, (
+            f"{name}: секреты оператора идут раньше Secret чарта"
+        )
+        env_from = _first_container(_load_helm_yaml(name)[0])["envFrom"]
+        assert [ref["secretRef"]["name"] for ref in env_from if "secretRef" in ref] == [
+            "gd-app-secrets"
+        ], f"{name}: другой набор Secret в envFrom"
+
+
+def test_raw_migration_job_waits_with_app_credentials() -> None:
+    """InitContainer ожидания БД читает тот же ключ, что приложение.
+
+    Имя переменной берётся из ``DatabaseConnectionSettings``: ключ Secret с
+    другим именем (``DB_USER``) приложение не читает.
+    """
+    from src.backend.core.config.database import DatabaseConnectionSettings
+
+    prefix = DatabaseConnectionSettings.model_config["env_prefix"]
+    # Имя переменной для поля — префикс + имя поля в верхнем регистре
+    # (pydantic-settings читает переменные без учёта регистра).
+    assert "username" in DatabaseConnectionSettings.model_fields
+    username = f"{prefix}USERNAME"
+    init = _load_yaml(K8S_DIR / "jobs" / "migration.yaml")[0]["spec"]["template"][
+        "spec"
+    ]["initContainers"][0]
+    from_secret = {
+        item["name"]: item["valueFrom"]["secretKeyRef"]["key"]
+        for item in init["env"]
+        if "secretKeyRef" in item.get("valueFrom", {})
+    }
+    assert from_secret == {username: username}

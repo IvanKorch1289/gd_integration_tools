@@ -43,11 +43,17 @@ spec:
           # относительно WORKDIR и совпадает с deploy/k8s/jobs/migration.yaml
           # (где уже было ``alembic -c alembic.ini upgrade head``).
           command: ["python", "-m", "alembic", "-c", "alembic.ini", "upgrade", "head"]
+          # То же окружение, что и у приложения: миграции читают те же настройки БД
+          # и секреты оператора (secrets.extraSecrets).
           envFrom:
             - configMapRef:
                 name: gd-app-config
             - secretRef:
                 name: gd-app-secrets
+            {{- range .Values.secrets.extraSecrets }}
+            - secretRef:
+                name: {{ . | quote }}
+            {{- end }}
           resources:
             requests:
               cpu: 100m

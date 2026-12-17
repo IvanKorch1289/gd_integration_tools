@@ -179,6 +179,13 @@ secrets:
   vaultToken: ""
   openaiApiKey: ""
   anthropicApiKey: ""
+  # Имена Secret'ов, созданных оператором. Поды читают их через envFrom после
+  # Secret чарта: оттуда приходят учётные данные, которых в чарте нет
+  # (DB_USERNAME, DB_PASSWORD, MONGO_*, DADATA_API_KEY, SKB_API_KEY, SEC_*,
+  # JUPYTER_HUB_API_TOKEN — список по профилям в deploy/k8s/README.md).
+  # Позже в envFrom — выше приоритет: ключ перекрывает одноимённый в Secret чарта.
+  extraSecrets:
+    - gd-app-credentials
 
 # ServiceMonitor (Prometheus Operator CRD). Раньше секции не было — шаблон
 # servicemonitor.yaml обращался к .Values.serviceMonitor.selectorLabels и

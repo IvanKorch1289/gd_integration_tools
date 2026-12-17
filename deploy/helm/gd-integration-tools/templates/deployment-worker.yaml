@@ -72,11 +72,18 @@ spec:
             - name: metrics
               containerPort: {{ .Values.worker.probesPort }}
               protocol: TCP
+          # envFrom по порядку: позже — выше приоритет. Secret чарта — ключи
+          # провайдеров AI и Vault; секреты оператора (secrets.extraSecrets) —
+          # учётные данные БД и внешних систем.
           envFrom:
             - configMapRef:
                 name: gd-app-config
             - secretRef:
                 name: gd-app-secrets
+            {{- range .Values.secrets.extraSecrets }}
+            - secretRef:
+                name: {{ . | quote }}
+            {{- end }}
           resources:
             requests:
               cpu: {{ .Values.worker.resources.requests.cpu }}
