@@ -334,7 +334,7 @@ async def _run_worker(
         await _shutdown_connectors()
         _logger.info("worker shutdown complete")
         try:
-            await _flush_logging()
+            await asyncio.wait_for(_flush_logging(), timeout=10.0)
         except Exception as exc:
             _logger.warning("flush logging failed: %s", exc)
 
