@@ -117,17 +117,22 @@ networkPolicy:
   ingressNamespace: ingress-nginx
   # Namespace Prometheus — ему открыты /metrics приложения и сервер проб воркера.
   prometheusNamespace: monitoring
-  # TCP-порты инфраструктуры, доступные в любом namespace кластера:
-  # PostgreSQL, Redis, Temporal, Vault, OTLP gRPC. Недостающие (Kafka 9092,
-  # MinIO 9000, ClamAV 3310) добавляются по составу стенда.
-  egressPorts: [5432, 6379, 7233, 8200, 4317]
-  # CIDR'ы вне кластера с теми же портами — например, управляемая БД в VPC.
+  # TCP-порты инфраструктуры, доступные в любом namespace кластера. Состав —
+  # бэкенды, включённые в профилях staging/prod: PostgreSQL (5432), Redis
+  # (6379), Temporal (7233), Vault (8200), OTLP gRPC (4317), MongoDB (27017),
+  # RabbitMQ (5672), SMTP (587), JupyterHub (8000), ClickHouse (8123, 9000),
+  # Graylog (9000, TCP), OpenWebUI (3000). Список заменяется целиком:
+  # недостающее (Kafka 9092, ClamAV 3310) добавляйте по составу стенда.
+  egressPorts: [587, 3000, 4317, 5432, 5672, 6379, 7233, 8000, 8123, 8200, 9000, 27017]
+  # CIDR'ы вне кластера с теми же портами и 443 — например, управляемая БД
+  # или S3 в VPC. Частные диапазоны из externalHttps исключены, поэтому
+  # внешние частные сервисы открываются только здесь.
   egressCidrs: []
   # Внешние HTTPS-вызовы: API контрагентов, LLM-провайдеры, webhook'и. Частные
   # диапазоны и metadata-эндпоинт облака исключены.
   externalHttps: true
-  # Pod CIDR'ы узлов, с которых kubelet делает HTTP-пробы. Calico требует
-  # явного разрешения, Cilium пускает host→pod по умолчанию.
+  # CIDR'ы узлов кластера: kubelet делает HTTP-пробы с IP узла, а не с IP пода.
+  # Calico требует явного разрешения, Cilium пускает host→pod по умолчанию.
   probeSourceCIDRs: []
 
 pdb:

@@ -504,6 +504,17 @@ def test_helm_networkpolicy_covers_worker_and_prometheus() -> None:
         f"Prometheus пускается только на {sorted(ports, key=str)}"
     )
 
+    ingress_rules = [
+        rule
+        for rule in _policy_rules(policy, "ingress")
+        if values["networkPolicy"]["ingressNamespace"] in _rule_peer_label_values(rule)
+    ]
+    assert ingress_rules, "нет ingress-правила для контроллера ingress"
+    exposed = set().union(*(_rule_ports(rule) for rule in ingress_rules))
+    assert exposed == {("TCP", app_port)}, (
+        f"контроллеру ingress открыты порты {sorted(exposed, key=str)}"
+    )
+
 
 def test_helm_networkpolicy_egress_matches_configured_backends() -> None:
     """Порты, куда обращается конфигурация, открыты на выход."""
@@ -513,6 +524,81 @@ def test_helm_networkpolicy_egress_matches_configured_backends() -> None:
         assert int(env[key]) in ports, f"{key}={env[key]} закрыт NetworkPolicy"
     for key in ("OTEL_EXPORTER_OTLP_ENDPOINT", "VAULT_ADDR"):
         assert _url_port(env[key]) in ports, f"порт {key} ({env[key]}) закрыт"
+
+
+# Секции YAML-профиля с парой host/port: секция → (ключ порта, переменная
+# app.env, которая порт переопределяет; None — порт берётся из YAML).
+_PROFILE_ENDPOINTS: dict[str, tuple[str, str | None]] = {
+    "database": ("port", "DB_PORT"),
+    "redis": ("port", "REDIS_PORT"),
+    "mongo": ("port", None),
+    "queue": ("port", None),
+    "clickhouse": ("port", None),
+    "mail": ("port", None),
+    "log": ("port", None),
+}
+# Адреса-URL в профиле, чей порт должен быть открыт.
+_PROFILE_URLS: tuple[str, ...] = ("jupyter_hub.base_url", "open_webui.base_url")
+
+
+def _merged_profile(profile: str) -> dict[str, Any]:
+    """``base.yml`` с наложением профиля — как читает ``config_loader``."""
+
+    def merge(base: Any, overlay: Any) -> Any:
+        if isinstance(base, dict) and isinstance(overlay, dict):
+            return {**base, **{k: merge(base.get(k), v) for k, v in overlay.items()}}
+        return overlay
+
+    root = PROJECT_ROOT / "config_profiles"
+    merged = yaml.safe_load((root / "base.yml").read_text(encoding="utf-8"))
+    return merge(
+        merged, yaml.safe_load((root / f"{profile}.yml").read_text(encoding="utf-8"))
+    )
+
+
+def test_helm_networkpolicy_covers_profile_backends() -> None:
+    """Каждый включённый бэкенд профиля ``APP_PROFILE`` достижим через политику.
+
+    ``egressPorts`` сверяется с YAML-профилем: секция с ``enabled: true`` и
+    закрытым портом означала бы, что интеграция включена, а соединения
+    отклоняются.
+    """
+    values = _helm_values()
+    env = values["app"]["env"]
+    profile = env["APP_PROFILE"]
+    allowed = set(values["networkPolicy"]["egressPorts"])
+    if values["networkPolicy"]["externalHttps"]:
+        allowed.add(443)
+    merged = _merged_profile(profile)
+    blocked = []
+    for section, (port_key, env_key) in _PROFILE_ENDPOINTS.items():
+        node = merged.get(section) or {}
+        if node.get("enabled") is False:
+            continue
+        port = int(env[env_key]) if env_key else int(node[port_key])
+        if port not in allowed:
+            blocked.append(f"{section}:{port}")
+    for dotted in _PROFILE_URLS:
+        node: Any = merged
+        for part in dotted.split("."):
+            node = (node or {}).get(part)
+        if node and _url_port(str(node)) not in allowed:
+            blocked.append(f"{dotted}:{_url_port(str(node))}")
+    assert blocked == [], (
+        f"включённые бэкенды профиля {profile} закрыты NetworkPolicy: {blocked}"
+    )
+
+
+def test_helm_egress_to_external_cidrs_allows_https() -> None:
+    """Правило ``egressCidrs`` открывает и 443.
+
+    Частные диапазоны исключены из правила ``externalHttps``: сервис в VPC,
+    слушающий HTTPS, иначе недостижим.
+    """
+    text = (HELM_TEMPLATES_DIR / "networkpolicy.yaml").read_text(encoding="utf-8")
+    block = text[text.index("range .Values.networkPolicy.egressCidrs") :]
+    block = block[: block.index("if .Values.networkPolicy.externalHttps")]
+    assert "port: 443" in block
 
 
 def test_raw_networkpolicy_selects_only_platform_pods() -> None:

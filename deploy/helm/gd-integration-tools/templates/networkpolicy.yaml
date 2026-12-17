@@ -67,7 +67,8 @@ spec:
           port: {{ . }}
         {{- end }}
     {{- range .Values.networkPolicy.egressCidrs }}
-    # Инфраструктура вне кластера (например, управляемая БД в VPC).
+    # Инфраструктура вне кластера (например, управляемая БД или S3 в VPC).
+    # Порт 443 — тоже: частные диапазоны исключены из правила externalHttps.
     - to:
         - ipBlock:
             cidr: {{ . }}
@@ -76,6 +77,8 @@ spec:
         - protocol: TCP
           port: {{ . }}
         {{- end }}
+        - protocol: TCP
+          port: 443
     {{- end }}
     {{- if .Values.networkPolicy.externalHttps }}
     # Внешние HTTPS-вызовы: API контрагентов, LLM-провайдеры, webhook'и. Частные
