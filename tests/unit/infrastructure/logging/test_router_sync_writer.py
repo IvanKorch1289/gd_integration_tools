@@ -24,6 +24,7 @@ from unittest.mock import patch
 
 import pytest
 
+from src.backend.core.config.profile import AppProfileChoices
 from src.backend.core.interfaces.log_sink import LogSink
 from src.backend.infrastructure.logging import router
 from src.backend.infrastructure.logging.router import (
@@ -182,3 +183,25 @@ class TestSyncWriterUsesRouterAtEnqueueTime:
 
         assert [record["event"] for record in old_sink.records] == ["before-reset"]
         assert new_sink.records == []
+
+
+@pytest.mark.unit
+class TestSyncDispatchWithBatchingRouter:
+    """Sync-запись доходит до sink'а и через batching-роутер (staging, prod).
+
+    Дефект: writer вызывал ``dispatch`` в одноразовом ``asyncio.run``.
+    Batching-роутер лишь ставил запись в свою очередь и создавал задачу слива
+    в текущем loop, а loop закрывался — запись пропадала.
+    """
+
+    def test_sync_record_reaches_sink_through_batching_router(self) -> None:
+        sink = _RecordingSink()
+        configure_router([sink], profile=AppProfileChoices.prod)
+        try:
+            route_to_sinks(None, "info", {"event": "sync.prod"})
+            deadline = time.monotonic() + 2.0
+            while not sink.records and time.monotonic() < deadline:
+                time.sleep(0.01)
+            assert [record["event"] for record in sink.records] == ["sync.prod"]
+        finally:
+            reset_router()

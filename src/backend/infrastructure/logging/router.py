@@ -97,6 +97,11 @@ def _sync_writer_loop() -> None:
     Диспатч выполняется в отдельном event loop (как и раньше — поток на
     запись), но поток теперь ОДИН на все записи. ``None`` в очереди —
     sentinel остановки writer'а.
+
+    Batching-роутер обходится: он лишь ставит запись в свою очередь и создаёт
+    задачу слива в текущем loop, а этот loop живёт один вызов — запись
+    пропадала. Sync-записи идут сразу в sink-и; батчинг нужен горячему пути
+    внутри работающего loop.
     """
     while True:
         item = _sync_queue.get()
@@ -104,7 +109,7 @@ def _sync_writer_loop() -> None:
             if item is None:
                 return
             router, record = item
-            asyncio.run(router.dispatch(record))
+            asyncio.run(getattr(router, "inner", router).dispatch(record))
         except Exception:
             _INTERNAL_LOG.exception("sync log dispatch failed")
         finally:
