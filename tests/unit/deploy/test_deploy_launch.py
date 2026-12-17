@@ -1406,7 +1406,48 @@ def test_app_port_is_a_real_setting() -> None:
     assert {f"{prefix}PORT", f"{prefix}HOST"} <= set(raw_data)
 
 
-# ── Томa подов ─────────────────────────────────────────────────────────
+# ── Процессы и тома подов ─────────────────────────────────────────────
+
+_WORKER_DEPLOYMENTS: tuple[tuple[str, str], ...] = (
+    ("helm", "deployment-worker.yaml"),
+    ("k8s", "deployment-worker.yaml"),
+)
+_DOCKERFILE = PROJECT_ROOT / "ops" / "compose" / "Dockerfile"
+
+
+def _image_init_process() -> list[str]:
+    """Часть ENTRYPOINT образа до интерпретатора — init-процесс и его разделитель."""
+    for line in _DOCKERFILE.read_text(encoding="utf-8").splitlines():
+        if not line.startswith("ENTRYPOINT"):
+            continue
+        entry = re.findall(r'"([^"]+)"', line)
+        return entry[: entry.index("python")]
+    raise AssertionError("в Dockerfile нет ENTRYPOINT")
+
+
+def test_worker_runs_under_image_init_process() -> None:
+    """Воркер запускается через init-процесс образа (tini), как ENTRYPOINT.
+
+    ``command`` в K8s заменяет ENTRYPOINT целиком. Без tini воркер — PID 1 без
+    reaper'а, хотя ScriptRunner и RPA порождают дочерние процессы: зомби
+    копятся до перезапуска пода.
+    """
+    init = _image_init_process()
+    assert len(init) == 2, init
+    for origin, name in _WORKER_DEPLOYMENTS:
+        text = (
+            HELM_TEMPLATES_DIR / name if origin == "helm" else K8S_DIR / name
+        ).read_text(encoding="utf-8")
+        if origin == "helm":
+            container = _first_container(_load_helm_yaml(name)[0])
+        else:
+            container = _first_container(_load_yaml(K8S_DIR / name)[0])
+        assert _effective_command(container)[: len(init)] == init, (
+            f"{origin}: воркер запущен без {init[0]}"
+        )
+        assert "ops/compose/Dockerfile" in text, (
+            f"{origin}: не сказано, что init-процесс повторяет ENTRYPOINT образа"
+        )
 
 
 def test_helm_extra_volumes_are_wired_into_pods() -> None:

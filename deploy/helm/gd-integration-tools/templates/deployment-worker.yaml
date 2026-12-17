@@ -55,13 +55,15 @@ spec:
         - name: worker
           image: {{ include "gd-integration-tools.image" . }}
           imagePullPolicy: {{ .Values.image.pullPolicy }}
-          # CLI воркера (Typer) требует подкоманду: без неё печатает
-          # «Missing command» и выходит с кодом 2 — pod уходит в
-          # CrashLoopBackOff. command в K8s заменяет ENTRYPOINT образа
-          # целиком, поэтому CMD ["run"] образа (ops/compose/Dockerfile) здесь
-          # не применяется. Форма как в ops/compose: entrypoint — модуль,
-          # command — run. Соответствует deploy/k8s/deployment-worker.yaml.
+          # command в K8s заменяет ENTRYPOINT образа целиком, поэтому здесь
+          # повторён его init-процесс — tini из ops/compose/Dockerfile: воркер
+          # остаётся PID 1 с reaper'ом для дочерних процессов (ScriptRunner,
+          # RPA). Подкоманда run обязательна: без неё CLI (Typer) печатает
+          # «Missing command» и выходит с кодом 2 — CrashLoopBackOff.
+          # Соответствует deploy/k8s/deployment-worker.yaml.
           command:
+            - /usr/bin/tini
+            - --
             - python
             - -m
             - src.backend.infrastructure.workflow.worker
