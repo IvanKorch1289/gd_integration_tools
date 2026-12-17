@@ -8,26 +8,18 @@ metadata:
     app.kubernetes.io/component: config
 data:
   APP_PROFILE: {{ .Values.app.env.APP_PROFILE | quote }}
-  APP_ENV: {{ .Values.app.env.APP_ENV | quote }}
+  APP_ENVIRONMENT: {{ .Values.app.env.APP_ENVIRONMENT | quote }}
   LOG_LEVEL: {{ .Values.app.env.LOG_LEVEL | quote }}
-  LOG_FORMAT: {{ .Values.app.env.LOG_FORMAT | quote }}
   DB_HOST: {{ .Values.app.env.DB_HOST | quote }}
   DB_PORT: {{ .Values.app.env.DB_PORT | quote }}
   DB_NAME: {{ .Values.app.env.DB_NAME | quote }}
   REDIS_HOST: {{ .Values.app.env.REDIS_HOST | quote }}
   REDIS_PORT: {{ .Values.app.env.REDIS_PORT | quote }}
-  TEMPORAL_HOST: {{ .Values.app.env.TEMPORAL_HOST | quote }}
-  TEMPORAL_PORT: {{ .Values.app.env.TEMPORAL_PORT | quote }}
-  TEMPORAL_NAMESPACE: {{ .Values.app.env.TEMPORAL_NAMESPACE | quote }}
+  APP_HOST: {{ .Values.app.env.APP_HOST | quote }}
+  APP_PORT: {{ .Values.app.env.APP_PORT | quote }}
   OTEL_EXPORTER_OTLP_ENDPOINT: {{ .Values.app.env.OTEL_EXPORTER_OTLP_ENDPOINT | quote }}
   OTEL_SERVICE_NAME: {{ .Values.app.env.OTEL_SERVICE_NAME | quote }}
   VAULT_ADDR: {{ .Values.app.env.VAULT_ADDR | quote }}
-  GRANIAN_WORKERS: {{ .Values.app.env.GRANIAN_WORKERS | quote }}
-  GRANIAN_THREADS: {{ .Values.app.env.GRANIAN_THREADS | quote }}
-  GRANIAN_HOST: {{ .Values.app.env.GRANIAN_HOST | quote }}
-  GRANIAN_PORT: {{ .Values.app.env.GRANIAN_PORT | quote }}
-  ROUTES_CAPABILITY_GATE_STRICT: {{ .Values.app.env.ROUTES_CAPABILITY_GATE_STRICT | quote }}
-  CONFIG_VALIDATOR_ENABLED: {{ .Values.app.env.CONFIG_VALIDATOR_ENABLED | quote }}
   # Дополнительные переменные (app.extraEnv) — например, Sentinel-режим Redis.
 {{- range $key, $_ := .Values.app.extraEnv }}
   {{- if hasKey $.Values.app.env $key }}

@@ -22,7 +22,7 @@ spec:
               kubernetes.io/metadata.name: {{ .Values.networkPolicy.ingressNamespace }}
       ports:
         - protocol: TCP
-          port: {{ .Values.app.env.GRANIAN_PORT }}
+          port: {{ .Values.app.env.APP_PORT }}
     # Prometheus: /metrics приложения и сервер проб воркера.
     - from:
         - namespaceSelector:
@@ -30,7 +30,7 @@ spec:
               kubernetes.io/metadata.name: {{ .Values.networkPolicy.prometheusNamespace }}
       ports:
         - protocol: TCP
-          port: {{ .Values.app.env.GRANIAN_PORT }}
+          port: {{ .Values.app.env.APP_PORT }}
         - protocol: TCP
           port: {{ .Values.worker.probesPort }}
     {{- range .Values.networkPolicy.probeSourceCIDRs }}
@@ -40,7 +40,7 @@ spec:
             cidr: {{ . }}
       ports:
         - protocol: TCP
-          port: {{ $.Values.app.env.GRANIAN_PORT }}
+          port: {{ $.Values.app.env.APP_PORT }}
         - protocol: TCP
           port: {{ $.Values.worker.probesPort }}
     {{- end }}

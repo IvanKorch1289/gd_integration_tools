@@ -83,11 +83,6 @@ spec:
                 name: gd-app-config
             - secretRef:
                 name: gd-app-secrets
-          env:
-            - name: GD_ROLE
-              value: "workflow-worker"
-            - name: TEMPORAL_TASK_QUEUE
-              value: "gd-default"
           resources:
             requests:
               cpu: "1"

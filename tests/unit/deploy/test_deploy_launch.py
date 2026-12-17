@@ -494,7 +494,7 @@ def test_helm_networkpolicy_covers_worker_and_prometheus() -> None:
         not in policy["spec"]["podSelector"]["matchLabels"]
     ), "селектор по component оставляет воркера без политики"
 
-    app_port = int(values["app"]["env"]["GRANIAN_PORT"])
+    app_port = int(values["app"]["env"]["APP_PORT"])
     probes_port = values["worker"]["probesPort"]
     scrape_rules = [
         rule
@@ -524,7 +524,7 @@ def test_helm_networkpolicy_egress_matches_configured_backends() -> None:
     """Порты, куда обращается конфигурация, открыты на выход."""
     env = _helm_values()["app"]["env"]
     ports = set(_helm_values()["networkPolicy"]["egressPorts"])
-    for key in ("DB_PORT", "REDIS_PORT", "TEMPORAL_PORT"):
+    for key in ("DB_PORT", "REDIS_PORT"):
         assert int(env[key]) in ports, f"{key}={env[key]} закрыт NetworkPolicy"
     for key in ("OTEL_EXPORTER_OTLP_ENDPOINT", "VAULT_ADDR"):
         assert _url_port(env[key]) in ports, f"порт {key} ({env[key]}) закрыт"
@@ -629,7 +629,7 @@ def test_raw_networkpolicy_egress_matches_configured_backends() -> None:
         for rule in _policy_rules(policy, "egress")
         for _, port in _rule_ports(rule)
     }
-    for key in ("DB_PORT", "REDIS_PORT", "TEMPORAL_PORT", "WAF_CLAMAV_PORT"):
+    for key in ("DB_PORT", "REDIS_PORT", "WAF_CLAMAV_PORT"):
         assert int(data[key]) in ports, f"{key}={data[key]} закрыт NetworkPolicy"
     for key in (
         "OTEL_EXPORTER_OTLP_ENDPOINT",
@@ -656,7 +656,7 @@ def test_raw_networkpolicy_prometheus_reaches_metrics_ports() -> None:
                     ports.update(port for _, port in _rule_ports(rule))
         return ports
 
-    assert int(configmap["GRANIAN_PORT"]) in prometheus_ports("app"), (
+    assert int(configmap["APP_PORT"]) in prometheus_ports("app"), (
         "Prometheus не допущен к /metrics приложения"
     )
     assert RAW_WORKER_PROBES_PORT in prometheus_ports("workflow-worker"), (
@@ -741,7 +741,7 @@ def test_metrics_services_target_listening_ports() -> None:
                 _load_helm_yaml("deployment-app.yaml")[0],
                 _load_helm_yaml("deployment-worker.yaml")[0],
             ],
-            (int(values["app"]["env"]["GRANIAN_PORT"]), values["worker"]["probesPort"]),
+            (int(values["app"]["env"]["APP_PORT"]), values["worker"]["probesPort"]),
         ),
         (
             "k8s",
@@ -750,7 +750,7 @@ def test_metrics_services_target_listening_ports() -> None:
                 _load_yaml(K8S_DIR / "deployment-app.yaml")[0],
                 _load_yaml(K8S_DIR / "deployment-worker.yaml")[0],
             ],
-            (int(raw_configmap["GRANIAN_PORT"]), RAW_WORKER_PROBES_PORT),
+            (int(raw_configmap["APP_PORT"]), RAW_WORKER_PROBES_PORT),
         ),
     )
     for origin, services, deployments, expected in suites:
@@ -1321,3 +1321,81 @@ def test_raw_migration_job_waits_with_app_credentials() -> None:
         if "secretKeyRef" in item.get("valueFrom", {})
     }
     assert from_secret == {username: username}
+
+
+# ── Переменные окружения ───────────────────────────────────────────────
+
+# Переменные ConfigMap, которые читают не классы настроек, а код приложения
+# и библиотеки: имя → файл, где оно читается.
+_NON_SETTINGS_VARIABLES: dict[str, str] = {
+    "APP_PROFILE": "src/backend/core/config/profile.py",
+    "OTEL_EXPORTER_OTLP_ENDPOINT": "src/backend/infrastructure/observability/otel_auto.py",
+    "OTEL_SERVICE_NAME": "src/backend/infrastructure/observability/otel_auto.py",
+}
+
+
+def test_configmap_variables_are_read_by_the_application() -> None:
+    """Каждая переменная окружения пода читается приложением.
+
+    Имя переменной — префикс класса настроек плюс имя поля (список собирает
+    ``tools/check_env_example.py``). Переменная с чужим именем молча
+    игнорируется: чарт задавал ``GRANIAN_PORT``, ``TEMPORAL_HOST`` и
+    ``ROUTES_CAPABILITY_GATE_STRICT``, которых приложение не читает, а адрес
+    и порт приложения (``APP_HOST``, ``APP_PORT``) не задавал вовсе.
+    """
+    from tools.check_env_example import collect_expected_env_vars
+
+    expected = collect_expected_env_vars(
+        PROJECT_ROOT / "src" / "backend" / "core" / "config"
+    )
+    for name, source in _NON_SETTINGS_VARIABLES.items():
+        assert name not in expected, (
+            f"{name} теперь есть в настройках — уберите из списка"
+        )
+        assert name in (PROJECT_ROOT / source).read_text(encoding="utf-8"), (
+            f"{name}: в {source} нет чтения этой переменной"
+        )
+    declared = set(_NON_SETTINGS_VARIABLES)
+
+    # Что реально попадает в ConfigMap: у чарта — рендер шаблона (values могут
+    # содержать ключи для других шаблонов), у raw — файл.
+    helm_env = set(_load_helm_yaml("configmap.yaml")[0]["data"])
+    raw_data = _load_yaml(K8S_DIR / "configmap.yaml")[0]["data"]
+    for origin, keys in (("helm", helm_env), ("k8s", set(raw_data))):
+        unread = sorted(keys - expected - declared)
+        assert unread == [], (
+            f"{origin}: переменные, которых приложение не читает: {unread}"
+        )
+
+    # Переменные уровня pod в raw-манифестах — тот же критерий.
+    for name in (
+        "deployment-app.yaml",
+        "deployment-worker.yaml",
+        "jobs/migration.yaml",
+    ):
+        pod = _load_yaml(K8S_DIR / name)[0]["spec"]["template"]["spec"]
+        containers = pod.get("initContainers", []) + pod["containers"]
+        names = {
+            item["name"]
+            for container in containers
+            for item in container.get("env", [])
+        }
+        unread = sorted(names - expected - declared)
+        assert unread == [], (
+            f"k8s/{name}: переменные, которых приложение не читает: {unread}"
+        )
+
+
+def test_app_port_is_a_real_setting() -> None:
+    """Порт приложения задаёт ``APP_PORT`` — настройка, которую читает сервер.
+
+    ``containerPort``, Service и NetworkPolicy строятся из того же значения
+    values, поэтому смена порта меняет его и для сервера, и для k8s.
+    """
+    from src.backend.core.config.base.app_base import AppBaseSettings
+
+    prefix = AppBaseSettings.model_config["env_prefix"]
+    assert {"host", "port"} <= set(AppBaseSettings.model_fields)
+    assert _helm_values()["app"]["env"]["APP_PORT"]
+    raw_data = _load_yaml(K8S_DIR / "configmap.yaml")[0]["data"]
+    assert {f"{prefix}PORT", f"{prefix}HOST"} <= set(raw_data)

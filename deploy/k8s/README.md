@@ -49,7 +49,7 @@ helm upgrade --install gd deploy/helm/gd-integration-tools \
 | `image.tag` | Тег опубликованного образа (`sha-<commit>` из `image.yml`). Без него рендер падает с подсказкой. |
 | `image.pullSecrets` | Secret'ы для pull из приватного registry; пусто для публичного. |
 | `secrets.*` | `VAULT_TOKEN`, `OPENAI_API_KEY`, `ANTHROPIC_API_KEY`. При `secrets.allowPlaceholders=false` (по умолчанию) рендер требует реальные значения — передавать из хранилища секретов, не коммитить. |
-| `app.env.*` | Адреса PostgreSQL, Redis, Temporal, Vault, OTLP — по составу стенда. |
+| `app.env.*` | Адреса PostgreSQL, Redis, Vault, OTLP, среда (`APP_ENVIRONMENT`) и адрес сервера (`APP_HOST`, `APP_PORT`) — по составу стенда. Каждая переменная читается приложением: имя — префикс класса настроек плюс имя поля. |
 | `networkPolicy.*` | см. ниже. |
 
 ### Секреты
@@ -119,6 +119,11 @@ kubectl -n gd-integration create secret generic gd-app-credentials \
   keep` — `helm uninstall` его не удалит.
 * **ServiceAccount.** Если релиз уже установлен со старым чартом, первый
   upgrade делайте с `--set app.serviceAccount.create=true`.
+* **Temporal.** Воркер чарта (`worker run`) выполняет workflow через pg-runner
+  (`DurableWorkflowRunner`); Temporal-путь приложения выключен флагом
+  `workflow_use_temporal` и адресует Temporal кодом (`localhost:7233`) — через
+  переменные окружения адрес не задаётся. Порт 7233 в `egressPorts` оставлен
+  на случай включения Temporal.
 * **HPA воркера** масштабирует по внешней метрике `temporal_task_queue_depth`
   (источник `External`) — нужен Prometheus Adapter (или другой
   источник external metrics), который её отдаёт. Без адаптера HPA сообщает

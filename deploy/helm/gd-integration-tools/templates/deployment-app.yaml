@@ -58,7 +58,7 @@ spec:
           ports:
             # /metrics отдаёт Granian на порту API — отдельного порта метрик нет.
             - name: http
-              containerPort: {{ .Values.app.env.GRANIAN_PORT }}
+              containerPort: {{ .Values.app.env.APP_PORT }}
               protocol: TCP
           # envFrom по порядку: позже — выше приоритет. Secret чарта — ключи
           # провайдеров AI и Vault; секреты оператора (secrets.extraSecrets) —
