@@ -366,6 +366,28 @@ async def _print_status() -> None:
     typer.echo(f"  {'total':<12} {total}")
 
 
+def _init_logging(log_level: str | None) -> None:
+    """Настраивает логирование воркера тем же стеком, что приложение.
+
+    Sink-и берутся из профиля запуска: stdout (JSON), Graylog, файл. Без этого
+    записи воркера шли только в stderr обычным текстом. ``log_level`` задаёт
+    уровень, ``None`` — уровень из настроек. Если стек настроить не удалось,
+    остаётся вывод в stderr через ``basicConfig``.
+    """
+    logging.basicConfig(
+        level=(log_level or "INFO").upper(),
+        format="%(asctime)s %(levelname)s %(name)s: %(message)s",
+    )
+    try:
+        from src.backend.infrastructure.logging.factory import init_application_logging
+
+        init_application_logging(level=log_level)
+    except Exception as exc:
+        _logger.warning(
+            "init_application_logging failed: %s — воркер продолжает с basicConfig", exc
+        )
+
+
 # ── Typer команды ─────────────────────────────────────────────────────
 
 
@@ -392,13 +414,14 @@ def run(  # type: ignore[no-untyped-def]
     probes_port: int = typer.Option(
         9100, "--probes-port", help="Порт HTTP-сервера K8s probes + /metrics."
     ),
-    log_level: str = typer.Option("INFO", "--log-level", help="Python logging level."),
+    log_level: str | None = typer.Option(
+        None,
+        "--log-level",
+        help="Уровень логирования (DEBUG, INFO, ...). По умолчанию — из настроек.",
+    ),
 ):
     """Запускает worker forever до SIGTERM/SIGINT."""
-    logging.basicConfig(
-        level=log_level.upper(),
-        format="%(asctime)s %(levelname)s %(name)s: %(message)s",
-    )
+    _init_logging(log_level)
     resolved_worker_id = (
         worker_id
         or os.environ.get("WORKFLOW_WORKER_ID")
@@ -449,7 +472,7 @@ def drain():
 
 
 def main() -> None:
-    """Console-script entry-point: ``python -m src.backend.infrastructure.workflow.worker``."""
+    """Console-script entry-point: ``python -m src.backend.infrastructure.workflow.worker run``."""
     app()
 
 

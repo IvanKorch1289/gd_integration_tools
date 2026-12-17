@@ -14,6 +14,7 @@ from typer.testing import CliRunner
 from src.backend.infrastructure.workflow.worker import (
     NoOpStepExecutor,
     _bootstrap,
+    _init_logging,
     _readiness_check,
     _resolve_executor,
     _resolve_listener_dsn,
@@ -466,7 +467,12 @@ async def test_run_worker_probes_default_to_loopback() -> None:
 
 
 def test_cli_run() -> None:
-    with patch("src.backend.infrastructure.workflow.worker.asyncio.run") as mock_run:
+    with (
+        patch("src.backend.infrastructure.workflow.worker.asyncio.run") as mock_run,
+        patch(
+            "src.backend.infrastructure.workflow.worker._init_logging"
+        ) as init_logging,
+    ):
         result = runner.invoke(
             app,
             [
@@ -482,6 +488,39 @@ def test_cli_run() -> None:
         )
         assert result.exit_code == 0
         mock_run.assert_called_once()
+    init_logging.assert_called_once_with(None)
+
+
+def test_cli_run_passes_log_level() -> None:
+    """``--log-level`` задаёт уровень; без него — уровень из настроек."""
+    with (
+        patch("src.backend.infrastructure.workflow.worker.asyncio.run"),
+        patch("src.backend.infrastructure.workflow.worker._run_worker"),
+        patch(
+            "src.backend.infrastructure.workflow.worker._init_logging"
+        ) as init_logging,
+    ):
+        result = runner.invoke(app, ["run", "--log-level", "DEBUG"])
+    assert result.exit_code == 0
+    init_logging.assert_called_once_with("DEBUG")
+
+
+def test_init_logging_uses_profile_sinks() -> None:
+    """Логи воркера идут в sink-и профиля (stdout, Graylog, файл), как у приложения."""
+    with patch(
+        "src.backend.infrastructure.logging.factory.init_application_logging"
+    ) as init_application_logging:
+        _init_logging("DEBUG")
+    init_application_logging.assert_called_once_with(level="DEBUG")
+
+
+def test_init_logging_survives_logging_stack_failure() -> None:
+    """Если стек логирования не поднялся, воркер продолжает с basicConfig."""
+    with patch(
+        "src.backend.infrastructure.logging.factory.init_application_logging",
+        side_effect=RuntimeError("boom"),
+    ):
+        _init_logging(None)
 
 
 def test_cli_without_subcommand_does_not_start_worker() -> None:
@@ -502,6 +541,7 @@ def test_cli_run_passes_probes_host() -> None:
     with (
         patch("src.backend.infrastructure.workflow.worker.asyncio.run"),
         patch("src.backend.infrastructure.workflow.worker._run_worker") as run_worker,
+        patch("src.backend.infrastructure.workflow.worker._init_logging"),
     ):
         result = runner.invoke(app, ["run", "--probes-host", "0.0.0.0"])
     assert result.exit_code == 0
