@@ -5,7 +5,9 @@
 
 * ConfigMap задаёт профиль приложения — без него приложение стартует на
   ``dev`` (``core/config/profile.py``);
-* воркер запускается с подкомандой ``run`` — без неё CLI выходит с кодом 2.
+* воркер запускается с подкомандой ``run`` — без неё CLI выходит с кодом 2;
+* ключи-переключатели ``values.yaml`` работают — мёртвый ключ создаёт
+  иллюзию, что ресурс можно выключить.
 
 Шаблоны Helm разбираются офлайн (без Helm CLI): Go-template директивы
 вырезаются регулярным выражением, поэтому проверяются статическая структура
@@ -16,6 +18,7 @@ from __future__ import annotations
 
 import ast
 import re
+from collections.abc import Iterator
 from pathlib import Path
 from typing import Any
 
@@ -131,3 +134,110 @@ def test_worker_is_started_with_run_subcommand() -> None:
         effective = _effective_command(container)
         tail = effective[effective.index(WORKER_MODULE) + 1 :]
         assert tail and tail[0] == "run", f"{origin}: нет подкоманды run: {effective}"
+
+
+# Ресурс целиком зависит от переключателя: шаблон обязан начинаться условием
+# (после ведущих комментариев) и заканчиваться ``{{- end }}`` — иначе
+# «выключенный» ресурс всё равно попадает в рендер.
+TOGGLED_TEMPLATES: dict[str, str] = {
+    "ingress.enabled": "ingress.yaml",
+    "networkPolicy.enabled": "networkpolicy.yaml",
+    "pdb.enabled": "pdb.yaml",
+    "hpa.app.enabled": "hpa-app.yaml",
+    "hpa.worker.enabled": "hpa-worker.yaml",
+    "migration.enabled": "job-migration.yaml",
+}
+
+_GUARD_START = re.compile(
+    r"(?:\s*#[^\n]*\n)*\s*\{\{-?\s*if\s+\.Values\.(?P<path>[A-Za-z0-9_.]+)"
+)
+
+
+def _toggle_paths(node: Any, prefix: str = "") -> Iterator[str]:
+    """Пути ``a.b.enabled`` / ``a.b.create`` с булевым значением."""
+    if not isinstance(node, dict):
+        return
+    for key, value in node.items():
+        path = f"{prefix}.{key}" if prefix else str(key)
+        if isinstance(value, dict):
+            yield from _toggle_paths(value, path)
+        elif key in {"enabled", "create"} and isinstance(value, bool):
+            yield path
+
+
+def _template_value_paths() -> set[str]:
+    """Все ``.Values.a.b`` из шаблонов чарта."""
+    found: set[str] = set()
+    for template in sorted(HELM_TEMPLATES_DIR.glob("*.yaml")):
+        found.update(
+            re.findall(
+                r"\.Values\.([A-Za-z_][A-Za-z0-9_.]*)",
+                template.read_text(encoding="utf-8"),
+            )
+        )
+    return found
+
+
+def test_helm_toggle_keys_are_honored_or_declared() -> None:
+    """Каждый ``*.enabled``/``*.create`` в values читается шаблоном."""
+    referenced = _template_value_paths()
+    unhonored = set(_toggle_paths(_helm_values())) - referenced
+    # namespace.create не используется: honoring ``false`` заставил бы Helm 3 при
+    # upgrade удалить Namespace, исчезнувший из релиза, — вместе со всеми
+    # ресурсами в нём (PostgreSQL, Redis, Temporal в том же namespace).
+    assert unhonored == {"namespace.create", "app.serviceAccount.create"}, (
+        f"мёртвые переключатели в values: {sorted(unhonored)}"
+    )
+
+
+def test_helm_toggles_guard_whole_template() -> None:
+    """Переключатель оберегает ресурс целиком, а не часть шаблона."""
+    for path, name in TOGGLED_TEMPLATES.items():
+        text = (HELM_TEMPLATES_DIR / name).read_text(encoding="utf-8")
+        match = _GUARD_START.match(text)
+        assert match and match["path"] == path, (
+            f"{name}: не начинается условием по {path}"
+        )
+        assert text.rstrip().endswith("{{- end }}"), f"{name}: условие не закрыто"
+
+
+def test_hpa_enabled_deployments_leave_replicas_to_autoscaler() -> None:
+    """При включённом HPA ``replicas`` рендерится только на первом install.
+
+    Иначе каждый ``helm upgrade`` сбрасывает число реплик до values, и HPA
+    вынужден масштабировать заново.
+    """
+    for name, toggle in (
+        ("deployment-app.yaml", "hpa.app.enabled"),
+        ("deployment-worker.yaml", "hpa.worker.enabled"),
+    ):
+        lines = (HELM_TEMPLATES_DIR / name).read_text(encoding="utf-8").splitlines()
+        index = next(
+            i for i, line in enumerate(lines) if line.startswith("  replicas:")
+        )
+        guard = f"  {{{{- if or (not .Values.{toggle}) .Release.IsInstall }}}}"
+        assert lines[index - 1] == guard, f"{name}: перед replicas нет условия HPA"
+        assert lines[index + 1] == "  {{- end }}", f"{name}: условие HPA не закрыто"
+
+
+def test_helm_migration_job_is_bounded_and_switchable() -> None:
+    """Job миграций включается ``migration.enabled`` и ограничен по времени."""
+    raw = (HELM_TEMPLATES_DIR / "job-migration.yaml").read_text(encoding="utf-8")
+    assert ".Values.migration.timeout" in raw
+    job = _load_helm_yaml("job-migration.yaml")[0]
+    assert "activeDeadlineSeconds" in job["spec"], (
+        "у Job миграций нет activeDeadlineSeconds"
+    )
+
+
+def test_prometheusrule_values_define_selector_labels() -> None:
+    """``prometheusRule.selectorLabels`` есть в values и совпадает с ServiceMonitor.
+
+    Шаблон читает ``.Values.prometheusRule.selectorLabels.release``: без ключа
+    в values включение правила падает с nil pointer.
+    """
+    values = _helm_values()
+    assert (
+        values["prometheusRule"]["selectorLabels"]["release"]
+        == values["serviceMonitor"]["selectorLabels"]["release"]
+    )

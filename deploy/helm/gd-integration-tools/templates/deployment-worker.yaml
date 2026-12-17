@@ -10,7 +10,12 @@ metadata:
     sprint: s30
     wave: k5-w5-helm
 spec:
+  # С включённым HPA число реплик задаёт автоскейлер: явное replicas на каждом
+  # upgrade сбрасывало бы его до values. Рендерим, когда HPA выключен, и на
+  # первом install — чтобы HPA стартовал с заданного числа реплик.
+  {{- if or (not .Values.hpa.worker.enabled) .Release.IsInstall }}
   replicas: {{ .Values.worker.replicas }}
+  {{- end }}
   revisionHistoryLimit: {{ .Values.worker.revisionHistoryLimit }}
   strategy:
     type: RollingUpdate

@@ -1,3 +1,4 @@
+{{- if .Values.hpa.worker.enabled }}
 apiVersion: autoscaling/v2
 kind: HorizontalPodAutoscaler
 metadata:
@@ -17,9 +18,10 @@ spec:
       external:
         metric:
           name: temporal_task_queue_depth
-          selector:
-            matchLabels:
-              task_queue: gd-integration
+        selector:
+          matchLabels:
+            task_queue: gd-integration
         target:
           type: AverageValue
           averageValue: {{ .Values.hpa.worker.targetQueueDepth }}
+{{- end }}

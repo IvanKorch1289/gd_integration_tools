@@ -163,6 +163,10 @@ serviceMonitor:
 # PrometheusRule (SLA/DLQ-алерты, ADR-0440). Opt-in: включается флагом.
 prometheusRule:
   enabled: false
+  # Должен совпадать с serviceMonitor.selectorLabels — иначе Prometheus
+  # Operator не подберёт правило.
+  selectorLabels:
+    release: prometheus
   interval: 1m
   severity: warning
   hardBreachFor: 10m
