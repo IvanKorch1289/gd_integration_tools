@@ -81,9 +81,10 @@ def _helm_values() -> dict[str, Any]:
 
 def _render_offline(text: str) -> str:
     """Подставляет ``{{ .Values.a.b }}`` из values.yaml, остальное вырезает."""
+    values = _helm_values()
 
     def substitute(match: re.Match[str]) -> str:
-        node: Any = _helm_values()
+        node: Any = values
         for part in match.group(1).split("."):
             if not isinstance(node, dict) or part not in node:
                 return ""
