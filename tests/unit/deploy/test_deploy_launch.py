@@ -7,11 +7,15 @@
   ``dev`` (``core/config/profile.py``);
 * воркер запускается с подкомандой ``run`` — без неё CLI выходит с кодом 2;
 * ключи-переключатели ``values.yaml`` работают — мёртвый ключ создаёт
-  иллюзию, что ресурс можно выключить.
+  иллюзию, что ресурс можно выключить;
+* NetworkPolicy пускает DNS и Prometheus, покрывает воркера и открывает
+  порты всех бэкендов, к которым обращается конфигурация.
 
-Шаблоны Helm разбираются офлайн (без Helm CLI): Go-template директивы
-вырезаются регулярным выражением, поэтому проверяются статическая структура
-и литеральные порты, а не результат рендера.
+Шаблоны Helm разбираются офлайн (без Helm CLI): простые выражения
+``{{ .Values.a.b }}`` подставляются из values.yaml, остальные Go-template
+директивы вырезаются. Проверяются статическая структура и порты, а не
+результат рендера; условия и циклы шаблона остаются непроверенными — их
+закрывает реальный ``helm template`` в CI.
 """
 
 from __future__ import annotations
@@ -21,6 +25,7 @@ import re
 from collections.abc import Iterator
 from pathlib import Path
 from typing import Any
+from urllib.parse import urlparse
 
 import pytest
 import yaml
@@ -43,6 +48,11 @@ K8S_DIR = PROJECT_ROOT / "deploy" / "k8s"
 
 VALID_PROFILES: frozenset[str] = frozenset({"dev", "dev_light", "staging", "prod"})
 
+# Порт, на котором raw-манифесты отдают пробы и метрики воркера.
+RAW_WORKER_PROBES_PORT: int = 9100
+
+_VALUES_EXPR = re.compile(r"\{\{\s*\.Values\.([A-Za-z_][A-Za-z0-9_.]*)\s*\}\}")
+
 
 def _strip_helm_template(text: str) -> str:
     """Удаляет ``{{ ... }}`` — остаток парсится как обычный YAML."""
@@ -54,15 +64,30 @@ def _load_yaml(path: Path) -> list[Any]:
     return [doc for doc in yaml.safe_load_all(path.read_text(encoding="utf-8")) if doc]
 
 
-def _load_helm_yaml(name: str) -> list[dict[str, Any]]:
-    """Шаблон чарта после вырезания Go-template директив."""
-    path = HELM_TEMPLATES_DIR / name
-    stripped = _strip_helm_template(path.read_text(encoding="utf-8"))
-    return [doc for doc in yaml.safe_load_all(stripped) if doc]
-
-
 def _helm_values() -> dict[str, Any]:
     return yaml.safe_load(HELM_VALUES_FILE.read_text(encoding="utf-8"))
+
+
+def _render_offline(text: str) -> str:
+    """Подставляет ``{{ .Values.a.b }}`` из values.yaml, остальное вырезает."""
+
+    def substitute(match: re.Match[str]) -> str:
+        node: Any = _helm_values()
+        for part in match.group(1).split("."):
+            if not isinstance(node, dict) or part not in node:
+                return ""
+            node = node[part]
+        if isinstance(node, bool):
+            return "true" if node else "false"
+        return "" if node is None else str(node)
+
+    return _strip_helm_template(_VALUES_EXPR.sub(substitute, text))
+
+
+def _load_helm_yaml(name: str) -> list[dict[str, Any]]:
+    """Шаблон чарта после офлайн-подстановки и вырезания Go-template директив."""
+    text = (HELM_TEMPLATES_DIR / name).read_text(encoding="utf-8")
+    return [doc for doc in yaml.safe_load_all(_render_offline(text)) if doc]
 
 
 def _first_container(doc: dict[str, Any]) -> dict[str, Any]:
@@ -291,3 +316,145 @@ def test_helm_ingress_uses_ingress_class_name_only() -> None:
     assert "ingressClassName" in ingress["spec"]
     assert ".Values.ingress.tls.clusterIssuer" in raw
     assert _helm_values()["ingress"]["tls"]["clusterIssuer"]
+
+
+# ── NetworkPolicy ──────────────────────────────────────────────────────
+
+
+def _policy_rules(policy: dict[str, Any], direction: str) -> list[dict[str, Any]]:
+    return policy["spec"].get(direction) or []
+
+
+def _rule_peers(rule: dict[str, Any]) -> list[dict[str, Any]]:
+    return rule.get("from", []) + rule.get("to", [])
+
+
+def _rule_ports(rule: dict[str, Any]) -> set[tuple[str, Any]]:
+    return {
+        (port.get("protocol", "TCP"), port["port"]) for port in rule.get("ports", [])
+    }
+
+
+def _rule_peer_label_values(rule: dict[str, Any]) -> set[str]:
+    """Все значения label'ов всех селекторов правила (namespace и pod)."""
+    values: set[str] = set()
+    for peer in _rule_peers(rule):
+        for selector_key in ("namespaceSelector", "podSelector"):
+            labels = (peer.get(selector_key) or {}).get("matchLabels") or {}
+            values.update(str(value) for value in labels.values())
+    return values
+
+
+def _url_port(url: str) -> int:
+    parsed = urlparse(url)
+    return parsed.port or (443 if parsed.scheme == "https" else 80)
+
+
+def test_networkpolicy_allows_dns_to_kube_system() -> None:
+    """Egress на CoreDNS обязателен: без него не резолвится ни одно имя."""
+    manifests = (
+        ("helm", _load_helm_yaml("networkpolicy.yaml")),
+        ("k8s", _load_yaml(K8S_DIR / "networkpolicy.yaml")),
+    )
+    for origin, policies in manifests:
+        dns_rules = [
+            rule
+            for policy in policies
+            for rule in _policy_rules(policy, "egress")
+            if {"kube-system", "kube-dns"} <= _rule_peer_label_values(rule)
+            and {("UDP", 53), ("TCP", 53)} <= _rule_ports(rule)
+        ]
+        assert dns_rules, f"{origin}: нет правила egress на DNS в kube-system"
+
+
+def test_helm_networkpolicy_covers_worker_and_prometheus() -> None:
+    """Политика покрывает поды воркера и пускает Prometheus к метрикам."""
+    values = _helm_values()
+    policy = _load_helm_yaml("networkpolicy.yaml")[0]
+    assert (
+        "app.kubernetes.io/component"
+        not in policy["spec"]["podSelector"]["matchLabels"]
+    ), "селектор по component оставляет воркера без политики"
+
+    app_port = int(values["app"]["env"]["GRANIAN_PORT"])
+    probes_port = values["worker"]["probesPort"]
+    scrape_rules = [
+        rule
+        for rule in _policy_rules(policy, "ingress")
+        if values["networkPolicy"]["prometheusNamespace"]
+        in _rule_peer_label_values(rule)
+    ]
+    assert scrape_rules, "нет ingress-правила для Prometheus"
+    ports = set().union(*(_rule_ports(rule) for rule in scrape_rules))
+    assert {("TCP", app_port), ("TCP", probes_port)} <= ports, (
+        f"Prometheus пускается только на {sorted(ports, key=str)}"
+    )
+
+
+def test_helm_networkpolicy_egress_matches_configured_backends() -> None:
+    """Порты, куда обращается конфигурация, открыты на выход."""
+    env = _helm_values()["app"]["env"]
+    ports = set(_helm_values()["networkPolicy"]["egressPorts"])
+    for key in ("DB_PORT", "REDIS_PORT", "TEMPORAL_PORT"):
+        assert int(env[key]) in ports, f"{key}={env[key]} закрыт NetworkPolicy"
+    for key in ("OTEL_EXPORTER_OTLP_ENDPOINT", "VAULT_ADDR"):
+        assert _url_port(env[key]) in ports, f"порт {key} ({env[key]}) закрыт"
+
+
+def test_raw_networkpolicy_selects_only_platform_pods() -> None:
+    """Raw-политики не задевают инфраструктуру в том же namespace.
+
+    ``default-deny`` с пустым селектором резал бы входящие соединения
+    PostgreSQL, Redis и Temporal, пока приложение — к ним.
+    """
+    policies = _load_yaml(K8S_DIR / "networkpolicy.yaml")
+    assert policies
+    for policy in policies:
+        labels = policy["spec"]["podSelector"].get("matchLabels") or {}
+        assert labels.get("app.kubernetes.io/name") == "gd-integration-tools", (
+            f"{policy['metadata']['name']}: селектор шире подов приложения"
+        )
+
+
+def test_raw_networkpolicy_egress_matches_configured_backends() -> None:
+    """Порты, куда обращается ConfigMap, открыты на выход."""
+    data = _load_yaml(K8S_DIR / "configmap.yaml")[0]["data"]
+    ports = {
+        port
+        for policy in _load_yaml(K8S_DIR / "networkpolicy.yaml")
+        for rule in _policy_rules(policy, "egress")
+        for _, port in _rule_ports(rule)
+    }
+    for key in ("DB_PORT", "REDIS_PORT", "TEMPORAL_PORT", "WAF_CLAMAV_PORT"):
+        assert int(data[key]) in ports, f"{key}={data[key]} закрыт NetworkPolicy"
+    for key in (
+        "OTEL_EXPORTER_OTLP_ENDPOINT",
+        "APP_OPENTELEMETRY_ENDPOINT",
+        "VAULT_ADDR",
+        "OPEN_WEBUI_BASE_URL",
+    ):
+        assert _url_port(data[key]) in ports, f"порт {key} ({data[key]}) закрыт"
+
+
+def test_raw_networkpolicy_prometheus_reaches_metrics_ports() -> None:
+    """Prometheus пущен на порты, где метрики реально отдаются."""
+    configmap = _load_yaml(K8S_DIR / "configmap.yaml")[0]["data"]
+    policies = _load_yaml(K8S_DIR / "networkpolicy.yaml")
+
+    def prometheus_ports(component: str) -> set[Any]:
+        ports: set[Any] = set()
+        for policy in policies:
+            labels = policy["spec"]["podSelector"].get("matchLabels") or {}
+            if labels.get("app.kubernetes.io/component") != component:
+                continue
+            for rule in _policy_rules(policy, "ingress"):
+                if "prometheus" in _rule_peer_label_values(rule):
+                    ports.update(port for _, port in _rule_ports(rule))
+        return ports
+
+    assert int(configmap["GRANIAN_PORT"]) in prometheus_ports("app"), (
+        "Prometheus не допущен к /metrics приложения"
+    )
+    assert RAW_WORKER_PROBES_PORT in prometheus_ports("workflow-worker"), (
+        "Prometheus не допущен к серверу проб воркера"
+    )

@@ -71,6 +71,8 @@ worker:
   replicas: 2
   revisionHistoryLimit: 3
   terminationGracePeriodSeconds: 300
+  # Порт HTTP-сервера проб и метрик воркера; передаётся в CLI как --probes-port.
+  probesPort: 9100
 
   resources:
     requests:
@@ -109,6 +111,22 @@ ingress:
 
 networkPolicy:
   enabled: true
+  # Namespace ingress-контроллера — ему открыт порт приложения.
+  ingressNamespace: ingress-nginx
+  # Namespace Prometheus — ему открыты /metrics приложения и сервер проб воркера.
+  prometheusNamespace: monitoring
+  # TCP-порты инфраструктуры, доступные в любом namespace кластера:
+  # PostgreSQL, Redis, Temporal, Vault, OTLP gRPC. Недостающие (Kafka 9092,
+  # MinIO 9000, ClamAV 3310) добавляются по составу стенда.
+  egressPorts: [5432, 6379, 7233, 8200, 4317]
+  # CIDR'ы вне кластера с теми же портами — например, управляемая БД в VPC.
+  egressCidrs: []
+  # Внешние HTTPS-вызовы: API контрагентов, LLM-провайдеры, webhook'и. Частные
+  # диапазоны и metadata-эндпоинт облака исключены.
+  externalHttps: true
+  # Pod CIDR'ы узлов, с которых kubelet делает HTTP-пробы. Calico требует
+  # явного разрешения, Cilium пускает host→pod по умолчанию.
+  probeSourceCIDRs: []
 
 pdb:
   enabled: true

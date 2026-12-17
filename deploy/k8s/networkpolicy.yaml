@@ -1,31 +1,36 @@
-# K-OPS-2 (Sprint 17 W17): NetworkPolicy default-deny + explicit allow.
+# NetworkPolicy: default-deny + явные разрешения для подов приложения и воркера.
 #
-# Архитектура: zero-trust внутри namespace.
-#   * default-deny ingress + egress для всех pod'ов;
-#   * явные правила для app/worker/migration → DB/Redis/Temporal/Vault/OTel.
+# Правила выбирают только поды gd-integration-tools. PostgreSQL, Redis, Temporal
+# и прочая инфраструктура в том же namespace остаётся без ограничений: иначе
+# default-deny резал бы им входящие соединения, и приложение не подключилось
+# бы к БД.
 #
 # Требуется CNI с NetworkPolicy support (Cilium / Calico / Weave).
 ---
-# 1) Default-deny всё.
+# 1) Default-deny для подов приложения и воркера.
 apiVersion: networking.k8s.io/v1
 kind: NetworkPolicy
 metadata:
   name: default-deny-all
   namespace: gd-integration
 spec:
-  podSelector: {}
+  podSelector:
+    matchLabels:
+      app.kubernetes.io/name: gd-integration-tools
   policyTypes:
     - Ingress
     - Egress
 ---
-# 2) DNS egress разрешён всем (CoreDNS).
+# 2) DNS egress (CoreDNS): без него не резолвится ни одно имя.
 apiVersion: networking.k8s.io/v1
 kind: NetworkPolicy
 metadata:
   name: allow-dns-egress
   namespace: gd-integration
 spec:
-  podSelector: {}
+  podSelector:
+    matchLabels:
+      app.kubernetes.io/name: gd-integration-tools
   policyTypes:
     - Egress
   egress:
@@ -71,10 +76,37 @@ spec:
             matchLabels:
               app.kubernetes.io/name: prometheus
       ports:
+        # /metrics отдаёт тот же Granian, что и API (порт GRANIAN_PORT в ConfigMap).
         - protocol: TCP
-          port: 9090
+          port: 8000
 ---
-# 4) Main app egress: DB / Redis / Temporal / Vault / OTel / S3 (proxy).
+# 3a) Worker ingress: Prometheus → сервер проб и метрик воркера.
+apiVersion: networking.k8s.io/v1
+kind: NetworkPolicy
+metadata:
+  name: gd-worker-ingress
+  namespace: gd-integration
+spec:
+  podSelector:
+    matchLabels:
+      app.kubernetes.io/name: gd-integration-tools
+      app.kubernetes.io/component: workflow-worker
+  policyTypes:
+    - Ingress
+  ingress:
+    - from:
+        - namespaceSelector:
+            matchLabels:
+              kubernetes.io/metadata.name: observability
+          podSelector:
+            matchLabels:
+              app.kubernetes.io/name: prometheus
+      ports:
+        # 9100 — единственный порт, который слушает воркер (WorkerProbesServer).
+        - protocol: TCP
+          port: 9100
+---
+# 4) Main app egress: DB / Redis / Temporal / Vault / OTel / sidecar'ы / S3 (proxy).
 apiVersion: networking.k8s.io/v1
 kind: NetworkPolicy
 metadata:
@@ -129,6 +161,22 @@ spec:
           port: 4317
         - protocol: TCP
           port: 4318
+    # Sidecar'ы в том же namespace (Service'ы в deploy/k8s/service.yaml):
+    # ClamAV (WAF_CLAMAV_PORT) и OpenWebUI (OPEN_WEBUI_BASE_URL).
+    - to:
+        - podSelector:
+            matchLabels:
+              app.kubernetes.io/name: clamd
+      ports:
+        - protocol: TCP
+          port: 3310
+    - to:
+        - podSelector:
+            matchLabels:
+              app.kubernetes.io/name: open-webui
+      ports:
+        - protocol: TCP
+          port: 3000
     # Outbound HTTPS — через WAF (core/net/outbound_http.py) → egress gateway.
     # Direct external traffic — explicit allowlist в production.
     - to:

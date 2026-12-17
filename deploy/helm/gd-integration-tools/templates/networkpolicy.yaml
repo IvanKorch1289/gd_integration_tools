@@ -7,36 +7,89 @@ metadata:
   labels:
     app.kubernetes.io/name: gd-integration-tools
 spec:
+  # Покрывает и приложение, и воркера: зависимости у них одни и те же.
   podSelector:
     matchLabels:
       app.kubernetes.io/name: gd-integration-tools
-      app.kubernetes.io/component: app
   policyTypes:
     - Ingress
     - Egress
   ingress:
+    # Входящий трафик к приложению — только от ingress-контроллера.
     - from:
         - namespaceSelector:
             matchLabels:
-              name: ingress-nginx
-        - podSelector:
-            matchLabels:
-              app.kubernetes.io/name: ingress-nginx
+              kubernetes.io/metadata.name: {{ .Values.networkPolicy.ingressNamespace }}
       ports:
         - protocol: TCP
-          port: 8000
+          port: {{ .Values.app.env.GRANIAN_PORT }}
+    # Prometheus: /metrics приложения и сервер проб воркера.
+    - from:
+        - namespaceSelector:
+            matchLabels:
+              kubernetes.io/metadata.name: {{ .Values.networkPolicy.prometheusNamespace }}
+      ports:
+        - protocol: TCP
+          port: {{ .Values.app.env.GRANIAN_PORT }}
+        - protocol: TCP
+          port: {{ .Values.worker.probesPort }}
+    {{- range .Values.networkPolicy.probeSourceCIDRs }}
+    # HTTP-пробы kubelet.
+    - from:
+        - ipBlock:
+            cidr: {{ . }}
+      ports:
+        - protocol: TCP
+          port: {{ $.Values.app.env.GRANIAN_PORT }}
+        - protocol: TCP
+          port: {{ $.Values.worker.probesPort }}
+    {{- end }}
   egress:
+    # DNS: без него не резолвится ни одно имя (PostgreSQL, Redis, Temporal, Vault).
+    - to:
+        - namespaceSelector:
+            matchLabels:
+              kubernetes.io/metadata.name: kube-system
+          podSelector:
+            matchLabels:
+              k8s-app: kube-dns
+      ports:
+        - protocol: UDP
+          port: 53
+        - protocol: TCP
+          port: 53
+    # Инфраструктура внутри кластера (любой namespace).
     - to:
         - namespaceSelector: {}
       ports:
+        {{- range .Values.networkPolicy.egressPorts }}
         - protocol: TCP
-          port: 5432
+          port: {{ . }}
+        {{- end }}
+    {{- range .Values.networkPolicy.egressCidrs }}
+    # Инфраструктура вне кластера (например, управляемая БД в VPC).
+    - to:
+        - ipBlock:
+            cidr: {{ . }}
+      ports:
+        {{- range $.Values.networkPolicy.egressPorts }}
         - protocol: TCP
-          port: 6379
+          port: {{ . }}
+        {{- end }}
+    {{- end }}
+    {{- if .Values.networkPolicy.externalHttps }}
+    # Внешние HTTPS-вызовы: API контрагентов, LLM-провайдеры, webhook'и. Частные
+    # диапазоны и metadata-эндпоинт облака исключены — к ним ведут правила выше.
+    - to:
+        - ipBlock:
+            cidr: 0.0.0.0/0
+            except:
+              - 10.0.0.0/8
+              - 172.16.0.0/12
+              - 192.168.0.0/16
+              - 169.254.0.0/16
+      ports:
         - protocol: TCP
-          port: 7233
-        - protocol: TCP
-          port: 8200
-        - protocol: TCP
-          port: 4317
+          port: 443
+    {{- end }}
 {{- end }}
