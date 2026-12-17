@@ -274,6 +274,12 @@ def check_operator_wiring(chart: Path) -> list[dict[str, Any]]:
         "networkPolicy.probeSourceCIDRs[0]=10.0.0.0/8",
         "--set",
         "namespace.create=true",
+        "--set",
+        "app.extraVolumes[0].name=casbin,app.extraVolumes[0].secret.secretName=casbin-files",
+        "--set",
+        "app.extraVolumeMounts[0].name=casbin,app.extraVolumeMounts[0].mountPath=/etc/casbin",
+        "--set",
+        "app.extraVolumeMounts[0].readOnly=true",
     )
     for kind, name in POD_WORKLOADS:
         pod = pod_spec(resource(documents, kind, name))
@@ -288,6 +294,18 @@ def check_operator_wiring(chart: Path) -> list[dict[str, Any]]:
         ]
         if env_from != ["gd-app-secrets", "creds", "second"]:
             raise GateFailure(f"{name}: Secret в envFrom = {env_from}")
+        if kind == "Deployment":
+            volumes = {item["name"]: item for item in pod["volumes"]}
+            if (
+                volumes.get("casbin", {}).get("secret", {}).get("secretName")
+                != "casbin-files"
+            ):
+                raise GateFailure(f"{name}: app.extraVolumes не попал в под")
+            mounts = {
+                item["name"]: item for item in pod["containers"][0]["volumeMounts"]
+            }
+            if mounts.get("casbin", {}).get("mountPath") != "/etc/casbin":
+                raise GateFailure(f"{name}: app.extraVolumeMounts не попал в контейнер")
 
     config = resource(documents, "ConfigMap", "gd-app-config")["data"]
     if config.get("REDIS_MAX_CONNECTIONS") != "50":
@@ -305,6 +323,28 @@ def check_operator_wiring(chart: Path) -> list[dict[str, Any]]:
     if keep != "keep":
         raise GateFailure("Namespace без пометки helm.sh/resource-policy: keep")
     return documents
+
+
+def check_placeholder_guard(chart: Path) -> list[dict[str, Any]]:
+    """Рендер без секретов остановлен (ADR-0444): плейсхолдеры в prod запрещены."""
+    proc = helm(chart, "template", "gd", "/chart", "--set", "image.tag=ci")
+    if proc.returncode == 0:
+        raise GateFailure(
+            "рендер с пустыми секретами прошёл — guard плейсхолдеров не работает"
+        )
+    return []
+
+
+def check_optional_resources(chart: Path) -> list[dict[str, Any]]:
+    """Opt-in ресурсы рендерятся: правила Prometheus, Sentinel-пример values."""
+    rules = render(chart, "--set", "prometheusRule.enabled=true")
+    if "PrometheusRule" not in {str(doc.get("kind")) for doc in rules}:
+        raise GateFailure("prometheusRule.enabled=true не рендерит PrometheusRule")
+    sentinel = render(chart, "-f", "/chart/values-sentinel.example.yaml")
+    config = resource(sentinel, "ConfigMap", "gd-app-config")["data"]
+    if config.get("REDIS_SENTINEL_MODE") != "true":
+        raise GateFailure("values-sentinel.example.yaml не попал в ConfigMap")
+    return [*rules, *sentinel]
 
 
 def check_env_duplicate_fails(chart: Path) -> list[dict[str, Any]]:
@@ -346,6 +386,8 @@ def main() -> int:
         ("replicas остаётся HPA", check_replicas_left_to_hpa),
         ("значения оператора доходят до подов", check_operator_wiring),
         ("дубль app.extraEnv", check_env_duplicate_fails),
+        ("рендер без секретов остановлен", check_placeholder_guard),
+        ("opt-in ресурсы", check_optional_resources),
     )
     problems: list[str] = []
     renders: list[tuple[str, Sequence[dict[str, Any]]]] = []
