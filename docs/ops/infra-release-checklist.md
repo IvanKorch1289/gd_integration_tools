@@ -77,6 +77,7 @@ docker compose -f ops/compose/docker-compose.light.yml up -d --force-recreate ap
 
 ```bash
 helm upgrade --install gd deploy/helm/gd-integration-tools \
+  --set image.tag=sha-<commit> \
   --set prometheusRule.enabled=true
 ```
 

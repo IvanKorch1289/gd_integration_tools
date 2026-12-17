@@ -152,6 +152,7 @@ Prometheus Operator CRD):
 
 ```bash
 helm upgrade --install gd deploy/helm/gd-integration-tools \
+  --set image.tag=sha-<commit> \
   --set prometheusRule.enabled=true
 ```
 

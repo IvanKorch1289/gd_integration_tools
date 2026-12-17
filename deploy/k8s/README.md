@@ -1,36 +1,93 @@
-# Kubernetes manifests — `gd-integration-tools`
+# Развёртывание в Kubernetes — `gd-integration-tools`
 
-> **Sprint 17 / K-OPS-2 (DoD #12)** — scaffold уровня. Полный Helm chart — S18 K5 W4.
+Два пути:
 
-## Содержимое
+* **Helm-чарт** `deploy/helm/gd-integration-tools/` — production;
+* **raw-манифесты** `deploy/k8s/` — dev/staging: применяются по одному через
+  `kubectl apply`, тег образа подставляется через `envsubst`.
+
+Чарт проверяется офлайн: `tests/unit/deploy/test_deploy_launch.py` и реальный
+`helm lint` / `helm template` в CI (`.github/workflows/lint.yml`). На кластере
+ни чарт, ни raw-манифесты ещё не запускались — первый запуск на стенде
+обязателен до production.
+
+## Helm-чарт
+
+```bash
+helm upgrade --install gd deploy/helm/gd-integration-tools \
+  --namespace gd-integration --create-namespace \
+  --set image.tag=sha-<commit> \
+  -f values-env.yaml
+```
+
+Что обязательно задаёт оператор:
+
+| Значение | Зачем |
+|---|---|
+| `image.tag` | Тег опубликованного образа (`sha-<commit>` из `image.yml`). Без него рендер падает с подсказкой. |
+| `secrets.*` | При `secrets.allowPlaceholders=false` (по умолчанию) рендер требует реальные значения — передавать из хранилища секретов, не коммитить. |
+| `app.env.*` | Адреса PostgreSQL, Redis, Temporal, Vault, OTLP — по составу стенда. |
+| `networkPolicy.*` | см. ниже. |
+
+Основные переключатели (все читаются шаблонами; полный список — `values.yaml`):
+
+| Ключ | По умолчанию | Действие |
+|---|---|---|
+| `app.env.APP_PROFILE` | `prod` | Профиль приложения. Для стендов — `staging`/`dev`. |
+| `networkPolicy.enabled` | `true` | Политика для подов приложения и воркера. |
+| `networkPolicy.egressPorts` | 5432, 6379, 7233, 8200, 4317 | TCP-порты инфраструктуры в любом namespace. Список заменяется целиком. |
+| `networkPolicy.externalHttps` | `true` | Внешние HTTPS-вызовы; частные диапазоны и metadata-эндпоинт исключены. |
+| `networkPolicy.probeSourceCIDRs` | `[]` | Pod CIDR'ы узлов для HTTP-проб kubelet (нужно на Calico, не нужно на Cilium). |
+| `networkPolicy.egressCidrs` | `[]` | CIDR'ы вне кластера с теми же портами (управляемая БД в VPC). |
+| `ingress.enabled` / `ingress.tls.clusterIssuer` | `true` / `letsencrypt-prod` | Ingress и ClusterIssuer cert-manager. |
+| `pdb.enabled` | `true` | Отдельные бюджеты приложения и воркера. |
+| `hpa.app.enabled` / `hpa.worker.enabled` | `true` / `true` | Автоскейлинг; при включённом HPA `replicas` рендерится только на install. |
+| `migration.enabled` | `true` | Job миграций как hook `pre-upgrade`, ограничен `migration.timeout`. |
+| `app.serviceAccount.create` | `false` | `false` — ServiceAccount создаёт оператор заранее. |
+| `app.extraEnv` | `{}` | Дополнительные non-secret переменные в ConfigMap (пример — `values-sentinel.example.yaml`). |
+| `serviceMonitor.enabled` / `prometheusRule.enabled` | `true` / `false` | Scrape метрик приложения и воркера, алерты SLA/DLQ. |
+
+Особенности:
+
+* **Миграции на первом install.** Hook срабатывает только на `pre-upgrade`;
+  перед первым запуском выполните миграции вручную (`deploy/k8s/jobs/migration.yaml`
+  или `alembic upgrade head`).
+* **Namespace** помечен `helm.sh/resource-policy: keep` — `helm uninstall` его
+  не удалит.
+* **ServiceAccount.** Если релиз уже установлен со старым чартом, первый
+  upgrade делайте с `--set app.serviceAccount.create=true`.
+* **Логи** — stdout в JSON; `kubectl logs` для подов `component=app` и
+  `component=worker`.
+* **Воркер**: сервер проб и метрик — порт `worker.probesPort` (9100),
+  `/readyz`, `/healthz`, `/metrics`.
+
+## Raw-манифесты (dev/staging)
 
 | Файл | Назначение |
 |---|---|
 | `namespace.yaml` | Namespace `gd-integration` с pod-security: restricted |
-| `configmap.yaml` | Non-secret env: DB/Redis/Temporal hosts, OTel, feature-flags |
-| `secret.yaml` | Secret template (production через ExternalSecrets+Vault) |
-| `deployment-app.yaml` | Main FastAPI app — 3 replicas, RollingUpdate, probes, securityContext |
-| `deployment-worker.yaml` | Temporal workflow worker — 2 replicas, 300s graceful drain |
-| `service.yaml` | ClusterIP gd-app + headless temporal-worker-metrics |
-| `ingress.yaml` | TLS+ModSecurity OWASP CRS через nginx-ingress |
-| `networkpolicy.yaml` | Zero-trust: default-deny + explicit DB/Redis/Temporal/Vault/OTel egress |
-| `pdb.yaml` | PodDisruptionBudget minAvailable=1 для app + worker |
+| `configmap.yaml` | Non-secret env: DB/Redis/Temporal hosts, OTEL, sidecar'ы, feature-flags; профиль — `staging` |
+| `secret.yaml` | Secret с плейсхолдерами — заменить до применения |
+| `deployment-app.yaml` | FastAPI app — 3 реплики, RollingUpdate, пробы, securityContext |
+| `deployment-worker.yaml` | Воркер workflow — 2 реплики, graceful drain 300 с, сервер проб на 9100 |
+| `service.yaml` | ClusterIP `gd-app` и headless `temporal-worker-metrics` (9100) |
+| `ingress.yaml` | TLS + ModSecurity OWASP CRS через nginx-ingress |
+| `networkpolicy.yaml` | Default-deny для подов приложения и воркера, DNS, Prometheus, egress к инфраструктуре |
+| `pdb.yaml` | PodDisruptionBudget minAvailable=1 для app и worker |
 | `hpa-app.yaml` | HPA для app (CPU 70% + memory 80%) |
-| `temporal-worker-hpa.yaml` | HPA для worker (custom metric `temporal_task_queue_depth`, S12 K2 W2) |
-| `jobs/migration.yaml` | Pre-deploy alembic Job (K-OPS-4, S17 K5 W3) |
-
-## Применение (dev/staging)
+| `temporal-worker-hpa.yaml` | HPA для worker (внешняя метрика `temporal_task_queue_depth`) |
+| `jobs/migration.yaml` | Alembic Job с ожиданием PostgreSQL |
 
 ```bash
-# Image tag через env-variable (envsubst или Kustomize в production)
-export GD_IMAGE="ghcr.io/your-org/gd-integration-tools:1.0.0"
+# Тег опубликованного образа (sha-<commit> из image.yml)
+export GD_IMAGE="ghcr.io/ivankorch1289/gd-integration-tools:sha-<commit>"
 
 # 1) Namespace + конфиг
 kubectl apply -f deploy/k8s/namespace.yaml
 kubectl apply -f deploy/k8s/configmap.yaml
-kubectl apply -f deploy/k8s/secret.yaml  # ⚠️ замените placeholder-секреты!
+kubectl apply -f deploy/k8s/secret.yaml  # замените плейсхолдеры!
 
-# 2) Pre-deploy migration
+# 2) Миграции
 envsubst < deploy/k8s/jobs/migration.yaml | kubectl apply -f -
 kubectl wait --for=condition=complete --timeout=600s job/gd-migration -n gd-integration
 
@@ -45,7 +102,7 @@ envsubst < deploy/k8s/deployment-app.yaml | kubectl apply -f -
 envsubst < deploy/k8s/deployment-worker.yaml | kubectl apply -f -
 kubectl apply -f deploy/k8s/service.yaml
 
-# 5) Ingress (требует cert-manager + ingress-nginx в кластере)
+# 5) Ingress (нужны cert-manager и ingress-nginx)
 kubectl apply -f deploy/k8s/ingress.yaml
 
 # Проверка
@@ -53,29 +110,27 @@ kubectl get all -n gd-integration
 kubectl logs -l app.kubernetes.io/component=app -n gd-integration --tail=50
 ```
 
+Raw-политики рассчитаны на PostgreSQL, Redis и Temporal в том же namespace
+(адреса в `configmap.yaml`). Для другого состава стенда правьте
+`networkpolicy.yaml`: `default-deny` выбирает только поды приложения и воркера
+и не задевает инфраструктуру.
+
 ## Dry-run валидация
 
 ```bash
-kubectl apply --dry-run=server -f deploy/k8s/ -R
-# Все ресурсы должны валидироваться без ошибок (требует подключение к кластеру).
-
-# Offline (без кластера):
-kubectl apply --dry-run=client -f deploy/k8s/ -R
+kubectl apply --dry-run=server -f deploy/k8s/ -R   # с кластером
+kubectl apply --dry-run=client -f deploy/k8s/ -R   # без кластера
 ```
 
-## Production deployment (carryover S18)
+## Что не входит в репозиторий
 
-* **Helm chart** — `deploy/helm/gd-integration-tools/` (Chart.yaml + values.{dev,staging,prod}.yaml).
-* **ExternalSecrets + Vault** — для секретов вместо placeholder Secret.
-* **ArgoCD / FluxCD** — GitOps continuous deployment.
-* **Kustomize overlays** — для multi-environment.
-* **ServiceMonitor + PodMonitor** — Prometheus Operator scrape config.
-* **VerticalPodAutoscaler** — recommender mode для CPU/memory tuning.
-* **OPA Gatekeeper / Kyverno** — admission policies (no privileged, image registry allowlist).
+GitOps (ArgoCD / FluxCD), ExternalSecrets, Kustomize overlays, PodMonitor,
+VerticalPodAutoscaler, OPA Gatekeeper / Kyverno не настроены — при
+необходимости добавляются поверх чарта.
 
 ## Связанные документы
 
-* `docs/runbooks/disaster_recovery.md` — DR runbook (4 сценария).
-* `ops/backup/` — backup scripts (PG/Redis/ClickHouse/restore).
-* PLAN.md V22 §S17 W17 (K-OPS-2).
-* `.claude/KNOWN_ISSUES.md` Sprint 17 carryover list.
+* `docs/ops/workflow-sla-alerts.md` — алерты SLA/DLQ и `prometheusRule`.
+* `docs/ops/infra-release-checklist.md` — чеклист перед релизом.
+* `docs/runbooks/disaster_recovery.md` — DR runbook.
+* `ops/backup/` — скрипты резервного копирования.
