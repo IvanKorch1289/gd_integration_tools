@@ -530,19 +530,24 @@ def test_helm_networkpolicy_egress_matches_configured_backends() -> None:
         assert _url_port(env[key]) in ports, f"порт {key} ({env[key]}) закрыт"
 
 
-# Секции YAML-профиля с парой host/port: секция → (ключ порта, переменная
-# app.env, которая порт переопределяет; None — порт берётся из YAML).
-_PROFILE_ENDPOINTS: dict[str, tuple[str, str | None]] = {
-    "database": ("port", "DB_PORT"),
-    "redis": ("port", "REDIS_PORT"),
-    "mongo": ("port", None),
-    "queue": ("port", None),
-    "clickhouse": ("port", None),
-    "mail": ("port", None),
-    "log": ("port", None),
+# Сетевые адреса профиля, до которых под должен дойти: путь в YAML-профиле →
+# (переключатель внутри секции или None, переменная app.env, которая адрес
+# переопределяет, или None). Секция с выключенным переключателем пропускается.
+_PROFILE_ENDPOINTS: dict[str, tuple[str | None, str | None]] = {
+    "database.port": (None, "DB_PORT"),
+    "redis.port": ("enabled", "REDIS_PORT"),
+    "mongo.port": ("enabled", None),
+    "queue.port": ("enabled", None),
+    "clickhouse.port": ("enabled", None),
+    "mail.port": (None, None),
+    "log.port": (None, None),
+    # ClamAV включён всегда (waf.clamav_enabled), в prod — fail-closed.
+    "waf.clamav_port": ("clamav_enabled", "WAF_CLAMAV_PORT"),
+    # Движок авторизации: OPA (данные) — в staging/prod включён.
+    "policy.opa_url": ("engine_enabled", "POLICY_OPA_URL"),
+    "jupyter_hub.base_url": ("enabled", None),
+    "open_webui.base_url": (None, None),
 }
-# Адреса-URL в профиле, чей порт должен быть открыт.
-_PROFILE_URLS: tuple[str, ...] = ("jupyter_hub.base_url", "open_webui.base_url")
 
 
 def _merged_profile(profile: str) -> dict[str, Any]:
@@ -563,9 +568,11 @@ def _merged_profile(profile: str) -> dict[str, Any]:
 def test_helm_networkpolicy_covers_profile_backends() -> None:
     """Каждый включённый бэкенд профиля ``APP_PROFILE`` достижим через политику.
 
-    ``egressPorts`` сверяется с YAML-профилем: секция с ``enabled: true`` и
-    закрытым портом означала бы, что интеграция включена, а соединения
-    отклоняются.
+    ``egressPorts`` сверяется с YAML-профилем: включённая интеграция с
+    закрытым портом означала бы, что она включена, а соединения отклоняются —
+    для fail-closed зависимостей (ClamAV, OPA) это отказ в обслуживании.
+    Публичные HTTPS-адреса открыты правилом ``externalHttps``; частные —
+    только через ``egressCidrs`` (deploy/k8s/README.md).
     """
     values = _helm_values()
     env = values["app"]["env"]
@@ -575,19 +582,17 @@ def test_helm_networkpolicy_covers_profile_backends() -> None:
         allowed.add(443)
     merged = _merged_profile(profile)
     blocked = []
-    for section, (port_key, env_key) in _PROFILE_ENDPOINTS.items():
-        node = merged.get(section) or {}
-        if node.get("enabled") is False:
-            continue
-        port = int(env[env_key]) if env_key else int(node[port_key])
-        if port not in allowed:
-            blocked.append(f"{section}:{port}")
-    for dotted in _PROFILE_URLS:
+    for dotted, (toggle, env_key) in _PROFILE_ENDPOINTS.items():
+        section, _, key = dotted.rpartition(".")
         node: Any = merged
         for part in dotted.split("."):
             node = (node or {}).get(part)
-        if node and _url_port(str(node)) not in allowed:
-            blocked.append(f"{dotted}:{_url_port(str(node))}")
+        if not node or (toggle and (merged.get(section) or {}).get(toggle) is False):
+            continue
+        address = env[env_key] if env_key and env_key in env else node
+        port = _url_port(str(address)) if "://" in str(address) else int(address)
+        if port not in allowed:
+            blocked.append(f"{dotted}:{port}")
     assert blocked == [], (
         f"включённые бэкенды профиля {profile} закрыты NetworkPolicy: {blocked}"
     )
@@ -1399,3 +1404,18 @@ def test_app_port_is_a_real_setting() -> None:
     assert _helm_values()["app"]["env"]["APP_PORT"]
     raw_data = _load_yaml(K8S_DIR / "configmap.yaml")[0]["data"]
     assert {f"{prefix}PORT", f"{prefix}HOST"} <= set(raw_data)
+
+
+# ── Томa подов ─────────────────────────────────────────────────────────
+
+
+def test_helm_extra_volumes_are_wired_into_pods() -> None:
+    """``app.extraVolumes``/``extraVolumeMounts`` подключаются к приложению и воркеру.
+
+    Файлы Casbin (``policy.engine_enabled`` в prod) приходят из Secret — без
+    возможности смонтировать том цепочка политик авторизации остаётся пустой.
+    """
+    for name in ("deployment-app.yaml", "deployment-worker.yaml"):
+        text = (HELM_TEMPLATES_DIR / name).read_text(encoding="utf-8")
+        assert "range .Values.app.extraVolumeMounts" in text, name
+        assert "range .Values.app.extraVolumes" in text, name

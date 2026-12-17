@@ -89,6 +89,13 @@ app:
   # Redis (пример — values-sentinel.example.yaml).
   extraEnv: {}
 
+  # Дополнительные тома пода и их монтирование в контейнер — полные
+  # спецификации Kubernetes. Например, Secret с файлами Casbin: в профиле prod
+  # включён policy.engine_enabled, и без /etc/casbin/model.conf цепочка
+  # политик авторизации остаётся пустой (в логе «policy engines NOT wired»).
+  extraVolumes: []
+  extraVolumeMounts: []
+
 worker:
   name: gd-worker
   replicas: 2
@@ -128,9 +135,9 @@ networkPolicy:
   # бэкенды, включённые в профилях staging/prod: PostgreSQL (5432), Redis
   # (6379), Temporal (7233), Vault (8200), OTLP gRPC (4317), MongoDB (27017),
   # RabbitMQ (5672), SMTP (587), JupyterHub (8000), ClickHouse (8123, 9000),
-  # Graylog (9000, TCP), OpenWebUI (3000). Список заменяется целиком:
-  # недостающее (Kafka 9092, ClamAV 3310) добавляйте по составу стенда.
-  egressPorts: [587, 3000, 4317, 5432, 5672, 6379, 7233, 8000, 8123, 8200, 9000, 27017]
+  # Graylog (9000, TCP), OpenWebUI (3000), ClamAV (3310), OPA (8181). Список
+  # заменяется целиком: недостающее (Kafka 9092) добавляйте по составу стенда.
+  egressPorts: [587, 3000, 3310, 4317, 5432, 5672, 6379, 7233, 8000, 8123, 8181, 8200, 9000, 27017]
   # CIDR'ы вне кластера с теми же портами и 443 — например, управляемая БД
   # или S3 в VPC. Частные диапазоны из externalHttps исключены, поэтому
   # внешние частные сервисы открываются только здесь.

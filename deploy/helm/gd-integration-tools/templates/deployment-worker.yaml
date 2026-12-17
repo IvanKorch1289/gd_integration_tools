@@ -142,6 +142,9 @@ spec:
               mountPath: /tmp
             - name: ai-workspace
               mountPath: /var/lib/gd_integration_tools/ai_workspaces
+            {{- range .Values.app.extraVolumeMounts }}
+            - {{ toYaml . | nindent 14 }}
+            {{- end }}
       volumes:
         - name: tmp
           emptyDir:
@@ -149,6 +152,9 @@ spec:
         - name: ai-workspace
           emptyDir:
             sizeLimit: 4Gi
+        {{- range .Values.app.extraVolumes }}
+        - {{ toYaml . | nindent 10 }}
+        {{- end }}
       affinity:
         podAntiAffinity:
           preferredDuringSchedulingIgnoredDuringExecution:

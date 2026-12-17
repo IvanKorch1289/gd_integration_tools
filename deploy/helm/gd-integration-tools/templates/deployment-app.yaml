@@ -116,6 +116,9 @@ spec:
               mountPath: /var/lib/gd_integration_tools/ai_workspaces
             - name: cache
               mountPath: /var/cache/gd_integration_tools
+            {{- range .Values.app.extraVolumeMounts }}
+            - {{ toYaml . | nindent 14 }}
+            {{- end }}
           lifecycle:
             preStop:
               exec:
@@ -130,6 +133,9 @@ spec:
         - name: cache
           emptyDir:
             sizeLimit: 512Mi
+        {{- range .Values.app.extraVolumes }}
+        - {{ toYaml . | nindent 10 }}
+        {{- end }}
       affinity:
         podAntiAffinity:
           preferredDuringSchedulingIgnoredDuringExecution:
