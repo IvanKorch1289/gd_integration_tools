@@ -266,3 +266,14 @@ def test_helm_pdb_covers_each_deployment_separately() -> None:
     assert sorted(covered_by_budget) == sorted(name for name, _ in deployments), (
         "каждый Deployment покрыт ровно одним PDB"
     )
+
+
+def test_helm_namespace_is_kept_on_uninstall() -> None:
+    """Namespace помечен ``resource-policy: keep`` — Helm его не удаляет.
+
+    Без пометки ``helm uninstall`` (или исчезновение Namespace из манифеста при
+    upgrade) удалил бы его вместе с PostgreSQL, Redis и Temporal, которые
+    живут в этом же namespace.
+    """
+    namespace = _load_helm_yaml("namespace.yaml")[0]
+    assert namespace["metadata"]["annotations"]["helm.sh/resource-policy"] == "keep"
