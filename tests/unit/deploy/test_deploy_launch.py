@@ -677,6 +677,30 @@ def _option_value(command: list[str], option: str) -> str:
     return command[command.index(option) + 1]
 
 
+def _probe_server_paths() -> frozenset[str]:
+    """Пути HTTP-сервера проб — ``Route("…", …)`` в ``worker_probes.py``."""
+    source = (WORKER_FILE.parent / "worker_probes.py").read_text(encoding="utf-8")
+    return frozenset(re.findall(r'Route\(\s*"([^"]+)"', source))
+
+
+def _worker_cli_default(option: str) -> Any:
+    """Дефолт опции CLI воркера — ``typer.Option(дефолт, "--option", …)``."""
+    for node in ast.walk(ast.parse(WORKER_FILE.read_text(encoding="utf-8"))):
+        if not (isinstance(node, ast.Call) and isinstance(node.func, ast.Attribute)):
+            continue
+        if node.func.attr != "Option":
+            continue
+        names = [
+            arg.value
+            for arg in node.args
+            if isinstance(arg, ast.Constant) and isinstance(arg.value, str)
+        ]
+        if option in names:
+            assert isinstance(node.args[0], ast.Constant), option
+            return node.args[0].value
+    raise AssertionError(f"у CLI воркера нет опции {option}")
+
+
 def _pod_labels(deployment: dict[str, Any]) -> dict[str, Any]:
     return deployment["spec"]["template"]["metadata"]["labels"]
 
@@ -752,8 +776,12 @@ def test_worker_probes_reach_probes_server() -> None:
     """Пробы воркера совпадают с сервером проб, и он слушает pod IP.
 
     Сервер проб по умолчанию слушает loopback; raw-манифесты ходили по путям
-    ``/probe/ready`` и ``/probe/live``, которых на нём нет.
+    ``/probe/ready`` и ``/probe/live``, которых на нём нет. Raw-манифесты не
+    передают ``--probes-port`` и рассчитаны на дефолт CLI.
     """
+    paths = _probe_server_paths()
+    assert {"/readyz", "/healthz", "/metrics"} <= paths, sorted(paths)
+    assert RAW_WORKER_PROBES_PORT == _worker_cli_default("--probes-port")
     manifests = (
         ("helm", _first_container(_load_helm_yaml("deployment-worker.yaml")[0])),
         ("k8s", _first_container(_load_yaml(K8S_DIR / "deployment-worker.yaml")[0])),
@@ -774,6 +802,9 @@ def test_worker_probes_reach_probes_server() -> None:
         ):
             probe = container.get(probe_name)
             assert probe, f"{origin}: у воркера нет {probe_name}"
+            assert probe["httpGet"]["path"] in paths, (
+                f"{origin}: {probe_name} идёт по пути, которого нет на сервере проб"
+            )
             assert probe["httpGet"]["path"] == expected_path, (
                 f"{origin}: {probe_name} идёт по {probe['httpGet']['path']}"
             )
@@ -797,6 +828,8 @@ def test_helm_servicemonitors_match_services() -> None:
         "servicemonitor-worker.yaml"
     )
     assert len(monitors) == len(services) == 2
+    paths = _probe_server_paths() | {"/metrics"}
+    scraped: list[str] = []
     for monitor in monitors:
         selector = monitor["spec"]["selector"]["matchLabels"]
         matched = [
@@ -805,8 +838,14 @@ def test_helm_servicemonitors_match_services() -> None:
             if selector.items() <= service["metadata"]["labels"].items()
         ]
         assert len(matched) == 1, f"ServiceMonitor выбирает {len(matched)} Service"
+        endpoint = monitor["spec"]["endpoints"][0]
         port_names = {port["name"] for port in matched[0]["spec"]["ports"]}
-        assert monitor["spec"]["endpoints"][0]["port"] in port_names
+        assert endpoint["port"] in port_names
+        assert endpoint.get("path", "/metrics") in paths
+        scraped.append(str(matched[0]["metadata"]["name"]))
+    assert sorted(scraped) == sorted(
+        str(service["metadata"]["name"]) for service in services
+    ), "какой-то Service остался без ServiceMonitor"
 
 
 # ── PodSecurity restricted ─────────────────────────────────────────────
@@ -955,21 +994,46 @@ def test_helm_example_values_match_chart_schema() -> None:
 def test_helm_sentinel_example_env_is_accepted_by_settings(
     monkeypatch: pytest.MonkeyPatch,
 ) -> None:
-    """Переменные из Sentinel-примера проходит валидацию ``RedisSettings``.
+    """Каждая переменная Sentinel-примера — поле ``RedisSettings``.
 
-    ``RedisSettings`` объявлен с ``extra="forbid"``: опечатка в имени
-    переменной упала бы уже на старте приложения.
+    Постфикс после ``REDIS_`` обязан совпадать с именем поля. Неизвестную
+    переменную pydantic-settings молча игнорирует: ``extra="forbid"`` действует
+    на поля модели, а не на переменные окружения, поэтому опечатка в имени
+    просто ничего бы не делала.
     """
     from src.backend.core.config.services.cache import RedisSettings
 
     example = HELM_DIR / "values-sentinel.example.yaml"
     extra_env = yaml.safe_load(example.read_text(encoding="utf-8"))["app"]["extraEnv"]
     assert extra_env
+    fields = RedisSettings.model_fields
+    for key in extra_env:
+        prefix, _, suffix = key.partition("_")
+        assert prefix == "REDIS" and suffix.lower() in fields, (
+            f"{key}: не настройка RedisSettings"
+        )
     for key, value in extra_env.items():
         monkeypatch.setenv(key, str(value))
     settings = RedisSettings(_env_file=None)
     assert settings.sentinel_mode is True
     assert len(settings.sentinel_nodes) >= 3
+
+
+def test_helm_sentinel_example_keeps_chart_defaults() -> None:
+    """Пример не сужает политику и не спорит с HPA.
+
+    ``egressPorts`` заменяется целиком — пример обязан включать порты чарта.
+    Число реплик задаёт HPA (``hpa.app.minReplicas``): две реплики в примере
+    противоречили его минимуму.
+    """
+    values = _helm_values()
+    example = yaml.safe_load(
+        (HELM_DIR / "values-sentinel.example.yaml").read_text(encoding="utf-8")
+    )
+    assert set(values["networkPolicy"]["egressPorts"]) <= set(
+        example["networkPolicy"]["egressPorts"]
+    )
+    assert "replicas" not in example["app"]
 
 
 def test_app_startup_probe_has_explicit_timeout() -> None:

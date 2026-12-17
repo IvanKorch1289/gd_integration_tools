@@ -12,8 +12,6 @@
 # Требования к инфраструктуре — docs/security/REDIS_HA_INFRASTRUCTURE_REQUIREMENTS.md.
 
 app:
-  # Для HA — минимум две реплики.
-  replicas: 2
   extraEnv:
     # Настройки RedisSettings (env-префикс REDIS_). В Sentinel-режиме клиенты
     # создаются через Sentinel по имени master-группы; REDIS_HOST и REDIS_PORT
