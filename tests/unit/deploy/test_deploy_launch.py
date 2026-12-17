@@ -182,22 +182,25 @@ _GUARD_START = re.compile(
 )
 
 
-def _toggle_paths(node: Any, prefix: str = "") -> Iterator[str]:
-    """Пути ``a.b.enabled`` / ``a.b.create`` с булевым значением."""
+def _value_leaves(node: Any, prefix: str = "") -> Iterator[str]:
+    """Пути ``a.b.c`` до каждого листа values.yaml."""
     if not isinstance(node, dict):
+        yield prefix
         return
     for key, value in node.items():
         path = f"{prefix}.{key}" if prefix else str(key)
-        if isinstance(value, dict):
-            yield from _toggle_paths(value, path)
-        elif key in {"enabled", "create"} and isinstance(value, bool):
-            yield path
+        yield from _value_leaves(value, path)
 
 
 def _template_value_paths() -> set[str]:
-    """Все ``.Values.a.b`` из шаблонов чарта."""
+    """Все ``.Values.a.b`` из шаблонов чарта (yaml, tpl, NOTES)."""
     found: set[str] = set()
-    for template in sorted(HELM_TEMPLATES_DIR.glob("*.yaml")):
+    templates = [
+        *sorted(HELM_TEMPLATES_DIR.glob("*.yaml")),
+        *sorted(HELM_TEMPLATES_DIR.glob("*.tpl")),
+        HELM_TEMPLATES_DIR / "NOTES.txt",
+    ]
+    for template in templates:
         found.update(
             re.findall(
                 r"\.Values\.([A-Za-z_][A-Za-z0-9_.]*)",
@@ -207,16 +210,34 @@ def _template_value_paths() -> set[str]:
     return found
 
 
-def test_helm_toggle_keys_are_honored_or_declared() -> None:
-    """Каждый ``*.enabled``/``*.create`` в values читается шаблоном."""
-    referenced = _template_value_paths()
-    unhonored = set(_toggle_paths(_helm_values())) - referenced
-    # namespace.create не используется: honoring ``false`` заставил бы Helm 3 при
-    # upgrade удалить Namespace, исчезнувший из релиза, — вместе со всеми
-    # ресурсами в нём (PostgreSQL, Redis, Temporal в том же namespace).
-    assert unhonored == {"namespace.create"}, (
-        f"мёртвые переключатели в values: {sorted(unhonored)}"
+def _is_read(leaf: str, referenced: set[str]) -> bool:
+    """Лист читается шаблоном напрямую или через родительский узел."""
+    parts = leaf.split(".")
+    return any(
+        ".".join(parts[:index]) in referenced for index in range(1, len(parts) + 1)
     )
+
+
+# Ключи values, которые шаблоны намеренно не читают.
+DECLARED_UNREAD_KEYS: frozenset[str] = frozenset({"namespace.create"})
+
+
+def test_helm_values_keys_are_read_by_templates() -> None:
+    """Каждый ключ values.yaml читается шаблоном или объявлен в исключениях.
+
+    Ключ, который ничего не делает, создаёт иллюзию, что ресурс можно
+    выключить или настроить. ``namespace.create`` не используется намеренно:
+    honoring ``false`` заставил бы Helm 3 при upgrade удалить Namespace,
+    исчезнувший из релиза, — вместе со всеми ресурсами в нём (PostgreSQL,
+    Redis, Temporal в том же namespace).
+    """
+    referenced = _template_value_paths()
+    unread = sorted(
+        leaf
+        for leaf in _value_leaves(_helm_values())
+        if not _is_read(leaf, referenced) and leaf not in DECLARED_UNREAD_KEYS
+    )
+    assert unread == [], f"мёртвые ключи в values.yaml: {unread}"
 
 
 def test_helm_toggles_guard_whole_template() -> None:

@@ -79,6 +79,8 @@ worker:
   terminationGracePeriodSeconds: 300
   # Порт HTTP-сервера проб и метрик воркера; передаётся в CLI как --probes-port.
   probesPort: 9100
+  # Настройки окружения воркер получает из того же ConfigMap, что и приложение
+  # (app.env): отдельного блока env у воркера нет.
 
   resources:
     requests:
@@ -87,22 +89,6 @@ worker:
     limits:
       cpu: "2"
       memory: 4Gi
-
-  env:
-    APP_ENV: production
-    LOG_LEVEL: INFO
-    LOG_FORMAT: json
-    DB_HOST: postgres.gd-integration.svc.cluster.local
-    DB_PORT: "5432"
-    DB_NAME: gd_integration_tools
-    REDIS_HOST: redis.gd-integration.svc.cluster.local
-    REDIS_PORT: "6379"
-    TEMPORAL_HOST: temporal-frontend.gd-integration.svc.cluster.local
-    TEMPORAL_PORT: "7233"
-    TEMPORAL_NAMESPACE: gd-integration
-    OTEL_EXPORTER_OTLP_ENDPOINT: http://otel-collector.observability.svc.cluster.local:4317
-    OTEL_SERVICE_NAME: gd-integration-tools
-    VAULT_ADDR: https://vault.vault.svc.cluster.local:8200
 
 ingress:
   enabled: true
@@ -156,8 +142,7 @@ hpa:
 
 migration:
   enabled: true
-  image: ghcr.io/ivankorch1289/gd-integration-tools:latest
-  dbName: gd_integration_tools
+  # Job миграций использует тот же образ, что и приложение (image.repository, image.tag).
   timeout: 600
 
 securityContext:
@@ -171,8 +156,6 @@ securityContext:
   seccompProfileType: RuntimeDefault
   allowPrivilegeEscalation: false
   readOnlyRootFilesystem: true
-  capabilitiesDrop:
-    - ALL
 
 secrets:
   # ADR-0444: плейсхолдеры в Secret запрещены для prod — рендер падает.
