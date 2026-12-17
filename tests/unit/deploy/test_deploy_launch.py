@@ -320,9 +320,11 @@ _ENV_REFERENCE = re.compile(r"\$\{?([A-Za-z_][A-Za-z0-9_]*)")
 
 
 def test_raw_manifests_survive_envsubst() -> None:
-    """В raw-манифестах одна ссылка на переменную окружения — ``GD_IMAGE``.
+    """Ссылки на переменные окружения в raw-манифестах — только теги образов.
 
-    README предлагает ``envsubst < манифест | kubectl apply -f -``: envsubst
+    ``GD_IMAGE`` — образ приложения и Job миграций, ``GD_INIT_IMAGE`` — образ
+    init-контейнера ожидания PostgreSQL. README предлагает
+    ``envsubst < манифест | kubectl apply -f -``: envsubst
     без списка переменных заменяет каждую ссылку значением из среды того, кто
     запускает kubectl. Скрипт ожидания PostgreSQL в initContainer Job миграций
     терял ``DB_HOST`` и ``DB_USER`` и ждал базу на пустом хосте. Переменные
@@ -340,7 +342,7 @@ def test_raw_manifests_survive_envsubst() -> None:
     assert {name: refs for name, refs in references.items() if refs} == {
         "deployment-app.yaml": ["GD_IMAGE"],
         "deployment-worker.yaml": ["GD_IMAGE"],
-        "jobs/migration.yaml": ["GD_IMAGE"],
+        "jobs/migration.yaml": ["GD_IMAGE", "GD_INIT_IMAGE"],
     }
 
 

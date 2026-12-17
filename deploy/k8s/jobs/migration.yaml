@@ -49,7 +49,9 @@ spec:
       # Init: подождать пока postgres станет ready.
       initContainers:
         - name: wait-for-postgres
-          image: postgres:16-alpine
+          # Образ с pg_isready; для приватного registry подставляется
+          # envsubst'ом: export GD_INIT_IMAGE=registry.internal/postgres:16-alpine
+          image: ${GD_INIT_IMAGE:-postgres:16-alpine}
           securityContext:
             allowPrivilegeEscalation: false
             capabilities:
