@@ -3,6 +3,11 @@
 
 namespace:
   name: gd-integration
+  # false — namespace создаёт оператор (kubectl create namespace с нужными
+  # метками или --create-namespace), чарт только ссылается на него.
+  # true — чарт рендерит Namespace с pod-security restricted: тогда поды
+  # PostgreSQL, Redis и Temporal в этом же namespace обязаны проходить
+  # restricted. Для существующего namespace оставляйте false.
   create: false
 
 image:

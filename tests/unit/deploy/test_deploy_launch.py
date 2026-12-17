@@ -186,6 +186,7 @@ def test_worker_is_started_with_run_subcommand() -> None:
 # (после ведущих комментариев) и заканчиваться ``{{- end }}`` — иначе
 # «выключенный» ресурс всё равно попадает в рендер.
 TOGGLED_TEMPLATES: list[tuple[str, str]] = [
+    ("namespace.create", "namespace.yaml"),
     ("ingress.enabled", "ingress.yaml"),
     ("networkPolicy.enabled", "networkpolicy.yaml"),
     ("pdb.enabled", "pdb.yaml"),
@@ -238,26 +239,27 @@ def _is_read(leaf: str, referenced: set[str]) -> bool:
     )
 
 
-# Ключи values, которые шаблоны намеренно не читают.
-DECLARED_UNREAD_KEYS: frozenset[str] = frozenset({"namespace.create"})
-
-
 def test_helm_values_keys_are_read_by_templates() -> None:
-    """Каждый ключ values.yaml читается шаблоном или объявлен в исключениях.
+    """Каждый ключ values.yaml читается шаблоном.
 
     Ключ, который ничего не делает, создаёт иллюзию, что ресурс можно
-    выключить или настроить. ``namespace.create`` не используется намеренно:
-    honoring ``false`` заставил бы Helm 3 при upgrade удалить Namespace,
-    исчезнувший из релиза, — вместе со всеми ресурсами в нём (PostgreSQL,
-    Redis, Temporal в том же namespace).
+    выключить или настроить.
     """
     referenced = _template_value_paths()
     unread = sorted(
-        leaf
-        for leaf in _value_leaves(_helm_values())
-        if not _is_read(leaf, referenced) and leaf not in DECLARED_UNREAD_KEYS
+        leaf for leaf in _value_leaves(_helm_values()) if not _is_read(leaf, referenced)
     )
     assert unread == [], f"мёртвые ключи в values.yaml: {unread}"
+
+
+def test_helm_namespace_is_opt_in() -> None:
+    """Namespace рендерится только при ``namespace.create=true``.
+
+    При ``false`` Namespace исчезает из манифеста релиза. Создай его сам Helm
+    (`--create-namespace`), upgrade удалил бы его вместе с PostgreSQL, Redis
+    и Temporal — поэтому по умолчанию namespace создаёт оператор.
+    """
+    assert _helm_values()["namespace"]["create"] is False
 
 
 def test_helm_toggles_guard_whole_template() -> None:

@@ -1,3 +1,4 @@
+{{- if .Values.namespace.create }}
 apiVersion: v1
 kind: Namespace
 metadata:
@@ -8,4 +9,9 @@ metadata:
     helm.sh/resource-policy: keep
   labels:
     app.kubernetes.io/name: gd-integration-tools
+    # Метка действует на всё в namespace: поды PostgreSQL, Redis и Temporal,
+    # развёрнутые сюда же, обязаны проходить restricted. Для существующего
+    # namespace чарт его не создаёт (namespace.create=false) — метки задаёт
+    # оператор (deploy/k8s/README.md).
     pod-security.kubernetes.io/enforce: restricted
+{{- end }}
