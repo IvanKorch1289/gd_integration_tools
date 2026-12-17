@@ -59,6 +59,18 @@ def _guard_last_processor(
     return builder
 
 
+def _environment_name() -> str:
+    """Имя среды из окружения: ``APP_ENVIRONMENT``, затем устаревшие ``APP_ENV`` и ``ENVIRONMENT``.
+
+    Тот же порядок, что у проверок настроек (``core/config/security.py``):
+    устаревшие имена читаются, только если канонического нет.
+    """
+    for name in ("APP_ENVIRONMENT", "APP_ENV", "ENVIRONMENT"):
+        if value := os.environ.get(name):
+            return value.strip().lower()
+    return ""
+
+
 def _dev_only_password(password: str | None, *, field: str) -> str:
     """Отклонить plaintext-пароль в prod (секрет — только из Vault).
 
@@ -73,7 +85,7 @@ def _dev_only_password(password: str | None, *, field: str) -> str:
         ValueError: В prod передан непустой plaintext-пароль.
 
     """
-    if password and os.environ.get("APP_ENV", "").lower() in _PROD_ENV_NAMES:
+    if password and _environment_name() in _PROD_ENV_NAMES:
         raise ValueError(
             f"{field}: plaintext password is dev-only; "
             "in prod read the secret from Vault (vault_read) — prod — Vault"
