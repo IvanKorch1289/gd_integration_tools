@@ -1166,6 +1166,10 @@ def _chart_environment(root: Path, profile: str, without: str = "") -> dict[str,
         "GD_REPO_ROOT": str(root),
         **values["app"]["env"],
         **values["app"]["extraEnv"],
+        # В поде Vault включён и доступен; в тесте его адрес не резолвится, и
+        # импорт уходил бы в сетевой таймаут (lookup-self) — проверяется
+        # достаточность окружения, а не связь с Vault.
+        "VAULT_ENABLED": "false",
         **dict.fromkeys(_CHART_SECRET_KEYS, "stub"),
         **{key: _CREDENTIALS[key] for key in _CREDENTIALS_BY_PROFILE[profile]},
     }
