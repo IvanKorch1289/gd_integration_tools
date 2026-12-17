@@ -4,6 +4,8 @@ from __future__ import annotations
 
 import asyncio
 import os
+from collections.abc import Iterator
+from contextlib import contextmanager
 from unittest.mock import AsyncMock, MagicMock, patch
 
 import pytest
@@ -400,6 +402,66 @@ async def test_run_worker_runner_stop_error() -> None:
         probes_inst.stop.assert_awaited_once()
 
 
+@contextmanager
+def _worker_lifecycle_patches() -> Iterator[dict[str, MagicMock]]:
+    """Подменяет окружение ``_run_worker`` до выхода по shutdown event."""
+    event_mock = MagicMock()
+    event_mock.wait = AsyncMock()
+    with (
+        patch(
+            "src.backend.infrastructure.workflow.worker.asyncio.Event",
+            return_value=event_mock,
+        ),
+        patch(
+            "src.backend.infrastructure.workflow.worker._bootstrap",
+            new_callable=AsyncMock,
+        ),
+        patch(
+            "src.backend.infrastructure.workflow.runner.DurableWorkflowRunner"
+        ) as runner_cls,
+        patch(
+            "src.backend.infrastructure.workflow.worker_probes.WorkerProbesServer"
+        ) as probes_cls,
+        patch(
+            "src.backend.infrastructure.workflow.worker._shutdown_connectors",
+            new_callable=AsyncMock,
+        ),
+        patch(
+            "src.backend.infrastructure.workflow.worker._resolve_listener_dsn",
+            return_value=None,
+        ),
+        patch("src.backend.infrastructure.workflow.worker.asyncio.get_running_loop"),
+    ):
+        runner_cls.return_value = AsyncMock()
+        probes_cls.return_value = AsyncMock()
+        yield {"probes": probes_cls}
+
+
+@pytest.mark.asyncio
+async def test_run_worker_binds_probes_to_requested_host() -> None:
+    """Адрес сервера проб — тот, что передан в ``_run_worker``."""
+    with _worker_lifecycle_patches() as mocks:
+        await _run_worker(
+            worker_id="w-1",
+            max_concurrent=1,
+            listen=False,
+            probes_port=9100,
+            probes_host="0.0.0.0",
+        )
+    assert mocks["probes"].call_args.kwargs["host"] == "0.0.0.0"
+    assert mocks["probes"].call_args.kwargs["port"] == 9100
+
+
+@pytest.mark.asyncio
+async def test_run_worker_probes_default_to_loopback() -> None:
+    """Без адреса сервер проб слушает loopback (безопасный default)."""
+    with _worker_lifecycle_patches() as mocks:
+        await _run_worker(
+            worker_id="w-1", max_concurrent=1, listen=False, probes_port=9100
+        )
+    assert mocks["probes"].call_args.kwargs["host"] == "127.0.0.1"
+
+
 # ── CLI commands ───────────────────────────────────────────────────────
 
 
@@ -429,6 +491,21 @@ def test_cli_without_subcommand_does_not_start_worker() -> None:
     assert result.exit_code == 2
     assert "Missing command" in result.output
     mock_run.assert_not_called()
+
+
+def test_cli_run_passes_probes_host() -> None:
+    """``--probes-host`` из CLI доходит до ``_run_worker``.
+
+    Сервер проб по умолчанию слушает loopback — kubelet к нему не достучится;
+    адрес задаётся явно (``0.0.0.0`` в Deployment).
+    """
+    with (
+        patch("src.backend.infrastructure.workflow.worker.asyncio.run"),
+        patch("src.backend.infrastructure.workflow.worker._run_worker") as run_worker,
+    ):
+        result = runner.invoke(app, ["run", "--probes-host", "0.0.0.0"])
+    assert result.exit_code == 0
+    assert run_worker.call_args.kwargs["probes_host"] == "0.0.0.0"
 
 
 def test_cli_status() -> None:

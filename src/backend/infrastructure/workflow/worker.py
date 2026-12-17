@@ -1,25 +1,25 @@
 """Standalone durable workflow worker (IL-WF1.4).
 
 Отдельный docker-процесс, который крутит
-:class:`app.infrastructure.workflow.runner.DurableWorkflowRunner` и выполняет
-pending workflow instances. Реплики worker-а координируются через advisory-lock
-+ DB-lease (см. ``state_store.try_lock``), поэтому можно запускать сколько угодно
-pod-ов параллельно — каждый pending-инстанс будет подхвачен ровно одним.
+:class:`src.backend.infrastructure.workflow.runner.DurableWorkflowRunner` и
+выполняет pending workflow instances. Реплики worker-а координируются через
+advisory-lock + DB-lease (см. ``state_store.try_lock``), поэтому можно
+запускать сколько угодно pod-ов параллельно — каждый pending-инстанс будет
+подхвачен ровно одним.
 
 CLI (Typer), стиль совпадает с ``manage.py``::
 
-    # local dev (PYTHONPATH=src):
-    python -m workflows.worker run [--worker-id ...] [--max-concurrent 8]
-    # docker image (PYTHONPATH=/app, src копируется в /app/app):
-    python -m app.workflows.worker run ...
-    python -m app.workflows.worker status
-    python -m app.workflows.worker drain
+    # из корня репозитория:
+    python -m src.backend.infrastructure.workflow.worker run
+    python -m src.backend.infrastructure.workflow.worker status
+    python -m src.backend.infrastructure.workflow.worker drain
 
 Команды:
 
-* ``run`` — forever loop до SIGTERM/SIGINT. Поднимает runner + K8s-probes
-  HTTP-сервер; graceful shutdown ждёт завершения активных executions (или
-  ``SHUTDOWN_GRACE_SECONDS``).
+* ``run`` — forever loop до SIGTERM/SIGINT. Поднимает runner + HTTP-сервер
+  проб и метрик (``/healthz``, ``/readyz``, ``/metrics``) на
+  ``--probes-host:--probes-port``; graceful shutdown ждёт завершения активных
+  executions (или ``SHUTDOWN_GRACE_SECONDS``).
 * ``status`` — одноразовый запрос БД: количество инстансов по статусам.
 * ``drain`` — помечает локальный runtime-файл как draining. В текущей
   реализации печатает hint как drain-ить работающий pod через K8s (SIGTERM
@@ -247,13 +247,21 @@ def _resolve_listener_dsn() -> str | None:
 
 
 async def _run_worker(
-    *, worker_id: str, max_concurrent: int, listen: bool, probes_port: int
+    *,
+    worker_id: str,
+    max_concurrent: int,
+    listen: bool,
+    probes_port: int,
+    probes_host: str = "127.0.0.1",
 ) -> None:
     """Внутренний async-entrypoint команды ``run``.
 
     Делает bootstrap, создаёт runner + probes, регистрирует signal-handler'ы
     и ждёт shutdown event. По shutdown — graceful drain: probes → 503,
     runner.stop() ждёт завершения активных executions, probes.stop().
+
+    ``probes_host`` — адрес, на котором слушает сервер проб. По умолчанию
+    loopback; ``0.0.0.0`` нужен, чтобы до сервера достучался kubelet.
     """
     from src.backend.infrastructure.workflow.runner import (
         DurableWorkflowRunner,
@@ -273,6 +281,7 @@ async def _run_worker(
     probes = WorkerProbesServer(
         runner=runner,
         worker_id=worker_id,
+        host=probes_host,
         port=probes_port,
         readiness_check=_readiness_check,
     )
@@ -296,10 +305,11 @@ async def _run_worker(
             pass
 
     _logger.info(
-        "starting worker (id=%s, max_concurrent=%d, listen=%s, probes_port=%d)",
+        "starting worker (id=%s, max_concurrent=%d, listen=%s, probes=%s:%d)",
         worker_id,
         max_concurrent,
         listen,
+        probes_host,
         probes_port,
     )
 
@@ -374,6 +384,11 @@ def run(  # type: ignore[no-untyped-def]
         "--listen/--no-listen",
         help="Включить pg_notify LISTEN (push-path). Backup-polling работает всегда.",
     ),
+    probes_host: str = typer.Option(
+        "127.0.0.1",
+        "--probes-host",
+        help="Адрес HTTP-сервера проб и метрик. 0.0.0.0 — чтобы достучался kubelet.",
+    ),
     probes_port: int = typer.Option(
         9100, "--probes-port", help="Порт HTTP-сервера K8s probes + /metrics."
     ),
@@ -395,6 +410,7 @@ def run(  # type: ignore[no-untyped-def]
                 worker_id=resolved_worker_id,
                 max_concurrent=max_concurrent,
                 listen=listen,
+                probes_host=probes_host,
                 probes_port=probes_port,
             )
         )
@@ -433,7 +449,7 @@ def drain():
 
 
 def main() -> None:
-    """Console-script entry-point: ``python -m src.workflows.worker``."""
+    """Console-script entry-point: ``python -m src.backend.infrastructure.workflow.worker``."""
     app()
 
 
