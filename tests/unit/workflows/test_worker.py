@@ -422,6 +422,15 @@ def test_cli_run() -> None:
         mock_run.assert_called_once()
 
 
+def test_cli_without_subcommand_does_not_start_worker() -> None:
+    """Без подкоманды CLI выходит с кодом 2 — pod без ``run`` crash-loops."""
+    with patch("src.backend.infrastructure.workflow.worker.asyncio.run") as mock_run:
+        result = runner.invoke(app, [])
+    assert result.exit_code == 2
+    assert "Missing command" in result.output
+    mock_run.assert_not_called()
+
+
 def test_cli_status() -> None:
     with patch("src.backend.infrastructure.workflow.worker.asyncio.run") as mock_run:
         result = runner.invoke(app, ["status"])

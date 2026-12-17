@@ -1,7 +1,11 @@
 """Запуск в кластере: манифесты против контрактов запуска приложения.
 
 Каждая проверка закрывает дефект, из-за которого отгружаемая конфигурация
-работала не так, как объявлена.
+работала не так, как объявлена:
+
+* ConfigMap задаёт профиль приложения — без него приложение стартует на
+  ``dev`` (``core/config/profile.py``);
+* воркер запускается с подкомандой ``run`` — без неё CLI выходит с кодом 2.
 
 Шаблоны Helm разбираются офлайн (без Helm CLI): Go-template директивы
 вырезаются регулярным выражением, поэтому проверяются статическая структура
@@ -10,6 +14,7 @@
 
 from __future__ import annotations
 
+import ast
 import re
 from pathlib import Path
 from typing import Any
@@ -21,6 +26,10 @@ pytestmark = pytest.mark.unit
 
 PROJECT_ROOT: Path = Path(__file__).resolve().parents[3]
 
+WORKER_MODULE: str = "src.backend.infrastructure.workflow.worker"
+WORKER_FILE = (
+    PROJECT_ROOT / "src" / "backend" / "infrastructure" / "workflow" / "worker.py"
+)
 PROFILE_FILE = PROJECT_ROOT / "src" / "backend" / "core" / "config" / "profile.py"
 
 HELM_DIR = PROJECT_ROOT / "deploy" / "helm" / "gd-integration-tools"
@@ -84,3 +93,41 @@ def test_configmaps_set_app_profile_explicitly() -> None:
     assert raw_data.get("APP_PROFILE") in VALID_PROFILES, (
         "raw ConfigMap не задаёт APP_PROFILE"
     )
+
+
+def _effective_command(container: dict[str, Any]) -> list[str]:
+    """``command`` + ``args`` — то, что реально запускает kubelet."""
+    parts = (container.get("command") or []) + (container.get("args") or [])
+    return [str(part) for part in parts]
+
+
+def _worker_cli_commands() -> frozenset[str]:
+    """Подкоманды Typer-приложения воркера — функции под ``@app.command``."""
+    commands: set[str] = set()
+    for node in ast.walk(ast.parse(WORKER_FILE.read_text(encoding="utf-8"))):
+        if not isinstance(node, (ast.FunctionDef, ast.AsyncFunctionDef)):
+            continue
+        for decorator in node.decorator_list:
+            target = decorator.func if isinstance(decorator, ast.Call) else decorator
+            if isinstance(target, ast.Attribute) and target.attr == "command":
+                commands.add(node.name)
+    return frozenset(commands)
+
+
+def test_worker_is_started_with_run_subcommand() -> None:
+    """После модуля следует подкоманда ``run``.
+
+    ``run`` — команда Typer; вызов без подкоманды печатает ``Missing command``
+    и выходит с кодом 2, а ``CMD ["run"]`` образа при явном ``command`` kubelet
+    отбрасывает.
+    """
+    commands = _worker_cli_commands()
+    assert "run" in commands, f"CLI воркера не объявляет run: {sorted(commands)}"
+    manifests = (
+        ("helm", _first_container(_load_helm_yaml("deployment-worker.yaml")[0])),
+        ("k8s", _first_container(_load_yaml(K8S_DIR / "deployment-worker.yaml")[0])),
+    )
+    for origin, container in manifests:
+        effective = _effective_command(container)
+        tail = effective[effective.index(WORKER_MODULE) + 1 :]
+        assert tail and tail[0] == "run", f"{origin}: нет подкоманды run: {effective}"

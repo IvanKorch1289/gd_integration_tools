@@ -60,13 +60,17 @@ spec:
         - name: worker
           image: ${GD_IMAGE:-gd-integration-tools:latest}
           imagePullPolicy: IfNotPresent
-          # Worker entry-point: src.backend.infrastructure.workflow.worker.
-          # Раньше было ``src.backend.workflows.worker`` — модуль не существует,
-          # pod падал в CrashLoopBackOff. K-OPS-4 fix (2026-08-03 deploy audit).
+          # CLI воркера (Typer) требует подкоманду: без неё печатает
+          # «Missing command» и выходит с кодом 2 — pod уходит в
+          # CrashLoopBackOff. command заменяет ENTRYPOINT образа целиком,
+          # поэтому CMD ["run"] образа здесь не применяется. Форма как в
+          # ops/compose: entrypoint — модуль, command — run.
           command:
             - python
             - -m
             - src.backend.infrastructure.workflow.worker
+          args:
+            - run
           ports:
             - name: metrics
               containerPort: 9090
