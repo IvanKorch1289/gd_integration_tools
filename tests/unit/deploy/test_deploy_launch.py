@@ -214,7 +214,7 @@ def test_helm_toggle_keys_are_honored_or_declared() -> None:
     # namespace.create не используется: honoring ``false`` заставил бы Helm 3 при
     # upgrade удалить Namespace, исчезнувший из релиза, — вместе со всеми
     # ресурсами в нём (PostgreSQL, Redis, Temporal в том же namespace).
-    assert unhonored == {"namespace.create", "app.serviceAccount.create"}, (
+    assert unhonored == {"namespace.create"}, (
         f"мёртвые переключатели в values: {sorted(unhonored)}"
     )
 
@@ -674,3 +674,42 @@ def test_helm_namespace_enforces_pod_security_restricted() -> None:
     namespace = _load_helm_yaml("namespace.yaml")[0]
     enforce = namespace["metadata"]["labels"]["pod-security.kubernetes.io/enforce"]
     assert enforce == "restricted"
+
+
+# ── Состав рендера ─────────────────────────────────────────────────────
+
+
+def test_helm_renders_each_resource_once() -> None:
+    """Пара (kind, name) встречается в рендере один раз.
+
+    ServiceAccount был объявлен дважды — в ``deployment-app.yaml`` и в
+    ``serviceaccount-app.yaml``.
+    """
+    seen: dict[tuple[str, str], str] = {}
+    for template in sorted(HELM_TEMPLATES_DIR.glob("*.yaml")):
+        for doc in _load_helm_yaml(template.name):
+            key = (str(doc.get("kind")), str(doc.get("metadata", {}).get("name")))
+            assert key not in seen, f"{key} объявлен в {seen[key]} и {template.name}"
+            seen[key] = template.name
+    assert seen
+
+
+def test_helm_service_account_is_created_only_when_requested() -> None:
+    """``app.serviceAccount.create=false`` — чарт ServiceAccount не создаёт.
+
+    При ``create: false`` (default) ServiceAccount всё равно рендерился:
+    оператор не мог подставить свой — с аннотациями Vault или IAM-роли.
+    """
+    raw = (HELM_TEMPLATES_DIR / "serviceaccount-app.yaml").read_text(encoding="utf-8")
+    match = _GUARD_START.match(raw)
+    assert match and match["path"] == "app.serviceAccount.create"
+    assert raw.rstrip().endswith("{{- end }}")
+
+    name = _helm_values()["app"]["serviceAccount"]["name"]
+    for template in (
+        "deployment-app.yaml",
+        "deployment-worker.yaml",
+        "job-migration.yaml",
+    ):
+        pod = _load_helm_yaml(template)[0]["spec"]["template"]["spec"]
+        assert pod["serviceAccountName"] == name, f"{template}: другой ServiceAccount"

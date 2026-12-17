@@ -37,6 +37,10 @@ app:
     livenessFailureThreshold: 3
 
   serviceAccount:
+    # false — ServiceAccount с именем name создаёт оператор заранее (например,
+    # с аннотациями для Vault или облачной IAM-роли); чарт только ссылается на
+    # него. Если релиз уже установлен со старым чартом, первый upgrade делайте
+    # с create=true: иначе Helm удалит ServiceAccount, созданный релизом.
     create: false
     name: gd-app
 
