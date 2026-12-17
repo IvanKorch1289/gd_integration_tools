@@ -58,7 +58,7 @@ spec:
       terminationGracePeriodSeconds: 30
       containers:
         - name: app
-          image: ${GD_IMAGE:-gd-integration-tools:latest}
+          image: ${GD_IMAGE}
           imagePullPolicy: IfNotPresent
           ports:
             - name: http

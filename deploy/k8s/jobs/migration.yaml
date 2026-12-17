@@ -1,6 +1,6 @@
 # Alembic migration Job для Kubernetes deploy
 #
-# Запуск (тег образа подставляется envsubst):
+# Запуск (образы подставляются envsubst из GD_IMAGE и GD_INIT_IMAGE):
 #   envsubst < deploy/k8s/jobs/migration.yaml | kubectl apply -f -
 #   kubectl wait --for=condition=complete --timeout=600s job/gd-migration -n gd-integration
 #
@@ -49,9 +49,10 @@ spec:
       # Init: подождать пока postgres станет ready.
       initContainers:
         - name: wait-for-postgres
-          # Образ с pg_isready; для приватного registry подставляется
-          # envsubst'ом: export GD_INIT_IMAGE=registry.internal/postgres:16-alpine
-          image: ${GD_INIT_IMAGE:-postgres:16-alpine}
+          # Образ с pg_isready; подставляется envsubst (синтаксис с дефолтом
+          # envsubst не раскрывает): export GD_INIT_IMAGE=postgres:16-alpine
+          # или образ из приватного registry.
+          image: ${GD_INIT_IMAGE}
           securityContext:
             allowPrivilegeEscalation: false
             capabilities:
@@ -93,8 +94,8 @@ spec:
               echo "Postgres ready"
       containers:
         - name: migration-runner
-          # Реальный image тег устанавливается CI/CD (Helm values.yaml).
-          image: ${GD_IMAGE:-gd-integration-tools:latest}
+          # Тот же образ, что у приложения; подставляется envsubst (GD_IMAGE).
+          image: ${GD_IMAGE}
           imagePullPolicy: IfNotPresent
           command:
             - alembic

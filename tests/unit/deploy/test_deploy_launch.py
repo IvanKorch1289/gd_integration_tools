@@ -29,6 +29,7 @@ import ast
 import json
 import os
 import re
+import shutil
 import subprocess
 import sys
 from collections.abc import Iterator
@@ -317,32 +318,56 @@ def test_raw_migration_job_is_bounded() -> None:
 
 # ``$VAR`` и ``${VAR…}`` — то, что заменяет envsubst.
 _ENV_REFERENCE = re.compile(r"\$\{?([A-Za-z_][A-Za-z0-9_]*)")
+# Образы raw-манифестов: подставляются envsubst из этих переменных.
+_RAW_IMAGE_VARIABLES: dict[str, str] = {
+    "GD_IMAGE": "registry.invalid/gd-integration-tools:sha-test",
+    "GD_INIT_IMAGE": "registry.invalid/postgres:16-alpine",
+}
 
 
 def test_raw_manifests_survive_envsubst() -> None:
-    """Ссылки на переменные окружения в raw-манифестах — только теги образов.
+    """После ``envsubst`` в raw-манифестах не остаётся ссылок на переменные.
 
-    ``GD_IMAGE`` — образ приложения и Job миграций, ``GD_INIT_IMAGE`` — образ
-    init-контейнера ожидания PostgreSQL. README предлагает
-    ``envsubst < манифест | kubectl apply -f -``: envsubst
-    без списка переменных заменяет каждую ссылку значением из среды того, кто
-    запускает kubectl. Скрипт ожидания PostgreSQL в initContainer Job миграций
-    терял ``DB_HOST`` и ``DB_USER`` и ждал базу на пустом хосте. Переменные
-    pod'а читаются через ``printenv`` внутри ``"$( ... )"`` — это envsubst не
-    трогает.
+    README предлагает ``export GD_IMAGE=…; envsubst < манифест | kubectl apply
+    -f -``. envsubst подставляет только ``$VAR`` и ``${VAR}``: запись с
+    дефолтом (``${VAR:-default}``) остаётся литералом в ``image``, и под не
+    стартует. Разрешены две переменные — теги образов. Скрипты в контейнерах
+    читают переменные pod'а через ``printenv`` внутри ``"$( ... )"`` — их
+    envsubst не трогает.
     """
-    references = {
-        str(path.relative_to(K8S_DIR)): sorted(
-            set(_ENV_REFERENCE.findall(path.read_text(encoding="utf-8")))
-        )
-        for path in sorted(K8S_DIR.rglob("*.yaml"))
-        if "secret" not in path.name.lower()  # Secret кладёт оператор
-    }
+    if shutil.which("envsubst") is None:
+        pytest.skip("envsubst не установлен (пакет gettext)")
+    references: dict[str, set[str]] = {}
+    for path in sorted(K8S_DIR.rglob("*.yaml")):
+        if "secret" in path.name.lower():  # Secret кладёт оператор
+            continue
+        text = path.read_text(encoding="utf-8")
+        name = str(path.relative_to(K8S_DIR))
+        references[name] = set(_ENV_REFERENCE.findall(text))
+        rendered = subprocess.run(
+            ["envsubst"],
+            input=text,
+            env={**os.environ, **_RAW_IMAGE_VARIABLES},
+            capture_output=True,
+            text=True,
+            check=True,
+            timeout=60,
+        ).stdout
+        leftover = [
+            line.strip()
+            for line in rendered.splitlines()
+            if "${" in line or "$GD_" in line
+        ]
+        assert leftover == [], f"{name}: envsubst не раскрыл переменные: {leftover}"
+        for variable, image in _RAW_IMAGE_VARIABLES.items():
+            assert f"image: {image}" in rendered or variable not in references[name], (
+                f"{name}: {variable} не попала в image"
+            )
     assert references
     assert {name: refs for name, refs in references.items() if refs} == {
-        "deployment-app.yaml": ["GD_IMAGE"],
-        "deployment-worker.yaml": ["GD_IMAGE"],
-        "jobs/migration.yaml": ["GD_IMAGE", "GD_INIT_IMAGE"],
+        "deployment-app.yaml": {"GD_IMAGE"},
+        "deployment-worker.yaml": {"GD_IMAGE"},
+        "jobs/migration.yaml": {"GD_IMAGE", "GD_INIT_IMAGE"},
     }
 
 

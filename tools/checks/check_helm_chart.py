@@ -29,6 +29,7 @@ Secret из рендеров не читается и не печатается:
 
 from __future__ import annotations
 
+import os
 import shutil
 import subprocess
 import sys
@@ -105,13 +106,14 @@ class GateFailure(Exception):
 
 # ---------------------------------------------------------------------- инструменты
 def _run(
-    command: Sequence[str], stdin: str | None = None
+    command: Sequence[str], stdin: str | None = None, env: dict[str, str] | None = None
 ) -> subprocess.CompletedProcess[str]:
     """Команда с таймаутом; недоступность и таймаут — ``ToolError``."""
     try:
         return subprocess.run(  # noqa: S603 — фиксированные команды docker/envsubst без shell
             list(command),
             input=stdin,
+            env=env,
             capture_output=True,
             text=True,
             timeout=300,
@@ -213,6 +215,14 @@ def ip_block_rules(
     ]
 
 
+# Образы raw-манифестов. envsubst раскрывает только ``$VAR`` и ``${VAR}``:
+# запись с дефолтом (``${VAR:-default}``) осталась бы литералом в ``image``.
+RAW_IMAGE_VARIABLES: dict[str, str] = {
+    "GD_IMAGE": "registry.invalid/gd-integration-tools:ci",
+    "GD_INIT_IMAGE": "registry.invalid/postgres:16-alpine",
+}
+
+
 def raw_documents(chart: Path) -> list[dict[str, Any]]:
     """Raw-манифесты после ``envsubst``; Secret пропускается по имени файла."""
     if shutil.which("envsubst") is None:
@@ -222,9 +232,17 @@ def raw_documents(chart: Path) -> list[dict[str, Any]]:
     for path in sorted(raw_dir.rglob("*.yaml")):
         if "secret" in path.name.lower():
             continue
-        proc = _run(("envsubst",), stdin=path.read_text(encoding="utf-8"))
+        proc = _run(
+            ("envsubst",),
+            stdin=path.read_text(encoding="utf-8"),
+            env={**os.environ, **RAW_IMAGE_VARIABLES},
+        )
         if proc.returncode != 0:
             raise GateFailure(f"envsubst {path.name}: {proc.stderr.strip()[:200]}")
+        if "${" in proc.stdout or "$GD_" in proc.stdout:
+            raise GateFailure(
+                f"{path.name}: после envsubst осталась ссылка на переменную"
+            )
         documents.extend(parse_manifests(proc.stdout))
     if len(documents) < 15:
         raise GateFailure(f"raw-манифестов слишком мало: {len(documents)}")

@@ -195,8 +195,10 @@ kubectl -n gd-integration create secret generic gd-app-credentials \
 | `jobs/migration.yaml` | Alembic Job с ожиданием PostgreSQL, ограничен 600 с |
 
 В raw-манифестах две ссылки на переменные окружения — теги образов:
-`${GD_IMAGE:-…}` (приложение, воркер, Job миграций) и `${GD_INIT_IMAGE:-…}`
-(init-контейнер ожидания PostgreSQL; задайте для приватного registry).
+`${GD_IMAGE}` (приложение, воркер, Job миграций) и `${GD_INIT_IMAGE}`
+(init-контейнер ожидания PostgreSQL). Обе обязательны: `envsubst` не
+раскрывает запись с дефолтом (`${VAR:-default}`), поэтому дефолтов в
+манифестах нет — без экспорта `kubectl apply` отклонит пустой `image`.
 `envsubst` без списка переменных безопасен: скрипты в контейнерах читают
 переменные pod'а через `printenv` — их `envsubst` не трогает.
 
@@ -207,8 +209,8 @@ kubectl -n gd-integration create secret generic gd-app-credentials \
 ```bash
 # Тег опубликованного образа (sha-<commit> из image.yml)
 export GD_IMAGE="ghcr.io/ivankorch1289/gd-integration-tools:sha-<commit>"
-# Для приватного registry — образ с pg_isready для init-контейнера Job миграций
-# export GD_INIT_IMAGE="registry.internal/postgres:16-alpine"
+# Образ с pg_isready для init-контейнера Job миграций
+export GD_INIT_IMAGE="postgres:16-alpine"   # или образ из приватного registry
 
 # 1) Namespace + конфиг
 kubectl apply -f deploy/k8s/namespace.yaml

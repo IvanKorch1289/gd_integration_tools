@@ -56,7 +56,7 @@ spec:
       terminationGracePeriodSeconds: 300
       containers:
         - name: worker
-          image: ${GD_IMAGE:-gd-integration-tools:latest}
+          image: ${GD_IMAGE}
           imagePullPolicy: IfNotPresent
           # command заменяет ENTRYPOINT образа целиком, поэтому здесь повторён
           # его init-процесс — tini из ops/compose/Dockerfile: воркер остаётся
