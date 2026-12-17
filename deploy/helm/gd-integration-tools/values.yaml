@@ -103,6 +103,9 @@ ingress:
   tls:
     enabled: true
     secretName: gd-ingress-tls
+    # ClusterIssuer cert-manager. Без cert-manager аннотация не действует, и
+    # Secret tls.secretName нужно создать заранее.
+    clusterIssuer: letsencrypt-prod
 
 networkPolicy:
   enabled: true

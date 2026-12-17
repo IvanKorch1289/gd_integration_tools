@@ -8,7 +8,8 @@ metadata:
     app.kubernetes.io/name: gd-integration-tools
     app.kubernetes.io/component: app
   annotations:
-    kubernetes.io/ingress.class: {{ .Values.ingress.className }}
+    # Класс задаёт spec.ingressClassName; аннотация kubernetes.io/ingress.class
+    # устарела и дублировала бы его.
     nginx.ingress.kubernetes.io/ssl-redirect: "true"
     nginx.ingress.kubernetes.io/force-ssl-redirect: "true"
     nginx.ingress.kubernetes.io/proxy-body-size: "32m"
@@ -19,7 +20,7 @@ metadata:
     nginx.ingress.kubernetes.io/limit-burst-multiplier: "5"
     nginx.ingress.kubernetes.io/enable-modsecurity: "true"
     nginx.ingress.kubernetes.io/enable-owasp-core-rules: "true"
-    cert-manager.io/cluster-issuer: "letsencrypt-prod"
+    cert-manager.io/cluster-issuer: {{ .Values.ingress.tls.clusterIssuer | quote }}
 spec:
   ingressClassName: {{ .Values.ingress.className }}
   {{- if .Values.ingress.tls.enabled }}

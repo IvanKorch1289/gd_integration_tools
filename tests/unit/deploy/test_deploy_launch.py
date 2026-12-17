@@ -277,3 +277,17 @@ def test_helm_namespace_is_kept_on_uninstall() -> None:
     """
     namespace = _load_helm_yaml("namespace.yaml")[0]
     assert namespace["metadata"]["annotations"]["helm.sh/resource-policy"] == "keep"
+
+
+def test_helm_ingress_uses_ingress_class_name_only() -> None:
+    """Класс ingress задаёт ``spec.ingressClassName``; issuer — values.
+
+    Аннотация ``kubernetes.io/ingress.class`` устарела и дублировала бы
+    ``ingressClassName``; ``clusterIssuer`` был зашит в шаблон.
+    """
+    raw = (HELM_TEMPLATES_DIR / "ingress.yaml").read_text(encoding="utf-8")
+    ingress = _load_helm_yaml("ingress.yaml")[0]
+    assert "kubernetes.io/ingress.class" not in ingress["metadata"]["annotations"]
+    assert "ingressClassName" in ingress["spec"]
+    assert ".Values.ingress.tls.clusterIssuer" in raw
+    assert _helm_values()["ingress"]["tls"]["clusterIssuer"]
