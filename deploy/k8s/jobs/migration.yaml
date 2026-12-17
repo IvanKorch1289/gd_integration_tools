@@ -37,10 +37,25 @@ spec:
         app.kubernetes.io/component: db-migration
     spec:
       restartPolicy: OnFailure
+      # PodSecurity restricted (namespace.yaml): без этих полей под Job
+      # отклоняется admission'ом и миграции не выполняются.
+      securityContext:
+        runAsNonRoot: true
+        # appuser uid 10001 — как в ops/compose/Dockerfile и Deployment'ах.
+        runAsUser: 10001
+        runAsGroup: 10001
+        fsGroup: 10001
+        seccompProfile:
+          type: RuntimeDefault
       # Init: подождать пока postgres станет ready.
       initContainers:
         - name: wait-for-postgres
           image: postgres:16-alpine
+          securityContext:
+            allowPrivilegeEscalation: false
+            capabilities:
+              drop:
+                - ALL
           env:
             - name: DB_HOST
               valueFrom:
@@ -90,3 +105,8 @@ spec:
             limits:
               cpu: 500m
               memory: 512Mi
+          securityContext:
+            allowPrivilegeEscalation: false
+            capabilities:
+              drop:
+                - ALL

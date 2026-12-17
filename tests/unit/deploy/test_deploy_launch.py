@@ -11,7 +11,9 @@
 * NetworkPolicy пускает DNS и Prometheus, покрывает воркера и открывает
   порты всех бэкендов, к которым обращается конфигурация;
 * Service метрик, пробы и ServiceMonitor указывают на порты, которые реально
-  слушают приложение и сервер проб воркера.
+  слушают приложение и сервер проб воркера;
+* каждый под проходит PodSecurity restricted — этот профиль namespace
+  включает принудительно.
 
 Шаблоны Helm разбираются офлайн (без Helm CLI): простые выражения
 ``{{ .Values.a.b }}`` подставляются из values.yaml, остальные Go-template
@@ -609,3 +611,66 @@ def test_helm_servicemonitors_match_services() -> None:
         assert len(matched) == 1, f"ServiceMonitor выбирает {len(matched)} Service"
         port_names = {port["name"] for port in matched[0]["spec"]["ports"]}
         assert monitor["spec"]["endpoints"][0]["port"] in port_names
+
+
+# ── PodSecurity restricted ─────────────────────────────────────────────
+
+
+def _assert_restricted(workload: dict[str, Any], origin: str) -> None:
+    """Все контейнеры пода удовлетворяют профилю restricted."""
+    pod = workload["spec"]["template"]["spec"]
+    pod_context = pod.get("securityContext") or {}
+    for container in pod.get("initContainers", []) + pod["containers"]:
+        context = container.get("securityContext") or {}
+        where = f"{origin}/{container['name']}"
+        assert context.get("allowPrivilegeEscalation") is False, (
+            f"{where}: allowPrivilegeEscalation != false"
+        )
+        assert "ALL" in (context.get("capabilities") or {}).get("drop", []), (
+            f"{where}: capabilities не сбрасывают ALL"
+        )
+        run_as_non_root = context.get("runAsNonRoot", pod_context.get("runAsNonRoot"))
+        assert run_as_non_root is True, f"{where}: runAsNonRoot != true"
+        seccomp = (
+            context.get("seccompProfile") or pod_context.get("seccompProfile") or {}
+        )
+        assert seccomp.get("type") in {"RuntimeDefault", "Localhost"}, (
+            f"{where}: seccompProfile не задан"
+        )
+        run_as_user = context.get("runAsUser", pod_context.get("runAsUser"))
+        assert run_as_user not in (None, 0), f"{where}: runAsUser={run_as_user!r}"
+
+
+def test_workload_pods_satisfy_pod_security_restricted() -> None:
+    """Каждый под проходит PodSecurity restricted.
+
+    Namespace рендерится с ``pod-security.kubernetes.io/enforce: restricted``:
+    под без ``securityContext`` отклоняется admission'ом. Воркер в helm и Job
+    миграций (helm и raw) таких полей не имели.
+    """
+    workloads = [
+        (f"helm/{name}", _load_helm_yaml(name)[0])
+        for name in (
+            "deployment-app.yaml",
+            "deployment-worker.yaml",
+            "job-migration.yaml",
+        )
+    ]
+    workloads += [
+        (f"k8s/{name}", _load_yaml(K8S_DIR / name)[0])
+        for name in (
+            "deployment-app.yaml",
+            "deployment-worker.yaml",
+            "jobs/migration.yaml",
+        )
+    ]
+    assert len(workloads) == 6
+    for origin, workload in workloads:
+        _assert_restricted(workload, origin)
+
+
+def test_helm_namespace_enforces_pod_security_restricted() -> None:
+    """Условие предыдущей проверки: namespace включает restricted."""
+    namespace = _load_helm_yaml("namespace.yaml")[0]
+    enforce = namespace["metadata"]["labels"]["pod-security.kubernetes.io/enforce"]
+    assert enforce == "restricted"

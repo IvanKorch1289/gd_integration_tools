@@ -24,6 +24,15 @@ spec:
     spec:
       serviceAccountName: {{ .Values.app.serviceAccount.name }}
       restartPolicy: OnFailure
+      # PodSecurity restricted (templates/namespace.yaml): без этих полей
+      # под Job отклоняется admission'ом и миграции не выполняются.
+      securityContext:
+        runAsNonRoot: {{ .Values.securityContext.runAsNonRoot }}
+        runAsUser: {{ .Values.securityContext.runAsUser }}
+        runAsGroup: {{ .Values.securityContext.runAsGroup }}
+        fsGroup: {{ .Values.securityContext.fsGroup }}
+        seccompProfile:
+          type: {{ .Values.securityContext.seccompProfileType }}
       containers:
         - name: migration
           image: {{ printf "%s:%s" .Values.image.repository .Values.image.tag }}
@@ -46,4 +55,9 @@ spec:
             limits:
               cpu: 500m
               memory: 512Mi
+          securityContext:
+            allowPrivilegeEscalation: {{ .Values.securityContext.allowPrivilegeEscalation }}
+            capabilities:
+              drop:
+                - ALL
 {{- end }}
