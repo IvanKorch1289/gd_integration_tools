@@ -47,7 +47,7 @@ spec:
       terminationGracePeriodSeconds: {{ .Values.app.terminationGracePeriodSeconds }}
       containers:
         - name: app
-          image: {{ printf "%s:%s" .Values.image.repository .Values.image.tag }}
+          image: {{ include "gd-integration-tools.image" . }}
           imagePullPolicy: {{ .Values.image.pullPolicy }}
           ports:
             # /metrics отдаёт Granian на порту API — отдельного порта метрик нет.

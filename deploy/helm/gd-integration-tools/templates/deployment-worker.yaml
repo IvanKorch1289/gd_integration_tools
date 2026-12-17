@@ -47,7 +47,7 @@ spec:
       terminationGracePeriodSeconds: {{ .Values.worker.terminationGracePeriodSeconds }}
       containers:
         - name: worker
-          image: {{ printf "%s:%s" .Values.image.repository .Values.image.tag }}
+          image: {{ include "gd-integration-tools.image" . }}
           imagePullPolicy: {{ .Values.image.pullPolicy }}
           # CLI воркера (Typer) требует подкоманду: без неё печатает
           # «Missing command» и выходит с кодом 2 — pod уходит в

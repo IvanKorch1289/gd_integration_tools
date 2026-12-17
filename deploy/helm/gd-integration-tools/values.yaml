@@ -7,7 +7,9 @@ namespace:
 
 image:
   repository: ghcr.io/ivankorch1289/gd-integration-tools
-  tag: "1.0.0"
+  # Обязателен: тег опубликованного образа (sha-<commit> из image.yml).
+  # По умолчанию пуст — рендер падает с подсказкой вместо ImagePullBackOff.
+  tag: ""
   pullPolicy: IfNotPresent
 
 app:

@@ -35,7 +35,7 @@ spec:
           type: {{ .Values.securityContext.seccompProfileType }}
       containers:
         - name: migration
-          image: {{ printf "%s:%s" .Values.image.repository .Values.image.tag }}
+          image: {{ include "gd-integration-tools.image" . }}
           imagePullPolicy: {{ .Values.image.pullPolicy }}
           # Alembic invocation. ``-c alembic.ini`` обязателен: ``python -m
           # alembic`` без ``-c`` находит ``alembic.ini`` только если CWD = /app,

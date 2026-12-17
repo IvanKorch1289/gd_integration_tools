@@ -162,11 +162,28 @@ jobs:
       - name: Helm chart render gate (helm lint + template)
         # ADR-0447: chart не рендерился из-за Go-template директивы в
         # YAML-комментарии ServiceMonitor — ловим до merge.
+        # image.tag обязателен (templates/_helpers.tpl): без тега рендер падает.
         run: |
-          docker run --rm -v "$PWD/deploy/helm/gd-integration-tools:/chart" \
-            alpine/helm:3.15 lint /chart
-          docker run --rm -v "$PWD/deploy/helm/gd-integration-tools:/chart" \
-            alpine/helm:3.15 template gd /chart --set secrets.allowPlaceholders=true > /dev/null
+          CHART="$PWD/deploy/helm/gd-integration-tools"
+          docker run --rm -v "$CHART:/chart" \
+            alpine/helm:3.15 lint /chart --set image.tag=ci
+          docker run --rm -v "$CHART:/chart" \
+            alpine/helm:3.15 template gd /chart --set secrets.allowPlaceholders=true \
+            --set image.tag=ci > /dev/null
+          # Выключенный переключатель убирает ресурс из рендера целиком.
+          RENDERED=$(docker run --rm -v "$CHART:/chart" \
+            alpine/helm:3.15 template gd /chart --set secrets.allowPlaceholders=true \
+            --set image.tag=ci \
+            --set ingress.enabled=false --set networkPolicy.enabled=false \
+            --set pdb.enabled=false --set hpa.app.enabled=false \
+            --set hpa.worker.enabled=false --set migration.enabled=false)
+          for KIND in Ingress NetworkPolicy PodDisruptionBudget \
+            HorizontalPodAutoscaler Job; do
+            if grep -qx "kind: $KIND" <<< "$RENDERED"; then
+              echo "::error::$KIND остался в рендере при выключенном переключателе"
+              exit 1
+            fi
+          done
 
       - name: Config audit gate (config_audit)
         # Wave 13 Q16: YAML-конфиг ↔ модели настроек. Неизвестные YAML-ключи

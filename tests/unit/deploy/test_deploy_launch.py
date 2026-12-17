@@ -713,3 +713,23 @@ def test_helm_service_account_is_created_only_when_requested() -> None:
     ):
         pod = _load_helm_yaml(template)[0]["spec"]["template"]["spec"]
         assert pod["serviceAccountName"] == name, f"{template}: другой ServiceAccount"
+
+
+def test_helm_image_tag_is_required() -> None:
+    """Без ``image.tag`` чарт не рендерится.
+
+    Тег по умолчанию «1.0.0» ссылался на несуществующий образ: install падал с
+    ImagePullBackOff. CI (``.github/workflows/image.yml``) после скана и
+    подписи выдаёт теги ``sha-<commit>``, имя ветки и ``latest``.
+    """
+    values = _helm_values()
+    assert values["image"]["tag"] == "", "тег по умолчанию обязан быть пустым"
+    assert 'required "image.tag' in (HELM_TEMPLATES_DIR / "_helpers.tpl").read_text(
+        encoding="utf-8"
+    )
+    for name in ("deployment-app.yaml", "deployment-worker.yaml", "job-migration.yaml"):
+        raw = (HELM_TEMPLATES_DIR / name).read_text(encoding="utf-8")
+        assert 'include "gd-integration-tools.image"' in raw, (
+            f"{name}: образ собирается в обход обязательного тега"
+        )
+        assert "printf" not in raw, f"{name}: образ собирается вручную"
