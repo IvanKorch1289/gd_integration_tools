@@ -672,6 +672,38 @@ def test_raw_networkpolicy_egress_matches_configured_backends() -> None:
         assert _url_port(data[key]) in ports, f"порт {key} ({data[key]}) закрыт"
 
 
+def test_raw_networkpolicy_covers_profile_backends() -> None:
+    """Raw-политика открывает порты всех включённых бэкендов своего профиля.
+
+    Тот же критерий, что у helm-политики, но профиль берётся из raw ConfigMap
+    (``staging``): в нём включены MongoDB, RabbitMQ, OPA, SMTP и Graylog.
+    """
+    data = _load_yaml(K8S_DIR / "configmap.yaml")[0]["data"]
+    profile = str(data["APP_PROFILE"])
+    merged = _merged_profile(profile)
+    allowed = {
+        port
+        for policy in _load_yaml(K8S_DIR / "networkpolicy.yaml")
+        for rule in _policy_rules(policy, "egress")
+        for _, port in _rule_ports(rule)
+    }
+    blocked = []
+    for dotted, (toggle, env_key) in _PROFILE_ENDPOINTS.items():
+        section, _, _ = dotted.rpartition(".")
+        node: Any = merged
+        for part in dotted.split("."):
+            node = (node or {}).get(part)
+        if not node or (toggle and (merged.get(section) or {}).get(toggle) is False):
+            continue
+        address = data.get(env_key) if env_key and env_key in data else node
+        port = _url_port(str(address)) if "://" in str(address) else int(address)
+        if port not in allowed:
+            blocked.append(f"{dotted}:{port}")
+    assert blocked == [], (
+        f"включённые бэкенды профиля {profile} закрыты raw NetworkPolicy: {blocked}"
+    )
+
+
 def test_raw_networkpolicy_prometheus_reaches_metrics_ports() -> None:
     """Prometheus пущен на порты, где метрики реально отдаются."""
     configmap = _load_yaml(K8S_DIR / "configmap.yaml")[0]["data"]

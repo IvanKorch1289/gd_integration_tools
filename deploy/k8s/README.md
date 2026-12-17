@@ -240,10 +240,13 @@ kubectl get all -n gd-integration
 kubectl logs -l app.kubernetes.io/component=app -n gd-integration --tail=50
 ```
 
-Raw-политики рассчитаны на PostgreSQL, Redis и Temporal в том же namespace
-(адреса в `configmap.yaml`). Для другого состава стенда правьте
-`networkpolicy.yaml`: `default-deny` выбирает только поды приложения и воркера
-и не задевает инфраструктуру.
+Raw-политики открывают порты всех бэкендов, включённых в профиле `staging`
+(проверяет тест против YAML-профиля): PostgreSQL, Redis, Temporal, MongoDB,
+RabbitMQ, OPA, ClamAV, OpenWebUI, SMTP, Graylog — поды в том же namespace с
+меткой `app.kubernetes.io/name: <сервис>`; Vault, OTel и egress-gateway — по
+namespace. Для другого состава стенда правьте `networkpolicy.yaml`:
+`default-deny` выбирает только поды приложения и воркера и не задевает
+инфраструктуру.
 
 ## Dry-run валидация
 

@@ -177,6 +177,43 @@ spec:
       ports:
         - protocol: TCP
           port: 3000
+    # Бэкенды профиля staging (mongo.enabled, queue.enabled, policy.engine_enabled,
+    # mail, log): MongoDB, RabbitMQ, OPA (fail-closed), SMTP, Graylog (TCP + TLS).
+    - to:
+        - podSelector:
+            matchLabels:
+              app.kubernetes.io/name: mongodb
+      ports:
+        - protocol: TCP
+          port: 27017
+    - to:
+        - podSelector:
+            matchLabels:
+              app.kubernetes.io/name: rabbitmq
+      ports:
+        - protocol: TCP
+          port: 5672
+    - to:
+        - podSelector:
+            matchLabels:
+              app.kubernetes.io/name: opa
+      ports:
+        - protocol: TCP
+          port: 8181
+    - to:
+        - podSelector:
+            matchLabels:
+              app.kubernetes.io/name: graylog
+      ports:
+        - protocol: TCP
+          port: 9000
+    - to:
+        - podSelector:
+            matchLabels:
+              app.kubernetes.io/name: smtp
+      ports:
+        - protocol: TCP
+          port: 587
     # Outbound HTTPS — через WAF (core/net/outbound_http.py) → egress gateway.
     # Direct external traffic — explicit allowlist в production.
     - to:
