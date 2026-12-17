@@ -177,8 +177,9 @@ spec:
       ports:
         - protocol: TCP
           port: 3000
-    # Бэкенды профиля staging (mongo.enabled, queue.enabled, policy.engine_enabled,
-    # mail, log): MongoDB, RabbitMQ, OPA (fail-closed), SMTP, Graylog (TCP + TLS).
+    # Бэкенды профиля staging (fs.enabled, mongo.enabled, queue.enabled,
+    # policy.engine_enabled, mail, log): MinIO, MongoDB, RabbitMQ, OPA
+    # (fail-closed), SMTP, Graylog (TCP + TLS).
     - to:
         - podSelector:
             matchLabels:
@@ -200,6 +201,13 @@ spec:
       ports:
         - protocol: TCP
           port: 8181
+    - to:
+        - podSelector:
+            matchLabels:
+              app.kubernetes.io/name: minio
+      ports:
+        - protocol: TCP
+          port: 9000
     - to:
         - podSelector:
             matchLabels:

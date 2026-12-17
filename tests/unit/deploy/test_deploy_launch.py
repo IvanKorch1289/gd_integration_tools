@@ -568,6 +568,8 @@ _PROFILE_ENDPOINTS: dict[str, tuple[str | None, str | None]] = {
     "clickhouse.port": ("enabled", None),
     "mail.port": (None, None),
     "log.port": (None, None),
+    # Объектное хранилище (fs.enabled): S3/MinIO, адрес — URL.
+    "fs.endpoint": ("enabled", "FS_ENDPOINT"),
     # ClamAV включён всегда (waf.clamav_enabled), в prod — fail-closed.
     "waf.clamav_port": ("clamav_enabled", "WAF_CLAMAV_PORT"),
     # Движок авторизации: OPA (данные) — в staging/prod включён.
@@ -673,32 +675,53 @@ def test_raw_networkpolicy_egress_matches_configured_backends() -> None:
 
 
 def test_raw_networkpolicy_covers_profile_backends() -> None:
-    """Raw-политика открывает порты всех включённых бэкендов своего профиля.
+    """Raw-политика открывает каждый включённый бэкенд своего профиля — по адресу.
 
-    Тот же критерий, что у helm-политики, но профиль берётся из raw ConfigMap
-    (``staging``): в нём включены MongoDB, RabbitMQ, OPA, SMTP и Graylog.
+    Тот же состав, что у helm-политики, но профиль берётся из raw ConfigMap
+    (``staging``): в нём включены MinIO, MongoDB, RabbitMQ, OPA, SMTP и
+    Graylog. Raw-правила адресуются по меткам подов, поэтому проверяется и
+    адресат: порт без правила к нужному сервису (9000 только для Graylog при
+    включённом MinIO) закрыт для этого бэкенда.
     """
     data = _load_yaml(K8S_DIR / "configmap.yaml")[0]["data"]
     profile = str(data["APP_PROFILE"])
     merged = _merged_profile(profile)
-    allowed = {
-        port
-        for policy in _load_yaml(K8S_DIR / "networkpolicy.yaml")
-        for rule in _policy_rules(policy, "egress")
-        for _, port in _rule_ports(rule)
-    }
+    policies = _load_yaml(K8S_DIR / "networkpolicy.yaml")
+    rules = [rule for policy in policies for rule in _policy_rules(policy, "egress")]
+
+    def labels_for(port: int) -> set[str]:
+        return {
+            label
+            for rule in rules
+            if port in {number for _, number in _rule_ports(rule)}
+            for label in _rule_peer_label_values(rule)
+        }
+
     blocked = []
     for dotted, (toggle, env_key) in _PROFILE_ENDPOINTS.items():
-        section, _, _ = dotted.rpartition(".")
+        section, _, key = dotted.rpartition(".")
         node: Any = merged
         for part in dotted.split("."):
             node = (node or {}).get(part)
         if not node or (toggle and (merged.get(section) or {}).get(toggle) is False):
             continue
         address = data.get(env_key) if env_key and env_key in data else node
+        host = (
+            str(urlparse(str(address)).hostname or "") if "://" in str(address) else ""
+        )
+        if not host:
+            host = str((merged.get(section) or {}).get("host") or "")
         port = _url_port(str(address)) if "://" in str(address) else int(address)
-        if port not in allowed:
+        labels = labels_for(port)
+        if not labels:
             blocked.append(f"{dotted}:{port}")
+        # Короткое имя сервиса (compose-DNS профиля) ↔ метка пода app.kubernetes.io/name.
+        service = host.split("-")[0].split(".")[0]
+        if "." not in host and not any(
+            label.split("-")[0] == service or label.startswith(service)
+            for label in labels
+        ):
+            blocked.append(f"{dotted}:{port} открыт только для {sorted(labels)}")
     assert blocked == [], (
         f"включённые бэкенды профиля {profile} закрыты raw NetworkPolicy: {blocked}"
     )
