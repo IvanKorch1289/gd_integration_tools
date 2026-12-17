@@ -1,5 +1,4 @@
-# S30 w5: Helm chart for gd-integration-tools
-# Migrated from raw YAML in deploy/k8s/ (S17 K-OPS-2 scaffold)
+# Helm chart для gd-integration-tools; сырые манифесты — deploy/k8s/.
 apiVersion: v2
 name: gd-integration-tools
 description: Internal integration platform — FastAPI + Temporal + Redis/Postgres

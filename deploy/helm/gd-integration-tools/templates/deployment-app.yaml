@@ -7,8 +7,6 @@ metadata:
     app.kubernetes.io/name: gd-integration-tools
     app.kubernetes.io/component: app
     app.kubernetes.io/version: {{ .Values.image.tag | quote }}
-    sprint: s30
-    wave: k5-w5-helm
 spec:
   # С включённым HPA число реплик задаёт автоскейлер: явное replicas на каждом
   # upgrade сбрасывало бы его до values. Рендерим, когда HPA выключен, и на

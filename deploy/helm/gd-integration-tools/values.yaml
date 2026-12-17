@@ -1,5 +1,5 @@
-# S30 w5: Helm values for gd-integration-tools
-# Full Helm chart: deploy/k8s/ raw YAML → Helm templated (S17 K-OPS-2 carryover)
+# Helm values для gd-integration-tools.
+# Raw-манифесты deploy/k8s/ — путь dev/staging; prod-развёртывание — этот чарт.
 
 namespace:
   name: gd-integration

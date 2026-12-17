@@ -41,7 +41,7 @@ spec:
           # alembic`` без ``-c`` находит ``alembic.ini`` только если CWD = /app,
           # что зависит от WORKDIR образа. Явный ``-c`` делает Job идемпотентным
           # относительно WORKDIR и совпадает с deploy/k8s/jobs/migration.yaml
-          # (где уже было ``alembic -c alembic.ini upgrade head``). K-OPS-4 fix.
+          # (где уже было ``alembic -c alembic.ini upgrade head``).
           command: ["python", "-m", "alembic", "-c", "alembic.ini", "upgrade", "head"]
           envFrom:
             - configMapRef:

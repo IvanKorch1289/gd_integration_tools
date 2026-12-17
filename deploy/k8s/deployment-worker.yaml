@@ -1,11 +1,11 @@
-# K-OPS-2 (Sprint 17 W17): Deployment Temporal workflow worker.
+# Deployment воркера workflow — отдельный пул подов.
 #
 # Worker pool отделён от main app для:
 #   * независимого scaling (HPA `temporal-worker-hpa.yaml` уже есть);
 #   * graceful drain (workflow task в process не прерывается);
 #   * resource isolation (worker может потреблять CPU при long-running task).
 #
-# HPA уже описан в `temporal-worker-hpa.yaml` (Sprint 12 K2 W2).
+# HPA — `temporal-worker-hpa.yaml`.
 apiVersion: apps/v1
 kind: Deployment
 metadata:
@@ -15,8 +15,6 @@ metadata:
     app: temporal-worker
     app.kubernetes.io/name: gd-integration-tools
     app.kubernetes.io/component: workflow-worker
-    sprint: s17
-    wave: k5-w2-k8s-manifests
 spec:
   replicas: 2
   revisionHistoryLimit: 5

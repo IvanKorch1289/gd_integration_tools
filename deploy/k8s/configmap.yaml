@@ -1,7 +1,7 @@
-# K-OPS-2 (Sprint 17 W17): ConfigMap для non-secret конфигурации app/worker.
+# ConfigMap для non-secret конфигурации app/worker.
 #
-# Реальные значения определяются profile (dev/staging/prod) через
-# Helm values.yaml (carryover S18 K5 W4 Helm chart).
+# Для prod значения задаёт Helm-чарт deploy/helm/gd-integration-tools
+# (values.yaml); эти raw-манифесты — путь dev/staging.
 # Секреты — отдельный Secret (см. secret.yaml / Vault ExternalSecrets).
 apiVersion: v1
 kind: ConfigMap

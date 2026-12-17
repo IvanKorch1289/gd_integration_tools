@@ -1,4 +1,4 @@
-# K-OPS-4 (Sprint 17): alembic migration Job для Kubernetes deploy
+# Alembic migration Job для Kubernetes deploy
 #
 # Запуск:
 #   kubectl apply -f deploy/k8s/jobs/migration.yaml
@@ -24,7 +24,6 @@ metadata:
     #   helm.sh/hook: pre-install,pre-upgrade
     #   helm.sh/hook-weight: "-5"
     #   helm.sh/hook-delete-policy: before-hook-creation
-    gd.integration/wave: "s17/k5-w3-db-migration-init-container"
 spec:
   # Не пытаться restart-нуть после успеха.
   backoffLimit: 2
