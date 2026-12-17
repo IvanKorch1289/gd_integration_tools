@@ -97,6 +97,16 @@ spec:
             limits:
               cpu: {{ .Values.worker.resources.limits.cpu }}
               memory: {{ .Values.worker.resources.limits.memory }}
+          # Сервер проб поднимается после bootstrap — подключения коннекторов.
+          # Пока startupProbe не пройдён, kubelet не опрашивает readiness и
+          # liveness: на bootstrap даётся до 300 с, зависший старт виден через 300 с.
+          startupProbe:
+            httpGet:
+              path: /healthz
+              port: metrics
+            periodSeconds: 10
+            timeoutSeconds: 5
+            failureThreshold: 30
           # /readyz — runner запущен и БД отвечает (503 во время drain);
           # /healthz — процесс жив (200 и во время drain).
           readinessProbe:

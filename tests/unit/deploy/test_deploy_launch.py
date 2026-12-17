@@ -1273,6 +1273,32 @@ def test_helm_extra_env_cannot_shadow_app_env() -> None:
     assert re.search(r"\{\{-? *fail ", text), "дубль не останавливает рендер"
 
 
+def test_worker_startup_probe_gives_time_to_connectors() -> None:
+    """Окно startupProbe воркера — не меньше окна liveness и не больше пяти минут.
+
+    Сервер проб поднимается после bootstrap (подключение коннекторов). Без
+    startupProbe медленный старт диагностирует liveness: 60 с задержки и три
+    неудачи с интервалом 60 с — перезапуск через 180 с. StartupProbe даёт на
+    bootstrap не меньше, а пока он не пройдён, readiness и liveness не
+    опрашиваются.
+    """
+    for origin, container in (
+        ("helm", _first_container(_load_helm_yaml("deployment-worker.yaml")[0])),
+        ("k8s", _first_container(_load_yaml(K8S_DIR / "deployment-worker.yaml")[0])),
+    ):
+        startup = container["startupProbe"]
+        assert startup["httpGet"]["path"] == "/healthz", origin
+        window = startup["periodSeconds"] * startup["failureThreshold"]
+        liveness = container["livenessProbe"]
+        liveness_window = (
+            liveness["initialDelaySeconds"]
+            + liveness["periodSeconds"] * liveness["failureThreshold"]
+        )
+        assert liveness_window <= window <= 300, (
+            f"{origin}: окно старта {window} с при liveness {liveness_window} с"
+        )
+
+
 def test_raw_migration_job_waits_with_app_credentials() -> None:
     """InitContainer ожидания БД читает тот же ключ, что приложение.
 

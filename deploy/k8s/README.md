@@ -129,7 +129,7 @@ kubectl -n gd-integration create secret generic gd-app-credentials \
 * **Логи** — stdout в JSON; `kubectl logs` для подов `component=app` и
   `component=worker`. Graylog: TCP + TLS на порт 9000 (`log.*` в профиле).
 * **Воркер**: сервер проб и метрик — порт `worker.probesPort` (9100),
-  `/readyz`, `/healthz`, `/metrics`; startupProbe даёт до 150 с на подключение
+  `/readyz`, `/healthz`, `/metrics`; startupProbe даёт до 300 с на подключение
   коннекторов.
 * **`app.env` и `app.extraEnv`** — имена переменных окружения приложения
   (`DB_HOST`, `REDIS_HOST`, …): они попадают в ConfigMap и читаются
