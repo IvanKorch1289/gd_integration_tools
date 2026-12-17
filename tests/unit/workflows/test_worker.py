@@ -14,6 +14,7 @@ from typer.testing import CliRunner
 from src.backend.infrastructure.workflow.worker import (
     NoOpStepExecutor,
     _bootstrap,
+    _flush_logging,
     _init_logging,
     _readiness_check,
     _resolve_executor,
@@ -432,10 +433,70 @@ def _worker_lifecycle_patches() -> Iterator[dict[str, MagicMock]]:
             return_value=None,
         ),
         patch("src.backend.infrastructure.workflow.worker.asyncio.get_running_loop"),
+        patch(
+            "src.backend.infrastructure.workflow.worker._flush_logging",
+            new_callable=AsyncMock,
+        ) as flush,
     ):
         runner_cls.return_value = AsyncMock()
         probes_cls.return_value = AsyncMock()
-        yield {"probes": probes_cls}
+        yield {"probes": probes_cls, "flush": flush}
+
+
+@pytest.mark.asyncio
+async def test_run_worker_flushes_logging_on_shutdown() -> None:
+    """Перед выходом воркер отдаёт sink-ам последние записи.
+
+    Доставка каждой записи — отдельная задача; без слива при закрытии loop
+    они отменялись, и «worker shutdown complete» не доходил до логов.
+    """
+    with _worker_lifecycle_patches() as mocks:
+        await _run_worker(
+            worker_id="w-1", max_concurrent=1, listen=False, probes_port=9100
+        )
+    mocks["flush"].assert_awaited_once()
+
+
+@pytest.mark.asyncio
+async def test_flush_logging_delivers_pending_records() -> None:
+    """Слив ждёт задачи доставки, затем закрывает sink-и: запись доходит до sink-а."""
+    from src.backend.core.interfaces.log_sink import LogSink
+    from src.backend.core.utils.task_registry import get_task_registry
+    from src.backend.infrastructure.logging.router import (
+        configure_router,
+        get_router,
+        reset_router,
+    )
+
+    class _RecordingSink(LogSink):
+        name = "recording"
+        is_healthy = True
+
+        def __init__(self) -> None:
+            self.records: list[dict[str, object]] = []
+            self.closed = False
+
+        async def write(self, record: dict[str, object]) -> None:
+            self.records.append(record)
+
+        async def flush(self) -> None:
+            return None
+
+        async def close(self) -> None:
+            self.closed = True
+
+    sink = _RecordingSink()
+    configure_router([sink])
+    get_task_registry().create_task(
+        get_router().dispatch({"event": "last"}), name="log-sink-dispatch"
+    )
+    try:
+        await _flush_logging()
+    finally:
+        reset_router()
+        get_task_registry().reset_for_tests()
+    assert [record["event"] for record in sink.records] == ["last"]
+    assert sink.closed
 
 
 @pytest.mark.asyncio

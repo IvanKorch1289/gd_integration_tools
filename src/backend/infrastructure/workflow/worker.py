@@ -333,6 +333,32 @@ async def _run_worker(
             _logger.error("probes.stop() error: %s", exc)
         await _shutdown_connectors()
         _logger.info("worker shutdown complete")
+        try:
+            await _flush_logging()
+        except Exception as exc:
+            _logger.warning("flush logging failed: %s", exc)
+
+
+async def _flush_logging() -> None:
+    """Отдаёт sink-ам записи, ожидающие доставки, и закрывает sink-и.
+
+    Доставка каждой записи — отдельная задача в реестре. Без слива при выходе
+    из ``asyncio.run`` оставшиеся задачи отменяются, и последние записи —
+    включая сообщение о завершении остановки — не доходят до логов.
+    """
+    from src.backend.core.utils.task_registry import get_task_registry
+    from src.backend.infrastructure.logging.factory import shutdown_log_sinks
+
+    # Задачи доставки созданы последними записями, но ещё не стартовали.
+    await asyncio.sleep(0)
+    pending = [
+        task
+        for task in get_task_registry().list_tasks()
+        if task.get_name() == "log-sink-dispatch"
+    ]
+    if pending:
+        await asyncio.wait(pending, timeout=5.0)
+    await shutdown_log_sinks()
 
 
 async def _print_status() -> None:
