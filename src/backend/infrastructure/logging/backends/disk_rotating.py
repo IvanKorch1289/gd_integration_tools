@@ -10,6 +10,7 @@ from __future__ import annotations
 
 import asyncio
 import logging
+import sys
 from logging.handlers import RotatingFileHandler
 from pathlib import Path
 from typing import Any, Final
@@ -20,6 +21,7 @@ from src.backend.core.interfaces.log_sink import LogSink
 
 __all__ = ("DiskRotatingLogSink",)
 
+_LOGGER = logging.getLogger("logging.disk_rotating")
 _DEFAULT_MAX_BYTES: Final[int] = 50 * 1024 * 1024  # 50 MiB
 _DEFAULT_BACKUP_COUNT: Final[int] = 7
 _ORJSON_OPTS: Final[int] = orjson.OPT_NAIVE_UTC
@@ -30,6 +32,7 @@ class _RotatingFileHandlerWithHealth(RotatingFileHandler):
 
     Стандартный ``handleError`` печатает traceback на каждую запись. Владелец
     вместо этого помечает sink нездоровым — router видит ``is_healthy=False``.
+    Предупреждение печатается один раз — при переходе в нездоровое состояние.
     """
 
     def __init__(self, owner: DiskRotatingLogSink, *args: Any, **kwargs: Any) -> None:
@@ -37,7 +40,15 @@ class _RotatingFileHandlerWithHealth(RotatingFileHandler):
         self._owner = owner
 
     def handleError(self, record: logging.LogRecord) -> None:
+        if not self._owner.is_healthy:
+            return
         self._owner.is_healthy = False
+        # Вызывается из ``except`` в ``emit`` — ошибка доступна через exc_info.
+        _LOGGER.warning(
+            "Файловый лог %s: ошибка записи (%s) — sink отключён",
+            self.baseFilename,
+            sys.exc_info()[1],
+        )
 
 
 class DiskRotatingLogSink(LogSink):

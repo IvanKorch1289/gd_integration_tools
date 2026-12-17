@@ -20,7 +20,7 @@ import io
 import logging
 import socket
 from pathlib import Path
-from typing import Any
+from typing import Any, TextIO
 from unittest.mock import patch
 
 import orjson
@@ -97,34 +97,49 @@ async def test_disk_rotating_close_idempotent(tmp_path: Path) -> None:
     assert sink.name == "disk_rotating"
 
 
-def _readonly_mkdir(self: Path, *args: Any, **kwargs: Any) -> None:
+def _readonly_open(self: logging.FileHandler) -> TextIO:
+    """Файл в существующем каталоге не открывается — как на read-only ФС."""
     raise OSError(30, "Read-only file system")
 
 
-def test_disk_rotating_fails_fast_on_unwritable_dir(
+def test_disk_rotating_fails_fast_on_unwritable_file(
     tmp_path: Path, monkeypatch: pytest.MonkeyPatch
 ) -> None:
-    """Недоступный каталог — ``OSError`` при создании sink, а не при первой записи."""
-    monkeypatch.setattr(Path, "mkdir", _readonly_mkdir)
-    with pytest.raises(OSError):
+    """Каталог есть, файл не открывается — ``OSError`` при создании sink.
+
+    При отложенном открытии (``delay=True``) sink создался бы «здоровым», а
+    каждая запись терялась бы с traceback в stderr.
+    """
+    monkeypatch.setattr(logging.FileHandler, "_open", _readonly_open)
+    with pytest.raises(OSError, match="Read-only file system"):
         DiskRotatingLogSink(path=tmp_path / "app.log")
 
 
 @pytest.mark.asyncio
 async def test_disk_rotating_io_error_marks_sink_unhealthy(
-    tmp_path: Path, monkeypatch: pytest.MonkeyPatch, capsys: pytest.CaptureFixture[str]
+    tmp_path: Path, monkeypatch: pytest.MonkeyPatch, caplog: pytest.LogCaptureFixture
 ) -> None:
     """Ошибка I/O помечает sink нездоровым вместо traceback на каждую запись."""
 
     class _BrokenStream:
+        # ``tell`` нужен ``RotatingFileHandler.shouldRollover`` — падает именно ``write``.
+        def tell(self) -> int:
+            return 0
+
         def write(self, data: str) -> None:
             raise OSError(28, "No space left on device")
 
     sink = DiskRotatingLogSink(path=tmp_path / "app.log")
     monkeypatch.setattr(sink._handler, "stream", _BrokenStream())
-    await sink.write({"event": "x", "level": "info"})
+    with caplog.at_level(logging.WARNING, logger="logging.disk_rotating"):
+        await sink.write({"event": "x", "level": "info"})
+        await sink.write({"event": "y", "level": "info"})
     assert sink.is_healthy is False
-    assert "Logging error" not in capsys.readouterr().err
+    warnings = [
+        record for record in caplog.records if "sink отключён" in record.message
+    ]
+    assert len(warnings) == 1
+    assert "No space left on device" in warnings[0].getMessage()
 
 
 # ---------------------------------------------------------------------- Graylog
@@ -240,8 +255,8 @@ def test_build_sinks_staging_and_prod_write_to_stdout(
 def test_build_sinks_skips_disk_sink_when_log_dir_is_unwritable(
     tmp_path: Path, monkeypatch: pytest.MonkeyPatch, caplog: pytest.LogCaptureFixture
 ) -> None:
-    """Каталог логов недоступен для записи — sink отключён одним предупреждением."""
-    monkeypatch.setattr(Path, "mkdir", _readonly_mkdir)
+    """Файл логов открыть нельзя — sink отключён одним предупреждением."""
+    monkeypatch.setattr(logging.FileHandler, "_open", _readonly_open)
     with (
         caplog.at_level(logging.WARNING, logger="logging.router"),
         patch.object(socket, "gethostname", return_value="test-host"),
