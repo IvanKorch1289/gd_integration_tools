@@ -17,7 +17,9 @@ Install:
     {{- end }}
     --set image.tag=<тег опубликованного образа>
 
-Upgrade (миграции выполняются hook'ом pre-upgrade до обновления Deployment'ев):
+Upgrade (миграции выполняются hook'ом pre-upgrade до обновления Deployment'ев;
+hook не срабатывает на первом install — перед первым запуском выполните миграции
+вручную, deploy/k8s/jobs/migration.yaml):
   helm upgrade gd ./deploy/helm/gd-integration-tools \
     --namespace {{ .Values.namespace.name }} \
     --set image.tag=<тег опубликованного образа>
