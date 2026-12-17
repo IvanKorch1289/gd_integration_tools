@@ -28,3 +28,7 @@ data:
   GRANIAN_PORT: {{ .Values.app.env.GRANIAN_PORT | quote }}
   ROUTES_CAPABILITY_GATE_STRICT: {{ .Values.app.env.ROUTES_CAPABILITY_GATE_STRICT | quote }}
   CONFIG_VALIDATOR_ENABLED: {{ .Values.app.env.CONFIG_VALIDATOR_ENABLED | quote }}
+  # Дополнительные переменные (app.extraEnv) — например, Sentinel-режим Redis.
+{{- range $key, $value := .Values.app.extraEnv }}
+  {{ $key }}: {{ $value | quote }}
+{{- end }}

@@ -16,10 +16,11 @@
   включает принудительно.
 
 Шаблоны Helm разбираются офлайн (без Helm CLI): простые выражения
-``{{ .Values.a.b }}`` подставляются из values.yaml, остальные Go-template
-директивы вырезаются. Проверяются статическая структура и порты, а не
-результат рендера; условия и циклы шаблона остаются непроверенными — их
-закрывает реальный ``helm template`` в CI.
+``{{ .Values.a.b }}`` подставляются из values.yaml, тела циклов
+``range`` вырезаются, остальные Go-template директивы вырезаются — условия
+считаются выполненными. Проверяются статическая структура и порты, а не
+результат рендера; условия и циклы шаблона закрывает реальный
+``helm template`` в CI (lint.yml).
 """
 
 from __future__ import annotations
@@ -56,6 +57,12 @@ VALID_PROFILES: frozenset[str] = frozenset({"dev", "dev_light", "staging", "prod
 RAW_WORKER_PROBES_PORT: int = 9100
 
 _VALUES_EXPR = re.compile(r"\{\{\s*\.Values\.([A-Za-z_][A-Za-z0-9_.]*)\s*\}\}")
+# Тело цикла: от строки с range до первой строки с end (без учёта вложенности;
+# остаток вложенности вырезает общий strip).
+_LOOP_BLOCK = re.compile(
+    r"[ \t]*\{\{-?[^\n]*\brange\b[^\n]*\}\}[ \t]*\n.*?[ \t]*\{\{-?[^\n]*\bend\b[^\n]*\}\}[ \t]*\n?",
+    re.DOTALL,
+)
 
 
 def _strip_helm_template(text: str) -> str:
@@ -85,7 +92,10 @@ def _render_offline(text: str) -> str:
             return "true" if node else "false"
         return "" if node is None else str(node)
 
-    return _strip_helm_template(_VALUES_EXPR.sub(substitute, text))
+    text = _VALUES_EXPR.sub(substitute, text)
+    while match := _LOOP_BLOCK.search(text):
+        text = text[: match.start()] + text[match.end() :]
+    return _strip_helm_template(text)
 
 
 def _load_helm_yaml(name: str) -> list[dict[str, Any]]:
@@ -754,3 +764,44 @@ def test_helm_image_tag_is_required() -> None:
             f"{name}: образ собирается в обход обязательного тега"
         )
         assert "printf" not in raw, f"{name}: образ собирается вручную"
+
+
+def test_helm_example_values_match_chart_schema() -> None:
+    """Ключи примеров values существуют в схеме чарта.
+
+    ``values-sentinel.example.yaml`` задавал ``redis.*``, ``deployment.*``,
+    ``podDisruptionBudget.*`` — таких ключей чарт не читает, пример ничего
+    не делал.
+    """
+    referenced = _template_value_paths()
+    examples = sorted(HELM_DIR.glob("values-*.example.yaml"))
+    assert examples, "в чарте нет примеров values"
+    for example in examples:
+        unknown = [
+            leaf
+            for leaf in _value_leaves(
+                yaml.safe_load(example.read_text(encoding="utf-8"))
+            )
+            if not _is_read(leaf, referenced)
+        ]
+        assert unknown == [], f"{example.name}: ключи вне схемы чарта: {unknown}"
+
+
+def test_helm_sentinel_example_env_is_accepted_by_settings(
+    monkeypatch: pytest.MonkeyPatch,
+) -> None:
+    """Переменные из Sentinel-примера проходит валидацию ``RedisSettings``.
+
+    ``RedisSettings`` объявлен с ``extra="forbid"``: опечатка в имени
+    переменной упала бы уже на старте приложения.
+    """
+    from src.backend.core.config.services.cache import RedisSettings
+
+    example = HELM_DIR / "values-sentinel.example.yaml"
+    extra_env = yaml.safe_load(example.read_text(encoding="utf-8"))["app"]["extraEnv"]
+    assert extra_env
+    for key, value in extra_env.items():
+        monkeypatch.setenv(key, str(value))
+    settings = RedisSettings(_env_file=None)
+    assert settings.sentinel_mode is True
+    assert len(settings.sentinel_nodes) >= 3

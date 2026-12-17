@@ -72,6 +72,11 @@ app:
     ROUTES_CAPABILITY_GATE_STRICT: "false"
     CONFIG_VALIDATOR_ENABLED: "true"
 
+  # Дополнительные переменные приложения в ConfigMap (имя → значение строки).
+  # Секреты сюда нельзя: только non-secret настройки, например Sentinel-режим
+  # Redis (пример — values-sentinel.example.yaml).
+  extraEnv: {}
+
 worker:
   name: gd-worker
   replicas: 2
