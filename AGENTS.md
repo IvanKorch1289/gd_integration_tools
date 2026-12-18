@@ -203,7 +203,9 @@ src/frontend/streamlit_app/  ─►  src/backend/entrypoints/  ─►  src/backe
 - Commit короткий, Russian-first, без эмодзи;
 - Conventional prefix в коммите: `feat:`, `fix:`, `chore:`, `docs:`, `refactor:`,
   `test:`, `build:`, `ci:`, `perf:`;
-- Атомарные коммиты (одна логическая правка = один коммит).
+- Атомарные коммиты (одна логическая правка = один коммит);
+- После ff-merge ветки в `master` удалять дочернюю ветку и её worktree
+  (`git worktree remove`, `git branch -d`); `git push` — только владелец.
 
 ### Рекомендуется
 - 80% декларативно (DSL) / 20% Python;
