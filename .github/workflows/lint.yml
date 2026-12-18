@@ -248,6 +248,9 @@ jobs:
         # Runtime reachability gate: каждый core/ module должен иметь caller
         # вне tests + smoke. --strict = exit 1 если найдены isolated модули.
         # Генерирует docs/FEATURE_INVENTORY.md (single source of truth).
+        # `|| true`: в core/ остаётся 38 изолированных модулей, решения по ним —
+        # docs/ISOLATED_MODULES_DECISIONS.md; блокирующим шаг становится, когда
+        # список пуст.
         run: |
           uv run python tools/checks/generate_feature_inventory.py
           uv run python tools/checks/scan_isolated_modules.py --strict || true
@@ -256,16 +259,19 @@ jobs:
         # Auto-regenerate docs/CURRENT_STATUS.md из реальных gate results.
         # Single source of truth — должен обновляться на каждом CI run.
         # commit-if-changed step в release workflow.
+        # `--no-verify`: шаг только перезаписывает файл, вердиктов не выносит.
         run: uv run python tools/checks/generate_current_status.py --no-verify || true
 
       - name: Graphify pinned version gate (audit 2026-09-21)
         # Verifies graphify CLI availability + manifest freshness.
-        # Не блокирующий (--strict not used): пока только visibility.
+        # Не блокирующий: нужен graphify-out/graph.json (в репозитории его нет)
+        # и CLI graphify в окружении раннера.
         run: uv run python tools/checks/check_graphify_pinned.py || true
 
       - name: Migration verification gate (audit 2026-09-22)
         # Verifies alembic heads + SQLite/PG DDL compatibility + placeholder URL.
-        # Не блокирующий (--strict not used): пока только visibility.
+        # Не блокирующий: в миграциях есть JSONB — на SQLite (dev_light) они
+        # не выполняются; блокирующим становится после решения по 2.5 плана.
         run: uv run python tools/checks/check_alembic_migrations.py || true
 
       - name: Tenant isolation check (audit 2026-09-22)
@@ -287,15 +293,18 @@ jobs:
 
       - name: Canonical error contract (audit 2026-09-22)
         # RFC 9457, GraphQL extensions.code, gRPC Status, SOAP Fault, MCP.
-        run: uv run python tools/checks/check_canonical_errors.py || true
+        # Блокирующий: --strict; раньше был visibility-only (`|| true`).
+        run: uv run python tools/checks/check_canonical_errors.py --strict
 
       - name: Cancellation contract (audit 2026-09-22)
         # asyncio.create_task without ref + streaming w/o disconnect check.
-        run: uv run python tools/checks/check_cancellation_contract.py || true
+        # Блокирующий: --strict; раньше был visibility-only (`|| true`).
+        run: uv run python tools/checks/check_cancellation_contract.py --strict
 
       - name: Privacy lifecycle coverage (audit 2026-09-22)
         # Storage backends with erasure + legal hold + reconciliation.
-        run: uv run python tools/checks/check_privacy_lifecycle.py || true
+        # Блокирующий: --strict; раньше был visibility-only (`|| true`).
+        run: uv run python tools/checks/check_privacy_lifecycle.py --strict
 
       # ─── Action ownership gate (P2, аудит 2026-11-18) ────────────────────
       # Шаг стоит В КОНЦЕ job'а намеренно. Гейт быстрый (AST + tomllib, ~1 с),
@@ -311,38 +320,34 @@ jobs:
         timeout-minutes: 5
         run: uv run python tools/check_action_ownership.py
 
-      # ─── Гейты вне CI (подключение warn-first, план улучшений 2026-12-08) ──
-      # Инструменты написаны и протестированы, но в CI не запускались
-      # (docs/analysis/2026-12-01-project-review.md, A17). Первый этап —
-      # continue-on-error: скрипты выполняются и логируются, но не блокируют;
-      # флаг снимается по одному, когда шаг стабильно зелёный.
+      # ─── Гейты, подключённые warn-first (план улучшений 2026-12-08) ─────────
+      # Инструменты были вне CI (docs/analysis/2026-12-01-project-review.md,
+      # A17) и подключались с continue-on-error. Флаг снят с шагов, которые
+      # зелёны; warn-only остаётся только там, где есть открытый долг —
+      # условие снятия — в комментарии шага.
       - name: RouteBuilder MRO budget gate (check_routebuilder_mro)
         # Бюджет глубины MRO RouteBuilder (79 топ-уровневых миксинов).
-        continue-on-error: true
         run: uv run python tools/checks/check_routebuilder_mro.py
 
       - name: DSL complexity gate (dsl_complexity)
         # Цикломатическая сложность YAML-маршрутов и расширений.
-        continue-on-error: true
         run: uv run python tools/checks/dsl_complexity.py routes/ extensions/ --strict
 
       - name: DSL processors legacy imports gate (check_dsl_processors_imports)
         # AST-гейт: новые импорты legacy src.backend.dsl.processors.
-        continue-on-error: true
         run: uv run python tools/checks/check_dsl_processors_imports.py
 
       - name: High-cardinality metrics gate (check_no_high_cardinality_metrics)
-        continue-on-error: true
         run: uv run python tools/checks/check_no_high_cardinality_metrics.py --strict
 
       - name: Routes capability gate (check_routes_capability_gate)
         # declare() ДО registrar() + audit-event route.capabilities.allocated.
-        continue-on-error: true
         run: uv run python tools/checks/check_routes_capability_gate.py
 
       - name: Feature flag debt gate (check_feature_flag_debt)
-        # 121 expired / 2 без owner-expires: требуются metadata в реестре,
-        # поэтому дольше остальных остаётся warn-only.
+        # 7 флагов с истёкшим сроком: нужны актуальные owner-expires в реестре
+        # (tools/checks/feature_flag_registry.toml). Warn-only до их разбора;
+        # блокирующим становится, когда в реестре нет флагов с истёкшим сроком.
         continue-on-error: true
         run: uv run python tools/checks/check_feature_flag_debt.py
 
