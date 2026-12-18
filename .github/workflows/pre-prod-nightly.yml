@@ -52,6 +52,12 @@ jobs:
       - name: Run pre-prod-check (skip network-dependent)
         run: uv run python tools/checks/pre_prod_check.py --skip-optional
 
+      - name: Lock — пакеты заявляют поддержку Python интерпретатора
+        # uv берёт версию с несовместимым requires-python без предупреждения,
+        # если совместимой нет среди кандидатов. Проверка идёт по метаданным
+        # PyPI (сеть), поэтому вне набора --skip-optional предыдущего шага.
+        run: uv run python tools/checks/check_lock_python_support.py
+
       - name: Upload report artifact
         if: always()
         uses: actions/upload-artifact@v7

@@ -20,6 +20,11 @@
 
 Пакеты вне lock (поставленные вручную) гейт не затрагивает: речь только
 о воспроизводимом наборе, окружение разработчика может быть шире.
+
+Ограничение: проверяются только установленные пакеты. Состав окружения
+задают extras шага ``uv sync``, поэтому пакет из невыбранного extra гейт
+не видит. Весь lock без установки проверяет ночной
+``tools/checks/check_lock_python_support.py`` по метаданным PyPI.
 """
 
 from __future__ import annotations
@@ -50,6 +55,7 @@ def _locked_registry_packages() -> set[tuple[str, str]]:
 
 
 def test_locked_packages_declare_support_for_running_python() -> None:
+    """Каждый установленный пакет из lock допускает версию интерпретатора."""
     running = platform.python_version()
     locked = _locked_registry_packages()
     checked = 0
