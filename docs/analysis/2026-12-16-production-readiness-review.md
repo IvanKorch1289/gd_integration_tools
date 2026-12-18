@@ -384,6 +384,7 @@ PodSecurity restricted, отсутствие логов в stdout у staging/pro
 импорте настроек), десять нечитаемых переменных ConfigMap, порты NetworkPolicy
 по профилю, `image.pullSecrets`, тома оператора, init-процесс образа у воркера,
 образы raw-манифестов без порчи `envsubst`, последние записи логов воркера,
+записи обычных `logging`-логгеров (пропадали во всех профилях),
 guard plaintext-паролей по каноническому `APP_ENVIRONMENT`, гейт чарта в CI
 (`tools/checks/check_helm_chart.py`). Осталось внутри волны: ключи-фантомы в
 файлах секретов, Temporal-адрес вне настроек, HPA воркера по неподтверждённой
