@@ -19,10 +19,7 @@ _TOOLS_DIR = _ROOT / "tools"
 if str(_TOOLS_DIR) not in sys.path:
     sys.path.insert(0, str(_TOOLS_DIR))
 
-from export_v11_artefacts import (  # noqa: E402
-    CAPABILITIES_MD,
-    export_capability_catalog,
-)
+from export_v11_artefacts import CAPABILITIES_MD, export_capability_catalog  # noqa: E402
 
 
 def test_capability_catalog_is_fresh() -> None:

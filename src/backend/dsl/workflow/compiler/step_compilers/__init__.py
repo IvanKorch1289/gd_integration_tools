@@ -24,11 +24,7 @@ from src.backend.core.logging import get_logger
 
 # Re-export исключений и компиляторов из подмодулей.
 # Note: submodules are imported for side effects (e.g., `_RESUME_SIGNAL` registration).
-from src.backend.dsl.workflow.compiler.step_compilers import (  # noqa: F401
-    activity,
-    flow,
-    governance,
-)
+from src.backend.dsl.workflow.compiler.step_compilers import activity, flow, governance  # noqa: F401
 from src.backend.dsl.workflow.compiler.step_compilers.activity import (
     _RESUME_SIGNAL,  # noqa: F401 — backward-compat (used by emitter.py)
     compile_activity_step,
@@ -78,11 +74,7 @@ from ..activity_bridge import (
 # Gateway runtime compilers.
 # Lazy import inside compile_activity_step to avoid circular import at module
 # load time (gateways.py imports from spec.py which is already in MRO).
-from ..gateways import (  # noqa: F401 — backward-compat re-export
-    compile_and,
-    compile_or,
-    compile_xor,
-)
+from ..gateways import compile_and, compile_or, compile_xor  # noqa: F401 — backward-compat re-export
 
 # Layer 6 Workflow: именованные константы для magic
 # timeout-чисел (Ponytail D-rule: no magic numbers).
@@ -165,9 +157,7 @@ StepCompiler = Callable[[Any, dict[str, Any]], Any]
 
 # R-fix: _build_retry_policy экстрагирована в ``_retry.py`` для
 # устранения циклической зависимости при импорте activity.py/flow.py.
-from src.backend.dsl.workflow.compiler.step_compilers._retry import (  # noqa: E402,F401
-    _build_retry_policy,
-)
+from src.backend.dsl.workflow.compiler.step_compilers._retry import _build_retry_policy  # noqa: E402,F401
 
 # Dispatch registry — single source of truth для step type → compiler.
 # All 13 compile функции импортируются из подмодулей (activity/flow/governance).

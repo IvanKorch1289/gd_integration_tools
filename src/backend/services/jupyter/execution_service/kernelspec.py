@@ -88,9 +88,7 @@ class KernelSpecDiscovery:
             return self._cache
 
         try:
-            from jupyter_client.kernelspec import (
-                KernelSpecManager,  # type: ignore[import-not-found]
-            )
+            from jupyter_client.kernelspec import KernelSpecManager  # type: ignore[import-not-found]
         except ImportError:
             _logger.warning(
                 "jupyter_client не установлен, fallback to python3 only. "

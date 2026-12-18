@@ -77,9 +77,7 @@ class AiocacheMemoryBackend(CacheBackend):
     def __init__(self, maxsize: int = 1000, default_ttl: int = 3600) -> None:
         _ensure_aiocache_available()
         from aiocache import Cache  # type: ignore[import-not-found]  # noqa: WPS433
-        from aiocache.backends.memory import (  # type: ignore[import-not-found]
-            SimpleMemoryCache,  # noqa: WPS433
-        )
+        from aiocache.backends.memory import SimpleMemoryCache  # type: ignore[import-not-found]  # noqa: WPS433
 
         self._default_ttl = default_ttl
         self._maxsize = maxsize

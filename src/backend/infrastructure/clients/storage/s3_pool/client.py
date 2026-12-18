@@ -18,9 +18,7 @@ from src.backend.core.config.secret import secret_value
 from src.backend.infrastructure.clients.storage.s3_pool.base import BaseS3Client
 
 try:
-    from botocore.exceptions import (  # type: ignore[import-not-found]
-        ClientError as BotoClientError,  # type: ignore[import-not-found]  # type: ignore  # type: ignore[unused-ignore]
-    )
+    from botocore.exceptions import ClientError as BotoClientError  # type: ignore[import-not-found]  # type: ignore[import-not-found]  # type: ignore  # type: ignore[unused-ignore]
 except ImportError:  # botocore — опциональная зависимость dev_light
 
     class BotoClientError(Exception):  # type: ignore[no-redef]

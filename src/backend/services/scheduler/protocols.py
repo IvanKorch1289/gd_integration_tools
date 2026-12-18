@@ -90,9 +90,7 @@ class RunHistoryStoreProtocol(Protocol):
 # добавляет type hints для mypy/IDE. Это минимальное изменение для
 # backward compat с существующими callers и tests.
 try:
-    from src.backend.core.interfaces.scheduler import (  # type: ignore[attr-defined]
-        JobRegistrationResult,  # noqa: F401
-    )
+    from src.backend.core.interfaces.scheduler import JobRegistrationResult  # type: ignore[attr-defined]  # noqa: F401
 except ImportError:
     from typing import TypedDict
 

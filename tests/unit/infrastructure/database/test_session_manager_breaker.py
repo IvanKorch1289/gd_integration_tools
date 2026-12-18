@@ -24,9 +24,7 @@ pytest.importorskip("aiosqlite")
 from src.backend.core.config.settings import settings  # noqa: E402
 from src.backend.core.errors import DatabaseError, NotFoundError  # noqa: E402
 from src.backend.core.resilience.breaker import breaker_registry  # noqa: E402
-from src.backend.infrastructure.database.session_manager import (  # noqa: E402
-    DatabaseSessionManager,
-)
+from src.backend.infrastructure.database.session_manager import DatabaseSessionManager  # noqa: E402
 
 
 @pytest.fixture(autouse=True)

@@ -23,18 +23,10 @@ pytestmark = [
 # Безусловный ранний-импорт — оставлен для статической проверки типов,
 # но pytestmark skip выше гарантирует, что ни одна test-функция не запустится.
 from src.backend.services.ai.llm import tgi_batch_client  # noqa: E402,F401
-from src.backend.services.ai.llm.tgi_batch_client import (
-    TgiBatchClient,  # noqa: E402,F401
-)
-from src.backend.services.ai.memory.langmem_service import (
-    LangMemService,  # noqa: E402,F401
-)
-from src.backend.services.observability.facade import (
-    ObservabilityFacade,  # noqa: E402,F401
-)
-from src.backend.services.workflows.hitl_pubsub import (
-    publish_hitl_resolved,  # noqa: E402,F401
-)
+from src.backend.services.ai.llm.tgi_batch_client import TgiBatchClient  # noqa: E402,F401
+from src.backend.services.ai.memory.langmem_service import LangMemService  # noqa: E402,F401
+from src.backend.services.observability.facade import ObservabilityFacade  # noqa: E402,F401
+from src.backend.services.workflows.hitl_pubsub import publish_hitl_resolved  # noqa: E402,F401
 
 
 class _Metric:

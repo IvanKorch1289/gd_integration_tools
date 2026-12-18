@@ -25,9 +25,7 @@ audit consumer migration).
 
 from __future__ import annotations
 
-from src.backend.core.privacy.delete_data_subject import (  # type: ignore[attr-defined]
-    AdapterResult as AdapterResult,
-)
+from src.backend.core.privacy.delete_data_subject import AdapterResult as AdapterResult  # type: ignore[attr-defined]
 from src.backend.core.privacy.delete_data_subject import (
     DeleteDataSubject as DeleteDataSubject,
 )

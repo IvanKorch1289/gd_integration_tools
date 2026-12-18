@@ -25,11 +25,7 @@ from __future__ import annotations
 
 import pytest
 
-from src.backend.core.config.settings import (  # noqa: PLC0415
-    Settings,
-    get_app_settings,
-    settings,
-)
+from src.backend.core.config.settings import Settings, get_app_settings, settings  # noqa: PLC0415
 
 
 @pytest.fixture(autouse=True)

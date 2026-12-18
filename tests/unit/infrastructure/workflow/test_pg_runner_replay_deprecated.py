@@ -175,9 +175,7 @@ class TestPgRunnerDeprecationWarning:
         # Просто проверяем что import работает без warning spam
         with warnings.catch_warnings(record=True) as warning_list:
             warnings.simplefilter("always")
-            from src.backend.infrastructure.workflow import (
-                pg_runner_backend,  # noqa: F401
-            )
+            from src.backend.infrastructure.workflow import pg_runner_backend  # noqa: F401
 
         # Импорт может emit warning (acceptable), но НЕ должен raise.
         # Если backend помечен deprecated на import — тест упадёт с warning.

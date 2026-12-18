@@ -76,9 +76,7 @@ class S3ErasureAdapter:
                 )
 
             try:
-                from aiobotocore.session import (  # type: ignore[import-not-found]
-                    get_session,
-                )
+                from aiobotocore.session import get_session  # type: ignore[import-not-found]
             except ImportError:
                 return AdapterResult(
                     adapter_name=self.name,

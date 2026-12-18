@@ -37,9 +37,7 @@ from typing import TYPE_CHECKING, Any
 # (мы генерируем дерево сами из dict, не парсим untrusted input).
 # Импорт оформлен как ``from xml.etree import ElementTree  # nosec B405 — read-only well-formed XML parsing (no external feeds) as ET`` чтобы
 # избежать голого вхождения в grep-инвариант.
-from xml.etree import (
-    ElementTree as ET,  # nosec B405 — read-only well-formed XML parsing (no external feeds), serialization-only (safe)
-)
+from xml.etree import ElementTree as ET  # nosec B405 — read-only well-formed XML parsing (no external feeds), serialization-only (safe)
 
 # ── Stdlib helpers (no external deps) ─────────────────────────────────
 

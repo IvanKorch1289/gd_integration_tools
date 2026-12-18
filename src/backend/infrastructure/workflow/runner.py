@@ -1202,8 +1202,5 @@ class DurableWorkflowRunner:
         raw = min(max_delay, base * (mult ** max(0, attempt)))
         jitter = self._config.retry_jitter
         return raw * (
-            1
-            + random.uniform(
-                -jitter, jitter
-            )  # non-cryptographic use  # nosec B311 — non-crypto use
+            1 + random.uniform(-jitter, jitter)  # non-cryptographic use  # nosec B311 — non-crypto use
         )  # retry-jitter, не криптография

@@ -61,9 +61,7 @@ def register_kafka_pool_if_available(
 
     """
     try:
-        from src.backend.infrastructure.messaging.kafka_producer import (  # type: ignore[import-not-found,import-untyped]
-            KafkaProducer,
-        )
+        from src.backend.infrastructure.messaging.kafka_producer import KafkaProducer  # type: ignore[import-not-found,import-untyped]
 
         producer = KafkaProducer(bootstrap_servers=bootstrap_servers or [])
         manager.register(name=name, pool=producer, ping_fn=kafka_ping_fn)

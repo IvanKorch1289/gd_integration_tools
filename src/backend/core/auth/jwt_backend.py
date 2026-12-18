@@ -32,10 +32,7 @@ from joserfc.jwk import OctKey  # re-added (используется в encode/d
 # Re-export JwtBackend + JwtClaims для backward-compat public API.
 # External callers (auth_selector.py, mobile_jwt.py, mobile_jwt_revocation.py,
 # auth/facade.py, di/providers/auth.py) импортируют из jwt_backend напрямую.
-from src.backend.core.auth.jwt_backend_class import (  # noqa: E402,F401
-    JwtBackend,
-    JwtClaims,
-)
+from src.backend.core.auth.jwt_backend_class import JwtBackend, JwtClaims  # noqa: E402,F401
 from src.backend.core.auth.jwt_backend_helpers import (
     _ASYMMETRIC_ALGS,
     _SYMMETRIC_ALGS,

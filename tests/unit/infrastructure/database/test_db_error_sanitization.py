@@ -31,9 +31,7 @@ from src.backend.infrastructure.database.listeners import (  # noqa: E402
     DatabaseListener,
     sanitize_db_error_text,
 )
-from src.backend.infrastructure.database.session_manager import (  # noqa: E402
-    DatabaseSessionManager,
-)
+from src.backend.infrastructure.database.session_manager import DatabaseSessionManager  # noqa: E402
 
 EMAIL = "ivan@example.com"
 

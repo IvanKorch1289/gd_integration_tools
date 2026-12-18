@@ -51,9 +51,7 @@ if _PYDANTIC_AI_AVAILABLE and _PydanticAIModel is not None:
     from pydantic_ai.usage import RequestUsage as _RequestUsage
 
     try:
-        from pydantic_ai.tools import (
-            AbstractNativeTool as _AbstractNativeTool,  # type: ignore[attr-defined]
-        )
+        from pydantic_ai.tools import AbstractNativeTool as _AbstractNativeTool  # type: ignore[attr-defined]
     except ImportError:  # pragma: no cover — version-specific
         _AbstractNativeTool = object  # type: ignore[assignment,misc]
 

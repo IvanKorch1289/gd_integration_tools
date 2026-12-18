@@ -60,10 +60,7 @@ class BLIP2Captioner:
         if self._model is not None:
             return
         try:
-            from transformers import (  # type: ignore[import-not-found]
-                AutoProcessor,
-                Blip2ForConditionalGeneration,
-            )
+            from transformers import AutoProcessor, Blip2ForConditionalGeneration  # type: ignore[import-not-found]
         except ImportError as exc:
             raise RuntimeError(
                 "BLIP2 requires `pip install gd_advanced_tools[multimodal-rag]`"

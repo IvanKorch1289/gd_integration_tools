@@ -134,9 +134,7 @@ class X:
 @pytest.mark.unit
 def test_discover_finds_check_tenant_calls(tmp_path: Path) -> None:
     """``gate.check_tenant("cap", ...)`` → cap = 1-й позиционный аргумент."""
-    from tools.discover_plugin_capabilities import (  # type: ignore[import-not-found]
-        discover_capabilities,
-    )
+    from tools.discover_plugin_capabilities import discover_capabilities  # type: ignore[import-not-found]
 
     plugin = tmp_path / "plugin.py"
     _write_py(plugin, _PLUGIN_WITH_CHECK_TENANT)
@@ -154,9 +152,7 @@ def test_discover_finds_check_tenant_calls(tmp_path: Path) -> None:
 @pytest.mark.unit
 def test_discover_finds_gate_check_calls(tmp_path: Path) -> None:
     """``gate.check("plugin", "cap")`` → cap = 2-й позиционный аргумент."""
-    from tools.discover_plugin_capabilities import (  # type: ignore[import-not-found]
-        discover_capabilities,
-    )
+    from tools.discover_plugin_capabilities import discover_capabilities  # type: ignore[import-not-found]
 
     plugin = tmp_path / "plugin.py"
     _write_py(plugin, _PLUGIN_WITH_GATE_CHECK)
@@ -173,9 +169,7 @@ def test_discover_finds_gate_check_calls(tmp_path: Path) -> None:
 @pytest.mark.unit
 def test_discover_finds_declare_and_requires(tmp_path: Path) -> None:
     """``declare_tenant`` и ``requires_capability`` — оба берут 1-й арг."""
-    from tools.discover_plugin_capabilities import (  # type: ignore[import-not-found]
-        discover_capabilities,
-    )
+    from tools.discover_plugin_capabilities import discover_capabilities  # type: ignore[import-not-found]
 
     plugin = tmp_path / "plugin.py"
     _write_py(plugin, _PLUGIN_WITH_DECLARE_AND_REQUIRES)
@@ -192,9 +186,7 @@ def test_discover_finds_declare_and_requires(tmp_path: Path) -> None:
 @pytest.mark.unit
 def test_discover_empty_plugin(tmp_path: Path) -> None:
     """Plugin без capability-вызовов → ``[]`` (CLI печатает 'no capabilities')."""
-    from tools.discover_plugin_capabilities import (  # type: ignore[import-not-found]
-        discover_capabilities,
-    )
+    from tools.discover_plugin_capabilities import discover_capabilities  # type: ignore[import-not-found]
 
     plugin = tmp_path / "plugin.py"
     _write_py(plugin, _PLUGIN_EMPTY)
@@ -210,9 +202,7 @@ def test_discover_empty_plugin(tmp_path: Path) -> None:
 @pytest.mark.unit
 def test_discover_handles_syntax_errors(tmp_path: Path) -> None:
     """SyntaxError в plugin.py → пустой список, без raise."""
-    from tools.discover_plugin_capabilities import (  # type: ignore[import-not-found]
-        discover_capabilities,
-    )
+    from tools.discover_plugin_capabilities import discover_capabilities  # type: ignore[import-not-found]
 
     plugin = tmp_path / "plugin.py"
     _write_py(plugin, _PLUGIN_SYNTAX_ERROR)
@@ -230,9 +220,7 @@ def test_discover_handles_syntax_errors(tmp_path: Path) -> None:
 @pytest.mark.unit
 def test_discover_type_checking_ignored(tmp_path: Path) -> None:
     """TYPE_CHECKING-вызовы НЕ попадают в рекомендации."""
-    from tools.discover_plugin_capabilities import (  # type: ignore[import-not-found]
-        discover_capabilities,
-    )
+    from tools.discover_plugin_capabilities import discover_capabilities  # type: ignore[import-not-found]
 
     plugin = tmp_path / "plugin.py"
     _write_py(plugin, _PLUGIN_TYPE_CHECKING_IGNORED)
@@ -252,9 +240,7 @@ def test_discover_type_checking_ignored(tmp_path: Path) -> None:
 @pytest.mark.unit
 def test_discover_missing_file_returns_empty(tmp_path: Path) -> None:
     """Несуществующий путь → ``[]`` (не бросает)."""
-    from tools.discover_plugin_capabilities import (  # type: ignore[import-not-found]
-        discover_capabilities,
-    )
+    from tools.discover_plugin_capabilities import discover_capabilities  # type: ignore[import-not-found]
 
     assert discover_capabilities(tmp_path / "nope.py") == []
 
@@ -267,9 +253,7 @@ def test_discover_missing_file_returns_empty(tmp_path: Path) -> None:
 @pytest.mark.unit
 def test_resolve_plugin_path_from_directory(tmp_path: Path) -> None:
     """Директория → ``<dir>/plugin.py`` если он существует."""
-    from tools.discover_plugin_capabilities import (  # type: ignore[import-not-found]
-        _resolve_plugin_path,
-    )
+    from tools.discover_plugin_capabilities import _resolve_plugin_path  # type: ignore[import-not-found]
 
     plugin = tmp_path / "plugin.py"
     _write_py(plugin, "x = 1")
@@ -280,9 +264,7 @@ def test_resolve_plugin_path_from_directory(tmp_path: Path) -> None:
 @pytest.mark.unit
 def test_resolve_plugin_path_direct_file(tmp_path: Path) -> None:
     """Прямой путь к ``.py`` → сам файл (если существует)."""
-    from tools.discover_plugin_capabilities import (  # type: ignore[import-not-found]
-        _resolve_plugin_path,
-    )
+    from tools.discover_plugin_capabilities import _resolve_plugin_path  # type: ignore[import-not-found]
 
     target = tmp_path / "custom_name.py"
     _write_py(target, "x = 1")
@@ -293,9 +275,7 @@ def test_resolve_plugin_path_direct_file(tmp_path: Path) -> None:
 @pytest.mark.unit
 def test_resolve_plugin_path_missing_dir_returns_none(tmp_path: Path) -> None:
     """Директория без ``plugin.py`` → ``None``."""
-    from tools.discover_plugin_capabilities import (  # type: ignore[import-not-found]
-        _resolve_plugin_path,
-    )
+    from tools.discover_plugin_capabilities import _resolve_plugin_path  # type: ignore[import-not-found]
 
     empty_dir = tmp_path / "no_plugin_here"
     empty_dir.mkdir()

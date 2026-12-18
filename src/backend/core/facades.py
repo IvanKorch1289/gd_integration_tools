@@ -42,10 +42,6 @@ _warnings.warn(
 )
 
 from src.backend.core.api import *  # noqa: F401,F403 — backward-compat re-export
-from src.backend.core.api import (  # noqa: F401 — lazy attrs
-    __all__,
-    __dir__,
-    __getattr__,
-)
+from src.backend.core.api import __all__, __dir__, __getattr__  # noqa: F401 — lazy attrs
 
 __all__ = __all__  # re-export __all__ from core.api

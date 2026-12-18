@@ -23,9 +23,7 @@ from typing import Any
 
 import typer
 
-from src.backend.cli._bootstrap import (
-    bootstrap,  # type: ignore[import-not-found,attr-defined]
-)
+from src.backend.cli._bootstrap import bootstrap  # type: ignore[import-not-found,attr-defined]
 
 
 def diagnose(
@@ -53,18 +51,14 @@ def diagnose(
     async def _check_async() -> dict[str, bool]:
         checks: dict[str, bool] = {}
         try:
-            from src.backend.infrastructure.clients.storage.redis import (
-                redis_client,  # type: ignore[import-not-found,attr-defined]
-            )
+            from src.backend.infrastructure.clients.storage.redis import redis_client  # type: ignore[import-not-found,attr-defined]
 
             checks["redis"] = await redis_client.check_connection()
         except Exception:
             checks["redis"] = False
 
         try:
-            from src.backend.infrastructure.database.database import (
-                db_initializer,  # type: ignore[import-not-found,attr-defined]
-            )
+            from src.backend.infrastructure.database.database import db_initializer  # type: ignore[import-not-found,attr-defined]
 
             checks["database"] = await db_initializer.check_connection()
         except Exception:
@@ -95,9 +89,7 @@ def diagnose(
 
     # Services
     try:
-        from src.backend.core.svcs_registry import (
-            list_services,  # type: ignore[import-not-found,attr-defined]
-        )
+        from src.backend.core.svcs_registry import list_services  # type: ignore[import-not-found,attr-defined]
 
         diagnostics["services"] = sorted(list_services())
     except Exception:  # noqa: S110  # silent fallback (best-effort cleanup, non-critical)
@@ -152,9 +144,7 @@ def diagnose(
 
     # Actions count
     try:
-        from src.backend.core.actions import (  # type: ignore[import-not-found,attr-defined]
-            ActionHandlerRegistry,  # type: ignore[attr-defined]
-        )
+        from src.backend.core.actions import ActionHandlerRegistry  # type: ignore[import-not-found,attr-defined]  # type: ignore[attr-defined]
 
         diagnostics["actions_count"] = len(ActionHandlerRegistry.get_all_actions())
     except Exception:  # noqa: S110  # silent fallback (best-effort cleanup, non-critical)
@@ -162,9 +152,7 @@ def diagnose(
 
     # Feature flags
     try:
-        from src.backend.core.config.features import (
-            feature_flags,  # type: ignore[import-not-found,attr-defined]
-        )
+        from src.backend.core.config.features import feature_flags  # type: ignore[import-not-found,attr-defined]
 
         flags = feature_flags.model_dump()
         if not verbose:

@@ -317,23 +317,13 @@ class OtelMiddleware:
             span.set_status(Status(StatusCode.ERROR, str(exc)))
         except ImportError:  # noqa: violation-check — opentelemetry optional
             pass
-        except (
-            AttributeError,
-            RuntimeError,
-            ValueError,
-            TypeError,
-        ):  # pragma: no cover  # noqa: violation-check — OTel API surface best-effort
+        except AttributeError, RuntimeError, ValueError, TypeError:  # pragma: no cover  # noqa: violation-check — OTel API surface best-effort
             # D-AUDIT-1020: narrow exceptions + observability.
             # AttributeError — Status/StatusCode API change, RuntimeError
             # — set_status unavailable, ValueError/TypeError — invalid args.
             pass
         try:
             span.record_exception(exc)
-        except (
-            AttributeError,
-            RuntimeError,
-            ValueError,
-            TypeError,
-        ):  # pragma: no cover  # noqa: violation-check — OTel API surface best-effort
+        except AttributeError, RuntimeError, ValueError, TypeError:  # pragma: no cover  # noqa: violation-check — OTel API surface best-effort
             # D-AUDIT-1020: см. выше — тот же narrow для record_exception.
             pass

@@ -53,9 +53,7 @@ def _snapshot_to_dict(snapshot: object) -> dict[str, Any]:
 
 
 try:
-    from src.frontend.streamlit_app.utils.api_client import (  # type: ignore[import-not-found,import-untyped]  # optional API-клиент, ImportError fallback ниже
-        api_get,  # type: ignore[import-not-found]
-    )
+    from src.frontend.streamlit_app.utils.api_client import api_get  # type: ignore[import-not-found,import-untyped]  # optional API-клиент, ImportError fallback ниже  # type: ignore[import-not-found]
 except ImportError, AttributeError, ModuleNotFoundError:
     # D-AUDIT-1046: narrow exceptions + observability.
     # ImportError — api_client module missing, AttributeError — name

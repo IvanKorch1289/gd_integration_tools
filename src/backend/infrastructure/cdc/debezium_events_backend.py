@@ -253,10 +253,7 @@ class DebeziumEventsCDCBackend(CDCSource):
             _logger.warning("ack() called before consumer started — cursor=%s", cursor)
             return
         try:
-            from aiokafka import (  # type: ignore[import-not-found]
-                OffsetAndMetadata,
-                TopicPartition,
-            )
+            from aiokafka import OffsetAndMetadata, TopicPartition  # type: ignore[import-not-found]
 
             partition_str, offset_str = cursor.value.split(":")
             # Use cursor.topic (actual Kafka topic), not cursor.backend

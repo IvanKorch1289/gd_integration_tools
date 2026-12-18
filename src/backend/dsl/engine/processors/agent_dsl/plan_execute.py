@@ -352,9 +352,7 @@ class PlanExecuteProcessor(BaseAIProcessor):
     def _resolve_gateway() -> Any | None:
         """Lazy-резолв AIGateway через DI."""
         try:
-            from src.backend.services.ai.gateway_adapter import (  # type: ignore[attr-defined]
-                get_ai_gateway,
-            )
+            from src.backend.services.ai.gateway_adapter import get_ai_gateway  # type: ignore[attr-defined]
 
             return get_ai_gateway()
         except (ImportError, AttributeError, RuntimeError) as di_exc:

@@ -98,9 +98,7 @@ class CDCSource:
     async def _run(self, on_event: EventCallback) -> None:
         try:
             from psycopg import AsyncConnection  # type: ignore[import-not-found]
-            from psycopg.replication import (  # type: ignore[import-not-found]
-                LogicalReplicationConnection,  # type: ignore[import-not-found]  # type: ignore  # type: ignore[unused-ignore]
-            )
+            from psycopg.replication import LogicalReplicationConnection  # type: ignore[import-not-found]  # type: ignore[import-not-found]  # type: ignore  # type: ignore[unused-ignore]
         except ImportError as exc:
             raise RuntimeError(
                 "psycopg[binary]>=3.1 не установлен; добавь optional extra "

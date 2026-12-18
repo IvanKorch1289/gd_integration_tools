@@ -103,9 +103,7 @@ class E2BAgentSandbox:
 
         # Lazy import of e2b_code_interpreter (opt-in dep, ~5MB).
         try:
-            from e2b_code_interpreter import (
-                Sandbox as _E2BSandbox,  # type: ignore[import-not-found]
-            )
+            from e2b_code_interpreter import Sandbox as _E2BSandbox  # type: ignore[import-not-found]
         except ImportError as exc:
             raise AgentSandboxConfigError(
                 "e2b-code-interpreter not installed. "

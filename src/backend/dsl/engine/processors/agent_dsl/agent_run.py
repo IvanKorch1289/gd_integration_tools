@@ -287,9 +287,7 @@ class AgentRunProcessor(BaseAIProcessor):
     def _resolve_gateway() -> Any | None:
         """Lazy-резолв :class:`AIGateway` через DI singleton."""
         try:
-            from src.backend.services.ai.gateway_adapter import (  # type: ignore[attr-defined]
-                get_ai_gateway,
-            )
+            from src.backend.services.ai.gateway_adapter import get_ai_gateway  # type: ignore[attr-defined]
 
             return get_ai_gateway()
         except ImportError, AttributeError, RuntimeError:

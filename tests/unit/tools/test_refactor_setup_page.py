@@ -12,11 +12,7 @@ from pathlib import Path
 # Корень проекта уже добавляет tests/unit/tools/conftest.py, поэтому
 # канонический импорт — tools.refactor_setup_page, без sys.path-хака
 # (проект его запрещает, см. test_no_sys_path_hacks.py).
-from tools.refactor_setup_page import (  # type: ignore[import-not-found]
-    RE_SET_PAGE_CONFIG,
-    extract_kwargs,
-    refactor_file,
-)
+from tools.refactor_setup_page import RE_SET_PAGE_CONFIG, extract_kwargs, refactor_file  # type: ignore[import-not-found]
 
 
 def test_extract_kwargs_basic() -> None:

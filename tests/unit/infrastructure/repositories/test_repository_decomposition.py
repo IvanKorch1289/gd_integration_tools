@@ -33,12 +33,8 @@ from sqlalchemy.orm import Mapped, configure_mappers, mapped_column
 pytest.importorskip("aiosqlite")
 
 from src.backend.core.domain.models.base import BaseModel  # noqa: E402
-from src.backend.infrastructure.database.session_manager import (  # noqa: E402
-    main_session_manager,
-)
-from src.backend.infrastructure.repositories.base import (  # noqa: E402
-    SQLAlchemyRepository,
-)
+from src.backend.infrastructure.database.session_manager import main_session_manager  # noqa: E402
+from src.backend.infrastructure.repositories.base import SQLAlchemyRepository  # noqa: E402
 
 
 class _Wave4Item(BaseModel):

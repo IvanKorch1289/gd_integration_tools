@@ -139,10 +139,7 @@ def _build_rpc_method(action_id: str) -> Callable[..., Any]:
     Контракт: метод принимает ``request`` (protobuf message) и ``context``
     (gRPC ServicerContext), возвращает ``response`` (protobuf message).
     """
-    from google.protobuf.json_format import (  # type: ignore[import-untyped]
-        MessageToDict,
-        ParseDict,
-    )
+    from google.protobuf.json_format import MessageToDict, ParseDict  # type: ignore[import-untyped]
 
     async def rpc_impl(self: Any, request: Any, context: Any) -> Any:
         from src.backend.entrypoints.base import dispatch_action

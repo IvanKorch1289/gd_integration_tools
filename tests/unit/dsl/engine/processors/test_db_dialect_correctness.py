@@ -39,11 +39,7 @@ from sqlalchemy.ext.asyncio import (  # noqa: E402
 )
 
 from src.backend.dsl.engine.context import ExecutionContext  # noqa: E402
-from src.backend.dsl.engine.exchange import (  # noqa: E402
-    Exchange,
-    ExchangeStatus,
-    Message,
-)
+from src.backend.dsl.engine.exchange import Exchange, ExchangeStatus, Message  # noqa: E402
 from src.backend.dsl.engine.processors.db_crud import (  # noqa: E402
     DbCrudProcessor,
     build_delete_sql,
@@ -51,9 +47,7 @@ from src.backend.dsl.engine.processors.db_crud import (  # noqa: E402
     build_update_sql,
     build_upsert_sql_dialect,
 )
-from src.backend.dsl.engine.processors.db_query_external import (  # noqa: E402
-    ExternalDbQueryProcessor,
-)
+from src.backend.dsl.engine.processors.db_query_external import ExternalDbQueryProcessor  # noqa: E402
 
 # ─────────────────────────── fixtures / helpers ───────────────────────────
 

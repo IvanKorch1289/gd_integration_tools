@@ -110,9 +110,7 @@ async def phase_sentry_init(app: FastAPI) -> None:  # noqa: ARG001
     if os.environ.get("SENTRY_ENABLED", "false").lower() != "true":
         return
     try:
-        from src.backend.infrastructure.observability.sentry import (  # type: ignore[import-not-found,import-untyped]
-            init_sentry,
-        )
+        from src.backend.infrastructure.observability.sentry import init_sentry  # type: ignore[import-not-found,import-untyped]
 
         init_sentry(
             dsn=os.environ.get("SENTRY_DSN", ""),
@@ -128,9 +126,7 @@ async def phase_sentry_init(app: FastAPI) -> None:  # noqa: ARG001
 async def phase_logsink_router(app: FastAPI) -> None:  # noqa: ARG001
     """LogSink router — multi-sink log routing."""
     try:
-        from src.backend.infrastructure.observability.logsink import (  # type: ignore[import-not-found,import-untyped]
-            init_logsink_router,
-        )
+        from src.backend.infrastructure.observability.logsink import init_logsink_router  # type: ignore[import-not-found,import-untyped]
 
         init_logsink_router()
     except Exception as ls_exc:

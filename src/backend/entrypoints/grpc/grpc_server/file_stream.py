@@ -106,9 +106,7 @@ class FileStreamGRPCServicer(BaseGRPCServicer, FileServiceServicer):
         """
         # Late import: files_pb2 regen-зависимый (модули protobuf — динамически
         # генерируются protoc; mypy не видит message-классы).
-        from src.backend.entrypoints.grpc.protobuf import (
-            files_pb2,  # type: ignore[attr-defined]
-        )
+        from src.backend.entrypoints.grpc.protobuf import files_pb2  # type: ignore[attr-defined]
 
         FileChunk = files_pb2.FileChunk  # type: ignore[attr-defined]
 
@@ -156,9 +154,7 @@ class FileStreamGRPCServicer(BaseGRPCServicer, FileServiceServicer):
             :class:`FileUploadResponse` с file_id, object_uuid, size, fingerprint.
 
         """
-        from src.backend.entrypoints.grpc.protobuf import (
-            files_pb2,  # type: ignore[attr-defined]
-        )
+        from src.backend.entrypoints.grpc.protobuf import files_pb2  # type: ignore[attr-defined]
 
         FileUploadResponse = files_pb2.FileUploadResponse  # type: ignore[attr-defined]
 

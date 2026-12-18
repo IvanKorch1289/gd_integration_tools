@@ -354,9 +354,7 @@ def get_llm_guard_runtime_provider() -> Any:
     try:
         # ponytail: LlamaGuardRuntime объявлен canonical, но llamaguard.py
         # submodule не реализован — ImportError ловится ниже (→ None).
-        from src.backend.core.ai.guardrails import (  # type: ignore[attr-defined]
-            LlamaGuardRuntime,
-        )
+        from src.backend.core.ai.guardrails import LlamaGuardRuntime  # type: ignore[attr-defined]
 
         return LlamaGuardRuntime()
     except Exception as exc:

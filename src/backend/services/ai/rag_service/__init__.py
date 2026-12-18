@@ -19,9 +19,7 @@ from src.backend.services.ai.embedding_providers import (
 )
 
 if TYPE_CHECKING:  # pragma: no cover
-    from src.backend.core.cache.rag import (
-        ThreeTierRagCache,  # noqa: F401 — тип в докстрингах
-    )
+    from src.backend.core.cache.rag import ThreeTierRagCache  # noqa: F401 — тип в докстрингах
 
 from src.backend.services.ai.rag_service.augment_mixin import AugmentMixin  # MRO
 from src.backend.services.ai.rag_service.collection_mixin import CollectionMixin  # MRO
@@ -62,9 +60,7 @@ def get_rag_service() -> RAGService:
     """
     # Default store — memory-backed vector store для non-request
     # контекстов (tests / DSL без зарегистрированного app.state).
-    from src.backend.core.vector_store.memory import (  # type: ignore[import-not-found,import-untyped]
-        InMemoryVectorStore,
-    )
+    from src.backend.core.vector_store.memory import InMemoryVectorStore  # type: ignore[import-not-found,import-untyped]
 
     return RAGService(store=InMemoryVectorStore())
 
