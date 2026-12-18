@@ -292,9 +292,10 @@ jobs:
         run: uv run python tools/checks/check_object_authorization.py --strict
 
       - name: Auth coverage gate (check_auth_coverage --strict)
-        # V7: каждый маршрут либо с явной auth-зависимостью, либо публичный
-        # (публичные префиксы — те же, что у AuthRequiredMiddleware). Исключения
-        # с открытым долгом — tools/check_auth_coverage_allowlist.txt.
+        # V7: каждый маршрут, зарегистрированный декоратором в entrypoints/api,
+        # либо с явной auth-зависимостью, либо публичный (публичные пути — те же,
+        # что у AuthRequiredMiddleware). Исключения с открытым долгом —
+        # tools/check_auth_coverage_allowlist.txt.
         run: uv run python tools/check_auth_coverage.py --strict
 
       - name: Canonical error contract (audit 2026-09-22)
@@ -351,9 +352,9 @@ jobs:
         run: uv run python tools/checks/check_routes_capability_gate.py
 
       - name: Feature flag debt gate (check_feature_flag_debt)
-        # 7 флагов с истёкшим сроком: нужны актуальные owner-expires в реестре
-        # (tools/checks/feature_flag_registry.toml). Warn-only до их разбора;
-        # блокирующим становится, когда в реестре нет флагов с истёкшим сроком.
+        # Долг реестра tools/checks/feature_flag_registry.toml: 120 флагов с
+        # истёкшим сроком, 2 без записи. Warn-only до их разбора; блокирующим
+        # становится, когда в реестре нет флагов с истёкшим сроком.
         continue-on-error: true
         run: uv run python tools/checks/check_feature_flag_debt.py
 
