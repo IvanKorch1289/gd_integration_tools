@@ -210,13 +210,15 @@ class TestSyncDispatchWithBatchingRouter:
 
 @pytest.mark.unit
 def test_drain_sync_queue_reports_timeout(monkeypatch: pytest.MonkeyPatch) -> None:
-    """``drain_sync_queue`` ждёт пустой очереди и сообщает, если не дождалась."""
+    """``drain_sync_queue`` возвращает число записей, которые не дождались."""
     stuck: queue.Queue[Any] = queue.Queue()
     stuck.put_nowait(object())
+    stuck.put_nowait(object())
     monkeypatch.setattr(router, "_sync_queue", stuck)
-    assert router.drain_sync_queue(0.01) is False
+    assert router.drain_sync_queue(0.01) == 2
 
-    stuck.get_nowait()
-    stuck.task_done()
-    assert router.drain_sync_queue(0.01) is True
-    assert router.drain_sync_queue() is True
+    for _ in range(2):
+        stuck.get_nowait()
+        stuck.task_done()
+    assert router.drain_sync_queue(0.01) == 0
+    assert router.drain_sync_queue() == 0

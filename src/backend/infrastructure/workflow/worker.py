@@ -344,7 +344,9 @@ async def _flush_logging() -> None:
 
     Доставка каждой записи — отдельная задача в реестре. Без слива при выходе
     из ``asyncio.run`` оставшиеся задачи отменяются, и последние записи —
-    включая сообщение о завершении остановки — не доходят до логов.
+    включая сообщение о завершении остановки — не доходят до логов. Общий
+    предел вызова — 10 с (``wait_for`` в ``_run_worker``), поэтому ожидание
+    задач и ожидание очереди writer-потока в сумме в него укладываются.
     """
     from src.backend.core.utils.task_registry import get_task_registry
     from src.backend.infrastructure.logging.factory import shutdown_log_sinks
@@ -357,7 +359,7 @@ async def _flush_logging() -> None:
         if task.get_name() == "log-sink-dispatch"
     ]
     if pending:
-        await asyncio.wait(pending, timeout=5.0)
+        await asyncio.wait(pending, timeout=4.0)
     await shutdown_log_sinks()
 
 

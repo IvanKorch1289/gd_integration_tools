@@ -26,6 +26,7 @@ import atexit
 import logging
 import queue
 import threading
+import time
 from collections.abc import Iterable
 from typing import Any
 
@@ -174,21 +175,26 @@ def _shutdown_sync_writer() -> None:
 atexit.register(_shutdown_sync_writer)
 
 
-def drain_sync_queue(timeout: float | None = None) -> bool:
+def drain_sync_queue(timeout: float | None = None) -> int:
     """Дождаться, пока writer-поток не разберёт очередь sync-записей.
 
     Записи из потоков без event loop (``to_thread``, коннекторы) доставляет
-    writer-поток: закрыть sink-и раньше — потерять их. ``None`` — ждать без
-    предела.
+    writer-поток: закрыть sink-и раньше — потерять их. ``timeout`` — общий
+    предел с момента вызова, а не на каждую запись: при непрерывном потоке
+    записей ожидание всё равно конечно. ``None`` — ждать без предела.
 
     Returns:
-        ``False``, если очередь не опустела за ``timeout`` секунд.
+        Число записей, оставшихся в очереди (``0`` — очередь разобрана).
     """
+    deadline = None if timeout is None else time.monotonic() + timeout
     with _sync_queue.all_tasks_done:
         while _sync_queue.unfinished_tasks:
-            if not _sync_queue.all_tasks_done.wait(timeout):
-                return False
-    return True
+            remaining = None if deadline is None else deadline - time.monotonic()
+            if remaining is not None and remaining <= 0:
+                break
+            if not _sync_queue.all_tasks_done.wait(remaining):
+                break
+        return _sync_queue.unfinished_tasks
 
 
 # ---------------------------------------------------------------------- factory

@@ -177,8 +177,11 @@ async def shutdown_log_sinks() -> None:
     записей из потоков без event loop (до :const:`SYNC_DRAIN_TIMEOUT` секунд):
     после закрытия у router не остаётся sink-ов, и они пропали бы.
 
-    Если router ещё не инициализирован — no-op.
+    Если router ещё не инициализирован — no-op. Если очередь не разобралась
+    за предел — предупреждение; оставшиеся записи будут потеряны.
     """
+    import logging
+
     from src.backend.infrastructure.logging.router import (
         drain_sync_queue,
         get_router,
@@ -188,7 +191,15 @@ async def shutdown_log_sinks() -> None:
 
     if not is_router_configured():
         return
-    await asyncio.to_thread(drain_sync_queue, SYNC_DRAIN_TIMEOUT)
+    leftover = await asyncio.to_thread(drain_sync_queue, SYNC_DRAIN_TIMEOUT)
+    if leftover:
+        # Логгер с префиксом ``logging.`` не возвращается в sink-и, которые
+        # сейчас закрываются.
+        logging.getLogger("logging.router").warning(
+            "закрытие sink-ов: за %s с не доставлено %d записей из потоков без event loop",
+            SYNC_DRAIN_TIMEOUT,
+            leftover,
+        )
     await get_router().aclose()
     reset_router()
 
