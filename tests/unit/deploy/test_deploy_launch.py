@@ -681,7 +681,8 @@ def test_raw_networkpolicy_covers_profile_backends() -> None:
     (``staging``): в нём включены MinIO, MongoDB, RabbitMQ, OPA, SMTP и
     Graylog. Raw-правила адресуются по меткам подов, поэтому проверяется и
     адресат: порт без правила к нужному сервису (9000 только для Graylog при
-    включённом MinIO) закрыт для этого бэкенда.
+    включённом MinIO) закрыт для этого бэкенда. Адрес берётся тот, который
+    увидит приложение: ConfigMap, затем YAML-профиля.
     """
     data = _load_yaml(K8S_DIR / "configmap.yaml")[0]["data"]
     profile = str(data["APP_PROFILE"])
@@ -706,18 +707,32 @@ def test_raw_networkpolicy_covers_profile_backends() -> None:
         if not node or (toggle and (merged.get(section) or {}).get(toggle) is False):
             continue
         address = data.get(env_key) if env_key and env_key in data else node
-        host = (
-            str(urlparse(str(address)).hostname or "") if "://" in str(address) else ""
-        )
-        if not host:
-            host = str((merged.get(section) or {}).get("host") or "")
-        port = _url_port(str(address)) if "://" in str(address) else int(address)
+        is_url = "://" in str(address)
+        host_env = env_key.removesuffix("_PORT") + "_HOST" if env_key else ""
+        if is_url:
+            host = str(urlparse(str(address)).hostname or "")
+        elif host_env in data:
+            host = str(data[host_env])
+        else:
+            # Адрес лежит рядом с портом: ``host`` либо ``<сервис>_host``.
+            host = next(
+                (
+                    str(value)
+                    for name, value in (merged.get(section) or {}).items()
+                    if name.endswith("host")
+                ),
+                "",
+            )
+        # Без адреса сверить адресата нельзя: проверка не должна молчать.
+        assert host, f"{dotted}: не найден адрес бэкенда"
+        port = _url_port(str(address)) if is_url else int(address)
         labels = labels_for(port)
         if not labels:
             blocked.append(f"{dotted}:{port}")
-        # Короткое имя сервиса (compose-DNS профиля) ↔ метка пода app.kubernetes.io/name.
-        service = host.split("-")[0].split(".")[0]
-        if "." not in host and not any(
+        # Первая DNS-метка имени сервиса ↔ метка пода app.kubernetes.io/name
+        # (``mongo-staging`` → ``mongodb``, ``open-webui`` → ``open-webui``).
+        service = host.split(".")[0].split("-")[0]
+        if not any(
             label.split("-")[0] == service or label.startswith(service)
             for label in labels
         ):
