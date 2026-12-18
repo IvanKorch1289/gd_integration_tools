@@ -98,7 +98,10 @@ dependencies = [
     "fastapi-pagination>=0.12.34,<1.0.0",
     "tenacity>=9.0.0,<10.0.0",
     "asyncpg>=0.31.0,<1.0.0",
-    "orjson>=3.11.8,<4.0.0",
+    # JSON-движок: форк orjson от Trail of Bits. Четыре advisory upstream
+    # (CVE-2026-111182, -111186, -111189, -120506) без патча; extra ``orjson``
+    # ставит meteorjson-orjson — пакет с тем же именем импорта ``orjson``.
+    "meteorjson[orjson]>=3.13.0,<4.0.0",
     "strawberry-graphql[fastapi]>=0.262.0,<1.0.0",
     "jmespath>=1.0.1,<2.0.0",
     "beautifulsoup4>=4.12.3,<5.0.0",
@@ -807,6 +810,10 @@ src_testkit = "src.testkit.pytest_plugin"
 [tool.uv]
 package = true
 default-groups = ["dev"]
+# orjson исключён из резолюции: иначе транзитивные зависимости принесли бы
+# upstream-orjson (уязвимости без патча) под тем же именем импорта, что
+# meteorjson-orjson. См. зависимость meteorjson[orjson] выше.
+exclude-dependencies = ["orjson"]
 # S16 gate-w0-ops-reorg-smoke (2026-05-21): ограничить resolver окружениями
 # linux + macOS — backend проект не таргетит Windows, и win32-резолюшен
 # регулярно падает на пакетах без win32-wheels под Python 3.14
