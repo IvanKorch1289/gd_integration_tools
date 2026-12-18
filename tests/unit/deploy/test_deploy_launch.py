@@ -1315,7 +1315,9 @@ def test_worker_starts_with_chart_environment(tmp_path: Path, profile: str) -> N
     started = _start_in_environment(root, env, _START_CHECK)
     assert started.returncode == 0, f"{profile}: {started.stderr[-1200:]}"
 
-    with ThreadPoolExecutor(max_workers=len(env)) as pool:
+    # Каждый прогон — процесс с полным импортом приложения (сотни МБ): больше
+    # четырёх одновременно исчерпывают память машины разработчика.
+    with ThreadPoolExecutor(max_workers=4) as pool:
         broken = list(
             pool.map(
                 lambda key: (
