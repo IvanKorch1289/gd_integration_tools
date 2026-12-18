@@ -12,7 +12,7 @@ Response per RFC 7662 §2.2: ``{"active": true|false, ...}``. Для inactive
 
 RFC: https://datatracker.ietf.org/doc/html/rfc7662
 
-Вызов требует аутентификации (API-ключ или JWT): без неё endpoint превращается
+Вызов требует аутентификации (API-ключ, JWT или Express-JWT): без неё endpoint превращается
 в оракул активности чужих токенов. Аутентификацию вызывающей стороны по
 client-credentials RFC 7662 здесь не реализует — явного owner'а решения нет.
 """

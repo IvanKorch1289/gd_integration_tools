@@ -2,7 +2,7 @@
 
 Tests that /liveness, /readiness, /startup, /components endpoints
 are correctly mounted and return expected response shapes. Эндпоинты требуют
-аутентификации (API-ключ или JWT); пробы оркестратора без аутентификации —
+аутентификации (API-ключ, JWT или Express-JWT); пробы оркестратора без аутентификации —
 /health/live и /health/ready в app_factory. Формы ответов проверяются
 от имени аутентифицированного caller'а (зависимость подменена), анонимный
 запрос — отдельным тестом.
