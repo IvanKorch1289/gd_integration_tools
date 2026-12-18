@@ -13,8 +13,6 @@ from datetime import datetime
 
 from pathlib import Path
 
-from src.backend.core.engine.exchange import Exchange
-
 from src.backend.core.interfaces.watermark_store import WatermarkStore
 
 from src.backend.dsl.adapters.types import ProtocolType, TransportConfig
@@ -25,7 +23,7 @@ from src.backend.dsl.engine.middleware import ProcessorMiddleware
 
 from src.backend.dsl.engine.pipeline import Pipeline, ResponseBinding
 
-from src.backend.dsl.engine.processors.base import BaseProcessor
+from src.backend.dsl.engine.processors.base import BaseProcessor, Exchange
 
 from src.backend.dsl.engine.processors.control_flow.choice import ChoiceBranch
 
