@@ -3588,3 +3588,149 @@ MINOR — 9**. Закрыты: кастомные уровни и утечка �
   скриптами гейтов и логами. Незакоммиченные правки восстановлены по тексту
   сессии и закоммичены; worktree перенесён в ``~/.cache``. Команды гейтов
   пересобраны по ``.github/workflows`` и ``.pre-commit-config.yaml``.
+
+## Волна зависимостей: `uv.lock` синхронизирован и обновлён, orjson → meteorjson (2026-12-18)
+
+Решения владельца 1 и 2 (план ``docs/analysis/2026-12-16-production-readiness-review.md``,
+раздел 8). Ветка ``build/deps-refresh`` слита fast-forward: master ``e323f8039`` →
+``a36d046f0``. Регрессия, найденная при контроле основного окружения, закрыта
+веткой ``build/presidio-py314``.
+
+### Коммиты
+
+| SHA | Что сделано |
+|---|---|
+| ``979d0c485`` | ``uv.lock`` синхронизирован с ``pyproject.toml``: −15 строк, лишний ``icalendar v7.3.0``. Шаг ``uv sync --locked`` больше не падает на рассинхронизации |
+| ``a46042307`` | 332 пакета обновлены в прежних мажорных версиях: fastapi 0.168.3, pydantic 2.14.4, uvicorn 0.58.0, temporalio 1.38.0, httpx 0.29.0, asyncpg 0.32.0, sqlalchemy 2.0.59, ruff 0.17.8, pytest 9.2.0; добавлено 9 пакетов, удалено 7. Транзитивно сменили мажорную версию ``caio`` 0.12.4 → 1.0.0, ``pylsqpack`` 0.3.24 → 1.1.3, ``textual`` 1.0.0 → 8.2.8 |
+| ``e8b478635`` | ``orjson`` заменён на ``meteorjson[orjson]`` 3.13.0 (пакет ``meteorjson-orjson`` отвечает на ``import orjson``); ``[tool.uv] exclude-dependencies = ["orjson"]`` |
+| ``7d79e1fb3`` | ruff 0.17.8: оформление импортов и строк, 57 файлов |
+| ``71d2b7cf3`` | В тестах запуска окружения чарта параллелизм subprocess-прогонов ограничен (``max_workers=4``) |
+| ``a36d046f0`` | ``uv export --locked`` в гейте CVE и тесте: lock не переписывается молча (cherry-pick ``6b04f307f``) |
+| ``1c3c31c3a`` | ``presidio-analyzer`` 2.2.366 — восстановлена заявленная поддержка Python 3.14 (``numpy`` 2.4.6, ``preshed`` 3.0.13) |
+| ``edb31011d`` | Гейт ``tests/unit/test_lock_python_support_gate.py``: установленные пакеты из lock допускают версию интерпретатора |
+| ``801935eb8`` | ``pypdf>=6.19.0,<8.0.0`` — прямая зависимость приведена к фактически разрешаемой версии, override убран; у override ``pymongo`` добавлена верхняя граница |
+| ``c7721eef3`` | ``tools/checks/check_lock_python_support.py`` — аудит всего lock по метаданным PyPI; шаг в ``pre-prod-nightly`` |
+| ``88283b187`` | По ревью: битый ответ PyPI даёт exit 2, очередь запросов останавливается после первой ошибки |
+
+Отдельный шаг ``uv lock --check`` в начале workflow не добавлялся: шаг
+``uv sync --locked`` есть во всех workflow и уже является барьером по lock.
+
+### Регрессия, найденная при контроле
+
+Обновление ``a46042307`` подняло ``numpy`` до 2.5.5. Версии ``presidio-analyzer``
+от 2.2.363 требуют ``numpy<2.5`` (2.2.366 — ещё и ``preshed<3.0.14``), поэтому
+резолвер взял 2.2.362 — единственный пакет lock с ``requires-python
+>=3.10,<3.14``, то есть без заявленной поддержки интерпретатора проекта. До
+обновления в lock стояли ``presidio-analyzer`` 2.2.364, ``numpy`` 2.4.6,
+``preshed`` 3.0.13. uv не предупреждает о таком выборе: верхняя граница
+``requires-python`` для него «мягкая». Признак — ``uv pip check`` и
+``importlib.metadata``; по всем 691 пакету lock версии ``a36d046f0`` ровно один
+не поддерживал Python 3.14.
+
+Исправление ``1c3c31c3a`` возвращает прежние версии ``numpy`` и ``preshed`` и
+ставит последнюю версию ``presidio-analyzer`` с заявленной поддержкой 3.14.
+Известных уязвимостей нет ни в одной из сравнивавшихся версий (OSV, запрос
+2026-12-18).
+
+Вторая находка контроля: override ``pypdf>=6.19.0`` заменял объявленный
+диапазон прямой зависимости ``>=6.14.2,<7.0`` целиком — lock и все окружения
+стояли на 7.x вразрез с метаданными проекта. У ``pymongo`` override был без
+верхней границы — та же ловушка, пока не сработавшая.
+
+### Основное окружение
+
+``.venv`` — «light»-конфигурация: base + dev + 21 extra (без тяжёлых ``ai``,
+``rag``, ``perf``, ``ai-model-registry``). Полный ``uv sync --all-extras`` по
+dry-run ставил бы сотни ML-пакетов и удалял бы вручную поставленные NLP-пакеты,
+поэтому обновление сделано как ``uv sync --locked --inexact`` с фактически
+установленными extras: 189 пакетов сменили версию, 8 поставлены. Пять
+пакетов-сирот старого резолва удалены (``orjson`` 3.12.0, ``async-timeout``,
+``bleach``, ``tinycss2``, ``webencodings``); вручную поставленные сохранены
+(``pymorphy3``, ``pymorphy3-dicts-ru``, ``dawg2-python``, ``en-core-web-lg``,
+``ru-core-news-lg``). Снимок пакетов до обновления —
+``main_venv_before.txt`` в рабочем каталоге прогонов (вне репозитория).
+
+### Проверки «после»
+
+Изолированное окружение (base + dev, 319 пакетов), ветка ``build/presidio-py314``:
+``uv pip check`` — «All installed packages are compatible»; ``uv lock --check`` —
+зелёный; CVE-гейт (``make cve-gate`` без ``make``: ``uv export --no-dev
+--no-all-extras --locked`` → ``pip-audit --strict`` по 214 runtime-пакетам →
+``tools/pip_audit_gate.py``) — «No known vulnerabilities found», PASS: 0
+unignored vulnerabilities (до волны — 34 advisory: filelock 30, orjson 4).
+Одиночные файлы: ``test_json.py`` 31, ``test_pdf_reader.py`` 4,
+``test_lock_python_support_gate.py`` 1, ``test_check_lock_python_support.py`` 17,
+``test_history_marker_ratchet.py`` 30, ``test_env_sync_gate.py`` 2,
+``test_pillow13_upgrade_gate.py`` 9, ``test_sbom_via_venv.py`` 9,
+``test_cve_gate_runtime_only.py`` 8, ``test_pip_audit_gate_allowlist.py`` 5.
+
+Основное окружение после слияния (master ``88283b187``): ``uv pip check`` —
+«All installed packages are compatible» (395 пакетов), ``uv lock --check``
+зелёный, ``ruff check src tests`` и ``ruff format --check src tests`` чисты;
+одиночные файлы: ``test_lock_python_support_gate.py`` 1,
+``test_check_lock_python_support.py`` 17, ``test_presidio_ru.py`` 10 (модель
+``ru_core_news_lg`` на ``presidio-analyzer`` 2.2.366), ``test_pdf_reader.py``
+4, ``test_history_marker_ratchet.py`` 30, ``test_json.py`` 31. До исправления,
+на ``a36d046f0``: ``test_stdlib_records_reach_sinks.py`` 9,
+``test_log_sinks.py`` 18, ``test_openapi_security.py`` 16,
+``test_17_protocols_smoke.py`` 36, ``test_worker.py`` 34,
+``test_presidio_ru.py`` 10; ``test_deploy_launch.py`` — код возврата 0 (вывод
+раннера направлен в ``/dev/null``, число тестов не зафиксировано).
+
+Инструмент ``check_lock_python_support.py`` на lock master: 691 пакет, 46 с,
+все заявляют поддержку Python 3.14.
+
+### Независимое ревью
+
+Три прохода read-only субагентом по ветке ``build/presidio-py314``: MAJOR 0 /
+MINOR 2 (docstring тест-функции; гейт видит только установленные пакеты),
+затем MAJOR 0 / MINOR 2 (битый JSON → код 1 вместо 2; очередь запросов не
+останавливается), затем MAJOR 0 / MINOR 0 по исправлениям. Все MINOR
+закрыты в ``c7721eef3`` и ``88283b187``. Дифф ``1c3c31c3a`` проверен: в
+``uv.lock`` изменились ровно ``numpy``, ``preshed`` и ``presidio-analyzer``;
+аудит 12 записей ``override-dependencies`` расширений диапазона прямых
+зависимостей больше не нашёл.
+
+### Отложенные мажорные обновления (25)
+
+``ag-ui-protocol``, ``chardet``, ``cyclonedx-bom``, ``cyclopts``, ``flatbuffers``,
+``google-genai``, ``kubernetes``, ``langfuse``, ``lmdb``, ``logfire``,
+``logfire-api``, ``logfire-sdk``, ``magika``, ``mistralai``, ``portalocker``,
+``pyee``, ``pygls``, ``rapidfuzz``, ``smart-open``, ``sse-starlette``,
+``thinc``, ``uuid-utils``, ``wcmatch``, ``websockets``. Отложены сознательно:
+мажорные версии требуют разбора изменений API. ``strawberry-graphql``,
+``graphql-core``, ``graphql-relay`` и ``mlflow*`` не обновлялись — иначе
+резолвер выбирает ``graphene`` 2.0 (2017).
+
+### Что не проверено и что осталось
+
+* CI на GitHub не запускался: ветки на origin нет. Полный набор тестов на
+  новых зависимостях не прогонялся — широкие прогоны роняют рабочую среду.
+* Trivy-скан образа с meteorjson не выполнялся (1.7 плана).
+* 25 мажорных обновлений отложены (список выше).
+* ``tools/`` и ``testkit/`` вне области ruff (``SOURCE_DIR ?= ./src``): 34
+  ошибки и 72 файла форматирования новой версией ruff.
+* FastAPI 0.168 объявляет ``ORJSONResponse`` устаревшим; класс используется
+  как ``default_response_class`` в ``plugins/composition/app_factory.py``.
+* ``pymorphy3`` и модели spaCy ``en_core_web_lg``/``ru_core_news_lg`` нужны
+  коду (``services/ai/pii/presidio_analyzer.py``), но в lock отсутствуют —
+  работают только там, где их поставили вручную.
+* ``docs/CURRENT_STATUS.md`` сгенерирован 2026-09-23 и разошёлся с выводом
+  генератора; шаг lint.yml перезаписывает его с ``|| true``.
+* Пробы ``/api/v1/health/*`` отвечают 401 без учётных данных — как пробы
+  Kubernetes непригодны (чарт использует ``/health/live`` и ``/health/ready``).
+
+### Отклонения и ограничения процесса
+
+* Три падения рабочей среды на широких pytest-прогонах и перезагрузка машины
+  (``/tmp`` очищен): по указанию владельца широкие прогоны пропущены, worktree
+  и скрипты перенесены в ``~/.cache``.
+* Первый ``uv lock --upgrade`` (363 обновления, 28 мажорных, ``graphene``
+  3.4.3 → 2.0) отклонён; обновление повторено по списку ``--upgrade-package``
+  в прежних мажорных версиях.
+* Случайный ``git checkout -q -- pyproject.toml`` в worktree отменил правки
+  ``pyproject.toml`` ветки зависимостей — применены повторно.
+* Основное ``.venv`` обновлён на месте; пять пакетов-сирот удалены командой
+  ``uv pip uninstall``; один временный файл-копия теста удалён ``rm -f``.
+* ``test_sbom_via_venv.py`` один раз дал 1 failed при одновременном прогоне с
+  ревьюером; четыре повторных прогона — 9 passed.
