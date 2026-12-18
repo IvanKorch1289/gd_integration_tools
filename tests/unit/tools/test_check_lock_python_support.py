@@ -8,7 +8,9 @@
 
 from __future__ import annotations
 
+import threading
 from pathlib import Path
+from urllib.error import HTTPError, URLError
 
 import pytest
 
@@ -120,3 +122,92 @@ def test_run_exit_codes(
 
     assert code == expected_code
     assert expected_line in capsys.readouterr().out
+
+
+class _Response:
+    """Ответ PyPI с фиксированным телом (контекстный менеджер, как у urlopen)."""
+
+    def __init__(self, body: bytes) -> None:
+        self._body = body
+
+    def read(self) -> bytes:
+        return self._body
+
+    def __enter__(self) -> _Response:
+        return self
+
+    def __exit__(self, *exc: object) -> bool:
+        return False
+
+
+def _patch_network(monkeypatch: pytest.MonkeyPatch, outcomes: list[object]) -> None:
+    """Подменяет сеть: urlopen выдаёт ``outcomes`` по очереди (последний повторяется)."""
+    queue = list(outcomes)
+
+    def fake_urlopen(url: str, timeout: int) -> object:
+        outcome = queue.pop(0) if len(queue) > 1 else queue[0]
+        if isinstance(outcome, Exception):
+            raise outcome
+        return outcome
+
+    monkeypatch.setattr(gate.urllib.request, "urlopen", fake_urlopen)
+    monkeypatch.setattr(gate.time, "sleep", lambda seconds: None)
+
+
+def test_fetch_retries_network_error_then_returns_specifier(
+    monkeypatch: pytest.MonkeyPatch,
+) -> None:
+    """Сетевая ошибка повторяется; ответ со второй попытки разбирается в спецификатор."""
+    _patch_network(
+        monkeypatch,
+        [URLError("timeout"), _Response(b'{"info": {"requires_python": ">=3.10"}}')],
+    )
+
+    assert gate.fetch_requires_python("a", "1.0") == ">=3.10"
+
+
+def test_fetch_returns_empty_when_not_declared(monkeypatch: pytest.MonkeyPatch) -> None:
+    """Отсутствующий requires-python (null) — пустая строка, а не ошибка."""
+    _patch_network(monkeypatch, [_Response(b'{"info": {"requires_python": null}}')])
+
+    assert gate.fetch_requires_python("a", "1.0") == ""
+
+
+@pytest.mark.parametrize(
+    "outcome",
+    [
+        pytest.param(_Response(b"not json"), id="broken-json"),
+        pytest.param(_Response(b'{"other": 1}'), id="no-info-field"),
+        pytest.param(
+            HTTPError("https://pypi.org", 404, "Not Found", None, None), id="http-404"
+        ),
+    ],
+)
+def test_fetch_treats_unusable_answer_as_unavailable(
+    monkeypatch: pytest.MonkeyPatch, outcome: object
+) -> None:
+    """Битый JSON, отсутствие поля info, 404 — OSError (в run это exit 2), не падение."""
+    _patch_network(monkeypatch, [outcome])
+
+    with pytest.raises(OSError, match="a 1.0"):
+        gate.fetch_requires_python("a", "1.0")
+
+
+def test_unsupported_cancels_pending_requests_after_first_error() -> None:
+    """После первой ошибки fetch очередь не дорабатывает: запросы не выходят за число воркеров."""
+    release = threading.Event()
+    calls: list[str] = []
+
+    def fetch(name: str, version: str) -> str:
+        calls.append(name)
+        if name == "pkg-0":
+            raise OSError("unavailable")
+        release.wait(timeout=5)
+        return ""
+
+    try:
+        with pytest.raises(OSError, match="unavailable"):
+            gate.unsupported([(f"pkg-{i}", "1.0") for i in range(50)], "3.14.0", fetch)
+        assert len(calls) <= gate.FETCH_WORKERS + 1
+    finally:
+        release.set()

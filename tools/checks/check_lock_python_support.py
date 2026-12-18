@@ -56,17 +56,19 @@ def fetch_requires_python(name: str, version: str) -> str:
         Спецификатор или пустая строка, если пакет его не объявил.
 
     Raises:
-        OSError: метаданные недоступны после всех попыток.
+        OSError: метаданные недоступны или не разбираются после всех попыток.
 
     """
     url = PYPI_URL.format(name=name, version=version)
-    error: OSError | None = None
+    error: Exception | None = None
     for attempt in range(1, FETCH_ATTEMPTS + 1):
         try:
             with urllib.request.urlopen(url, timeout=30) as response:  # noqa: S310 — https, хост из константы
                 info = json.load(response)["info"]
             return info.get("requires_python") or ""
-        except OSError as exc:  # URLError и HTTPError — подклассы OSError
+        except (OSError, ValueError, KeyError) as exc:
+            # OSError — сеть и HTTP-статусы (URLError, HTTPError), ValueError —
+            # битый JSON (JSONDecodeError), KeyError — нет поля info.
             error = exc
             time.sleep(attempt)
     raise OSError(f"{name} {version}: {error}") from error
@@ -81,11 +83,17 @@ def unsupported(
         OSError: метаданные хотя бы одного пакета недоступны.
 
     """
-    with ThreadPoolExecutor(max_workers=FETCH_WORKERS) as pool:
-        packages = list(packages)
-        declared = list(pool.map(lambda item: fetch(*item), packages))
+    items = list(packages)
+    pool = ThreadPoolExecutor(max_workers=FETCH_WORKERS)
+    try:
+        declared = list(pool.map(lambda item: fetch(*item), items))
+    except BaseException:
+        # Не давать очереди из сотен запросов дорабатывать после первой ошибки.
+        pool.shutdown(wait=False, cancel_futures=True)
+        raise
+    pool.shutdown(wait=True)
     found = []
-    for (name, version), requires_python in zip(packages, declared, strict=True):
+    for (name, version), requires_python in zip(items, declared, strict=True):
         if requires_python and not SpecifierSet(requires_python).contains(
             target, prereleases=True
         ):
