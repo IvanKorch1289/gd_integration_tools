@@ -151,7 +151,8 @@ dependencies = [
     # на urllib3 при первой загрузке, но мы всегда передаём httpxasync.
     "elasticsearch>=8.0,<9.0",
     "openapi-pydantic>=0.5.0,<1.0.0",
-    "pypdf>=6.14.2,<7.0",  # Round 65: 6.14.2 fixes 4 PYSEC CVEs (3610, 3611, 3612, 3613)
+    # PYSEC-2026-3610..3613 закрыты в 6.14.2, PYSEC-2026-4157/4159/4160 — в 6.19.0.
+    "pypdf>=6.19.0,<8.0.0",
     "python-docx>=1.1,<2.0",
     "markitdown>=0.1.5,<1.0.0",
     "whoosh-reloaded>=2.7.5,<3.0.0",
@@ -839,10 +840,10 @@ override-dependencies = [
     "urllib3>=2.8.0,<3.0.0",
     "multidict>=6.9.1,<7.0.0",
     "pyjwt>=2.15.0,<3.0.0",
-    # pymongo: CVE-2026-96747/96748/96749 (current → 4.18.2)
-    "pymongo>=4.18.2",
-    # pypdf: PYSEC-2026-4157/4159/4160 (current → 6.19.0)
-    "pypdf>=6.19.0",
+    # pymongo: CVE-2026-96747/96748/96749 (current → 4.18.2). Верхняя граница —
+    # как у прямой зависимости в [project.dependencies]: override заменяет
+    # объявленный диапазон целиком, а не сужает его.
+    "pymongo>=4.18.2,<5.0",
     "pyarrow>=20.0.0,<25.0.0",
     # S31: force lxml to latest to prevent flagembedding→inscriptis→lxml downgrade.
     # inscriptis (dep of FlagEmbedding) requires lxml<6.1.0; override keeps core safe.
