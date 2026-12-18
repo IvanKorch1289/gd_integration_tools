@@ -2907,7 +2907,6 @@ docs-ru = [
     { name = "language-tool-python", marker = "sys_platform == 'darwin' or sys_platform == 'linux'" },
 ]
 dsl-extras = [
-    { name = "icalendar", marker = "sys_platform == 'darwin' or sys_platform == 'linux'" },
     { name = "jsonpath-ng", marker = "sys_platform == 'darwin' or sys_platform == 'linux'" },
     { name = "pint", marker = "sys_platform == 'darwin' or sys_platform == 'linux'" },
 ]
@@ -3186,7 +3185,6 @@ requires-dist = [
     { name = "hvac", specifier = ">=2.3.0,<3.0.0" },
     { name = "hypothesis", marker = "extra == 'test-ai'", specifier = ">=6.0.0" },
     { name = "hypothesis", marker = "extra == 'test-all'", specifier = ">=6.0.0" },
-    { name = "icalendar", marker = "extra == 'dsl-extras'", specifier = ">=5.0.0,<8.0.0" },
     { name = "inspect-ai", marker = "extra == 'ai'", specifier = ">=0.3" },
     { name = "instructor", marker = "extra == 'ai-2026'", specifier = ">=1.7.0,<2.0.0" },
     { name = "jinja2", marker = "extra == 'rpa'", specifier = ">=3.1.6,<4.0.0" },
@@ -4095,19 +4093,6 @@ dependencies = [
 sdist = { url = "https://files.pythonhosted.org/packages/a8/b8/aa6cfa4d99a5a451c71db6120cdb67850b6fe0b86bfb8df7e1affc565274/hypothesis_graphql-0.13.2.tar.gz", hash = "sha256:6d6f8a7c28aa2aa78830713cb1fff49bd3ea0b0045a5490c216ead7dc02e0276", size = 751396, upload-time = "2026-09-06T13:07:38.359Z" }
 wheels = [
     { url = "https://files.pythonhosted.org/packages/bd/97/43bff05d23714bb533599c55f1bf8cd6810c1e0ca76df674e07421d79007/hypothesis_graphql-0.13.2-py3-none-any.whl", hash = "sha256:fafcc07b901f04d64ac9c6c2e0c48a66817f04bd330766bd8b91bf76dc341a6a", size = 22870, upload-time = "2026-09-06T13:07:37.145Z" },
-]
-
-[[package]]
-name = "icalendar"
-version = "7.3.0"
-source = { registry = "https://pypi.org/simple" }
-dependencies = [
-    { name = "python-dateutil", marker = "sys_platform == 'darwin' or sys_platform == 'linux'" },
-    { name = "tzdata", marker = "sys_platform == 'darwin' or sys_platform == 'linux'" },
-]
-sdist = { url = "https://files.pythonhosted.org/packages/47/2b/1bbf82d316df18c3331d9a06228819c8a5814ceda545a3e9980e52ffce1b/icalendar-7.3.0.tar.gz", hash = "sha256:7bd001c8e648205e1bde5c6a5b77096598e8d0893dcf57755c6c597635620132", size = 525811, upload-time = "2026-08-19T15:10:21.05Z" }
-wheels = [
-    { url = "https://files.pythonhosted.org/packages/bb/82/50bff78b0bb0c7d7c0cb39e0ee189b92f611fff6bd7cf57f25e92d5a7551/icalendar-7.3.0-py3-none-any.whl", hash = "sha256:8355acfe17be81b368f0b1e3740817cea9b56ea889931f8f1a87c62f2d28db0b", size = 542540, upload-time = "2026-08-19T15:10:19.525Z" },
 ]
 
 [[package]]
