@@ -291,6 +291,12 @@ jobs:
         # D-4/D-4A/D-4C, и это честнее, чем зелёный job при ❌ в выводе.
         run: uv run python tools/checks/check_object_authorization.py --strict
 
+      - name: Auth coverage gate (check_auth_coverage --strict)
+        # V7: каждый маршрут либо с явной auth-зависимостью, либо публичный
+        # (публичные префиксы — те же, что у AuthRequiredMiddleware). Исключения
+        # с открытым долгом — tools/check_auth_coverage_allowlist.txt.
+        run: uv run python tools/check_auth_coverage.py --strict
+
       - name: Canonical error contract (audit 2026-09-22)
         # RFC 9457, GraphQL extensions.code, gRPC Status, SOAP Fault, MCP.
         # Блокирующий: --strict; раньше был visibility-only (`|| true`).
