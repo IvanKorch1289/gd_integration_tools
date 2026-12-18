@@ -1,24 +1,20 @@
 """REST endpoint: ``GET /api/v1/asyncapi.{yaml,json}``.
 
 Возвращает AsyncAPI 3.0 спецификацию FastStream-источников
-(Redis / RabbitMQ / Kafka) для кодогенерации и developer portal.
-Требует аутентификации (API-ключ или JWT): спецификация раскрывает
-контракты событий.
+(Redis / RabbitMQ / Kafka). Используется внешними клиентами
+(studio.asyncapi.com, кодогенерация) и developer portal.
 """
 
 from __future__ import annotations
 
-from fastapi import APIRouter, Depends, Response
+from fastapi import APIRouter, Response
 
-from src.backend.core.auth.auth_selector import AuthMethod, require_auth
 from src.backend.entrypoints.asyncapi import build_asyncapi_json, build_asyncapi_yaml
 
 __all__ = ("router",)
 
 
-router = APIRouter(
-    dependencies=[Depends(require_auth([AuthMethod.API_KEY, AuthMethod.JWT]))]
-)
+router = APIRouter()
 
 
 @router.get(

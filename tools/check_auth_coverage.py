@@ -2,8 +2,9 @@
 """Линтер auth-покрытия endpoints (V7): явная auth-зависимость или публичный путь.
 
 Гарантирует, что каждый маршрут, зарегистрированный декоратором
-``@router.<method>("...")`` в ``entrypoints/api`` либо защищён явной
-auth-зависимостью, либо лежит на публичном пути.
+``@<router>.<method>("...")`` в ``entrypoints/api`` (роутер — объект
+``APIRouter(...)`` модуля или ``app``), либо защищён явной auth-зависимостью,
+либо лежит на публичном пути.
 
 1. Явная зависимость — ``dependencies=[...]`` на декораторе маршрута или на
    самом ``APIRouter(dependencies=[...])`` (в том числе через константу
@@ -18,7 +19,8 @@ auth-зависимостью, либо лежит на публичном пу�
 ``DEFAULT_PUBLIC_PREFIXES`` повторяет allowlist ``AuthRequiredMiddleware``
 (``DEFAULT_PUBLIC_PATH_PREFIXES``): маршрут, публичный для гейта, должен быть
 публичным и в рантайме; расхождение ловит тест. Роутеры, не подключённые
-агрегатором, недостижимы и не проверяются.
+агрегатором, недостижимы и не проверяются (перечисляются в выводе). Отсутствие
+агрегатора — ошибка гейта, а не пустой результат.
 
 Исключения с открытым долгом — ``tools/check_auth_coverage_allowlist.txt``:
 полный путь и причина. Устаревшие записи (маршрут стал защищён или исчез)
@@ -76,6 +78,8 @@ DEFAULT_PUBLIC_PREFIXES = (
     "/livez",
     "/metrics",
     "/asyncapi",
+    "/api/v1/asyncapi.yaml",
+    "/api/v1/asyncapi.json",
     "/docs",
     "/redoc",
     "/openapi.json",
@@ -120,10 +124,13 @@ class _Scan:
     unmounted: set[str] = field(default_factory=set)
 
 
-def _is_router_decorator(node: ast.expr) -> Optional[tuple[str, Optional[str]]]:
-    """Возвращает (method, path) если ``node`` это ``@router.<method>(...)``.
+def _is_router_decorator(
+    node: ast.expr, router_names: set[str]
+) -> Optional[tuple[str, Optional[str]]]:
+    """Возвращает (method, path) если ``node`` это ``@<router>.<method>(...)``.
 
     ``path`` извлекается из позиционного аргумента (строковая константа).
+    Роутер — переменная из ``router_names``.
     """
     if not isinstance(node, ast.Call):
         return None
@@ -132,7 +139,7 @@ def _is_router_decorator(node: ast.expr) -> Optional[tuple[str, Optional[str]]]:
         return None
     if not isinstance(func.value, ast.Name):
         return None
-    if func.value.id not in {"router", "app"}:
+    if func.value.id not in router_names:
         return None
     method = func.attr.lower()
     if method not in ROUTER_DECORATOR_METHODS:
@@ -319,7 +326,7 @@ def _include_options(
     ``None`` — роутер не подключён (недостижим). Файл вне репозитория или
     разбор без агрегатора даёт один пустой префикс.
     """
-    if includes is None or module is None:
+    if includes is None or module is None or router_name == "app":
         return ("",)
     return includes.get((module, router_name or ""))
 
@@ -352,13 +359,14 @@ def _scan_file(
         return _Scan()
     guarded_routers = _router_level_guards(tree)
     router_prefixes = _router_prefixes(tree)
+    router_names = set(router_prefixes) | {"app"}
     module = _module_name(file)
     scan = _Scan()
     for node in ast.walk(tree):
         if not isinstance(node, (ast.FunctionDef, ast.AsyncFunctionDef)):
             continue
         for dec in node.decorator_list:
-            match = _is_router_decorator(dec)
+            match = _is_router_decorator(dec, router_names)
             if match is None:
                 continue
             method, path = match
@@ -438,6 +446,12 @@ def main(
         raise typer.Exit(1)
 
     includes = include_prefixes(Path(routers))
+    if not includes:
+        console_err.print(
+            f"[red]check_auth_coverage: агрегатор {routers} не найден или не "
+            "подключает ни один роутер — проверять нечего, гейт не может быть зелёным[/red]"
+        )
+        raise typer.Exit(1)
     allow = frozenset(load_allowlist(Path(allowlist)))
     findings: list[_Finding] = []
     checked_paths: set[str] = set()

@@ -196,6 +196,41 @@ def test_unmounted_router_is_skipped_and_reported(
     assert scan.unmounted == {"router"}
 
 
+def test_routes_on_any_router_object_are_checked(
+    tmp_path: Path, monkeypatch: pytest.MonkeyPatch
+) -> None:
+    """Роутер — любой объект APIRouter(...): маршруты на ``plugins_router`` тоже проверяются."""
+    monkeypatch.setattr(gate, "_module_name", lambda file: AUTH_MODULE)
+    target = tmp_path / "endpoints.py"
+    target.write_text(
+        "from fastapi import APIRouter\n"
+        "plugins_router = APIRouter()\n"
+        "@plugins_router.get('/inventory')\n"
+        "def inventory() -> None: ...\n",
+        encoding="utf-8",
+    )
+    includes = {(AUTH_MODULE, "plugins_router"): ("/plugins",)}
+
+    scan = gate._scan_file(target, PUBLIC, includes=includes, api_prefix="/api/v1")
+
+    assert [finding.full_path for finding in scan.findings] == [
+        "/api/v1/plugins/inventory"
+    ]
+
+
+def test_missing_aggregator_is_an_error_not_a_green_result(
+    monkeypatch: pytest.MonkeyPatch,
+) -> None:
+    """Без агрегатора проверять нечего: гейт падает, а не сообщает пустой успех."""
+    monkeypatch.chdir(gate.REPO_ROOT)
+
+    result = CliRunner().invoke(
+        gate.app, ["--strict", "--routers", "does-not-exist/routers.py"]
+    )
+
+    assert result.exit_code == 1, result.output
+
+
 def test_allowlisted_full_path_is_not_reported(
     tmp_path: Path, monkeypatch: pytest.MonkeyPatch
 ) -> None:
