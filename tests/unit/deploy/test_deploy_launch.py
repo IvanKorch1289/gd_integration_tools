@@ -1302,6 +1302,37 @@ def test_worker_starts_with_chart_environment(tmp_path: Path, profile: str) -> N
     assert all(code != 0 for code in broken), "какой-то ключ списка не обязателен"
 
 
+_WORKER_LOG_CHECK = """
+import asyncio, logging
+from src.backend.core.logging import get_logger
+from src.backend.infrastructure.workflow import worker
+worker._init_logging(None)
+logging.getLogger("probe.library").info("library-record")
+get_logger("probe.worker").info("worker-record")
+asyncio.run(worker._flush_logging())
+"""
+
+
+def test_worker_keeps_library_logs_in_chart_environment(tmp_path: Path) -> None:
+    """Записи обычных ``logging``-логгеров (библиотеки) не теряются у воркера.
+
+    Воркер настраивает стек приложения: и structlog-события, и записи
+    ``logging.getLogger`` приходят в sink-и профиля — по одному разу в stdout
+    (JSON). Раньше вторые попадали в root без обработчиков и пропадали.
+    """
+    root = _hermetic_repo_root(PROJECT_ROOT, tmp_path)
+    env = _chart_environment(root, "prod")
+    env["APP_PROFILE"] = "prod"
+    done = _start_in_environment(root, env, _WORKER_LOG_CHECK)
+    assert done.returncode == 0, done.stderr[-1200:]
+    (library,) = [line for line in done.stdout.splitlines() if "library-record" in line]
+    assert '"logger":"probe.library"' in library and '"level":"info"' in library
+    assert "library-record" not in done.stderr
+    # Structlog-событие — тоже один раз в stdout и ни разу в stderr.
+    assert "worker-record" not in done.stderr
+    assert sum("worker-record" in line for line in done.stdout.splitlines()) == 1
+
+
 def test_app_starts_with_chart_environment(tmp_path: Path) -> None:
     """Фабрика приложения работает на окружении чарта (профиль из values).
 

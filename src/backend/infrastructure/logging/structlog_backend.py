@@ -14,10 +14,12 @@
 
 from __future__ import annotations
 
+import copy
 import logging
 import logging.handlers
 import sys
-from typing import Any
+import traceback
+from typing import Any, Final, TextIO
 
 from src.backend.infrastructure.logging.base import BaseLoggerBackend, LoggerProtocol
 
@@ -60,6 +62,129 @@ def _resolve_default_environment() -> str:
     except ImportError, AttributeError, RuntimeError, ValueError:
         pass
     return "production"
+
+
+def _is_structlog_record(record: logging.LogRecord) -> bool:
+    """Запись создана structlog (``wrap_for_formatter`` передаёт ``_logger`` и ``_name``)."""
+    return hasattr(record, "_logger") and hasattr(record, "_name")
+
+
+#: Атрибуты ``LogRecord``, которые не являются полями события (всё остальное
+#: передано через ``extra=...``).
+_LOG_RECORD_ATTRS: Final = frozenset(
+    {
+        "name",
+        "msg",
+        "args",
+        "levelname",
+        "levelno",
+        "pathname",
+        "filename",
+        "module",
+        "exc_info",
+        "exc_text",
+        "stack_info",
+        "lineno",
+        "funcName",
+        "created",
+        "msecs",
+        "relativeCreated",
+        "thread",
+        "threadName",
+        "processName",
+        "process",
+        "taskName",
+        "message",
+        "asctime",
+        "_logger",
+        "_name",
+    }
+)
+
+#: Поля ``extra=...``, которые structlog заполняет сам.
+_STRUCTLOG_OWN_FIELDS: Final = frozenset(
+    {"event", "level", "logger", "timestamp", "exc_info", "stack_info"}
+)
+
+
+class _StdlibRecordHandler(logging.StreamHandler):
+    """Записи обычных ``logging``-логгеров идут в sink-и, как structlog-события.
+
+    ``SinkRouter`` доставляет только structlog-события, поэтому запись
+    ``logging.getLogger`` (библиотека, модуль без ``get_logger``) попадала в
+    root без обработчиков и пропадала. Здесь она прогоняется через цепочку
+    structlog: обогащение, маскировка PII, доставка в sink-и профиля.
+
+    Пока sink-и не настроены (старт процесса, CLI без
+    ``init_application_logging``), запись ведёт себя как без обработчика:
+    INFO пропускается, WARNING+ идут в stderr — текстом и с маскировкой PII.
+    Сообщения самого стека логирования (``logging.*``) всегда идут в stderr:
+    иначе сбой sink-а превращался бы в бесконечную цепочку записей.
+    """
+
+    def __init__(self) -> None:
+        super().__init__(sys.stderr)
+        self.setFormatter(
+            logging.Formatter("%(asctime)s %(levelname)s %(name)s: %(message)s")
+        )
+        self.addFilter(lambda record: not _is_structlog_record(record))
+
+    @property
+    def stream(self) -> TextIO:
+        """Актуальный ``sys.stderr``: обработчик живёт дольше подмен потока."""
+        return sys.stderr
+
+    @stream.setter
+    def stream(self, stream: TextIO) -> None:
+        """``StreamHandler`` сохраняет поток один раз; читается свойство выше."""
+
+    def emit(self, record: logging.LogRecord) -> None:
+        """Маршрутизирует запись через structlog либо пишет в stderr."""
+        from src.backend.infrastructure.logging.router import is_router_configured
+
+        if is_router_configured() and not record.name.startswith("logging."):
+            self._emit_through_structlog(record)
+        elif record.levelno >= logging.WARNING:
+            super().emit(record)
+
+    def _emit_through_structlog(self, record: logging.LogRecord) -> None:
+        """Повторяет вызов через structlog; при сбое — текст с маскировкой в stderr."""
+        try:
+            import structlog
+
+            fields = {
+                key: value
+                for key, value in record.__dict__.items()
+                if key not in _LOG_RECORD_ATTRS and key not in _STRUCTLOG_OWN_FIELDS
+            }
+            if record.exc_info:
+                fields["exc_info"] = record.exc_info
+            if record.stack_info:
+                fields["stack_info"] = record.stack_info
+            bound = structlog.get_logger(record.name)
+            method = getattr(bound, record.levelname.lower(), bound.log)
+            if method is bound.log:
+                method(record.levelno, record.getMessage(), **fields)
+            else:
+                method(record.getMessage(), **fields)
+        except Exception:
+            logging.StreamHandler.emit(self, record)
+
+    def format(self, record: logging.LogRecord) -> str:
+        """Сообщение, traceback и stack_info маскируются той же функцией, что structlog-события."""
+        from src.backend.infrastructure.observability.pii_filter import (
+            redact_for_observability,
+        )
+
+        masked = copy.copy(record)
+        masked.msg = redact_for_observability(record.getMessage())
+        masked.args = None
+        if record.exc_info:
+            masked.exc_text = redact_for_observability(
+                "".join(traceback.format_exception(record.exc_info[1]))
+            )
+        masked.stack_info = redact_for_observability(record.stack_info)
+        return super().format(masked)
 
 
 class StructlogLogger(LoggerProtocol):
@@ -246,6 +371,10 @@ class StructlogGraylogBackend(BaseLoggerBackend):
     ) -> None:
         """Настраивает structlog + stdlib logging бэкенды.
 
+        В режиме без ``debug`` добавляет обработчик записей обычных
+        ``logging``-логгеров (:class:`_StdlibRecordHandler`): они идут в
+        sink-и, как structlog-события.
+
         Args:
             required_fields: Поля, обязательные в каждом log-event.
                 Отсутствующие дозаполняются значением ``"unknown"``
@@ -308,6 +437,9 @@ class StructlogGraylogBackend(BaseLoggerBackend):
             console = logging.StreamHandler(sys.stdout)
             console.setLevel(logging.DEBUG)
             handlers.append(console)
+        else:
+            # Без консольного обработчика stdlib-записи некому выводить.
+            handlers.append(_StdlibRecordHandler())
 
         # File handler
         if log_file and log_dir:
@@ -487,7 +619,9 @@ class StructlogGraylogBackend(BaseLoggerBackend):
             ]
         )
         for h in handlers:
-            h.setFormatter(formatter)
+            # Обработчик stdlib-записей форматирует сам (текст + маскировка PII).
+            if not isinstance(h, _StdlibRecordHandler):
+                h.setFormatter(formatter)
 
         self._configured = True
 
