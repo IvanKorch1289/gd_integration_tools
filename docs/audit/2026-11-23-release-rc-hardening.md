@@ -3650,6 +3650,11 @@ dry-run ставил бы сотни ML-пакетов и удалял бы вр
 ``ru-core-news-lg``). Снимок пакетов до обновления —
 ``main_venv_before.txt`` в рабочем каталоге прогонов (вне репозитория).
 
+У четырёх console-скриптов (``mkdocs``, ``mike``, ``ghp-import``,
+``mkdocs-get-deps``) в shebang стоял путь ``/tmp/wt_plan/.venv/bin/python3`` —
+след более ранней синхронизации основного окружения из worktree; скрипты
+переустановлены (``uv sync --reinstall-package``).
+
 ### Проверки «после»
 
 Изолированное окружение (base + dev, 319 пакетов), ветка ``build/presidio-py314``:
@@ -3719,6 +3724,15 @@ MINOR 2 (docstring тест-функции; гейт видит только у�
   генератора; шаг lint.yml перезаписывает его с ``|| true``.
 * Пробы ``/api/v1/health/*`` отвечают 401 без учётных данных — как пробы
   Kubernetes непригодны (чарт использует ``/health/live`` и ``/health/ready``).
+* Проверки lint.yml в режиме «visibility» (запущены с ``--strict`` локально):
+  ``check_auth_coverage.py`` — 18 endpoint без явной auth-зависимости (пробы
+  health, auth/SAML, HITL-сигналы, docs); ``check_alembic_migrations.py`` —
+  JSONB в миграциях, на SQLite (``dev_light``) не выполняются;
+  ``scan_isolated_modules.py`` — изолированные core-модули;
+  ``check_graphify_pinned.py`` — нет ``graphify-out/graph.json``. Остальные
+  пять warn-only гейтов lint.yml и ``check_canonical_errors.py``,
+  ``check_cancellation_contract.py``, ``check_privacy_lifecycle.py`` под
+  ``--strict`` зелёные.
 
 ### Отклонения и ограничения процесса
 
