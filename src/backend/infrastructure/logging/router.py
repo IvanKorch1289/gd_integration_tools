@@ -42,6 +42,7 @@ __all__ = (
     "SinkRouter",
     "build_sinks_for_profile",
     "configure_router",
+    "drain_sync_queue",
     "get_router",
     "is_router_configured",
     "reset_router",
@@ -171,6 +172,23 @@ def _shutdown_sync_writer() -> None:
 
 
 atexit.register(_shutdown_sync_writer)
+
+
+def drain_sync_queue(timeout: float | None = None) -> bool:
+    """Дождаться, пока writer-поток не разберёт очередь sync-записей.
+
+    Записи из потоков без event loop (``to_thread``, коннекторы) доставляет
+    writer-поток: закрыть sink-и раньше — потерять их. ``None`` — ждать без
+    предела.
+
+    Returns:
+        ``False``, если очередь не опустела за ``timeout`` секунд.
+    """
+    with _sync_queue.all_tasks_done:
+        while _sync_queue.unfinished_tasks:
+            if not _sync_queue.all_tasks_done.wait(timeout):
+                return False
+    return True
 
 
 # ---------------------------------------------------------------------- factory

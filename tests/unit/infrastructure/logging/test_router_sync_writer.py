@@ -16,6 +16,7 @@ ADR-0392 (кластер G3 — логирование).
 
 from __future__ import annotations
 
+import queue
 import threading
 import time
 from collections.abc import Iterator
@@ -205,3 +206,17 @@ class TestSyncDispatchWithBatchingRouter:
             assert [record["event"] for record in sink.records] == ["sync.prod"]
         finally:
             reset_router()
+
+
+@pytest.mark.unit
+def test_drain_sync_queue_reports_timeout(monkeypatch: pytest.MonkeyPatch) -> None:
+    """``drain_sync_queue`` ждёт пустой очереди и сообщает, если не дождалась."""
+    stuck: queue.Queue[Any] = queue.Queue()
+    stuck.put_nowait(object())
+    monkeypatch.setattr(router, "_sync_queue", stuck)
+    assert router.drain_sync_queue(0.01) is False
+
+    stuck.get_nowait()
+    stuck.task_done()
+    assert router.drain_sync_queue(0.01) is True
+    assert router.drain_sync_queue() is True

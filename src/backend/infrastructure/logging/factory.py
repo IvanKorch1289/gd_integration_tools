@@ -20,7 +20,8 @@
     configure_logging(backend="stdlib")
 """
 
-from typing import Any
+import asyncio
+from typing import Any, Final
 
 from src.backend.core.config.profile import AppProfileChoices
 from src.backend.infrastructure.logging.base import BaseLoggerBackend, LoggerProtocol
@@ -33,6 +34,9 @@ __all__ = (
     "shutdown_log_sinks",
     "shutdown_logging",
 )
+
+#: Предел ожидания записей из потоков без event loop при закрытии sink-ов (с).
+SYNC_DRAIN_TIMEOUT: Final = 5.0
 
 _backend: BaseLoggerBackend | None = None
 
@@ -169,11 +173,14 @@ async def shutdown_log_sinks() -> None:
 
     Должен вызываться в lifespan shutdown ПЕРЕД остановкой остальной
     инфраструктуры — гарантирует, что финальные логи стартапа/штатной
-    остановки доедут до sink-ов и буферы сбросятся.
+    остановки доедут до sink-ов и буферы сбросятся. Сначала дожидается
+    записей из потоков без event loop (до :const:`SYNC_DRAIN_TIMEOUT` секунд):
+    после закрытия у router не остаётся sink-ов, и они пропали бы.
 
     Если router ещё не инициализирован — no-op.
     """
     from src.backend.infrastructure.logging.router import (
+        drain_sync_queue,
         get_router,
         is_router_configured,
         reset_router,
@@ -181,6 +188,7 @@ async def shutdown_log_sinks() -> None:
 
     if not is_router_configured():
         return
+    await asyncio.to_thread(drain_sync_queue, SYNC_DRAIN_TIMEOUT)
     await get_router().aclose()
     reset_router()
 

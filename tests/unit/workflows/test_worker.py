@@ -500,6 +500,61 @@ async def test_flush_logging_delivers_pending_records() -> None:
 
 
 @pytest.mark.asyncio
+async def test_flush_logging_drains_records_from_threads_without_loop() -> None:
+    """Слив ждёт и записи из потоков без event loop: их доставляет writer-поток.
+
+    После закрытия у router не остаётся sink-ов, поэтому закрыть их раньше,
+    чем writer разберёт очередь, — потерять записи. Sink медленный, чтобы
+    очередь не успевала опустеть до слива.
+    """
+    from concurrent.futures import ThreadPoolExecutor
+
+    from src.backend.core.interfaces.log_sink import LogSink
+    from src.backend.infrastructure.logging.router import (
+        configure_router,
+        reset_router,
+        route_to_sinks,
+    )
+
+    class _SlowRecordingSink(LogSink):
+        name = "slow-recording"
+        is_healthy = True
+
+        def __init__(self) -> None:
+            self.records: list[dict[str, object]] = []
+
+        async def write(self, record: dict[str, object]) -> None:
+            await asyncio.sleep(0.05)
+            self.records.append(record)
+
+        async def flush(self) -> None:
+            return None
+
+        async def close(self) -> None:
+            return None
+
+    sink = _SlowRecordingSink()
+    configure_router([sink])
+    # Записи из потоков без event loop — как из to_thread-работников воркера.
+    with ThreadPoolExecutor(max_workers=1) as pool:
+        list(
+            pool.map(
+                lambda index: route_to_sinks(
+                    None, "info", {"event": f"thread.{index}"}
+                ),
+                range(4),
+            )
+        )
+    try:
+        await asyncio.wait_for(_flush_logging(), timeout=10.0)
+    finally:
+        reset_router()
+    assert sorted(record["event"] for record in sink.records) == [
+        f"thread.{index}" for index in range(4)
+    ]
+
+
+@pytest.mark.asyncio
 async def test_run_worker_binds_probes_to_requested_host() -> None:
     """Адрес сервера проб — тот, что передан в ``_run_worker``."""
     with _worker_lifecycle_patches() as mocks:
