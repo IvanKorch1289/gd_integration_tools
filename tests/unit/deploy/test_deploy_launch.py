@@ -698,6 +698,19 @@ def test_raw_networkpolicy_covers_profile_backends() -> None:
             for label in _rule_peer_label_values(rule)
         }
 
+    def opened_to(port: int, service: str) -> bool:
+        """Есть egress-правило, открывающее ``port`` подам сервиса ``service``."""
+        # Порт и адресат — в одном правиле: общий порт двух бэкендов (9000 —
+        # MinIO и Graylog) не должен маскировать отсутствие правила для одного.
+        return any(
+            port in {number for _, number in _rule_ports(rule)}
+            and any(
+                label.split("-")[0] == service or label.startswith(service)
+                for label in _rule_peer_label_values(rule)
+            )
+            for rule in rules
+        )
+
     blocked = []
     for dotted, (toggle, env_key) in _PROFILE_ENDPOINTS.items():
         section, _, key = dotted.rpartition(".")
@@ -714,29 +727,30 @@ def test_raw_networkpolicy_covers_profile_backends() -> None:
         elif host_env in data:
             host = str(data[host_env])
         else:
-            # Адрес лежит рядом с портом: ``host`` либо ``<сервис>_host``.
-            host = next(
-                (
-                    str(value)
-                    for name, value in (merged.get(section) or {}).items()
-                    if name.endswith("host")
-                ),
-                "",
+            # Адрес лежит рядом с портом: ``host``, иначе единственный ``*host``.
+            section_node = merged.get(section) or {}
+            host = str(
+                section_node.get("host")
+                or next(
+                    (
+                        value
+                        for name, value in section_node.items()
+                        if name.endswith("host")
+                    ),
+                    "",
+                )
             )
         # Без адреса сверить адресата нельзя: проверка не должна молчать.
         assert host, f"{dotted}: не найден адрес бэкенда"
         port = _url_port(str(address)) if is_url else int(address)
-        labels = labels_for(port)
-        if not labels:
-            blocked.append(f"{dotted}:{port}")
         # Первая DNS-метка имени сервиса ↔ метка пода app.kubernetes.io/name
         # (``mongo-staging`` → ``mongodb``, ``open-webui`` → ``open-webui``).
         service = host.split(".")[0].split("-")[0]
-        if not any(
-            label.split("-")[0] == service or label.startswith(service)
-            for label in labels
-        ):
-            blocked.append(f"{dotted}:{port} открыт только для {sorted(labels)}")
+        if not opened_to(port, service):
+            blocked.append(
+                f"{dotted}:{port} не открыт подам {service!r} "
+                f"(порт открыт для {sorted(labels_for(port))})"
+            )
     assert blocked == [], (
         f"включённые бэкенды профиля {profile} закрыты raw NetworkPolicy: {blocked}"
     )
