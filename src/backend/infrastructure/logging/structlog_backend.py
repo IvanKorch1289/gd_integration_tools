@@ -106,6 +106,28 @@ _STRUCTLOG_OWN_FIELDS: Final = frozenset(
     {"event", "level", "logger", "timestamp", "exc_info", "stack_info"}
 )
 
+#: Стандартные уровни stdlib и одноимённые методы structlog, от строгого к
+#: младшему.
+_LEVEL_METHODS: Final = (
+    (logging.CRITICAL, "critical"),
+    (logging.ERROR, "error"),
+    (logging.WARNING, "warning"),
+    (logging.INFO, "info"),
+    (logging.DEBUG, "debug"),
+)
+
+
+def _method_for(levelno: int) -> str:
+    """Метод structlog для уровня stdlib.
+
+    ``BoundLogger.log`` знает только стандартные уровни, поэтому кастомный
+    уровень идёт ближайшим стандартным снизу (25 → ``info``).
+    """
+    for threshold, name in _LEVEL_METHODS:
+        if levelno >= threshold:
+            return name
+    return "debug"
+
 
 class _StdlibRecordHandler(logging.StreamHandler):
     """Записи обычных ``logging``-логгеров идут в sink-и, как structlog-события.
@@ -161,14 +183,31 @@ class _StdlibRecordHandler(logging.StreamHandler):
                 fields["exc_info"] = record.exc_info
             if record.stack_info:
                 fields["stack_info"] = record.stack_info
-            bound = structlog.get_logger(record.name)
-            method = getattr(bound, record.levelname.lower(), bound.log)
-            if method is bound.log:
-                method(record.levelno, record.getMessage(), **fields)
-            else:
-                method(record.getMessage(), **fields)
+            method_name = _method_for(record.levelno)
+            if record.levelname.lower() != method_name:
+                # Кастомный уровень: исходное имя сохраняется в поле события.
+                fields["level_name"] = record.levelname
+            getattr(structlog.get_logger(record.name), method_name)(
+                record.getMessage(), **fields
+            )
         except Exception:
             logging.StreamHandler.emit(self, record)
+
+    def handleError(self, record: logging.LogRecord) -> None:
+        """Сообщает о невыведенной записи без её текста: в тексте может быть PII.
+
+        Стандартный ``handleError`` печатает исходные ``msg`` и ``args`` —
+        например, когда запись не удалось отформатировать.
+        """
+        error = sys.exc_info()[1]
+        try:
+            sys.stderr.write(
+                "--- запись лога не выведена "
+                f"({record.name}, {record.levelname}, "
+                f"{type(error).__name__ if error else 'ошибка вывода'}) ---\n"
+            )
+        except OSError:
+            pass
 
     def format(self, record: logging.LogRecord) -> str:
         """Сообщение, traceback и stack_info маскируются той же функцией, что structlog-события."""
@@ -179,10 +218,15 @@ class _StdlibRecordHandler(logging.StreamHandler):
         masked = copy.copy(record)
         masked.msg = redact_for_observability(record.getMessage())
         masked.args = None
-        if record.exc_info:
+        if record.exc_info and record.exc_info[1] is not None:
+            masked.exc_info = record.exc_info
             masked.exc_text = redact_for_observability(
                 "".join(traceback.format_exception(record.exc_info[1]))
             )
+        elif record.exc_info:
+            # Вырожденный ``exc_info=(None, None, None)`` нечем отрендерить.
+            masked.exc_info = None
+            masked.exc_text = None
         masked.stack_info = redact_for_observability(record.stack_info)
         return super().format(masked)
 

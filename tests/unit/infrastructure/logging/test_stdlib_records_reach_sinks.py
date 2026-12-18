@@ -66,9 +66,11 @@ def with_sinks() -> Iterator[tuple[BaseLoggerBackend, _RecordingSink]]:
         yield backend, sink
     finally:
         reset_router()
+        # Сначала остановка бэкенда: она закрывает обработчики root —
+        # восстановленные раньше, они оказались бы закрытыми.
+        shutdown_logging()
         root.handlers = saved_handlers
         root.setLevel(saved_level)
-        shutdown_logging()
 
 
 @pytest.fixture
@@ -81,9 +83,9 @@ def without_sinks() -> Iterator[BaseLoggerBackend]:
     try:
         yield configure_logging(backend="structlog")
     finally:
+        shutdown_logging()
         root.handlers = saved_handlers
         root.setLevel(saved_level)
-        shutdown_logging()
 
 
 def _delivered(sink: _RecordingSink, count: int) -> list[dict[str, Any]]:
@@ -186,8 +188,58 @@ def test_debug_mode_prints_stdlib_record_to_stdout_once(
         logging.getLogger("probe.stdlib").info("debug-mode-record")
         captured = capsys.readouterr()
     finally:
+        shutdown_logging()
         root.handlers = saved_handlers
         root.setLevel(saved_level)
-        shutdown_logging()
     assert captured.out.count("debug-mode-record") == 1
     assert "debug-mode-record" not in captured.err
+
+
+def test_custom_level_record_reaches_sinks(
+    with_sinks: tuple[BaseLoggerBackend, _RecordingSink],
+) -> None:
+    """Запись кастомного уровня идёт в sink-и, как и стандартные уровни."""
+    previous = logging.getLevelName(25)
+    logging.addLevelName(25, "NOTICE")
+    try:
+        logging.getLogger("probe.stdlib").log(25, "notice-record")
+        (record,) = _delivered(with_sinks[1], 1)
+    finally:
+        logging.addLevelName(25, previous)
+    assert record["event"] == "notice-record"
+    assert record["logger"] == "probe.stdlib"
+    # Кастомный уровень идёт ближайшим стандартным снизу; имя сохранено.
+    assert record["level"] == "info"
+    assert record["level_name"] == "NOTICE"
+
+
+def test_unformattable_record_is_reported_without_its_text(
+    with_sinks: tuple[BaseLoggerBackend, _RecordingSink],
+    capsys: pytest.CaptureFixture[str],
+) -> None:
+    """Запись, которую не удалось отформатировать, не раскрывает текст в stderr.
+
+    Стандартный ``handleError`` печатает исходные ``msg`` и ``args`` — туда может
+    попасть PII. Вызов идёт прямо в обработчик: собственные обработчики pytest
+    печатали бы то же самое своим путём.
+    """
+    handler = next(
+        item
+        for item in logging.getLogger().handlers
+        if type(item).__name__ == "_StdlibRecordHandler"
+    )
+    record = logging.LogRecord(
+        "probe.stdlib",
+        logging.WARNING,
+        __file__,
+        1,
+        "mail user@example.com %d",
+        ("not-a-number",),
+        None,
+    )
+    handler.emit(record)
+    err = capsys.readouterr().err
+    assert "user@example.com" not in err and "not-a-number" not in err
+    assert "запись лога не выведена (probe.stdlib, WARNING, TypeError)" in err
+    time.sleep(0.05)
+    assert with_sinks[1].records == []
