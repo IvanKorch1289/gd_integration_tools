@@ -2,25 +2,33 @@
 
 Долгое время линтер видел только ``dependencies=[Depends(require_auth(...))]``
 на декораторе маршрута и помечал роутеры с guard на уровне
-``APIRouter(dependencies=[...])`` (``webhook_scheduler``, ``rag_ingest`` …) —
-ложные нарушения, из-за которых гейт нельзя было сделать блокирующим.
+``APIRouter(dependencies=[...])`` — ложные нарушения, из-за которых гейт
+нельзя было сделать блокирующим. Публичность проверяется по полному пути
+маршрута (префикс API + ``include_router`` + ``prefix`` роутера), поэтому гейт
+и ``AuthRequiredMiddleware`` не расходятся.
 """
 
 from __future__ import annotations
 
 from pathlib import Path
+from typing import Any
+
+import pytest
+from typer.testing import CliRunner
 
 from tools import check_auth_coverage as gate
 
-PUBLIC = ()
+pytestmark = pytest.mark.unit
+
+PUBLIC: tuple[str, ...] = ()
+AUTH_MODULE = "src.endpoints.auth"
 
 
-def _scan(tmp_path: Path, source: str) -> list[tuple[str, str]]:
+def _scan(tmp_path: Path, source: str, **kwargs: Any) -> list[tuple[str, str]]:
     target = tmp_path / "endpoints.py"
     target.write_text(source, encoding="utf-8")
-    return [
-        (finding.method, finding.path) for finding in gate._scan_file(target, PUBLIC)
-    ]
+    scan = gate._scan_file(target, PUBLIC, **kwargs)
+    return [(finding.method, finding.full_path) for finding in scan.findings]
 
 
 def test_decorator_level_guard_is_recognised(tmp_path: Path) -> None:
@@ -71,6 +79,21 @@ def test_router_level_guard_via_constant_is_recognised(tmp_path: Path) -> None:
     )
 
 
+def test_router_level_permission_guard_is_recognised(tmp_path: Path) -> None:
+    """``require_permission`` — такой же guard, как ``require_auth``."""
+    assert (
+        _scan(
+            tmp_path,
+            "from fastapi import APIRouter, Depends\n"
+            "from x import require_permission\n"
+            "router = APIRouter(dependencies=[Depends(require_permission('x.y'))])\n"
+            "@router.get('/items')\n"
+            "def handler() -> None: ...\n",
+        )
+        == []
+    )
+
+
 def test_guard_on_one_router_does_not_cover_another(tmp_path: Path) -> None:
     """Guard одного роутера не защищает маршруты другого роутера в том же файле."""
     assert _scan(
@@ -101,4 +124,130 @@ def test_public_prefix_is_ignored(tmp_path: Path) -> None:
         "from fastapi import APIRouter\nrouter = APIRouter()\n@router.get('/health/live')\ndef h() -> None: ...\n",
         encoding="utf-8",
     )
-    assert gate._scan_file(target, ("/health",)) == []
+    assert gate._scan_file(target, ("/health",)).findings == []
+
+
+def test_include_prefixes_follow_import_aliases(tmp_path: Path) -> None:
+    """Префикс подключения привязан к модулю и исходному имени роутера, а не к алиасу."""
+    routers = tmp_path / "routers.py"
+    routers.write_text(
+        "def build() -> None:\n"
+        "    from src.endpoints.auth import router as auth_router\n"
+        "    from src.endpoints.files import router, storage_router\n"
+        "    api.include_router(auth_router, prefix='/auth', tags=['Auth'])\n"
+        "    api.include_router(router, prefix='/file')\n"
+        "    api.include_router(storage_router, prefix='/storage')\n",
+        encoding="utf-8",
+    )
+
+    assert gate.include_prefixes(routers) == {
+        ("src.endpoints.auth", "router"): ("/auth",),
+        ("src.endpoints.files", "router"): ("/file",),
+        ("src.endpoints.files", "storage_router"): ("/storage",),
+    }
+
+
+def test_publicity_is_checked_by_full_path(
+    tmp_path: Path, monkeypatch: pytest.MonkeyPatch
+) -> None:
+    """Полный путь = префикс API + include_router + prefix роутера + путь декоратора."""
+    monkeypatch.setattr(gate, "_module_name", lambda file: AUTH_MODULE)
+    target = tmp_path / "endpoints.py"
+    target.write_text(
+        "from fastapi import APIRouter\n"
+        "router = APIRouter(prefix='')\n"
+        "@router.post('/login')\n"
+        "def login() -> None: ...\n"
+        "@router.get('/sessions')\n"
+        "def sessions() -> None: ...\n",
+        encoding="utf-8",
+    )
+
+    scan = gate._scan_file(
+        target,
+        ("/api/v1/auth/login",),
+        includes={(AUTH_MODULE, "router"): ("/auth",)},
+        api_prefix="/api/v1",
+    )
+
+    assert [(finding.method, finding.full_path) for finding in scan.findings] == [
+        ("get", "/api/v1/auth/sessions")
+    ]
+    assert scan.checked_paths == {"/api/v1/auth/login", "/api/v1/auth/sessions"}
+
+
+def test_unmounted_router_is_skipped_and_reported(
+    tmp_path: Path, monkeypatch: pytest.MonkeyPatch
+) -> None:
+    """Роутер, не подключённый агрегатором, недостижим: не нарушение, но виден в отчёте."""
+    monkeypatch.setattr(gate, "_module_name", lambda file: AUTH_MODULE)
+    target = tmp_path / "endpoints.py"
+    target.write_text(
+        "from fastapi import APIRouter\n"
+        "router = APIRouter()\n"
+        "@router.get('/profile')\n"
+        "def profile() -> None: ...\n",
+        encoding="utf-8",
+    )
+
+    scan = gate._scan_file(target, PUBLIC, includes={("src.other", "router"): ("",)})
+
+    assert scan.findings == []
+    assert scan.unmounted == {"router"}
+
+
+def test_allowlisted_full_path_is_not_reported(
+    tmp_path: Path, monkeypatch: pytest.MonkeyPatch
+) -> None:
+    """Исключение из allowlist снимает нарушение; путь остаётся в проверенных."""
+    monkeypatch.setattr(gate, "_module_name", lambda file: AUTH_MODULE)
+    source = (
+        "from fastapi import APIRouter\n"
+        "router = APIRouter()\n"
+        "@router.post('/acs')\n"
+        "def acs() -> None: ...\n"
+        "@router.get('/other')\n"
+        "def other() -> None: ...\n"
+    )
+    target = tmp_path / "endpoints.py"
+    target.write_text(source, encoding="utf-8")
+
+    scan = gate._scan_file(
+        target,
+        PUBLIC,
+        includes={(AUTH_MODULE, "router"): ("/auth/saml",)},
+        api_prefix="/api/v1",
+        allow=frozenset({"/api/v1/auth/saml/acs"}),
+    )
+
+    assert [finding.full_path for finding in scan.findings] == [
+        "/api/v1/auth/saml/other"
+    ]
+
+
+def test_allowlist_file_is_parsed(tmp_path: Path) -> None:
+    """Формат ``полный путь  # причина``; комментарии и пустые строки пропускаются."""
+    path = tmp_path / "allowlist.txt"
+    path.write_text(
+        "# комментарий\n\n/api/v1/a  # причина A\n/api/v1/b\n", encoding="utf-8"
+    )
+
+    assert gate.load_allowlist(path) == {"/api/v1/a": "причина A", "/api/v1/b": ""}
+
+
+def test_public_prefixes_mirror_runtime_allowlist() -> None:
+    """Список публичных префиксов гейта совпадает с allowlist AuthRequiredMiddleware."""
+    from src.backend.entrypoints.middlewares.auth_required import (
+        DEFAULT_PUBLIC_PATH_PREFIXES,
+    )
+
+    assert gate.DEFAULT_PUBLIC_PREFIXES == DEFAULT_PUBLIC_PATH_PREFIXES
+
+
+def test_repo_has_no_unprotected_routes(monkeypatch: pytest.MonkeyPatch) -> None:
+    """На текущем репозитории гейт в режиме --strict зелёный."""
+    monkeypatch.chdir(gate.REPO_ROOT)
+
+    result = CliRunner().invoke(gate.app, ["--strict"])
+
+    assert result.exit_code == 0, result.output
