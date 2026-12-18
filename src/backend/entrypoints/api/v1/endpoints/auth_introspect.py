@@ -11,21 +11,28 @@ Response per RFC 7662 §2.2: ``{"active": true|false, ...}``. Для inactive
 ``{"active": false}`` без дополнительных claims.
 
 RFC: https://datatracker.ietf.org/doc/html/rfc7662
+
+Вызов требует аутентификации (API-ключ или JWT): без неё endpoint превращается
+в оракул активности чужих токенов. Аутентификацию вызывающей стороны по
+client-credentials RFC 7662 здесь не реализует — явного owner'а решения нет.
 """
 
 from __future__ import annotations
 
 from typing import Any
 
-from fastapi import APIRouter, Form
+from fastapi import APIRouter, Depends, Form
 
+from src.backend.core.auth.auth_selector import AuthMethod, require_auth
 from src.backend.core.auth.facade import get_auth_facade
 from src.backend.core.logging import get_logger
 
 __all__ = ("router",)
 
 _logger = get_logger(__name__)
-router = APIRouter()
+router = APIRouter(
+    dependencies=[Depends(require_auth([AuthMethod.API_KEY, AuthMethod.JWT]))]
+)
 
 _INTROSPECT_FIELDS = (
     "scope",

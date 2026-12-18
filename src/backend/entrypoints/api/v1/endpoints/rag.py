@@ -20,6 +20,7 @@ from typing import Annotated, Any
 from fastapi import APIRouter, Depends, File, Form, HTTPException, UploadFile, status
 from pydantic import BaseModel, Field
 
+from src.backend.core.auth.auth_selector import AuthMethod, require_auth
 from src.backend.core.config.rag import rag_settings
 from src.backend.core.logging import get_logger
 from src.backend.entrypoints.api.generator.actions import (
@@ -506,6 +507,7 @@ builder.add_actions(
     response_model=UploadResponse,
     summary="Загрузить файл (PDF/DOCX/PPTX/XLSX/HTML/CSV/JSON/MD/TXT) и проиндексировать",
     tags=list(common_tags),
+    dependencies=[Depends(require_auth([AuthMethod.API_KEY, AuthMethod.JWT]))],
 )
 async def rag_upload(
     file: Annotated[

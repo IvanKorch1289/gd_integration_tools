@@ -1,0 +1,13 @@
+# Исключения гейта auth-покрытия (tools/check_auth_coverage.py).
+# Формат: <полный путь>  # причина
+# Каждая запись — открытый долг: маршрут без явной auth-зависимости и вне
+# публичных префиксов AuthRequiredMiddleware. Запись без долга — устаревшая.
+
+# SAML SP-initiated SSO (feature_flags.saml_sp_initiated_enabled): bearer и
+# API-ключ в протоколе SAML невозможны — это поток до аутентификации. Сейчас
+# AuthRequiredMiddleware отдаёт на этих путях 401, то есть при включённом
+# флаге SAML-вход не работает. Записи снимаются решением о публичности этих
+# трёх путей (валидация ответа IdP — подпись и время — в SamlSpHandler).
+/api/v1/auth/saml/login  # редирект на IdP — старт потока
+/api/v1/auth/saml/acs  # Assertion Consumer Service: POST-ответ IdP
+/api/v1/auth/saml/sls  # Single Logout Service

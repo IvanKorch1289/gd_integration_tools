@@ -1,6 +1,8 @@
-"""Kubernetes probes: liveness, readiness, startup, components.
+"""Диагностика для оператора: liveness, readiness, startup, components.
 
-Эндпоинты без аутентификации для оркестратора контейнеров.
+Эндпоинты требуют аутентификации (API-ключ или JWT): отчёты раскрывают
+состояние компонентов. Пробы оркестратора без аутентификации —
+``/health/live`` и ``/health/ready`` в ``app_factory``.
 
 Семантика по правилам (см. ADR-036):
 
@@ -23,12 +25,17 @@ from __future__ import annotations
 from datetime import UTC, datetime
 from typing import Any
 
-from fastapi import APIRouter, Request
+from fastapi import APIRouter, Depends, Request
 from fastapi.responses import JSONResponse
+
+from src.backend.core.auth.auth_selector import AuthMethod, require_auth
 
 __all__ = ("router",)
 
-router = APIRouter(tags=["Health"])
+router = APIRouter(
+    tags=["Health"],
+    dependencies=[Depends(require_auth([AuthMethod.API_KEY, AuthMethod.JWT]))],
+)
 
 
 def _no_store_headers() -> dict[str, str]:
