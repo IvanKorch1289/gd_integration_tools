@@ -34,7 +34,11 @@ __all__ = ("router",)
 
 router = APIRouter(
     tags=["Health"],
-    dependencies=[Depends(require_auth([AuthMethod.API_KEY, AuthMethod.JWT]))],
+    dependencies=[
+        Depends(
+            require_auth([AuthMethod.API_KEY, AuthMethod.JWT, AuthMethod.EXPRESS_JWT])
+        )
+    ],
 )
 
 

@@ -1,7 +1,11 @@
-"""Smoke tests: Kubernetes health probes.
+"""Smoke tests: диагностика состояния приложения.
 
 Tests that /liveness, /readiness, /startup, /components endpoints
-are correctly mounted and return expected response shapes.
+are correctly mounted and return expected response shapes. Эндпоинты требуют
+аутентификации (API-ключ или JWT); пробы оркестратора без аутентификации —
+/health/live и /health/ready в app_factory. Формы ответов проверяются
+от имени аутентифицированного caller'а (зависимость подменена), анонимный
+запрос — отдельным тестом.
 """
 
 from __future__ import annotations
@@ -14,9 +18,20 @@ from fastapi.testclient import TestClient
 from src.backend.entrypoints.api.v1.endpoints.health import router as health_router
 
 
-def _make_minimal_app() -> FastAPI:
-    """Minimal FastAPI app with health router mounted, no full startup."""
-    app = FastAPI()
+def _authenticated(app: FastAPI) -> FastAPI:
+    """Подменить auth-зависимость роутера: формы ответов проверяются от имени caller'а."""
+    for depends in health_router.dependencies:
+        app.dependency_overrides[depends.dependency] = lambda: None
+    return app
+
+
+def _make_minimal_app(*, authenticated: bool = True) -> FastAPI:
+    """Minimal FastAPI app with health router mounted, no full startup.
+
+    ``authenticated=False`` leaves the router's auth dependency in place:
+    анонимный запрос отклоняется так же, как в полном приложении.
+    """
+    app = _authenticated(FastAPI()) if authenticated else FastAPI()
     app.state.infrastructure_ready = True
     app.include_router(health_router, prefix="/health")
     return app
@@ -42,7 +57,7 @@ def test_liveness_cache_control_no_store() -> None:
 
 def test_readiness_returns_503_when_not_ready() -> None:
     """Readiness returns 503 when infrastructure_ready=False."""
-    app = FastAPI()
+    app = _authenticated(FastAPI())
     app.state.infrastructure_ready = False
     app.include_router(health_router, prefix="/health")
     client = TestClient(app)
@@ -53,7 +68,7 @@ def test_readiness_returns_503_when_not_ready() -> None:
 
 def test_readiness_returns_200_when_ready() -> None:
     """Readiness returns 200 when infrastructure_ready=True and no down components."""
-    app = FastAPI()
+    app = _authenticated(FastAPI())
     app.state.infrastructure_ready = True
 
     mock_provider = MagicMock()
@@ -89,7 +104,7 @@ def test_readiness_returns_503_when_component_down() -> None:
     class MockComponent:
         degradation: str = "down"
 
-    app = FastAPI()
+    app = _authenticated(FastAPI())
     app.state.infrastructure_ready = True
 
     mock_provider = MagicMock()
@@ -114,7 +129,7 @@ def test_readiness_returns_503_when_component_down() -> None:
 
 def test_startup_returns_503_when_not_ready() -> None:
     """Startup probe returns 503 when infrastructure_ready=False."""
-    app = FastAPI()
+    app = _authenticated(FastAPI())
     app.state.infrastructure_ready = False
     app.include_router(health_router, prefix="/health")
     client = TestClient(app)
@@ -135,7 +150,7 @@ def test_components_invalid_mode_returns_400() -> None:
 
 def test_components_fast_mode_returns_200() -> None:
     """GET /health/components?mode=fast → 200 with status field."""
-    app = FastAPI()
+    app = _authenticated(FastAPI())
 
     mock_aggregator = MagicMock(spec=["check_all"])
     mock_report = {"status": "ok", "components": {}}
@@ -168,7 +183,7 @@ def test_components_fast_mode_returns_200() -> None:
 
 def test_components_deep_mode_includes_resilience_chains() -> None:
     """GET /health/components?mode=deep → 200 with resilience_chains."""
-    app = FastAPI()
+    app = _authenticated(FastAPI())
 
     mock_aggregator = MagicMock(spec=["check_all"])
     mock_aggregator.check_all = AsyncMock(
@@ -200,3 +215,12 @@ def test_components_deep_mode_includes_resilience_chains() -> None:
     finally:
         di_providers.get_health_aggregator_provider = original_agg
         di_providers.get_resilience_components_report_provider = original_res
+
+
+def test_anonymous_request_is_rejected() -> None:
+    """Без учётных данных диагностика отвечает 401: защита задана явно на роутере."""
+    response = TestClient(_make_minimal_app(authenticated=False)).get(
+        "/health/liveness"
+    )
+
+    assert response.status_code == 401

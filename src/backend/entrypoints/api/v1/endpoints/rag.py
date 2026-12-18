@@ -507,7 +507,11 @@ builder.add_actions(
     response_model=UploadResponse,
     summary="Загрузить файл (PDF/DOCX/PPTX/XLSX/HTML/CSV/JSON/MD/TXT) и проиндексировать",
     tags=list(common_tags),
-    dependencies=[Depends(require_auth([AuthMethod.API_KEY, AuthMethod.JWT]))],
+    dependencies=[
+        Depends(
+            require_auth([AuthMethod.API_KEY, AuthMethod.JWT, AuthMethod.EXPRESS_JWT])
+        )
+    ],
 )
 async def rag_upload(
     file: Annotated[

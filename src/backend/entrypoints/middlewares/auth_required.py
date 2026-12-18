@@ -51,6 +51,11 @@ DEFAULT_PUBLIC_PATH_PREFIXES: tuple[str, ...] = (
     "/livez",
     "/metrics",
     "/asyncapi",
+    # /api/v1/asyncapi.{yaml,json} — та же спецификация, что публичный
+    # bridge /asyncapi (app_factory). Точные пути: префиксного матчинга
+    # недостаточно из-за суффиксов .yaml/.json.
+    "/api/v1/asyncapi.yaml",
+    "/api/v1/asyncapi.json",
     "/docs",
     "/redoc",
     "/openapi.json",

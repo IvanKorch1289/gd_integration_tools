@@ -31,7 +31,11 @@ __all__ = ("router",)
 
 _logger = get_logger(__name__)
 router = APIRouter(
-    dependencies=[Depends(require_auth([AuthMethod.API_KEY, AuthMethod.JWT]))]
+    dependencies=[
+        Depends(
+            require_auth([AuthMethod.API_KEY, AuthMethod.JWT, AuthMethod.EXPRESS_JWT])
+        )
+    ]
 )
 
 _INTROSPECT_FIELDS = (
