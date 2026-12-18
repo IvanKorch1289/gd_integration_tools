@@ -414,6 +414,24 @@
       "$ref": "./rpa_pdf.schema.json"
     },
     {
+      "fqn": "core:rpa_multi_extract",
+      "name": "rpa_multi_extract",
+      "namespace": "core",
+      "version": "1.0.0",
+      "tags": [],
+      "file": "rpa_multi_extract.schema.json",
+      "$ref": "./rpa_multi_extract.schema.json"
+    },
+    {
+      "fqn": "core:rpa_browser_close",
+      "name": "rpa_browser_close",
+      "namespace": "core",
+      "version": "1.0.0",
+      "tags": [],
+      "file": "rpa_browser_close.schema.json",
+      "$ref": "./rpa_browser_close.schema.json"
+    },
+    {
       "fqn": "core:evaluate_rules",
       "name": "evaluate_rules",
       "namespace": "core",

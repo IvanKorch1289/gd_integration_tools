@@ -37,6 +37,6 @@
   "$id": "https://gd-integration-tools/schemas/processors/core/graphql_query/1.0.0",
   "title": "GraphQLQueryProcessor",
   "x-gd-capabilities": [
-    "net.outbound.*:external"
+    "net.outbound"
   ]
 }
