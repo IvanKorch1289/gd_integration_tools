@@ -53,6 +53,7 @@ nemoguardrails  # AI-guardrails (services/ai/guardrails/nemo_client.py)
 neo4j  # Neo4j-хранилище (dsl/engine/processors/storage_ext.py)
 numpy  # ML-инференс; приходит транзитивно, но явно не объявлен
 onnxruntime  # ONNX-инференс (dsl/engine/processors/ml_inference.py)
+orjson  # meteorjson[orjson]: extra ставит meteorjson-orjson с тем же именем импорта
 packaging  # версии пакетов (core/plugin_runtime) — транзитивно, не объявлен
 pandas  # Streamlit-страницы; транзитивно, не объявлен
 pika  # pika-python в integration-тесте (в рантайме — aio-pika)
@@ -72,7 +73,6 @@ tiktoken  # подсчёт токенов (core/ai, dsl/ai)
 tomli  # TOML-парсер (py<3.11) — транзитивно
 tomli_w  # TOML-запись (dsl/engine/processors/format_convert)
 torch  # ML-инференс (dsl/engine/processors/ml_predict.py)
-typing_extensions  # typing-extensions (dsl/builders/infra_logging_mixin.py)
 vllm  # vLLM-батчинг (services/ai/llm)
 websockets  # WS-сокеты/синьки (infrastructure/sinks, sources)
 whisper  # STT (services/ai/voice, services/ai/rag/whisper_stt.py)
