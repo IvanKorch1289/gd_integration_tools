@@ -247,10 +247,13 @@ def main() -> int:
     print(f"[api-fuzz] report → {args.report}")
 
     if non_allowlisted == 0:
-        print(
-            f"[api-fuzz] OK — {len(violations)} violations все в allowlist "
-            f"({len(allowlisted)} entries)"
-        )
+        if violations:
+            print(
+                f"[api-fuzz] OK — все {len(violations)} нарушений в allowlist "
+                f"({len(allowlist)} записей)"
+            )
+        else:
+            print("[api-fuzz] OK — нарушений нет")
         return EXIT_OK
 
     if strict:
