@@ -3,8 +3,8 @@
 # Аудит 2026-09-21: required checks должны проходить на последнем commit SHA.
 # GitHub требует merge_group для merge queue.
 # Этот workflow агрегирует lint + test + type + security + sbom +
-# stubs-drift + image и падает с ясным сообщением, если хоть один upstream
-# не success.
+# stubs-drift + image + integration-services и падает с ясным сообщением,
+# если хоть один upstream не success.
 #
 # Аудит 2026-11-20 (волна исправлений, этап 3): логика агрегации вынесена в
 # `tools/checks/release_gate_check.py`. Прежняя inline-реализация содержала
@@ -59,7 +59,7 @@ jobs:
   aggregate:
     name: aggregate-required-status
     runs-on: ubuntu-latest
-    # Скрипт ждёт завершения 7 обязательных workflow до дедлайна 40 мин
+    # Скрипт ждёт завершения 8 обязательных workflow до дедлайна 40 мин
     # (--timeout 2400) + запас на checkout и старт раннера → 45 мин.
     # Прежние 5 мин гарантированно обрывали ожидание: гейт был красным
     # даже при зелёных прогонах.
@@ -114,6 +114,7 @@ jobs:
             "sbom.yml"
             "stubs-drift.yml"
             "image.yml"
+            "integration-services.yml"
           )
 
           # Скрипт использует только stdlib → установка зависимостей не

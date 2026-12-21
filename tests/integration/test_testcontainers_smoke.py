@@ -3,6 +3,11 @@
 Проверяет, что testcontainers PostgreSQL + Redis fixtures запускаются
 и доступны. Это минимальный proof-of-life для CI/CD pipeline.
 
+Kafka и RabbitMQ проверяются клиентами проекта (aiokafka, aio-pika):
+раньше тесты были написаны на pika и kafka-python, которых нет в
+зависимостях, — оба всегда skip-ились, и «живые» проверки брокеров
+не выполнялись ни разу.
+
 Запуск:
     sg docker -c ".venv/bin/python -m pytest tests/integration/test_testcontainers_smoke.py -v"
 
@@ -14,6 +19,7 @@
 
 from __future__ import annotations
 
+import asyncio
 import time
 
 import pytest
@@ -109,31 +115,32 @@ class TestTestcontainersSmoke:
             assert params.port > 0
 
     def test_rabbitmq_publish_consume(self) -> None:
-        """RabbitMQContainer — publish + consume round-trip."""
+        """RabbitMQContainer — publish + consume round-trip (aio-pika, зависимость проекта)."""
         try:
             from testcontainers.rabbitmq import RabbitMqContainer
         except ImportError:
             pytest.skip("testcontainers[rabbitmq] не установлен")
 
-        with RabbitMqContainer("rabbitmq:3.13-management-alpine") as rabbit:
-            import pika
+        async def roundtrip(rabbit: RabbitMqContainer) -> bytes:
+            import aio_pika
 
-            # Use explicit AMQP 0-9-1 (default) с правильным хостом
-            params = pika.ConnectionParameters(
+            connection = await aio_pika.connect_robust(
                 host=rabbit.get_container_host_ip(),
-                port=rabbit.get_exposed_port(5672),
-                connection_attempts=3,
-                retry_delay=1,
+                port=int(rabbit.get_exposed_port(5672)),
             )
-            conn = pika.BlockingConnection(params)
-            try:
-                ch = conn.channel()
-                ch.queue_declare(queue="test_queue", durable=False)
-                ch.basic_publish(exchange="", routing_key="test_queue", body=b"hello")
-                method, props, body = ch.basic_get(queue="test_queue", auto_ack=True)
-                assert body == b"hello"
-            finally:
-                conn.close()
+            async with connection:
+                channel = await connection.channel()
+                queue = await channel.declare_queue("test_queue", durable=False)
+                await channel.default_exchange.publish(
+                    aio_pika.Message(body=b"hello"), routing_key="test_queue"
+                )
+                message = await asyncio.wait_for(queue.get(fail=False), timeout=10)
+                assert message is not None, "сообщение не дошло в очередь"
+                await message.ack()
+                return bytes(message.body)
+
+        with RabbitMqContainer("rabbitmq:3.13-management-alpine") as rabbit:
+            assert asyncio.run(roundtrip(rabbit)) == b"hello"
 
     def test_kafka_container_starts(self) -> None:
         """KafkaContainer должен start + accept bootstrap connection."""
@@ -156,31 +163,31 @@ class TestTestcontainersSmoke:
         except ImportError:
             pytest.skip("testcontainers[kafka] не установлен")
 
-        try:
-            from kafka import KafkaConsumer, KafkaProducer
-        except ImportError:
-            pytest.skip("kafka-python не установлен")
+        async def roundtrip(bootstrap: str) -> bytes:
+            from aiokafka import AIOKafkaConsumer, AIOKafkaProducer
+
+            producer = AIOKafkaProducer(bootstrap_servers=bootstrap)
+            consumer = AIOKafkaConsumer(
+                "test_topic",
+                bootstrap_servers=bootstrap,
+                group_id="test-group",
+                auto_offset_reset="earliest",
+                enable_auto_commit=False,
+            )
+            try:
+                # Сначала продюсер: тема создаётся до подписки консьюмера.
+                await producer.start()
+                await producer.send_and_wait("test_topic", b"hello-kafka")
+                await consumer.start()
+                message = await asyncio.wait_for(consumer.getone(), timeout=30)
+                return bytes(message.value)
+            finally:
+                await consumer.stop()
+                await producer.stop()
 
         with KafkaContainer() as kafka:
             bootstrap = kafka.get_bootstrap_server()
             # KafkaContainer returns "PLAINTEXT://host:port" — strip scheme
             if bootstrap.startswith("PLAINTEXT://"):
                 bootstrap = bootstrap[len("PLAINTEXT://") :]
-
-            producer = KafkaProducer(bootstrap_servers=bootstrap)
-            future = producer.send("test_topic", b"hello-kafka")
-            future.get(timeout=10)
-            producer.flush(timeout=10)
-            producer.close()
-
-            consumer = KafkaConsumer(
-                "test_topic",
-                bootstrap_servers=bootstrap,
-                group_id="test-group",
-                auto_offset_reset="earliest",
-                consumer_timeout_ms=10000,
-            )
-            messages = list(consumer)
-            consumer.close()
-            assert len(messages) >= 1
-            assert messages[0].value == b"hello-kafka"
+            assert asyncio.run(roundtrip(bootstrap)) == b"hello-kafka"
