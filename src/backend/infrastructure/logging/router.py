@@ -94,14 +94,21 @@ _sync_dropped = 0
 
 
 def _close_writer_loop(loop: asyncio.AbstractEventLoop) -> None:
-    """Закрыть loop writer'а: снять незавершённые задачи, остановить executor."""
-    pending = [task for task in asyncio.all_tasks(loop) if not task.done()]
-    for task in pending:
-        task.cancel()
-    if pending:
-        loop.run_until_complete(asyncio.gather(*pending, return_exceptions=True))
-    loop.run_until_complete(loop.shutdown_asyncgens())
-    loop.close()
+    """Закрыть loop writer'а: снять незавершённые задачи, остановить executor.
+
+    Ошибка закрытия пишется во внутренний журнал: писатель должен продолжать
+    разбирать очередь.
+    """
+    try:
+        pending = [task for task in asyncio.all_tasks(loop) if not task.done()]
+        for task in pending:
+            task.cancel()
+        if pending:
+            loop.run_until_complete(asyncio.gather(*pending, return_exceptions=True))
+        loop.run_until_complete(loop.shutdown_asyncgens())
+        loop.close()
+    except Exception:
+        _INTERNAL_LOG.exception("closing sync writer loop failed")
 
 
 def _sync_writer_loop() -> None:
