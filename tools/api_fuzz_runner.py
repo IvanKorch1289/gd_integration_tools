@@ -277,7 +277,7 @@ def main() -> int:
         return EXIT_VIOLATIONS
 
     print(
-        f"[api-fuzz] WARN (warn-only; feature_flag schemathesis_gate_enabled=false): "
+        "[api-fuzz] WARN (нестрогий режим — нарушения вне allowlist не блокируют): "
         f"{non_allowlisted} non-allowlisted violations",
         file=sys.stderr,
     )
