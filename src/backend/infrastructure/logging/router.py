@@ -15,8 +15,8 @@ event_dict во все настроенные backend-sinks (console / disk / Gr
 Поведение в sync-контексте: structlog вызывает processor синхронно. Внутри
 работающего loop запись передаётся задачей через реестр задач; без loop
 (CLI, threadpool, старт приложения) — ставится в очередь, которую разбирает
-ОДИН фоновый writer-поток (ADR-0392), и каждая запись доставляется через
-``asyncio.run`` в отдельном event loop этого потока.
+ОДИН фоновый writer-поток (ADR-0392); записи доставляются в event loop этого
+потока, пока очередь не пуста.
 """
 
 from __future__ import annotations
@@ -93,29 +93,53 @@ _sync_writer_lock = threading.Lock()
 _sync_dropped = 0
 
 
+def _close_writer_loop(loop: asyncio.AbstractEventLoop) -> None:
+    """Закрыть loop writer'а: снять незавершённые задачи, остановить executor."""
+    pending = [task for task in asyncio.all_tasks(loop) if not task.done()]
+    for task in pending:
+        task.cancel()
+    if pending:
+        loop.run_until_complete(asyncio.gather(*pending, return_exceptions=True))
+    loop.run_until_complete(loop.shutdown_asyncgens())
+    loop.close()
+
+
 def _sync_writer_loop() -> None:
     """Фоновый writer: разбирает очередь и диспатчит записи в sinks.
 
-    Диспатч выполняется в отдельном event loop (как и раньше — поток на
-    запись), но поток теперь ОДИН на все записи. ``None`` в очереди —
-    sentinel остановки writer'а.
+    Event loop живёт, пока в очереди есть записи. ``asyncio.run`` на каждую
+    запись создавал новый loop, а asyncio пишет создание loop в DEBUG-лог: в
+    dev-профилях такая запись снова попадала в эту очередь, и цикл не
+    заканчивался — сотни loop в секунду на простое приложения. Когда очередь
+    разобрана, loop закрывается: простаивающий writer не держит дескрипторы.
+    ``None`` в очереди — sentinel остановки writer'а.
 
-    Batching-роутер обходится: он лишь ставит запись в свою очередь и создаёт
-    задачу слива в текущем loop, а этот loop живёт один вызов — запись
-    пропадала. Sync-записи идут сразу в sink-и; батчинг нужен горячему пути
-    внутри работающего loop.
+    Batching-роутер обходится (``inner``): его рабочий цикл живёт в event
+    loop, а loop writer'а работает только пока разбирается запись — flush
+    ожидал бы следующей записи. Sync-записи идут сразу в sink-и; батчинг
+    нужен горячему пути внутри работающего loop.
     """
+    loop: asyncio.AbstractEventLoop | None = None
     while True:
         item = _sync_queue.get()
         try:
             if item is None:
-                return
+                break
+            if loop is None:
+                loop = asyncio.new_event_loop()
             router, record = item
-            asyncio.run(getattr(router, "inner", router).dispatch(record))
+            loop.run_until_complete(getattr(router, "inner", router).dispatch(record))
         except Exception:
             _INTERNAL_LOG.exception("sync log dispatch failed")
         finally:
+            # Закрытие loop — часть разбора записи: ``drain_sync_queue``
+            # вернувшийся 0 оставляет writer без открытых дескрипторов.
+            if loop is not None and _sync_queue.empty():
+                _close_writer_loop(loop)
+                loop = None
             _sync_queue.task_done()
+    if loop is not None:
+        _close_writer_loop(loop)
 
 
 def _ensure_sync_writer() -> threading.Thread:

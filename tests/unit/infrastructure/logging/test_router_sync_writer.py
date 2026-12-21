@@ -16,6 +16,7 @@ ADR-0392 (кластер G3 — логирование).
 
 from __future__ import annotations
 
+import asyncio
 import queue
 import threading
 import time
@@ -184,6 +185,76 @@ class TestSyncWriterUsesRouterAtEnqueueTime:
 
         assert [record["event"] for record in old_sink.records] == ["before-reset"]
         assert new_sink.records == []
+
+
+@pytest.mark.unit
+class TestSyncWriterReusesEventLoop:
+    """Writer не создаёт event loop на каждую запись.
+
+    Дефект (dev-профили с DEBUG): ``asyncio.run`` на каждую запись создавал
+    новый loop, а asyncio пишет создание loop в DEBUG-лог; такая запись снова
+    попадала в очередь writer'а — самоподдерживающийся цикл грузил ядро и
+    раздувал лог на простое приложения.
+    """
+
+    def setup_method(self) -> None:
+        """Остановить writer ранее выполненных тестов: loop теста создаётся при старте writer'а."""
+        router._shutdown_sync_writer()
+
+    def teardown_method(self) -> None:
+        """Остановить writer теста и вернуть глобальное состояние router'а."""
+        router._shutdown_sync_writer()
+        reset_router()
+
+    def test_writer_releases_descriptors_when_idle(
+        self, monkeypatch: pytest.MonkeyPatch, recording_sink: _RecordingSink
+    ) -> None:
+        """После разбора очереди loop writer'а закрыт (простой не держит FD)."""
+        closed: list[asyncio.BaseEventLoop] = []
+        real_close = asyncio.BaseEventLoop.close
+
+        def counting_close(self: asyncio.BaseEventLoop) -> None:
+            closed.append(self)
+            real_close(self)
+
+        monkeypatch.setattr(asyncio.BaseEventLoop, "close", counting_close)
+
+        route_to_sinks(None, "info", {"event": "sync.one"})
+        assert router.drain_sync_queue(DELIVERY_TIMEOUT) == 0
+
+        assert len(closed) == 1
+        assert closed[0].is_closed()
+
+    def test_record_from_loop_creation_does_not_feed_back(
+        self, monkeypatch: pytest.MonkeyPatch, recording_sink: _RecordingSink
+    ) -> None:
+        """Loop нужен не чаще, чем на одну запись; его запись разобрана им же."""
+        real_new_event_loop = asyncio.new_event_loop
+        created = 0
+
+        def logging_new_event_loop() -> asyncio.AbstractEventLoop:
+            nonlocal created
+            created += 1
+            if created <= 200:  # без предела старый код зацикливается навсегда
+                route_to_sinks(None, "debug", {"event": "loop.created"})
+            return real_new_event_loop()
+
+        monkeypatch.setattr(asyncio, "new_event_loop", logging_new_event_loop)
+        monkeypatch.setattr(asyncio.events, "new_event_loop", logging_new_event_loop)
+
+        router._ensure_sync_writer()
+        for index in range(50):
+            route_to_sinks(None, "info", {"event": f"sync.{index}"})
+
+        # На каждый созданный loop приходится ровно одна запись «loop.created».
+        deadline = time.monotonic() + DELIVERY_TIMEOUT
+        while (
+            len(recording_sink.records) < 50 + created and time.monotonic() < deadline
+        ):
+            time.sleep(0.01)
+
+        assert created <= 50
+        assert len(recording_sink.records) == 50 + created
 
 
 @pytest.mark.unit
