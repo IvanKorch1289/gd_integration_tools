@@ -199,6 +199,9 @@ def stop(
         try:
             pid = int(pid_path.read_text(encoding="utf-8").strip())
         except ValueError:
+            pid = 0
+        if pid <= 1:
+            # Повреждённый файл: 0 — группа самого stop, 1 — init.
             pid_path.unlink(missing_ok=True)
             return 0
     else:
@@ -234,7 +237,10 @@ def stop(
             # Процесс завершился между проверкой и SIGKILL.
             pass
         if process is not None:
-            process.wait()
+            try:
+                process.wait(timeout=STOP_TIMEOUT)
+            except subprocess.TimeoutExpired:
+                print(f"ci_app: процесс {pid} не завершился после SIGKILL")
     pid_path.unlink(missing_ok=True)
     print(f"ci_app: приложение остановлено (pid {pid})")
     return 0

@@ -120,12 +120,16 @@ def test_stop_survives_server_exit_before_kill(
     assert not ci_app._pid_path(tmp_path, port).exists()
 
 
-def test_stop_removes_corrupted_pid_file(
-    tmp_path: Path, monkeypatch: pytest.MonkeyPatch
+@pytest.mark.parametrize("stale_pid", ["not-a-number", "0", "1", "-5"])
+def test_stop_removes_invalid_pid_file(
+    tmp_path: Path, monkeypatch: pytest.MonkeyPatch, stale_pid: str
 ) -> None:
-    """Повреждённый pid-файл — 0, файл удалён, сигналы не отправляются."""
+    """Недопустимый pid-файл — 0, файл удалён, сигналы не отправляются.
+
+    ``killpg(0)`` адресовал бы группу самого ``stop``: шаг CI снял бы сам себя.
+    """
     port = 8000
-    ci_app._pid_path(tmp_path, port).write_text("not-a-number", encoding="utf-8")
+    ci_app._pid_path(tmp_path, port).write_text(stale_pid, encoding="utf-8")
     signals: list[int] = []
     monkeypatch.setattr(ci_app.os, "killpg", lambda pid, sig: signals.append(sig))
 
