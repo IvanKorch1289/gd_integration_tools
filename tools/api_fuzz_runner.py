@@ -133,8 +133,14 @@ def _load_allowlist(path: Path) -> list[dict[str, Any]]:
     return []
 
 
-def _run_schemathesis(args: argparse.Namespace) -> tuple[int, str, str]:
-    """Запустить ``schemathesis run`` и вернуть (exit_code, stdout, stderr)."""
+def _run_schemathesis(
+    args: argparse.Namespace, run_report: Path
+) -> tuple[int, str, str]:
+    """Запустить ``schemathesis run`` и вернуть (exit_code, stdout, stderr).
+
+    Нарушения schemathesis пишет машинно-читаемо в ``run_report`` (JSON):
+    разбор консольного вывода пропускал нарушения и давал ложнозелёный гейт.
+    """
     cmd = [
         args.schemathesis_cmd,
         "run",
@@ -142,7 +148,10 @@ def _run_schemathesis(args: argparse.Namespace) -> tuple[int, str, str]:
         f"--checks={args.checks}",
         f"--max-examples={args.max_examples}",
         f"--workers={args.workers}",
-        "--exitfirst",  # выходим после первой ошибки для скорости
+        # Лимит только ограничивает прогон на сильно сломанном API: записи
+        # allowlist не должны обрывать его на первом же совпадении.
+        "--max-failures=100",
+        f"--report-json-path={run_report}",
     ]
     try:
         result = subprocess.run(  # noqa: S603  # trusted argv (controlled by tool, shell=False default)
@@ -155,43 +164,69 @@ def _run_schemathesis(args: argparse.Namespace) -> tuple[int, str, str]:
         return EXIT_ERROR, "", "schemathesis timeout (>600s)"
 
 
-def _count_violations(stdout: str, stderr: str) -> int:
-    """Прикинуть число violations из stdout/stderr.
+def _load_violations(run_report: Path) -> list[dict[str, str]]:
+    """Нарушения из JSON-отчёта schemathesis: по записи на операцию.
 
-    Возвращает 0 если все checks passed; >0 — число нарушений.
+    Каждая запись — ``check`` (код, например ``ST108``), ``title``
+    (описание) и ``endpoint`` (``METHOD /path``). Нет отчёта или нечитаем —
+    пустой список: вызывающий сверяет его с кодом выхода schemathesis.
     """
-    combined = stdout + stderr
-    # Schemathesis возвращает FAILED: <N> в финале.
-    for line in combined.splitlines():
-        line = line.strip()
-        if line.startswith("FAILED:") or "FAILED" in line and "test cases" in line:
-            try:
-                parts = line.split()
-                for part in parts:
-                    if part.isdigit():
-                        return int(part)
-            except (ValueError, IndexError):
-                pass
-    return 0
+    try:
+        data = json.loads(run_report.read_text(encoding="utf-8"))
+    except OSError, json.JSONDecodeError:
+        return []
+    violations: list[dict[str, str]] = []
+    for failure in data.get("failures") or []:
+        for endpoint in failure.get("operations") or []:
+            violations.append(
+                {
+                    "check": str(failure.get("code") or ""),
+                    "title": str(failure.get("title") or ""),
+                    "endpoint": str(endpoint),
+                }
+            )
+    return violations
+
+
+def _is_allowlisted(violation: dict[str, str], allowlist: list[dict[str, Any]]) -> bool:
+    """Нарушение в allowlist, если совпадают и ``check``, и ``endpoint``."""
+    return any(
+        entry.get("check") == violation["check"]
+        and entry.get("endpoint") == violation["endpoint"]
+        for entry in allowlist
+    )
 
 
 def main() -> int:
     """Entry-point."""
     args = _parse_args()
     args.report.parent.mkdir(parents=True, exist_ok=True)
+    run_report = args.report.with_name(f"{args.report.stem}-run.json")
 
     print(f"[api-fuzz] schemathesis run {args.openapi}")
-    rc, stdout, stderr = _run_schemathesis(args)
+    rc, stdout, stderr = _run_schemathesis(args, run_report)
 
     if rc == EXIT_ERROR:
         print(f"ERROR: {stderr}", file=sys.stderr)
-        # Не блокируем CI — schemathesis может отсутствовать в локальной разработке.
         return EXIT_ERROR
 
-    violations = _count_violations(stdout, stderr)
+    violations = _load_violations(run_report)
+    # schemathesis: 0 — нарушений нет, 1 — найдены нарушения. Любое другое
+    # сочетание кода и отчёта — ошибка запуска, а не «нарушений нет».
+    consistent = (rc == EXIT_OK and not violations) or (
+        rc == EXIT_VIOLATIONS and bool(violations)
+    )
+    if not consistent:
+        print(
+            f"[api-fuzz] ERROR — schemathesis exit {rc}, в отчёте {len(violations)} "
+            "нарушений; отчёт не соответствует коду выхода",
+            file=sys.stderr,
+        )
+        return EXIT_ERROR
+
     allowlist = _load_allowlist(args.allowlist)
-    allowlist_count = len(allowlist)
-    non_allowlisted = max(0, violations - allowlist_count)
+    allowlisted = [v for v in violations if _is_allowlisted(v, allowlist)]
+    non_allowlisted = len(violations) - len(allowlisted)
 
     strict = _is_strict_mode(args)
 
@@ -199,9 +234,10 @@ def main() -> int:
         "timestamp": int(time.time()),
         "openapi": args.openapi,
         "schemathesis_exit_code": rc,
-        "violations_total": violations,
-        "allowlisted_count": allowlist_count,
+        "violations_total": len(violations),
+        "allowlisted_count": len(allowlisted),
         "non_allowlisted_count": non_allowlisted,
+        "violations": violations[:100],
         "strict_mode": strict,
         "feature_flag": "schemathesis_gate_enabled",
         "stdout_tail": stdout[-2000:] if stdout else "",
@@ -212,12 +248,19 @@ def main() -> int:
 
     if non_allowlisted == 0:
         print(
-            f"[api-fuzz] OK — {violations} violations все в allowlist "
-            f"({allowlist_count} entries)"
+            f"[api-fuzz] OK — {len(violations)} violations все в allowlist "
+            f"({len(allowlisted)} entries)"
         )
         return EXIT_OK
 
     if strict:
+        for violation in violations:
+            if not _is_allowlisted(violation, allowlist):
+                print(
+                    f"[api-fuzz] {violation['check']} {violation['endpoint']} — "
+                    f"{violation['title']}",
+                    file=sys.stderr,
+                )
         print(
             f"[api-fuzz] FAIL (strict) — {non_allowlisted} non-allowlisted violations",
             file=sys.stderr,
