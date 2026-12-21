@@ -215,6 +215,12 @@ def build_default_registry() -> MiddlewareRegistry:
                 "/api/v1/webhook/",
                 "/api/v1/auth/login",
                 "/api/v1/auth/step-up-request",
+                # Публичные пути только с GET: небезопасный метод должен
+                # получить 405 от роутера, а не 403 от CSRF.
+                "/health",
+                "/ready",
+                "/api/v1/asyncapi",
+                "/api/v1/auth/methods",
             ),  # pre-auth issuance
         },
         order=590,
