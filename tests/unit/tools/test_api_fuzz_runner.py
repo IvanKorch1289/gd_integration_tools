@@ -191,12 +191,17 @@ def test_command_options_exist_in_installed_cli(monkeypatch) -> None:
     import pytest
 
     m = _import_api_fuzz()
-    if shutil.which("schemathesis") is None:
+    spec = importlib.util.find_spec("schemathesis")
+    if spec is None:
         pytest.skip("schemathesis не установлен")
+    # Команда — из PATH или из окружения интерпретатора: тест не зависит от PATH.
+    schemathesis_bin = shutil.which("schemathesis") or str(
+        Path(sys.prefix) / "bin" / "schemathesis"
+    )
 
     # Справка — до подмены subprocess.run: раннер использует тот же модуль.
     help_text = subprocess.run(
-        ["schemathesis", "run", "--help"], capture_output=True, text=True, check=False
+        [schemathesis_bin, "run", "--help"], capture_output=True, text=True, check=False
     ).stdout
     captured: list[list[str]] = []
 
