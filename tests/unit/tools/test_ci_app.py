@@ -2,12 +2,13 @@
 
 Подменный сервер — ``http.server`` в отдельном процессе: отвечает 200 на
 ``/health/live``. Проверяются ожидание готовности, отказ при занятом порту,
-снятие процесса по pid-файлу, код команды в режиме ``run`` и fail-fast, когда
-сервер так и не стал готов.
+снятие процесса по pid-файлу (в том числе двух экземпляров на разных портах),
+код команды в режиме ``run`` и fail-fast, когда сервер так и не стал готов.
 """
 
 from __future__ import annotations
 
+import signal
 import socket
 import sys
 from collections.abc import Sequence
@@ -48,9 +49,9 @@ def test_start_waits_for_readiness(tmp_path: Path) -> None:
 
         assert code == 0
         assert ci_app._is_ready(port)
-        assert (tmp_path / "ci_app.pid").exists()
+        assert ci_app._pid_path(tmp_path, port).exists()
     finally:
-        ci_app.stop(tmp_path)
+        ci_app.stop(port, tmp_path)
 
 
 def test_start_refuses_busy_port(tmp_path: Path) -> None:
@@ -65,20 +66,19 @@ def test_start_refuses_busy_port(tmp_path: Path) -> None:
             ci_app.start(port, tmp_path, command=["-c", READY_SERVER, str(port)]) == 2
         )
     finally:
-        ci_app.stop(tmp_path)
+        ci_app.stop(port, tmp_path)
 
 
 def test_start_fails_when_server_never_ready(tmp_path: Path) -> None:
     """Сервер без /health/live — exit 2, процесс снят, pid-файл удалён."""
+    port = _free_port()
     try:
-        code = ci_app.start(
-            _free_port(), tmp_path, command=["-c", SILENT_SERVER], timeout=2
-        )
+        code = ci_app.start(port, tmp_path, command=["-c", SILENT_SERVER], timeout=2)
     finally:
-        ci_app.stop(tmp_path)
+        ci_app.stop(port, tmp_path)
 
     assert code == 2
-    assert not (tmp_path / "ci_app.pid").exists()
+    assert not ci_app._pid_path(tmp_path, port).exists()
 
 
 def test_stop_terminates_started_server(tmp_path: Path) -> None:
@@ -86,14 +86,61 @@ def test_stop_terminates_started_server(tmp_path: Path) -> None:
     port = _free_port()
     ci_app.start(port, tmp_path, command=["-c", READY_SERVER, str(port)], timeout=20)
 
-    assert ci_app.stop(tmp_path) == 0
+    assert ci_app.stop(port, tmp_path) == 0
     assert not ci_app._is_ready(port)
-    assert not (tmp_path / "ci_app.pid").exists()
+    assert not ci_app._pid_path(tmp_path, port).exists()
 
 
 def test_stop_without_pid_file_is_noop(tmp_path: Path) -> None:
     """stop без запущенного приложения — 0, без ошибок."""
-    assert ci_app.stop(tmp_path) == 0
+    assert ci_app.stop(8000, tmp_path) == 0
+
+
+def test_stop_survives_server_exit_before_kill(
+    tmp_path: Path, monkeypatch: pytest.MonkeyPatch
+) -> None:
+    """Сервер завершился между проверкой «жив» и SIGKILL — stop не падает."""
+    port = 8000
+    ci_app._pid_path(tmp_path, port).write_text(str(2**22 + 1), encoding="utf-8")
+    signals: list[int] = []
+
+    def fake_killpg(pid: int, sig: int) -> None:
+        signals.append(sig)
+        if sig == signal.SIGKILL:
+            raise ProcessLookupError
+
+    monkeypatch.setattr(ci_app.os, "killpg", fake_killpg)
+    monkeypatch.setattr(ci_app, "_alive", lambda pid: True)
+    monkeypatch.setattr(ci_app, "STOP_TIMEOUT", 0.01)
+
+    assert ci_app.stop(port, tmp_path) == 0
+    assert signals == [signal.SIGTERM, signal.SIGKILL]
+    assert not ci_app._pid_path(tmp_path, port).exists()
+
+
+def test_instances_on_different_ports_do_not_interfere(tmp_path: Path) -> None:
+    """stop одного экземпляра не трогает другой: pid-файлы именуются по порту."""
+    first = _free_port()
+    second = _free_port()
+    while second == first:
+        second = _free_port()
+    try:
+        for port in (first, second):
+            assert (
+                ci_app.start(
+                    port, tmp_path, command=["-c", READY_SERVER, str(port)], timeout=20
+                )
+                == 0
+            )
+
+        assert ci_app.stop(first, tmp_path) == 0
+        assert not ci_app._is_ready(first)
+        assert ci_app._is_ready(second)
+        assert not ci_app._pid_path(tmp_path, first).exists()
+        assert ci_app._pid_path(tmp_path, second).exists()
+    finally:
+        ci_app.stop(first, tmp_path)
+        ci_app.stop(second, tmp_path)
 
 
 def test_run_returns_command_exit_code(tmp_path: Path) -> None:
@@ -106,7 +153,7 @@ def test_run_returns_command_exit_code(tmp_path: Path) -> None:
         assert ci_app.run(port, tmp_path, command) == 7
     finally:
         ci_app.SERVER_COMMAND = original
-        ci_app.stop(tmp_path)
+        ci_app.stop(port, tmp_path)
 
     assert not ci_app._is_ready(port)
 
@@ -121,8 +168,8 @@ def test_cli_accepts_options_after_subcommand(
         calls.append(("run", port, state_dir, tuple(command)))
         return 0
 
-    def fake_stop(state_dir: Path, process: None = None) -> int:
-        calls.append(("stop", state_dir))
+    def fake_stop(port: int, state_dir: Path, process: None = None) -> int:
+        calls.append(("stop", port, state_dir))
         return 0
 
     monkeypatch.setattr(ci_app, "run", fake_run)
@@ -143,11 +190,11 @@ def test_cli_accepts_options_after_subcommand(
         ]
     )
 
-    assert ci_app.main(["stop", "--state-dir", str(tmp_path)]) == 0
+    assert ci_app.main(["stop", "--port", "8123", "--state-dir", str(tmp_path)]) == 0
     assert code == 0
     assert calls == [
         ("run", 8123, tmp_path, ("k6", "run", "-e", "A=1")),
-        ("stop", tmp_path),
+        ("stop", 8123, tmp_path),
     ]
 
 

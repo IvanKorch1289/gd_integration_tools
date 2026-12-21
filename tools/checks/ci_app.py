@@ -12,7 +12,7 @@
 Интерфейс
 ---------
     python tools/checks/ci_app.py start [--port 8000] [--state-dir КАТ]
-    python tools/checks/ci_app.py stop [--state-dir КАТ]
+    python tools/checks/ci_app.py stop [--port 8000] [--state-dir КАТ]
     python tools/checks/ci_app.py run [--port 8000] [--state-dir КАТ] -- <команда...>
 
 ``start`` поднимает приложение в фоне и завершается, когда оно готово;
@@ -20,8 +20,9 @@
 команду и в любом случае снимает приложение. Опции пишутся после подкоманды;
 в ``run`` — до ``--``, иначе они уйдут в команду.
 
-Файлы состояния (``ci_app.pid``, ``ci_app.log``) лежат в ``--state-dir``
-(по умолчанию ``$RUNNER_TEMP``, иначе системный tmp).
+Файлы состояния именуются по порту (``ci_app-<порт>.pid``, ``ci_app-<порт>.log``)
+и лежат в ``--state-dir`` (по умолчанию ``$RUNNER_TEMP``, иначе системный tmp):
+экземпляры на разных портах одного хоста не видят чужие pid-файлы.
 
 Exit-коды: 0 — успех; 1 — команда ``run`` вернула ошибку; 2 — приложение
 не поднялось (или порт уже занят).
@@ -113,9 +114,13 @@ def _spawn(
         # Без debug-режима профиля: uvicorn стартует без reload (лишние
         # процесс и наблюдатель над checkout), лог — уровня INFO.
         "APP_DEBUG_MODE": "false",
+        # Профиль CI повторяет prod в том, что для webhooks задан секрет: без
+        # него middleware подписи отвечает 503 на всех /webhooks/*, и сканеры
+        # видят только ошибку конфигурации. Значение фиктивное.
+        "SEC_WEBHOOK_SIGNATURE_SECRETS": '{"/webhooks/": "ci_placeholder_webhook_secret"}',
     }
     state_dir.mkdir(parents=True, exist_ok=True)
-    with (state_dir / "ci_app.log").open("wb") as log:
+    with _log_path(state_dir, port).open("wb") as log:
         process = subprocess.Popen(  # noqa: S603 — sys.executable и фиксированные аргументы
             [sys.executable, *command],
             cwd=REPO_ROOT,
@@ -124,8 +129,18 @@ def _spawn(
             stderr=subprocess.STDOUT,
             start_new_session=True,
         )
-    (state_dir / "ci_app.pid").write_text(str(process.pid), encoding="utf-8")
+    _pid_path(state_dir, port).write_text(str(process.pid), encoding="utf-8")
     return process
+
+
+def _pid_path(state_dir: Path, port: int) -> Path:
+    """Pid-файл экземпляра на ``port``."""
+    return state_dir / f"ci_app-{port}.pid"
+
+
+def _log_path(state_dir: Path, port: int) -> Path:
+    """Лог экземпляра на ``port``."""
+    return state_dir / f"ci_app-{port}.log"
 
 
 def _wait_ready(process: subprocess.Popen[bytes], port: int, timeout: float) -> bool:
@@ -138,9 +153,9 @@ def _wait_ready(process: subprocess.Popen[bytes], port: int, timeout: float) -> 
     return False
 
 
-def _report_not_ready(state_dir: Path, timeout: float) -> None:
+def _report_not_ready(state_dir: Path, port: int, timeout: float) -> None:
     print(f"ci_app: приложение не поднялось за {timeout:g} с. Последние строки лога:")
-    log = (state_dir / "ci_app.log").read_text(encoding="utf-8", errors="replace")
+    log = _log_path(state_dir, port).read_text(encoding="utf-8", errors="replace")
     print("\n".join(log.splitlines()[-40:]))
 
 
@@ -159,19 +174,21 @@ def start(
     if _wait_ready(process, port, timeout):
         print(f"ci_app: приложение готово на {HOST}:{port} (pid {process.pid})")
         return 0
-    stop(state_dir, process)
-    _report_not_ready(state_dir, timeout)
+    stop(port, state_dir, process)
+    _report_not_ready(state_dir, port, timeout)
     return 2
 
 
-def stop(state_dir: Path, process: subprocess.Popen[bytes] | None = None) -> int:
-    """Снять приложение: SIGTERM группе процессов, затем SIGKILL.
+def stop(
+    port: int, state_dir: Path, process: subprocess.Popen[bytes] | None = None
+) -> int:
+    """Снять приложение на ``port``: SIGTERM группе процессов, затем SIGKILL.
 
     ``process`` передаётся, когда приложение поднято этим же процессом (режим
     ``run``): завершение ждётся через ``wait``, иначе дочерний процесс остаётся
     zombie и выглядит живым.
     """
-    pid_path = state_dir / "ci_app.pid"
+    pid_path = _pid_path(state_dir, port)
     if not pid_path.exists():
         return 0
     pid = int(pid_path.read_text(encoding="utf-8"))
@@ -194,7 +211,11 @@ def stop(state_dir: Path, process: subprocess.Popen[bytes] | None = None) -> int
     else:
         running = _alive(pid)
     if running:
-        os.killpg(pid, signal.SIGKILL)
+        try:
+            os.killpg(pid, signal.SIGKILL)
+        except ProcessLookupError:
+            # Процесс завершился между проверкой и SIGKILL.
+            pass
         if process is not None:
             process.wait()
     pid_path.unlink(missing_ok=True)
@@ -210,12 +231,12 @@ def run(port: int, state_dir: Path, command: Sequence[str]) -> int:
     process = _spawn(port, state_dir, SERVER_COMMAND)
     try:
         if not _wait_ready(process, port, STARTUP_TIMEOUT):
-            _report_not_ready(state_dir, STARTUP_TIMEOUT)
+            _report_not_ready(state_dir, port, STARTUP_TIMEOUT)
             return 2
         print(f"ci_app: приложение готово на {HOST}:{port} (pid {process.pid})")
         return subprocess.call(list(command), cwd=REPO_ROOT)  # noqa: S603 — команда шага workflow
     finally:
-        stop(state_dir, process)
+        stop(port, state_dir, process)
 
 
 def main(argv: list[str] | None = None) -> int:
@@ -233,8 +254,8 @@ def main(argv: list[str] | None = None) -> int:
     run_parser = sub.add_parser(
         "run", parents=[state], help="поднять, выполнить команду, снять"
     )
-    sub.add_parser("stop", parents=[state], help="снять приложение")
-    for parser_ in (start_parser, run_parser):
+    stop_parser = sub.add_parser("stop", parents=[state], help="снять приложение")
+    for parser_ in (start_parser, run_parser, stop_parser):
         parser_.add_argument("--port", type=int, default=8000, help="Порт приложения")
     run_parser.add_argument("command", nargs=argparse.REMAINDER, help="-- <команда>")
     args = parser.parse_args(argv)
@@ -242,7 +263,7 @@ def main(argv: list[str] | None = None) -> int:
     if args.action == "start":
         return start(args.port, state_dir)
     if args.action == "stop":
-        return stop(state_dir)
+        return stop(args.port, state_dir)
     command = args.command[1:] if args.command[:1] == ["--"] else args.command
     if not command:
         run_parser.error("нужна команда после --")
