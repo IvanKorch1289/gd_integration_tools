@@ -35,6 +35,7 @@ EXPECTED_HEADERS = {
     b"x-frame-options": b"DENY",
     b"content-security-policy": b"default-src 'self'",
     b"permissions-policy": b"geolocation=(), microphone=()",
+    b"cross-origin-resource-policy": b"same-origin",
 }
 
 

@@ -41,6 +41,9 @@ _SECURITY_HEADERS: tuple[tuple[bytes, bytes], ...] = (
     (b"x-frame-options", b"DENY"),
     (b"content-security-policy", b"default-src 'self'"),
     (b"permissions-policy", b"geolocation=(), microphone=()"),
+    # CORP закрывает чтение ответа чужим источником через no-cors-запросы
+    # (img, script, link); CORS-клиенты API не затронуты.
+    (b"cross-origin-resource-policy", b"same-origin"),
 )
 
 # Множество имён для фильтрации conflicting headers от downstream-приложения:
