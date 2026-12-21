@@ -2392,8 +2392,8 @@ langgraph-sdk, langsmith) также получают shim.
 
 `DataMaskingMiddleware` (включён всегда) и `PIIMaskingResponseMiddleware`
 (флаг `pii_response_middleware_enabled`) прогоняют каждое JSON-тело ответа
-через `PIIMasker` (`core/security/pii_masker.py`). Проверено на ветке
-`ci/wave1-app`:
+через `PIIMasker` (`core/security/pii_masker.py`). Проверено на коммите
+`a9540189c` и последующих правках этой серии:
 
 * Паттерны PHONE, INN и CARD срабатывали внутри UUID и trace-id — портилось
   17–21% идентификаторов, в том числе `error_id` примерно в каждом пятом
