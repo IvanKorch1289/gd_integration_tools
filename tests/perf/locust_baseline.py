@@ -3,9 +3,9 @@
 Расширение `tests/perf/k6_baseline.js` для команд без k6 в окружении.
 Скрипт работает на 3 reference endpoints:
 
-    * GET  /api/v1/health                — middleware-overhead probe;
-    * GET  /api/v1/admin/users           — DB-pool round-trip;
-    * POST /api/v1/credit/check          — extensions/credit_pipeline e2e.
+    * GET  /health                    — middleware-overhead probe (публичный);
+    * GET  /api/v1/admin/users       — auth-gate / DB-pool round-trip;
+    * POST /api/v1/credit/check       — extensions/credit_pipeline e2e.
 
 Запуск (sustained 1000 RPS 60s)::
 
@@ -20,7 +20,8 @@
         --users 1000 --spawn-rate 500 --run-time 20s --headless
 
 Celery SLO: p95 < 200ms, RPS > 1000, error < 1%.
-Feature-flag: ``perf_gate_strict`` (default-OFF; warn-only в CI).
+Гейт: ``tools/perf_gate.py``; флаг ``perf_gate_strict`` (default-OFF), CI-прогон
+``perf-gate.yml`` передаёт ``--strict`` и пороги smoke-уровня.
 """
 
 from __future__ import annotations

@@ -294,13 +294,13 @@ check-hardcoded-prompts-strict: check-env ## Wave 13 GAP-AI: blocking-gate hardc
 		--allowlist tools/checks/prompt_allowlist.txt \
 		--strict
 
-api-fuzz: check-env ## S6 K2: schemathesis API fuzzing через tools/api_fuzz_runner.py (warn-only, feature_flag schemathesis_gate_enabled)
+api-fuzz: check-env ## schemathesis API fuzzing через tools/api_fuzz_runner.py (цель неблокирующая; блокирующий гейт — workflow api-fuzz)
 	@$(INFO) "Running api-fuzz (schemathesis property-based testing)..."
 	@mkdir -p dist
 	@$(UV_RUN) python tools/api_fuzz_runner.py \
 		--openapi http://$(UVICORN_HOST):$(UVICORN_PORT)/openapi.json \
 		--report dist/schemathesis-report.json \
-		|| $(WARN) "[api-fuzz] warn-only: feature_flag schemathesis_gate_enabled=false"
+		|| $(WARN) "[api-fuzz] нарушения или ошибка запуска — отчёт в dist/schemathesis-report.json (цель неблокирующая)"
 
 # P1 S172 W2: Architecture ratchet — архитектурный запрет на прямые
 # импорты src.backend.* из src/frontend/*. Включает:

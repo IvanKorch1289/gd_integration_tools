@@ -2,12 +2,14 @@
 
 Назначение:
     Wrapper над ``schemathesis run`` для CI integration. Запускает
-    property-based testing против live FastAPI / OpenAPI-spec и
-    парсит результаты в JSON-отчёт с поддержкой allowlist.
+    property-based testing против live FastAPI / OpenAPI-spec и читает
+    нарушения из JSON-отчёта schemathesis с поддержкой allowlist.
 
-Feature-flag: ``schemathesis_gate_enabled`` (default-OFF). При flag-OFF
-exit-code всегда 0 (warn-only); при flag-ON exit 1 при non-allowlisted
-fuzzing-violations.
+Режим: строгий при ``--strict``, при ``FEATURE_SCHEMATHESIS_GATE_ENABLED=true``
+или включённом флаге ``schemathesis_gate_enabled`` (по умолчанию включён) —
+exit 1 при нарушениях вне allowlist. В остальных случаях нарушение —
+предупреждение, exit 0. Ошибка запуска (schemathesis не найден, код выхода
+не сходится с отчётом) — exit 2 в любом режиме.
 
 Использование::
 
@@ -16,10 +18,13 @@ fuzzing-violations.
         --openapi http://127.0.0.1:8000/openapi.json \\
         --report dist/schemathesis-report.json
 
-    # В CI (default-OFF warn-only)
+    # Неблокирующий прогон той же командой
     make api-fuzz
 
-Зависимости: ``schemathesis`` (уже в pyproject.toml::dependencies).
+    # Блокирующий гейт — workflow api-fuzz: приложение поднимает
+    # tools/checks/ci_app.py
+
+Зависимость: ``schemathesis`` (группа ``dev``).
 """
 
 from __future__ import annotations
@@ -45,8 +50,9 @@ def _parse_args() -> argparse.Namespace:
     """Разбирает argv."""
     parser = argparse.ArgumentParser(
         description=(
-            "Schemathesis API fuzzing runner. "
-            "Warn-only (feature_flag schemathesis_gate_enabled)."
+            "Schemathesis API fuzzing runner. Нарушения вне allowlist дают "
+            "exit 1 в строгом режиме (--strict, FEATURE_SCHEMATHESIS_GATE_ENABLED "
+            "или флаг schemathesis_gate_enabled)."
         )
     )
     parser.add_argument(
@@ -85,7 +91,7 @@ def _parse_args() -> argparse.Namespace:
     parser.add_argument(
         "--strict",
         action="store_true",
-        help="--strict переопределяет feature_flag schemathesis_gate_enabled.",
+        help="Строгий режим независимо от флага и переменной окружения.",
     )
     parser.add_argument(
         "--schemathesis-cmd",
