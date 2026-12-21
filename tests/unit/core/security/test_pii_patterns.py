@@ -11,6 +11,7 @@ pii_patterns.py — Single Source of Truth для regex patterns,
 from __future__ import annotations
 
 import re
+import uuid
 
 import pytest
 
@@ -80,6 +81,10 @@ class TestInnPattern:
     def test_invalid_inn_does_not_match(self) -> None:
         """Произвольный текст не матчится."""
         assert INN.search("hello world") is None
+
+    def test_inn_inside_identifier_does_not_match(self) -> None:
+        """12 цифр последней группы UUID — не INN (идентификатор остаётся целым)."""
+        assert INN.search("6df1ac33-2baa-52e0-b571-131567426354") is None
 
 
 @pytest.mark.unit
@@ -159,6 +164,26 @@ class TestPhonePattern:
         assert PHONE.search("2026-09-2812") is not None
         assert PHONE.search("2026-09-28-1234") is not None
 
+    def test_identifiers_do_not_match(self) -> None:
+        """UUID и trace-id — не телефон: серия внутри токена не считается номером.
+
+        Регрессия: оба маскеровщика ответов портили идентификаторы — ``error_id``
+        в ответах 401 не проходил проверку схемы OpenAPI примерно в каждом
+        пятом случае.
+        """
+        values = [
+            "f3149893-11fe-42e3-99fa-542d28a90390",
+            "0170e019-3413-4b24-9bf2-729213508045",
+            "00-0af7651916cd43dd8448eb211c80319c-b7ad6b7169203331-01",
+            # Детерминированный набор: uuid5 от фиксированного namespace.
+            *(
+                str(uuid.uuid5(uuid.NAMESPACE_DNS, f"phone-case-{i}"))
+                for i in range(300)
+            ),
+        ]
+
+        assert [value for value in values if PHONE.search(value)] == []
+
 
 @pytest.mark.unit
 class TestCardPattern:
@@ -175,3 +200,7 @@ class TestCardPattern:
     def test_short_number_does_not_match(self) -> None:
         """<13 цифр — не карта."""
         assert CARD.search("123456789012") is None  # 12 цифр — INN, не карта
+
+    def test_card_inside_identifier_does_not_match(self) -> None:
+        """Цифры с дефисами через группы UUID — не номер карты."""
+        assert CARD.search("30849835-7914-5493-b0ec-05c6a2162426") is None

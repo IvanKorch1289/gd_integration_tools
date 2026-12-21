@@ -3,6 +3,7 @@
 from __future__ import annotations
 
 import json
+import uuid
 from unittest.mock import AsyncMock
 
 import pytest
@@ -248,6 +249,28 @@ class TestDataMaskingMiddleware:
         result = middleware._mask_value("call +7 999 123-45-67 now")
         assert "9991234567" not in result
         assert result == "call +***4567 now"
+
+    def test_identifiers_are_not_masked_as_phone(
+        self, middleware: DataMaskingMiddleware
+    ) -> None:
+        """UUID и trace-id не считаются телефоном.
+
+        Регрессия, найденная фаззингом OpenAPI: цифро-дефисная серия внутри
+        идентификатора матчитась паттерном телефона, и ``error_id`` ответа
+        401 портился примерно в каждом пятом случае.
+        """
+        fixed = (
+            "f3149893-11fe-42e3-99fa-542d28a90390",
+            "0170e019-3413-4b24-9bf2-729213508045",
+            "00-0af7651916cd43dd8448eb211c80319c-b7ad6b7169203331-01",
+        )
+        # Детерминированный набор: uuid5 от фиксированного namespace.
+        generated = tuple(
+            str(uuid.uuid5(uuid.NAMESPACE_DNS, f"masking-case-{index}"))
+            for index in range(300)
+        )
+        for value in (*fixed, *generated):
+            assert middleware._mask_value(value) == value
 
     def test_real_email_still_masked_by_middleware(
         self, middleware: DataMaskingMiddleware
