@@ -37,6 +37,7 @@ from starlette.requests import Request
 from starlette.types import ASGIApp, Receive, Scope, Send
 
 from src.backend.core.auth import AuthContext, AuthMethod
+from src.backend.core.errors import build_error_envelope
 from src.backend.core.tenancy import bind_tenant_from_metadata, unbind_tenant
 
 __all__ = ("DEFAULT_PUBLIC_PATH_PREFIXES", "AuthRequiredMiddleware", "is_path_public")
@@ -174,7 +175,7 @@ class AuthRequiredMiddleware:
         ctx = await self._authenticate(scope, receive)
         if ctx is None:
             # 401 через send (no-raise).
-            await self._send_401(send)
+            await self._send_401(send, scope)
             return
 
         # Устанавливаем AuthContext в scope['state'] для downstream.
@@ -217,9 +218,19 @@ class AuthRequiredMiddleware:
         return await verify_request(request, methods=self._accepted_methods)
 
     @staticmethod
-    async def _send_401(send: Send) -> None:
-        """Отправляет 401 JSON response через send."""
-        body = json.dumps({"detail": "Authentication required"})
+    async def _send_401(send: Send, scope: Scope) -> None:
+        """Отправляет 401 JSON response через send.
+
+        Тело — общий error envelope (``code``, ``detail``, ``error_id``):
+        эта схема объявлена для 401 в OpenAPI, и фаззинг сверяет с ней ответ.
+        """
+        body = json.dumps(
+            build_error_envelope(
+                code="authentication_required",
+                detail="Authentication required",
+                scope=scope,
+            )
+        )
         await send(
             {
                 "type": "http.response.start",

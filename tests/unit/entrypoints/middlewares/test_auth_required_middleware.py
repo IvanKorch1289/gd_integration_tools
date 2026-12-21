@@ -120,7 +120,11 @@ def test_non_public_without_credentials_returns_401(app: FastAPI) -> None:
     client = TestClient(app)
     response = client.get("/api/v1/protected")
     assert response.status_code == 401
-    assert response.json() == {"detail": "Authentication required"}
+    # Error envelope — та же схема, что объявлена для 401 в OpenAPI.
+    body = response.json()
+    assert body["code"] == "authentication_required"
+    assert body["detail"] == "Authentication required"
+    assert body["error_id"]
 
 
 def test_non_public_with_valid_verifier_returns_200(app: FastAPI) -> None:
