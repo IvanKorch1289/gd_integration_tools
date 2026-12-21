@@ -186,16 +186,33 @@ def stop(
 
     ``process`` передаётся, когда приложение поднято этим же процессом (режим
     ``run``): завершение ждётся через ``wait``, иначе дочерний процесс остаётся
-    zombie и выглядит живым.
+    zombie и выглядит живым. С ним pid берётся из процесса, а не из pid-файла.
+
+    Отдельная команда ``stop`` доверяет pid-файлу: каталог состояния — один
+    на job (в CI — ``$RUNNER_TEMP`` раннера). Если группе процессов нельзя
+    отправить сигнал (файл устарел), он удаляется, ничего не снимается.
     """
     pid_path = _pid_path(state_dir, port)
-    if not pid_path.exists():
+    if process is not None:
+        pid = process.pid
+    elif pid_path.exists():
+        try:
+            pid = int(pid_path.read_text(encoding="utf-8").strip())
+        except ValueError:
+            pid_path.unlink(missing_ok=True)
+            return 0
+    else:
         return 0
-    pid = int(pid_path.read_text(encoding="utf-8"))
     try:
         os.killpg(pid, signal.SIGTERM)
-    except ProcessLookupError:
+    except (ProcessLookupError, PermissionError) as exc:
+        # Группы нет либо она чужая: снимать нечего.
         pid_path.unlink(missing_ok=True)
+        if process is not None:
+            # Уже вышедший дочерний процесс забирается, не оставаясь zombie.
+            process.poll()
+        if isinstance(exc, PermissionError):
+            print(f"ci_app: группа процессов {pid} недоступна, pid-файл удалён")
         return 0
     try:
         if process is not None:
@@ -213,7 +230,7 @@ def stop(
     if running:
         try:
             os.killpg(pid, signal.SIGKILL)
-        except ProcessLookupError:
+        except ProcessLookupError, PermissionError:
             # Процесс завершился между проверкой и SIGKILL.
             pass
         if process is not None:

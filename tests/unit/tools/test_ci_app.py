@@ -8,8 +8,10 @@
 
 from __future__ import annotations
 
+import os
 import signal
 import socket
+import subprocess
 import sys
 from collections.abc import Sequence
 from pathlib import Path
@@ -116,6 +118,71 @@ def test_stop_survives_server_exit_before_kill(
     assert ci_app.stop(port, tmp_path) == 0
     assert signals == [signal.SIGTERM, signal.SIGKILL]
     assert not ci_app._pid_path(tmp_path, port).exists()
+
+
+def test_stop_removes_corrupted_pid_file(
+    tmp_path: Path, monkeypatch: pytest.MonkeyPatch
+) -> None:
+    """Повреждённый pid-файл — 0, файл удалён, сигналы не отправляются."""
+    port = 8000
+    ci_app._pid_path(tmp_path, port).write_text("not-a-number", encoding="utf-8")
+    signals: list[int] = []
+    monkeypatch.setattr(ci_app.os, "killpg", lambda pid, sig: signals.append(sig))
+
+    assert ci_app.stop(port, tmp_path) == 0
+    assert signals == []
+    assert not ci_app._pid_path(tmp_path, port).exists()
+
+
+def test_stop_does_not_touch_unreachable_group(
+    tmp_path: Path, monkeypatch: pytest.MonkeyPatch, capsys: pytest.CaptureFixture[str]
+) -> None:
+    """Pid-файл указывает на чужую группу процессов — файл удалён, никто не тронут."""
+
+    def foreign_killpg(pid: int, sig: int) -> None:
+        raise PermissionError
+
+    port = 8000
+    ci_app._pid_path(tmp_path, port).write_text(str(2**22 + 1), encoding="utf-8")
+    monkeypatch.setattr(ci_app.os, "killpg", foreign_killpg)
+
+    assert ci_app.stop(port, tmp_path) == 0
+    assert not ci_app._pid_path(tmp_path, port).exists()
+    assert "недоступна" in capsys.readouterr().out
+
+
+def test_stop_reaps_exited_child_when_group_is_gone(
+    tmp_path: Path, monkeypatch: pytest.MonkeyPatch
+) -> None:
+    """Дочерний процесс вышел, группы нет: stop забирает его, не оставляя zombie."""
+
+    def gone_killpg(pid: int, sig: int) -> None:
+        raise ProcessLookupError
+
+    child = subprocess.Popen([sys.executable, "-c", "pass"])
+    # Дождаться выхода, не забирая процесс: WNOWAIT оставляет его zombie.
+    os.waitid(os.P_PID, child.pid, os.WEXITED | os.WNOWAIT)
+    assert child.returncode is None
+    monkeypatch.setattr(ci_app.os, "killpg", gone_killpg)
+
+    assert ci_app.stop(8000, tmp_path, child) == 0
+    assert child.returncode == 0
+
+
+def test_run_stops_own_process_without_pid_file(tmp_path: Path) -> None:
+    """run снимает свой процесс, даже если pid-файл удалён во время команды."""
+    port = _free_port()
+    pid_file = str(ci_app._pid_path(tmp_path, port))
+    command = [sys.executable, "-c", f"import os; os.remove({pid_file!r})"]
+    original = ci_app.SERVER_COMMAND
+    ci_app.SERVER_COMMAND = ("-c", READY_SERVER, str(port))
+    try:
+        assert ci_app.run(port, tmp_path, command) == 0
+    finally:
+        ci_app.SERVER_COMMAND = original
+        ci_app.stop(port, tmp_path)
+
+    assert not ci_app._is_ready(port)
 
 
 def test_instances_on_different_ports_do_not_interfere(tmp_path: Path) -> None:
