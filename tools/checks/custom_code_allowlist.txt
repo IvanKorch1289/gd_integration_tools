@@ -29,7 +29,6 @@ src/backend/dsl/yaml_watcher.py:261: unused variable 'incremental'
 src/backend/entrypoints/dependencies/rate_limit.py:67: unused variable 'blocking'
 src/backend/entrypoints/websocket/ws_manager.py:62: unused variable 'action_pool_size'
 src/backend/infrastructure/sources/telegram_webhook.py:147: unsatisfiable 'if' condition
-src/backend/plugins/composition/lifecycle/signals.py:60: unused variable 'signum'
 src/backend/services/storage/facade.py:85: unused variable 'multipart_threshold_bytes'
 # Аудит 2026-09-21 (CI lint restoration): параметры сохранены для контрактной
 # ясности сигнатуры, вызовы позиционные.

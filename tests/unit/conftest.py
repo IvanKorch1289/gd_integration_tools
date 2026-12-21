@@ -108,7 +108,6 @@ _POLLUTED_MODULE_KEYS = (
     "src.backend.plugins.composition.lifecycle.startup",
     "src.backend.plugins.composition.lifecycle.lifespan",
     "src.backend.plugins.composition.lifecycle.shutdown",
-    "src.backend.plugins.composition.lifecycle.signals",
     # Review: outbox-тесты stub'ят session_manager чтобы обойти
     # lazy-accessor chain. Заглушка остаётся в sys.modules и ломает
     # последующие тесты, использующие main_session_manager.connection().

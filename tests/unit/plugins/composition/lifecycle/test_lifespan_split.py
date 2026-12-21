@@ -1,12 +1,13 @@
-"""Тесты для декомпозиции lifespan.py на startup/shutdown/signals.
+"""Тесты для декомпозиции lifespan.py на startup/shutdown.
 
-Покрывают (5 NEW tests):
+Покрывают (5 tests):
 1. ``lifespan._register_outbox_dispatcher`` ре-экспортируется из ``startup``
    (backward compat — test ссылается).
 2. ``startup.run_startup`` существует с правильной сигнатурой.
 3. ``startup._register_outbox_dispatcher`` существует.
 4. ``shutdown.run_shutdown`` существует с правильной сигнатурой.
-5. ``signals.install_signal_handlers`` no-op в pytest-окружении.
+5. Обработчики SIGTERM/SIGINT ставит только владелец своего event loop;
+   lifespan их не подменяет.
 
 Используется isolated-loading pattern (как в test_outbox_dispatcher_cutover.py)
 для обхода pre-existing import-bugs в ``plugins/composition/__init__.py``.
@@ -14,9 +15,9 @@
 
 from __future__ import annotations
 
-import asyncio
+import ast
 import importlib.util
-import os
+import re
 import sys
 import types
 from pathlib import Path
@@ -89,13 +90,6 @@ def _load_isolated(filename: str) -> ModuleType:
 # ─────────────────────────────────────────────────────────────────────────────
 # Fixtures
 # ─────────────────────────────────────────────────────────────────────────────
-
-
-@pytest.fixture(scope="module")
-def signals_module() -> ModuleType:
-    """Load signals.py isolated."""
-    _stub_broken_packages()
-    return _load_isolated("signals.py")
 
 
 @pytest.fixture(scope="module")
@@ -184,17 +178,41 @@ def test_shutdown_exposes_run_shutdown(shutdown_module: ModuleType) -> None:
     assert params == ["app", "task_registry"]
 
 
-def test_signals_install_noop_in_pytest(signals_module: ModuleType) -> None:
-    """``install_signal_handlers`` no-op когда ``PYTEST_CURRENT_TEST`` установлен.
+#: Модули, которым разрешено ставить обработчики SIGTERM/SIGINT: каждый
+#: владеет собственным event loop (CLI воркера workflow). ASGI-сервер
+#: (uvicorn, granian) ставит обработчики сам; приложение их не подменяет.
+_SIGNAL_OWNERS = frozenset({"src/backend/infrastructure/workflow/worker.py"})
 
-    В тестах pytest имеет свой signal handling — наш handler конфликтовал бы
-    (event loop close + signal install on closed loop = RuntimeError).
+#: Предфильтр по тексту; решение принимает AST, чтобы не считать комментарии.
+_SIGNAL_CALL = re.compile(r"add_signal_handler\(|\bsignal\.signal\(")
+
+
+def test_only_event_loop_owners_install_signal_handlers() -> None:
+    """``add_signal_handler`` и ``signal.signal`` вне ``_SIGNAL_OWNERS`` — регресс.
+
+    Дефект: lifespan ставил свой SIGTERM-обработчик через
+    ``loop.add_signal_handler`` поверх обработчика сервера (uvicorn, воркер
+    granian). Сервер не узнавал о сигнале: процесс не выходил по SIGTERM,
+    воркеры granian убивались по таймауту без lifespan shutdown.
     """
-    assert "PYTEST_CURRENT_TEST" in os.environ, (
-        "Test should run under pytest (PYTEST_CURRENT_TEST must be set)"
-    )
+    repo = _LIFECYCLE_DIR.parents[4]
+    offenders: list[str] = []
+    for path in sorted((_LIFECYCLE_DIR.parents[2]).rglob("*.py")):
+        relative = path.relative_to(repo).as_posix()
+        source = path.read_text(encoding="utf-8")
+        if relative in _SIGNAL_OWNERS or not _SIGNAL_CALL.search(source):
+            continue
+        for node in ast.walk(ast.parse(source)):
+            if not (
+                isinstance(node, ast.Call) and isinstance(node.func, ast.Attribute)
+            ):
+                continue
+            owner = node.func.value
+            is_stdlib_signal = node.func.attr == "signal" and (
+                (isinstance(owner, ast.Name) and owner.id == "signal")
+                or (isinstance(owner, ast.Attribute) and owner.attr == "signal")
+            )
+            if node.func.attr == "add_signal_handler" or is_stdlib_signal:
+                offenders.append(f"{relative}:{node.lineno}")
 
-    shutdown_event = signals_module.install_signal_handlers()
-    # No-op → пустой event (никогда не set).
-    assert isinstance(shutdown_event, asyncio.Event)
-    assert shutdown_event.is_set() is False
+    assert offenders == []

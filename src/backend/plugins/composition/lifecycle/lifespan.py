@@ -6,11 +6,11 @@ Refactored from 718 LOC god-context-manager into per-phase handlers:
   (TaskRegistry, OTel, Sentry, services, plugins, etc.)
 * :mod:`src.backend.plugins.composition.lifecycle.shutdown` — shutdown phase
   (workflow, plugins, sinks, TaskRegistry cancel, etc.)
-* :mod:`src.backend.plugins.composition.lifecycle.signals` — SIGTERM/SIGINT
-  graceful shutdown handlers
 
-``lifespan()`` is now a thin orchestrator: install signals → run startup →
-yield → run shutdown.
+``lifespan()`` is now a thin orchestrator: run startup → yield → run shutdown.
+Обработчики SIGTERM/SIGINT здесь не ставятся: их ставит ASGI-сервер (uvicorn,
+granian) в том же event loop, и подмена означает, что процесс перестаёт
+выходить по SIGTERM (ADR-0458).
 
 **Backward compatibility:** ``_register_outbox_dispatcher()`` (cutover)
 was moved to :mod:`startup` but is re-exported here so existing imports
@@ -40,10 +40,10 @@ __all__ = ("_register_outbox_dispatcher", "lifespan")
 
 @asynccontextmanager
 async def lifespan(app: FastAPI):  # type: ignore[no-untyped-def]
-    """FastAPI lifespan: signal install → startup → yield → shutdown.
+    """FastAPI lifespan: startup → yield → shutdown.
 
     Slim wrapper around per-phase handlers in :mod:`startup` /
-    :mod:`shutdown` / :mod:`signals`. Preserves all original semantics:
+    :mod:`shutdown`. Preserves all original semantics:
 
     * TaskRegistry singleton инициализируется ДО try (R-V15-11).
     * Startup errors propagate (FastAPI reports as startup failure).
@@ -60,14 +60,6 @@ async def lifespan(app: FastAPI):  # type: ignore[no-untyped-def]
     # shutdown_all даже при падении в startup.
     task_registry = get_task_registry()
     app.state.task_registry = task_registry
-
-    # Install SIGTERM/SIGINT handlers (graceful shutdown hook).
-    # No-op в test env (PYTEST_CURRENT_TEST set).
-    from src.backend.plugins.composition.lifecycle.signals import (
-        install_signal_handlers,
-    )
-
-    install_signal_handlers()
 
     # Lazy import of run_startup to defer composition-package import-bugs
     # (see test_outbox_dispatcher_cutover.py for stubbing strategy).

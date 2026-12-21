@@ -13,7 +13,6 @@ from src.backend.plugins.composition.lifecycle import (
     plugin_loader,
     protocols,
     shutdown,
-    signals,
     startup,
     watchers,
 )
@@ -40,7 +39,6 @@ __all__ = (
     "protocols",
     "register_storage_singletons",
     "shutdown",
-    "signals",
     "startup",
     "validate_cache_layers",
     "watchers",
