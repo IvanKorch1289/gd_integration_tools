@@ -1,9 +1,10 @@
 name: perf-gate
 
-# K3 Sprint-2 Wave 4 (S1-T4): python perf-gate CI integration.
-# Sprint 6 K2: расширен на baseline.json + docker-compose.perf.yml smoke.
-# Warn-only режим (continue-on-error: true) — gate blocks только при
-# feature_flag.perf_gate_strict=true (default-OFF; переключение S7+).
+# Python perf-gate в CI: запуск на живом приложении (профиль dev_light,
+# tools/checks/ci_app.py) с порогами smoke-уровня — один VU, 5 секунд. Гейт
+# блокирует: шаг падает и при недоступном приложении, и при нарушении порогов.
+# Целевые показатели нагрузки (1000 RPS, spike 5000) — tests/perf/baseline.json
+# и прогон на staging (make perf-gate-py BASE_URL=...).
 
 on:
   push:
@@ -20,11 +21,9 @@ concurrency:
 
 jobs:
   perf-check:
-    name: Python perf-gate (warn-only)
+    name: Python perf-gate (CI smoke)
     runs-on: ubuntu-latest
     timeout-minutes: 10
-    # Warn-only до Sprint 3: не блокирует merge при нарушении порогов.
-    continue-on-error: true
 
     steps:
       - name: Checkout
@@ -42,36 +41,35 @@ jobs:
           cache-dependency-glob: "uv.lock"
 
       - name: Sync deps
-        run: uv sync --locked
+        run: uv sync --locked --extra perf
+
+      - name: Start backend (dev_light)
+        run: uv run python tools/checks/ci_app.py start --port 8000
 
       - name: Validate baseline.json
-        # Проверить, что baseline корректный JSON перед запуском gate.
+        # Целевые пороги читает staging-прогон; файл должен оставаться валидным JSON.
         run: python -m json.tool tests/perf/baseline.json > /dev/null
 
-      - name: Run perf-gate (smoke — без backend)
-        # В CI backend не запущен: locust завершится с ошибкой подключения.
-        # Тест подтверждает, что CLI корректно вызывается и генерирует отчёт.
-        # Полный прогон — только в staging environment (make perf-gate-py BASE_URL=...).
-        # Sprint 6 K2: использует --baseline tests/perf/baseline.json (warn-only).
-        env:
-          FEATURE_PERF_GATE_STRICT: "false"
+      - name: Run perf-gate (smoke)
         run: |
           mkdir -p dist
           uv run python tools/perf_gate.py \
             --scenario tests/perf/locust_baseline.py \
-            --host http://localhost:8000 \
+            --host http://127.0.0.1:8000 \
             --users 1 \
             --duration 5s \
-            --baseline tests/perf/baseline.json \
-            --report dist/perf-report.json \
-          || echo "[perf-gate] warn: backend недоступен в CI (ожидаемо для smoke)"
+            --rps-floor 1 \
+            --p95-max-ms 1000 \
+            --p99-max-ms 2000 \
+            --strict \
+            --report dist/perf-report.json
+
+      - name: Stop backend
+        if: always()
+        run: uv run python tools/checks/ci_app.py stop
 
       - name: Validate docker-compose.perf.yml syntax
-        # Sprint 6 K2: проверить, что compose-стек синтаксически валиден
-        # (полный запуск — только локально или в staging).
-        run: |
-          docker compose -f ops/compose/docker-compose.perf.yml config --quiet \
-            || echo "[perf-gate] warn: compose validation failed"
+        run: docker compose -f ops/compose/docker-compose.perf.yml config --quiet
 
       - name: Upload perf report
         if: always()

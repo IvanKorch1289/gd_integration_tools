@@ -1,8 +1,7 @@
 name: api-fuzz
 
-# Sprint 6 K2 — schemathesis API fuzzing gate.
-# Warn-only (continue-on-error: true) до Sprint 7 / стабилизации.
-# Активируется через feature_flag schemathesis_gate_enabled (default-OFF).
+# Schemathesis: фаззинг API против живого приложения (профиль dev_light,
+# tools/checks/ci_app.py). Гейт блокирует: флаг включён, continue-on-error нет.
 
 on:
   push:
@@ -19,10 +18,9 @@ concurrency:
 
 jobs:
   api-fuzz:
-    name: Schemathesis API fuzzing (warn-only)
+    name: Schemathesis API fuzzing
     runs-on: ubuntu-latest
-    timeout-minutes: 15
-    continue-on-error: true
+    timeout-minutes: 20
 
     steps:
       - name: Checkout
@@ -39,37 +37,34 @@ jobs:
           enable-cache: true
           cache-dependency-glob: "uv.lock"
 
-      - name: Sync deps (with dev)
-        # P1 (аудит 2026-11-18): было `uv sync --extra dev` — такого extra в
-        # [project.optional-dependencies] НЕТ (`dev` — это dependency-group,
-        # а не extra), поэтому `uv sync` падал с "Extra `dev` is not defined"
-        # и шаг фаззинг-раннера НИКОГДА не выполнялся (job при этом оставался
-        # зелёным из-за continue-on-error). Нужные пакеты (schemathesis)
-        # лежат в группе `dev`, которая ставится по умолчанию.
+      - name: Sync deps
+        # schemathesis лежит в группе dev, она ставится по умолчанию.
         run: uv sync --locked
 
-      - name: Validate api_fuzz_runner.py imports
-        run: uv run python -c "import tools.api_fuzz_runner as m; print('module loaded')"
+      - name: Start backend (dev_light)
+        run: uv run python tools/checks/ci_app.py start --port 8000
 
-      - name: Run api-fuzz (smoke — без backend)
-        # В CI без backend schemathesis не сможет подключиться;
-        # тест подтверждает CLI работоспособность.
+      - name: Run api-fuzz
         env:
-          FEATURE_SCHEMATHESIS_GATE_ENABLED: "false"
+          FEATURE_SCHEMATHESIS_GATE_ENABLED: "true"
         run: |
           mkdir -p dist
           uv run python tools/api_fuzz_runner.py \
             --openapi http://127.0.0.1:8000/openapi.json \
             --max-examples 5 \
             --workers 1 \
-            --report dist/schemathesis-report.json \
-          || echo "[api-fuzz] warn: backend недоступен в CI (ожидаемо для smoke)"
+            --report dist/schemathesis-report.json
+
+      - name: Stop backend
+        if: always()
+        run: uv run python tools/checks/ci_app.py stop
 
       - name: Upload schemathesis report
         if: always()
         uses: actions/upload-artifact@v7
         with:
           name: schemathesis-report
-          path: dist/schemathesis-report.json
+          # Сводка раннера и JSON-отчёт самого schemathesis.
+          path: dist/schemathesis-report*.json
           retention-days: 14
           if-no-files-found: ignore
