@@ -77,7 +77,11 @@ def test_invalid_signature_returns_401(app: FastAPI) -> None:
         },
     )
     assert response.status_code == 401
-    assert response.json() == {"detail": "Webhook signature invalid"}
+    # Единый конверт ошибки — тело соответствует схеме, объявленной в OpenAPI.
+    payload = response.json()
+    assert payload["code"] == "webhook_signature_invalid"
+    assert payload["detail"] == "Webhook signature invalid"
+    assert set(payload) >= {"code", "detail", "error_id", "correlation_id"}
 
 
 def test_expired_timestamp_returns_401(app: FastAPI) -> None:

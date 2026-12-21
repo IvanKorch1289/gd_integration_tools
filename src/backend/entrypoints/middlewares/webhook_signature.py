@@ -8,7 +8,7 @@ Wave [s2/k1-4-webhook-sig]: консолидирует верификацию п
 * для каждого пути берётся secret из ``secrets_by_prefix``;
 * считывает ``X-Webhook-Signature`` + ``X-Webhook-Timestamp``;
 * делегирует :func:`signatures.verify_signature` (canonical HMAC-SHA256).
-* при провале отправляет 401 через send (no-raise).
+* при провале отправляет 401 через send единым конвертом ошибки (no-raise).
 
 Пути вне prefix-allowlist обрабатываются без проверки.
 
@@ -193,13 +193,15 @@ class WebhookSignatureMiddleware:
         sig_value = _get_header(scope, self._sig_header_lower)
         ts_value = _get_header(scope, self._ts_header_lower)
         if not sig_value or not ts_value:
-            await self._send_401(send, detail="Webhook signature headers missing")
+            await self._send_401(
+                send, detail="Webhook signature headers missing", scope=scope
+            )
             return
 
         try:
             timestamp = int(ts_value)
         except ValueError:
-            await self._send_401(send, detail="Invalid timestamp header")
+            await self._send_401(send, detail="Invalid timestamp header", scope=scope)
             return
 
         # Critical: буферизуем body полностью (HMAC нужен все байты).
@@ -218,7 +220,7 @@ class WebhookSignatureMiddleware:
         if not verify_signature(
             body, sig_value, timestamp, secret, window_seconds=self._window
         ):
-            await self._send_401(send, detail="Webhook signature invalid")
+            await self._send_401(send, detail="Webhook signature invalid", scope=scope)
             return
 
         # Re-inject body для downstream handlers через новый receive.
@@ -247,20 +249,28 @@ class WebhookSignatureMiddleware:
         return env_value == _DEV_ENV_VALUE and allow_value
 
     @staticmethod
-    async def _send_401(send: Send, *, detail: str) -> None:
-        """Отправляет 401 JSON response через send."""
-        body = json.dumps({"detail": detail})  # orjson.dumps → bytes
+    async def _send_401(send: Send, *, detail: str, scope: Scope | None = None) -> None:
+        """Отправляет 401 единым конвертом ошибки (как и 503).
+
+        Тело в виде ``{"detail": ...}`` не соответствовало схеме ошибки,
+        объявленной в OpenAPI для операций webhooks.
+        """
+        body_bytes = json.dumps(
+            build_error_envelope(
+                code="webhook_signature_invalid", detail=detail, scope=scope
+            )
+        )  # orjson.dumps → bytes
         await send(
             {
                 "type": "http.response.start",
                 "status": 401,
                 "headers": [
                     (b"content-type", b"application/json"),
-                    (b"content-length", str(len(body)).encode("latin-1")),
+                    (b"content-length", str(len(body_bytes)).encode("latin-1")),
                 ],
             }
         )
-        await send({"type": "http.response.body", "body": body})
+        await send({"type": "http.response.body", "body": body_bytes})
 
     @staticmethod
     async def _send_503(send: Send, *, detail: str, scope: Scope | None = None) -> None:
