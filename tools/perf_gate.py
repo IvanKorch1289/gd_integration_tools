@@ -70,7 +70,7 @@ def _is_strict_mode(args: Any) -> bool:
     Strict-режим включается:
         - через --strict CLI флаг;
         - через ENV FEATURE_PERF_GATE_STRICT=true;
-        - через feature_flags.perf_gate_strict (default-OFF).
+        - через feature_flags.perf_gate_strict (по умолчанию включён).
 
     Args:
         args: объект с атрибутом ``.strict`` (argparse.Namespace, SimpleNamespace,

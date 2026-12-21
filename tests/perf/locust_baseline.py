@@ -20,8 +20,9 @@
         --users 1000 --spawn-rate 500 --run-time 20s --headless
 
 Celery SLO: p95 < 200ms, RPS > 1000, error < 1%.
-Гейт: ``tools/perf_gate.py``; флаг ``perf_gate_strict`` (default-OFF), CI-прогон
-``perf-gate.yml`` передаёт ``--strict`` и пороги smoke-уровня.
+Гейт: ``tools/perf_gate.py`` — блокирующий (флаг ``perf_gate_strict`` по
+умолчанию включён); CI-прогон ``perf-gate.yml`` передаёт ``--strict`` и пороги
+smoke-уровня.
 """
 
 from __future__ import annotations
