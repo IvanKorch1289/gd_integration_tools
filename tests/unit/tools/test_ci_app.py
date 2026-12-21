@@ -1,0 +1,160 @@
+"""Тесты ``tools/checks/ci_app.py`` — запуск «приложения» на подменном сервере.
+
+Подменный сервер — ``http.server`` в отдельном процессе: отвечает 200 на
+``/health/live``. Проверяются ожидание готовности, отказ при занятом порту,
+снятие процесса по pid-файлу, код команды в режиме ``run`` и fail-fast, когда
+сервер так и не стал готов.
+"""
+
+from __future__ import annotations
+
+import socket
+import sys
+from collections.abc import Sequence
+from pathlib import Path
+
+import pytest
+
+from tools.checks import ci_app
+
+pytestmark = pytest.mark.unit
+
+READY_SERVER = (
+    "import http.server, sys\n"
+    "class H(http.server.BaseHTTPRequestHandler):\n"
+    "    def do_GET(self):\n"
+    "        self.send_response(200 if self.path == '/health/live' else 404)\n"
+    "        self.end_headers()\n"
+    "    def log_message(self, *a):\n"
+    "        pass\n"
+    "http.server.HTTPServer(('127.0.0.1', int(sys.argv[1])), H).serve_forever()\n"
+)
+SILENT_SERVER = "import time\ntime.sleep(60)\n"
+
+
+def _free_port() -> int:
+    with socket.socket(socket.AF_INET, socket.SOCK_STREAM) as sock:
+        sock.bind(("127.0.0.1", 0))
+        return int(sock.getsockname()[1])
+
+
+def test_start_waits_for_readiness(tmp_path: Path) -> None:
+    """start возвращает 0 только после ответа /health/live и оставляет pid-файл."""
+    port = _free_port()
+    try:
+        code = ci_app.start(
+            port, tmp_path, command=["-c", READY_SERVER, str(port)], timeout=20
+        )
+
+        assert code == 0
+        assert ci_app._is_ready(port)
+        assert (tmp_path / "ci_app.pid").exists()
+    finally:
+        ci_app.stop(tmp_path)
+
+
+def test_start_refuses_busy_port(tmp_path: Path) -> None:
+    """Порт уже отвечает — «готовность» могла бы подтвердить чужой сервер; это ошибка."""
+    port = _free_port()
+    try:
+        ci_app.start(
+            port, tmp_path, command=["-c", READY_SERVER, str(port)], timeout=20
+        )
+
+        assert (
+            ci_app.start(port, tmp_path, command=["-c", READY_SERVER, str(port)]) == 2
+        )
+    finally:
+        ci_app.stop(tmp_path)
+
+
+def test_start_fails_when_server_never_ready(tmp_path: Path) -> None:
+    """Сервер без /health/live — exit 2, процесс снят, pid-файл удалён."""
+    try:
+        code = ci_app.start(
+            _free_port(), tmp_path, command=["-c", SILENT_SERVER], timeout=2
+        )
+    finally:
+        ci_app.stop(tmp_path)
+
+    assert code == 2
+    assert not (tmp_path / "ci_app.pid").exists()
+
+
+def test_stop_terminates_started_server(tmp_path: Path) -> None:
+    """stop снимает процесс, оставленный start в другом вызове (по pid-файлу)."""
+    port = _free_port()
+    ci_app.start(port, tmp_path, command=["-c", READY_SERVER, str(port)], timeout=20)
+
+    assert ci_app.stop(tmp_path) == 0
+    assert not ci_app._is_ready(port)
+    assert not (tmp_path / "ci_app.pid").exists()
+
+
+def test_stop_without_pid_file_is_noop(tmp_path: Path) -> None:
+    """stop без запущенного приложения — 0, без ошибок."""
+    assert ci_app.stop(tmp_path) == 0
+
+
+def test_run_returns_command_exit_code(tmp_path: Path) -> None:
+    """run возвращает код команды как есть; после команды «приложение» снято."""
+    port = _free_port()
+    command = [sys.executable, "-c", "raise SystemExit(7)"]
+    original = ci_app.SERVER_COMMAND
+    ci_app.SERVER_COMMAND = ("-c", READY_SERVER, str(port))
+    try:
+        assert ci_app.run(port, tmp_path, command) == 7
+    finally:
+        ci_app.SERVER_COMMAND = original
+        ci_app.stop(tmp_path)
+
+    assert not ci_app._is_ready(port)
+
+
+def test_cli_accepts_options_after_subcommand(
+    tmp_path: Path, monkeypatch: pytest.MonkeyPatch
+) -> None:
+    """Опции — у подкоманды; в run они не попадают в команду за ``--``."""
+    calls: list[tuple[object, ...]] = []
+
+    def fake_run(port: int, state_dir: Path, command: Sequence[str]) -> int:
+        calls.append(("run", port, state_dir, tuple(command)))
+        return 0
+
+    def fake_stop(state_dir: Path, process: None = None) -> int:
+        calls.append(("stop", state_dir))
+        return 0
+
+    monkeypatch.setattr(ci_app, "run", fake_run)
+    monkeypatch.setattr(ci_app, "stop", fake_stop)
+
+    code = ci_app.main(
+        [
+            "run",
+            "--port",
+            "8123",
+            "--state-dir",
+            str(tmp_path),
+            "--",
+            "k6",
+            "run",
+            "-e",
+            "A=1",
+        ]
+    )
+
+    assert ci_app.main(["stop", "--state-dir", str(tmp_path)]) == 0
+    assert code == 0
+    assert calls == [
+        ("run", 8123, tmp_path, ("k6", "run", "-e", "A=1")),
+        ("stop", tmp_path),
+    ]
+
+
+def test_placeholder_env_is_shared_with_tests() -> None:
+    """Набор фиктивных значений один: tests/conftest.py импортирует PLACEHOLDER_ENV."""
+    conftest = Path(__file__).resolve().parents[3] / "tests" / "conftest.py"
+    source = conftest.read_text(encoding="utf-8")
+
+    assert "from tools.checks.ci_app import PLACEHOLDER_ENV" in source
+    assert ci_app.PLACEHOLDER_ENV["VAULT_ENABLED"] == "false"

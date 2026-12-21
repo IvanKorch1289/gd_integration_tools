@@ -25,26 +25,11 @@ def pytest_configure(config: pytest.Config) -> None:
     DatabaseConnectionSettings() instantiation. We override via env
     vars (env vars > YAML in pydantic_settings priority).
     """
-    test_env = {
-        "DB_USERNAME": "test_user",
-        "DB_PASSWORD": "test_password_1234",
-        "DB_HOST": "localhost",
-        "DB_PORT": "5432",
-        "DB_NAME": "test_db",
-        "MONGO_URI": "mongodb://test_user:***@localhost:27017/test",
-        "MONGO_USERNAME": "test_user",
-        "MONGO_PASSWORD": "test_password_1234",
-        "MONGO_HOST": "localhost",
-        "MONGO_PORT": "27017",
-        "MONGO_NAME": "test_db",
-        "VAULT_ENABLED": "false",
-        "LITELLM_ENABLED": "false",
-        "DADATA_API_KEY": "test_dadata_api_key_with_32_chars_xx",
-        "SKB_API_KEY": "test_skb_api_key_with_32_chars_xxxxxx",
-        "SEC_SECRET_KEY": "test_secure_secret_key_with_sufficient_length_xxxxx",
-        "SEC_API_KEY": "test_secure_api_key_with_sufficient_length_xxxxxx",
-    }
-    for key, value in test_env.items():
+    # Набор фиктивных значений общий с tools/checks/ci_app.py (запуск
+    # приложения в CI): без них часть настроек не собирается.
+    from tools.checks.ci_app import PLACEHOLDER_ENV
+
+    for key, value in PLACEHOLDER_ENV.items():
         os.environ.setdefault(key, value)
 
 
