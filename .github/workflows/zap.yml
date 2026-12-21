@@ -1,21 +1,29 @@
 name: zap-api
 
-# Sprint 35 W2 — OWASP ZAP API security gate (API Top 10).
-# Active scan against live API endpoint. R3 gate.
+# OWASP ZAP API scan: пассивные правила (безопасный режим -S) против ответов
+# работающего приложения — заголовки безопасности, утечки, коды ответов.
+# Активный скан — на стенде (tools/checks/check_owasp_zap.py).
+# Приложение поднимается в профиле dev_light (tools/checks/ci_app.py); действие
+# запускает контейнер ZAP с сетью хоста, поэтому цель — 127.0.0.1.
+#
+# Гейт блокирует: действие падает при любом предупреждении уровня WARN и выше.
+# Пороги и точечные исключения правил — .zap/api-rules.tsv.
 
 on:
   push:
     branches: [master]
   pull_request:
     paths:
-      - "src/backend/entrypoints/**"
+      - "src/backend/**"
+      - ".zap/**"
+      - "tools/checks/ci_app.py"
       - ".github/workflows/zap.yml"
   workflow_dispatch:
     inputs:
       target_url:
-        description: "Target API URL"
+        description: "OpenAPI-URL стенда (пусто — поднять приложение в CI)"
         required: false
-        default: "http://127.0.0.1:8000"
+        default: ""
 
 permissions:
   contents: read
@@ -30,26 +38,45 @@ jobs:
     name: OWASP ZAP API scan (API Top 10)
     runs-on: ubuntu-latest
     timeout-minutes: 30
-    continue-on-error: false
 
     steps:
       - name: Checkout
         uses: actions/checkout@v4
+
+      - name: Setup Python 3.14
+        uses: actions/setup-python@v6
+        with:
+          python-version: "3.14"
+
+      - name: Install uv
+        uses: astral-sh/setup-uv@v3
+        with:
+          enable-cache: true
+          cache-dependency-glob: "uv.lock"
+
+      - name: Sync deps
+        if: github.event.inputs.target_url == ''
+        run: uv sync --locked
+
+      - name: Start backend (dev_light)
+        # Шаг падает, если приложение не отвечает на /health/live за 180 с.
+        if: github.event.inputs.target_url == ''
+        run: uv run python tools/checks/ci_app.py start --port 8000
 
       - name: Run ZAP API scan
         uses: zaproxy/action-api-scan@v0.10.0
         with:
           target: ${{ github.event.inputs.target_url || 'http://127.0.0.1:8000/openapi.json' }}
           format: openapi
-          docker_name: zaproxy/zap-stable:2025-01-20
-          rules_file_name: .zap/api-rules.yaml
-          cmd_options: "-a"  # active scan
+          # -S — безопасный режим без активных атак; -T — предел ожидания
+          # скана в минутах. Образ — предусмотренный действием
+          # (ghcr.io/zaproxy/zaproxy:stable).
+          cmd_options: "-S -T 20 -c .zap/api-rules.tsv"
+          fail_action: true
+          # Отчёт — артефакт zap_scan; issue в репозитории не создаётся:
+          # права issues у workflow нет.
+          allow_issue_writing: false
 
-      - name: Upload ZAP report
-        if: always()
-        uses: actions/upload-artifact@v7
-        with:
-          name: zap-api-report
-          path: zap_output.txt
-          retention-days: 14
-          if-no-files-found: ignore
+      - name: Stop backend
+        if: always() && github.event.inputs.target_url == ''
+        run: uv run python tools/checks/ci_app.py stop

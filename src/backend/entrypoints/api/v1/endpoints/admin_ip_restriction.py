@@ -35,7 +35,7 @@ class _AdminIPRestrictionSchema(BaseModel):
 
     admin_ips: list[str] = Field(
         default_factory=list,
-        description="Разрешённые IP-адреса и CIDR (например, 192.168.1.0/24).",
+        description="Разрешённые IP-адреса и CIDR (например, 192.0.2.0/24).",
     )
     admin_routes: list[str] = Field(
         default_factory=list,
