@@ -3973,12 +3973,18 @@ junitxml: атрибуты ищутся по отдельности (прежн�
 Импортов тестовых пакетов по коротким именам в репозитории нет. Рэтчет —
 ``tests/unit/tools/test_import_naming.py``.
 
-**Найдено по ходу, не исправлено (J18).** ``tests/unit/tools/
-test_check_no_new_optional_tenant.py`` переписывает отслеживаемый
+**Найдено по ходу (J18), исправлено в ``fix/optional-tenant-baseline-test``
+(``dcf1e3c99``, ``641a4fb7d``).** ``tests/unit/tools/
+test_check_no_new_optional_tenant.py`` изменял отслеживаемый
 ``.baselines/optional_tenant_baseline.json`` при прогоне (11 passed, файл
-изменён): дерево становится грязным. В ``master`` поле ``line`` в baseline
-устарело после сдвига строк в ``dsl/portal/builder_facade.py`` (154 → 150,
-207 → 203).
+изменён): «восстановление» в ``finally`` выполнялось перегенерацией через
+``--update-baseline``, которая вписывает текущие номера строк, — а
+``--strict`` baseline вообще не пишет. Перегенерация удалена; фикстура-страж
+сверяет baseline побайтово до и после набора (с прежним кодом teardown падает
+с «тест изменил baseline»). Устаревшие поля ``line`` в самом baseline
+обновлены штатным ``--update-baseline``: три записи — ``get_ai_cost_snapshot``
+(154 → 150), ``get_saga_stats`` (207 → 203), ``RPAMixin.rag_ingest``
+(408 → 420); identity без строки, на гейт сдвиг не влиял.
 
 **Отклонения и ограничения процесса**
 

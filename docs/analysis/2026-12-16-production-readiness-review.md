@@ -266,7 +266,7 @@ double-submit; defusedxml везде; параметризованный SQL; `S
 | J15 | Тело 401 middleware подписи webhook (`{"detail": …}`) не соответствовало объявленной схеме ошибки; до J6 путь был закрыт ответом 503 | P1 | ST108 на 5 операциях `/webhooks/*` | исправлено (`cdf886ea3`) |
 | J16 | Лаунчер CI-профиля: общий pid-файл для всех экземпляров — `stop` одного снимал другой, а настоящий экземпляр оставался работать; `SIGKILL` завершался ошибкой, если процесс ушёл между проверкой и сигналом | P2 | два потерянных экземпляра после параллельных прогонов; `ProcessLookupError` в `stop` | исправлено (`f29915635`) |
 | J17 | Каталоги тестов с `__init__.py` при `tests/` и `tests/unit/` без него pytest 9.2 регистрирует в `sys.modules` под короткими именами: `tests/unit/tools` и `tests/unit/plugins` затеняли пакеты репозитория, `tests/unit/mcp` и `tests/unit/telegram` — одноимённые библиотеки; в основном `.venv` подмену маскировала редактируемая установка | P1 | `INTERNALERROR: No module named 'tools.checks'` в `tests/conftest.py:30` без опции; `__package__ == 'tools'`; без опции 26 и 14 модулей под короткими именами в `tests/chaos` и `tests/smoke` | исправлено (`d88a9a02e`): `consider_namespace_packages`, рэтчет `tests/unit/tools/test_import_naming.py` |
-| J18 | `tests/unit/tools/test_check_no_new_optional_tenant.py` переписывает отслеживаемый `.baselines/optional_tenant_baseline.json` при прогоне — дерево становится грязным; поле `line` в baseline устарело после сдвига строк в `dsl/portal/builder_facade.py` (154 → 150, 207 → 203) | P2 | один файл теста: 11 passed, `git status` — baseline изменён | не исправлено |
+| J18 | `tests/unit/tools/test_check_no_new_optional_tenant.py` переписывает отслеживаемый `.baselines/optional_tenant_baseline.json` при прогоне — дерево становится грязным; поле `line` в baseline устарело после сдвига строк в `dsl/portal/builder_facade.py` (154 → 150, 207 → 203) | P2 | один файл теста: 11 passed, `git status` — baseline изменён | исправлено (`dcf1e3c99`, `641a4fb7d`): restore перегенерацией удалён, фикстура-страж сверяет baseline побайтово, устаревшие `line` обновлены |
 
 ### 3.11 Первый реальный прогон CI на GitHub (34141ca56, 2026-12-21 — 2026-12-23)
 
@@ -462,7 +462,7 @@ Python-зависимостям; Trivy-скан образа не выполня
 pytest, `chaos.yml` запускает toxiproxy в сети хоста и читает отчёт pytest
 (`838c17355`, `f288b442b`). `tests/chaos` — 54 passed в режиме CI и в
 docker-режиме. Сверх плана исправлено затенение пакетов тестовыми
-каталогами (J17). Не исправлено: J18.
+каталогами (J17). Исправлено также J18 (`dcf1e3c99`, `641a4fb7d`).
 
 ### Волна 2. Штатный запуск в кластере
 
