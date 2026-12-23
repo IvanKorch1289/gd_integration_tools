@@ -268,6 +268,30 @@ double-submit; defusedxml везде; параметризованный SQL; `S
 | J17 | Каталоги тестов с `__init__.py` при `tests/` и `tests/unit/` без него pytest 9.2 регистрирует в `sys.modules` под короткими именами: `tests/unit/tools` и `tests/unit/plugins` затеняли пакеты репозитория, `tests/unit/mcp` и `tests/unit/telegram` — одноимённые библиотеки; в основном `.venv` подмену маскировала редактируемая установка | P1 | `INTERNALERROR: No module named 'tools.checks'` в `tests/conftest.py:30` без опции; `__package__ == 'tools'`; без опции 26 и 14 модулей под короткими именами в `tests/chaos` и `tests/smoke` | исправлено (`d88a9a02e`): `consider_namespace_packages`, рэтчет `tests/unit/tools/test_import_naming.py` |
 | J18 | `tests/unit/tools/test_check_no_new_optional_tenant.py` переписывает отслеживаемый `.baselines/optional_tenant_baseline.json` при прогоне — дерево становится грязным; поле `line` в baseline устарело после сдвига строк в `dsl/portal/builder_facade.py` (154 → 150, 207 → 203) | P2 | один файл теста: 11 passed, `git status` — baseline изменён | не исправлено |
 
+### 3.11 Первый реальный прогон CI на GitHub (34141ca56, 2026-12-21 — 2026-12-23)
+
+До этого раздела состояние CI оценивалось только локально. Пуш владельца
+`34141ca56` (2026-12-21) дал первые запуски на раннере. Зелёные на раннере:
+`zap-api`, `api-fuzz`, `perf-gate`, `type`, `sbom`, `adr-sync`, `stubs-drift`,
+`sprint-health`, ночной `ai-eval-nightly` — правки волны 1 для ZAP, фаззинга и
+perf-gate подтверждены. Красные — ниже; «Состояние» на 2026-12-23.
+
+| ID | Workflow: job: шаг | Причина (доказательство) | Состояние |
+|---|---|---|---|
+| CI-1 | `test`: pytest (grouped) | Отменён сигналом на выключение runner — не уложился в лимит. До отмены: тесты читают файлы по абсолютному пути `/home/user/dev/gd_integration_tools/...` (`tests/integration/test_http_endpoints.py`, `.../endpoints/test_admin_router_coverage.py`, `.../graphql/test_context_propagation_e2e.py` — `FileNotFoundError`); `test_replay_registry_real_sdk.py::test_temporal_sdk_locked_version_is_1_34` ждёт 1.34, в lock 1.38.0; `test_release_workflow_evidence.py` — «в tests/conftest.py не найден словарь test_env», список REQUIRED; `test_doc_references.py` — новые битые ссылки из docs на `src/backend`; `test_phase4_staging_runbook_prerequisites_documented`; `test_format_convert_runtime.py` ×2 | не исправлено |
+| CI-2 | `lint`: Object authorization matrix | `check_object_authorization.py --strict`: владение объектом проверяют 13,4% маршрутов, 130 выборок `get(id)` без фильтра тенанта. Честный красный — та же открытая позиция «Object authorization gate» | за владельцем; ослаблять гейт нельзя |
+| CI-3 | `lint`: Mutation score gate | Лог job недоступен (пуст); причина не установлена | не разобрано |
+| CI-4 | `integration-services`: Service-dependent tests | `env.py` миграций берёт адрес из настроек с префиксом `DB_`, а фикстура `pg_engine_with_alembic` и `test_alembic_pg_upgrade.py` передают `DATABASE_URL`, который настройки не читают: в CI миграции шли на `localhost:5432` (`Connect call failed`). Локально с PostgreSQL на 5432 такой тест выполняет миграции на dev-базе, а не на контейнере. В `src/backend` и манифестах `DATABASE_URL` не используется | не исправлено (дефект тестов) |
+| CI-5 | `security`: uv audit gate | 2026-12-21: 19 advisory, 15 ID вне allowlist; локально 2026-12-23: 41 advisory в 8 пакетах, 21 ID вне allowlist. С исправлениями: `mlflow`/`mlflow-skinny` 3.17.2 → 3.18.0, `transformers` 5.17.0 → 5.25.0, `wcmatch` 11.0.1 → 11.2, `virtualenv` 21.14.5 → 21.14.10, `zeep` 4.3.3 → 5.0.0 (XML Signature Wrapping в WS-Security); без исправления — `pillow` 13.0.0; `chromadb` 1.5.9 — 8 advisory, все в allowlist | за владельцем: правка `uv.lock` |
+| CI-6 | `security`: SBOM diff gate | `[FAIL] Too many new components: 289 > 20` (добавлено 289, удалено 287, +2). Baseline `.baselines/sbom.baseline.json` от 2026-09-14 не принят заново после обновления зависимостей. Лицензии: 0 нарушений, 7 неизвестных | не исправлено (baseline принять заново) |
+| CI-7 | `image`: Scan (release: Trivy по digest) | Скан дошёл до конца, exit 1: в образе `ghcr.io/…@sha256:0982625c…` 61 алерт — 23 HIGH, 27 MEDIUM, 11 LOW, все с исправлением (SARIF в code scanning). ОС (базовый образ закреплён digest от 2026-11-18): семейство util-linux `2.38.1-5+deb12u3` → `deb12u4`, glibc `2.36-9+deb12u14` → `deb12u15`, pam `1.5.2-6+deb12u2` → `deb12u3`, shadow `1:4.13+dfsg1-1+deb12u2` → `1:4.13.1+dfsg1-0+deb12u1`, zlib, zstd → `+deb12u1`. Python: `msgpack` 1.1.2 → 1.2.1+, `urllib3` 2.7.0 → 2.8.0, `setuptools` 70.3.0 → 78.1.1. Следствие: Sign, Verify, Promote пропущены — это незакрытая часть F2 | за владельцем: digest базового образа, `uv.lock` |
+| CI-8 | `security`: Trivy fs (не блокирует) | `brace-expansion` 2.1.1 — 5 HIGH, `mlflow` 3.17.2 — HIGH, `semver` 7.8.1, `wcmatch` 11.0.1 | не исправлено |
+| CI-9 | `docs-publish`: Deploy to GitHub Pages | `mike deploy --push --update-aliases latest latest`: «duplicated version and alias» | не исправлено |
+| CI-10 | `release-gate`: aggregate-required-status | Aggregate upstream checks — следствие CI-1…CI-9 | следствие |
+| CI-11 | `perf` (schedule): locust-headless | 100% ответов 401 на `/api/v1/admin/routes` и `/api/v1/admin/actions` — профиль locust идёт на admin-пути без учётных данных, нагрузка до приложения не доходит (то же, что J12 для k6) | не исправлено |
+| CI-12 | `pre-prod-nightly`: pre-prod-check | PASSED 23/37, WARN 7, SKIPPED 3, FAILED 4: «coverage ≥50%» — `coverage.xml` не найден; «SBOM» — `cyclonedx-py` нет в PATH; «feature-flags audit» — 1 нарушение; «ConfigValidator» — Traceback | не исправлено |
+| CI-13 | `chaos` (schedule) | Падал на фикстурах, не подключённых к pytest, — исправлено в волне 1 (остаток 1.6); проверит первый ночной запуск после пуша | исправлено локально, ждёт раннер |
+
 ## 4. Сквозные корневые причины
 
 1. **«Заявлено, но не подключено».** Самый частый паттерн — он есть в каждом блоке:
