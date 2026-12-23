@@ -6,6 +6,9 @@
 * Delivery в зарегистрированный ``deliverer`` (HTTP webhook / Kafka /
   RabbitMQ / NATS — выбор делает caller).
 * Retry per-event поверх ``tenacity`` (exponential backoff).
+* Backoff на уровне цикла: подряд идущие неудачные итерации удваивают
+  паузу между ними (до 60 секунд) — постоянная ошибка источника не
+  логируется каждые ``poll_interval``.
 * При permanent failure (исчерпаны попытки) — handoff в DLQ через
   :class:`DLQHandler` или (при отсутствии) через
   ``OutboxBackend.enqueue`` с ``status=DLQ``.
@@ -129,7 +132,9 @@ class OutboxDispatcher:
     Внутренние инварианты:
 
     * При ``enabled=False`` ``start()`` — no-op; задача не создаётся.
-    * Между итерациями ждём ``poll_interval`` через ``asyncio.sleep``.
+    * Между итерациями ждём ``poll_interval``; при подряд идущих ошибках
+      пауза удваивается до 60 секунд, удачная итерация возвращает
+      ``poll_interval``. Ожидание прерывается ``stop()``.
     * Per-event retry: до ``max_retries`` попыток с exponential backoff
       и ±``retry_jitter`` jitter (consistent with
       :class:`DurableWorkflowRunner._compute_backoff`).
@@ -261,6 +266,8 @@ class OutboxDispatcher:
         удачная итерация возвращает ``poll_interval``.
 
         """
+        # Предел не ниже poll_interval: при ошибке пауза не короче, чем обычно.
+        cap = max(_MAX_BACKOFF_SECONDS, self._poll_interval)
         delay = self._poll_interval
         while not self._stopping.is_set():
             try:
@@ -272,7 +279,7 @@ class OutboxDispatcher:
                 _logger.error(
                     "outbox.dispatcher.iteration_failed", extra={"error": repr(exc)}
                 )
-                delay = min(delay * 2, _MAX_BACKOFF_SECONDS)
+                delay = min(delay * 2, cap)
             # Пауза с возможностью пробуждения через ``stop``.
             try:
                 await asyncio.wait_for(self._stopping.wait(), timeout=delay)

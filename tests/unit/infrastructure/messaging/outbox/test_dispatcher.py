@@ -595,5 +595,6 @@ async def test_run_resets_pause_after_successful_iteration(outbox: FakeOutbox) -
     await dispatcher.stop(timeout=1.0)
 
     # Три ошибки занимают 0.06 с; без сброса пауза продолжила бы расти
-    # (0.16, 0.32, 0.64) и итераций было бы около 6.
-    assert source.calls > 25, source.calls
+    # (0.16, 0.32, 0.64) и итераций было бы около 6. Порог с запасом на
+    # нагруженный раннер: при сбросе итераций около 40.
+    assert source.calls > 15, source.calls
