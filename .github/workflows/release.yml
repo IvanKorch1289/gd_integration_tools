@@ -16,7 +16,7 @@ name: release
 # (--type cyclonedx) и сам manifest готовности (--type custom) — тем же
 # digest'ом образа.
 #
-# Повторная проверка (2026-11-30): условие READY_RC «7 обязательных workflow
+# Повторная проверка (2026-11-30): условие READY_RC «обязательные workflow
 # зелёные на одном SHA» перенесено в сам release-job (тот же инструмент, что в
 # release-gate.yml), а вердикт manifest'а стал блокирующим (--assert-ready
 # в Release gate).
@@ -432,7 +432,7 @@ jobs:
             "${IMAGE_REF}@${DIGEST}"
           echo "attestation: ${{ steps.attest_sbom.outputs.attestation }}"
           # Вердикт manifest'а — гейт, а не справка: READY_RC возможен только
-          # при чистом дереве, зелёных 7 обязательных workflow на этом SHA,
+          # при чистом дереве, зелёных обязательных workflow на этом SHA,
           # подтверждённом digest'е и отсутствии блокеров (включая исход
           # аудита зависимостей и подписи артефактов); иначе job красный.
           uv run python tools/checks/release_evidence.py \

@@ -368,7 +368,7 @@ def _required_list(run: str) -> list[str]:
 def test_required_workflows_are_checked_on_release_sha(
     workflow: dict[str, Any],
 ) -> None:
-    """Release-job проверяет 7 обязательных workflow на SHA тега.
+    """Release-job проверяет обязательные workflow на SHA тега.
 
     Регрессия: условие ``READY_RC`` «обязательные workflow зелёные на одном
     SHA» проверял только ``release-gate.yml`` (push в master, pull_request,
