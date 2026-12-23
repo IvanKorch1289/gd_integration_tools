@@ -395,9 +395,7 @@ def upgrade() -> None:
         "users",
         sa.Column("username", sa.String(length=50), nullable=False),
         sa.Column("email", sa.String(length=255), nullable=True),
-        sa.Column(
-            "password", sqlalchemy_utils.types.password.PasswordType(), nullable=False
-        ),
+        sa.Column("password", sa.String(length=255), nullable=False),
         sa.Column("is_active", sa.Boolean(), nullable=False),
         sa.Column("is_superuser", sa.Boolean(), nullable=False),
         sa.Column("id", sa.Integer(), autoincrement=True, nullable=False),
@@ -412,12 +410,7 @@ def upgrade() -> None:
         "users_version",
         sa.Column("username", sa.String(length=50), autoincrement=False, nullable=True),
         sa.Column("email", sa.String(length=255), autoincrement=False, nullable=True),
-        sa.Column(
-            "password",
-            sqlalchemy_utils.types.password.PasswordType(),
-            autoincrement=False,
-            nullable=True,
-        ),
+        sa.Column("password", sa.String(length=255), autoincrement=False, nullable=True),
         sa.Column("is_active", sa.Boolean(), autoincrement=False, nullable=True),
         sa.Column("is_superuser", sa.Boolean(), autoincrement=False, nullable=True),
         sa.Column("id", sa.Integer(), autoincrement=False, nullable=False),
