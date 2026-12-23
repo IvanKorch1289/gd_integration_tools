@@ -21,6 +21,8 @@ from __future__ import annotations
 import sys
 from pathlib import Path
 
+import pytest
+
 sys.path.insert(0, str(Path(__file__).resolve().parents[3] / "tools" / "checks"))
 
 import pre_prod_check  # noqa: E402
@@ -135,3 +137,37 @@ class TestConfigValidatorGateIsNotVacuous:
         )
         rc, out = self._run(snippet)
         assert rc == 0, f"корректный prod-конфиг должен проходить: {out}"
+
+
+class TestConfigValidatorGateInCleanEnvironment:
+    """В окружении без профиля настройки приложения всё равно собираются."""
+
+    def test_subprocess_gets_placeholder_env_under_real_one(
+        self, monkeypatch: pytest.MonkeyPatch
+    ) -> None:
+        """Недостающие переменные — из ``PLACEHOLDER_ENV``; окружение процесса важнее.
+
+        Часть полей настроек обязательна. Без фиктивных значений импорт
+        настроек в subprocess падает с ``ValidationError`` до вызова
+        валидатора — так гейт падал в CI без профиля.
+        """
+        from tools.checks.ci_app import PLACEHOLDER_ENV
+
+        seen: dict[str, str] = {}
+
+        def fake_run_cmd(
+            _cmd: list[str], *, env: dict[str, str] | None = None
+        ) -> tuple[int, str, str]:
+            seen.update(env or {})
+            return 0, "CRITICAL: []", ""
+
+        monkeypatch.setattr(pre_prod_check, "_run_cmd", fake_run_cmd)
+        monkeypatch.setenv("DB_TYPE", "oracle")
+
+        result = pre_prod_check._check_config_validator()
+
+        assert result.ok is True, result.error_msg
+        assert set(PLACEHOLDER_ENV) <= set(seen), (
+            "subprocess валидатора не получил фиктивное окружение целиком"
+        )
+        assert seen["DB_TYPE"] == "oracle"

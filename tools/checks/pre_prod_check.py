@@ -61,6 +61,7 @@ from __future__ import annotations
 
 import argparse
 import json
+import os
 import shutil
 import subprocess
 import sys
@@ -68,6 +69,8 @@ import time
 from dataclasses import dataclass
 from pathlib import Path
 from typing import Callable
+
+from tools.checks.ci_app import PLACEHOLDER_ENV
 
 ROOT = Path(__file__).resolve().parents[2]
 BASELINE_FILE = ROOT / ".pre-prod-baseline.json"
@@ -85,9 +88,27 @@ class CheckResult:
     """WARN (=partial-pass) — gate ещё не созрел, не блокирует."""
 
 
-def _run_cmd(cmd: list[str], *, cwd: Path = ROOT) -> tuple[int, str, str]:
-    proc = subprocess.run(cmd, capture_output=True, text=True, cwd=cwd, timeout=600)  # noqa: S603  # trusted argv (controlled by tool, shell=False default)
+def _run_cmd(
+    cmd: list[str], *, cwd: Path = ROOT, env: dict[str, str] | None = None
+) -> tuple[int, str, str]:
+    proc = subprocess.run(  # noqa: S603  # trusted argv (controlled by tool, shell=False default)
+        cmd, capture_output=True, text=True, cwd=cwd, timeout=600, env=env
+    )
     return proc.returncode, proc.stdout, proc.stderr
+
+
+def _check_coverage() -> CheckResult:
+    """Покрытие ≥50% по ``coverage.xml``; без файла считать нечего.
+
+    ``coverage.xml`` собирает прогон тестов (workflow ``test``). В окружении
+    без прогона — например, ночная проверка — гейт пропускается с причиной,
+    а не падает на отсутствии файла.
+    """
+    if not (ROOT / "coverage.xml").exists():
+        return _check_optional(
+            "coverage", "coverage.xml не найден: покрытие собирает прогон тестов"
+        )
+    return _check_make_target("coverage", "coverage-gate-fast")
 
 
 def _check_make_target(name: str, target: str) -> CheckResult:
@@ -179,8 +200,13 @@ def _check_config_validator() -> CheckResult:
         "print('CRITICAL:', crit);"
         "sys.exit(1 if crit else 0)"
     )
+    # Настройки приложения собираются из окружения, часть полей обязательна:
+    # в чистом окружении (CI без профиля) их импорт падает с ValidationError
+    # до вызова валидатора. Недостающие значения — тот же набор фиктивных,
+    # что получает pytest; переменные окружения процесса имеют приоритет.
+    env = {**PLACEHOLDER_ENV, **os.environ}
     try:
-        rc, stdout, stderr = _run_cmd([sys.executable, "-c", code])
+        rc, stdout, stderr = _run_cmd([sys.executable, "-c", code], env=env)
     except subprocess.TimeoutExpired:
         return CheckResult(
             name="config-validator",
@@ -193,7 +219,8 @@ def _check_config_validator() -> CheckResult:
             name="config-validator",
             ok=False,
             duration_s=time.monotonic() - start,
-            error_msg=(stderr or stdout or "CRITICAL violations")[:200],
+            # Хвост вывода: причина исключения — последняя строка трейсбека.
+            error_msg=(stderr or stdout or "CRITICAL violations")[-400:],
         )
     return CheckResult(
         name="config-validator", ok=True, duration_s=time.monotonic() - start
@@ -711,10 +738,7 @@ def _check_p95_perf_blocking() -> CheckResult:
 def define_checks() -> list[tuple[str, Callable[[], CheckResult]]]:
     """Список 36 проверок."""
     return [
-        (
-            "01 coverage ≥50%",
-            lambda: _check_make_target("coverage", "coverage-gate-fast"),
-        ),
+        ("01 coverage ≥50%", lambda: _check_coverage()),
         (
             "02 mypy ≤30",
             lambda: _check_python_script(
