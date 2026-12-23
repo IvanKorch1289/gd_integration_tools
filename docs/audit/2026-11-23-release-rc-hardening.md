@@ -3974,7 +3974,7 @@ junitxml: атрибуты ищутся по отдельности (прежн�
 ``tests/unit/tools/test_import_naming.py``.
 
 **Найдено по ходу (J18), исправлено в ``fix/optional-tenant-baseline-test``
-(``dcf1e3c99``, ``641a4fb7d``).** ``tests/unit/tools/
+(``bdaa0502c``, ``27ce36327``).** ``tests/unit/tools/
 test_check_no_new_optional_tenant.py`` изменял отслеживаемый
 ``.baselines/optional_tenant_baseline.json`` при прогоне (11 passed, файл
 изменён): «восстановление» в ``finally`` выполнялось перегенерацией через
@@ -4000,3 +4000,50 @@ test_check_no_new_optional_tenant.py`` изменял отслеживаемый
   workflow.
 * ``chaos`` на раннере не запускался: сеть хоста проверена локально дословно
   теми же командами.
+
+### Исправления по первому прогону CI на GitHub (2026-12-23)
+
+Триаж прогона ``34141ca56`` — в плане, раздел 3.11 (CI-1 — CI-18). Здесь —
+что исправлено, чем подтверждено и что осталось за владельцем.
+
+| Ветка (вершина) | Что исправлено | Коммиты |
+|---|---|---|
+| ``fix/ci-test-defects`` (``104c3e95f``) | Тесты и утилита находят корень репозитория по ``__file__``, а не по абсолютному пути ``/home/user/...`` (18 падений в CI). Миграции в тестах выполняются отдельным процессом на контейнере PostgreSQL с переменными ``DB_*`` и проверкой головы цепочки. ``users.password`` — ``String(255)`` вместо ``PasswordType``. Голова миграций в проверке схемы не зависит от текущего каталога. ``path_separator = os`` в ``alembic.ini`` | ``0e79e4b3e``, ``944735787``, ``fa0a84db7``, ``21f2a6d82``, ``6616bad15``, ``104c3e95f`` |
+| ``fix/optional-tenant-baseline-test`` (``cab9a7075``) | J18 (описан выше). SHA в записи выше обновлены после перемещения ветки на master | ``bdaa0502c``, ``27ce36327``, ``be9ae1f57``, ``cab9a7075`` |
+| ``fix/release-required-workflows`` (``3f37f53d4``) | ``release.yml`` требует ``integration-services.yml`` наравне с ``release-gate.yml``: в гейт workflow добавлен, в релиз — нет. Тест свидетельства релиза берёт окружение из ``PLACEHOLDER_ENV`` — тот же источник, что ``tests/conftest.py`` | ``45843f7e6``, ``699a66533``, ``3f37f53d4`` |
+| ``fix/ci-test-pins`` | Baseline висячих ссылок: путь к удалённому ``lifecycle/signals.py``. Пин Temporal SDK — 1.38. Тесты ``markdown_to_html`` без пакета пропускаются с причиной, отказ без пакета закреплён тестом | ``ccee97dcd``, ``f8da761b9``, ``b85d57cda`` |
+
+Все четыре ветки слиты быстрым слиянием в ``master`` и удалены вместе с
+worktree.
+
+**Проверки «после»** (одиночные файлы, основной ``.venv``)
+
+| Что | Результат |
+|---|---|
+| ``test_alembic_pg_upgrade.py`` из корня и из постороннего каталога; Redis и ``postgres:16-alpine`` | 1 passed в обоих случаях; без Redis — 1 skipped с причиной |
+| ``assert_schema_at_head`` на контейнере без миграций | падение: «применено [], голова ['e2f3a4b5c6d7']» |
+| Прежняя проверка головы из постороннего каталога | ``CommandError: Path doesn't exist`` |
+| ``ScriptDirectory.from_config(Config(ini))``: ``alembic.ini`` из master и после правки | 1 ``DeprecationWarning`` и 0; голова ``['e2f3a4b5c6d7']`` в обоих |
+| ``test_admin_router_coverage.py``, ``test_context_propagation_e2e.py``, ``test_phase4_staging_runbook_prerequisites_documented``, три теста ``test_http_endpoints.py`` | 12, 7, 1 и 3 passed (в CI — ``FileNotFoundError``) |
+| ``test_release_workflow_evidence.py`` и ``test_release_gate_workflow.py`` | 40 passed (до правки в первом — 2 failed, 20 passed) |
+| ``test_doc_references.py`` | 6 passed (до — 1 failed) |
+| ``test_replay_registry_real_sdk.py`` на temporalio 1.38.0 | 8 passed (до — 1 failed); ``test_replay_registry_cycle33.py`` — 11 passed, 4 skipped (CI-18); ``test_workflow_registry_replay_cycle37.py`` — 9 passed |
+| ``test_format_convert_runtime.py`` с пакетом ``markdown`` и без него | 11 passed; 9 passed и 2 skipped (в CI — 2 failed) |
+
+**Найдено по ходу (CI-17, CI-18).** Шаг DSL ``markdown_to_html`` работает
+только там, где установлен extra ``docs``: пакет ``markdown`` нигде не объявлен
+и попадает в окружение транзитивно, через ``mkdocs``. В CI и в образе
+(``uv sync --frozen --no-dev``) конвертер отказывает; локально это маскируется
+установленным extra. Четыре реплей-теста реестра Temporal пропущены с SDK 1.30
+из-за разошедшейся заглушки тестовой инфраструктуры.
+
+**Что осталось за владельцем:** решения 13–15 (план, раздел 8) — зависимость
+``markdown``, обязательные проверки ветки с ``integration-services.yml``, 
+пропущенные реплей-тесты; CI-2, CI-3, CI-5 — CI-12, CI-15, CI-16 — как в плане.
+
+**Ограничения процесса**
+
+* Прогон ``test`` на раннере после исправлений не выполнялся — проверит
+  следующий прогон после пуша. Локально запускались только одиночные файлы.
+* Запуск ``gh run view`` для того прогона отдаёт 404: причина выключения runner
+  через 14,5 минуты (лимит job — 45 минут) не установлена.
