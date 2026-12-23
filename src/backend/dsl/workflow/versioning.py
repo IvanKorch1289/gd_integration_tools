@@ -420,7 +420,7 @@ def patched(patch_id: str) -> bool:
         # 'except Exception: _' (swallow'ил SystemExit/KeyboardInterrupt
         # + unexpected exceptions) до конкретного RuntimeError.
         #
-        # Но на LOCKED SDK 1.32.0 вне workflow-контекста Temporal бросает
+        # Но вне workflow-контекста Temporal бросает
         # ``temporalio.exceptions.TemporalError`` (точнее
         # ``_NotInWorkflowEventLoopError``), а НЕ RuntimeError:
         #     MRO: _NotInWorkflowEventLoopError -> TemporalError -> Exception

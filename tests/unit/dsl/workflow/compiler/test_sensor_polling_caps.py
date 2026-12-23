@@ -22,8 +22,8 @@ import pytest
 # подменял SDK на уровне модуля и НЕ восстанавливался. Из-за этого
 # ``tests/unit/dsl/workflow/compiler/test_registry.py`` падал (10 тестов),
 # когда оба файла выполнялись в одном прогоне: процесс навсегда терял
-# настоящий temporalio. Stub был не нужен — SDK 1.32.0 установлен, а сами
-# тесты патчат ``temporalio.workflow.execute_activity`` / ``sleep`` локально.
+# настоящий temporalio. Stub был не нужен — SDK установлен (extra ``workflow``),
+# а сами тесты патчат ``temporalio.workflow.execute_activity`` / ``sleep`` локально.
 from src.backend.dsl.workflow.compiler.step_compilers import (
     SensorMaxIterationsError,
     SensorTimeoutRequiredError,
