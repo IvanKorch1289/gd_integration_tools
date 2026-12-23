@@ -30,6 +30,9 @@ session-level raw-SQL пути, но не давал defense-in-depth на ур�
 * Таблица, которой в конкретной установке нет (extension-таблицы
   ``orders``/``users``/``files``/``orderkinds``), пропускается — блок
   ``DO $$ ... IF EXISTS (information_schema)`` идемпотентен.
+* Таблицы версий extension-таблиц (:data:`RLS_DEFERRED_TABLES`) получают
+  ``tenant_id`` позже — RLS на них включает та миграция через
+  :func:`enable_deferred`.
 
 Вне охвата (осознанно)
 ----------------------
@@ -118,6 +121,14 @@ RLS_TABLES: tuple[RLSTable, ...] = tuple(
     for name in sorted(TENANT_TABLES)
 )
 
+#: Таблицы, у которых колонка ``tenant_id`` появляется позже этой миграции —
+#: таблицы версий SQLAlchemy-Continuum. Политика ссылается на колонку, поэтому
+#: на свежей базе включить её здесь нельзя (создание политики упало бы).
+#: RLS на них включает миграция, добавившая колонку, — :func:`enable_deferred`.
+RLS_DEFERRED_TABLES: frozenset[str] = frozenset(
+    {"files_version", "orderkinds_version", "orders_version", "users_version"}
+)
+
 #: Таблицы с ``tenant_id``, сознательно оставленные без RLS (таблица → причина).
 EXCLUDED_TABLES: dict[str, str] = {
     "audit_log_immutable": (
@@ -132,6 +143,11 @@ EXCLUDED_TABLES: dict[str, str] = {
         "scheduler работает вне tenant-контекста, tenant_id опционален: "
         "RLS скрыл бы per-tenant строки от scheduler'а (follow-up: "
         "tenant-скоуп в scheduler)"
+    ),
+    "scheduler_run_history_version": (
+        "таблица версий scheduler_run_history: родитель без RLS (scheduler вне "
+        "tenant-контекста), политика на одной таблице версий изоляции не даёт, "
+        "а WITH CHECK отклонял бы запись версии при UPDATE родителя"
     ),
 }
 
@@ -270,7 +286,35 @@ def upgrade() -> None:
         return
 
     for table in RLS_TABLES:
+        if table.name in RLS_DEFERRED_TABLES:
+            continue
         op.execute(_enable_block(table))
+
+
+def enable_deferred() -> None:
+    """Включить RLS на отложенных таблицах (:data:`RLS_DEFERRED_TABLES`).
+
+    Вызывается миграцией, которая добавляет этим таблицам колонку
+    ``tenant_id``. PostgreSQL-only: на других диалектах — no-op.
+
+    """
+    if op.get_bind().dialect.name != "postgresql":
+        return
+
+    for table in RLS_TABLES:
+        if table.name in RLS_DEFERRED_TABLES:
+            op.execute(_enable_block(table))
+
+
+def disable_deferred() -> None:
+    """Выключить RLS на отложенных таблицах — откат :func:`enable_deferred`."""
+
+    if op.get_bind().dialect.name != "postgresql":
+        return
+
+    for table in RLS_TABLES:
+        if table.name in RLS_DEFERRED_TABLES:
+            op.execute(_disable_block(table))
 
 
 def downgrade() -> None:
@@ -278,11 +322,14 @@ def downgrade() -> None:
 
     Для таблиц, покрытых предыдущими миграциями, восстанавливается
     legacy-политика (RLS остаётся включённым); для новых таблиц RLS
-    выключается.
+    выключается. Отложенные таблицы пропускаются: их RLS снимает откат
+    миграции, которая его включила.
     """
     bind = op.get_bind()
     if bind.dialect.name != "postgresql":
         return
 
     for table in RLS_TABLES:
+        if table.name in RLS_DEFERRED_TABLES:
+            continue
         op.execute(_disable_block(table))

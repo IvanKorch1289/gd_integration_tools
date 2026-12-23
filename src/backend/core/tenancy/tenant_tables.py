@@ -42,5 +42,12 @@ TENANT_TABLES: Final[frozenset[str]] = frozenset(
         "orderkinds",
         "orders",
         "users",
+        # Таблицы версий SQLAlchemy-Continuum: история строк перечисленных
+        # выше extension-таблиц появляется в metadata только после настройки
+        # мапперов.
+        "files_version",
+        "orderkinds_version",
+        "orders_version",
+        "users_version",
     }
 )

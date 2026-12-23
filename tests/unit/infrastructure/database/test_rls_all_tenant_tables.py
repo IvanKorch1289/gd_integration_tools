@@ -17,7 +17,7 @@ import ast
 import re
 from importlib import import_module
 from pathlib import Path
-from types import SimpleNamespace
+from types import ModuleType, SimpleNamespace
 from unittest.mock import MagicMock
 
 import pytest
@@ -32,6 +32,10 @@ _VERSIONS_DIR = (
 migration = import_module(
     "src.backend.infrastructure.database.migrations.versions."
     "2026_10_29_1200-e2f3a4b5c6d7_rls_all_tenant_tables"
+)
+alignment = import_module(
+    "src.backend.infrastructure.database.migrations.versions."
+    "2026_12_23_2015-9a761d1f1695_align_schema_with_models"
 )
 
 _ADD_COLUMN_RE = re.compile(
@@ -140,12 +144,28 @@ def _tables_with_tenant_id() -> set[str]:
     return tables
 
 
-def _run_migration(dialect: str, func_name: str) -> list[str]:
+def _immediate_tables() -> list[migration.RLSTable]:
+    """Таблицы, для которых эта миграция включает RLS (без отложенных)."""
+
+    return [
+        table
+        for table in migration.RLS_TABLES
+        if table.name not in migration.RLS_DEFERRED_TABLES
+    ]
+
+
+def _run_migration(
+    dialect: str, func_name: str, module: ModuleType = migration
+) -> list[str]:
     """Выполнить ``upgrade``/``downgrade`` миграции на поддельном bind.
+
+    ``op`` подменяется и в модуле RLS-миграции: вызываемые ею хелперы
+    включения политики выполняют SQL через собственную ссылку на ``op``.
 
     Args:
         dialect: Имя диалекта (``postgresql`` / ``sqlite``).
         func_name: Имя функции миграции.
+        module: Модуль миграции (по умолчанию — RLS-миграция).
 
     Returns:
         Список выполненных SQL-команд.
@@ -155,12 +175,14 @@ def _run_migration(dialect: str, func_name: str) -> list[str]:
     fake_op.get_bind.return_value = SimpleNamespace(
         dialect=SimpleNamespace(name=dialect)
     )
-    original_op = migration.op
-    migration.op = fake_op
+    replaced = [(m, m.op) for m in {module, migration}]
+    for migrated_module, _ in replaced:
+        migrated_module.op = fake_op
     try:
-        getattr(migration, func_name)()
+        getattr(module, func_name)()
     finally:
-        migration.op = original_op
+        for migrated_module, original_op in replaced:
+            migrated_module.op = original_op
     return [call.args[0] for call in fake_op.execute.call_args_list]
 
 
@@ -175,6 +197,7 @@ class TestRLSTableList:
             "audit_log_immutable",
             "dlq_inbox",
             "scheduler_run_history",
+            "scheduler_run_history_version",
         }
         for table, reason in excluded.items():
             assert reason.strip(), f"Пустое обоснование для {table}"
@@ -194,6 +217,14 @@ class TestRLSTableList:
         names = [table.name for table in migration.RLS_TABLES]
         assert len(names) == len(set(names))
 
+    def test_deferred_tables_are_tenant_tables(self) -> None:
+        """Отложенные таблицы входят в канонический список: guard приложения
+        покрывает их так же, как и остальные tenant-таблицы.
+        """
+        assert migration.RLS_DEFERRED_TABLES <= {
+            table.name for table in migration.RLS_TABLES
+        }
+
     def test_langmem_tables_not_included(self) -> None:
         """``langmem_*`` изолируются колонкой ``tenant``, не ``tenant_id``."""
         names = {table.name for table in migration.RLS_TABLES}
@@ -209,8 +240,8 @@ class TestUpgradeSQL:
         statements = _run_migration("postgresql", "upgrade")
         joined = "\n".join(statements)
 
-        assert len(statements) == len(migration.RLS_TABLES)
-        for table in migration.RLS_TABLES:
+        assert len(statements) == len(_immediate_tables())
+        for table in _immediate_tables():
             policy = migration.policy_name(table.name)
             assert f"ALTER TABLE {table.name} ENABLE ROW LEVEL SECURITY" in joined
             assert f"ALTER TABLE {table.name} FORCE ROW LEVEL SECURITY" in joined
@@ -221,7 +252,7 @@ class TestUpgradeSQL:
         """Nullable ``tenant_id`` — глобальные строки остаются видимыми."""
         joined = " ".join("\n".join(_run_migration("postgresql", "upgrade")).split())
 
-        for table in migration.RLS_TABLES:
+        for table in _immediate_tables():
             policy = migration.policy_name(table.name)
             predicate = (
                 "tenant_id IS NULL OR tenant_id = current_setting('app.tenant_id', true)"
@@ -258,7 +289,7 @@ class TestDowngradeSQL:
         """Для новых таблиц RLS выключается."""
         joined = "\n".join(_run_migration("postgresql", "downgrade"))
 
-        for table in migration.RLS_TABLES:
+        for table in _immediate_tables():
             if table.legacy_policy is None:
                 assert f"ALTER TABLE {table.name} DISABLE ROW LEVEL SECURITY" in joined
 
@@ -266,13 +297,46 @@ class TestDowngradeSQL:
         """Для таблиц legacy-политика восстанавливается."""
         joined = "\n".join(_run_migration("postgresql", "downgrade"))
 
-        for table in migration.RLS_TABLES:
+        for table in _immediate_tables():
             if table.legacy_policy:
                 assert f"CREATE POLICY {table.legacy_policy} ON {table.name}" in joined
 
     def test_noop_on_non_postgres(self) -> None:
         """На других диалектах — no-op."""
         assert _run_migration("sqlite", "downgrade") == []
+
+
+class TestDeferredTables:
+    """Таблицы версий: колонка ``tenant_id`` появляется позже RLS-миграции."""
+
+    def test_rls_migration_leaves_them_alone(self) -> None:
+        """Политика ссылается на колонку, которой на момент RLS-миграции нет:
+        создание политики здесь падало бы на свежей базе.
+        """
+        upgrade = "\n".join(_run_migration("postgresql", "upgrade"))
+        downgrade = "\n".join(_run_migration("postgresql", "downgrade"))
+
+        for table in sorted(migration.RLS_DEFERRED_TABLES):
+            assert f"TABLE {table} " not in upgrade, table
+            assert f"TABLE {table} " not in downgrade, table
+
+    def test_alignment_enables_the_same_policy(self) -> None:
+        """Миграция, добавляющая колонку, включает политику родительских таблиц."""
+        upgrade = "\n".join(_run_migration("postgresql", "upgrade", alignment))
+        downgrade = "\n".join(_run_migration("postgresql", "downgrade", alignment))
+
+        for table in sorted(migration.RLS_DEFERRED_TABLES):
+            policy = migration.policy_name(table)
+            assert f"ALTER TABLE {table} ENABLE ROW LEVEL SECURITY" in upgrade
+            assert f"ALTER TABLE {table} FORCE ROW LEVEL SECURITY" in upgrade
+            assert f"CREATE POLICY {policy} ON {table}" in upgrade
+            assert f"DROP POLICY IF EXISTS {policy} ON {table}" in downgrade
+            assert f"ALTER TABLE {table} DISABLE ROW LEVEL SECURITY" in downgrade
+
+    def test_alignment_noop_on_non_postgres(self) -> None:
+        """На других диалектах включение и отключение политики — no-op."""
+        assert _run_migration("sqlite", "enable_deferred") == []
+        assert _run_migration("sqlite", "disable_deferred") == []
 
 
 class TestAlembicChain:
@@ -292,4 +356,4 @@ class TestAlembicChain:
         script = ScriptDirectory.from_config(cfg)
 
         heads = script.get_heads()
-        assert heads == ["e2f3a4b5c6d7"]
+        assert heads == ["9a761d1f1695"]
