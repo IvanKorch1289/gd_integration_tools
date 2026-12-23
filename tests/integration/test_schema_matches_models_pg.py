@@ -6,8 +6,13 @@
 колонки), а в dev_light оно невидимо: схема строится через ``create_all`` по
 моделям.
 
-Обратное направление (объекты базы без модели) не проверяется: часть таблиц
-создана миграциями и не имеет ORM-модели в метаданных.
+Границы проверки:
+
+* объекты базы без модели не проверяются: часть таблиц создана миграциями и
+  не имеет ORM-модели в метаданных;
+* сверяется наличие колонок, но не их типы и обязательность — дрейф вида
+  «колонка сменила тип» гейт не замечает.
+
 """
 
 from __future__ import annotations
@@ -20,9 +25,16 @@ from src.backend.infrastructure.database.migrations.target_metadata import (
 )
 from tests.integration.conftest import pg_settings_env, run_alembic_upgrade
 
+#: Таблицы, модели которых обязаны попасть в целевые метаданные. Без этой
+#: проверки гейт проходит впустую, если модели расширений не загрузились
+#: (например, из-за неполных настроек окружения): сравнивать нечего.
+_EXPECTED_TABLES: frozenset[str] = frozenset(
+    {"dsl_snapshots", "files", "orderkinds", "orders", "scheduler_run_history", "users"}
+)
+
 
 def _missing_in_schema(db_env: dict[str, str]) -> list[str]:
-    """Перечислить таблицы и колонки моделей, которых нет в схеме."""
+    """Перечислить модели, не попавшие в метаданные, и отсутствующие в схеме таблицы и колонки."""
     url = URL.create(
         "postgresql+psycopg",
         username=db_env["DB_USERNAME"],
@@ -36,7 +48,10 @@ def _missing_in_schema(db_env: dict[str, str]) -> list[str]:
         inspector = inspect(engine)
         schema_tables = set(inspector.get_table_names())
         problems: list[str] = []
-        for name, table in sorted(load_target_metadata().tables.items()):
+        tables = load_target_metadata().tables
+        for name in sorted(_EXPECTED_TABLES - tables.keys()):
+            problems.append(f"{name}: модель не загрузилась в целевые метаданные")
+        for name, table in sorted(tables.items()):
             if name not in schema_tables:
                 problems.append(f"{name}: таблица есть в моделях, в схеме нет")
                 continue
