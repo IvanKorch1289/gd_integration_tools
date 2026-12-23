@@ -9,6 +9,8 @@
    получается неполной копией, и импорты из ``mutants/`` ломаются.
 3. _resolve_repo_root() находит ``mutants/pyproject.toml`` и считает repo root
    ``mutants/`` вместо проектного корня — config loader не находит YAML-профили.
+4. mutmut 3.7.0 читает приватный атрибут pytest ``Function._nodeid``, удалённый
+   в pytest 9: сборка тестов падает в teardown каждого теста.
 
 Решение:
 - Патчим установленный mutmut в venv (idempotent).
@@ -59,6 +61,18 @@ def _patch_mutmut() -> None:
         if old in content:
             main_py.write_text(content.replace(old, new))
             print("[run_mutmut] Patched mutmut/__main__.py (src. assertion)")
+
+    # Patch 3: pytest 9 убрал приватный атрибут Function._nodeid, а mutmut 3.7.0
+    # читает его в teardown каждого теста — на pytest 9 сборка тестов падает
+    # с AttributeError и счёт мутантов не собирается. Публичный nodeid — та же
+    # строка.
+    if main_py.exists():
+        content = main_py.read_text()
+        old = 'strip_prefix(item._nodeid, prefix="mutants/")'
+        new = 'strip_prefix(item.nodeid, prefix="mutants/")'
+        if old in content:
+            main_py.write_text(content.replace(old, new))
+            print("[run_mutmut] Patched mutmut/__main__.py (pytest 9: item.nodeid)")
 
     # Patch 2: не отбрасывать src. из module_name в get_mutant_name
     if format_utils_py.exists():
