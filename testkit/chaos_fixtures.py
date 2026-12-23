@@ -181,8 +181,8 @@ class ProxyController:
     def close(self) -> None:
         """Освободить ресурсы цели: остановить контейнер (если свой), закрыть клиент.
 
-        Контейнер toxiproxy без остановки остаётся в Docker после прогона, а
-        следующий запуск с тем же именем падает и переводит тесты в skip.
+        Контейнер toxiproxy без остановки остаётся в Docker после прогона —
+        до самоликвидации ryuk или ручной чистки.
         """
         try:
             if self._container is not None:
@@ -379,9 +379,8 @@ def _container_target(name: str, upstream_host: str, upstream_port: int) -> Chao
             ),
         )
     except Exception as exc:  # noqa: BLE001
-        # Неудачная попытка не должна оставить контейнер и клиент: следующий
-        # прогон упрётся в занятое имя. Ошибка освобождения вторична — в
-        # причину skip уходит исходная.
+        # Неудачная попытка не должна оставить контейнер и клиент. Ошибка
+        # освобождения вторична — в причину skip уходит исходная.
         if container is not None:
             with contextlib.suppress(Exception):
                 container.stop()
