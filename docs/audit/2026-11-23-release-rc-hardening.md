@@ -4210,8 +4210,8 @@ fail-closed).
 
 ### Схема PostgreSQL выровнена с моделями: запись пользователя на PostgreSQL была сломана (2026-12-23)
 
-Ветка ``fix/pg-schema-alignment``: ``8b1106da5``, ``a0e6b81cc``, ``0e7559868``,
-``ce1724d22``, ``b0f5bcc4e``. CI-15 закрыт.
+Ветка ``fix/pg-schema-alignment``: ``ca7d04c48``, ``9679ffe9f``, ``4a14460c7``,
+``f3cd96afb``, ``d447b53c4``. CI-15 закрыт.
 
 **Что оказалось на самом деле.** Воспроизведение из предыдущего раздела видело
 два расхождения, потому что метаданные миграций были неполными — по двум
@@ -4237,13 +4237,13 @@ relation "users_version" does not exist``. То же ждало заказ, фа
 
 **Правки.**
 
-- ``8b1106da5`` — поиск манифестов рекурсивный, как в ``PluginLoader``
+- ``ca7d04c48`` — поиск манифестов рекурсивный, как в ``PluginLoader``
   (8 → 12); тест на вложенный плагин.
-- ``a0e6b81cc``, ``0e7559868`` — ``load_target_metadata()`` в
+- ``9679ffe9f``, ``4a14460c7`` — ``load_target_metadata()`` в
   ``target_metadata.py`` (корень репозитория считается от расположения модуля,
   мапперы настраиваются там же); ``env.py`` почищен от шаблонных комментариев,
   логика функций сверена по AST.
-- ``ce1724d22`` — миграция ``9a761d1f1695``: ``dsl_snapshots.updated_at``;
+- ``f3cd96afb`` — миграция ``9a761d1f1695``: ``dsl_snapshots.updated_at``;
   колонки lease и ``attempts`` у ``scheduler_run_history``; таблица
   ``scheduler_run_history_version``; ``tenant_id`` и ``tenant_id_mod`` в четырёх
   таблицах версий; индексы Continuum (``ix_<table>_pk_transaction_id``,
@@ -4255,7 +4255,7 @@ relation "users_version" does not exist``. То же ждало заказ, фа
   их до появления колонки (``RLS_DEFERRED_TABLES``), иначе создание политики
   падает на свежей базе. ``scheduler_run_history_version`` явно исключена из
   RLS вместе с родителем.
-- ``b0f5bcc4e`` — гейт ``tests/integration/test_schema_matches_models_pg.py``:
+- ``d447b53c4`` — гейт ``tests/integration/test_schema_matches_models_pg.py``:
   контейнер, ``upgrade head``, направление «модель → база».
 
 **Доказательство** (контейнер ``postgres:16-alpine``, временный Redis).
