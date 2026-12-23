@@ -130,6 +130,14 @@ jobs:
       - name: Start backend (dev_light)
         run: uv run python tools/checks/ci_app.py start --port 8000
 
+      - name: Export API key for the load profile
+        # Административные пути требуют API-ключ (профиль читает PERF_API_KEY).
+        # Это то же фиктивное значение, с которым приложение запущено.
+        run: |
+          echo "PERF_API_KEY=$(uv run python -c \
+            'from tools.checks.ci_app import PLACEHOLDER_ENV; print(PLACEHOLDER_ENV["SEC_API_KEY"])')" \
+            >> "$GITHUB_ENV"
+
       - name: Locust headless run
         run: |
           uv run locust \
