@@ -18,7 +18,6 @@
 
 from __future__ import annotations
 
-import ast
 import re
 import subprocess
 from pathlib import Path
@@ -26,6 +25,8 @@ from typing import Any
 
 import pytest
 import yaml
+
+from tools.checks.ci_app import PLACEHOLDER_ENV
 
 PROJECT_ROOT: Path = Path(__file__).resolve().parents[3]
 RELEASE_WORKFLOW: Path = PROJECT_ROOT / ".github" / "workflows" / "release.yml"
@@ -307,44 +308,15 @@ def test_ci_workflow_receives_suite_status() -> None:
     )
 
 
-def _conftest_test_env_keys() -> set[str]:
-    """Ключи словаря ``test_env`` из ``tests/conftest.py`` (читается через ast).
-
-    Returns:
-        Множество имён переменных окружения.
-
-    Raises:
-        AssertionError: Словарь ``test_env`` не найден.
-    """
-    tree = ast.parse(
-        (PROJECT_ROOT / "tests" / "conftest.py").read_text(encoding="utf-8")
-    )
-    for node in ast.walk(tree):
-        if not isinstance(node, ast.Assign):
-            continue
-        if any(
-            isinstance(target, ast.Name) and target.id == "test_env"
-            for target in node.targets
-        ):
-            assert isinstance(node.value, ast.Dict)
-            return {
-                str(key.value)
-                for key in node.value.keys
-                if isinstance(key, ast.Constant)
-            }
-    raise AssertionError("в tests/conftest.py не найден словарь test_env")
-
-
 def test_ci_release_evidence_step_env_matches_conftest() -> None:
     """Шаг release-evidence в test.yml получает то же окружение, что и pytest.
 
     Команды шага (HTTP-контракт на uvicorn и Granian, сценарий СКБ) импортируют
-    настройки приложения, часть полей обязательна. pytest получает их из
-    ``tests/conftest.py`` (``os.environ.setdefault``), самостоятельные CLI —
-    нет: в CI без этого блока все три команды падают с ``ValidationError``
-    (воспроизведено в дереве без ``.env``: ``DatabaseConnectionSettings`` →
-    ``DadataAPISettings`` → ``MongoConnectionSettings``). Шаг ни разу не
-    выполнялся — его всегда пропускал красный шаг pytest.
+    настройки приложения, часть полей обязательна. Набор фиктивных значений
+    один — ``PLACEHOLDER_ENV`` (``tools/checks/ci_app.py``): pytest получает
+    его через ``tests/conftest.py`` (``os.environ.setdefault``), шаг — через
+    блок ``env``. Без этого блока команды падают с ``ValidationError``
+    (проверено в дереве без ``.env``).
     """
     doc = yaml.safe_load(
         (PROJECT_ROOT / ".github" / "workflows" / "test.yml").read_text(
@@ -361,10 +333,10 @@ def test_ci_release_evidence_step_env_matches_conftest() -> None:
         "в test.yml ожидается ровно один шаг сборки release-evidence"
     )
     env = steps[0].get("env") or {}
-    assert set(env) == _conftest_test_env_keys(), (
-        "окружение шага разошлось с tests/conftest.py::test_env: "
-        f"нет {sorted(_conftest_test_env_keys() - set(env))}, "
-        f"лишние {sorted(set(env) - _conftest_test_env_keys())}"
+    expected = set(PLACEHOLDER_ENV)
+    assert set(env) == expected, (
+        "окружение шага разошлось с tools/checks/ci_app.py::PLACEHOLDER_ENV: "
+        f"нет {sorted(expected - set(env))}, лишние {sorted(set(env) - expected)}"
     )
     assert all(str(value).strip() for value in env.values()), (
         "пустое значение переменной окружения в шаге release-evidence"
