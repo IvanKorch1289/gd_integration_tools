@@ -68,6 +68,26 @@ _RLS_MIGRATION_MODULE = (
     "2026_10_29_1200-e2f3a4b5c6d7_rls_all_tenant_tables"
 )
 
+#: Уникальность ``orderfiles (order_id, file_id)``, объявленная моделью. Корневая
+#: миграция объявляет её в ``CREATE TABLE``, но PostgreSQL не сохраняет
+#: inline-уникальность, совпадающую с первичным ключом, — поэтому в схеме,
+#: собранной миграциями, ограничения нет. Добавляется условно: на базе, где
+#: оно уже есть, безусловный ``ADD CONSTRAINT`` упал бы.
+_ORDERFILES_UNIQUE = """
+DO $$
+BEGIN
+    IF NOT EXISTS (
+        SELECT 1 FROM pg_constraint
+        WHERE conname = 'uq_order_file'
+          AND conrelid = 'orderfiles'::regclass
+    ) THEN
+        ALTER TABLE orderfiles
+            ADD CONSTRAINT uq_order_file UNIQUE (order_id, file_id);
+    END IF;
+END
+$$
+"""
+
 
 def _align_version_tables() -> None:
     """Довести таблицы версий до моделей Continuum.
@@ -110,16 +130,18 @@ def _align_version_tables() -> None:
         op.create_index(
             op.f(f"ix_{table}_tenant_id"), table, ["tenant_id"], unique=False
         )
-        # noqa: S608 — table: элемент фиксированного кортежа VERSION_TABLES_WITH_TENANT
+        # Строки версий созданы до появления tenant_id у родителей; родители
+        # получили тогда 'default' — история следует за ними. Имя таблицы —
+        # элемент фиксированного кортежа VERSION_TABLES_WITH_TENANT.
         op.execute(f"UPDATE {table} SET tenant_id = 'default' WHERE tenant_id IS NULL")
 
-    op.create_unique_constraint("uq_order_file", "orderfiles", ["order_id", "file_id"])
+    op.execute(_ORDERFILES_UNIQUE)
 
 
 def _unalign_version_tables() -> None:
     """Убрать добавленное таблицам версий (обратно :func:`_align_version_tables`)."""
 
-    op.drop_constraint("uq_order_file", "orderfiles", type_="unique")
+    op.execute("ALTER TABLE orderfiles DROP CONSTRAINT IF EXISTS uq_order_file")
     for table in VERSION_TABLES_WITH_TENANT:
         op.drop_index(op.f(f"ix_{table}_tenant_id"), table_name=table)
         op.drop_column(table, "tenant_id_mod")
