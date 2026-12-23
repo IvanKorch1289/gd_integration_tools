@@ -60,6 +60,15 @@ jobs:
           git config user.email "github-actions[bot]@users.noreply.github.com"
 
       - name: Deploy to GitHub Pages (mike handles versions + alias)
-        # Заменил несуществующий mhausenblas/mkdocs-deploy-gh-pages-action@v1
-        # ("repository not found" ломал Set up job) на прямой mike deploy.
-        run: uv run mike deploy --push --update-aliases latest latest
+        # Версия и алиас не могут называться одинаково: mike отклоняет пару
+        # «latest latest» с «duplicated version and alias». Push в master
+        # публикуется версией dev, тег — под своим именем; алиас latest
+        # указывает на последнюю публикацию. set-default создаёт в корне
+        # ветки редирект на алиас: без него корень сайта отдаёт 404.
+        run: |
+          version="dev"
+          if [[ "${GITHUB_REF}" == refs/tags/* ]]; then
+            version="${GITHUB_REF_NAME}"
+          fi
+          uv run mike deploy --push --update-aliases "${version}" latest
+          uv run mike set-default --push latest
