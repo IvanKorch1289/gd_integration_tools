@@ -312,3 +312,22 @@ def test_json_output_schema() -> None:
     assert "removed_findings" in data
     assert "status" in data
     assert data["status"] in ("PASS", "FAIL")
+
+
+def test_ci_runs_gate_strict_and_does_not_swallow_failure() -> None:
+    """lint.yml вызывает гейт с --strict и не заворачивает в ``|| true``.
+
+    Без ``--strict`` гейт печатает новую находку и возвращает 0: шаг CI
+    оставался бы зелёным при появлении optional tenant_id параметра.
+    """
+    workflow = PROJECT_ROOT / ".github" / "workflows" / "lint.yml"
+    calls = [
+        line.strip()
+        for line in workflow.read_text(encoding="utf-8").splitlines()
+        if _GATE in line and "run:" in line
+    ]
+
+    assert calls, "вызов гейта не найден в lint.yml"
+    for line in calls:
+        assert "|| true" not in line, f"провал гейта подавляется: {line}"
+        assert "--strict" in line, f"без --strict гейт возвращает 0 при находке: {line}"

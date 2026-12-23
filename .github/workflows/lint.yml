@@ -280,6 +280,12 @@ jobs:
         # чисто декларативный — провал печатался, а job оставался зелёным.
         run: uv run python tools/checks/check_tenant_isolation.py --strict
 
+      - name: Optional tenant_id parameters gate (ADR-0345)
+        # Новый optional-параметр tenant_id в public API позволяет пропустить
+        # tenant-фильтр. Блокирующий: без --strict гейт печатает находку и
+        # возвращает 0. Baseline — .baselines/optional_tenant_baseline.json.
+        run: uv run python tools/checks/check_no_new_optional_tenant.py --strict
+
       - name: Object authorization matrix (audit 2026-09-22)
         # Routes w/o ownership check + service .get(id) w/o tenant filter.
         # Блокирующий (аудит 2026-10-05, F-CI). Две правки, обе обязательные:
