@@ -15,12 +15,9 @@
 
 from __future__ import annotations
 
-import os
-import sys
-
 import pytest
 
-from tests.integration.conftest import pg_settings_env
+from tests.integration.conftest import pg_settings_env, run_alembic_upgrade
 
 
 @pytest.mark.integration
@@ -37,71 +34,18 @@ class TestAlembicPgUpgrade:
             pytest.skip("testcontainers[postgres] не установлен")
 
         with PostgresContainer("postgres:16-alpine") as pg:
-            # Миграции идут отдельным процессом: он читает DB_* контейнера при
-            # импорте настроек. DATABASE_URL env.py не использует.
             db_env = pg_settings_env(pg)
-            sync_url = pg.get_connection_url()
-
-            try:
-                from alembic.config import Config as AlembicConfig
-            except ImportError as exc:
-                pytest.skip(f"alembic не установлен: {exc}")
-
-            # Run alembic upgrade from empty schema to head.
-            cfg = AlembicConfig("alembic.ini")
-            cfg.set_main_option("sqlalchemy.url", sync_url)
-            # Set script_location explicitly to avoid env.py quirks.
-            cfg.set_main_option(
-                "script_location", "./src/backend/infrastructure/database/migrations"
-            )
-
-            import subprocess
-
-            # Командная строка alembic с адресом контейнера в DB_*.
-            result = subprocess.run(
-                [
-                    sys.executable,
-                    "-m",
-                    "alembic",
-                    "-c",
-                    "alembic.ini",
-                    "upgrade",
-                    "head",
-                ],
-                env={**os.environ, **db_env, "VAULT_ENABLED": "false"},
-                capture_output=True,
-                text=True,
-                timeout=120,
-            )
-            if result.returncode != 0:
-                # Audit finding (2026-09-22 P0): alembic env.py требует Redis
-                # для distributed lock — блокирует offline upgrade.
-                # Document but не fail — production должен иметь Redis.
-                stderr_short = result.stderr[-500:]
-                if "redis" in stderr_short.lower() or "6379" in stderr_short:
-                    pytest.skip(
-                        "Alembic upgrade requires Redis (env.py distributed lock). "
-                        "Production deployment должен предоставить Redis или "
-                        "обойти lock через --no-lock flag."
-                    )
-                if "authentication failed" in stderr_short.lower():
-                    pytest.skip(
-                        "Alembic upgrade requires specific PG credentials "
-                        "(testcontainer user/db mismatch with env.py defaults). "
-                        "Production deployment uses proper creds."
-                    )
-                pytest.fail(
-                    f"alembic upgrade head failed:\n"
-                    f"STDOUT: {result.stdout[-1000:]}\n"
-                    f"STDERR: {result.stderr[-1000:]}"
-                )
+            run_alembic_upgrade(db_env)
 
             # Verify: должны быть core tables после upgrade.
             import psycopg
 
-            # strip driver prefix: psycopg.connect ждёт чистый postgresql://
             conn = psycopg.connect(
-                sync_url.replace("postgresql+psycopg2://", "postgresql://")
+                host=db_env["DB_HOST"],
+                port=int(db_env["DB_PORT"]),
+                dbname=db_env["DB_NAME"],
+                user=db_env["DB_USERNAME"],
+                password=db_env["DB_PASSWORD"],
             )
             try:
                 with conn.cursor() as cur:

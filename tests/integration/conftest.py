@@ -35,6 +35,9 @@ def pg_settings_env(container: Any) -> dict[str, str]:
     — значит выполнить миграции по адресу из профиля или CI-профиля.
     """
     return {
+        # Тип задаётся явно: иначе subprocess наследует профиль окружения, и
+        # dev_light уведёт миграции в SQLite-ветку env.py.
+        "DB_TYPE": "postgresql",
         "DB_HOST": container.get_container_host_ip(),
         "DB_PORT": str(container.get_exposed_port(5432)),
         "DB_NAME": container.dbname,
@@ -43,12 +46,49 @@ def pg_settings_env(container: Any) -> dict[str, str]:
     }
 
 
+def assert_schema_at_head(db_env: dict[str, str]) -> None:
+    """Схема по адресу из ``db_env`` применена до головы цепочки миграций."""
+    import psycopg
+    from alembic.config import Config as AlembicConfig
+    from alembic.script import ScriptDirectory
+
+    with (
+        psycopg.connect(
+            host=db_env["DB_HOST"],
+            port=int(db_env["DB_PORT"]),
+            dbname=db_env["DB_NAME"],
+            user=db_env["DB_USERNAME"],
+            password=db_env["DB_PASSWORD"],
+            connect_timeout=10,
+        ) as conn,
+        conn.cursor() as cur,
+    ):
+        try:
+            cur.execute("SELECT version_num FROM alembic_version")
+            applied = {row[0] for row in cur.fetchall()}
+        except psycopg.errors.UndefinedTable:
+            # Миграции не выполнялись вовсе.
+            applied = set()
+    heads = set(
+        ScriptDirectory.from_config(AlembicConfig(str(ALEMBIC_INI))).get_heads()
+    )
+    assert applied == heads, (
+        f"схема не на голове миграций: применено {sorted(applied)}, голова {sorted(heads)}"
+    )
+
+
 def run_alembic_upgrade(db_env: dict[str, str]) -> None:
     """``alembic upgrade head`` отдельным процессом с адресом БД из ``db_env``.
 
     Отдельный процесс: настройки читают окружение при импорте, а в процессе
-    pytest они уже созданы. Тест пропускается, если миграции не получили
-    distributed lock в Redis (``env.py`` требует его для не-SQLite БД).
+    pytest они уже созданы.
+
+    Кода возврата 0 мало: если lock получить не удалось, ``env.py`` пишет
+    предупреждение и выходит с кодом 0, не выполнив миграции. Поэтому факт
+    проверяется — схема на голове цепочки (:func:`assert_schema_at_head`).
+
+    Без Redis миграции не проверяются: ``env.py`` берёт distributed lock через
+    Redis и падает на подключении — тест пропускается.
     """
     result = subprocess.run(
         [sys.executable, "-m", "alembic", "-c", str(ALEMBIC_INI), "upgrade", "head"],
@@ -59,12 +99,17 @@ def run_alembic_upgrade(db_env: dict[str, str]) -> None:
         timeout=180,
     )
     if result.returncode != 0:
-        tail = result.stderr[-1500:]
-        if "redis" in tail.lower() or "6379" in tail:
-            pytest.skip("alembic upgrade требует Redis (distributed lock в env.py)")
+        tail = result.stderr[-3000:]
+        if "redis.exceptions.ConnectionError" in tail:
+            pytest.skip(
+                "alembic upgrade падает без Redis: env.py берёт distributed lock "
+                "через Redis (connection_mixin.get_client бросает ConnectionError)"
+            )
         pytest.fail(
-            f"alembic upgrade head на контейнере PostgreSQL не выполнен:\n{tail}"
+            "alembic upgrade head на контейнере PostgreSQL не выполнен:\n"
+            f"{tail[-1500:]}"
         )
+    assert_schema_at_head(db_env)
 
 
 @pytest.fixture(scope="session")
