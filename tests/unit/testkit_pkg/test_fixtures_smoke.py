@@ -26,12 +26,33 @@ def test_pytest_plugin_lists_fixtures() -> None:
 
     plugins = set(pytest_plugin.pytest_plugins)
     assert {
+        "testkit.chaos_fixtures",
         "testkit.fixtures.db",
         "testkit.fixtures.redis",
         "testkit.fixtures.toxiproxy",
         "testkit.fixtures.temporal",
         "testkit.fixtures.tenant",
     } <= plugins
+
+
+def test_chaos_chain_fixtures_are_registered() -> None:
+    """Фикстуры 11 цепочек — pytest-фикстуры из модуля, подключённого плагином.
+
+    Без модуля в ``pytest_plugins`` тесты ``tests/chaos/test_*_chain.py`` падают
+    на setup с «fixture not found» — так они и не выполнялись.
+    """
+
+    from testkit import chaos_fixtures, pytest_plugin
+
+    assert "testkit.chaos_fixtures" in pytest_plugin.pytest_plugins
+    chain_fixtures = [
+        name for name in chaos_fixtures.__all__ if name.startswith("toxiproxy_")
+    ]
+    assert len(chain_fixtures) == 11
+    for name in chain_fixtures:
+        fixture = getattr(chaos_fixtures, name)
+        # Объект фикстуры: в pytest 9 это экземпляр FixtureFunctionDefinition.
+        assert type(fixture).__name__ == "FixtureFunctionDefinition", name
 
 
 def test_top_level_exports() -> None:

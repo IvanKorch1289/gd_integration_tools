@@ -16,6 +16,7 @@ from __future__ import annotations
 # модулей так, как если бы они были объявлены в conftest.py.
 pytest_plugins: tuple[str, ...] = (
     "testkit.auth_fixtures",
+    "testkit.chaos_fixtures",
     "testkit.mtls_fixtures",
     "testkit.fixtures.db",
     "testkit.fixtures.redis",

@@ -11,14 +11,24 @@
 
     @pytest.mark.chaos
     @pytest.mark.requires_toxiproxy
-    async def test_postgres_latency(toxiproxy_pg):
-        client, proxy = toxiproxy_pg
-        proxy.add_toxic("latency", "downstream", attributes={"latency": 500})
-        ...
+    def test_postgres_latency(toxiproxy_pg: ChaosTarget) -> None:
+        apply_latency(toxiproxy_pg, latency_ms=500)
 
-Если ``testcontainers[toxiproxy]`` / Docker недоступен — фикстура поднимает
-``pytest.skip("toxiproxy недоступен")``, чтобы chaos-suite оставался warn-only
-в CI без блокирующего сбоя (см. ``chaos_tests_blocking`` feature-flag).
+Режимы:
+
+* ``TOXIPROXY_URL`` задан (CI): недоступный toxiproxy или отказ API — падение
+  теста, а не skip. Иначе набор зелёный, ничего не проверив. Порты proxy должны
+  быть доступны с хоста тестов: toxiproxy запускается в сети хоста.
+* Без переменной — контейнер toxiproxy через testcontainers (upstream при этом —
+  loopback самого контейнера); без Docker фикстура возвращает цель без proxy, и
+  тест пропускается.
+
+``apply_*`` меняют состояние общего proxy цели. Состояние между тестами
+сбрасывает :func:`reset_proxy`: без неё toxic одного теста действует на
+следующие.
+
+Фикстуры регистрирует плагин ``testkit.pytest_plugin`` (модуль перечислен в
+его ``pytest_plugins``), conftest каталога тестов их не импортирует.
 
 Все фикстуры — модульного scope, чтобы амортизировать стоимость поднятия
 контейнеров между сценариями одного chain.
@@ -32,7 +42,7 @@ import os
 import socket
 from collections.abc import Iterator
 from dataclasses import dataclass
-from typing import Any
+from typing import Any, Final
 
 import pytest
 
@@ -42,6 +52,7 @@ __all__ = (
     "apply_disconnect",
     "apply_latency",
     "apply_random_drop",
+    "reset_proxy",
     "toxiproxy_clickhouse",
     "toxiproxy_es",
     "toxiproxy_graylog",
@@ -56,6 +67,10 @@ __all__ = (
 )
 
 logger = logging.getLogger(__name__)
+
+# Порт proxy внутри контейнера toxiproxy (docker-режим). Один на все цели:
+# у каждой цепочки свой контейнер, на хост порт публикуется заново.
+_DOCKER_PROXY_PORT: Final = 8666
 
 
 # ---------------------------------------------------------------------------
@@ -73,8 +88,8 @@ class ChaosTarget:
         proxy_port: Порт прокси.
         upstream_host: Реальный backend host (для cleanup).
         upstream_port: Реальный backend port.
-        proxy: Сырой объект proxy (``toxiproxy.Proxy``) если testcontainers
-            установлен; ``None`` при degraded режиме.
+        proxy: Контроллер admin API toxiproxy (:class:`ProxyController`);
+            ``None`` при degraded режиме.
     """
 
     name: str
@@ -108,10 +123,13 @@ class ProxyController:
     как и ``testkit/fixtures/toxiproxy.py``.
     """
 
-    def __init__(self, client: Any, name: str, listen: str) -> None:
+    def __init__(
+        self, client: Any, name: str, listen: str, container: Any | None = None
+    ) -> None:
         self._client = client
         self.name = name
         self.listen = listen
+        self._container = container
 
     def add_toxic(
         self,
@@ -143,15 +161,59 @@ class ProxyController:
         resp.raise_for_status()
 
     def disable(self) -> None:
-        """Отключить proxy (эмуляция disconnect)."""
+        """Отключить proxy: новые соединения не устанавливаются."""
+        self._set_enabled(False)
+
+    def state(self) -> dict[str, Any]:
+        """Состояние proxy по данным toxiproxy API (``enabled`` и др.)."""
+        resp = self._client.get(f"/proxies/{self.name}")
+        resp.raise_for_status()
+        return dict(resp.json())
+
+    @property
+    def same_network(self) -> bool:
+        """toxiproxy в одной сети с тестами, без публикации портов Docker.
+
+        Через опубликованный порт отказ соединения не виден: рукопожатие
+        принимает прокси Docker, а не toxiproxy.
+        """
+        return self._container is None
+
+    def toxics(self) -> list[dict[str, Any]]:
+        """Toxics proxy по данным toxiproxy API."""
+        resp = self._client.get(f"/proxies/{self.name}/toxics")
+        resp.raise_for_status()
+        return list(resp.json())
+
+    def reset(self) -> None:
+        """Снять все toxics и включить proxy — исходное состояние цели."""
+        for toxic in self.toxics():
+            resp = self._client.delete(f"/proxies/{self.name}/toxics/{toxic['name']}")
+            resp.raise_for_status()
+        self._set_enabled(True)
+
+    def _set_enabled(self, enabled: bool) -> None:
         resp = self._client.post(
-            f"/proxies/{self.name}", content=json.dumps({"enabled": False}).encode()
+            f"/proxies/{self.name}", content=json.dumps({"enabled": enabled}).encode()
         )
         resp.raise_for_status()
 
+    def close(self) -> None:
+        """Освободить ресурсы цели: остановить контейнер (если свой), закрыть клиент.
+
+        Контейнер toxiproxy без остановки остаётся в Docker после прогона, а
+        следующий запуск с тем же именем падает и переводит тесты в skip.
+        """
+        try:
+            if self._container is not None:
+                self._container.stop()
+        finally:
+            self._client.close()
+
 
 # ---------------------------------------------------------------------------
-# Helpers: применяют toxic к target. Дёшевы no-op если proxy is None.
+# Helpers: применяют toxic к target. Без proxy (degraded mode) — skip.
+# Ошибка API при доступном proxy — исключение теста, не skip.
 # ---------------------------------------------------------------------------
 
 
@@ -164,71 +226,71 @@ def apply_latency(target: ChaosTarget, latency_ms: int = 500) -> None:
 
     Raises:
         pytest.skip.Exception: Если proxy недоступен (degraded mode).
+        httpx.HTTPError: Если toxiproxy отказал — тест падает, а не skip.
     """
     if target.proxy is None:
         pytest.skip(f"toxiproxy недоступен для {target.name}")
-    try:
-        target.proxy.add_toxic(
-            name=f"{target.name}-latency",
-            type="latency",
-            stream="downstream",
-            toxicity=1.0,
-            attributes={"latency": latency_ms},
-        )
-    except Exception as exc:  # noqa: BLE001
-        pytest.skip(f"toxiproxy add_toxic latency failed: {exc}")
+    target.proxy.add_toxic(
+        name=f"{target.name}-latency",
+        type="latency",
+        stream="downstream",
+        toxicity=1.0,
+        attributes={"latency": latency_ms},
+    )
 
 
 def apply_disconnect(target: ChaosTarget) -> None:
-    """Полностью разрывает соединение с upstream (reset_peer-like).
+    """Отключает proxy цели: новые соединения не устанавливаются.
 
-    Если toxiproxy SDK не поддерживает ``reset_peer`` — используется
-    ``disable()`` proxy, эквивалентный disconnect.
+    ``reset_peer`` для этого не годится: он рвёт соединение только при
+    передаче данных, а без работающего upstream данных нет.
 
     Args:
         target: Объект, возвращённый toxiproxy-фикстурой.
+
+    Raises:
+        pytest.skip.Exception: Если proxy недоступен (degraded mode).
+        httpx.HTTPError: Если toxiproxy отказал — тест падает, а не skip.
     """
     if target.proxy is None:
         pytest.skip(f"toxiproxy недоступен для {target.name}")
-    try:
-        # reset_peer toxic, если поддерживается SDK
-        try:
-            target.proxy.add_toxic(
-                name=f"{target.name}-reset",
-                type="reset_peer",
-                stream="downstream",
-                toxicity=1.0,
-                attributes={"timeout": 0},
-            )
-        except Exception:  # noqa: BLE001
-            # Fallback: disable() — proxy refuses new connections.
-            target.proxy.disable()
-    except Exception as exc:  # noqa: BLE001
-        pytest.skip(f"toxiproxy disconnect failed: {exc}")
+    target.proxy.disable()
+
+
+def reset_proxy(target: ChaosTarget) -> None:
+    """Вернуть proxy цели в исходное состояние (снять toxics, включить).
+
+    Без proxy ничего не делает: сбрасывать нечего.
+    """
+    if target.proxy is None:
+        return
+    target.proxy.reset()
 
 
 def apply_random_drop(target: ChaosTarget, toxicity: float = 0.3) -> None:
-    """Включает limit_data + slicer-toxic для data-corruption.
+    """Добавляет slicer-toxic в downstream: режет поток данных на части.
 
-    Эмулирует случайное обрезание/искажение payload путём slice-toxic
-    с малым average_size. ``toxicity`` определяет долю соединений.
+    TCP собирает поток заново, поэтому на уровне сокетов эффект — сегментация,
+    не искажение: соединение устанавливается и не рвётся. ``toxicity`` — доля
+    соединений, к которым применяется toxic.
 
     Args:
         target: Объект, возвращённый toxiproxy-фикстурой.
         toxicity: Вероятность toxic (0..1).
+
+    Raises:
+        pytest.skip.Exception: Если proxy недоступен (degraded mode).
+        httpx.HTTPError: Если toxiproxy отказал — тест падает, а не skip.
     """
     if target.proxy is None:
         pytest.skip(f"toxiproxy недоступен для {target.name}")
-    try:
-        target.proxy.add_toxic(
-            name=f"{target.name}-slicer",
-            type="slicer",
-            stream="downstream",
-            toxicity=toxicity,
-            attributes={"average_size": 64, "size_variation": 32, "delay": 0},
-        )
-    except Exception as exc:  # noqa: BLE001
-        pytest.skip(f"toxiproxy slicer failed: {exc}")
+    target.proxy.add_toxic(
+        name=f"{target.name}-slicer",
+        type="slicer",
+        stream="downstream",
+        toxicity=toxicity,
+        attributes={"average_size": 64, "size_variation": 32, "delay": 0},
+    )
 
 
 # ---------------------------------------------------------------------------
@@ -252,15 +314,16 @@ def _can_open_port(host: str, port: int, timeout: float = 0.5) -> bool:
 def _make_toxiproxy_target(
     name: str, upstream_host: str, upstream_port: int
 ) -> ChaosTarget:
-    """Поднимает Toxiproxy и создаёт proxy → upstream.
+    """Создаёт proxy → upstream и возвращает цель.
 
     Поддерживает два режима:
-    1. **Standalone toxiproxy** — через env ``TOXIPROXY_URL`` (CI).
+    1. **Standalone toxiproxy** — через env ``TOXIPROXY_URL`` (CI). Недоступный
+       адрес или отказ API — ``pytest.fail``.
     2. **Docker-контейнер** — запускает ``ghcr.io/shopify/toxiproxy:2.9.0``
        через ``testcontainers`` локально.
 
-    При отсутствии обоих — возвращает ``ChaosTarget`` с ``proxy=None``,
-    helper-функции сделают ``pytest.skip`` (warn-only режим).
+    Во втором режиме без Docker и testcontainers возвращает ``ChaosTarget`` с
+    ``proxy=None``, helper-функции делают ``pytest.skip``.
     """
     proxy_name = f"{name}_proxy"
     upstream = f"{upstream_host}:{upstream_port}"
@@ -278,13 +341,10 @@ def _make_toxiproxy_target(
     if toxiproxy_url:
         try:
             import httpx  # noqa: PLC0415
-        except ImportError:
-            logger.warning(
-                "TOXIPROXY_URL задан, но httpx не установлен — "
-                "chaos-фикстура %s вернёт degraded target.",
-                name,
-            )
-            return degraded
+        except ImportError as exc:
+            # Адрес задан явно (CI): без httpx проверку не выполнить — тест
+            # падает, а не пропускается.
+            pytest.fail(f"httpx не установлен при TOXIPROXY_URL={toxiproxy_url}: {exc}")
 
         try:
             client = httpx.Client(base_url=toxiproxy_url, timeout=5.0)
@@ -319,10 +379,10 @@ def _make_toxiproxy_target(
                 proxy=ProxyController(client, proxy_name, listen),
             )
         except Exception as exc:  # noqa: BLE001
-            logger.warning(
-                "Standalone toxiproxy (%s) failed для %s: %s", toxiproxy_url, name, exc
-            )
-            return degraded
+            # Адрес задан явно (CI): недоступный toxiproxy — падение теста.
+            # Возвращённая здесь цель без proxy превратила бы все проверки
+            # цепочки в skip, и набор остался бы зелёным.
+            pytest.fail(f"toxiproxy {toxiproxy_url} недоступен для {name}: {exc}")
 
     # Fallback: поднимаем Docker-контейнер через testcontainers
     try:
@@ -337,42 +397,45 @@ def _make_toxiproxy_target(
         return degraded
 
     try:
-        container = (
-            DockerContainer("ghcr.io/shopify/toxiproxy:2.9.0")
-            .with_exposed_ports(8474)
-            .with_command("-host=0.0.0.0")
-            .with_name(f"toxiproxy-{name}")
-        )
+        # Порт proxy внутри контейнера фиксирован и публикуется на хост:
+        # случайный порт (listen :0) снаружи недоступен. Upstream при этом —
+        # loopback самого контейнера, а не хоста.
+        listen_port = _DOCKER_PROXY_PORT
+        container = DockerContainer("ghcr.io/shopify/toxiproxy:2.9.0")
+        container.with_exposed_ports(8474, listen_port)
+        container.with_command("-host=0.0.0.0")
         container.start()
-        admin_host = container.get_container_host_ip()
-        admin_port = int(container.get_exposed_port(8474))
-        admin_url = f"http://{admin_host}:{admin_port}"
-        client = httpx.Client(base_url=admin_url, timeout=5.0)
-
-        resp = client.post(
-            "/proxies",
-            content=json.dumps(
-                {
-                    "name": proxy_name,
-                    "listen": "0.0.0.0:0",
-                    "upstream": upstream,
-                    "enabled": True,
-                }
-            ).encode(),
-        )
-        resp.raise_for_status()
-        proxy_data = resp.json()
-        listen = proxy_data["listen"]
-        proxy_port = int(listen.split(":")[-1])
-
-        return ChaosTarget(
-            name=name,
-            proxy_host=admin_host,
-            proxy_port=proxy_port,
-            upstream_host=upstream_host,
-            upstream_port=upstream_port,
-            proxy=ProxyController(client, proxy_name, listen),
-        )
+        try:
+            admin_host = container.get_container_host_ip()
+            admin_port = int(container.get_exposed_port(8474))
+            client = httpx.Client(
+                base_url=f"http://{admin_host}:{admin_port}", timeout=5.0
+            )
+            resp = client.post(
+                "/proxies",
+                content=json.dumps(
+                    {
+                        "name": proxy_name,
+                        "listen": f"0.0.0.0:{listen_port}",
+                        "upstream": upstream,
+                        "enabled": True,
+                    }
+                ).encode(),
+            )
+            resp.raise_for_status()
+            return ChaosTarget(
+                name=name,
+                proxy_host=admin_host,
+                proxy_port=int(container.get_exposed_port(listen_port)),
+                upstream_host=upstream_host,
+                upstream_port=upstream_port,
+                proxy=ProxyController(
+                    client, proxy_name, f"0.0.0.0:{listen_port}", container=container
+                ),
+            )
+        except Exception:
+            container.stop()
+            raise
     except Exception as exc:  # noqa: BLE001
         logger.warning("Toxiproxy bootstrap failed для %s: %s", name, exc)
         return degraded
@@ -380,82 +443,88 @@ def _make_toxiproxy_target(
 
 # ---------------------------------------------------------------------------
 # 11 toxiproxy-фикстур (1 на chain).
-# Все фикстуры module-scope для амортизации стоимости контейнеров.
+# Модульного scope — контейнер поднимается один раз на файл. Состояние proxy
+# сбрасывается до и после: toxics одного теста не действуют на следующие.
 # ---------------------------------------------------------------------------
+
+
+def _chain_target(name: str, upstream_port: int) -> Iterator[ChaosTarget]:
+    """Цель цепочки на ``127.0.0.1:<upstream_port>``; proxy в исходном состоянии.
+
+    Yields:
+        Цель с proxy (или без него в degraded режиме).
+    """
+    target = _make_toxiproxy_target(name, "127.0.0.1", upstream_port)
+    reset_proxy(target)
+    try:
+        yield target
+    finally:
+        reset_proxy(target)
+        if target.proxy is not None:
+            target.proxy.close()
 
 
 @pytest.fixture(scope="module")
 def toxiproxy_pg() -> Iterator[ChaosTarget]:
     """Toxiproxy перед PostgreSQL backend'ом."""
-    target = _make_toxiproxy_target("pg", "127.0.0.1", 5432)
-    yield target
+    yield from _chain_target("pg", 5432)
 
 
 @pytest.fixture(scope="module")
 def toxiproxy_redis() -> Iterator[ChaosTarget]:
     """Toxiproxy перед Redis backend'ом."""
-    target = _make_toxiproxy_target("redis", "127.0.0.1", 6379)
-    yield target
+    yield from _chain_target("redis", 6379)
 
 
 @pytest.fixture(scope="module")
 def toxiproxy_kafka() -> Iterator[ChaosTarget]:
     """Toxiproxy перед Kafka broker."""
-    target = _make_toxiproxy_target("kafka", "127.0.0.1", 9092)
-    yield target
+    yield from _chain_target("kafka", 9092)
 
 
 @pytest.fixture(scope="module")
 def toxiproxy_rabbitmq() -> Iterator[ChaosTarget]:
     """Toxiproxy перед RabbitMQ broker."""
-    target = _make_toxiproxy_target("rabbitmq", "127.0.0.1", 5672)
-    yield target
+    yield from _chain_target("rabbitmq", 5672)
 
 
 @pytest.fixture(scope="module")
 def toxiproxy_temporal() -> Iterator[ChaosTarget]:
     """Toxiproxy перед Temporal frontend."""
-    target = _make_toxiproxy_target("temporal", "127.0.0.1", 7233)
-    yield target
+    yield from _chain_target("temporal", 7233)
 
 
 @pytest.fixture(scope="module")
 def toxiproxy_clickhouse() -> Iterator[ChaosTarget]:
     """Toxiproxy перед ClickHouse native protocol."""
-    target = _make_toxiproxy_target("clickhouse", "127.0.0.1", 9000)
-    yield target
+    yield from _chain_target("clickhouse", 9000)
 
 
 @pytest.fixture(scope="module")
 def toxiproxy_vault() -> Iterator[ChaosTarget]:
     """Toxiproxy перед HashiCorp Vault."""
-    target = _make_toxiproxy_target("vault", "127.0.0.1", 8200)
-    yield target
+    yield from _chain_target("vault", 8200)
 
 
 @pytest.fixture(scope="module")
 def toxiproxy_s3() -> Iterator[ChaosTarget]:
     """Toxiproxy перед S3-совместимым хранилищем (MinIO)."""
-    target = _make_toxiproxy_target("s3", "127.0.0.1", 9001)
-    yield target
+    yield from _chain_target("s3", 9001)
 
 
 @pytest.fixture(scope="module")
 def toxiproxy_graylog() -> Iterator[ChaosTarget]:
     """Toxiproxy перед Graylog GELF input."""
-    target = _make_toxiproxy_target("graylog", "127.0.0.1", 12201)
-    yield target
+    yield from _chain_target("graylog", 12201)
 
 
 @pytest.fixture(scope="module")
 def toxiproxy_es() -> Iterator[ChaosTarget]:
     """Toxiproxy перед Elasticsearch HTTP."""
-    target = _make_toxiproxy_target("es", "127.0.0.1", 9200)
-    yield target
+    yield from _chain_target("es", 9200)
 
 
 @pytest.fixture(scope="module")
 def toxiproxy_nats() -> Iterator[ChaosTarget]:
     """Toxiproxy перед NATS."""
-    target = _make_toxiproxy_target("nats", "127.0.0.1", 4222)
-    yield target
+    yield from _chain_target("nats", 4222)

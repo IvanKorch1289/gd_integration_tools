@@ -1,9 +1,9 @@
 """Pytest-конфигурация chaos-suite.
 
-Подключает фикстуры из ``testkit/chaos_fixtures.py`` и применяет общие
-маркеры. Также пропускает все тесты в окружении, где переменная
-``ENABLE_CHAOS_TESTS`` явно установлена в ``0`` (например, локальный
-быстрый pytest run).
+Ставит всем тестам каталога маркеры ``chaos`` и ``requires_toxiproxy`` и
+пропускает их, когда ``ENABLE_CHAOS_TESTS=0`` (например, локальный быстрый
+прогон). Фикстуры целей подключает плагин ``testkit.pytest_plugin``; здесь они
+не импортируются.
 """
 
 from __future__ import annotations
@@ -11,9 +11,6 @@ from __future__ import annotations
 import os
 
 import pytest
-
-# Импорт фикстур: pytest автоматически их зарегистрирует благодаря
-# conftest-механизму.
 
 
 def pytest_collection_modifyitems(
