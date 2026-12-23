@@ -367,21 +367,21 @@
     "annotation": "str | None",
     "arg": "tenant_id",
     "file": "src/backend/dsl/portal/builder_facade.py",
-    "line": 154,
+    "line": 150,
     "qualified_name": "get_ai_cost_snapshot"
   },
   {
     "annotation": "str | None",
     "arg": "tenant_id",
     "file": "src/backend/dsl/portal/builder_facade.py",
-    "line": 207,
+    "line": 203,
     "qualified_name": "get_saga_stats"
   },
   {
     "annotation": "str | None",
     "arg": "tenant_id",
     "file": "src/backend/dsl/builders/ai_rpa/rpa.py",
-    "line": 408,
+    "line": 420,
     "qualified_name": "RPAMixin.rag_ingest"
   },
   {
