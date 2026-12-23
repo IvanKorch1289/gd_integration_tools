@@ -267,7 +267,7 @@ jobs:
           echo "attestation=${IMAGE_REF}@${DIGEST}" >> "$GITHUB_OUTPUT"
 
       - name: Required workflows on this SHA
-        # Условие READY_RC «7 обязательных workflow зелёные на одном SHA»
+        # Условие READY_RC «обязательные workflow зелёные на одном SHA»
         # проверял только release-gate.yml (push в master, pull_request,
         # merge_group) — на тег релиза он не запускается, и release-job мог
         # подписать READY_RC при красных lint/test/security/image на том же
@@ -294,6 +294,7 @@ jobs:
             "sbom.yml"
             "stubs-drift.yml"
             "image.yml"
+            "integration-services.yml"
           )
           python3 tools/checks/release_gate_check.py \
             --repo "${REPO}" \

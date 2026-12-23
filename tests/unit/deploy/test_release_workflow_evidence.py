@@ -371,7 +371,7 @@ def test_ci_release_evidence_step_env_matches_conftest() -> None:
     )
 
 
-# ── Условие READY_RC «7 обязательных workflow зелёные на одном SHA» ──────
+# ── Условие READY_RC «обязательные workflow зелёные на одном SHA» ────────
 
 #: Массив ``REQUIRED=( "lint.yml" ... )`` в скрипте шага.
 _REQUIRED_RE = re.compile(r"REQUIRED=\(([^)]*)\)", re.S)
@@ -447,7 +447,7 @@ def test_required_list_matches_release_gate_workflow(workflow: dict[str, Any]) -
     assert gate_runs, "в release-gate.yml нет вызова release_gate_check.py"
     release = _required_list(str(_step(workflow, _REQUIRED_STEP)["run"]))
     assert release == _required_list(gate_runs[0])
-    assert len(release) == 7
+    assert len(release) == 8
     for name in release:
         assert (PROJECT_ROOT / ".github" / "workflows" / name).is_file(), name
 
