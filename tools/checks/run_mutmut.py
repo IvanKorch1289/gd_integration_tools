@@ -27,61 +27,78 @@ from __future__ import annotations
 
 import os
 import shutil
+import stat
 import subprocess
 import sys
 from pathlib import Path
 
+#: Заплатки к установленному mutmut: файл в пакете, искомая строка, замена,
+#: метка. На чужой версии mutmut искомой строки нет — заплатка не применяется.
+_MUTMUT_PATCHES: tuple[tuple[str, str, str, str], ...] = (
+    (
+        "__main__.py",
+        # Убрать assert на src. в record_trampoline_hit.
+        'assert not name.startswith("src."), "Failed trampoline hit. Module name '
+        'starts with `src.`, which is invalid"',
+        "pass  # src. assertion removed for gd_integration_tools (src is real package name)",
+        "src. assertion",
+    ),
+    (
+        "__main__.py",
+        # pytest 9 убрал приватный атрибут Function._nodeid, а mutmut 3.7.0 читает
+        # его в teardown каждого теста: сборка тестов падает с AttributeError, счёт
+        # мутантов не собирается. Публичный nodeid — та же строка.
+        'strip_prefix(item._nodeid, prefix="mutants/")',
+        'strip_prefix(item.nodeid, prefix="mutants/")',
+        "pytest 9: item.nodeid",
+    ),
+    (
+        "utils/format_utils.py",
+        # Не отбрасывать src. из module_name в get_mutant_name.
+        '    module_name = strip_prefix(module_name, prefix="src.")\n',
+        "    # gd_integration_tools: src. is the actual package name, not a directory prefix.\n"
+        '    # module_name = strip_prefix(module_name, prefix="src.")\n',
+        "src. strip",
+    ),
+)
+
+
+def _mutmut_package() -> Path:
+    """Каталог пакета ``mutmut`` в окружении текущего интерпретатора."""
+    return (
+        Path(sys.executable).parent.parent
+        / "lib"
+        / f"python{sys.version_info.major}.{sys.version_info.minor}"
+        / "site-packages"
+        / "mutmut"
+    )
+
+
+def _replace_file(target: Path, content: str) -> None:
+    """Подменить файл новым inode, сохранив права доступа.
+
+    Файлы venv — жёсткие ссылки на распакованный wheel в кэше uv. Запись «на
+    месте» меняет общий inode: заплатка попадает в кэш и во все остальные
+    окружения, включая созданные позже. Временный файл с ``os.replace``
+    подменяет только эту ссылку.
+    """
+    mode = stat.S_IMODE(target.stat().st_mode)
+    tmp = target.with_name(f"{target.name}.gd-patch-tmp")
+    tmp.write_text(content, encoding="utf-8")
+    os.chmod(tmp, mode)
+    os.replace(tmp, target)
+
 
 def _patch_mutmut() -> None:
-    """Idempotent patch mutmut в venv для поддержки пакета ``src``."""
-    venv = Path(sys.executable).parent.parent
-    main_py = (
-        venv
-        / "lib"
-        / f"python{sys.version_info.major}.{sys.version_info.minor}"
-        / "site-packages"
-        / "mutmut"
-        / "__main__.py"
-    )
-    format_utils_py = (
-        venv
-        / "lib"
-        / f"python{sys.version_info.major}.{sys.version_info.minor}"
-        / "site-packages"
-        / "mutmut"
-        / "utils"
-        / "format_utils.py"
-    )
-
-    # Patch 1: убрать assert на src. в record_trampoline_hit
-    if main_py.exists():
-        content = main_py.read_text()
-        old = 'assert not name.startswith("src."), "Failed trampoline hit. Module name starts with `src.`, which is invalid"'
-        new = "pass  # src. assertion removed for gd_integration_tools (src is real package name)"
+    """Idempotent patch mutmut в venv: поддержка пакета ``src`` и pytest 9."""
+    for relative, old, new, label in _MUTMUT_PATCHES:
+        target = _mutmut_package() / relative
+        if not target.exists():
+            continue
+        content = target.read_text(encoding="utf-8")
         if old in content:
-            main_py.write_text(content.replace(old, new))
-            print("[run_mutmut] Patched mutmut/__main__.py (src. assertion)")
-
-    # Patch 3: pytest 9 убрал приватный атрибут Function._nodeid, а mutmut 3.7.0
-    # читает его в teardown каждого теста — на pytest 9 сборка тестов падает
-    # с AttributeError и счёт мутантов не собирается. Публичный nodeid — та же
-    # строка.
-    if main_py.exists():
-        content = main_py.read_text()
-        old = 'strip_prefix(item._nodeid, prefix="mutants/")'
-        new = 'strip_prefix(item.nodeid, prefix="mutants/")'
-        if old in content:
-            main_py.write_text(content.replace(old, new))
-            print("[run_mutmut] Patched mutmut/__main__.py (pytest 9: item.nodeid)")
-
-    # Patch 2: не отбрасывать src. из module_name в get_mutant_name
-    if format_utils_py.exists():
-        content = format_utils_py.read_text()
-        old = '    module_name = strip_prefix(module_name, prefix="src.")\n'
-        new = '    # gd_integration_tools: src. is the actual package name, not a directory prefix.\n    # module_name = strip_prefix(module_name, prefix="src.")\n'
-        if old in content:
-            format_utils_py.write_text(content.replace(old, new))
-            print("[run_mutmut] Patched mutmut/utils/format_utils.py (src. strip)")
+            _replace_file(target, content.replace(old, new))
+            print(f"[run_mutmut] Patched mutmut/{relative} ({label})")
 
 
 def _sync_mutants_assets() -> None:
