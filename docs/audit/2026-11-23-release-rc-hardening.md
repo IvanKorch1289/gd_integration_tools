@@ -4095,6 +4095,44 @@ perf-baseline.
   (``venv-sbom``, ``venv-perf``) и scratch-репозиторий для mike; перечислены
   владельцу, не удалены.
 
+### Гейт необязательных tenant_id параметров подключён к CI; фикстура PostgreSQL не ругается на закрытый loop (2026-12-23)
+
+Ветка ``ci/optional-tenant-gate``: ``0c1178bf3``, ``55b346ee6``, ``8106df396``.
+
+**Гейт не вызывался в CI.** ``tools/checks/check_no_new_optional_tenant.py``
+(ADR-0345: запрет новых optional-параметров ``tenant_id`` в public API)
+существовал с baseline (127 параметров), но не вызывался ни в одном workflow,
+ни в Makefile. Без ``--strict`` гейт печатает новую находку и возвращает 0 —
+подключение «как есть» было бы декларативным. Шаг добавлен в job ``lint`` с
+``--strict``; на текущем коде — exit 0 (baseline 127 = current 127),
+отслеживаемый baseline не изменяется.
+
+**По независимому ревью (MAJOR = 0, MINOR = 1).** Тест подключения к CI
+разбирает ``lint.yml`` как YAML и проверяет весь шаг: нет ``|| true``, нет
+``continue-on-error``, вызов с ``--strict``. По наблюдению ревьюера гейт
+усилен: в ``--strict`` отсутствующий baseline — провал (exit 1), а не
+молчаливая запись новой базы сравнения; без ``--strict`` прежнее поведение
+(первый запуск создаёт baseline). Тест ``test_strict_gate_fails_without_baseline``
+прячет baseline и восстанавливает его в ``finally``. Не различаются
+«baseline отсутствует» и «baseline повреждён» — оба дают провал с текстом
+об отсутствии.
+
+**Session-фикстура PostgreSQL.** ``pg_engine_with_alembic`` живёт дольше event
+loop'ов тестов; teardown вызывал ``engine.dispose()`` с закрытием соединений
+пула, привязанных к уже закрытому loop, — при падении теста к реальной ошибке
+добавлялся ``RuntimeError: Event loop is closed``. Воспроизведено на
+``test_snapshot_api_version_pg.py`` на схеме без выравнивающей миграции: до —
+две ошибки, после ``dispose(close=False)`` — только реальная
+``UndefinedColumnError``. Соединения старого пула закрывает сборщик мусора
+вместе с контейнером.
+
+Прогоны: ``test_check_no_new_optional_tenant.py`` — 11 passed до усиления,
+12 после; ``test_ci_workflow_integrity.py`` — 11,
+``test_ci_workflow_failure_modes.py`` — 13, ``test_release_workflow_evidence.py``
+— 22, ``test_object_authorization_gate_ci_honesty.py`` — 3 passed и
+1 xfailed (предсуществующий); рэтчет D281 — 30 passed; ``lint.yml`` —
+валидный YAML. Повторное ревью: MAJOR = 0, MINOR = 0.
+
 ### Мутационный гейт на pytest 9, воспроизведение расхождения схемы, разбор блокировки Redis (2026-12-23)
 
 Ветка ``fix/mutmut-pytest9`` (код — ``735cc0c5d``; вершина — коммит этой
