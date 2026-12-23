@@ -23,16 +23,26 @@ jobs:
   chaos-suite:
     runs-on: ubuntu-latest
     timeout-minutes: 25
-    services:
-      toxiproxy:
-        image: ghcr.io/shopify/toxiproxy:2.9.0
-        ports:
-          - 8474:8474
-        options: --health-cmd "wget -q -O - http://localhost:8474/version || exit 1" --health-interval=10s --health-timeout=5s --health-retries=5
 
     steps:
       - name: Checkout
         uses: actions/checkout@v4
+
+      - name: Start toxiproxy
+        # Сеть хоста: тесты подключаются к портам proxy, которые toxiproxy
+        # выбирает динамически. У service-контейнера опубликован только API-порт.
+        run: |
+          docker run -d --rm --name toxiproxy --network host \
+            ghcr.io/shopify/toxiproxy:2.9.0
+          for _ in $(seq 1 30); do
+            curl -fsS -m 2 http://localhost:8474/version && break
+            sleep 1
+          done
+          curl -fsS -m 2 http://localhost:8474/version
+
+      - name: Stop toxiproxy
+        if: always()
+        run: docker rm -f toxiproxy || true
 
       - name: Setup Python 3.14
         uses: actions/setup-python@v6
@@ -44,12 +54,6 @@ jobs:
         with:
           enable-cache: true
           cache-dependency-glob: "uv.lock"
-
-      - name: Cache Docker images
-        uses: actions/cache@v6
-        with:
-          path: /tmp/.docker-cache
-          key: chaos-docker-${{ runner.os }}-toxiproxy-2.9.0
 
       - name: Sync deps
         run: uv sync --locked --extra dev-light --extra testkit
@@ -77,12 +81,17 @@ jobs:
             const fs = require('fs');
             if (!fs.existsSync('chaos-results.xml')) return;
             const xml = fs.readFileSync('chaos-results.xml', 'utf8');
-            const m = xml.match(/<testsuite[^>]*tests="(\d+)"[^>]*failures="(\d+)"[^>]*/);
-            if (!m) return;
-            const [, total, failures] = m;
-            const ok = failures === '0';
+            // Атрибуты testsuite ищутся по отдельности: их порядок в отчёте
+            // pytest — errors, failures, skipped, tests.
+            const suite = xml.match(/<testsuite\s[^>]*>/);
+            if (!suite) return;
+            const attr = (name) => suite[0].match(new RegExp(`${name}="(\\d+)"`))?.[1];
+            const total = attr('tests');
+            if (!total) return;
+            const failures = Number(attr('failures') ?? 0) + Number(attr('errors') ?? 0);
+            const ok = failures === 0;
             const body = [
-              '## chaos × 33',
+              '## chaos',
               ok ? `✅ ${total}/${total} passed` : `❌ ${failures}/${total} failed`,
             ].join('\n');
             await github.rest.issues.createComment({
