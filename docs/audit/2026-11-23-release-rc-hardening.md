@@ -4207,3 +4207,76 @@ Redis ведёт себя по-разному: отказ соединения �
 между инстансами; отдельно — лок не получен за 60 с: предупреждение и выход с
 кодом 0 без миграций. Вынесено владельцу как решение 17 (рекомендация —
 fail-closed).
+
+### Схема PostgreSQL выровнена с моделями: запись пользователя на PostgreSQL была сломана (2026-12-23)
+
+Ветка ``fix/pg-schema-alignment``: ``8b1106da5``, ``a0e6b81cc``, ``0e7559868``,
+``ce1724d22``, ``b0f5bcc4e``. CI-15 закрыт.
+
+**Что оказалось на самом деле.** Воспроизведение из предыдущего раздела видело
+два расхождения, потому что метаданные миграций были неполными — по двум
+причинам сразу:
+
+1. ``load_plugin_manifests_for_migrations`` сканировал только прямых потомков
+   ``extensions/``, а манифесты ``orders``, ``users``, ``files``, ``orderkinds``
+   лежат на уровень глубже (``extensions/core_entities/<name>/plugin.toml``).
+   На диске 12 манифестов, находилось 8. Модели четырёх tenant-таблиц с данными
+   пользователей не попадали в целевые метаданные.
+2. Встроенное в ``env.py`` обнаружение искало манифесты в ``src/extensions`` —
+   каталога с таким путём нет.
+
+**Что это значит на PostgreSQL.** SQLAlchemy-Continuum строит таблицу версий по
+текущим колонкам родителя. После появления ``tenant_id`` у родителя модель
+версии получила ``tenant_id`` и ``tenant_id_mod``, а миграции добавляли колонку
+только родителям. На контейнере после всех миграций: ``User(...)``;
+``session.commit()`` → ``psycopg.errors.UndefinedColumn: column "tenant_id" of
+relation "users_version" does not exist``. То же ждало заказ, файл и справочник.
+В ``dev_light`` невидимо: схема строится по моделям через ``create_all``. При
+этом на ``master`` ``alembic upgrade head`` на SQLite падал на seed справочника
+(``no such table: orderkinds``): ``create_all`` этих таблиц не видел.
+
+**Правки.**
+
+- ``8b1106da5`` — поиск манифестов рекурсивный, как в ``PluginLoader``
+  (8 → 12); тест на вложенный плагин.
+- ``a0e6b81cc``, ``0e7559868`` — ``load_target_metadata()`` в
+  ``target_metadata.py`` (корень репозитория считается от расположения модуля,
+  мапперы настраиваются там же); ``env.py`` почищен от шаблонных комментариев,
+  логика функций сверена по AST.
+- ``ce1724d22`` — миграция ``9a761d1f1695``: ``dsl_snapshots.updated_at``;
+  колонки lease и ``attempts`` у ``scheduler_run_history``; таблица
+  ``scheduler_run_history_version``; ``tenant_id`` и ``tenant_id_mod`` в четырёх
+  таблицах версий; индексы Continuum (``ix_<table>_pk_transaction_id``,
+  ``ix_<table>_pk_validity``, ``ix_<table>_tenant_id``); уникальность
+  ``orderfiles (order_id, file_id)``; RLS на таблицах версий — политика
+  родительских таблиц. Существующим строкам версий присваивается
+  ``tenant_id = 'default'``, как родительским строкам при появлении колонки.
+  Таблицы версий входят в ``TENANT_TABLES`` (9 → 13); RLS-миграция пропускает
+  их до появления колонки (``RLS_DEFERRED_TABLES``), иначе создание политики
+  падает на свежей базе. ``scheduler_run_history_version`` явно исключена из
+  RLS вместе с родителем.
+- ``b0f5bcc4e`` — гейт ``tests/integration/test_schema_matches_models_pg.py``:
+  контейнер, ``upgrade head``, направление «модель → база».
+
+**Доказательство** (контейнер ``postgres:16-alpine``, временный Redis).
+
+| Проверка | Результат |
+|---|---|
+| Гейт «модель → база» до миграции | 7 расхождений: ``dsl_snapshots.updated_at``; 3 колонки ``scheduler_run_history``; нет ``scheduler_run_history_version``; в 4 таблицах версий — ``tenant_id``, ``tenant_id_mod`` |
+| После ``upgrade head`` | 0 |
+| ``downgrade -1``, затем снова ``upgrade head`` | 7, затем 0 |
+| ORM ``INSERT`` + ``UPDATE``: ``User``, ``Order``, ``File``, ``OrderKind`` | проходят; в ``users_version`` 2 строки |
+| Строка версии, вставленная до миграции | ``tenant_id = 'default'`` после миграции |
+| Роль без прав суперпользователя, ``app.tenant_id`` = ``default`` / ``t1`` / ``t9`` / пусто | видимых строк версий 3 / 1 / 0 / 0 |
+| ``alembic revision --autogenerate`` после миграции | добавить или изменить нечего; 23 операции «удалить» — объекты без моделей (решение 19) |
+| SQLite, ``alembic upgrade head`` | ``master`` — exit 1 (``no such table: orderkinds``); ветка — exit 0, 22 таблицы, seed — 4 строки |
+| ``test_alembic_pg_upgrade.py``, ``test_snapshot_api_version_pg.py``, гейт, ``test_rls_all_tenant_tables.py`` (17), ``test_models_discovery.py`` (10), ``test_tenant_guard_adr0393.py`` и ``…adr0417.py`` (20 + 20), ``test_seed_migration_focused.py`` (15), ``check_alembic_migrations.py`` | все passed |
+| mypy (6 изменённых модулей ``src``), ruff, docstring-гейт, рэтчет D281 | чисто |
+
+**Ограничения.** RLS на таблицах версий меняет политику доступа к истории
+строк — вынесено владельцу как решение 18. ORM-запись выполнялась от имени
+суперпользователя тестового контейнера (RLS родителя на него не действует);
+под непривилегированной ролью проверено только чтение истории. Индексы
+создаются обычным ``CREATE INDEX`` — на время построения запись в таблицу
+версий блокируется. Тесты mypy в CI не покрывают (гейт проверяет только
+``src``); для тестового файла гейта проверки типов нет.
