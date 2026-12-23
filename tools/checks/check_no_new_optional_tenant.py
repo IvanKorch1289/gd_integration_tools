@@ -199,7 +199,7 @@ def _read_baseline() -> list[dict] | None:
         return None
     try:
         return json.loads(BASELINE_PATH.read_text(encoding="utf-8"))
-    except (OSError, json.JSONDecodeError):
+    except OSError, json.JSONDecodeError:
         return None
 
 
@@ -244,6 +244,15 @@ def main(argv: list[str] | None = None) -> int:
         return 0
 
     if baseline is None:
+        if args.strict:
+            # Строгий режим — барьер: без базы сравнения он не отличит новое
+            # нарушение от существующего, поэтому не создаёт baseline сам.
+            sys.stdout.write(
+                "❌ Baseline отсутствует: "
+                f"{BASELINE_PATH.relative_to(PROJECT_ROOT)}. Строгий режим не "
+                "создаёт базу сравнения — запустите без --strict.\n"
+            )
+            return 1
         # First run — establish baseline.
         _write_baseline(current)
         sys.stdout.write(

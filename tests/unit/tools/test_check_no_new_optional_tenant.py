@@ -314,20 +314,48 @@ def test_json_output_schema() -> None:
     assert data["status"] in ("PASS", "FAIL")
 
 
+def test_strict_gate_fails_without_baseline() -> None:
+    """Без baseline строгий режим падает, а не создаёт базу сравнения молча."""
+    hidden = BASELINE_PATH.with_name(BASELINE_PATH.name + ".hidden")
+    BASELINE_PATH.rename(hidden)
+    try:
+        result = _run_gate(["--strict"])
+        created = BASELINE_PATH.exists()
+    finally:
+        if BASELINE_PATH.exists():
+            BASELINE_PATH.unlink()
+        hidden.rename(BASELINE_PATH)
+
+    assert result.returncode == 1, result.stdout
+    assert not created, "--strict не должен создавать baseline"
+    assert "Baseline отсутствует" in result.stdout
+
+
 def test_ci_runs_gate_strict_and_does_not_swallow_failure() -> None:
-    """lint.yml вызывает гейт с --strict и не заворачивает в ``|| true``.
+    """lint.yml вызывает гейт с --strict; провал шага ничем не подавляется.
 
     Без ``--strict`` гейт печатает новую находку и возвращает 0: шаг CI
-    оставался бы зелёным при появлении optional tenant_id параметра.
+    оставался бы зелёным при появлении optional tenant_id параметра. Провал
+    шага подавляют также ``|| true`` и ``continue-on-error``.
+
     """
-    workflow = PROJECT_ROOT / ".github" / "workflows" / "lint.yml"
-    calls = [
-        line.strip()
-        for line in workflow.read_text(encoding="utf-8").splitlines()
-        if _GATE in line and "run:" in line
+    import yaml
+
+    workflow = (PROJECT_ROOT / ".github" / "workflows" / "lint.yml").read_text(
+        encoding="utf-8"
+    )
+    steps = [
+        step
+        for job in yaml.safe_load(workflow)["jobs"].values()
+        for step in job.get("steps", [])
+        if _GATE in str(step.get("run", ""))
     ]
 
-    assert calls, "вызов гейта не найден в lint.yml"
-    for line in calls:
-        assert "|| true" not in line, f"провал гейта подавляется: {line}"
-        assert "--strict" in line, f"без --strict гейт возвращает 0 при находке: {line}"
+    assert steps, "вызов гейта не найден в lint.yml"
+    for step in steps:
+        run = str(step["run"])
+        assert "|| true" not in run, f"провал гейта подавляется: {run}"
+        assert "--strict" in run, f"без --strict гейт возвращает 0 при находке: {run}"
+        assert not step.get("continue-on-error"), (
+            f"провал шага не влияет на job: {step.get('name')}"
+        )
