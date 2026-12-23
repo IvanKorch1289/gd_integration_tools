@@ -1,0 +1,55 @@
+"""Метаданные целевой схемы для миграций: модели ядра и модели плагинов.
+
+Единственный источник метаданных для автогенерации (``env.py``) и для
+проверки того, что схема, собранная миграциями, не отстаёт от моделей.
+"""
+
+from __future__ import annotations
+
+import importlib
+from pathlib import Path
+
+from sqlalchemy import MetaData
+from sqlalchemy.orm import configure_mappers
+
+from src.backend.core.domain.models.base import metadata
+from src.backend.core.logging import get_logger
+
+_logger = get_logger("alembic.env")
+
+# Корень репозитория (в образе — корень ``/app``): каталог ``extensions`` лежит
+# рядом с ``src/``. От этого файла вверх: ``migrations`` → ``database`` →
+# ``infrastructure`` → ``backend`` → ``src`` → корень. По несуществующему пути
+# обнаружение ничего не находит, и модели плагинов не попадают в metadata.
+_REPO_ROOT = Path(__file__).resolve().parents[5]
+
+
+def load_target_metadata() -> MetaData:
+    """Вернуть метаданные моделей ядра и моделей плагинов.
+
+    Модели ядра регистрируются в ``metadata`` импортом
+    ``src.backend.core.domain.models.base`` при загрузке этого модуля.
+    Модели плагинов импортируются по манифестам ``extensions/**/plugin.toml``
+    (``models_module``); плагины без ORM-моделей пропускаются. Мапперы
+    настраиваются здесь же: таблицы версий SQLAlchemy-Continuum появляются
+    в ``metadata`` только при настройке.
+    """
+    from src.backend.services.plugins.loader import load_plugin_manifests_for_migrations
+
+    try:
+        manifests = load_plugin_manifests_for_migrations(_REPO_ROOT / "extensions")
+        for manifest in manifests:
+            for module_path in manifest.manifest.models_module:
+                try:
+                    importlib.import_module(module_path)
+                except ImportError as exc:
+                    _logger.warning(
+                        "models_module %s для плагина %s недоступен: %s",
+                        module_path,
+                        manifest.manifest.name,
+                        exc,
+                    )
+    except Exception as exc:  # noqa: BLE001 — обнаружение плагинов не должно ломать миграции
+        _logger.debug("plugin models auto-discovery failed: %s", exc)
+    configure_mappers()
+    return metadata
