@@ -131,6 +131,7 @@
     "infrastructure/workflow/pg_runner_internals.py",
     "infrastructure/workflow/worker_runtime.py",
     "plugins/composition/lifecycle.py",
+    "plugins/composition/lifecycle/signals.py",
     "plugins/composition/setup_infra.py",
     "services/.../hitl/service.py",
     "services/admin/sso.py",
