@@ -23,7 +23,10 @@ import json
 import shutil
 import subprocess
 import sys
+from collections.abc import Iterator
 from pathlib import Path
+
+import pytest
 
 PROJECT_ROOT = Path(__file__).resolve().parents[3]
 BASELINE_PATH = PROJECT_ROOT / ".baselines" / "optional_tenant_baseline.json"
@@ -46,8 +49,29 @@ def _run_gate_json() -> dict:
     return json.loads(result.stdout)
 
 
-def _add_finding_and_restore() -> bool:
-    """Добавляет NEW optional tenant_id, runs --strict, restores."""
+@pytest.fixture(scope="module", autouse=True)
+def _baseline_unchanged() -> Iterator[None]:
+    """Набор не оставляет следов: baseline после всех тестов побайтово тот же.
+
+    ``--strict`` и запуск без аргументов baseline не пишут. Тестам, которым
+    нужен временный контракт в baseline, обновлять его через
+    ``--update-baseline`` и возвращать исходное содержимое в ``finally`` —
+    перегенерация вписывает в файл текущие номера строк и оставляет рабочее
+    дерево изменённым.
+    """
+    before = BASELINE_PATH.read_bytes()
+    yield
+    assert BASELINE_PATH.read_bytes() == before, (
+        "тест изменил .baselines/optional_tenant_baseline.json: "
+        "восстановите исходное содержимое в finally"
+    )
+
+
+def _strict_exit_code_with_new_optional_tenant() -> int:
+    """Код возврата ``--strict`` при добавленном NEW optional tenant_id.
+
+    ``--strict`` baseline не пишет — убирается только временный модуль.
+    """
     test_dir = PROJECT_ROOT / "src" / "backend" / "_test_optional_tenant_gate"
     test_file = test_dir / "violation.py"
     try:
@@ -60,14 +84,12 @@ def _add_finding_and_restore() -> bool:
         result = _run_gate(["--strict"])
         return result.returncode
     finally:
-        # Cleanup + restore baseline.
         if test_file.exists():
             test_file.unlink()
         # Каталог мог остаться с __pycache__ (гейт импортирует временный
         # модуль) — rmdir() на таком каталоге падает с OSError(39).
         if test_dir.exists():
             shutil.rmtree(test_dir, ignore_errors=True)
-        _run_gate(["--update-baseline"])
 
 
 # ---------------------------------------------------------------------------
@@ -226,7 +248,7 @@ def test_baseline_entries_use_line_free_identity() -> None:
 
 def test_strict_gate_detects_new_optional_tenant() -> None:
     """--strict FAILs при NEW optional tenant_id параметре."""
-    exit_code = _add_finding_and_restore()
+    exit_code = _strict_exit_code_with_new_optional_tenant()
     assert exit_code == 1, (
         f"--strict должен FAIL при new optional tenant_id параметре. "
         f"Got exit_code={exit_code}."
