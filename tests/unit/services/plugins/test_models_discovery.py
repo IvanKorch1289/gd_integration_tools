@@ -6,6 +6,7 @@ Coverage:
 - Multiple valid manifests → returned in sorted order
 - Invalid TOML → logged warning, skipped (partial discovery)
 - Manifest without models_module → returned (caller filters)
+- Plugin nested in a group directory (core_entities/<name>) → returned
 """
 
 from __future__ import annotations
@@ -100,6 +101,31 @@ class TestLoadPluginManifestsForMigrations:
         pkg.mkdir()
         (pkg / "README.md").write_text("# nope", encoding="utf-8")
         assert load_plugin_manifests_for_migrations(tmp_path) == []
+
+    def test_nested_plugin_discovered(self, tmp_path: Path) -> None:
+        """Плагин, вложенный в групповой каталог (``core_entities/<name>``),
+        обнаруживается так же, как плагин верхнего уровня.
+        """
+        nested = tmp_path / "core_entities" / "orders"
+        nested.mkdir(parents=True)
+        (nested / "plugin.toml").write_text(
+            textwrap.dedent(
+                """
+                name = "orders"
+                version = "1.0.0"
+                requires_core = ">=0.2,<0.3"
+                entry_class = "ext.orders.Plugin"
+                models_module = ["ext.orders.domain.models"]
+                """
+            ),
+            encoding="utf-8",
+        )
+        _write_plugin(tmp_path, name="alpha")
+
+        results = load_plugin_manifests_for_migrations(tmp_path)
+
+        assert [r.manifest.name for r in results] == ["alpha", "orders"]
+        assert results[1].manifest_path == nested / "plugin.toml"
 
 
 @pytest.mark.parametrize(

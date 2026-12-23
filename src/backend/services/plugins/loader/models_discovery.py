@@ -18,11 +18,8 @@
     * Parse-failures (битый TOML, schema violation) логируются и пропускаются
       — partial discovery для миграций безопаснее, чем hard-fail.
 
-Backward compat:
     Плагины без ``models_module = [...]`` в манифесте участвуют в discovery,
-    но не вносят путей в итоговый список — это эквивалентно
-    прежним hardcoded-импортам для core_entities/* (которые мы
-    перенесём в plugin.toml в этом же цикле).
+    но не вносят путей в итоговый список.
 """
 
 from __future__ import annotations
@@ -59,12 +56,16 @@ def load_plugin_manifests_for_migrations(
             с in-tree плагинами).
 
     Returns:
-        Список :class:`ManifestWithPath` в discovery-порядке (sorted по
-        имени каталога для детерминизма). Parse-failures логируются
-        как warning и пропускаются — env.py получит partial список
-        и продолжит работу.
+        Список :class:`ManifestWithPath` в порядке отсортированного пути к
+        манифесту (детерминизм). Parse-failures логируются как warning и
+        пропускаются — env.py получит partial список и продолжит работу.
 
     Note:
+        Манифесты ищутся рекурсивно, как в :class:`PluginLoader`: плагины
+        ``core_entities`` вложены на уровень глубже
+        (``extensions/core_entities/<name>/plugin.toml``). Поиск только по
+        прямым потомкам оставлял их модели вне метаданных миграций.
+
         Функция sync (не async) — Alembic env.py выполняется под
         ``asyncio.run`` / sync context, async-IO здесь излишен.
         Парсинг одного TOML-файла — disk-bound операция; обычно
@@ -78,10 +79,7 @@ def load_plugin_manifests_for_migrations(
         return []
 
     results: list[ManifestWithPath] = []
-    for child in sorted(extensions_dir.iterdir()):
-        manifest_path = child / "plugin.toml"
-        if not manifest_path.is_file():
-            continue
+    for manifest_path in sorted(extensions_dir.rglob("plugin.toml")):
         try:
             manifest = load_plugin_manifest(manifest_path)
         except PluginManifestError as exc:
