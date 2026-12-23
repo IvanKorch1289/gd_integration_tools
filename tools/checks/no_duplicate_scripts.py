@@ -16,7 +16,7 @@ from pathlib import Path
 
 
 def main() -> int:
-    repo = Path("/home/user/dev/gd_integration_tools")
+    repo = Path(__file__).resolve().parents[2]
     scripts_dir = repo / "scripts"
     tools_dir = repo / "tools"
 

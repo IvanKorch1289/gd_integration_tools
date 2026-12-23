@@ -9,6 +9,7 @@ from __future__ import annotations
 
 import os
 import sys
+from pathlib import Path
 
 # Repo root в sys.path для extensions/testkit
 _REPO_ROOT = os.path.dirname(
@@ -16,6 +17,9 @@ _REPO_ROOT = os.path.dirname(
 )
 if _REPO_ROOT not in sys.path:
     sys.path.insert(0, _REPO_ROOT)
+
+# Корень репозитория: тесты читают файлы по относительным путям и на раннере CI.
+REPO_ROOT = Path(_REPO_ROOT).resolve()
 
 # Eager imports чтобы избежать проблем с submodule lazy loading
 os.environ.setdefault("APP_PROFILE", " ")
@@ -136,7 +140,7 @@ def test_routes_feature_flag_present() -> bool:
     """P2-D8 (audit 2026-08-18): feature_flag step в routes/."""
     import re as _re
 
-    routes_dir = "/home/user/dev/gd_integration_tools/routes"
+    routes_dir = str(REPO_ROOT / "routes")
     routes_with_flag = []
     for root, _, files in os.walk(routes_dir):
         for f in files:
@@ -190,7 +194,7 @@ def test_layer_violations_zero_new() -> bool:
             [py, "tools/check_layers.py"],
             capture_output=True,
             text=True,
-            cwd="/home/user/dev/gd_integration_tools",
+            cwd=str(REPO_ROOT),
         )
         return result.returncode == 0 and "Нарушений: 0 новых" in result.stdout
     except Exception:
@@ -208,7 +212,7 @@ def test_bandit_strict_no_high() -> bool:
             [py, "-m", "bandit", "-r", "src/backend", "-lll", "-c", "pyproject.toml"],
             capture_output=True,
             text=True,
-            cwd="/home/user/dev/gd_integration_tools",
+            cwd=str(REPO_ROOT),
         )
         combined = (result.stdout or "") + (result.stderr or "")
         return "High: 0" in combined
@@ -220,7 +224,7 @@ def test_adr_index_current() -> bool:
     """ADR INDEX актуальный (212 files, header отражает count)."""
     import os
 
-    p = "/home/user/dev/gd_integration_tools/docs/adr/INDEX.md"
+    p = str(REPO_ROOT / "docs/adr/INDEX.md")
     if not os.path.exists(p):
         return False
     content = open(p, encoding="utf-8").read()
@@ -243,7 +247,7 @@ def test_per_layer_diagnostic_works() -> bool:
             [sys.executable, "tools/coverage/per_layer_diagnostic.py"],
             capture_output=True,
             text=True,
-            cwd="/home/user/dev/gd_integration_tools",
+            cwd=str(REPO_ROOT),
         )
         return result.returncode == 0
     except Exception:
@@ -253,7 +257,7 @@ def test_per_layer_diagnostic_works() -> bool:
 def test_layer_lint_allowlist_includes_core_lazy_proxies() -> bool:
     """Tools/check_layers.py содержит CORE_LAZY_PROXY_EXCEPTIONS."""
 
-    p = "/home/user/dev/gd_integration_tools/tools/check_layers.py"
+    p = str(REPO_ROOT / "tools/check_layers.py")
     content = open(p, encoding="utf-8").read()
     return (
         "CORE_LAZY_PROXY_EXCEPTIONS" in content
@@ -263,7 +267,7 @@ def test_layer_lint_allowlist_includes_core_lazy_proxies() -> bool:
 
 def test_ci_bandit_blocking_gate() -> bool:
     """Bandit job в .github/workflows/security.yml теперь blocking."""
-    p = "/home/user/dev/gd_integration_tools/.github/workflows/security.yml"
+    p = str(REPO_ROOT / ".github/workflows/security.yml")
     content = open(p, encoding="utf-8").read()
     # bandit job block: должно быть `continue-on-error: false` (или отсутствие)
     # между "name: Bandit" и следующим "name:" или концом секции.
@@ -294,7 +298,7 @@ def test_bandit_medium_count_trend() -> bool:
             ],
             capture_output=True,
             text=True,
-            cwd="/home/user/dev/gd_integration_tools",
+            cwd=str(REPO_ROOT),
             check=False,
         )
         # Bandit пишет progress (Working...) + JSON в stdout.
@@ -318,7 +322,7 @@ def test_bandit_medium_count_trend() -> bool:
 
 def test_defusedxml_in_pyproject() -> bool:
     """Defusedxml в pyproject.toml (B314 fix requirement)."""
-    p = "/home/user/dev/gd_integration_tools/pyproject.toml"
+    p = str(REPO_ROOT / "pyproject.toml")
     return "defusedxml" in open(p, encoding="utf-8").read()
 
 
@@ -339,7 +343,7 @@ def test_httpx_unified_transport_default_on() -> bool:
             ],
             capture_output=True,
             text=True,
-            cwd="/home/user/dev/gd_integration_tools",
+            cwd=str(REPO_ROOT),
         )
         return "OK" in result.stdout
     except Exception:
@@ -350,7 +354,7 @@ def test_bandit_config_b608_excluded() -> bool:
     """.bandit config excludes B608 (controlled-pattern)."""
     import os
 
-    p = "/home/user/dev/gd_integration_tools/.bandit"
+    p = str(REPO_ROOT / ".bandit")
     if not os.path.exists(p):
         return False
     content = open(p, encoding="utf-8").read()

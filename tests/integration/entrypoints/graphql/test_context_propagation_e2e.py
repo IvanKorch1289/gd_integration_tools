@@ -25,6 +25,7 @@ security.
 from __future__ import annotations
 
 import asyncio
+from pathlib import Path
 from unittest.mock import MagicMock
 
 from fastapi import Depends
@@ -34,6 +35,8 @@ from src.backend.core.auth import AuthContext, AuthMethod
 from src.backend.core.auth.auth_context_helpers import extract_user_permissions
 from src.backend.core.auth.auth_selector import require_auth
 from src.backend.entrypoints.graphql.schema import _graphql_context_getter
+
+REPO_ROOT = Path(__file__).resolve().parents[4]
 
 
 def _build_production_router(path: str = "/graphql") -> GraphQLRouter:
@@ -89,10 +92,9 @@ class TestSchemaSourceHasContextGetter:
     def test_schema_py_passes_context_getter(self) -> None:
         """schema.py содержит ``context_getter=_graphql_context_getter``."""
         import ast
-        from pathlib import Path
 
         src = Path(
-            "/home/user/dev/gd_integration_tools/src/backend/entrypoints/graphql/schema.py"
+            str(REPO_ROOT / "src/backend/entrypoints/graphql/schema.py")
         ).read_text()
         tree = ast.parse(src)
         found = False
@@ -117,10 +119,9 @@ class TestSchemaSourceHasContextGetter:
     def test_auto_schema_py_passes_context_getter(self) -> None:
         """auto_schema.py — тот же фикс через lazy import."""
         import ast
-        from pathlib import Path
 
         src = Path(
-            "/home/user/dev/gd_integration_tools/src/backend/entrypoints/graphql/auto_schema.py"
+            str(REPO_ROOT / "src/backend/entrypoints/graphql/auto_schema.py")
         ).read_text()
         assert "_graphql_context_getter" in src, (
             "auto_schema.py: НЕ упоминает _graphql_context_getter. "

@@ -105,13 +105,15 @@ async def test_breaker_registry_sentinel_url_format_valid() -> None:
 @pytest.mark.asyncio
 async def test_phase4_staging_runbook_prerequisites_documented() -> None:
     """Verify Phase 4 staging runbook documents all prerequisites."""
-    import os
+    from pathlib import Path
 
     runbook_path = (
-        "/home/user/dev/gd_integration_tools/docs/security/"
-        "S13_PHASE4_STAGING_ROLLOUT_RUNBOOK.md"
+        Path(__file__).resolve().parents[3]
+        / "docs"
+        / "security"
+        / "S13_PHASE4_STAGING_ROLLOUT_RUNBOOK.md"
     )
-    assert os.path.exists(runbook_path)
+    assert runbook_path.is_file()
 
     with open(runbook_path) as f:
         content = f.read()

@@ -30,7 +30,7 @@ from pathlib import Path
 
 import pytest
 
-REPO_ROOT = Path("/home/user/dev/gd_integration_tools")
+REPO_ROOT = Path(__file__).resolve().parents[6]
 
 
 def _read(rel_path: str) -> str:
