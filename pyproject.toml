@@ -1297,13 +1297,19 @@ filterwarnings = [
     # ITER 19: silence Pydantic UserWarning on `schema` field shadow (canonical domain term per ADR-2026-01, kept as field with alias).
     'ignore:Field name "schema" in.*shadows an attribute in parent:UserWarning',
 ]
-# S11 carryover [wave:s10-carryover/test-collection-errors]:
 # `--import-mode=importlib` избегает namespace-collisions между
 # одноимёнными каталогами (tests/cache vs tests/unit/cache,
 # tests/security vs tests/unit/security, tests/unit/api vs
 # tests/integration/api).
+# `consider_namespace_packages` даёт тестовым модулям имена от корня
+# репозитория (`tests.unit.tools.test_x`). Без него каталог с `__init__.py`,
+# лежащий внутри каталога без `__init__.py`, регистрируется в sys.modules под
+# коротким именем: `tests/unit/tools` и `tests/unit/plugins` затеняли бы
+# пакеты `tools/` и `plugins/`, `tests/unit/mcp` и `tests/unit/telegram` —
+# одноимённые библиотеки. Проверяет tests/unit/tools/test_import_naming.py.
 # См. https://docs.pytest.org/en/stable/explanation/pythonpath.html
 addopts = "-ra --strict-markers --import-mode=importlib --ignore=tests/mcp/test_streamlit_via_playwright.py --ignore=tests/unit/test_main.py"
+consider_namespace_packages = true
 markers = [
     "requires_pg: integration tests requiring real PostgreSQL via testcontainers",
     "chaos: chaos-tests against resilience chains (Docker required, see Wave K5/chaos)",
