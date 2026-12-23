@@ -52,6 +52,15 @@ def assert_schema_at_head(db_env: dict[str, str]) -> None:
     from alembic.config import Config as AlembicConfig
     from alembic.script import ScriptDirectory
 
+    # Относительный script_location alembic разрешает от текущего каталога
+    # процесса, а не от каталога ini — путь привязывается к каталогу ini.
+    cfg = AlembicConfig(str(ALEMBIC_INI))
+    location = Path(cfg.get_main_option("script_location") or "")
+    cfg.set_main_option(
+        "script_location",
+        str(location if location.is_absolute() else ALEMBIC_INI.parent / location),
+    )
+
     with (
         psycopg.connect(
             host=db_env["DB_HOST"],
@@ -69,9 +78,7 @@ def assert_schema_at_head(db_env: dict[str, str]) -> None:
         except psycopg.errors.UndefinedTable:
             # Миграции не выполнялись вовсе.
             applied = set()
-    heads = set(
-        ScriptDirectory.from_config(AlembicConfig(str(ALEMBIC_INI))).get_heads()
-    )
+    heads = set(ScriptDirectory.from_config(cfg).get_heads())
     assert applied == heads, (
         f"схема не на голове миграций: применено {sorted(applied)}, голова {sorted(heads)}"
     )
