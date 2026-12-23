@@ -60,8 +60,7 @@ def measure_latency_ms(host: str, port: int, *, timeout: float = 5.0) -> float:
 
 
 def _controller(target: ChaosTarget) -> ProxyController:
-    """Контроллер proxy цели; без proxy тест уже пропущен в ``apply_*``."""
-    assert target.proxy is not None, f"toxiproxy недоступен для {target.name}"
+    """Контроллер proxy цели."""
     return target.proxy
 
 

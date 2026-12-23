@@ -3,14 +3,15 @@
 Проверяется контракт helpers и контроллера: сбой admin API при доступном proxy
 — исключение теста, а не skip; отключение proxy — через ``disable``; сброс
 снимает toxics и включает proxy; недоступный toxiproxy при заданном
-``TOXIPROXY_URL`` — падение; docker-режим публикует порт proxy и освобождает
-контейнер.
+``TOXIPROXY_URL`` — падение; docker-режим публикует порт proxy; неудачная
+попытка не оставляет после себя контейнер и клиент.
 """
 
 from __future__ import annotations
 
 import json
 import socket
+import sys
 from collections.abc import Iterator
 from typing import Any
 
@@ -42,23 +43,40 @@ class _FakeResponse:
 
 
 class _FakeClient:
-    """Admin API toxiproxy в памяти: toxics и признак ``enabled`` одного proxy."""
+    """Admin API toxiproxy в памяти: toxics и признак ``enabled`` одного proxy.
 
-    def __init__(self, *, fail_toxics: bool = False) -> None:
+    Флаги ``fail_*`` имитируют отказ API на соответствующем запросе.
+    """
+
+    def __init__(
+        self,
+        *,
+        fail_toxics: bool = False,
+        fail_state: bool = False,
+        fail_create: bool = False,
+    ) -> None:
         self.toxics: list[dict[str, Any]] = []
         self.created: list[dict[str, Any]] = []
         self.enabled = True
         self.fail_toxics = fail_toxics
+        self.fail_state = fail_state
+        self.fail_create = fail_create
         self.closed = False
 
     def get(self, url: str) -> _FakeResponse:
+        if self.fail_state:
+            raise httpx.ConnectError("toxiproxy refused")
         if url.endswith("/toxics"):
             return _FakeResponse(list(self.toxics))
         if url == f"/proxies/{PROXY_NAME}":
-            return _FakeResponse({"name": PROXY_NAME, "enabled": self.enabled})
+            return _FakeResponse(
+                {"name": PROXY_NAME, "enabled": self.enabled, "listen": "0.0.0.0:41645"}
+            )
         return _FakeResponse(None, 404)
 
     def post(self, url: str, content: bytes = b"") -> _FakeResponse:
+        if self.fail_create:
+            raise httpx.ConnectError("toxiproxy refused")
         if url == "/proxies":
             self.created.append(json.loads(content))
             return _FakeResponse(self.created[-1])
@@ -94,17 +112,6 @@ def _target(client: _FakeClient, container: Any | None = None) -> cf.ChaosTarget
     )
 
 
-def _degraded() -> cf.ChaosTarget:
-    return cf.ChaosTarget(
-        name="kafka",
-        proxy_host="127.0.0.1",
-        proxy_port=9092,
-        upstream_host="127.0.0.1",
-        upstream_port=9092,
-        proxy=None,
-    )
-
-
 def test_apply_latency_registers_toxic_and_keeps_proxy_enabled() -> None:
     client = _FakeClient()
 
@@ -126,9 +133,8 @@ def test_api_error_fails_test_instead_of_skip(
     helper: Any, kwargs: dict[str, Any]
 ) -> None:
     """Сбой admin API при доступном proxy — ошибка теста, не skip."""
-    target = _target(_FakeClient(fail_toxics=True))
     try:
-        helper(target, **kwargs)
+        helper(_target(_FakeClient(fail_toxics=True)), **kwargs)
     except httpx.HTTPError:
         pass
     except pytest.skip.Exception:  # type: ignore[attr-defined]
@@ -147,25 +153,12 @@ def test_apply_disconnect_disables_proxy_without_toxics() -> None:
     assert client.toxics == []
 
 
-def test_helpers_skip_without_proxy() -> None:
-    """Degraded-цель (toxiproxy недоступен локально) — skip для всех helpers."""
-    for helper in (cf.apply_latency, cf.apply_disconnect, cf.apply_random_drop):
-        with pytest.raises(pytest.skip.Exception):  # type: ignore[attr-defined]
-            helper(_degraded())
-
-
-def test_reset_proxy_is_noop_without_proxy() -> None:
-    assert cf.reset_proxy(_degraded()) is None
-
-
 def test_controller_reset_removes_toxics_and_enables() -> None:
     client = _FakeClient()
-    controller = _target(client).proxy
-    assert controller is not None
     cf.apply_latency(_target(client))
     cf.apply_disconnect(_target(client))
 
-    controller.reset()
+    _target(client).proxy.reset()
 
     assert client.toxics == []
     assert client.enabled is True
@@ -173,23 +166,18 @@ def test_controller_reset_removes_toxics_and_enables() -> None:
 
 def test_controller_state_and_same_network() -> None:
     client = _FakeClient()
-    local = _target(client).proxy
-    docker = _target(client, container=object()).proxy
-    assert local is not None and docker is not None
 
-    assert local.state()["enabled"] is True
-    assert local.same_network is True
-    assert docker.same_network is False
+    assert _target(client).proxy.state()["enabled"] is True
+    assert _target(client).proxy.same_network is True
+    assert _target(client, container=object()).proxy.same_network is False
 
 
 def test_controller_close_stops_container_and_client() -> None:
     stopped: list[str] = []
     client = _FakeClient()
     container = type("Container", (), {"stop": lambda self: stopped.append("stop")})()
-    controller = _target(client, container=container).proxy
-    assert controller is not None
 
-    controller.close()
+    _target(client, container=container).proxy.close()
 
     assert stopped == ["stop"]
     assert client.closed is True
@@ -198,55 +186,167 @@ def test_controller_close_stops_container_and_client() -> None:
 def test_standalone_unreachable_toxiproxy_fails(
     monkeypatch: pytest.MonkeyPatch,
 ) -> None:
-    """TOXIPROXY_URL задан, но сервис недоступен — падение, а не degraded/skip."""
+    """TOXIPROXY_URL задан, но сервис недоступен — падение; клиент закрыт."""
     with socket.socket() as sock:
         sock.bind(("127.0.0.1", 0))
         closed_port = sock.getsockname()[1]
     monkeypatch.setenv("TOXIPROXY_URL", f"http://127.0.0.1:{closed_port}")
+    real_client = httpx.Client
+    created: list[httpx.Client] = []
+
+    def tracking_client(**kwargs: Any) -> httpx.Client:
+        created.append(real_client(**kwargs))
+        return created[-1]
+
+    monkeypatch.setattr(httpx, "Client", tracking_client)
 
     with pytest.raises(pytest.fail.Exception, match="недоступен"):  # type: ignore[attr-defined]
         cf._make_toxiproxy_target("kafka", "127.0.0.1", 9092)
+
+    assert len(created) == 1
+    assert created[0].is_closed
+
+
+def test_standalone_reuses_proxy_left_from_previous_run(
+    monkeypatch: pytest.MonkeyPatch,
+) -> None:
+    """Proxy с тем же именем уже есть в toxiproxy — переиспользуется, не создаётся."""
+    monkeypatch.setenv("TOXIPROXY_URL", "http://toxiproxy:8474")
+    client = _FakeClient()
+    monkeypatch.setattr(httpx, "Client", lambda **kwargs: client)
+
+    target = cf._make_toxiproxy_target("kafka", "127.0.0.1", 9092)
+
+    assert client.created == []
+    assert target.proxy_host == "toxiproxy"
+    assert target.proxy_port == 41645
+    assert target.proxy.name == PROXY_NAME
+
+
+class _StubContainer:
+    """Контейнер testcontainers без Docker: фиксирует вызовы, отказывает по флагу."""
+
+    def __init__(self, *, fail_start: bool = False, fail_stop: bool = False) -> None:
+        self.exposed: list[tuple[int, ...]] = []
+        self.stopped = 0
+        self.fail_start = fail_start
+        self.fail_stop = fail_stop
+
+    def with_exposed_ports(self, *ports: int) -> "_StubContainer":
+        self.exposed.append(ports)
+        return self
+
+    def with_command(self, command: str) -> "_StubContainer":
+        return self
+
+    def start(self) -> None:
+        if self.fail_start:
+            raise RuntimeError("port is already allocated")
+
+    def stop(self) -> None:
+        self.stopped += 1
+        if self.fail_stop:
+            raise RuntimeError("docker daemon is gone")
+
+    def get_container_host_ip(self) -> str:
+        return "127.0.0.1"
+
+    def get_exposed_port(self, port: int) -> int:
+        return 41000 + port
+
+
+def _use_stub_container(
+    monkeypatch: pytest.MonkeyPatch,
+    client: _FakeClient,
+    stub: _StubContainer | None = None,
+) -> None:
+    """Docker подменён заглушкой; ``stub=None`` — демон недоступен."""
+    pytest.importorskip("testcontainers.core.container")
+    monkeypatch.delenv("TOXIPROXY_URL", raising=False)
+
+    def docker_container(image: str) -> Any:
+        if stub is None:
+            raise ConnectionRefusedError("[Errno 111] Connection refused")
+        return stub
+
+    monkeypatch.setattr(
+        "testcontainers.core.container.DockerContainer", docker_container
+    )
+    monkeypatch.setattr(httpx, "Client", lambda **kwargs: client)
 
 
 def test_docker_mode_publishes_fixed_proxy_port(
     monkeypatch: pytest.MonkeyPatch,
 ) -> None:
     """Порт proxy внутри контейнера фиксирован и публикуется: listen :0 снаружи недоступен."""
-    pytest.importorskip("testcontainers.core.container")
-    exposed: list[tuple[int, ...]] = []
-
-    class _Container:
-        def with_exposed_ports(self, *ports: int) -> "_Container":
-            exposed.append(ports)
-            return self
-
-        def with_command(self, command: str) -> "_Container":
-            return self
-
-        def start(self) -> None: ...
-
-        def stop(self) -> None: ...
-
-        def get_container_host_ip(self) -> str:
-            return "127.0.0.1"
-
-        def get_exposed_port(self, port: int) -> int:
-            return 41000 + port
-
-    client = _FakeClient()
-    monkeypatch.delenv("TOXIPROXY_URL", raising=False)
-    monkeypatch.setattr(
-        "testcontainers.core.container.DockerContainer", lambda image: _Container()
-    )
-    monkeypatch.setattr(httpx, "Client", lambda **kwargs: client)
+    stub, client = _StubContainer(), _FakeClient()
+    _use_stub_container(monkeypatch, client, stub)
 
     target = cf._make_toxiproxy_target("kafka", "127.0.0.1", 9092)
 
-    assert exposed == [(8474, cf._DOCKER_PROXY_PORT)]
+    assert stub.exposed == [(8474, cf._DOCKER_PROXY_PORT)]
     assert client.created[0]["listen"] == f"0.0.0.0:{cf._DOCKER_PROXY_PORT}"
     assert target.proxy_port == 41000 + cf._DOCKER_PROXY_PORT
-    assert target.proxy is not None
     assert target.proxy.listen == f"0.0.0.0:{cf._DOCKER_PROXY_PORT}"
+    assert target.proxy.same_network is False
+
+
+@pytest.mark.parametrize(
+    ("stage", "reason", "container_stopped", "client_closed"),
+    [
+        ("no_daemon", "Connection refused", False, False),
+        ("start", "port is already allocated", True, False),
+        ("create_proxy", "toxiproxy refused", True, True),
+    ],
+)
+def test_docker_mode_failure_skips_with_reason_and_releases(
+    monkeypatch: pytest.MonkeyPatch,
+    stage: str,
+    reason: str,
+    container_stopped: bool,
+    client_closed: bool,
+) -> None:
+    """toxiproxy не запущен — skip с исходной причиной; созданное к этому моменту
+    (контейнер, клиент) освобождено."""
+    stub = None if stage == "no_daemon" else _StubContainer(fail_start=stage == "start")
+    client = _FakeClient(fail_create=stage == "create_proxy")
+    _use_stub_container(monkeypatch, client, stub)
+
+    with pytest.raises(pytest.skip.Exception, match=reason):  # type: ignore[attr-defined]
+        cf._make_toxiproxy_target("kafka", "127.0.0.1", 9092)
+
+    assert (stub.stopped if stub is not None else 0) == int(container_stopped)
+    assert client.closed is client_closed
+
+
+def test_docker_mode_stop_failure_keeps_original_reason(
+    monkeypatch: pytest.MonkeyPatch,
+) -> None:
+    """Ошибка остановки контейнера не подменяет причину skip."""
+    stub = _StubContainer(fail_start=True, fail_stop=True)
+    _use_stub_container(monkeypatch, _FakeClient(), stub)
+
+    with pytest.raises(pytest.skip.Exception, match="port is already allocated"):  # type: ignore[attr-defined]
+        cf._make_toxiproxy_target("kafka", "127.0.0.1", 9092)
+
+    assert stub.stopped == 1
+
+
+def test_docker_mode_without_testcontainers_skips(
+    monkeypatch: pytest.MonkeyPatch,
+) -> None:
+    """testcontainers не установлен — skip с причиной, а не ошибка импорта."""
+    monkeypatch.delenv("TOXIPROXY_URL", raising=False)
+    # None в sys.modules делает импорт модуля ошибкой ImportError.
+    for module in (
+        "testcontainers",
+        "testcontainers.core",
+        "testcontainers.core.container",
+    ):
+        monkeypatch.setitem(sys.modules, module, None)
+
+    with pytest.raises(pytest.skip.Exception, match="testcontainers не установлен"):  # type: ignore[attr-defined]
+        cf._make_toxiproxy_target("kafka", "127.0.0.1", 9092)
 
 
 def test_chain_target_resets_and_releases(monkeypatch: pytest.MonkeyPatch) -> None:
@@ -264,5 +364,23 @@ def test_chain_target_resets_and_releases(monkeypatch: pytest.MonkeyPatch) -> No
 
     assert client.enabled is True
     assert client.toxics == []
+    assert stopped == ["stop"]
+    assert client.closed is True
+
+
+def test_chain_target_releases_when_reset_fails(
+    monkeypatch: pytest.MonkeyPatch,
+) -> None:
+    """toxiproxy умер к teardown — контейнер и клиент всё равно освобождаются."""
+    stopped: list[str] = []
+    container = type("Container", (), {"stop": lambda self: stopped.append("stop")})()
+    client = _FakeClient(fail_state=True)
+    target = _target(client, container=container)
+    monkeypatch.setattr(cf, "_make_toxiproxy_target", lambda *args: target)
+
+    gen: Iterator[cf.ChaosTarget] = cf._chain_target("kafka", 9092)
+    with pytest.raises(httpx.ConnectError):
+        next(gen)
+
     assert stopped == ["stop"]
     assert client.closed is True
