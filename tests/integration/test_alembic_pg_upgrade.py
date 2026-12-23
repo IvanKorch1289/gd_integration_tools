@@ -20,6 +20,8 @@ import sys
 
 import pytest
 
+from tests.integration.conftest import pg_settings_env
+
 
 @pytest.mark.integration
 @pytest.mark.postgres
@@ -34,25 +36,11 @@ class TestAlembicPgUpgrade:
         except ImportError:
             pytest.skip("testcontainers[postgres] не установлен")
 
-        # Force SQLite fallback OFF, PG URL ON.
-        os.environ["DATABASE_URL"] = ""  # Will be set by container.
-
-        # Minimal config that bypasses Vault/Redis.
-        # The alembic env.py checks settings.database.type which requires full app import.
-        # We use a stripped-down env via env vars.
-        os.environ["VAULT_ENABLED"] = "false"
-
         with PostgresContainer("postgres:16-alpine") as pg:
+            # Миграции идут отдельным процессом: он читает DB_* контейнера при
+            # импорте настроек. DATABASE_URL env.py не использует.
+            db_env = pg_settings_env(pg)
             sync_url = pg.get_connection_url()
-            async_url = sync_url.replace(
-                "postgresql://", "postgresql+asyncpg://"
-            ).replace("postgresql+psycopg2://", "postgresql+asyncpg://")
-            os.environ["DATABASE_URL"] = async_url
-
-            # Reset module-level settings cache to pick up new DATABASE_URL.
-            for mod_name in list(sys.modules):
-                if mod_name.startswith("src.backend.core.config"):
-                    del sys.modules[mod_name]
 
             try:
                 from alembic.config import Config as AlembicConfig
@@ -67,11 +55,9 @@ class TestAlembicPgUpgrade:
                 "script_location", "./src/backend/infrastructure/database/migrations"
             )
 
-            # Patch env.py to skip SQLite branch + Redis dependency.
-            # We run alembic offline-style via subprocess to bypass app imports.
             import subprocess
 
-            # Use alembic command-line with DATABASE_URL set.
+            # Командная строка alembic с адресом контейнера в DB_*.
             result = subprocess.run(
                 [
                     sys.executable,
@@ -82,7 +68,7 @@ class TestAlembicPgUpgrade:
                     "upgrade",
                     "head",
                 ],
-                env={**os.environ, "DATABASE_URL": sync_url, "VAULT_ENABLED": "false"},
+                env={**os.environ, **db_env, "VAULT_ENABLED": "false"},
                 capture_output=True,
                 text=True,
                 timeout=120,

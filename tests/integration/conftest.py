@@ -11,9 +11,12 @@
 
 from __future__ import annotations
 
+import os
+import subprocess
+import sys
 from collections.abc import Iterator
 from pathlib import Path
-from typing import TYPE_CHECKING
+from typing import TYPE_CHECKING, Any
 
 import pytest
 
@@ -21,6 +24,47 @@ if TYPE_CHECKING:
     from sqlalchemy.ext.asyncio import AsyncEngine
 
 ALEMBIC_INI = Path(__file__).resolve().parents[2] / "alembic.ini"
+
+
+def pg_settings_env(container: Any) -> dict[str, str]:
+    """Переменные ``DB_*``, под которые настройки приложения указывают на контейнер.
+
+    ``env.py`` миграций собирает адрес из ``settings.database`` (префикс ``DB_``)
+    и заменяет им ``sqlalchemy.url`` из конфига; ``DATABASE_URL`` настройки не
+    читают. Передать URL контейнера через ``sqlalchemy.url`` или ``DATABASE_URL``
+    — значит выполнить миграции по адресу из профиля или CI-профиля.
+    """
+    return {
+        "DB_HOST": container.get_container_host_ip(),
+        "DB_PORT": str(container.get_exposed_port(5432)),
+        "DB_NAME": container.dbname,
+        "DB_USERNAME": container.username,
+        "DB_PASSWORD": container.password,
+    }
+
+
+def run_alembic_upgrade(db_env: dict[str, str]) -> None:
+    """``alembic upgrade head`` отдельным процессом с адресом БД из ``db_env``.
+
+    Отдельный процесс: настройки читают окружение при импорте, а в процессе
+    pytest они уже созданы. Тест пропускается, если миграции не получили
+    distributed lock в Redis (``env.py`` требует его для не-SQLite БД).
+    """
+    result = subprocess.run(
+        [sys.executable, "-m", "alembic", "-c", str(ALEMBIC_INI), "upgrade", "head"],
+        cwd=ALEMBIC_INI.parent,
+        env={**os.environ, **db_env, "VAULT_ENABLED": "false"},
+        capture_output=True,
+        text=True,
+        timeout=180,
+    )
+    if result.returncode != 0:
+        tail = result.stderr[-1500:]
+        if "redis" in tail.lower() or "6379" in tail:
+            pytest.skip("alembic upgrade требует Redis (distributed lock в env.py)")
+        pytest.fail(
+            f"alembic upgrade head на контейнере PostgreSQL не выполнен:\n{tail}"
+        )
 
 
 @pytest.fixture(scope="session")
@@ -77,11 +121,9 @@ def pg_engine_with_alembic() -> Iterator[AsyncEngine]:
         pytest.skip("testcontainers[postgres] не установлен")
 
     try:
-        from alembic import command as alembic_command
-        from alembic.config import Config as AlembicConfig
         from sqlalchemy.ext.asyncio import create_async_engine
     except ImportError as exc:
-        pytest.skip(f"alembic/sqlalchemy недоступны: {exc}")
+        pytest.skip(f"sqlalchemy недоступен: {exc}")
 
     try:
         container = PostgresContainer("postgres:16-alpine")
@@ -95,9 +137,7 @@ def pg_engine_with_alembic() -> Iterator[AsyncEngine]:
             "postgresql+psycopg2://", "postgresql+asyncpg://"
         )
 
-        cfg = AlembicConfig(str(ALEMBIC_INI))
-        cfg.set_main_option("sqlalchemy.url", sync_url)
-        alembic_command.upgrade(cfg, "head")
+        run_alembic_upgrade(pg_settings_env(container))
 
         engine = create_async_engine(async_url, future=True)
         try:
