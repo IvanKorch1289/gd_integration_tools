@@ -1,27 +1,21 @@
-"""Chaos для ``antivirus_chain``.
+"""Chaos для ``antivirus_chain``: smoke импорта модуля цепочки.
 
-3 сценария (parametrize): slow / error / disconnect.
-
-Все тесты бьют по chain напрямую — не через DSL routes (изоляция от К2).
+Сбои в цепочку не инжектятся — проверяется только, что модуль
+resilience-цепочки загружается. Сценарии с toxiproxy для целей
+проводятся в ``test_*_chain.py``.
 """
 
 from __future__ import annotations
 
 import pytest
 
-from tests.chaos._chaos_helpers import SCENARIOS, assert_chain_module_loadable
+from tests.chaos._chaos_helpers import assert_chain_module_loadable
 
 pytestmark = [pytest.mark.chaos, pytest.mark.requires_toxiproxy, pytest.mark.slow]
 
 
-@pytest.mark.parametrize("scenario", SCENARIOS)
-def test_antivirus_chain_chaos(scenario: str) -> None:
-    """``antivirus`` chain выживает scenario={scenario} через resilience-coordinator."""
-    # Smoke: проверяем импорт chain'а и помечаем сценарий.
+def test_antivirus_chain_chaos() -> None:
+    """Модуль ``antivirus_chain`` импортируется без ошибок."""
     assert_chain_module_loadable(
         "src.backend.infrastructure.resilience.components.antivirus_chain"
     )
-    # Реальный toxic-инжект делается в живом backend (job chaos.yml);
-    # локально без Docker pytest помечает тест skip через
-    # фикстуру ``toxiproxy`` в conftest.py (если запрошена).
-    assert scenario in {"slow", "error", "disconnect"}, scenario
