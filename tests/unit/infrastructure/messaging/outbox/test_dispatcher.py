@@ -541,3 +541,59 @@ async def test_dispatch_one_applies_jitter_via_wait_for_timeout(
     assert any(
         abs(t - raw) > 1e-9 for raw, t in zip(raw_seq, retry_timeouts, strict=True)
     ), f"all timeouts match deterministic raw — jitter not applied: {retry_timeouts}"
+
+
+class _FlakyPendingSource:
+    """Pending-источник: первые ``failures`` вызовов падают, затем пусто."""
+
+    def __init__(self, failures: int) -> None:
+        self._failures = failures
+        self.calls = 0
+
+    async def __call__(self, batch_size: int) -> Sequence[OutboxEvent]:
+        self.calls += 1
+        if self.calls <= self._failures:
+            raise RuntimeError('relation "outbox_messages" does not exist')
+        return []
+
+
+async def test_run_doubles_pause_between_failed_iterations(outbox: FakeOutbox) -> None:
+    """Источник падает на каждой итерации: пауза удваивается, а не равна poll_interval.
+
+    Без backoff постоянная ошибка (нет таблицы outbox) логировалась бы
+    каждые poll_interval с трассировкой.
+    """
+    source = _FlakyPendingSource(failures=10**6)
+    dispatcher = OutboxDispatcher(
+        backend=outbox,
+        pending_source=source,
+        ack=_AckRecorder(),
+        deliverer=_CountingDeliverer(),
+        poll_interval=0.01,
+    )
+    await dispatcher.start()
+    await asyncio.sleep(0.3)
+    await dispatcher.stop(timeout=1.0)
+
+    # Паузы после неудачных итераций: 0.02, 0.04, 0.08, 0.16, 0.32 — за 0.3 с
+    # укладывается 5 итераций; без backoff было бы около 30.
+    assert 3 <= source.calls <= 8, source.calls
+
+
+async def test_run_resets_pause_after_successful_iteration(outbox: FakeOutbox) -> None:
+    """После удачной итерации пауза снова равна poll_interval."""
+    source = _FlakyPendingSource(failures=3)
+    dispatcher = OutboxDispatcher(
+        backend=outbox,
+        pending_source=source,
+        ack=_AckRecorder(),
+        deliverer=_CountingDeliverer(),
+        poll_interval=0.01,
+    )
+    await dispatcher.start()
+    await asyncio.sleep(0.5)
+    await dispatcher.stop(timeout=1.0)
+
+    # Три ошибки занимают 0.06 с; без сброса пауза продолжила бы расти
+    # (0.16, 0.32, 0.64) и итераций было бы около 6.
+    assert source.calls > 25, source.calls

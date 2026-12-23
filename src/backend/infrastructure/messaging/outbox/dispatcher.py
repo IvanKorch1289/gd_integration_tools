@@ -53,6 +53,9 @@ AckHandler = Callable[[OutboxEvent], Awaitable[None]]
 #: dispatcher интерпретирует исключение как нужду в retry.
 Deliverer = Callable[[OutboxEvent], Awaitable[None]]
 
+#: Предел паузы между итерациями цикла при подряд идущих ошибках.
+_MAX_BACKOFF_SECONDS: float = 60.0
+
 
 @runtime_checkable
 class DLQHandler(Protocol):
@@ -160,7 +163,8 @@ class OutboxDispatcher:
             deliverer: callable доставки в реальный транспорт.
             dlq: опциональный DLQ-handler; при ``None`` — обёртка над
                 ``backend.enqueue`` с ``status=DLQ``.
-            poll_interval: пауза между итерациями в секундах.
+            poll_interval: пауза между итерациями в секундах; при подряд
+                идущих ошибках удваивается до 60 секунд.
             batch_size: размер пачки за одну итерацию.
             max_retries: максимум попыток доставки (включая первую).
             retry_backoff_seconds: начальный backoff между retry-попытками.
@@ -249,21 +253,29 @@ class OutboxDispatcher:
         _logger.info("outbox.dispatcher.stopped")
 
     async def _run(self) -> None:
-        """Главный polling-loop. Завершается на ``_stopping.set()``."""
+        """Главный polling-loop. Завершается на ``_stopping.set()``.
+
+        Подряд идущие неудачные итерации удваивают паузу (до
+        ``_MAX_BACKOFF_SECONDS``): постоянная ошибка источника (например,
+        нет таблицы outbox) не логируется каждые ``poll_interval``. Первая
+        удачная итерация возвращает ``poll_interval``.
+
+        """
+        delay = self._poll_interval
         while not self._stopping.is_set():
             try:
                 await self._poll_and_dispatch()
+                delay = self._poll_interval
             except asyncio.CancelledError:
                 raise
             except Exception as exc:
                 _logger.error(
                     "outbox.dispatcher.iteration_failed", extra={"error": repr(exc)}
                 )
+                delay = min(delay * 2, _MAX_BACKOFF_SECONDS)
             # Пауза с возможностью пробуждения через ``stop``.
             try:
-                await asyncio.wait_for(
-                    self._stopping.wait(), timeout=self._poll_interval
-                )
+                await asyncio.wait_for(self._stopping.wait(), timeout=delay)
             except TimeoutError:
                 continue
 
