@@ -7,8 +7,8 @@
   RabbitMQ / NATS — выбор делает caller).
 * Retry per-event поверх ``tenacity`` (exponential backoff).
 * Backoff на уровне цикла: подряд идущие неудачные итерации удваивают
-  паузу между ними (до 60 секунд) — постоянная ошибка источника не
-  логируется каждые ``poll_interval``.
+  паузу между ними (до 60 секунд или ``poll_interval``, если он больше) —
+  постоянная ошибка источника не логируется каждые ``poll_interval``.
 * При permanent failure (исчерпаны попытки) — handoff в DLQ через
   :class:`DLQHandler` или (при отсутствии) через
   ``OutboxBackend.enqueue`` с ``status=DLQ``.
@@ -133,8 +133,9 @@ class OutboxDispatcher:
 
     * При ``enabled=False`` ``start()`` — no-op; задача не создаётся.
     * Между итерациями ждём ``poll_interval``; при подряд идущих ошибках
-      пауза удваивается до 60 секунд, удачная итерация возвращает
-      ``poll_interval``. Ожидание прерывается ``stop()``.
+      пауза удваивается до предела — 60 секунд или ``poll_interval``, если
+      он больше; удачная итерация возвращает ``poll_interval``. Ожидание
+      прерывается ``stop()``.
     * Per-event retry: до ``max_retries`` попыток с exponential backoff
       и ±``retry_jitter`` jitter (consistent with
       :class:`DurableWorkflowRunner._compute_backoff`).
@@ -169,7 +170,8 @@ class OutboxDispatcher:
             dlq: опциональный DLQ-handler; при ``None`` — обёртка над
                 ``backend.enqueue`` с ``status=DLQ``.
             poll_interval: пауза между итерациями в секундах; при подряд
-                идущих ошибках удваивается до 60 секунд.
+                идущих ошибках удваивается до предела — 60 секунд или
+                ``poll_interval``, если он больше.
             batch_size: размер пачки за одну итерацию.
             max_retries: максимум попыток доставки (включая первую).
             retry_backoff_seconds: начальный backoff между retry-попытками.
@@ -261,9 +263,9 @@ class OutboxDispatcher:
         """Главный polling-loop. Завершается на ``_stopping.set()``.
 
         Подряд идущие неудачные итерации удваивают паузу (до
-        ``_MAX_BACKOFF_SECONDS``): постоянная ошибка источника (например,
-        нет таблицы outbox) не логируется каждые ``poll_interval``. Первая
-        удачная итерация возвращает ``poll_interval``.
+        ``_MAX_BACKOFF_SECONDS``, но не меньше ``poll_interval``): постоянная
+        ошибка источника (например, нет таблицы outbox) не логируется каждые
+        ``poll_interval``. Первая удачная итерация возвращает ``poll_interval``.
 
         """
         # Предел не ниже poll_interval: при ошибке пауза не короче, чем обычно.
