@@ -175,6 +175,7 @@ route_composition_include
 route_loader_hot_reload
 routes_capability_gate_strict
 routes_tenant_aware_strict
+routes_v11_1a_discovery
 rpa_ocr_enabled
 rpa_resilience_wrapper_enabled
 rpa_session_persistence
