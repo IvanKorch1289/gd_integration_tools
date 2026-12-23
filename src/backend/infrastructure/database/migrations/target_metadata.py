@@ -15,7 +15,7 @@ from sqlalchemy.orm import configure_mappers
 from src.backend.core.domain.models.base import metadata
 from src.backend.core.logging import get_logger
 
-_logger = get_logger("alembic.env")
+_logger = get_logger("alembic")
 
 # Корень репозитория (в образе — корень ``/app``): каталог ``extensions`` лежит
 # рядом с ``src/``. От этого файла вверх: ``migrations`` → ``database`` →
@@ -33,23 +33,37 @@ def load_target_metadata() -> MetaData:
     (``models_module``); плагины без ORM-моделей пропускаются. Мапперы
     настраиваются здесь же: таблицы версий SQLAlchemy-Continuum появляются
     в ``metadata`` только при настройке.
+
+    Миграции не должны падать из-за обнаружения плагинов, поэтому любой сбой
+    на этом пути логируется предупреждением и возвращает неполные метаданные:
+    автогенерация по ним не увидит дрейф таблиц плагинов. Чаще всего причина —
+    импорт модели плагина с неполными настройками окружения (не ``ImportError``).
+
     """
     from src.backend.services.plugins.loader import load_plugin_manifests_for_migrations
 
     try:
         manifests = load_plugin_manifests_for_migrations(_REPO_ROOT / "extensions")
-        for manifest in manifests:
-            for module_path in manifest.manifest.models_module:
-                try:
-                    importlib.import_module(module_path)
-                except ImportError as exc:
-                    _logger.warning(
-                        "models_module %s для плагина %s недоступен: %s",
-                        module_path,
-                        manifest.manifest.name,
-                        exc,
-                    )
-    except Exception as exc:  # noqa: BLE001 — обнаружение плагинов не должно ломать миграции
-        _logger.debug("plugin models auto-discovery failed: %s", exc)
+    except Exception as exc:  # noqa: BLE001 — см. docstring
+        _logger.warning(
+            "Обнаружение моделей плагинов не выполнено, целевые метаданные "
+            "неполные: %s: %s",
+            type(exc).__name__,
+            exc,
+        )
+        manifests = []
+    for manifest in manifests:
+        for module_path in manifest.manifest.models_module:
+            try:
+                importlib.import_module(module_path)
+            except Exception as exc:  # noqa: BLE001 — см. docstring
+                _logger.warning(
+                    "models_module %s для плагина %s не загружен, его таблицы "
+                    "не попадут в метаданные миграций: %s: %s",
+                    module_path,
+                    manifest.manifest.name,
+                    type(exc).__name__,
+                    exc,
+                )
     configure_mappers()
     return metadata
