@@ -40,10 +40,6 @@ jobs:
           done
           curl -fsS -m 2 http://localhost:8474/version
 
-      - name: Stop toxiproxy
-        if: always()
-        run: docker rm -f toxiproxy || true
-
       - name: Setup Python 3.14
         uses: actions/setup-python@v6
         with:
@@ -86,17 +82,29 @@ jobs:
             const suite = xml.match(/<testsuite\s[^>]*>/);
             if (!suite) return;
             const attr = (name) => suite[0].match(new RegExp(`${name}="(\\d+)"`))?.[1];
-            const total = attr('tests');
-            if (!total) return;
+            const collected = Number(attr('tests') ?? 0);
+            const skipped = Number(attr('skipped') ?? 0);
+            // Пропущенные тесты ничего не проверили — в долю выполненных не входят.
+            const executed = collected - skipped;
             const failures = Number(attr('failures') ?? 0) + Number(attr('errors') ?? 0);
-            const ok = failures === 0;
-            const body = [
-              '## chaos',
-              ok ? `✅ ${total}/${total} passed` : `❌ ${failures}/${total} failed`,
-            ].join('\n');
+            let line;
+            if (executed === 0) {
+              line = `⚠️ нет выполненных тестов (собрано ${collected}, пропущено ${skipped})`;
+            } else if (failures === 0) {
+              line = `✅ ${executed}/${executed} passed`;
+            } else {
+              line = `❌ ${failures}/${executed} failed`;
+            }
+            const body = ['## chaos', line, skipped > 0 ? `пропущено: ${skipped}` : '']
+              .filter(Boolean).join('\n');
             await github.rest.issues.createComment({
               owner: context.repo.owner,
               repo: context.repo.repo,
               issue_number: context.issue.number,
               body
             });
+
+      - name: Stop toxiproxy
+        # Последний шаг: должен выполняться после прогона тестов.
+        if: always()
+        run: docker rm -f toxiproxy || true
