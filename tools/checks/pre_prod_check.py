@@ -201,10 +201,14 @@ def _check_config_validator() -> CheckResult:
         "sys.exit(1 if crit else 0)"
     )
     # Настройки приложения собираются из окружения, часть полей обязательна:
-    # в чистом окружении (CI без профиля) их импорт падает с ValidationError
-    # до вызова валидатора. Недостающие значения — тот же набор фиктивных,
-    # что получает pytest; переменные окружения процесса имеют приоритет.
-    env = {**PLACEHOLDER_ENV, **os.environ}
+    # в окружении без ``.env`` (CI без профиля) их импорт падает с ValidationError
+    # до вызова валидатора. Тогда subprocess получает тот же набор фиктивных
+    # значений, что pytest; переменные окружения процесса имеют приоритет.
+    # При наличии ``.env`` ничего не подставляется: фиктивные значения затенили
+    # бы реальную конфигурацию.
+    env = os.environ.copy()
+    if not (ROOT / ".env").exists():
+        env = {**PLACEHOLDER_ENV, **env}
     try:
         rc, stdout, stderr = _run_cmd([sys.executable, "-c", code], env=env)
     except subprocess.TimeoutExpired:

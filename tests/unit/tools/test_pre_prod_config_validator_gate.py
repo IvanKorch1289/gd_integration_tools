@@ -18,6 +18,7 @@ CRITICAL-правило ``waf.strict_required_in_prod``.
 
 from __future__ import annotations
 
+import os
 import sys
 from pathlib import Path
 
@@ -140,19 +141,13 @@ class TestConfigValidatorGateIsNotVacuous:
 
 
 class TestConfigValidatorGateInCleanEnvironment:
-    """В окружении без профиля настройки приложения всё равно собираются."""
+    """В окружении без ``.env`` настройки приложения всё равно собираются."""
 
-    def test_subprocess_gets_placeholder_env_under_real_one(
-        self, monkeypatch: pytest.MonkeyPatch
-    ) -> None:
-        """Недостающие переменные — из ``PLACEHOLDER_ENV``; окружение процесса важнее.
-
-        Часть полей настроек обязательна. Без фиктивных значений импорт
-        настроек в subprocess падает с ``ValidationError`` до вызова
-        валидатора — так гейт падал в CI без профиля.
-        """
-        from tools.checks.ci_app import PLACEHOLDER_ENV
-
+    @staticmethod
+    def _run_gate_capturing_env(
+        monkeypatch: pytest.MonkeyPatch, root: Path
+    ) -> tuple[pre_prod_check.CheckResult, dict[str, str]]:
+        """Подменить ``ROOT`` и запуск subprocess; вернуть результат и окружение."""
         seen: dict[str, str] = {}
 
         def fake_run_cmd(
@@ -161,13 +156,42 @@ class TestConfigValidatorGateInCleanEnvironment:
             seen.update(env or {})
             return 0, "CRITICAL: []", ""
 
+        monkeypatch.setattr(pre_prod_check, "ROOT", root)
         monkeypatch.setattr(pre_prod_check, "_run_cmd", fake_run_cmd)
+        return pre_prod_check._check_config_validator(), seen
+
+    def test_without_dotenv_subprocess_gets_placeholder_env_under_real_one(
+        self, tmp_path: Path, monkeypatch: pytest.MonkeyPatch
+    ) -> None:
+        """Нет ``.env`` — недостающие переменные из ``PLACEHOLDER_ENV``; процесс важнее.
+
+        Часть полей настроек обязательна. Без фиктивных значений импорт
+        настроек в subprocess падает с ``ValidationError`` до вызова
+        валидатора — так гейт падал в CI без профиля.
+        """
+        from tools.checks.ci_app import PLACEHOLDER_ENV
+
         monkeypatch.setenv("DB_TYPE", "oracle")
 
-        result = pre_prod_check._check_config_validator()
+        result, seen = self._run_gate_capturing_env(monkeypatch, tmp_path)
 
         assert result.ok is True, result.error_msg
         assert set(PLACEHOLDER_ENV) <= set(seen), (
             "subprocess валидатора не получил фиктивное окружение целиком"
         )
         assert seen["DB_TYPE"] == "oracle"
+
+    def test_with_dotenv_subprocess_gets_process_env_only(
+        self, tmp_path: Path, monkeypatch: pytest.MonkeyPatch
+    ) -> None:
+        """Есть ``.env`` — фиктивные значения не подставляются.
+
+        Переменные окружения имеют приоритет над ``.env``: подстановка
+        затенила бы реальную конфигурацию при локальном прогоне.
+        """
+        (tmp_path / ".env").write_text("", encoding="utf-8")
+
+        result, seen = self._run_gate_capturing_env(monkeypatch, tmp_path)
+
+        assert result.ok is True, result.error_msg
+        assert seen == dict(os.environ)
