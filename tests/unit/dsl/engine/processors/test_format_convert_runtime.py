@@ -7,6 +7,7 @@ Round-trip спеки (``round_trip/test_format_converters``) проверяет
 
 from __future__ import annotations
 
+import sys
 from typing import Any
 
 import pytest
@@ -20,6 +21,14 @@ _AVRO_SCHEMA: dict[str, Any] = {
     "name": "Order",
     "fields": [{"name": "id", "type": "long"}, {"name": "amount", "type": "double"}],
 }
+
+#: Пакет ``markdown`` не объявлен в зависимостях проекта: в окружение он
+#: попадает только транзитивно — с extra ``docs`` (mkdocs). Нет пакета — нет и
+#: функциональной проверки конвертера.
+_MARKDOWN_ABSENT = (
+    "пакет markdown не установлен: в зависимостях проекта не объявлен, "
+    "приходит только с extra docs"
+)
 
 
 def _ex(body: Any) -> Exchange[Any]:
@@ -159,6 +168,8 @@ async def test_jsonl_blank_lines() -> None:
 
 @pytest.mark.asyncio
 async def test_markdown_html_roundtrip() -> None:
+    # Отказ без пакета закреплён тестом ..._without_package_fails ниже.
+    pytest.importorskip("markdown", reason=_MARKDOWN_ABSENT)
     html = await _run(
         RouteBuilder.from_("t.md2h", source="test:t").markdown_to_html(),
         "# Title\n\n**bold** text",
@@ -175,6 +186,26 @@ async def test_markdown_html_roundtrip() -> None:
 
 
 @pytest.mark.asyncio
+async def test_markdown_to_html_without_package_fails(
+    monkeypatch: pytest.MonkeyPatch,
+) -> None:
+    """Без пакета ``markdown`` шаг падает с подсказкой об имени пакета.
+
+    Пакета нет в базовой установке: ни в CI, ни в образе без extra ``docs``.
+    Отказ должен быть явным — exchange в состоянии ``failed`` и с причиной.
+    """
+    monkeypatch.setitem(sys.modules, "markdown", None)
+
+    exchange = await _run(
+        RouteBuilder.from_("t.md.absent", source="test:t").markdown_to_html(), "# Title"
+    )
+
+    assert exchange.out_message is None
+    assert exchange.status.value == "failed"
+    assert "requires 'markdown'" in (exchange.error or "")
+
+
+@pytest.mark.asyncio
 async def test_markdown_preset_allowlist() -> None:
     """preset валидируется: только встроенные расширения markdown.
 
@@ -183,6 +214,7 @@ async def test_markdown_preset_allowlist() -> None:
     примитивом, что protobuf message_class. Разрешены только имена
     встроенных модулей markdown.extensions.
     """
+    pytest.importorskip("markdown", reason=_MARKDOWN_ABSENT)
     built_in = await _run(
         RouteBuilder.from_("t.md.ext", source="test:t").markdown_to_html(
             preset="tables"
