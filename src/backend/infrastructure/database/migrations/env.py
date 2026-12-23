@@ -1,4 +1,7 @@
+"""Окружение Alembic: целевая схема, соединение с БД и блокировка на время миграций."""
+
 import asyncio
+from collections.abc import AsyncIterator
 from logging.config import fileConfig
 from typing import Any
 
@@ -6,12 +9,7 @@ from alembic import context
 from sqlalchemy import pool
 from sqlalchemy.engine import Connection
 from sqlalchemy.ext.asyncio import async_engine_from_config
-from sqlalchemy.orm import configure_mappers
 
-# S4 fix (S36-W10): импорты File/OrderFile/Order/OrderKind/User — из
-# extensions/core_entities/ (S168 W14 P2-10). Ранее шли через
-# src.backend.core.domain.models.{files,orders,orderkinds,users} (DEPRECATED
-# shim, удалён этим коммитом).
 from src.backend.core.config.settings import settings
 from src.backend.core.logging import get_logger
 from src.backend.infrastructure.database.migrations.target_metadata import (
@@ -19,46 +17,25 @@ from src.backend.infrastructure.database.migrations.target_metadata import (
 )
 from src.backend.infrastructure.database.migrations.types import load_types
 
-_logger = get_logger("alembic.env")  # Cycle-19 (D-AUDIT-1906): explicit logger
+_logger = get_logger("alembic")
 
-# this is the Alembic Config object, which provides
-# access to the values within the .ini file in use.
 config = context.config
 
-# Interpret the config file for Python logging.
-# This line sets up loggers basically.
 if config.config_file_name is not None:
     fileConfig(config.config_file_name)
 
-configure_mappers()
-
-# add your model's MetaData object here
-# for 'autogenerate' support
-# from myapp import mymodel
-
-# target_metadata = BaseModel.metadata
 target_metadata = load_target_metadata()
 
 config.set_main_option("sqlalchemy.url", settings.database.async_connection_url)  # type: ignore[arg-type]
 
-# other values from the config, defined by the needs of env.py,
-# can be acquired:
-# my_important_option = config.get_main_option("my_important_option")
-# ... etc.
-
 
 def run_migrations_offline() -> None:
-    """Run migrations in 'offline' mode.
+    """Сгенерировать SQL миграций без соединения с БД (режим ``--sql``).
 
-    This configures the context with just a URL
-    and not an Engine, though an Engine is acceptable
-    here as well.  By skipping the Engine creation
-    we don't even need a DBAPI to be available.
-
-    Calls to context.execute() here emit the given string to the
-    script output.
+    Вызовы ``context.execute()`` печатают SQL в стандартный вывод.
 
     """
+
     url = config.get_main_option("sqlalchemy.url")
     context.configure(
         url=url,
@@ -73,7 +50,8 @@ def run_migrations_offline() -> None:
 
 
 def do_run_migrations(connection: Connection) -> None:
-    """Метод do_run_migrations (см. signature)."""
+    """Выполнить миграции на открытом соединении с БД."""
+
     context.configure(connection=connection, target_metadata=target_metadata)
 
     with context.begin_transaction():
@@ -81,19 +59,20 @@ def do_run_migrations(connection: Connection) -> None:
 
 
 async def run_async_migrations() -> None:
-    """In this scenario we need to create an Engine
-    and associate a connection with the context.
+    """Выполнить миграции онлайн.
 
-    Multi-instance safety: uses Redis distributed lock to ensure
-    only ONE instance runs migrations at a time. Other instances
-    wait (up to 5 min) for the lock and skip migration if already applied.
+    PostgreSQL: миграции из ``versions/`` выполняются под распределённой
+    блокировкой Redis — одновременно их выполняет один инстанс, остальные ждут
+    освобождения; если блокировку взять не удалось, инстанс пропускает миграции.
 
-    Для SQLite (W21.2 dev_light) ветка versions/*.py содержит PG-specific
-    код (pg_notify trigger, gen_random_uuid, '{}'::jsonb) и не запускается.
-    Вместо этого таблицы создаются через ``metadata.create_all``, после чего
-    применяется идемпотентный initial-data seed (admin + orderkinds) —
-    иначе "bootstrap пустого окружения" остаётся без учётки (OP-1).
+    SQLite (профиль dev_light): миграции содержат PG-специфичный код (триггер
+    ``pg_notify``, ``gen_random_uuid``, ``jsonb``) и не выполняются. Таблицы
+    создаются через ``create_all`` по целевой схеме, затем применяется
+    идемпотентный seed справочников (``orderkinds``). Привилегированные учётные
+    записи создаются отдельно — ``manage.py bootstrap-admin``.
+
     """
+
     is_sqlite = settings.database.type.value == "sqlite"
 
     if is_sqlite:
@@ -104,9 +83,6 @@ async def run_async_migrations() -> None:
         )
         async with connectable.begin() as connection:
             await connection.run_sync(target_metadata.create_all)
-            # Reference seed (orderkinds) выполняется и на sqlite:
-            # versions/*.py здесь не гоняются. Привилегированные учётки —
-            # только через manage.py bootstrap-admin (P0).
             from src.backend.infrastructure.database.migrations.seed_data import (
                 apply_reference_seed,
             )
@@ -115,7 +91,6 @@ async def run_async_migrations() -> None:
         await connectable.dispose()
         return
 
-    # MI-1: distributed lock для Alembic — избегаем race condition при старте N инстансов
     try:
         from src.backend.infrastructure.clients.storage.redis_lock import (
             distributed_lock,
@@ -128,14 +103,14 @@ async def run_async_migrations() -> None:
         import contextlib
 
         @contextlib.asynccontextmanager
-        async def _lock_ctx():
+        async def _lock_ctx() -> AsyncIterator[bool]:
             yield True
 
         lock_ctx = _lock_ctx()
 
     async with lock_ctx as acquired:
         if not acquired:
-            get_logger("alembic").warning(
+            _logger.warning(
                 "Could not acquire migration lock — another instance is running migrations"
             )
             return
@@ -153,7 +128,8 @@ async def run_async_migrations() -> None:
 
 
 def run_migrations_online() -> None:
-    """Run migrations in 'online' mode."""
+    """Выполнить миграции с соединением с БД."""
+
     asyncio.run(run_async_migrations())
 
 
