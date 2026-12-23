@@ -6,7 +6,7 @@ class resolution. Private SDK attribute следует изолировать в
 adapter и закрыть тестом на locked version; нельзя распространять его
 имя по проекту».
 
-Locked SDK: temporalio 1.32.0.
+Locked SDK: temporalio ``_LOCKED_SDK_MAJOR_MINOR``.x (версия из ``uv.lock``).
 Canonical marker: ``__temporal_workflow_definition`` (без trailing
 underscores) — per Temporal SDK contract.
 
@@ -39,6 +39,9 @@ except ImportError, AttributeError:
 
 from src.backend.core.workflow_registry import _TEMPORAL_DEFN_MARKER, WorkflowRegistry
 
+#: major.minor версии Temporal SDK из ``uv.lock``, с которой проверен контракт.
+_LOCKED_SDK_MAJOR_MINOR = "1.38"
+
 
 @pytest.fixture()
 def fresh_registry() -> WorkflowRegistry:
@@ -48,7 +51,7 @@ def fresh_registry() -> WorkflowRegistry:
 
 # === Minimal real @workflow.defn classes для теста ===
 
-# «закрыть тестом на locked version» — temporalio 1.32.0.
+# «закрыть тестом на locked version» — версия в ``_LOCKED_SDK_MAJOR_MINOR``.
 # Если real SDK недоступен (sys.modules polluted by test_sensor_polling_caps.py
 # module-level monkeypatch), импортируем напрямую через importlib bypass.
 T_SDK_AVAILABLE = False
@@ -109,17 +112,18 @@ else:
 # === Tests ===
 
 
-def test_temporal_sdk_locked_version_is_1_34() -> None:
-    """Per audit: «закрыть тестом на locked version» — temporalio 1.34.x.
+def test_temporal_sdk_version_matches_lock() -> None:
+    """Версия Temporal SDK — та, с которой проверен контракт ``WorkflowRegistry``.
 
-    Если SDK upgrade меняет marker name, contract-test ловит breakage.
-    Версия обновлена (ADR-0374): temporalio 1.32.0 → 1.34.0
-    (minor-обновление без CVE; pyproject: ``temporalio>=1.27.0,<2.0.0``).
+    Контракт закрывают остальные тесты файла: имя marker'а, регистрация,
+    разрешение имени в класс. При обновлении SDK в ``uv.lock`` тест
+    останавливает прогон — контракт перепроверяется, константа сдвигается.
     """
-    assert temporalio.__version__.startswith("1.34"), (
-        f"Temporal SDK version changed: {temporalio.__version__}. "
+    version: str = temporalio.__version__
+    assert version.startswith(_LOCKED_SDK_MAJOR_MINOR), (
+        f"Temporal SDK version changed: {version}. "
         f"WorkflowRegistry может требовать обновления. "
-        f"Locked at 1.34.x (ADR-0374, wave 14)."
+        f"Проверен контракт с {_LOCKED_SDK_MAJOR_MINOR}.x."
     )
 
 
@@ -138,7 +142,7 @@ def test_canonical_marker_name_matches_sdk_contract() -> None:
     # Marker ДОЛЖЕН быть __temporal_workflow_definition (без trailing __).
     assert _TEMPORAL_DEFN_MARKER == "__temporal_workflow_definition", (
         f"Marker mismatch: {_TEMPORAL_DEFN_MARKER!r}. "
-        f"Locked at '__temporal_workflow_definition' (temporalio 1.32)."
+        f"Locked at '__temporal_workflow_definition'."
     )
 
 
