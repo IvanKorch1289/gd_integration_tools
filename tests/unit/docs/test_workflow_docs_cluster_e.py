@@ -372,14 +372,15 @@ def _load_rls_migration() -> object:
 
 
 def test_tenancy_model_documents_current_rls_state() -> None:
-    """(6) tenancy_model.md отражает RLS на 9 таблицах + ORM/raw-guard/audit."""
+    """(6) tenancy_model.md отражает RLS на 13 таблицах + ORM/raw-guard/audit."""
     text = _read(_TENANCY)
     assert "Sprint 7" not in text, (
         "docs/explanation/tenancy_model.md устарел: «RLS — в Sprint 7+», "
-        "а RLS уже на 9 таблицах"
+        "а RLS уже на 13 таблицах"
     )
     assert "ADR-0383" in text and "ADR-0386" in text
     assert "2026_10_29_1200" in text, "не указана миграция RLS"
+    assert "2026_12_23_2015" in text, "не указана миграция RLS таблиц версий"
 
     rls_tables = (
         "workflow_instances",
@@ -391,15 +392,20 @@ def test_tenancy_model_documents_current_rls_state() -> None:
         "dsl_snapshots",
         "workflow_events",
         "orderkinds",
+        "users_version",
+        "orders_version",
+        "files_version",
+        "orderkinds_version",
     )
     missing = [table for table in rls_tables if table not in text]
     assert not missing, f"tenancy_model.md: не перечислены RLS-таблицы {missing}"
 
 
-def test_rls_migration_really_covers_nine_tables() -> None:
-    """(6) Проба кода: в миграции RLS ровно 9 tenant-таблиц."""
+def test_rls_migration_covers_every_canonical_table() -> None:
+    """(6) Проба кода: в миграции RLS ровно 13 tenant-таблиц, 4 из них отложены."""
     module = _load_rls_migration()
-    assert len(module.RLS_TABLES) == 9  # type: ignore[attr-defined]
+    assert len(module.RLS_TABLES) == 13  # type: ignore[attr-defined]
+    assert len(module.RLS_DEFERRED_TABLES) == 4  # type: ignore[attr-defined]
 
 
 # ---------------------------------------------------------------------------

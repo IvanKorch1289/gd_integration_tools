@@ -9,16 +9,15 @@
 * `TenantContext` доступен (core-контракт, `src/backend/core/tenancy/`);
 * admin endpoints `/admin/tenants` и `/admin/tenants/{id}` — stub-режим;
 * Streamlit page 70_Tenants рендерит scaffold UI;
-* RLS включён **на 9 tenant-таблицах** (миграция
-  `src/backend/infrastructure/database/migrations/versions/2026_10_29_1200-e2f3a4b5c6d7_rls_all_tenant_tables.py`,
-  ADR-0386);
+* RLS включён **на 13 tenant-таблицах** (миграции
+  `src/backend/infrastructure/database/migrations/versions/2026_10_29_1200-e2f3a4b5c6d7_rls_all_tenant_tables.py`
+  и `…/2026_12_23_2015-9a761d1f1695_align_schema_with_models.py`, ADR-0386);
 * ORM-фильтр и fail-closed raw-SQL guard — ADR-0383 / ADR-0386;
 * per-tenant Redis namespace и SLO-метрики — см. «Quotas» и
   `src/backend/core/tenancy/`.
 
-RLS — не план, а работающая защита: на момент cycle 172/173 (волны
-16–17) RLS включён на всех tenant-таблицах, кроме намеренно
-исключённых (см. ниже).
+RLS — не план, а работающая защита: на 2026-12-23 RLS включён на всех
+tenant-таблицах, кроме намеренно исключённых (см. ниже).
 
 ## Tenant-изоляция: три уровня
 
@@ -67,16 +66,30 @@ DSL-процессор «сырой SQL» (`DatabaseQueryProcessor`) перед 
 | 8 | `workflow_events` | append-only event log workflow'ов. |
 | 9 | `orderkinds` | extension-таблица. |
 
-Намеренно **без** RLS (осознанные исключения из миграции):
+Ещё 4 таблицы — история строк extension-таблиц (SQLAlchemy-Continuum) —
+получают ту же политику миграцией `2026_12_23_2015`, которая добавила им
+колонку `tenant_id`: до её появления создать политику нельзя, поэтому
+RLS-миграция пропускает эти таблицы (`RLS_DEFERRED_TABLES`).
+
+| # | Таблица | Примечание |
+|---|---|---|
+| 10 | `users_version` | история `users`. |
+| 11 | `orders_version` | история `orders`. |
+| 12 | `files_version` | история `files`. |
+| 13 | `orderkinds_version` | история `orderkinds`. |
+
+Намеренно **без** RLS (осознанные исключения из миграций):
 
 * `audit_log_immutable` — append-only аудит пишется из системного
   контура, `tenant_id` nullable;
 * `dlq_inbox` — фоновая запись DLQ вне tenant-контекста;
 * `scheduler_run_history` — scheduler работает вне tenant-контекста;
+* `scheduler_run_history_version` — история предыдущей: без RLS вместе
+  с родителем, иначе падает запись версии при обновлении родителя;
 * `langmem_episodic` / `langmem_procedural` — изоляция по колонке
   `tenant`, а не `tenant_id`.
 
-Политика RLS — PostgreSQL-only; на других диалектах миграция — no-op.
+Политика RLS — PostgreSQL-only; на других диалектах миграции — no-op.
 
 ### 4. Snapshot под RLS (ADR-0400)
 
