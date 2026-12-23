@@ -197,6 +197,9 @@ def pg_engine_with_alembic() -> Iterator[AsyncEngine]:
         finally:
             import asyncio
 
-            asyncio.run(engine.dispose())
+            # Фикстура живёт дольше event loop'ов тестов: закрывать соединения
+            # пула поздно — они привязаны к уже закрытому loop. Пул заменяется
+            # новым, соединения закроет сборщик мусора вместе с контейнером.
+            asyncio.run(engine.dispose(close=False))
     finally:
         container.stop()
