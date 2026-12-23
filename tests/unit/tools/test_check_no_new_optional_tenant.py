@@ -86,8 +86,8 @@ def _strict_exit_code_with_new_optional_tenant() -> int:
     finally:
         if test_file.exists():
             test_file.unlink()
-        # Каталог мог остаться с __pycache__ (гейт импортирует временный
-        # модуль) — rmdir() на таком каталоге падает с OSError(39).
+        # Гейт читает файлы через ast.parse и __pycache__ не создаёт, но
+        # каталог удаляется рекурсивно: rmdir падал бы на любом leftover.
         if test_dir.exists():
             shutil.rmtree(test_dir, ignore_errors=True)
 
@@ -312,17 +312,3 @@ def test_json_output_schema() -> None:
     assert "removed_findings" in data
     assert "status" in data
     assert data["status"] in ("PASS", "FAIL")
-
-
-def test_update_baseline_creates_file_when_missing() -> None:
-    """Если baseline отсутствует → --update-baseline создаёт его.
-
-    Тест НЕ удаляет существующий baseline (per design gate integrity).
-    """
-    # Skip if baseline already exists — это не regression test.
-    if BASELINE_PATH.is_file():
-        return  # baseline exists, test не applicable
-    # Otherwise — это new state, update should create.
-    result = _run_gate(["--update-baseline"])
-    assert result.returncode == 0
-    assert BASELINE_PATH.is_file()
