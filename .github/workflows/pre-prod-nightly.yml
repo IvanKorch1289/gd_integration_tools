@@ -44,10 +44,12 @@ jobs:
 
       - name: Sync deps
         # Набор extras как у test.yml: coverage/mypy/линтеры нужны реальные
-        # пакеты, иначе проверки пройдут по «пакет не установлен».
+        # пакеты, иначе проверки пройдут по «пакет не установлен». Extra
+        # security — для гейта SBOM: generate_sbom.py зовёт cyclonedx-py.
         run: >
           uv sync --locked --extra sources-cdc --extra db_drivers
           --extra workflow --extra dsl-extras-2 --extra mcp
+          --extra security
 
       - name: Run pre-prod-check (skip network-dependent)
         run: uv run python tools/checks/pre_prod_check.py --skip-optional
