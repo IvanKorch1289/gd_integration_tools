@@ -37,9 +37,12 @@ async def test_heartbeat_extends_lock(monkeypatch: pytest.MonkeyPatch) -> None:
 async def test_heartbeat_stops_when_extend_returns_false(
     monkeypatch: pytest.MonkeyPatch,
 ) -> None:
-    """If extend returns False (lock lost) → loop exits, leader status cleared."""
+    """If extend returns False (lock lost) → scheduler stops, leader status cleared."""
+    from src.backend.infrastructure.scheduler import scheduler_manager
     from src.backend.plugins.composition.setup_infra import scheduler_leader
 
+    manager = AsyncMock()
+    monkeypatch.setattr(scheduler_manager, "get_scheduler_manager", lambda: manager)
     fake_lock = AsyncMock()
     fake_lock.extend = AsyncMock(return_value=False)
     monkeypatch.setattr(scheduler_leader, "_scheduler_lock_handle", fake_lock)
@@ -48,6 +51,7 @@ async def test_heartbeat_stops_when_extend_returns_false(
 
     await scheduler_leader._scheduler_heartbeat_loop()
 
+    manager.stop.assert_awaited_once()
     assert scheduler_leader._scheduler_leader_acquired is False
     assert fake_lock.extend.await_count == 1
 
