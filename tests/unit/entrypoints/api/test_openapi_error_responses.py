@@ -121,6 +121,45 @@ class TestErrorResponses:
         props = schemas[ERROR_RESPONSE_SCHEMA_NAME]["properties"]
         assert {"code", "detail"} <= set(props)
 
+    def test_webhook_operations_declare_503(self) -> None:
+        """Операции под middleware подписи получают 503, остальные — нет.
+
+        Middleware подписи отвечает 503 на запрос под защищённым префиксом,
+        если для префикса не задан секрет. Webhook-роутеры подключаются к
+        приложению отдельно от v1-роутера, поэтому схема строится на них.
+        """
+        from fastapi import APIRouter
+
+        from src.backend.entrypoints.webhook.handler import webhook_router
+        from src.backend.entrypoints.webhook.sources_router import sources_router
+
+        plain = APIRouter()
+
+        @plain.get("/plain-probe")
+        async def _probe() -> dict[str, str]:
+            return {"status": "ok"}
+
+        app = FastAPI()
+        app.include_router(webhook_router)
+        app.include_router(sources_router)
+        app.include_router(plain)
+        schema = annotate_error_responses(app.openapi())
+
+        codes_by_operation = {
+            f"{method.upper()} {path}": set(operation.get("responses", {}))
+            for path, path_item in schema["paths"].items()
+            for method, operation in path_item.items()
+        }
+        webhook = {
+            name: codes
+            for name, codes in codes_by_operation.items()
+            if "/webhooks/" in name
+        }
+        assert len(webhook) == 5, sorted(webhook)
+        missing = sorted(name for name, codes in webhook.items() if "503" not in codes)
+        assert not missing, f"операции webhook без 503: {missing}"
+        assert "503" not in codes_by_operation["GET /plain-probe"]
+
 
 @pytest.mark.unit
 class TestRequestBodyContract:

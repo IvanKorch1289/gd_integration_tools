@@ -192,8 +192,12 @@ def _error_response(description: str) -> dict[str, Any]:
     }
 
 
+#: Пути под middleware подписи webhook: без секрета для префикса он отвечает 503.
+_WEBHOOK_PATH_PREFIX = "/webhooks"
+
+
 def annotate_error_responses(schema: dict[str, Any]) -> dict[str, Any]:
-    """Дописать 401/403 в ответы операций, которые реально их возвращают.
+    """Дописать 401/403 (и 503 для webhook) в ответы операций, которые их отдают.
 
     ADR-0422: до правки 205 из 443 операций не описывали ни одного 4xx-ответа,
     хотя ``AuthRequiredMiddleware`` отдаёт 401 без credentials, а
@@ -202,11 +206,14 @@ def annotate_error_responses(schema: dict[str, Any]) -> dict[str, Any]:
     Публичные пути (``DEFAULT_PUBLIC_PATH_PREFIXES``) не трогаются: auth-guard
     их пропускает, поэтому 401 там невозможен.
 
+    Операции под ``/webhooks`` дополнительно получают 503: middleware подписи
+    отвечает им отказом, когда для префикса пути не задан секрет.
+
     Args:
         schema: OpenAPI-схема (уже проаннотированная ``security``).
 
     Returns:
-        Та же схема с дописанными 401/403.
+        Та же схема с дописанными ответами.
 
     """
     components = schema.setdefault("components", {})
@@ -230,6 +237,11 @@ def annotate_error_responses(schema: dict[str, Any]) -> dict[str, Any]:
             if "403" not in responses:
                 responses["403"] = _error_response(
                     "Недостаточно прав (роль/CSRF-токен)."
+                )
+            if path.startswith(_WEBHOOK_PATH_PREFIX) and "503" not in responses:
+                responses["503"] = _error_response(
+                    "Webhook недоступен: секрет подписи для префикса пути "
+                    "не настроен, либо источник не отвечает."
                 )
             annotated += 1
 
