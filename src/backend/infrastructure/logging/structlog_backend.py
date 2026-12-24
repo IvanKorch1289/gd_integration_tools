@@ -18,12 +18,17 @@ import copy
 import logging
 import logging.handlers
 import sys
+import threading
 import traceback
 from typing import Any, Final, TextIO
 
 from src.backend.infrastructure.logging.base import BaseLoggerBackend, LoggerProtocol
 
 __all__ = ("StructlogGraylogBackend",)
+
+#: «Запись уже идёт через structlog» — на поток: structlog может снова привести
+#: запись в этот мост, и без признака вызов уходит в бесконечную рекурсию.
+_in_structlog = threading.local()
 
 
 def _resolve_default_environment() -> str:
@@ -164,13 +169,18 @@ class _StdlibRecordHandler(logging.StreamHandler):
         """Маршрутизирует запись через structlog либо пишет в stderr."""
         from src.backend.infrastructure.logging.router import is_router_configured
 
-        if is_router_configured() and not record.name.startswith("logging."):
+        if getattr(_in_structlog, "active", False):
+            # structlog вернул эту запись в мост (в его конфигурации нет
+            # маркера structlog-записи): пишем текстом, не повторяя вызов.
+            logging.StreamHandler.emit(self, record)
+        elif is_router_configured() and not record.name.startswith("logging."):
             self._emit_through_structlog(record)
         elif record.levelno >= logging.WARNING:
             super().emit(record)
 
     def _emit_through_structlog(self, record: logging.LogRecord) -> None:
         """Повторяет вызов через structlog; при сбое — текст с маскировкой в stderr."""
+        _in_structlog.active = True
         try:
             import structlog
 
@@ -192,6 +202,8 @@ class _StdlibRecordHandler(logging.StreamHandler):
             )
         except Exception:
             logging.StreamHandler.emit(self, record)
+        finally:
+            _in_structlog.active = False
 
     def handleError(self, record: logging.LogRecord) -> None:
         """Сообщает о невыведенной записи без её текста: в тексте может быть PII.

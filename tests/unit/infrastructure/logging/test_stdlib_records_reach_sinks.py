@@ -243,3 +243,40 @@ def test_unformattable_record_is_reported_without_its_text(
     assert "запись лога не выведена (probe.stdlib, WARNING, TypeError)" in err
     time.sleep(0.05)
     assert with_sinks[1].records == []
+
+
+def test_structlog_without_record_marker_does_not_recurse(
+    with_sinks: tuple[BaseLoggerBackend, _RecordingSink],
+    capsys: pytest.CaptureFixture[str],
+) -> None:
+    """Конфигурация structlog без маркера записи не зацикливает мост.
+
+    structlog приводит запись в stdlib, мост повторяет её через structlog —
+    и так по кругу, наращивая поля записи, пока не кончится память. Запись
+    повторного входа пишется в stderr, исходная — один раз уходит в sink.
+    """
+    import structlog
+
+    from src.backend.infrastructure.logging.router import route_to_sinks
+
+    saved_config = structlog.get_config()
+    structlog.configure(
+        processors=[
+            structlog.processors.add_log_level,
+            structlog.processors.TimeStamper(fmt="iso"),
+            route_to_sinks,  # type: ignore[list-item]
+            structlog.processors.JSONRenderer(),
+        ],
+        wrapper_class=structlog.BoundLogger,
+        cache_logger_on_first_use=False,
+    )
+    try:
+        logging.getLogger("probe.stdlib").warning("loop %s", "probe")
+    finally:
+        structlog.configure(**saved_config)
+
+    assert capsys.readouterr().err.count("loop probe") == 1
+    (record,) = _delivered(with_sinks[1], 1)
+    assert record["event"] == "loop probe"
+    time.sleep(0.05)
+    assert len(with_sinks[1].records) == 1
