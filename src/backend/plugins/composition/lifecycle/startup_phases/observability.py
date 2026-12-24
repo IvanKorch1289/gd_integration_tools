@@ -5,8 +5,6 @@ Phases:
 - :func:`phase_otel_metrics` — OTel MeterProvider (OTLP_METRICS_ENABLED env)
 - :func:`phase_config_validator` — cross-settings ConfigValidator (B-2)
 - :func:`phase_sentry_init` — Sentry error tracking init (graceful)
-- :func:`phase_logsink_router` — LogSink router
-- :func:`phase_audit_hmac_verify` — periodic Audit HMAC-chain verify (B-series FIX-H5)
 """
 
 from __future__ import annotations
@@ -110,7 +108,7 @@ async def phase_sentry_init(app: FastAPI) -> None:  # noqa: ARG001
     if os.environ.get("SENTRY_ENABLED", "false").lower() != "true":
         return
     try:
-        from src.backend.infrastructure.observability.sentry import init_sentry  # type: ignore[import-not-found,import-untyped]
+        from src.backend.infrastructure.observability.sentry_init import init_sentry
 
         init_sentry(
             dsn=os.environ.get("SENTRY_DSN", ""),
@@ -123,47 +121,9 @@ async def phase_sentry_init(app: FastAPI) -> None:  # noqa: ARG001
         )
 
 
-async def phase_logsink_router(app: FastAPI) -> None:  # noqa: ARG001
-    """LogSink router — multi-sink log routing."""
-    try:
-        from src.backend.infrastructure.observability.logsink import init_logsink_router  # type: ignore[import-not-found,import-untyped]
-
-        init_logsink_router()
-    except Exception as ls_exc:
-        _logger.warning(
-            "LogSink router init skipped: %s "
-            "(приложение продолжит со single-sink logging)",
-            ls_exc,
-        )
-
-
-async def phase_audit_hmac_verify(app: FastAPI) -> None:  # noqa: ARG001
-    """Periodic :meth:`ImmutableAuditStore.verify` через TaskRegistry (FIX-H5).
-
-    Opt-in via feature flag; periodic check не блокирует startup.
-    """
-    try:
-        from src.backend.core.config.features import feature_flags
-        from src.backend.services.audit.chain_verifier import (  # type: ignore[import-not-found,import-untyped]  # optional phase
-            schedule_periodic_chain_verify,
-        )
-
-        if getattr(feature_flags, "audit_hmac_periodic_verify", False):
-            await schedule_periodic_chain_verify()
-            _logger.info("AuditChainVerifier scheduled (periodic HMAC verify)")
-    except Exception as audit_exc:
-        _logger.warning(
-            "AuditChainVerifier bootstrap skipped: %s "
-            "(приложение продолжит без periodic HMAC verify)",
-            audit_exc,
-        )
-
-
 __all__ = (
     "phase_otel_traces",
     "phase_otel_metrics",
     "phase_config_validator",
     "phase_sentry_init",
-    "phase_logsink_router",
-    "phase_audit_hmac_verify",
 )

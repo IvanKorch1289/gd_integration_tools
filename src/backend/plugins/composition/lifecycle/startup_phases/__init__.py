@@ -4,9 +4,9 @@
 Оркестратор (``startup.run_startup``) итерирует список фаз в порядке зависимостей.
 
 Группировка:
-- :mod:`observability` — OTel, Sentry, LogSink, Audit HMAC, ConfigValidator
+- :mod:`observability` — OTel, Sentry, ConfigValidator
 - :mod:`infrastructure` — Redis cluster, setup_infra, EventBus
-- :mod:`services` — Service registration, AI Safety cleanup, AIGateway, DSL, PluginLoader, V11, Outbox, Workflow, Schema, FeatureFlag
+- :mod:`services` — Service registration, AI Safety cleanup, AIGateway, DSL, PluginLoader, V11, Outbox, Workflow, Schema, FeatureFlag, Audit HMAC
 - :mod:`extensions` — pre-load ресурсов расширений
 
 Принцип: best-effort startup (hard errors propagate, optional subsystems log+continue).
@@ -30,13 +30,11 @@ Phase = Callable[[FastAPI], Awaitable[None]]
 
 # Ordered list — выполнение строго sequential, в documented order.
 STARTUP_PHASES: tuple[Phase, ...] = (
-    # Observability baseline (5 phases)
+    # Observability baseline (4 phases)
     observability.phase_otel_traces,
     observability.phase_otel_metrics,
     observability.phase_config_validator,
     observability.phase_sentry_init,
-    observability.phase_logsink_router,
-    observability.phase_audit_hmac_verify,
     # Infrastructure (3 phases)
     infrastructure.phase_redis_cluster,
     infrastructure.phase_setup_infra,
@@ -45,7 +43,7 @@ STARTUP_PHASES: tuple[Phase, ...] = (
     # старте (после инфраструктуры, до сервисов), чтобы тяжёлый импорт не
     # попадал в request-path, а поломка расширения была видна в логах старта.
     extensions.phase_extension_resources,
-    # Services (10 phases)
+    # Services (12 phases)
     services.phase_service_registration,
     services.phase_ai_safety_cleanup,
     services.phase_ai_gateway_singleton,
@@ -57,6 +55,8 @@ STARTUP_PHASES: tuple[Phase, ...] = (
     services.phase_workflow_runtime,
     services.phase_schema_registry,
     services.phase_feature_flag_broadcaster,
+    # Последней: фоновый цикл делает первую проверку сразу и нужен готовый пул БД.
+    services.phase_audit_hmac_verify,
 )
 
 

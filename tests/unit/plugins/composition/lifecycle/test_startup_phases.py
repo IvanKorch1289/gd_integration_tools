@@ -1,7 +1,7 @@
-"""Iteration 10: startup_phases smoke test.
+"""Startup phases smoke test.
 
 Verifies:
-* STARTUP_PHASES list has 19 phases in correct order
+* STARTUP_PHASES list has 20 phases in correct order
 * Each phase function has correct signature
 * Phases are categorized in correct modules (observability/infrastructure/services)
 * Idempotent: re-importing doesn't cause issues
@@ -9,12 +9,17 @@ Verifies:
 
 from __future__ import annotations
 
+import ast
+import importlib.util
 import inspect
+from pathlib import Path
+from types import SimpleNamespace
 
 import pytest
 
 from src.backend.plugins.composition.lifecycle.startup_phases import (
     STARTUP_PHASES,
+    extensions,
     infrastructure,
     observability,
     services,
@@ -23,18 +28,22 @@ from src.backend.plugins.composition.lifecycle.startup_phases import (
 
 @pytest.mark.unit
 def test_startup_phases_count() -> None:
-    """STARTUP_PHASES: 21 фаза (6 obs + 3 infra + 1 extensions + 11 services).
+    """STARTUP_PHASES: 20 фаз (4 obs + 3 infra + 1 extensions + 12 services).
 
-    Добавляется ``services.phase_ai_safety_cleanup`` — cleanup-loop
-    для AI-workspace (R-V15-11) больше не остаётся незапущенным.
+    ``services.phase_ai_safety_cleanup`` — cleanup-loop для AI-workspace.
 
-    Добавлена фаза ``extensions.phase_extension_resources``
-    pre-load ресурсов расширений (ADR-0457): тяжёлый импорт уходит из
-    request-path, поломка расширения видна в логах старта.
+    ``extensions.phase_extension_resources`` — pre-load ресурсов расширений
+    (ADR-0457): тяжёлый импорт уходит из request-path, поломка расширения
+    видна в логах старта.
+
+    ``services.phase_audit_hmac_verify`` перенесена из observability последней:
+    цикл делает первую проверку сразу и нужен готовый пул БД. Фаза
+    ``phase_logsink_router`` удалена: импортировала несуществующий модуль,
+    маршрутизацией логов занимается настройка логирования (ADR-0459).
 
     Если добавляешь новую фазу, обнови этот test.
     """
-    assert len(STARTUP_PHASES) == 21, f"Expected 21 phases, got {len(STARTUP_PHASES)}"
+    assert len(STARTUP_PHASES) == 20, f"Expected 20 phases, got {len(STARTUP_PHASES)}"
 
 
 @pytest.mark.unit
@@ -184,3 +193,79 @@ def test_idempotent_import() -> None:
     )
 
     assert STARTUP_PHASES is SP2, "Re-import returned different list"
+
+
+@pytest.mark.unit
+def test_audit_hmac_verify_runs_last() -> None:
+    """Фаза проверки HMAC-цепочки аудита — последняя: цикл делает первую
+    проверку сразу и нуждается в готовом пуле БД.
+    """
+    last = STARTUP_PHASES[-1]
+
+    assert last is services.phase_audit_hmac_verify
+
+
+@pytest.mark.unit
+async def test_audit_hmac_verify_passes_session_factory(
+    monkeypatch: pytest.MonkeyPatch,
+) -> None:
+    """Фаза запускает планировщик проверки с фабрикой сессий основной БД."""
+    import src.backend.core.di.providers.db as db_providers
+    import src.backend.infrastructure.observability.audit_verify_lifecycle as lifecycle
+
+    calls: list[object] = []
+    create_session = object()
+    manager = SimpleNamespace(create_session=create_session)
+
+    async def fake_start(*, session_factory: object, **kwargs: object) -> bool:
+        calls.append(session_factory)
+        return True
+
+    monkeypatch.setattr(
+        db_providers, "get_main_session_manager_provider", lambda: manager
+    )
+    monkeypatch.setattr(lifecycle, "try_start_default", fake_start)
+
+    await services.phase_audit_hmac_verify(None)  # type: ignore[arg-type]
+
+    assert calls == [create_session]
+
+
+@pytest.mark.unit
+async def test_audit_hmac_verify_survives_broken_session_manager(
+    monkeypatch: pytest.MonkeyPatch,
+) -> None:
+    """Ошибка получения менеджера сессий не останавливает старт."""
+
+    def broken() -> None:
+        raise RuntimeError("database session manager is not configured")
+
+    monkeypatch.setattr(
+        "src.backend.core.di.providers.db.get_main_session_manager_provider", broken
+    )
+
+    await services.phase_audit_hmac_verify(None)  # type: ignore[arg-type]
+
+
+@pytest.mark.unit
+@pytest.mark.parametrize(
+    "module", [observability, infrastructure, services, extensions]
+)
+def test_phase_imports_resolve(module: object) -> None:
+    """Статические импорты фаз старта указывают на существующие модули.
+
+    Фаза, импортирующая несуществующий модуль, глушит ошибку и пишет
+    предупреждение на каждом запуске, а заявленная функция не работает.
+    """
+    source = Path(inspect.getsourcefile(module)).read_text(encoding="utf-8")  # type: ignore[arg-type]
+    imported: set[str] = set()
+    for node in ast.walk(ast.parse(source)):
+        if isinstance(node, ast.ImportFrom) and node.module and node.level == 0:
+            imported.add(node.module)
+        elif isinstance(node, ast.Import):
+            imported.update(alias.name for alias in node.names)
+
+    missing = sorted(
+        name for name in imported if importlib.util.find_spec(name) is None
+    )
+    assert not missing, f"{module.__name__}: импорты несуществующих модулей {missing}"  # type: ignore[attr-defined]

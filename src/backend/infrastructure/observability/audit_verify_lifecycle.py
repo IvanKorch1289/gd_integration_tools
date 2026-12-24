@@ -12,8 +12,8 @@ HMAC-цепочке ``audit_log_immutable`` и детектирует tampering 
   ``TaskRegistry.shutdown_all()`` (вызывается в ``shutdown.py``).
 * Никаких ``time.sleep`` — только ``asyncio.sleep``.
 * Итерация никогда не валит loop: ошибки логируются (best-effort).
-* Opt-in через ``feature_flags.audit_hmac_verify_enabled`` (default False для
-  dev/dev_light, True в prod).
+* Opt-in через ``feature_flags.audit_hmac_verify_enabled`` (default False;
+  включается env ``FEATURE_AUDIT_HMAC_VERIFY_ENABLED=true``).
 
 Использование::
 
@@ -27,13 +27,10 @@ HMAC-цепочке ``audit_log_immutable`` и детектирует tampering 
     # On shutdown:
     await stop_audit_verify()
 
-В startup hook (best-effort)::
-
-    from src.backend.infrastructure.observability.audit_verify_lifecycle import (
-        try_start_default,
-    )
-
-    await try_start_default(session_factory=db.get_session, interval_hours=24.0)
+В startup вызывается фазой
+``plugins.composition.lifecycle.startup_phases.services.phase_audit_hmac_verify``
+(ADR-0459): она передаёт фабрику сессий основной БД и идёт последней, потому
+что цикл делает первую проверку сразу.
 """
 
 from __future__ import annotations

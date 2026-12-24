@@ -22,6 +22,8 @@ Phases:
 
 - :func:`phase_feature_flag_broadcaster` — Multi-replica feature flag broadcast
 
+- :func:`phase_audit_hmac_verify` — periodic audit HMAC-chain verify (tamper detection)
+
 """
 
 from __future__ import annotations
@@ -366,6 +368,35 @@ async def phase_feature_flag_broadcaster(app: FastAPI) -> None:  # noqa: ARG001
         )
 
 
+async def phase_audit_hmac_verify(app: FastAPI) -> None:  # noqa: ARG001
+    """Периодическая проверка HMAC-цепочки аудита (обнаружение подмены записей).
+
+    Выполняется последней из фаз старта: цикл делает первую проверку сразу и
+    нуждается в готовом пуле БД — запущенная раньше, она упала бы и следующая
+    попытка состоялась бы только через интервал. Включается флагом
+    ``feature_flags.audit_hmac_verify_enabled``; при выключенном флаге и при
+    любой ошибке старт продолжается.
+    """
+    try:
+        from src.backend.core.di.providers.db import get_main_session_manager_provider
+        from src.backend.infrastructure.observability.audit_verify_lifecycle import (
+            try_start_default,
+        )
+
+        session_factory = get_main_session_manager_provider().create_session
+        started = await try_start_default(session_factory=session_factory)
+    except Exception as audit_exc:
+        _logger.warning(
+            "Audit HMAC-chain verify scheduler bootstrap skipped: %s "
+            "(приложение продолжит без periodic HMAC verify)",
+            audit_exc,
+        )
+        return
+
+    if started:
+        _logger.info("Audit HMAC-chain verify scheduler started")
+
+
 __all__ = (
     "phase_service_registration",
     "phase_ai_safety_cleanup",
@@ -378,4 +409,5 @@ __all__ = (
     "phase_workflow_runtime",
     "phase_schema_registry",
     "phase_feature_flag_broadcaster",
+    "phase_audit_hmac_verify",
 )
