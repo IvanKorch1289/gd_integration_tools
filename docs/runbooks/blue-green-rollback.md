@@ -9,9 +9,15 @@
 > Grafana dashboard `slo_burn_rate.json`, alerts `slo_burn.yaml`.
 >
 > **Статус (2026-12-24)**: скрипт лежит в `tools/` (раньше — в `scripts/`),
-> пути ниже исправлены. Runbook описывает compose-стек
-> `ops/compose/docker-compose.bluegreen.yml`; Helm-чарт blue/green не
-> реализует. Прогон переключения и отката по этому runbook'у не зафиксирован.
+> пути ниже исправлены. Тело runbook'а описывает целевое поведение и расходится
+> со скриптом: `switch` и `rollback` меняют только `.blue_green.state`; nginx
+> перезагружается лишь в `switch` и только при `BLUE_GREEN_RELOAD_NGINX=1`,
+> `rollback` nginx не перезагружает. Файлов `active.conf` и
+> `.blue_green.state.previous` скрипт не ведёт, каталога `configs/nginx/` в
+> репозитории нет. Runbook описывает compose-стек
+> `ops/compose/docker-compose.bluegreen.yml`, Helm-чарт blue/green не
+> реализует, прогон не зафиксирован. До сверки runbook'а со скриптом откат по
+> нему трафик не возвращает.
 
 ---
 
