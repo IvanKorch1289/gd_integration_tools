@@ -60,7 +60,6 @@ from src.backend.core.domain.models.raw_sql_tables import (
     audit_log_immutable,
     dlq_inbox,
     streaming_watermarks,
-    workflow_state,
 )
 from src.backend.core.domain.models.rule_engine import RuleEngineRulesetORM
 from src.backend.core.domain.models.scheduler_run_history import (
@@ -93,7 +92,6 @@ __all__ = (
     "audit_log_immutable",
     "dlq_inbox",
     "streaming_watermarks",
-    "workflow_state",
     # rule_engine
     "RuleEngineRulesetORM",
     # scheduler

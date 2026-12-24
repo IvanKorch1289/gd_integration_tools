@@ -141,7 +141,7 @@ class WorkflowState(BaseModel, TenantMixin):
             "workflow_id", "run_id", name="uq_workflow_state_workflow_run"
         ),
         Index("ix_workflow_state_state_tenant", "state", "tenant_id"),
-        {"comment": "saga state persistence (B-05)"},
+        {"comment": "Состояние выполнения saga: текущий шаг, компенсации, результат"},
     )
 
     # Переопределяем int-id BaseModel на UUID для consistent saga key

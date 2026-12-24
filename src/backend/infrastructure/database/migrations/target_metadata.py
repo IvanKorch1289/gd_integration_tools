@@ -23,13 +23,34 @@ _logger = get_logger("alembic")
 # обнаружение ничего не находит, и модели плагинов не попадают в metadata.
 _REPO_ROOT = Path(__file__).resolve().parents[5]
 
+#: Модули, объявляющие таблицы ядра на ``metadata`` вне пакета моделей ядра.
+_CORE_MODEL_MODULES: tuple[str, ...] = (
+    "src.backend.infrastructure.workflow.saga_state",
+)
+
+
+def _load_core_models() -> None:
+    """Импортировать модели ядра, чтобы их таблицы попали в ``metadata``.
+
+    Пакет :mod:`src.backend.core.domain.models` импортируется явно: без этого
+    его таблицы оказываются в ``metadata`` только если их модули уже загрузил
+    другой импорт, и набор зависит от порядка импортов. Модули из
+    :data:`_CORE_MODEL_MODULES` лежат в слое infrastructure и в пакет моделей
+    не входят.
+    """
+    import src.backend.core.domain.models  # noqa: F401
+
+    for module_path in _CORE_MODEL_MODULES:
+        importlib.import_module(module_path)
+
 
 def load_target_metadata() -> MetaData:
     """Вернуть целевые метаданные миграций.
 
     ``metadata`` собирает модели ядра (включая таблицы без ORM из
     :mod:`src.backend.core.domain.models.raw_sql_tables`) и модели плагинов.
-    Модели плагинов импортируются по манифестам ``extensions/**/plugin.toml``
+    Модели ядра загружает :func:`_load_core_models`. Модели плагинов
+    импортируются по манифестам ``extensions/**/plugin.toml``
     (``models_module``); плагины без ORM-моделей пропускаются. Мапперы
     настраиваются здесь же: таблицы версий SQLAlchemy-Continuum появляются
     в ``metadata`` только при настройке.
@@ -46,6 +67,7 @@ def load_target_metadata() -> MetaData:
     """
     from src.backend.services.plugins.loader import load_plugin_manifests_for_migrations
 
+    _load_core_models()
     try:
         manifests = load_plugin_manifests_for_migrations(_REPO_ROOT / "extensions")
     except Exception as exc:  # noqa: BLE001 — см. docstring

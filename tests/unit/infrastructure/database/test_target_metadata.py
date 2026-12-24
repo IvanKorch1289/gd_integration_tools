@@ -106,3 +106,17 @@ def test_tables_without_orm_and_rulesets_are_targets() -> None:
     } <= tables
     # Continuum версионирует только модели с ``__versioned__``.
     assert "rule_engine_rulesets_version" not in tables
+
+
+def test_workflow_state_is_loaded_from_its_model() -> None:
+    """``workflow_state`` приходит из своей ORM-модели, а не из второго объявления.
+
+    Модель живёт вне пакета моделей ядра. Без её загрузки ``alembic check``
+    предлагал удалить таблицу; отдельное описание таблицы на том же ``metadata``
+    ломало импорт модели («Table 'workflow_state' is already defined»).
+    """
+    tables = target_metadata.load_target_metadata().tables
+
+    from src.backend.infrastructure.workflow.saga_state import WorkflowState
+
+    assert tables["workflow_state"] is WorkflowState.__table__

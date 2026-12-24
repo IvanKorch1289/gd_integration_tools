@@ -69,12 +69,12 @@ class TestCoreDomainModelsPackage:
         """__all__ содержит только ядерные символы.
 
         2026-10-06 (R-V15-16): доменные модели (User, Order, OrderKind, File,
-        OrderFile) вынесены в extensions. Остались символы ядра и четыре
+        OrderFile) вынесены в extensions. Остались символы ядра и три
         таблицы без ORM.
         """
         from src.backend.core.domain.models import __all__
 
-        assert len(__all__) == 21, f"got {len(__all__)}: {__all__}"
+        assert len(__all__) == 20, f"got {len(__all__)}: {__all__}"
         for symbol in (
             "Base",
             "BaseModel",
@@ -97,7 +97,6 @@ class TestCoreDomainModelsPackage:
             "audit_log_immutable",
             "dlq_inbox",
             "streaming_watermarks",
-            "workflow_state",
         ):
             assert symbol in __all__, f"missing: {symbol}"
         # Бывшие доменные модели больше не реэкспортируются.

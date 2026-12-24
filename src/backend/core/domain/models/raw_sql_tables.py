@@ -29,11 +29,11 @@ from sqlalchemy import (
     text,
 )
 
-from src.backend.core.database.dialect_types import json_b, uuid_t
+from src.backend.core.database.dialect_types import json_b
 
 from .base import metadata
 
-__all__ = ("audit_log_immutable", "dlq_inbox", "streaming_watermarks", "workflow_state")
+__all__ = ("audit_log_immutable", "dlq_inbox", "streaming_watermarks")
 
 #: Неизменяемый журнал аудита с HMAC-цепочкой; пишет и проверяет цепочку
 #: :class:`src.backend.infrastructure.observability.immutable_audit.ImmutableAuditStore`.
@@ -101,36 +101,6 @@ dlq_inbox = Table(
     Index("ix_dlq_inbox_route_id", "route_id"),
     Index("ix_dlq_inbox_tenant_id", "tenant_id"),
     Index("ix_dlq_inbox_transport_last_failed", "transport", "last_failed_at"),
-)
-
-#: Состояние выполнения saga (шаг, компенсации, результат); читает и пишет
-#: :mod:`src.backend.infrastructure.workflow.saga_state`.
-workflow_state = Table(
-    "workflow_state",
-    metadata,
-    Column("id", uuid_t(), primary_key=True),
-    Column("workflow_id", uuid_t(), nullable=False),
-    Column("run_id", String(64), nullable=False),
-    Column("step_index", BigInteger, nullable=False, server_default=text("0")),
-    Column(
-        "compensating_actions", json_b(), nullable=False, server_default=text("'[]'")
-    ),
-    Column("state", String(32), nullable=False, server_default=text("'running'")),
-    Column("result_payload", json_b()),
-    Column("error_message", String(2048)),
-    Column("tenant_id", String(64), nullable=False, server_default=text("'default'")),
-    Column(
-        "created_at", DateTime(timezone=True), nullable=False, server_default=func.now()
-    ),
-    Column(
-        "updated_at", DateTime(timezone=True), nullable=False, server_default=func.now()
-    ),
-    UniqueConstraint("workflow_id", "run_id", name="uq_workflow_state_workflow_run"),
-    Index("ix_workflow_state_workflow_id", "workflow_id"),
-    Index("ix_workflow_state_run_id", "run_id"),
-    Index("ix_workflow_state_tenant_id", "tenant_id"),
-    Index("ix_workflow_state_state_tenant", "state", "tenant_id"),
-    comment="Состояние выполнения saga: текущий шаг, компенсации, результат",
 )
 
 #: Водяные знаки потоковых маршрутов; читает и пишет
