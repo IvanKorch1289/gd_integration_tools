@@ -123,6 +123,7 @@ def run_alembic_check(db_env: dict[str, str]) -> str:
 
     Возвращает стандартный вывод команды. Нужен доступный Redis: ``check``
     загружает ``env.py`` с тем же распределённым локом, что и миграции.
+    Без Redis тест пропускается — так же, как и ``upgrade``.
     """
     result = subprocess.run(
         [sys.executable, "-m", "alembic", "-c", str(ALEMBIC_INI), "check"],
@@ -133,6 +134,12 @@ def run_alembic_check(db_env: dict[str, str]) -> str:
         timeout=180,
     )
     if result.returncode != 0:
+        tail = result.stderr[-3000:]
+        if "Migration lock not acquired" in tail:
+            pytest.skip(
+                "alembic check без Redis не выполняется: env.py не получает "
+                "распределённый лок и завершается с ошибкой"
+            )
         pytest.fail(
             "alembic check: схема, собранная миграциями, расходится с целевыми "
             "метаданными:\n"
