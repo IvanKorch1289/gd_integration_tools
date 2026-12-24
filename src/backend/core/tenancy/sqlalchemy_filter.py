@@ -97,7 +97,7 @@ from sqlalchemy.sql.selectable import CompoundSelect
 from src.backend.core.errors import BaseError
 from src.backend.core.logging import get_logger
 from src.backend.core.tenancy import SYSTEM_TENANT_ID, current_tenant, get_tenant_id
-from src.backend.core.tenancy.tenant_tables import TENANT_TABLES
+from src.backend.core.tenancy.tenant_tables import NON_ISOLATED_TABLES, TENANT_TABLES
 
 __all__ = (
     "TenantIsolationError",
@@ -552,6 +552,9 @@ def tenant_aware_tables() -> frozenset[str]:
     не имеют ORM-моделей в ядре и грузятся лениво, поэтому динамическое
     обнаружение их не видит, а raw-SQL guard без них их не покрывал.
 
+    Таблицы из :data:`NON_ISOLATED_TABLES` исключаются из результата:
+    служебная запись и чтение платформенных журналов идут без tenant-скоупа.
+
     Returns:
         Множество имён таблиц, у которых есть колонка ``tenant_id``.
 
@@ -566,7 +569,7 @@ def tenant_aware_tables() -> frozenset[str]:
         name = _table_name(cls)
         if name:
             names.add(name.lower())
-    return frozenset(names)
+    return frozenset(names - NON_ISOLATED_TABLES)
 
 
 def _tenant_aware_tables() -> frozenset[str]:

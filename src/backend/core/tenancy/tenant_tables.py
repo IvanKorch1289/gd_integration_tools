@@ -24,7 +24,7 @@ from __future__ import annotations
 
 from typing import Final
 
-__all__ = ("TENANT_TABLES",)
+__all__ = ("NON_ISOLATED_TABLES", "TENANT_TABLES")
 
 
 #: Таблицы с колонкой ``tenant_id``, защищаемые tenant-guard'ом.
@@ -50,4 +50,14 @@ TENANT_TABLES: Final[frozenset[str]] = frozenset(
         "orders_version",
         "users_version",
     }
+)
+
+#: Таблицы с колонкой ``tenant_id``, к которым tenant-guard не применяется.
+#: Это платформенные журналы: запись DLQ, append и verify аудита идут raw SQL
+#: через ORM-сессию из служебных потоков без tenant-контекста — guard отклонил
+#: бы каждый такой запрос. Тот же состав и те же причины, что «вне охвата»
+#: миграции ``2026_10_29_1200-e2f3a4b5c6d7_rls_all_tenant_tables``; сверку
+#: держит ``tests/unit/infrastructure/database/test_rls_all_tenant_tables.py``.
+NON_ISOLATED_TABLES: Final[frozenset[str]] = frozenset(
+    {"audit_log_immutable", "dlq_inbox"}
 )

@@ -354,6 +354,43 @@ def test_canonical_list_matches_migrations() -> None:
     assert {table.name for table in migration.RLS_TABLES} == set(TENANT_TABLES)
 
 
+def test_platform_journals_stay_outside_guard() -> None:
+    """Guard не шире RLS: журналы «вне охвата» миграции — вне и guard'а.
+
+    ``audit_log_immutable`` и ``dlq_inbox`` описаны в метаданных без ORM, и
+    динамическое обнаружение находит их по колонке ``tenant_id``. Запись DLQ,
+    append и verify аудита идут raw SQL через ORM-сессию из служебных
+    потоков; под guard'ом каждый такой запрос отклонялся бы.
+    """
+    from importlib import import_module
+
+    import src.backend.core.domain.models as core_models
+    from src.backend.core.tenancy.tenant_tables import NON_ISOLATED_TABLES
+
+    migration = import_module(
+        "src.backend.infrastructure.database.migrations.versions."
+        "2026_10_29_1200-e2f3a4b5c6d7_rls_all_tenant_tables"
+    )
+
+    with_tenant_id = {
+        table.name
+        for table in core_models.base.metadata.tables.values()
+        if "tenant_id" in table.c
+    }
+    assert NON_ISOLATED_TABLES <= with_tenant_id
+    assert NON_ISOLATED_TABLES <= set(migration.EXCLUDED_TABLES)
+    assert NON_ISOLATED_TABLES.isdisjoint(TENANT_TABLES)
+    assert NON_ISOLATED_TABLES.isdisjoint(tf.tenant_aware_tables())
+
+    for table in sorted(NON_ISOLATED_TABLES):
+        tf.guard_raw_sql(
+            f"INSERT INTO {table} (tenant_id) VALUES (:tenant_id)",
+            {"tenant_id": TENANT_A},
+            TENANT_A,
+        )
+        tf.guard_raw_sql(f"SELECT tenant_id FROM {table}", {}, None)
+
+
 # ── регрессии ────────────────────────────────────────────────────────────
 
 
