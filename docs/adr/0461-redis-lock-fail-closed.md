@@ -92,10 +92,13 @@
   правки падает, после — 3 passed.
 * `tests/unit/dsl/engine/processors/test_redis_lock_processor.py` (9),
   `tests/unit/test_history_marker_ratchet.py` (30) — passed.
+* `tests/integration/test_alembic_pg_upgrade.py`,
+  `tests/integration/test_schema_matches_models_pg.py` на PostgreSQL в
+  контейнере: с доступным Redis — 2 passed; с остановленным Redis — 2 skipped
+  по тексту ошибки `Migration lock not acquired`.
+* mypy по трём изменённым модулям `src`: замечаний нет.
 
 ## Не покрыто
 
 * Многократный старт инстансов на реальном Redis (гонка за лок, продление,
   перехват после истечения TTL) не выполнялся.
-* `alembic upgrade head` на PostgreSQL с Redis и без Redis после правки —
-  см. журнал релиза; интеграционный тест требует контейнеров.
