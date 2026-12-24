@@ -244,9 +244,10 @@
 | [ADR-0456](0456-engine-wide-capability-enforcement.md) | Engine-wide enforcement capability в DSL-движке | Accepted |
 | [ADR-0457](0457-extension-resource-registry.md) | Реестр ресурсов расширений: инверсия зависимостей `src/ → extensions` | Accepted |
 | [ADR-0458](0458-asgi-server-owns-shutdown-signals.md) | Сигналы остановки принадлежат ASGI-серверу: хук приложения удалён | Accepted |
+| [ADR-0459](0459-startup-phases-phantom-imports.md) | Фазы старта без фантомных импортов; проверка HMAC-цепочки аудита подключена к старту | Accepted |
 | [ADR-0305](ADR-0305-circuit-breaker-consolidation-purgatory.md) | Circuit Breaker consolidation поверх purgatory | **Draft** |
 | [ADR-0346](ADR-0346-run-history-store-backfill-catchup.md) | Run-history store для backfill/catchup scheduler-триггеров | ACCEPTED |
 | [ADR-0347](ADR-0347-tenant-isolation-boundary-auto-surface.md) | Граница tenant-изоляции для авто-регистрируемой поверхности | PROPOSED |
 
-**Total:** 242 ADRs.
+**Total:** 243 ADRs.
 
