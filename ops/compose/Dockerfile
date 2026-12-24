@@ -98,7 +98,7 @@ RUN apt-get update && \
 # Системный pip в runtime не нужен: приложение и его зависимости живут в
 # /app/.venv, собранном uv в builder-стадии. pip приносит собственный SBOM со
 # своими vendored пакетами (например, setuptools), и каждая их уязвимость
-# попадает в скан образа как исправимая.
+# попадает в скан образа как исправимая (ADR-0462).
 RUN python -m pip uninstall -y pip
 
 RUN useradd --create-home --uid 10001 --shell /usr/sbin/nologin appuser && \
