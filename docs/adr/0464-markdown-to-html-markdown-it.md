@@ -2,8 +2,10 @@
 
 * Статус: Accepted (2026-12-24)
 * Затрагивает: `src/backend/dsl/engine/processors/format_convert/encodings.py`,
-  `src/backend/dsl/builders/converters_mixin.py`, `pyproject.toml`, `uv.lock`,
-  `tools/check_declared_dependencies_allowlist.txt`; удалены
+  `src/backend/dsl/builders/converters_mixin.py`, `src/backend/dsl/codec/__init__.py`,
+  `pyproject.toml`, `uv.lock`, `tools/check_declared_dependencies.py`,
+  `tools/check_declared_dependencies_allowlist.txt`,
+  `tests/unit/dsl/engine/processors/test_format_convert_runtime.py`; удалены
   `src/backend/dsl/codec/format_converters/` и `tests/unit/dsl/test_format_converters.py`
 * Пересматривает: ADR-0132 (разбиение `format_converters.py` на файлы по кодекам)
 
@@ -31,8 +33,9 @@ Avro/Protobuf/TOML/Markdown/JSONL-конвертаций. Ни маршрут, �
 3. **Разметка HTML во входном тексте экранируется при любом `preset`**
    (`html: False`), автоссылки выключены (`linkify: False`). У пресетов
    `commonmark` и `gfm-like` библиотеки `html=True`, поэтому они не берутся как
-   есть; `gfm-like` при выключенных автоссылках совпадает с `default` и в список
-   не входит.
+   есть. `gfm-like` построен на базе `commonmark` с таблицами и зачёркиваниями и
+   при тех же переопределениях отличается от `default` (`xhtmlOut`, `maxNesting`,
+   набор правил ядра) — отдельное значение не добавлено.
 4. **`markdown-it-py` объявлен в `dependencies`** (`>=4.0,<5.0`): прежде приходил
    транзитивно (через `rich`). Пакет в `uv.lock` уже был — добавлены две строки в
    описание проекта; запись исключения из
@@ -54,18 +57,25 @@ Avro/Protobuf/TOML/Markdown/JSONL-конвертаций. Ни маршрут, �
   зачёркивания, `commonmark` — нет; с `html: False` разметка `<script>` во
   входном тексте экранируется в обоих. Без переопределения у `commonmark` и
   `gfm-like` `html=True`, и та же разметка уходит в вывод как есть.
-* `test_format_convert_runtime.py`: round-trip Markdown → HTML → Markdown без
-  `importorskip`; отказ без пакета; `preset` — таблица по умолчанию, `commonmark`
-  без таблиц, экранирование разметки, отклонение `tables`, `gfm-like`, словаря и
-  неизвестного имени.
-* Наборы `test_format_convert_runtime.py`, `round_trip/test_format_converters.py`,
-  `builders/test_converters_mixin.py`, `docs/test_doc_references.py`,
-  `docs/test_workflow_docs_wave20.py` и рэтчет D281 — 284 passed, 3 skipped
-  (предсуществующие skip); `tools/test_check_declared_dependencies.py` и
-  `tests/unit/dsl/codec` — 54 passed.
+* `tests/unit/dsl/engine/processors/test_format_convert_runtime.py`: round-trip
+  Markdown → HTML → Markdown без `importorskip`; отказ без пакета; `preset` —
+  таблица и зачёркивание по умолчанию, `commonmark` без таблиц, экранирование
+  разметки, отклонение `tables`, `gfm-like`, словаря и неизвестного имени.
+* Наборы `test_format_convert_runtime.py`, `tests/unit/dsl/round_trip/test_format_converters.py`,
+  `tests/unit/dsl/builders/test_converters_mixin.py`,
+  `tests/unit/docs/test_doc_references.py`,
+  `tests/unit/docs/test_workflow_docs_wave20.py` и рэтчет D281 — 284 passed,
+  3 skipped (предсуществующие skip);
+  `tests/unit/tools/test_check_declared_dependencies.py` и `tests/unit/dsl/codec`
+  — 54 passed.
 * `tools/check_declared_dependencies.py` — 0 новых необъявленных; ruff и mypy по
   трём изменённым модулям — чисто.
-* Полная серия по группам CI (`tools/run_coverage_grouped.sh`): __SERIES__.
+* Полная серия по группам CI (`tools/run_coverage_grouped.sh`): 54 группы,
+  26 326 passed, 219 skipped, невыполненных групп нет — на 10 тестов меньше, чем
+  в серии ADR-0463 (удалён тест дубля). Две группы упали по 8 тестам, каждый
+  запускает subprocess через `.venv/bin/python`; в каталоге прогона (worktree)
+  `.venv` нет. Это те же тесты, что в серии ADR-0463, где они пройдены в основном
+  дереве.
 * Не запускались: сборка образа, `mkdocs build --strict`.
 
 ## Не покрыто
