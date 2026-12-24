@@ -24,6 +24,8 @@ _DOCS = Path(__file__).resolve().parents[3] / "docs"
 _TUTORIAL = _DOCS / "tutorials" / "14_routebuilder_python_api.md"
 #: Страницы, чьи python-блоки показывают вызовы ``RouteBuilder``.
 _PAGES = (_TUTORIAL, _DOCS / "dsl" / "index.md")
+#: Страницы, для которых достаточно, что импорты в python-блоках разрешаются.
+_IMPORT_PAGES = (*_PAGES, _DOCS / "middleware" / "MIDDLEWARE.md")
 _BLOCK_RE = re.compile(r"^```(\w+)\n(.*?)^```", re.MULTILINE | re.DOTALL)
 
 #: Имена, с которых может начинаться цепочка вызовов в примерах.
@@ -41,9 +43,9 @@ def _blocks(page: Path) -> list[tuple[str, str]]:
     return match
 
 
-def _python_trees() -> Iterator[tuple[str, ast.AST]]:
+def _python_trees(pages: tuple[Path, ...]) -> Iterator[tuple[str, ast.AST]]:
     """AST python-блоков страниц и отметка, где блок находится."""
-    for page in _PAGES:
+    for page in pages:
         for number, (lang, code) in enumerate(_blocks(page), start=1):
             if lang == "python":
                 yield f"{page.name}, блок {number}", ast.parse(code)
@@ -75,7 +77,7 @@ def _parameters(owner: type, name: str) -> list[inspect.Parameter]:
 def test_python_blocks_match_builder_signatures() -> None:
     """Каждый вызов в python-блоках проходит по сигнатуре реального метода."""
     checked = 0
-    for where, tree in _python_trees():
+    for where, tree in _python_trees(_PAGES):
         for node in ast.walk(tree):
             if not isinstance(node, ast.Call) or not isinstance(
                 node.func, ast.Attribute
@@ -144,7 +146,7 @@ def test_python_blocks_match_builder_signatures() -> None:
 
 def test_python_blocks_imports_resolve() -> None:
     """Каждый ``from module import name`` в python-блоках разрешается."""
-    for where, tree in _python_trees():
+    for where, tree in _python_trees(_IMPORT_PAGES):
         for node in ast.walk(tree):
             if isinstance(node, ast.ImportFrom) and node.module:
                 module = importlib.import_module(node.module)

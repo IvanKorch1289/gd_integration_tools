@@ -2,7 +2,7 @@
 
 **Role:** External-world adapters, runtime services, and platform infrastructure.
 **Boundary rule:** Core/DSL/services MAY import from infrastructure via `core/di/providers/*` facade ONLY.
-Direct `from src.backend.infrastructure.*` in core/ is a **layer violation** (currently 33 such import statements in 16 files — tracked for E2 migration).
+Direct `from src.backend.infrastructure.*` in core/ is a **layer violation** (currently 42 such import statements in 21 files — tracked for E2 migration).
 
 ## Navigation Index
 

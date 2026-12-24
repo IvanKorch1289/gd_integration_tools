@@ -135,4 +135,4 @@ Overlap зажат в диапазон `[0, chunk_size - 1]` автоматич�
 * `src/backend/services/ai/rag_ingest_service.py` — general-purpose RAG ingest (non-docs)
 * `src/backend/services/ai/rag_service.py` — RAG orchestration (query → answer)
 * `CLAUDE.md` — v22 source of truth
-* `PLAN.md` V22 — roadmap
+* `docs/PROJECT_PLAN.md` V22 — roadmap

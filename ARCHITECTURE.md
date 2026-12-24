@@ -542,7 +542,7 @@ Caller может явно вызвать `reset_degradation()` для форс�
 |------------------------|---------------------------|
 | Auth (6 методов), Logging, Request-ID, Error normalization, Content-neg, CORS, Compression (gz/br), Response cache, Webhook HMAC, Tenant context, Idempotency (Redis NX), WAF outbound, Audit log, Data masking, Encrypted body | **P0**: Rate-limit global MW; Timeout per-route. **P1**: Correlation→OTel trace_id binding; Response validation MW; Circuit-breaker enforcement в DSL; Metrics cardinality (`tenant_id` label); Audit retry+DLQ для ClickHouse; PII auto-mask response MW |
 
-### Связь с PLAN.md V22 (S17–S20 replace, GAP-driven)
+### Связь с `docs/PROJECT_PLAN.md` (S17–S20 replace, GAP-driven)
 
 - **Sprint 17** «Centralization Hardening» — ADR-NEW-1..4 backbone + 17 P0 блокеров (syntax sweep / TLS hotfix / AuthorizationGateway / CapabilityGateway Protocol / Routes capability-gate / Tenant routes / call_function whitelist / Saga state / K8s manifests / pre-prod-check v2 scaffold / БД migration init / Backup/DR scaffold).
 - **Sprint 18** «Operational+Security» — S-L1/S-L7/S-L8 пробелы + K8s Helm + multi-tenant rate-limit + WAF allowlist tightening + БД migration init-container.

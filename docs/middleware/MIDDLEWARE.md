@@ -84,7 +84,7 @@ Layer-aware default order (1: 0-249, 2: 250-499, 3: 500-749, 4: 750-999).
 |--------|---------|----------|
 | `core.utils.timeout_helper.with_timeout` | `asyncio.wait_for` wrapper with structured logging | 8+ scattered uses |
 | `core.utils.timeout_helper.async_timeout` | async context manager (soft deadline) | inline `try: asyncio.wait_for` blocks |
-| `core.utils.retry_helper.retry_async` | tenacity retry with logging | inline `for attempt in range(max)` loops |
+| `core.resilience.retry.retry_async` | tenacity retry with logging | inline `for attempt in range(max)` loops |
 | `entrypoints.middlewares._body_hash.payload_hash` | sha256 hexdigest for in-memory bytes | 4× duplicates (audit_log, admin_audit, response_cache, data_masking) |
 | `entrypoints.middlewares._body_hash.etag_hash` | RFC 7232 ETag format | response_cache.py:61 |
 | `entrypoints.middlewares._streaming_hash.StreamingBodyHasher` | incremental sha256 for streaming responses | OOM risk in data_masking.py for SSE/large files |
@@ -107,8 +107,8 @@ data = await with_timeout(
     slow_threshold=2.0,  # log warning if >2s
 )
 
-# RetryPolicyHelper
-from src.backend.core.utils.retry_helper import retry_async
+# retry_async (tenacity)
+from src.backend.core.resilience.retry import retry_async
 
 async def flaky_db_query():
     return await db.execute(...)

@@ -159,6 +159,6 @@ mutants/
 
 ## Где это в плане
 
-- `PLAN.md` V22 §11 — обоснование 55% gate.
+- `docs/PROJECT_PLAN.md` V22 §11 — обоснование 55% gate.
 - `Makefile` — таргет `make mutation` (добавить в S40, отдельной задачей).
 - `docs/RAG_INGEST.md` — этот файл индексируется в `project_docs` для RAG.

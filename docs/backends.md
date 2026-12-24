@@ -1,7 +1,7 @@
 # Multi-Backend Tier Classification (ADR-NEW-11)
 
 > **Status**: ✅ Accepted (S18 W15, 2026-05-25).
-> **Source**: PLAN.md V22 §S18 W15 (ADR-NEW-11 / B-2).
+> **Source**: `docs/PROJECT_PLAN.md` V22 §S18 W15 (ADR-NEW-11 / B-2).
 
 ## Контекст
 

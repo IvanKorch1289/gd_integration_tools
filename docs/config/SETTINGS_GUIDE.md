@@ -31,7 +31,7 @@
 | Module | Class | Purpose |
 |--------|-------|---------|
 | `core/config/settings.py` | `Settings` | Top-level aggregator |
-| `core/config/base.py` | `AppBaseSettings` | App defaults |
+| `core/config/base/app_base.py` | `AppBaseSettings` | App defaults |
 | `core/config/ai.py` | `AIProvidersSettings` | OpenAI/MiniMax/etc. |
 | `core/config/database.py` | `DatabaseConnectionSettings` | SQLAlchemy |
 | `core/config/clickhouse.py` | `ClickHouseSettings` | Analytics |
@@ -40,7 +40,7 @@
 | `core/config/mongo.py` | `MongoConnectionSettings` | NoSQL |
 | `core/config/rag.py` | `RAGSettings` | RAG pipeline |
 | `core/config/security.py` | `SecureSettings` | Auth/AuthZ |
-| `core/config/services.py` | `CacheSettings`, `FileStorageSettings` | Caching + storage |
+| `core/config/services/cache.py`, `services/storage.py` | `CacheSettings`, `FileStorageSettings` | Caching + storage |
 | `core/config/plugin_loader.py` | `PluginLoaderSettings` | Plugin discovery |
 | `core/config/express.py` | `ExpressSettings` | API express |
 | `core/config/lineage.py` | `LineageSettings` | Data lineage |
