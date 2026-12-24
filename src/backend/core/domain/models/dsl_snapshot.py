@@ -18,6 +18,7 @@ from sqlalchemy import (
     String,
     Text,
     UniqueConstraint,
+    desc,
     func,
 )
 from sqlalchemy.orm import Mapped, mapped_column
@@ -43,6 +44,8 @@ class DslSnapshot(BaseModel, TenantMixin):
     __table_args__ = (
         UniqueConstraint("route_id", "version", name="uq_dsl_snapshots_route_ver"),
         Index("idx_dsl_snapshots_route", "route_id"),
+        # Последняя версия маршрута: ``ORDER BY version DESC LIMIT 1``.
+        Index("idx_dsl_snapshots_latest", "route_id", desc("version")),
     )
 
     id: Mapped[int] = mapped_column(BigInteger, primary_key=True, autoincrement=True)

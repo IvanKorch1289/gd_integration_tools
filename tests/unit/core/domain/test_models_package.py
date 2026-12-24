@@ -69,11 +69,12 @@ class TestCoreDomainModelsPackage:
         """__all__ содержит только ядерные символы.
 
         2026-10-06 (R-V15-16): доменные модели (User, Order, OrderKind, File,
-        OrderFile) вынесены в extensions. В core осталось 18 символов.
+        OrderFile) вынесены в extensions. Остались символы ядра и четыре
+        таблицы без ORM.
         """
         from src.backend.core.domain.models import __all__
 
-        assert len(__all__) == 18, f"got {len(__all__)}: {__all__}"
+        assert len(__all__) == 21, f"got {len(__all__)}: {__all__}"
         for symbol in (
             "Base",
             "BaseModel",
@@ -86,13 +87,17 @@ class TestCoreDomainModelsPackage:
             "LangMemEpisodic",
             "LangMemProcedural",
             "OutboxMessage",
-            "RuleEngineBase",
             "RuleEngineRulesetORM",
             "SchedulerRunHistory",
             "WorkflowEvent",
             "WorkflowEventType",
             "WorkflowInstance",
             "WorkflowStatus",
+            # таблицы без ORM
+            "audit_log_immutable",
+            "dlq_inbox",
+            "streaming_watermarks",
+            "workflow_state",
         ):
             assert symbol in __all__, f"missing: {symbol}"
         # Бывшие доменные модели больше не реэкспортируются.
@@ -122,7 +127,7 @@ class TestCoreDomainModelsPackage:
             assert "src.backend.infrastructure.database.models.base" not in text, (
                 f"{name} still references old infrastructure path"
             )
-        # rule_engine.py is fully isolated (uses own RuleEngineBase, not Base)
+        # rule_engine.py, как и остальные модели ядра, наследует .base
         rule_engine_text = (models_dir / "rule_engine.py").read_text(encoding="utf-8")
         assert "infrastructure.database.models" not in rule_engine_text
 

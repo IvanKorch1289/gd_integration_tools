@@ -519,30 +519,19 @@ def _table_name(cls: type[Any]) -> str | None:
 def _known_metadatas() -> tuple[MetaData, ...]:
     """Metadata-источники, в которых живут tenant-aware таблицы.
 
-    Основной источник — ``core.domain.models.base.metadata`` (все модели
-    ядра и расширений, наследующие ``BaseModel``). Отдельно учитывается
-    metadata rule-engine: ``RuleEngineRulesetORM`` объявлен в собственном
-    ``DeclarativeBase`` (чтобы не подключать SQLAlchemy-Continuum), поэтому
-    его таблица ``rule_engine_rulesets`` не попадает в общий metadata.
+    Единственный источник — ``core.domain.models.base.metadata``: модели ядра
+    и расширений, включая таблицы без ORM и ``rule_engine_rulesets``.
 
     Returns:
         Кортеж metadata (пустой, если импорт моделей не удался).
 
     """
-    metas: list[MetaData] = []
     try:
         from src.backend.core.domain.models.base import metadata as core_metadata
-
-        metas.append(core_metadata)
     except Exception as exc:  # noqa: BLE001 — metadata недоступна → пустой набор
         db_logger.debug("tenant_metadata_unavailable: %s", exc)
-    try:
-        from src.backend.core.domain.models.rule_engine import RuleEngineBase
-
-        metas.append(RuleEngineBase.metadata)
-    except Exception as exc:  # noqa: BLE001 — модель не импортируется → пропуск
-        db_logger.debug("rule_engine_metadata_unavailable: %s", exc)
-    return tuple(metas)
+        return ()
+    return (core_metadata,)
 
 
 def tenant_aware_tables() -> frozenset[str]:

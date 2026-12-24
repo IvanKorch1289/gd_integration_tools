@@ -85,8 +85,24 @@ def test_failed_discovery_is_logged_and_keeps_core_metadata(
     monkeypatch.setattr(_DISCOVERY, broken_discovery)
     monkeypatch.setattr(target_metadata, "_logger", log)
 
-    metadata = target_metadata.load_target_metadata()
+    tables = set(target_metadata.load_target_metadata().tables)
 
     assert len(log.messages) == 1
     assert "RuntimeError" in log.messages[0]
-    assert "dsl_snapshots" in metadata.tables
+    assert "dsl_snapshots" in tables
+
+
+def test_tables_without_orm_and_rulesets_are_targets() -> None:
+    """Таблицы, создаваемые миграциями, есть в целевых метаданных — иначе
+    автогенерация предлагает их удалить."""
+    tables = set(target_metadata.load_target_metadata().tables)
+
+    assert {
+        "audit_log_immutable",
+        "dlq_inbox",
+        "rule_engine_rulesets",
+        "streaming_watermarks",
+        "workflow_state",
+    } <= tables
+    # Continuum версионирует только модели с ``__versioned__``.
+    assert "rule_engine_rulesets_version" not in tables

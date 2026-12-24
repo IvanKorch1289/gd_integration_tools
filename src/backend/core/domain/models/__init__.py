@@ -56,10 +56,13 @@ from src.backend.core.domain.models.langmem_models import (
     LangMemProcedural,
 )
 from src.backend.core.domain.models.outbox import OutboxMessage
-from src.backend.core.domain.models.rule_engine import (
-    RuleEngineBase,
-    RuleEngineRulesetORM,
+from src.backend.core.domain.models.raw_sql_tables import (
+    audit_log_immutable,
+    dlq_inbox,
+    streaming_watermarks,
+    workflow_state,
 )
+from src.backend.core.domain.models.rule_engine import RuleEngineRulesetORM
 from src.backend.core.domain.models.scheduler_run_history import (
     SchedulerRunHistory as SchedulerRunHistory,
 )
@@ -86,8 +89,12 @@ __all__ = (
     "LangMemProcedural",
     # outbox
     "OutboxMessage",
+    # raw_sql_tables
+    "audit_log_immutable",
+    "dlq_inbox",
+    "streaming_watermarks",
+    "workflow_state",
     # rule_engine
-    "RuleEngineBase",
     "RuleEngineRulesetORM",
     # scheduler
     "SchedulerRunHistory",

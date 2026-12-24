@@ -15,7 +15,7 @@ from __future__ import annotations
 from datetime import datetime
 from typing import Any
 
-from sqlalchemy import JSON, DateTime, Integer, String, func
+from sqlalchemy import JSON, DateTime, Index, Integer, String, func, text
 from sqlalchemy.orm import Mapped, mapped_column
 
 from .base import BaseModel
@@ -40,6 +40,23 @@ class OutboxMessage(BaseModel):
     # последний ожидает iterable колонок и приводит к TypeError в
     # ``is_excluded_property`` (``key in True``).
     __versioned__ = {"versioning": False}
+
+    __table_args__ = (
+        # Зависшие заявки ищет sweeper; обрабатываемые строки — около 1% таблицы.
+        Index(
+            "ix_outbox_messages_status_claimed_until",
+            "claimed_until",
+            postgresql_where=text("status = 'processing'"),
+            sqlite_where=text("status = 'processing'"),
+        ),
+        Index("ix_outbox_messages_claimed_by", "claimed_by"),
+        Index(
+            "ix_outbox_messages_status_transport_created",
+            "status",
+            "transport",
+            "created_at",
+        ),
+    )
 
     topic: Mapped[str] = mapped_column(String(256), index=True)
     payload: Mapped[dict[str, Any]] = mapped_column(JSON)

@@ -16,7 +16,7 @@ pytest.importorskip("aiosqlite")
 
 from sqlalchemy.ext.asyncio import AsyncSession, async_sessionmaker, create_async_engine
 
-from src.backend.core.domain.models.rule_engine import RuleEngineBase
+from src.backend.core.domain.models.base import Base
 from src.backend.core.interfaces.rule_engine import RulesetDoc
 from src.backend.infrastructure.repositories.rule_engine_repository import (
     SQLRuleEngineRepository,
@@ -52,7 +52,7 @@ async def session() -> AsyncIterator[AsyncSession]:
     _configure_mappers()
     engine = create_async_engine("sqlite+aiosqlite:///:memory:")
     async with engine.begin() as conn:
-        await conn.run_sync(RuleEngineBase.metadata.create_all)
+        await conn.run_sync(Base.metadata.create_all)
     sessionmaker = async_sessionmaker(engine, expire_on_commit=False)
     async with sessionmaker() as sess:
         yield sess

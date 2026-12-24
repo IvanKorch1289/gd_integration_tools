@@ -6,32 +6,34 @@
 ``src/backend/infrastructure/repositories/rule_engine_repository.py``)
 и кэшируется в :class:`RuleEngineRegistry`.
 
-Использует собственный :class:`DeclarativeBase` (а не общий
-:class:`BaseModel`), чтобы избежать включения SQLAlchemy-Continuum
-versioning для конфигурационной таблицы — версионирование ruleset'а
-обеспечивается явной колонкой ``version`` в составном ключе.
+Наследует :class:`Base`, а не :class:`BaseModel`: SQLAlchemy-Continuum
+версионирует только модели с ``__versioned__``, а версионирование ruleset'а
+обеспечивается явной колонкой ``version`` в составном ключе. Таблица живёт
+в общих метаданных и участвует в проверке схемы миграций.
 """
 
 from __future__ import annotations
 
 from datetime import datetime
 
-from sqlalchemy import Boolean, DateTime, Integer, String, Text, UniqueConstraint, func
-from sqlalchemy.orm import DeclarativeBase, Mapped, mapped_column
+from sqlalchemy import (
+    Boolean,
+    DateTime,
+    Index,
+    Integer,
+    String,
+    Text,
+    UniqueConstraint,
+    func,
+)
+from sqlalchemy.orm import Mapped, mapped_column
 
-__all__ = ("RuleEngineBase", "RuleEngineRulesetORM")
+from .base import Base
+
+__all__ = ("RuleEngineRulesetORM",)
 
 
-class RuleEngineBase(DeclarativeBase):
-    """Изолированный DeclarativeBase для таблиц rule-engine.
-
-    Не пересекается с :class:`BaseModel` и не подключает
-    SQLAlchemy-Continuum: персистентность ruleset'ов не нуждается в
-    транзакционном версионировании на уровне БД.
-    """
-
-
-class RuleEngineRulesetORM(RuleEngineBase):
+class RuleEngineRulesetORM(Base):
     """Запись ruleset'а rule-engine.
 
     Колонки:
@@ -71,4 +73,6 @@ class RuleEngineRulesetORM(RuleEngineBase):
             "tenant_id",
             name="uq_rule_engine_rulesets_name_version_tenant",
         ),
+        Index("ix_rule_engine_rulesets_name_enabled", "name", "enabled"),
+        Index("ix_rule_engine_rulesets_tenant", "tenant_id"),
     )
