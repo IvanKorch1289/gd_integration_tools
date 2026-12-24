@@ -51,8 +51,7 @@ async def _start_scheduler_with_leader_election() -> None:
     недоступен, ни один инстанс не лидер и задания не выполняются. Иначе
     каждый инстанс считал бы себя лидером и задания выполнялись бы на всех.
     """
-    global _scheduler_leader_acquired, _scheduler_heartbeat_task
-    global _scheduler_lock_handle
+    global _scheduler_heartbeat_task
 
     from src.backend.infrastructure.clients.storage.redis_lock import RedisLock
 
@@ -76,8 +75,6 @@ async def _start_scheduler_with_leader_election() -> None:
             },
         )
         return
-    _scheduler_leader_acquired = True
-    _scheduler_lock_handle = lock
     app_logger.info(
         "Scheduler leader election: lock acquired — this instance is "
         "scheduler leader. Starting scheduler.",
@@ -245,8 +242,10 @@ async def _abandon_leadership(lock: RedisLock) -> None:
     """Возвращает инстанс в состояние «без лока» после ошибки запуска планировщика.
 
     Лок отдан: ключ в Redis с токеном инстанса не дал бы ему повторный захват до
-    истечения TTL. Планировщик, считавшийся запущенным, останавливается:
-    возобновление не прошло, и следующий захват должен запустить его заново.
+    истечения TTL. Если планировщик считался запущенным, признак «запущен»
+    снимается: возобновление не прошло, и следующий захват должен запустить
+    планировщик заново. Остановка здесь — подстраховка на случай, если
+    планировщик ещё работает (после внешней остановки она ничего не делает).
     """
     global _scheduler_leader_acquired, _scheduler_lock_handle, _scheduler_started
 
