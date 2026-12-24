@@ -192,8 +192,9 @@ def _error_response(description: str) -> dict[str, Any]:
     }
 
 
-#: Пути под middleware подписи webhook: без секрета для префикса он отвечает 503.
-_WEBHOOK_PATH_PREFIX = "/webhooks"
+#: Пути под middleware подписи webhook (его префикс по умолчанию): без секрета
+#: для префикса он отвечает 503.
+_WEBHOOK_PATH_PREFIX = "/webhooks/"
 
 
 def annotate_error_responses(schema: dict[str, Any]) -> dict[str, Any]:

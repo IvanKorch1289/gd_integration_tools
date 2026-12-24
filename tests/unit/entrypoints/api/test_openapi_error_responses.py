@@ -23,7 +23,7 @@ from __future__ import annotations
 from typing import Any
 
 import pytest
-from fastapi import FastAPI
+from fastapi import APIRouter, FastAPI
 from fastapi.routing import APIRoute
 
 from src.backend.entrypoints.api.openapi_security import (
@@ -127,9 +127,8 @@ class TestErrorResponses:
         Middleware подписи отвечает 503 на запрос под защищённым префиксом,
         если для префикса не задан секрет. Webhook-роутеры подключаются к
         приложению отдельно от v1-роутера, поэтому схема строится на них.
+        Путь, лишь начинающийся с ``/webhooks``, под защиту не попадает.
         """
-        from fastapi import APIRouter
-
         from src.backend.entrypoints.webhook.handler import webhook_router
         from src.backend.entrypoints.webhook.sources_router import sources_router
 
@@ -137,6 +136,10 @@ class TestErrorResponses:
 
         @plain.get("/plain-probe")
         async def _probe() -> dict[str, str]:
+            return {"status": "ok"}
+
+        @plain.get("/webhooks-probe")
+        async def _lookalike_probe() -> dict[str, str]:
             return {"status": "ok"}
 
         app = FastAPI()
@@ -158,7 +161,15 @@ class TestErrorResponses:
         assert len(webhook) == 5, sorted(webhook)
         missing = sorted(name for name, codes in webhook.items() if "503" not in codes)
         assert not missing, f"операции webhook без 503: {missing}"
-        assert "503" not in codes_by_operation["GET /plain-probe"]
+        for probe in ("GET /plain-probe", "GET /webhooks-probe"):
+            assert "503" not in codes_by_operation[probe], probe
+        envelope_ref = {"$ref": f"#/components/schemas/{ERROR_RESPONSE_SCHEMA_NAME}"}
+        for path, path_item in schema["paths"].items():
+            for operation in path_item.values():
+                if not path.startswith("/webhooks/"):
+                    continue
+                content = operation["responses"]["503"]["content"]["application/json"]
+                assert content["schema"] == envelope_ref, path
 
 
 @pytest.mark.unit
