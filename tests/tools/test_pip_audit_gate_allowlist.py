@@ -1,7 +1,7 @@
 """D-AUDIT-10301: regression-тест allowlist loading в pip_audit_gate.
 
 Бывший баг (DEPENDENCIES-P0-001): 4-way drift между
-  - .security/pip-audit-allowlist.txt (27 entries, canonical)
+  - .security/pip-audit-allowlist.txt (27 entries на момент находки, canonical)
   - .github/workflows/security.yml (inline --ignore-vuln: 2)
   - .gitlab/ci/.gitlab-ci.yml (inline --ignore-vuln: 1)
   - tools/pip_audit_gate.py (hardcoded IGNORED_VULNS: 0)
@@ -15,7 +15,8 @@ at runtime, gate использует loaded IDs.
 История prune-ов (ADR-0290, 2026-09-11): 22 stale CVE удалены,
 PYSEC-2026-3552 (cryptography) снята после обновления uv.lock до 50.0.1,
 diskcache (PYSEC-2026-2447 / CVE-2025-69872) удалены после устранения
-зависимости. Текущий файл содержит только комментарии, Active count = 0.
+зависимости. После этого prune файл содержал только комментарии; текущее
+число записей фиксирует EXPECTED_ACTIVE_COUNT.
 
 Этот тест НЕ должен падать, когда allowlist пуст — это ожидаемое
 состояние после prune. Регрессия, которую мы ловим: loader должен
