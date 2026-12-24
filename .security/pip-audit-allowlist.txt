@@ -42,4 +42,11 @@ PYSEC-2026-311
 PYSEC-2026-3813
 PYSEC-2026-3814
 PYSEC-2026-3815
-# Active count: 5 entries.
+# pillow 13.0.0 (GHSA-rr9w-vmjp-9cg9 = CVE-2026-137940): ImageMath integer
+# division/modulo may raise a hardware exception. NO FIX upstream.
+# Mitigation: ImageMath не используется в проекте (grep ImageMath src/
+# extensions/ → 0); уязвимый код недостижим. Rev. date: 2026-12-24
+# (удалить запись, когда выйдет исправленная версия pillow).
+GHSA-rr9w-vmjp-9cg9
+CVE-2026-137940
+# Active count: 7 entries.

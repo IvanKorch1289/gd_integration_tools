@@ -59,7 +59,9 @@ GHSA-pcg2-g6cj-q92c
 GHSA-pw9p-v7r6-gx4p
 GHSA-r4j5-9xpp-3985
 
-# virtualenv 21.14.5 — dev-only инструмент; фикс 21.14.7 недоступен офлайн
+# virtualenv 21.14.5 — только dev-группа (pre-commit), в образ не попадает
+# (`uv sync --no-dev`). Обновление до 21.14.6+ требует packaging>=26, что
+# несовместимо с xai-sdk (packaging<26), пока pydantic-ai ограничен <2.
 GHSA-394h-qwmc-48pf
 GHSA-43mp-35q3-x3fq
 GHSA-494p-63j8-28p3
@@ -72,3 +74,25 @@ GHSA-fc2g-4w5p-6whm
 GHSA-hhxq-47xx-j5xx
 GHSA-qmx5-4p3x-wvqf
 GHSA-vxj4-q4g9-crj7
+PYSEC-2026-4372
+PYSEC-2026-4373
+PYSEC-2026-4374
+PYSEC-2026-4375
+PYSEC-2026-4376
+PYSEC-2026-4377
+PYSEC-2026-4378
+PYSEC-2026-4379
+PYSEC-2026-4380
+PYSEC-2026-4381
+PYSEC-2026-4382
+PYSEC-2026-4383
+PYSEC-2026-4384
+
+# transformers 5.17.0 — уязвимость в `transformers serve`, который проект не
+# использует. Обновление до 5.25.0 требует huggingface-hub>=2.4, а pydantic-ai
+# 1.107.x (ограничен <2) требует huggingface-hub<2. Снять после перехода на
+# pydantic-ai 2.x.
+GHSA-p9cj-vqc4-6qf6
+
+# pillow 13.0.0 — фикса нет; ImageMath в проекте не используется.
+GHSA-rr9w-vmjp-9cg9
