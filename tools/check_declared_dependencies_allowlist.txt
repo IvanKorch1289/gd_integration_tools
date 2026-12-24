@@ -42,9 +42,6 @@ langchain_litellm  # langchain-litellm (services/ai/ai_graph.py)
 libcst  # кодогенерация (tests/unit/codegen)
 lightgbm  # ML-модель (services/ai/ml/model_loader.py)
 lsprotocol  # LSP-сервер (dsl/cli/lsp_server.py); extra lsp его не покрывает
-markdown  # markdown-рендер (dsl format_convert) — в lock транзитивно; объявить в pyproject при следующем согласованных lock-изменении
-markdown_it  # markdown-it-py (dsl/codec/format_converters)
-markdownify  # HTML→Markdown (dsl/codec/format_converters)
 mcp  # MCP-клиент (infrastructure/clients/external/mcp_local_client.py)
 migrate_api_keys_to_argon2  # локальный скрипт tools/migrations (не third-party)
 migrate_dlq_partition  # локальный скрипт tools/migrations (не third-party)

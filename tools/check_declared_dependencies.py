@@ -115,6 +115,7 @@ IMPORT_NAME_TO_DISTRIBUTION: dict[str, str] = {
     "google": "protobuf",
     "grpc": "grpcio",
     "idempotency_header_middleware": "asgi-idempotency-header",
+    "markdown_it": "markdown-it-py",
     "nats": "nats-py",
     "onelogin": "python3-saml",
     "opentelemetry": "opentelemetry-api",

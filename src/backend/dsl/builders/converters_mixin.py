@@ -438,7 +438,10 @@ class FormatConvertersMixin:
         )
 
     def markdown_to_html(self, *, preset: str | None = None) -> RouteBuilder:
-        """Markdown → HTML (``markdown``; ``preset`` — имя расширения)."""
+        """Markdown → HTML: таблицы и зачёркивания, разметка HTML экранируется.
+
+        ``preset`` — ``default`` (по умолчанию) или ``commonmark`` (без таблиц).
+        """
         return self._add(  # type: ignore[attr-defined]
             FormatConvertProcessor(
                 direction="markdown_to_html", fmt="html", preset=preset

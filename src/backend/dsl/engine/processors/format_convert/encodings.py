@@ -19,13 +19,13 @@
     * optional: ``yaml``, ``openpyxl``, ``xmltodict``, ``joserfc``;
     * optional: ``pyarrow`` (Parquet), ``msgpack`` (fallback → ``pickle``),
       ``tomli_w`` (TOML write — fallback на ImportError с понятным message);
+    * ``markdown-it-py`` — Markdown → HTML;
     * bencode: собственная ~40-строчная реализация (без внешних deps).
 """
 
 from __future__ import annotations
 
 import base64
-import functools
 import html
 import json
 import re
@@ -40,19 +40,14 @@ from src.backend.dsl.engine.processors.format_convert._helpers import (
     _to_text,  # shared helper
 )
 
+#: Разрешённые конфигурации ``markdown-it-py``; первая — по умолчанию.
+#: ``default`` — таблицы и зачёркивания, ``commonmark`` — только ядро
+#: спецификации.
+_MARKDOWN_IT_PRESETS: tuple[str, ...] = ("default", "commonmark")
 
-@functools.lru_cache(maxsize=1)
-def _builtin_markdown_extensions() -> frozenset[str]:
-    """Имена модулей ``markdown.extensions`` (без dotted-путей).
-
-    Список читается у установленной библиотеки (pkgutil, кэш — раз за
-    процесс) — без хардкода, дрейфует вместе с версией markdown.
-    """
-    import pkgutil
-
-    import markdown.extensions as md_ext
-
-    return frozenset(m.name for m in pkgutil.iter_modules(md_ext.__path__))
+#: Переопределение опций пресета: разметка HTML во входном тексте
+#: экранируется, автоссылки выключены.
+_MARKDOWN_IT_OPTIONS: dict[str, bool] = {"html": False, "linkify": False}
 
 
 class EncodingsMixin:
@@ -144,33 +139,25 @@ class EncodingsMixin:
         return out
 
     def _markdown_to_html(self, data: Any) -> str:
-        """Markdown → HTML через ``markdown`` (lazy; ``preset`` — расширение).
+        """Markdown → HTML через ``markdown-it-py``; ``preset`` — его конфигурация.
 
-        ``preset`` — только имя встроенного расширения markdown (список
-        берётся из установленной библиотеки): markdown импортирует
-        extension-модуль по имени, произвольное значение открывало бы
-        import-примитив в обход module-whitelist (тот же класс риска,
-        что protobuf ``message_class``).
+        ``preset`` — ``default`` (по умолчанию: таблицы, зачёркивания) или
+        ``commonmark`` (ядро спецификации, без таблиц). Имя проверяется по
+        списку, а не передаётся библиотеке как есть: конфигурацию можно задать
+        словарём, произвольное значение открыло бы больше, чем декларировано.
+        Разметка HTML во входном тексте экранируется при любом ``preset``.
         """
-        text = _to_text(data)
-        try:
-            import markdown as md_lib
-        except ImportError as exc:
-            raise ImportError(
-                "markdown_to_html requires 'markdown' (pip install markdown)"
-            ) from exc
-        preset = getattr(self, "preset", None)
-        # "basic"/"default" — пресеты без расширений (библиотека markdown
-        # не принимает extensions=None, только список)
-        if preset and preset not in ("basic", "default"):
-            if preset not in _builtin_markdown_extensions():
-                raise ValueError(
-                    f"markdown_to_html: unknown preset {preset!r} — разрешены "
-                    "только встроенные расширения markdown "
-                    "(markdown.extensions.*)"
-                )
-            return md_lib.markdown(text, extensions=[preset])
-        return md_lib.markdown(text)
+        from markdown_it import MarkdownIt
+
+        preset = getattr(self, "preset", None) or _MARKDOWN_IT_PRESETS[0]
+        if preset not in _MARKDOWN_IT_PRESETS:
+            raise ValueError(
+                f"markdown_to_html: unknown preset {preset!r} — разрешены: "
+                f"{', '.join(_MARKDOWN_IT_PRESETS)}"
+            )
+        return MarkdownIt(preset, options_update=_MARKDOWN_IT_OPTIONS).render(
+            _to_text(data)
+        )
 
     def _html_to_markdown(self, data: Any) -> str:
         """HTML → Markdown (BeautifulSoup; заголовки/списки/ссылки/жирный).

@@ -22,14 +22,6 @@ _AVRO_SCHEMA: dict[str, Any] = {
     "fields": [{"name": "id", "type": "long"}, {"name": "amount", "type": "double"}],
 }
 
-#: Пакет ``markdown`` не объявлен в зависимостях проекта: в окружение он
-#: попадает только транзитивно — с extra ``docs`` (mkdocs). Нет пакета — нет и
-#: функциональной проверки конвертера.
-_MARKDOWN_ABSENT = (
-    "пакет markdown не установлен: в зависимостях проекта не объявлен, "
-    "приходит только с extra docs"
-)
-
 
 def _ex(body: Any) -> Exchange[Any]:
     return Exchange(in_message=Message(body=body, headers={}))
@@ -168,8 +160,6 @@ async def test_jsonl_blank_lines() -> None:
 
 @pytest.mark.asyncio
 async def test_markdown_html_roundtrip() -> None:
-    # Отказ без пакета закреплён тестом ..._without_package_fails ниже.
-    pytest.importorskip("markdown", reason=_MARKDOWN_ABSENT)
     html = await _run(
         RouteBuilder.from_("t.md2h", source="test:t").markdown_to_html(),
         "# Title\n\n**bold** text",
@@ -189,12 +179,11 @@ async def test_markdown_html_roundtrip() -> None:
 async def test_markdown_to_html_without_package_fails(
     monkeypatch: pytest.MonkeyPatch,
 ) -> None:
-    """Без пакета ``markdown`` шаг падает с подсказкой об имени пакета.
+    """Без пакета ``markdown-it-py`` шаг падает с именем недостающего модуля.
 
-    Пакета нет в базовой установке: ни в CI, ни в образе без extra ``docs``.
     Отказ должен быть явным — exchange в состоянии ``failed`` и с причиной.
     """
-    monkeypatch.setitem(sys.modules, "markdown", None)
+    monkeypatch.setitem(sys.modules, "markdown_it", None)
 
     exchange = await _run(
         RouteBuilder.from_("t.md.absent", source="test:t").markdown_to_html(), "# Title"
@@ -202,29 +191,36 @@ async def test_markdown_to_html_without_package_fails(
 
     assert exchange.out_message is None
     assert exchange.status.value == "failed"
-    assert "requires 'markdown'" in (exchange.error or "")
+    assert "markdown_it" in (exchange.error or "")
 
 
 @pytest.mark.asyncio
 async def test_markdown_preset_allowlist() -> None:
-    """preset валидируется: только встроенные расширения markdown.
+    """preset валидируется: разрешены только имена из списка.
 
-    Имя extension'а markdown-либа импортирует как модуль — произвольное
-    значение (например, dotted-путь) обходит module-whitelist тем же
-    примитивом, что protobuf message_class. Разрешены только имена
-    встроенных модулей markdown.extensions.
+    Библиотека принимает конфигурацию словарём — произвольное значение
+    открыло бы больше, чем декларировано. Разметка HTML во входном тексте
+    экранируется при любом ``preset``.
     """
-    pytest.importorskip("markdown", reason=_MARKDOWN_ABSENT)
-    built_in = await _run(
-        RouteBuilder.from_("t.md.ext", source="test:t").markdown_to_html(
-            preset="tables"
-        ),
-        "| a | b |\n|---|---|\n| 1 | 2 |",
+    table = "| a | b |\n|---|---|\n| 1 | 2 |\n\n<script>x</script>\n"
+    default = await _run(
+        RouteBuilder.from_("t.md.default", source="test:t").markdown_to_html(), table
     )
-    assert built_in.out_message is not None
-    assert "<table>" in built_in.out_message.body
+    assert default.out_message is not None
+    assert "<table>" in default.out_message.body
+    assert "<script>" not in default.out_message.body
 
-    for bad in ("os", "os.path", "some_custom_ext"):
+    commonmark = await _run(
+        RouteBuilder.from_("t.md.commonmark", source="test:t").markdown_to_html(
+            preset="commonmark"
+        ),
+        table,
+    )
+    assert commonmark.out_message is not None
+    assert "<table>" not in commonmark.out_message.body
+    assert "<script>" not in commonmark.out_message.body
+
+    for bad in ("tables", "gfm-like", {"html": True}, "some_custom_preset"):
         rejected = await _run(
             RouteBuilder.from_("t.md.bad", source="test:t").markdown_to_html(
                 preset=bad
