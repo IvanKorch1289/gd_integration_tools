@@ -18,17 +18,25 @@ B-15 fix: тесты на ``_bootstrap_workflow_registry`` и
 temporalio SDK опционален (extra dep ``uv sync --extra workflow``); если
 не установлен — replay-тесты скипаются, registry-тесты идут в полном
 объёме.
+
+Истории в replay-тестах — выгрузки Temporal UI/CLI: имя типа workflow лежит
+в первом событии, ``WorkflowHistory.from_json`` получает идентификатор
+отдельно.
 """
 
 from __future__ import annotations
 
 import importlib
-from typing import Any
+import json
+from typing import TYPE_CHECKING, Any
 
 import pytest
 
 from src.backend.core import workflow_registry as registry_module
 from src.backend.core.workflow_registry import workflow_registry
+
+if TYPE_CHECKING:
+    from temporalio.client import WorkflowHistory
 
 # --- WorkflowRegistry unit-тесты -----------------------------------------
 
@@ -208,38 +216,62 @@ _temporalio_required = pytest.mark.skipif(
 
 
 class _RecordingReplayer:
-    """Stand-in для :class:`temporalio.worker.Replayer`, записывает вызовы.
+    """Замена :class:`temporalio.worker.Replayer`: повторяет отказ SDK по истории.
 
-    Используется через ``monkeypatch.setattr`` — подменяем модуль-импорт
-    в ``temporal_backend`` так, чтобы ``from temporalio.worker import Replayer``
-    вернул нашу заглушку. Это network-boundary mock: подменяем SDK-класс,
-    а не сам метод ``replay()`` под тестом.
+    Подменяется класс SDK в ``temporalio.worker``; историю бэкенд готовит
+    настоящим ``WorkflowHistory.from_json``. Имя типа workflow берётся из
+    первого события истории. Если его нет среди переданных классов, реальный
+    Replayer падает по недетерминизму — заглушка бросает тот же
+    :class:`~temporalio.workflow.NondeterminismError`.
     """
 
     instances: list[_RecordingReplayer] = []
 
-    def __init__(self, *, workflows: list[type]) -> None:
+    def __init__(self, *, workflows: list[type], workflow_runner: Any = None) -> None:
         self.workflows = list(workflows)
-        self.replay_calls: list[bytes] = []
+        self.workflow_runner = workflow_runner
+        self.replayed_types: list[str] = []
         _RecordingReplayer.instances.append(self)
 
-    async def replay_workflow(self, history: Any) -> None:
-        # Имитируем temporalio поведение: если в history указан workflow
-        # type-name, которого нет в ``workflows``, temporalio бросает
-        # nondeterminism error. Симулируем через generic Exception
-        # (temporalio>=1.30 не экспортирует ``WorkflowNonDeterminismError`` из
-        # ``temporalio.exceptions`` — internal SDK class; tests используют
-        # generic Exception для воспроизводимости семантики).
-        from temporalio.client import WorkflowHistory
+    async def replay_workflow(self, history: WorkflowHistory) -> None:
+        started = (
+            history.events[0].workflow_execution_started_event_attributes
+            if history.events
+            else None
+        )
+        workflow_type = started.workflow_type.name if started is not None else ""
+        registered = sorted(cls.__name__ for cls in self.workflows)
+        if workflow_type and workflow_type not in registered:
+            from temporalio.workflow import NondeterminismError
 
-        if isinstance(history, WorkflowHistory):
-            wf_name = getattr(history, "workflow_id", None)
-            registered = {cls.__name__ for cls in self.workflows}
-            if wf_name and wf_name not in registered:
-                raise Exception(  # noqa: BLE001 — test stub
-                    f"simulated WorkflowNonDeterminism: '{wf_name}' not in {sorted(registered)}"
-                )
-        self.replay_calls.append(b"ok")
+            raise NondeterminismError(
+                f"workflow type {workflow_type!r} is not in {registered}"
+            )
+        self.replayed_types.append(workflow_type)
+
+
+def _history_json(workflow_type: str) -> bytes:
+    """История одного запуска: событие старта с типом ``workflow_type``."""
+    return json.dumps(
+        {
+            "events": [
+                {
+                    "eventId": "1",
+                    "eventTime": "2026-12-24T12:00:00Z",
+                    "eventType": "EVENT_TYPE_WORKFLOW_EXECUTION_STARTED",
+                    "taskId": "1",
+                    "workflowExecutionStartedEventAttributes": {
+                        "workflowType": {"name": workflow_type},
+                        "taskQueue": {"name": "t1"},
+                        "workflowId": "wf-1",
+                        "originalExecutionRunId": "run-1",
+                        "firstExecutionRunId": "run-1",
+                        "attempt": 1,
+                    },
+                }
+            ]
+        }
+    ).encode()
 
 
 @pytest.fixture
@@ -254,44 +286,33 @@ def patch_replayer(monkeypatch: pytest.MonkeyPatch) -> type[_RecordingReplayer]:
 
 @pytest.fixture
 def backend() -> Any:
-    """TemporalWorkflowBackend с фейковым client (нам нужен только
-    метод ``replay``, client игнорируется).
-    """
+    """``TemporalWorkflowBackend`` с фиктивным client: нужен только ``replay``."""
     from src.backend.infrastructure.workflow.temporal_backend import (
         TemporalWorkflowBackend,
     )
 
-    fake_client = object()
     return TemporalWorkflowBackend(
-        client=fake_client,
-        default_task_queue="t1",  # type: ignore[abstract]
+        client=object(),  # type: ignore[abstract]
+        default_task_queue="t1",
     )
 
 
 @_temporalio_required
-@pytest.mark.skip(
-    reason="temporalio>=1.30 API drift: WorkflowHistory.workflow_id attribute "
-    "returns first arg of from_json (workflow_name param), not JSON value — "
-    "stub logic не matches реальный WorkflowHistory. Test infra debt (S48 W14)."
-)
 @pytest.mark.asyncio
 async def test_replay_uses_registry_for_named_workflow(
     backend: Any, patch_replayer: type[_RecordingReplayer]
 ) -> None:
-    """B-10 fix: replay(workflow_name="X") → Replayer([registry.get("X")])."""
+    """``replay(workflow_name="X")`` отдаёт Replayer'у класс из реестра, не строку."""
     workflow_registry.register(RealWorkflowStub)
 
-    history = (
-        b'{"events":[],"workflow_id":"RealWorkflowStub",'
-        b'"workflow_type":{"name":"RealWorkflowStub"},"task_queue":"t1"}'
+    await backend.replay(
+        workflow_name="RealWorkflowStub", history=_history_json("RealWorkflowStub")
     )
-    await backend.replay(workflow_name="RealWorkflowStub", history=history)
 
-    assert len(patch_replayer.instances) == 1
     replayer = patch_replayer.instances[0]
+    # Прежний код передавал ``cast(str → type)``: здесь была бы строка.
     assert replayer.workflows == [RealWorkflowStub]
-    # Нет silent cast: Replayer получил класс, а не строку.
-    assert all(isinstance(w, type) for w in replayer.workflows)
+    assert replayer.replayed_types == ["RealWorkflowStub"]
 
 
 @_temporalio_required
@@ -299,82 +320,41 @@ async def test_replay_uses_registry_for_named_workflow(
 async def test_replay_unknown_name_raises_keyerror(
     backend: Any, patch_replayer: type[_RecordingReplayer]
 ) -> None:
-    """B-10 fix: unknown workflow_name → ``KeyError`` (раньше — silent cast)."""
-    history = b"{}"
+    """Неизвестное ``workflow_name`` → ``KeyError`` вместо тихой передачи строки."""
     with pytest.raises(KeyError, match="не зарегистрирован в WorkflowRegistry"):
-        await backend.replay(workflow_name="GhostWorkflow", history=history)
+        await backend.replay(workflow_name="GhostWorkflow", history=b"{}")
     # Replayer не должен был создаваться.
     assert patch_replayer.instances == []
 
 
 @_temporalio_required
-@pytest.mark.skip(
-    reason="temporalio>=1.30 API drift: same as test_replay_uses_registry_for_named_workflow (S48 W14)."
-)
 @pytest.mark.asyncio
 async def test_replay_empty_name_uses_all_registered(
     backend: Any, patch_replayer: type[_RecordingReplayer]
 ) -> None:
-    """``workflow_name=""`` → broadcast на все зарегистрированные классы."""
+    """Пустое ``workflow_name`` → Replayer получает все зарегистрированные классы."""
     workflow_registry.register(RealWorkflowStub)
     workflow_registry.register(_FallbackWorkflowStub)
 
-    history = b"{}"
-    await backend.replay(workflow_name="", history=history)
+    await backend.replay(workflow_name="", history=_history_json("RealWorkflowStub"))
 
-    assert len(patch_replayer.instances) == 1
     replayer = patch_replayer.instances[0]
     assert set(replayer.workflows) == {RealWorkflowStub, _FallbackWorkflowStub}
+    assert replayer.replayed_types == ["RealWorkflowStub"]
 
 
 @_temporalio_required
-@pytest.mark.skip(
-    reason="temporalio>=1.30 API drift: same as test_replay_uses_registry_for_named_workflow (S48 W14)."
-)
 @pytest.mark.asyncio
-async def test_replay_detects_workflow_non_determinism(
+async def test_replay_rejects_history_of_other_workflow(
     backend: Any, patch_replayer: type[_RecordingReplayer]
 ) -> None:
-    """Если workflow в history не совпадает с зарегистрированным —
-    Replayer бросает nondeterminism error (наш stub эмулирует через
-    generic Exception, см. ``_RecordingReplayer.replay_workflow``).
-    """
-    workflow_registry.register(RealWorkflowStub)
-    history = (
-        b'{"events":[],"workflow_id":"OtherWorkflow",'
-        b'"workflow_type":{"name":"OtherWorkflow"},"task_queue":"t1"}'
-    )
-    # Note: temporalio>=1.30 не экспортирует ``WorkflowNonDeterminismError``
-    # из public API — используем generic Exception match. Stub использует
-    # ``getattr(history, "workflow_id", None)`` — для ``WorkflowHistory`` instance
-    # возвращает имя. ``OtherWorkflow`` присутствует в error message.
-    with pytest.raises(Exception, match="[Oo]therWorkflow|simulated"):
-        await backend.replay(workflow_name="RealWorkflowStub", history=history)
+    """История с другим типом workflow — недетерминизм, как у реального Replayer."""
+    from temporalio.workflow import NondeterminismError
 
-
-@_temporalio_required
-@pytest.mark.skip(
-    reason="temporalio>=1.30 API drift: same as test_replay_uses_registry_for_named_workflow (S48 W14)."
-)
-@pytest.mark.asyncio
-async def test_replay_does_not_use_str_cast(
-    backend: Any, patch_replayer: type[_RecordingReplayer]
-) -> None:
-    """B-10 fix: явно проверяем что ``workflows=[<str>]`` НЕ передаётся в Replayer.
-
-    Старый код делал ``cast("type", workflow_name)`` и передавал строку.
-    Если бы старый код остался — ``replayer.workflows == ["X"]`` (строка).
-    Сейчас — ``replayer.workflows == [<class>]``.
-    """
     workflow_registry.register(RealWorkflowStub)
 
-    history = (
-        b'{"events":[],"workflow_id":"RealWorkflowStub",'
-        b'"workflow_type":{"name":"RealWorkflowStub"},"task_queue":"t1"}'
-    )
-    await backend.replay(workflow_name="RealWorkflowStub", history=history)
-
-    replayer = patch_replayer.instances[0]
-    # Если бы остался cast — workflows был бы ["RealWorkflowStub"].
-    assert replayer.workflows != ["RealWorkflowStub"]
-    assert all(isinstance(w, type) for w in replayer.workflows)
+    with pytest.raises(NondeterminismError, match="OtherWorkflow"):
+        await backend.replay(
+            workflow_name="RealWorkflowStub", history=_history_json("OtherWorkflow")
+        )
+    assert patch_replayer.instances[0].replayed_types == []
