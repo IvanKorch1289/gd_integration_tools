@@ -3,12 +3,16 @@
 * Статус: Accepted (2026-12-24)
 * Затрагивает: `src/backend/core/domain/models/raw_sql_tables.py` (новый),
   `src/backend/core/domain/models/{__init__,rule_engine,outbox,dsl_snapshot}.py`,
-  `src/backend/core/tenancy/sqlalchemy_filter.py`,
+  `src/backend/core/tenancy/{tenant_tables,sqlalchemy_filter}.py`,
   `src/backend/infrastructure/database/migrations/target_metadata.py`,
   `extensions/core_entities/files/domain/models.py`,
-  миграция `c4f8a2d6b9e1`,
-  `tests/integration/{conftest,test_schema_matches_models_pg}.py`
-* Дополняет: ADR-0188 (модели ядра в `core/domain/models`)
+  миграции `c4f8a2d6b9e1` (комментарий также в `9a761d1f1695`),
+  `tests/integration/{conftest,test_schema_matches_models_pg}.py`,
+  `tests/unit/core/tenancy/test_tenant_guard_adr0417.py`
+* Дополняет: ADR-0188 (модели ядра в `core/domain/models`), ADR-0417
+  (канонический список tenant-таблиц)
+* Пересматривает: ADR-0188 (Q5 — «зафиксировать изоляцию `RuleEngineBase`») и
+  ADR-0203 (собственный `RuleEngineBase` — by-design)
 
 ## Контекст
 
@@ -34,9 +38,15 @@
 
 Там же (решение владельца по избыточной уникальности): модель `OrderFile`
 объявляла уникальность `(order_id, file_id)` поверх первичного ключа на тех же
-колонках. PostgreSQL не сохраняет такую уникальность в `CREATE TABLE`, поэтому
-выравнивающая миграция добавила её отдельным ограничением — со вторым уникальным
-индексом.
+колонках, и выравнивающая миграция `9a761d1f1695` добавила её отдельным
+`ALTER TABLE` — со вторым уникальным индексом.
+
+Таблицы без ORM имеют колонку `tenant_id`, а tenant-guard собирает tenant-таблицы
+динамически — по этой колонке в метаданных. С объявлением таблиц в метаданных
+`audit_log_immutable` и `dlq_inbox` попали под raw-SQL guard, который стал
+отклонять запись DLQ, append и verify аудита: они идут raw SQL через ORM-сессию из
+служебных потоков без tenant-контекста. Миграция RLS `e2f3a4b5c6d7` выводит обе
+таблицы из своего охвата по той же причине.
 
 ## Решение
 
@@ -64,13 +74,20 @@
    PostgreSQL в контейнере команда не должна находить операций. Тест попадает в CI
    job `integration-services` по маркеру `postgres`; для лока миграций ему нужен
    сервис Redis, он в job уже поднят.
+7. **Платформенные журналы — вне tenant-guard.** `NON_ISOLATED_TABLES` в
+   `core/tenancy/tenant_tables.py` (`audit_log_immutable`, `dlq_inbox`) выводит
+   таблицы из `tenant_aware_tables()`. Состав сверяется с исключениями миграции
+   RLS `e2f3a4b5c6d7`; тест `test_platform_journals_stay_outside_guard` падает,
+   если исключение снять.
 
 ## Последствия
 
 * В dev_light через `create_all` теперь создаются таблицы аудита, DLQ, saga и
-  водяных знаков — раньше их в SQLite не было.
+  водяных знаков — раньше их в SQLite не было. Запись аудита по-прежнему требует
+  PostgreSQL (`pg_advisory_xact_lock`, `JSONB`).
 * Удалены: класс `RuleEngineBase`, ограничение `uq_order_file` и его второй
-  уникальный индекс.
+  уникальный индекс. Первичный ключ `pk_orderfiles` остаётся, поэтому откат
+  миграции не упирается в накопившиеся дубликаты.
 * Проверка остаётся в границах `alembic check`: наличие таблиц, колонок и
   индексов. Типы колонок сверяются, значения по умолчанию — нет
   (`compare_server_default` выключен).
@@ -81,12 +98,22 @@
   «No new upgrade operations detected»; на коде до правки — 23 операции.
 * Откат миграции `c4f8a2d6b9e1` возвращает ограничение, его индекс и прежний
   комментарий; повторное применение и `check` — чисто.
+* Уникальность `orderfiles` на образе `postgres:16-alpine` (16.15): DDL корневой
+  миграции (`PRIMARY KEY (order_id, file_id)` и `CONSTRAINT uq_order_file UNIQUE
+  (order_id, file_id)` в одном `CREATE TABLE`) оставляет одну запись ограничения
+  — `pk_orderfiles`; отдельный `ALTER TABLE … ADD CONSTRAINT … UNIQUE` создаёт
+  вторую запись с собственным индексом. После `c4f8a2d6b9e1` в таблице один
+  индекс `pk_orderfiles`.
+* Tenant-guard: `guard_raw_sql` для `INSERT INTO dlq_inbox`, `INSERT INTO
+  audit_log_immutable` и чтения аудита снова проходит с tenant-контекстом и без
+  него, как до этого ADR; `InboxDLQWriter` через настоящую сессию с включённым
+  guard'ом доходит до выполнения SQL.
 * `create_all` на SQLite создаёт 17 таблиц ядра, включая четыре новые.
 * `tests/integration/test_schema_matches_models_pg.py`,
   `tests/integration/test_alembic_pg_upgrade.py` — 3 passed (сервис Redis).
 * Юнит-тесты: `test_target_metadata.py` (3), `test_models_package.py` (11),
-  `test_rls_all_tenant_tables.py` (17), `test_rule_engine_repository.py` (6),
-  `test_tenant_guard_adr0393.py` (20), `test_tenant_guard_adr0417.py` (20).
+  `test_rls_all_tenant_tables.py` (17), `test_tenant_guard_adr0417.py` (21),
+  `test_rule_engine_repository.py` (6), `test_tenant_guard_adr0393.py` (20).
 
 ## Не покрыто
 
@@ -95,3 +122,8 @@
 * Имена CHECK-ограничений в базе несут лишний бэктик из соглашения об именах
   (`ck_<таблица>_`ck_<имя>`); `alembic check` на это расхождение не указывает.
   Исправление — отдельная миграция переименования.
+* `scheduler_run_history` и её таблица версий: входят в tenant-guard (модель с
+  `tenant_id`) и выведены из RLS. Расхождение существовало до этого ADR.
+* `audit_log_immutable` и `dlq_inbox` без tenant-скоупа — в приложении и в БД;
+  доступ к ним ограничен ролями. Включение изоляции — после появления
+  tenant-скоупа в writer'ах (так записано в follow-up миграции RLS).
