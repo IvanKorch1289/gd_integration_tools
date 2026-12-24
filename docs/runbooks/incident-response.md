@@ -28,7 +28,9 @@
 1. Если утечка через webhook → отозвать соответствующий API-key
    (`/api/v1/admin/api-keys/<id>/revoke`).
 2. Если утечка через cloud LLM → вызвать `langfuse.trace.delete(...)` для
-   удаления sensitive prompt'ов (см. `services/ai/observability/langfuse`).
+   удаления sensitive prompt'ов (клиент Langfuse —
+   `services/ai/gateway/langfuse_callback_v3.py`; вызова удаления трасс в
+   репозитории нет, операция выполняется средствами Langfuse).
 3. Если утечка через лог → удалить или переиндексировать затронутые записи в
    Graylog за окно `<T0>..<T_now>`. Инструмента маскирования в репозитории нет:
    `tools/audit/redact_logs.py`, на который ссылалась прежняя редакция, не существует.
@@ -63,5 +65,5 @@ ORDER BY timestamp;
 ## Ссылки
 
 * `services/security/pii_pipeline.py` — детектор PII в utterance.
-* PLAN.md §V19 (OWASP API Top 10).
+* `docs/PROJECT_PLAN.md` §V19 (OWASP API Top 10).
 * Memory `feedback_wave_k1_security`.

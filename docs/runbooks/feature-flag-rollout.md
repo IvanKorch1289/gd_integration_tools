@@ -114,5 +114,5 @@
 ## References
 
 * ADR-0061 — WAF allowlist tightening
-* PLAN.md V19.1 §S9 K1 W4
+* `docs/PROJECT_PLAN.md` V19.1 §S9 K1 W4
 * `src/backend/core/feature_flags/flagsmith_provider.py`

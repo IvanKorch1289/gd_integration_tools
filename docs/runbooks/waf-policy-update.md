@@ -86,6 +86,6 @@ WAF-блокирует legitimate траффик → P1:
 
 ## Ссылки
 
-* PLAN.md §V15 R-V15-5 (WAF strict policy).
+* `docs/PROJECT_PLAN.md` §V15 R-V15-5 (WAF strict policy).
 * `core/net/outbound_http_client.py` — фасад.
 * Memory `feedback_wave_s1_security` (capability-gate + WAF).

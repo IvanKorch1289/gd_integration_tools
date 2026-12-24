@@ -70,13 +70,13 @@ route = (
 )
 ```
 
-> **Cycle 169 (DSL_AUDIT_CACHE_LOGGING_2026-10-20):**
+> **Кэш, логирование и аудит:**
 >
 > - `.cache(key_fn, ttl=60)` → :class:`CacheProcessor`
 >   (`dsl/engine/processors/ai/cache_processor.py`) — Redis-backed с TTL.
->   ⚠️ НЕ оборачивается в `TenantCacheBackend` (cycle 170+ TODO); для
+>   ⚠️ НЕ оборачивается в `TenantCacheBackend` (пока); для
 >   multi-tenant deployment используйте собственную key_fn с tenant-prefix.
-> - `.log(level, message="...")` (cycle 169) — поддерживает
+> - `.log(level, message="...")` — поддерживает
 >   `${body.x}` / `${properties.foo}` / `${result.bar}` / `${header.X-Foo}`
 >   интерполяцию через `_resolve` helper.
 > - `.audit(action, metadata_from=...)` → :class:`AuditProcessor` —
@@ -87,7 +87,8 @@ route = (
 
 ## Validation
 
-Pydantic-based через `BaseProcessor.to_spec()`. All processors implement `to_spec()` per S164 W22 contract.
+Pydantic-based. `to_spec()` объявлен у всех процессоров; часть наследует заглушку,
+возвращающую `None`, — round-trip в YAML для них недоступен.
 
 ## См. также
 

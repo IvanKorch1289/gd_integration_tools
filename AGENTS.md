@@ -95,7 +95,7 @@ Sprint 171+: middleware/RPA/integration audits) — см. git-историю и
 - Entity CRUD: 5 methods (entity_create/get/update/list/delete)
 - Call types: 6 (sync/async/deferred/background/distributed/multithreaded)
 - Directory scan DSL: `DirectoryScanProcessor` (D166) — recursive + filters
-- AI Agent Guide: `docs/ai/AGENT_GUIDE.md` (8 sections)
+- AI Agent Guide: `docs/ai/AGENT_GUIDE.md` (9 sections)
   - policies/masking/workflow/prompts/memory/RLM/decision matrix/testing
 - Integration Layer Guide: `docs/integration/INTEGRATION_GUIDE.md`
 - D-rules D160-D166 (integration patterns)
