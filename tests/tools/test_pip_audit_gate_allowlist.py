@@ -48,7 +48,10 @@ def test_load_allowlist_returns_set_matching_file_content() -> None:
     - diskcache PYSEC-2026-2447 (transitive через dspy-ai, upstream archived)
     - chromadb PYSEC-2026-311/3813/3814/3815 (rag extra, src/ doesn't import)
 
-    Каждая запись имеет documented mitigation + Rev. date. Active count = 5.
+    Каждая запись имеет documented mitigation + Rev. date.
+    2026-12-24 (ADR-0460): добавлены 2 ID pillow (GHSA-rr9w-vmjp-9cg9 и
+    его CVE-2026-137940) — фикса нет, ImageMath не используется.
+    Active count = 7.
     Это НЕ fail-OPEN: gate читает файл, а не hardcoded set, и каждая
     запись прошла review (см. .security/pip-audit-allowlist.txt history).
 
@@ -75,19 +78,19 @@ def test_load_allowlist_returns_set_matching_file_content() -> None:
         f"({len(file_ids)}). Возможен D-AUDIT-10301 регресс — loader "
         f"использует hardcoded fallback вместо файла."
     )
-    # Active count = 5 после Dependabot 2026-10-15 (см. allowlist.txt comments):
-    # 1 diskcache (PYSEC-2026-2447) + 4 chromadb (PYSEC-2026-311/3813/3814/3815).
-    # Каждая запись имеет documented mitigation + Rev. date 2026-12-15.
+    # 1 diskcache (PYSEC-2026-2447) + 4 chromadb (PYSEC-2026-311/3813/3814/3815)
+    # + 2 pillow (GHSA-rr9w-vmjp-9cg9, CVE-2026-137940).
+    # Каждая запись имеет documented mitigation + Rev. date.
     # Если кто-то добавит новую allowlist-запись, она должна появиться
     # в обоих местах: и в файле (как не-комментарная строка), и в loaded.
     # Тест ловит рассинхронизацию между file content и hardcoded expected.
-    EXPECTED_ACTIVE_COUNT = 5
+    EXPECTED_ACTIVE_COUNT = 7
     assert len(loaded) == EXPECTED_ACTIVE_COUNT, (
         f"Expected {EXPECTED_ACTIVE_COUNT} active allowlist entries "
-        f"(Dependabot 2026-10-15 — diskcache + chromadb no-fix CVEs), "
+        f"(diskcache + chromadb + pillow no-fix CVEs), "
         f"but loader returned {len(loaded)}. Если это намеренное "
-        f"пополнение allowlist — обновите EXPECTED_ACTIVE_COUNT И "
-        f"зафиксируйте в git log (см. S58/ADR-0290 как reference)."
+        f"пополнение allowlist — обновите EXPECTED_ACTIVE_COUNT и "
+        f"зафиксируйте в git log (см. ADR-0290, ADR-0460 как reference)."
     )
 
 
