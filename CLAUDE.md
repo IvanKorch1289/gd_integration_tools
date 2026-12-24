@@ -21,7 +21,7 @@
 - декларативного построения интеграционных маршрутов (DSL: YAML + Python builder, Camel-style fluent);
 - workflow / orchestration (Temporal как default backend через protocol; LiteTemporalBackend для dev_light);
 - multi-protocol auto-registration (один handler → REST + SOAP + XML + gRPC + GraphQL + MQ + WS + SSE + MCP + MQTT);
-- multi-backend gateways (PG↔Oracle↔MSSQL↔MySQL↔DB2; Redis↔KeyDB; S3↔MinIO↔LocalFS; Kafka↔RabbitMQ↔Redis Streams↔NATS);
+- multi-backend gateways (PG↔Oracle↔MSSQL↔MySQL; DB2 не поддерживается — драйвер не объявлен; Redis↔KeyDB; S3↔MinIO↔LocalFS; Kafka↔RabbitMQ↔Redis Streams↔NATS);
 - RPA, CDC, file-watcher, webhook source/sink;
 - AI/RAG/agents с MCP-сервером (FastMCP) и AI Safety (workspace isolation);
 - multi-tenancy (TenantContext + per-tenant SLO/quotas);
@@ -697,7 +697,7 @@ cat .claude/DECISIONS.md .claude/KNOWN_ISSUES.md && \
 - Тестирование (unit + integration + AsyncMock + runtime)
 
 ### Existing (M3): CDC + External DB DSL
-- `db_call_procedure.py` — any SQL DB (PG/MSSQL/Oracle/MySQL/DB2)
+- `db_call_procedure.py` — any SQL DB (PG/MSSQL/Oracle/MySQL; диалект `db2` принимается, подключение к DB2 — вне DSN-контура проекта)
 - `cdc_capture.py` + `cdc_transform.py` — Debezium/Kafka/Postgres
 
 ### M7+ deep-review fixes (general-20 swarm)
