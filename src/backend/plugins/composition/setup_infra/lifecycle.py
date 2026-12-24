@@ -621,7 +621,7 @@ def _build_infrastructure_operations() -> list[LifecycleOperation]:
 
     * ``_stop_scheduler_if_leader`` — по контракту docstring пропускает
       non-leader инстансы, которые никогда не стартовали scheduler
-      (``setup_infra/scheduler_leader.py:170-180``);
+      (``setup_infra/scheduler_leader.py``, ``_stop_scheduler_if_leader``);
     * ``_close_workflow_audit_sink`` — ``if sink is None: return``
       (``setup_infra/workflow_audit.py:58-60``).
 

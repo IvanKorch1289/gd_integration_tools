@@ -247,3 +247,70 @@ async def test_non_leader_lifecycle(
     manager.start.assert_not_awaited()
     manager.stop.assert_not_awaited()
     assert scheduler_leader._scheduler_leader_acquired is False
+
+
+async def test_failed_start_releases_lock_and_next_tick_retries(
+    manager: MagicMock, stub_lock: type[_StubLock]
+) -> None:
+    """Планировщик не запустился после захвата — лок отдан, захват повторяется.
+
+    Оставленный в Redis ключ с токеном инстанса не дал бы ему повторный захват
+    до истечения TTL.
+    """
+    stub_lock.acquired = False
+    await scheduler_leader._start_scheduler_with_leader_election()
+    await _wait_until(lambda: len(_StubLock.instances) >= 2)
+    manager.start.side_effect = RuntimeError("jobstore unavailable")
+    stub_lock.acquired = True
+    await _wait_until(lambda: len(_StubLock.instances) >= 3)
+
+    failed = _StubLock.instances[2]
+    assert failed.released == 1
+    assert scheduler_leader._scheduler_leader_acquired is False
+    assert scheduler_leader._scheduler_lock_handle is None
+    assert scheduler_leader._scheduler_started is False
+
+    manager.start.side_effect = None
+    await _wait_until(lambda: scheduler_leader._scheduler_leader_acquired is True)
+
+    assert manager.start.await_count == 2
+    assert scheduler_leader._scheduler_started is True
+
+
+async def test_failed_resume_stops_scheduler_and_releases_lock(
+    manager: MagicMock, stub_lock: type[_StubLock]
+) -> None:
+    """Возобновление не прошло — планировщик остановлен, лок отдан, затем запуск."""
+    await scheduler_leader._start_scheduler_with_leader_election()
+    lost = scheduler_leader._scheduler_lock_handle
+    assert isinstance(lost, _StubLock)
+    stub_lock.extended = False
+    await _wait_until(lambda: scheduler_leader._scheduler_lock_handle is None)
+    manager.resume.side_effect = RuntimeError("scheduler is not running")
+
+    await _wait_until(lambda: len(_StubLock.instances) >= 2)
+    await _wait_until(lambda: _StubLock.instances[1].released == 1)
+
+    manager.stop.assert_awaited_once()
+    assert scheduler_leader._scheduler_started is False
+    assert scheduler_leader._scheduler_leader_acquired is False
+
+    manager.resume.side_effect = None
+    await _wait_until(lambda: scheduler_leader._scheduler_leader_acquired is True)
+
+    assert manager.start.await_count == 2, "после остановки — запуск, не resume"
+
+
+async def test_failed_start_on_startup_releases_lock_and_reraises(
+    manager: MagicMock, stub_lock: type[_StubLock]
+) -> None:
+    """Ошибка запуска на старте приложения пробрасывается, но лок уже отдан."""
+    manager.start.side_effect = RuntimeError("jobstore unavailable")
+
+    with pytest.raises(RuntimeError, match="jobstore unavailable"):
+        await scheduler_leader._start_scheduler_with_leader_election()
+
+    assert _StubLock.instances[0].released == 1
+    assert scheduler_leader._scheduler_leader_acquired is False
+    assert scheduler_leader._scheduler_lock_handle is None
+    manager.stop.assert_not_awaited()

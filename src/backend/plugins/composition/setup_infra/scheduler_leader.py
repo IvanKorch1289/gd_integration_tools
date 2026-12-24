@@ -9,7 +9,7 @@
 from __future__ import annotations
 
 import asyncio
-from typing import TYPE_CHECKING, Any
+from typing import TYPE_CHECKING
 
 from src.backend.core.logging import get_logger
 from src.backend.core.utils.task_registry import get_task_registry
@@ -87,11 +87,11 @@ async def _start_scheduler_with_leader_election() -> None:
             "heartbeat_seconds": _SCHEDULER_LEADER_HEARTBEAT_S,
         },
     )
-    await _start_running_scheduler()
+    await _run_as_leader(lock)
 
 
 async def _start_running_scheduler() -> None:
-    """Запускает планировщик; ошибка запуска пишется в лог и пробрасывается."""
+    """Запускает планировщик; ошибка пробрасывается вызывающему."""
     global _scheduler_started
 
     from src.backend.infrastructure.scheduler.scheduler_manager import (
@@ -115,7 +115,10 @@ def _pause_running_scheduler() -> None:
 
 
 def _resume_running_scheduler() -> None:
-    """Возобновляет назначения заданий после :func:`_pause_running_scheduler`."""
+    """Возобновляет назначения заданий после :func:`_pause_running_scheduler`.
+
+    Ошибка пробрасывается вызывающему — он откатывает лидерство.
+    """
     from src.backend.infrastructure.scheduler.scheduler_manager import (
         get_scheduler_manager,
     )
@@ -193,14 +196,12 @@ async def _scheduler_heartbeat_loop() -> None:
         raise
 
 
-async def _acquire_leadership(lock_cls: Any) -> None:
+async def _acquire_leadership(lock_cls: type[RedisLock]) -> None:
     """Пробует захватить лок лидера для инстанса, который его не держит.
 
     Захват без ожидания. ``RedisLock.acquire`` любую ошибку Redis превращает в
     ``False`` — недоступный Redis не делает инстанс лидером.
     """
-    global _scheduler_leader_acquired, _scheduler_lock_handle
-
     lock = lock_cls(
         _SCHEDULER_LEADER_LOCK_KEY, ttl_seconds=_SCHEDULER_LEADER_LOCK_TTL_S
     )
@@ -209,6 +210,23 @@ async def _acquire_leadership(lock_cls: Any) -> None:
     app_logger.info(
         "Scheduler leader election: lock acquired — this instance is scheduler leader."
     )
+    try:
+        await _run_as_leader(lock)
+    except Exception as exc:
+        # Планировщик не запустился: следующий такт повторит захват и запуск.
+        app_logger.error(
+            "Scheduler could not start after acquiring the leader lock: %s", exc
+        )
+
+
+async def _run_as_leader(lock: RedisLock) -> None:
+    """Инстанс с захваченным локом запускает или возобновляет планировщик.
+
+    Ошибка запуска и возобновления откатывает лидерство и пробрасывается
+    вызывающему: цикл повторит на следующем такте, старт приложения — нет.
+    """
+    global _scheduler_leader_acquired, _scheduler_lock_handle
+
     _scheduler_lock_handle = lock
     _scheduler_leader_acquired = True
     try:
@@ -218,13 +236,29 @@ async def _acquire_leadership(lock_cls: Any) -> None:
             await _start_running_scheduler()
     except asyncio.CancelledError:
         raise
+    except Exception:
+        await _abandon_leadership(lock)
+        raise
+
+
+async def _abandon_leadership(lock: RedisLock) -> None:
+    """Возвращает инстанс в состояние «без лока» после ошибки запуска планировщика.
+
+    Лок отдан: ключ в Redis с токеном инстанса не дал бы ему повторный захват до
+    истечения TTL. Планировщик, считавшийся запущенным, останавливается:
+    возобновление не прошло, и следующий захват должен запустить его заново.
+    """
+    global _scheduler_leader_acquired, _scheduler_lock_handle, _scheduler_started
+
+    if _scheduler_started:
+        await _stop_running_scheduler()
+        _scheduler_started = False
+    _scheduler_leader_acquired = False
+    _scheduler_lock_handle = None
+    try:
+        await lock.release()
     except Exception as exc:
-        # Планировщик не запустился: следующий такт повторит захват и запуск.
-        app_logger.error(
-            "Scheduler could not start after acquiring the leader lock: %s", exc
-        )
-        _scheduler_leader_acquired = False
-        _scheduler_lock_handle = None
+        app_logger.warning("lock release failed (best-effort): %s", exc)
 
 
 async def _stop_scheduler_if_leader() -> None:
