@@ -302,7 +302,8 @@ class ActionGatewayDispatcher(Protocol):
           и фильтрацию по транспортам;
         * поддерживает регистрацию middleware-цепочки.
 
-    Реализация — Phase B.
+    Реализация — :class:`DefaultActionDispatcher` в
+    ``services/execution/action_dispatcher.py``.
     """
 
     async def dispatch(
