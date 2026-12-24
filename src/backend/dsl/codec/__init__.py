@@ -5,8 +5,6 @@
 * :mod:`src.backend.dsl.codec.base64` — base64 encode/decode с рекурсией.
 * :mod:`src.backend.dsl.codec.json` — orjson + богатые типы (UUID/datetime/...).
 * :mod:`src.backend.dsl.codec.converters` — numpy/regex/pydantic-схема.
-* :mod:`src.backend.dsl.codec.format_converters` — DSL-процессоры
-  Avro/Protobuf/TOML/Markdown/JSONL.
 """
 
 from __future__ import annotations
