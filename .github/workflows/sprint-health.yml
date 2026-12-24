@@ -24,7 +24,9 @@ concurrency:
 jobs:
   sprint-health:
     runs-on: ubuntu-latest
-    timeout-minutes: 5
+    # Сама проверка занимает секунды, но перед ней идёт полная синхронизация
+    # зависимостей: с холодным кэшем она длиннее пяти минут.
+    timeout-minutes: 15
 
     steps:
       - name: Checkout
